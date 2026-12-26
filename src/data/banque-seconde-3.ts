@@ -596,7 +596,7 @@ et l'égalité est atteinte en $x = 3$ : $f(3) = 1$. Le minimum vaut $1$ et il e
       prompt: r`La fonction $f(x) = \sqrt x$ est définie sur $[0\,;\,+\infty[$. Quel est son sens de variation sur cet intervalle ? Répondre par « croissante » ou « décroissante ».`,
       type: "short",
       answer: { type: "short", accepted: ["croissante", "strictement croissante"] },
-      hint: "Pour $0 \le a < b$, compare $\sqrt a$ et $\sqrt b$ en élevant au carré.",
+      hint: r`Pour $0 \le a < b$, compare $\sqrt a$ et $\sqrt b$ en élevant au carré.`,
       solution: r`Soient $a$ et $b$ deux réels tels que $0 \le a < b$. Alors $b - a > 0$ et
 $$(\sqrt b)^2 - (\sqrt a)^2 = b - a > 0.$$
 Comme $\sqrt a$ et $\sqrt b$ sont positifs ou nuls, la différence de leurs carrés est du même signe que $\sqrt b - \sqrt a$ : ainsi $\sqrt b - \sqrt a > 0$, donc $\sqrt a < \sqrt b$. La fonction racine carrée est donc croissante (strictement) sur $[0\,;\,+\infty[$.
@@ -785,7 +785,7 @@ Pour tout réel $x$, $(x-2)^2 \ge 0$, donc $f(x) \ge -3$, avec égalité si et s
         r`Si $f$ est décroissante sur un intervalle $I$ et si $a < b$ dans $I$, alors $f(a) \ge f(b)$.`,
       ],
       answer: { type: "multi", correct: [0, 1, 4] },
-      hint: "Reviens à la définition : $f$ est croissante sur $I$ si $a \le b \implies f(a) \le f(b)$, décroissante si $a \le b \implies f(a) \ge f(b)$. Attention aux réunions d'intervalles pour la fonction inverse.",
+      hint: r`Reviens à la définition : $f$ est croissante sur $I$ si $a \le b \implies f(a) \le f(b)$, décroissante si $a \le b \implies f(a) \ge f(b)$. Attention aux réunions d'intervalles pour la fonction inverse.`,
       solution: r`Analysons chaque affirmation.
 - **Affirmation 1 (vraie).** Soient $1 \le a < b \le 7$. Si $a$ et $b$ sont tous deux dans $[1\,;\,4]$ ou tous deux dans $[4\,;\,7]$, la croissance sur l'intervalle concerné donne $f(a) \le f(b)$. Sinon $a \le 4 \le b$, et alors $f(a) \le f(4) \le f(b)$ : la fonction est croissante sur $[1\,;\,7]$.
 - **Affirmation 2 (vraie).** C'est la définition d'un maximum : la valeur $5$ est un maximum si $f(x) \le 5$ pour tout $x$ de l'ensemble de définition et si cette valeur est atteinte.

@@ -137,7 +137,7 @@ Le coefficient multiplicateur cherché est donc $1+\frac{x}{100}$. On peut le sa
         r`La moyenne d'une série est toujours comprise entre sa plus petite et sa plus grande valeur.`,
       ],
       answer: { type: "multi", correct: [1, 2, 4] },
-      hint: "Pense à une série très dissymétrique, par exemple $1\,;\,2\,;\,3\,;\,4\,;\,100$, et relis la définition de chaque indicateur.",
+      hint: r`Pense à une série très dissymétrique, par exemple $1\,;\,2\,;\,3\,;\,4\,;\,100$, et relis la définition de chaque indicateur.`,
       solution: r`Examinons chaque affirmation :
 - Faux : médiane et moyenne coïncident pour une série symétrique, mais pas en général. Pour la série $1\,;\,2\,;\,3\,;\,4\,;\,100$, la médiane vaut $3$ et la moyenne vaut $22$.
 - Vrai : une valeur très grande augmente beaucoup la somme des valeurs, donc tire la moyenne vers le haut (même exemple : la moyenne passe de $2{,}5$ à $22$).

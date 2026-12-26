@@ -500,7 +500,7 @@ Le seul couple de nombres premiers entre eux est $(21\,;\,40)$.`,
       type: "multi",
       options: [r`$57$`, r`$61$`, r`$87$`, r`$97$`, r`$119$`],
       answer: { type: "multi", correct: [1, 3] },
-      hint: "Teste les diviseurs premiers $p$ tels que $p^2 \le n$ : 2, 3, 5, 7 pour les nombres inférieurs à 121.",
+      hint: r`Teste les diviseurs premiers $p$ tels que $p^2 \le n$ : 2, 3, 5, 7 pour les nombres inférieurs à 121.`,
       solution: r`- $57 = 3 \times 19$ n'est pas premier.
 - $61$ : il n'est divisible ni par $2$, ni par $3$ ($6+1 = 7$), ni par $5$, ni par $7$ ($7 \times 8 = 56$ et $7 \times 9 = 63$). Comme $11^2 > 61$, c'est suffisant : $61$ est premier.
 - $87 = 3 \times 29$ n'est pas premier.

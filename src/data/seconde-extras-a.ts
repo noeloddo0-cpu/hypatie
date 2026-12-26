@@ -236,7 +236,7 @@ export const secondeExtrasA: Record<string, ExerciseInput[]> = {
       prompt: r`Soit $p$ un nombre premier strictement supérieur à $2$. Quel est le reste de la division euclidienne de $p^2$ par $8$ ?`,
       type: "numeric",
       answer: { type: "numeric", value: 1, tolerance: 0 },
-      hint: "p est impair : écris p = 2k + 1 ; que peux-tu dire de la parité de k ?",
+      hint: r`$p$ est impair : écris $p = 2k + 1$, alors $p^2 = 4k(k+1) + 1$. Que peux-tu dire de la parité de $k(k+1)$ ?`,
       solution: r`$p$ est premier et $p > 2$, donc $p$ est impair : $p = 2k+1$. De plus $p$ n'est pas un multiple de $2$, et en fait $k$ peut être pair ou impair. Écrivons plutôt $p \equiv 1, 3, 5$ ou $7 \pmod 8$. Le carré de chacun de ces nombres est congru à $1$ modulo $8$ : $1^2 = 1$, $3^2 = 9 \equiv 1$, $5^2 = 25 \equiv 1$, $7^2 = 49 \equiv 1$. Le reste est donc $1$.`,
       difficulty: 3,
       skills: ["Nombres premiers", "Congruences", "Disjonction de cas"],
