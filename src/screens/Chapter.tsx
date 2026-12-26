@@ -1,0 +1,480 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { motion } from "motion/react";
+import * as TabsPrimitive from "@animate-ui/react/primitives/radix-ui/tabs";
+import * as AccordionPrimitive from "@animate-ui/react/primitives/radix-ui/accordion";
+import {
+  ArrowRight,
+  BookOpenText,
+  CheckCircle2,
+  ChevronDown,
+  Compass,
+  FileText,
+  GraduationCap,
+  Lightbulb,
+  ListChecks,
+  Play,
+  PlayCircle,
+  RotateCcw,
+  Target,
+  Timer,
+  XCircle,
+} from "lucide-react";
+import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
+import { useApp, type ChapterTab } from "../state/AppContext";
+import { chapterMap, examsForChapter, levelMap, totalPoints } from "../data";
+import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL, type Exercise } from "../data/types";
+import { chapterStats, examSessionsFor, formatShortDate } from "../lib/stats";
+import { Screen, ScreenHeader } from "../components/layout";
+import {
+  Badge,
+  Button,
+  DifficultyMeter,
+  EmptyState,
+  PressCard,
+  ProgressBar,
+  TAB_LIST_CLASS,
+  TAB_TRIGGER_CLASS,
+} from "../components/ui";
+import { InlineMath, MathText } from "../components/MathText";
+import { cn } from "../lib/utils";
+
+const TABS: { value: ChapterTab; label: string; icon: typeof BookOpenText }[] = [
+  { value: "cours", label: "Cours", icon: BookOpenText },
+  { value: "methodes", label: "Méthodes", icon: Lightbulb },
+  { value: "exercices", label: "Exercices", icon: ListChecks },
+  { value: "ds", label: "DS du chapitre", icon: Timer },
+];
+
+export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; initialTab?: ChapterTab }) {
+  const { progress, reviews, sessions, navigate, openRunner } = useApp();
+  const chapter = chapterMap[chapterId];
+  const [tab, setTab] = useState<ChapterTab>(initialTab ?? "cours");
+  const reduce = useShouldReduceMotion();
+  const tokens = useMotionTokens();
+  const contentRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (initialTab) setTab(initialTab);
+  }, [initialTab, chapterId]);
+
+  const stats = useMemo(() => (chapter ? chapterStats(chapter, progress) : null), [chapter, progress]);
+
+  if (!chapter || !stats) {
+    return (
+      <Screen>
+        <ScreenHeader eyebrow="Parcours" title="Chapitre introuvable" back={{ label: "Retour au parcours", onClick: () => navigate({ name: "levels" }) }} />
+        <EmptyState icon={<Compass size={22} />} title="Ce chapitre n'existe pas">
+          Il a peut-être été renommé dans une version plus récente.
+        </EmptyState>
+      </Screen>
+    );
+  }
+
+  const level = levelMap[chapter.levelId];
+  const chapterExams = examsForChapter(chapter.id);
+
+  const startChapterTraining = () => {
+    const unmastered = chapter.exercises.filter((e) => !progress.get(e.id)?.mastered);
+    const ids = (unmastered.length > 0 ? unmastered : chapter.exercises).map((e) => e.id);
+    openRunner({ title: chapter.title, exerciseIds: ids, mode: "practice" });
+  };
+
+  const startExercise = (ex: Exercise) => {
+    const p = progress.get(ex.id);
+    const needsReview = p?.last ? !p.mastered : false;
+    openRunner({
+      title: chapter.title,
+      exerciseIds: [ex.id],
+      mode: needsReview ? "review" : "practice",
+    });
+  };
+
+  const handleTab = (value: string) => {
+    setTab(value as ChapterTab);
+  };
+
+  const jumpToSection = (index: number) => {
+    const el = document.getElementById(`chapter-section-${index}`);
+    el?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
+
+  const enter = reduce
+    ? { initial: { opacity: 0 }, animate: { opacity: 1, transition: tokens.transition.fade } }
+    : { initial: { opacity: 0, transform: "translateY(10px)" }, animate: { opacity: 1, transform: "translateY(0px)", transition: tokens.transition.reveal } };
+
+  return (
+    <Screen>
+      <ScreenHeader
+        back={{ label: level?.name ?? "Niveau", onClick: () => navigate({ name: "level", levelId: chapter.levelId }) }}
+        eyebrow={`${level?.shortName ?? ""} · ${chapter.theme} · Trimestre ${chapter.trimester}`}
+        title={chapter.title}
+        subtitle={chapter.subtitle}
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setTab("ds")}>
+              <Timer size={16} />
+              DS du chapitre
+            </Button>
+            <Button variant="primary" onClick={startChapterTraining}>
+              <Play size={16} />
+              S'entraîner
+            </Button>
+          </>
+        }
+      />
+
+      {/* Bandeau de maîtrise */}
+      <motion.div {...enter} className="note-card mb-6 flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4">
+        <div className="min-w-[220px] flex-1">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-[13px] font-semibold text-ink-2">
+              Maîtrise du chapitre · {stats.mastered}/{stats.total} exercices
+            </span>
+            <span className="font-display text-[20px] font-semibold leading-none text-pine">{stats.percent} %</span>
+          </div>
+          <ProgressBar value={stats.mastered} max={Math.max(1, stats.total)} label="Maîtrise du chapitre" className="mt-2" />
+        </div>
+        <div className="flex items-center gap-5 text-[12.5px] text-muted">
+          <span>
+            <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Tentatives</span>
+            <span className="mt-0.5 block font-display text-[18px] font-semibold leading-none text-ink">{stats.attempts}</span>
+          </span>
+          <span>
+            <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Précision</span>
+            <span className="mt-0.5 block font-display text-[18px] font-semibold leading-none text-ink">
+              {stats.attempts > 0 ? `${stats.accuracy} %` : "—"}
+            </span>
+          </span>
+          <span>
+            <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Révisions dues</span>
+            <span className="mt-0.5 block font-display text-[18px] font-semibold leading-none text-ink">
+              {reviews.filter((r) => chapter.exercises.some((e) => e.id === r.exerciseId) && new Date(r.dueAt).getTime() <= Date.now()).length}
+            </span>
+          </span>
+        </div>
+      </motion.div>
+
+      <TabsPrimitive.Root value={tab} onValueChange={handleTab}>
+        <TabsPrimitive.List aria-label="Sections du chapitre" className={TAB_LIST_CLASS}>
+          {TABS.map((t) => {
+            const Icon = t.icon;
+            const active = tab === t.value;
+            return (
+              <TabsPrimitive.Trigger key={t.value} value={t.value} className={TAB_TRIGGER_CLASS}>
+                <Icon size={15} strokeWidth={active ? 2.3 : 2} />
+                {t.label}
+                {t.value === "exercices" ? (
+                  <span className="rounded-full bg-ink/8 px-1.5 py-0.5 font-mono text-[10px] font-bold text-ink-2">
+                    {chapter.exercises.length}
+                  </span>
+                ) : null}
+              </TabsPrimitive.Trigger>
+            );
+          })}
+        </TabsPrimitive.List>
+
+        {/* ------------------------------ Cours ------------------------------ */}
+        <TabsPrimitive.Content value="cours" className="mt-6 outline-none">
+          <div ref={contentRef} className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_292px]">
+            <div className="flex flex-col gap-4">
+              {chapter.course.map((section, i) => {
+                const kind = section.kind ?? "cours";
+                return (
+                  <article
+                    key={section.title}
+                    id={`chapter-section-${i}`}
+                    className={cn(
+                      "note-card px-6 py-5 sm:px-7 sm:py-6",
+                      kind === "approfondissement" && "border-plum/25 bg-plum-soft/20",
+                      kind === "formulaire" && "border-pine/25 bg-pine-soft/35",
+                    )}
+                  >
+                    <h2 className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-[22px] font-semibold leading-snug tracking-[-0.015em] text-ink">
+                      <span
+                        className={cn(
+                          "h-2 w-2 shrink-0 self-center rounded-full",
+                          kind === "approfondissement" ? "bg-plum" : kind === "formulaire" ? "bg-pine" : "bg-terra",
+                        )}
+                        aria-hidden="true"
+                      />
+                      <InlineMath text={section.title} className="min-w-0 flex-1" />
+                      {kind === "approfondissement" ? <Badge tone="plum">Niveau grands lycées</Badge> : null}
+                      {kind === "formulaire" ? <Badge tone="pine">Formulaire</Badge> : null}
+                    </h2>
+                    <MathText text={section.body} />
+                  </article>
+                );
+              })}
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-pine/30 bg-pine-soft/40 px-5 py-4">
+                <div>
+                  <p className="font-display text-[17px] font-semibold text-ink">Le cours est lu ? Place à la pratique.</p>
+                  <p className="text-[13px] text-muted">Les exercices sont corrigés pas à pas et alimentent tes révisions.</p>
+                </div>
+                <Button variant="primary" onClick={() => setTab("exercices")}>
+                  Aller aux exercices
+                  <ArrowRight size={16} />
+                </Button>
+              </div>
+            </div>
+
+            {/* Colonne latérale */}
+            <aside className="flex flex-col gap-4 lg:sticky lg:top-6">
+              <div className="note-card px-5 py-4">
+                <div className="eyebrow mb-3 flex items-center gap-2 text-pine">
+                  <Target size={13} />
+                  Objectifs du chapitre
+                </div>
+                <ul className="flex flex-col gap-2.5">
+                  {chapter.objectives.map((obj, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-[13.5px] leading-snug text-ink-2">
+                      <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-pine-mid" />
+                      <span><InlineMath text={obj} /></span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="note-card px-5 py-4">
+                <div className="eyebrow mb-3 flex items-center gap-2 text-terra">
+                  <FileText size={13} />
+                  Plan du cours
+                </div>
+                <ol className="flex max-h-[300px] flex-col gap-1 overflow-y-auto pr-1">
+                  {chapter.course.map((section, i) => (
+                    <li key={section.title}>
+                      <button
+                        type="button"
+                        onClick={() => jumpToSection(i)}
+                        className={cn(
+                          "tap w-full rounded-lg px-2 py-1.5 text-left text-[13px] leading-snug transition-colors duration-150 hover:bg-pine-soft/60",
+                          section.kind === "approfondissement"
+                            ? "font-medium text-plum hover:text-plum"
+                            : section.kind === "formulaire"
+                              ? "font-medium text-pine-deep"
+                              : "text-ink-2 hover:text-pine-deep",
+                        )}
+                      >
+                        <InlineMath text={section.title} />
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              {chapter.methods && chapter.methods.length > 0 ? (
+                <div className="note-card bg-pine-deep px-5 py-4 text-paper">
+                  <div className="eyebrow mb-1.5 text-[#e9c46a]">Méthodes</div>
+                  <p className="font-display text-[17px] font-medium leading-snug">
+                    {chapter.methods.length} méthodes types pour rédiger sans hésiter.
+                  </p>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => setTab("methodes")}
+                    className="mt-3 !border-paper/20 !text-paper hover:!bg-paper/10"
+                  >
+                    Voir les méthodes
+                    <ArrowRight size={14} />
+                  </Button>
+                </div>
+              ) : null}
+            </aside>
+          </div>
+        </TabsPrimitive.Content>
+
+        {/* ----------------------------- Méthodes ----------------------------- */}
+        <TabsPrimitive.Content value="methodes" className="mt-6 outline-none">
+          {!chapter.methods || chapter.methods.length === 0 ? (
+            <EmptyState icon={<Lightbulb size={22} />} title="Pas de fiche méthode pour ce chapitre">
+              Les méthodes sont intégrées directement dans le cours et les corrigés d'exercices.
+            </EmptyState>
+          ) : (
+            <div className="max-w-[860px]">
+              <p className="mb-4 text-[14px] text-muted">
+                Les méthodes types du chapitre, rédigées comme on attend qu'elles le soient sur une copie. Clique sur une méthode pour la déplier.
+              </p>
+              <AccordionPrimitive.Root
+                type="single"
+                collapsible
+                defaultValue="method-0"
+                className="note-card divide-y divide-rule overflow-hidden px-5 sm:px-6"
+              >
+                {chapter.methods.map((method, i) => (
+                  <AccordionPrimitive.Item key={method.title} value={`method-${i}`} className="border-rule">
+                    <AccordionPrimitive.Header className="flex">
+                      <AccordionPrimitive.Trigger className="group flex w-full items-center gap-3 rounded-lg py-4 text-left font-display text-[18.5px] font-semibold leading-snug tracking-[-0.01em] text-ink outline-none transition-colors duration-150 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-terra-soft font-mono text-[11.5px] font-bold text-terra">
+                          M{i + 1}
+                        </span>
+                        <InlineMath text={method.title} className="flex-1" />
+                        <ChevronDown
+                          size={18}
+                          className="shrink-0 text-muted transition-transform duration-200 group-data-[state=open]:rotate-180"
+                        />
+                      </AccordionPrimitive.Trigger>
+                    </AccordionPrimitive.Header>
+                    <AccordionPrimitive.Content>
+                      <div className="pb-5 pl-10 pr-2">
+                        <MathText text={method.body} compact />
+                      </div>
+                    </AccordionPrimitive.Content>
+                  </AccordionPrimitive.Item>
+                ))}
+              </AccordionPrimitive.Root>
+            </div>
+          )}
+        </TabsPrimitive.Content>
+
+        {/* ----------------------------- Exercices ----------------------------- */}
+        <TabsPrimitive.Content value="exercices" className="mt-6 outline-none">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[14px] text-muted">
+              {stats.mastered} maîtrisé{stats.mastered > 1 ? "s" : ""} sur {stats.total} ·{" "}
+              {stats.attempted > 0
+                ? `${stats.attempted} exercice${stats.attempted > 1 ? "s" : ""} déjà travaillé${stats.attempted > 1 ? "s" : ""}`
+                : "aucun exercice travaillé pour l'instant"}
+              .
+            </p>
+            <Button variant="primary" size="md" onClick={startChapterTraining}>
+              <Play size={15} />
+              {stats.mastered === stats.total ? "Refaire le chapitre" : "Tout entraîner"}
+            </Button>
+          </div>
+
+          <ul className="flex flex-col gap-2.5">
+            {chapter.exercises.map((ex, i) => {
+              const p = progress.get(ex.id);
+              const mastered = p?.mastered === true;
+              const failed = p?.last ? !p.mastered : false;
+              const pendingReview = reviews.some((r) => r.exerciseId === ex.id && new Date(r.dueAt).getTime() <= Date.now());
+              const points = ex.points ?? 1;
+              return (
+                <li key={ex.id}>
+                  <div
+                    className={cn(
+                      "note-card flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 transition-[border-color,box-shadow] duration-200 hover:border-rule-strong hover:shadow-[var(--shadow-lift)] sm:px-5",
+                      mastered && "border-good/30",
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-mono text-[13px] font-bold",
+                        mastered
+                          ? "bg-good-soft text-good"
+                          : failed
+                            ? "bg-bad-soft text-bad"
+                            : "bg-paper-3 text-ink-2",
+                      )}
+                    >
+                      {mastered ? <CheckCircle2 size={19} /> : failed ? <XCircle size={19} /> : String(i + 1).padStart(2, "0")}
+                    </span>
+
+                    <div className="min-w-0 flex-1 basis-[260px]">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <h3 className="font-display text-[17.5px] font-semibold leading-snug text-ink">{ex.title}</h3>
+                        {mastered ? <Badge tone="good">Maîtrisé</Badge> : failed ? <Badge tone="bad">À revoir</Badge> : <Badge tone="neutral">Non fait</Badge>}
+                        {ex.difficulty === 4 ? <Badge tone="plum">Type LLG / Henry-IV</Badge> : null}
+                        {pendingReview ? <Badge tone="ochre">Révision due</Badge> : null}
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted">
+                        <span>{EXERCISE_TYPE_LABEL[ex.type]}</span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <DifficultyMeter level={ex.difficulty} />
+                          {DIFFICULTY_LABEL[ex.difficulty]}
+                        </span>
+                        <span>
+                          {points} pt{points > 1 ? "s" : ""}
+                        </span>
+                        {p ? (
+                          <span>
+                            {p.attempts} tentative{p.attempts > 1 ? "s" : ""} · dernière le {p.last ? formatShortDate(p.last.createdAt) : "—"}
+                          </span>
+                        ) : null}
+                        {pendingReview ? (
+                          <span>
+                            révision {formatShortDate(reviews.find((r) => r.exerciseId === ex.id)?.dueAt ?? new Date().toISOString())}
+                          </span>
+                        ) : null}
+                      </div>
+                    </div>
+
+                    <Button
+                      variant={mastered ? "secondary" : "primary"}
+                      size="sm"
+                      onClick={() => startExercise(ex)}
+                      className="shrink-0"
+                    >
+                      {p ? <RotateCcw size={14} /> : <Play size={14} />}
+                      {mastered ? "Refaire" : p ? "Réessayer" : "Faire l'exercice"}
+                    </Button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </TabsPrimitive.Content>
+
+        {/* -------------------------------- DS -------------------------------- */}
+        <TabsPrimitive.Content value="ds" className="mt-6 outline-none">
+          {chapterExams.length === 0 ? (
+            <EmptyState icon={<Timer size={22} />} title="Pas de DS pour ce chapitre">
+              Rends-toi dans les examens blancs pour t'entraîner en conditions réelles.
+            </EmptyState>
+          ) : (
+            <div className="grid gap-4 lg:grid-cols-2">
+              {chapterExams.map((exam) => {
+                const pts = totalPoints(exam);
+                const history = examSessionsFor(sessions, exam.id);
+                const running = sessions.some((s) => s.examId === exam.id && s.status === "in_progress");
+                const best = history.reduce((m, s) => Math.max(m, s.maxScore > 0 ? s.score / s.maxScore : 0), 0);
+                return (
+                  <PressCard
+                    key={exam.id}
+                    onClick={() => navigate({ name: "exam", examId: exam.id })}
+                    className="note-card flex h-full flex-col gap-3 p-5"
+                    ariaLabel={`Ouvrir ${exam.title}`}
+                  >
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <Badge tone="terra">DS de chapitre</Badge>
+                      <Badge tone="neutral">{exam.durationMin} min</Badge>
+                      <Badge tone="neutral">{pts} points</Badge>
+                      <Badge tone="neutral">{exam.questions.length} exercices</Badge>
+                    </div>
+                    <h3 className="font-display text-[21px] font-semibold leading-snug text-ink">{exam.title}</h3>
+                    <p className="text-[13.5px] leading-relaxed text-ink-2">{exam.description}</p>
+                    <div className="mt-auto flex items-center justify-between gap-3 border-t border-rule pt-3">
+                      <span className="text-[12.5px] text-muted">
+                        {history.length > 0
+                          ? `${history.length} copie${history.length > 1 ? "s" : ""} · meilleur score ${Math.round(best * 100)} %`
+                          : "Chronométré · corrigé détaillé à la fin"}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-pine">
+                        {running ? "Reprendre" : <><PlayCircle size={15} /> Commencer</>}
+                      </span>
+                    </div>
+                  </PressCard>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rule bg-paper-2/70 px-5 py-4">
+            <div className="flex items-start gap-3">
+              <GraduationCap size={19} className="mt-0.5 shrink-0 text-pine" />
+              <div>
+                <p className="font-display text-[16.5px] font-semibold text-ink">Envie de te mesurer à une épreuve complète ?</p>
+                <p className="text-[13px] text-muted">
+                  DS blancs de 1 h à 2 h, épreuves anticipées de Première et concours blanc de Maths expertes.
+                </p>
+              </div>
+            </div>
+            <Button variant="secondary" onClick={() => navigate({ name: "exams" })}>
+              Tous les examens blancs
+              <ArrowRight size={15} />
+            </Button>
+          </div>
+        </TabsPrimitive.Content>
+      </TabsPrimitive.Root>
+    </Screen>
+  );
+}

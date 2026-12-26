@@ -1,0 +1,180 @@
+export type LevelId = "seconde" | "premiere" | "terminale" | "expertes";
+
+export type Theme =
+  | "Algèbre"
+  | "Analyse"
+  | "Géométrie"
+  | "Probabilités"
+  | "Algorithmique"
+  | "Transversal";
+
+export type Difficulty = 1 | 2 | 3 | 4;
+
+export type ExerciseType = "qcm" | "multi" | "numeric" | "expression" | "short";
+
+export type AnswerSpec =
+  | { type: "qcm"; correct: number[] }
+  | { type: "multi"; correct: number[] }
+  | { type: "numeric"; value: number; tolerance?: number }
+  | { type: "expression"; expected: string; variable?: string }
+  | { type: "short"; accepted: string[] };
+
+/**
+ * Nature d'une section de cours :
+ * - `cours` : le cours complet (définitions, propriétés, démonstrations, exemples) ;
+ * - `approfondissement` : les compléments « niveau grands lycées » (LLG, Henri-IV) ;
+ * - `formulaire` : l'essentiel à connaître par cœur.
+ */
+export type CourseSectionKind = "cours" | "approfondissement" | "formulaire";
+
+export interface CourseSection {
+  title: string;
+  body: string;
+  kind?: CourseSectionKind;
+}
+
+export interface MethodCard {
+  title: string;
+  body: string;
+}
+
+/** Cours complet d'un chapitre : sections, méthodes types et objectifs. */
+export interface CoursePack {
+  objectives?: string[];
+  sections: CourseSection[];
+  methods: MethodCard[];
+}
+
+export interface ExerciseInput {
+  title: string;
+  prompt: string;
+  type: ExerciseType;
+  options?: string[];
+  answer: AnswerSpec;
+  hint?: string;
+  solution: string;
+  difficulty: Difficulty;
+  skills?: string[];
+  points?: number;
+  source?: string;
+}
+
+export interface Exercise extends ExerciseInput {
+  id: string;
+  chapterId: string;
+  levelId: LevelId;
+}
+
+export interface ChapterInput {
+  id: string;
+  number: number;
+  title: string;
+  subtitle: string;
+  theme: Theme;
+  trimester: 1 | 2 | 3;
+  description: string;
+  objectives: string[];
+  course: CourseSection[];
+  methods?: MethodCard[];
+  exercises: ExerciseInput[];
+}
+
+export interface Chapter extends Omit<ChapterInput, "exercises"> {
+  levelId: LevelId;
+  exercises: Exercise[];
+}
+
+export type ExamKind = "ds" | "blanc" | "anticipe" | "concours" | "grand";
+
+export interface ExamQuestion {
+  exerciseId: string;
+  points: number;
+}
+
+export interface Exam {
+  id: string;
+  levelId: LevelId;
+  chapterId?: string;
+  title: string;
+  kind: ExamKind;
+  durationMin: number;
+  description: string;
+  questions: ExamQuestion[];
+  tags?: string[];
+}
+
+export interface Level {
+  id: LevelId;
+  name: string;
+  shortName: string;
+  year: string;
+  program: string;
+  tagline: string;
+  description: string;
+  accent: string;
+  chapters: Chapter[];
+}
+
+export function makeChapter(levelId: LevelId, input: ChapterInput): Chapter {
+  return {
+    ...input,
+    levelId,
+    exercises: input.exercises.map((ex, index) => ({
+      ...ex,
+      id: `${input.id}-ex${index + 1}`,
+      chapterId: input.id,
+      levelId,
+    })),
+  };
+}
+
+/**
+ * Ajoute une série d'exercices à la suite de ceux d'un chapitre déjà construit.
+ * Les identifiants sont renumérotés (`<chapitre>-ex1`, `-ex2`, …) pour rester
+ * cohérents avec les références utilisées par les DS.
+ */
+export function extendChapter(chapter: Chapter, extra: ExerciseInput[]): Chapter {
+  if (!extra.length) return chapter;
+  const inputs: ExerciseInput[] = [
+    ...chapter.exercises.map(({ id: _id, chapterId: _c, levelId: _l, ...rest }) => rest),
+    ...extra,
+  ];
+  return makeChapter(chapter.levelId, { ...chapter, exercises: inputs });
+}
+
+/**
+ * Remplace le cours et les méthodes d'un chapitre par le cours complet
+ * (niveau grands lycées) lorsqu'il existe. Les exercices et les DS ne changent pas.
+ */
+export function enrichChapter(chapter: Chapter, pack?: CoursePack): Chapter {
+  if (!pack) return chapter;
+  return {
+    ...chapter,
+    objectives: pack.objectives && pack.objectives.length > 0 ? pack.objectives : chapter.objectives,
+    course: pack.sections,
+    methods: pack.methods,
+  };
+}
+
+export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
+  1: "Application",
+  2: "Entraînement",
+  3: "Niveau grand lycée",
+  4: "Type LLG / Henry-IV",
+};
+
+export const EXERCISE_TYPE_LABEL: Record<ExerciseType, string> = {
+  qcm: "QCM",
+  multi: "Choix multiples",
+  numeric: "Réponse numérique",
+  expression: "Expression algébrique",
+  short: "Réponse courte",
+};
+
+export const EXAM_KIND_LABEL: Record<ExamKind, string> = {
+  ds: "DS de chapitre",
+  blanc: "DS blanc",
+  anticipe: "Épreuve anticipée",
+  concours: "Concours blanc",
+  grand: "Devoir type LLG / Henry-IV",
+};

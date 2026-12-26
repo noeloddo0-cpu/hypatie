@@ -1,0 +1,1443 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import * as AccordionPrimitive from "@animate-ui/react/primitives/radix-ui/accordion";
+import {
+  ArrowLeft,
+  CalendarClock,
+  CheckCircle2,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  CircleAlert,
+  CircleCheck,
+  CirclePlay,
+  CircleX,
+  Clock3,
+  Compass,
+  Eye,
+  FileCheck2,
+  Flag,
+  History,
+  Hourglass,
+  Info,
+  ListChecks,
+  PenLine,
+  RotateCcw,
+  Send,
+  Timer,
+  Trash2,
+  Trophy,
+  XCircle,
+} from "lucide-react";
+import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
+import { useApp } from "../state/AppContext";
+import { examMap, levelMap, totalPoints } from "../data";
+import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL, EXAM_KIND_LABEL, type Exam } from "../data/types";
+import { gradeAnswer, type ExamSession } from "../lib/api";
+import {
+  createExamSession,
+  examElapsedSec,
+  examMention,
+  parseAnswerSheet,
+  resolveQuestions,
+  scoreTo20,
+  type ExamAnswerSheet,
+  type ExamResultEntry,
+  type ResolvedQuestion,
+} from "../lib/exam";
+import { examSessionsFor, formatClock, formatMinutes, formatShortDate, inProgressSessions } from "../lib/stats";
+import { Screen, ScreenHeader } from "../components/layout";
+import { Badge, Button, DifficultyMeter, EmptyState, ProgressBar, SectionHeading } from "../components/ui";
+import { AnswerInput, ExpectedAnswer, StoredAnswer } from "../components/AnswerInput";
+import { MathText } from "../components/MathText";
+import { ConfirmDialog, type ConfirmDialogProps } from "../components/overlays";
+import { cn, formatNumberFr } from "../lib/utils";
+
+type ConfirmState =
+  | { kind: "submit" }
+  | { kind: "abandon" }
+  | { kind: "delete"; session: ExamSession }
+  | null;
+
+// ---------------------------------------------------------------------------
+// Point d'entrée : résout l'épreuve puis délègue au runner
+// ---------------------------------------------------------------------------
+
+export function ExamScreen({ examId }: { examId: string }) {
+  const { navigate } = useApp();
+  const exam = examMap[examId];
+  if (!exam) {
+    return (
+      <Screen>
+        <ScreenHeader
+          eyebrow="Examens blancs"
+          title="Épreuve introuvable"
+          back={{ label: "Retour aux examens", onClick: () => navigate({ name: "exams" }) }}
+        />
+        <EmptyState icon={<Compass size={22} />} title="Cette épreuve n'existe pas">
+          Elle a peut-être été renommée dans une version plus récente.
+        </EmptyState>
+      </Screen>
+    );
+  }
+  return <ExamRunner key={exam.id} exam={exam} />;
+}
+
+function ExamRunner({ exam }: { exam: Exam }) {
+  const { sessions, submitExamSession, removeExamSession, recordAttempt, notify, navigate } = useApp();
+  const level = levelMap[exam.levelId];
+
+  const resolved = useMemo(() => resolveQuestions(exam), [exam]);
+  const maxScore = useMemo(() => totalPoints(exam), [exam]);
+  const finished = useMemo(() => examSessionsFor(sessions, exam.id), [sessions, exam.id]);
+  const inProgress = useMemo(
+    () => inProgressSessions(sessions).find((s) => s.examId === exam.id) ?? null,
+    [sessions, exam.id],
+  );
+
+  const [activeSession, setActiveSession] = useState<ExamSession | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [finishing, setFinishing] = useState(false);
+  const [confirm, setConfirm] = useState<ConfirmState>(null);
+  const [busyConfirm, setBusyConfirm] = useState(false);
+
+  const activeRef = useRef<ExamSession | null>(null);
+  activeRef.current = activeSession;
+  const finishingRef = useRef(false);
+  const deadlineRef = useRef(0);
+  const timeoutRef = useRef(false);
+  const finishRef = useRef<(timeUp: boolean) => void>(() => {});
+
+  const activeSheet = useMemo(() => parseAnswerSheet(activeSession?.answersJson), [activeSession?.answersJson]);
+
+  // ----------------------------- Copie en cours -----------------------------
+
+  const finishExam = useCallback(
+    async (timeUp: boolean) => {
+      const current = activeRef.current;
+      if (!current || current.status !== "in_progress" || finishingRef.current) return;
+      finishingRef.current = true;
+      setFinishing(true);
+      try {
+        const { answers } = parseAnswerSheet(current.answersJson);
+        const results: Record<string, ExamResultEntry> = {};
+        let score = 0;
+        for (const { question, exercise } of resolved) {
+          const raw = answers[exercise.id] ?? "";
+          if (!raw.trim()) {
+            results[exercise.id] = { correct: false, message: "Sans réponse : aucun point attribué." };
+            continue;
+          }
+          const graded = await gradeAnswer(exercise, raw);
+          results[exercise.id] = { correct: graded.correct, message: graded.message };
+          if (graded.correct) score += question.points;
+        }
+        const finishedSession: ExamSession = {
+          ...current,
+          status: "finished",
+          finishedAt: new Date().toISOString(),
+          remainingSec: timeUp ? 0 : current.remainingSec,
+          answersJson: JSON.stringify({ answers, results } satisfies ExamAnswerSheet),
+          score: Math.round(score * 100) / 100,
+          maxScore,
+          currentIndex: 0,
+        };
+        await submitExamSession(finishedSession);
+        activeRef.current = null;
+        setActiveSession(null);
+        setSelectedId(finishedSession.id);
+
+        // La copie alimente aussi la progression et les révisions espacées.
+        const elapsed = examElapsedSec(exam, finishedSession);
+        const perQuestion = resolved.length > 0 ? Math.max(1, Math.round(elapsed / resolved.length)) : 0;
+        await Promise.allSettled(
+          resolved.map(({ question, exercise }) => {
+            const raw = (answers[exercise.id] ?? "").trim();
+            if (!raw) return Promise.resolve();
+            const result = results[exercise.id];
+            return recordAttempt({
+              exerciseId: exercise.id,
+              chapterId: exercise.chapterId,
+              levelId: exercise.levelId,
+              mode: "exam",
+              correct: result?.correct === true,
+              score: result?.correct ? question.points : 0,
+              maxScore: question.points,
+              durationSec: perQuestion,
+              answer: raw,
+            });
+          }),
+        );
+
+        const note = scoreTo20(finishedSession.score, maxScore);
+        const percent = maxScore > 0 ? (finishedSession.score / maxScore) * 100 : 0;
+        notify(
+          timeUp
+            ? `Temps écoulé. Copie ramassée et corrigée : ${formatNumberFr(note, 1)}/20.`
+            : `Copie rendue et corrigée : ${formatNumberFr(note, 1)}/20.`,
+          percent >= 50 ? "success" : "info",
+        );
+      } catch (error) {
+        notify(
+          `La copie n'a pas pu être enregistrée : ${error instanceof Error ? error.message : String(error)}`,
+          "error",
+        );
+      } finally {
+        finishingRef.current = false;
+        setFinishing(false);
+      }
+    },
+    [exam, maxScore, notify, recordAttempt, resolved, submitExamSession],
+  );
+
+  useEffect(() => {
+    finishRef.current = (timeUp: boolean) => {
+      void finishExam(timeUp);
+    };
+  }, [finishExam]);
+
+  // Chronomètre : ancré sur une échéance réelle pour ne pas dériver.
+  const activeId = activeSession?.id ?? null;
+  const activeStatus = activeSession?.status ?? null;
+  useEffect(() => {
+    if (!activeId || activeStatus !== "in_progress") return;
+    const startRemaining = activeRef.current?.remainingSec ?? 0;
+    deadlineRef.current = Date.now() + startRemaining * 1000;
+    timeoutRef.current = false;
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((deadlineRef.current - Date.now()) / 1000));
+      setActiveSession((prev) =>
+        prev && prev.id === activeId && prev.status === "in_progress" && prev.remainingSec !== left
+          ? { ...prev, remainingSec: left }
+          : prev,
+      );
+      if (left <= 0 && !timeoutRef.current) {
+        timeoutRef.current = true;
+        notify("Temps écoulé : la copie est ramassée automatiquement.", "info");
+        finishRef.current(true);
+      }
+    };
+    tick();
+    const timer = window.setInterval(tick, 250);
+    return () => window.clearInterval(timer);
+  }, [activeId, activeStatus, notify]);
+
+  // Enregistrement automatique de la copie en cours (et dernière sauvegarde à la sortie).
+  const saveKey = activeSession
+    ? `${activeSession.id}|${activeSession.currentIndex}|${Math.floor(activeSession.remainingSec / 5)}|${activeSession.answersJson}`
+    : "";
+  useEffect(() => {
+    const snapshot = activeRef.current;
+    if (!snapshot || snapshot.status !== "in_progress" || finishingRef.current) return;
+    const timer = window.setTimeout(() => {
+      void submitExamSession(snapshot).catch(() => undefined);
+    }, 450);
+    return () => window.clearTimeout(timer);
+  }, [saveKey, submitExamSession]);
+
+  useEffect(
+    () => () => {
+      const current = activeRef.current;
+      if (current && current.status === "in_progress" && !finishingRef.current) {
+        void submitExamSession(current).catch(() => undefined);
+      }
+    },
+    [submitExamSession],
+  );
+
+  // ------------------------------- Actions --------------------------------
+
+  const startExam = useCallback(async () => {
+    if (resolved.length === 0) return;
+    try {
+      const created = createExamSession(exam);
+      await submitExamSession(created);
+      setSelectedId(null);
+      setActiveSession(created);
+    } catch (error) {
+      notify(
+        `L'épreuve n'a pas pu démarrer : ${error instanceof Error ? error.message : String(error)}`,
+        "error",
+      );
+    }
+  }, [exam, notify, resolved.length, submitExamSession]);
+
+  const resumeExam = useCallback(() => {
+    if (!inProgress) return;
+    setSelectedId(null);
+    setActiveSession(inProgress);
+  }, [inProgress]);
+
+  const setAnswer = useCallback((exerciseId: string, value: string) => {
+    setActiveSession((prev) => {
+      if (!prev || prev.status !== "in_progress") return prev;
+      const { answers, results } = parseAnswerSheet(prev.answersJson);
+      return {
+        ...prev,
+        answersJson: JSON.stringify({ answers: { ...answers, [exerciseId]: value }, results } satisfies ExamAnswerSheet),
+      };
+    });
+  }, []);
+
+  const goToQuestion = useCallback(
+    (index: number) => {
+      setActiveSession((prev) => {
+        if (!prev || prev.status !== "in_progress") return prev;
+        const bounded = Math.max(0, Math.min(resolved.length - 1, index));
+        return prev.currentIndex === bounded ? prev : { ...prev, currentIndex: bounded };
+      });
+    },
+    [resolved.length],
+  );
+
+  const runConfirm = useCallback(async () => {
+    if (!confirm || busyConfirm) return;
+    setBusyConfirm(true);
+    try {
+      if (confirm.kind === "submit") {
+        setConfirm(null);
+        await finishExam(false);
+      } else if (confirm.kind === "abandon") {
+        if (inProgress) {
+          await removeExamSession(inProgress.id);
+          notify("Copie en cours abandonnée. Tu peux repartir de zéro.", "info");
+        }
+        setConfirm(null);
+      } else {
+        await removeExamSession(confirm.session.id);
+        if (selectedId === confirm.session.id) setSelectedId(null);
+        notify("Copie supprimée de l'historique.", "success");
+        setConfirm(null);
+      }
+    } catch (error) {
+      notify(`L'opération a échoué : ${error instanceof Error ? error.message : String(error)}`, "error");
+      setConfirm(null);
+    } finally {
+      setBusyConfirm(false);
+    }
+  }, [busyConfirm, confirm, finishExam, inProgress, notify, removeExamSession, selectedId]);
+
+  // --------------------------- Dialogue de confirmation ---------------------------
+
+  let confirmProps: ConfirmDialogProps | null = null;
+  if (confirm?.kind === "submit") {
+    const missing = resolved.filter(({ exercise }) => (activeSheet.answers[exercise.id] ?? "").trim() === "").length;
+    confirmProps = {
+      open: true,
+      onOpenChange: (open) => {
+        if (!open && !busyConfirm) setConfirm(null);
+      },
+      tone: "primary",
+      confirmLabel: "Rendre ma copie",
+      title: "Rendre ta copie maintenant ?",
+      description:
+        missing > 0
+          ? `${missing} question${missing > 1 ? "s" : ""} sans réponse ne rapportera${missing > 1 ? "ont" : ""} aucun point. Tu ne pourras plus modifier tes réponses ensuite.`
+          : "Toutes les questions ont une réponse. Tu ne pourras plus modifier ta copie ensuite.",
+      onConfirm: runConfirm,
+      busy: busyConfirm,
+    };
+  } else if (confirm?.kind === "abandon") {
+    confirmProps = {
+      open: true,
+      onOpenChange: (open) => {
+        if (!open && !busyConfirm) setConfirm(null);
+      },
+      tone: "danger",
+      confirmLabel: "Abandonner la copie",
+      title: "Abandonner la copie en cours ?",
+      description:
+        "Le temps déjà passé et les réponses saisies seront perdus. Tu pourras recommencer l'épreuve depuis le début.",
+      onConfirm: runConfirm,
+      busy: busyConfirm,
+    };
+  } else if (confirm?.kind === "delete") {
+    confirmProps = {
+      open: true,
+      onOpenChange: (open) => {
+        if (!open && !busyConfirm) setConfirm(null);
+      },
+      tone: "danger",
+      confirmLabel: "Supprimer la copie",
+      title: "Supprimer cette copie ?",
+      description:
+        "Le score et la correction de cette tentative disparaîtront de l'historique de l'épreuve. Les exercices déjà travaillés restent dans ta progression.",
+      onConfirm: runConfirm,
+      busy: busyConfirm,
+    };
+  }
+
+  // --------------------------------- Rendu ---------------------------------
+
+  const viewed = selectedId
+    ? finished.find((s) => s.id === selectedId) ?? null
+    : finished[0] ?? null;
+
+  return (
+    <>
+      <AnimatePresence mode="wait" initial={false}>
+        {activeSession ? (
+          <motion.div
+            key="paper"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.25 } }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+          >
+            <ExamPaper
+              exam={exam}
+              levelName={level?.name ?? ""}
+              levelAccent={level?.accent ?? "#1f5d47"}
+              resolved={resolved}
+              session={activeSession}
+              answers={activeSheet.answers}
+              finishing={finishing}
+              onAnswer={setAnswer}
+              onNavigate={goToQuestion}
+              onRequestSubmit={() => setConfirm({ kind: "submit" })}
+              onLeave={() => navigate({ name: "exams" })}
+            />
+          </motion.div>
+        ) : viewed ? (
+          <motion.div
+            key="result"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.25 } }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+          >
+            <ExamResult
+              exam={exam}
+              levelName={level?.name ?? ""}
+              resolved={resolved}
+              session={viewed}
+              history={finished}
+              inProgress={inProgress}
+              onSelect={(id) => setSelectedId(id)}
+              onRetake={() => (inProgress ? resumeExam() : void startExam())}
+              onDelete={(session) => setConfirm({ kind: "delete", session })}
+              onBackToExams={() => navigate({ name: "exams" })}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="briefing"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1, transition: { duration: 0.25 } }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+          >
+            <ExamBriefing
+              exam={exam}
+              levelName={level?.name ?? ""}
+              resolved={resolved}
+              maxScore={maxScore}
+              inProgress={inProgress}
+              history={finished}
+              onStart={() => void startExam()}
+              onResume={resumeExam}
+              onAbandon={() => setConfirm({ kind: "abandon" })}
+              onView={(id) => setSelectedId(id)}
+              onDelete={(session) => setConfirm({ kind: "delete", session })}
+              onBackToExams={() => navigate({ name: "exams" })}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {confirmProps ? (
+        <ConfirmDialog
+          open={confirmProps.open}
+          onOpenChange={confirmProps.onOpenChange}
+          title={confirmProps.title}
+          description={confirmProps.description}
+          confirmLabel={confirmProps.confirmLabel}
+          tone={confirmProps.tone}
+          onConfirm={confirmProps.onConfirm}
+          busy={confirmProps.busy}
+        />
+      ) : null}
+    </>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Briefing avant l'épreuve
+// ---------------------------------------------------------------------------
+
+function ExamBriefing({
+  exam,
+  levelName,
+  resolved,
+  maxScore,
+  inProgress,
+  history,
+  onStart,
+  onResume,
+  onAbandon,
+  onView,
+  onDelete,
+  onBackToExams,
+}: {
+  exam: Exam;
+  levelName: string;
+  resolved: ResolvedQuestion[];
+  maxScore: number;
+  inProgress: ExamSession | null;
+  history: ExamSession[];
+  onStart: () => void;
+  onResume: () => void;
+  onAbandon: () => void;
+  onView: (id: string) => void;
+  onDelete: (session: ExamSession) => void;
+  onBackToExams: () => void;
+}) {
+  const reduce = useShouldReduceMotion();
+  const tokens = useMotionTokens();
+  const best = history.reduce((m, s) => Math.max(m, scoreTo20(s.score, s.maxScore)), 0);
+  const noCalculator = exam.kind === "anticipe";
+
+  const enter = (i: number) =>
+    reduce
+      ? { initial: { opacity: 0 }, animate: { opacity: 1, transition: { ...tokens.transition.fade, delay: 0.03 * i } } }
+      : {
+          initial: { opacity: 0, transform: "translateY(12px)" },
+          animate: { opacity: 1, transform: "translateY(0px)", transition: { ...tokens.transition.reveal, delay: 0.04 * i } },
+        };
+
+  return (
+    <Screen>
+      <ScreenHeader
+        back={{ label: "Examens blancs", onClick: onBackToExams }}
+        eyebrow={`${EXAM_KIND_LABEL[exam.kind]} · ${levelName}`}
+        title={exam.title}
+        subtitle={exam.description}
+      />
+
+      {/* Bandeau de lancement */}
+      <motion.section
+        {...enter(0)}
+        aria-labelledby="exam-launch-title"
+        className="sidebar-paper relative overflow-hidden rounded-[26px] border border-pine-deep p-6 text-paper shadow-[0_24px_50px_-28px_rgba(20,59,46,0.8)] sm:p-8"
+      >
+        <div
+          className="pointer-events-none absolute -right-6 -top-16 font-display text-[240px] font-bold leading-none text-paper/[0.05] select-none"
+          aria-hidden="true"
+        >
+          Υ
+        </div>
+        <div className="relative grid gap-7 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div>
+            <div className="eyebrow flex items-center gap-2 text-[#e9c46a]">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#e9c46a]" />
+              {inProgress ? "Copie en cours" : history.length > 0 ? "Nouvelle tentative" : "Prête à commencer ?"}
+            </div>
+            {inProgress ? (
+              <>
+                <h2 id="exam-launch-title" className="mt-3 font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-paper sm:text-[34px]">
+                  Ta copie t'attend, là où tu l'as laissée.
+                </h2>
+                <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-paper/70">
+                  Temps restant : <strong className="font-semibold text-paper">{formatClock(inProgress.remainingSec)}</strong>. Les
+                  réponses déjà saisies sont conservées. Le chronomètre reprendra au moment où tu rouvriras la copie.
+                </p>
+              </>
+            ) : (
+              <>
+                <h2 id="exam-launch-title" className="mt-3 font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-paper sm:text-[34px]">
+                  {exam.title}
+                </h2>
+                <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-paper/70">
+                  {exam.durationMin} minutes, {maxScore} points, {resolved.length} exercice{resolved.length > 1 ? "s" : ""}.
+                  Le chronomètre démarre quand tu lances l'épreuve ; la copie est enregistrée automatiquement à chaque réponse.
+                </p>
+              </>
+            )}
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+                <Timer size={12} /> {exam.durationMin} min
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+                <Trophy size={12} /> {maxScore} points
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+                <ListChecks size={12} /> {resolved.length} exercices
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+                {noCalculator ? (
+                  <>
+                    <CircleAlert size={12} /> Sans calculatrice
+                  </>
+                ) : (
+                  <>Calculatrice selon les consignes</>
+                )}
+              </span>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {inProgress ? (
+                <>
+                  <Button
+                    size="lg"
+                    onClick={onResume}
+                    className="!border-paper !bg-paper !text-pine-deep !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!border-white hover:!bg-white"
+                  >
+                    <CirclePlay size={18} />
+                    Reprendre la copie
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="ghost"
+                    onClick={onAbandon}
+                    className="!border-paper/20 !text-paper/80 hover:!bg-paper/10 hover:!text-paper"
+                  >
+                    <Trash2 size={16} />
+                    Abandonner
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  size="lg"
+                  onClick={onStart}
+                  disabled={resolved.length === 0}
+                  className="!border-paper !bg-paper !text-pine-deep !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!border-white hover:!bg-white"
+                >
+                  <CirclePlay size={18} />
+                  {history.length > 0 ? "Refaire l'épreuve" : "Commencer l'épreuve"}
+                </Button>
+              )}
+              {!inProgress && history.length > 0 && (
+                <Button
+                  size="lg"
+                  variant="ghost"
+                  onClick={() => onView(history[0].id)}
+                  className="!border-paper/20 !text-paper/85 hover:!bg-paper/10 hover:!text-paper"
+                >
+                  <Eye size={17} />
+                  Revoir ma dernière copie
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {/* Carnet de l'épreuve */}
+          <div className="rounded-[20px] border border-paper/12 bg-paper/[0.07] p-5 backdrop-blur-[1px]">
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-paper/55">
+                Ton carnet sur cette épreuve
+              </span>
+              <CalendarClock size={16} className="text-paper/50" />
+            </div>
+            <dl className="mt-3 flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-3 border-b border-paper/10 pb-2.5">
+                <dt className="text-[13.5px] text-paper/70">Copies rendues</dt>
+                <dd className="font-display text-[22px] font-semibold leading-none text-paper">{history.length}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-3 border-b border-paper/10 pb-2.5">
+                <dt className="text-[13.5px] text-paper/70">Meilleure note</dt>
+                <dd className="font-display text-[22px] font-semibold leading-none text-[#e9c46a]">
+                  {history.length > 0 ? `${formatNumberFr(best, 1)}/20` : "—"}
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-3">
+                <dt className="text-[13.5px] text-paper/70">Dernière tentative</dt>
+                <dd className="text-[13.5px] font-semibold text-paper">
+                  {history[0]?.finishedAt ? formatShortDate(history[0].finishedAt) : "jamais"}
+                </dd>
+              </div>
+            </dl>
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-dashed border-paper/15 px-3 py-2.5 text-[12.5px] leading-snug text-paper/65">
+              <Info size={14} className="mt-0.5 shrink-0 text-[#e9c46a]" />
+              <span>
+                Une fois la copie rendue, chaque question est corrigée et expliquée. Les exercices répondus alimentent aussi
+                ta progression et tes révisions.
+              </span>
+            </div>
+          </div>
+        </div>
+      </motion.section>
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1.45fr_1fr]">
+        {/* Sommaire de l'épreuve */}
+        <motion.section {...enter(1)} aria-labelledby="exam-outline-title">
+          <SectionHeading eyebrow="Sommaire" title="Les exercices de l'épreuve" />
+          {resolved.length === 0 ? (
+            <EmptyState icon={<FileCheck2 size={22} />} title="Épreuve sans exercice">
+              Cette épreuve ne contient aucun exercice pour le moment.
+            </EmptyState>
+          ) : (
+            <ol className="note-card divide-y divide-rule overflow-hidden">
+              {resolved.map(({ question, exercise }, i) => (
+                <li key={exercise.id} className="flex items-center gap-3.5 px-4 py-3.5 sm:px-5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-paper-3 font-mono text-[12.5px] font-bold text-ink-2">
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-[16.5px] font-semibold leading-snug text-ink">{exercise.title}</p>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-muted">
+                      <span>{EXERCISE_TYPE_LABEL[exercise.type]}</span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <DifficultyMeter level={exercise.difficulty} />
+                        {DIFFICULTY_LABEL[exercise.difficulty]}
+                      </span>
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-rule bg-paper px-2.5 py-1 font-mono text-[11.5px] font-semibold text-ink-2">
+                    {question.points} pt{question.points > 1 ? "s" : ""}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          )}
+        </motion.section>
+
+        {/* Consignes + historique */}
+        <motion.aside {...enter(2)} className="flex flex-col gap-6">
+          <section>
+            <SectionHeading eyebrow="Mode d'emploi" title="Consignes" />
+            <div className="note-card px-5 py-5">
+              <ul className="flex flex-col gap-3 text-[13.5px] leading-relaxed text-ink-2">
+                <li className="flex items-start gap-2.5">
+                  <Timer size={16} className="mt-0.5 shrink-0 text-terra" />
+                  <span>
+                    <strong className="font-semibold text-ink">Chronomètre de {exam.durationMin} minutes.</strong> Il tourne tant
+                    que la copie est ouverte et s'arrête quand tu la mets de côté.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <PenLine size={16} className="mt-0.5 shrink-0 text-terra" />
+                  <span>
+                    <strong className="font-semibold text-ink">Réponds dans l'ordre que tu veux.</strong> Tu peux revenir sur
+                    une question et modifier ta réponse tant que la copie n'est pas rendue.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Flag size={16} className="mt-0.5 shrink-0 text-terra" />
+                  <span>
+                    <strong className="font-semibold text-ink">Rends ta copie</strong> quand tu as terminé, ou à la fin du temps
+                    imparti : elle est ramassée et corrigée automatiquement.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <Eye size={16} className="mt-0.5 shrink-0 text-terra" />
+                  <span>
+                    <strong className="font-semibold text-ink">Correction détaillée.</strong> Après le rendu, chaque question
+                    affiche ton score, la réponse attendue et le corrigé rédigé.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section>
+            <SectionHeading eyebrow="Historique" title="Tes copies" />
+            {history.length === 0 ? (
+              <div className="note-card px-5 py-5 text-[13.5px] leading-relaxed text-muted">
+                Aucune copie rendue pour cette épreuve. Ton premier score et sa correction apparaîtront ici.
+              </div>
+            ) : (
+              <ul className="note-card divide-y divide-rule overflow-hidden">
+                {history.map((session) => (
+                  <HistoryRow
+                    key={session.id}
+                    exam={exam}
+                    session={session}
+                    onView={() => onView(session.id)}
+                    onDelete={() => onDelete(session)}
+                  />
+                ))}
+              </ul>
+            )}
+          </section>
+        </motion.aside>
+      </div>
+    </Screen>
+  );
+}
+
+function HistoryRow({
+  exam,
+  session,
+  onView,
+  onDelete,
+}: {
+  exam: Exam;
+  session: ExamSession;
+  onView: () => void;
+  onDelete: () => void;
+}) {
+  const reduce = useShouldReduceMotion();
+  const tokens = useMotionTokens();
+  const note = scoreTo20(session.score, session.maxScore);
+  const percent = session.maxScore > 0 ? (session.score / session.maxScore) * 100 : 0;
+  const mention = examMention(percent);
+  return (
+    <li className="flex items-center gap-3 px-4 py-3">
+      <button
+        type="button"
+        onClick={onView}
+        className="tap group flex min-w-0 flex-1 items-center gap-3 rounded-xl px-1 py-1 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-paper-3 font-mono text-[12px] font-bold text-ink-2 transition-colors duration-150 group-hover:bg-pine-soft group-hover:text-pine-deep">
+          {formatNumberFr(note, 1)}
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="text-[13.5px] font-semibold text-ink">le {session.finishedAt ? formatShortDate(session.finishedAt) : "—"}</span>
+            <Badge tone={mention.tone === "bad" ? "bad" : mention.tone === "terra" ? "terra" : mention.tone === "ochre" ? "ochre" : mention.tone === "good" ? "good" : "pine"}>
+              {mention.label}
+            </Badge>
+          </span>
+          <span className="mt-0.5 block text-[12px] text-muted">
+            {formatNumberFr(session.score, 1)} / {formatNumberFr(session.maxScore, 1)} pts · {formatMinutes(examElapsedSec(exam, session))} · /20
+          </span>
+        </span>
+      </button>
+      <motion.button
+        type="button"
+        aria-label="Supprimer cette copie"
+        title="Supprimer cette copie"
+        onClick={onDelete}
+        whileTap={reduce ? undefined : { scale: 0.97 }}
+        transition={tokens.spring.press}
+        className="tap flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted outline-none transition-colors duration-150 hover:bg-bad-soft hover:text-bad focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+      >
+        <Trash2 size={15} />
+      </motion.button>
+    </li>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Copie en cours : barre chronométrée, question courante, navigateur
+// ---------------------------------------------------------------------------
+
+function ExamPaper({
+  exam,
+  levelName,
+  levelAccent,
+  resolved,
+  session,
+  answers,
+  finishing,
+  onAnswer,
+  onNavigate,
+  onRequestSubmit,
+  onLeave,
+}: {
+  exam: Exam;
+  levelName: string;
+  levelAccent: string;
+  resolved: ResolvedQuestion[];
+  session: ExamSession;
+  answers: Record<string, string>;
+  finishing: boolean;
+  onAnswer: (exerciseId: string, value: string) => void;
+  onNavigate: (index: number) => void;
+  onRequestSubmit: () => void;
+  onLeave: () => void;
+}) {
+  const reduce = useShouldReduceMotion();
+  const tokens = useMotionTokens();
+  const total = resolved.length;
+  const currentIndex = Math.max(0, Math.min(session.currentIndex, Math.max(0, total - 1)));
+  const current = resolved[currentIndex];
+  const answeredCount = resolved.filter(({ exercise }) => (answers[exercise.id] ?? "").trim() !== "").length;
+  const totalSec = exam.durationMin * 60;
+  const elapsed = Math.max(0, totalSec - session.remainingSec);
+  const urgent = session.remainingSec <= 300;
+  const lastFive = session.remainingSec > 0 && session.remainingSec <= 300;
+
+  const enter = reduce
+    ? { initial: { opacity: 0 }, animate: { opacity: 1, transition: tokens.transition.fade } }
+    : {
+        initial: { opacity: 0, transform: "translateY(10px)" },
+        animate: { opacity: 1, transform: "translateY(0px)", transition: tokens.transition.reveal },
+      };
+
+  return (
+    <Screen className="!pt-0">
+      {/* Barre d'épreuve */}
+      <div className="sticky top-0 z-30 -mx-6 mb-6 border-b border-rule bg-paper/92 px-6 py-3 backdrop-blur-[6px] sm:-mx-9 sm:px-9">
+        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-x-4 gap-y-2.5">
+          <Button variant="ghost" size="sm" onClick={onLeave} className="-ml-2 text-muted hover:text-pine">
+            <ArrowLeft size={15} />
+            Mettre de côté
+          </Button>
+          <div className="hidden min-w-0 flex-1 items-center gap-2.5 md:flex">
+            <span
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-display text-[11px] font-bold text-paper"
+              style={{ backgroundColor: levelAccent }}
+            >
+              {levelName.replace("— spécialité maths", "spé").replace("Terminale — ", "").slice(0, 4)}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-[13.5px] font-semibold leading-tight text-ink">{exam.title}</p>
+              <p className="truncate text-[11.5px] leading-tight text-muted">
+                {EXAM_KIND_LABEL[exam.kind]} · {answeredCount}/{total} question{total > 1 ? "s" : ""} répondue{total > 1 ? "s" : ""}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div
+              className={cn(
+                "flex items-center gap-2 rounded-xl border px-3.5 py-1.5",
+                urgent ? "border-bad/30 bg-bad-soft text-bad" : "border-rule bg-paper-2 text-pine-deep",
+              )}
+              role="timer"
+              aria-live={lastFive ? "polite" : "off"}
+              aria-label={`Temps restant : ${formatClock(session.remainingSec)}`}
+            >
+              {urgent ? <Hourglass size={16} /> : <Timer size={16} />}
+              <span className="font-mono text-[19px] font-bold leading-none tabular-nums tracking-[-0.01em]">
+                {formatClock(session.remainingSec)}
+              </span>
+            </div>
+            <Button variant="terra" size="md" onClick={onRequestSubmit} disabled={finishing}>
+              {finishing ? (
+                <>Correction en cours…</>
+              ) : (
+                <>
+                  <Send size={15} />
+                  Rendre la copie
+                </>
+              )}
+            </Button>
+          </div>
+        </div>
+        <div className="mx-auto mt-2.5 max-w-[1180px]">
+          <ProgressBar
+            value={elapsed}
+            max={Math.max(1, totalSec)}
+            label="Temps écoulé"
+            className="!h-1.5"
+            indicatorClassName={urgent ? "!bg-bad" : "!bg-terra"}
+            style={{ backgroundImage: "none" }}
+          />
+        </div>
+      </div>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_268px]">
+        {/* Question courante */}
+        <div>
+          {current ? (
+            <motion.div key={currentIndex} {...enter}>
+              <article className="note-card note-margin px-6 py-6 pl-9 sm:px-8 sm:py-7 sm:pl-11">
+                <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span className="eyebrow text-terra">
+                    Exercice {currentIndex + 1} sur {total}
+                  </span>
+                  <span className="h-1 w-1 rounded-full bg-rule-strong" aria-hidden="true" />
+                  <Badge tone="neutral">{EXERCISE_TYPE_LABEL[current.exercise.type]}</Badge>
+                  <Badge tone="ochre">
+                    {current.question.points} pt{current.question.points > 1 ? "s" : ""}
+                  </Badge>
+                  <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-muted">
+                    <DifficultyMeter level={current.exercise.difficulty} />
+                    {DIFFICULTY_LABEL[current.exercise.difficulty]}
+                  </span>
+                  {current.exercise.source ? <Badge tone="plum">{current.exercise.source}</Badge> : null}
+                </div>
+
+                <h1 className="mb-4 font-display text-[25px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+                  {current.exercise.title}
+                </h1>
+                <MathText text={current.exercise.prompt} />
+
+                <div className="mt-7 border-t border-dashed border-rule pt-5">
+                  <div className="mb-3 flex items-baseline justify-between gap-3">
+                    <h2 className="font-display text-[18px] font-semibold text-ink">Ta réponse</h2>
+                    <span className="text-[12px] font-medium text-muted">
+                      {finishing ? "Copie en cours de correction…" : "Enregistrée automatiquement"}
+                    </span>
+                  </div>
+                  <AnswerInput
+                    key={current.exercise.id}
+                    exercise={current.exercise}
+                    value={answers[current.exercise.id] ?? ""}
+                    onChange={(value) => onAnswer(current.exercise.id, value)}
+                    disabled={finishing}
+                    autoFocus={current.exercise.type !== "qcm" && current.exercise.type !== "multi"}
+                  />
+                </div>
+              </article>
+
+              {/* Navigation entre questions */}
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <Button
+                  variant="secondary"
+                  onClick={() => onNavigate(currentIndex - 1)}
+                  disabled={currentIndex === 0 || finishing}
+                >
+                  <ChevronLeft size={16} />
+                  Précédent
+                </Button>
+                <span className="font-mono text-[11.5px] font-semibold text-muted">
+                  {currentIndex + 1} / {total}
+                </span>
+                {currentIndex + 1 < total ? (
+                  <Button variant="primary" onClick={() => onNavigate(currentIndex + 1)} disabled={finishing}>
+                    Suivant
+                    <ChevronRight size={16} />
+                  </Button>
+                ) : (
+                  <Button variant="terra" onClick={onRequestSubmit} disabled={finishing}>
+                    {finishing ? "Correction…" : "Rendre la copie"}
+                    <Send size={15} />
+                  </Button>
+                )}
+              </div>
+            </motion.div>
+          ) : (
+            <EmptyState icon={<FileCheck2 size={22} />} title="Épreuve sans exercice">
+              Il n'y a aucune question à traiter dans cette épreuve.
+            </EmptyState>
+          )}
+        </div>
+
+        {/* Navigateur de questions */}
+        <aside className="note-card p-4 lg:sticky lg:top-[108px]">
+          <div className="mb-3 flex items-center justify-between">
+            <span className="eyebrow text-pine">Questions</span>
+            <span className="font-mono text-[11px] font-semibold text-muted">
+              {answeredCount}/{total} répondues
+            </span>
+          </div>
+          <ProgressBar value={answeredCount} max={Math.max(1, total)} label="Questions répondues" className="mb-4" />
+          <ol className="grid grid-cols-6 gap-1.5 sm:grid-cols-8 lg:grid-cols-5">
+            {resolved.map(({ exercise }, i) => {
+              const answered = (answers[exercise.id] ?? "").trim() !== "";
+              const active = i === currentIndex;
+              return (
+                <li key={exercise.id}>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(i)}
+                    aria-current={active ? "step" : undefined}
+                    aria-label={`Question ${i + 1}${answered ? " (répondue)" : " (sans réponse)"}`}
+                    title={exercise.title}
+                    className={cn(
+                      "tap flex h-9 w-full items-center justify-center rounded-[10px] border font-mono text-[12.5px] font-bold outline-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-terra",
+                      active
+                        ? "border-pine-deep bg-pine text-paper shadow-[0_2px_0_var(--color-pine-deep)]"
+                        : answered
+                          ? "border-pine/25 bg-pine-soft text-pine-deep hover:border-pine/50"
+                          : "border-rule bg-paper-2 text-muted hover:border-rule-strong hover:text-ink-2",
+                    )}
+                  >
+                    {i + 1}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="mt-4 flex flex-col gap-2 border-t border-rule pt-3.5 text-[12px] text-muted">
+            <span className="inline-flex items-center gap-2">
+              <span className="inline-block h-3 w-3 rounded-[4px] border border-pine/25 bg-pine-soft" aria-hidden="true" />
+              Répondue
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <span className="inline-block h-3 w-3 rounded-[4px] border border-rule bg-paper-2" aria-hidden="true" />
+              Sans réponse
+            </span>
+          </div>
+          <div className="mt-4 rounded-xl border border-dashed border-ochre/35 bg-ochre-soft/60 px-3 py-2.5 text-[12px] leading-snug text-[#7d5811]">
+            <span className="flex items-start gap-2">
+              <Info size={14} className="mt-0.5 shrink-0" />
+              <span>
+                Les réponses sont enregistrées au fil de la saisie. Si tu fermes la copie, tu pourras la reprendre avec le
+                temps restant.
+              </span>
+            </span>
+          </div>
+        </aside>
+      </div>
+    </Screen>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Résultat et correction détaillée d'une copie
+// ---------------------------------------------------------------------------
+
+function ExamResult({
+  exam,
+  levelName,
+  resolved,
+  session,
+  history,
+  inProgress,
+  onSelect,
+  onRetake,
+  onDelete,
+  onBackToExams,
+}: {
+  exam: Exam;
+  levelName: string;
+  resolved: ResolvedQuestion[];
+  session: ExamSession;
+  history: ExamSession[];
+  inProgress: ExamSession | null;
+  onSelect: (id: string) => void;
+  onRetake: () => void;
+  onDelete: (session: ExamSession) => void;
+  onBackToExams: () => void;
+}) {
+  const reduce = useShouldReduceMotion();
+  const tokens = useMotionTokens();
+  const sheet = useMemo(() => parseAnswerSheet(session.answersJson), [session.answersJson]);
+
+  const note = scoreTo20(session.score, session.maxScore);
+  const percent = session.maxScore > 0 ? (session.score / session.maxScore) * 100 : 0;
+  const mention = examMention(percent);
+
+  const rows = resolved.map(({ question, exercise }, i) => {
+    const answer = sheet.answers[exercise.id] ?? "";
+    const answered = answer.trim() !== "";
+    const result = sheet.results[exercise.id];
+    const correct = answered && result?.correct === true;
+    return { question, exercise, index: i, answer, answered, correct, message: result?.message };
+  });
+  const correctCount = rows.filter((r) => r.correct).length;
+  const answeredCount = rows.filter((r) => r.answered).length;
+  const wrongIds = rows.filter((r) => !r.correct).map((r) => r.exercise.id);
+  const isBest = history.length > 1 && history.every((s) => scoreTo20(s.score, s.maxScore) <= note);
+
+  return (
+    <Screen>
+      <ScreenHeader
+        back={{ label: "Examens blancs", onClick: onBackToExams }}
+        eyebrow={`${EXAM_KIND_LABEL[exam.kind]} · ${levelName}`}
+        title={exam.title}
+        subtitle={
+          session.finishedAt
+            ? `Copie rendue le ${new Date(session.finishedAt).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}.`
+            : undefined
+        }
+        actions={
+          <>
+            <Button variant="secondary" onClick={onBackToExams}>
+              <ArrowLeft size={15} />
+              Toutes les épreuves
+            </Button>
+            <Button variant="primary" onClick={onRetake}>
+              <RotateCcw size={15} />
+              {inProgress ? "Reprendre la copie en cours" : history.length > 1 ? "Refaire l'épreuve" : "Refaire une copie"}
+            </Button>
+          </>
+        }
+      />
+
+      {/* Note et mention */}
+      <motion.section
+        initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(10px)" }}
+        animate={reduce ? { opacity: 1, transition: tokens.transition.fade } : { opacity: 1, transform: "translateY(0px)", transition: tokens.transition.reveal }}
+        aria-label="Résultat de la copie"
+        className="sidebar-paper relative overflow-hidden rounded-[26px] border border-pine-deep p-6 text-paper shadow-[0_24px_50px_-28px_rgba(20,59,46,0.8)] sm:p-8"
+      >
+        <div
+          className="pointer-events-none absolute -right-6 -top-16 font-display text-[240px] font-bold leading-none text-paper/[0.05] select-none"
+          aria-hidden="true"
+        >
+          Υ
+        </div>
+        <div className="relative grid gap-7 md:grid-cols-[auto_1fr] md:items-center">
+          <div className="flex items-center gap-5">
+            <div className="flex h-[128px] w-[128px] shrink-0 flex-col items-center justify-center rounded-[28px] border border-paper/15 bg-paper/[0.08]">
+              <span className="eyebrow text-[10px] text-paper/50">Note</span>
+              <span className="font-display text-[46px] font-semibold leading-none tracking-[-0.03em] text-[#e9c46a]">
+                {formatNumberFr(note, note % 1 === 0 ? 0 : 1)}
+              </span>
+              <span className="mt-0.5 font-mono text-[12px] font-semibold text-paper/60">/ 20</span>
+            </div>
+            <div className="md:hidden">
+              <Badge tone="cream">{mention.label}</Badge>
+              <p className="mt-2 font-display text-[22px] font-medium leading-snug">{mention.sentence}</p>
+            </div>
+          </div>
+          <div>
+            <div className="hidden items-center gap-2.5 md:flex">
+              <span className="rounded-full border border-[#e9c46a]/40 bg-[#e9c46a]/15 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#e9c46a]">
+                {mention.label}
+              </span>
+              {isBest ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-paper/80">
+                  <Trophy size={12} /> Meilleure note
+                </span>
+              ) : null}
+            </div>
+            <p className="mt-2.5 hidden font-display text-[26px] font-medium leading-[1.2] tracking-[-0.015em] md:block">
+              {mention.sentence}
+            </p>
+            <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-paper/12 pt-4 sm:grid-cols-4">
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/50">Points</dt>
+                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-paper">
+                  {formatNumberFr(session.score, 1)} / {formatNumberFr(session.maxScore, 0)}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/50">Questions justes</dt>
+                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-paper">
+                  {correctCount} / {rows.length}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/50">Temps utilisé</dt>
+                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-paper">
+                  {formatMinutes(examElapsedSec(exam, session))}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/50">Répondues</dt>
+                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-paper">
+                  {answeredCount} / {rows.length}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </motion.section>
+
+      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_286px]">
+        {/* Correction détaillée */}
+        <section aria-labelledby="exam-correction-title">
+          <SectionHeading
+            eyebrow="Correction"
+            title="Copie corrigée, question par question"
+            action={
+              <span className="flex items-center gap-2 text-[12.5px] text-muted">
+                <span className="inline-flex items-center gap-1.5">
+                  <CircleCheck size={14} className="text-good" /> {correctCount}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CircleX size={14} className="text-bad" /> {rows.length - correctCount}
+                </span>
+              </span>
+            }
+          />
+          <p className="mb-4 text-[13.5px] text-muted">
+            Les questions manquées sont dépliées par défaut. Clique sur une question pour afficher ou masquer son corrigé.
+          </p>
+
+          {rows.length === 0 ? (
+            <EmptyState icon={<FileCheck2 size={22} />} title="Aucune question à corriger" />
+          ) : (
+            <AccordionPrimitive.Root
+              key={session.id}
+              type="multiple"
+              defaultValue={wrongIds}
+              className="note-card divide-y divide-rule overflow-hidden px-4 sm:px-5"
+            >
+              {rows.map((row) => {
+                const { question, exercise, index, answer, correct, message } = row;
+                const obtained = correct ? question.points : 0;
+                return (
+                  <AccordionPrimitive.Item key={exercise.id} value={exercise.id} className="border-rule">
+                    <AccordionPrimitive.Header className="flex">
+                      <AccordionPrimitive.Trigger className="group flex w-full items-center gap-3.5 rounded-lg py-4 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra">
+                        <span
+                          className={cn(
+                            "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-[12.5px] font-bold",
+                            correct ? "bg-good-soft text-good" : "bg-bad-soft text-bad",
+                          )}
+                        >
+                          {correct ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-display text-[17.5px] font-semibold leading-snug text-ink">
+                            <span className="mr-1.5 font-mono text-[12px] font-bold text-muted">{index + 1}.</span>
+                            {exercise.title}
+                          </span>
+                          <span className="mt-0.5 block text-[12.5px] text-muted">
+                            {EXERCISE_TYPE_LABEL[exercise.type]}
+                            {row.answered ? "" : " · sans réponse"}
+                          </span>
+                        </span>
+                        <span
+                          className={cn(
+                            "shrink-0 rounded-full border px-2.5 py-1 font-mono text-[11.5px] font-semibold",
+                            correct ? "border-good/20 bg-good-soft text-good" : "border-rule bg-paper-3 text-ink-2",
+                          )}
+                        >
+                          {formatNumberFr(obtained, 2)} / {question.points} pt{question.points > 1 ? "s" : ""}
+                        </span>
+                        <ChevronDown
+                          size={17}
+                          className="shrink-0 text-muted transition-transform duration-200 group-data-[state=open]:rotate-180"
+                        />
+                      </AccordionPrimitive.Trigger>
+                    </AccordionPrimitive.Header>
+                    <AccordionPrimitive.Content>
+                      <div className="pb-5 pl-0 sm:pl-[50px]">
+                        <div className="rounded-2xl border border-rule bg-white/60 px-4 py-3.5">
+                          <div className="eyebrow mb-2 text-[10px] text-muted">Énoncé</div>
+                          <MathText text={exercise.prompt} compact />
+                        </div>
+
+                        <div
+                          className={cn(
+                            "mt-3 flex items-start gap-2.5 rounded-2xl border px-4 py-3",
+                            correct ? "border-good/25 bg-good-soft/70" : "border-bad/25 bg-bad-soft/70",
+                          )}
+                          role="status"
+                        >
+                          {correct ? (
+                            <CircleCheck size={18} className="mt-0.5 shrink-0 text-good" />
+                          ) : (
+                            <CircleX size={18} className="mt-0.5 shrink-0 text-bad" />
+                          )}
+                          <div className="min-w-0 flex-1">
+                            <p className={cn("text-[13.5px] font-semibold leading-snug", correct ? "text-[#1b5138]" : "text-[#8c2c22]")}>
+                              {correct ? "Bonne réponse" : row.answered ? "Réponse incorrecte" : "Question sans réponse"}
+                            </p>
+                            {message ? (
+                              <p className={cn("mt-0.5 text-[13px] leading-snug", correct ? "text-[#2a5e45]" : "text-[#8c2c22]")}>
+                                {message}
+                              </p>
+                            ) : null}
+                            <div className="mt-2.5 flex flex-col gap-2 text-[13.5px] text-ink sm:flex-row sm:gap-6">
+                              <div className="min-w-0 flex-1">
+                                <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                                  Ta réponse
+                                </div>
+                                <StoredAnswer exercise={exercise} value={answer} />
+                              </div>
+                              {!correct ? (
+                                <div className="min-w-0 flex-1">
+                                  <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                                    Réponse attendue
+                                  </div>
+                                  <ExpectedAnswer exercise={exercise} />
+                                </div>
+                              ) : null}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="mt-3 rounded-2xl border border-rule bg-paper/80 px-4 py-4">
+                          <div className="mb-2 flex items-center gap-2">
+                            <Eye size={14} className="text-pine" />
+                            <span className="eyebrow text-pine">Corrigé détaillé</span>
+                          </div>
+                          <MathText text={exercise.solution} compact />
+                          {exercise.skills && exercise.skills.length > 0 ? (
+                            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rule pt-3">
+                              {exercise.skills.map((skill) => (
+                                <span
+                                  key={skill}
+                                  className="rounded-md bg-pine-soft/70 px-2 py-0.5 font-mono text-[10.5px] font-medium text-pine-deep"
+                                >
+                                  {skill}
+                                </span>
+                              ))}
+                            </div>
+                          ) : null}
+                        </div>
+                      </div>
+                    </AccordionPrimitive.Content>
+                  </AccordionPrimitive.Item>
+                );
+              })}
+            </AccordionPrimitive.Root>
+          )}
+        </section>
+
+        {/* Historique de l'épreuve */}
+        <aside className="flex flex-col gap-6 lg:sticky lg:top-6">
+          <section>
+            <SectionHeading eyebrow="Historique" title="Tes copies" />
+            {history.length === 0 ? (
+              <div className="note-card px-5 py-5 text-[13.5px] text-muted">Aucune autre copie pour cette épreuve.</div>
+            ) : (
+              <ul className="note-card divide-y divide-rule overflow-hidden">
+                {history.map((item) => {
+                  const selected = item.id === session.id;
+                  return (
+                    <li key={item.id} className={cn("flex items-center gap-2 px-3 py-2.5", selected && "bg-pine-soft/45")}>
+                      <button
+                        type="button"
+                        onClick={() => onSelect(item.id)}
+                        aria-current={selected ? "true" : undefined}
+                        className="tap flex min-w-0 flex-1 items-center gap-3 rounded-xl px-1.5 py-1.5 text-left outline-none transition-colors duration-150 hover:bg-paper-3/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+                      >
+                        <span
+                          className={cn(
+                            "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-[12px] font-bold",
+                            selected ? "bg-pine text-paper" : "bg-paper-3 text-ink-2",
+                          )}
+                        >
+                          {formatNumberFr(scoreTo20(item.score, item.maxScore), 1)}
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-[13.5px] font-semibold text-ink">
+                            {item.finishedAt ? formatShortDate(item.finishedAt) : "—"}
+                          </span>
+                          <span className="block truncate text-[12px] text-muted">
+                            {formatMinutes(examElapsedSec(exam, item))} · {formatNumberFr(item.score, 1)}/{formatNumberFr(item.maxScore, 0)} pts
+                          </span>
+                        </span>
+                        {selected ? (
+                          <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] text-pine">
+                            Affichée
+                          </span>
+                        ) : null}
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Supprimer cette copie"
+                        title="Supprimer cette copie"
+                        onClick={() => onDelete(item)}
+                        className="tap flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted outline-none transition-colors duration-150 hover:bg-bad-soft hover:text-bad focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+
+          <section className="note-card px-5 py-5">
+            <div className="mb-2 flex items-center gap-2">
+              <History size={15} className="text-terra" />
+              <span className="eyebrow text-terra">Et maintenant ?</span>
+            </div>
+            <p className="text-[13.5px] leading-relaxed text-ink-2">
+              {wrongIds.length > 0
+                ? "Reprends les exercices manqués dans leur chapitre : ils sont signalés « À revoir » et reviendront dans tes révisions."
+                : "Copie sans faute ! Pour consolider, refais l'épreuve dans quelques jours ou tente un DS blanc plus long."}
+            </p>
+            <Button variant="secondary" size="sm" className="mt-3.5" onClick={onRetake}>
+              <RotateCcw size={14} />
+              {inProgress ? "Reprendre la copie en cours" : "Refaire l'épreuve"}
+            </Button>
+          </section>
+
+          {history.length > 1 ? (
+            <section className="note-card px-5 py-4">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="eyebrow text-pine">Progression sur l'épreuve</span>
+                <Clock3 size={14} className="text-muted" />
+              </div>
+              <ul className="flex flex-col gap-2">
+                {history.slice(0, 5).map((item) => {
+                  const value = scoreTo20(item.score, item.maxScore);
+                  return (
+                    <li key={item.id} className="flex items-center gap-2.5 text-[12.5px]">
+                      <span className="w-16 shrink-0 font-mono text-[11px] text-muted">
+                        {item.finishedAt ? formatShortDate(item.finishedAt) : "—"}
+                      </span>
+                      <ProgressBar value={value} max={20} label={`Note du ${item.finishedAt ? formatShortDate(item.finishedAt) : ""}`} className="flex-1" />
+                      <span className="w-9 shrink-0 text-right font-mono text-[11.5px] font-semibold text-ink-2">
+                        {formatNumberFr(value, 1)}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ) : null}
+        </aside>
+      </div>
+    </Screen>
+  );
+}
