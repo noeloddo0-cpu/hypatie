@@ -1,4 +1,4 @@
-import type { CourseSection, CourseSectionKind, LevelId, Theme } from "../types";
+import type { CourseSection, CourseSectionKind, LevelId, MethodCard, Theme } from "../types";
 
 /**
  * Spécification d'une partie d'un chapitre réorganisé.
@@ -12,6 +12,12 @@ import type { CourseSection, CourseSectionKind, LevelId, Theme } from "../types"
  * - Partie nouvelle : `id`, `section` (cours rédigé), titre et nature lus
  *   dans la section.
  */
+/** Tranche d'une partie d'origine : partie entière (`take` absent) ou sous-parties choisies. */
+export interface SourceSlice {
+  old: string;
+  take?: number[];
+}
+
 export interface PartSpec {
   /** Identifiant stable de la partie (outlineId). Par défaut l'identifiant d'origine. */
   id?: string;
@@ -23,9 +29,11 @@ export interface PartSpec {
   old?: string;
   /** Indices (base 0) des sous-parties reprises dans la partie d'origine. */
   take?: number[];
+  /** Partie assemblée à partir de plusieurs tranches de parties d'origine (prioritaire sur `old`). */
+  sources?: SourceSlice[];
   /** Contenu nouveau (cours rédigé). */
   section?: CourseSection;
-  /** Contenu conservé pour mémoire mais hors programme 2026 (« Hors programme 2026 — … »). */
+  /** Contenu conservé pour mémoire mais hors programme (« Hors programme 2026 — … », « Hors programme 2027 — … »). */
   legacy?: boolean;
 }
 
@@ -45,6 +53,8 @@ export interface TargetChapterSpec {
   exercisePools?: string[];
   /** Ancien chapitre dont on reprend les méthodes (par défaut le premier exercisePool). */
   methodsFrom?: string;
+  /** Méthodes propres au chapitre (prioritaires sur celles de `methodsFrom`). */
+  methods?: MethodCard[];
 }
 
 /** Découpe : partie d'origine répartie sur plusieurs chapitres. */
@@ -59,6 +69,17 @@ export function cut(
   return { old, id, title, kind, take, ...extra };
 }
 
+/** Partie assemblée à partir de plusieurs tranches de parties d'origine (sous-parties conservées avec leurs ids). */
+export function mix(
+  id: string,
+  title: string,
+  kind: CourseSectionKind,
+  sources: SourceSlice[],
+  extra: Partial<PartSpec> = {},
+): PartSpec {
+  return { id, title, kind, sources, ...extra };
+}
+
 /** Partie d'origine conservée telle quelle. */
 export function o(old: string, extra: Partial<PartSpec> = {}): PartSpec {
   return { old, ...extra };
@@ -67,4 +88,17 @@ export function o(old: string, extra: Partial<PartSpec> = {}): PartSpec {
 /** Partie nouvelle (section rédigée). */
 export function nouvelle(id: string, section: CourseSection, extra: Partial<PartSpec> = {}): PartSpec {
   return { id, section, ...extra };
+}
+
+/**
+ * Section provisoire d'une partie nouvelle : un seul titre de notion, corps
+ * réduit à un résumé du contenu prévu. Elle est remplacée en phase 4 par le
+ * cours rédigé (plusieurs notions en gras, méthodes, exemples).
+ */
+export function provisoire(title: string, apercu: string, kind: CourseSectionKind = "cours"): CourseSection {
+  return {
+    title,
+    kind,
+    body: `**${title}**\n\nPartie en cours de rédaction : ${apercu}.`,
+  };
 }
