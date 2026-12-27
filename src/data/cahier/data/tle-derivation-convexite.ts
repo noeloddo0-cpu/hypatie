@@ -1,6 +1,6 @@
 import type { CahierExerciseInput } from "../types";
 
-/** Cahier d'entraînement — tle-derivation-convexite (Dérivation, convexité et applications). Fichier généré : ne pas modifier à la main. */
+/** Cahier d'entraînement — tle-derivation-convexite (Dérivation et convexité). Fichier généré : ne pas modifier à la main. */
 const r = String.raw;
 
 export const bank: Record<string, CahierExerciseInput[]> = {
@@ -576,138 +576,6 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Minimum de $e^x-ex$`, prompt: r`Quelle est la valeur du minimum sur $\mathbb{R}$ de la fonction $f(x)=e^x-ex$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 6 },
     { title: r`Encadrement sur $[0\,;\,1[$`, prompt: r`Pour tout réel $x\in[0\,;\,1[$, laquelle des doubles inégalités suivantes est vraie ?`, type: "qcm", options: [r`$e^x\le 1+x\le\frac{1}{1-x}$ pour tout $x\in[0\,;\,1[$`, r`$1+x\le e^x\le\frac{1}{1-x}$ pour tout $x\in[0\,;\,1[$`, r`$1+x\le e^x\le 1-x$ pour tout $x\in[0\,;\,1[$`, r`$\frac{1}{1-x}\le e^x\le 1+x$ pour tout $x\in[0\,;\,1[$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
   ],
-  "tle-derivation-convexite-p7-s0": [
-    { title: r`Dérivée de sinus`, prompt: r`La dérivée de $f(x)=\sin x$ sur $\mathbb{R}$ est :`, type: "qcm", options: [r`$f'(x)=\cos x$`, r`$f'(x)=-\cos x$`, r`$f'(x)=-\sin x$`, r`$f'(x)=\tan x$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Dérivée de sinus en pi`, prompt: r`Soit $f(x)=\sin x$. Quelle est la valeur de $f'(\pi)$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
-    { title: r`Dérivée de cosinus`, prompt: r`La dérivée de $f(x)=\cos x$ sur $\mathbb{R}$ est :`, type: "qcm", options: [r`$f'(x)=\sin x$`, r`$f'(x)=-\sin x$`, r`$f'(x)=\cos x$`, r`$f'(x)=-\cos x$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Dérivées trigonométriques usuelles`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(\sin x)'=\cos x$`, r`$(\cos x)'=-\sin x$`, r`$(\tan x)'=\frac{1}{\cos^2 x}$`, r`$(\tan x)'=1-\tan^2 x$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Dérivée de cosinus en zéro`, prompt: r`Soit $f(x)=\cos x$. Quelle est la valeur de $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
-    { title: r`Dérivée de tangente`, prompt: r`La dérivée de $f(x)=\tan x$ sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ est :`, type: "qcm", options: [r`$f'(x)=\frac{1}{\sin^2 x}$`, r`$f'(x)=1-\tan^2 x$`, r`$f'(x)=1+\tan^2 x$`, r`$f'(x)=\cos^2 x$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Propriétés de la tangente`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\frac{1}{\cos^2 x}=1+\tan^2 x$`, r`$\tan$ est strictement croissante sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$`, r`$\tan$ est strictement croissante sur $\mathbb{R}$`, r`Pour tout $x$ où $\tan$ est définie, $(\tan x)'=\frac{1}{\cos^2 x}>0$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
-    { title: r`Dérivée de tangente en zéro`, prompt: r`Soit $f(x)=\tan x$. Quelle est la valeur de $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
-    { title: r`Croissance de la tangente`, prompt: r`La fonction $\tan$ est-elle strictement croissante sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Dérivée de sinus en pi sur trois`, prompt: r`Soit $f(x)=\sin x$. Quelle est la valeur de $f'\left(\frac{\pi}{3}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 3 },
-    { title: r`Dérivée de tangente en pi sur quatre`, prompt: r`Soit $f(x)=\tan x$. Quelle est la valeur de $f'\left(\frac{\pi}{4}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Intervalle de croissance de la tangente`, prompt: r`Sur quel intervalle la fonction $\tan$ est-elle strictement croissante ?`, type: "qcm", options: [r`$\mathbb{R}$`, r`$[0,\pi]$`, r`$\left]0,\pi\right[$`, r`$\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Dérivées et monotonie`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(\sin x)'=\cos x$ pour tout réel $x$.`, r`$(\cos x)'=\sin x$ pour tout réel $x$.`, r`$(\tan x)'=1+\tan^2 x$ sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$.`, r`$\tan$ est strictement croissante sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
-    { title: r`Vrai ou faux sur la dérivée de tangente`, prompt: r`La dérivée de $\tan$ en $x=\frac{\pi}{3}$ vaut $4$. Vrai ou faux ? Répondre par vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
-    { title: r`Domaine de définition de la tangente`, prompt: r`La fonction $\tan$ est-elle définie en $x=\frac{\pi}{2}$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Étude de la tangente sur un intervalle`, prompt: r`Soit $f(x)=\tan x$ sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f'(x)=\frac{1}{\cos^2 x}=1+\tan^2 x>0$, donc $f$ est strictement croissante`, r`$f'(x)=-\frac{1}{\cos^2 x}<0$, donc $f$ est strictement décroissante`, r`$f'(x)=\tan^2 x-1$`, r`$f$ est strictement croissante sur $\mathbb{R}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Dérivée de sinus plus cosinus`, prompt: r`Soit $f(x)=\sin x+\cos x$. Quelle est la valeur de $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 5 },
-    { title: r`Dérivée en pi`, prompt: r`Soit $f(x)=2\sin x-\cos x$. Quelle est la valeur de $f'(\pi)$ ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 5 },
-    { title: r`Signe de la dérivée de tangente`, prompt: r`Soit $f(x)=\tan x$. La dérivée $f'(x)$ est-elle toujours strictement positive sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 6 },
-    { title: r`Synthèse sur les dérivées trigonométriques`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(\sin x)'=\cos x$ et $(\cos x)'=-\sin x$`, r`$(\tan x)'=\frac{1}{\cos^2 x}=1+\tan^2 x$`, r`$\tan$ est strictement croissante sur chaque intervalle $\left]-\frac{\pi}{2}+k\pi,\frac{\pi}{2}+k\pi\right[$`, r`$\tan$ est strictement croissante sur $\mathbb{R}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p7-s1": [
-    { title: r`Dérivée de sinus de 2x`, prompt: r`La dérivée de $f(x)=\sin(2x)$ sur $\mathbb{R}$ est :`, type: "qcm", options: [r`$2\cos(2x)$`, r`$\cos(2x)$`, r`$-2\cos(2x)$`, r`$2\sin(2x)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Dérivée de sinus de 3x en zéro`, prompt: r`Soit $f(x)=\sin(3x)$. Quelle est la valeur de $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
-    { title: r`Dérivée de cosinus de 2x`, prompt: r`La dérivée de $f(x)=\cos(2x)$ sur $\mathbb{R}$ est :`, type: "qcm", options: [r`$2\sin(2x)$`, r`$-2\sin(2x)$`, r`$-\sin(2x)$`, r`$2\cos(2x)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Dérivées composées usuelles`, prompt: r`Quelles dérivées sont correctes ?`, type: "multi", options: [r`$(\sin(2x))'=2\cos(2x)$`, r`$(\cos(2x))'=-2\sin(2x)$`, r`$(\sin^2 x)'=2\sin x\cos x$`, r`$(\cos^2 x)'=2\sin x\cos x$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Dérivée de cosinus de 3x en zéro`, prompt: r`Soit $f(x)=\cos(3x)$. Quelle est la valeur de $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
-    { title: r`Dérivée de sinus de 2x plus pi sur trois`, prompt: r`La dérivée de $f(x)=\sin\left(2x+\frac{\pi}{3}\right)$ sur $\mathbb{R}$ est :`, type: "qcm", options: [r`$\cos\left(2x+\frac{\pi}{3}\right)$`, r`$2\sin\left(2x+\frac{\pi}{3}\right)$`, r`$2\cos\left(2x+\frac{\pi}{3}\right)$`, r`$-2\cos\left(2x+\frac{\pi}{3}\right)$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Dérivées composées et identités`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(\cos^2 x)'=-\sin 2x$`, r`$(\sin^3 x)'=3\sin^2 x\cos x$`, r`$(\tan(3x))'=\frac{3}{\cos^2(3x)}$`, r`$(\sin(2x))'=\cos(2x)$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Dérivée de sinus carré en pi sur quatre`, prompt: r`Soit $f(x)=\sin^2 x$. Quelle est la valeur de $f'\left(\frac{\pi}{4}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
-    { title: r`Dérivée de cosinus de 2x`, prompt: r`La dérivée de $f(x)=\cos(2x)$ est-elle $f'(x)=-2\sin(2x)$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Dérivée de sinus de 2x plus pi sur trois en zéro`, prompt: r`Soit $f(x)=\sin\left(2x+\frac{\pi}{3}\right)$. Quelle est la valeur de $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
-    { title: r`Dérivée de tangente de 3x en zéro`, prompt: r`Soit $f(x)=\tan(3x)$. Quelle est la valeur de $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
-    { title: r`Dérivée de cosinus carré`, prompt: r`La dérivée de $f(x)=\cos^2 x$ sur $\mathbb{R}$ est :`, type: "qcm", options: [r`$2\cos x$`, r`$\sin 2x$`, r`$-2\sin x$`, r`$-\sin 2x$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Dérivées composées avec 3x`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(\sin(3x))'=3\cos(3x)$`, r`$(\cos(3x))'=-3\sin(3x)$`, r`$(\tan(3x))'=3(1+\tan^2(3x))$`, r`$(\sin^3 x)'=3\sin x\cos x$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Dérivée de sinus au cube`, prompt: r`La dérivée de $f(x)=\sin^3 x$ est $f'(x)=3\sin^2 x\cos x$. Vrai ou faux ? Répondre par vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
-    { title: r`Dérivée de cosinus carré en pi sur deux`, prompt: r`La dérivée de $f(x)=\cos^2 x$ s'annule-t-elle en $x=\frac{\pi}{2}$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Synthèse sur sinus de 2x plus pi sur trois`, prompt: r`Soit $f(x)=\sin\left(2x+\frac{\pi}{3}\right)$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f'(x)=2\cos\left(2x+\frac{\pi}{3}\right)$ et $f'(0)=1$`, r`$f'(x)=\cos\left(2x+\frac{\pi}{3}\right)$ et $f'(0)=\frac12$`, r`$f'(x)=-2\sin\left(2x+\frac{\pi}{3}\right)$ et $f'(0)=-2\sin\frac{\pi}{3}=-\sqrt3$`, r`$f'(x)=2\cos\left(2x+\frac{\pi}{3}\right)$ et $f'(0)=2$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Dérivée de sinus au cube en pi sur trois`, prompt: r`Soit $f(x)=\sin^3 x$. Quelle est la valeur de $f'\left(\frac{\pi}{3}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 1.125 }, difficulty: 5 },
-    { title: r`Dérivée de tangente de 3x en pi sur douze`, prompt: r`Soit $f(x)=\tan(3x)$. Quelle est la valeur de $f'\left(\frac{\pi}{12}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 5 },
-    { title: r`Dérivée de cosinus carré plus sinus carré`, prompt: r`La dérivée de $f(x)=\cos^2 x+\sin^2 x$ est-elle nulle pour tout réel $x$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 6 },
-    { title: r`Synthèse sur les dérivées composées`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(\sin(2x+\frac{\pi}{3}))'=2\cos(2x+\frac{\pi}{3})$`, r`$(\cos^2 x)'=-\sin 2x$`, r`$(\tan(3x))'=3(1+\tan^2(3x))$`, r`$(\cos(2x))'=2\sin(2x)$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p7-s2": [
-    { title: r`Dérivée seconde de sinus`, prompt: r`La dérivée seconde de $f(x)=\sin x$ sur $\mathbb{R}$ est :`, type: "qcm", options: [r`$-\sin x$`, r`$\sin x$`, r`$-\cos x$`, r`$\cos x$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Dérivée seconde de sinus en zéro`, prompt: r`Soit $f(x)=\sin x$. Quelle est la valeur de $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
-    { title: r`Dérivée seconde de cosinus`, prompt: r`La dérivée seconde de $f(x)=\cos x$ sur $\mathbb{R}$ est :`, type: "qcm", options: [r`$\cos x$`, r`$-\cos x$`, r`$-\sin x$`, r`$\sin x$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Dérivées secondes usuelles`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(\sin x)''=-\sin x$`, r`$(\cos x)''=-\cos x$`, r`$(\sin x)''=\cos x$`, r`$(\tan x)''=\frac{2\sin x}{\cos^3 x}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
-    { title: r`Dérivée seconde de cosinus en zéro`, prompt: r`Soit $f(x)=\cos x$. Quelle est la valeur de $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 2 },
-    { title: r`Dérivée seconde de tangente`, prompt: r`La dérivée seconde de $f(x)=\tan x$ sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ est :`, type: "qcm", options: [r`$\frac{1}{\cos^2 x}$`, r`$\frac{2\sin x}{\cos^2 x}$`, r`$\frac{2\sin x}{\cos^3 x}$`, r`$\frac{2\cos x}{\sin^3 x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Propriétés de la dérivée seconde de tangente`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(\tan x)''=\frac{2\sin x}{\cos^3 x}$`, r`$(\tan x)''=\frac{2\tan x}{\cos^2 x}$`, r`$(\tan x)''$ a le signe de $\sin x$ sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$`, r`$(\tan x)''=\frac{1}{\cos^2 x}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Dérivée seconde de sinus en pi sur deux`, prompt: r`Soit $f(x)=\sin x$. Quelle est la valeur de $f''\left(\frac{\pi}{2}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 2 },
-    { title: r`Dérivée seconde de cosinus`, prompt: r`La dérivée seconde de $f(x)=\cos x$ est-elle $f''(x)=-\cos x$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Dérivée seconde de tangente en zéro`, prompt: r`Soit $f(x)=\tan x$. Quelle est la valeur de $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
-    { title: r`Dérivée seconde de tangente en pi sur quatre`, prompt: r`Soit $f(x)=\tan x$. Quelle est la valeur de $f''\left(\frac{\pi}{4}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
-    { title: r`Dérivée seconde de sinus en pi`, prompt: r`La dérivée seconde de $f(x)=\sin x$ en $x=\pi$ vaut :`, type: "qcm", options: [r`$1$`, r`$\frac12$`, r`$-\frac12$`, r`$0$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Dérivées secondes et signe`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(\sin x)''=-\sin x$`, r`$(\cos x)''=-\cos x$`, r`$(\tan x)''=\frac{2\sin x}{\cos^3 x}$`, r`$(\tan x)''$ est toujours positive sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Signe de la dérivée seconde de tangente`, prompt: r`Sur $\left]-\frac{\pi}{2},0\right[$, la dérivée seconde de $\tan$ est-elle strictement négative ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Dérivée seconde de sinus en pi`, prompt: r`La dérivée seconde de $f(x)=\sin x$ s'annule-t-elle en $x=\pi$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Synthèse sur la dérivée seconde de tangente`, prompt: r`Soit $f(x)=\tan x$ sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f''(x)=\frac{2\sin x}{\cos^3 x}$, donc $f''(x)$ a le signe de $\sin x$`, r`$f''(x)=\frac{2\sin x}{\cos^3 x}$, donc $f''(x)$ a le signe de $\cos x$`, r`$f''(x)=\frac{1}{\cos^2 x}$, donc $f''(x)>0$ sur tout l'intervalle`, r`$f''(x)=-\frac{2\sin x}{\cos^3 x}$, donc $f''(x)$ a le signe de $-\sin x$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Dérivée seconde de cosinus en pi sur trois`, prompt: r`Soit $f(x)=\cos x$. Quelle est la valeur de $f''\left(\frac{\pi}{3}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 5 },
-    { title: r`Dérivée seconde de tangente en moins pi sur quatre`, prompt: r`Soit $f(x)=\tan x$. Quelle est la valeur de $f''\left(-\frac{\pi}{4}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 5 },
-    { title: r`Équation différentielle de sinus`, prompt: r`Pour $f(x)=\sin x$, a-t-on $f''(x)+f(x)=0$ pour tout réel $x$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 6 },
-    { title: r`Synthèse sur les dérivées secondes`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(\sin x)''=-\sin x$`, r`$(\cos x)''=-\cos x$`, r`$(\tan x)''=\frac{2\tan x}{\cos^2 x}$`, r`$(\tan x)''=\frac{2\cos x}{\sin^3 x}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p7-s3": [
-    { title: r`Convexité de sinus sur moins pi zéro`, prompt: r`Sur $[-\pi,\pi]$, la fonction $\sin$ est convexe sur :`, type: "qcm", options: [r`$[-\pi,0]$`, r`$[0,\pi]$`, r`$[-\frac{\pi}{2},\frac{\pi}{2}]$`, r`$[0,\frac{\pi}{2}]$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Dérivée seconde de sinus en pi sur deux`, prompt: r`Soit $f(x)=\sin x$. Quelle est la valeur de $f''\left(\frac{\pi}{2}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
-    { title: r`Concavité de cosinus`, prompt: r`La fonction $\cos$ est concave sur :`, type: "qcm", options: [r`$[0,\pi]$`, r`$[-\frac{\pi}{2},\frac{\pi}{2}]$`, r`$[\frac{\pi}{2},\frac{3\pi}{2}]$`, r`$[0,2\pi]$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Convexité et concavité de sinus et cosinus`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\sin$ est convexe sur $[-\pi,0]$`, r`$\sin$ est concave sur $[0,\pi]$`, r`$\cos$ est concave sur $[-\frac{\pi}{2},\frac{\pi}{2}]$`, r`$\cos$ est convexe sur $[-\frac{\pi}{2},\frac{\pi}{2}]$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Dérivée seconde de cosinus en pi`, prompt: r`Soit $f(x)=\cos x$. Quelle est la valeur de $f''(\pi)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
-    { title: r`Convexité de cosinus sur zéro deux pi`, prompt: r`Sur $[0,2\pi]$, la fonction $\cos$ est convexe sur :`, type: "qcm", options: [r`$[0,\frac{\pi}{2}]$`, r`$[\frac{3\pi}{2},2\pi]$`, r`$[\frac{\pi}{2},\frac{3\pi}{2}]$`, r`$[0,\pi]$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Convexité périodique de sinus et cosinus`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\sin$ est convexe sur $[-\pi+2k\pi,2k\pi]$ pour tout $k\in\mathbb{Z}$`, r`$\sin$ est concave sur $[2k\pi,\pi+2k\pi]$ pour tout $k\in\mathbb{Z}$`, r`$\cos$ est convexe sur $[\frac{\pi}{2}+2k\pi,\frac{3\pi}{2}+2k\pi]$ pour tout $k\in\mathbb{Z}$`, r`$\cos$ est convexe sur $[-\frac{\pi}{2}+2k\pi,\frac{\pi}{2}+2k\pi]$ pour tout $k\in\mathbb{Z}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Dérivée seconde de sinus en moins pi sur deux`, prompt: r`Soit $f(x)=\sin x$. Quelle est la valeur de $f''\left(-\frac{\pi}{2}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
-    { title: r`Convexité de sinus sur zéro pi`, prompt: r`La fonction $\sin$ est-elle convexe sur $[0,\pi]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
-    { title: r`Dérivée seconde de cosinus en pi sur deux`, prompt: r`Soit $f(x)=\cos x$. Quelle est la valeur de $f''\left(\frac{\pi}{2}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
-    { title: r`Dérivée seconde de tangente en pi sur quatre`, prompt: r`Soit $f(x)=\tan x$. Quelle est la valeur de $f''\left(\frac{\pi}{4}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
-    { title: r`Convexité de la tangente`, prompt: r`La fonction $\tan$ est :`, type: "qcm", options: [r`convexe sur $]-\frac{\pi}{2},0]$ et concave sur $[0,\frac{\pi}{2}[$`, r`concave sur $]-\frac{\pi}{2},\frac{\pi}{2}[$`, r`convexe sur $]-\frac{\pi}{2},\frac{\pi}{2}[$`, r`concave sur $]-\frac{\pi}{2},0]$ et convexe sur $[0,\frac{\pi}{2}[$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Synthèse sur sinus, cosinus et tangente`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\sin$ est convexe sur $[-\pi,0]$`, r`$\sin$ est concave sur $[0,\pi]$`, r`$\cos$ est concave sur $[0,\frac{\pi}{2}]$`, r`$\tan$ est convexe sur $]-\frac{\pi}{2},0[$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Convexité de tangente sur zéro pi sur deux`, prompt: r`La fonction $\tan$ est-elle convexe sur $[0,\frac{\pi}{2}[$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Convexité de cosinus sur pi sur deux trois pi sur deux`, prompt: r`La fonction $\cos$ est-elle convexe sur $[\frac{\pi}{2},\frac{3\pi}{2}]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Synthèse sur la convexité de sinus`, prompt: r`Soit $f(x)=\sin x$ sur $[-\pi,\pi]$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f''(x)=-\sin x$, donc $f$ est convexe sur $[-\pi,0]$ et concave sur $[0,\pi]$`, r`$f''(x)=\sin x$, donc $f$ est concave sur $[-\pi,0]$ et convexe sur $[0,\pi]$`, r`$f''(x)=-\sin x$, donc $f$ est concave sur $[-\pi,0]$ et convexe sur $[0,\pi]$`, r`$f''(x)=-\cos x$, donc $f$ est convexe sur $[-\pi,0]$ et concave sur $[0,\pi]$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Dérivée seconde de cosinus en deux pi sur trois`, prompt: r`Soit $f(x)=\cos x$. Quelle est la valeur de $f''\left(\frac{2\pi}{3}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 5 },
-    { title: r`Dérivée seconde de tangente en moins pi sur quatre`, prompt: r`Soit $f(x)=\tan x$. Quelle est la valeur de $f''\left(-\frac{\pi}{4}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 5 },
-    { title: r`Convexité de sinus sur moins pi zéro`, prompt: r`La fonction $\sin$ est-elle convexe sur $[-\pi,0]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 6 },
-    { title: r`Synthèse sur la convexité trigonométrique`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\sin$ est convexe sur $[-\pi,0]$ et concave sur $[0,\pi]$`, r`$\cos$ est concave sur $[0,\frac{\pi}{2}]$, convexe sur $[\frac{\pi}{2},\frac{3\pi}{2}]$ et concave sur $[\frac{3\pi}{2},2\pi]$`, r`$\tan$ est concave sur $]-\frac{\pi}{2},0]$ et convexe sur $[0,\frac{\pi}{2}[$`, r`$\cos$ est convexe sur $[0,\frac{\pi}{2}]$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p7-s4": [
-    { title: r`Point d'inflexion de sinus en zéro`, prompt: r`La courbe de la fonction $\sin$ admet un point d'inflexion en :`, type: "qcm", options: [r`$(0,0)$`, r`$(\frac{\pi}{2},1)$`, r`$(\pi,1)$`, r`$(\frac{\pi}{2},0)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Ordonnée d'un point d'inflexion de sinus`, prompt: r`Quelle est l'ordonnée du point d'inflexion de la courbe de $\sin$ d'abscisse $\pi$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
-    { title: r`Point d'inflexion de cosinus`, prompt: r`La courbe de la fonction $\cos$ admet un point d'inflexion en :`, type: "qcm", options: [r`$(0,1)$`, r`$(\frac{\pi}{2},0)$`, r`$(\pi,-1)$`, r`$(\pi,0)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Points d'inflexion usuels`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La courbe de $\sin$ admet un point d'inflexion en $(0,0)$`, r`La courbe de $\cos$ admet un point d'inflexion en $(\frac{\pi}{2},0)$`, r`La courbe de $\tan$ admet un point d'inflexion en $(0,0)$`, r`La courbe de $\sin$ admet un point d'inflexion en $(\frac{\pi}{2},1)$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Ordonnée d'un point d'inflexion de cosinus`, prompt: r`Quelle est l'ordonnée du point d'inflexion de la courbe de $\cos$ d'abscisse $\frac{\pi}{2}$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
-    { title: r`Points d'inflexion de sinus`, prompt: r`Les points d'inflexion de la courbe de $\sin$ sont :`, type: "qcm", options: [r`$(\frac{\pi}{2}+k\pi,0)$, $k\in\mathbb{Z}$`, r`$(k\pi,1)$, $k\in\mathbb{Z}$`, r`$(k\pi,0)$, $k\in\mathbb{Z}$`, r`$(2k\pi,0)$, $k\in\mathbb{Z}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Points d'inflexion de sinus, cosinus et tangente`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Les points d'inflexion de la courbe de $\sin$ sont $(k\pi,0)$, $k\in\mathbb{Z}$`, r`Les points d'inflexion de la courbe de $\cos$ sont $(\frac{\pi}{2}+k\pi,0)$, $k\in\mathbb{Z}$`, r`Les points d'inflexion de la courbe de $\tan$ sont $(k\pi,0)$, $k\in\mathbb{Z}$`, r`Les points d'inflexion de la courbe de $\cos$ sont $(k\pi,0)$, $k\in\mathbb{Z}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Ordonnée d'un point d'inflexion de tangente`, prompt: r`Quelle est l'ordonnée du point d'inflexion de la courbe de $\tan$ d'abscisse $0$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
-    { title: r`Point d'inflexion de sinus en pi`, prompt: r`La courbe de $\sin$ admet-elle un point d'inflexion en $(\pi,0)$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Nombre de points d'inflexion de sinus`, prompt: r`Combien de points d'inflexion la courbe de $\sin$ admet-elle sur $[0,2\pi]$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
-    { title: r`Nombre de points d'inflexion de cosinus`, prompt: r`Combien de points d'inflexion la courbe de $\cos$ admet-elle sur $[0,2\pi]$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Tangente à la courbe de tangente`, prompt: r`La tangente à la courbe de $\tan$ au point d'abscisse $k\pi$ a pour équation :`, type: "qcm", options: [r`$y=-x+k\pi$`, r`$y=x+k\pi$`, r`$y=-x-k\pi$`, r`$y=x-k\pi$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Changement de signe et points d'inflexion`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La dérivée seconde de $\sin$ est $-\sin x$, qui change de signe en $k\pi$`, r`La dérivée seconde de $\cos$ est $-\cos x$, qui change de signe en $\frac{\pi}{2}+k\pi$`, r`La courbe de $\tan$ admet un point d'inflexion en $(k\pi,0)$`, r`La courbe de $\sin$ admet un point d'inflexion en $(\frac{\pi}{2},1)$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Point d'inflexion de cosinus en zéro`, prompt: r`La courbe de $\cos$ admet-elle un point d'inflexion en $(0,1)$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Point d'inflexion de tangente en pi`, prompt: r`La courbe de $\tan$ admet-elle un point d'inflexion en $(\pi,0)$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Synthèse sur les points d'inflexion de sinus`, prompt: r`Soit $f(x)=\sin x$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f''(x)=-\sin x$ change de signe en $k\pi$, donc les points d'inflexion sont $(k\pi,0)$`, r`$f''(x)=\sin x$ change de signe en $k\pi$, donc les points d'inflexion sont $(k\pi,0)$`, r`$f''(x)=-\sin x$ ne change pas de signe, donc il n'y a pas de point d'inflexion`, r`$f''(x)=-\cos x$ change de signe en $\frac{\pi}{2}+k\pi$, donc les points d'inflexion sont $(\frac{\pi}{2}+k\pi,0)$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Nombre de points d'inflexion de tangente`, prompt: r`Combien de points d'inflexion la courbe de $\tan$ admet-elle sur $[-\pi,\pi]$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 5 },
-    { title: r`Pente de la tangente en un point d'inflexion de tangente`, prompt: r`Quelle est la pente de la tangente à la courbe de $\tan$ en $x=0$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 5 },
-    { title: r`Point d'inflexion de sinus en pi sur deux`, prompt: r`La courbe de $\sin$ admet-elle un point d'inflexion en $(\frac{\pi}{2},1)$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 6 },
-    { title: r`Synthèse sur les points d'inflexion`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La courbe de $\sin$ admet des points d'inflexion en $(k\pi,0)$`, r`La courbe de $\cos$ admet des points d'inflexion en $(\frac{\pi}{2}+k\pi,0)$`, r`La tangente à la courbe de $\tan$ en $(k\pi,0)$ a pour équation $y=x-k\pi$`, r`La courbe de $\tan$ n'admet aucun point d'inflexion`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p7-s5": [
-    { title: r`Inégalité sinus et x`, prompt: r`Pour tout $x\ge0$, on a :`, type: "qcm", options: [r`$\sin x\le x$`, r`$\sin x\ge x$`, r`$\cos x\le1-\frac{x^2}{2}$`, r`$\cos x\ge1+\frac{x^2}{2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Valeur de cosinus en zéro`, prompt: r`Quelle est la valeur de $\cos 0$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
-    { title: r`Inégalité cosinus et parabole`, prompt: r`Pour tout réel $x$, on a :`, type: "qcm", options: [r`$\cos x\le1-\frac{x^2}{2}$`, r`$\cos x\ge1-\frac{x^2}{2}$`, r`$\cos x\ge1+\frac{x^2}{2}$`, r`$\cos x\ge1$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Inégalités trigonométriques pour x positif`, prompt: r`Quelles inégalités sont vraies pour tout $x\ge0$ ?`, type: "multi", options: [r`$\sin x\le x$`, r`$\cos x\ge1-\frac{x^2}{2}$`, r`$\sin x\ge x-\frac{x^3}{6}$`, r`$\sin x\ge x$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Valeur de sinus en zéro`, prompt: r`Quelle est la valeur de $\sin 0$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
-    { title: r`Encadrement de sinus par x et tangente`, prompt: r`Pour tout $x\in[0,\frac{\pi}{2}[$, on a :`, type: "qcm", options: [r`$\tan x\le x$`, r`$\sin x\ge x$`, r`$\sin x\le x\le\tan x$`, r`$\tan x\le\sin x$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Inégalités trigonométriques classiques`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout $x\ge0$, $\sin x\le x$`, r`Pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$`, r`Pour tout $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$`, r`Pour tout $x\le0$, $\sin x\le x$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Égalité en zéro pour sinus moins x plus x cube sur six`, prompt: r`Pour $x=0$, quelle est la valeur de $\sin x-x+\frac{x^3}{6}$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
-    { title: r`Inégalité sinus et x pour x négatif`, prompt: r`L'inégalité $\sin x\le x$ est-elle vraie pour tout $x\le0$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
-    { title: r`Valeur de tangente en zéro`, prompt: r`Quelle est la valeur de $\tan 0$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
-    { title: r`Valeur de sinus en pi sur deux`, prompt: r`Quelle est la valeur de $\sin\frac{\pi}{2}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
-    { title: r`Cas d'égalité dans sinus inférieur ou égal à x`, prompt: r`Pour $x\ge0$, l'égalité $\sin x=x$ a lieu si et seulement si :`, type: "qcm", options: [r`$x=\pi$`, r`$x=\frac{\pi}{2}$`, r`$x=1$`, r`$x=0$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Encadrements trigonométriques`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour $x\in[0,\frac{\pi}{2}[$, $\sin x\le x\le\tan x$`, r`Pour $x\in]0,\frac{\pi}{2}[$, $\cos x\le\frac{\sin x}{x}\le1$`, r`Pour tout $x\ge0$, $\sin x\le x$`, r`Pour tout réel $x$, $\cos x\le1-\frac{x^2}{2}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Inégalité cosinus et parabole pour tout réel`, prompt: r`L'inégalité $\cos x\ge1-\frac{x^2}{2}$ est-elle vraie pour tout réel $x$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Inégalité sinus et x moins x cube sur six`, prompt: r`L'inégalité $\sin x\ge x-\frac{x^3}{6}$ est-elle vraie pour tout $x\ge0$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Étude de x moins sinus`, prompt: r`Soit $f(x)=x-\sin x$ sur $[0,\pi]$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f'(x)=1-\cos x\ge0$ et $f(0)=0$, donc $x-\sin x\ge0$ sur $[0,\pi]$`, r`$f'(x)=1+\cos x\ge0$ et $f(0)=0$, donc $x-\sin x\ge0$ sur $[0,\pi]$`, r`$f'(x)=1-\cos x\le0$ et $f(0)=0$, donc $x-\sin x\le0$ sur $[0,\pi]$`, r`$f'(x)=\sin x-1\ge0$ et $f(0)=0$, donc $x-\sin x\ge0$ sur $[0,\pi]$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Valeur de cosinus en pi`, prompt: r`Quelle est la valeur de $\cos\pi$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 5 },
-    { title: r`Valeur de sinus en pi sur six`, prompt: r`Quelle est la valeur de $\sin\frac{\pi}{6}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 5 },
-    { title: r`Inégalité sinus et x en moins pi sur deux`, prompt: r`L'inégalité $\sin x\le x$ est-elle vraie pour $x=-\frac{\pi}{2}$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 6 },
-    { title: r`Synthèse sur les inégalités trigonométriques`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout $x\ge0$, $\sin x\le x$, avec égalité si et seulement si $x=0$`, r`Pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$, avec égalité si et seulement si $x=0$`, r`Pour tout $x\in[0,\frac{\pi}{2}[$, $\sin x\le x\le\tan x$`, r`Pour tout $x\le0$, $\sin x\le x$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
-  ],
   "tle-derivation-convexite-p8-s0": [
     { title: r`Condition nécessaire d'extremum intérieur`, prompt: r`Soit $f$ dérivable sur un intervalle ouvert $I$ et $c\in I$. Si $f$ admet un extremum local en $c$, que peut-on affirmer ?`, type: "qcm", options: [r`$f'(c)>0$`, r`$f'(c)=0$`, r`$f'(c)<0$`, r`$f$ n'est pas dérivable en $c$.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Point critique d'un trinôme`, prompt: r`On pose $f(x)=x^2-4x+3$. Déterminer l'abscisse $c$ du point où $f'(c)=0$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
@@ -817,160 +685,6 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Domaine de l'inégalité $e^x\ge1+x+\dfrac{x^2}{2}$`, prompt: r`Vrai ou faux : l'inégalité $e^x\ge1+x+\dfrac{x^2}{2}$ est vraie pour tout réel $x$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 5 },
     { title: r`Paramètre pour un point d'inflexion en $1$`, prompt: r`La courbe de la fonction définie par $f(x)=x^3+ax^2+3x$ admet un point d'inflexion d'abscisse $1$. Déterminer $a$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 6 },
     { title: r`Pièges sur les domaines et les inégalités`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La fonction $f(x)=\lvert x\rvert$ est dérivable en $0$ car $\sqrt{x^2}=x$.`, r`L'inégalité $\sin x\le x$ est vraie pour tout $x\in[0,\pi]$ et fausse en $x=-\dfrac{\pi}{2}$.`, r`L'inégalité $\ln(1+x)\ge x-\dfrac{x^2}{2}$ est vraie pour tout $x\in]-1,0[$.`, r`La fonction $f(x)=x^3$ vérifie $f''(0)=0$ et sa courbe admet un point d'inflexion en $0$.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p10-s0": [
-    { title: r`Dérivée de $u^n$`, prompt: r`La dérivée de $u^n$ (pour $n\in\mathbb{N}^*$) est :`, type: "qcm", options: [r`$n\,u^{n-1}$`, r`$n\,u'\,u^n$`, r`$n\,u'\,u^{n-1}$`, r`$u'\,u^{n-1}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
-    { title: r`Dérivée de $e^{2x}$`, prompt: r`Combien vaut la dérivée de $x\mapsto e^{2x}$ ?`, type: "qcm", options: [r`$e^{2x}$`, r`$2e^{2x}$`, r`$2xe^{2x}$`, r`$e^{2x+1}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Nombre dérivé de $\sqrt{x}$ en $4$`, prompt: r`Soit $f(x)=\sqrt{x}$ pour $x>0$. Combien vaut $f'(4)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 1 },
-    { title: r`Dérivée de $\sin u$`, prompt: r`Vrai ou faux : si $u$ est dérivable, alors $(\sin u)'=u'\cos u$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
-    { title: r`Dérivée de $\cos(3x)$`, prompt: r`Combien vaut la dérivée de $x\mapsto\cos(3x)$ ?`, type: "qcm", options: [r`$3\sin(3x)$`, r`$\sin(3x)$`, r`$-3\sin(3x)$`, r`$-3\cos(3x)$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Dérivée de $(3x+1)^4$`, prompt: r`Combien vaut la dérivée de $x\mapsto(3x+1)^4$ ?`, type: "qcm", options: [r`$(3x+1)^3$`, r`$12(3x+1)^3$`, r`$4(3x+1)^3$`, r`$12(3x+1)^4$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Dérivée de $\sqrt{2x+1}$ en $0$`, prompt: r`Soit $f(x)=\sqrt{2x+1}$ pour $x>-\frac{1}{2}$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
-    { title: r`Dérivée de $\frac{1}{x^2+1}$`, prompt: r`Combien vaut la dérivée de $x\mapsto\frac{1}{x^2+1}$ ?`, type: "qcm", options: [r`$\frac{2x}{(x^2+1)^2}$`, r`$-\frac{1}{(x^2+1)^2}$`, r`$-\frac{2x}{x^2+1}$`, r`$-\frac{2x}{(x^2+1)^2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
-    { title: r`Dérivée de $e^u$`, prompt: r`Vrai ou faux : si $u$ est dérivable, alors $(e^u)'=u\,e^u$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
-    { title: r`Dérivée de $\ln(x^2+1)$ en $1$`, prompt: r`Soit $f(x)=\ln(x^2+1)$. Combien vaut $f'(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
-    { title: r`Dérivée de $\sin(x^2)$`, prompt: r`Combien vaut la dérivée de $x\mapsto\sin(x^2)$ ?`, type: "qcm", options: [r`$\cos(x^2)$`, r`$2x\cos(x^2)$`, r`$2x\sin(x^2)$`, r`$-2x\cos(x^2)$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Dérivée de $\sqrt{x^2+3}$ en $1$`, prompt: r`Soit $f(x)=\sqrt{x^2+3}$. Combien vaut $f'(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 3 },
-    { title: r`Dérivée de $(x^2+1)^5$ en $1$`, prompt: r`Soit $f(x)=(x^2+1)^5$. Combien vaut $f'(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 160 }, difficulty: 4 },
-    { title: r`Condition de définition de $(\sqrt u)'$`, prompt: r`La formule $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$ s'applique lorsque $u$ est strictement ... (répondre par un mot).`, type: "short", answer: { type: "short", accepted: ["positive"] }, difficulty: 4 },
-    { title: r`Formules de dérivation composée`, prompt: r`Parmi les formules suivantes, lesquelles sont correctes ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$(e^u)'=u'e^u$.`, r`$(\cos u)'=u'\sin u$.`, r`$\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$.`, r`$(\tan u)'=u'(1+\tan^2 u)$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
-    { title: r`Dérivée de $\ln(\cos x)$`, prompt: r`Sur un intervalle où $\cos x>0$, combien vaut la dérivée de $x\mapsto\ln(\cos x)$ ?`, type: "qcm", options: [r`$-\tan x$`, r`$\tan x$`, r`$-\frac{1}{\cos x}$`, r`$\frac{1}{\cos x}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Dérivée de $\frac{1}{(x^2+1)^2}$ en $1$`, prompt: r`Soit $f(x)=\frac{1}{(x^2+1)^2}$. Combien vaut $f'(1)$ ?`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 5 },
-    { title: r`Dérivées composées : vrai ou faux`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $n\in\mathbb{N}^*$, $(u^n)'=n\,u^{n-1}$.`, r`Si $u>0$, alors $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$.`, r`Si $u\ne0$, alors $\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$.`, r`$(\cos u)'=u'\sin u$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 5 },
-    { title: r`Dérivée de $\sin\left(\frac{1}{x}\right)$`, prompt: r`Pour $x\ne0$, combien vaut la dérivée de $x\mapsto\sin\left(\frac{1}{x}\right)$ ?`, type: "qcm", options: [r`$-\frac{\cos(1/x)}{x^2}$`, r`$\frac{\cos(1/x)}{x^2}$`, r`$-\frac{\sin(1/x)}{x^2}$`, r`$\frac{1}{x^2}\sin\left(\frac{1}{x}\right)$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
-    { title: r`Conditions d'application des formules`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`La formule $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$ s'applique lorsque $u>0$.`, r`La formule $(u^n)'=n\,u'\,u^{n-1}$ pour $n<0$ exige $u\ne0$.`, r`La formule $(\ln u)'=\frac{u'}{u}$ s'applique pour $u\ge0$.`, r`Là où $\cos u\ne0$, on a $(\tan u)'=\frac{u'}{\cos^2 u}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p10-s1": [
-    { title: r`Dérivée seconde de $x^5$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto x^5$ ?`, type: "qcm", options: [r`$5x^4$`, r`$20x^3$`, r`$20x^4$`, r`$4x^3$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Dérivée seconde de $\sin x$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto\sin x$ ?`, type: "qcm", options: [r`$\sin x$`, r`$\cos x$`, r`$-\sin x$`, r`$-\cos x$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
-    { title: r`Dérivée seconde de $\ln x$ en $1$`, prompt: r`Soit $f(x)=\ln x$ pour $x>0$. Combien vaut $f''(1)$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
-    { title: r`Dérivée seconde de $\cos x$`, prompt: r`Vrai ou faux : la dérivée seconde de $x\mapsto\cos x$ est $-\cos x$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
-    { title: r`Dérivée seconde de $e^{3x}$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto e^{3x}$ ?`, type: "qcm", options: [r`$3e^{3x}$`, r`$9e^{3x}$`, r`$6e^{3x}$`, r`$e^{3x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Dérivée seconde de $\frac{1}{x}$`, prompt: r`Pour $x\ne0$, combien vaut la dérivée seconde de $x\mapsto\frac{1}{x}$ ?`, type: "qcm", options: [r`$-\frac{1}{x^2}$`, r`$\frac{1}{x^2}$`, r`$\frac{2}{x^3}$`, r`$-\frac{2}{x^3}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Dérivée seconde de $x^4$ en $1$`, prompt: r`Soit $f(x)=x^4$. Combien vaut $f''(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 2 },
-    { title: r`Dérivée seconde de $\cos x$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto\cos x$ ?`, type: "qcm", options: [r`$-\cos x$`, r`$\cos x$`, r`$-\sin x$`, r`$\sin x$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Signe de $(\sqrt{x})''$`, prompt: r`Vrai ou faux : pour $x>0$, $(\sqrt{x})''=\frac{1}{4x\sqrt{x}}$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
-    { title: r`Dérivée seconde de $e^{2x}$ en $0$`, prompt: r`Soit $f(x)=e^{2x}$. Combien vaut $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
-    { title: r`Dérivée seconde de $\tan x$`, prompt: r`Là où $\cos x\ne0$, combien vaut la dérivée seconde de $x\mapsto\tan x$ ?`, type: "qcm", options: [r`$\frac{2\sin x}{\cos^3 x}$`, r`$\frac{1}{\cos^2 x}$`, r`$\frac{2\sin x}{\cos^2 x}$`, r`$-\frac{2\sin x}{\cos^3 x}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Dérivée seconde de $\ln x$ en $2$`, prompt: r`Soit $f(x)=\ln x$ pour $x>0$. Combien vaut $f''(2)$ ?`, type: "numeric", answer: { type: "numeric", value: -0.25 }, difficulty: 3 },
-    { title: r`Dérivée seconde de $\sqrt{x}$ en $4$`, prompt: r`Soit $f(x)=\sqrt{x}$ pour $x>0$. Combien vaut $f''(4)$ ?`, type: "numeric", answer: { type: "numeric", value: -0.03125 }, difficulty: 4 },
-    { title: r`Signe de la dérivée seconde de $\sqrt{x}$`, prompt: r`Sur $]0,+\infty[$, la dérivée seconde de $x\mapsto\sqrt{x}$ est de signe ... (répondre par un mot : positif ou négatif).`, type: "short", answer: { type: "short", accepted: ["négatif"] }, difficulty: 4 },
-    { title: r`Dérivées secondes usuelles`, prompt: r`Parmi les formules suivantes, lesquelles sont correctes ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$(e^{ax})''=a^2 e^{ax}$.`, r`$(\ln x)''=\frac{1}{x^2}$ pour $x>0$.`, r`$(\cos x)''=-\cos x$.`, r`$\left(\frac{1}{x}\right)''=\frac{2}{x^3}$ pour $x\ne0$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
-    { title: r`Dérivée seconde de $e^{x^2}$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto e^{x^2}$ ?`, type: "qcm", options: [r`$2(1+2x^2)e^{x^2}$`, r`$2e^{x^2}$`, r`$4x^2e^{x^2}$`, r`$(2+4x)e^{x^2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Dérivée seconde de $\tan x$ en $\frac{\pi}{4}$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto\tan x$ en $x=\frac{\pi}{4}$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
-    { title: r`Dérivées secondes : vrai ou faux`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $n\ge2$, $(x^n)''=n(n-1)x^{n-2}$.`, r`$(\sin x)''=-\sin x$.`, r`Pour $x>0$, $(\ln x)''=-\frac{1}{x^2}$.`, r`Pour $x>0$, $(\sqrt{x})''=\frac{1}{4x\sqrt{x}}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
-    { title: r`Dérivée seconde de $x\sin x$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto x\sin x$ ?`, type: "qcm", options: [r`$-\sin x$`, r`$2\sin x+x\cos x$`, r`$-x\sin x$`, r`$2\cos x-x\sin x$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
-    { title: r`Formules de dérivées secondes`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$(e^{ax})''=a^2 e^{ax}$ pour tout réel $a$.`, r`$(\tan x)''=\frac{2\sin x}{\cos^3 x}$ là où $\cos x\ne0$.`, r`Pour $x>0$, $(\ln x)''=\frac{1}{x^2}$.`, r`Pour $x\ne0$, $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p10-s2": [
-    { title: r`Définition de la convexité`, prompt: r`Une fonction $f$ est convexe sur $I$ si et seulement si, pour tous $a,b\in I$ et $t\in[0\,;\,1]$ :`, type: "qcm", options: [r`$f((1-t)a+tb)\le(1-t)f(a)+tf(b)$`, r`$f((1-t)a+tb)\ge(1-t)f(a)+tf(b)$`, r`$f((1-t)a+tb)=(1-t)f(a)+tf(b)$`, r`$f(ta+(1-t)b)\le t f(a)+(1-t)f(b)$ avec $t\notin[0\,;\,1]$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Définition de la concavité`, prompt: r`Une fonction $f$ est concave sur $I$ si et seulement si, pour tous $a,b\in I$ et $t\in[0\,;\,1]$ :`, type: "qcm", options: [r`$f((1-t)a+tb)\le(1-t)f(a)+tf(b)$`, r`$f((1-t)a+tb)=(1-t)f(a)+tf(b)$`, r`$f((1-t)a+tb)<(1-t)f(a)+tf(b)$`, r`$f((1-t)a+tb)\ge(1-t)f(a)+tf(b)$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
-    { title: r`Dérivée seconde de $x^2$`, prompt: r`Soit $f(x)=x^2$. Combien vaut $f''(x)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
-    { title: r`Critère de convexité`, prompt: r`Vrai ou faux : si $f''(x)\ge0$ pour tout $x\in I$, alors $f$ est convexe sur $I$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
-    { title: r`Signe de la dérivée seconde d'une fonction convexe`, prompt: r`Si $f$ est deux fois dérivable et convexe sur $I$, alors sur $I$ :`, type: "qcm", options: [r`$f''(x)\ge0$`, r`$f''(x)\le0$`, r`$f''(x)=0$`, r`$f''(x)<0$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Convexité de $x^3$ sur les réels négatifs`, prompt: r`Sur $]-\infty,0[$, la fonction $x\mapsto x^3$ est :`, type: "qcm", options: [r`convexe`, r`concave`, r`ni convexe ni concave`, r`affine`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Dérivée seconde de $x^2-4x+1$`, prompt: r`Soit $f(x)=x^2-4x+1$. Combien vaut $f''(x)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
-    { title: r`Fonction de dérivée seconde nulle`, prompt: r`Si $f''(x)=0$ pour tout $x\in I$, alors $f$ est ... sur $I$.`, type: "qcm", options: [r`constante`, r`affine`, r`strictement croissante`, r`strictement convexe`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Convexité stricte et signe de $f''$`, prompt: r`Vrai ou faux : si $f''(x)\ge0$ sur $I$, alors $f$ est strictement convexe sur $I$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
-    { title: r`Dérivée seconde de $x^3$ en $1$`, prompt: r`Soit $f(x)=x^3$. Combien vaut $f''(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 3 },
-    { title: r`Critère de concavité`, prompt: r`Soit $f$ deux fois dérivable sur $I$. $f$ est concave sur $I$ si et seulement si :`, type: "qcm", options: [r`$f''(x)\ge0$ sur $I$`, r`$f''(x)\le0$ sur $I$`, r`$f''(x)=0$ sur $I$`, r`$f'(x)\ge0$ sur $I$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Dérivée seconde de $\ln x$ en $1$`, prompt: r`Soit $f(x)=\ln x$ pour $x>0$. Combien vaut $f''(1)$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 3 },
-    { title: r`Dérivée seconde de $x^3-3x$ en $2$`, prompt: r`Soit $f(x)=x^3-3x$. Combien vaut $f''(2)$ ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 4 },
-    { title: r`Position de la corde`, prompt: r`Si $f$ est convexe sur $I$, pour tous $a,b\in I$ et $t\in[0\,;\,1]$, on a $f((1-t)a+tb)\le(1-t)f(a)+tf(b)$. La corde est alors située ... de la courbe (répondre par un mot : au-dessus ou en-dessous).`, type: "short", answer: { type: "short", accepted: ["au-dessus"] }, difficulty: 4 },
-    { title: r`Critères de convexité et de concavité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Si $f''\ge0$ sur $I$, alors $f$ est convexe sur $I$.`, r`Si $f$ est convexe sur $I$, la corde entre deux points de sa courbe est en dessous de la courbe.`, r`Si $f$ est concave sur $I$, alors $f''\le0$ sur $I$ (lorsque $f$ est deux fois dérivable).`, r`Si $f''=0$ sur $I$, alors $f$ est affine sur $I$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
-    { title: r`Conséquence de $f''=0$`, prompt: r`Si $f''(x)=0$ pour tout $x$ de l'intervalle $I$, alors :`, type: "qcm", options: [r`$f$ est constante sur $I$`, r`$f$ est affine sur $I$`, r`$f$ est strictement croissante sur $I$`, r`$f$ est strictement convexe sur $I$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Inégalité de convexité avec $t=0{,}25$`, prompt: r`Soit $f(x)=x^2$. On prend $a=0$, $b=4$ et $t=0{,}25$. Combien vaut $(1-t)f(a)+t f(b)$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
-    { title: r`Fonctions convexes sur $\mathbb{R}$`, prompt: r`Parmi les fonctions suivantes, lesquelles sont convexes sur l'intervalle indiqué ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$x\mapsto x^2$ sur $\mathbb{R}$`, r`$x\mapsto e^x$ sur $\mathbb{R}$`, r`$x\mapsto\ln x$ sur $]0,+\infty[$`, r`$x\mapsto x^4$ sur $\mathbb{R}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
-    { title: r`Nature de $x^4$`, prompt: r`La fonction $f(x)=x^4$ est :`, type: "qcm", options: [r`convexe sur $\mathbb{R}$`, r`concave sur $\mathbb{R}$`, r`ni convexe ni concave sur $\mathbb{R}$`, r`affine sur $\mathbb{R}$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
-    { title: r`Synthèse sur la convexité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Une fonction deux fois dérivable sur $I$ est convexe si et seulement si $f''\ge0$ sur $I$.`, r`Une fonction deux fois dérivable sur $I$ est concave si et seulement si $f''\le0$ sur $I$.`, r`Si $f''=0$ sur $I$, alors $f$ est constante sur $I$.`, r`La fonction $x\mapsto x^3$ est concave sur $]-\infty,0[$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p10-s3": [
-    { title: r`Inégalité des tangentes pour une fonction convexe`, prompt: r`Si $f$ est convexe et dérivable sur $I$, alors pour tous $a,x\in I$ :`, type: "qcm", options: [r`$f(x)\ge f(a)+f'(a)(x-a)$`, r`$f(x)\le f(a)+f'(a)(x-a)$`, r`$f(x)=f(a)+f'(a)(x-a)$`, r`$f(x)\ge f(a)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Inégalité des tangentes pour une fonction concave`, prompt: r`Si $f$ est concave et dérivable sur $I$, alors pour tous $a,x\in I$ :`, type: "qcm", options: [r`$f(x)\ge f(a)+f'(a)(x-a)$`, r`$f(x)=f(a)+f'(a)(x-a)$`, r`$f(x)\ge f(a)$`, r`$f(x)\le f(a)+f'(a)(x-a)$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
-    { title: r`Ordonnée à l'origine d'une tangente`, prompt: r`La tangente à la parabole $y=x^2$ au point d'abscisse $1$ a pour équation $y=2x+b$. Combien vaut $b$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
-    { title: r`Position de la courbe convexe et de ses tangentes`, prompt: r`Vrai ou faux : si $f$ est convexe et dérivable, alors sa courbe est au-dessus de chacune de ses tangentes. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
-    { title: r`Équation de la tangente à une parabole`, prompt: r`L'équation de la tangente à la courbe de $f(x)=x^2$ au point d'abscisse $1$ est :`, type: "qcm", options: [r`$y=2x-1$`, r`$y=2x+1$`, r`$y=x-1$`, r`$y=x^2-1$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Inégalité de la corde pour une fonction convexe`, prompt: r`Si $f$ est convexe sur $I$, $a<b$ et $x\in[a\,;\,b]$, alors :`, type: "qcm", options: [r`$f(x)\ge f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$`, r`$f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$`, r`$f(x)=f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$`, r`$f(x)\le f(a)$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Ordonnée d'une corde en $x=1$`, prompt: r`Soit $f(x)=x^2$. Pour $a=0$, $b=2$ et $x=1$, combien vaut $f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
-    { title: r`Pentes des cordes pour une fonction convexe`, prompt: r`Si $f$ est convexe et $a<b<c$, alors :`, type: "qcm", options: [r`$\frac{f(b)-f(a)}{b-a}\ge\frac{f(c)-f(b)}{c-b}$`, r`$\frac{f(b)-f(a)}{b-a}=\frac{f(c)-f(b)}{c-b}$`, r`$\frac{f(b)-f(a)}{c-b}\ge\frac{f(c)-f(b)}{b-a}$`, r`$\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
-    { title: r`Inégalité renversée des tangentes`, prompt: r`Vrai ou faux : si $f$ est convexe sur $I$, alors pour tous $a,x\in I$, $f(x)\le f(a)+f'(a)(x-a)$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
-    { title: r`Tangente à $\sqrt{x}$ évaluée en $9$`, prompt: r`Soit $f(x)=\sqrt{x}$. Combien vaut l'ordonnée de la tangente à la courbe en $x=4$, évaluée en $x=9$ ?`, type: "numeric", answer: { type: "numeric", value: 3.25 }, difficulty: 3 },
-    { title: r`Croissance des pentes des cordes`, prompt: r`Si $f$ est convexe et $a<b<c$, alors :`, type: "qcm", options: [r`$\frac{f(b)-f(a)}{b-a}\ge\frac{f(c)-f(b)}{c-b}$`, r`$\frac{f(b)-f(a)}{b-a}=\frac{f(c)-f(b)}{c-b}$`, r`$\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$`, r`$\frac{f(b)-f(a)}{c-b}\le\frac{f(c)-f(b)}{b-a}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
-    { title: r`Pente d'une corde pour $x^3$`, prompt: r`Soit $f(x)=x^3$. Combien vaut $\frac{f(2)-f(1)}{2-1}$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
-    { title: r`Tangente à $e^x$ évaluée en $1$`, prompt: r`Soit $f(x)=e^x$. La tangente en $0$ a pour équation $y=1+x$. Combien vaut cette expression en $x=1$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
-    { title: r`Comparer deux pentes de cordes`, prompt: r`Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}$ est ... à $\frac{f(c)-f(b)}{c-b}$ (répondre par un mot : inférieure ou supérieure).`, type: "short", answer: { type: "short", accepted: ["inférieure"] }, difficulty: 4 },
-    { title: r`Tangentes, cordes et pentes`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Si $f$ est convexe sur $I$, alors pour tous $a,x\in I$, $f(x)\ge f(a)+f'(a)(x-a)$.`, r`Si $f$ est concave sur $I$, alors pour tous $a,x\in I$, $f(x)\le f(a)+f'(a)(x-a)$.`, r`Si $f$ est convexe sur $I$, $a<b$ et $x\in[a\,;\,b]$, alors $f(x)\ge f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$.`, r`Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
-    { title: r`Inégalité $e^x\ge x+1$ par la tangente`, prompt: r`Soit $f(x)=e^x$. La tangente à la courbe en $0$ a pour équation $y=x+1$. Quelle inégalité en résulte pour tout $x$ ?`, type: "qcm", options: [r`$e^x\le x+1$`, r`$e^x\le1$`, r`$e^x\ge x+1$`, r`$e^x\le x$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
-    { title: r`Tangente à $x^2$ évaluée en $3$`, prompt: r`Soit $f(x)=x^2$. Combien vaut l'ordonnée de la tangente à la courbe en $x=2$, évaluée en $x=3$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 5 },
-    { title: r`Propriétés des tangentes et des cordes`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $f$ concave sur $I$, la courbe est en dessous de ses tangentes.`, r`Pour $f$ convexe sur $I$ et $a<b$, la corde entre $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe sur $[a\,;\,b]$.`, r`Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}\ge\frac{f(c)-f(b)}{c-b}$.`, r`Si $f$ est convexe sur $I$, alors $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x\in I$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
-    { title: r`Inégalité $\ln x\le x-1$ par la tangente`, prompt: r`Soit $f(x)=\ln x$ sur $]0,+\infty[$. La tangente à la courbe en $x=1$ a pour équation $y=x-1$. Quelle inégalité en résulte pour tout $x>0$ ?`, type: "qcm", options: [r`$\ln x\ge x-1$`, r`$\ln x\le x-1$`, r`$\ln x\le 1-x$`, r`$\ln x=x-1$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
-    { title: r`Synthèse sur les cordes et les pentes`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $f$ convexe et $a<b$, la corde joignant $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe sur $[a\,;\,b]$.`, r`Si $f$ est concave, pour $a<b$ et $x\in[a\,;\,b]$, $f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$.`, r`Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$.`, r`Si $f$ est convexe sur $I$, alors $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x\in I$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p10-s4": [
-    { title: r`Définition d'un point d'inflexion`, prompt: r`Un point d'inflexion de la courbe représentative d'une fonction $f$ est un point où :`, type: "qcm", options: [r`la concavité de $f$ change de sens`, r`la dérivée $f'$ s'annule`, r`la fonction $f$ atteint un extremum`, r`la courbe admet une asymptote`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Point d'inflexion de $x^3$ à l'origine`, prompt: r`Pour $f(x)=x^3$, le point de la courbe d'abscisse $0$ est :`, type: "qcm", options: [r`un maximum local.`, r`un minimum local.`, r`un point d'inflexion.`, r`un point de rupture.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
-    { title: r`Dérivée seconde de $x^3$ en $0$`, prompt: r`Soit $f(x)=x^3$. Combien vaut $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
-    { title: r`Inflexion de $x^3$ en $0$`, prompt: r`Vrai ou faux : le point d'abscisse $0$ est un point d'inflexion de la courbe de $f(x)=x^3$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
-    { title: r`Dérivée seconde de $x^3$`, prompt: r`Soit $f(x)=x^3$. Combien vaut sa dérivée seconde $f''(x)$ ?`, type: "qcm", options: [r`$3x^2$`, r`$6x$`, r`$6x^2$`, r`$x^2$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Changement de convexité de $x^3$`, prompt: r`Sur $\mathbb{R}$, la fonction $f(x)=x^3$ change de convexité au point d'abscisse :`, type: "qcm", options: [r`$-1$`, r`$0$`, r`$1$`, r`aucun point`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Abscisse du point d'inflexion de $x^3-3x$`, prompt: r`Soit $f(x)=x^3-3x$. Combien vaut l'abscisse du point d'inflexion de sa courbe ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
-    { title: r`Condition suffisante d'inflexion`, prompt: r`Soit $f$ deux fois dérivable sur un intervalle $I$. Si $f''$ s'annule en changeant de signe en $a\in I$, alors la courbe de $f$ admet en $a$ :`, type: "qcm", options: [r`un maximum local.`, r`un minimum local.`, r`un point d'inflexion.`, r`une asymptote verticale.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Inflexion de $x^4$ en $0$`, prompt: r`Vrai ou faux : la courbe de $f(x)=x^4$ admet un point d'inflexion en $x=0$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
-    { title: r`Tangente à $x^3$ en $0$`, prompt: r`Pour $f(x)=x^3$, la tangente à la courbe au point d'abscisse $0$ a pour équation :`, type: "qcm", options: [r`$y=0$`, r`$y=x$`, r`$y=x^3$`, r`$y=3x$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Point d'inflexion de $x^3-6x^2+9x$`, prompt: r`Soit $f(x)=x^3-6x^2+9x$. Combien vaut l'abscisse du point d'inflexion de sa courbe ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Points d'inflexion de la courbe de $\sin x$`, prompt: r`La courbe de la fonction $f(x)=\sin x$ admet des points d'inflexion aux abscisses :`, type: "qcm", options: [r`$x=k\pi$, avec $k\in\mathbb{Z}$`, r`$x=\frac{\pi}{2}+k\pi$, avec $k\in\mathbb{Z}$`, r`$x=2k\pi$, avec $k\in\mathbb{Z}$`, r`aucune abscisse`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Point d'inflexion de $x e^x$`, prompt: r`Soit $f(x)=x e^x$ définie sur $\mathbb{R}$. Combien vaut l'abscisse du point d'inflexion de sa courbe ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 4 },
-    { title: r`La courbe de $x^3$ traverse sa tangente`, prompt: r`Au point d'abscisse $0$, la courbe de $f(x)=x^3$ ... sa tangente (répondre par un mot : traverse ou ne traverse pas).`, type: "short", answer: { type: "short", accepted: ["traverse"] }, difficulty: 4 },
-    { title: r`Propriétés des points d'inflexion`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Si $f$ est deux fois dérivable et admet un point d'inflexion en $a$, alors $f''(a)=0$.`, r`Si $f''(a)=0$, alors la courbe de $f$ admet un point d'inflexion en $a$.`, r`Un point d'inflexion correspond à un changement de signe de $f''$.`, r`La courbe de $f(x)=x^3$ admet un point d'inflexion à l'origine.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
-    { title: r`Fonction admettant un point d'inflexion en $0$`, prompt: r`Parmi les fonctions suivantes, laquelle admet un point d'inflexion en $x=0$ ?`, type: "qcm", options: [r`$x\mapsto x^2$`, r`$x\mapsto x^4$`, r`$x\mapsto \cos x$`, r`$x\mapsto \sin x$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
-    { title: r`Ordonnée du point d'inflexion de $x^3-3x^2+4$`, prompt: r`Soit $f(x)=x^3-3x^2+4$. Combien vaut l'ordonnée du point d'inflexion de sa courbe ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
-    { title: r`Inflexion, concavité et tangente`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`En un point d'inflexion, la courbe traverse sa tangente.`, r`Pour $f(x)=x^3$, la courbe est concave sur $]-\infty,0[$ et convexe sur $]0,+\infty[$.`, r`Si $f''(a)=0$ sans changement de signe, alors la courbe admet un point d'inflexion en $a$.`, r`La courbe de $f(x)=\sin x$ admet des points d'inflexion aux abscisses $k\pi$, avec $k\in\mathbb{Z}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
-    { title: r`Pente de la tangente au point d'inflexion`, prompt: r`Soit $f(x)=x^3-3x^2+4$. Combien vaut le coefficient directeur de la tangente à la courbe au point d'inflexion ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 6 },
-    { title: r`Synthèse sur les points d'inflexion`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Une fonction deux fois dérivable sur $I$ est convexe sur $I$ si et seulement si $f''\ge0$ sur $I$.`, r`Si $f''$ s'annule en changeant de signe en $a$, alors la courbe de $f$ admet un point d'inflexion en $a$.`, r`Un point d'inflexion est toujours un extremum local de $f$.`, r`Pour $f(x)=x^4$, l'origine n'est pas un point d'inflexion car $f''$ ne change pas de signe en $0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p10-s5": [
-    { title: r`Inégalité exponentielle de référence`, prompt: r`Pour tout réel $x$, la fonction exponentielle vérifie :`, type: "qcm", options: [r`$e^x\ge 1+x$`, r`$e^x\le 1+x$`, r`$e^x\ge 1-x$`, r`$e^x=x$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Majoration du logarithme par $x-1$`, prompt: r`Pour tout réel $x>0$, on a :`, type: "qcm", options: [r`$\ln x\le x-1$`, r`$\ln x\ge x-1$`, r`$\ln x\le 1-x$`, r`$\ln x\ge x$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Écart à l'inégalité exponentielle en $0$`, prompt: r`Soit $f(x)=e^x-(1+x)$. Combien vaut $f(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
-    { title: r`Inégalité $e^x\ge 1+x$`, prompt: r`Vrai ou faux : pour tout réel $x$, on a $e^x\ge 1+x$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
-    { title: r`Inégalité arithmético-géométrique`, prompt: r`Pour tous réels $a>0$ et $b>0$, on a :`, type: "qcm", options: [r`$\sqrt{ab}\le\frac{a+b}{2}$`, r`$\sqrt{ab}\ge\frac{a+b}{2}$`, r`$\frac{a+b}{2}\le a-b$`, r`$\sqrt{ab}\ge a+b$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Encadrement classique du logarithme`, prompt: r`Pour tout réel $x>0$, l'encadrement classique du logarithme est :`, type: "qcm", options: [r`$1-\frac{1}{x}\le\ln x\le x-1$`, r`$\ln x\le 1-\frac{1}{x}$`, r`$x-1\le\ln x\le 1-\frac{1}{x}$`, r`$\ln x\ge x-1$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Borne inférieure du logarithme en $2$`, prompt: r`Pour $x=2$, combien vaut la borne inférieure $1-\frac{1}{x}$ de l'encadrement du logarithme ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 2 },
-    { title: r`Majoration de $\ln(1+t)$`, prompt: r`Pour tout réel $t>-1$, on a $\ln(1+t)\le$ ... :`, type: "qcm", options: [r`$t-1$`, r`$\frac{t}{2}$`, r`$t$`, r`$-t$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Encadrement du cosinus`, prompt: r`Vrai ou faux : pour tout réel $x\ge0$, on a $\cos x\le 1-\frac{x^2}{2}$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
-    { title: r`Comparaison de $\sin x$, $x$ et $\tan x$`, prompt: r`Pour tout réel $x\in\left[0\,;\,\frac{\pi}{2}\right[$, on a :`, type: "qcm", options: [r`$\tan x\le x\le\sin x$`, r`$x\le\sin x\le\tan x$`, r`$\sin x\le x\le\tan x$`, r`$\sin x\le\tan x\le x$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
-    { title: r`Égalité dans $e^x\ge e\,x$`, prompt: r`Quel réel $x$ rend l'inégalité $e^x\ge e\,x$ une égalité ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
-    { title: r`Majoration de $e^x$ pour $x<1$`, prompt: r`Pour tout réel $x<1$, on a :`, type: "qcm", options: [r`$e^x\le 1-x$`, r`$e^x\le\frac{1}{1-x}$`, r`$e^x\le\frac{1}{1+x}$`, r`$e^x\le x-1$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Borne inférieure du cosinus en $1$`, prompt: r`Pour $x=1$, combien vaut $1-\frac{x^2}{2}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 4 },
-    { title: r`Cas d'égalité de $\ln(1+t)\le t$`, prompt: r`Dans l'inégalité $\ln(1+t)\le t$ valable pour $t>-1$, le cas d'égalité est $t=$ ... (répondre par un nombre).`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 4 },
-    { title: r`Inégalités classiques usuelles`, prompt: r`Parmi les inégalités suivantes, lesquelles sont vraies sur l'intervalle indiqué ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour tout $x\in\mathbb{R}$, $e^x\ge 1+x$.`, r`Pour tout $x>0$, $\ln x\le x-1$.`, r`Pour tout $a>0$ et $b>0$, $\sqrt{ab}\ge\frac{a+b}{2}$.`, r`Pour tout $x\ge0$, $\sin x\le x$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
-    { title: r`Majoration renforcée de l'exponentielle`, prompt: r`Pour tout réel $x\ge0$, on a :`, type: "qcm", options: [r`$e^x\le 1+x+\frac{x^2}{2}$`, r`$e^x\ge 1+x+\frac{x^2}{2}$`, r`$e^x\ge 1+x+x^2$`, r`$e^x\le 1-x+\frac{x^2}{2}$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Moyenne arithmétique de $2$ et $8$`, prompt: r`Pour $a=2$ et $b=8$, combien vaut la moyenne arithmétique $\frac{a+b}{2}$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 5 },
-    { title: r`Inégalités avec $\ln(1+x)$ et $\cos x$`, prompt: r`Parmi les inégalités suivantes, lesquelles sont vraies sur l'intervalle indiqué ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour tout $x\in\mathbb{R}$, $e^x\ge e\,x$.`, r`Pour tout $t>-1$, $\ln(1+t)\le t$.`, r`Pour tout $x\ge0$, $\ln(1+x)\ge x-\frac{x^2}{2}$.`, r`Pour tout $x\ge0$, $\cos x\le 1-\frac{x^2}{2}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
-    { title: r`Borne exponentielle en $2$`, prompt: r`Pour $x=2$, combien vaut $1+x+\frac{x^2}{2}$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 6 },
-    { title: r`Synthèse des inégalités classiques`, prompt: r`Parmi les inégalités suivantes, lesquelles sont vraies sur l'intervalle indiqué ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour tout $x>0$, $1-\frac{1}{x}\le\ln x\le x-1$.`, r`Pour tout $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$.`, r`Pour tout $x\in\mathbb{R}$, $\cos x\ge 1-\frac{x^2}{2}$.`, r`Pour tout $x\in\left[0\,;\,\frac{\pi}{2}\right[$, $x\le\sin x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
-  ],
-  "tle-derivation-convexite-p10-s6": [
-    { title: r`Condition nécessaire d'extremum local`, prompt: r`Si $f$ est dérivable sur un intervalle ouvert $I$ et admet un extremum local en $c\in I$, alors :`, type: "qcm", options: [r`$f'(c)=0$`, r`$f''(c)=0$`, r`$f(c)=0$`, r`$f'(c)=1$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Minimum global de $x^2$`, prompt: r`Pour $f(x)=x^2$, l'unique minimum global sur $\mathbb{R}$ est atteint en :`, type: "qcm", options: [r`$x=-1$`, r`$x=0$`, r`$x=1$`, r`$x=2$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Minimum de $x^2-4x+3$`, prompt: r`Combien vaut le minimum de $f(x)=x^2-4x+3$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
-    { title: r`La condition $f'(c)=0$ est-elle suffisante ?`, prompt: r`Vrai ou faux : si $f'(c)=0$, alors $f$ admet un extremum local en $c$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
-    { title: r`Nature de $x^3$ en $0$`, prompt: r`Pour $f(x)=x^3$, la fonction $f$ admet en $x=0$ :`, type: "qcm", options: [r`un minimum local`, r`un maximum local`, r`ni minimum ni maximum local`, r`un minimum global`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Minimum local d'une fonction convexe`, prompt: r`Si $f$ est convexe sur $I$, un minimum local de $f$ sur $I$ est :`, type: "qcm", options: [r`un minimum global`, r`un maximum global`, r`nécessairement un point d'inflexion`, r`seulement un minimum local, pas forcément global`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Maximum de $x^2$ sur $[0\,;\,2]$`, prompt: r`Combien vaut le maximum de $f(x)=x^2$ sur $[0\,;\,2]$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
-    { title: r`Localisation du maximum d'une fonction convexe`, prompt: r`Si $f$ est convexe sur $[a\,;\,b]$, son maximum est atteint :`, type: "qcm", options: [r`au milieu de $[a\,;\,b]$`, r`en $a$ ou en $b$`, r`uniquement au point où $f'$ s'annule`, r`en aucun point en général`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Minimum global d'une fonction strictement convexe`, prompt: r`Vrai ou faux : si $f$ est strictement convexe sur $I$ et $f'(c)=0$, alors $c$ est l'unique minimum global de $f$ sur $I$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
-    { title: r`Minimum de $x^2-2x+3$`, prompt: r`Pour $f(x)=x^2-2x+3$, le minimum global est atteint en :`, type: "qcm", options: [r`$x=-1$`, r`$x=0$`, r`$x=1$`, r`$x=2$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
-    { title: r`Valeur du minimum de $x^2-2x+3$`, prompt: r`Combien vaut le minimum de $f(x)=x^2-2x+3$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Conséquence de la stricte convexité`, prompt: r`Si $f$ est strictement convexe sur $I$ et $f'(c)=0$, alors :`, type: "qcm", options: [r`$c$ est l'unique minimum global de $f$ sur $I$`, r`$c$ est l'unique maximum global de $f$ sur $I$`, r`$f$ n'admet pas de minimum sur $I$`, r`$c$ est un point d'inflexion de la courbe de $f$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Minimum de $e^x-x$`, prompt: r`Combien vaut le minimum de $f(x)=e^x-x$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
-    { title: r`Abscisse du maximum de $x^2$ sur $[-1\,;\,2]$`, prompt: r`Pour $f(x)=x^2$ sur $[-1\,;\,2]$, le maximum est atteint en $x=$ ... (répondre par un nombre).`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 4 },
-    { title: r`Conditions d'extremum et convexité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Si $f$ est dérivable sur un intervalle ouvert et $f'(c)=0$, alors $f$ admet un extremum local en $c$.`, r`Si $f$ admet un extremum local en $c$ intérieur à son domaine et est dérivable en $c$, alors $f'(c)=0$.`, r`Si $f$ est convexe sur $I$, tout minimum local de $f$ sur $I$ est un minimum global.`, r`Pour $f$ convexe sur $[a\,;\,b]$, le maximum de $f$ est atteint en $a$ ou en $b$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
-    { title: r`Fonction avec $f'(0)=0$ sans extremum`, prompt: r`Parmi les fonctions suivantes, laquelle vérifie $f'(0)=0$ sans admettre d'extremum local en $0$ ?`, type: "qcm", options: [r`$x\mapsto x^2$`, r`$x\mapsto x^4$`, r`$x\mapsto \cos x$`, r`$x\mapsto x^3$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
-    { title: r`Maximum de $\ln x-x$`, prompt: r`Combien vaut le maximum de $f(x)=\ln x-x$ sur $]0\,;\,+\infty[$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 5 },
-    { title: r`Optimisation et stricte convexité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Une fonction strictement convexe sur $I$ et telle que $f'(c)=0$ admet en $c$ son unique maximum global.`, r`Une fonction strictement convexe sur $I$ et telle que $f'(c)=0$ admet en $c$ son unique minimum global.`, r`La fonction $x\mapsto x^3$ montre que la condition $f'(c)=0$ n'est pas suffisante pour obtenir un extremum.`, r`Sur un segment $[a\,;\,b]$, une fonction convexe atteint son maximum en $a$ ou en $b$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 5 },
-    { title: r`Maximum de $x^3-3x$ sur $[-2\,;\,2]$`, prompt: r`Combien vaut le maximum de $f(x)=x^3-3x$ sur $[-2\,;\,2]$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
-    { title: r`Synthèse sur l'optimisation`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Si $f$ est dérivable sur un intervalle ouvert et admet un extremum local en $c$, alors $f'(c)=0$.`, r`La réciproque de l'affirmation précédente est vraie.`, r`Si $f$ est convexe sur $I$, un minimum local de $f$ sur $I$ est un minimum global.`, r`Si $f$ est strictement convexe sur $I$ et $f'(c)=0$, alors $c$ est l'unique minimum global de $f$ sur $I$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
   ],
   "tle-derivation-convexite-p11-s0": [
     { title: r`Formule de la réciproque`, prompt: r`Si $f$ est dérivable, strictement monotone et $f'\neq0$ sur un intervalle $I$, que vaut $(f^{-1})'(y)$ pour $y\in f(I)$ ?`, type: "qcm", options: [r`$f'\big(f^{-1}(y)\big)$`, r`$\dfrac{1}{f'\big(f^{-1}(y)\big)}$`, r`$-\dfrac{1}{f'\big(f^{-1}(y)\big)}$`, r`$\dfrac{1}{f'(y)}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -1125,6 +839,182 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Minimum sur un intervalle ouvert`, prompt: r`Sur $I=]1\,;\,+\infty[$, la fonction $f(x)=x^2$ admet-elle un minimum global ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
     { title: r`Critère de minimum global et tangente`, prompt: r`Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Si $f$ est convexe et dérivable sur $I$ et si $f'(c)=0$ avec $c$ intérieur à $I$, alors $f(x)\geq f(c)$ pour tout $x\in I$.`, r`Si $f$ est convexe et dérivable sur $I$ et si $c$ est une borne de $I$, alors $f'(c)=0$ est nécessaire pour que $f(c)$ soit le minimum global.`, r`Pour $f(x)=x^2-4x+1$ sur $\mathbb{R}$, le minimum global est atteint en $x=2$ et vaut $-3$.`, r`La fonction $x\mapsto x+\dfrac{a}{x}$ pour $a>0$ admet un minimum global sur $]0\,;\,+\infty[$, égal à $2\sqrt a$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
     { title: r`Synthèse sur la convexité et le minimum global`, prompt: r`Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Si $f$ est convexe et dérivable sur un intervalle ouvert $I$ et s'il existe $c\in I$ tel que $f'(c)=0$, alors $f(c)$ est le minimum global de $f$ sur $I$.`, r`Si $f$ est convexe et dérivable sur $I$ et si $f(c)$ est le minimum global avec $c$ intérieur à $I$, alors $f'(c)=0$.`, r`Si $f$ est convexe et dérivable sur $I$ et si $c$ est une borne de $I$, alors $f(c)$ est nécessairement le minimum global de $f$ sur $I$.`, r`Pour $f(x)=x^2$ sur $[1\,;\,2]$, le minimum global est atteint en $1$ et $f'(1)=2\neq0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "tle-exponentielle-p10-s2": [
+    { title: r`Minimum de $x\mapsto\mathrm{e}^x-x$`, prompt: r`Quelle est la valeur du minimum de la fonction $f(x)=\mathrm{e}^x-x$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Inégalité $\mathrm{e}^x\ge1+x$`, prompt: r`Pour tout réel $x$, on a :`, type: "qcm", options: [r`$\mathrm{e}^x\ge1-x$`, r`$\mathrm{e}^x\ge1+x$`, r`$\mathrm{e}^x\ge x$`, r`$\mathrm{e}^x\ge1+x+x^2$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Validité de $\mathrm{e}^x\ge1+x$`, prompt: r`A-t-on $\mathrm{e}^x\ge1+x$ pour tout réel $x$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
+    { title: r`Équation $\mathrm{e}^x=1+x$`, prompt: r`Quelle est l'unique solution de l'équation $\mathrm{e}^x=1+x$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
+    { title: r`Cas d'égalité dans $\mathrm{e}^x\ge1+x$`, prompt: r`Il y a égalité dans $\mathrm{e}^x\ge1+x$ si et seulement si :`, type: "qcm", options: [r`$x=1$`, r`$x=0$`, r`$x=-1$`, r`$x=\mathrm{e}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Valeur de $\mathrm{e}^x+\mathrm{e}^{-x}$ en $0$`, prompt: r`Quelle est la valeur de $\mathrm{e}^x+\mathrm{e}^{-x}$ lorsque $x=0$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Inégalité d'ordre $2$ pour $x\ge0$`, prompt: r`Pour tout réel $x\ge0$, on a :`, type: "qcm", options: [r`$\mathrm{e}^x\le1+x$`, r`$\mathrm{e}^x\le1+x+\frac{x^2}{2}$`, r`$\mathrm{e}^x\ge1+x+\frac{x^2}{2}$`, r`$\mathrm{e}^x=1+x+\frac{x^2}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Majoration par $\frac{1}{1-x}$`, prompt: r`A-t-on $\mathrm{e}^x\le\frac{1}{1-x}$ pour tout réel $x<1$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
+    { title: r`Trois inégalités classiques`, prompt: r`Cocher les inégalités vraies sur tout leur domaine indiqué.`, type: "multi", options: [r`pour tout réel $x$, $\mathrm{e}^x\ge1+x$`, r`pour tout réel $x\ge0$, $\mathrm{e}^x\ge1+x+\frac{x^2}{2}$`, r`pour tout réel $x<1$, $\mathrm{e}^x\le\frac{1}{1-x}$`, r`pour tout réel $x$, $\mathrm{e}^x\ge1+x+\frac{x^2}{2}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Énoncé de la convexité de $\exp$`, prompt: r`L'inégalité de convexité de la fonction exponentielle s'écrit, pour tous réels $x,y$ et tout $t\in[0,1]$ :`, type: "qcm", options: [r`$\mathrm{e}^{tx+(1-t)y}\ge t\,\mathrm{e}^x+(1-t)\,\mathrm{e}^y$`, r`$\mathrm{e}^{tx+(1-t)y}=t\,\mathrm{e}^x+(1-t)\,\mathrm{e}^y$`, r`$\mathrm{e}^{tx+(1-t)y}\le t\,\mathrm{e}^x+(1-t)\,\mathrm{e}^y$`, r`$\mathrm{e}^{tx+(1-t)y}\le\mathrm{e}^{tx}+\mathrm{e}^{(1-t)y}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Limite de $\frac{\mathrm{e}^x+\mathrm{e}^{-x}-2}{x^2}$`, prompt: r`Quelle est la limite $\lim_{x\to0}\frac{\mathrm{e}^x+\mathrm{e}^{-x}-2}{x^2}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Conséquence de la convexité`, prompt: r`En prenant $y=-x$ et $t=\frac12$ dans l'inégalité de convexité de $\exp$, on obtient :`, type: "qcm", options: [r`$\mathrm{e}^x+\mathrm{e}^{-x}\le2$`, r`$\mathrm{e}^x+\mathrm{e}^{-x}\ge2$`, r`$\mathrm{e}^x+\mathrm{e}^{-x}\ge1$`, r`$\mathrm{e}^x+\mathrm{e}^{-x}=2$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Inégalité au milieu`, prompt: r`A-t-on $\mathrm{e}^{(x+y)/2}\le\frac{\mathrm{e}^x+\mathrm{e}^y}{2}$ pour tous réels $x$ et $y$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Synthèse sur les inégalités et la convexité`, prompt: r`Cocher les affirmations vraies sur les inégalités de l'exponentielle.`, type: "multi", options: [r`pour tous réels $x,y$ et tout $t\in[0,1]$, $\mathrm{e}^{tx+(1-t)y}\le t\,\mathrm{e}^x+(1-t)\,\mathrm{e}^y$`, r`pour tous réels $x,y$, $\mathrm{e}^{(x+y)/2}\le\frac{\mathrm{e}^x+\mathrm{e}^y}{2}$`, r`pour tout réel $x$, $\mathrm{e}^x+\mathrm{e}^{-x}\ge2$`, r`pour tout réel $x$, $\mathrm{e}^x\ge1+x+\frac{x^2}{2}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Limite de $\frac{1+x}{\mathrm{e}^x}$ en $+\infty$`, prompt: r`Quelle est la limite $\lim_{x\to+\infty}\frac{1+x}{\mathrm{e}^x}$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 4 },
+    { title: r`Limite de $\frac{\mathrm{e}^{2x}+\mathrm{e}^{-2x}-2}{x^2}$`, prompt: r`Quelle est la limite $\lim_{x\to0}\frac{\mathrm{e}^{2x}+\mathrm{e}^{-2x}-2}{x^2}$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Majoration $\mathrm{e}^x\le\frac{1}{1-x}$`, prompt: r`Pour tout réel $x<1$, laquelle de ces inégalités est vraie ?`, type: "qcm", options: [r`$\mathrm{e}^x\le\frac{1}{1-x}$`, r`$\mathrm{e}^x\ge\frac{1}{1-x}$`, r`$\mathrm{e}^x\le1-x$`, r`$\mathrm{e}^x=\frac{1}{1-x}$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Domaine de l'inégalité d'ordre $2$`, prompt: r`A-t-on $\mathrm{e}^x\ge1+x+\frac{x^2}{2}$ pour tout réel $x$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Synthèse finale sur les inégalités`, prompt: r`Cocher les inégalités vraies sur tout leur domaine indiqué.`, type: "multi", options: [r`pour tout réel $x$, $\mathrm{e}^x\ge1+x$`, r`pour tout réel $x<1$, $\mathrm{e}^x\le\frac{1}{1-x}$`, r`pour tous réels $x,y$ et tout $t\in[0,1]$, $\mathrm{e}^{tx+(1-t)y}\le t\,\mathrm{e}^x+(1-t)\,\mathrm{e}^y$`, r`pour tout réel $x$, $\mathrm{e}^x\ge1+x+\frac{x^2}{2}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Limite de $\frac{\mathrm{e}^{3x}-1-3x-\frac{9x^2}{2}}{x^3}$`, prompt: r`Quelle est la limite $\lim_{x\to0}\frac{\mathrm{e}^{3x}-1-3x-\frac{9x^2}{2}}{x^3}$ ?`, type: "numeric", answer: { type: "numeric", value: 4.5 }, difficulty: 6 },
+  ],
+  "tle-derivation-convexite-p10-s0": [
+    { title: r`Dérivée de $u^n$`, prompt: r`La dérivée de $u^n$ (pour $n\in\mathbb{N}^*$) est :`, type: "qcm", options: [r`$n\,u^{n-1}$`, r`$n\,u'\,u^n$`, r`$n\,u'\,u^{n-1}$`, r`$u'\,u^{n-1}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Dérivée de $e^{2x}$`, prompt: r`Combien vaut la dérivée de $x\mapsto e^{2x}$ ?`, type: "qcm", options: [r`$e^{2x}$`, r`$2e^{2x}$`, r`$2xe^{2x}$`, r`$e^{2x+1}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Nombre dérivé de $\sqrt{x}$ en $4$`, prompt: r`Soit $f(x)=\sqrt{x}$ pour $x>0$. Combien vaut $f'(4)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 1 },
+    { title: r`Dérivée de $\sin u$`, prompt: r`Vrai ou faux : si $u$ est dérivable, alors $(\sin u)'=u'\cos u$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Dérivée de $\cos(3x)$`, prompt: r`Combien vaut la dérivée de $x\mapsto\cos(3x)$ ?`, type: "qcm", options: [r`$3\sin(3x)$`, r`$\sin(3x)$`, r`$-3\sin(3x)$`, r`$-3\cos(3x)$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Dérivée de $(3x+1)^4$`, prompt: r`Combien vaut la dérivée de $x\mapsto(3x+1)^4$ ?`, type: "qcm", options: [r`$(3x+1)^3$`, r`$12(3x+1)^3$`, r`$4(3x+1)^3$`, r`$12(3x+1)^4$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Dérivée de $\sqrt{2x+1}$ en $0$`, prompt: r`Soit $f(x)=\sqrt{2x+1}$ pour $x>-\frac{1}{2}$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Dérivée de $\frac{1}{x^2+1}$`, prompt: r`Combien vaut la dérivée de $x\mapsto\frac{1}{x^2+1}$ ?`, type: "qcm", options: [r`$\frac{2x}{(x^2+1)^2}$`, r`$-\frac{1}{(x^2+1)^2}$`, r`$-\frac{2x}{x^2+1}$`, r`$-\frac{2x}{(x^2+1)^2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Dérivée de $e^u$`, prompt: r`Vrai ou faux : si $u$ est dérivable, alors $(e^u)'=u\,e^u$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Dérivée de $\ln(x^2+1)$ en $1$`, prompt: r`Soit $f(x)=\ln(x^2+1)$. Combien vaut $f'(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Dérivée de $\sin(x^2)$`, prompt: r`Combien vaut la dérivée de $x\mapsto\sin(x^2)$ ?`, type: "qcm", options: [r`$\cos(x^2)$`, r`$2x\cos(x^2)$`, r`$2x\sin(x^2)$`, r`$-2x\cos(x^2)$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Dérivée de $\sqrt{x^2+3}$ en $1$`, prompt: r`Soit $f(x)=\sqrt{x^2+3}$. Combien vaut $f'(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 3 },
+    { title: r`Dérivée de $(x^2+1)^5$ en $1$`, prompt: r`Soit $f(x)=(x^2+1)^5$. Combien vaut $f'(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 160 }, difficulty: 4 },
+    { title: r`Condition de définition de $(\sqrt u)'$`, prompt: r`La formule $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$ s'applique lorsque $u$ est strictement ... (répondre par un mot).`, type: "short", answer: { type: "short", accepted: ["positive"] }, difficulty: 4 },
+    { title: r`Formules de dérivation composée`, prompt: r`Parmi les formules suivantes, lesquelles sont correctes ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$(e^u)'=u'e^u$.`, r`$(\cos u)'=u'\sin u$.`, r`$\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$.`, r`$(\tan u)'=u'(1+\tan^2 u)$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Dérivée de $\ln(\cos x)$`, prompt: r`Sur un intervalle où $\cos x>0$, combien vaut la dérivée de $x\mapsto\ln(\cos x)$ ?`, type: "qcm", options: [r`$-\tan x$`, r`$\tan x$`, r`$-\frac{1}{\cos x}$`, r`$\frac{1}{\cos x}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Dérivée de $\frac{1}{(x^2+1)^2}$ en $1$`, prompt: r`Soit $f(x)=\frac{1}{(x^2+1)^2}$. Combien vaut $f'(1)$ ?`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 5 },
+    { title: r`Dérivées composées : vrai ou faux`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $n\in\mathbb{N}^*$, $(u^n)'=n\,u^{n-1}$.`, r`Si $u>0$, alors $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$.`, r`Si $u\ne0$, alors $\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$.`, r`$(\cos u)'=u'\sin u$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 5 },
+    { title: r`Dérivée de $\sin\left(\frac{1}{x}\right)$`, prompt: r`Pour $x\ne0$, combien vaut la dérivée de $x\mapsto\sin\left(\frac{1}{x}\right)$ ?`, type: "qcm", options: [r`$-\frac{\cos(1/x)}{x^2}$`, r`$\frac{\cos(1/x)}{x^2}$`, r`$-\frac{\sin(1/x)}{x^2}$`, r`$\frac{1}{x^2}\sin\left(\frac{1}{x}\right)$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Conditions d'application des formules`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`La formule $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$ s'applique lorsque $u>0$.`, r`La formule $(u^n)'=n\,u'\,u^{n-1}$ pour $n<0$ exige $u\ne0$.`, r`La formule $(\ln u)'=\frac{u'}{u}$ s'applique pour $u\ge0$.`, r`Là où $\cos u\ne0$, on a $(\tan u)'=\frac{u'}{\cos^2 u}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "tle-derivation-convexite-p10-s1": [
+    { title: r`Dérivée seconde de $x^5$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto x^5$ ?`, type: "qcm", options: [r`$5x^4$`, r`$20x^3$`, r`$20x^4$`, r`$4x^3$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Dérivée seconde de $\sin x$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto\sin x$ ?`, type: "qcm", options: [r`$\sin x$`, r`$\cos x$`, r`$-\sin x$`, r`$-\cos x$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Dérivée seconde de $\ln x$ en $1$`, prompt: r`Soit $f(x)=\ln x$ pour $x>0$. Combien vaut $f''(1)$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`Dérivée seconde de $\cos x$`, prompt: r`Vrai ou faux : la dérivée seconde de $x\mapsto\cos x$ est $-\cos x$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Dérivée seconde de $e^{3x}$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto e^{3x}$ ?`, type: "qcm", options: [r`$3e^{3x}$`, r`$9e^{3x}$`, r`$6e^{3x}$`, r`$e^{3x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Dérivée seconde de $\frac{1}{x}$`, prompt: r`Pour $x\ne0$, combien vaut la dérivée seconde de $x\mapsto\frac{1}{x}$ ?`, type: "qcm", options: [r`$-\frac{1}{x^2}$`, r`$\frac{1}{x^2}$`, r`$\frac{2}{x^3}$`, r`$-\frac{2}{x^3}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Dérivée seconde de $x^4$ en $1$`, prompt: r`Soit $f(x)=x^4$. Combien vaut $f''(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 2 },
+    { title: r`Dérivée seconde de $\cos x$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto\cos x$ ?`, type: "qcm", options: [r`$-\cos x$`, r`$\cos x$`, r`$-\sin x$`, r`$\sin x$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Signe de $(\sqrt{x})''$`, prompt: r`Vrai ou faux : pour $x>0$, $(\sqrt{x})''=\frac{1}{4x\sqrt{x}}$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Dérivée seconde de $e^{2x}$ en $0$`, prompt: r`Soit $f(x)=e^{2x}$. Combien vaut $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
+    { title: r`Dérivée seconde de $\tan x$`, prompt: r`Là où $\cos x\ne0$, combien vaut la dérivée seconde de $x\mapsto\tan x$ ?`, type: "qcm", options: [r`$\frac{2\sin x}{\cos^3 x}$`, r`$\frac{1}{\cos^2 x}$`, r`$\frac{2\sin x}{\cos^2 x}$`, r`$-\frac{2\sin x}{\cos^3 x}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Dérivée seconde de $\ln x$ en $2$`, prompt: r`Soit $f(x)=\ln x$ pour $x>0$. Combien vaut $f''(2)$ ?`, type: "numeric", answer: { type: "numeric", value: -0.25 }, difficulty: 3 },
+    { title: r`Dérivée seconde de $\sqrt{x}$ en $4$`, prompt: r`Soit $f(x)=\sqrt{x}$ pour $x>0$. Combien vaut $f''(4)$ ?`, type: "numeric", answer: { type: "numeric", value: -0.03125 }, difficulty: 4 },
+    { title: r`Signe de la dérivée seconde de $\sqrt{x}$`, prompt: r`Sur $]0,+\infty[$, la dérivée seconde de $x\mapsto\sqrt{x}$ est de signe ... (répondre par un mot : positif ou négatif).`, type: "short", answer: { type: "short", accepted: ["négatif"] }, difficulty: 4 },
+    { title: r`Dérivées secondes usuelles`, prompt: r`Parmi les formules suivantes, lesquelles sont correctes ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$(e^{ax})''=a^2 e^{ax}$.`, r`$(\ln x)''=\frac{1}{x^2}$ pour $x>0$.`, r`$(\cos x)''=-\cos x$.`, r`$\left(\frac{1}{x}\right)''=\frac{2}{x^3}$ pour $x\ne0$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Dérivée seconde de $e^{x^2}$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto e^{x^2}$ ?`, type: "qcm", options: [r`$2(1+2x^2)e^{x^2}$`, r`$2e^{x^2}$`, r`$4x^2e^{x^2}$`, r`$(2+4x)e^{x^2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Dérivée seconde de $\tan x$ en $\frac{\pi}{4}$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto\tan x$ en $x=\frac{\pi}{4}$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Dérivées secondes : vrai ou faux`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $n\ge2$, $(x^n)''=n(n-1)x^{n-2}$.`, r`$(\sin x)''=-\sin x$.`, r`Pour $x>0$, $(\ln x)''=-\frac{1}{x^2}$.`, r`Pour $x>0$, $(\sqrt{x})''=\frac{1}{4x\sqrt{x}}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Dérivée seconde de $x\sin x$`, prompt: r`Combien vaut la dérivée seconde de $x\mapsto x\sin x$ ?`, type: "qcm", options: [r`$-\sin x$`, r`$2\sin x+x\cos x$`, r`$-x\sin x$`, r`$2\cos x-x\sin x$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Formules de dérivées secondes`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$(e^{ax})''=a^2 e^{ax}$ pour tout réel $a$.`, r`$(\tan x)''=\frac{2\sin x}{\cos^3 x}$ là où $\cos x\ne0$.`, r`Pour $x>0$, $(\ln x)''=\frac{1}{x^2}$.`, r`Pour $x\ne0$, $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "tle-derivation-convexite-p10-s2": [
+    { title: r`Définition de la convexité`, prompt: r`Une fonction $f$ est convexe sur $I$ si et seulement si, pour tous $a,b\in I$ et $t\in[0\,;\,1]$ :`, type: "qcm", options: [r`$f((1-t)a+tb)\le(1-t)f(a)+tf(b)$`, r`$f((1-t)a+tb)\ge(1-t)f(a)+tf(b)$`, r`$f((1-t)a+tb)=(1-t)f(a)+tf(b)$`, r`$f(ta+(1-t)b)\le t f(a)+(1-t)f(b)$ avec $t\notin[0\,;\,1]$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Définition de la concavité`, prompt: r`Une fonction $f$ est concave sur $I$ si et seulement si, pour tous $a,b\in I$ et $t\in[0\,;\,1]$ :`, type: "qcm", options: [r`$f((1-t)a+tb)\le(1-t)f(a)+tf(b)$`, r`$f((1-t)a+tb)=(1-t)f(a)+tf(b)$`, r`$f((1-t)a+tb)<(1-t)f(a)+tf(b)$`, r`$f((1-t)a+tb)\ge(1-t)f(a)+tf(b)$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Dérivée seconde de $x^2$`, prompt: r`Soit $f(x)=x^2$. Combien vaut $f''(x)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Critère de convexité`, prompt: r`Vrai ou faux : si $f''(x)\ge0$ pour tout $x\in I$, alors $f$ est convexe sur $I$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Signe de la dérivée seconde d'une fonction convexe`, prompt: r`Si $f$ est deux fois dérivable et convexe sur $I$, alors sur $I$ :`, type: "qcm", options: [r`$f''(x)\ge0$`, r`$f''(x)\le0$`, r`$f''(x)=0$`, r`$f''(x)<0$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Convexité de $x^3$ sur les réels négatifs`, prompt: r`Sur $]-\infty,0[$, la fonction $x\mapsto x^3$ est :`, type: "qcm", options: [r`convexe`, r`concave`, r`ni convexe ni concave`, r`affine`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Dérivée seconde de $x^2-4x+1$`, prompt: r`Soit $f(x)=x^2-4x+1$. Combien vaut $f''(x)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Fonction de dérivée seconde nulle`, prompt: r`Si $f''(x)=0$ pour tout $x\in I$, alors $f$ est ... sur $I$.`, type: "qcm", options: [r`constante`, r`affine`, r`strictement croissante`, r`strictement convexe`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Convexité stricte et signe de $f''$`, prompt: r`Vrai ou faux : si $f''(x)\ge0$ sur $I$, alors $f$ est strictement convexe sur $I$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Dérivée seconde de $x^3$ en $1$`, prompt: r`Soit $f(x)=x^3$. Combien vaut $f''(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 3 },
+    { title: r`Critère de concavité`, prompt: r`Soit $f$ deux fois dérivable sur $I$. $f$ est concave sur $I$ si et seulement si :`, type: "qcm", options: [r`$f''(x)\ge0$ sur $I$`, r`$f''(x)\le0$ sur $I$`, r`$f''(x)=0$ sur $I$`, r`$f'(x)\ge0$ sur $I$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Dérivée seconde de $\ln x$ en $1$`, prompt: r`Soit $f(x)=\ln x$ pour $x>0$. Combien vaut $f''(1)$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 3 },
+    { title: r`Dérivée seconde de $x^3-3x$ en $2$`, prompt: r`Soit $f(x)=x^3-3x$. Combien vaut $f''(2)$ ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 4 },
+    { title: r`Position de la corde`, prompt: r`Si $f$ est convexe sur $I$, pour tous $a,b\in I$ et $t\in[0\,;\,1]$, on a $f((1-t)a+tb)\le(1-t)f(a)+tf(b)$. La corde est alors située ... de la courbe (répondre par un mot : au-dessus ou en-dessous).`, type: "short", answer: { type: "short", accepted: ["au-dessus"] }, difficulty: 4 },
+    { title: r`Critères de convexité et de concavité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Si $f''\ge0$ sur $I$, alors $f$ est convexe sur $I$.`, r`Si $f$ est convexe sur $I$, la corde entre deux points de sa courbe est en dessous de la courbe.`, r`Si $f$ est concave sur $I$, alors $f''\le0$ sur $I$ (lorsque $f$ est deux fois dérivable).`, r`Si $f''=0$ sur $I$, alors $f$ est affine sur $I$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Conséquence de $f''=0$`, prompt: r`Si $f''(x)=0$ pour tout $x$ de l'intervalle $I$, alors :`, type: "qcm", options: [r`$f$ est constante sur $I$`, r`$f$ est affine sur $I$`, r`$f$ est strictement croissante sur $I$`, r`$f$ est strictement convexe sur $I$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Inégalité de convexité avec $t=0{,}25$`, prompt: r`Soit $f(x)=x^2$. On prend $a=0$, $b=4$ et $t=0{,}25$. Combien vaut $(1-t)f(a)+t f(b)$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Fonctions convexes sur $\mathbb{R}$`, prompt: r`Parmi les fonctions suivantes, lesquelles sont convexes sur l'intervalle indiqué ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$x\mapsto x^2$ sur $\mathbb{R}$`, r`$x\mapsto e^x$ sur $\mathbb{R}$`, r`$x\mapsto\ln x$ sur $]0,+\infty[$`, r`$x\mapsto x^4$ sur $\mathbb{R}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Nature de $x^4$`, prompt: r`La fonction $f(x)=x^4$ est :`, type: "qcm", options: [r`convexe sur $\mathbb{R}$`, r`concave sur $\mathbb{R}$`, r`ni convexe ni concave sur $\mathbb{R}$`, r`affine sur $\mathbb{R}$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Synthèse sur la convexité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Une fonction deux fois dérivable sur $I$ est convexe si et seulement si $f''\ge0$ sur $I$.`, r`Une fonction deux fois dérivable sur $I$ est concave si et seulement si $f''\le0$ sur $I$.`, r`Si $f''=0$ sur $I$, alors $f$ est constante sur $I$.`, r`La fonction $x\mapsto x^3$ est concave sur $]-\infty,0[$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "tle-derivation-convexite-p10-s3": [
+    { title: r`Inégalité des tangentes pour une fonction convexe`, prompt: r`Si $f$ est convexe et dérivable sur $I$, alors pour tous $a,x\in I$ :`, type: "qcm", options: [r`$f(x)\ge f(a)+f'(a)(x-a)$`, r`$f(x)\le f(a)+f'(a)(x-a)$`, r`$f(x)=f(a)+f'(a)(x-a)$`, r`$f(x)\ge f(a)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Inégalité des tangentes pour une fonction concave`, prompt: r`Si $f$ est concave et dérivable sur $I$, alors pour tous $a,x\in I$ :`, type: "qcm", options: [r`$f(x)\ge f(a)+f'(a)(x-a)$`, r`$f(x)=f(a)+f'(a)(x-a)$`, r`$f(x)\ge f(a)$`, r`$f(x)\le f(a)+f'(a)(x-a)$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Ordonnée à l'origine d'une tangente`, prompt: r`La tangente à la parabole $y=x^2$ au point d'abscisse $1$ a pour équation $y=2x+b$. Combien vaut $b$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`Position de la courbe convexe et de ses tangentes`, prompt: r`Vrai ou faux : si $f$ est convexe et dérivable, alors sa courbe est au-dessus de chacune de ses tangentes. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Équation de la tangente à une parabole`, prompt: r`L'équation de la tangente à la courbe de $f(x)=x^2$ au point d'abscisse $1$ est :`, type: "qcm", options: [r`$y=2x-1$`, r`$y=2x+1$`, r`$y=x-1$`, r`$y=x^2-1$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Inégalité de la corde pour une fonction convexe`, prompt: r`Si $f$ est convexe sur $I$, $a<b$ et $x\in[a\,;\,b]$, alors :`, type: "qcm", options: [r`$f(x)\ge f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$`, r`$f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$`, r`$f(x)=f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$`, r`$f(x)\le f(a)$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Ordonnée d'une corde en $x=1$`, prompt: r`Soit $f(x)=x^2$. Pour $a=0$, $b=2$ et $x=1$, combien vaut $f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Pentes des cordes pour une fonction convexe`, prompt: r`Si $f$ est convexe et $a<b<c$, alors :`, type: "qcm", options: [r`$\frac{f(b)-f(a)}{b-a}\ge\frac{f(c)-f(b)}{c-b}$`, r`$\frac{f(b)-f(a)}{b-a}=\frac{f(c)-f(b)}{c-b}$`, r`$\frac{f(b)-f(a)}{c-b}\ge\frac{f(c)-f(b)}{b-a}$`, r`$\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Inégalité renversée des tangentes`, prompt: r`Vrai ou faux : si $f$ est convexe sur $I$, alors pour tous $a,x\in I$, $f(x)\le f(a)+f'(a)(x-a)$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Tangente à $\sqrt{x}$ évaluée en $9$`, prompt: r`Soit $f(x)=\sqrt{x}$. Combien vaut l'ordonnée de la tangente à la courbe en $x=4$, évaluée en $x=9$ ?`, type: "numeric", answer: { type: "numeric", value: 3.25 }, difficulty: 3 },
+    { title: r`Croissance des pentes des cordes`, prompt: r`Si $f$ est convexe et $a<b<c$, alors :`, type: "qcm", options: [r`$\frac{f(b)-f(a)}{b-a}\ge\frac{f(c)-f(b)}{c-b}$`, r`$\frac{f(b)-f(a)}{b-a}=\frac{f(c)-f(b)}{c-b}$`, r`$\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$`, r`$\frac{f(b)-f(a)}{c-b}\le\frac{f(c)-f(b)}{b-a}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Pente d'une corde pour $x^3$`, prompt: r`Soit $f(x)=x^3$. Combien vaut $\frac{f(2)-f(1)}{2-1}$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
+    { title: r`Tangente à $e^x$ évaluée en $1$`, prompt: r`Soit $f(x)=e^x$. La tangente en $0$ a pour équation $y=1+x$. Combien vaut cette expression en $x=1$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Comparer deux pentes de cordes`, prompt: r`Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}$ est ... à $\frac{f(c)-f(b)}{c-b}$ (répondre par un mot : inférieure ou supérieure).`, type: "short", answer: { type: "short", accepted: ["inférieure"] }, difficulty: 4 },
+    { title: r`Tangentes, cordes et pentes`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Si $f$ est convexe sur $I$, alors pour tous $a,x\in I$, $f(x)\ge f(a)+f'(a)(x-a)$.`, r`Si $f$ est concave sur $I$, alors pour tous $a,x\in I$, $f(x)\le f(a)+f'(a)(x-a)$.`, r`Si $f$ est convexe sur $I$, $a<b$ et $x\in[a\,;\,b]$, alors $f(x)\ge f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$.`, r`Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Inégalité $e^x\ge x+1$ par la tangente`, prompt: r`Soit $f(x)=e^x$. La tangente à la courbe en $0$ a pour équation $y=x+1$. Quelle inégalité en résulte pour tout $x$ ?`, type: "qcm", options: [r`$e^x\le x+1$`, r`$e^x\le1$`, r`$e^x\ge x+1$`, r`$e^x\le x$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Tangente à $x^2$ évaluée en $3$`, prompt: r`Soit $f(x)=x^2$. Combien vaut l'ordonnée de la tangente à la courbe en $x=2$, évaluée en $x=3$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 5 },
+    { title: r`Propriétés des tangentes et des cordes`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $f$ concave sur $I$, la courbe est en dessous de ses tangentes.`, r`Pour $f$ convexe sur $I$ et $a<b$, la corde entre $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe sur $[a\,;\,b]$.`, r`Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}\ge\frac{f(c)-f(b)}{c-b}$.`, r`Si $f$ est convexe sur $I$, alors $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x\in I$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Inégalité $\ln x\le x-1$ par la tangente`, prompt: r`Soit $f(x)=\ln x$ sur $]0,+\infty[$. La tangente à la courbe en $x=1$ a pour équation $y=x-1$. Quelle inégalité en résulte pour tout $x>0$ ?`, type: "qcm", options: [r`$\ln x\ge x-1$`, r`$\ln x\le x-1$`, r`$\ln x\le 1-x$`, r`$\ln x=x-1$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Synthèse sur les cordes et les pentes`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $f$ convexe et $a<b$, la corde joignant $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe sur $[a\,;\,b]$.`, r`Si $f$ est concave, pour $a<b$ et $x\in[a\,;\,b]$, $f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$.`, r`Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$.`, r`Si $f$ est convexe sur $I$, alors $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x\in I$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+  ],
+  "tle-derivation-convexite-p10-s4": [
+    { title: r`Définition d'un point d'inflexion`, prompt: r`Un point d'inflexion de la courbe représentative d'une fonction $f$ est un point où :`, type: "qcm", options: [r`la concavité de $f$ change de sens`, r`la dérivée $f'$ s'annule`, r`la fonction $f$ atteint un extremum`, r`la courbe admet une asymptote`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Point d'inflexion de $x^3$ à l'origine`, prompt: r`Pour $f(x)=x^3$, le point de la courbe d'abscisse $0$ est :`, type: "qcm", options: [r`un maximum local.`, r`un minimum local.`, r`un point d'inflexion.`, r`un point de rupture.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Dérivée seconde de $x^3$ en $0$`, prompt: r`Soit $f(x)=x^3$. Combien vaut $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
+    { title: r`Inflexion de $x^3$ en $0$`, prompt: r`Vrai ou faux : le point d'abscisse $0$ est un point d'inflexion de la courbe de $f(x)=x^3$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Dérivée seconde de $x^3$`, prompt: r`Soit $f(x)=x^3$. Combien vaut sa dérivée seconde $f''(x)$ ?`, type: "qcm", options: [r`$3x^2$`, r`$6x$`, r`$6x^2$`, r`$x^2$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Changement de convexité de $x^3$`, prompt: r`Sur $\mathbb{R}$, la fonction $f(x)=x^3$ change de convexité au point d'abscisse :`, type: "qcm", options: [r`$-1$`, r`$0$`, r`$1$`, r`aucun point`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Abscisse du point d'inflexion de $x^3-3x$`, prompt: r`Soit $f(x)=x^3-3x$. Combien vaut l'abscisse du point d'inflexion de sa courbe ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
+    { title: r`Condition suffisante d'inflexion`, prompt: r`Soit $f$ deux fois dérivable sur un intervalle $I$. Si $f''$ s'annule en changeant de signe en $a\in I$, alors la courbe de $f$ admet en $a$ :`, type: "qcm", options: [r`un maximum local.`, r`un minimum local.`, r`un point d'inflexion.`, r`une asymptote verticale.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Inflexion de $x^4$ en $0$`, prompt: r`Vrai ou faux : la courbe de $f(x)=x^4$ admet un point d'inflexion en $x=0$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Tangente à $x^3$ en $0$`, prompt: r`Pour $f(x)=x^3$, la tangente à la courbe au point d'abscisse $0$ a pour équation :`, type: "qcm", options: [r`$y=0$`, r`$y=x$`, r`$y=x^3$`, r`$y=3x$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Point d'inflexion de $x^3-6x^2+9x$`, prompt: r`Soit $f(x)=x^3-6x^2+9x$. Combien vaut l'abscisse du point d'inflexion de sa courbe ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Points d'inflexion de la courbe de $\sin x$`, prompt: r`La courbe de la fonction $f(x)=\sin x$ admet des points d'inflexion aux abscisses :`, type: "qcm", options: [r`$x=k\pi$, avec $k\in\mathbb{Z}$`, r`$x=\frac{\pi}{2}+k\pi$, avec $k\in\mathbb{Z}$`, r`$x=2k\pi$, avec $k\in\mathbb{Z}$`, r`aucune abscisse`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Point d'inflexion de $x e^x$`, prompt: r`Soit $f(x)=x e^x$ définie sur $\mathbb{R}$. Combien vaut l'abscisse du point d'inflexion de sa courbe ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 4 },
+    { title: r`La courbe de $x^3$ traverse sa tangente`, prompt: r`Au point d'abscisse $0$, la courbe de $f(x)=x^3$ ... sa tangente (répondre par un mot : traverse ou ne traverse pas).`, type: "short", answer: { type: "short", accepted: ["traverse"] }, difficulty: 4 },
+    { title: r`Propriétés des points d'inflexion`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Si $f$ est deux fois dérivable et admet un point d'inflexion en $a$, alors $f''(a)=0$.`, r`Si $f''(a)=0$, alors la courbe de $f$ admet un point d'inflexion en $a$.`, r`Un point d'inflexion correspond à un changement de signe de $f''$.`, r`La courbe de $f(x)=x^3$ admet un point d'inflexion à l'origine.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Fonction admettant un point d'inflexion en $0$`, prompt: r`Parmi les fonctions suivantes, laquelle admet un point d'inflexion en $x=0$ ?`, type: "qcm", options: [r`$x\mapsto x^2$`, r`$x\mapsto x^4$`, r`$x\mapsto \cos x$`, r`$x\mapsto \sin x$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Ordonnée du point d'inflexion de $x^3-3x^2+4$`, prompt: r`Soit $f(x)=x^3-3x^2+4$. Combien vaut l'ordonnée du point d'inflexion de sa courbe ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Inflexion, concavité et tangente`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`En un point d'inflexion, la courbe traverse sa tangente.`, r`Pour $f(x)=x^3$, la courbe est concave sur $]-\infty,0[$ et convexe sur $]0,+\infty[$.`, r`Si $f''(a)=0$ sans changement de signe, alors la courbe admet un point d'inflexion en $a$.`, r`La courbe de $f(x)=\sin x$ admet des points d'inflexion aux abscisses $k\pi$, avec $k\in\mathbb{Z}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Pente de la tangente au point d'inflexion`, prompt: r`Soit $f(x)=x^3-3x^2+4$. Combien vaut le coefficient directeur de la tangente à la courbe au point d'inflexion ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 6 },
+    { title: r`Synthèse sur les points d'inflexion`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Une fonction deux fois dérivable sur $I$ est convexe sur $I$ si et seulement si $f''\ge0$ sur $I$.`, r`Si $f''$ s'annule en changeant de signe en $a$, alors la courbe de $f$ admet un point d'inflexion en $a$.`, r`Un point d'inflexion est toujours un extremum local de $f$.`, r`Pour $f(x)=x^4$, l'origine n'est pas un point d'inflexion car $f''$ ne change pas de signe en $0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "tle-derivation-convexite-p10-s5": [
+    { title: r`Inégalité exponentielle de référence`, prompt: r`Pour tout réel $x$, la fonction exponentielle vérifie :`, type: "qcm", options: [r`$e^x\ge 1+x$`, r`$e^x\le 1+x$`, r`$e^x\ge 1-x$`, r`$e^x=x$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Majoration du logarithme par $x-1$`, prompt: r`Pour tout réel $x>0$, on a :`, type: "qcm", options: [r`$\ln x\le x-1$`, r`$\ln x\ge x-1$`, r`$\ln x\le 1-x$`, r`$\ln x\ge x$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Écart à l'inégalité exponentielle en $0$`, prompt: r`Soit $f(x)=e^x-(1+x)$. Combien vaut $f(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
+    { title: r`Inégalité $e^x\ge 1+x$`, prompt: r`Vrai ou faux : pour tout réel $x$, on a $e^x\ge 1+x$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Inégalité arithmético-géométrique`, prompt: r`Pour tous réels $a>0$ et $b>0$, on a :`, type: "qcm", options: [r`$\sqrt{ab}\le\frac{a+b}{2}$`, r`$\sqrt{ab}\ge\frac{a+b}{2}$`, r`$\frac{a+b}{2}\le a-b$`, r`$\sqrt{ab}\ge a+b$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Encadrement classique du logarithme`, prompt: r`Pour tout réel $x>0$, l'encadrement classique du logarithme est :`, type: "qcm", options: [r`$1-\frac{1}{x}\le\ln x\le x-1$`, r`$\ln x\le 1-\frac{1}{x}$`, r`$x-1\le\ln x\le 1-\frac{1}{x}$`, r`$\ln x\ge x-1$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Borne inférieure du logarithme en $2$`, prompt: r`Pour $x=2$, combien vaut la borne inférieure $1-\frac{1}{x}$ de l'encadrement du logarithme ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 2 },
+    { title: r`Majoration de $\ln(1+t)$`, prompt: r`Pour tout réel $t>-1$, on a $\ln(1+t)\le$ ... :`, type: "qcm", options: [r`$t-1$`, r`$\frac{t}{2}$`, r`$t$`, r`$-t$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Encadrement du cosinus`, prompt: r`Vrai ou faux : pour tout réel $x\ge0$, on a $\cos x\le 1-\frac{x^2}{2}$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Comparaison de $\sin x$, $x$ et $\tan x$`, prompt: r`Pour tout réel $x\in\left[0\,;\,\frac{\pi}{2}\right[$, on a :`, type: "qcm", options: [r`$\tan x\le x\le\sin x$`, r`$x\le\sin x\le\tan x$`, r`$\sin x\le x\le\tan x$`, r`$\sin x\le\tan x\le x$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Égalité dans $e^x\ge e\,x$`, prompt: r`Quel réel $x$ rend l'inégalité $e^x\ge e\,x$ une égalité ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Majoration de $e^x$ pour $x<1$`, prompt: r`Pour tout réel $x<1$, on a :`, type: "qcm", options: [r`$e^x\le 1-x$`, r`$e^x\le\frac{1}{1-x}$`, r`$e^x\le\frac{1}{1+x}$`, r`$e^x\le x-1$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Borne inférieure du cosinus en $1$`, prompt: r`Pour $x=1$, combien vaut $1-\frac{x^2}{2}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 4 },
+    { title: r`Cas d'égalité de $\ln(1+t)\le t$`, prompt: r`Dans l'inégalité $\ln(1+t)\le t$ valable pour $t>-1$, le cas d'égalité est $t=$ ... (répondre par un nombre).`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 4 },
+    { title: r`Inégalités classiques usuelles`, prompt: r`Parmi les inégalités suivantes, lesquelles sont vraies sur l'intervalle indiqué ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour tout $x\in\mathbb{R}$, $e^x\ge 1+x$.`, r`Pour tout $x>0$, $\ln x\le x-1$.`, r`Pour tout $a>0$ et $b>0$, $\sqrt{ab}\ge\frac{a+b}{2}$.`, r`Pour tout $x\ge0$, $\sin x\le x$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Majoration renforcée de l'exponentielle`, prompt: r`Pour tout réel $x\ge0$, on a :`, type: "qcm", options: [r`$e^x\le 1+x+\frac{x^2}{2}$`, r`$e^x\ge 1+x+\frac{x^2}{2}$`, r`$e^x\ge 1+x+x^2$`, r`$e^x\le 1-x+\frac{x^2}{2}$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Moyenne arithmétique de $2$ et $8$`, prompt: r`Pour $a=2$ et $b=8$, combien vaut la moyenne arithmétique $\frac{a+b}{2}$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 5 },
+    { title: r`Inégalités avec $\ln(1+x)$ et $\cos x$`, prompt: r`Parmi les inégalités suivantes, lesquelles sont vraies sur l'intervalle indiqué ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour tout $x\in\mathbb{R}$, $e^x\ge e\,x$.`, r`Pour tout $t>-1$, $\ln(1+t)\le t$.`, r`Pour tout $x\ge0$, $\ln(1+x)\ge x-\frac{x^2}{2}$.`, r`Pour tout $x\ge0$, $\cos x\le 1-\frac{x^2}{2}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Borne exponentielle en $2$`, prompt: r`Pour $x=2$, combien vaut $1+x+\frac{x^2}{2}$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 6 },
+    { title: r`Synthèse des inégalités classiques`, prompt: r`Parmi les inégalités suivantes, lesquelles sont vraies sur l'intervalle indiqué ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour tout $x>0$, $1-\frac{1}{x}\le\ln x\le x-1$.`, r`Pour tout $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$.`, r`Pour tout $x\in\mathbb{R}$, $\cos x\ge 1-\frac{x^2}{2}$.`, r`Pour tout $x\in\left[0\,;\,\frac{\pi}{2}\right[$, $x\le\sin x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
+  "tle-derivation-convexite-p10-s6": [
+    { title: r`Condition nécessaire d'extremum local`, prompt: r`Si $f$ est dérivable sur un intervalle ouvert $I$ et admet un extremum local en $c\in I$, alors :`, type: "qcm", options: [r`$f'(c)=0$`, r`$f''(c)=0$`, r`$f(c)=0$`, r`$f'(c)=1$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Minimum global de $x^2$`, prompt: r`Pour $f(x)=x^2$, l'unique minimum global sur $\mathbb{R}$ est atteint en :`, type: "qcm", options: [r`$x=-1$`, r`$x=0$`, r`$x=1$`, r`$x=2$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Minimum de $x^2-4x+3$`, prompt: r`Combien vaut le minimum de $f(x)=x^2-4x+3$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`La condition $f'(c)=0$ est-elle suffisante ?`, prompt: r`Vrai ou faux : si $f'(c)=0$, alors $f$ admet un extremum local en $c$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Nature de $x^3$ en $0$`, prompt: r`Pour $f(x)=x^3$, la fonction $f$ admet en $x=0$ :`, type: "qcm", options: [r`un minimum local`, r`un maximum local`, r`ni minimum ni maximum local`, r`un minimum global`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Minimum local d'une fonction convexe`, prompt: r`Si $f$ est convexe sur $I$, un minimum local de $f$ sur $I$ est :`, type: "qcm", options: [r`un minimum global`, r`un maximum global`, r`nécessairement un point d'inflexion`, r`seulement un minimum local, pas forcément global`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Maximum de $x^2$ sur $[0\,;\,2]$`, prompt: r`Combien vaut le maximum de $f(x)=x^2$ sur $[0\,;\,2]$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Localisation du maximum d'une fonction convexe`, prompt: r`Si $f$ est convexe sur $[a\,;\,b]$, son maximum est atteint :`, type: "qcm", options: [r`au milieu de $[a\,;\,b]$`, r`en $a$ ou en $b$`, r`uniquement au point où $f'$ s'annule`, r`en aucun point en général`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Minimum global d'une fonction strictement convexe`, prompt: r`Vrai ou faux : si $f$ est strictement convexe sur $I$ et $f'(c)=0$, alors $c$ est l'unique minimum global de $f$ sur $I$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
+    { title: r`Minimum de $x^2-2x+3$`, prompt: r`Pour $f(x)=x^2-2x+3$, le minimum global est atteint en :`, type: "qcm", options: [r`$x=-1$`, r`$x=0$`, r`$x=1$`, r`$x=2$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Valeur du minimum de $x^2-2x+3$`, prompt: r`Combien vaut le minimum de $f(x)=x^2-2x+3$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Conséquence de la stricte convexité`, prompt: r`Si $f$ est strictement convexe sur $I$ et $f'(c)=0$, alors :`, type: "qcm", options: [r`$c$ est l'unique minimum global de $f$ sur $I$`, r`$c$ est l'unique maximum global de $f$ sur $I$`, r`$f$ n'admet pas de minimum sur $I$`, r`$c$ est un point d'inflexion de la courbe de $f$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Minimum de $e^x-x$`, prompt: r`Combien vaut le minimum de $f(x)=e^x-x$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Abscisse du maximum de $x^2$ sur $[-1\,;\,2]$`, prompt: r`Pour $f(x)=x^2$ sur $[-1\,;\,2]$, le maximum est atteint en $x=$ ... (répondre par un nombre).`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 4 },
+    { title: r`Conditions d'extremum et convexité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Si $f$ est dérivable sur un intervalle ouvert et $f'(c)=0$, alors $f$ admet un extremum local en $c$.`, r`Si $f$ admet un extremum local en $c$ intérieur à son domaine et est dérivable en $c$, alors $f'(c)=0$.`, r`Si $f$ est convexe sur $I$, tout minimum local de $f$ sur $I$ est un minimum global.`, r`Pour $f$ convexe sur $[a\,;\,b]$, le maximum de $f$ est atteint en $a$ ou en $b$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
+    { title: r`Fonction avec $f'(0)=0$ sans extremum`, prompt: r`Parmi les fonctions suivantes, laquelle vérifie $f'(0)=0$ sans admettre d'extremum local en $0$ ?`, type: "qcm", options: [r`$x\mapsto x^2$`, r`$x\mapsto x^4$`, r`$x\mapsto \cos x$`, r`$x\mapsto x^3$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Maximum de $\ln x-x$`, prompt: r`Combien vaut le maximum de $f(x)=\ln x-x$ sur $]0\,;\,+\infty[$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 5 },
+    { title: r`Optimisation et stricte convexité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Une fonction strictement convexe sur $I$ et telle que $f'(c)=0$ admet en $c$ son unique maximum global.`, r`Une fonction strictement convexe sur $I$ et telle que $f'(c)=0$ admet en $c$ son unique minimum global.`, r`La fonction $x\mapsto x^3$ montre que la condition $f'(c)=0$ n'est pas suffisante pour obtenir un extremum.`, r`Sur un segment $[a\,;\,b]$, une fonction convexe atteint son maximum en $a$ ou en $b$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 5 },
+    { title: r`Maximum de $x^3-3x$ sur $[-2\,;\,2]$`, prompt: r`Combien vaut le maximum de $f(x)=x^3-3x$ sur $[-2\,;\,2]$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
+    { title: r`Synthèse sur l'optimisation`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Si $f$ est dérivable sur un intervalle ouvert et admet un extremum local en $c$, alors $f'(c)=0$.`, r`La réciproque de l'affirmation précédente est vraie.`, r`Si $f$ est convexe sur $I$, un minimum local de $f$ sur $I$ est un minimum global.`, r`Si $f$ est strictement convexe sur $I$ et $f'(c)=0$, alors $c$ est l'unique minimum global de $f$ sur $I$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
   ],
 };
 
@@ -6387,1219 +6277,6 @@ On remplace $x$ par $2$ : $T(2)=-2-1=-3$. La valeur cherchée est $-3$.
 
 > **Conclusion.** La bonne réponse est la proposition B : « $1+x\le e^x\le\frac{1}{1-x}$ pour tout $x\in[0\,;\,1[$ ».`,
   ],
-  "tle-derivation-convexite-p7-s0": [
-    r`**Étape 1 — Rappeler la dérivée de $\sin$.**
-Pour tout réel $x$, $(\sin x)'=\cos x$.
-
-**Étape 2 — Identifier la proposition correcte.**
-C'est la proposition A : « $f'(x)=\cos x$ ».
-
-**Étape 3 — Éliminer les autres propositions.**
-La proposition B est fausse : $-\cos x$ est la dérivée de $-\sin x$. La proposition C est fausse : $-\sin x$ est la dérivée de $\cos x$. La proposition D est fausse : $\tan x=\frac{\sin x}{\cos x}$ n'est pas la dérivée de $\sin$. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f'(x)=\cos x$ ».`,
-    r`**Étape 1 — Écrire la dérivée.**
-Pour $f(x)=\sin x$, on a $f'(x)=\cos x$ pour tout réel $x$.
-
-**Étape 2 — Évaluer en $\pi$.**
-$f'(\pi)=\cos\pi=-1$.
-
-**Étape 3 — Vérifier.**
-Sur $[0,\pi]$, $\sin$ croît puis décroît : sa dérivée s'annule en $\frac{\pi}{2}$ et vaut $-1$ en $\pi$. On rappelle que $\cos\pi=-1$ et que $\cos\frac{\pi}{2}=0$ : la dérivée change bien de signe sur $[0,\pi]$. Le résultat est cohérent.
-
-> **Conclusion.** La valeur est $\boxed{-1}$.`,
-    r`**Étape 1 — Rappeler la dérivée de $\cos$.**
-Pour tout réel $x$, $(\cos x)'=-\sin x$.
-
-**Étape 2 — Identifier la proposition correcte.**
-C'est la proposition B : « $f'(x)=-\sin x$ ».
-
-**Étape 3 — Éliminer les autres propositions.**
-La proposition A est fausse : $\sin x$ est la dérivée de $-\cos x$. La proposition C est fausse : $\cos x$ est la dérivée de $\sin x$. La proposition D est fausse : $-\cos x$ est la dérivée seconde de $\cos$, pas sa dérivée. Seule B convient.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $f'(x)=-\sin x$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-Pour tout réel $x$, $(\sin x)'=\cos x$ : A est vraie. Pour tout réel $x$, $(\cos x)'=-\sin x$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-Sur tout intervalle où $\tan$ est définie, $(\tan x)'=\frac{1}{\cos^2 x}$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : $(\tan x)'=\frac{1}{\cos^2 x}=1+\tan^2 x$, et non $1-\tan^2 x$.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\sin x)'=\cos x$ », B : « $(\cos x)'=-\sin x$ » et C : « $(\tan x)'=\frac{1}{\cos^2 x}$ ».`,
-    r`**Étape 1 — Écrire la dérivée.**
-Pour $f(x)=\cos x$, on a $f'(x)=-\sin x$ pour tout réel $x$.
-
-**Étape 2 — Évaluer en $0$.**
-$f'(0)=-\sin 0=0$.
-
-**Étape 3 — Vérifier.**
-La courbe de $\cos$ admet une tangente horizontale en $x=0$, car $\cos$ atteint son maximum $1$ en $0$. Le résultat est cohérent. On vérifie que $\sin 0=0$, donc $f'(0)=-\sin 0=0$. La fonction $\cos$ est paire et son maximum en $0$ confirme ce résultat.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Dériver $\tan$.**
-On a $\tan x=\frac{\sin x}{\cos x}$. En dérivant le quotient :
-$$\left(\frac{\sin x}{\cos x}\right)'=\frac{\cos x\cdot\cos x-\sin x\cdot(-\sin x)}{\cos^2 x}=\frac{\cos^2 x+\sin^2 x}{\cos^2 x}=\frac{1}{\cos^2 x}.$$
-
-**Étape 2 — Identifier la proposition correcte.**
-Comme $\frac{1}{\cos^2 x}=1+\tan^2 x$, c'est la proposition C : « $f'(x)=1+\tan^2 x$ ».
-
-**Étape 3 — Éliminer les autres propositions.**
-Les propositions A, B et D sont fausses : la dérivée de $\tan$ n'est ni $\frac{1}{\sin^2 x}$, ni $1-\tan^2 x$, ni $\cos^2 x$. Seule C convient.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $f'(x)=1+\tan^2 x$ ».`,
-    r`**Étape 1 — Vérifier A.**
-On a $\frac{1}{\cos^2 x}=\frac{\cos^2 x+\sin^2 x}{\cos^2 x}=1+\tan^2 x$ : A est vraie.
-
-**Étape 2 — Vérifier B et éliminer C.**
-Sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $\cos x>0$ donc $(\tan x)'=\frac{1}{\cos^2 x}>0$ : $\tan$ est strictement croissante, B est vraie. La proposition C est fausse : $\tan$ n'est pas définie en $\frac{\pi}{2}$ et n'est pas croissante sur $\mathbb{R}$ tout entier.
-
-**Étape 3 — Vérifier D.**
-Pour tout $x$ où $\tan$ est définie, $\cos x\ne0$ donc $\frac{1}{\cos^2 x}>0$ : D est vraie.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $\frac{1}{\cos^2 x}=1+\tan^2 x$ », B : « $\tan$ est strictement croissante sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ » et D : « Pour tout $x$ où $\tan$ est définie, $(\tan x)'=\frac{1}{\cos^2 x}>0$ ».`,
-    r`**Étape 1 — Écrire la dérivée.**
-Pour $f(x)=\tan x$, on a $f'(x)=\frac{1}{\cos^2 x}=1+\tan^2 x$.
-
-**Étape 2 — Évaluer en $0$.**
-$f'(0)=\frac{1}{\cos^2 0}=\frac{1}{1^2}=1$.
-
-**Étape 3 — Vérifier.**
-Avec l'autre forme : $1+\tan^2 0=1+0=1$. Les deux expressions donnent le même résultat. La tangente à la courbe de $\tan$ en $0$ a donc pour coefficient directeur $1$. On a bien $\cos 0=1$ et $\tan 0=0$.
-
-> **Conclusion.** La valeur est $\boxed{1}$.`,
-    r`**Étape 1 — Calculer la dérivée.**
-Sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $\cos x>0$ et $(\tan x)'=\frac{1}{\cos^2 x}>0$.
-
-**Étape 2 — Conclure sur la monotonie.**
-Une fonction dont la dérivée est strictement positive sur un intervalle y est strictement croissante. Donc $\tan$ est strictement croissante sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$. On peut aussi utiliser $(\tan x)'=1+\tan^2 x$ : sur cet intervalle, $\tan^2 x\ge0$, donc $f'(x)\ge1>0$.
-
-**Étape 3 — Répondre.**
-La réponse est « oui ».
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Écrire la dérivée.**
-Pour $f(x)=\sin x$, on a $f'(x)=\cos x$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{3}$.**
-$f'\left(\frac{\pi}{3}\right)=\cos\left(\frac{\pi}{3}\right)=\frac12=0.5$.
-
-**Étape 3 — Vérifier.**
-La valeur $\frac12$ est une valeur remarquable du cosinus. On vérifie que $\cos\frac{\pi}{3}=\frac12$ et que $\sin\frac{\pi}{3}=\frac{\sqrt3}{2}$. Le résultat est $0.5$.
-
-> **Conclusion.** La valeur est $\boxed{0.5}$.`,
-    r`**Étape 1 — Écrire la dérivée.**
-Pour $f(x)=\tan x$, on a $f'(x)=\frac{1}{\cos^2 x}$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{4}$.**
-On sait que $\cos\left(\frac{\pi}{4}\right)=\frac{\sqrt{2}}{2}$, donc $\cos^2\left(\frac{\pi}{4}\right)=\frac{2}{4}=\frac12$.
-
-**Étape 3 — Calculer.**
-$f'\left(\frac{\pi}{4}\right)=\frac{1}{\frac12}=2$. On vérifie avec l'autre forme : $1+\tan^2\left(\frac{\pi}{4}\right)=1+1^2=2$. On a bien $\tan\frac{\pi}{4}=1$ et $\cos\frac{\pi}{4}=\frac{\sqrt2}{2}$.
-
-> **Conclusion.** La valeur est $\boxed{2}$.`,
-    r`**Étape 1 — Rappeler le domaine de définition de $\tan$.**
-$\tan x=\frac{\sin x}{\cos x}$ est définie sur chaque intervalle $\left]-\frac{\pi}{2}+k\pi,\frac{\pi}{2}+k\pi\right[$ avec $k\in\mathbb{Z}$.
-
-**Étape 2 — Identifier la proposition correcte.**
-Sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $(\tan x)'=\frac{1}{\cos^2 x}>0$, donc $\tan$ est strictement croissante. C'est la proposition D : « $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ ».
-
-**Étape 3 — Éliminer les autres propositions.**
-La proposition A est fausse : $\tan$ n'est pas définie sur $\mathbb{R}$ et n'y est pas croissante. Les propositions B et C sont fausses : $\tan$ n'est pas définie en $\frac{\pi}{2}$, qui appartient à $[0,\pi]$ et à $]0,\pi[$. Seule D convient.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ ».`,
-    r`**Étape 1 — Vérifier A et éliminer B.**
-Pour tout réel $x$, $(\sin x)'=\cos x$ : A est vraie. La proposition B est fausse : $(\cos x)'=-\sin x$, et non $\sin x$.
-
-**Étape 2 — Vérifier C.**
-Sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $(\tan x)'=\frac{1}{\cos^2 x}=1+\tan^2 x$ : C est vraie.
-
-**Étape 3 — Vérifier D.**
-Sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $\cos x>0$ donc $(\tan x)'=\frac{1}{\cos^2 x}>0$ : $\tan$ est strictement croissante, D est vraie.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\sin x)'=\cos x$ pour tout réel $x$. », C : « $(\tan x)'=1+\tan^2 x$ sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$. » et D : « $\tan$ est strictement croissante sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$. ».`,
-    r`**Étape 1 — Écrire la dérivée.**
-Pour $f(x)=\tan x$, on a $f'(x)=\frac{1}{\cos^2 x}$.
-
-**Étape 2 — Calculer en $\frac{\pi}{3}$.**
-On sait que $\cos\left(\frac{\pi}{3}\right)=\frac12$, donc $\cos^2\left(\frac{\pi}{3}\right)=\frac14$ et $f'\left(\frac{\pi}{3}\right)=\frac{1}{\frac14}=4$. On vérifie que $\cos\frac{\pi}{3}=\frac12$ et $\cos^2\frac{\pi}{3}=\frac14$, donc l'inverse vaut $4$.
-
-**Étape 3 — Répondre.**
-L'affirmation est vraie. La réponse est « vrai ».
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Identifier le domaine de $\tan$.**
-$\tan x=\frac{\sin x}{\cos x}$ est définie si et seulement si $\cos x\ne0$.
-
-**Étape 2 — Vérifier en $\frac{\pi}{2}$.**
-Or $\cos\left(\frac{\pi}{2}\right)=0$, donc $\tan$ n'est pas définie en $\frac{\pi}{2}$. On peut aussi écrire $\tan x=\frac{\sin x}{\cos x}$ : le quotient n'a de sens que si $\cos x\ne0$, ce qui exclut $\frac{\pi}{2}$.
-
-**Étape 3 — Répondre.**
-La réponse est « non ». La fonction $\tan$ y admet une asymptote verticale.
-
-> **Conclusion.** La réponse est « non ».`,
-    r`**Étape 1 — Dériver $\tan$.**
-Sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $(\tan x)'=\frac{1}{\cos^2 x}=1+\tan^2 x$.
-
-**Étape 2 — Étudier le signe.**
-Comme $\cos^2 x>0$ sur cet intervalle, $f'(x)>0$ pour tout $x$. Donc $f$ est strictement croissante sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition A : « $f'(x)=\frac{1}{\cos^2 x}=1+\tan^2 x>0$, donc $f$ est strictement croissante ». Les propositions B et C sont fausses d'après le calcul. La proposition D est fausse : $\tan$ n'est pas définie sur $\mathbb{R}$. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f'(x)=\frac{1}{\cos^2 x}=1+\tan^2 x>0$, donc $f$ est strictement croissante ».`,
-    r`**Étape 1 — Dériver terme à terme.**
-$(\sin x)'=\cos x$ et $(\cos x)'=-\sin x$, donc $f'(x)=\cos x-\sin x$.
-
-**Étape 2 — Évaluer en $0$.**
-$f'(0)=\cos 0-\sin 0=1-0=1$. La courbe de $\sin$ admet donc en $0$ une tangente de pente $1$, ce qui correspond à $\sin x\approx x$ au voisinage de $0$.
-
-**Étape 3 — Vérifier.**
-On a $f(0)=1$ et, au voisinage de $0$, $f$ croît, ce qui est cohérent avec $f'(0)=1>0$.
-
-> **Conclusion.** La valeur est $\boxed{1}$.`,
-    r`**Étape 1 — Dériver terme à terme.**
-$(2\sin x)'=2\cos x$ et $(-\cos x)'=\sin x$, donc $f'(x)=2\cos x+\sin x$.
-
-**Étape 2 — Évaluer en $\pi$.**
-$f'(\pi)=2\cos\pi+\sin\pi=2\times(-1)+0=-2$. On vérifie que $\cos\pi=-1$ et $\sin\pi=0$, donc $f'(\pi)=2\times(-1)+0=-2$.
-
-**Étape 3 — Vérifier.**
-On a bien utilisé $(\cos x)'=-\sin x$, donc la dérivée de $-\cos x$ est $+\sin x$. Le résultat est $-2$.
-
-> **Conclusion.** La valeur est $\boxed{-2}$.`,
-    r`**Étape 1 — Écrire la dérivée.**
-Sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $f'(x)=\frac{1}{\cos^2 x}$.
-
-**Étape 2 — Étudier le signe.**
-Pour tout $x\in\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $\cos x\ne0$ donc $\cos^2 x>0$ et $f'(x)>0$. On peut aussi écrire $f'(x)=1+\tan^2 x$ : sur cet intervalle, $\tan^2 x\ge0$, donc $f'(x)\ge1>0$.
-
-**Étape 3 — Répondre.**
-La dérivée est strictement positive sur tout l'intervalle. La réponse est « oui ».
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\sin x)'=\cos x$ et $(\cos x)'=-\sin x$ : A est vraie. $(\tan x)'=\frac{1}{\cos^2 x}=1+\tan^2 x$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-Sur chaque intervalle $\left]-\frac{\pi}{2}+k\pi,\frac{\pi}{2}+k\pi\right[$, $\cos x\ne0$ donc $(\tan x)'=\frac{1}{\cos^2 x}>0$ : $\tan$ est strictement croissante, C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : $\tan$ n'est pas définie en $\frac{\pi}{2}$ et elle n'est pas croissante sur $\mathbb{R}$ tout entier, car elle présente une asymptote verticale en chaque $\frac{\pi}{2}+k\pi$.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\sin x)'=\cos x$ et $(\cos x)'=-\sin x$ », B : « $(\tan x)'=\frac{1}{\cos^2 x}=1+\tan^2 x$ » et C : « $\tan$ est strictement croissante sur chaque intervalle $\left]-\frac{\pi}{2}+k\pi,\frac{\pi}{2}+k\pi\right[$ ».`,
-  ],
-  "tle-derivation-convexite-p7-s1": [
-    r`**Étape 1 — Reconnaître la forme composée.**
-$f(x)=\sin(2x)$ est de la forme $\sin u$ avec $u(x)=2x$, donc $u'(x)=2$.
-
-**Étape 2 — Appliquer la formule.**
-$(\sin u)'=u'\cos u$, donc $f'(x)=2\cos(2x)$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition A : « $2\cos(2x)$ ». La proposition B oublie le facteur $u'=2$. La proposition C a un signe faux. La proposition D confond $\cos$ et $\sin$. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $2\cos(2x)$ ».`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\sin(3x)=\sin u$ avec $u(x)=3x$, donc $u'(x)=3$ et $f'(x)=3\cos(3x)$.
-
-**Étape 2 — Évaluer en $0$.**
-$f'(0)=3\cos 0=3\times1=3$.
-
-**Étape 3 — Vérifier.**
-Au voisinage de $0$, $\sin(3x)\approx 3x$, ce qui est cohérent avec une pente $3$ en $0$. De plus $\cos 0=1$. La fonction $f$ est dérivable sur $\mathbb{R}$ car $x\mapsto\sin(3x)$ est la composée de $\sin$ et d'une fonction affine. La valeur est $3$.
-
-> **Conclusion.** La valeur est $\boxed{3}$.`,
-    r`**Étape 1 — Reconnaître la forme composée.**
-$f(x)=\cos(2x)=\cos u$ avec $u(x)=2x$, donc $u'(x)=2$.
-
-**Étape 2 — Appliquer la formule.**
-$(\cos u)'=-u'\sin u$, donc $f'(x)=-2\sin(2x)$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition B : « $-2\sin(2x)$ ». La proposition A a un signe faux, la proposition C oublie le facteur $2$, la proposition D confond $\cos$ et $\sin$. Seule B convient.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $-2\sin(2x)$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\sin(2x))'=2\cos(2x)$ : A est vraie. $(\cos(2x))'=-2\sin(2x)$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-$(\sin^2 x)'=2\sin x\times(\sin x)'=2\sin x\cos x=\sin 2x$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-$(\cos^2 x)'=2\cos x\times(-\sin x)=-2\sin x\cos x=-\sin 2x$, et non $2\sin x\cos x$. D est fausse.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\sin(2x))'=2\cos(2x)$ », B : « $(\cos(2x))'=-2\sin(2x)$ » et C : « $(\sin^2 x)'=2\sin x\cos x$ ».`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\cos(3x)=\cos u$ avec $u(x)=3x$, donc $u'(x)=3$ et $f'(x)=-3\sin(3x)$.
-
-**Étape 2 — Évaluer en $0$.**
-$f'(0)=-3\sin 0=0$.
-
-**Étape 3 — Vérifier.**
-La fonction $\cos(3x)$ atteint son maximum $1$ en $0$, donc sa tangente y est horizontale : $f'(0)=0$ est cohérent. On a bien $\sin 0=0$. La fonction $x\mapsto\cos(3x)$ est paire et dérivable sur $\mathbb{R}$ ; sa dérivée en $0$ est bien nulle.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Poser $u$.**
-$f(x)=\sin\left(2x+\frac{\pi}{3}\right)$ avec $u(x)=2x+\frac{\pi}{3}$, donc $u'(x)=2$.
-
-**Étape 2 — Appliquer la formule.**
-$f'(x)=u'\cos u=2\cos\left(2x+\frac{\pi}{3}\right)$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition C : « $2\cos\left(2x+\frac{\pi}{3}\right)$ ». La proposition A oublie le facteur $2$, la proposition B confond $\sin$ et $\cos$, la proposition D a un signe faux. Seule C convient.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $2\cos\left(2x+\frac{\pi}{3}\right)$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\cos^2 x)'=2\cos x(-\sin x)=-2\sin x\cos x=-\sin 2x$ : A est vraie. $(\sin^3 x)'=3\sin^2 x\cos x$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-$(\tan(3x))'=3\times\frac{1}{\cos^2(3x)}=\frac{3}{\cos^2(3x)}$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-$(\sin(2x))'=2\cos(2x)$, et non $\cos(2x)$ : D est fausse.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\cos^2 x)'=-\sin 2x$ », B : « $(\sin^3 x)'=3\sin^2 x\cos x$ » et C : « $(\tan(3x))'=\frac{3}{\cos^2(3x)}$ ».`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\sin^2 x$ est de la forme $u^2$ avec $u=\sin x$, donc $f'(x)=2\sin x\cos x=\sin 2x$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{4}$.**
-$f'\left(\frac{\pi}{4}\right)=\sin\left(\frac{\pi}{2}\right)=1$.
-
-**Étape 3 — Vérifier.**
-Avec l'autre écriture : $2\sin\frac{\pi}{4}\cos\frac{\pi}{4}=2\times\frac{\sqrt2}{2}\times\frac{\sqrt2}{2}=1$. Le résultat est cohérent.
-
-> **Conclusion.** La valeur est $\boxed{1}$.`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\cos(2x)=\cos u$ avec $u(x)=2x$, donc $f'(x)=-2\sin(2x)$.
-
-**Étape 2 — Comparer à l'affirmation.**
-L'affirmation proposée est exactement $f'(x)=-2\sin(2x)$ : elle est vraie.
-
-**Étape 3 — Conclure.**
-La réponse est « oui ». On vérifie par exemple en $0$ : $f'(0)=-2\sin 0=0$, ce qui correspond au maximum de $\cos(2x)$ en $0$. On peut aussi écrire $f'(x)=-2\sin(2x)$ et vérifier que $f$ est dérivable sur $\mathbb{R}$.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\sin\left(2x+\frac{\pi}{3}\right)$ avec $u(x)=2x+\frac{\pi}{3}$, donc $f'(x)=2\cos\left(2x+\frac{\pi}{3}\right)$.
-
-**Étape 2 — Évaluer en $0$.**
-$f'(0)=2\cos\left(\frac{\pi}{3}\right)=2\times\frac12=1$.
-
-**Étape 3 — Vérifier.**
-On a bien $\cos\frac{\pi}{3}=\frac12$. La valeur de la dérivée en $0$ est $1$. La fonction $f$ est dérivable sur $\mathbb{R}$ comme composée de $\sin$ et d'une fonction affine.
-
-> **Conclusion.** La valeur est $\boxed{1}$.`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\tan(3x)=\tan u$ avec $u(x)=3x$, donc $f'(x)=3\times\frac{1}{\cos^2(3x)}=\frac{3}{\cos^2(3x)}$.
-
-**Étape 2 — Évaluer en $0$.**
-$f'(0)=\frac{3}{\cos^2 0}=\frac{3}{1}=3$.
-
-**Étape 3 — Vérifier.**
-Avec l'autre forme : $f'(x)=3(1+\tan^2(3x))$, donc $f'(0)=3(1+0)=3$. Les deux expressions donnent le même résultat. La fonction $f$ est dérivable sur chaque intervalle où $\cos(3x)\ne0$.
-
-> **Conclusion.** La valeur est $\boxed{3}$.`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\cos^2 x$ est de la forme $u^2$ avec $u=\cos x$, donc $f'(x)=2\cos x\times(-\sin x)=-2\sin x\cos x$.
-
-**Étape 2 — Utiliser l'identité trigonométrique.**
-Comme $2\sin x\cos x=\sin 2x$, on obtient $f'(x)=-\sin 2x$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition D : « $-\sin 2x$ ». La proposition A oublie la dérivée de $\cos$, la proposition B a un signe faux, la proposition C oublie un facteur $\cos x$. Seule D convient.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $-\sin 2x$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\sin(3x))'=3\cos(3x)$ : A est vraie. $(\cos(3x))'=-3\sin(3x)$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-$(\tan(3x))'=3\times\frac{1}{\cos^2(3x)}=3(1+\tan^2(3x))$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-$(\sin^3 x)'=3\sin^2 x\cos x$, et non $3\sin x\cos x$ : D est fausse.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\sin(3x))'=3\cos(3x)$ », B : « $(\cos(3x))'=-3\sin(3x)$ » et C : « $(\tan(3x))'=3(1+\tan^2(3x))$ ».`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\sin^3 x$ est de la forme $u^3$ avec $u=\sin x$, donc $f'(x)=3\sin^2 x\times\cos x$.
-
-**Étape 2 — Comparer.**
-L'affirmation est $f'(x)=3\sin^2 x\cos x$ : elle est vraie.
-
-**Étape 3 — Conclure.**
-La réponse est « vrai ». On vérifie en $0$ : $f'(0)=3\sin^2 0\cos 0=0$, ce qui est cohérent car $\sin^3 x$ s'annule en $0$ avec une tangente horizontale.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\cos^2 x$ a pour dérivée $f'(x)=-2\sin x\cos x=-\sin 2x$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{2}$.**
-$f'\left(\frac{\pi}{2}\right)=-\sin\pi=0$.
-
-**Étape 3 — Conclure.**
-La dérivée s'annule bien en $\frac{\pi}{2}$. La réponse est « oui ». On vérifie aussi que $f\left(\frac{\pi}{2}\right)=\cos^2\frac{\pi}{2}=0$, minimum de $f$. On peut aussi écrire $f'(x)=-\sin 2x$ et vérifier que $f$ est dérivable sur $\mathbb{R}$.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\sin\left(2x+\frac{\pi}{3}\right)$ avec $u(x)=2x+\frac{\pi}{3}$, donc $f'(x)=2\cos\left(2x+\frac{\pi}{3}\right)$.
-
-**Étape 2 — Calculer $f'(0)$.**
-$f'(0)=2\cos\frac{\pi}{3}=2\times\frac12=1$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition A : « $f'(x)=2\cos\left(2x+\frac{\pi}{3}\right)$ et $f'(0)=1$ ». La proposition B oublie le facteur $2$, la proposition C confond $\sin$ et $\cos$, la proposition D donne $f'(0)=2$ au lieu de $1$. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f'(x)=2\cos\left(2x+\frac{\pi}{3}\right)$ et $f'(0)=1$ ».`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\sin^3 x$ a pour dérivée $f'(x)=3\sin^2 x\cos x$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{3}$.**
-$\sin\frac{\pi}{3}=\frac{\sqrt3}{2}$ donc $\sin^2\frac{\pi}{3}=\frac34$, et $\cos\frac{\pi}{3}=\frac12$. Ainsi $f'\left(\frac{\pi}{3}\right)=3\times\frac34\times\frac12=\frac98=1.125$.
-
-**Étape 3 — Vérifier.**
-Le calcul donne $9/8$, soit $1.125$. On vérifie que $3\times3\times1=9$ et $4\times2=8$.
-
-> **Conclusion.** La valeur est $\boxed{1.125}$.`,
-    r`**Étape 1 — Dériver.**
-$f(x)=\tan(3x)$ a pour dérivée $f'(x)=\frac{3}{\cos^2(3x)}$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{12}$.**
-$3\times\frac{\pi}{12}=\frac{\pi}{4}$ et $\cos\frac{\pi}{4}=\frac{\sqrt2}{2}$, donc $\cos^2\frac{\pi}{4}=\frac12$. Ainsi $f'\left(\frac{\pi}{12}\right)=\frac{3}{\frac12}=6$.
-
-**Étape 3 — Vérifier.**
-Avec l'autre forme : $3\left(1+\tan^2\frac{\pi}{4}\right)=3(1+1)=6$. Le résultat est cohérent.
-
-> **Conclusion.** La valeur est $\boxed{6}$.`,
-    r`**Étape 1 — Simplifier $f$.**
-Pour tout réel $x$, $\cos^2 x+\sin^2 x=1$, donc $f(x)=1$ est constante.
-
-**Étape 2 — Dériver.**
-La dérivée d'une fonction constante est nulle : $f'(x)=0$ pour tout réel $x$.
-
-**Étape 3 — Conclure.**
-La dérivée est bien nulle pour tout réel $x$. La réponse est « oui ». On retrouve aussi $f'(x)=-2\sin x\cos x+2\sin x\cos x=0$. La fonction $f$ est donc constante et sa courbe est la droite d'équation $y=1$.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\sin(2x+\frac{\pi}{3}))'=2\cos(2x+\frac{\pi}{3})$ : A est vraie. $(\cos^2 x)'=-\sin 2x$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-$(\tan(3x))'=3(1+\tan^2(3x))$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-$(\cos(2x))'=-2\sin(2x)$, et non $2\sin(2x)$ : D est fausse.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\sin(2x+\frac{\pi}{3}))'=2\cos(2x+\frac{\pi}{3})$ », B : « $(\cos^2 x)'=-\sin 2x$ » et C : « $(\tan(3x))'=3(1+\tan^2(3x))$ ».`,
-  ],
-  "tle-derivation-convexite-p7-s2": [
-    r`**Étape 1 — Dériver une première fois.**
-$(\sin x)'=\cos x$.
-
-**Étape 2 — Dériver une seconde fois.**
-$(\cos x)'=-\sin x$, donc $(\sin x)''=-\sin x$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition A : « $-\sin x$ ». La proposition B est fausse car $(\sin x)''$ n'est pas $\sin x$. La proposition C est fausse : $-\cos x$ est la dérivée de $-\sin x$. La proposition D est fausse : $\cos x$ est la dérivée première. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $-\sin x$ ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\sin x$, $f'(x)=\cos x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Évaluer en $0$.**
-$f''(0)=-\sin 0=0$.
-
-**Étape 3 — Vérifier.**
-La courbe de $f'=\cos$ admet une tangente horizontale en $0$, ce qui correspond à $f''(0)=0$. On a bien $\sin 0=0$. La fonction $f$ est deux fois dérivable sur $\mathbb{R}$. On peut aussi écrire $f''(x)=-\sin x$ et vérifier que $f''(\pi)=0$.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Dériver une première fois.**
-$(\cos x)'=-\sin x$.
-
-**Étape 2 — Dériver une seconde fois.**
-$(-\sin x)'=-\cos x$, donc $(\cos x)''=-\cos x$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition B : « $-\cos x$ ». La proposition A est fausse : $\cos x$ est la dérivée seconde de $-\cos x$. La proposition C est fausse : $-\sin x$ est la dérivée première. La proposition D est fausse : $\sin x$ est la dérivée de $-\cos x$. Seule B convient.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $-\cos x$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\sin x)''=-\sin x$ : A est vraie. $(\cos x)''=-\cos x$ : B est vraie.
-
-**Étape 2 — Éliminer C.**
-La proposition C est fausse : $(\sin x)''=-\sin x$, et non $\cos x$.
-
-**Étape 3 — Vérifier D.**
-$(\tan x)'=\frac{1}{\cos^2 x}$, donc $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ : D est vraie.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\sin x)''=-\sin x$ », B : « $(\cos x)''=-\cos x$ » et D : « $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\cos x$, $f'(x)=-\sin x$, $f''(x)=-\cos x$.
-
-**Étape 2 — Évaluer en $0$.**
-$f''(0)=-\cos 0=-1$.
-
-**Étape 3 — Vérifier.**
-La fonction $f'=-\sin$ est strictement décroissante au voisinage de $0$, ce qui est cohérent avec $f''(0)=-1<0$. On a bien $\cos 0=1$. La dérivée seconde de $\cos$ est $-\cos$, qui est bien définie et dérivable sur $\mathbb{R}$ ; en $0$, elle vaut $-1$.
-
-> **Conclusion.** La valeur est $\boxed{-1}$.`,
-    r`**Étape 1 — Dériver $\tan$ une première fois.**
-$(\tan x)'=\frac{1}{\cos^2 x}$.
-
-**Étape 2 — Dériver une seconde fois.**
-En écrivant $\frac{1}{\cos^2 x}=\cos^{-2}x$, on obtient $(\tan x)''=-2\cos^{-3}x\times(-\sin x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition C : « $\frac{2\sin x}{\cos^3 x}$ ». La proposition A est la dérivée première, la proposition B a un exposant faux au dénominateur, la proposition D est fausse. Seule C convient.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $\frac{2\sin x}{\cos^3 x}$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\tan x)''=\frac{2\sin x}{\cos^3 x}$ : A est vraie. Comme $\frac{\sin x}{\cos^3 x}=\frac{\tan x}{\cos^2 x}$, on a aussi $(\tan x)''=\frac{2\tan x}{\cos^2 x}$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-Sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $\cos^3 x>0$, donc $(\tan x)''$ a le signe de $\sin x$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : $\frac{1}{\cos^2 x}$ est la dérivée première de $\tan$, pas sa dérivée seconde.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ », B : « $(\tan x)''=\frac{2\tan x}{\cos^2 x}$ » et C : « $(\tan x)''$ a le signe de $\sin x$ sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\sin x$, $f'(x)=\cos x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{2}$.**
-$f''\left(\frac{\pi}{2}\right)=-\sin\frac{\pi}{2}=-1$.
-
-**Étape 3 — Vérifier.**
-On a $\sin\frac{\pi}{2}=1$. La dérivée $f'=\cos$ s'annule en $\frac{\pi}{2}$ et y est strictement décroissante, ce qui est cohérent avec $f''\left(\frac{\pi}{2}\right)=-1<0$.
-
-> **Conclusion.** La valeur est $\boxed{-1}$.`,
-    r`**Étape 1 — Dériver deux fois.**
-$f(x)=\cos x$, $f'(x)=-\sin x$, $f''(x)=-\cos x$.
-
-**Étape 2 — Comparer.**
-L'affirmation est $f''(x)=-\cos x$ : elle est vraie.
-
-**Étape 3 — Conclure.**
-La réponse est « oui ». On vérifie en $0$ : $f''(0)=-\cos 0=-1$, ce qui correspond à la concavité de $\cos$ autour de $0$. On peut aussi vérifier en $\pi$ : $f''(\pi)=-\cos\pi=1$. La fonction $\cos$ est deux fois dérivable sur $\mathbb{R}$.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\tan x$, $f'(x)=\frac{1}{\cos^2 x}$, $f''(x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 2 — Évaluer en $0$.**
-$f''(0)=\frac{2\sin 0}{\cos^3 0}=\frac{0}{1}=0$.
-
-**Étape 3 — Vérifier.**
-Avec l'autre forme : $f''(x)=\frac{2\tan x}{\cos^2 x}$, donc $f''(0)=\frac{2\tan 0}{\cos^2 0}=0$. Le résultat est cohérent. La fonction $\tan$ est deux fois dérivable sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\tan x$, $f''(x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{4}$.**
-$\sin\frac{\pi}{4}=\frac{\sqrt2}{2}$ et $\cos\frac{\pi}{4}=\frac{\sqrt2}{2}$, donc $\cos^3\frac{\pi}{4}=\frac{2\sqrt2}{8}=\frac{\sqrt2}{4}$. Ainsi $f''\left(\frac{\pi}{4}\right)=\frac{2\times\frac{\sqrt2}{2}}{\frac{\sqrt2}{4}}=\frac{\sqrt2}{\frac{\sqrt2}{4}}=4$.
-
-**Étape 3 — Vérifier.**
-Avec l'autre forme : $f''\left(\frac{\pi}{4}\right)=\frac{2\tan\frac{\pi}{4}}{\cos^2\frac{\pi}{4}}=\frac{2\times1}{\frac12}=4$. Le résultat est cohérent.
-
-> **Conclusion.** La valeur est $\boxed{4}$.`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\sin x$, $f'(x)=\cos x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Évaluer en $\pi$.**
-$f''(\pi)=-\sin\pi=0$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition D : « $0$ ». La proposition A est fausse : $f''(\pi)=0$ et non $1$. Les propositions B et C sont fausses : $\sin\pi=0$ n'est ni $\frac12$ ni $-\frac12$. Seule D convient.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $0$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\sin x)''=-\sin x$ : A est vraie. $(\cos x)''=-\cos x$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-$(\tan x)''=\frac{2\sin x}{\cos^3 x}$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : sur $\left]-\frac{\pi}{2},0\right[$, $\sin x<0$ et $\cos^3 x>0$, donc $(\tan x)''<0$ ; elle n'est pas toujours positive.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\sin x)''=-\sin x$ », B : « $(\cos x)''=-\cos x$ » et C : « $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\tan x$, $f''(x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 2 — Étudier le signe sur $\left]-\frac{\pi}{2},0\right[$.**
-Sur cet intervalle, $\sin x<0$ et $\cos x>0$, donc $\cos^3 x>0$ et $f''(x)<0$.
-
-**Étape 3 — Conclure.**
-La dérivée seconde est strictement négative sur $\left]-\frac{\pi}{2},0\right[$. La réponse est « oui ». Cela signifie que $\tan$ est concave sur cet intervalle.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\sin x$, $f'(x)=\cos x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Évaluer en $\pi$.**
-$f''(\pi)=-\sin\pi=0$.
-
-**Étape 3 — Conclure.**
-La dérivée seconde s'annule bien en $\pi$. La réponse est « oui ». De plus $-\sin x$ change de signe en $\pi$, ce qui correspond à un point d'inflexion de la courbe de $\sin$. On peut aussi écrire $f''(x)=-\sin x$ et vérifier que $f''(0)=0$.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\tan x$, $f'(x)=\frac{1}{\cos^2 x}$, $f''(x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 2 — Étudier le signe.**
-Sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $\cos x>0$ donc $\cos^3 x>0$. Ainsi $f''(x)$ a le signe de $\sin x$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition A : « $f''(x)=\frac{2\sin x}{\cos^3 x}$, donc $f''(x)$ a le signe de $\sin x$ ». La proposition B confond le signe de $\sin$ et celui de $\cos$, la proposition C donne la dérivée première, la proposition D a un signe faux. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f''(x)=\frac{2\sin x}{\cos^3 x}$, donc $f''(x)$ a le signe de $\sin x$ ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\cos x$, $f'(x)=-\sin x$, $f''(x)=-\cos x$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{3}$.**
-$f''\left(\frac{\pi}{3}\right)=-\cos\frac{\pi}{3}=-\frac12=-0.5$.
-
-**Étape 3 — Vérifier.**
-On a bien $\cos\frac{\pi}{3}=\frac12$. La valeur de la dérivée seconde est donc $-0.5$. On peut aussi écrire $f''(x)=-\cos x$ et vérifier que $f''(0)=-1$. La fonction $\cos$ est deux fois dérivable sur $\mathbb{R}$.
-
-> **Conclusion.** La valeur est $\boxed{-0.5}$.`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\tan x$, $f''(x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 2 — Évaluer en $-\frac{\pi}{4}$.**
-$\sin\left(-\frac{\pi}{4}\right)=-\frac{\sqrt2}{2}$ et $\cos\left(-\frac{\pi}{4}\right)=\frac{\sqrt2}{2}$, donc $\cos^3\left(-\frac{\pi}{4}\right)=\frac{\sqrt2}{4}$. Ainsi $f''\left(-\frac{\pi}{4}\right)=\frac{2\times\left(-\frac{\sqrt2}{2}\right)}{\frac{\sqrt2}{4}}=\frac{-\sqrt2}{\frac{\sqrt2}{4}}=-4$.
-
-**Étape 3 — Vérifier.**
-Avec l'autre forme : $f''\left(-\frac{\pi}{4}\right)=\frac{2\tan\left(-\frac{\pi}{4}\right)}{\cos^2\left(-\frac{\pi}{4}\right)}=\frac{2\times(-1)}{\frac12}=-4$. Le résultat est cohérent.
-
-> **Conclusion.** La valeur est $\boxed{-4}$.`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\sin x$, $f'(x)=\cos x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Calculer la somme.**
-$f''(x)+f(x)=-\sin x+\sin x=0$ pour tout réel $x$.
-
-**Étape 3 — Conclure.**
-L'égalité est vraie pour tout réel $x$. La réponse est « oui ». On dit que $\sin$ est solution de l'équation différentielle $y''+y=0$. On peut aussi vérifier que $f''(x)=-\sin x$ et que $f(x)=\sin x$.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\sin x)''=-\sin x$ : A est vraie. $(\cos x)''=-\cos x$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-$(\tan x)''=\frac{2\sin x}{\cos^3 x}=\frac{2\tan x}{\cos^2 x}$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : $(\tan x)''=\frac{2\sin x}{\cos^3 x}$, et non $\frac{2\cos x}{\sin^3 x}$.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $(\sin x)''=-\sin x$ », B : « $(\cos x)''=-\cos x$ » et C : « $(\tan x)''=\frac{2\tan x}{\cos^2 x}$ ».`,
-  ],
-  "tle-derivation-convexite-p7-s3": [
-    r`**Étape 1 — Calculer la dérivée seconde.**
-$(\sin x)'=\cos x$ et $(\sin x)''=-\sin x$.
-
-**Étape 2 — Étudier le signe sur $[-\pi,0]$.**
-Sur $[-\pi,0]$, $\sin x\le0$, donc $-\sin x\ge0$ : $\sin$ est convexe sur $[-\pi,0]$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition A : « $[-\pi,0]$ ». La proposition B est fausse : sur $[0,\pi]$, $\sin x\ge0$ donc $-\sin x\le0$, $\sin$ est concave. Les propositions C et D sont fausses car $\sin$ n'y est pas convexe sur tout l'intervalle. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $[-\pi,0]$ ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\sin x$, $f'(x)=\cos x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{2}$.**
-$f''\left(\frac{\pi}{2}\right)=-\sin\frac{\pi}{2}=-1$.
-
-**Étape 3 — Vérifier.**
-On a $\sin\frac{\pi}{2}=1$. Comme $f''\left(\frac{\pi}{2}\right)<0$, la courbe de $\sin$ est localement concave en $\frac{\pi}{2}$, ce qui est cohérent avec le maximum de $\sin$ en $\frac{\pi}{2}$.
-
-> **Conclusion.** La valeur est $\boxed{-1}$.`,
-    r`**Étape 1 — Calculer la dérivée seconde.**
-$(\cos x)'=-\sin x$ et $(\cos x)''=-\cos x$.
-
-**Étape 2 — Étudier le signe sur $[-\frac{\pi}{2},\frac{\pi}{2}]$.**
-Sur cet intervalle, $\cos x\ge0$, donc $-\cos x\le0$ : $\cos$ est concave.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition B : « $[-\frac{\pi}{2},\frac{\pi}{2}]$ ». La proposition A est fausse : sur $[0,\pi]$, $\cos$ change de signe en $\frac{\pi}{2}$. La proposition C est fausse : sur $[\frac{\pi}{2},\frac{3\pi}{2}]$, $\cos x\le0$ donc $-\cos x\ge0$, $\cos$ est convexe. La proposition D est fausse car $\cos$ n'est pas concave sur tout $[0,2\pi]$. Seule B convient.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $[-\frac{\pi}{2},\frac{\pi}{2}]$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-Sur $[-\pi,0]$, $\sin x\le0$ donc $(\sin x)''=-\sin x\ge0$ : $\sin$ est convexe, A est vraie. Sur $[0,\pi]$, $\sin x\ge0$ donc $-\sin x\le0$ : $\sin$ est concave, B est vraie.
-
-**Étape 2 — Vérifier C.**
-Sur $[-\frac{\pi}{2},\frac{\pi}{2}]$, $\cos x\ge0$ donc $(\cos x)''=-\cos x\le0$ : $\cos$ est concave, C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : sur $[-\frac{\pi}{2},\frac{\pi}{2}]$, $\cos$ est concave et non convexe.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $\sin$ est convexe sur $[-\pi,0]$ », B : « $\sin$ est concave sur $[0,\pi]$ » et C : « $\cos$ est concave sur $[-\frac{\pi}{2},\frac{\pi}{2}]$ ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\cos x$, $f'(x)=-\sin x$, $f''(x)=-\cos x$.
-
-**Étape 2 — Évaluer en $\pi$.**
-$f''(\pi)=-\cos\pi=-(-1)=1$.
-
-**Étape 3 — Vérifier.**
-On a $\cos\pi=-1$. Comme $f''(\pi)=1>0$, la courbe de $\cos$ est localement convexe en $\pi$, ce qui est cohérent avec le minimum de $\cos$ en $\pi$. On peut aussi écrire $f''(x)=-\cos x$ et vérifier que $f''(0)=-1$.
-
-> **Conclusion.** La valeur est $\boxed{1}$.`,
-    r`**Étape 1 — Calculer la dérivée seconde.**
-$(\cos x)''=-\cos x$.
-
-**Étape 2 — Étudier le signe sur $[0,2\pi]$.**
-$\cos x\le0$ sur $[\frac{\pi}{2},\frac{3\pi}{2}]$, donc $-\cos x\ge0$ : $\cos$ est convexe sur cet intervalle.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition C : « $[\frac{\pi}{2},\frac{3\pi}{2}]$ ». La proposition A est fausse : sur $[0,\frac{\pi}{2}]$, $\cos x\ge0$ donc $-\cos x\le0$, $\cos$ est concave. La proposition B est fausse pour la même raison sur $[\frac{3\pi}{2},2\pi]$. La proposition D est fausse car $\cos$ change de concavité en $\frac{\pi}{2}$. Seule C convient.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $[\frac{\pi}{2},\frac{3\pi}{2}]$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-Sur $[-\pi+2k\pi,2k\pi]$, $\sin x\le0$ donc $-\sin x\ge0$ : $\sin$ est convexe, A est vraie. Sur $[2k\pi,\pi+2k\pi]$, $\sin x\ge0$ donc $-\sin x\le0$ : $\sin$ est concave, B est vraie.
-
-**Étape 2 — Vérifier C.**
-Sur $[\frac{\pi}{2}+2k\pi,\frac{3\pi}{2}+2k\pi]$, $\cos x\le0$ donc $-\cos x\ge0$ : $\cos$ est convexe, C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : sur $[-\frac{\pi}{2}+2k\pi,\frac{\pi}{2}+2k\pi]$, $\cos x\ge0$ donc $-\cos x\le0$ : $\cos$ est concave.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $\sin$ est convexe sur $[-\pi+2k\pi,2k\pi]$ pour tout $k\in\mathbb{Z}$ », B : « $\sin$ est concave sur $[2k\pi,\pi+2k\pi]$ pour tout $k\in\mathbb{Z}$ » et C : « $\cos$ est convexe sur $[\frac{\pi}{2}+2k\pi,\frac{3\pi}{2}+2k\pi]$ pour tout $k\in\mathbb{Z}$ ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\sin x$, $f'(x)=\cos x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Évaluer en $-\frac{\pi}{2}$.**
-$f''\left(-\frac{\pi}{2}\right)=-\sin\left(-\frac{\pi}{2}\right)=-(-1)=1$.
-
-**Étape 3 — Vérifier.**
-On a $\sin\left(-\frac{\pi}{2}\right)=-1$. Comme $f''\left(-\frac{\pi}{2}\right)=1>0$, la courbe de $\sin$ est localement convexe en $-\frac{\pi}{2}$, ce qui est cohérent avec le minimum de $\sin$ en $-\frac{\pi}{2}$.
-
-> **Conclusion.** La valeur est $\boxed{1}$.`,
-    r`**Étape 1 — Calculer $f''$.**
-Pour $f(x)=\sin x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Étudier le signe sur $[0,\pi]$.**
-Sur $[0,\pi]$, $\sin x\ge0$, donc $f''(x)=-\sin x\le0$.
-
-**Étape 3 — Conclure.**
-La dérivée seconde est négative sur $[0,\pi]$ : $\sin$ est concave sur $[0,\pi]$, pas convexe. La réponse est « non ». En effet, sur $[0,\pi]$, $\sin$ est concave ; sa courbe est au-dessus de ses cordes.
-
-> **Conclusion.** La réponse est « non ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\cos x$, $f'(x)=-\sin x$, $f''(x)=-\cos x$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{2}$.**
-$f''\left(\frac{\pi}{2}\right)=-\cos\frac{\pi}{2}=0$.
-
-**Étape 3 — Vérifier.**
-On a $\cos\frac{\pi}{2}=0$. La dérivée seconde s'annule en $\frac{\pi}{2}$ et change de signe : $\cos$ passe de concave à convexe, ce qui correspond à un point d'inflexion.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\tan x$, $f''(x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 2 — Évaluer en $\frac{\pi}{4}$.**
-$\sin\frac{\pi}{4}=\frac{\sqrt2}{2}$ et $\cos^3\frac{\pi}{4}=\frac{\sqrt2}{4}$, donc $f''\left(\frac{\pi}{4}\right)=\frac{2\times\frac{\sqrt2}{2}}{\frac{\sqrt2}{4}}=4$.
-
-**Étape 3 — Vérifier.**
-Avec l'autre forme : $f''\left(\frac{\pi}{4}\right)=\frac{2\tan\frac{\pi}{4}}{\cos^2\frac{\pi}{4}}=\frac{2\times1}{\frac12}=4$. Le résultat est cohérent.
-
-> **Conclusion.** La valeur est $\boxed{4}$.`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\tan x$, $f''(x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 2 — Étudier le signe.**
-Sur $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, $\cos^3 x>0$, donc $f''(x)$ a le signe de $\sin x$. Sur $\left]-\frac{\pi}{2},0\right]$, $\sin x\le0$ donc $f''(x)\le0$ : $\tan$ est concave. Sur $\left[0,\frac{\pi}{2}\right[$, $\sin x\ge0$ donc $f''(x)\ge0$ : $\tan$ est convexe.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition D : « concave sur $]-\frac{\pi}{2},0]$ et convexe sur $[0,\frac{\pi}{2}[$ ». La proposition A inverse les deux notions, les propositions B et C sont fausses car la convexité change en $0$. Seule D convient.
-
-> **Conclusion.** La bonne réponse est la proposition D : « concave sur $]-\frac{\pi}{2},0]$ et convexe sur $[0,\frac{\pi}{2}[$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-Sur $[-\pi,0]$, $\sin x\le0$ donc $-\sin x\ge0$ : $\sin$ est convexe, A est vraie. Sur $[0,\pi]$, $\sin x\ge0$ donc $-\sin x\le0$ : $\sin$ est concave, B est vraie.
-
-**Étape 2 — Vérifier C.**
-Sur $[0,\frac{\pi}{2}]$, $\cos x\ge0$ donc $-\cos x\le0$ : $\cos$ est concave, C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : sur $\left]-\frac{\pi}{2},0\right[$, $\sin x<0$ donc $(\tan x)''<0$ : $\tan$ est concave et non convexe.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $\sin$ est convexe sur $[-\pi,0]$ », B : « $\sin$ est concave sur $[0,\pi]$ » et C : « $\cos$ est concave sur $[0,\frac{\pi}{2}]$ ».`,
-    r`**Étape 1 — Calculer $f''$.**
-Pour $f(x)=\tan x$, $f''(x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 2 — Étudier le signe sur $[0,\frac{\pi}{2}[$.**
-Sur cet intervalle, $\sin x\ge0$ et $\cos x>0$, donc $\cos^3 x>0$ et $f''(x)\ge0$.
-
-**Étape 3 — Conclure.**
-La dérivée seconde est positive sur $[0,\frac{\pi}{2}[$ : $\tan$ est convexe sur cet intervalle. La réponse est « oui ». On peut aussi écrire $f''(x)=\frac{2\sin x}{\cos^3 x}$ et vérifier que $\sin x\ge0$ sur cet intervalle.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Calculer $f''$.**
-Pour $f(x)=\cos x$, $f''(x)=-\cos x$.
-
-**Étape 2 — Étudier le signe sur $[\frac{\pi}{2},\frac{3\pi}{2}]$.**
-Sur cet intervalle, $\cos x\le0$, donc $f''(x)=-\cos x\ge0$.
-
-**Étape 3 — Conclure.**
-La dérivée seconde est positive sur $[\frac{\pi}{2},\frac{3\pi}{2}]$ : $\cos$ est convexe sur cet intervalle. La réponse est « oui ». On peut aussi écrire $f''(x)=-\cos x$ et vérifier que $-\cos x\ge0$ sur cet intervalle.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\sin x$, $f'(x)=\cos x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Étudier le signe sur $[-\pi,\pi]$.**
-Sur $[-\pi,0]$, $\sin x\le0$ donc $f''(x)\ge0$ : $f$ est convexe. Sur $[0,\pi]$, $\sin x\ge0$ donc $f''(x)\le0$ : $f$ est concave.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition A : « $f''(x)=-\sin x$, donc $f$ est convexe sur $[-\pi,0]$ et concave sur $[0,\pi]$ ». La proposition B donne la dérivée seconde de $-\sin$, la proposition C inverse convexe et concave, la proposition D donne $f''=-\cos x$. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f''(x)=-\sin x$, donc $f$ est convexe sur $[-\pi,0]$ et concave sur $[0,\pi]$ ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\cos x$, $f'(x)=-\sin x$, $f''(x)=-\cos x$.
-
-**Étape 2 — Évaluer en $\frac{2\pi}{3}$.**
-$f''\left(\frac{2\pi}{3}\right)=-\cos\frac{2\pi}{3}=-\left(-\frac12\right)=\frac12=0.5$.
-
-**Étape 3 — Vérifier.**
-On a $\cos\frac{2\pi}{3}=-\frac12$. La dérivée seconde vaut donc $0.5>0$, ce qui est cohérent avec la convexité de $\cos$ sur $[\frac{\pi}{2},\frac{3\pi}{2}]$.
-
-> **Conclusion.** La valeur est $\boxed{0.5}$.`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\tan x$, $f''(x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 2 — Évaluer en $-\frac{\pi}{4}$.**
-$\sin\left(-\frac{\pi}{4}\right)=-\frac{\sqrt2}{2}$ et $\cos^3\left(-\frac{\pi}{4}\right)=\frac{\sqrt2}{4}$, donc $f''\left(-\frac{\pi}{4}\right)=\frac{2\times\left(-\frac{\sqrt2}{2}\right)}{\frac{\sqrt2}{4}}=-4$.
-
-**Étape 3 — Vérifier.**
-Avec l'autre forme : $f''\left(-\frac{\pi}{4}\right)=\frac{2\tan\left(-\frac{\pi}{4}\right)}{\cos^2\left(-\frac{\pi}{4}\right)}=\frac{2\times(-1)}{\frac12}=-4$. Le résultat est cohérent.
-
-> **Conclusion.** La valeur est $\boxed{-4}$.`,
-    r`**Étape 1 — Calculer $f''$.**
-Pour $f(x)=\sin x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Étudier le signe sur $[-\pi,0]$.**
-Sur $[-\pi,0]$, $\sin x\le0$, donc $f''(x)=-\sin x\ge0$.
-
-**Étape 3 — Conclure.**
-La dérivée seconde est positive sur $[-\pi,0]$ : $\sin$ est convexe sur cet intervalle. La réponse est « oui ». On peut aussi écrire $f''(x)=-\sin x$ et vérifier que $-\sin x\ge0$ sur $[-\pi,0]$.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Vérifier A et B.**
-Sur $[-\pi,0]$, $\sin x\le0$ donc $-\sin x\ge0$ : $\sin$ est convexe ; sur $[0,\pi]$, $\sin x\ge0$ donc $-\sin x\le0$ : $\sin$ est concave. A est vraie. Sur $[0,\frac{\pi}{2}]$, $\cos x\ge0$ donc $-\cos x\le0$ : $\cos$ est concave ; sur $[\frac{\pi}{2},\frac{3\pi}{2}]$, $\cos x\le0$ donc $-\cos x\ge0$ : $\cos$ est convexe ; sur $[\frac{3\pi}{2},2\pi]$, $\cos x\ge0$ donc $-\cos x\le0$ : $\cos$ est concave. B est vraie.
-
-**Étape 2 — Vérifier C.**
-Sur $\left]-\frac{\pi}{2},0\right]$, $\sin x\le0$ donc $(\tan x)''\le0$ : $\tan$ est concave. Sur $\left[0,\frac{\pi}{2}\right[$, $\sin x\ge0$ donc $(\tan x)''\ge0$ : $\tan$ est convexe. C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : sur $[0,\frac{\pi}{2}]$, $\cos$ est concave et non convexe.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $\sin$ est convexe sur $[-\pi,0]$ et concave sur $[0,\pi]$ », B : « $\cos$ est concave sur $[0,\frac{\pi}{2}]$, convexe sur $[\frac{\pi}{2},\frac{3\pi}{2}]$ et concave sur $[\frac{3\pi}{2},2\pi]$ » et C : « $\tan$ est concave sur $]-\frac{\pi}{2},0]$ et convexe sur $[0,\frac{\pi}{2}[$ ».`,
-  ],
-  "tle-derivation-convexite-p7-s4": [
-    r`**Étape 1 — Calculer la dérivée seconde.**
-$(\sin x)''=-\sin x$.
-
-**Étape 2 — Étudier le changement de signe en $0$.**
-En $0$, $-\sin x$ s'annule et change de signe : négative pour $x<0$ proche de $0$, positive pour $x>0$ proche de $0$. La courbe de $\sin$ admet donc un point d'inflexion en $(0,0)$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition A : « $(0,0)$ ». La proposition B est fausse : en $\frac{\pi}{2}$, $-\sin\frac{\pi}{2}=-1\ne0$. La proposition C est fausse : $\sin\pi=0$ et non $1$. La proposition D est fausse : $\sin\frac{\pi}{2}=1$ et non $0$. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $(0,0)$ ».`,
-    r`**Étape 1 — Identifier le point d'inflexion.**
-Les points d'inflexion de la courbe de $\sin$ sont $(k\pi,0)$ avec $k\in\mathbb{Z}$. Pour $k=1$, on obtient $(\pi,0)$.
-
-**Étape 2 — Lire l'ordonnée.**
-L'ordonnée de ce point est $0$.
-
-**Étape 3 — Vérifier.**
-On a bien $\sin\pi=0$ et $(\sin x)''=-\sin x$ s'annule et change de signe en $\pi$. L'ordonnée est donc $0$. Les points d'inflexion de la courbe de $\sin$ sont alignés sur l'axe des abscisses.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Calculer la dérivée seconde.**
-$(\cos x)''=-\cos x$.
-
-**Étape 2 — Étudier le changement de signe en $\frac{\pi}{2}$.**
-En $\frac{\pi}{2}$, $-\cos x$ s'annule et change de signe : négative pour $x<\frac{\pi}{2}$ proche, positive pour $x>\frac{\pi}{2}$ proche. De plus $\cos\frac{\pi}{2}=0$. La courbe de $\cos$ admet donc un point d'inflexion en $(\frac{\pi}{2},0)$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition B : « $(\frac{\pi}{2},0)$ ». La proposition A est fausse : en $0$, $-\cos 0=-1\ne0$. La proposition C est fausse : en $\pi$, $-\cos\pi=1\ne0$. La proposition D est fausse : $\cos\pi=-1$ et non $0$. Seule B convient.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $(\frac{\pi}{2},0)$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-En $0$, $(\sin x)''=-\sin x$ s'annule et change de signe : la courbe de $\sin$ admet un point d'inflexion en $(0,0)$, A est vraie. En $\frac{\pi}{2}$, $(\cos x)''=-\cos x$ s'annule et change de signe : la courbe de $\cos$ admet un point d'inflexion en $(\frac{\pi}{2},0)$, B est vraie.
-
-**Étape 2 — Vérifier C.**
-En $0$, $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ s'annule et change de signe : la courbe de $\tan$ admet un point d'inflexion en $(0,0)$, C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : en $\frac{\pi}{2}$, $(\sin x)''=-\sin\frac{\pi}{2}=-1\ne0$, donc la courbe de $\sin$ n'a pas de point d'inflexion en $(\frac{\pi}{2},1)$.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « La courbe de $\sin$ admet un point d'inflexion en $(0,0)$ », B : « La courbe de $\cos$ admet un point d'inflexion en $(\frac{\pi}{2},0)$ » et C : « La courbe de $\tan$ admet un point d'inflexion en $(0,0)$ ».`,
-    r`**Étape 1 — Identifier le point d'inflexion.**
-Les points d'inflexion de la courbe de $\cos$ sont $(\frac{\pi}{2}+k\pi,0)$. Pour $k=0$, on obtient $(\frac{\pi}{2},0)$.
-
-**Étape 2 — Lire l'ordonnée.**
-L'ordonnée de ce point est $0$.
-
-**Étape 3 — Vérifier.**
-On a bien $\cos\frac{\pi}{2}=0$ et $(\cos x)''=-\cos x$ s'annule et change de signe en $\frac{\pi}{2}$. L'ordonnée est donc $0$.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Calculer la dérivée seconde.**
-$(\sin x)''=-\sin x$.
-
-**Étape 2 — Chercher les zéros qui changent de signe.**
-$-\sin x$ s'annule en $x=k\pi$, $k\in\mathbb{Z}$, et change de signe en chacun de ces points. En ces points, $\sin(k\pi)=0$.
-
-**Étape 3 — Identifier la proposition correcte.**
-Les points d'inflexion sont donc $(k\pi,0)$ : c'est la proposition C. La proposition A est fausse : $-\sin x$ ne s'annule pas en $\frac{\pi}{2}+k\pi$. La proposition B est fausse car l'ordonnée est $0$ et non $1$. La proposition D oublie les points d'abscisse impaire $k\pi$. Seule C convient.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $(k\pi,0)$, $k\in\mathbb{Z}$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\sin x)''=-\sin x$ s'annule et change de signe en $k\pi$, avec $\sin(k\pi)=0$ : les points d'inflexion de $\sin$ sont $(k\pi,0)$, A est vraie. $(\cos x)''=-\cos x$ s'annule et change de signe en $\frac{\pi}{2}+k\pi$, avec $\cos(\frac{\pi}{2}+k\pi)=0$ : les points d'inflexion de $\cos$ sont $(\frac{\pi}{2}+k\pi,0)$, B est vraie.
-
-**Étape 2 — Vérifier C.**
-$(\tan x)''=\frac{2\sin x}{\cos^3 x}$ s'annule et change de signe en $k\pi$, avec $\tan(k\pi)=0$ : les points d'inflexion de $\tan$ sont $(k\pi,0)$, C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : en $k\pi$, $(\cos x)''=-\cos(k\pi)=(-1)^{k+1}\ne0$, donc la courbe de $\cos$ n'a pas de point d'inflexion en $(k\pi,0)$.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « Les points d'inflexion de la courbe de $\sin$ sont $(k\pi,0)$, $k\in\mathbb{Z}$ », B : « Les points d'inflexion de la courbe de $\cos$ sont $(\frac{\pi}{2}+k\pi,0)$, $k\in\mathbb{Z}$ » et C : « Les points d'inflexion de la courbe de $\tan$ sont $(k\pi,0)$, $k\in\mathbb{Z}$ ».`,
-    r`**Étape 1 — Identifier le point d'inflexion.**
-Les points d'inflexion de la courbe de $\tan$ sont $(k\pi,0)$. Pour $k=0$, on obtient $(0,0)$.
-
-**Étape 2 — Lire l'ordonnée.**
-L'ordonnée de ce point est $0$.
-
-**Étape 3 — Vérifier.**
-On a bien $\tan 0=0$ et $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ s'annule et change de signe en $0$. L'ordonnée est donc $0$. Les points d'inflexion de la courbe de $\tan$ sont alignés sur l'axe des abscisses.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Calculer la dérivée seconde.**
-Pour $f(x)=\sin x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Étudier en $\pi$.**
-$f''(\pi)=-\sin\pi=0$ et $-\sin x$ change de signe en $\pi$. De plus $f(\pi)=\sin\pi=0$.
-
-**Étape 3 — Conclure.**
-La courbe de $\sin$ admet bien un point d'inflexion en $(\pi,0)$. La réponse est « oui ». On vérifie que $f''(\pi)=0$ et que $f''$ change de signe en $\pi$.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Identifier les points d'inflexion.**
-Les points d'inflexion de la courbe de $\sin$ sont $(k\pi,0)$, $k\in\mathbb{Z}$.
-
-**Étape 2 — Compter sur $[0,2\pi]$.**
-Pour $k=0$, $k=1$ et $k=2$, on obtient $(0,0)$, $(\pi,0)$ et $(2\pi,0)$. Il y a donc $3$ points.
-
-**Étape 3 — Vérifier.**
-Les abscisses $0$, $\pi$ et $2\pi$ appartiennent bien à $[0,2\pi]$, et $-\sin x$ change de signe en chacune. Le nombre de points est $3$.
-
-> **Conclusion.** La valeur est $\boxed{3}$.`,
-    r`**Étape 1 — Identifier les points d'inflexion.**
-Les points d'inflexion de la courbe de $\cos$ sont $(\frac{\pi}{2}+k\pi,0)$, $k\in\mathbb{Z}$.
-
-**Étape 2 — Compter sur $[0,2\pi]$.**
-Pour $k=0$, on obtient $(\frac{\pi}{2},0)$ ; pour $k=1$, on obtient $(\frac{3\pi}{2},0)$. Les valeurs $k=-1$ et $k=2$ donnent des abscisses hors de $[0,2\pi]$. Il y a donc $2$ points.
-
-**Étape 3 — Vérifier.**
-Les abscisses $\frac{\pi}{2}$ et $\frac{3\pi}{2}$ appartiennent bien à $[0,2\pi]$, et $-\cos x$ change de signe en chacune. Le nombre de points est $2$.
-
-> **Conclusion.** La valeur est $\boxed{2}$.`,
-    r`**Étape 1 — Calculer la dérivée en $k\pi$.**
-$(\tan x)'=\frac{1}{\cos^2 x}$, donc la pente en $k\pi$ est $\frac{1}{\cos^2(k\pi)}=\frac{1}{1}=1$.
-
-**Étape 2 — Écrire l'équation de la tangente.**
-La tangente en $(k\pi,0)$ a pour équation $y=\tan(k\pi)+(\tan'(k\pi))(x-k\pi)=0+1\times(x-k\pi)=x-k\pi$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition D : « $y=x-k\pi$ ». La proposition A a une pente fausse, la proposition B a une ordonnée à l'origine fausse, la proposition C a une pente et une ordonnée à l'origine fausses. Seule D convient.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $y=x-k\pi$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\sin x)''=-\sin x$ s'annule et change de signe en $k\pi$ : A est vraie. $(\cos x)''=-\cos x$ s'annule et change de signe en $\frac{\pi}{2}+k\pi$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-$(\tan x)''=\frac{2\sin x}{\cos^3 x}$ s'annule et change de signe en $k\pi$, avec $\tan(k\pi)=0$ : la courbe de $\tan$ admet un point d'inflexion en $(k\pi,0)$, C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : en $\frac{\pi}{2}$, $(\sin x)''=-\sin\frac{\pi}{2}=-1\ne0$, donc la courbe de $\sin$ n'a pas de point d'inflexion en $(\frac{\pi}{2},1)$.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « La dérivée seconde de $\sin$ est $-\sin x$, qui change de signe en $k\pi$ », B : « La dérivée seconde de $\cos$ est $-\cos x$, qui change de signe en $\frac{\pi}{2}+k\pi$ » et C : « La courbe de $\tan$ admet un point d'inflexion en $(k\pi,0)$ ».`,
-    r`**Étape 1 — Calculer la dérivée seconde.**
-Pour $f(x)=\cos x$, $f''(x)=-\cos x$.
-
-**Étape 2 — Étudier en $0$.**
-$f''(0)=-\cos 0=-1\ne0$.
-
-**Étape 3 — Conclure.**
-La dérivée seconde ne s'annule pas en $0$ : la courbe de $\cos$ n'admet pas de point d'inflexion en $(0,1)$. La réponse est « non ». En $0$, $f''(0)=-1$ : la courbe de $\cos$ est localement concave, pas de point d'inflexion.
-
-> **Conclusion.** La réponse est « non ».`,
-    r`**Étape 1 — Calculer la dérivée seconde.**
-Pour $f(x)=\tan x$, $f''(x)=\frac{2\sin x}{\cos^3 x}$.
-
-**Étape 2 — Étudier en $\pi$.**
-$f''(\pi)=\frac{2\sin\pi}{\cos^3\pi}=0$ et $f''$ change de signe en $\pi$. De plus $f(\pi)=\tan\pi=0$.
-
-**Étape 3 — Conclure.**
-La courbe de $\tan$ admet bien un point d'inflexion en $(\pi,0)$. La réponse est « oui ». On vérifie que $f''(\pi)=0$ et que $f''$ change de signe en $\pi$.
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Calculer $f''$.**
-$f(x)=\sin x$, $f'(x)=\cos x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Chercher les points d'inflexion.**
-$-\sin x$ s'annule et change de signe en $k\pi$, et $f(k\pi)=\sin(k\pi)=0$. Les points d'inflexion sont donc $(k\pi,0)$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition A : « $f''(x)=-\sin x$ change de signe en $k\pi$, donc les points d'inflexion sont $(k\pi,0)$ ». La proposition B donne $f''=\sin x$, la proposition C affirme à tort que $f''$ ne change pas de signe, la proposition D donne $f''=-\cos x$. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f''(x)=-\sin x$ change de signe en $k\pi$, donc les points d'inflexion sont $(k\pi,0)$ ».`,
-    r`**Étape 1 — Identifier les points d'inflexion.**
-Les points d'inflexion de la courbe de $\tan$ sont $(k\pi,0)$, $k\in\mathbb{Z}$.
-
-**Étape 2 — Compter sur $[-\pi,\pi]$.**
-Pour $k=-1$, $k=0$ et $k=1$, on obtient $(-\pi,0)$, $(0,0)$ et $(\pi,0)$. Il y a donc $3$ points.
-
-**Étape 3 — Vérifier.**
-Les abscisses $-\pi$, $0$ et $\pi$ appartiennent bien à $[-\pi,\pi]$, et $(\tan x)''$ change de signe en chacune. Le nombre de points est $3$.
-
-> **Conclusion.** La valeur est $\boxed{3}$.`,
-    r`**Étape 1 — Calculer la dérivée.**
-$(\tan x)'=\frac{1}{\cos^2 x}$.
-
-**Étape 2 — Évaluer en $0$.**
-La pente de la tangente en $x=0$ est $\tan'(0)=\frac{1}{\cos^2 0}=1$.
-
-**Étape 3 — Vérifier.**
-La tangente en $(0,0)$ a pour équation $y=x$, ce qui correspond à la formule $y=x-k\pi$ avec $k=0$. La pente vaut bien $1$. On peut aussi utiliser $\tan'(x)=1+\tan^2 x$ : en $0$, $\tan'(0)=1+0=1$.
-
-> **Conclusion.** La valeur est $\boxed{1}$.`,
-    r`**Étape 1 — Calculer la dérivée seconde.**
-Pour $f(x)=\sin x$, $f''(x)=-\sin x$.
-
-**Étape 2 — Étudier en $\frac{\pi}{2}$.**
-$f''\left(\frac{\pi}{2}\right)=-\sin\frac{\pi}{2}=-1\ne0$.
-
-**Étape 3 — Conclure.**
-La dérivée seconde ne s'annule pas en $\frac{\pi}{2}$ : la courbe de $\sin$ n'admet pas de point d'inflexion en $(\frac{\pi}{2},1)$. La réponse est « non ». En $\frac{\pi}{2}$, $f''(\frac{\pi}{2})=-1$ : la courbe de $\sin$ est localement concave.
-
-> **Conclusion.** La réponse est « non ».`,
-    r`**Étape 1 — Vérifier A et B.**
-$(\sin x)''=-\sin x$ s'annule et change de signe en $k\pi$, avec $\sin(k\pi)=0$ : la courbe de $\sin$ admet des points d'inflexion en $(k\pi,0)$, A est vraie. $(\cos x)''=-\cos x$ s'annule et change de signe en $\frac{\pi}{2}+k\pi$, avec $\cos(\frac{\pi}{2}+k\pi)=0$ : la courbe de $\cos$ admet des points d'inflexion en $(\frac{\pi}{2}+k\pi,0)$, B est vraie.
-
-**Étape 2 — Vérifier C.**
-La tangente à la courbe de $\tan$ en $(k\pi,0)$ a pour pente $\tan'(k\pi)=1$ et pour équation $y=x-k\pi$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : la courbe de $\tan$ admet des points d'inflexion en $(k\pi,0)$ pour tout $k\in\mathbb{Z}$.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « La courbe de $\sin$ admet des points d'inflexion en $(k\pi,0)$ », B : « La courbe de $\cos$ admet des points d'inflexion en $(\frac{\pi}{2}+k\pi,0)$ » et C : « La tangente à la courbe de $\tan$ en $(k\pi,0)$ a pour équation $y=x-k\pi$ ».`,
-  ],
-  "tle-derivation-convexite-p7-s5": [
-    r`**Étape 1 — Rappeler l'inégalité classique.**
-Pour tout $x\ge0$, $\sin x\le x$, avec égalité si et seulement si $x=0$.
-
-**Étape 2 — Identifier la proposition correcte.**
-C'est la proposition A : « $\sin x\le x$ ».
-
-**Étape 3 — Éliminer les autres propositions.**
-La proposition B est fausse : pour $x=\frac{\pi}{2}$, $\sin\frac{\pi}{2}=1<\frac{\pi}{2}$. La proposition C est fausse : l'inégalité correcte est $\cos x\ge1-\frac{x^2}{2}$. La proposition D est fausse : $\cos x\ge1+\frac{x^2}{2}$ est impossible pour $x\ne0$ car $\cos x\le1$. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $\sin x\le x$ ».`,
-    r`**Étape 1 — Identifier la valeur remarquable.**
-Pour tout réel $x$, $\cos 0=1$.
-
-**Étape 2 — Calculer.**
-La valeur de $\cos 0$ est $1$.
-
-**Étape 3 — Vérifier.**
-On a bien $\cos 0=1$, ce qui correspond au maximum de la fonction $\cos$ en $0$. De plus $\sin 0=0$. La fonction $\cos$ est paire et atteint son maximum $1$ en $0$ ; sa dérivée s'y annule. La courbe de $\cos$ passe par le point $(0,1)$.
-
-> **Conclusion.** La valeur est $\boxed{1}$.`,
-    r`**Étape 1 — Rappeler l'inégalité classique.**
-Pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$, avec égalité si et seulement si $x=0$.
-
-**Étape 2 — Identifier la proposition correcte.**
-C'est la proposition B : « $\cos x\ge1-\frac{x^2}{2}$ ».
-
-**Étape 3 — Éliminer les autres propositions.**
-La proposition A est fausse : pour $x=\pi$, $\cos\pi=-1$ et $1-\frac{\pi^2}{2}<0$, donc $\cos\pi\ge1-\frac{\pi^2}{2}$. La proposition C est fausse : $1+\frac{x^2}{2}\ge1$ alors que $\cos x\le1$. La proposition D est fausse : pour $x=\pi$, $\cos\pi=-1<1$. Seule B convient.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $\cos x\ge1-\frac{x^2}{2}$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-Pour tout $x\ge0$, $\sin x\le x$ : A est vraie. Pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-Pour tout $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : pour $x=\frac{\pi}{2}$, $\sin\frac{\pi}{2}=1<\frac{\pi}{2}$, donc $\sin x\ge x$ est faux.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « $\sin x\le x$ », B : « $\cos x\ge1-\frac{x^2}{2}$ » et C : « $\sin x\ge x-\frac{x^3}{6}$ ».`,
-    r`**Étape 1 — Identifier la valeur remarquable.**
-Pour tout réel $x$, $\sin 0=0$.
-
-**Étape 2 — Calculer.**
-La valeur de $\sin 0$ est $0$.
-
-**Étape 3 — Vérifier.**
-On a bien $\sin 0=0$, ce qui correspond au point d'inflexion de la courbe de $\sin$ en $(0,0)$. De plus $\cos 0=1$. La fonction $\sin$ est impaire et sa courbe passe par l'origine ; sa dérivée en $0$ vaut $1$. La courbe de $\sin$ passe par le point $(0,0)$.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Rappeler les inégalités classiques.**
-Pour $x\in[0,\frac{\pi}{2}[$, on a $\sin x\le x$ et $x\le\tan x$, donc $\sin x\le x\le\tan x$.
-
-**Étape 2 — Identifier la proposition correcte.**
-C'est la proposition C : « $\sin x\le x\le\tan x$ ».
-
-**Étape 3 — Éliminer les autres propositions.**
-La proposition A est fausse : pour $x=\frac{\pi}{4}$, $\tan\frac{\pi}{4}=1>\frac{\pi}{4}$. La proposition B est fausse : pour $x=\frac{\pi}{2}$, $\sin\frac{\pi}{2}=1<\frac{\pi}{2}$. La proposition D est fausse : pour $x=\frac{\pi}{4}$, $\tan\frac{\pi}{4}=1>\frac{\sqrt2}{2}=\sin\frac{\pi}{4}$. Seule C convient.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $\sin x\le x\le\tan x$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-Pour tout $x\ge0$, $\sin x\le x$ : A est vraie. Pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-Pour tout $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : pour $x=-\frac{\pi}{2}$, $\sin(-\frac{\pi}{2})=-1>-\frac{\pi}{2}$, donc $\sin x\le x$ est faux pour $x\le0$.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « Pour tout $x\ge0$, $\sin x\le x$ », B : « Pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$ » et C : « Pour tout $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$ ».`,
-    r`**Étape 1 — Calculer l'expression en $0$.**
-Pour $x=0$, $\sin 0=0$ et $\frac{0^3}{6}=0$.
-
-**Étape 2 — Calculer la valeur.**
-$\sin 0-0+\frac{0^3}{6}=0$.
-
-**Étape 3 — Vérifier.**
-On a bien $\sin 0=0$, donc l'expression vaut $0$. C'est cohérent avec l'égalité $\sin x=x-\frac{x^3}{6}$ en $x=0$. On peut aussi écrire $\sin 0-0+\frac{0^3}{6}=0-0+0=0$. L'égalité $\sin x=x-\frac{x^3}{6}$ est donc bien vérifiée en $x=0$.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Rappeler le domaine de validité.**
-L'inégalité $\sin x\le x$ est vraie pour tout $x\ge0$.
-
-**Étape 2 — Chercher un contre-exemple pour $x\le0$.**
-Pour $x=-\frac{\pi}{2}$, $\sin x=-1$ et $x\approx-1.57$, donc $\sin x>x$.
-
-**Étape 3 — Conclure.**
-L'inégalité $\sin x\le x$ est fausse pour $x=-\frac{\pi}{2}$. La réponse est « non ». En revanche, sur $[0,+\infty[$, l'inégalité $\sin x\le x$ est vraie.
-
-> **Conclusion.** La réponse est « non ».`,
-    r`**Étape 1 — Identifier la valeur remarquable.**
-Pour tout réel $x$ où $\tan$ est définie, $\tan 0=0$.
-
-**Étape 2 — Calculer.**
-La valeur de $\tan 0$ est $0$.
-
-**Étape 3 — Vérifier.**
-On a bien $\tan 0=\frac{\sin 0}{\cos 0}=\frac{0}{1}=0$. C'est cohérent avec le point d'inflexion de la courbe de $\tan$ en $(0,0)$. La fonction $\tan$ est impaire et sa courbe passe par l'origine ; sa dérivée en $0$ vaut $1$.
-
-> **Conclusion.** La valeur est $\boxed{0}$.`,
-    r`**Étape 1 — Identifier la valeur remarquable.**
-Pour $x=\frac{\pi}{2}$, $\sin\frac{\pi}{2}=1$.
-
-**Étape 2 — Calculer.**
-La valeur de $\sin\frac{\pi}{2}$ est $1$.
-
-**Étape 3 — Vérifier.**
-On a bien $\sin\frac{\pi}{2}=1$, maximum de la fonction $\sin$. De plus $\cos\frac{\pi}{2}=0$. La fonction $\sin$ atteint son maximum $1$ en $\frac{\pi}{2}$ ; sa dérivée s'y annule. La courbe de $\sin$ passe par le point $(\frac{\pi}{2},1)$.
-
-> **Conclusion.** La valeur est $\boxed{1}$.`,
-    r`**Étape 1 — Rappeler l'inégalité.**
-Pour tout $x\ge0$, $\sin x\le x$, avec égalité si et seulement si $x=0$.
-
-**Étape 2 — Identifier la proposition correcte.**
-L'égalité $\sin x=x$ a donc lieu si et seulement si $x=0$. C'est la proposition D : « $x=0$ ».
-
-**Étape 3 — Éliminer les autres propositions.**
-La proposition A est fausse : $\sin\pi=0\ne\pi$. La proposition B est fausse : $\sin\frac{\pi}{2}=1\ne\frac{\pi}{2}$. La proposition C est fausse : $\sin 1<1$. Seule D convient.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $x=0$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-Pour $x\in[0,\frac{\pi}{2}[$, $\sin x\le x\le\tan x$ : A est vraie. En divisant par $x>0$, on obtient $\cos x\le\frac{\sin x}{x}\le1$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-Pour tout $x\ge0$, $\sin x\le x$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : l'inégalité correcte est $\cos x\ge1-\frac{x^2}{2}$, et non $\cos x\le1-\frac{x^2}{2}$.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « Pour $x\in[0,\frac{\pi}{2}[$, $\sin x\le x\le\tan x$ », B : « Pour $x\in]0,\frac{\pi}{2}[$, $\cos x\le\frac{\sin x}{x}\le1$ » et C : « Pour tout $x\ge0$, $\sin x\le x$ ».`,
-    r`**Étape 1 — Rappeler l'inégalité classique.**
-Pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$, avec égalité si et seulement si $x=0$.
-
-**Étape 2 — Justifier brièvement.**
-En posant $g(x)=\cos x-1+\frac{x^2}{2}$, $g$ est paire et $g'(x)=x-\sin x\ge0$ sur $[0,+\infty[$, donc $g(x)\ge g(0)=0$.
-
-**Étape 3 — Conclure.**
-L'inégalité est vraie pour tout réel $x$. La réponse est « oui ».
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Rappeler l'inégalité classique.**
-Pour tout $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$, avec égalité si et seulement si $x=0$.
-
-**Étape 2 — Justifier brièvement.**
-En posant $h(x)=\sin x-x+\frac{x^3}{6}$, on a $h'(x)=\cos x-1+\frac{x^2}{2}\ge0$, donc $h$ est croissante et $h(x)\ge h(0)=0$.
-
-**Étape 3 — Conclure.**
-L'inégalité est vraie pour tout $x\ge0$. La réponse est « oui ».
-
-> **Conclusion.** La réponse est « oui ».`,
-    r`**Étape 1 — Dériver $f$.**
-$f(x)=x-\sin x$, donc $f'(x)=1-\cos x$.
-
-**Étape 2 — Étudier le signe.**
-Pour tout réel $x$, $\cos x\le1$, donc $f'(x)=1-\cos x\ge0$. Ainsi $f$ est croissante sur $[0,\pi]$. Comme $f(0)=0$, on a $f(x)\ge0$, soit $x-\sin x\ge0$ sur $[0,\pi]$.
-
-**Étape 3 — Identifier la proposition correcte.**
-C'est la proposition A : « $f'(x)=1-\cos x\ge0$ et $f(0)=0$, donc $x-\sin x\ge0$ sur $[0,\pi]$ ». La proposition B donne $f'=1+\cos x$, la proposition C donne $f'\le0$, la proposition D donne $f'=\sin x-1\le0$. Seule A convient.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f'(x)=1-\cos x\ge0$ et $f(0)=0$, donc $x-\sin x\ge0$ sur $[0,\pi]$ ».`,
-    r`**Étape 1 — Identifier la valeur remarquable.**
-Pour $x=\pi$, $\cos\pi=-1$.
-
-**Étape 2 — Calculer.**
-La valeur de $\cos\pi$ est $-1$.
-
-**Étape 3 — Vérifier.**
-On a bien $\cos\pi=-1$, minimum de la fonction $\cos$. De plus $\sin\pi=0$. La fonction $\cos$ atteint son minimum $-1$ en $\pi$ ; sa dérivée s'y annule. On peut aussi écrire $\cos\pi=\cos(\pi-0)=-\cos 0=-1$. La courbe de $\cos$ passe par le point $(\pi,-1)$.
-
-> **Conclusion.** La valeur est $\boxed{-1}$.`,
-    r`**Étape 1 — Identifier la valeur remarquable.**
-Pour $x=\frac{\pi}{6}$, $\sin\frac{\pi}{6}=\frac12$.
-
-**Étape 2 — Calculer.**
-La valeur de $\sin\frac{\pi}{6}$ est $0.5$.
-
-**Étape 3 — Vérifier.**
-On a bien $\sin\frac{\pi}{6}=\frac12=0.5$. De plus $\cos\frac{\pi}{6}=\frac{\sqrt3}{2}$. On peut aussi écrire $\sin\frac{\pi}{6}=\cos\frac{\pi}{3}=\frac12$. La valeur $\frac12$ est une valeur remarquable du sinus.
-
-> **Conclusion.** La valeur est $\boxed{0.5}$.`,
-    r`**Étape 1 — Calculer les deux membres.**
-Pour $x=-\frac{\pi}{2}$, $\sin x=-1$ et $x=-\frac{\pi}{2}\approx-1.57$.
-
-**Étape 2 — Comparer.**
-On a $-1>-1.57$, donc $\sin x>x$.
-
-**Étape 3 — Conclure.**
-L'inégalité $\sin x\le x$ est fausse en $x=-\frac{\pi}{2}$. La réponse est « non ». En revanche, pour $x\ge0$, l'inégalité $\sin x\le x$ est vraie. Le contre-exemple $x=-\frac{\pi}{2}$ montre que le domaine de validité est $[0,+\infty[$.
-
-> **Conclusion.** La réponse est « non ».`,
-    r`**Étape 1 — Vérifier A et B.**
-Pour tout $x\ge0$, $\sin x\le x$, avec égalité si et seulement si $x=0$ : A est vraie. Pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$, avec égalité si et seulement si $x=0$ : B est vraie.
-
-**Étape 2 — Vérifier C.**
-Pour tout $x\in[0,\frac{\pi}{2}[$, $\sin x\le x\le\tan x$ : C est vraie.
-
-**Étape 3 — Éliminer D.**
-La proposition D est fausse : pour $x=-\frac{\pi}{2}$, $\sin(-\frac{\pi}{2})=-1>-\frac{\pi}{2}$, donc $\sin x\le x$ est faux pour $x\le0$.
-
-> **Conclusion.** Les bonnes réponses sont les propositions A : « Pour tout $x\ge0$, $\sin x\le x$, avec égalité si et seulement si $x=0$ », B : « Pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$, avec égalité si et seulement si $x=0$ » et C : « Pour tout $x\in[0,\frac{\pi}{2}[$, $\sin x\le x\le\tan x$ ».`,
-  ],
   "tle-derivation-convexite-p8-s0": [
     r`**Étape 1 — Énoncer le théorème.**
 Si $f$ est dérivable sur un intervalle ouvert $I$ et si $f$ admet un extremum local en un point $c\in I$, alors $f'(c)=0$.
@@ -8758,1080 +7435,6 @@ Sur $[0,\pi]$, la fonction $\sin$ est concave et sa tangente en $0$ a pour équa
 Pour $x=-\dfrac12\in]-1,0[$, $\ln(1+x)=\ln\dfrac12\approx-0{,}693$ tandis que $x-\dfrac{x^2}{2}=-\dfrac12-\dfrac18=-0{,}625$ : l'inégalité $\ln(1+x)\ge x-\dfrac{x^2}{2}$ est fausse. La proposition C est fausse. Pour $f(x)=x^3$, $f''(x)=6x$ s'annule en $0$ en changeant de signe : la courbe admet un point d'inflexion en $0$. La proposition D est vraie. Les affirmations vraies sont B et D.
 
 > **Conclusion.** Les bonnes réponses sont la proposition B : « L'inégalité $\sin x\le x$ est vraie pour tout $x\in[0,\pi]$ et fausse en $x=-\dfrac{\pi}{2}$. » et la proposition D : « La fonction $f(x)=x^3$ vérifie $f''(0)=0$ et sa courbe admet un point d'inflexion en $0$. ».`,
-  ],
-  "tle-derivation-convexite-p10-s0": [
-    r`**Étape 1 — Reconnaître la formule de la puissance.**
-Pour une fonction $u$ dérivable et $n\in\mathbb{N}^*$, la dérivée de $u^n$ s'obtient par la règle de la chaîne : on dérive la puissance puis on multiplie par $u'$.
-**Étape 2 — Appliquer la formule.**
-La dérivée de $X^n$ est $nX^{n-1}$ ; en remplaçant $X$ par $u$ et en multipliant par $u'$, on obtient $(u^n)'=n\,u'\,u^{n-1}$.
-**Étape 3 — Choisir.**
-La proposition C est correcte. A oublie le facteur $u'$, B comporte un exposant $n$ erroné et D oublie le facteur $n$.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $n\,u'\,u^{n-1}$ ».`,
-    r`**Étape 1 — Poser $u(x)=2x$.**
-La fonction est $e^{u(x)}$ avec $u(x)=2x$. On a $u'(x)=2$ et $(e^u)'=u'e^u$.
-**Étape 2 — Appliquer la formule.**
-En multipliant par $u'(x)=2$, la dérivée vaut $2e^{2x}$. L'exposant $2x$ n'est pas modifié par la dérivation.
-**Étape 3 — Choisir.**
-La proposition B est correcte. A oublie le facteur $2$, C ajoute un facteur $x$ injustifié et D modifie l'exposant.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $2e^{2x}$ ».`,
-    r`**Étape 1 — Dériver la racine carrée.**
-Pour $x>0$, la formule $(\sqrt{x})'=\frac{1}{2\sqrt{x}}$ donne la fonction dérivée de $f(x)=\sqrt{x}$.
-**Étape 2 — Évaluer en $4$.**
-On remplace $x$ par $4$ : $f'(4)=\frac{1}{2\sqrt{4}}=\frac{1}{2\times2}=\frac{1}{4}=0{,}25$.
-**Étape 3 — Conclure.**
-Le nombre dérivé demandé vaut $0{,}25$. Géométriquement, c'est la pente de la tangente à la courbe de la racine carrée au point d'abscisse $4$.
-
-> **Conclusion.** La réponse est $\boxed{0.25}$.`,
-    r`**Étape 1 — Appliquer la formule de dérivation composée.**
-Si $u$ est dérivable, la fonction $x\mapsto\sin(u(x))$ a pour dérivée $u'(x)\cos(u(x))$.
-**Étape 2 — Comparer avec l'énoncé.**
-L'énoncé propose $(\sin u)'=u'\cos u$, ce qui correspond exactement à la formule du formulaire, sans erreur de signe ni de coefficient.
-**Étape 3 — Conclure.**
-La dérivation de $\sin u$ donne bien $u'\cos u$ : l'affirmation est vraie.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Poser $u(x)=3x$.**
-La fonction est $\cos(u(x))$ avec $u'(x)=3$. La formule est $(\cos u)'=-u'\sin u$.
-**Étape 2 — Appliquer la formule.**
-On obtient $-3\sin(3x)$ : le signe négatif et le facteur $3$ sont indispensables.
-**Étape 3 — Choisir.**
-La proposition C est correcte. A oublie le signe moins, B oublie le facteur $3$ et D conserve un cosinus au lieu d'un sinus.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $-3\sin(3x)$ ».`,
-    r`**Étape 1 — Poser $u(x)=3x+1$.**
-On a $u'(x)=3$ et la fonction est $u^4$. La formule est $(u^n)'=n\,u'\,u^{n-1}$ avec $n=4$.
-**Étape 2 — Appliquer.**
-On obtient $4\times3\times(3x+1)^3=12(3x+1)^3$.
-**Étape 3 — Choisir.**
-La proposition B est correcte. A oublie le coefficient $12$, C oublie le facteur $u'=3$ et D conserve l'exposant $4$. On vérifie par exemple que pour $x=0$, la dérivée vaut $12$, ce qui correspond bien à $12(3\times0+1)^3=12$.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $12(3x+1)^3$ ».`,
-    r`**Étape 1 — Poser $u(x)=2x+1$.**
-La fonction est $\sqrt{u(x)}$ avec $u(x)>0$ et $u'(x)=2$. La formule donne $f'(x)=\frac{u'(x)}{2\sqrt{u(x)}}=\frac{2}{2\sqrt{2x+1}}=\frac{1}{\sqrt{2x+1}}$.
-**Étape 2 — Évaluer en $0$.**
-On remplace $x$ par $0$ : $f'(0)=\frac{1}{\sqrt{1}}=1$.
-**Étape 3 — Conclure.**
-Le nombre dérivé vaut $1$. La simplification $\frac{2}{2}=1$ fait disparaître le facteur $2$ du numérateur.
-
-> **Conclusion.** La réponse est $\boxed{1}$.`,
-    r`**Étape 1 — Reconnaître l'inverse.**
-La fonction s'écrit $f(x)=\frac{1}{u(x)}$ avec $u(x)=x^2+1$ et $u'(x)=2x$. La formule est $\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$.
-**Étape 2 — Appliquer.**
-On obtient $f'(x)=-\frac{2x}{(x^2+1)^2}$. Le dénominateur est élevé au carré et le signe est négatif.
-**Étape 3 — Choisir.**
-La proposition D est correcte. A oublie le signe moins, B oublie le facteur $2x$ et C oublie d'élever le dénominateur au carré.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $-\frac{2x}{(x^2+1)^2}$ ».`,
-    r`**Étape 1 — Rappeler la formule.**
-Pour $u$ dérivable, la dérivée de $e^u$ est $(e^u)'=u'e^u$. Le facteur multiplicatif est la dérivée $u'$, et non la fonction $u$ elle-même.
-**Étape 2 — Comparer avec l'énoncé.**
-L'énoncé écrit $(e^u)'=u\,e^u$, ce qui remplace $u'$ par $u$. La formule est donc incorrecte dès que $u'\ne u$.
-**Étape 3 — Conclure.**
-L'affirmation est fausse ; par exemple pour $u(x)=x^2$, on a $(e^{x^2})'=2x e^{x^2}$ et non $x^2e^{x^2}$.
-
-> **Conclusion.** La réponse est « faux ».`,
-    r`**Étape 1 — Dériver la composée.**
-On pose $u(x)=x^2+1>0$, donc $u'(x)=2x$. La formule $(\ln u)'=\frac{u'}{u}$ donne $f'(x)=\frac{2x}{x^2+1}$.
-**Étape 2 — Évaluer en $1$.**
-On remplace $x$ par $1$ : $f'(1)=\frac{2\times1}{1^2+1}=\frac{2}{2}=1$.
-**Étape 3 — Conclure.**
-Le nombre dérivé demandé vaut $1$. La quantité $x^2+1$ reste bien strictement positive pour tout $x$. On peut aussi écrire $f'(x)=\frac{2x}{x^2+1}$ et vérifier que le numérateur et le dénominateur valent $2$ en $x=1$.
-
-> **Conclusion.** La réponse est $\boxed{1}$.`,
-    r`**Étape 1 — Poser $u(x)=x^2$.**
-La fonction est $\sin(u(x))$ avec $u'(x)=2x$. La formule est $(\sin u)'=u'\cos u$.
-**Étape 2 — Appliquer.**
-On obtient $f'(x)=2x\cos(x^2)$. L'argument du cosinus reste $x^2$.
-**Étape 3 — Choisir.**
-La proposition B est correcte. A oublie le facteur $u'=2x$, C remplace le cosinus par un sinus et D ajoute un signe moins injustifié.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $2x\cos(x^2)$ ».`,
-    r`**Étape 1 — Poser $u(x)=x^2+3$.**
-On a $u'(x)=2x$ et $u(x)>0$. La formule de la racine donne $f'(x)=\frac{2x}{2\sqrt{x^2+3}}=\frac{x}{\sqrt{x^2+3}}$.
-**Étape 2 — Évaluer en $1$.**
-On remplace $x$ par $1$ : $f'(1)=\frac{1}{\sqrt{1+3}}=\frac{1}{\sqrt{4}}=\frac{1}{2}=0{,}5$.
-**Étape 3 — Conclure.**
-Le nombre dérivé vaut $0{,}5$. La racine de $4$ se simplifie en $2$. On peut aussi vérifier que pour $x=1$, la quantité $x^2+3$ vaut $4>0$, ce qui légitime l'emploi de la formule de la racine carrée.
-
-> **Conclusion.** La réponse est $\boxed{0.5}$.`,
-    r`**Étape 1 — Dériver la puissance composée.**
-On pose $u(x)=x^2+1$ et $u'(x)=2x$. Avec $n=5$, $(u^5)'=5u^4u'$, donc $f'(x)=5(x^2+1)^4\times2x=10x(x^2+1)^4$.
-**Étape 2 — Évaluer en $1$.**
-On remplace $x$ par $1$ : $f'(1)=10\times1\times(1+1)^4=10\times2^4=10\times16=160$.
-**Étape 3 — Conclure.**
-Le nombre dérivé vaut $160$. Les deux facteurs $10x$ et $(x^2+1)^4$ sont indispensables au calcul.
-
-> **Conclusion.** La réponse est $\boxed{160}$.`,
-    r`**Étape 1 — Rappeler la formule.**
-Pour une fonction $u$ strictement positive, la dérivée de $\sqrt{u}$ est $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$.
-**Étape 2 — Identifier la condition.**
-Le dénominateur contient $\sqrt{u}$ et la racine carrée est définie pour $u\ge0$. Pour que le quotient existe, il faut en plus $\sqrt{u}\ne0$, donc $u>0$.
-**Étape 3 — Compléter.**
-La fonction $u$ doit donc être strictement positive sur l'intervalle considéré.
-
-> **Conclusion.** La réponse est « positive ».`,
-    r`**Étape 1 — Vérifier A et C.**
-A : la dérivée de $e^u$ est bien $u'e^u$. A est vraie. C : la dérivée de l'inverse $\frac{1}{u}$ est $-\frac{u'}{u^2}$ lorsque $u\ne0$. C est vraie.
-**Étape 2 — Vérifier D.**
-D : on sait que $(\tan u)'=\frac{u'}{\cos^2 u}=u'(1+\tan^2u)$ car $1+\tan^2u=\frac{1}{\cos^2u}$. D est vraie.
-**Étape 3 — Réfuter B.**
-B : la dérivée de $\cos u$ est $-u'\sin u$, avec un signe moins. B est fausse. Les formules correctes sont A, C et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $(e^u)'=u'e^u$. », la proposition C : « $\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$. » et la proposition D : « $(\tan u)'=u'(1+\tan^2 u)$. ».`,
-    r`**Étape 1 — Poser $u(x)=\cos x$.**
-Sur l'intervalle considéré, $u(x)>0$ et $u'(x)=-\sin x$. La formule $(\ln u)'=\frac{u'}{u}$ s'applique.
-**Étape 2 — Calculer.**
-On obtient $f'(x)=\frac{-\sin x}{\cos x}=-\tan x$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B a le mauvais signe, C confond $\ln u$ avec la dérivée de $u$ et D oublie le signe de $u'$.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $-\tan x$ ».`,
-    r`**Étape 1 — Poser $u(x)=x^2+1$ et $n=-2$.**
-On a $f(x)=u^{-2}$ avec $u'(x)=2x$. La formule générale donne $(u^{-2})'=-2u^{-3}u'=-2(x^2+1)^{-3}\times2x=-\frac{4x}{(x^2+1)^3}$.
-**Étape 2 — Évaluer en $1$.**
-On remplace $x$ par $1$ : $f'(1)=-\frac{4\times1}{(1+1)^3}=-\frac{4}{8}=-\frac{1}{2}=-0{,}5$.
-**Étape 3 — Conclure.**
-Le nombre dérivé vaut $-0{,}5$. Le signe négatif provient de l'exposant négatif de $u$.
-
-> **Conclusion.** La réponse est $\boxed{-0.5}$.`,
-    r`**Étape 1 — Vérifier B et C.**
-B : pour $u>0$, la formule $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$ est exacte. B est vraie. C : pour $u\ne0$, $\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$. C est vraie.
-**Étape 2 — Réfuter A et D.**
-A : la dérivée de $u^n$ est $n\,u'\,u^{n-1}$ ; l'égalité proposée omet le facteur $u'$. A est fausse. D : $(\cos u)'=-u'\sin u$, avec un signe moins. D est fausse.
-**Étape 3 — Conclure.**
-Les affirmations vraies sont B et C.
-
-> **Conclusion.** Les bonnes réponses sont la proposition B : « Si $u>0$, alors $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$. » et la proposition C : « Si $u\ne0$, alors $\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$. ».`,
-    r`**Étape 1 — Poser $u(x)=\frac{1}{x}$.**
-Pour $x\ne0$, $u'(x)=-\frac{1}{x^2}$. La fonction est $\sin(u(x))$, de dérivée $u'\cos u$.
-**Étape 2 — Appliquer.**
-On obtient $f'(x)=-\frac{1}{x^2}\cos\left(\frac{1}{x}\right)=-\frac{\cos(1/x)}{x^2}$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B oublie le signe moins de $u'$, C remplace le cosinus par un sinus et D ne correspond pas à la formule.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $-\frac{\cos(1/x)}{x^2}$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-A : la racine $\sqrt{u}$ et son dénominateur $2\sqrt{u}$ exigent $u>0$ dans la formule. A est vraie. B : pour un exposant $n<0$, l'expression $u^{n-1}$ fait intervenir une puissance négative de $u$, ce qui exige $u\ne0$. B est vraie.
-**Étape 2 — Réfuter C.**
-C : la formule $(\ln u)'=\frac{u'}{u}$ exige $u>0$, et non seulement $u\ge0$, car $\ln0$ n'existe pas. C est fausse.
-**Étape 3 — Vérifier D.**
-D : $\tan u=\frac{\sin u}{\cos u}$ a pour dérivée $\frac{u'}{\cos^2u}$ là où $\cos u\ne0$. D est vraie. Les affirmations vraies sont A, B et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « La formule $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$ s'applique lorsque $u>0$. », la proposition B : « La formule $(u^n)'=n\,u'\,u^{n-1}$ pour $n<0$ exige $u\ne0$. » et la proposition D : « Là où $\cos u\ne0$, on a $(\tan u)'=\frac{u'}{\cos^2 u}$. ».`,
-  ],
-  "tle-derivation-convexite-p10-s1": [
-    r`**Étape 1 — Utiliser la formule de la puissance.**
-Pour $n\ge2$, la dérivée seconde de $x^n$ est $n(n-1)x^{n-2}$. On dérive deux fois : $(x^n)'=nx^{n-1}$ puis $(nx^{n-1})'=n(n-1)x^{n-2}$.
-**Étape 2 — Appliquer avec $n=5$.**
-On obtient $5\times4\times x^3=20x^3$. L'exposant diminue bien de $2$.
-**Étape 3 — Choisir.**
-La proposition B est correcte. A est seulement la dérivée première, C conserve l'exposant $4$ et D oublie le facteur $5$.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $20x^3$ ».`,
-    r`**Étape 1 — Dériver deux fois $\sin x$.**
-On sait que $(\sin x)'=\cos x$. En dérivant une seconde fois, $(\sin x)''=(\cos x)'=-\sin x$.
-**Étape 2 — Vérifier le signe.**
-Le signe de la dérivée seconde est donc négatif : la fonction sinus est concave sur les intervalles où $\sin x>0$.
-**Étape 3 — Choisir.**
-La proposition C est correcte. A est la fonction de départ, B est sa dérivée première et D est la dérivée seconde de $\cos$.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $-\sin x$ ».`,
-    r`**Étape 1 — Dériver $\ln x$ deux fois.**
-Pour $x>0$, $(\ln x)'=\frac{1}{x}$. En dérivant $\frac{1}{x}=x^{-1}$, on obtient $(\ln x)''=-\frac{1}{x^2}$.
-**Étape 2 — Évaluer en $1$.**
-On remplace $x$ par $1$ : $f''(1)=-\frac{1}{1^2}=-1$.
-**Étape 3 — Conclure.**
-Le nombre demandé vaut $-1$. La dérivée seconde de $\ln$ est strictement négative sur $]0,+\infty[$, ce qui correspond à la concavité du logarithme.
-
-> **Conclusion.** La réponse est $\boxed{-1}$.`,
-    r`**Étape 1 — Dériver $\cos x$ deux fois.**
-On sait que $(\cos x)'=-\sin x$. En dérivant une seconde fois, $(\cos x)''=(-\sin x)'=-\cos x$.
-**Étape 2 — Comparer avec l'énoncé.**
-L'énoncé annonce exactement $(\cos x)''=-\cos x$. Le signe et la fonction sont corrects.
-**Étape 3 — Conclure.**
-L'affirmation est vraie. On peut retenir que les fonctions $\sin$ et $\cos$ sont solutions de l'équation différentielle $y''+y=0$.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Dériver $e^{3x}$ deux fois.**
-On a $(e^{3x})'=3e^{3x}$. En dérivant à nouveau, $(e^{3x})''=3\times3e^{3x}=9e^{3x}$.
-**Étape 2 — Utiliser la formule générale.**
-Avec $a=3$, $(e^{ax})''=a^2e^{ax}=9e^{3x}$. L'exposant reste $3x$.
-**Étape 3 — Choisir.**
-La proposition B est correcte. A est la dérivée première, C oublie un facteur et D oublie le carré de $a$.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $9e^{3x}$ ».`,
-    r`**Étape 1 — Dériver l'inverse deux fois.**
-Pour $x\ne0$, $\left(\frac{1}{x}\right)'=-\frac{1}{x^2}$. En dérivant $-x^{-2}$, on obtient $-(-2)x^{-3}=\frac{2}{x^3}$.
-**Étape 2 — Retenir la formule.**
-Ainsi $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$. Le résultat est positif pour $x>0$ et négatif pour $x<0$.
-**Étape 3 — Choisir.**
-La proposition C est correcte. A est la dérivée première, B oublie le signe et le facteur $2$, D a un signe erroné.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $\frac{2}{x^3}$ ».`,
-    r`**Étape 1 — Dériver $x^4$ deux fois.**
-On a $(x^4)'=4x^3$, puis $(x^4)''=4\times3x^2=12x^2$.
-**Étape 2 — Évaluer en $1$.**
-On remplace $x$ par $1$ : $f''(1)=12\times1^2=12$.
-**Étape 3 — Conclure.**
-Le nombre dérivé second vaut $12$. On retrouve la formule $n(n-1)x^{n-2}$ avec $n=4$ : $4\times3\times1^2=12$. Pour $x=1$, la tangente à la courbe de $f'$ a donc pour pente $12$.
-
-> **Conclusion.** La réponse est $\boxed{12}$.`,
-    r`**Étape 1 — Dériver $\cos x$ deux fois.**
-On a $(\cos x)'=-\sin x$, puis $(\cos x)''=(-\sin x)'=-\cos x$.
-**Étape 2 — Comparer les propositions.**
-La dérivée seconde est l'opposé de $\cos x$, et non $\cos x$, $\sin x$ ou $-\sin x$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B est la fonction elle-même, C et D sont des expressions faisant intervenir $\sin x$.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $-\cos x$ ».`,
-    r`**Étape 1 — Dériver $\sqrt{x}$ deux fois.**
-Pour $x>0$, $(\sqrt{x})'=\frac{1}{2\sqrt{x}}$, puis $(\sqrt{x})''=-\frac{1}{4x\sqrt{x}}$.
-**Étape 2 — Comparer au signe.**
-L'expression proposée $\frac{1}{4x\sqrt{x}}$ est positive pour $x>0$, alors que la dérivée seconde de la racine carrée est strictement négative : il manque le signe moins.
-**Étape 3 — Conclure.**
-L'énoncé est donc faux. Sur $]0,+\infty[$, la fonction racine carrée est concave.
-
-> **Conclusion.** La réponse est « faux ».`,
-    r`**Étape 1 — Dériver $e^{2x}$ deux fois.**
-On a $(e^{2x})'=2e^{2x}$, puis $(e^{2x})''=2\times2e^{2x}=4e^{2x}$.
-**Étape 2 — Évaluer en $0$.**
-On remplace $x$ par $0$ : $f''(0)=4e^{0}=4\times1=4$.
-**Étape 3 — Conclure.**
-Le nombre demandé vaut $4$. On peut aussi appliquer $(e^{ax})''=a^2e^{ax}$ avec $a=2$, ce qui donne $2^2e^0=4$. La dérivée seconde de $e^{2x}$ est positive sur tout $\mathbb{R}$.
-
-> **Conclusion.** La réponse est $\boxed{4}$.`,
-    r`**Étape 1 — Dériver $\tan x$ une première fois.**
-Là où $\cos x\ne0$, $(\tan x)'=\frac{1}{\cos^2 x}=(\cos x)^{-2}$.
-**Étape 2 — Dériver une seconde fois.**
-La dérivée de $(\cos x)^{-2}$ est $-2(\cos x)^{-3}\times(-\sin x)=\frac{2\sin x}{\cos^3 x}$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B est la dérivée première, C oublie une puissance au dénominateur et D a un signe erroné.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $\frac{2\sin x}{\cos^3 x}$ ».`,
-    r`**Étape 1 — Utiliser $(\ln x)''$.**
-Pour $x>0$, on a $(\ln x)''=-\frac{1}{x^2}$.
-**Étape 2 — Évaluer en $2$.**
-On remplace $x$ par $2$ : $f''(2)=-\frac{1}{2^2}=-\frac{1}{4}=-0{,}25$.
-**Étape 3 — Conclure.**
-Le nombre dérivé second vaut $-0{,}25$. Il est négatif, comme la dérivée seconde de $\ln$ sur tout $]0,+\infty[$. On vérifie que $\frac{1}{2^2}=\frac{1}{4}=0{,}25$ et que le signe moins est conservé.
-
-> **Conclusion.** La réponse est $\boxed{-0.25}$.`,
-    r`**Étape 1 — Utiliser $(\sqrt{x})''$.**
-Pour $x>0$, $(\sqrt{x})''=-\frac{1}{4x\sqrt{x}}$.
-**Étape 2 — Évaluer en $4$.**
-On remplace $x$ par $4$ : $f''(4)=-\frac{1}{4\times4\times\sqrt{4}}=-\frac{1}{16\times2}=-\frac{1}{32}$.
-**Étape 3 — Conclure.**
-Donc $f''(4)=-0{,}03125$. Le résultat est bien négatif, ce qui correspond à la concavité de la racine carrée. On peut aussi écrire $-\frac{1}{32}$ pour garder la valeur exacte.
-
-> **Conclusion.** La réponse est $\boxed{-0.03125}$.`,
-    r`**Étape 1 — Calculer la dérivée seconde.**
-Pour $x>0$, $(\sqrt{x})'=\frac{1}{2\sqrt{x}}$, puis $(\sqrt{x})''=-\frac{1}{4x\sqrt{x}}$.
-**Étape 2 — Déterminer le signe.**
-Le dénominateur $4x\sqrt{x}$ est strictement positif pour $x>0$, et le numérateur vaut $-1$. Le quotient est donc strictement négatif.
-**Étape 3 — Conclure.**
-La dérivée seconde de $x\mapsto\sqrt{x}$ est de signe négatif sur $]0,+\infty[$.
-
-> **Conclusion.** La réponse est « négatif ».`,
-    r`**Étape 1 — Vérifier A, C et D.**
-A : $(e^{ax})''=a^2e^{ax}$ s'obtient en dérivant deux fois. A est vraie. C : $(\cos x)''=-\cos x$. C est vraie. D : $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$ pour $x\ne0$. D est vraie.
-**Étape 2 — Réfuter B.**
-B : on a $(\ln x)''=-\frac{1}{x^2}$, avec un signe moins, et non $\frac{1}{x^2}$. B est fausse.
-**Étape 3 — Conclure.**
-Les affirmations vraies sont A, C et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $(e^{ax})''=a^2 e^{ax}$. », la proposition C : « $(\cos x)''=-\cos x$. » et la proposition D : « $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$ pour $x\ne0$. ».`,
-    r`**Étape 1 — Dériver une première fois.**
-Pour $f(x)=e^{x^2}$, on pose $u=x^2$, $u'=2x$, donc $f'(x)=2x e^{x^2}$.
-**Étape 2 — Dériver le produit.**
-On applique $(uv)'=u'v+uv'$ avec $u=2x$ et $v=e^{x^2}$ : $f''(x)=2e^{x^2}+2x\times2x e^{x^2}=(2+4x^2)e^{x^2}$.
-**Étape 3 — Choisir.**
-En factorisant par $2$, on obtient $2(1+2x^2)e^{x^2}$, proposition A. B oublie le terme $4x^2$ et C oublie le terme constant $2$.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $2(1+2x^2)e^{x^2}$ ».`,
-    r`**Étape 1 — Utiliser la dérivée seconde de $\tan$.**
-On a $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ et aussi $(\tan x)''=2\tan x(1+\tan^2 x)$.
-**Étape 2 — Évaluer en $\frac{\pi}{4}$.**
-On sait que $\tan\frac{\pi}{4}=1$. Donc $f''\left(\frac{\pi}{4}\right)=2\times1\times(1+1^2)=2\times2=4$.
-**Étape 3 — Conclure.**
-Le nombre demandé vaut $4$. Par la première formule, on retrouve $\frac{2\times\frac{\sqrt{2}}{2}}{\left(\frac{\sqrt{2}}{2}\right)^3}=4$.
-
-> **Conclusion.** La réponse est $\boxed{4}$.`,
-    r`**Étape 1 — Vérifier A, B et C.**
-A : pour $n\ge2$, $(x^n)''=n(n-1)x^{n-2}$. A est vraie. B : $(\sin x)'=\cos x$ et $(\cos x)'=-\sin x$, donc $(\sin x)''=-\sin x$. B est vraie. C : $(\ln x)''=-\frac{1}{x^2}$ pour $x>0$. C est vraie.
-**Étape 2 — Réfuter D.**
-D : $(\sqrt{x})''=-\frac{1}{4x\sqrt{x}}$, avec un signe moins ; l'énoncé proposé donne un résultat positif. D est fausse.
-**Étape 3 — Conclure.**
-Les affirmations vraies sont A, B et C.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $n\ge2$, $(x^n)''=n(n-1)x^{n-2}$. », la proposition B : « $(\sin x)''=-\sin x$. » et la proposition C : « Pour $x>0$, $(\ln x)''=-\frac{1}{x^2}$. ».`,
-    r`**Étape 1 — Dériver $x\sin x$ une première fois.**
-Par la formule du produit, $(x\sin x)'=1\times\sin x+x\cos x=\sin x+x\cos x$.
-**Étape 2 — Dériver une seconde fois.**
-On dérive $\sin x+x\cos x$ : $\cos x+\left(\cos x-x\sin x\right)=2\cos x-x\sin x$.
-**Étape 3 — Choisir.**
-La proposition D est correcte. A est la dérivée seconde de $\sin$, B est la dérivée première et C est incomplète.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $2\cos x-x\sin x$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-A : en dérivant deux fois $e^{ax}$, on obtient $a e^{ax}$ puis $a^2e^{ax}$. A est vraie. B : $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ là où $\cos x\ne0$. B est vraie.
-**Étape 2 — Réfuter C.**
-C : $(\ln x)''=-\frac{1}{x^2}$, avec un signe moins, et non $\frac{1}{x^2}$. C est fausse.
-**Étape 3 — Vérifier D.**
-D : $\left(\frac{1}{x}\right)'=-\frac{1}{x^2}$ puis $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$ pour $x\ne0$. D est vraie. Les affirmations vraies sont A, B et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $(e^{ax})''=a^2 e^{ax}$ pour tout réel $a$. », la proposition B : « $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ là où $\cos x\ne0$. » et la proposition D : « Pour $x\ne0$, $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$. ».`,
-  ],
-  "tle-derivation-convexite-p10-s2": [
-    r`**Étape 1 — Rappeler la définition de la convexité.**
-Pour une fonction $f$ convexe sur un intervalle $I$, tout point de la corde joignant $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe. Pour $t\in[0\,;\,1]$, on a $f((1-t)a+tb)\le(1-t)f(a)+tf(b)$.
-**Étape 2 — Identifier les membres.**
-Le membre de gauche est la valeur de $f$ au point d'abscisse $(1-t)a+tb$, et le membre de droite est l'ordonnée correspondante sur la corde. La convexité impose donc que la courbe soit sous la corde.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B inverse l'inégalité et décrit la concavité, C et D modifient la formule de façon erronée.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f((1-t)a+tb)\le(1-t)f(a)+tf(b)$ ».`,
-    r`**Étape 1 — Rappeler la définition de la concavité.**
-Pour une fonction $f$ concave sur $I$, la corde joignant deux points de la courbe est située en dessous de la courbe. L'inégalité de convexité est donc renversée.
-**Étape 2 — Écrire l'inégalité.**
-Pour tous $a,b\in I$ et $t\in[0\,;\,1]$, on a $f((1-t)a+tb)\ge(1-t)f(a)+tf(b)$.
-**Étape 3 — Choisir.**
-La proposition D est correcte. A correspond à la convexité, B impose l'égalité (fonction affine) et C donne une inégalité stricte non générale.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $f((1-t)a+tb)\ge(1-t)f(a)+tf(b)$ ».`,
-    r`**Étape 1 — Dériver deux fois $x^2$.**
-On a $f'(x)=2x$, puis $f''(x)=2$.
-**Étape 2 — Interpréter le résultat.**
-La dérivée seconde est constante égale à $2$, donc strictement positive sur $\mathbb{R}$. La fonction $x\mapsto x^2$ est donc strictement convexe sur $\mathbb{R}$.
-**Étape 3 — Conclure.**
-La valeur de $f''(x)$ est $2$, indépendante de $x$. Comme $2>0$, la parabole représentant $x^2$ est convexe et située au-dessus de toutes ses tangentes et cordes.
-
-> **Conclusion.** La réponse est $\boxed{2}$.`,
-    r`**Étape 1 — Rappeler le critère de convexité.**
-Si $f$ est deux fois dérivable sur un intervalle $I$, alors $f$ est convexe sur $I$ si et seulement si $f''(x)\ge0$ pour tout $x\in I$.
-**Étape 2 — Appliquer l'hypothèse.**
-L'énoncé suppose $f''\ge0$ sur $I$. Cette hypothèse correspond exactement au critère de convexité.
-**Étape 3 — Conclure.**
-L'implication est donc vraie. La convexité traduit le fait que la courbe tourne sa concavité vers le haut.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Citer le critère.**
-Pour une fonction deux fois dérivable sur $I$, la convexité équivaut à $f''(x)\ge0$ pour tout $x\in I$.
-**Étape 2 — Écarter les autres cas.**
-L'inégalité $f''\le0$ caractérise la concavité ; $f''=0$ caractérise les fonctions affines ; $f''<0$ donne une fonction strictement concave. Aucune ne correspond à la convexité.
-**Étape 3 — Choisir.**
-La proposition A est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f''(x)\ge0$ ».`,
-    r`**Étape 1 — Calculer la dérivée seconde.**
-Pour $f(x)=x^3$, on a $f'(x)=3x^2$ puis $f''(x)=6x$.
-**Étape 2 — Étudier le signe sur $]-\infty,0[$.**
-Si $x<0$, alors $6x<0$, donc $f''(x)<0$ sur $]-\infty,0[$. La fonction $f$ est donc concave sur cet intervalle.
-**Étape 3 — Choisir.**
-La proposition B est correcte. Sur $]0,+\infty[$, $f''$ serait au contraire positive et $f$ convexe.
-
-> **Conclusion.** La bonne réponse est la proposition B : « concave ».`,
-    r`**Étape 1 — Dériver deux fois.**
-Pour $f(x)=x^2-4x+1$, on a $f'(x)=2x-4$, puis $f''(x)=2$.
-**Étape 2 — Analyser le signe.**
-La dérivée seconde est constante égale à $2>0$ sur $\mathbb{R}$. Par le critère de convexité, $f$ est convexe sur $\mathbb{R}$.
-**Étape 3 — Conclure.**
-La valeur de $f''$ est $2$. C'est un trinôme du second degré de coefficient dominant positif, donc convexe.
-
-> **Conclusion.** La réponse est $\boxed{2}$.`,
-    r`**Étape 1 — Rappeler le critère.**
-Une fonction deux fois dérivable $f$ vérifie $f''(x)=0$ pour tout $x$ de l'intervalle $I$ si et seulement si $f$ est affine sur $I$, c'est-à-dire de la forme $f(x)=px+q$.
-**Étape 2 — Écarter les confusions.**
-Une fonction constante est un cas particulier de fonction affine (avec $p=0$), mais l'énoncé doit couvrir aussi les fonctions affines non constantes. Les fonctions strictement croissantes ou strictement convexes ne conviennent pas.
-**Étape 3 — Choisir.**
-La proposition B est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition B : « affine ».`,
-    r`**Étape 1 — Distinguer convexe et strictement convexe.**
-L'hypothèse $f''\ge0$ donne la convexité, mais pas nécessairement la stricte convexité. Pour une fonction affine $f(x)=2x+1$, on a $f''(x)=0\ge0$ sur $\mathbb{R}$.
-**Étape 2 — Construire le contre-exemple.**
-La fonction affine $f(x)=2x+1$ vérifie $f''\ge0$ et pourtant son graphe est une droite : l'inégalité de convexité est une égalité pour tous $a,b,t$, donc $f$ n'est pas strictement convexe.
-**Étape 3 — Conclure.**
-L'implication proposée est fausse. Il faudrait $f''>0$ pour obtenir la stricte convexité.
-
-> **Conclusion.** La réponse est « faux ».`,
-    r`**Étape 1 — Dériver $x^3$ deux fois.**
-On a $f'(x)=3x^2$ puis $f''(x)=6x$.
-**Étape 2 — Évaluer en $1$.**
-On remplace $x$ par $1$ : $f''(1)=6\times1=6$.
-**Étape 3 — Conclure.**
-Le nombre dérivé second vaut $6$, positif : en $x=1$, la fonction est localement convexe. Autour de $1$, la courbe de $x^3$ se situe au-dessus de ses tangentes. On vérifie aussi que $f''(0)=0$, ce qui confirme que $x=0$ est le point où le signe de la convexité change.
-
-> **Conclusion.** La réponse est $\boxed{6}$.`,
-    r`**Étape 1 — Énoncer le critère de concavité.**
-Pour $f$ deux fois dérivable sur $I$, on a : $f$ concave sur $I$ si et seulement si $f''(x)\le0$ pour tout $x\in I$.
-**Étape 2 — Écarter les autres propositions.**
-$f''\ge0$ caractérise la convexité, $f''=0$ les fonctions affines, et $f'\ge0$ donne la croissance de $f$.
-**Étape 3 — Choisir.**
-La proposition B est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $f''(x)\le0$ sur $I$ ».`,
-    r`**Étape 1 — Dériver $\ln x$ deux fois.**
-Pour $x>0$, $(\ln x)'=\frac{1}{x}$, donc $(\ln x)''=-\frac{1}{x^2}$.
-**Étape 2 — Évaluer en $1$.**
-On remplace $x$ par $1$ : $f''(1)=-\frac{1}{1^2}=-1$.
-**Étape 3 — Conclure.**
-La valeur est $-1$ : la dérivée seconde est négative, ce qui confirme la concavité du logarithme sur $]0,+\infty[$. En effet, $(\ln x)''=-\frac{1}{x^2}$ est négatif pour tout $x>0$.
-
-> **Conclusion.** La réponse est $\boxed{-1}$.`,
-    r`**Étape 1 — Dériver deux fois.**
-Pour $f(x)=x^3-3x$, on a $f'(x)=3x^2-3$, puis $f''(x)=6x$.
-**Étape 2 — Évaluer en $2$.**
-On remplace $x$ par $2$ : $f''(2)=6\times2=12$.
-**Étape 3 — Conclure.**
-La dérivée seconde vaut $12$ en $2$, valeur positive : la fonction est localement convexe autour de $2$. On pourrait vérifier qu'en $x=-1$, $f''(-1)=-6$ et la fonction y est localement concave.
-
-> **Conclusion.** La réponse est $\boxed{12}$.`,
-    r`**Étape 1 — Lire l'inégalité de convexité.**
-L'énoncé écrit $f((1-t)a+tb)\le(1-t)f(a)+tf(b)$. Le membre de droite est l'ordonnée du point de la corde d'abscisse $(1-t)a+tb$, tandis que le membre de gauche est l'ordonnée de la courbe.
-**Étape 2 — Interpréter géométriquement.**
-L'inégalité signifie que la courbe est en dessous de la corde, donc que la corde est au-dessus de la courbe.
-**Étape 3 — Conclure.**
-La corde est donc située au-dessus de la courbe.
-
-> **Conclusion.** La réponse est « au-dessus ».`,
-    r`**Étape 1 — Vérifier A, C et D.**
-A : le critère $f''\ge0$ caractérise la convexité pour $f$ deux fois dérivable. A est vraie. C : la concavité équivaut à $f''\le0$. C est vraie. D : $f''=0$ sur $I$ équivaut à $f$ affine sur $I$. D est vraie.
-**Étape 2 — Réfuter B.**
-B : pour une fonction convexe, la corde est au-dessus de la courbe, et non en dessous. B est fausse.
-**Étape 3 — Conclure.**
-Les affirmations vraies sont A, C et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f''\ge0$ sur $I$, alors $f$ est convexe sur $I$. », la proposition C : « Si $f$ est concave sur $I$, alors $f''\le0$ sur $I$ (lorsque $f$ est deux fois dérivable). » et la proposition D : « Si $f''=0$ sur $I$, alors $f$ est affine sur $I$. ».`,
-    r`**Étape 1 — Utiliser le critère $f''=0$.**
-L'énoncé donne $f''(x)=0$ pour tout $x$ de l'intervalle $I$. Le formulaire indique que cela équivaut à : $f$ est affine sur $I$.
-**Étape 2 — Interpréter.**
-Il existe donc des réels $p$ et $q$ tels que $f(x)=px+q$ sur $I$. Le cas $p=0$ donne une fonction constante, mais ce n'est qu'un cas particulier.
-**Étape 3 — Choisir.**
-La proposition B est correcte. A est trop restrictive, C et D sont fausses en général.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $f$ est affine sur $I$ ».`,
-    r`**Étape 1 — Identifier les données.**
-On a $f(x)=x^2$, $a=0$, $b=4$ et $t=0{,}25$. On cherche $(1-t)f(a)+t f(b)$.
-**Étape 2 — Calculer.**
-On a $f(a)=0$ et $f(b)=16$. Donc $(1-0{,}25)\times0+0{,}25\times16=0+4=4$.
-**Étape 3 — Conclure.**
-Le membre de droite de la convexité vaut $4$. La convexité donne $f(1)\le4$, ce qui est vrai puisque $f(1)=1\le4$. Le point de la corde d'abscisse $1$ est donc bien au-dessus du point $(1\,;\,1)$ de la parabole.
-
-> **Conclusion.** La réponse est $\boxed{4}$.`,
-    r`**Étape 1 — Étudier A, B et D.**
-A : $(x^2)''=2>0$, donc $x\mapsto x^2$ est convexe sur $\mathbb{R}$. A est vraie. B : $(e^x)''=e^x>0$, donc $x\mapsto e^x$ est convexe sur $\mathbb{R}$. B est vraie. D : $(x^4)''=12x^2\ge0$, donc $x\mapsto x^4$ est convexe sur $\mathbb{R}$. D est vraie.
-**Étape 2 — Réfuter C.**
-C : $(\ln x)''=-\frac{1}{x^2}<0$ sur $]0,+\infty[$ ; le logarithme est concave, et non convexe. C est fausse.
-**Étape 3 — Conclure.**
-Les fonctions convexes sont A, B et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $x\mapsto x^2$ sur $\mathbb{R}$ », la proposition B : « $x\mapsto e^x$ sur $\mathbb{R}$ » et la proposition D : « $x\mapsto x^4$ sur $\mathbb{R}$ ».`,
-    r`**Étape 1 — Dériver $x^4$ deux fois.**
-On a $f'(x)=4x^3$, puis $f''(x)=12x^2$.
-**Étape 2 — Étudier le signe.**
-Pour tout réel $x$, $x^2\ge0$, donc $f''(x)=12x^2\ge0$. Le critère de convexité donne que $f$ est convexe sur $\mathbb{R}$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. La fonction n'est pas strictement convexe sur $\mathbb{R}$ tout entier car $f''(0)=0$, mais elle est bien convexe.
-
-> **Conclusion.** La bonne réponse est la proposition A : « convexe sur $\mathbb{R}$ ».`,
-    r`**Étape 1 — Vérifier A et B.**
-A : pour $f$ deux fois dérivable sur $I$, $f$ convexe équivaut à $f''\ge0$ sur $I$. A est vraie. B : de même, $f$ concave équivaut à $f''\le0$ sur $I$. B est vraie.
-**Étape 2 — Réfuter C.**
-C : $f''=0$ sur $I$ donne $f$ affine, de la forme $f(x)=px+q$, et non nécessairement constante (si $p\ne0$). C est fausse.
-**Étape 3 — Vérifier D.**
-D : $f(x)=x^3$ a pour dérivée seconde $f''(x)=6x$, qui est négative sur $]-\infty,0[$. Donc $x\mapsto x^3$ est concave sur cet intervalle. D est vraie. Les affirmations vraies sont A, B et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Une fonction deux fois dérivable sur $I$ est convexe si et seulement si $f''\ge0$ sur $I$. », la proposition B : « Une fonction deux fois dérivable sur $I$ est concave si et seulement si $f''\le0$ sur $I$. » et la proposition D : « La fonction $x\mapsto x^3$ est concave sur $]-\infty,0[$. ».`,
-  ],
-  "tle-derivation-convexite-p10-s3": [
-    r`**Étape 1 — Rappeler la propriété des tangentes.**
-Pour une fonction $f$ convexe et dérivable sur $I$, la courbe est située au-dessus de chacune de ses tangentes. Pour tous $a,x\in I$, on a $f(x)\ge f(a)+f'(a)(x-a)$.
-**Étape 2 — Identifier les termes.**
-Le membre de droite $y=f(a)+f'(a)(x-a)$ est l'équation de la tangente au point d'abscisse $a$, évaluée en $x$. La convexité impose que $f(x)$ soit supérieur ou égal à cette valeur.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B décrit la concavité, C imposerait que la courbe coïncide avec sa tangente et D donnerait une inégalité fausse.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f(x)\ge f(a)+f'(a)(x-a)$ ».`,
-    r`**Étape 1 — Rappeler la propriété pour une fonction concave.**
-Si $f$ est concave et dérivable sur $I$, sa courbe est située en dessous de chacune de ses tangentes.
-**Étape 2 — Écrire l'inégalité.**
-Pour tous $a,x\in I$, la tangente en $a$ a pour équation $y=f(a)+f'(a)(x-a)$, donc $f(x)\le f(a)+f'(a)(x-a)$.
-**Étape 3 — Choisir.**
-La proposition D est correcte. A est l'inégalité de convexité, B imposerait une fonction affine et C est beaucoup trop faible.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $f(x)\le f(a)+f'(a)(x-a)$ ».`,
-    r`**Étape 1 — Calculer la tangente.**
-Pour $f(x)=x^2$, on a $f(1)=1$ et $f'(x)=2x$, donc $f'(1)=2$. L'équation de la tangente en $1$ est $y=f(1)+f'(1)(x-1)=1+2(x-1)=2x-1$.
-**Étape 2 — Identifier $b$.**
-L'équation demandée s'écrit $y=2x+b$, donc $b=-1$.
-**Étape 3 — Conclure.**
-L'ordonnée à l'origine de la tangente vaut $-1$. La droite passe bien par le point $(1\,;\,1)$ de la parabole.
-
-> **Conclusion.** La réponse est $\boxed{-1}$.`,
-    r`**Étape 1 — Rappeler la propriété.**
-Pour une fonction convexe et dérivable, la courbe est au-dessus de toutes ses tangentes : $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x$.
-**Étape 2 — Interpréter.**
-Cela signifie que la tangente en un point est une droite située sous la courbe, et qu'elle ne la traverse pas pour une fonction strictement convexe.
-**Étape 3 — Conclure.**
-L'affirmation est donc vraie pour une fonction convexe sur un intervalle.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Calculer la tangente en $1$.**
-On a $f(1)=1$ et $f'(x)=2x$, donc $f'(1)=2$. La tangente est $y=f(1)+f'(1)(x-1)=1+2(x-1)$.
-**Étape 2 — Développer.**
-En développant, $y=1+2x-2=2x-1$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B a une ordonnée à l'origine positive erronée, C oublie le facteur $2$ et D n'est pas l'équation d'une droite.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $y=2x-1$ ».`,
-    r`**Étape 1 — Rappeler l'inégalité des cordes.**
-Si $f$ est convexe sur $I$, pour $a<b$ et $x\in[a\,;\,b]$, la courbe est située sous la corde joignant les points d'abscisses $a$ et $b$.
-**Étape 2 — Écrire la formule.**
-L'ordonnée de la corde en $x$ vaut $f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$. La convexité donne donc $f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$.
-**Étape 3 — Choisir.**
-La proposition B est correcte. A correspond à la concavité, C imposerait que la courbe soit une droite sur $[a\,;\,b]$ et D est trop faible.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$ ».`,
-    r`**Étape 1 — Identifier les données.**
-On a $f(x)=x^2$, $a=0$, $b=2$ et $x=1$. On cherche l'ordonnée de la corde en $x=1$.
-**Étape 2 — Calculer.**
-On a $f(a)=f(0)=0$ et $f(b)=f(2)=4$. Donc $f(a)+\frac{f(b)-f(a)}{b-a}(x-a)=0+\frac{4-0}{2-0}\times(1-0)=2$.
-**Étape 3 — Conclure.**
-L'ordonnée de la corde vaut $2$. Comme $f$ est convexe, on a bien $f(1)=1\le2$. La corde passe par les points $(0\,;\,0)$ et $(2\,;\,4)$, et son milieu en $x=1$ a pour ordonnée $2$, au-dessus de la courbe.
-
-> **Conclusion.** La réponse est $\boxed{2}$.`,
-    r`**Étape 1 — Interpréter les pentes.**
-Pour une fonction convexe et $a<b<c$, la pente de la corde sur $[a\,;\,b]$ est inférieure ou égale à la pente de la corde sur $[b\,;\,c]$. Les pentes des cordes augmentent avec les abscisses.
-**Étape 2 — Écrire l'inégalité.**
-On a donc $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$.
-**Étape 3 — Choisir.**
-La proposition D est correcte. A renverse l'inégalité, B impose l'égalité et C compare des quantités de façon incorrecte.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$ ».`,
-    r`**Étape 1 — Rappeler la bonne inégalité.**
-Si $f$ est convexe sur $I$, alors pour tous $a,x\in I$, $f(x)\ge f(a)+f'(a)(x-a)$ : la courbe est au-dessus de ses tangentes.
-**Étape 2 — Analyser l'énoncé.**
-L'énoncé propose l'inégalité inverse $f(x)\le f(a)+f'(a)(x-a)$. Elle caractérise les fonctions concaves, et non les fonctions convexes.
-**Étape 3 — Conclure.**
-L'implication est fausse en général. Par exemple, pour $f(x)=x^2$, $a=0$ et $x=1$, on a $1\ge0$ et non $1\le0$.
-
-> **Conclusion.** La réponse est « faux ».`,
-    r`**Étape 1 — Calculer la tangente à $\sqrt{x}$ en $4$.**
-On a $f(4)=2$ et $f'(x)=\frac{1}{2\sqrt{x}}$, donc $f'(4)=\frac{1}{2\times2}=\frac{1}{4}$. La tangente est $y=2+\frac{1}{4}(x-4)$.
-**Étape 2 — Évaluer en $x=9$.**
-On remplace $x$ par $9$ : $y=2+\frac{1}{4}\times(9-4)=2+\frac{5}{4}=3{,}25$.
-**Étape 3 — Conclure.**
-L'ordonnée de la tangente en $x=9$ vaut $3{,}25$. Comme $\sqrt{x}$ est concave, on a $\sqrt{9}=3\le3{,}25$.
-
-> **Conclusion.** La réponse est $\boxed{3.25}$.`,
-    r`**Étape 1 — Utiliser la convexité de $f$.**
-Pour $f$ convexe et $a<b<c$, les coefficients directeurs des cordes augmentent : la corde sur $[a\,;\,b]$ est moins pentue que la corde sur $[b\,;\,c]$.
-**Étape 2 — Écrire l'inégalité.**
-On obtient $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$.
-**Étape 3 — Choisir.**
-La proposition C est correcte. A est l'inégalité renversée, B impose l'égalité et D compare les pentes avec les mauvais dénominateurs.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$ ».`,
-    r`**Étape 1 — Calculer les valeurs de $f$.**
-Pour $f(x)=x^3$, on a $f(1)=1$ et $f(2)=8$.
-**Étape 2 — Appliquer la formule de la pente.**
-On obtient $\frac{f(2)-f(1)}{2-1}=\frac{8-1}{1}=7$.
-**Étape 3 — Conclure.**
-La pente de la corde entre les points d'abscisses $1$ et $2$ vaut $7$. Sur $[0\,;\,1]$, la pente serait $\frac{1-0}{1}=1$, ce qui confirme l'augmentation des pentes pour la fonction convexe $x^3$ sur $[0,+\infty[$.
-
-> **Conclusion.** La réponse est $\boxed{7}$.`,
-    r`**Étape 1 — Identifier la tangente.**
-Pour $f(x)=e^x$, on a $f(0)=1$ et $f'(0)=1$. La tangente en $0$ est $y=1+x$.
-**Étape 2 — Évaluer en $x=1$.**
-On remplace $x$ par $1$ : $1+1=2$.
-**Étape 3 — Conclure.**
-L'expression vaut $2$. La convexité de l'exponentielle donne $e^1\ge2$, ce qui est cohérent avec la position de la courbe au-dessus de la tangente. On peut vérifier que l'équation $y=1+x$ est bien celle de la tangente en $0$, puisque $f'(0)=e^0=1$ et $f(0)=1$.
-
-> **Conclusion.** La réponse est $\boxed{2}$.`,
-    r`**Étape 1 — Énoncer la propriété.**
-Pour une fonction convexe et $a<b<c$, les pentes des cordes sur les intervalles successifs augmentent : $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$.
-**Étape 2 — Identifier le mot.**
-La première pente est donc inférieure ou égale à la seconde.
-**Étape 3 — Compléter.**
-Le mot attendu est « inférieure ». En effet, la croissance des pentes des cordes est une conséquence directe de la convexité de $f$ sur l'intervalle considéré.
-
-> **Conclusion.** La réponse est « inférieure ».`,
-    r`**Étape 1 — Vérifier A et B.**
-A : pour $f$ convexe, la courbe est au-dessus de ses tangentes, donc $f(x)\ge f(a)+f'(a)(x-a)$. A est vraie. B : pour $f$ concave, la courbe est en dessous de ses tangentes, donc $f(x)\le f(a)+f'(a)(x-a)$. B est vraie.
-**Étape 2 — Vérifier D.**
-D : pour $f$ convexe et $a<b<c$, les pentes des cordes augmentent : $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$. D est vraie.
-**Étape 3 — Réfuter C.**
-C : pour $f$ convexe, la courbe est sous la corde, donc $f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$ et non l'inverse. C est fausse. Les affirmations vraies sont A, B et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est convexe sur $I$, alors pour tous $a,x\in I$, $f(x)\ge f(a)+f'(a)(x-a)$. », la proposition B : « Si $f$ est concave sur $I$, alors pour tous $a,x\in I$, $f(x)\le f(a)+f'(a)(x-a)$. » et la proposition D : « Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$. ».`,
-    r`**Étape 1 — Calculer la tangente à $e^x$ en $0$.**
-On a $f(0)=e^0=1$ et $f'(x)=e^x$, donc $f'(0)=1$. La tangente en $0$ a pour équation $y=1+x$.
-**Étape 2 — Utiliser la convexité.**
-La fonction exponentielle est convexe sur $\mathbb{R}$, donc sa courbe est au-dessus de toutes ses tangentes : pour tout $x$, $e^x\ge1+x$.
-**Étape 3 — Choisir.**
-La proposition C est correcte. A et B proposent des majorations fausses et D donne une inégalité plus faible qui n'est pas celle de la tangente.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $e^x\ge x+1$ ».`,
-    r`**Étape 1 — Calculer la tangente en $2$.**
-Pour $f(x)=x^2$, on a $f(2)=4$ et $f'(x)=2x$, donc $f'(2)=4$. La tangente est $y=4+4(x-2)$.
-**Étape 2 — Évaluer en $3$.**
-On remplace $x$ par $3$ : $y=4+4\times(3-2)=4+4=8$.
-**Étape 3 — Conclure.**
-L'ordonnée de la tangente vaut $8$. La convexité de $x^2$ donne $f(3)=9\ge8$. La tangente en $x=2$ a pour équation $y=4+4(x-2)$, qui passe bien par le point de la courbe $(2\,;\,4)$.
-
-> **Conclusion.** La réponse est $\boxed{8}$.`,
-    r`**Étape 1 — Vérifier A, B et D.**
-A : pour $f$ concave, la courbe est en dessous de ses tangentes. A est vraie. B : pour $f$ convexe et $a<b$, la corde est au-dessus de la courbe sur $[a\,;\,b]$. B est vraie. D : la convexité donne $f(x)\ge f(a)+f'(a)(x-a)$. D est vraie.
-**Étape 2 — Réfuter C.**
-C : pour $f$ convexe et $a<b<c$, on a $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$, et non l'inégalité inverse. C est fausse.
-**Étape 3 — Conclure.**
-Les affirmations vraies sont A, B et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $f$ concave sur $I$, la courbe est en dessous de ses tangentes. », la proposition B : « Pour $f$ convexe sur $I$ et $a<b$, la corde entre $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe sur $[a\,;\,b]$. » et la proposition D : « Si $f$ est convexe sur $I$, alors $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x\in I$. ».`,
-    r`**Étape 1 — Utiliser la concavité de $\ln$.**
-La fonction $\ln$ est concave sur $]0,+\infty[$, donc sa courbe est en dessous de chacune de ses tangentes : pour tout $x>0$, $\ln x\le\ln1+(\ln)'(1)(x-1)$.
-**Étape 2 — Calculer la tangente.**
-On a $\ln1=0$ et $(\ln)'(1)=1$. La tangente est donc $y=x-1$, et l'inégalité devient $\ln x\le x-1$.
-**Étape 3 — Choisir.**
-La proposition B est correcte. A est l'inégalité inverse, C utilise une expression erronée et D n'est vraie qu'en $x=1$.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $\ln x\le x-1$ ».`,
-    r`**Étape 1 — Vérifier A et C.**
-A : pour $f$ convexe et $a<b$, la corde joignant $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe sur $[a\,;\,b]$. A est vraie. C : pour $f$ convexe et $a<b<c$, les pentes des cordes augmentent : $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$. C est vraie.
-**Étape 2 — Vérifier D.**
-D : la convexité de $f$ signifie que la courbe est au-dessus de ses tangentes, soit $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x\in I$. D est vraie.
-**Étape 3 — Réfuter B.**
-B : pour $f$ concave et $x\in[a\,;\,b]$, la courbe est au-dessus de la corde, donc $f(x)\ge f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$, et non l'inverse. B est fausse. Les affirmations vraies sont A, C et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $f$ convexe et $a<b$, la corde joignant $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe sur $[a\,;\,b]$. », la proposition C : « Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$. » et la proposition D : « Si $f$ est convexe sur $I$, alors $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x\in I$. ».`,
-  ],
-  "tle-derivation-convexite-p10-s4": [
-    r`**Étape 1 — Rappeler la définition.**\nUn point d'inflexion est un point où la courbe change de concavité : elle passe d'une zone où $f$ est convexe à une zone où $f$ est concave, ou inversement.
-**Étape 2 — Écarter les autres pistes.**\nL'annulation de $f'$ caractérise un point critique, pas forcément une inflexion. Un extremum local correspond à un changement de variation de $f$, et une asymptote est une notion de comportement à l'infini.
-**Étape 3 — Choisir.**\nLa proposition A est correcte. B décrit un point critique, C un extremum et D une asymptote.
-
-> **Conclusion.** La bonne réponse est la proposition A : « la concavité de $f$ change de sens ».`,
-    r`**Étape 1 — Dériver $x^3$ deux fois.**\nOn a $f'(x)=3x^2$ et $f''(x)=6x$. Ainsi $f''(0)=0$.
-**Étape 2 — Étudier le signe de $f''$.**\nPour $x<0$, $6x<0$ donc la courbe est concave ; pour $x>0$, $6x>0$ donc elle est convexe. La concavité change de sens en $0$.
-**Étape 3 — Choisir.**\nLe point $(0\,;\,0)$ est un point d'inflexion, d'où la proposition C. Ce n'est ni un maximum ni un minimum car $x^3$ change de signe autour de $0$ et reste croissante.
-
-> **Conclusion.** La bonne réponse est la proposition C : « un point d'inflexion. ».`,
-    r`**Étape 1 — Dériver $x^3$ deux fois.**\nOn a $f'(x)=3x^2$, puis $f''(x)=6x$.
-**Étape 2 — Évaluer en $0$.**\nEn remplaçant $x$ par $0$, on obtient $f''(0)=6\times0=0$.
-**Étape 3 — Interpréter.**\nCette annulation est nécessaire pour un point d'inflexion, mais il faut aussi vérifier que $f''$ change de signe. Ici $f''(x)=6x$ est négatif pour $x<0$ et positif pour $x>0$, donc $0$ est bien une abscisse de point d'inflexion.
-
-> **Conclusion.** La réponse est $\boxed{0}$.`,
-    r`**Étape 1 — Calculer la dérivée seconde.**\nPour $f(x)=x^3$, on a $f'(x)=3x^2$, puis $f''(x)=6x$.
-**Étape 2 — Étudier le signe autour de $0$.**\nSi $x<0$, alors $f''(x)<0$ : la fonction est concave sur $]-\infty,0[$. Si $x>0$, alors $f''(x)>0$ : la fonction est convexe sur $]0,+\infty[$.
-**Étape 3 — Conclure.**\nLa dérivée seconde s'annule en $0$ en changeant de signe. La courbe admet donc bien un point d'inflexion en $x=0$, et l'affirmation est vraie.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Dériver une première fois.**\nPour $f(x)=x^3$, la formule de la puissance donne $f'(x)=3x^2$.
-**Étape 2 — Dériver une seconde fois.**\nOn dérive $3x^2$ : $f''(x)=3\times2x=6x$.
-**Étape 3 — Choisir.**\nLa proposition B est correcte. A est la dérivée première, C oublie que la puissance diminue de $2$ à $1$ et D omet le facteur $6$. On vérifie que la dérivée de $3x^2$ est bien $6x$, coefficient compris.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $6x$ ».`,
-    r`**Étape 1 — Calculer la dérivée seconde.**\nPour $f(x)=x^3$, on a $f'(x)=3x^2$ et $f''(x)=6x$.
-**Étape 2 — Déterminer le signe.**\nLa dérivée seconde $6x$ est négative pour $x<0$ et positive pour $x>0$. Elle s'annule uniquement en $x=0$, en changeant de signe.
-**Étape 3 — Choisir.**\nLa convexité change donc au point d'abscisse $0$. La proposition B est correcte : en $-1$, $f''(-1)=-6\ne0$, et en $1$, $f''(1)=6\ne0$.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $0$ ».`,
-    r`**Étape 1 — Calculer les dérivées successives.**\nPour $f(x)=x^3-3x$, on a $f'(x)=3x^2-3$ et $f''(x)=6x$.
-**Étape 2 — Résoudre $f''(x)=0$.**\nL'équation $6x=0$ donne $x=0$. De plus, $f''$ est négatif pour $x<0$ et positif pour $x>0$, donc le signe change bien en $0$.
-**Étape 3 — Conclure.**\nL'abscisse du point d'inflexion vaut $0$. Son ordonnée est $f(0)=0$, et la courbe change de concavité à l'origine.
-
-> **Conclusion.** La réponse est $\boxed{0}$.`,
-    r`**Étape 1 — Énoncer le critère.**\nSi $f''$ s'annule en changeant de signe en $a$, alors la dérivée seconde change de signe, donc la concavité de $f$ change de sens en $a$.
-**Étape 2 — Interpréter.**\nUn changement de concavité est exactement la définition d'un point d'inflexion pour la courbe de $f$. Il n'est pas nécessaire que $f'$ s'annule : la tangente peut avoir une pente non nulle.
-**Étape 3 — Choisir.**\nLa proposition C est correcte. A et B correspondent à des extrema locaux, et D à une asymptote sans rapport avec le signe de $f''$.
-
-> **Conclusion.** La bonne réponse est la proposition C : « un point d'inflexion. ».`,
-    r`**Étape 1 — Dériver $x^4$ deux fois.**\nOn a $f'(x)=4x^3$, puis $f''(x)=12x^2$.
-**Étape 2 — Étudier le signe en $0$.**\nPour tout réel $x$, $x^2\ge0$, donc $f''(x)=12x^2\ge0$. La dérivée seconde s'annule en $0$ mais ne change pas de signe : elle reste positive de part et d'autre.
-**Étape 3 — Conclure.**\nLa fonction $x\mapsto x^4$ est convexe sur $\mathbb{R}$ et sa courbe ne change pas de concavité en $0$. Il n'y a pas de point d'inflexion à l'origine, donc l'affirmation est fausse.
-
-> **Conclusion.** La réponse est « faux ».`,
-    r`**Étape 1 — Calculer l'ordonnée et la pente en $0$.**\nPour $f(x)=x^3$, on a $f(0)=0^3=0$ et $f'(x)=3x^2$, donc $f'(0)=0$.
-**Étape 2 — Écrire la tangente.**\nL'équation de la tangente au point d'abscisse $0$ est $y=f(0)+f'(0)(x-0)=0+0\times x=0$.
-**Étape 3 — Choisir.**\nLa proposition A est correcte. La tangente est l'axe des abscisses, d'équation $y=0$ ; elle traverse la courbe puisque $x^3$ change de signe en $0$.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $y=0$ ».`,
-    r`**Étape 1 — Calculer les dérivées successives.**\nPour $f(x)=x^3-6x^2+9x$, on a $f'(x)=3x^2-12x+9$, puis $f''(x)=6x-12$.
-**Étape 2 — Résoudre $f''(x)=0$.**\nOn a $6x-12=0$ si et seulement si $x=2$. Comme $f''$ est négatif pour $x<2$ et positif pour $x>2$, le signe change bien en $2$.
-**Étape 3 — Conclure.**\nL'abscisse du point d'inflexion est $2$. On peut vérifier que $f(2)=8-24+18=2$, donc le point d'inflexion est $(2\,;\,2)$.
-
-> **Conclusion.** La réponse est $\boxed{2}$.`,
-    r`**Étape 1 — Calculer la dérivée seconde de $\sin x$.**\nOn sait que $(\sin x)'=\cos x$, donc $(\sin x)''=-\sin x$.
-**Étape 2 — Étudier le signe.**\nLa dérivée seconde s'annule lorsque $\sin x=0$, c'est-à-dire $x=k\pi$ avec $k\in\mathbb{Z}$. En ces points, $-\sin x$ change de signe car la fonction sinus change elle-même de signe.
-**Étape 3 — Choisir.**\nTous les points d'abscisse $k\pi$ sont donc des points d'inflexion. La proposition A est correcte ; en $x=\frac{\pi}{2}+k\pi$, la dérivée seconde ne s'annule pas en général.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $x=k\pi$, avec $k\in\mathbb{Z}$ ».`,
-    r`**Étape 1 — Dériver $x e^x$ une première fois.**\nPar la formule du produit, $f'(x)=1\times e^x+x e^x=(x+1)e^x$.
-**Étape 2 — Dériver une seconde fois.**\nOn dérive $(x+1)e^x$ : $f''(x)=1\times e^x+(x+1)e^x=(x+2)e^x$.
-**Étape 3 — Étudier le signe.**\nComme $e^x>0$ pour tout réel $x$, le signe de $f''(x)$ est celui de $x+2$. La dérivée seconde s'annule en $x=-2$ et change de signe : négative avant, positive après. L'abscisse du point d'inflexion est donc $-2$.
-
-> **Conclusion.** La réponse est $\boxed{-2}$.`,
-    r`**Étape 1 — Déterminer la tangente en $0$.**\nPour $f(x)=x^3$, on a $f(0)=0$ et $f'(0)=0$, donc la tangente en $0$ est la droite d'équation $y=0$, c'est-à-dire l'axe des abscisses.
-**Étape 2 — Comparer la courbe et la tangente.**\nPour $x<0$, $x^3<0$, donc la courbe est en dessous de la tangente. Pour $x>0$, $x^3>0$, donc la courbe est au-dessus de la tangente.
-**Étape 3 — Conclure.**\nEn passant par $0$, la courbe passe d'un côté à l'autre de sa tangente : elle la traverse. C'est une propriété géométrique caractéristique d'un point d'inflexion.
-
-> **Conclusion.** La réponse est « traverse ».`,
-    r`**Étape 1 — Vérifier A, C et D.**\nA : si $f$ admet un point d'inflexion en $a$ et si $f''$ existe, alors $f''$ doit s'annuler en $a$ : $f''(a)=0$. A est vraie. C : un point d'inflexion correspond au changement de signe de $f''$. C est vraie. D : pour $x^3$, $f''(x)=6x$ change de signe en $0$, donc l'origine est un point d'inflexion. D est vraie.
-**Étape 2 — Réfuter B.**\nB : l'annulation de $f''$ ne suffit pas. Pour $f(x)=x^4$, on a $f''(x)=12x^2$, donc $f''(0)=0$ sans changement de signe et la courbe n'admet pas de point d'inflexion en $0$. B est fausse.
-**Étape 3 — Conclure.**\nLes affirmations vraies sont A, C et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est deux fois dérivable et admet un point d'inflexion en $a$, alors $f''(a)=0$. », la proposition C : « Un point d'inflexion correspond à un changement de signe de $f''$. » et la proposition D : « La courbe de $f(x)=x^3$ admet un point d'inflexion à l'origine. ».`,
-    r`**Étape 1 — Étudier les dérivées secondes.**\nPour $x\mapsto x^2$, $f''(x)=2$, qui ne s'annule pas en $0$. Pour $x\mapsto x^4$, $f''(x)=12x^2$, qui s'annule en $0$ sans changer de signe. Pour $x\mapsto\cos x$, $f''(x)=-\cos x$, donc $f''(0)=-1\ne0$.
-**Étape 2 — Vérifier le cas du sinus.**\nPour $f(x)=\sin x$, on a $f''(x)=-\sin x$. En $0$, $f''(0)=0$ et $-\sin x$ change de signe : positif pour $x<0$, négatif pour $x>0$. Il y a donc bien un point d'inflexion en $x=0$.
-**Étape 3 — Choisir.**\nLa proposition D est correcte. Les trois autres fonctions ne réunissent pas annulation et changement de signe de la dérivée seconde en $0$.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $x\mapsto \sin x$ ».`,
-    r`**Étape 1 — Calculer les dérivées successives.**\nPour $f(x)=x^3-3x^2+4$, on a $f'(x)=3x^2-6x$, puis $f''(x)=6x-6$.
-**Étape 2 — Trouver l'abscisse de l'inflexion.**\nOn résout $f''(x)=0$ : $6x-6=0$ donne $x=1$. La dérivée seconde est négative pour $x<1$ et positive pour $x>1$, donc le signe change en $1$.
-**Étape 3 — Calculer l'ordonnée.**\nOn remplace $x$ par $1$ dans $f(x)$ : $f(1)=1^3-3\times1^2+4=1-3+4=2$. Le point d'inflexion est donc $(1\,;\,2)$.
-
-> **Conclusion.** La réponse est $\boxed{2}$.`,
-    r`**Étape 1 — Vérifier A, B et D.**\nA : en un point d'inflexion, la courbe change de concavité et traverse sa tangente. A est vraie. B : pour $f(x)=x^3$, $f''(x)=6x$ est négatif sur $]-\infty,0[$ et positif sur $]0,+\infty[$, donc la courbe est concave puis convexe. B est vraie. D : $(\sin x)''=-\sin x$ s'annule en changeant de signe aux abscisses $k\pi$. D est vraie.
-**Étape 2 — Réfuter C.**\nC : si $f''(a)=0$ sans changement de signe, il n'y a pas de changement de concavité. Le cas de $f(x)=x^4$ en $0$ le montre : $f''(x)=12x^2$ reste positive. C est fausse.
-**Étape 3 — Conclure.**\nLes affirmations vraies sont A, B et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « En un point d'inflexion, la courbe traverse sa tangente. », la proposition B : « Pour $f(x)=x^3$, la courbe est concave sur $]-\infty,0[$ et convexe sur $]0,+\infty[$. » et la proposition D : « La courbe de $f(x)=\sin x$ admet des points d'inflexion aux abscisses $k\pi$, avec $k\in\mathbb{Z}$. ».`,
-    r`**Étape 1 — Déterminer le point d'inflexion.**\nPour $f(x)=x^3-3x^2+4$, on a $f''(x)=6x-6$, qui s'annule en $x=1$ en changeant de signe. Le point d'inflexion est donc le point de la courbe d'abscisse $1$.
-**Étape 2 — Calculer le coefficient directeur.**\nLe coefficient directeur de la tangente en $1$ est $f'(1)$. Or $f'(x)=3x^2-6x$, donc $f'(1)=3\times1^2-6\times1=3-6=-3$.
-**Étape 3 — Conclure.**\nLa tangente au point d'inflexion a pour coefficient directeur $-3$. Son équation est $y=2-3(x-1)$, soit $y=-3x+5$.
-
-> **Conclusion.** La réponse est $\boxed{-3}$.`,
-    r`**Étape 1 — Vérifier A et B.**\nA : pour une fonction deux fois dérivable sur $I$, la convexité équivaut à $f''\ge0$ sur $I$. A est vraie. B : si $f''$ s'annule en changeant de signe en $a$, la concavité change de sens et la courbe admet un point d'inflexion en $a$. B est vraie.
-**Étape 2 — Réfuter C.**\nC : un point d'inflexion n'est pas nécessairement un extremum local. Pour $f(x)=x^3$, la dérivée $f'(x)=3x^2$ reste positive de part et d'autre de $0$ : la fonction est croissante et $0$ n'est pas un extremum. C est fausse.
-**Étape 3 — Vérifier D.**\nD : pour $f(x)=x^4$, $f''(x)=12x^2$ ne change pas de signe en $0$. L'origine n'est donc pas un point d'inflexion. D est vraie. Les affirmations vraies sont A, B et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Une fonction deux fois dérivable sur $I$ est convexe sur $I$ si et seulement si $f''\ge0$ sur $I$. », la proposition B : « Si $f''$ s'annule en changeant de signe en $a$, alors la courbe de $f$ admet un point d'inflexion en $a$. » et la proposition D : « Pour $f(x)=x^4$, l'origine n'est pas un point d'inflexion car $f''$ ne change pas de signe en $0$. ».`,
-  ],
-  "tle-derivation-convexite-p10-s5": [
-    r`**Étape 1 — Utiliser la convexité de l'exponentielle.**
-La fonction $f(x)=e^x$ vérifie $f''(x)=e^x>0$ sur $\mathbb{R}$ : elle est donc convexe et sa courbe est située au-dessus de chacune de ses tangentes.
-**Étape 2 — Écrire la tangente en $0$.**
-On a $f(0)=e^0=1$ et $f'(0)=e^0=1$. La tangente en $0$ a pour équation $y=1+1(x-0)=1+x$. La convexité donne donc $e^x\ge 1+x$ pour tout réel $x$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B renverse l'inégalité, C est fausse pour $x=-1$ et D ne correspond qu'à une équation ponctuelle, pas à une inégalité valable pour tout $x$.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $e^x\ge 1+x$ ».`,
-    r`**Étape 1 — Utiliser la concavité du logarithme.**
-Pour $x>0$, la fonction $f(x)=\ln x$ a pour dérivée seconde $f''(x)=-\frac{1}{x^2}<0$. Elle est donc concave et sa courbe est située en dessous de ses tangentes.
-**Étape 2 — Écrire la tangente en $1$.**
-On a $f(1)=\ln1=0$ et $f'(1)=\frac{1}{1}=1$. La tangente en $1$ a pour équation $y=0+1(x-1)=x-1$. La concavité donne $f(x)\le y$, soit $\ln x\le x-1$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B renverse le sens de l'inégalité, C échoue par exemple en $x=2$ et D échoue également en $x=2$.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $\ln x\le x-1$ ».`,
-    r`**Étape 1 — Calculer $f(0)$ directement.**
-Pour $f(x)=e^x-(1+x)$, on remplace $x$ par $0$ : $f(0)=e^0-(1+0)=1-1=0$.
-**Étape 2 — Interpréter ce résultat.**
-La valeur $f(0)=0$ montre que l'inégalité $e^x\ge1+x$ est une égalité en $x=0$ : la courbe de l'exponentielle et sa tangente en $0$ se rencontrent en ce point.
-**Étape 3 — Conclure.**
-Le nombre demandé est $0$. On peut vérifier que $f$ atteint bien son minimum en $0$ : $f'(x)=e^x-1$ s'annule pour $x=0$ et change de signe, et $f(0)=0$.
-
-> **Conclusion.** La réponse est $\boxed{0}$.`,
-    r`**Étape 1 — Rappeler le critère de convexité.**
-La fonction $x\mapsto e^x$ est deux fois dérivable sur $\mathbb{R}$ et sa dérivée seconde est $e^x>0$ pour tout réel $x$. Elle est donc strictement convexe sur $\mathbb{R}$.
-**Étape 2 — Appliquer la propriété des tangentes.**
-La courbe d'une fonction convexe est au-dessus de toutes ses tangentes. La tangente à l'exponentielle au point d'abscisse $0$ est $y=1+x$, donc $e^x\ge1+x$ pour tout réel $x$.
-**Étape 3 — Conclure.**
-L'inégalité proposée est vraie, avec égalité uniquement en $x=0$. L'affirmation est donc vraie.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Élever au carré les deux membres.**
-Les quantités $\sqrt{ab}$ et $\frac{a+b}{2}$ sont positives. L'inégalité $\sqrt{ab}\le\frac{a+b}{2}$ équivaut donc à $ab\le\frac{(a+b)^2}{4}$, c'est-à-dire à $4ab\le(a+b)^2$.
-**Étape 2 — Reconnaître une identité remarquable.**
-On a $(a+b)^2-4ab=a^2+2ab+b^2-4ab=a^2-2ab+b^2=(a-b)^2$. Ce carré est toujours positif ou nul, donc l'inégalité est vraie, avec égalité lorsque $a=b$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B renverse l'inégalité, C et D sont fausses dès que $a$ et $b$ sont proches ou égaux.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $\sqrt{ab}\le\frac{a+b}{2}$ ».`,
-    r`**Étape 1 — Retrouver les deux bornes.**
-Pour $x>0$, la concavité du logarithme donne $\ln x\le x-1$ grâce à la tangente en $1$. En appliquant cette inégalité à $\frac{1}{x}>0$, on obtient $\ln\frac{1}{x}\le\frac{1}{x}-1$.
-**Étape 2 — Renverser la seconde inégalité.**
-Comme $\ln\frac{1}{x}=-\ln x$, on a $-\ln x\le\frac{1}{x}-1$, soit en multipliant par $-1$ : $\ln x\ge1-\frac{1}{x}$. En regroupant, $1-\frac{1}{x}\le\ln x\le x-1$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B, C et D ne respectent pas simultanément les deux bornes ou en inversent le sens, comme le montre $x=2$.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $1-\frac{1}{x}\le\ln x\le x-1$ ».`,
-    r`**Étape 1 — Identifier la borne inférieure.**
-Dans l'encadrement $1-\frac{1}{x}\le\ln x\le x-1$ valable pour $x>0$, la borne inférieure est l'expression $1-\frac{1}{x}$.
-**Étape 2 — Remplacer $x$ par $2$.**
-On obtient $1-\frac{1}{2}=\frac{2}{2}-\frac{1}{2}=\frac{1}{2}=0{,}5$.
-**Étape 3 — Conclure.**
-La borne inférieure vaut $0{,}5$. On vérifie que $\ln2\approx0{,}693$ est bien compris entre $0{,}5$ et $2-1=1$.
-
-> **Conclusion.** La réponse est $\boxed{0.5}$.`,
-    r`**Étape 1 — Se ramener à l'inégalité du logarithme.**
-Pour $t>-1$, posons $u=1+t>0$. L'inégalité classique $\ln u\le u-1$ s'écrit alors $\ln(1+t)\le(1+t)-1=t$.
-**Étape 2 — Préciser le cas d'égalité.**
-La concavité du logarithme donne l'égalité seulement lorsque $u=1$, c'est-à-dire $t=0$. Pour $t\ne0$, l'inégalité est stricte.
-**Étape 3 — Choisir.**
-La proposition C est correcte. A, B et D ne sont pas valables pour tout $t>-1$ : par exemple en $t=1$, on a $\ln2>0$, $\ln2>\frac{1}{2}$ et $\ln2>-1$.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $t$ ».`,
-    r`**Étape 1 — Rappeler la bonne inégalité.**
-Le formulaire donne, pour tout réel $x\ge0$, l'inégalité $\cos x\ge1-\frac{x^2}{2}$. L'inégalité proposée par l'énoncé est donc renversée.
-**Étape 2 — Justifier le sens réel.**
-Posons $g(x)=\cos x-\left(1-\frac{x^2}{2}\right)$. Alors $g'(x)=x-\sin x$, qui est positif pour $x\ge0$ car $\sin x\le x$. Comme $g(0)=0$, on obtient $g(x)\ge0$, soit $\cos x\ge1-\frac{x^2}{2}$.
-**Étape 3 — Conclure.**
-L'énoncé affirme $\cos x\le1-\frac{x^2}{2}$, ce qui est faux dès que $x>0$ par exemple en $x=1$. L'affirmation est donc fausse.
-
-> **Conclusion.** La réponse est « faux ».`,
-    r`**Étape 1 — Retenir les deux encadrements de référence.**
-Pour $x\ge0$, on sait que $\sin x\le x$. De plus, pour $x\in\left[0\,;\,\frac{\pi}{2}\right[$, on a $x\le\tan x$.
-**Étape 2 — Assembler les inégalités.**
-En réunissant ces deux résultats sur $\left[0\,;\,\frac{\pi}{2}\right[$, on obtient $\sin x\le x\le\tan x$. En $0$, les trois quantités sont nulles ; pour $x>0$, les inégalités sont strictes.
-**Étape 3 — Choisir.**
-La proposition C est correcte. A, B et D inversent au moins l'une des deux inégalités et sont fausses pour un réel $x$ petit et strictement positif.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $\sin x\le x\le\tan x$ ».`,
-    r`**Étape 1 — Étudier la fonction écart.**
-Considérons $f(x)=e^x-e\,x$ sur $\mathbb{R}$. Sa dérivée est $f'(x)=e^x-e$. Elle s'annule lorsque $e^x=e$, c'est-à-dire pour $x=1$.
-**Étape 2 — Déterminer le minimum.**
-La dérivée est négative pour $x<1$ et positive pour $x>1$, donc $f$ atteint son minimum global en $x=1$. Ce minimum vaut $f(1)=e^1-e\times1=e-e=0$.
-**Étape 3 — Conclure.**
-Comme $f(x)\ge f(1)=0$ pour tout réel $x$, on a $e^x\ge e\,x$, avec égalité exactement lorsque $x=1$. Le réel demandé est donc $1$.
-
-> **Conclusion.** La réponse est $\boxed{1}$.`,
-    r`**Étape 1 — Utiliser l'inégalité $\ln(1+t)\le t$.**
-Pour $x<1$, on a $-x>-1$. En appliquant l'inégalité classique $\ln(1+t)\le t$ avec $t=-x$, on obtient $\ln(1-x)\le -x$.
-**Étape 2 — En déduire l'inégalité voulue.**
-En multipliant par $-1$, on a $-\ln(1-x)\ge x$, soit $\ln\frac{1}{1-x}\ge x$. Comme la fonction exponentielle est strictement croissante, on en déduit $\frac{1}{1-x}\ge e^x$, c'est-à-dire $e^x\le\frac{1}{1-x}$.
-**Étape 3 — Choisir.**
-La proposition B est correcte. A, C et D sont fausses par exemple pour $x=\frac{1}{2}$.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $e^x\le\frac{1}{1-x}$ ».`,
-    r`**Étape 1 — Remplacer $x$ par $1$.**
-On considère l'expression $1-\frac{x^2}{2}$. En remplaçant $x$ par $1$, on obtient $1-\frac{1^2}{2}=1-\frac{1}{2}$.
-**Étape 2 — Effectuer le calcul.**
-On a $1-\frac{1}{2}=\frac{2}{2}-\frac{1}{2}=\frac{1}{2}=0{,}5$.
-**Étape 3 — Conclure.**
-La valeur demandée est $0{,}5$. L'inégalité $\cos x\ge1-\frac{x^2}{2}$ donne donc $\cos1\ge0{,}5$, ce qui est cohérent puisque $\cos1\approx0{,}540$.
-
-> **Conclusion.** La réponse est $\boxed{0.5}$.`,
-    r`**Étape 1 — Se ramener à l'encadrement du logarithme.**
-Pour $t>-1$, on pose $u=1+t>0$. L'inégalité classique $\ln u\le u-1$ devient $\ln(1+t)\le t$.
-**Étape 2 — Chercher le cas d'égalité.**
-L'égalité $\ln u=u-1$ se produit exactement pour $u=1$, car la courbe du logarithme est strictement en dessous de sa tangente en $1$ pour $u\ne1$. On résout donc $1+t=1$.
-**Étape 3 — Conclure.**
-On obtient $t=0$. En ce point, $\ln(1+0)=\ln1=0$ et $t=0$, donc l'égalité est bien vérifiée. Le nombre attendu est $0$.
-
-> **Conclusion.** La réponse est « 0 ».`,
-    r`**Étape 1 — Vérifier A et B.**
-A : la convexité de l'exponentielle donne $e^x\ge1+x$ pour tout réel $x$. A est vraie. B : la concavité du logarithme donne $\ln x\le x-1$ pour tout $x>0$. B est vraie.
-**Étape 2 — Réfuter C.**
-C : l'inégalité arithmético-géométrique s'écrit $\sqrt{ab}\le\frac{a+b}{2}$, et non l'inverse. Pour $a=2$ et $b=8$, on a $\sqrt{ab}=4$ et $\frac{a+b}{2}=5$, donc C est fausse.
-**Étape 3 — Vérifier D.**
-D : pour tout $x\ge0$, on a $\sin x\le x$, autre inégalité classique du formulaire. D est vraie. Les affirmations vraies sont A, B et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x\in\mathbb{R}$, $e^x\ge 1+x$. », la proposition B : « Pour tout $x>0$, $\ln x\le x-1$. » et la proposition D : « Pour tout $x\ge0$, $\sin x\le x$. ».`,
-    r`**Étape 1 — Utiliser l'inégalité $e^x\ge1+x$.**
-Pour $x\ge0$, l'inégalité $e^x\ge1+x$ est vraie. Pour obtenir la borne renforcée, posons $h(x)=e^x-\left(1+x+\frac{x^2}{2}\right)$.
-**Étape 2 — Étudier les variations de $h$.**
-On a $h'(x)=e^x-1-x$. Or $e^x\ge1+x$ pour tout réel $x$, donc $h'(x)\ge0$ pour $x\ge0$. La fonction $h$ est croissante sur $[0\,;\,+\infty[$ et $h(0)=1-1-0=0$, donc $h(x)\ge0$ pour $x\ge0$.
-**Étape 3 — Choisir.**
-On en déduit $e^x\ge1+x+\frac{x^2}{2}$, ce qui correspond à la proposition B. A, C et D sont fausses par exemple en $x=1$.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $e^x\ge 1+x+\frac{x^2}{2}$ ».`,
-    r`**Étape 1 — Identifier la moyenne arithmétique.**
-Pour $a=2$ et $b=8$, la moyenne arithmétique est $\frac{a+b}{2}=\frac{2+8}{2}$.
-**Étape 2 — Calculer la valeur.**
-On obtient $\frac{10}{2}=5$. La moyenne géométrique vaut quant à elle $\sqrt{ab}=\sqrt{2\times8}=\sqrt{16}=4$.
-**Étape 3 — Conclure.**
-La moyenne arithmétique vaut $5$. On vérifie bien l'inégalité $\sqrt{ab}\le\frac{a+b}{2}$, puisqu'ici $4\le5$, avec égalité seulement si $a=b$.
-
-> **Conclusion.** La réponse est $\boxed{5}$.`,
-    r`**Étape 1 — Vérifier A et B.**
-A : $e^x\ge e\,x$ pour tout réel $x$, car $x\mapsto e^x-e\,x$ atteint son minimum $0$ en $x=1$. A est vraie. B : $\ln(1+t)\le t$ pour tout $t>-1$, d'après l'encadrement du logarithme. B est vraie.
-**Étape 2 — Vérifier C et réfuter D.**
-C : pour $x\ge0$, on a $\ln(1+x)\ge x-\frac{x^2}{2}$, autre inégalité du formulaire. C est vraie. D : le bon sens est $\cos x\ge1-\frac{x^2}{2}$ pour tout réel $x$. D est fausse.
-**Étape 3 — Conclure.**
-Les affirmations vraies sont A, B et C.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x\in\mathbb{R}$, $e^x\ge e\,x$. », la proposition B : « Pour tout $t>-1$, $\ln(1+t)\le t$. » et la proposition C : « Pour tout $x\ge0$, $\ln(1+x)\ge x-\frac{x^2}{2}$. ».`,
-    r`**Étape 1 — Remplacer $x$ par $2$.**
-On considère l'expression $1+x+\frac{x^2}{2}$. En remplaçant $x$ par $2$, on obtient $1+2+\frac{2^2}{2}$.
-**Étape 2 — Effectuer le calcul.**
-On a $1+2+\frac{4}{2}=1+2+2=5$. La borne obtenue est donc $5$, strictement inférieure à $e^2$.
-**Étape 3 — Conclure.**
-La borne vaut $5$. L'inégalité $e^x\ge1+x+\frac{x^2}{2}$ donne donc $e^2\ge5$, ce qui est cohérent puisque $e^2\approx7{,}389$.
-
-> **Conclusion.** La réponse est $\boxed{5}$.`,
-    r`**Étape 1 — Vérifier A, B et C.**
-A : pour $x>0$, l'encadrement $1-\frac{1}{x}\le\ln x\le x-1$ est classique. A est vraie. B : pour $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$. B est vraie. C : pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$. C est vraie.
-**Étape 2 — Réfuter D.**
-D : sur $\left[0\,;\,\frac{\pi}{2}\right[$, l'inégalité correcte est $\sin x\le x$, et non $x\le\sin x$. Par exemple pour $x=\frac{\pi}{6}$, on a $x\approx0{,}524$ et $\sin x=\frac{1}{2}=0{,}5$, donc $x>\sin x$. D est fausse.
-**Étape 3 — Conclure.**
-Les affirmations vraies sont A, B et C.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $1-\frac{1}{x}\le\ln x\le x-1$. », la proposition B : « Pour tout $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$. » et la proposition C : « Pour tout $x\in\mathbb{R}$, $\cos x\ge 1-\frac{x^2}{2}$. ».`,
-  ],
-  "tle-derivation-convexite-p10-s6": [
-    r`**Étape 1 — Exploiter la dérivée en un extremum intérieur.**
-Si $f'(c)>0$, la fonction est localement croissante autour de $c$ : les valeurs à droite dépassent $f(c)$ et celles à gauche sont inférieures, donc $f(c)$ n'est pas un extremum. Si $f'(c)<0$, le raisonnement s'inverse.
-**Étape 2 — Conclure sur la condition nécessaire.**
-Seul le cas $f'(c)=0$ reste possible. Ainsi, une fonction dérivable sur un intervalle ouvert et admettant un extremum local en $c$ vérifie nécessairement $f'(c)=0$.
-**Étape 3 — Choisir.**
-La proposition A est correcte. B, C et D ne sont pas des conditions nécessaires : une fonction peut avoir un extremum sans que $f''(c)$ ou $f(c)$ soit nul.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $f'(c)=0$ ».`,
-    r`**Étape 1 — Dériver et chercher les points critiques.**
-Pour $f(x)=x^2$, on a $f'(x)=2x$. La dérivée s'annule si et seulement si $x=0$.
-**Étape 2 — Identifier la nature du point critique.**
-La dérivée seconde est $f''(x)=2>0$ : la fonction est strictement convexe sur $\mathbb{R}$. Le point d'abscisse $0$ est donc l'unique minimum global, et $f(0)=0$.
-**Étape 3 — Choisir.**
-La proposition B est correcte. En $x=-1$, $x=1$ et $x=2$, les valeurs respectives sont $1$, $1$ et $4$, toutes supérieures à $f(0)=0$.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $x=0$ ».`,
-    r`**Étape 1 — Trouver le point critique.**
-Pour $f(x)=x^2-4x+3$, on a $f'(x)=2x-4$. On résout $f'(x)=0$ : $2x-4=0$ donne $x=2$.
-**Étape 2 — Vérifier qu'il s'agit d'un minimum.**
-La dérivée seconde est $f''(x)=2>0$, donc $f$ est strictement convexe sur $\mathbb{R}$. Le minimum global est atteint en $x=2$.
-**Étape 3 — Calculer la valeur.**
-On remplace $x$ par $2$ : $f(2)=2^2-4\times2+3=4-8+3=-1$. Le minimum vaut donc $-1$.
-
-> **Conclusion.** La réponse est $\boxed{-1}$.`,
-    r`**Étape 1 — Rappeler le rôle de $f'(c)=0$.**
-L'annulation de la dérivée est une condition nécessaire pour un extremum local d'une fonction dérivable, mais elle n'est pas suffisante.
-**Étape 2 — Construire un contre-exemple.**
-Pour $f(x)=x^3$, on a $f'(x)=3x^2$, donc $f'(0)=0$. Pourtant $f'(x)\ge0$ pour tout réel $x$ : la fonction $x^3$ est strictement croissante sur $\mathbb{R}$.
-**Étape 3 — Conclure.**
-En $0$, la fonction continue de croître : $f(x)<f(0)$ pour $x<0$ et $f(x)>f(0)$ pour $x>0$. Il n'y a donc ni maximum ni minimum local en $0$, et l'affirmation est fausse.
-
-> **Conclusion.** La réponse est « faux ».`,
-    r`**Étape 1 — Étudier la dérivée de $x^3$.**
-Pour $f(x)=x^3$, on a $f'(x)=3x^2$, qui s'annule en $0$. Cependant $f'(x)\ge0$ pour tout réel $x$, avec égalité seulement en $0$.
-**Étape 2 — Comparer les valeurs autour de $0$.**
-Si $x<0$, alors $x^3<0=f(0)$ : $f(0)$ n'est pas un minimum. Si $x>0$, alors $x^3>0=f(0)$ : $f(0)$ n'est pas un maximum.
-**Étape 3 — Choisir.**
-La fonction $x^3$ est strictement croissante sur $\mathbb{R}$ et ne présente aucun extremum en $0$. La proposition C est donc correcte.
-
-> **Conclusion.** La bonne réponse est la proposition C : « ni minimum ni maximum local ».`,
-    r`**Étape 1 — Utiliser la définition de la convexité.**
-Si $f$ admet un minimum local en $c$ sur $I$, il existe un voisinage de $c$ dans lequel $f(c)\le f(x)$. Supposons qu'il existe $y\in I$ tel que $f(y)<f(c)$.
-**Étape 2 — Obtenir une contradiction.**
-Pour $x$ compris entre $c$ et $y$ et suffisamment proche de $c$, la convexité de $f$ donne $f(x)\le$ valeur de la corde entre $(c\,;\,f(c))$ et $(y\,;\,f(y))$. Cette valeur est strictement inférieure à $f(c)$, ce qui contredit le caractère local du minimum.
-**Étape 3 — Choisir.**
-Aucun point de $I$ ne peut avoir une valeur inférieure à $f(c)$ : le minimum local est donc global. La proposition A est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition A : « un minimum global ».`,
-    r`**Étape 1 — Situer le maximum d'une fonction convexe sur un segment.**
-Pour $f$ convexe sur $[a\,;\,b]$, le formulaire indique que le maximum est atteint en $a$ ou en $b$. Ici $f(x)=x^2$ est convexe sur $[0\,;\,2]$.
-**Étape 2 — Comparer les valeurs aux bornes.**
-Aux extrémités, $f(0)=0^2=0$ et $f(2)=2^2=4$. La plus grande des deux valeurs est $4$.
-**Étape 3 — Conclure.**
-Le maximum de $f$ sur $[0\,;\,2]$ vaut $4$, atteint en $x=2$. On peut aussi noter que $f$ est croissante sur $[0\,;\,2]$, car $f'(x)=2x\ge0$.
-
-> **Conclusion.** La réponse est $\boxed{4}$.`,
-    r`**Étape 1 — Rappeler la propriété du maximum.**
-Si $f$ est convexe sur un segment $[a\,;\,b]$, la courbe est située sous la corde joignant $(a\,;\,f(a))$ et $(b\,;\,f(b))$. Par conséquent, le maximum de $f$ sur $[a\,;\,b]$ est atteint en $a$ ou en $b$.
-**Étape 2 — Écarter les autres possibilités.**
-Le milieu de l'intervalle ou un point critique intérieur ne donne pas le maximum en général : pour $f(x)=x^2$ sur $[-1\,;\,2]$, le maximum $4$ est atteint en $2$, pas en $0$.
-**Étape 3 — Choisir.**
-La proposition B est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition B : « en $a$ ou en $b$ ».`,
-    r`**Étape 1 — Utiliser la stricte convexité.**
-Si $f$ est strictement convexe et dérivable sur $I$, sa courbe est strictement au-dessus de chacune de ses tangentes, sauf au point de contact. La tangente au point d'abscisse $c$ a pour équation $y=f(c)+f'(c)(x-c)$.
-**Étape 2 — Exploiter $f'(c)=0$.**
-Comme $f'(c)=0$, cette tangente est la droite horizontale $y=f(c)$. Pour tout $x\ne c$, la stricte convexité donne $f(x)>f(c)$.
-**Étape 3 — Conclure.**
-La valeur $f(c)$ est donc strictement inférieure à toutes les autres valeurs prises par $f$ sur $I$ : $c$ est l'unique minimum global de $f$ sur $I$, et l'affirmation est vraie.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Calculer la dérivée.**
-Pour $f(x)=x^2-2x+3$, on a $f'(x)=2x-2$. La dérivée s'annule lorsque $2x-2=0$, c'est-à-dire $x=1$.
-**Étape 2 — Identifier le minimum.**
-La dérivée seconde vaut $f''(x)=2>0$. La fonction est donc strictement convexe sur $\mathbb{R}$ et son minimum global est atteint en $x=1$.
-**Étape 3 — Choisir.**
-La proposition C est correcte. On peut vérifier que $f(1)=1-2+3=2$, alors que $f(-1)=6$, $f(0)=3$ et $f(2)=3$.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $x=1$ ».`,
-    r`**Étape 1 — Déterminer l'abscisse du minimum.**
-Pour $f(x)=x^2-2x+3$, la dérivée est $f'(x)=2x-2$. Elle s'annule en $x=1$, et $f''(x)=2>0$ montre que ce point critique est un minimum global.
-**Étape 2 — Calculer la valeur minimale.**
-On remplace $x$ par $1$ dans l'expression de $f$ : $f(1)=1^2-2\times1+3=1-2+3=2$.
-**Étape 3 — Conclure.**
-Le minimum de $f$ sur $\mathbb{R}$ vaut $2$. On peut aussi écrire $f(x)=(x-1)^2+2$, ce qui met directement en évidence ce minimum.
-
-> **Conclusion.** La réponse est $\boxed{2}$.`,
-    r`**Étape 1 — Interpréter l'hypothèse.**
-Une fonction strictement convexe et dérivable sur $I$ possède une courbe située strictement au-dessus de ses tangentes, sauf au point de contact.
-**Étape 2 — Utiliser la tangente horizontale.**
-En $c$, la condition $f'(c)=0$ signifie que la tangente est horizontale et a pour équation $y=f(c)$. La stricte convexité impose alors $f(x)>f(c)$ pour tout $x\in I$ différent de $c$.
-**Étape 3 — Choisir.**
-Ainsi $f(c)$ est la plus petite valeur de $f$ sur $I$, atteinte uniquement en $c$. La proposition A est correcte ; B inverse minimum et maximum, C et D sont fausses.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $c$ est l'unique minimum global de $f$ sur $I$ ».`,
-    r`**Étape 1 — Chercher le point critique.**
-Pour $f(x)=e^x-x$, on a $f'(x)=e^x-1$. La dérivée s'annule lorsque $e^x=1$, c'est-à-dire $x=0$.
-**Étape 2 — Montrer qu'il s'agit d'un minimum global.**
-La dérivée seconde est $f''(x)=e^x>0$ pour tout réel $x$ : $f$ est strictement convexe sur $\mathbb{R}$. Le point critique $0$ est donc l'unique minimum global.
-**Étape 3 — Calculer la valeur.**
-On remplace $x$ par $0$ : $f(0)=e^0-0=1-0=1$. Le minimum vaut donc $1$.
-
-> **Conclusion.** La réponse est $\boxed{1}$.`,
-    r`**Étape 1 — Repérer les candidats pour le maximum.**
-Sur le segment $[-1\,;\,2]$, le maximum d'une fonction dérivable peut être atteint aux bornes ou en un point critique. Pour $f(x)=x^2$, on a $f'(x)=2x$, qui s'annule en $0$.
-**Étape 2 — Comparer les valeurs.**
-On calcule $f(-1)=(-1)^2=1$, $f(0)=0$ et $f(2)=2^2=4$. La plus grande valeur est $4$.
-**Étape 3 — Conclure.**
-Le maximum de $f$ sur $[-1\,;\,2]$ est atteint en $x=2$. Le nombre attendu est donc $2$.
-
-> **Conclusion.** La réponse est « 2 ».`,
-    r`**Étape 1 — Vérifier B, C et D.**
-B : si $f$ dérivable admet un extremum local en un point intérieur $c$, alors $f'(c)=0$ est une condition nécessaire. B est vraie. C : pour une fonction convexe, tout minimum local est global. C est vraie. D : sur un segment $[a\,;\,b]$, le maximum d'une fonction convexe est atteint en $a$ ou en $b$. D est vraie.
-**Étape 2 — Réfuter A.**
-A : la réciproque est fausse. La fonction $f(x)=x^3$ vérifie $f'(0)=0$ mais n'admet ni minimum ni maximum local en $0$, car elle est strictement croissante.
-**Étape 3 — Conclure.**
-Les affirmations vraies sont B, C et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition B : « Si $f$ admet un extremum local en $c$ intérieur à son domaine et est dérivable en $c$, alors $f'(c)=0$. », la proposition C : « Si $f$ est convexe sur $I$, tout minimum local de $f$ sur $I$ est un minimum global. » et la proposition D : « Pour $f$ convexe sur $[a\,;\,b]$, le maximum de $f$ est atteint en $a$ ou en $b$. ».`,
-    r`**Étape 1 — Calculer les dérivées en $0$.**
-Pour $x\mapsto x^2$, $f'(x)=2x$ et $f'(0)=0$, mais $0$ est un minimum. Pour $x\mapsto x^4$, $f'(x)=4x^3$ et $f'(0)=0$, mais $0$ est aussi un minimum. Pour $\cos x$, $f'(x)=-\sin x$ et $f'(0)=0$, mais $0$ est un maximum.
-**Étape 2 — Étudier $x^3$.**
-Pour $f(x)=x^3$, $f'(x)=3x^2$, donc $f'(0)=0$. Or $f'(x)\ge0$ pour tout $x$, et $x^3$ est strictement croissante. Elle ne possède donc pas d'extremum en $0$.
-**Étape 3 — Choisir.**
-La proposition D est correcte : $x\mapsto x^3$ fournit le contre-exemple classique à la réciproque.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $x\mapsto x^3$ ».`,
-    r`**Étape 1 — Dériver sur $]0\,;\,+\infty[$.**
-Pour $f(x)=\ln x-x$, on a $f'(x)=\frac{1}{x}-1=\frac{1-x}{x}$. Comme $x>0$, le signe de $f'(x)$ est celui de $1-x$.
-**Étape 2 — Dresser le tableau de variations.**
-La dérivée est positive pour $0<x<1$ et négative pour $x>1$. La fonction $f$ est donc croissante sur $]0\,;\,1]$ puis décroissante sur $[1\,;\,+\infty[$ : elle admet un maximum global en $x=1$.
-**Étape 3 — Calculer ce maximum.**
-On remplace $x$ par $1$ : $f(1)=\ln1-1=0-1=-1$. Le maximum vaut donc $-1$.
-
-> **Conclusion.** La réponse est $\boxed{-1}$.`,
-    r`**Étape 1 — Vérifier B, C et D.**
-B : si $f$ est strictement convexe avec $f'(c)=0$, la tangente horizontale en $c$ est strictement sous la courbe ailleurs, donc $c$ est l'unique minimum global. B est vraie. C : $x\mapsto x^3$ a pour dérivée $3x^2$, qui s'annule en $0$ sans extremum. C est vraie. D : une fonction convexe sur $[a\,;\,b]$ atteint son maximum en $a$ ou en $b$. D est vraie.
-**Étape 2 — Réfuter A.**
-A : une fonction strictement convexe avec $f'(c)=0$ donne un minimum global en $c$, et non un maximum. A est fausse.
-**Étape 3 — Conclure.**
-Les affirmations vraies sont B, C et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition B : « Une fonction strictement convexe sur $I$ et telle que $f'(c)=0$ admet en $c$ son unique minimum global. », la proposition C : « La fonction $x\mapsto x^3$ montre que la condition $f'(c)=0$ n'est pas suffisante pour obtenir un extremum. » et la proposition D : « Sur un segment $[a\,;\,b]$, une fonction convexe atteint son maximum en $a$ ou en $b$. ».`,
-    r`**Étape 1 — Chercher les points critiques.**
-Pour $f(x)=x^3-3x$, on a $f'(x)=3x^2-3=3(x-1)(x+1)$. Sur $[-2\,;\,2]$, les points critiques sont $x=-1$ et $x=1$.
-**Étape 2 — Comparer les valeurs.**
-On calcule les valeurs aux points critiques et aux bornes : $f(-2)=-8+6=-2$, $f(-1)=-1+3=2$, $f(1)=1-3=-2$ et $f(2)=8-6=2$.
-**Étape 3 — Conclure.**
-La plus grande valeur obtenue est $2$, atteinte en $x=-1$ et en $x=2$. Le maximum de $f$ sur $[-2\,;\,2]$ vaut donc $2$.
-
-> **Conclusion.** La réponse est $\boxed{2}$.`,
-    r`**Étape 1 — Vérifier A, C et D.**
-A : si $f$ est dérivable sur un intervalle ouvert et admet un extremum local en $c$, alors $f'(c)=0$. A est vraie. C : pour une fonction convexe, tout minimum local est global. C est vraie. D : si $f$ est strictement convexe et $f'(c)=0$, la tangente horizontale en $c$ est strictement sous la courbe ailleurs, donc $c$ est l'unique minimum global. D est vraie.
-**Étape 2 — Réfuter B.**
-B : la réciproque est fausse. La fonction $x\mapsto x^3$ vérifie $f'(0)=0$ mais n'admet pas d'extremum en $0$. B est fausse.
-**Étape 3 — Conclure.**
-Les affirmations vraies sont A, C et D.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est dérivable sur un intervalle ouvert et admet un extremum local en $c$, alors $f'(c)=0$. », la proposition C : « Si $f$ est convexe sur $I$, un minimum local de $f$ sur $I$ est un minimum global. » et la proposition D : « Si $f$ est strictement convexe sur $I$ et $f'(c)=0$, alors $c$ est l'unique minimum global de $f$ sur $I$. ».`,
   ],
   "tle-derivation-convexite-p11-s0": [
     r`**Étape 1 — Poser le changement de variable.**
@@ -11246,5 +8849,1281 @@ Pour $f(x)=x^2$ sur $[1\,;\,2]$, on a $f'(x)=2x>0$ : la fonction est strictement
 Lorsque $c$ est une borne de $I$, le minimum global n'est pas nécessairement atteint en $c$. Par exemple, pour $f(x)=x^2$ sur $[1\,;\,2]$, le minimum est atteint en la borne $1$, mais pour $f(x)=x^2$ sur $[-2\,;\,-1]$, il est atteint en $-1$ et non en la borne gauche $-2$. C est fausse. Les bonnes réponses sont A, B et D.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est convexe et dérivable sur un intervalle ouvert $I$ et s'il existe $c\in I$ tel que $f'(c)=0$, alors $f(c)$ est le minimum global de $f$ sur $I$. », la proposition B : « Si $f$ est convexe et dérivable sur $I$ et si $f(c)$ est le minimum global avec $c$ intérieur à $I$, alors $f'(c)=0$. » et la proposition D : « Pour $f(x)=x^2$ sur $[1\,;\,2]$, le minimum global est atteint en $1$ et $f'(1)=2\neq0$. ».`,
+  ],
+  "tle-exponentielle-p10-s2": [
+    r`**Étape 1 — Dériver la fonction.**
+On a $f(x)=\mathrm{e}^x-x$, définie et dérivable sur $\mathbb{R}$, avec $f'(x)=\mathrm{e}^x-1$.
+
+**Étape 2 — Étudier les variations.**
+$f'(x)=0$ équivaut à $\mathrm{e}^x=1$, soit $x=0$. Pour $x<0$, $f'(x)<0$ et $f$ décroît ; pour $x>0$, $f'(x)>0$ et $f$ croît. Le minimum est donc atteint en $x=0$.
+
+**Étape 3 — Calculer le minimum.**
+On obtient $f(0)=\mathrm{e}^0-0=1$. Ce résultat équivaut à l'inégalité classique $\mathrm{e}^x\ge1+x$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{1}$.`,
+    r`**Étape 1 — Étudier la fonction auxiliaire.**
+Posons $h(x)=\mathrm{e}^x-1-x$. La fonction $h$ est dérivable sur $\mathbb{R}$ et $h'(x)=\mathrm{e}^x-1$.
+
+**Étape 2 — Dresser le signe de $h'$.**
+$h'(x)\ge0$ équivaut à $x\ge0$. Ainsi $h$ décroît sur $]-\infty;0]$ et croît sur $[0;+\infty[$. Son minimum est $h(0)=\mathrm{e}^0-1-0=0$.
+
+**Étape 3 — Conclure.**
+On a donc $h(x)\ge0$ pour tout réel $x$, soit $\mathrm{e}^x\ge1+x$. Cela correspond à la proposition B. Les autres propositions sont fausses, par exemple en $x=0$ pour la proposition D.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\mathrm{e}^x\ge1+x$ ».`,
+    r`**Étape 1 — Poser la fonction différence.**
+Pour étudier l'inégalité $\mathrm{e}^x\ge1+x$, on pose $h(x)=\mathrm{e}^x-1-x$, dérivable sur $\mathbb{R}$.
+
+**Étape 2 — Étudier $h$.**
+On a $h'(x)=\mathrm{e}^x-1$, négatif pour $x<0$ et positif pour $x>0$. La fonction $h$ atteint donc son minimum en $0$, et $h(0)=0$.
+
+**Étape 3 — Conclure.**
+Ainsi $h(x)\ge0$ pour tout réel $x$, ce qui donne $\mathrm{e}^x\ge1+x$. L'inégalité proposée est vraie, la réponse est positive. On peut vérifier qu'il y a égalité uniquement en $x=0$.
+
+> **Conclusion.** La réponse est « oui » : on a bien $\mathrm{e}^x\ge1+x$ pour tout réel $x$.`,
+    r`**Étape 1 — Se ramener à une étude de fonction.**
+L'équation $\mathrm{e}^x=1+x$ équivaut à $\mathrm{e}^x-1-x=0$. Posons $h(x)=\mathrm{e}^x-1-x$.
+
+**Étape 2 — Étudier $h$.**
+On a $h'(x)=\mathrm{e}^x-1$. La fonction $h$ décroît sur $]-\infty;0]$ et croît sur $[0;+\infty[$, donc elle atteint son minimum en $0$, avec $h(0)=\mathrm{e}^0-1-0=0$.
+
+**Étape 3 — Conclure.**
+Comme $h(x)\ge h(0)=0$ pour tout réel $x$, l'équation $h(x)=0$ a pour unique solution $x=0$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{0}$.`,
+    r`**Étape 1 — Étudier la fonction différence.**
+Posons $h(x)=\mathrm{e}^x-1-x$. L'égalité $\mathrm{e}^x=1+x$ équivaut à $h(x)=0$.
+
+**Étape 2 — Déterminer le minimum de $h$.**
+On a $h'(x)=\mathrm{e}^x-1$, qui s'annule en $0$ en changeant de signe. Le minimum de $h$ vaut $h(0)=\mathrm{e}^0-1-0=0$.
+
+**Étape 3 — Conclure.**
+L'égalité $h(x)=0$ n'est atteinte qu'au point où $h$ atteint son minimum, c'est-à-dire en $x=0$. Cela correspond à la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x=0$ ».`,
+    r`**Étape 1 — Remplacer $x$ par $0$.**
+On considère l'expression $\mathrm{e}^x+\mathrm{e}^{-x}$. En remplaçant $x$ par $0$, on obtient $\mathrm{e}^0+\mathrm{e}^{-0}$.
+
+**Étape 2 — Calculer.**
+Comme $\mathrm{e}^0=1$ et $\mathrm{e}^{-0}=1$, on trouve $1+1=2$. Cette valeur est le minimum de $x\mapsto\mathrm{e}^x+\mathrm{e}^{-x}$ sur $\mathbb{R}$.
+
+**Étape 3 — Conclure.**
+La valeur cherchée est $2$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{2}$.`,
+    r`**Étape 1 — Étudier la fonction $\varphi$.**
+Pour $x\ge0$, posons $\varphi(x)=\mathrm{e}^x-1-x-\frac{x^2}{2}$. On a $\varphi'(x)=\mathrm{e}^x-1-x$.
+
+**Étape 2 — Utiliser l'inégalité d'ordre $1$.**
+D'après l'inégalité classique $\mathrm{e}^x\ge1+x$, on a $\varphi'(x)\ge0$. La fonction $\varphi$ est donc croissante sur $[0;+\infty[$.
+
+**Étape 3 — Conclure.**
+Comme $\varphi(0)=0$, on obtient $\varphi(x)\ge0$ pour tout $x\ge0$, soit $\mathrm{e}^x\ge1+x+\frac{x^2}{2}$. Cela correspond à la proposition C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\mathrm{e}^x\ge1+x+\frac{x^2}{2}$ ».`,
+    r`**Étape 1 — Utiliser l'inégalité $\mathrm{e}^u\ge1+u$.**
+Pour $x<1$, on a $1-x>0$. Posons $u=-x$ dans l'inégalité $\mathrm{e}^u\ge1+u$ : on obtient $\mathrm{e}^{-x}\ge1-x$.
+
+**Étape 2 — Passer à l'inverse.**
+Comme $\mathrm{e}^{-x}\ge1-x>0$, on peut inverser les deux membres positifs : $\frac{1}{\mathrm{e}^{-x}}\le\frac{1}{1-x}$. Or $\frac{1}{\mathrm{e}^{-x}}=\mathrm{e}^x$.
+
+**Étape 3 — Conclure.**
+On obtient bien $\mathrm{e}^x\le\frac{1}{1-x}$ pour tout réel $x<1$. L'inégalité proposée est vraie et la réponse est positive.
+
+> **Conclusion.** La réponse est « oui » : on a bien $\mathrm{e}^x\le\frac{1}{1-x}$ pour tout réel $x<1$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A est vraie : l'étude de $h(x)=\mathrm{e}^x-1-x$ donne $h'(x)=\mathrm{e}^x-1$, donc $h$ est minimale en $0$ avec $h(0)=0$. B est vraie : $\varphi(x)=\mathrm{e}^x-1-x-\frac{x^2}{2}$ a pour dérivée $\mathrm{e}^x-1-x\ge0$, et $\varphi(0)=0$, donc $\varphi(x)\ge0$ pour $x\ge0$.
+
+**Étape 2 — Vérifier C et réfuter D.**
+C est vraie : en appliquant $\mathrm{e}^u\ge1+u$ à $u=-x$, on obtient $\mathrm{e}^{-x}\ge1-x>0$ pour $x<1$, puis en inversant, $\mathrm{e}^x\le\frac{1}{1-x}$. D est fausse : pour $x=-1$, $\mathrm{e}^{-1}\approx0{,}37$ alors que $1-1+\frac12=0{,}5$.
+
+**Étape 3 — Conclure.**
+Les affirmations A, B et C sont vraies, D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « pour tout réel $x$, $\mathrm{e}^x\ge1+x$ », la proposition B : « pour tout réel $x\ge0$, $\mathrm{e}^x\ge1+x+\frac{x^2}{2}$ » et la proposition C : « pour tout réel $x<1$, $\mathrm{e}^x\le\frac{1}{1-x}$ ».`,
+    r`**Étape 1 — Rappeler la définition de la convexité.**
+La fonction exponentielle est convexe sur $\mathbb{R}$ : pour tous réels $x,y$ et tout $t\in[0,1]$, le point d'abscisse $tx+(1-t)y$ de la corde est au-dessus de la courbe.
+
+**Étape 2 — Traduire l'inégalité.**
+Cela s'écrit $\mathrm{e}^{tx+(1-t)y}\le t\,\mathrm{e}^x+(1-t)\,\mathrm{e}^y$. Cette inégalité correspond à la proposition C.
+
+**Étape 3 — Conclure.**
+Les propositions A, B et D sont incorrectes : elles inversent le sens de l'inégalité, la transforment en égalité ou remplacent le membre de droite par une somme d'exponentielles.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\mathrm{e}^{tx+(1-t)y}\le t\,\mathrm{e}^x+(1-t)\,\mathrm{e}^y$ ».`,
+    r`**Étape 1 — Utiliser les développements limités.**
+Quand $x\to0$, on a $\mathrm{e}^x=1+x+\frac{x^2}{2}+o(x^2)$ et $\mathrm{e}^{-x}=1-x+\frac{x^2}{2}+o(x^2)$.
+
+**Étape 2 — Additionner.**
+En additionnant, les termes en $x$ s'annulent : $\mathrm{e}^x+\mathrm{e}^{-x}-2=x^2+o(x^2)$. En divisant par $x^2$ pour $x\ne0$, on obtient $1+o(1)$.
+
+**Étape 3 — Conclure.**
+Le quotient tend vers $1$. On peut vérifier que le numérateur est positif d'après l'inégalité $\mathrm{e}^x+\mathrm{e}^{-x}\ge2$, ce qui est cohérent avec une limite positive.
+
+> **Conclusion.** La valeur cherchée est $\boxed{1}$.`,
+    r`**Étape 1 — Appliquer la convexité au milieu.**
+Pour $t=\frac12$, l'inégalité de convexité donne $\mathrm{e}^{(x+y)/2}\le\frac12\mathrm{e}^x+\frac12\mathrm{e}^y$ pour tous réels $x,y$.
+
+**Étape 2 — Choisir $y=-x$.**
+En prenant $y=-x$, le membre de gauche devient $\mathrm{e}^{(x-x)/2}=\mathrm{e}^0=1$. Le membre de droite vaut $\frac12(\mathrm{e}^x+\mathrm{e}^{-x})$.
+
+**Étape 3 — Conclure.**
+On obtient $1\le\frac12(\mathrm{e}^x+\mathrm{e}^{-x})$, soit $\mathrm{e}^x+\mathrm{e}^{-x}\ge2$. Cela correspond à la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\mathrm{e}^x+\mathrm{e}^{-x}\ge2$ ».`,
+    r`**Étape 1 — Appliquer la convexité au milieu.**
+La fonction exponentielle est convexe. Pour $t=\frac12$, on a pour tous réels $x,y$ : $\mathrm{e}^{\frac12 x+\frac12 y}\le\frac12\mathrm{e}^x+\frac12\mathrm{e}^y$.
+
+**Étape 2 — Simplifier.**
+Le membre de gauche est $\mathrm{e}^{(x+y)/2}$ et le membre de droite est $\frac{\mathrm{e}^x+\mathrm{e}^y}{2}$. L'inégalité s'écrit donc $\mathrm{e}^{(x+y)/2}\le\frac{\mathrm{e}^x+\mathrm{e}^y}{2}$.
+
+**Étape 3 — Conclure.**
+L'inégalité proposée est vraie pour tous réels $x$ et $y$, la réponse est positive. On peut vérifier qu'il y a égalité lorsque $x=y$.
+
+> **Conclusion.** La réponse est « oui » : on a bien $\mathrm{e}^{(x+y)/2}\le\frac{\mathrm{e}^x+\mathrm{e}^y}{2}$ pour tous réels $x$ et $y$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A est vraie : c'est l'inégalité de convexité de l'exponentielle, pour $t\in[0,1]$. B est vraie : c'est le cas particulier $t=\frac12$, qui donne $\mathrm{e}^{(x+y)/2}\le\frac{\mathrm{e}^x+\mathrm{e}^y}{2}$.
+
+**Étape 2 — Vérifier C et réfuter D.**
+C est vraie : en prenant $y=-x$ et $t=\frac12$ dans A, on obtient $1\le\frac{\mathrm{e}^x+\mathrm{e}^{-x}}{2}$, soit $\mathrm{e}^x+\mathrm{e}^{-x}\ge2$. D est fausse : l'inégalité d'ordre $2$ n'est vraie que pour $x\ge0$ ; pour $x=-1$, $\mathrm{e}^{-1}\approx0{,}37$ alors que $1-1+\frac12=0{,}5$.
+
+**Étape 3 — Conclure.**
+Les affirmations A, B et C sont vraies, D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « pour tous réels $x,y$ et tout $t\in[0,1]$, $\mathrm{e}^{tx+(1-t)y}\le t\,\mathrm{e}^x+(1-t)\,\mathrm{e}^y$ », la proposition B : « pour tous réels $x,y$, $\mathrm{e}^{(x+y)/2}\le\frac{\mathrm{e}^x+\mathrm{e}^y}{2}$ » et la proposition C : « pour tout réel $x$, $\mathrm{e}^x+\mathrm{e}^{-x}\ge2$ ».`,
+    r`**Étape 1 — Encadrer le quotient.**
+Pour $x\ge0$, l'inégalité d'ordre $2$ donne $\mathrm{e}^x\ge1+x+\frac{x^2}{2}\ge\frac{x^2}{2}$. Comme $1+x>0$ et $\mathrm{e}^x>0$, on en déduit $0\le\frac{1+x}{\mathrm{e}^x}\le\frac{2(1+x)}{x^2}$.
+
+**Étape 2 — Passer à la limite.**
+Quand $x\to+\infty$, $\frac{2(1+x)}{x^2}=\frac{2}{x}+\frac{2}{x^2}\to0$. Par le théorème des gendarmes, le quotient encadré tend aussi vers $0$.
+
+**Étape 3 — Conclure.**
+La limite cherchée est $0$. On peut vérifier que l'encadrement est valable pour tout $x>0$, ce qui suffit pour la limite en $+\infty$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{0}$.`,
+    r`**Étape 1 — Utiliser les développements limités.**
+Quand $x\to0$, on a $\mathrm{e}^{2x}=1+2x+\frac{(2x)^2}{2}+o(x^2)=1+2x+2x^2+o(x^2)$ et $\mathrm{e}^{-2x}=1-2x+2x^2+o(x^2)$.
+
+**Étape 2 — Additionner.**
+En additionnant, $\mathrm{e}^{2x}+\mathrm{e}^{-2x}-2=4x^2+o(x^2)$. En divisant par $x^2$ pour $x\ne0$, on obtient $4+o(1)$.
+
+**Étape 3 — Conclure.**
+Le quotient tend vers $4$. On peut vérifier que $\mathrm{e}^{2x}+\mathrm{e}^{-2x}\ge2$ pour tout $x$, donc le numérateur est positif, ce qui est cohérent avec la limite $4$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{4}$.`,
+    r`**Étape 1 — Utiliser l'inégalité $\mathrm{e}^u\ge1+u$ avec $u=-x$.**
+Pour $x<1$, on a $1-x>0$. L'inégalité $\mathrm{e}^{-x}\ge1-x$ est vraie pour tout réel $x$, donc en particulier pour $x<1$.
+
+**Étape 2 — Inverser.**
+Comme $\mathrm{e}^{-x}>0$ et $1-x>0$, l'inverse conserve l'ordre dans le sens inverse : $\frac{1}{\mathrm{e}^{-x}}\le\frac{1}{1-x}$. Or $\frac{1}{\mathrm{e}^{-x}}=\mathrm{e}^x$.
+
+**Étape 3 — Conclure.**
+On obtient $\mathrm{e}^x\le\frac{1}{1-x}$, ce qui correspond à la proposition D. Les propositions A, B et C sont incorrectes, par exemple en $x=0$ où l'on a égalité.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\mathrm{e}^x\le\frac{1}{1-x}$ ».`,
+    r`**Étape 1 — Tester un réel négatif.**
+L'inégalité $\mathrm{e}^x\ge1+x+\frac{x^2}{2}$ a été démontrée pour $x\ge0$ seulement. Testons $x=-1$ : $\mathrm{e}^{-1}\approx0{,}37$ et $1-1+\frac{(-1)^2}{2}=\frac12=0{,}5$.
+
+**Étape 2 — Conclure sur l'inégalité.**
+On a donc $\mathrm{e}^{-1}<\frac12$, ce qui contredit l'inégalité proposée pour $x=-1$. Celle-ci est donc fausse sur $\mathbb{R}$ tout entier.
+
+**Étape 3 — Conclure.**
+La réponse à la question posée est négative. L'inégalité reste vraie pour $x\ge0$, mais pas pour tout réel $x$.
+
+> **Conclusion.** La réponse est « non » : l'inégalité $\mathrm{e}^x\ge1+x+\frac{x^2}{2}$ est fausse pour $x=-1$, elle n'est vraie que pour $x\ge0$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A est vraie : c'est l'inégalité classique $\mathrm{e}^x\ge1+x$, obtenue en étudiant $h(x)=\mathrm{e}^x-1-x$, qui atteint son minimum $0$ en $0$. B est vraie : en appliquant $\mathrm{e}^u\ge1+u$ à $u=-x$, on obtient $\mathrm{e}^{-x}\ge1-x>0$ pour $x<1$, puis $\mathrm{e}^x\le\frac{1}{1-x}$.
+
+**Étape 2 — Vérifier C et réfuter D.**
+C est vraie : c'est l'inégalité de convexité de l'exponentielle. D est fausse : pour $x=-1$, $\mathrm{e}^{-1}\approx0{,}37$ alors que $1-1+\frac12=0{,}5$.
+
+**Étape 3 — Conclure.**
+Les affirmations A, B et C sont vraies, D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « pour tout réel $x$, $\mathrm{e}^x\ge1+x$ », la proposition B : « pour tout réel $x<1$, $\mathrm{e}^x\le\frac{1}{1-x}$ » et la proposition C : « pour tous réels $x,y$ et tout $t\in[0,1]$, $\mathrm{e}^{tx+(1-t)y}\le t\,\mathrm{e}^x+(1-t)\,\mathrm{e}^y$ ».`,
+    r`**Étape 1 — Utiliser le développement limité de l'exponentielle.**
+Quand $x\to0$, on a $\mathrm{e}^{3x}=1+3x+\frac{(3x)^2}{2}+\frac{(3x)^3}{6}+o(x^3)$. Or $\frac{(3x)^2}{2}=\frac{9x^2}{2}$ et $\frac{(3x)^3}{6}=\frac{27x^3}{6}=\frac{9x^3}{2}$.
+
+**Étape 2 — Simplifier le quotient.**
+En retranchant $1+3x+\frac{9x^2}{2}$, on obtient $\mathrm{e}^{3x}-1-3x-\frac{9x^2}{2}=\frac{9x^3}{2}+o(x^3)$. En divisant par $x^3$ pour $x\ne0$, il vient $\frac92+o(1)$.
+
+**Étape 3 — Conclure.**
+Le quotient tend vers $\frac92=4{,}5$. On peut vérifier que ce résultat est cohérent avec le développement limité à l'ordre $3$ de l'exponentielle.
+
+> **Conclusion.** La valeur cherchée est $\boxed{4{,}5}$.`,
+  ],
+  "tle-derivation-convexite-p10-s0": [
+    r`**Étape 1 — Reconnaître la formule de la puissance.**
+Pour une fonction $u$ dérivable et $n\in\mathbb{N}^*$, la dérivée de $u^n$ s'obtient par la règle de la chaîne : on dérive la puissance puis on multiplie par $u'$.
+**Étape 2 — Appliquer la formule.**
+La dérivée de $X^n$ est $nX^{n-1}$ ; en remplaçant $X$ par $u$ et en multipliant par $u'$, on obtient $(u^n)'=n\,u'\,u^{n-1}$.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A oublie le facteur $u'$, B comporte un exposant $n$ erroné et D oublie le facteur $n$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $n\,u'\,u^{n-1}$ ».`,
+    r`**Étape 1 — Poser $u(x)=2x$.**
+La fonction est $e^{u(x)}$ avec $u(x)=2x$. On a $u'(x)=2$ et $(e^u)'=u'e^u$.
+**Étape 2 — Appliquer la formule.**
+En multipliant par $u'(x)=2$, la dérivée vaut $2e^{2x}$. L'exposant $2x$ n'est pas modifié par la dérivation.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A oublie le facteur $2$, C ajoute un facteur $x$ injustifié et D modifie l'exposant.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $2e^{2x}$ ».`,
+    r`**Étape 1 — Dériver la racine carrée.**
+Pour $x>0$, la formule $(\sqrt{x})'=\frac{1}{2\sqrt{x}}$ donne la fonction dérivée de $f(x)=\sqrt{x}$.
+**Étape 2 — Évaluer en $4$.**
+On remplace $x$ par $4$ : $f'(4)=\frac{1}{2\sqrt{4}}=\frac{1}{2\times2}=\frac{1}{4}=0{,}25$.
+**Étape 3 — Conclure.**
+Le nombre dérivé demandé vaut $0{,}25$. Géométriquement, c'est la pente de la tangente à la courbe de la racine carrée au point d'abscisse $4$.
+
+> **Conclusion.** La réponse est $\boxed{0.25}$.`,
+    r`**Étape 1 — Appliquer la formule de dérivation composée.**
+Si $u$ est dérivable, la fonction $x\mapsto\sin(u(x))$ a pour dérivée $u'(x)\cos(u(x))$.
+**Étape 2 — Comparer avec l'énoncé.**
+L'énoncé propose $(\sin u)'=u'\cos u$, ce qui correspond exactement à la formule du formulaire, sans erreur de signe ni de coefficient.
+**Étape 3 — Conclure.**
+La dérivation de $\sin u$ donne bien $u'\cos u$ : l'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Poser $u(x)=3x$.**
+La fonction est $\cos(u(x))$ avec $u'(x)=3$. La formule est $(\cos u)'=-u'\sin u$.
+**Étape 2 — Appliquer la formule.**
+On obtient $-3\sin(3x)$ : le signe négatif et le facteur $3$ sont indispensables.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A oublie le signe moins, B oublie le facteur $3$ et D conserve un cosinus au lieu d'un sinus.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $-3\sin(3x)$ ».`,
+    r`**Étape 1 — Poser $u(x)=3x+1$.**
+On a $u'(x)=3$ et la fonction est $u^4$. La formule est $(u^n)'=n\,u'\,u^{n-1}$ avec $n=4$.
+**Étape 2 — Appliquer.**
+On obtient $4\times3\times(3x+1)^3=12(3x+1)^3$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A oublie le coefficient $12$, C oublie le facteur $u'=3$ et D conserve l'exposant $4$. On vérifie par exemple que pour $x=0$, la dérivée vaut $12$, ce qui correspond bien à $12(3\times0+1)^3=12$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $12(3x+1)^3$ ».`,
+    r`**Étape 1 — Poser $u(x)=2x+1$.**
+La fonction est $\sqrt{u(x)}$ avec $u(x)>0$ et $u'(x)=2$. La formule donne $f'(x)=\frac{u'(x)}{2\sqrt{u(x)}}=\frac{2}{2\sqrt{2x+1}}=\frac{1}{\sqrt{2x+1}}$.
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f'(0)=\frac{1}{\sqrt{1}}=1$.
+**Étape 3 — Conclure.**
+Le nombre dérivé vaut $1$. La simplification $\frac{2}{2}=1$ fait disparaître le facteur $2$ du numérateur.
+
+> **Conclusion.** La réponse est $\boxed{1}$.`,
+    r`**Étape 1 — Reconnaître l'inverse.**
+La fonction s'écrit $f(x)=\frac{1}{u(x)}$ avec $u(x)=x^2+1$ et $u'(x)=2x$. La formule est $\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$.
+**Étape 2 — Appliquer.**
+On obtient $f'(x)=-\frac{2x}{(x^2+1)^2}$. Le dénominateur est élevé au carré et le signe est négatif.
+**Étape 3 — Choisir.**
+La proposition D est correcte. A oublie le signe moins, B oublie le facteur $2x$ et C oublie d'élever le dénominateur au carré.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\frac{2x}{(x^2+1)^2}$ ».`,
+    r`**Étape 1 — Rappeler la formule.**
+Pour $u$ dérivable, la dérivée de $e^u$ est $(e^u)'=u'e^u$. Le facteur multiplicatif est la dérivée $u'$, et non la fonction $u$ elle-même.
+**Étape 2 — Comparer avec l'énoncé.**
+L'énoncé écrit $(e^u)'=u\,e^u$, ce qui remplace $u'$ par $u$. La formule est donc incorrecte dès que $u'\ne u$.
+**Étape 3 — Conclure.**
+L'affirmation est fausse ; par exemple pour $u(x)=x^2$, on a $(e^{x^2})'=2x e^{x^2}$ et non $x^2e^{x^2}$.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Dériver la composée.**
+On pose $u(x)=x^2+1>0$, donc $u'(x)=2x$. La formule $(\ln u)'=\frac{u'}{u}$ donne $f'(x)=\frac{2x}{x^2+1}$.
+**Étape 2 — Évaluer en $1$.**
+On remplace $x$ par $1$ : $f'(1)=\frac{2\times1}{1^2+1}=\frac{2}{2}=1$.
+**Étape 3 — Conclure.**
+Le nombre dérivé demandé vaut $1$. La quantité $x^2+1$ reste bien strictement positive pour tout $x$. On peut aussi écrire $f'(x)=\frac{2x}{x^2+1}$ et vérifier que le numérateur et le dénominateur valent $2$ en $x=1$.
+
+> **Conclusion.** La réponse est $\boxed{1}$.`,
+    r`**Étape 1 — Poser $u(x)=x^2$.**
+La fonction est $\sin(u(x))$ avec $u'(x)=2x$. La formule est $(\sin u)'=u'\cos u$.
+**Étape 2 — Appliquer.**
+On obtient $f'(x)=2x\cos(x^2)$. L'argument du cosinus reste $x^2$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A oublie le facteur $u'=2x$, C remplace le cosinus par un sinus et D ajoute un signe moins injustifié.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $2x\cos(x^2)$ ».`,
+    r`**Étape 1 — Poser $u(x)=x^2+3$.**
+On a $u'(x)=2x$ et $u(x)>0$. La formule de la racine donne $f'(x)=\frac{2x}{2\sqrt{x^2+3}}=\frac{x}{\sqrt{x^2+3}}$.
+**Étape 2 — Évaluer en $1$.**
+On remplace $x$ par $1$ : $f'(1)=\frac{1}{\sqrt{1+3}}=\frac{1}{\sqrt{4}}=\frac{1}{2}=0{,}5$.
+**Étape 3 — Conclure.**
+Le nombre dérivé vaut $0{,}5$. La racine de $4$ se simplifie en $2$. On peut aussi vérifier que pour $x=1$, la quantité $x^2+3$ vaut $4>0$, ce qui légitime l'emploi de la formule de la racine carrée.
+
+> **Conclusion.** La réponse est $\boxed{0.5}$.`,
+    r`**Étape 1 — Dériver la puissance composée.**
+On pose $u(x)=x^2+1$ et $u'(x)=2x$. Avec $n=5$, $(u^5)'=5u^4u'$, donc $f'(x)=5(x^2+1)^4\times2x=10x(x^2+1)^4$.
+**Étape 2 — Évaluer en $1$.**
+On remplace $x$ par $1$ : $f'(1)=10\times1\times(1+1)^4=10\times2^4=10\times16=160$.
+**Étape 3 — Conclure.**
+Le nombre dérivé vaut $160$. Les deux facteurs $10x$ et $(x^2+1)^4$ sont indispensables au calcul.
+
+> **Conclusion.** La réponse est $\boxed{160}$.`,
+    r`**Étape 1 — Rappeler la formule.**
+Pour une fonction $u$ strictement positive, la dérivée de $\sqrt{u}$ est $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$.
+**Étape 2 — Identifier la condition.**
+Le dénominateur contient $\sqrt{u}$ et la racine carrée est définie pour $u\ge0$. Pour que le quotient existe, il faut en plus $\sqrt{u}\ne0$, donc $u>0$.
+**Étape 3 — Compléter.**
+La fonction $u$ doit donc être strictement positive sur l'intervalle considéré.
+
+> **Conclusion.** La réponse est « positive ».`,
+    r`**Étape 1 — Vérifier A et C.**
+A : la dérivée de $e^u$ est bien $u'e^u$. A est vraie. C : la dérivée de l'inverse $\frac{1}{u}$ est $-\frac{u'}{u^2}$ lorsque $u\ne0$. C est vraie.
+**Étape 2 — Vérifier D.**
+D : on sait que $(\tan u)'=\frac{u'}{\cos^2 u}=u'(1+\tan^2u)$ car $1+\tan^2u=\frac{1}{\cos^2u}$. D est vraie.
+**Étape 3 — Réfuter B.**
+B : la dérivée de $\cos u$ est $-u'\sin u$, avec un signe moins. B est fausse. Les formules correctes sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(e^u)'=u'e^u$. », la proposition C : « $\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$. » et la proposition D : « $(\tan u)'=u'(1+\tan^2 u)$. ».`,
+    r`**Étape 1 — Poser $u(x)=\cos x$.**
+Sur l'intervalle considéré, $u(x)>0$ et $u'(x)=-\sin x$. La formule $(\ln u)'=\frac{u'}{u}$ s'applique.
+**Étape 2 — Calculer.**
+On obtient $f'(x)=\frac{-\sin x}{\cos x}=-\tan x$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B a le mauvais signe, C confond $\ln u$ avec la dérivée de $u$ et D oublie le signe de $u'$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\tan x$ ».`,
+    r`**Étape 1 — Poser $u(x)=x^2+1$ et $n=-2$.**
+On a $f(x)=u^{-2}$ avec $u'(x)=2x$. La formule générale donne $(u^{-2})'=-2u^{-3}u'=-2(x^2+1)^{-3}\times2x=-\frac{4x}{(x^2+1)^3}$.
+**Étape 2 — Évaluer en $1$.**
+On remplace $x$ par $1$ : $f'(1)=-\frac{4\times1}{(1+1)^3}=-\frac{4}{8}=-\frac{1}{2}=-0{,}5$.
+**Étape 3 — Conclure.**
+Le nombre dérivé vaut $-0{,}5$. Le signe négatif provient de l'exposant négatif de $u$.
+
+> **Conclusion.** La réponse est $\boxed{-0.5}$.`,
+    r`**Étape 1 — Vérifier B et C.**
+B : pour $u>0$, la formule $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$ est exacte. B est vraie. C : pour $u\ne0$, $\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$. C est vraie.
+**Étape 2 — Réfuter A et D.**
+A : la dérivée de $u^n$ est $n\,u'\,u^{n-1}$ ; l'égalité proposée omet le facteur $u'$. A est fausse. D : $(\cos u)'=-u'\sin u$, avec un signe moins. D est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Si $u>0$, alors $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$. » et la proposition C : « Si $u\ne0$, alors $\left(\frac{1}{u}\right)'=-\frac{u'}{u^2}$. ».`,
+    r`**Étape 1 — Poser $u(x)=\frac{1}{x}$.**
+Pour $x\ne0$, $u'(x)=-\frac{1}{x^2}$. La fonction est $\sin(u(x))$, de dérivée $u'\cos u$.
+**Étape 2 — Appliquer.**
+On obtient $f'(x)=-\frac{1}{x^2}\cos\left(\frac{1}{x}\right)=-\frac{\cos(1/x)}{x^2}$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B oublie le signe moins de $u'$, C remplace le cosinus par un sinus et D ne correspond pas à la formule.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\frac{\cos(1/x)}{x^2}$ ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A : la racine $\sqrt{u}$ et son dénominateur $2\sqrt{u}$ exigent $u>0$ dans la formule. A est vraie. B : pour un exposant $n<0$, l'expression $u^{n-1}$ fait intervenir une puissance négative de $u$, ce qui exige $u\ne0$. B est vraie.
+**Étape 2 — Réfuter C.**
+C : la formule $(\ln u)'=\frac{u'}{u}$ exige $u>0$, et non seulement $u\ge0$, car $\ln0$ n'existe pas. C est fausse.
+**Étape 3 — Vérifier D.**
+D : $\tan u=\frac{\sin u}{\cos u}$ a pour dérivée $\frac{u'}{\cos^2u}$ là où $\cos u\ne0$. D est vraie. Les affirmations vraies sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La formule $(\sqrt{u})'=\frac{u'}{2\sqrt{u}}$ s'applique lorsque $u>0$. », la proposition B : « La formule $(u^n)'=n\,u'\,u^{n-1}$ pour $n<0$ exige $u\ne0$. » et la proposition D : « Là où $\cos u\ne0$, on a $(\tan u)'=\frac{u'}{\cos^2 u}$. ».`,
+  ],
+  "tle-derivation-convexite-p10-s1": [
+    r`**Étape 1 — Utiliser la formule de la puissance.**
+Pour $n\ge2$, la dérivée seconde de $x^n$ est $n(n-1)x^{n-2}$. On dérive deux fois : $(x^n)'=nx^{n-1}$ puis $(nx^{n-1})'=n(n-1)x^{n-2}$.
+**Étape 2 — Appliquer avec $n=5$.**
+On obtient $5\times4\times x^3=20x^3$. L'exposant diminue bien de $2$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A est seulement la dérivée première, C conserve l'exposant $4$ et D oublie le facteur $5$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $20x^3$ ».`,
+    r`**Étape 1 — Dériver deux fois $\sin x$.**
+On sait que $(\sin x)'=\cos x$. En dérivant une seconde fois, $(\sin x)''=(\cos x)'=-\sin x$.
+**Étape 2 — Vérifier le signe.**
+Le signe de la dérivée seconde est donc négatif : la fonction sinus est concave sur les intervalles où $\sin x>0$.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A est la fonction de départ, B est sa dérivée première et D est la dérivée seconde de $\cos$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $-\sin x$ ».`,
+    r`**Étape 1 — Dériver $\ln x$ deux fois.**
+Pour $x>0$, $(\ln x)'=\frac{1}{x}$. En dérivant $\frac{1}{x}=x^{-1}$, on obtient $(\ln x)''=-\frac{1}{x^2}$.
+**Étape 2 — Évaluer en $1$.**
+On remplace $x$ par $1$ : $f''(1)=-\frac{1}{1^2}=-1$.
+**Étape 3 — Conclure.**
+Le nombre demandé vaut $-1$. La dérivée seconde de $\ln$ est strictement négative sur $]0,+\infty[$, ce qui correspond à la concavité du logarithme.
+
+> **Conclusion.** La réponse est $\boxed{-1}$.`,
+    r`**Étape 1 — Dériver $\cos x$ deux fois.**
+On sait que $(\cos x)'=-\sin x$. En dérivant une seconde fois, $(\cos x)''=(-\sin x)'=-\cos x$.
+**Étape 2 — Comparer avec l'énoncé.**
+L'énoncé annonce exactement $(\cos x)''=-\cos x$. Le signe et la fonction sont corrects.
+**Étape 3 — Conclure.**
+L'affirmation est vraie. On peut retenir que les fonctions $\sin$ et $\cos$ sont solutions de l'équation différentielle $y''+y=0$.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Dériver $e^{3x}$ deux fois.**
+On a $(e^{3x})'=3e^{3x}$. En dérivant à nouveau, $(e^{3x})''=3\times3e^{3x}=9e^{3x}$.
+**Étape 2 — Utiliser la formule générale.**
+Avec $a=3$, $(e^{ax})''=a^2e^{ax}=9e^{3x}$. L'exposant reste $3x$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A est la dérivée première, C oublie un facteur et D oublie le carré de $a$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $9e^{3x}$ ».`,
+    r`**Étape 1 — Dériver l'inverse deux fois.**
+Pour $x\ne0$, $\left(\frac{1}{x}\right)'=-\frac{1}{x^2}$. En dérivant $-x^{-2}$, on obtient $-(-2)x^{-3}=\frac{2}{x^3}$.
+**Étape 2 — Retenir la formule.**
+Ainsi $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$. Le résultat est positif pour $x>0$ et négatif pour $x<0$.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A est la dérivée première, B oublie le signe et le facteur $2$, D a un signe erroné.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{2}{x^3}$ ».`,
+    r`**Étape 1 — Dériver $x^4$ deux fois.**
+On a $(x^4)'=4x^3$, puis $(x^4)''=4\times3x^2=12x^2$.
+**Étape 2 — Évaluer en $1$.**
+On remplace $x$ par $1$ : $f''(1)=12\times1^2=12$.
+**Étape 3 — Conclure.**
+Le nombre dérivé second vaut $12$. On retrouve la formule $n(n-1)x^{n-2}$ avec $n=4$ : $4\times3\times1^2=12$. Pour $x=1$, la tangente à la courbe de $f'$ a donc pour pente $12$.
+
+> **Conclusion.** La réponse est $\boxed{12}$.`,
+    r`**Étape 1 — Dériver $\cos x$ deux fois.**
+On a $(\cos x)'=-\sin x$, puis $(\cos x)''=(-\sin x)'=-\cos x$.
+**Étape 2 — Comparer les propositions.**
+La dérivée seconde est l'opposé de $\cos x$, et non $\cos x$, $\sin x$ ou $-\sin x$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B est la fonction elle-même, C et D sont des expressions faisant intervenir $\sin x$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\cos x$ ».`,
+    r`**Étape 1 — Dériver $\sqrt{x}$ deux fois.**
+Pour $x>0$, $(\sqrt{x})'=\frac{1}{2\sqrt{x}}$, puis $(\sqrt{x})''=-\frac{1}{4x\sqrt{x}}$.
+**Étape 2 — Comparer au signe.**
+L'expression proposée $\frac{1}{4x\sqrt{x}}$ est positive pour $x>0$, alors que la dérivée seconde de la racine carrée est strictement négative : il manque le signe moins.
+**Étape 3 — Conclure.**
+L'énoncé est donc faux. Sur $]0,+\infty[$, la fonction racine carrée est concave.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Dériver $e^{2x}$ deux fois.**
+On a $(e^{2x})'=2e^{2x}$, puis $(e^{2x})''=2\times2e^{2x}=4e^{2x}$.
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f''(0)=4e^{0}=4\times1=4$.
+**Étape 3 — Conclure.**
+Le nombre demandé vaut $4$. On peut aussi appliquer $(e^{ax})''=a^2e^{ax}$ avec $a=2$, ce qui donne $2^2e^0=4$. La dérivée seconde de $e^{2x}$ est positive sur tout $\mathbb{R}$.
+
+> **Conclusion.** La réponse est $\boxed{4}$.`,
+    r`**Étape 1 — Dériver $\tan x$ une première fois.**
+Là où $\cos x\ne0$, $(\tan x)'=\frac{1}{\cos^2 x}=(\cos x)^{-2}$.
+**Étape 2 — Dériver une seconde fois.**
+La dérivée de $(\cos x)^{-2}$ est $-2(\cos x)^{-3}\times(-\sin x)=\frac{2\sin x}{\cos^3 x}$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B est la dérivée première, C oublie une puissance au dénominateur et D a un signe erroné.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac{2\sin x}{\cos^3 x}$ ».`,
+    r`**Étape 1 — Utiliser $(\ln x)''$.**
+Pour $x>0$, on a $(\ln x)''=-\frac{1}{x^2}$.
+**Étape 2 — Évaluer en $2$.**
+On remplace $x$ par $2$ : $f''(2)=-\frac{1}{2^2}=-\frac{1}{4}=-0{,}25$.
+**Étape 3 — Conclure.**
+Le nombre dérivé second vaut $-0{,}25$. Il est négatif, comme la dérivée seconde de $\ln$ sur tout $]0,+\infty[$. On vérifie que $\frac{1}{2^2}=\frac{1}{4}=0{,}25$ et que le signe moins est conservé.
+
+> **Conclusion.** La réponse est $\boxed{-0.25}$.`,
+    r`**Étape 1 — Utiliser $(\sqrt{x})''$.**
+Pour $x>0$, $(\sqrt{x})''=-\frac{1}{4x\sqrt{x}}$.
+**Étape 2 — Évaluer en $4$.**
+On remplace $x$ par $4$ : $f''(4)=-\frac{1}{4\times4\times\sqrt{4}}=-\frac{1}{16\times2}=-\frac{1}{32}$.
+**Étape 3 — Conclure.**
+Donc $f''(4)=-0{,}03125$. Le résultat est bien négatif, ce qui correspond à la concavité de la racine carrée. On peut aussi écrire $-\frac{1}{32}$ pour garder la valeur exacte.
+
+> **Conclusion.** La réponse est $\boxed{-0.03125}$.`,
+    r`**Étape 1 — Calculer la dérivée seconde.**
+Pour $x>0$, $(\sqrt{x})'=\frac{1}{2\sqrt{x}}$, puis $(\sqrt{x})''=-\frac{1}{4x\sqrt{x}}$.
+**Étape 2 — Déterminer le signe.**
+Le dénominateur $4x\sqrt{x}$ est strictement positif pour $x>0$, et le numérateur vaut $-1$. Le quotient est donc strictement négatif.
+**Étape 3 — Conclure.**
+La dérivée seconde de $x\mapsto\sqrt{x}$ est de signe négatif sur $]0,+\infty[$.
+
+> **Conclusion.** La réponse est « négatif ».`,
+    r`**Étape 1 — Vérifier A, C et D.**
+A : $(e^{ax})''=a^2e^{ax}$ s'obtient en dérivant deux fois. A est vraie. C : $(\cos x)''=-\cos x$. C est vraie. D : $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$ pour $x\ne0$. D est vraie.
+**Étape 2 — Réfuter B.**
+B : on a $(\ln x)''=-\frac{1}{x^2}$, avec un signe moins, et non $\frac{1}{x^2}$. B est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(e^{ax})''=a^2 e^{ax}$. », la proposition C : « $(\cos x)''=-\cos x$. » et la proposition D : « $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$ pour $x\ne0$. ».`,
+    r`**Étape 1 — Dériver une première fois.**
+Pour $f(x)=e^{x^2}$, on pose $u=x^2$, $u'=2x$, donc $f'(x)=2x e^{x^2}$.
+**Étape 2 — Dériver le produit.**
+On applique $(uv)'=u'v+uv'$ avec $u=2x$ et $v=e^{x^2}$ : $f''(x)=2e^{x^2}+2x\times2x e^{x^2}=(2+4x^2)e^{x^2}$.
+**Étape 3 — Choisir.**
+En factorisant par $2$, on obtient $2(1+2x^2)e^{x^2}$, proposition A. B oublie le terme $4x^2$ et C oublie le terme constant $2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2(1+2x^2)e^{x^2}$ ».`,
+    r`**Étape 1 — Utiliser la dérivée seconde de $\tan$.**
+On a $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ et aussi $(\tan x)''=2\tan x(1+\tan^2 x)$.
+**Étape 2 — Évaluer en $\frac{\pi}{4}$.**
+On sait que $\tan\frac{\pi}{4}=1$. Donc $f''\left(\frac{\pi}{4}\right)=2\times1\times(1+1^2)=2\times2=4$.
+**Étape 3 — Conclure.**
+Le nombre demandé vaut $4$. Par la première formule, on retrouve $\frac{2\times\frac{\sqrt{2}}{2}}{\left(\frac{\sqrt{2}}{2}\right)^3}=4$.
+
+> **Conclusion.** La réponse est $\boxed{4}$.`,
+    r`**Étape 1 — Vérifier A, B et C.**
+A : pour $n\ge2$, $(x^n)''=n(n-1)x^{n-2}$. A est vraie. B : $(\sin x)'=\cos x$ et $(\cos x)'=-\sin x$, donc $(\sin x)''=-\sin x$. B est vraie. C : $(\ln x)''=-\frac{1}{x^2}$ pour $x>0$. C est vraie.
+**Étape 2 — Réfuter D.**
+D : $(\sqrt{x})''=-\frac{1}{4x\sqrt{x}}$, avec un signe moins ; l'énoncé proposé donne un résultat positif. D est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $n\ge2$, $(x^n)''=n(n-1)x^{n-2}$. », la proposition B : « $(\sin x)''=-\sin x$. » et la proposition C : « Pour $x>0$, $(\ln x)''=-\frac{1}{x^2}$. ».`,
+    r`**Étape 1 — Dériver $x\sin x$ une première fois.**
+Par la formule du produit, $(x\sin x)'=1\times\sin x+x\cos x=\sin x+x\cos x$.
+**Étape 2 — Dériver une seconde fois.**
+On dérive $\sin x+x\cos x$ : $\cos x+\left(\cos x-x\sin x\right)=2\cos x-x\sin x$.
+**Étape 3 — Choisir.**
+La proposition D est correcte. A est la dérivée seconde de $\sin$, B est la dérivée première et C est incomplète.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $2\cos x-x\sin x$ ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A : en dérivant deux fois $e^{ax}$, on obtient $a e^{ax}$ puis $a^2e^{ax}$. A est vraie. B : $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ là où $\cos x\ne0$. B est vraie.
+**Étape 2 — Réfuter C.**
+C : $(\ln x)''=-\frac{1}{x^2}$, avec un signe moins, et non $\frac{1}{x^2}$. C est fausse.
+**Étape 3 — Vérifier D.**
+D : $\left(\frac{1}{x}\right)'=-\frac{1}{x^2}$ puis $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$ pour $x\ne0$. D est vraie. Les affirmations vraies sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(e^{ax})''=a^2 e^{ax}$ pour tout réel $a$. », la proposition B : « $(\tan x)''=\frac{2\sin x}{\cos^3 x}$ là où $\cos x\ne0$. » et la proposition D : « Pour $x\ne0$, $\left(\frac{1}{x}\right)''=\frac{2}{x^3}$. ».`,
+  ],
+  "tle-derivation-convexite-p10-s2": [
+    r`**Étape 1 — Rappeler la définition de la convexité.**
+Pour une fonction $f$ convexe sur un intervalle $I$, tout point de la corde joignant $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe. Pour $t\in[0\,;\,1]$, on a $f((1-t)a+tb)\le(1-t)f(a)+tf(b)$.
+**Étape 2 — Identifier les membres.**
+Le membre de gauche est la valeur de $f$ au point d'abscisse $(1-t)a+tb$, et le membre de droite est l'ordonnée correspondante sur la corde. La convexité impose donc que la courbe soit sous la corde.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B inverse l'inégalité et décrit la concavité, C et D modifient la formule de façon erronée.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f((1-t)a+tb)\le(1-t)f(a)+tf(b)$ ».`,
+    r`**Étape 1 — Rappeler la définition de la concavité.**
+Pour une fonction $f$ concave sur $I$, la corde joignant deux points de la courbe est située en dessous de la courbe. L'inégalité de convexité est donc renversée.
+**Étape 2 — Écrire l'inégalité.**
+Pour tous $a,b\in I$ et $t\in[0\,;\,1]$, on a $f((1-t)a+tb)\ge(1-t)f(a)+tf(b)$.
+**Étape 3 — Choisir.**
+La proposition D est correcte. A correspond à la convexité, B impose l'égalité (fonction affine) et C donne une inégalité stricte non générale.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f((1-t)a+tb)\ge(1-t)f(a)+tf(b)$ ».`,
+    r`**Étape 1 — Dériver deux fois $x^2$.**
+On a $f'(x)=2x$, puis $f''(x)=2$.
+**Étape 2 — Interpréter le résultat.**
+La dérivée seconde est constante égale à $2$, donc strictement positive sur $\mathbb{R}$. La fonction $x\mapsto x^2$ est donc strictement convexe sur $\mathbb{R}$.
+**Étape 3 — Conclure.**
+La valeur de $f''(x)$ est $2$, indépendante de $x$. Comme $2>0$, la parabole représentant $x^2$ est convexe et située au-dessus de toutes ses tangentes et cordes.
+
+> **Conclusion.** La réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Rappeler le critère de convexité.**
+Si $f$ est deux fois dérivable sur un intervalle $I$, alors $f$ est convexe sur $I$ si et seulement si $f''(x)\ge0$ pour tout $x\in I$.
+**Étape 2 — Appliquer l'hypothèse.**
+L'énoncé suppose $f''\ge0$ sur $I$. Cette hypothèse correspond exactement au critère de convexité.
+**Étape 3 — Conclure.**
+L'implication est donc vraie. La convexité traduit le fait que la courbe tourne sa concavité vers le haut.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Citer le critère.**
+Pour une fonction deux fois dérivable sur $I$, la convexité équivaut à $f''(x)\ge0$ pour tout $x\in I$.
+**Étape 2 — Écarter les autres cas.**
+L'inégalité $f''\le0$ caractérise la concavité ; $f''=0$ caractérise les fonctions affines ; $f''<0$ donne une fonction strictement concave. Aucune ne correspond à la convexité.
+**Étape 3 — Choisir.**
+La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f''(x)\ge0$ ».`,
+    r`**Étape 1 — Calculer la dérivée seconde.**
+Pour $f(x)=x^3$, on a $f'(x)=3x^2$ puis $f''(x)=6x$.
+**Étape 2 — Étudier le signe sur $]-\infty,0[$.**
+Si $x<0$, alors $6x<0$, donc $f''(x)<0$ sur $]-\infty,0[$. La fonction $f$ est donc concave sur cet intervalle.
+**Étape 3 — Choisir.**
+La proposition B est correcte. Sur $]0,+\infty[$, $f''$ serait au contraire positive et $f$ convexe.
+
+> **Conclusion.** La bonne réponse est la proposition B : « concave ».`,
+    r`**Étape 1 — Dériver deux fois.**
+Pour $f(x)=x^2-4x+1$, on a $f'(x)=2x-4$, puis $f''(x)=2$.
+**Étape 2 — Analyser le signe.**
+La dérivée seconde est constante égale à $2>0$ sur $\mathbb{R}$. Par le critère de convexité, $f$ est convexe sur $\mathbb{R}$.
+**Étape 3 — Conclure.**
+La valeur de $f''$ est $2$. C'est un trinôme du second degré de coefficient dominant positif, donc convexe.
+
+> **Conclusion.** La réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Rappeler le critère.**
+Une fonction deux fois dérivable $f$ vérifie $f''(x)=0$ pour tout $x$ de l'intervalle $I$ si et seulement si $f$ est affine sur $I$, c'est-à-dire de la forme $f(x)=px+q$.
+**Étape 2 — Écarter les confusions.**
+Une fonction constante est un cas particulier de fonction affine (avec $p=0$), mais l'énoncé doit couvrir aussi les fonctions affines non constantes. Les fonctions strictement croissantes ou strictement convexes ne conviennent pas.
+**Étape 3 — Choisir.**
+La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « affine ».`,
+    r`**Étape 1 — Distinguer convexe et strictement convexe.**
+L'hypothèse $f''\ge0$ donne la convexité, mais pas nécessairement la stricte convexité. Pour une fonction affine $f(x)=2x+1$, on a $f''(x)=0\ge0$ sur $\mathbb{R}$.
+**Étape 2 — Construire le contre-exemple.**
+La fonction affine $f(x)=2x+1$ vérifie $f''\ge0$ et pourtant son graphe est une droite : l'inégalité de convexité est une égalité pour tous $a,b,t$, donc $f$ n'est pas strictement convexe.
+**Étape 3 — Conclure.**
+L'implication proposée est fausse. Il faudrait $f''>0$ pour obtenir la stricte convexité.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Dériver $x^3$ deux fois.**
+On a $f'(x)=3x^2$ puis $f''(x)=6x$.
+**Étape 2 — Évaluer en $1$.**
+On remplace $x$ par $1$ : $f''(1)=6\times1=6$.
+**Étape 3 — Conclure.**
+Le nombre dérivé second vaut $6$, positif : en $x=1$, la fonction est localement convexe. Autour de $1$, la courbe de $x^3$ se situe au-dessus de ses tangentes. On vérifie aussi que $f''(0)=0$, ce qui confirme que $x=0$ est le point où le signe de la convexité change.
+
+> **Conclusion.** La réponse est $\boxed{6}$.`,
+    r`**Étape 1 — Énoncer le critère de concavité.**
+Pour $f$ deux fois dérivable sur $I$, on a : $f$ concave sur $I$ si et seulement si $f''(x)\le0$ pour tout $x\in I$.
+**Étape 2 — Écarter les autres propositions.**
+$f''\ge0$ caractérise la convexité, $f''=0$ les fonctions affines, et $f'\ge0$ donne la croissance de $f$.
+**Étape 3 — Choisir.**
+La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f''(x)\le0$ sur $I$ ».`,
+    r`**Étape 1 — Dériver $\ln x$ deux fois.**
+Pour $x>0$, $(\ln x)'=\frac{1}{x}$, donc $(\ln x)''=-\frac{1}{x^2}$.
+**Étape 2 — Évaluer en $1$.**
+On remplace $x$ par $1$ : $f''(1)=-\frac{1}{1^2}=-1$.
+**Étape 3 — Conclure.**
+La valeur est $-1$ : la dérivée seconde est négative, ce qui confirme la concavité du logarithme sur $]0,+\infty[$. En effet, $(\ln x)''=-\frac{1}{x^2}$ est négatif pour tout $x>0$.
+
+> **Conclusion.** La réponse est $\boxed{-1}$.`,
+    r`**Étape 1 — Dériver deux fois.**
+Pour $f(x)=x^3-3x$, on a $f'(x)=3x^2-3$, puis $f''(x)=6x$.
+**Étape 2 — Évaluer en $2$.**
+On remplace $x$ par $2$ : $f''(2)=6\times2=12$.
+**Étape 3 — Conclure.**
+La dérivée seconde vaut $12$ en $2$, valeur positive : la fonction est localement convexe autour de $2$. On pourrait vérifier qu'en $x=-1$, $f''(-1)=-6$ et la fonction y est localement concave.
+
+> **Conclusion.** La réponse est $\boxed{12}$.`,
+    r`**Étape 1 — Lire l'inégalité de convexité.**
+L'énoncé écrit $f((1-t)a+tb)\le(1-t)f(a)+tf(b)$. Le membre de droite est l'ordonnée du point de la corde d'abscisse $(1-t)a+tb$, tandis que le membre de gauche est l'ordonnée de la courbe.
+**Étape 2 — Interpréter géométriquement.**
+L'inégalité signifie que la courbe est en dessous de la corde, donc que la corde est au-dessus de la courbe.
+**Étape 3 — Conclure.**
+La corde est donc située au-dessus de la courbe.
+
+> **Conclusion.** La réponse est « au-dessus ».`,
+    r`**Étape 1 — Vérifier A, C et D.**
+A : le critère $f''\ge0$ caractérise la convexité pour $f$ deux fois dérivable. A est vraie. C : la concavité équivaut à $f''\le0$. C est vraie. D : $f''=0$ sur $I$ équivaut à $f$ affine sur $I$. D est vraie.
+**Étape 2 — Réfuter B.**
+B : pour une fonction convexe, la corde est au-dessus de la courbe, et non en dessous. B est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f''\ge0$ sur $I$, alors $f$ est convexe sur $I$. », la proposition C : « Si $f$ est concave sur $I$, alors $f''\le0$ sur $I$ (lorsque $f$ est deux fois dérivable). » et la proposition D : « Si $f''=0$ sur $I$, alors $f$ est affine sur $I$. ».`,
+    r`**Étape 1 — Utiliser le critère $f''=0$.**
+L'énoncé donne $f''(x)=0$ pour tout $x$ de l'intervalle $I$. Le formulaire indique que cela équivaut à : $f$ est affine sur $I$.
+**Étape 2 — Interpréter.**
+Il existe donc des réels $p$ et $q$ tels que $f(x)=px+q$ sur $I$. Le cas $p=0$ donne une fonction constante, mais ce n'est qu'un cas particulier.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A est trop restrictive, C et D sont fausses en général.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est affine sur $I$ ».`,
+    r`**Étape 1 — Identifier les données.**
+On a $f(x)=x^2$, $a=0$, $b=4$ et $t=0{,}25$. On cherche $(1-t)f(a)+t f(b)$.
+**Étape 2 — Calculer.**
+On a $f(a)=0$ et $f(b)=16$. Donc $(1-0{,}25)\times0+0{,}25\times16=0+4=4$.
+**Étape 3 — Conclure.**
+Le membre de droite de la convexité vaut $4$. La convexité donne $f(1)\le4$, ce qui est vrai puisque $f(1)=1\le4$. Le point de la corde d'abscisse $1$ est donc bien au-dessus du point $(1\,;\,1)$ de la parabole.
+
+> **Conclusion.** La réponse est $\boxed{4}$.`,
+    r`**Étape 1 — Étudier A, B et D.**
+A : $(x^2)''=2>0$, donc $x\mapsto x^2$ est convexe sur $\mathbb{R}$. A est vraie. B : $(e^x)''=e^x>0$, donc $x\mapsto e^x$ est convexe sur $\mathbb{R}$. B est vraie. D : $(x^4)''=12x^2\ge0$, donc $x\mapsto x^4$ est convexe sur $\mathbb{R}$. D est vraie.
+**Étape 2 — Réfuter C.**
+C : $(\ln x)''=-\frac{1}{x^2}<0$ sur $]0,+\infty[$ ; le logarithme est concave, et non convexe. C est fausse.
+**Étape 3 — Conclure.**
+Les fonctions convexes sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $x\mapsto x^2$ sur $\mathbb{R}$ », la proposition B : « $x\mapsto e^x$ sur $\mathbb{R}$ » et la proposition D : « $x\mapsto x^4$ sur $\mathbb{R}$ ».`,
+    r`**Étape 1 — Dériver $x^4$ deux fois.**
+On a $f'(x)=4x^3$, puis $f''(x)=12x^2$.
+**Étape 2 — Étudier le signe.**
+Pour tout réel $x$, $x^2\ge0$, donc $f''(x)=12x^2\ge0$. Le critère de convexité donne que $f$ est convexe sur $\mathbb{R}$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. La fonction n'est pas strictement convexe sur $\mathbb{R}$ tout entier car $f''(0)=0$, mais elle est bien convexe.
+
+> **Conclusion.** La bonne réponse est la proposition A : « convexe sur $\mathbb{R}$ ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A : pour $f$ deux fois dérivable sur $I$, $f$ convexe équivaut à $f''\ge0$ sur $I$. A est vraie. B : de même, $f$ concave équivaut à $f''\le0$ sur $I$. B est vraie.
+**Étape 2 — Réfuter C.**
+C : $f''=0$ sur $I$ donne $f$ affine, de la forme $f(x)=px+q$, et non nécessairement constante (si $p\ne0$). C est fausse.
+**Étape 3 — Vérifier D.**
+D : $f(x)=x^3$ a pour dérivée seconde $f''(x)=6x$, qui est négative sur $]-\infty,0[$. Donc $x\mapsto x^3$ est concave sur cet intervalle. D est vraie. Les affirmations vraies sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Une fonction deux fois dérivable sur $I$ est convexe si et seulement si $f''\ge0$ sur $I$. », la proposition B : « Une fonction deux fois dérivable sur $I$ est concave si et seulement si $f''\le0$ sur $I$. » et la proposition D : « La fonction $x\mapsto x^3$ est concave sur $]-\infty,0[$. ».`,
+  ],
+  "tle-derivation-convexite-p10-s3": [
+    r`**Étape 1 — Rappeler la propriété des tangentes.**
+Pour une fonction $f$ convexe et dérivable sur $I$, la courbe est située au-dessus de chacune de ses tangentes. Pour tous $a,x\in I$, on a $f(x)\ge f(a)+f'(a)(x-a)$.
+**Étape 2 — Identifier les termes.**
+Le membre de droite $y=f(a)+f'(a)(x-a)$ est l'équation de la tangente au point d'abscisse $a$, évaluée en $x$. La convexité impose que $f(x)$ soit supérieur ou égal à cette valeur.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B décrit la concavité, C imposerait que la courbe coïncide avec sa tangente et D donnerait une inégalité fausse.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f(x)\ge f(a)+f'(a)(x-a)$ ».`,
+    r`**Étape 1 — Rappeler la propriété pour une fonction concave.**
+Si $f$ est concave et dérivable sur $I$, sa courbe est située en dessous de chacune de ses tangentes.
+**Étape 2 — Écrire l'inégalité.**
+Pour tous $a,x\in I$, la tangente en $a$ a pour équation $y=f(a)+f'(a)(x-a)$, donc $f(x)\le f(a)+f'(a)(x-a)$.
+**Étape 3 — Choisir.**
+La proposition D est correcte. A est l'inégalité de convexité, B imposerait une fonction affine et C est beaucoup trop faible.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f(x)\le f(a)+f'(a)(x-a)$ ».`,
+    r`**Étape 1 — Calculer la tangente.**
+Pour $f(x)=x^2$, on a $f(1)=1$ et $f'(x)=2x$, donc $f'(1)=2$. L'équation de la tangente en $1$ est $y=f(1)+f'(1)(x-1)=1+2(x-1)=2x-1$.
+**Étape 2 — Identifier $b$.**
+L'équation demandée s'écrit $y=2x+b$, donc $b=-1$.
+**Étape 3 — Conclure.**
+L'ordonnée à l'origine de la tangente vaut $-1$. La droite passe bien par le point $(1\,;\,1)$ de la parabole.
+
+> **Conclusion.** La réponse est $\boxed{-1}$.`,
+    r`**Étape 1 — Rappeler la propriété.**
+Pour une fonction convexe et dérivable, la courbe est au-dessus de toutes ses tangentes : $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x$.
+**Étape 2 — Interpréter.**
+Cela signifie que la tangente en un point est une droite située sous la courbe, et qu'elle ne la traverse pas pour une fonction strictement convexe.
+**Étape 3 — Conclure.**
+L'affirmation est donc vraie pour une fonction convexe sur un intervalle.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer la tangente en $1$.**
+On a $f(1)=1$ et $f'(x)=2x$, donc $f'(1)=2$. La tangente est $y=f(1)+f'(1)(x-1)=1+2(x-1)$.
+**Étape 2 — Développer.**
+En développant, $y=1+2x-2=2x-1$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B a une ordonnée à l'origine positive erronée, C oublie le facteur $2$ et D n'est pas l'équation d'une droite.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $y=2x-1$ ».`,
+    r`**Étape 1 — Rappeler l'inégalité des cordes.**
+Si $f$ est convexe sur $I$, pour $a<b$ et $x\in[a\,;\,b]$, la courbe est située sous la corde joignant les points d'abscisses $a$ et $b$.
+**Étape 2 — Écrire la formule.**
+L'ordonnée de la corde en $x$ vaut $f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$. La convexité donne donc $f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A correspond à la concavité, C imposerait que la courbe soit une droite sur $[a\,;\,b]$ et D est trop faible.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$ ».`,
+    r`**Étape 1 — Identifier les données.**
+On a $f(x)=x^2$, $a=0$, $b=2$ et $x=1$. On cherche l'ordonnée de la corde en $x=1$.
+**Étape 2 — Calculer.**
+On a $f(a)=f(0)=0$ et $f(b)=f(2)=4$. Donc $f(a)+\frac{f(b)-f(a)}{b-a}(x-a)=0+\frac{4-0}{2-0}\times(1-0)=2$.
+**Étape 3 — Conclure.**
+L'ordonnée de la corde vaut $2$. Comme $f$ est convexe, on a bien $f(1)=1\le2$. La corde passe par les points $(0\,;\,0)$ et $(2\,;\,4)$, et son milieu en $x=1$ a pour ordonnée $2$, au-dessus de la courbe.
+
+> **Conclusion.** La réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Interpréter les pentes.**
+Pour une fonction convexe et $a<b<c$, la pente de la corde sur $[a\,;\,b]$ est inférieure ou égale à la pente de la corde sur $[b\,;\,c]$. Les pentes des cordes augmentent avec les abscisses.
+**Étape 2 — Écrire l'inégalité.**
+On a donc $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$.
+**Étape 3 — Choisir.**
+La proposition D est correcte. A renverse l'inégalité, B impose l'égalité et C compare des quantités de façon incorrecte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$ ».`,
+    r`**Étape 1 — Rappeler la bonne inégalité.**
+Si $f$ est convexe sur $I$, alors pour tous $a,x\in I$, $f(x)\ge f(a)+f'(a)(x-a)$ : la courbe est au-dessus de ses tangentes.
+**Étape 2 — Analyser l'énoncé.**
+L'énoncé propose l'inégalité inverse $f(x)\le f(a)+f'(a)(x-a)$. Elle caractérise les fonctions concaves, et non les fonctions convexes.
+**Étape 3 — Conclure.**
+L'implication est fausse en général. Par exemple, pour $f(x)=x^2$, $a=0$ et $x=1$, on a $1\ge0$ et non $1\le0$.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Calculer la tangente à $\sqrt{x}$ en $4$.**
+On a $f(4)=2$ et $f'(x)=\frac{1}{2\sqrt{x}}$, donc $f'(4)=\frac{1}{2\times2}=\frac{1}{4}$. La tangente est $y=2+\frac{1}{4}(x-4)$.
+**Étape 2 — Évaluer en $x=9$.**
+On remplace $x$ par $9$ : $y=2+\frac{1}{4}\times(9-4)=2+\frac{5}{4}=3{,}25$.
+**Étape 3 — Conclure.**
+L'ordonnée de la tangente en $x=9$ vaut $3{,}25$. Comme $\sqrt{x}$ est concave, on a $\sqrt{9}=3\le3{,}25$.
+
+> **Conclusion.** La réponse est $\boxed{3.25}$.`,
+    r`**Étape 1 — Utiliser la convexité de $f$.**
+Pour $f$ convexe et $a<b<c$, les coefficients directeurs des cordes augmentent : la corde sur $[a\,;\,b]$ est moins pentue que la corde sur $[b\,;\,c]$.
+**Étape 2 — Écrire l'inégalité.**
+On obtient $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A est l'inégalité renversée, B impose l'égalité et D compare les pentes avec les mauvais dénominateurs.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$ ».`,
+    r`**Étape 1 — Calculer les valeurs de $f$.**
+Pour $f(x)=x^3$, on a $f(1)=1$ et $f(2)=8$.
+**Étape 2 — Appliquer la formule de la pente.**
+On obtient $\frac{f(2)-f(1)}{2-1}=\frac{8-1}{1}=7$.
+**Étape 3 — Conclure.**
+La pente de la corde entre les points d'abscisses $1$ et $2$ vaut $7$. Sur $[0\,;\,1]$, la pente serait $\frac{1-0}{1}=1$, ce qui confirme l'augmentation des pentes pour la fonction convexe $x^3$ sur $[0,+\infty[$.
+
+> **Conclusion.** La réponse est $\boxed{7}$.`,
+    r`**Étape 1 — Identifier la tangente.**
+Pour $f(x)=e^x$, on a $f(0)=1$ et $f'(0)=1$. La tangente en $0$ est $y=1+x$.
+**Étape 2 — Évaluer en $x=1$.**
+On remplace $x$ par $1$ : $1+1=2$.
+**Étape 3 — Conclure.**
+L'expression vaut $2$. La convexité de l'exponentielle donne $e^1\ge2$, ce qui est cohérent avec la position de la courbe au-dessus de la tangente. On peut vérifier que l'équation $y=1+x$ est bien celle de la tangente en $0$, puisque $f'(0)=e^0=1$ et $f(0)=1$.
+
+> **Conclusion.** La réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Énoncer la propriété.**
+Pour une fonction convexe et $a<b<c$, les pentes des cordes sur les intervalles successifs augmentent : $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$.
+**Étape 2 — Identifier le mot.**
+La première pente est donc inférieure ou égale à la seconde.
+**Étape 3 — Compléter.**
+Le mot attendu est « inférieure ». En effet, la croissance des pentes des cordes est une conséquence directe de la convexité de $f$ sur l'intervalle considéré.
+
+> **Conclusion.** La réponse est « inférieure ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A : pour $f$ convexe, la courbe est au-dessus de ses tangentes, donc $f(x)\ge f(a)+f'(a)(x-a)$. A est vraie. B : pour $f$ concave, la courbe est en dessous de ses tangentes, donc $f(x)\le f(a)+f'(a)(x-a)$. B est vraie.
+**Étape 2 — Vérifier D.**
+D : pour $f$ convexe et $a<b<c$, les pentes des cordes augmentent : $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$. D est vraie.
+**Étape 3 — Réfuter C.**
+C : pour $f$ convexe, la courbe est sous la corde, donc $f(x)\le f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$ et non l'inverse. C est fausse. Les affirmations vraies sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est convexe sur $I$, alors pour tous $a,x\in I$, $f(x)\ge f(a)+f'(a)(x-a)$. », la proposition B : « Si $f$ est concave sur $I$, alors pour tous $a,x\in I$, $f(x)\le f(a)+f'(a)(x-a)$. » et la proposition D : « Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$. ».`,
+    r`**Étape 1 — Calculer la tangente à $e^x$ en $0$.**
+On a $f(0)=e^0=1$ et $f'(x)=e^x$, donc $f'(0)=1$. La tangente en $0$ a pour équation $y=1+x$.
+**Étape 2 — Utiliser la convexité.**
+La fonction exponentielle est convexe sur $\mathbb{R}$, donc sa courbe est au-dessus de toutes ses tangentes : pour tout $x$, $e^x\ge1+x$.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A et B proposent des majorations fausses et D donne une inégalité plus faible qui n'est pas celle de la tangente.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $e^x\ge x+1$ ».`,
+    r`**Étape 1 — Calculer la tangente en $2$.**
+Pour $f(x)=x^2$, on a $f(2)=4$ et $f'(x)=2x$, donc $f'(2)=4$. La tangente est $y=4+4(x-2)$.
+**Étape 2 — Évaluer en $3$.**
+On remplace $x$ par $3$ : $y=4+4\times(3-2)=4+4=8$.
+**Étape 3 — Conclure.**
+L'ordonnée de la tangente vaut $8$. La convexité de $x^2$ donne $f(3)=9\ge8$. La tangente en $x=2$ a pour équation $y=4+4(x-2)$, qui passe bien par le point de la courbe $(2\,;\,4)$.
+
+> **Conclusion.** La réponse est $\boxed{8}$.`,
+    r`**Étape 1 — Vérifier A, B et D.**
+A : pour $f$ concave, la courbe est en dessous de ses tangentes. A est vraie. B : pour $f$ convexe et $a<b$, la corde est au-dessus de la courbe sur $[a\,;\,b]$. B est vraie. D : la convexité donne $f(x)\ge f(a)+f'(a)(x-a)$. D est vraie.
+**Étape 2 — Réfuter C.**
+C : pour $f$ convexe et $a<b<c$, on a $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$, et non l'inégalité inverse. C est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $f$ concave sur $I$, la courbe est en dessous de ses tangentes. », la proposition B : « Pour $f$ convexe sur $I$ et $a<b$, la corde entre $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe sur $[a\,;\,b]$. » et la proposition D : « Si $f$ est convexe sur $I$, alors $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x\in I$. ».`,
+    r`**Étape 1 — Utiliser la concavité de $\ln$.**
+La fonction $\ln$ est concave sur $]0,+\infty[$, donc sa courbe est en dessous de chacune de ses tangentes : pour tout $x>0$, $\ln x\le\ln1+(\ln)'(1)(x-1)$.
+**Étape 2 — Calculer la tangente.**
+On a $\ln1=0$ et $(\ln)'(1)=1$. La tangente est donc $y=x-1$, et l'inégalité devient $\ln x\le x-1$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A est l'inégalité inverse, C utilise une expression erronée et D n'est vraie qu'en $x=1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\ln x\le x-1$ ».`,
+    r`**Étape 1 — Vérifier A et C.**
+A : pour $f$ convexe et $a<b$, la corde joignant $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe sur $[a\,;\,b]$. A est vraie. C : pour $f$ convexe et $a<b<c$, les pentes des cordes augmentent : $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$. C est vraie.
+**Étape 2 — Vérifier D.**
+D : la convexité de $f$ signifie que la courbe est au-dessus de ses tangentes, soit $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x\in I$. D est vraie.
+**Étape 3 — Réfuter B.**
+B : pour $f$ concave et $x\in[a\,;\,b]$, la courbe est au-dessus de la corde, donc $f(x)\ge f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$, et non l'inverse. B est fausse. Les affirmations vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $f$ convexe et $a<b$, la corde joignant $(a\,;\,f(a))$ et $(b\,;\,f(b))$ est au-dessus de la courbe sur $[a\,;\,b]$. », la proposition C : « Si $f$ est convexe et $a<b<c$, alors $\frac{f(b)-f(a)}{b-a}\le\frac{f(c)-f(b)}{c-b}$. » et la proposition D : « Si $f$ est convexe sur $I$, alors $f(x)\ge f(a)+f'(a)(x-a)$ pour tous $a,x\in I$. ».`,
+  ],
+  "tle-derivation-convexite-p10-s4": [
+    r`**Étape 1 — Rappeler la définition.**\nUn point d'inflexion est un point où la courbe change de concavité : elle passe d'une zone où $f$ est convexe à une zone où $f$ est concave, ou inversement.
+**Étape 2 — Écarter les autres pistes.**\nL'annulation de $f'$ caractérise un point critique, pas forcément une inflexion. Un extremum local correspond à un changement de variation de $f$, et une asymptote est une notion de comportement à l'infini.
+**Étape 3 — Choisir.**\nLa proposition A est correcte. B décrit un point critique, C un extremum et D une asymptote.
+
+> **Conclusion.** La bonne réponse est la proposition A : « la concavité de $f$ change de sens ».`,
+    r`**Étape 1 — Dériver $x^3$ deux fois.**\nOn a $f'(x)=3x^2$ et $f''(x)=6x$. Ainsi $f''(0)=0$.
+**Étape 2 — Étudier le signe de $f''$.**\nPour $x<0$, $6x<0$ donc la courbe est concave ; pour $x>0$, $6x>0$ donc elle est convexe. La concavité change de sens en $0$.
+**Étape 3 — Choisir.**\nLe point $(0\,;\,0)$ est un point d'inflexion, d'où la proposition C. Ce n'est ni un maximum ni un minimum car $x^3$ change de signe autour de $0$ et reste croissante.
+
+> **Conclusion.** La bonne réponse est la proposition C : « un point d'inflexion. ».`,
+    r`**Étape 1 — Dériver $x^3$ deux fois.**\nOn a $f'(x)=3x^2$, puis $f''(x)=6x$.
+**Étape 2 — Évaluer en $0$.**\nEn remplaçant $x$ par $0$, on obtient $f''(0)=6\times0=0$.
+**Étape 3 — Interpréter.**\nCette annulation est nécessaire pour un point d'inflexion, mais il faut aussi vérifier que $f''$ change de signe. Ici $f''(x)=6x$ est négatif pour $x<0$ et positif pour $x>0$, donc $0$ est bien une abscisse de point d'inflexion.
+
+> **Conclusion.** La réponse est $\boxed{0}$.`,
+    r`**Étape 1 — Calculer la dérivée seconde.**\nPour $f(x)=x^3$, on a $f'(x)=3x^2$, puis $f''(x)=6x$.
+**Étape 2 — Étudier le signe autour de $0$.**\nSi $x<0$, alors $f''(x)<0$ : la fonction est concave sur $]-\infty,0[$. Si $x>0$, alors $f''(x)>0$ : la fonction est convexe sur $]0,+\infty[$.
+**Étape 3 — Conclure.**\nLa dérivée seconde s'annule en $0$ en changeant de signe. La courbe admet donc bien un point d'inflexion en $x=0$, et l'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Dériver une première fois.**\nPour $f(x)=x^3$, la formule de la puissance donne $f'(x)=3x^2$.
+**Étape 2 — Dériver une seconde fois.**\nOn dérive $3x^2$ : $f''(x)=3\times2x=6x$.
+**Étape 3 — Choisir.**\nLa proposition B est correcte. A est la dérivée première, C oublie que la puissance diminue de $2$ à $1$ et D omet le facteur $6$. On vérifie que la dérivée de $3x^2$ est bien $6x$, coefficient compris.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $6x$ ».`,
+    r`**Étape 1 — Calculer la dérivée seconde.**\nPour $f(x)=x^3$, on a $f'(x)=3x^2$ et $f''(x)=6x$.
+**Étape 2 — Déterminer le signe.**\nLa dérivée seconde $6x$ est négative pour $x<0$ et positive pour $x>0$. Elle s'annule uniquement en $x=0$, en changeant de signe.
+**Étape 3 — Choisir.**\nLa convexité change donc au point d'abscisse $0$. La proposition B est correcte : en $-1$, $f''(-1)=-6\ne0$, et en $1$, $f''(1)=6\ne0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0$ ».`,
+    r`**Étape 1 — Calculer les dérivées successives.**\nPour $f(x)=x^3-3x$, on a $f'(x)=3x^2-3$ et $f''(x)=6x$.
+**Étape 2 — Résoudre $f''(x)=0$.**\nL'équation $6x=0$ donne $x=0$. De plus, $f''$ est négatif pour $x<0$ et positif pour $x>0$, donc le signe change bien en $0$.
+**Étape 3 — Conclure.**\nL'abscisse du point d'inflexion vaut $0$. Son ordonnée est $f(0)=0$, et la courbe change de concavité à l'origine.
+
+> **Conclusion.** La réponse est $\boxed{0}$.`,
+    r`**Étape 1 — Énoncer le critère.**\nSi $f''$ s'annule en changeant de signe en $a$, alors la dérivée seconde change de signe, donc la concavité de $f$ change de sens en $a$.
+**Étape 2 — Interpréter.**\nUn changement de concavité est exactement la définition d'un point d'inflexion pour la courbe de $f$. Il n'est pas nécessaire que $f'$ s'annule : la tangente peut avoir une pente non nulle.
+**Étape 3 — Choisir.**\nLa proposition C est correcte. A et B correspondent à des extrema locaux, et D à une asymptote sans rapport avec le signe de $f''$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « un point d'inflexion. ».`,
+    r`**Étape 1 — Dériver $x^4$ deux fois.**\nOn a $f'(x)=4x^3$, puis $f''(x)=12x^2$.
+**Étape 2 — Étudier le signe en $0$.**\nPour tout réel $x$, $x^2\ge0$, donc $f''(x)=12x^2\ge0$. La dérivée seconde s'annule en $0$ mais ne change pas de signe : elle reste positive de part et d'autre.
+**Étape 3 — Conclure.**\nLa fonction $x\mapsto x^4$ est convexe sur $\mathbb{R}$ et sa courbe ne change pas de concavité en $0$. Il n'y a pas de point d'inflexion à l'origine, donc l'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Calculer l'ordonnée et la pente en $0$.**\nPour $f(x)=x^3$, on a $f(0)=0^3=0$ et $f'(x)=3x^2$, donc $f'(0)=0$.
+**Étape 2 — Écrire la tangente.**\nL'équation de la tangente au point d'abscisse $0$ est $y=f(0)+f'(0)(x-0)=0+0\times x=0$.
+**Étape 3 — Choisir.**\nLa proposition A est correcte. La tangente est l'axe des abscisses, d'équation $y=0$ ; elle traverse la courbe puisque $x^3$ change de signe en $0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $y=0$ ».`,
+    r`**Étape 1 — Calculer les dérivées successives.**\nPour $f(x)=x^3-6x^2+9x$, on a $f'(x)=3x^2-12x+9$, puis $f''(x)=6x-12$.
+**Étape 2 — Résoudre $f''(x)=0$.**\nOn a $6x-12=0$ si et seulement si $x=2$. Comme $f''$ est négatif pour $x<2$ et positif pour $x>2$, le signe change bien en $2$.
+**Étape 3 — Conclure.**\nL'abscisse du point d'inflexion est $2$. On peut vérifier que $f(2)=8-24+18=2$, donc le point d'inflexion est $(2\,;\,2)$.
+
+> **Conclusion.** La réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Calculer la dérivée seconde de $\sin x$.**\nOn sait que $(\sin x)'=\cos x$, donc $(\sin x)''=-\sin x$.
+**Étape 2 — Étudier le signe.**\nLa dérivée seconde s'annule lorsque $\sin x=0$, c'est-à-dire $x=k\pi$ avec $k\in\mathbb{Z}$. En ces points, $-\sin x$ change de signe car la fonction sinus change elle-même de signe.
+**Étape 3 — Choisir.**\nTous les points d'abscisse $k\pi$ sont donc des points d'inflexion. La proposition A est correcte ; en $x=\frac{\pi}{2}+k\pi$, la dérivée seconde ne s'annule pas en général.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x=k\pi$, avec $k\in\mathbb{Z}$ ».`,
+    r`**Étape 1 — Dériver $x e^x$ une première fois.**\nPar la formule du produit, $f'(x)=1\times e^x+x e^x=(x+1)e^x$.
+**Étape 2 — Dériver une seconde fois.**\nOn dérive $(x+1)e^x$ : $f''(x)=1\times e^x+(x+1)e^x=(x+2)e^x$.
+**Étape 3 — Étudier le signe.**\nComme $e^x>0$ pour tout réel $x$, le signe de $f''(x)$ est celui de $x+2$. La dérivée seconde s'annule en $x=-2$ et change de signe : négative avant, positive après. L'abscisse du point d'inflexion est donc $-2$.
+
+> **Conclusion.** La réponse est $\boxed{-2}$.`,
+    r`**Étape 1 — Déterminer la tangente en $0$.**\nPour $f(x)=x^3$, on a $f(0)=0$ et $f'(0)=0$, donc la tangente en $0$ est la droite d'équation $y=0$, c'est-à-dire l'axe des abscisses.
+**Étape 2 — Comparer la courbe et la tangente.**\nPour $x<0$, $x^3<0$, donc la courbe est en dessous de la tangente. Pour $x>0$, $x^3>0$, donc la courbe est au-dessus de la tangente.
+**Étape 3 — Conclure.**\nEn passant par $0$, la courbe passe d'un côté à l'autre de sa tangente : elle la traverse. C'est une propriété géométrique caractéristique d'un point d'inflexion.
+
+> **Conclusion.** La réponse est « traverse ».`,
+    r`**Étape 1 — Vérifier A, C et D.**\nA : si $f$ admet un point d'inflexion en $a$ et si $f''$ existe, alors $f''$ doit s'annuler en $a$ : $f''(a)=0$. A est vraie. C : un point d'inflexion correspond au changement de signe de $f''$. C est vraie. D : pour $x^3$, $f''(x)=6x$ change de signe en $0$, donc l'origine est un point d'inflexion. D est vraie.
+**Étape 2 — Réfuter B.**\nB : l'annulation de $f''$ ne suffit pas. Pour $f(x)=x^4$, on a $f''(x)=12x^2$, donc $f''(0)=0$ sans changement de signe et la courbe n'admet pas de point d'inflexion en $0$. B est fausse.
+**Étape 3 — Conclure.**\nLes affirmations vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est deux fois dérivable et admet un point d'inflexion en $a$, alors $f''(a)=0$. », la proposition C : « Un point d'inflexion correspond à un changement de signe de $f''$. » et la proposition D : « La courbe de $f(x)=x^3$ admet un point d'inflexion à l'origine. ».`,
+    r`**Étape 1 — Étudier les dérivées secondes.**\nPour $x\mapsto x^2$, $f''(x)=2$, qui ne s'annule pas en $0$. Pour $x\mapsto x^4$, $f''(x)=12x^2$, qui s'annule en $0$ sans changer de signe. Pour $x\mapsto\cos x$, $f''(x)=-\cos x$, donc $f''(0)=-1\ne0$.
+**Étape 2 — Vérifier le cas du sinus.**\nPour $f(x)=\sin x$, on a $f''(x)=-\sin x$. En $0$, $f''(0)=0$ et $-\sin x$ change de signe : positif pour $x<0$, négatif pour $x>0$. Il y a donc bien un point d'inflexion en $x=0$.
+**Étape 3 — Choisir.**\nLa proposition D est correcte. Les trois autres fonctions ne réunissent pas annulation et changement de signe de la dérivée seconde en $0$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x\mapsto \sin x$ ».`,
+    r`**Étape 1 — Calculer les dérivées successives.**\nPour $f(x)=x^3-3x^2+4$, on a $f'(x)=3x^2-6x$, puis $f''(x)=6x-6$.
+**Étape 2 — Trouver l'abscisse de l'inflexion.**\nOn résout $f''(x)=0$ : $6x-6=0$ donne $x=1$. La dérivée seconde est négative pour $x<1$ et positive pour $x>1$, donc le signe change en $1$.
+**Étape 3 — Calculer l'ordonnée.**\nOn remplace $x$ par $1$ dans $f(x)$ : $f(1)=1^3-3\times1^2+4=1-3+4=2$. Le point d'inflexion est donc $(1\,;\,2)$.
+
+> **Conclusion.** La réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier A, B et D.**\nA : en un point d'inflexion, la courbe change de concavité et traverse sa tangente. A est vraie. B : pour $f(x)=x^3$, $f''(x)=6x$ est négatif sur $]-\infty,0[$ et positif sur $]0,+\infty[$, donc la courbe est concave puis convexe. B est vraie. D : $(\sin x)''=-\sin x$ s'annule en changeant de signe aux abscisses $k\pi$. D est vraie.
+**Étape 2 — Réfuter C.**\nC : si $f''(a)=0$ sans changement de signe, il n'y a pas de changement de concavité. Le cas de $f(x)=x^4$ en $0$ le montre : $f''(x)=12x^2$ reste positive. C est fausse.
+**Étape 3 — Conclure.**\nLes affirmations vraies sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « En un point d'inflexion, la courbe traverse sa tangente. », la proposition B : « Pour $f(x)=x^3$, la courbe est concave sur $]-\infty,0[$ et convexe sur $]0,+\infty[$. » et la proposition D : « La courbe de $f(x)=\sin x$ admet des points d'inflexion aux abscisses $k\pi$, avec $k\in\mathbb{Z}$. ».`,
+    r`**Étape 1 — Déterminer le point d'inflexion.**\nPour $f(x)=x^3-3x^2+4$, on a $f''(x)=6x-6$, qui s'annule en $x=1$ en changeant de signe. Le point d'inflexion est donc le point de la courbe d'abscisse $1$.
+**Étape 2 — Calculer le coefficient directeur.**\nLe coefficient directeur de la tangente en $1$ est $f'(1)$. Or $f'(x)=3x^2-6x$, donc $f'(1)=3\times1^2-6\times1=3-6=-3$.
+**Étape 3 — Conclure.**\nLa tangente au point d'inflexion a pour coefficient directeur $-3$. Son équation est $y=2-3(x-1)$, soit $y=-3x+5$.
+
+> **Conclusion.** La réponse est $\boxed{-3}$.`,
+    r`**Étape 1 — Vérifier A et B.**\nA : pour une fonction deux fois dérivable sur $I$, la convexité équivaut à $f''\ge0$ sur $I$. A est vraie. B : si $f''$ s'annule en changeant de signe en $a$, la concavité change de sens et la courbe admet un point d'inflexion en $a$. B est vraie.
+**Étape 2 — Réfuter C.**\nC : un point d'inflexion n'est pas nécessairement un extremum local. Pour $f(x)=x^3$, la dérivée $f'(x)=3x^2$ reste positive de part et d'autre de $0$ : la fonction est croissante et $0$ n'est pas un extremum. C est fausse.
+**Étape 3 — Vérifier D.**\nD : pour $f(x)=x^4$, $f''(x)=12x^2$ ne change pas de signe en $0$. L'origine n'est donc pas un point d'inflexion. D est vraie. Les affirmations vraies sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Une fonction deux fois dérivable sur $I$ est convexe sur $I$ si et seulement si $f''\ge0$ sur $I$. », la proposition B : « Si $f''$ s'annule en changeant de signe en $a$, alors la courbe de $f$ admet un point d'inflexion en $a$. » et la proposition D : « Pour $f(x)=x^4$, l'origine n'est pas un point d'inflexion car $f''$ ne change pas de signe en $0$. ».`,
+  ],
+  "tle-derivation-convexite-p10-s5": [
+    r`**Étape 1 — Utiliser la convexité de l'exponentielle.**
+La fonction $f(x)=e^x$ vérifie $f''(x)=e^x>0$ sur $\mathbb{R}$ : elle est donc convexe et sa courbe est située au-dessus de chacune de ses tangentes.
+**Étape 2 — Écrire la tangente en $0$.**
+On a $f(0)=e^0=1$ et $f'(0)=e^0=1$. La tangente en $0$ a pour équation $y=1+1(x-0)=1+x$. La convexité donne donc $e^x\ge 1+x$ pour tout réel $x$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B renverse l'inégalité, C est fausse pour $x=-1$ et D ne correspond qu'à une équation ponctuelle, pas à une inégalité valable pour tout $x$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $e^x\ge 1+x$ ».`,
+    r`**Étape 1 — Utiliser la concavité du logarithme.**
+Pour $x>0$, la fonction $f(x)=\ln x$ a pour dérivée seconde $f''(x)=-\frac{1}{x^2}<0$. Elle est donc concave et sa courbe est située en dessous de ses tangentes.
+**Étape 2 — Écrire la tangente en $1$.**
+On a $f(1)=\ln1=0$ et $f'(1)=\frac{1}{1}=1$. La tangente en $1$ a pour équation $y=0+1(x-1)=x-1$. La concavité donne $f(x)\le y$, soit $\ln x\le x-1$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B renverse le sens de l'inégalité, C échoue par exemple en $x=2$ et D échoue également en $x=2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\ln x\le x-1$ ».`,
+    r`**Étape 1 — Calculer $f(0)$ directement.**
+Pour $f(x)=e^x-(1+x)$, on remplace $x$ par $0$ : $f(0)=e^0-(1+0)=1-1=0$.
+**Étape 2 — Interpréter ce résultat.**
+La valeur $f(0)=0$ montre que l'inégalité $e^x\ge1+x$ est une égalité en $x=0$ : la courbe de l'exponentielle et sa tangente en $0$ se rencontrent en ce point.
+**Étape 3 — Conclure.**
+Le nombre demandé est $0$. On peut vérifier que $f$ atteint bien son minimum en $0$ : $f'(x)=e^x-1$ s'annule pour $x=0$ et change de signe, et $f(0)=0$.
+
+> **Conclusion.** La réponse est $\boxed{0}$.`,
+    r`**Étape 1 — Rappeler le critère de convexité.**
+La fonction $x\mapsto e^x$ est deux fois dérivable sur $\mathbb{R}$ et sa dérivée seconde est $e^x>0$ pour tout réel $x$. Elle est donc strictement convexe sur $\mathbb{R}$.
+**Étape 2 — Appliquer la propriété des tangentes.**
+La courbe d'une fonction convexe est au-dessus de toutes ses tangentes. La tangente à l'exponentielle au point d'abscisse $0$ est $y=1+x$, donc $e^x\ge1+x$ pour tout réel $x$.
+**Étape 3 — Conclure.**
+L'inégalité proposée est vraie, avec égalité uniquement en $x=0$. L'affirmation est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Élever au carré les deux membres.**
+Les quantités $\sqrt{ab}$ et $\frac{a+b}{2}$ sont positives. L'inégalité $\sqrt{ab}\le\frac{a+b}{2}$ équivaut donc à $ab\le\frac{(a+b)^2}{4}$, c'est-à-dire à $4ab\le(a+b)^2$.
+**Étape 2 — Reconnaître une identité remarquable.**
+On a $(a+b)^2-4ab=a^2+2ab+b^2-4ab=a^2-2ab+b^2=(a-b)^2$. Ce carré est toujours positif ou nul, donc l'inégalité est vraie, avec égalité lorsque $a=b$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B renverse l'inégalité, C et D sont fausses dès que $a$ et $b$ sont proches ou égaux.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\sqrt{ab}\le\frac{a+b}{2}$ ».`,
+    r`**Étape 1 — Retrouver les deux bornes.**
+Pour $x>0$, la concavité du logarithme donne $\ln x\le x-1$ grâce à la tangente en $1$. En appliquant cette inégalité à $\frac{1}{x}>0$, on obtient $\ln\frac{1}{x}\le\frac{1}{x}-1$.
+**Étape 2 — Renverser la seconde inégalité.**
+Comme $\ln\frac{1}{x}=-\ln x$, on a $-\ln x\le\frac{1}{x}-1$, soit en multipliant par $-1$ : $\ln x\ge1-\frac{1}{x}$. En regroupant, $1-\frac{1}{x}\le\ln x\le x-1$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B, C et D ne respectent pas simultanément les deux bornes ou en inversent le sens, comme le montre $x=2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $1-\frac{1}{x}\le\ln x\le x-1$ ».`,
+    r`**Étape 1 — Identifier la borne inférieure.**
+Dans l'encadrement $1-\frac{1}{x}\le\ln x\le x-1$ valable pour $x>0$, la borne inférieure est l'expression $1-\frac{1}{x}$.
+**Étape 2 — Remplacer $x$ par $2$.**
+On obtient $1-\frac{1}{2}=\frac{2}{2}-\frac{1}{2}=\frac{1}{2}=0{,}5$.
+**Étape 3 — Conclure.**
+La borne inférieure vaut $0{,}5$. On vérifie que $\ln2\approx0{,}693$ est bien compris entre $0{,}5$ et $2-1=1$.
+
+> **Conclusion.** La réponse est $\boxed{0.5}$.`,
+    r`**Étape 1 — Se ramener à l'inégalité du logarithme.**
+Pour $t>-1$, posons $u=1+t>0$. L'inégalité classique $\ln u\le u-1$ s'écrit alors $\ln(1+t)\le(1+t)-1=t$.
+**Étape 2 — Préciser le cas d'égalité.**
+La concavité du logarithme donne l'égalité seulement lorsque $u=1$, c'est-à-dire $t=0$. Pour $t\ne0$, l'inégalité est stricte.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A, B et D ne sont pas valables pour tout $t>-1$ : par exemple en $t=1$, on a $\ln2>0$, $\ln2>\frac{1}{2}$ et $\ln2>-1$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $t$ ».`,
+    r`**Étape 1 — Rappeler la bonne inégalité.**
+Le formulaire donne, pour tout réel $x\ge0$, l'inégalité $\cos x\ge1-\frac{x^2}{2}$. L'inégalité proposée par l'énoncé est donc renversée.
+**Étape 2 — Justifier le sens réel.**
+Posons $g(x)=\cos x-\left(1-\frac{x^2}{2}\right)$. Alors $g'(x)=x-\sin x$, qui est positif pour $x\ge0$ car $\sin x\le x$. Comme $g(0)=0$, on obtient $g(x)\ge0$, soit $\cos x\ge1-\frac{x^2}{2}$.
+**Étape 3 — Conclure.**
+L'énoncé affirme $\cos x\le1-\frac{x^2}{2}$, ce qui est faux dès que $x>0$ par exemple en $x=1$. L'affirmation est donc fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Retenir les deux encadrements de référence.**
+Pour $x\ge0$, on sait que $\sin x\le x$. De plus, pour $x\in\left[0\,;\,\frac{\pi}{2}\right[$, on a $x\le\tan x$.
+**Étape 2 — Assembler les inégalités.**
+En réunissant ces deux résultats sur $\left[0\,;\,\frac{\pi}{2}\right[$, on obtient $\sin x\le x\le\tan x$. En $0$, les trois quantités sont nulles ; pour $x>0$, les inégalités sont strictes.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A, B et D inversent au moins l'une des deux inégalités et sont fausses pour un réel $x$ petit et strictement positif.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\sin x\le x\le\tan x$ ».`,
+    r`**Étape 1 — Étudier la fonction écart.**
+Considérons $f(x)=e^x-e\,x$ sur $\mathbb{R}$. Sa dérivée est $f'(x)=e^x-e$. Elle s'annule lorsque $e^x=e$, c'est-à-dire pour $x=1$.
+**Étape 2 — Déterminer le minimum.**
+La dérivée est négative pour $x<1$ et positive pour $x>1$, donc $f$ atteint son minimum global en $x=1$. Ce minimum vaut $f(1)=e^1-e\times1=e-e=0$.
+**Étape 3 — Conclure.**
+Comme $f(x)\ge f(1)=0$ pour tout réel $x$, on a $e^x\ge e\,x$, avec égalité exactement lorsque $x=1$. Le réel demandé est donc $1$.
+
+> **Conclusion.** La réponse est $\boxed{1}$.`,
+    r`**Étape 1 — Utiliser l'inégalité $\ln(1+t)\le t$.**
+Pour $x<1$, on a $-x>-1$. En appliquant l'inégalité classique $\ln(1+t)\le t$ avec $t=-x$, on obtient $\ln(1-x)\le -x$.
+**Étape 2 — En déduire l'inégalité voulue.**
+En multipliant par $-1$, on a $-\ln(1-x)\ge x$, soit $\ln\frac{1}{1-x}\ge x$. Comme la fonction exponentielle est strictement croissante, on en déduit $\frac{1}{1-x}\ge e^x$, c'est-à-dire $e^x\le\frac{1}{1-x}$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A, C et D sont fausses par exemple pour $x=\frac{1}{2}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $e^x\le\frac{1}{1-x}$ ».`,
+    r`**Étape 1 — Remplacer $x$ par $1$.**
+On considère l'expression $1-\frac{x^2}{2}$. En remplaçant $x$ par $1$, on obtient $1-\frac{1^2}{2}=1-\frac{1}{2}$.
+**Étape 2 — Effectuer le calcul.**
+On a $1-\frac{1}{2}=\frac{2}{2}-\frac{1}{2}=\frac{1}{2}=0{,}5$.
+**Étape 3 — Conclure.**
+La valeur demandée est $0{,}5$. L'inégalité $\cos x\ge1-\frac{x^2}{2}$ donne donc $\cos1\ge0{,}5$, ce qui est cohérent puisque $\cos1\approx0{,}540$.
+
+> **Conclusion.** La réponse est $\boxed{0.5}$.`,
+    r`**Étape 1 — Se ramener à l'encadrement du logarithme.**
+Pour $t>-1$, on pose $u=1+t>0$. L'inégalité classique $\ln u\le u-1$ devient $\ln(1+t)\le t$.
+**Étape 2 — Chercher le cas d'égalité.**
+L'égalité $\ln u=u-1$ se produit exactement pour $u=1$, car la courbe du logarithme est strictement en dessous de sa tangente en $1$ pour $u\ne1$. On résout donc $1+t=1$.
+**Étape 3 — Conclure.**
+On obtient $t=0$. En ce point, $\ln(1+0)=\ln1=0$ et $t=0$, donc l'égalité est bien vérifiée. Le nombre attendu est $0$.
+
+> **Conclusion.** La réponse est « 0 ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A : la convexité de l'exponentielle donne $e^x\ge1+x$ pour tout réel $x$. A est vraie. B : la concavité du logarithme donne $\ln x\le x-1$ pour tout $x>0$. B est vraie.
+**Étape 2 — Réfuter C.**
+C : l'inégalité arithmético-géométrique s'écrit $\sqrt{ab}\le\frac{a+b}{2}$, et non l'inverse. Pour $a=2$ et $b=8$, on a $\sqrt{ab}=4$ et $\frac{a+b}{2}=5$, donc C est fausse.
+**Étape 3 — Vérifier D.**
+D : pour tout $x\ge0$, on a $\sin x\le x$, autre inégalité classique du formulaire. D est vraie. Les affirmations vraies sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x\in\mathbb{R}$, $e^x\ge 1+x$. », la proposition B : « Pour tout $x>0$, $\ln x\le x-1$. » et la proposition D : « Pour tout $x\ge0$, $\sin x\le x$. ».`,
+    r`**Étape 1 — Utiliser l'inégalité $e^x\ge1+x$.**
+Pour $x\ge0$, l'inégalité $e^x\ge1+x$ est vraie. Pour obtenir la borne renforcée, posons $h(x)=e^x-\left(1+x+\frac{x^2}{2}\right)$.
+**Étape 2 — Étudier les variations de $h$.**
+On a $h'(x)=e^x-1-x$. Or $e^x\ge1+x$ pour tout réel $x$, donc $h'(x)\ge0$ pour $x\ge0$. La fonction $h$ est croissante sur $[0\,;\,+\infty[$ et $h(0)=1-1-0=0$, donc $h(x)\ge0$ pour $x\ge0$.
+**Étape 3 — Choisir.**
+On en déduit $e^x\ge1+x+\frac{x^2}{2}$, ce qui correspond à la proposition B. A, C et D sont fausses par exemple en $x=1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $e^x\ge 1+x+\frac{x^2}{2}$ ».`,
+    r`**Étape 1 — Identifier la moyenne arithmétique.**
+Pour $a=2$ et $b=8$, la moyenne arithmétique est $\frac{a+b}{2}=\frac{2+8}{2}$.
+**Étape 2 — Calculer la valeur.**
+On obtient $\frac{10}{2}=5$. La moyenne géométrique vaut quant à elle $\sqrt{ab}=\sqrt{2\times8}=\sqrt{16}=4$.
+**Étape 3 — Conclure.**
+La moyenne arithmétique vaut $5$. On vérifie bien l'inégalité $\sqrt{ab}\le\frac{a+b}{2}$, puisqu'ici $4\le5$, avec égalité seulement si $a=b$.
+
+> **Conclusion.** La réponse est $\boxed{5}$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A : $e^x\ge e\,x$ pour tout réel $x$, car $x\mapsto e^x-e\,x$ atteint son minimum $0$ en $x=1$. A est vraie. B : $\ln(1+t)\le t$ pour tout $t>-1$, d'après l'encadrement du logarithme. B est vraie.
+**Étape 2 — Vérifier C et réfuter D.**
+C : pour $x\ge0$, on a $\ln(1+x)\ge x-\frac{x^2}{2}$, autre inégalité du formulaire. C est vraie. D : le bon sens est $\cos x\ge1-\frac{x^2}{2}$ pour tout réel $x$. D est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x\in\mathbb{R}$, $e^x\ge e\,x$. », la proposition B : « Pour tout $t>-1$, $\ln(1+t)\le t$. » et la proposition C : « Pour tout $x\ge0$, $\ln(1+x)\ge x-\frac{x^2}{2}$. ».`,
+    r`**Étape 1 — Remplacer $x$ par $2$.**
+On considère l'expression $1+x+\frac{x^2}{2}$. En remplaçant $x$ par $2$, on obtient $1+2+\frac{2^2}{2}$.
+**Étape 2 — Effectuer le calcul.**
+On a $1+2+\frac{4}{2}=1+2+2=5$. La borne obtenue est donc $5$, strictement inférieure à $e^2$.
+**Étape 3 — Conclure.**
+La borne vaut $5$. L'inégalité $e^x\ge1+x+\frac{x^2}{2}$ donne donc $e^2\ge5$, ce qui est cohérent puisque $e^2\approx7{,}389$.
+
+> **Conclusion.** La réponse est $\boxed{5}$.`,
+    r`**Étape 1 — Vérifier A, B et C.**
+A : pour $x>0$, l'encadrement $1-\frac{1}{x}\le\ln x\le x-1$ est classique. A est vraie. B : pour $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$. B est vraie. C : pour tout réel $x$, $\cos x\ge1-\frac{x^2}{2}$. C est vraie.
+**Étape 2 — Réfuter D.**
+D : sur $\left[0\,;\,\frac{\pi}{2}\right[$, l'inégalité correcte est $\sin x\le x$, et non $x\le\sin x$. Par exemple pour $x=\frac{\pi}{6}$, on a $x\approx0{,}524$ et $\sin x=\frac{1}{2}=0{,}5$, donc $x>\sin x$. D est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $1-\frac{1}{x}\le\ln x\le x-1$. », la proposition B : « Pour tout $x\ge0$, $\sin x\ge x-\frac{x^3}{6}$. » et la proposition C : « Pour tout $x\in\mathbb{R}$, $\cos x\ge 1-\frac{x^2}{2}$. ».`,
+  ],
+  "tle-derivation-convexite-p10-s6": [
+    r`**Étape 1 — Exploiter la dérivée en un extremum intérieur.**
+Si $f'(c)>0$, la fonction est localement croissante autour de $c$ : les valeurs à droite dépassent $f(c)$ et celles à gauche sont inférieures, donc $f(c)$ n'est pas un extremum. Si $f'(c)<0$, le raisonnement s'inverse.
+**Étape 2 — Conclure sur la condition nécessaire.**
+Seul le cas $f'(c)=0$ reste possible. Ainsi, une fonction dérivable sur un intervalle ouvert et admettant un extremum local en $c$ vérifie nécessairement $f'(c)=0$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B, C et D ne sont pas des conditions nécessaires : une fonction peut avoir un extremum sans que $f''(c)$ ou $f(c)$ soit nul.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f'(c)=0$ ».`,
+    r`**Étape 1 — Dériver et chercher les points critiques.**
+Pour $f(x)=x^2$, on a $f'(x)=2x$. La dérivée s'annule si et seulement si $x=0$.
+**Étape 2 — Identifier la nature du point critique.**
+La dérivée seconde est $f''(x)=2>0$ : la fonction est strictement convexe sur $\mathbb{R}$. Le point d'abscisse $0$ est donc l'unique minimum global, et $f(0)=0$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. En $x=-1$, $x=1$ et $x=2$, les valeurs respectives sont $1$, $1$ et $4$, toutes supérieures à $f(0)=0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x=0$ ».`,
+    r`**Étape 1 — Trouver le point critique.**
+Pour $f(x)=x^2-4x+3$, on a $f'(x)=2x-4$. On résout $f'(x)=0$ : $2x-4=0$ donne $x=2$.
+**Étape 2 — Vérifier qu'il s'agit d'un minimum.**
+La dérivée seconde est $f''(x)=2>0$, donc $f$ est strictement convexe sur $\mathbb{R}$. Le minimum global est atteint en $x=2$.
+**Étape 3 — Calculer la valeur.**
+On remplace $x$ par $2$ : $f(2)=2^2-4\times2+3=4-8+3=-1$. Le minimum vaut donc $-1$.
+
+> **Conclusion.** La réponse est $\boxed{-1}$.`,
+    r`**Étape 1 — Rappeler le rôle de $f'(c)=0$.**
+L'annulation de la dérivée est une condition nécessaire pour un extremum local d'une fonction dérivable, mais elle n'est pas suffisante.
+**Étape 2 — Construire un contre-exemple.**
+Pour $f(x)=x^3$, on a $f'(x)=3x^2$, donc $f'(0)=0$. Pourtant $f'(x)\ge0$ pour tout réel $x$ : la fonction $x^3$ est strictement croissante sur $\mathbb{R}$.
+**Étape 3 — Conclure.**
+En $0$, la fonction continue de croître : $f(x)<f(0)$ pour $x<0$ et $f(x)>f(0)$ pour $x>0$. Il n'y a donc ni maximum ni minimum local en $0$, et l'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Étudier la dérivée de $x^3$.**
+Pour $f(x)=x^3$, on a $f'(x)=3x^2$, qui s'annule en $0$. Cependant $f'(x)\ge0$ pour tout réel $x$, avec égalité seulement en $0$.
+**Étape 2 — Comparer les valeurs autour de $0$.**
+Si $x<0$, alors $x^3<0=f(0)$ : $f(0)$ n'est pas un minimum. Si $x>0$, alors $x^3>0=f(0)$ : $f(0)$ n'est pas un maximum.
+**Étape 3 — Choisir.**
+La fonction $x^3$ est strictement croissante sur $\mathbb{R}$ et ne présente aucun extremum en $0$. La proposition C est donc correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « ni minimum ni maximum local ».`,
+    r`**Étape 1 — Utiliser la définition de la convexité.**
+Si $f$ admet un minimum local en $c$ sur $I$, il existe un voisinage de $c$ dans lequel $f(c)\le f(x)$. Supposons qu'il existe $y\in I$ tel que $f(y)<f(c)$.
+**Étape 2 — Obtenir une contradiction.**
+Pour $x$ compris entre $c$ et $y$ et suffisamment proche de $c$, la convexité de $f$ donne $f(x)\le$ valeur de la corde entre $(c\,;\,f(c))$ et $(y\,;\,f(y))$. Cette valeur est strictement inférieure à $f(c)$, ce qui contredit le caractère local du minimum.
+**Étape 3 — Choisir.**
+Aucun point de $I$ ne peut avoir une valeur inférieure à $f(c)$ : le minimum local est donc global. La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « un minimum global ».`,
+    r`**Étape 1 — Situer le maximum d'une fonction convexe sur un segment.**
+Pour $f$ convexe sur $[a\,;\,b]$, le formulaire indique que le maximum est atteint en $a$ ou en $b$. Ici $f(x)=x^2$ est convexe sur $[0\,;\,2]$.
+**Étape 2 — Comparer les valeurs aux bornes.**
+Aux extrémités, $f(0)=0^2=0$ et $f(2)=2^2=4$. La plus grande des deux valeurs est $4$.
+**Étape 3 — Conclure.**
+Le maximum de $f$ sur $[0\,;\,2]$ vaut $4$, atteint en $x=2$. On peut aussi noter que $f$ est croissante sur $[0\,;\,2]$, car $f'(x)=2x\ge0$.
+
+> **Conclusion.** La réponse est $\boxed{4}$.`,
+    r`**Étape 1 — Rappeler la propriété du maximum.**
+Si $f$ est convexe sur un segment $[a\,;\,b]$, la courbe est située sous la corde joignant $(a\,;\,f(a))$ et $(b\,;\,f(b))$. Par conséquent, le maximum de $f$ sur $[a\,;\,b]$ est atteint en $a$ ou en $b$.
+**Étape 2 — Écarter les autres possibilités.**
+Le milieu de l'intervalle ou un point critique intérieur ne donne pas le maximum en général : pour $f(x)=x^2$ sur $[-1\,;\,2]$, le maximum $4$ est atteint en $2$, pas en $0$.
+**Étape 3 — Choisir.**
+La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « en $a$ ou en $b$ ».`,
+    r`**Étape 1 — Utiliser la stricte convexité.**
+Si $f$ est strictement convexe et dérivable sur $I$, sa courbe est strictement au-dessus de chacune de ses tangentes, sauf au point de contact. La tangente au point d'abscisse $c$ a pour équation $y=f(c)+f'(c)(x-c)$.
+**Étape 2 — Exploiter $f'(c)=0$.**
+Comme $f'(c)=0$, cette tangente est la droite horizontale $y=f(c)$. Pour tout $x\ne c$, la stricte convexité donne $f(x)>f(c)$.
+**Étape 3 — Conclure.**
+La valeur $f(c)$ est donc strictement inférieure à toutes les autres valeurs prises par $f$ sur $I$ : $c$ est l'unique minimum global de $f$ sur $I$, et l'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer la dérivée.**
+Pour $f(x)=x^2-2x+3$, on a $f'(x)=2x-2$. La dérivée s'annule lorsque $2x-2=0$, c'est-à-dire $x=1$.
+**Étape 2 — Identifier le minimum.**
+La dérivée seconde vaut $f''(x)=2>0$. La fonction est donc strictement convexe sur $\mathbb{R}$ et son minimum global est atteint en $x=1$.
+**Étape 3 — Choisir.**
+La proposition C est correcte. On peut vérifier que $f(1)=1-2+3=2$, alors que $f(-1)=6$, $f(0)=3$ et $f(2)=3$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x=1$ ».`,
+    r`**Étape 1 — Déterminer l'abscisse du minimum.**
+Pour $f(x)=x^2-2x+3$, la dérivée est $f'(x)=2x-2$. Elle s'annule en $x=1$, et $f''(x)=2>0$ montre que ce point critique est un minimum global.
+**Étape 2 — Calculer la valeur minimale.**
+On remplace $x$ par $1$ dans l'expression de $f$ : $f(1)=1^2-2\times1+3=1-2+3=2$.
+**Étape 3 — Conclure.**
+Le minimum de $f$ sur $\mathbb{R}$ vaut $2$. On peut aussi écrire $f(x)=(x-1)^2+2$, ce qui met directement en évidence ce minimum.
+
+> **Conclusion.** La réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Interpréter l'hypothèse.**
+Une fonction strictement convexe et dérivable sur $I$ possède une courbe située strictement au-dessus de ses tangentes, sauf au point de contact.
+**Étape 2 — Utiliser la tangente horizontale.**
+En $c$, la condition $f'(c)=0$ signifie que la tangente est horizontale et a pour équation $y=f(c)$. La stricte convexité impose alors $f(x)>f(c)$ pour tout $x\in I$ différent de $c$.
+**Étape 3 — Choisir.**
+Ainsi $f(c)$ est la plus petite valeur de $f$ sur $I$, atteinte uniquement en $c$. La proposition A est correcte ; B inverse minimum et maximum, C et D sont fausses.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $c$ est l'unique minimum global de $f$ sur $I$ ».`,
+    r`**Étape 1 — Chercher le point critique.**
+Pour $f(x)=e^x-x$, on a $f'(x)=e^x-1$. La dérivée s'annule lorsque $e^x=1$, c'est-à-dire $x=0$.
+**Étape 2 — Montrer qu'il s'agit d'un minimum global.**
+La dérivée seconde est $f''(x)=e^x>0$ pour tout réel $x$ : $f$ est strictement convexe sur $\mathbb{R}$. Le point critique $0$ est donc l'unique minimum global.
+**Étape 3 — Calculer la valeur.**
+On remplace $x$ par $0$ : $f(0)=e^0-0=1-0=1$. Le minimum vaut donc $1$.
+
+> **Conclusion.** La réponse est $\boxed{1}$.`,
+    r`**Étape 1 — Repérer les candidats pour le maximum.**
+Sur le segment $[-1\,;\,2]$, le maximum d'une fonction dérivable peut être atteint aux bornes ou en un point critique. Pour $f(x)=x^2$, on a $f'(x)=2x$, qui s'annule en $0$.
+**Étape 2 — Comparer les valeurs.**
+On calcule $f(-1)=(-1)^2=1$, $f(0)=0$ et $f(2)=2^2=4$. La plus grande valeur est $4$.
+**Étape 3 — Conclure.**
+Le maximum de $f$ sur $[-1\,;\,2]$ est atteint en $x=2$. Le nombre attendu est donc $2$.
+
+> **Conclusion.** La réponse est « 2 ».`,
+    r`**Étape 1 — Vérifier B, C et D.**
+B : si $f$ dérivable admet un extremum local en un point intérieur $c$, alors $f'(c)=0$ est une condition nécessaire. B est vraie. C : pour une fonction convexe, tout minimum local est global. C est vraie. D : sur un segment $[a\,;\,b]$, le maximum d'une fonction convexe est atteint en $a$ ou en $b$. D est vraie.
+**Étape 2 — Réfuter A.**
+A : la réciproque est fausse. La fonction $f(x)=x^3$ vérifie $f'(0)=0$ mais n'admet ni minimum ni maximum local en $0$, car elle est strictement croissante.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont B, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Si $f$ admet un extremum local en $c$ intérieur à son domaine et est dérivable en $c$, alors $f'(c)=0$. », la proposition C : « Si $f$ est convexe sur $I$, tout minimum local de $f$ sur $I$ est un minimum global. » et la proposition D : « Pour $f$ convexe sur $[a\,;\,b]$, le maximum de $f$ est atteint en $a$ ou en $b$. ».`,
+    r`**Étape 1 — Calculer les dérivées en $0$.**
+Pour $x\mapsto x^2$, $f'(x)=2x$ et $f'(0)=0$, mais $0$ est un minimum. Pour $x\mapsto x^4$, $f'(x)=4x^3$ et $f'(0)=0$, mais $0$ est aussi un minimum. Pour $\cos x$, $f'(x)=-\sin x$ et $f'(0)=0$, mais $0$ est un maximum.
+**Étape 2 — Étudier $x^3$.**
+Pour $f(x)=x^3$, $f'(x)=3x^2$, donc $f'(0)=0$. Or $f'(x)\ge0$ pour tout $x$, et $x^3$ est strictement croissante. Elle ne possède donc pas d'extremum en $0$.
+**Étape 3 — Choisir.**
+La proposition D est correcte : $x\mapsto x^3$ fournit le contre-exemple classique à la réciproque.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x\mapsto x^3$ ».`,
+    r`**Étape 1 — Dériver sur $]0\,;\,+\infty[$.**
+Pour $f(x)=\ln x-x$, on a $f'(x)=\frac{1}{x}-1=\frac{1-x}{x}$. Comme $x>0$, le signe de $f'(x)$ est celui de $1-x$.
+**Étape 2 — Dresser le tableau de variations.**
+La dérivée est positive pour $0<x<1$ et négative pour $x>1$. La fonction $f$ est donc croissante sur $]0\,;\,1]$ puis décroissante sur $[1\,;\,+\infty[$ : elle admet un maximum global en $x=1$.
+**Étape 3 — Calculer ce maximum.**
+On remplace $x$ par $1$ : $f(1)=\ln1-1=0-1=-1$. Le maximum vaut donc $-1$.
+
+> **Conclusion.** La réponse est $\boxed{-1}$.`,
+    r`**Étape 1 — Vérifier B, C et D.**
+B : si $f$ est strictement convexe avec $f'(c)=0$, la tangente horizontale en $c$ est strictement sous la courbe ailleurs, donc $c$ est l'unique minimum global. B est vraie. C : $x\mapsto x^3$ a pour dérivée $3x^2$, qui s'annule en $0$ sans extremum. C est vraie. D : une fonction convexe sur $[a\,;\,b]$ atteint son maximum en $a$ ou en $b$. D est vraie.
+**Étape 2 — Réfuter A.**
+A : une fonction strictement convexe avec $f'(c)=0$ donne un minimum global en $c$, et non un maximum. A est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont B, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Une fonction strictement convexe sur $I$ et telle que $f'(c)=0$ admet en $c$ son unique minimum global. », la proposition C : « La fonction $x\mapsto x^3$ montre que la condition $f'(c)=0$ n'est pas suffisante pour obtenir un extremum. » et la proposition D : « Sur un segment $[a\,;\,b]$, une fonction convexe atteint son maximum en $a$ ou en $b$. ».`,
+    r`**Étape 1 — Chercher les points critiques.**
+Pour $f(x)=x^3-3x$, on a $f'(x)=3x^2-3=3(x-1)(x+1)$. Sur $[-2\,;\,2]$, les points critiques sont $x=-1$ et $x=1$.
+**Étape 2 — Comparer les valeurs.**
+On calcule les valeurs aux points critiques et aux bornes : $f(-2)=-8+6=-2$, $f(-1)=-1+3=2$, $f(1)=1-3=-2$ et $f(2)=8-6=2$.
+**Étape 3 — Conclure.**
+La plus grande valeur obtenue est $2$, atteinte en $x=-1$ et en $x=2$. Le maximum de $f$ sur $[-2\,;\,2]$ vaut donc $2$.
+
+> **Conclusion.** La réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier A, C et D.**
+A : si $f$ est dérivable sur un intervalle ouvert et admet un extremum local en $c$, alors $f'(c)=0$. A est vraie. C : pour une fonction convexe, tout minimum local est global. C est vraie. D : si $f$ est strictement convexe et $f'(c)=0$, la tangente horizontale en $c$ est strictement sous la courbe ailleurs, donc $c$ est l'unique minimum global. D est vraie.
+**Étape 2 — Réfuter B.**
+B : la réciproque est fausse. La fonction $x\mapsto x^3$ vérifie $f'(0)=0$ mais n'admet pas d'extremum en $0$. B est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est dérivable sur un intervalle ouvert et admet un extremum local en $c$, alors $f'(c)=0$. », la proposition C : « Si $f$ est convexe sur $I$, un minimum local de $f$ sur $I$ est un minimum global. » et la proposition D : « Si $f$ est strictement convexe sur $I$ et $f'(c)=0$, alors $c$ est l'unique minimum global de $f$ sur $I$. ».`,
   ],
 };

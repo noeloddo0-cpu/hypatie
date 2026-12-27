@@ -31,7 +31,7 @@ import {
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { useApp } from "../state/AppContext";
-import { examMap, levelMap, totalPoints } from "../data";
+import { examMap, legacyExams, levelMap, totalPoints } from "../data";
 import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL, EXAM_KIND_LABEL, type Exam } from "../data/types";
 import { gradeAnswer, type ExamSession } from "../lib/api";
 import {
@@ -90,6 +90,9 @@ function ExamRunner({ exam }: { exam: Exam }) {
   const resolved = useMemo(() => resolveQuestions(exam), [exam]);
   const maxScore = useMemo(() => totalPoints(exam), [exam]);
   const finished = useMemo(() => examSessionsFor(sessions, exam.id), [sessions, exam.id]);
+  // Une copie en cours reste rattachée à son épreuve exacte : une copie
+  // commencée sous un ancien identifiant de DS se reprend via l'épreuve
+  // historique (résolue par `examMap`), pas avec les questions du nouveau DS.
   const inProgress = useMemo(
     () => inProgressSessions(sessions).find((s) => s.examId === exam.id) ?? null,
     [sessions, exam.id],
@@ -1083,12 +1086,19 @@ function ExamResult({
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
   const sheet = useMemo(() => parseAnswerSheet(session.answersJson), [session.answersJson]);
+  // Copie rendue sous un ancien identifiant de DS (chapitre fusionné ou
+  // renommé) : on corrige avec les questions historiques de cette copie.
+  const rowResolved = useMemo(() => {
+    if (session.examId === exam.id) return resolved;
+    const legacy = legacyExams[session.examId];
+    return legacy ? resolveQuestions(legacy) : resolved;
+  }, [exam.id, resolved, session.examId]);
 
   const note = scoreTo20(session.score, session.maxScore);
   const percent = session.maxScore > 0 ? (session.score / session.maxScore) * 100 : 0;
   const mention = examMention(percent);
 
-  const rows = resolved.map(({ question, exercise }, i) => {
+  const rows = rowResolved.map(({ question, exercise }, i) => {
     const answer = sheet.answers[exercise.id] ?? "";
     const answered = answer.trim() !== "";
     const result = sheet.results[exercise.id];

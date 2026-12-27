@@ -1,6 +1,6 @@
 import type { CahierExerciseInput } from "../types";
 
-/** Cahier d'entraînement — 1re-etude-fonctions (Applications de la dérivation). Fichier généré : ne pas modifier à la main. */
+/** Cahier d'entraînement — 1re-etude-fonctions (Étude des fonctions). Fichier généré : ne pas modifier à la main. */
 const r = String.raw;
 
 export const bank: Record<string, CahierExerciseInput[]> = {
@@ -399,6 +399,72 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Nombre de solutions de $f(x) = k$`, prompt: r`Le tableau de variations d'une fonction $f$ sur $\mathbb{R}$ indique que $f$ est croissante sur $]-\infty\,;\,-1]$, décroissante sur $[-1\,;\,2]$, croissante sur $[2\,;\,+\infty[$, avec $f(-1) = 3$, $f(2) = -1$, $\lim_{x \to -\infty} f(x) = -\infty$ et $\lim_{x \to +\infty} f(x) = +\infty$. Pour quelles valeurs du réel $k$ l'équation $f(x) = k$ possède-t-elle exactement trois solutions ?`, type: "qcm", options: [r`$k < -1$`, r`$k > 3$`, r`$k = -1$ ou $k = 3$`, r`$-1 < k < 3$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
     { title: r`Étude du signe de $x^3 - 3x + 1$`, prompt: r`Soit $f(x) = x^3 - 3x + 1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f$ est strictement croissante sur $]-\infty\,;\,-1]$ et sur $[1\,;\,+\infty[$.`, r`$f$ est strictement décroissante sur $[-1\,;\,1]$.`, r`L'équation $f(x) = 0$ possède trois solutions réelles distinctes.`, r`$f(x) > 0$ pour tout $x \in \mathbb{R}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Solutions de $x^3 - 3x + 1 = 2$`, prompt: r`Soit $f(x) = x^3 - 3x + 1$. Combien l'équation $f(x) = 2$ possède-t-elle de solutions réelles ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
+  ],
+  "2nde-variations-p7-s0": [
+    { title: r`Parité de la fonction carré`, prompt: r`La fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^2$ est-elle paire ou impaire ? Répondre par un seul mot.`, type: "short", answer: { type: "short", accepted: ["paire"] }, difficulty: 1 },
+    { title: r`Identifier une fonction impaire`, prompt: r`Parmi les fonctions suivantes définies sur $\mathbb{R}$, laquelle est impaire ?`, type: "qcm", options: [r`$f(x)=x^2$`, r`$f(x)=\lvert x \rvert$`, r`$f(x)=x^3$`, r`$f(x)=x+1$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Calcul avec une fonction impaire`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$ telle que $f(3)=7$. Quelle est la valeur de $f(-3)$ ?`, type: "numeric", answer: { type: "numeric", value: -7 }, difficulty: 1 },
+    { title: r`Parité de la fonction racine carrée`, prompt: r`Vrai ou faux : la fonction $f$ définie sur $[0\,;\,+\infty[$ par $f(x)=\sqrt{x}$ est paire.`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 1 },
+    { title: r`Parité de $f(x)=x^2+x$`, prompt: r`La fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^2+x$ est :`, type: "qcm", options: [r`ni paire ni impaire`, r`paire`, r`impaire`, r`à la fois paire et impaire`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Valeur en $-4$ d'une fonction paire`, prompt: r`Soit $f$ une fonction paire définie sur $\mathbb{R}$. On sait que $f(-4)=9$. Quelle est la valeur de $f(4)$ ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 2 },
+    { title: r`Parité de la fonction inverse`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}^*$ par $f(x)=\frac{1}{x}$. Que peut-on affirmer ?`, type: "qcm", options: [r`elle est paire car $f(-x)=f(x)$`, r`elle est impaire car $f(-x)=-f(x)$`, r`elle n'est ni paire ni impaire car $0$ n'appartient pas à son domaine`, r`elle est à la fois paire et impaire`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Valeur de $f(-3)$ pour $f(x)=\frac{1}{x^2+1}$`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\frac{1}{x^2+1}$. Quelle est la valeur exacte de $f(-3)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.1 }, difficulty: 2 },
+    { title: r`Somme de valeurs d'une fonction impaire`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$ telle que $f(5)=-3$ et $f(2)=4$. Calculer $f(-5)+f(-2)$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 3 },
+    { title: r`Propriétés générales de la parité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La fonction nulle $x \mapsto 0$ est à la fois paire et impaire.`, r`Si $f$ est impaire et si $0\in D_f$, alors $f(0)=0$.`, r`La fonction $x \mapsto \sqrt{x}$ définie sur $[0\,;\,+\infty[$ est paire.`, r`Une fonction paire est toujours définie sur $\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Paramètre $a$ pour une fonction paire`, prompt: r`Pour quelle valeur de $a$ la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=(x+a)^2$ est-elle paire ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
+    { title: r`Parité de $f(x)=\frac{x}{x^2+1}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\frac{x}{x^2+1}$. Que peut-on dire de la parité de $f$ ?`, type: "qcm", options: [r`$f$ est paire`, r`$f$ est impaire`, r`$f$ n'est ni paire ni impaire`, r`$f$ est paire et impaire`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Condition sur l'ensemble de définition`, prompt: r`Vrai ou faux : pour qu'une fonction puisse être paire ou impaire, son ensemble de définition doit être symétrique par rapport à $0$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+    { title: r`Calcul de $f(-3)$ pour $f(x)=(x-1)^2-(x+1)^2$`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=(x-1)^2-(x+1)^2$. Calculer $f(-3)$.`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 4 },
+    { title: r`Reconnaître des fonctions paires`, prompt: r`Parmi les fonctions suivantes définies sur $\mathbb{R}$, lesquelles sont paires ?`, type: "multi", options: [r`$f(x)=x^4-3x^2+1$`, r`$f(x)=x^3-2x$`, r`$f(x)=\lvert x \rvert+1$`, r`$f(x)=\frac{x}{x^2+1}$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Calcul de $f(2)$ avec un paramètre`, prompt: r`On sait que la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^2+mx+3$ est paire. Calculer $f(2)$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 4 },
+    { title: r`Parité de $f(x)=(x-2)^2+(x+2)^2$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x-2)^2+(x+2)^2$. Quelle est la nature de $f$ ?`, type: "qcm", options: [r`$f$ est impaire`, r`$f$ n'est ni paire ni impaire`, r`$f$ est paire et impaire`, r`$f$ est paire`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Courbe d'une fonction impaire et origine`, prompt: r`Vrai ou faux : si $f$ est une fonction impaire définie sur $\mathbb{R}$, alors la courbe $\mathcal{C}_f$ passe par l'origine $O(0\,;\,0)$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 5 },
+    { title: r`Calcul de $f(-2)$ pour $f(x)=x^5-3x^3+x$`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^5-3x^3+x$. Calculer $f(-2)$.`, type: "numeric", answer: { type: "numeric", value: -10 }, difficulty: 6 },
+    { title: r`Parité de $x^2-4$ et de $x^3-4x$`, prompt: r`On considère les fonctions $f(x)=x^2-4$ et $g(x)=x^3-4x$, définies sur $\mathbb{R}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f$ est paire.`, r`$g$ est impaire.`, r`Le produit $h(x)=f(x)g(x)$ est une fonction paire.`, r`La somme $f+g$ est une fonction impaire.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
+  ],
+  "2nde-variations-p7-s1": [
+    { title: r`Axe de symétrie d'une fonction paire`, prompt: r`Si $f$ est une fonction paire, sa courbe $\mathcal{C}_f$ est symétrique par rapport à :`, type: "qcm", options: [r`l'axe des abscisses`, r`l'axe des ordonnées`, r`l'origine du repère`, r`la droite d'équation $y=x$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Point symétrique sur une courbe paire`, prompt: r`La courbe $\mathcal{C}_f$ est symétrique par rapport à l'axe des ordonnées et le point $M(3\,;\,5)$ appartient à $\mathcal{C}_f$. Quelle est l'ordonnée du point de $\mathcal{C}_f$ d'abscisse $-3$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Symétrie d'une courbe impaire`, prompt: r`Vrai ou faux : si $f$ est impaire, sa courbe $\mathcal{C}_f$ est symétrique par rapport à l'axe des ordonnées.`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 1 },
+    { title: r`Ordonnée du symétrique par rapport à $O$`, prompt: r`La courbe d'une fonction impaire $f$ passe par le point $A(2\,;\,-7)$. Son symétrique par rapport à l'origine $O$ appartient aussi à la courbe. Quelle est l'ordonnée de ce point symétrique ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 1 },
+    { title: r`Point d'une courbe paire`, prompt: r`Le point $M(-4\,;\,3)$ appartient à la courbe d'une fonction paire $f$. Quel autre point appartient nécessairement à $\mathcal{C}_f$ ?`, type: "qcm", options: [r`$(4\,;\,3)$`, r`$(4\,;\,-3)$`, r`$(-4\,;\,-3)$`, r`$(3\,;\,-4)$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Somme de valeurs pour une fonction paire`, prompt: r`La courbe d'une fonction paire $f$ passe par $A(-2\,;\,5)$ et $B(1\,;\,-3)$. Calculer $f(2)+f(-1)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Symétrique d'un point par rapport à l'origine`, prompt: r`Le point $M(a\,;\,b)$ appartient à la courbe d'une fonction impaire $f$. Parmi les points suivants, lequel est le symétrique de $M$ par rapport à l'origine $O$ ?`, type: "qcm", options: [r`$(a\,;\,-b)$`, r`$(-a\,;\,b)$`, r`$(-a\,;\,-b)$`, r`$(b\,;\,a)$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Symétrie des points d'une courbe paire`, prompt: r`Vrai ou faux : si $f$ est paire, alors pour tout réel $x$, les points $M(x\,;\,f(x))$ et $M'(-x\,;\,f(x))$ sont symétriques par rapport à l'axe des ordonnées.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
+    { title: r`Différence de valeurs pour une fonction paire`, prompt: r`La courbe d'une fonction paire $f$ passe par $A(2\,;\,7)$ et par $B(-3\,;\,1)$. Calculer $f(-2)-f(3)$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 3 },
+    { title: r`Propriétés des points symétriques`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $f$ est paire, les points $M(x\,;\,f(x))$ et $M'(-x\,;\,f(x))$ sont symétriques par rapport à l'axe des ordonnées.`, r`Si $f$ est impaire, les points $M(x\,;\,f(x))$ et $M'(-x\,;\,-f(x))$ sont symétriques par rapport à l'origine.`, r`Si $f$ est impaire, $\mathcal{C}_f$ est symétrique par rapport à l'axe des abscisses.`, r`Si $f$ est paire, $\mathcal{C}_f$ est symétrique par rapport à l'origine.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Somme de valeurs pour une fonction impaire`, prompt: r`La courbe d'une fonction impaire $f$ est symétrique par rapport à l'origine $O$. On sait que $f(-4)=3$ et $f(1)=-2$. Calculer $f(4)+f(-1)$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 3 },
+    { title: r`Valeur en $0$ pour une courbe symétrique par rapport à $O$`, prompt: r`La courbe d'une fonction $f$ définie sur $\mathbb{R}$ est symétrique par rapport à l'origine du repère. Que peut-on dire de $f(0)$ ?`, type: "qcm", options: [r`$f(0)=0$`, r`$f(0)=1$`, r`$f(0)=-1$`, r`On ne peut pas le déterminer`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Symétrie par rapport à l'axe des ordonnées`, prompt: r`Vrai ou faux : si la courbe $\mathcal{C}_f$ est symétrique par rapport à l'axe des ordonnées, alors la fonction $f$ est paire.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+    { title: r`Somme d'ordonnées de points symétriques`, prompt: r`La courbe d'une fonction impaire $f$ passe par $A(-2\,;\,3)$ et $B(4\,;\,-5)$. Quelle est la somme des ordonnées des points de $\mathcal{C}_f$ d'abscisses $2$ et $-4$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Points appartenant à une courbe paire`, prompt: r`La courbe $\mathcal{C}_f$ est symétrique par rapport à l'axe des ordonnées. Les points $(2\,;\,7)$ et $(-5\,;\,-1)$ appartiennent à $\mathcal{C}_f$. Parmi les points suivants, lesquels appartiennent nécessairement à $\mathcal{C}_f$ ?`, type: "multi", options: [r`$(-2\,;\,7)$`, r`$(5\,;\,-1)$`, r`$(2\,;\,-7)$`, r`$(-5\,;\,1)$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Maximum d'une fonction paire`, prompt: r`La fonction $f$ est paire et définie sur $[-4\,;\,4]$. Sur $[0\,;\,4]$, son maximum vaut $6$ et il est atteint en $x=2$. En quel réel négatif le maximum de $f$ sur $[-4\,;\,4]$ est-il aussi atteint ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 4 },
+    { title: r`Symétrie de la courbe de $g(x)=f(x)+2$`, prompt: r`Soit $f$ une fonction paire définie sur $\mathbb{R}$ et $g$ la fonction définie par $g(x)=f(x)+2$. La courbe de $g$ est-elle symétrique par rapport à l'axe des ordonnées ?`, type: "qcm", options: [r`Non, car $g$ est impaire.`, r`Oui, car $g(-x)=-g(x)$.`, r`Non, car ajouter $2$ déplace la courbe.`, r`Oui, car $g(-x)=f(-x)+2=f(x)+2=g(x)$.`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Symétrie par rapport à l'axe des abscisses`, prompt: r`Vrai ou faux : si $f$ est une fonction impaire définie sur $\mathbb{R}$, alors sa courbe $\mathcal{C}_f$ est symétrique par rapport à l'axe des abscisses.`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 5 },
+    { title: r`Somme de valeurs pour $f$ paire définie sur $\mathbb{R}$`, prompt: r`La courbe d'une fonction paire $f$ définie sur $\mathbb{R}$ passe par $A(-4\,;\,1)$ et $B(2\,;\,-3)$. Calculer $f(-2)+f(4)$.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 6 },
+    { title: r`Courbe symétrique par rapport à l'origine`, prompt: r`La courbe $\mathcal{C}_f$ d'une fonction $f$ définie sur $\mathbb{R}$ est symétrique par rapport à l'origine $O$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f$ est impaire.`, r`Pour tout réel $x$, $f(-x)=-f(x)$.`, r`Si $A(2\,;\,3)\in\mathcal{C}_f$, alors $(-2\,;\,3)\in\mathcal{C}_f$.`, r`La courbe $\mathcal{C}_f$ est symétrique par rapport à l'axe des ordonnées.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
+  ],
+  "2nde-variations-p7-s2": [
+    { title: r`Sens de variation d'une fonction paire sur $]-\infty\,;\,0]$`, prompt: r`Si $f$ est une fonction paire et croissante sur $[0\,;\,+\infty[$, alors $f$ est quelle fonction sur $]-\infty\,;\,0]$ ? Répondre par un seul mot.`, type: "short", answer: { type: "short", accepted: ["decroissante"] }, difficulty: 1 },
+    { title: r`Fonction impaire décroissante sur $[0\,;\,+\infty[$`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$ et décroissante sur $[0\,;\,+\infty[$. Comment varie $f$ sur $]-\infty\,;\,0]$ ?`, type: "qcm", options: [r`$f$ est croissante sur $]-\infty\,;\,0]$`, r`$f$ est décroissante sur $]-\infty\,;\,0]$`, r`$f$ est constante sur $]-\infty\,;\,0]$`, r`$f$ n'est ni croissante ni décroissante sur $]-\infty\,;\,0]$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Valeur en $-5$ d'une fonction impaire`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$ et décroissante sur $[0\,;\,+\infty[$. On sait que $f(2)=7$ et $f(5)=3$. Que vaut $f(-5)$ ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 1 },
+    { title: r`Fonction paire décroissante sur $[0\,;\,+\infty[$`, prompt: r`Soit $f$ une fonction paire définie sur $\mathbb{R}$ et décroissante sur $[0\,;\,+\infty[$. Comment varie $f$ sur $]-\infty\,;\,0]$ ?`, type: "qcm", options: [r`$f$ est croissante sur $]-\infty\,;\,0]$`, r`$f$ est décroissante sur $]-\infty\,;\,0]$`, r`$f$ est constante sur $]-\infty\,;\,0]$`, r`$f$ n'est ni croissante ni décroissante sur $]-\infty\,;\,0]$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Principe de réduction du domaine d'étude`, prompt: r`Vrai ou faux : pour étudier les variations d'une fonction paire définie sur $\mathbb{R}$, il suffit de les étudier sur $[0\,;\,+\infty[$ puis de compléter par symétrie.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
+    { title: r`Différence de valeurs pour une fonction paire croissante`, prompt: r`Soit $f$ une fonction paire définie sur $\mathbb{R}$ et croissante sur $[0\,;\,+\infty[$. On sait que $f(2)=1$ et $f(5)=4$. Calculer $f(-5)-f(-2)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Variations de la fonction cube sur $]-\infty\,;\,0]$`, prompt: r`La fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^3$ est impaire et croissante sur $[0\,;\,+\infty[$. Sans calcul, comment varie-t-elle sur $]-\infty\,;\,0]$ ?`, type: "qcm", options: [r`$f$ est décroissante sur $]-\infty\,;\,0]$`, r`on ne peut pas le savoir`, r`$f$ est croissante sur $]-\infty\,;\,0]$`, r`$f$ est constante sur $]-\infty\,;\,0]$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Fonction paire décroissante : cas symétrique`, prompt: r`Vrai ou faux : si $f$ est paire et décroissante sur $[0\,;\,+\infty[$, alors $f$ est croissante sur $]-\infty\,;\,0]$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
+    { title: r`Différence de valeurs pour une fonction paire décroissante`, prompt: r`Soit $f$ une fonction paire définie sur $\mathbb{R}$ et décroissante sur $[0\,;\,+\infty[$. On sait que $f(1)=8$ et $f(4)=2$. Calculer $f(-4)-f(-1)$.`, type: "numeric", answer: { type: "numeric", value: -6 }, difficulty: 3 },
+    { title: r`Règles de variation par parité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $f$ est paire et croissante sur $[0\,;\,+\infty[$, alors $f$ est décroissante sur $]-\infty\,;\,0]$.`, r`Si $f$ est impaire et croissante sur $[0\,;\,+\infty[$, alors $f$ est croissante sur $]-\infty\,;\,0]$.`, r`Si $f$ est impaire et décroissante sur $[0\,;\,+\infty[$, alors $f$ est croissante sur $]-\infty\,;\,0]$.`, r`Si $f$ est paire et décroissante sur $[0\,;\,+\infty[$, alors $f$ est décroissante sur $]-\infty\,;\,0]$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Maximum global par réduction du domaine`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=3-x^2$. On admet que $f$ est paire et strictement décroissante sur $[0\,;\,+\infty[$. Quel est le maximum global de $f$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Encadrement d'une valeur par parité et croissance`, prompt: r`Soit $f$ une fonction paire définie sur $\mathbb{R}$ et croissante sur $[0\,;\,+\infty[$. On sait que $f(-1)=2$ et $f(-3)=6$. Parmi les encadrements suivants, lequel est nécessairement vrai pour $f(-2)$ ?`, type: "qcm", options: [r`$f(-2)\le 2$`, r`$f(-2)\ge 6$`, r`$-2\le f(-2)\le 6$`, r`$2\le f(-2)\le 6$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Condition préalable au théorème`, prompt: r`Vrai ou faux : pour appliquer le théorème de réduction du domaine d'étude, il faut d'abord vérifier que l'ensemble de définition de $f$ est symétrique par rapport à $0$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+    { title: r`Différence de valeurs pour une fonction impaire croissante`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$ et croissante sur $[0\,;\,+\infty[$. On sait que $f(1)=-3$ et $f(4)=2$. Calculer $f(-4)-f(-1)$.`, type: "numeric", answer: { type: "numeric", value: -5 }, difficulty: 4 },
+    { title: r`Fonctions dont l'étude se réduit à $[0\,;\,+\infty[$`, prompt: r`Parmi les fonctions suivantes, lesquelles peut-on étudier sur $[0\,;\,+\infty[$ puis compléter par symétrie pour connaître les variations sur $\mathbb{R}$ ?`, type: "multi", options: [r`$f(x)=x^2$`, r`$f(x)=x^3$`, r`$f(x)=x^2+x$`, r`$f(x)=\frac{1}{x^2+1}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Somme de valeurs pour une fonction paire décroissante`, prompt: r`Soit $f$ une fonction paire définie sur $\mathbb{R}$, décroissante sur $[0\,;\,+\infty[$. On donne $f(1)=9$, $f(2)=5$ et $f(3)=2$. Calculer $f(-3)+f(-2)+f(-1)$.`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 4 },
+    { title: r`Encadrement pour une fonction impaire croissante`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$, croissante sur $[0\,;\,+\infty[$. On donne $f(1)=-2$ et $f(4)=6$. Parmi les encadrements suivants, lequel est nécessairement vrai pour $f(-2)$ ?`, type: "qcm", options: [r`$-2\le f(-2)\le 6$`, r`$-6\le f(-2)\le 2$`, r`$2\le f(-2)\le 6$`, r`$-6\le f(-2)\le -2$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Fonction impaire décroissante sur $[0\,;\,+\infty[$`, prompt: r`Vrai ou faux : si $f$ est impaire et décroissante sur $[0\,;\,+\infty[$, alors $f$ est croissante sur $]-\infty\,;\,0]$.`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 5 },
+    { title: r`Somme de valeurs pour une fonction impaire croissante`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$ et croissante sur $[0\,;\,+\infty[$. On sait que $f(2)=3$ et $f(5)=8$. Calculer $f(-5)+f(-2)$.`, type: "numeric", answer: { type: "numeric", value: -11 }, difficulty: 6 },
+    { title: r`Conséquences pour une fonction paire croissante`, prompt: r`Soit $f$ une fonction définie sur $\mathbb{R}$, paire et croissante sur $[0\,;\,+\infty[$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tous réels $a$ et $b$ tels que $a<b\le 0$, on a $f(a)\ge f(b)$.`, r`Si $f$ admet un minimum sur $\mathbb{R}$, alors ce minimum est $f(0)$.`, r`Pour tout réel $x$, $f(-x)\le f(x)$.`, r`Si $f(2)=1$, alors $f(-5)\le 1$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
   ],
   "1re-etude-fonctions-p9-s0": [
     { title: r`Dérivée nulle et stricte croissance`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^5$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$f$ est strictement croissante sur $\mathbb{R}$ seulement si $f'(x)>0$ pour tout réel $x$.`, r`$f$ n'est pas strictement croissante sur $\mathbb{R}$ parce que $f'(0)=0$.`, r`$f$ est strictement croissante sur $\mathbb{R}$ bien que $f'(0)=0$.`, r`$f$ admet un extremum en $0$ parce que $f'(0)=0$.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
@@ -4882,6 +4948,659 @@ La valeur $2$ vérifie $-1 < 2 < 3$. La droite $y = 2$ coupe donc la courbe en t
 Ces trois points sont distincts (les extrema ne valent pas $2$), donc l'équation $f(x) = 2$ possède exactement trois solutions réelles.
 
 > **Conclusion.** L'équation $f(x) = 2$ possède $\boxed{3}$ solutions réelles.`,
+  ],
+  "2nde-variations-p7-s0": [
+    r`**Étape 1 — Vérifier l'ensemble de définition.**
+La fonction $f(x)=x^2$ est définie sur $\mathbb{R}$. Pour tout $x\in\mathbb{R}$, $-x\in\mathbb{R}$ : l'ensemble de définition est symétrique par rapport à $0$.
+
+**Étape 2 — Calculer $f(-x)$.**
+Pour tout réel $x$,
+$$f(-x)=(-x)^2=x^2=f(x).$$
+La fonction $f$ vérifie donc $f(-x)=f(x)$ : elle est paire. Elle n'est pas impaire, car $f(1)=1$ tandis que $-f(1)=-1$.
+
+> **Conclusion.** La fonction $f(x)=x^2$ est « paire ».`,
+    r`**Étape 1 — Rappeler la définition.**
+Une fonction $f$ est impaire lorsque son ensemble de définition est symétrique par rapport à $0$ et que $f(-x)=-f(x)$ pour tout $x$ de cet ensemble.
+
+**Étape 2 — Tester les propositions.**
+Pour $f(x)=x^3$, on a $f(-x)=(-x)^3=-x^3=-f(x)$ : la fonction cube est impaire, donc C convient.
+A : $(-x)^2=x^2=f(x)$, fonction paire. B : $\lvert -x \rvert=\lvert x \rvert$, fonction paire. D : $f(-x)=-x+1$ n'est ni égal à $x+1$, ni à $-(x+1)$.
+
+**Étape 3 — Conclure.**
+Seule la fonction cube est impaire.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f(x)=x^3$ ».`,
+    r`**Étape 1 — Utiliser la définition d'une fonction impaire.**
+Comme $f$ est impaire, pour tout réel $x$ on a $f(-x)=-f(x)$. En particulier, pour $x=3$ :
+$$f(-3)=-f(3).$$
+
+**Étape 2 — Remplacer par la valeur donnée.**
+On sait que $f(3)=7$, donc $f(-3)=-7$.
+
+**Étape 3 — Vérifier la cohérence.**
+Les valeurs en $3$ et en $-3$ sont opposées, ce qui correspond bien à la symétrie par rapport à l'origine de la courbe d'une fonction impaire.
+
+> **Conclusion.** On a $f(-3)=\boxed{-7}$.`,
+    r`**Étape 1 — Examiner l'ensemble de définition.**
+La fonction $f(x)=\sqrt{x}$ est définie sur $D_f=[0\,;\,+\infty[$.
+
+**Étape 2 — Tester la symétrie du domaine.**
+Le nombre $x=4$ appartient à $D_f$, mais $-4$ n'appartient pas à $D_f$. L'ensemble de définition n'est donc pas symétrique par rapport à $0$ : la question de la parité ne se pose même pas.
+
+**Étape 3 — Conclure.**
+La fonction racine carrée n'est ni paire ni impaire. L'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Calculer $f(-x)$.**
+Pour $f(x)=x^2+x$, on a
+$$f(-x)=(-x)^2+(-x)=x^2-x.$$
+Cette expression n'est ni égale à $f(x)=x^2+x$, ni égale à $-f(x)=-x^2-x$.
+
+**Étape 2 — Donner un contre-exemple.**
+On peut aussi calculer $f(-1)=1-1=0$ et $f(1)=1+1=2$. On a $f(-1)\ne f(1)$ : $f$ n'est pas paire. Et $f(-1)=0\ne -2=-f(1)$ : $f$ n'est pas impaire.
+
+**Étape 3 — Éliminer les autres propositions.**
+B et C sont donc exclues, et D aussi puisqu'une fonction à la fois paire et impaire serait la fonction nulle. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « ni paire ni impaire ».`,
+    r`**Étape 1 — Utiliser la parité.**
+La fonction $f$ est paire, donc pour tout réel $x$, $f(-x)=f(x)$.
+
+**Étape 2 — Appliquer avec $x=4$.**
+Comme $4$ et $-4$ appartiennent à l'ensemble de définition $\mathbb{R}$, on obtient $f(4)=f(-4)$.
+
+**Étape 3 — Conclure.**
+Comme $f(-4)=9$, on a $f(4)=9$. Les points $(-4\,;\,9)$ et $(4\,;\,9)$ de la courbe ont la même ordonnée et des abscisses opposées : ils sont symétriques par rapport à l'axe des ordonnées.
+
+> **Conclusion.** On a $f(4)=\boxed{9}$.`,
+    r`**Étape 1 — Vérifier le domaine de définition.**
+La fonction $f(x)=\frac{1}{x}$ est définie sur $\mathbb{R}^*=\mathbb{R}\setminus\{0\}$. Pour tout $x\ne 0$, on a $-x\ne 0$ : cet ensemble est symétrique par rapport à $0$.
+
+**Étape 2 — Calculer $f(-x)$.**
+Pour $x\ne 0$,
+$$f(-x)=\frac{1}{-x}=-\frac{1}{x}=-f(x).$$
+La fonction est donc impaire.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse car $f(-x)\ne f(x)$. C est fausse : le fait que $0$ n'appartienne pas au domaine n'empêche pas la parité, seule la symétrie de $D_f$ compte. D est fausse car $f$ n'est pas nulle. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « elle est impaire car $f(-x)=-f(x)$ ».`,
+    r`**Étape 1 — Remplacer $x$ par $-3$.**
+On a $f(x)=\frac{1}{x^2+1}$, donc
+$$f(-3)=\frac{1}{(-3)^2+1}=\frac{1}{9+1}=\frac{1}{10}=0{,}1.$$
+
+**Étape 2 — Contrôler par la parité.**
+La fonction $f$ est paire : $f(-x)=\frac{1}{(-x)^2+1}=\frac{1}{x^2+1}=f(x)$. On peut donc aussi calculer $f(3)=\frac{1}{3^2+1}=\frac{1}{10}$, ce qui confirme le résultat.
+
+**Étape 3 — Conclure.**
+La valeur exacte est $0{,}1$.
+
+> **Conclusion.** On a $f(-3)=\boxed{0.1}$.`,
+    r`**Étape 1 — Utiliser la parité pour chaque terme.**
+Comme $f$ est impaire, $f(-x)=-f(x)$ pour tout réel $x$. Ainsi
+$$f(-5)=-f(5)=-(-3)=3, \qquad f(-2)=-f(2)=-4.$$
+
+**Étape 2 — Additionner.**
+$$f(-5)+f(-2)=3+(-4)=-1.$$
+
+**Étape 3 — Vérifier.**
+On a bien $f(-5)=3$, opposé de $f(5)=-3$, et $f(-2)=-4$, opposé de $f(2)=4$. Les deux calculs sont indépendants : chaque valeur en un réel négatif est l'opposé de la valeur en le réel positif correspondant. La somme cherchée vaut donc $-1$.
+
+> **Conclusion.** On a $f(-5)+f(-2)=\boxed{-1}$.`,
+    r`**Étape 1 — Analyser A et B.**
+A : la fonction nulle $f(x)=0$ vérifie $f(-x)=0=f(x)$ et $f(-x)=0=-0=-f(x)$ : elle est à la fois paire et impaire. Vrai.
+B : si $f$ est impaire et $0\in D_f$, alors $f(-0)=-f(0)$, soit $f(0)=-f(0)$, donc $2f(0)=0$ et $f(0)=0$. Vrai.
+
+**Étape 2 — Analyser C.**
+C : $f(x)=\sqrt{x}$ est définie sur $[0\,;\,+\infty[$, qui n'est pas symétrique par rapport à $0$ (par exemple $-1$ n'est pas dans le domaine). Elle n'est ni paire ni impaire. Faux.
+
+**Étape 3 — Analyser D.**
+D : une fonction paire n'est pas forcément définie sur $\mathbb{R}$ ; il suffit que son domaine soit symétrique par rapport à $0$, comme $\mathbb{R}^*$ pour $f(x)=\frac{1}{x^2}$. Faux. Les affirmations vraies sont A et B.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La fonction nulle $x \mapsto 0$ est à la fois paire et impaire. » et la proposition B : « Si $f$ est impaire et si $0\in D_f$, alors $f(0)=0$. ».`,
+    r`**Étape 1 — Écrire la condition de parité.**
+La fonction $f(x)=(x+a)^2$ est définie sur $\mathbb{R}$, ensemble symétrique par rapport à $0$. Elle est paire si et seulement si, pour tout réel $x$,
+$$f(-x)=f(x) \iff (-x+a)^2=(x+a)^2.$$
+
+**Étape 2 — Développer et simplifier.**
+$$(a-x)^2-(a+x)^2=-4ax.$$
+La condition devient donc $-4ax=0$ pour tout réel $x$.
+
+**Étape 3 — Résoudre.**
+Cette égalité est vraie pour tout $x$ si et seulement si $a=0$. Pour $a=0$, on retrouve $f(x)=x^2$, qui est bien paire.
+
+> **Conclusion.** La valeur cherchée est $a=\boxed{0}$.`,
+    r`**Étape 1 — Vérifier le domaine.**
+La fonction $f(x)=\frac{x}{x^2+1}$ est définie sur $\mathbb{R}$, puisque $x^2+1>0$ pour tout réel $x$. Le domaine est symétrique par rapport à $0$.
+
+**Étape 2 — Calculer $f(-x)$.**
+Pour tout réel $x$,
+$$f(-x)=\frac{-x}{(-x)^2+1}=\frac{-x}{x^2+1}=-\frac{x}{x^2+1}=-f(x).$$
+La fonction $f$ vérifie donc $f(-x)=-f(x)$ : elle est impaire.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est exclue puisque $f(-x)=-f(x)$ et non $f(x)$ ; C est exclue pour la même raison ; D est exclue car $f$ n'est pas la fonction nulle (par exemple $f(1)=\frac{1}{2}\ne 0$). Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est impaire ».`,
+    r`**Étape 1 — Rappeler la définition.**
+Une fonction $f$ est paire ou impaire seulement si elle est définie sur un ensemble $D_f$ symétrique par rapport à $0$, c'est-à-dire tel que pour tout $x\in D_f$, on ait $-x\in D_f$.
+
+**Étape 2 — Expliquer pourquoi.**
+Sans cette condition, l'égalité $f(-x)=f(x)$ ou $f(-x)=-f(x)$ n'a pas de sens pour certains $x$ du domaine : par exemple, pour $f(x)=\sqrt{x}$ définie sur $[0\,;\,+\infty[$, le nombre $-x$ n'est pas dans le domaine lorsque $x>0$.
+
+**Étape 3 — Conclure.**
+La condition de symétrie du domaine est donc indispensable : l'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Remplacer $x$ par $-3$.**
+Pour $f(x)=(x-1)^2-(x+1)^2$, on a
+$$f(-3)=(-3-1)^2-(-3+1)^2=(-4)^2-(-2)^2.$$
+
+**Étape 2 — Calculer.**
+$$f(-3)=16-4=12.$$
+
+**Étape 3 — Vérifier par une simplification.**
+On peut développer : $(x-1)^2-(x+1)^2=(x^2-2x+1)-(x^2+2x+1)=-4x$. Ainsi $f(-3)=-4 \times (-3)=12$, ce qui confirme le résultat. La fonction $f(x)=-4x$ est d'ailleurs impaire.
+
+> **Conclusion.** On a $f(-3)=\boxed{12}$.`,
+    r`**Étape 1 — Analyser A et B.**
+A : $f(x)=x^4-3x^2+1$ ne contient que des puissances paires, donc $f(-x)=x^4-3x^2+1=f(x)$ : $f$ est paire. Vraie.
+B : $f(x)=x^3-2x$ vérifie $f(-x)=-x^3+2x=-(x^3-2x)=-f(x)$ : $f$ est impaire, donc pas paire. Fausse.
+
+**Étape 2 — Analyser C.**
+C : $f(x)=\lvert x \rvert+1$ vérifie $f(-x)=\lvert -x \rvert+1=\lvert x \rvert+1=f(x)$ : $f$ est paire. Vraie.
+
+**Étape 3 — Analyser D.**
+D : on a déjà vu que $f(x)=\frac{x}{x^2+1}$ vérifie $f(-x)=-f(x)$ : elle est impaire. Fausse. Les fonctions paires sont A et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f(x)=x^4-3x^2+1$ » et la proposition C : « $f(x)=\lvert x \rvert+1$ ».`,
+    r`**Étape 1 — Traduire la parité en équation.**
+La fonction $f(x)=x^2+mx+3$ est définie sur $\mathbb{R}$. Elle est paire si et seulement si, pour tout réel $x$,
+$$f(-x)=f(x) \iff x^2-mx+3=x^2+mx+3.$$
+
+**Étape 2 — Simplifier.**
+En retranchant $x^2+3$ des deux côtés, on obtient $-mx=mx$, soit $2mx=0$ pour tout réel $x$. La seule valeur possible est donc $m=0$.
+
+**Étape 3 — Calculer $f(2)$.**
+Avec $m=0$, on a $f(x)=x^2+3$, donc
+$$f(2)=2^2+3=4+3=7.$$
+
+> **Conclusion.** On a $f(2)=\boxed{7}$.`,
+    r`**Étape 1 — Calculer $f(-x)$.**
+Pour $f(x)=(x-2)^2+(x+2)^2$,
+$$f(-x)=(-x-2)^2+(-x+2)^2=(x+2)^2+(x-2)^2=f(x).$$
+La fonction $f$ est donc paire.
+
+**Étape 2 — Vérifier qu'elle n'est pas impaire.**
+On a $f(0)=(-2)^2+2^2=4+4=8\ne 0$. Si $f$ était impaire, on aurait $f(0)=0$ ; ce n'est pas le cas. Elle n'est donc pas à la fois paire et impaire.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et C sont exclues ; B est exclue car $f(-x)=f(x)$. Seule la proposition D convient. On peut aussi développer : $f(x)=2x^2+8$, qui ne contient que des puissances paires.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f$ est paire ».`,
+    r`**Étape 1 — Utiliser la définition d'une fonction impaire en $0$.**
+La fonction $f$ est impaire et définie sur $\mathbb{R}$, donc $0$ appartient à son domaine et
+$$f(-0)=-f(0), \qquad \text{donc } f(0)=-f(0).$$
+
+**Étape 2 — Résoudre.**
+L'égalité $f(0)=-f(0)$ équivaut à $2f(0)=0$, donc $f(0)=0$.
+
+**Étape 3 — Interpréter graphiquement.**
+Le point de $\mathcal{C}_f$ d'abscisse $0$ a pour ordonnée $f(0)=0$ : c'est l'origine $O(0\,;\,0)$. La courbe passe bien par l'origine.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Montrer que $f$ est impaire.**
+Pour $f(x)=x^5-3x^3+x$ et pour tout réel $x$,
+$$f(-x)=(-x)^5-3(-x)^3+(-x)=-x^5+3x^3-x=-f(x).$$
+La fonction $f$ est donc impaire.
+
+**Étape 2 — Calculer $f(2)$.**
+$$f(2)=2^5-3 \times 2^3+2=32-24+2=10.$$
+
+**Étape 3 — Utiliser l'imparité.**
+Comme $f$ est impaire, $f(-2)=-f(2)=-10$. On peut vérifier directement : $(-2)^5-3(-2)^3+(-2)=-32+24-2=-10$.
+
+> **Conclusion.** On a $f(-2)=\boxed{-10}$.`,
+    r`**Étape 1 — Analyser A et B.**
+A : $f(-x)=(-x)^2-4=x^2-4=f(x)$, donc $f$ est paire. Vraie.
+B : $g(-x)=(-x)^3-4(-x)=-x^3+4x=-(x^3-4x)=-g(x)$, donc $g$ est impaire. Vraie.
+
+**Étape 2 — Analyser C.**
+C : $h(-x)=f(-x)g(-x)=f(x)\times(-g(x))=-f(x)g(x)=-h(x)$. Le produit $h$ est impair, et non pair. Fausse.
+
+**Étape 3 — Analyser D.**
+D : calculons $(f+g)(1)=f(1)+g(1)=-3+(-3)=-6$ et $(f+g)(-1)=f(-1)+g(-1)=-3+3=0$. Comme $0\ne -(-6)$, la somme n'est pas impaire. Fausse. Les affirmations vraies sont A et B.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f$ est paire. » et la proposition B : « $g$ est impaire. ».`,
+  ],
+  "2nde-variations-p7-s1": [
+    r`**Étape 1 — Rappeler l'interprétation graphique de la parité.**
+Si $f$ est paire, alors pour tout $x$ de $D_f$, $f(-x)=f(x)$. Les points $M(x\,;\,f(x))$ et $M'(-x\,;\,f(x))$ ont la même ordonnée et des abscisses opposées.
+
+**Étape 2 — Identifier la symétrie.**
+Le milieu du segment $[MM']$ a pour coordonnées $(0\,;\,f(x))$ : il appartient à l'axe des ordonnées, et le segment est horizontal, donc perpendiculaire à cet axe. $M$ et $M'$ sont symétriques par rapport à l'axe des ordonnées.
+
+**Étape 3 — Éliminer les autres propositions.**
+La symétrie par rapport à l'origine correspond aux fonctions impaires ; l'axe des abscisses ou la droite $y=x$ ne traduisent pas la parité. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « l'axe des ordonnées ».`,
+    r`**Étape 1 — Utiliser la symétrie de la courbe.**
+La courbe $\mathcal{C}_f$ est symétrique par rapport à l'axe des ordonnées. Le symétrique du point $M(3\,;\,5)$ par rapport à cet axe est le point $M'(-3\,;\,5)$.
+
+**Étape 2 — En déduire l'appartenance.**
+Par symétrie de la courbe, $M'\in\mathcal{C}_f$. Le point de $\mathcal{C}_f$ d'abscisse $-3$ a donc pour ordonnée $5$.
+
+**Étape 3 — Vérifier.**
+On a bien $f(3)=f(-3)=5$ : la fonction est paire. Les deux points ont des abscisses opposées et la même ordonnée.
+
+> **Conclusion.** L'ordonnée cherchée est $\boxed{5}$.`,
+    r`**Étape 1 — Rappeler le cas impair.**
+Si $f$ est impaire, alors pour tout $x$ de $D_f$, $f(-x)=-f(x)$. Le point $M(x\,;\,f(x))$ et le point $M'(-x\,;\,-f(x))$ sont symétriques par rapport à l'origine $O$.
+
+**Étape 2 — Identifier la symétrie.**
+Une courbe symétrique par rapport à l'axe des ordonnées correspond à une fonction paire ($f(-x)=f(x)$), et non impaire. Ici, $M$ et $M'$ ont des ordonnées opposées, et non égales.
+
+**Étape 3 — Conclure.**
+La courbe d'une fonction impaire est symétrique par rapport à l'origine, pas par rapport à l'axe des ordonnées. L'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Construire le symétrique.**
+Le symétrique du point $A(2\,;\,-7)$ par rapport à l'origine $O$ est le point $A'$ de coordonnées $(-2\,;\,7)$ : on change les signes des deux coordonnées.
+
+**Étape 2 — Relier à la parité.**
+La fonction $f$ est impaire, donc sa courbe est symétrique par rapport à $O$. Par conséquent, $A'$ appartient aussi à $\mathcal{C}_f$.
+
+**Étape 3 — Répondre à la question.**
+Le point symétrique est $A'(-2\,;\,7)$ ; son ordonnée vaut donc $7$.
+
+> **Conclusion.** L'ordonnée du point symétrique est $\boxed{7}$.`,
+    r`**Étape 1 — Utiliser la symétrie de la courbe.**
+La fonction $f$ est paire, donc sa courbe $\mathcal{C}_f$ est symétrique par rapport à l'axe des ordonnées.
+
+**Étape 2 — Construire le point symétrique.**
+Le symétrique de $M(-4\,;\,3)$ par rapport à l'axe des ordonnées est le point de coordonnées $(4\,;\,3)$ : on change le signe de l'abscisse et on conserve l'ordonnée. Ce point appartient à $\mathcal{C}_f$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B et C changent le signe de l'ordonnée, ce qui correspondrait à une autre symétrie ; D échange les coordonnées. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $(4\,;\,3)$ ».`,
+    r`**Étape 1 — Exploiter la parité de $f$.**
+La fonction $f$ est paire, donc $f(-x)=f(x)$ pour tout réel $x$. Sa courbe est symétrique par rapport à l'axe des ordonnées.
+
+**Étape 2 — Calculer chaque terme.**
+Le point $A(-2\,;\,5)$ appartient à $\mathcal{C}_f$, donc $f(-2)=5$, et par parité $f(2)=f(-2)=5$.
+Le point $B(1\,;\,-3)$ appartient à $\mathcal{C}_f$, donc $f(1)=-3$, et par parité $f(-1)=f(1)=-3$.
+
+**Étape 3 — Additionner.**
+$$f(2)+f(-1)=5+(-3)=2.$$
+
+> **Conclusion.** On a $f(2)+f(-1)=\boxed{2}$.`,
+    r`**Étape 1 — Rappeler la symétrie pour une fonction impaire.**
+Si $f$ est impaire, sa courbe est symétrique par rapport à l'origine $O$. Le symétrique d'un point $M(a\,;\,b)$ par rapport à $O$ a pour coordonnées $(-a\,;\,-b)$.
+
+**Étape 2 — Vérifier avec la parité.**
+On a $f(-a)=-f(a)=-b$. Le point $(-a\,;\,-b)$ appartient donc bien à $\mathcal{C}_f$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A correspond à la symétrie par rapport à l'axe des abscisses ; B à la symétrie par rapport à l'axe des ordonnées ; D échange les coordonnées. Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(-a\,;\,-b)$ ».`,
+    r`**Étape 1 — Utiliser la définition d'une fonction paire.**
+Si $f$ est paire, alors pour tout réel $x$, $f(-x)=f(x)$.
+
+**Étape 2 — Comparer les points.**
+Le point $M$ a pour coordonnées $(x\,;\,f(x))$ et le point $M'$ a pour coordonnées $(-x\,;\,f(x))$. Leurs ordonnées sont égales et leurs abscisses sont opposées.
+
+**Étape 3 — Identifier la symétrie.**
+Le milieu de $[MM']$ est $(0\,;\,f(x))$, situé sur l'axe des ordonnées, et le segment $[MM']$ est horizontal. Les deux points sont donc symétriques par rapport à l'axe des ordonnées. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Exploiter la parité de $f$.**
+La fonction $f$ est paire, donc $f(-x)=f(x)$ pour tout réel $x$.
+
+**Étape 2 — Calculer chaque terme.**
+Comme $A(2\,;\,7)\in\mathcal{C}_f$, on a $f(2)=7$, donc $f(-2)=f(2)=7$.
+Comme $B(-3\,;\,1)\in\mathcal{C}_f$, on a $f(-3)=1$, donc $f(3)=f(-3)=1$.
+
+**Étape 3 — Calculer la différence.**
+$$f(-2)-f(3)=7-1=6.$$
+Les symétriques de $A$ et $B$ par rapport à l'axe des ordonnées sont $(-2\,;\,7)$ et $(3\,;\,1)$, ce qui redonne bien $f(-2)=7$ et $f(3)=1$.
+
+> **Conclusion.** On a $f(-2)-f(3)=\boxed{6}$.`,
+    r`**Étape 1 — Analyser A et B.**
+A : si $f$ est paire, $f(-x)=f(x)$. Les points $M(x\,;\,f(x))$ et $M'(-x\,;\,f(x))$ ont des abscisses opposées et la même ordonnée : ils sont symétriques par rapport à l'axe des ordonnées. Vrai.
+B : si $f$ est impaire, $f(-x)=-f(x)$. Le point $M'(-x\,;\,-f(x))$ a des coordonnées opposées à celles de $M(x\,;\,f(x))$ : ils sont symétriques par rapport à l'origine. Vrai.
+
+**Étape 2 — Analyser C.**
+C : une fonction impaire donne une symétrie par rapport à l'origine, pas par rapport à l'axe des abscisses. Faux.
+
+**Étape 3 — Analyser D.**
+D : une fonction paire donne une symétrie par rapport à l'axe des ordonnées, pas par rapport à l'origine. Faux. Les affirmations vraies sont A et B.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est paire, les points $M(x\,;\,f(x))$ et $M'(-x\,;\,f(x))$ sont symétriques par rapport à l'axe des ordonnées. » et la proposition B : « Si $f$ est impaire, les points $M(x\,;\,f(x))$ et $M'(-x\,;\,-f(x))$ sont symétriques par rapport à l'origine. ».`,
+    r`**Étape 1 — Exploiter l'imparité de $f$.**
+La fonction $f$ est impaire, donc $f(-x)=-f(x)$ pour tout réel $x$. Sa courbe est symétrique par rapport à l'origine.
+
+**Étape 2 — Calculer chaque terme.**
+On sait que $f(-4)=3$, donc $f(4)=-f(-4)=-3$.
+On sait que $f(1)=-2$, donc $f(-1)=-f(1)=2$.
+
+**Étape 3 — Additionner.**
+$$f(4)+f(-1)=(-3)+2=-1.$$
+Les points $(4\,;\,-3)$ et $(-1\,;\,2)$ sont les symétriques par rapport à $O$ des points de $\mathcal{C}_f$ d'abscisses $-4$ et $1$.
+
+> **Conclusion.** On a $f(4)+f(-1)=\boxed{-1}$.`,
+    r`**Étape 1 — Identifier la parité de $f$.**
+La courbe de $f$ est symétrique par rapport à l'origine $O$. C'est l'interprétation graphique du fait que $f$ est impaire : pour tout réel $x$, $f(-x)=-f(x)$.
+
+**Étape 2 — Appliquer en $x=0$.**
+Comme $f$ est définie sur $\mathbb{R}$, on peut remplacer $x$ par $0$ :
+$$f(-0)=-f(0), \quad\text{soit}\quad f(0)=-f(0).$$
+
+**Étape 3 — Résoudre.**
+L'égalité $f(0)=-f(0)$ donne $2f(0)=0$, donc $f(0)=0$. La courbe passe donc par l'origine. B, C et D sont exclues.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f(0)=0$ ».`,
+    r`**Étape 1 — Traduire la symétrie en égalité.**
+Si $\mathcal{C}_f$ est symétrique par rapport à l'axe des ordonnées, alors pour tout $x$ de $D_f$, le point $M(x\,;\,f(x))$ a pour symétrique $M'(-x\,;\,f(x))$ sur la courbe.
+
+**Étape 2 — En déduire la parité.**
+Le point $M'$ appartenant à $\mathcal{C}_f$ a pour ordonnée $f(-x)$. Or son ordonnée vaut aussi $f(x)$. Donc $f(-x)=f(x)$ pour tout $x\in D_f$, ce qui signifie que $f$ est paire.
+
+**Étape 3 — Conclure.**
+La symétrie de la courbe par rapport à l'axe des ordonnées équivaut à la parité de $f$ : l'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Utiliser l'imparité de $f$.**
+La fonction $f$ est impaire, donc $f(-x)=-f(x)$ pour tout réel $x$.
+
+**Étape 2 — Déterminer les points demandés.**
+Comme $A(-2\,;\,3)\in\mathcal{C}_f$, on a $f(-2)=3$, donc $f(2)=-f(-2)=-3$. Le point $(2\,;\,-3)$ appartient à $\mathcal{C}_f$.
+Comme $B(4\,;\,-5)\in\mathcal{C}_f$, on a $f(4)=-5$, donc $f(-4)=-f(4)=5$. Le point $(-4\,;\,5)$ appartient à $\mathcal{C}_f$.
+
+**Étape 3 — Additionner les ordonnées.**
+$$(-3)+5=2.$$
+
+> **Conclusion.** La somme cherchée est $\boxed{2}$.`,
+    r`**Étape 1 — Traduire la symétrie.**
+La courbe est symétrique par rapport à l'axe des ordonnées : si $(x\,;\,y)\in\mathcal{C}_f$, alors $(-x\,;\,y)\in\mathcal{C}_f$.
+
+**Étape 2 — Construire les points symétriques.**
+Le symétrique de $(2\,;\,7)$ est $(-2\,;\,7)$ : ce point appartient à $\mathcal{C}_f$.
+Le symétrique de $(-5\,;\,-1)$ est $(5\,;\,-1)$ : ce point appartient à $\mathcal{C}_f$.
+
+**Étape 3 — Éliminer les autres propositions.**
+C et D modifient le signe de l'ordonnée, ce qui ne correspond pas à la symétrie par rapport à l'axe des ordonnées. Les points qui conviennent sont A et B.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(-2\,;\,7)$ » et la proposition B : « $(5\,;\,-1)$ ».`,
+    r`**Étape 1 — Exploiter la parité de $f$.**
+La fonction $f$ est paire, donc pour tout réel $x$ de $[-4\,;\,4]$, on a $f(-x)=f(x)$. Sa courbe est symétrique par rapport à l'axe des ordonnées.
+
+**Étape 2 — Transporter le maximum.**
+Sur $[0\,;\,4]$, le maximum vaut $6$ et il est atteint en $x=2$, donc $f(2)=6$. Par parité, $f(-2)=f(2)=6$. Le maximum sur $[-4\,;\,4]$ est donc aussi atteint en $x=-2$.
+
+**Étape 3 — Vérifier.**
+Les valeurs prises sur $[-4\,;\,0]$ sont les mêmes que celles prises sur $[0\,;\,4]$, dans l'ordre inverse : le maximum global reste $6$, atteint en $2$ et en $-2$.
+
+> **Conclusion.** Le maximum est aussi atteint en $x=\boxed{-2}$.`,
+    r`**Étape 1 — Montrer que $g$ est paire.**
+Pour tout réel $x$,
+$$g(-x)=f(-x)+2.$$
+Comme $f$ est paire, $f(-x)=f(x)$, donc
+$$g(-x)=f(x)+2=g(x).$$
+
+**Étape 2 — Interpréter graphiquement.**
+La fonction $g$ vérifie $g(-x)=g(x)$ pour tout réel $x$ : elle est paire. Sa courbe est donc symétrique par rapport à l'axe des ordonnées. Ajouter $2$ translate la courbe verticalement, ce qui ne modifie pas la symétrie par rapport à l'axe des ordonnées.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse car $g$ n'est pas impaire ; B est fausse car la relation écrite est celle d'une fonction impaire ; C est fausse car la translation verticale conserve la symétrie. Seule la proposition D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Oui, car $g(-x)=f(-x)+2=f(x)+2=g(x)$. ».`,
+    r`**Étape 1 — Rappeler la symétrie graphique.**
+Si $f$ est impaire, alors pour tout $x$, $f(-x)=-f(x)$, et les points $M(x\,;\,f(x))$ et $M'(-x\,;\,-f(x))$ sont symétriques par rapport à l'origine $O$.
+
+**Étape 2 — Comparer avec l'axe des abscisses.**
+La symétrie par rapport à l'axe des abscisses transformerait $(x\,;\,y)$ en $(x\,;\,-y)$, à abscisse inchangée. Or la symétrie par rapport à $O$ transforme $(x\,;\,y)$ en $(-x\,;\,-y)$ : l'abscisse change aussi de signe, sauf en $x=0$.
+
+**Étape 3 — Conclure.**
+La courbe d'une fonction impaire est symétrique par rapport à l'origine, pas par rapport à l'axe des abscisses. L'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Exploiter la parité de $f$.**
+La fonction $f$ est paire, donc $f(-x)=f(x)$ pour tout réel $x$. En particulier, la courbe est symétrique par rapport à l'axe des ordonnées.
+
+**Étape 2 — Calculer chaque terme.**
+Le point $A(-4\,;\,1)$ appartient à $\mathcal{C}_f$, donc $f(-4)=1$ et $f(4)=f(-4)=1$.
+Le point $B(2\,;\,-3)$ appartient à $\mathcal{C}_f$, donc $f(2)=-3$ et $f(-2)=f(2)=-3$.
+
+**Étape 3 — Additionner.**
+$$f(-2)+f(4)=(-3)+1=-2.$$
+
+> **Conclusion.** On a $f(-2)+f(4)=\boxed{-2}$.`,
+    r`**Étape 1 — Interpréter la symétrie par rapport à l'origine.**
+La courbe de $f$ est symétrique par rapport à $O$. Pour tout réel $x$, le point $M(x\,;\,f(x))$ a pour symétrique $M'(-x\,;\,-f(x))$, qui appartient aussi à $\mathcal{C}_f$. Donc $f(-x)=-f(x)$ : $f$ est impaire. A et B sont vraies.
+
+**Étape 2 — Analyser C.**
+C : si $A(2\,;\,3)\in\mathcal{C}_f$, son symétrique par rapport à $O$ est $(-2\,;\,-3)$, et non $(-2\,;\,3)$. Le point $(-2\,;\,3)$ correspondrait à une symétrie par rapport à l'axe des ordonnées. C est fausse.
+
+**Étape 3 — Analyser D.**
+D : une courbe symétrique par rapport à l'axe des ordonnées correspond à une fonction paire, ce qui n'est pas le cas ici. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f$ est impaire. » et la proposition B : « Pour tout réel $x$, $f(-x)=-f(x)$. ».`,
+  ],
+  "2nde-variations-p7-s2": [
+    r`**Étape 1 — Énoncer le théorème pour une fonction paire.**
+Si $f$ est paire et croissante sur $[0\,;\,+\infty[$, alors $f$ est décroissante sur $]-\infty\,;\,0]$.
+
+**Étape 2 — Comprendre le changement de sens.**
+En effet, si $a<b\le 0$, alors $0\le -b<-a$. La croissance sur $[0\,;\,+\infty[$ donne $f(-b)\le f(-a)$, et la parité donne $f(b)\le f(a)$ : les inégalités sont renversées.
+
+**Étape 3 — Conclure.**
+La fonction $f$ est donc décroissante sur $]-\infty\,;\,0]$.
+
+> **Conclusion.** La fonction $f$ est « décroissante » sur $]-\infty\,;\,0]$.`,
+    r`**Étape 1 — Énoncer le théorème pour une fonction impaire.**
+Si $f$ est impaire, la courbe de $f$ est symétrique par rapport à l'origine : les variations sur $]-\infty\,;\,0]$ ont le même sens que sur $[0\,;\,+\infty[$.
+
+**Étape 2 — Appliquer aux données.**
+Ici, $f$ est décroissante sur $[0\,;\,+\infty[$. Le théorème affirme donc que $f$ est également décroissante sur $]-\infty\,;\,0]$. Vérifions-le : pour $a<b\le 0$, on a $0\le -b<-a$, donc $f(-b)\le f(-a)$ ; comme $f$ est impaire, $-f(b)\le -f(a)$, soit $f(b)\ge f(a)$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est le cas d'une fonction paire décroissante ; C et D ne correspondent pas au théorème. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est décroissante sur $]-\infty\,;\,0]$ ».`,
+    r`**Étape 1 — Utiliser l'imparité.**
+La fonction $f$ est impaire, donc pour tout réel $x$, $f(-x)=-f(x)$. En particulier, pour $x=5$ :
+$$f(-5)=-f(5).$$
+
+**Étape 2 — Remplacer par la valeur connue.**
+On sait que $f(5)=3$, donc $f(-5)=-3$.
+
+**Étape 3 — Vérifier la cohérence.**
+La fonction est décroissante sur $[0\,;\,+\infty[$ et $f(2)=7>3=f(5)$, ce qui est cohérent avec $2<5$. Sur $]-\infty\,;\,0]$, elle est encore décroissante : $-5<-2$ donne $f(-5)=-3<7=f(-2)$.
+
+> **Conclusion.** On a $f(-5)=\boxed{-3}$.`,
+    r`**Étape 1 — Énoncer le théorème pour une fonction paire.**
+Si $f$ est paire et décroissante sur $[0\,;\,+\infty[$, alors $f$ est croissante sur $]-\infty\,;\,0]$.
+
+**Étape 2 — Justifier le changement de sens.**
+Soit $a<b\le 0$. Alors $0\le -b<-a$. Comme $f$ est décroissante sur $[0\,;\,+\infty[$, on obtient $f(-b)\ge f(-a)$. Or $f$ est paire, donc $f(b)\ge f(a)$ : les inégalités sont renversées, $f$ est croissante sur $]-\infty\,;\,0]$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B est le cas d'une fonction impaire décroissante ; C et D ne sont pas prévues par le théorème. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f$ est croissante sur $]-\infty\,;\,0]$ ».`,
+    r`**Étape 1 — Rappeler la démarche.**
+Quand une fonction est paire (ou impaire), on peut limiter l'étude à $[0\,;\,+\infty[$, puis compléter le tableau de variations par symétrie. Pour une fonction paire définie sur $\mathbb{R}$, il suffit donc d'étudier les variations sur $[0\,;\,+\infty[$.
+
+**Étape 2 — Préciser le cas d'une fonction paire.**
+Si $f$ est croissante sur $[0\,;\,+\infty[$, elle est décroissante sur $]-\infty\,;\,0]$ ; si elle est décroissante sur $[0\,;\,+\infty[$, elle est croissante sur $]-\infty\,;\,0]$. Le sens est renversé.
+
+**Étape 3 — Conclure.**
+L'affirmation est bien la remarque du cours : elle est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Utiliser la parité.**
+La fonction $f$ est paire, donc $f(-x)=f(x)$ pour tout réel $x$. En particulier,
+$$f(-5)=f(5)=4 \quad\text{et}\quad f(-2)=f(2)=1.$$
+
+**Étape 2 — Calculer la différence.**
+$$f(-5)-f(-2)=4-1=3.$$
+
+**Étape 3 — Contrôler avec les variations.**
+Sur $]-\infty\,;\,0]$, la fonction $f$ est décroissante (car paire et croissante sur $[0\,;\,+\infty[$). Comme $-5<-2$, on doit avoir $f(-5)\ge f(-2)$, soit $4\ge 1$ : c'est cohérent.
+
+> **Conclusion.** On a $f(-5)-f(-2)=\boxed{3}$.`,
+    r`**Étape 1 — Identifier la parité de $f$.**
+La fonction $f(x)=x^3$ vérifie $f(-x)=(-x)^3=-x^3=-f(x)$ : elle est impaire.
+
+**Étape 2 — Appliquer le théorème de réduction.**
+Si $f$ est impaire et croissante sur $[0\,;\,+\infty[$, alors $f$ est aussi croissante sur $]-\infty\,;\,0]$ : pour une fonction impaire, le sens de variation est conservé par symétrie par rapport à l'origine.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et D contredisent le théorème appliqué à la fonction cube, dont la courbe est symétrique par rapport à l'origine ; B est exclue car le théorème donne une réponse certaine. Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ est croissante sur $]-\infty\,;\,0]$ ».`,
+    r`**Étape 1 — Énoncer le théorème pour une fonction paire.**
+Si $f$ est paire et décroissante sur $[0\,;\,+\infty[$, alors $f$ est croissante sur $]-\infty\,;\,0]$.
+
+**Étape 2 — Vérifier par le calcul.**
+Soit $a<b\le 0$. Alors $0\le -b<-a$. Comme $f$ est décroissante sur $[0\,;\,+\infty[$, on a $f(-b)\ge f(-a)$. Par parité, $f(b)=f(-b)$ et $f(a)=f(-a)$, donc $f(b)\ge f(a)$ : $f$ est bien croissante sur $]-\infty\,;\,0]$.
+
+**Étape 3 — Conclure.**
+L'affirmation correspond exactement au théorème : elle est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Utiliser la parité.**
+La fonction $f$ est paire, donc $f(-x)=f(x)$ pour tout réel $x$. Ainsi,
+$$f(-4)=f(4)=2 \quad\text{et}\quad f(-1)=f(1)=8.$$
+
+**Étape 2 — Calculer la différence.**
+$$f(-4)-f(-1)=2-8=-6.$$
+
+**Étape 3 — Contrôler avec les variations.**
+Sur $]-\infty\,;\,0]$, $f$ est croissante (car paire et décroissante sur $[0\,;\,+\infty[$). Comme $-4<-1$, on doit avoir $f(-4)\le f(-1)$, soit $2\le 8$ : c'est cohérent.
+
+> **Conclusion.** On a $f(-4)-f(-1)=\boxed{-6}$.`,
+    r`**Étape 1 — Analyser A et B.**
+A : si $f$ est paire et croissante sur $[0\,;\,+\infty[$, les inégalités sont renversées sur $]-\infty\,;\,0]$ : $f$ y est décroissante. Vraie.
+B : si $f$ est impaire et croissante sur $[0\,;\,+\infty[$, le sens est conservé sur $]-\infty\,;\,0]$ : $f$ y est croissante. Vraie.
+
+**Étape 2 — Analyser C.**
+C : si $f$ est impaire et décroissante sur $[0\,;\,+\infty[$, elle reste décroissante sur $]-\infty\,;\,0]$, comme le montre la fonction cube ou la fonction inverse. Fausse.
+
+**Étape 3 — Analyser D.**
+D : si $f$ est paire et décroissante sur $[0\,;\,+\infty[$, elle est croissante (et non décroissante) sur $]-\infty\,;\,0]$. Fausse. Les affirmations vraies sont A et B.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est paire et croissante sur $[0\,;\,+\infty[$, alors $f$ est décroissante sur $]-\infty\,;\,0]$. » et la proposition B : « Si $f$ est impaire et croissante sur $[0\,;\,+\infty[$, alors $f$ est croissante sur $]-\infty\,;\,0]$. ».`,
+    r`**Étape 1 — Réduire le domaine d'étude.**
+La fonction $f(x)=3-x^2$ est paire et strictement décroissante sur $[0\,;\,+\infty[$. D'après le théorème, elle est strictement croissante sur $]-\infty\,;\,0]$.
+
+**Étape 2 — Localiser le maximum.**
+Sur $[0\,;\,+\infty[$, $f$ décroît à partir de $f(0)=3$, donc $f(x)\le f(0)$ pour $x\ge 0$. Sur $]-\infty\,;\,0]$, $f$ croît jusqu'à $f(0)$, donc $f(x)\le f(0)$ pour $x\le 0$. Le maximum global est donc atteint en $0$.
+
+**Étape 3 — Calculer.**
+$$f(0)=3-0^2=3.$$
+
+> **Conclusion.** Le maximum global est $\boxed{3}$.`,
+    r`**Étape 1 — Traduire les données avec la parité.**
+La fonction $f$ est paire, donc $f(-1)=f(1)=2$ et $f(-3)=f(3)=6$. Ainsi $f(1)=2$ et $f(3)=6$.
+
+**Étape 2 — Encadrer $f(2)$.**
+Comme $f$ est croissante sur $[0\,;\,+\infty[$ et que $1<2<3$, on a
+$$f(1)\le f(2)\le f(3), \quad\text{soit}\quad 2\le f(2)\le 6.$$
+
+**Étape 3 — Revenir à $f(-2)$.**
+La parité donne $f(-2)=f(2)$. Donc $2\le f(-2)\le 6$. A et B sont des inégalités trop restrictives ; C est un encadrement avec un signe erroné. Seule la proposition D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $2\le f(-2)\le 6$ ».`,
+    r`**Étape 1 — Rappeler l'hypothèse du théorème.**
+Le théorème de réduction du domaine d'étude s'applique à une fonction $f$ définie sur un ensemble $D_f$ symétrique par rapport à $0$, c'est-à-dire tel que pour tout $x\in D_f$, on ait $-x\in D_f$.
+
+**Étape 2 — Expliquer l'importance de cette condition.**
+C'est cette symétrie qui permet de comparer $f(x)$ et $f(-x)$ pour tout $x$ du domaine. Par exemple, pour $f(x)=\sqrt{x}$ définie sur $[0\,;\,+\infty[$, le domaine n'est pas symétrique : on ne peut pas parler de parité ni appliquer le théorème.
+
+**Étape 3 — Conclure.**
+La vérification préalable de la symétrie de $D_f$ est indispensable : l'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Utiliser l'imparité.**
+La fonction $f$ est impaire, donc $f(-x)=-f(x)$. Ainsi,
+$$f(-4)=-f(4)=-2 \quad\text{et}\quad f(-1)=-f(1)=3.$$
+
+**Étape 2 — Calculer la différence.**
+$$f(-4)-f(-1)=(-2)-3=-5.$$
+
+**Étape 3 — Contrôler avec les variations.**
+Sur $]-\infty\,;\,0]$, $f$ est croissante (car impaire et croissante sur $[0\,;\,+\infty[$). Comme $-4<-1$, on doit avoir $f(-4)\le f(-1)$, soit $-2\le 3$ : c'est cohérent.
+
+> **Conclusion.** On a $f(-4)-f(-1)=\boxed{-5}$.`,
+    r`**Étape 1 — Analyser A et B.**
+A : $f(x)=x^2$ est paire, définie sur $\mathbb{R}$ : on peut étudier ses variations sur $[0\,;\,+\infty[$ puis compléter par symétrie par rapport à l'axe des ordonnées. A convient.
+B : $f(x)=x^3$ est impaire, définie sur $\mathbb{R}$ : on étudie ses variations sur $[0\,;\,+\infty[$ puis on complète par symétrie par rapport à l'origine. B convient.
+
+**Étape 2 — Analyser C.**
+C : $f(x)=x^2+x$ n'est ni paire ni impaire : par exemple $f(-1)=0$ et $f(1)=2$. On ne peut pas réduire l'étude à $[0\,;\,+\infty[$ par symétrie. C est exclue.
+
+**Étape 3 — Analyser D.**
+D : $f(x)=\frac{1}{x^2+1}$ est paire car $f(-x)=\frac{1}{(-x)^2+1}=f(x)$, et définie sur $\mathbb{R}$. D convient. Les fonctions qui conviennent sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f(x)=x^2$ », la proposition B : « $f(x)=x^3$ » et la proposition D : « $f(x)=\frac{1}{x^2+1}$ ».`,
+    r`**Étape 1 — Utiliser la parité.**
+La fonction $f$ est paire, donc $f(-x)=f(x)$. En particulier,
+$$f(-3)=f(3)=2,\quad f(-2)=f(2)=5,\quad f(-1)=f(1)=9.$$
+
+**Étape 2 — Additionner.**
+$$f(-3)+f(-2)+f(-1)=2+5+9=16.$$
+
+**Étape 3 — Contrôler avec les variations.**
+Sur $]-\infty\,;\,0]$, $f$ est croissante (car paire et décroissante sur $[0\,;\,+\infty[$). On vérifie bien : $-3<-2<-1$ et $2\le 5\le 9$. Le résultat est cohérent.
+
+> **Conclusion.** On a $f(-3)+f(-2)+f(-1)=\boxed{16}$.`,
+    r`**Étape 1 — Encadrer $f(2)$ sur $[0\,;\,+\infty[$.**
+La fonction $f$ est croissante sur $[0\,;\,+\infty[$ et $1<2<4$, donc
+$$f(1)\le f(2)\le f(4), \quad\text{soit}\quad -2\le f(2)\le 6.$$
+
+**Étape 2 — Passer à $f(-2)$ par imparité.**
+Comme $f$ est impaire, $f(-2)=-f(2)$. En multipliant l'encadrement par $-1$, les inégalités sont renversées :
+$$-6\le f(-2)\le 2.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A est l'encadrement de $f(2)$ (cas d'une fonction paire) ; C et D sont incompatibles avec l'encadrement obtenu. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-6\le f(-2)\le 2$ ».`,
+    r`**Étape 1 — Énoncer le théorème pour une fonction impaire.**
+Si $f$ est impaire, le sens de variation est conservé : si $f$ est décroissante sur $[0\,;\,+\infty[$, alors $f$ est décroissante sur $]-\infty\,;\,0]$, et non croissante.
+
+**Étape 2 — Vérifier par le calcul.**
+Soit $a<b\le 0$. Alors $0\le -b<-a$. La décroissance sur $[0\,;\,+\infty[$ donne $f(-b)\ge f(-a)$. Comme $f$ est impaire, $-f(b)\ge -f(a)$, donc en multipliant par $-1$ : $f(b)\le f(a)$. Ainsi $f$ est décroissante sur $]-\infty\,;\,0]$.
+
+**Étape 3 — Conclure.**
+L'affirmation est fausse : la fonction reste décroissante sur $]-\infty\,;\,0]$.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Utiliser l'imparité.**
+La fonction $f$ est impaire, donc $f(-x)=-f(x)$. En particulier,
+$$f(-5)=-f(5)=-8 \quad\text{et}\quad f(-2)=-f(2)=-3.$$
+
+**Étape 2 — Additionner.**
+$$f(-5)+f(-2)=(-8)+(-3)=-11.$$
+
+**Étape 3 — Contrôler avec les variations.**
+Sur $]-\infty\,;\,0]$, $f$ est croissante (car impaire et croissante sur $[0\,;\,+\infty[$). Comme $-5<-2$, on doit avoir $f(-5)\le f(-2)$, soit $-8\le -3$ : c'est cohérent.
+
+> **Conclusion.** On a $f(-5)+f(-2)=\boxed{-11}$.`,
+    r`**Étape 1 — Analyser A.**
+La fonction $f$ est paire et croissante sur $[0\,;\,+\infty[$. D'après le théorème, elle est décroissante sur $]-\infty\,;\,0]$. Donc pour $a<b\le 0$, on a $f(a)\ge f(b)$. A est vraie.
+
+**Étape 2 — Analyser B.**
+Pour $x\ge 0$, la croissance donne $f(x)\ge f(0)$. Pour $x<0$, on a $-x>0$, donc $f(x)=f(-x)\ge f(0)$ par parité. Ainsi $f(x)\ge f(0)$ pour tout réel $x$ : si un minimum existe, c'est $f(0)$. B est vraie.
+
+**Étape 3 — Analyser C et D.**
+C : $f(-x)=f(x)$ pour tout $x$, donc l'inégalité $f(-x)\le f(x)$ est fausse en général (elle serait une égalité). C est fausse.
+D : $f(-5)=f(5)$ et $5>2$, donc $f(-5)\ge f(2)=1$, et non $f(-5)\le 1$. D est fausse. Les affirmations vraies sont A et B.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tous réels $a$ et $b$ tels que $a<b\le 0$, on a $f(a)\ge f(b)$. » et la proposition B : « Si $f$ admet un minimum sur $\mathbb{R}$, alors ce minimum est $f(0)$. ».`,
   ],
   "1re-etude-fonctions-p9-s0": [
     r`**Étape 1 — Calculer la dérivée.**

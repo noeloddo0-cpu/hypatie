@@ -1,6 +1,6 @@
 import type { CahierExerciseInput } from "../types";
 
-/** Cahier d'entraînement — 2nde-python (Algorithmique et programmation en Python). Fichier généré : ne pas modifier à la main. */
+/** Cahier d'entraînement — 2nde-python (Algorithmique et Python). Fichier généré : ne pas modifier à la main. */
 const r = String.raw;
 
 export const bank: Record<string, CahierExerciseInput[]> = {

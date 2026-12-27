@@ -1,6 +1,6 @@
 import type { CahierExerciseInput } from "../types";
 
-/** Cahier d'entraînement — 2nde-logique (Logique, ensembles et raisonnement). Fichier généré : ne pas modifier à la main. */
+/** Cahier d'entraînement — 2nde-logique (Logique et ensembles). Fichier généré : ne pas modifier à la main. */
 const r = String.raw;
 
 export const bank: Record<string, CahierExerciseInput[]> = {

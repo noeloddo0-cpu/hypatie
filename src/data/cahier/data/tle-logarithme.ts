@@ -1,6 +1,6 @@
 import type { CahierExerciseInput } from "../types";
 
-/** Cahier d'entraînement — tle-logarithme (Fonction logarithme népérien). Fichier généré : ne pas modifier à la main. */
+/** Cahier d'entraînement — tle-logarithme (Fonction logarithme et compléments sur l'exponentielle). Fichier généré : ne pas modifier à la main. */
 const r = String.raw;
 
 export const bank: Record<string, CahierExerciseInput[]> = {
@@ -840,6 +840,314 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Dérivée de ln(u)`, prompt: r`La dérivée de $\ln(u)$ est-elle égale à $\frac{1}{u}$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 6 },
     { title: r`Synthèse sur les erreurs fréquentes`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\ln(ab)=\ln a+\ln b$ pour $a,b>0$`, r`$\ln\frac{a}{b}=\ln a-\ln b$ pour $a,b>0$`, r`$\ln\frac{1}{a}=-\ln a$ pour $a>0$`, r`$\ln(a+b)=\ln a+\ln b$ pour $a,b>0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
+  "tle-exponentielle-p3-s1": [
+    { title: r`Limite de l'exponentielle en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} e^x$ ?`, type: "qcm", options: [r`$0$, car la courbe de l'exponentielle s'approche de l'axe des abscisses`, r`$1$`, r`$+\infty$`, r`$-\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Limite en $-\infty$`, prompt: r`Que vaut $\lim_{x\to-\infty} e^x$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
+    { title: r`Asymptote horizontale en $-\infty$`, prompt: r`Vrai ou faux : la droite d'équation $y=0$ est une asymptote horizontale à la courbe de la fonction exponentielle en $-\infty$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Limite de $e^{-x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} e^{-x}$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
+    { title: r`Limite de $1-e^{-x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} (1-e^{-x})$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$-\infty$`, r`$+\infty$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Limite de $e^x+2$ en $-\infty$`, prompt: r`Que vaut $\lim_{x\to-\infty} (e^x+2)$ ?`, type: "qcm", options: [r`$2$`, r`$0$`, r`$-\infty$`, r`$+\infty$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Limite de $4-e^{-x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} (4-e^{-x})$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Inégalité fondamentale $e^x\ge1+x$`, prompt: r`Vrai ou faux : pour tout réel $x$, on a $e^x\ge1+x$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Limite de $2+e^{-x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} (2+e^{-x})$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Limites de l'exponentielle et de son inverse`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`$\lim_{x\to+\infty} e^x=+\infty$`, r`$\lim_{x\to-\infty} e^x=+\infty$`, r`$\lim_{x\to+\infty} e^{-x}=0$`, r`$\lim_{x\to-\infty} e^{-x}=0$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Limite de $e^{1-1/x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} e^{1-\frac{1}{x}}$ ?`, type: "qcm", options: [r`$1$`, r`$0$`, r`$+\infty$`, r`$e$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Limite d'un quotient en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{1+e^{-x}}{2-e^{-x}}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 3 },
+    { title: r`Somme $e^x+e^{-x}$ en $+\infty$`, prompt: r`Vrai ou faux : $\lim_{x\to+\infty} (e^x+e^{-x})=+\infty$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
+    { title: r`Quotient avec $e^{-x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{1-2e^{-x}}{1+e^{-x}}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Limites diverses de l'exponentielle`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`$\lim_{x\to-\infty} e^{-x}=+\infty$`, r`$\lim_{x\to+\infty} e^{-x^2}=0$`, r`$\lim_{x\to+\infty} e^{1/x}=1$`, r`$\lim_{x\to-\infty} e^{x^2}=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Quotient de deux expressions en $e^x$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{2e^x+3}{e^x-1}$ ?`, type: "qcm", options: [r`$0$`, r`$+\infty$`, r`$2$`, r`$-1$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Quotient $(3e^x+1)/(e^x+2)$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{3e^x+1}{e^x+2}$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 5 },
+    { title: r`Comportement de $e^{1/x}$ en $0$`, prompt: r`Vrai ou faux : la fonction $x\mapsto e^{1/x}$ admet pour limite $1$ en $0$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 5 },
+    { title: r`Quotient $(e^{2x}+e^x)/(e^{2x}+3)$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{e^{2x}+e^x}{e^{2x}+3}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+    { title: r`Inégalité $e^x\ge1+x$ et limites`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`Pour tout réel $x$, $e^x\ge1+x$.`, r`$\lim_{x\to+\infty} (e^x-x)=+\infty$`, r`$\lim_{x\to-\infty} (e^x-x)=-\infty$`, r`$\lim_{x\to+\infty} e^{-x}(e^x-1)=1$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "tle-exponentielle-p3-s2": [
+    { title: r`Convexité de l'exponentielle`, prompt: r`La fonction exponentielle est :`, type: "qcm", options: [r`concave sur $\mathbb{R}$`, r`convexe sur $\mathbb{R}$`, r`affine sur $\mathbb{R}$`, r`convexe sur $]0\,;\,+\infty[$ seulement`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Dérivée seconde de $e^x+x^2$ en $0$`, prompt: r`Soit $f(x)=e^x+x^2$. Que vaut $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Courbe de l'exponentielle et tangente en $0$`, prompt: r`Vrai ou faux : la courbe de la fonction exponentielle est située au-dessus de sa tangente au point d'abscisse $0$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Dérivée seconde de $e^x$ en $0$`, prompt: r`Soit $f(x)=e^x$. Que vaut $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Tangente à la courbe en $0$`, prompt: r`La tangente à la courbe de l'exponentielle au point d'abscisse $0$ a pour équation :`, type: "qcm", options: [r`$y=x$`, r`$y=1+x$`, r`$y=e x$`, r`$y=1-x$, car la tangente est décroissante`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Tangente à la courbe en $a$`, prompt: r`Soit $a$ un réel. La tangente à la courbe de l'exponentielle au point d'abscisse $a$ a pour équation :`, type: "qcm", options: [r`$y=e^a(x-a+1)$`, r`$y=e^a x + a$`, r`$y=e^a(x-a)$`, r`$y=e^a x - e^a$, car la tangente passe par l'origine`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Dérivée seconde de $e^{2x}-x^2$ en $0$`, prompt: r`Soit $f(x)=e^{2x}-x^2$. Que vaut $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Convexité de $x\mapsto e^{-x}$`, prompt: r`Vrai ou faux : la fonction $x\mapsto e^{-x}$ est convexe sur $\mathbb{R}$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Dérivée seconde de $x e^x$ en $0$`, prompt: r`Soit $f(x)=x e^x$. Que vaut $f''(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Propriétés de convexité de l'exponentielle`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`La courbe de l'exponentielle est située au-dessus de chacune de ses tangentes.`, r`Pour tous réels $a$ et $x$, $e^x\ge e^a(x-a+1)$, avec égalité si et seulement si $x=a$.`, r`La fonction exponentielle est concave sur $]-\infty\,;\,0]$ et convexe sur $[0\,;\,+\infty[$.`, r`Pour tout réel $x$, $e^x\ge1+x$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Cas d'égalité dans $e^x\ge1+x$`, prompt: r`Pour tout réel $x$, l'inégalité $e^x\ge1+x$ est une égalité :`, type: "qcm", options: [r`pour tout réel $x$`, r`pour $x=1$ seulement`, r`pour aucune valeur de $x$`, r`pour $x=0$ seulement`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Point d'inflexion de $x\mapsto x e^x$`, prompt: r`Soit $f(x)=x e^x$. Donner l'abscisse du point d'inflexion de la courbe de $f$.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 3 },
+    { title: r`Convexité de $x\mapsto x e^x$ sur $\mathbb{R}$`, prompt: r`Vrai ou faux : la fonction $x\mapsto x e^x$ est convexe sur $\mathbb{R}$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
+    { title: r`Tangente passant par l'origine`, prompt: r`Soit $a$ un réel. La tangente à la courbe de l'exponentielle au point d'abscisse $a$ passe par l'origine. Que vaut $a$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Tangentes et inégalités`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`Pour tout réel $a$, la tangente à la courbe de l'exponentielle au point d'abscisse $a$ a pour équation $y=e^a(x-a)+e^a$.`, r`La tangente à la courbe de l'exponentielle au point d'abscisse $1$ a pour équation $y=e x$.`, r`La courbe de l'exponentielle est située en dessous de sa tangente au point d'abscisse $0$.`, r`L'inégalité $e^x\ge1+x$ est stricte pour $x=0$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Convexité de $x\mapsto e^{x^2}$`, prompt: r`Soit $f(x)=e^{x^2}$. La fonction $f$ est :`, type: "qcm", options: [r`concave sur $\mathbb{R}$`, r`convexe seulement sur $]0\,;\,+\infty[$`, r`convexe sur $\mathbb{R}$`, r`ni convexe ni concave sur $\mathbb{R}$, car sa dérivée seconde change de signe en $0$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Paramètre annulant $f''(0)$`, prompt: r`Soit $a$ un réel et $f(x)=e^{2x}-a x^2$. Pour quelle valeur de $a$ a-t-on $f''(0)=0$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Convexité de $x\mapsto e^{2x}-x^2$`, prompt: r`Vrai ou faux : la fonction $x\mapsto e^{2x}-x^2$ est convexe sur $\mathbb{R}$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 5 },
+    { title: r`Minimum de $x\mapsto e^x-x$`, prompt: r`Soit $f(x)=e^x-x$. Que vaut le minimum de $f$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+    { title: r`Synthèse sur la convexité de l'exponentielle`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`La fonction $x\mapsto e^{2x}-x^2$ est convexe sur $\mathbb{R}$.`, r`Pour tous réels $a$ et $x$, $e^x\ge e^a(x-a+1)$.`, r`La fonction $x\mapsto x e^x$ est convexe sur $[-2\,;\,+\infty[$.`, r`La fonction $x\mapsto e^{-x}$ est concave sur $\mathbb{R}$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 6 },
+  ],
+  "tle-exponentielle-p4-s0": [
+    { title: r`Limite de $\frac{e^x}{x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{e^x}{x}$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$+\infty$`, r`$e$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Limite de $\frac{x}{e^x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{x}{e^x}$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
+    { title: r`Limite de $x e^x$ en $-\infty$`, prompt: r`Vrai ou faux : $\lim_{x\to-\infty} x e^x=0$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Limite de $\frac{x^2}{e^x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{x^2}{e^x}$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
+    { title: r`Limite de $x^2 e^x$ en $-\infty$`, prompt: r`Que vaut $\lim_{x\to-\infty} x^2 e^x$ ?`, type: "qcm", options: [r`$+\infty$`, r`$0$`, r`$-\infty$`, r`$1$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Limite de $\frac{e^x}{x^3}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{e^x}{x^3}$ ?`, type: "qcm", options: [r`$+\infty$`, r`$0$`, r`$1$`, r`$3$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Limite de $\frac{e^x+x}{e^x-x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{e^x+x}{e^x-x}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Limite de $\frac{e^x}{x^2}$ en $+\infty$`, prompt: r`Vrai ou faux : $\lim_{x\to+\infty} \frac{e^x}{x^2}=0$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Limite de $x^3 e^x$ en $-\infty$`, prompt: r`Que vaut $\lim_{x\to-\infty} x^3 e^x$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
+    { title: r`Croissances comparées : premiers réflexes`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`$\lim_{x\to+\infty} \frac{e^x}{x}=+\infty$`, r`$\lim_{x\to+\infty} \frac{x}{e^x}=0$`, r`$\lim_{x\to-\infty} x e^x=0$`, r`$\lim_{x\to-\infty} x e^x=+\infty$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Limite de $x-e^x$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} (x-e^x)$ ?`, type: "qcm", options: [r`$+\infty$, car $e^x$ croît plus vite que $x$`, r`$0$`, r`$1$`, r`$-\infty$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Changement de variable $X=2x$`, prompt: r`Pour $x>0$, on pose $X=2x$. On peut alors écrire $\frac{e^{2x}}{x^3}=k\frac{e^X}{X^3}$ pour un certain réel $k$ indépendant de $x$. Que vaut $k$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 3 },
+    { title: r`Croissances comparées pour tout entier $n$`, prompt: r`Vrai ou faux : pour tout entier $n\ge1$, $\lim_{x\to+\infty} \frac{x^n}{e^x}=0$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
+    { title: r`Limite de $\frac{e^x-x}{e^x+x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{e^x-x}{e^x+x}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Limites en $+\infty$ avec $e^x$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`$\lim_{x\to+\infty} (x-e^x)=-\infty$`, r`$\lim_{x\to+\infty} \frac{e^x+x}{e^x-x}=1$`, r`$\lim_{x\to+\infty} \frac{e^{2x}}{x^3}=0$`, r`$\lim_{x\to-\infty} x e^x=+\infty$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Limite de $\frac{e^x-x^2}{x^2}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{e^x-x^2}{x^2}$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$+\infty$`, r`$-\infty$, car $x^2$ croît plus vite que $e^x$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Limite de $\frac{x}{e^x-1}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty} \frac{x}{e^x-1}$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 5 },
+    { title: r`Limites croisées en $+\infty$ et en $-\infty$`, prompt: r`Vrai ou faux : $\lim_{x\to+\infty} \frac{e^x}{x^2}=+\infty$ et $\lim_{x\to-\infty} x^2 e^x=0$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 5 },
+    { title: r`Limite de $\frac{f'}{f}$ pour $\frac{e^x}{x^2}$`, prompt: r`Pour $x>0$, soit $f(x)=\frac{e^x}{x^2}$. Que vaut $\lim_{x\to+\infty} \frac{f'(x)}{f(x)}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+    { title: r`Synthèse sur les croissances comparées`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`Pour tout entier $n\ge1$, $\lim_{x\to+\infty} \frac{e^x}{x^n}=+\infty$.`, r`Pour tout entier $n\ge1$, $\lim_{x\to+\infty} \frac{e^x}{x^n}=0$.`, r`Pour tout entier $n\ge1$, $\lim_{x\to-\infty} x^n e^x=0$.`, r`$\lim_{x\to+\infty} \frac{e^x}{e^x+x^2}=0$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
+  ],
+  "tle-exponentielle-p4-s1": [
+    { title: r`Taux d'accroissement de l'exponentielle en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^x-1}{x}$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$+\infty$`, r`$e$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Limite de $\frac{e^{2x}-1}{x}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^{2x}-1}{x}$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Limite de $\frac{e^{3x}-1}{x}$ en $0$`, prompt: r`Vrai ou faux : $\lim_{x\to0} \frac{e^{3x}-1}{x}=3$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Limite de $\frac{e^{-x}-1}{x}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^{-x}-1}{x}$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`Limite de $\frac{e^{5x}-1}{2x}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^{5x}-1}{2x}$ ?`, type: "qcm", options: [r`$\frac{5}{2}$`, r`$5$`, r`$2$`, r`$10$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Limite de $\frac{e^{2x}-1}{e^x-1}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^{2x}-1}{e^x-1}$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$2$`, r`$+\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Limite de $\frac{e^{4x}-1}{x}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^{4x}-1}{x}$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Limite de $\frac{e^x-1}{x^2}$ en $0$`, prompt: r`Vrai ou faux : $\lim_{x\to0} \frac{e^x-1}{x^2}=1$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Limite de $\frac{1-e^{-x}}{x}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{1-e^{-x}}{x}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Limites de référence en $0$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`$\lim_{x\to0} \frac{e^x-1}{x}=1$`, r`$\lim_{x\to0} \frac{e^{2x}-1}{x}=2$`, r`$\lim_{x\to0} \frac{e^x-1}{x}=0$`, r`$\lim_{x\to0} \frac{e^{-x}-1}{x}=-1$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Limite de $\frac{e^{3x}-1}{2x}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^{3x}-1}{2x}$ ?`, type: "qcm", options: [r`$3$`, r`$\frac{2}{3}$`, r`$0$`, r`$\frac{3}{2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Limite de $\frac{e^{x}-e^{-x}}{x}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^{x}-e^{-x}}{x}$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Limite de $\frac{e^{2x}-e^x}{x}$ en $0$`, prompt: r`Vrai ou faux : $\lim_{x\to0} \frac{e^{2x}-e^x}{x}=1$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
+    { title: r`Limite de $\frac{e^{3x}-1}{e^x-1}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^{3x}-1}{e^x-1}$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Formes déguisées du taux d'accroissement`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`$\lim_{x\to0} \frac{e^{2x}-1}{x}=2$`, r`$\lim_{x\to0} \frac{1-e^{-x}}{x}=1$`, r`$\lim_{x\to0} \frac{e^x-1}{x}=e$`, r`$\lim_{x\to0} \frac{e^{x^2}-1}{x^2}=1$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Limite de $\frac{e^{2x}-2e^x+1}{x^2}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^{2x}-2e^x+1}{x^2}$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$2$`, r`$+\infty$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Paramètre pour une limite imposée`, prompt: r`Soit $a$ un réel. Pour que $\lim_{x\to0} \frac{e^{ax}-1}{x}=5$, que vaut $a$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 5 },
+    { title: r`Limite de $\frac{e^{x^2}-1}{x}$ en $0$`, prompt: r`Vrai ou faux : $\lim_{x\to0} \frac{e^{x^2}-1}{x}=0$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 5 },
+    { title: r`Limite de $\frac{e^{3x}-1}{e^{2x}-1}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0} \frac{e^{3x}-1}{e^{2x}-1}$ ?`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 6 },
+    { title: r`Synthèse sur le taux d'accroissement`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`$\lim_{x\to0} \frac{e^{2x}-2e^x+1}{x^2}=1$`, r`$\lim_{x\to0} \frac{e^{3x}-1}{e^x-1}=3$`, r`$\lim_{x\to0} \frac{e^{2x}-1}{2x}=2$`, r`$\lim_{x\to0} \frac{e^{x}-1}{x^2}=1$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
+  ],
+  "tle-exponentielle-p5-s0": [
+    { title: r`Dérivée de $e^{2x}$`, prompt: r`Quelle est la dérivée de $x\mapsto e^{2x}$ ?`, type: "qcm", options: [r`$2e^{2x}$`, r`$e^{2x}$`, r`$2e^x$`, r`$\frac{1}{2}e^{2x}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Dérivée de $e^{-x}$`, prompt: r`Quelle est la dérivée de $x\mapsto e^{-x}$ ?`, type: "qcm", options: [r`$e^{-x}$`, r`$-e^{-x}$`, r`$e^x$`, r`$-e^x$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Dérivée de $e^{3x}$ en $0$`, prompt: r`Soit $f(x)=e^{3x}$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Formule de la dérivée de $e^u$`, prompt: r`Vrai ou faux : si $u$ est dérivable sur un intervalle $I$, alors $(e^u)'=u'e^u$ sur $I$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Dérivée de $e^{ax+b}$`, prompt: r`Pour tous réels $a$ et $b$, la dérivée de $x\mapsto e^{ax+b}$ est :`, type: "qcm", options: [r`$e^{ax+b}$`, r`$(ax+b)e^{ax+b}$`, r`$a e^{ax+b}$`, r`$a e^{ax}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Dérivée de $e^{x^2}$`, prompt: r`Quelle est la dérivée de $x\mapsto e^{x^2}$ ?`, type: "qcm", options: [r`$2x e^{x^2}$`, r`$x^2 e^{x^2}$`, r`$2x e^{2x}$`, r`$e^{2x}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Dérivée de $e^{x^2+x}$ en $0$`, prompt: r`Soit $f(x)=e^{x^2+x}$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Dérivée de $e^{1/x}$`, prompt: r`Pour $x\ne0$, la dérivée de $x\mapsto e^{1/x}$ est :`, type: "qcm", options: [r`$-\frac{1}{x^2}e^{1/x}$`, r`$\frac{1}{x^2}e^{1/x}$`, r`$-\frac{1}{x}e^{1/x}$`, r`$e^{-1/x^2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Dérivée de $e^{x^2}$ : vrai ou faux`, prompt: r`Vrai ou faux : la dérivée de $x\mapsto e^{x^2}$ est $x\mapsto x e^{x^2}$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Primitive de $2x e^{x^2}$`, prompt: r`Parmi les fonctions suivantes, laquelle est une primitive de $x\mapsto 2x e^{x^2}$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$\frac{1}{2}e^{x^2}$`, r`$e^{x^2}$`, r`$2e^{x^2}$`, r`$x^2e^{x^2}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Dérivée de $e^{x^2+3x}$ en $0$`, prompt: r`Soit $f(x)=e^{x^2+3x}$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Formule générale de $(e^u)'$`, prompt: r`Si $u$ est dérivable sur un intervalle $I$, alors pour tout $x\in I$ :`, type: "qcm", options: [r`$f'(x)=u(x)e^{u(x)}$`, r`$f'(x)=e^{u(x)}$`, r`$f'(x)=u'(x)e^{u'(x)}$`, r`$f'(x)=u'(x)e^{u(x)}$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Dérivée de $e^{2x^2-1}$ en $0$`, prompt: r`Soit $f(x)=e^{2x^2-1}$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 4 },
+    { title: r`Dérivée de $e^{1/x}$ : vrai ou faux`, prompt: r`Vrai ou faux : pour tout $x\ne0$, on a $(e^{1/x})'=-\frac{1}{x^2}e^{1/x}$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
+    { title: r`Dérivées exponentielles usuelles`, prompt: r`Parmi les égalités suivantes, lesquelles sont correctes ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $u$ dérivable, $(e^u)'=u'e^u$.`, r`$(e^{3x})'=3e^{3x}$.`, r`$(e^{-x})'=e^{-x}$.`, r`$(e^{x^2})'=2x e^{x^2}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Dérivée de $e^{x^3-x}$`, prompt: r`Quelle est la dérivée de $x\mapsto e^{x^3-x}$ ?`, type: "qcm", options: [r`$3x^2e^{x^3-x}$`, r`$(x^3-x)e^{x^3-x}$`, r`$(3x^2-1)e^{x^3-x}$`, r`$(3x^2-1)e^{3x^2-1}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Dérivée de $e^{x^3-x}$ en $0$`, prompt: r`Soit $f(x)=e^{x^3-x}$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 5 },
+    { title: r`Dérivées et primitives exponentielles`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$(e^{2x})'=2e^{2x}$.`, r`$e^{x^2}$ est une primitive de $2x e^{x^2}$ sur $\mathbb{R}$.`, r`$\frac{1}{3}e^{3x}$ est une primitive de $e^{3x}$ sur $\mathbb{R}$.`, r`$e^{1/x}$ est dérivable sur $\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Dérivée de $e^{2x}$ en $0$`, prompt: r`Soit $f(x)=e^{2x}$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
+    { title: r`Synthèse sur $(e^u)'$ et les primitives`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $u$ dérivable sur $I$, $(e^u)'=u'e^u$.`, r`Une primitive de $u'e^u$ sur $I$ est $e^u$.`, r`Pour tous réels $a$ et $b$, $(e^{ax+b})'=a e^{ax+b}$.`, r`$(e^{-x})'=-e^x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
+  "tle-exponentielle-p5-s1": [
+    { title: r`Primitive de $e^{3x}$`, prompt: r`Parmi les fonctions suivantes, laquelle est une primitive de $x\mapsto e^{3x}$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$\frac{1}{3}e^{3x}$`, r`$3e^{3x}$`, r`$e^{3x}$`, r`$\frac{1}{3}e^x$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Primitive de $2x e^{x^2}$`, prompt: r`Parmi les fonctions suivantes, laquelle est une primitive de $x\mapsto 2x e^{x^2}$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$\frac{1}{2}e^{x^2}$`, r`$e^{x^2}$`, r`$2e^{x^2}$`, r`$x^2e^{x^2}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Constante d'une primitive de $e^{2x}$`, prompt: r`Soit $F(x)=\frac{1}{2}e^{2x}+C$ une primitive de $x\mapsto e^{2x}$. Combien vaut $C$ pour que $F(0)=0$ ?`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 1 },
+    { title: r`Primitive de $x e^{x^2}$`, prompt: r`Vrai ou faux : $\frac{1}{2}e^{x^2}$ est une primitive de $x\mapsto x e^{x^2}$ sur $\mathbb{R}$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Primitive de $x e^{x^2}$ : choix`, prompt: r`Quelle fonction est une primitive de $x\mapsto x e^{x^2}$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$\frac{1}{2}e^{x^2}$`, r`$e^{x^2}$`, r`$2e^{x^2}$`, r`$\frac{x^2}{2}e^{x^2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Primitive de $e^{-x}$`, prompt: r`Quelle fonction est une primitive de $x\mapsto e^{-x}$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$e^{-x}$`, r`$-e^x$`, r`$-e^{-x}$`, r`$\frac{1}{2}e^{-x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Constante d'une primitive de $e^{2x}$ en $0$`, prompt: r`Soit $F(x)=\frac{1}{2}e^{2x}+C$ une primitive de $x\mapsto e^{2x}$. Combien vaut $C$ pour que $F(0)=1$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 2 },
+    { title: r`Primitive de $2x e^{x^2+1}$`, prompt: r`Parmi les fonctions suivantes, laquelle est une primitive de $x\mapsto 2x e^{x^2+1}$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$\frac{1}{2}e^{x^2+1}$`, r`$x^2e^{x^2+1}$`, r`$2e^{x^2+1}$`, r`$e^{x^2+1}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Primitive de $e^{3x}$ : vrai ou faux`, prompt: r`Vrai ou faux : $\frac{1}{3}e^{3x}$ est une primitive de $x\mapsto e^{3x}$ sur $\mathbb{R}$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
+    { title: r`Primitive de $e^{5x}$`, prompt: r`Quelle fonction est une primitive de $x\mapsto e^{5x}$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$5e^{5x}$`, r`$\frac{1}{5}e^{5x}$`, r`$e^{5x}$`, r`$\frac{1}{5}e^x$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Valeur en $0$ d'une primitive de $3x^2e^{x^3}$`, prompt: r`La fonction $F(x)=e^{x^3}$ est une primitive de $x\mapsto 3x^2e^{x^3}$. Combien vaut $F(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Primitive de $\frac{1}{x^2}e^{-1/x}$`, prompt: r`Pour $x\ne0$, quelle fonction est une primitive de $x\mapsto \frac{1}{x^2}e^{-1/x}$ ?`, type: "qcm", options: [r`$e^{1/x}$`, r`$-e^{-1/x}$`, r`$e^{-1/x}$`, r`$\frac{1}{x}e^{-1/x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Dérivée en $0$ d'une primitive de $e^{2x}$`, prompt: r`Soit $F(x)=\frac{1}{2}e^{2x}$. Combien vaut $F'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Primitive de $e^{2x}$ : vrai ou faux`, prompt: r`Vrai ou faux : $2e^{2x}$ est une primitive de $x\mapsto e^{2x}$ sur $\mathbb{R}$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
+    { title: r`Primitives de formes $u'e^u$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Une primitive de $e^{3x}$ sur $\mathbb{R}$ est $\frac{1}{3}e^{3x}$.`, r`Une primitive de $x e^{x^2}$ sur $\mathbb{R}$ est $\frac{1}{2}e^{x^2}$.`, r`Toute primitive de $2x e^{x^2}$ sur $\mathbb{R}$ est de la forme $e^{x^2}+C$ avec $C\in\mathbb{R}$.`, r`$e^{x^2}$ est une primitive de $x e^{x^2}$ sur $\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Primitive de $(2x+1)e^{x^2+x}$`, prompt: r`Parmi les fonctions suivantes, laquelle est une primitive de $x\mapsto (2x+1)e^{x^2+x}$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$\frac{1}{2}e^{x^2+x}$`, r`$e^{x^2}+e^x$`, r`$(x^2+x)e^{x^2+x}$`, r`$e^{x^2+x}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Primitive de $2x e^{x^2}$ valant $1$ en $0$`, prompt: r`Soit $F(x)=e^{x^2}+C$ une primitive de $x\mapsto 2x e^{x^2}$. Combien vaut $C$ pour que $F(0)=1$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 5 },
+    { title: r`Vérification de primitives usuelles`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$\frac{1}{2}e^{x^2}$ est une primitive de $x e^{x^2}$ sur $\mathbb{R}$.`, r`$e^{-x}$ est une primitive de $e^{-x}$ sur $\mathbb{R}$.`, r`$-\frac{1}{2}e^{-2x}$ est une primitive de $e^{-2x}$ sur $\mathbb{R}$.`, r`$\frac{1}{3}e^{3x}$ est une primitive de $e^{3x}$ sur $\mathbb{R}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 5 },
+    { title: r`Coefficient d'une primitive de $e^{2x}$`, prompt: r`Combien vaut le réel $a$ tel que $F(x)=a e^{2x}$ soit une primitive de $x\mapsto e^{2x}$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 6 },
+    { title: r`Synthèse sur les primitives exponentielles`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Toute fonction de la forme $u'e^u$ admet pour primitive $e^u$ à une constante près.`, r`Une primitive de $2x e^{x^2}$ sur $\mathbb{R}$ est $e^{x^2}$.`, r`Une primitive de $x e^{x^2}$ sur $\mathbb{R}$ est $\frac{1}{2}e^{x^2}$.`, r`Une primitive de $e^{3x}$ sur $\mathbb{R}$ est $3e^{3x}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
+  "tle-exponentielle-p5-s2": [
+    { title: r`Dérivée de $(x+1)e^x$`, prompt: r`Quelle est la dérivée de $x\mapsto (x+1)e^x$ ?`, type: "qcm", options: [r`$(x+2)e^x$`, r`$(x+1)e^x$`, r`$e^x$`, r`$2x e^x$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Dérivée de $x e^x$`, prompt: r`Quelle est la dérivée de $x\mapsto x e^x$ ?`, type: "qcm", options: [r`$x e^x$`, r`$(x+1)e^x$`, r`$e^x$`, r`$(x-1)e^x$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Dérivée de $x e^x$ en $0$`, prompt: r`Soit $f(x)=x e^x$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Dérivée de $(x+1)e^x$ : formule`, prompt: r`Vrai ou faux : pour $f(x)=(x+1)e^x$, on a $f'(x)=(x+2)e^x$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Dérivée de $\frac{e^x}{x}$`, prompt: r`Pour $x\ne0$, la dérivée de $x\mapsto \frac{e^x}{x}$ est :`, type: "qcm", options: [r`$\frac{(x-1)e^x}{x^2}$`, r`$\frac{(x+1)e^x}{x^2}$`, r`$\frac{e^x}{x^2}$`, r`$\frac{(1-x)e^x}{x^2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Dérivée de $x^2 e^x$`, prompt: r`Quelle est la dérivée de $x\mapsto x^2 e^x$ ?`, type: "qcm", options: [r`$2x e^x$`, r`$(x^2+2x)e^x$`, r`$(x^2-2x)e^x$`, r`$(x+2)e^x$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Dérivée de $x^2 e^x$ en $0$`, prompt: r`Soit $f(x)=x^2 e^x$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
+    { title: r`Dérivée de $(2x-1)e^x$`, prompt: r`Quelle est la dérivée de $x\mapsto (2x-1)e^x$ ?`, type: "qcm", options: [r`$(2x+1)e^x$`, r`$(2x-1)e^x$`, r`$2e^x$`, r`$(2x+3)e^x$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Dérivée de $\frac{e^x}{x}$ : vérification`, prompt: r`Vrai ou faux : pour $x\ne0$, la dérivée de $x\mapsto \frac{e^x}{x}$ est $x\mapsto \frac{(x-1)e^x}{x^2}$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
+    { title: r`Dérivée de $\frac{x}{e^x}$`, prompt: r`Quelle est la dérivée de $x\mapsto \frac{x}{e^x}$ ?`, type: "qcm", options: [r`$(x-1)e^{-x}$`, r`$(1+x)e^{-x}$`, r`$(1-x)e^{-x}$`, r`$e^{-x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Dérivée de $(x+1)e^x$ en $0$`, prompt: r`Soit $f(x)=(x+1)e^x$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Dérivée de $(x^2+1)e^x$`, prompt: r`Quelle est la dérivée de $x\mapsto (x^2+1)e^x$ ?`, type: "qcm", options: [r`$(x^2+1)e^x$`, r`$(2x+1)e^x$`, r`$(x^2-2x+1)e^x$`, r`$(x+1)^2e^x$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Dérivée de $\frac{e^x}{x}$ en $1$`, prompt: r`Soit $f(x)=\frac{e^x}{x}$ pour $x\ne0$. Combien vaut $f'(1)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 4 },
+    { title: r`Dérivée de $(x+1)e^x$ : autre formule`, prompt: r`Vrai ou faux : pour $f(x)=(x+1)e^x$, on a $f'(x)=(x+3)e^x$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
+    { title: r`Dérivées de produits et quotients`, prompt: r`Parmi les égalités suivantes, lesquelles sont correctes ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`$(x e^x)'=(x+1)e^x$.`, r`$(x^2 e^x)'=(x^2+2x)e^x$.`, r`$((x+1)e^x)'=(x+2)e^x$.`, r`Pour $x\ne0$, $\left(\frac{e^x}{x}\right)'=\frac{(x+1)e^x}{x^2}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Dérivée de $\frac{x+1}{e^x}$`, prompt: r`Quelle est la dérivée de $x\mapsto \frac{x+1}{e^x}$ ?`, type: "qcm", options: [r`$-x e^{-x}$`, r`$x e^{-x}$`, r`$(x+2)e^{-x}$`, r`$(1-x)e^{-x}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Zéro de la dérivée de $(x+1)e^x$`, prompt: r`Pour $f(x)=(x+1)e^x$, combien vaut l'abscisse $x$ telle que $f'(x)=0$ ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 5 },
+    { title: r`Étude du signe d'une dérivée avec $e^x$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $f(x)=(x+1)e^x$, $f'(x)=(x+2)e^x$ a le signe de $x+2$.`, r`Pour $f(x)=x e^x$, $f'(x)=(x+1)e^x$ et $f$ est décroissante sur $]-\infty\,;\,-1]$.`, r`Pour $f(x)=x^2e^x$, $f'(x)=x(x+2)e^x$ sur $\mathbb{R}$.`, r`Pour tout $x\ne0$, $\left(\frac{e^x}{x}\right)'=\frac{(x+1)e^x}{x^2}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Dérivée de $\frac{x}{e^x}$ en $0$`, prompt: r`Soit $f(x)=\frac{x}{e^x}$. Combien vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+    { title: r`Synthèse sur les dérivées avec $e^x$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`La dérivée de $x\mapsto x e^x$ est $x\mapsto (x+1)e^x$.`, r`Pour $x\ne0$, la dérivée de $x\mapsto \frac{e^x}{x}$ est $x\mapsto \frac{(x-1)e^x}{x^2}$.`, r`Pour $f(x)=(x+1)e^x$, le facteur $e^x$ reste strictement positif et le signe de $f'$ dépend de $x+2$.`, r`La dérivée de $x\mapsto x^2 e^x$ est $x\mapsto 2x e^x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
+  "tle-exponentielle-p8-s1": [
+    { title: r`Valeur de $g(0)$ pour $g(x)=\mathrm{e}^x-x$`, prompt: r`Soit $g(x)=\mathrm{e}^x-x$ définie sur $\mathbb{R}$. Que vaut $g(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Signe de $g'(x)=\mathrm{e}^x-1$`, prompt: r`Soit $g(x)=\mathrm{e}^x-x$. Quel est le signe de $g'(x)$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$g'(x)>0$ pour tout réel $x$`, r`$g'(x)<0$ sur $]-\infty\,;\,0[$ et $g'(x)>0$ sur $]0\,;\,+\infty[$`, r`$g'(x)>0$ sur $]-\infty\,;\,0[$ et $g'(x)<0$ sur $]0\,;\,+\infty[$`, r`$g'(x)<0$ pour tout réel $x$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Inégalité $\mathrm{e}^x\ge 1+x$`, prompt: r`Vrai ou faux : pour tout réel $x$, on a $\mathrm{e}^x\ge 1+x$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 1 },
+    { title: r`Inégalités vraies pour tout réel`, prompt: r`Lesquelles des inégalités suivantes sont vraies pour tout réel $x$ ?`, type: "multi", options: [r`$\mathrm{e}^x>x$`, r`$\mathrm{e}^x\ge 1+x$`, r`$\mathrm{e}^x\le x$`, r`$\mathrm{e}^x>0$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
+    { title: r`Dérivée de $f(x)=(x+1)\mathrm{e}^x$ en $0$`, prompt: r`Soit $f(x)=(x+1)\mathrm{e}^x$. Que vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Signe de $f'(x)$`, prompt: r`Soit $f(x)=(x+1)\mathrm{e}^x$. Quel est le signe de $f'(x)$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$f'(x)>0$ pour tout réel $x$`, r`$f'(x)<0$ pour tout réel $x$`, r`$f'(x)>0$ sur $]-\infty\,;\,-2[$ et $f'(x)<0$ sur $]-2\,;\,+\infty[$`, r`$f'(x)<0$ sur $]-\infty\,;\,-2[$ et $f'(x)>0$ sur $]-2\,;\,+\infty[$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Résoudre $f(x)=0$`, prompt: r`Soit $f(x)=(x+1)\mathrm{e}^x$. Quelle est l'unique solution réelle de l'équation $f(x)=0$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 2 },
+    { title: r`Monotonie de $f$ sur $[-2\,;\,+\infty[$`, prompt: r`Vrai ou faux : la fonction $f(x)=(x+1)\mathrm{e}^x$ est décroissante sur $[-2\,;\,+\infty[$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 2 },
+    { title: r`Propriétés de $g(x)=\mathrm{e}^x-x$`, prompt: r`Soit $g(x)=\mathrm{e}^x-x$ sur $\mathbb{R}$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$g'(x)=\mathrm{e}^x-1$`, r`$g$ est décroissante sur $\mathbb{R}$`, r`$g$ atteint son minimum en $x=0$`, r`$g(0)=0$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Limite de $f$ en $-\infty$`, prompt: r`Quelle est la limite de $f(x)=(x+1)\mathrm{e}^x$ quand $x$ tend vers $-\infty$ ?`, type: "qcm", options: [r`$0$`, r`$-\infty$`, r`$+\infty$`, r`$-1$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Limite de $h(x)=\mathrm{e}^{-x^2}$ en $+\infty$`, prompt: r`Quelle est la limite de $h(x)=\mathrm{e}^{-x^2}$ quand $x$ tend vers $+\infty$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
+    { title: r`Signe de $f$`, prompt: r`Vrai ou faux : pour $f(x)=(x+1)\mathrm{e}^x$, on a $f(x)\ge 0$ si et seulement si $x\ge -1$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 3 },
+    { title: r`Étude de $h(x)=\mathrm{e}^{-x^2}$`, prompt: r`Soit $h(x)=\mathrm{e}^{-x^2}$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$h'(x)=-2x\,\mathrm{e}^{-x^2}$`, r`$h$ est croissante sur $]-\infty\,;\,0]$`, r`$h$ est décroissante sur $]-\infty\,;\,0]$`, r`$h$ admet un maximum égal à $1$ en $x=0$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Valeur de $f(-1)$`, prompt: r`Soit $f(x)=(x+1)\mathrm{e}^x$. Que vaut $f(-1)$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 4 },
+    { title: r`Minimum de $f(x)=(x+1)\mathrm{e}^x$`, prompt: r`Quel est le minimum de $f(x)=(x+1)\mathrm{e}^x$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$\mathrm{e}^{-2}$`, r`$-1$`, r`$-\mathrm{e}^{-2}$`, r`$0$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Limite de $\mathrm{e}^x$ en $-\infty$`, prompt: r`Vrai ou faux : quand $x$ tend vers $-\infty$, $\mathrm{e}^x$ tend vers $+\infty$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 4 },
+    { title: r`Synthèse sur $f(x)=(x+1)\mathrm{e}^x$`, prompt: r`Soit $f(x)=(x+1)\mathrm{e}^x$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$f'(x)=(x+2)\mathrm{e}^x$`, r`$f(-2)=-\mathrm{e}^{-2}$ est le minimum de $f$ sur $\mathbb{R}$`, r`La droite d'équation $y=0$ est asymptote à la courbe de $f$ en $-\infty$`, r`$f$ admet un minimum en $x=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Limite de $x\,\mathrm{e}^x$ en $-\infty$`, prompt: r`Quelle est la limite de $x\,\mathrm{e}^x$ quand $x$ tend vers $-\infty$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 5 },
+    { title: r`Maximum de $h(x)=\mathrm{e}^{-x^2}$`, prompt: r`Quel est le maximum de $h(x)=\mathrm{e}^{-x^2}$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+    { title: r`Limites de $h(x)=\mathrm{e}^{-x^2}$`, prompt: r`Quelle est la limite de $h(x)=\mathrm{e}^{-x^2}$ quand $x$ tend vers $+\infty$ ?`, type: "qcm", options: [r`$+\infty$`, r`$1$`, r`$-\infty$`, r`$0$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+  ],
+  "tle-logarithme-p10-s0": [
+    { title: r`Définition intégrale de $\ln x$`, prompt: r`Pour $x>0$, quelle intégrale définit le logarithme népérien $\ln x$ ?`, type: "qcm", options: [r`$\displaystyle\int_0^x \frac{dt}{t}$`, r`$\displaystyle\int_1^x \frac{dt}{t}$`, r`$\displaystyle\int_1^x \frac{dt}{t^2}$`, r`$\displaystyle\int_0^x \frac{dt}{1+t}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Intégrale de $1/t$ sur $[1\,;\,e]$`, prompt: r`Calculer $\displaystyle\int_1^e \frac{dt}{t}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Signe de $\ln\frac12$`, prompt: r`Quel est le signe de $\ln\frac12$ ?`, type: "qcm", options: [r`positif`, r`négatif`, r`nul`, r`cela dépend du logarithme choisi`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Intégrale de $1/t$ sur $[1\,;\,e^3]$`, prompt: r`Calculer $\displaystyle\int_1^{e^3} \frac{dt}{t}$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Interprétation géométrique`, prompt: r`Vrai ou faux : pour $x>1$, $\ln x$ est l'aire, en unités d'aire, du domaine compris entre l'hyperbole $y=\frac1t$, l'axe des abscisses et les droites $t=1$ et $t=x$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Primitive de $1/t$ qui s'annule en $1$`, prompt: r`Parmi les fonctions suivantes, laquelle est la primitive de $t\mapsto\frac1t$ sur $]0\,;\,+\infty[$ qui s'annule en $1$ ?`, type: "qcm", options: [r`$t\mapsto \frac1t$`, r`$t\mapsto e^t$`, r`$t\mapsto -\frac1{t^2}$`, r`$t\mapsto \ln t$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Intégrale sur un intervalle négatif`, prompt: r`Calculer $\displaystyle\int_{-e}^{-1} \frac{dt}{t}$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 2 },
+    { title: r`Intégrale de $1/t$ sur $[-2\,;\,-1]$`, prompt: r`Que vaut $\displaystyle\int_{-2}^{-1} \frac{dt}{t}$ ?`, type: "qcm", options: [r`$-\ln 2$`, r`$\ln 2$`, r`$-1$`, r`$\frac12$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Intégrale de $2/t$ sur $[1\,;\,e]$`, prompt: r`Calculer $\displaystyle\int_1^e \frac{2}{t}\,dt$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Propriétés de $F(x)=\int_1^x\frac{dt}{t}$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$F$ est définie et dérivable sur $]0\,;\,+\infty[$.`, r`Pour tout $x>0$, $F'(x)=\frac1x$.`, r`$F(1)=0$.`, r`$F$ est strictement décroissante sur $]0\,;\,+\infty[$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Dérivée de $x\mapsto \int_1^{x^2}\frac{dt}{t}$`, prompt: r`Soit $G$ définie sur $]0\,;\,+\infty[$ par $G(x)=\displaystyle\int_1^{x^2}\frac{dt}{t}$. Que vaut $G'(x)$ ?`, type: "qcm", options: [r`$2x$`, r`$\frac{1}{x^2}$`, r`$\frac{2}{x}$`, r`$\frac{1}{x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Exponentielle d'une intégrale`, prompt: r`Calculer $\exp\left(3\displaystyle\int_1^2 \frac{dt}{t}\right)$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 3 },
+    { title: r`Inégalité issue de l'aire`, prompt: r`Pour tout $x>0$, quelle inégalité est toujours vraie ?`, type: "qcm", options: [r`$\ln x\le x-1$`, r`$\ln x\ge x-1$`, r`$\ln x\le 1-\frac1x$`, r`$\ln x\ge x$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Valeur de $G(e)$`, prompt: r`Soit $G$ définie sur $]0\,;\,+\infty[$ par $G(x)=\displaystyle\int_1^{x^2}\frac{dt}{t}$. Calculer $G(e)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Intégrales et valeurs absolues`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tous réels $a,b$ non nuls de même signe, $\displaystyle\int_a^b\frac{dt}{t}=\ln\lvert b\rvert-\ln\lvert a\rvert$.`, r`$\displaystyle\int_{-e}^{-1}\frac{dt}{t}=-1$.`, r`$\displaystyle\int_{-1}^{1}\frac{dt}{t}=0$.`, r`$\displaystyle\int_1^e\frac{dt}{t}=1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Encadrement de $\ln x$ pour $x>1$`, prompt: r`Soit $x>1$. Quel encadrement de $\ln x$ obtient-on en intégrant $\frac1x\le\frac1t\le1$ sur $[1\,;\,x]$ ?`, type: "qcm", options: [r`$x-1\le\ln x\le 1-\frac1x$`, r`$0\le\ln x\le\frac{x-1}{x}$`, r`$\frac{x-1}{x}\le\ln x\le x-1$`, r`$\ln x\ge x$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Intégrale de $(\ln t)/t$`, prompt: r`Calculer $\displaystyle\int_1^e \frac{\ln t}{t}\,dt$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 5 },
+    { title: r`Changement de variable et primitives`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x>0$, $\displaystyle\int_1^x\frac{dt}{t}=-\int_x^1\frac{dt}{t}$.`, r`La fonction $x\mapsto\int_1^x\frac{dt}{t}$ est l'unique primitive de $t\mapsto\frac1t$ sur $]0\,;\,+\infty[$.`, r`Pour $a,b>0$, le changement de variable $t=au$ donne $\displaystyle\int_a^{ab}\frac{dt}{t}=\int_1^b\frac{du}{u}$.`, r`Pour tout $x>0$, l'intégrale $\displaystyle\int_1^x\frac{dt}{t}$ représente une aire géométrique positive.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 5 },
+    { title: r`Intégrale sur un intervalle négatif large`, prompt: r`Calculer $\displaystyle\int_{-e^2}^{-e} \frac{dt}{t}$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 6 },
+    { title: r`Inégalités fines du logarithme`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x>0$, $\ln x\le x-1$.`, r`Pour tout $x>0$, $\ln x\ge 1-\frac1x$.`, r`Pour tout $x>0$, $\ln x\le\frac{x^2-1}{2x}$.`, r`Pour tout $x\in]0\,;\,1]$, $\ln x\ge\frac12\left(x-\frac1x\right)$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "tle-logarithme-p10-s1": [
+    { title: r`Définition de $\log_b x$`, prompt: r`Soit $b>0$ avec $b\neq1$ et $x>0$. Quelle est la définition de $\log_b x$ ?`, type: "qcm", options: [r`$\dfrac{\ln b}{\ln x}$`, r`$\ln(bx)$`, r`$\dfrac{\ln x}{\ln b}$`, r`$\ln x\times\ln b$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Calcul de $\log_2 8$`, prompt: r`Calculer $\log_2 8$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Calcul de $\log_{1/2} 8$`, prompt: r`Que vaut $\log_{1/2} 8$ ?`, type: "qcm", options: [r`$3$`, r`$-3$`, r`$\frac13$`, r`$-\frac13$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Calcul de $\log_3 81$`, prompt: r`Calculer $\log_3 81$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
+    { title: r`Valeur de $\log_b b$`, prompt: r`Vrai ou faux : pour tout $b>0$ avec $b\neq1$, on a $\log_b b=1$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Simplification de $2^{\log_2 7}$`, prompt: r`Que vaut $2^{\log_2 7}$ ?`, type: "qcm", options: [r`$7$`, r`$2$`, r`$\log_2 7$`, r`$14$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Calcul de $\log_5 \frac1{25}$`, prompt: r`Calculer $\log_5 \dfrac1{25}$.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 2 },
+    { title: r`Dérivée de $\log_b x$`, prompt: r`Pour $b>0$, $b\neq1$ et $x>0$, quelle est la dérivée de $x\mapsto\log_b x$ ?`, type: "qcm", options: [r`$\frac1x$`, r`$x\ln b$`, r`$\frac{1}{x\ln b}$`, r`$\frac{\ln b}{x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Produit de deux logarithmes`, prompt: r`Calculer $\log_2 3\times\log_3 4$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Propriétés algébriques de $\log_b$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies pour $b>0$, $b\neq1$ et $x,y>0$ ?`, type: "multi", options: [r`$\log_b(xy)=\log_b x+\log_b y$`, r`$\log_b\frac{x}{y}=\log_b x-\log_b y$`, r`$\log_b(x^n)=n\log_b x$ pour tout $n\in\mathbb{Z}$`, r`$\log_b(x+y)=\log_b x+\log_b y$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Sens de variation de $\log_{1/3}$`, prompt: r`Quel est le sens de variation de la fonction $x\mapsto\log_{1/3} x$ sur $]0\,;\,+\infty[$ ?`, type: "qcm", options: [r`strictement croissante`, r`strictement décroissante`, r`constante`, r`définie seulement sur $]1\,;\,+\infty[$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Calcul de $\log_4 8$`, prompt: r`Calculer $\log_4 8$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 3 },
+    { title: r`Résolution de $\log_2 x=-3$`, prompt: r`Quelle est la solution de l'équation $\log_2 x=-3$ ?`, type: "qcm", options: [r`$-8$`, r`$8$`, r`$-\frac18$`, r`$\frac18$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Calcul de $\log_{1/2} \frac1{16}$`, prompt: r`Calculer $\log_{1/2}\dfrac1{16}$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Comparaison et monotonie`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $0<b<1$ et $0<x<y$, alors $\log_b x>\log_b y$.`, r`Si $b>1$ et $1<x<y$, alors $\log_b x<\log_b y$.`, r`Pour tout $b>0$ avec $b\neq1$ et tout $x\neq0$, $\log_b(x^2)=2\log_b x$.`, r`Si $b>1$, alors $\log_b x$ tend vers $+\infty$ quand $x$ tend vers $+\infty$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Comparer $\log_2 3$ et $\log_3 5$`, prompt: r`Lequel des deux nombres $\log_2 3$ et $\log_3 5$ est le plus grand ?`, type: "qcm", options: [r`$\log_2 3$`, r`$\log_3 5$`, r`ils sont égaux`, r`on ne peut pas les comparer`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Équation avec deux bases`, prompt: r`Résoudre dans $]0\,;\,+\infty[$ l'équation $\log_2 x+\log_4 x=3$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Changement de base et limites`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $b,c>0$ différents de $1$ et $x>0$, $\log_b x=\frac{\log_c x}{\log_c b}$.`, r`Si $0<b<1$, alors $\log_b$ est strictement décroissante sur $]0\,;\,+\infty[$.`, r`Pour tout $b>0$ avec $b\neq1$, $x\mapsto\log_b x$ est dérivable sur $[0\,;\,+\infty[$.`, r`Si $b>1$, alors $\lim_{x\to+\infty}\log_b x=+\infty$ et $\lim_{x\to0^+}\log_b x=-\infty$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Produit télescopique de logarithmes`, prompt: r`Calculer $\log_2 3\times\log_3 5\times\log_5 8$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
+    { title: r`Propriétés générales de $\log_b$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies pour $b>0$, $b\neq1$ ?`, type: "multi", options: [r`Pour tout $x>0$, $\log_b x=\frac{\ln x}{\ln b}$.`, r`Pour tous $x,y>0$, $\log_b(x+y)=\log_b x+\log_b y$.`, r`Pour tous $x,y>0$, $\log_b(xy)=\log_b x+\log_b y$.`, r`Pour tout $x>0$, $\log_b\frac1x=-\log_b x$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+  ],
+  "tle-logarithme-p10-s2": [
+    { title: r`Limite fine de $n(x^{1/n}-1)$`, prompt: r`Pour $x>0$, quelle limite vaut $\ln x$ ?`, type: "qcm", options: [r`$\displaystyle\lim_{n\to+\infty} n\left(x^{1/n}-1\right)$`, r`$\displaystyle\lim_{n\to+\infty} \frac{x^{1/n}-1}{n}$`, r`$\displaystyle\lim_{n\to+\infty} n\left(x^n-1\right)$`, r`$\displaystyle\lim_{n\to+\infty} \left(1+\frac{x}{n}\right)^n$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Limite de $n\left((e^5)^{1/n}-1\right)$`, prompt: r`Calculer $\displaystyle\lim_{n\to+\infty} n\left((e^5)^{1/n}-1\right)$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Limite de $\left(1+\frac2n\right)^n$`, prompt: r`Que vaut $\displaystyle\lim_{n\to+\infty}\left(1+\frac2n\right)^n$ ?`, type: "qcm", options: [r`$e$`, r`$2e$`, r`$e^2$`, r`$1$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Limite de $\left(1+\frac1{2n}\right)^{4n}$`, prompt: r`Donner la limite $\displaystyle\lim_{n\to+\infty}\left(1+\frac{1}{2n}\right)^{4n}$ sous la forme d'une expression en $e$.`, type: "expression", answer: { type: "expression", expected: "exp(2)" }, difficulty: 1 },
+    { title: r`Vrai ou faux sur $\left(1-\frac1n\right)^n$`, prompt: r`Vrai ou faux : $\displaystyle\lim_{n\to+\infty}\left(1-\frac1n\right)^n=e^{-1}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Limite de $n\left((e^{-3})^{1/n}-1\right)$`, prompt: r`Calculer $\displaystyle\lim_{n\to+\infty} n\left((e^{-3})^{1/n}-1\right)$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 2 },
+    { title: r`Limite de $\left(1+\frac3n\right)^{2n}$`, prompt: r`Que vaut $\displaystyle\lim_{n\to+\infty}\left(1+\frac3n\right)^{2n}$ ?`, type: "qcm", options: [r`$e^3$`, r`$e^6$`, r`$e^2$`, r`$e^9$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Limite de $\left(1-\frac2n\right)^n$`, prompt: r`Donner la limite $\displaystyle\lim_{n\to+\infty}\left(1-\frac2n\right)^n$ sous la forme d'une expression en $e$.`, type: "expression", answer: { type: "expression", expected: "exp(-2)" }, difficulty: 2 },
+    { title: r`Propriétés des deux limites fines`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x>0$, $\displaystyle\lim_{n\to+\infty} n\left(x^{1/n}-1\right)=\ln x$.`, r`Pour tout réel $x$, $\displaystyle\lim_{n\to+\infty}\left(1+\frac{x}{n}\right)^n=e^x$.`, r`$\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac1n\right)^{1/n}-1\right)=1$.`, r`$\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{n+1}=e$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Logarithme d'une limite exponentielle`, prompt: r`Soit $L=\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{3n}$. Calculer $\ln L$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Équivalent de $x^{1/n}-1$`, prompt: r`Pour $x>0$ fixé, quel est l'équivalent de $x^{1/n}-1$ lorsque $n\to+\infty$ ?`, type: "qcm", options: [r`$\dfrac{\ln x}{n}$`, r`$\dfrac{x}{n}$`, r`$\dfrac{x-1}{n}$`, r`$\ln x$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Limite de $n\left(\left(1+\frac2n\right)^{1/n}-1\right)$`, prompt: r`Calculer $\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac2n\right)^{1/n}-1\right)$.`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
+    { title: r`Limite de $n^2\left(\left(1+\frac2n\right)^{1/n}-1\right)$`, prompt: r`Que vaut $\displaystyle\lim_{n\to+\infty} n^2\left(\left(1+\frac2n\right)^{1/n}-1\right)$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$2$`, r`$+\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Paramètre dans une limite exponentielle`, prompt: r`Soit $a$ un réel tel que $\displaystyle\lim_{n\to+\infty}\left(1+\frac{a}{n}\right)^n=e^{-4}$. Que vaut $a$ ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 4 },
+    { title: r`Combinaisons des deux limites`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\displaystyle\lim_{n\to+\infty}\left(1+\frac2n\right)^{n/2}=e$.`, r`$\displaystyle\lim_{n\to+\infty} n\left((e^2)^{1/n}-1\right)=2$.`, r`$\displaystyle\lim_{n\to+\infty} n\left(\left(\left(1+\frac1n\right)^n\right)^{1/n}-1\right)=1$.`, r`$\displaystyle\lim_{n\to+\infty}\left(1-\frac3n\right)^n=e^3$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Développement fine de $\left(1+\frac1n\right)^n$`, prompt: r`Que vaut $\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac1n\right)^n-e\right)$ ?`, type: "qcm", options: [r`$-\dfrac e2$`, r`$-e$`, r`$0$`, r`$\dfrac e2$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Limite de $n\left(n\ln\left(1+\frac1n\right)-1\right)$`, prompt: r`Calculer $\displaystyle\lim_{n\to+\infty} n\left(n\ln\left(1+\frac1n\right)-1\right)$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 5 },
+    { title: r`Développements asymptotiques fins`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac1n\right)^n-e\right)=-\dfrac e2$.`, r`$\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{n^2}e^{-n}=e^{-1/2}$.`, r`$\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac1n\right)^n-e\right)=0$.`, r`Pour tout $x>0$, $\displaystyle\lim_{n\to+\infty} n^2\left(x^{1/n}-1\right)=+\infty$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Logarithme d'une limite fine`, prompt: r`Soit $L=\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{n^2}e^{-n}$. Calculer $\ln L$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 6 },
+    { title: r`Produit de deux limites exponentielles`, prompt: r`Donner la limite $\displaystyle\lim_{n\to+\infty}\left(1+\frac3n\right)^{2n}\left(1-\frac1n\right)^n$ sous la forme d'une expression en $e$.`, type: "expression", answer: { type: "expression", expected: "exp(5)" }, difficulty: 6 },
+  ],
+  "tle-logarithme-p10-s3": [
+    { title: r`Encadrement de $\ln(1+x)$`, prompt: r`Pour tout réel $x\ge0$, quel encadrement de $\ln(1+x)$ est correct ?`, type: "qcm", options: [r`$x-\dfrac{x^2}{2}\le\ln(1+x)\le x-\dfrac{x^2}{2}+\dfrac{x^3}{3}$`, r`$x-\dfrac{x^2}{2}+\dfrac{x^3}{3}\le\ln(1+x)\le x-\dfrac{x^2}{2}$`, r`$x\le\ln(1+x)\le x+\dfrac{x^2}{2}$`, r`$\ln(1+x)\le x-\dfrac{x^2}{2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Borne inférieure en $x=2$`, prompt: r`Calculer la borne inférieure $1-\dfrac1x$ de l'encadrement $1-\dfrac1x\le\ln x$ lorsque $x=2$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
+    { title: r`Majoration fine pour $x\ge1$`, prompt: r`Pour $x\ge1$, quelle majoration fine de $\ln x$ est vraie ?`, type: "qcm", options: [r`$\ln x\le\dfrac{x-1}{2}$`, r`$\ln x\le\dfrac{x^2-1}{2x}$`, r`$\ln x\le1-\dfrac1x$`, r`$\ln x\le\dfrac{x-1}{x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Cas d'égalité de $\ln x\le x-1$`, prompt: r`Vrai ou faux : pour tout $x>0$, on a $\ln x\le x-1$, avec égalité si et seulement si $x=1$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Calcul de $H_2$`, prompt: r`Calculer $H_2=1+\dfrac12$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 2 },
+    { title: r`Borne fine en $x=2$`, prompt: r`Pour $x=2$, calculer $\dfrac12\left(x-\dfrac1x\right)$.`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 2 },
+    { title: r`Borne fine pour $0<x\le1$`, prompt: r`Pour $0<x\le1$, quelle inégalité est vraie ?`, type: "qcm", options: [r`$\ln x\le\dfrac12\left(x-\dfrac1x\right)$`, r`$\ln x\ge\dfrac12\left(x-\dfrac1x\right)$`, r`$\ln x\ge x-1$`, r`$\ln x\le1-\dfrac1x$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Arrondi de $H_3$`, prompt: r`Calculer $H_3=1+\dfrac12+\dfrac13$ et donner son arrondi au centième.`, type: "numeric", answer: { type: "numeric", value: 1.83, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Inégalités fines et harmonique`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x>0$, $1-\dfrac1x\le\ln x\le x-1$.`, r`Pour tout $x\ge0$, $x-\dfrac{x^2}{2}\le\ln(1+x)$.`, r`Pour tout $x\ge1$, $\ln x\ge\dfrac{x^2-1}{2x}$.`, r`Pour tout entier $n\ge1$, $\ln(n+1)\le H_n$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Égalité $\ln x=x-1$`, prompt: r`Résoudre dans $]0\,;\,+\infty[$ l'équation $\ln x=x-1$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Limite de $\dfrac{\ln(1+x)}{x}$`, prompt: r`Que vaut $\displaystyle\lim_{x\to0^+}\frac{\ln(1+x)}{x}$ ?`, type: "qcm", options: [r`$0$`, r`$\dfrac12$`, r`$1$`, r`$+\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Limite de $\dfrac{\ln(1+x)-x}{x^2}$`, prompt: r`Calculer $\displaystyle\lim_{x\to0^+}\frac{\ln(1+x)-x}{x^2}$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 3 },
+    { title: r`Convergence de $H_n-\ln n$`, prompt: r`Que peut-on dire de la suite $u_n=H_n-\ln n$ lorsque $n\to+\infty$ ?`, type: "qcm", options: [r`elle diverge vers $+\infty$`, r`elle converge vers $0$`, r`elle converge vers un réel $\gamma\in[0\,;\,1]$, la constante d'Euler-Mascheroni`, r`elle converge vers $1$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Seuil $H_n>2$`, prompt: r`Quel est le plus petit entier $n\ge1$ tel que $H_n>2$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Propriétés de la suite $u_n$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$H_n\sim\ln n$ quand $n\to+\infty$.`, r`La suite $u_n=H_n-\ln n$ est décroissante.`, r`Pour tout $n\ge1$, $u_n=H_n-\ln n>0$.`, r`La suite $(H_n)$ converge.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Domaine de validité de la borne fine`, prompt: r`Pour quels réels $x>0$ a-t-on $\ln x\le\dfrac{x^2-1}{2x}$ ?`, type: "qcm", options: [r`$x\ge1$`, r`$0<x\le1$`, r`tout $x>0$`, r`aucun $x>0$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Différence $u_n-u_{n+1}$`, prompt: r`On pose $u_n=H_n-\ln n$. Calculer $\displaystyle\lim_{n\to+\infty} n^2(u_n-u_{n+1})$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 5 },
+    { title: r`Étude de la fonction $g$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x\ge1$, $\ln x\le\dfrac{x^2-1}{2x}$.`, r`Pour tout $x\in]0\,;\,1]$, $\ln x\ge\dfrac{x^2-1}{2x}$.`, r`La fonction $x\mapsto\ln x-\dfrac{x^2-1}{2x}$ est croissante sur $]0\,;\,+\infty[$.`, r`Pour tout $x>0$, l'égalité $\ln x=\dfrac{x^2-1}{2x}$ a lieu si et seulement si $x=1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Reste d'ordre $4$ dans l'encadrement`, prompt: r`Calculer $\displaystyle\lim_{x\to0^+}\frac{\ln(1+x)-\left(x-\frac{x^2}{2}+\frac{x^3}{3}\right)}{x^4}$.`, type: "numeric", answer: { type: "numeric", value: -0.25 }, difficulty: 6 },
+    { title: r`Limite en $1$ de la borne fine`, prompt: r`Soit $g(x)=\ln x-\dfrac{x^2-1}{2x}$ pour $x>0$. Donner la valeur exacte de $\displaystyle\lim_{x\to1}\frac{g(x)}{(x-1)^3}$ sous forme de fraction.`, type: "expression", answer: { type: "expression", expected: "-1/6" }, difficulty: 6 },
+  ],
+  "tle-logarithme-p10-s4": [
+    { title: r`Dérivée de $x^x$`, prompt: r`Quelle est la dérivée de $f(x)=x^x$ sur $]0\,;\,+\infty[$ ?`, type: "qcm", options: [r`$x^x\ln x$`, r`$x^x(\ln x+1)$`, r`$x^x$`, r`$x^x\left(\ln x+\dfrac1x\right)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Dérivée logarithmique en $1$`, prompt: r`Soit $u(x)=x^2+1$. Calculer sa dérivée logarithmique $\dfrac{u'(x)}{u(x)}$ en $x=1$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Dérivée de $x^{3x}$`, prompt: r`Donner l'expression de la dérivée de $f(x)=x^{3x}$ sur $]0\,;\,+\infty[$.`, type: "expression", answer: { type: "expression", expected: "3*x^(3*x)*(ln(x)+1)" }, difficulty: 1 },
+    { title: r`Dérivée logarithmique de $x^3$`, prompt: r`Soit $u(x)=x^3$ sur $]0\,;\,+\infty[$. Calculer sa dérivée logarithmique $\dfrac{u'(x)}{u(x)}$ en $x=1$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Définition de la dérivée logarithmique`, prompt: r`Vrai ou faux : la dérivée logarithmique d'une fonction $u>0$ dérivable est la fonction $\dfrac{u'}{u}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Dérivée de $(\ln x)^x$ en $e$`, prompt: r`Soit $f(x)=(\ln x)^x$ sur $]1\,;\,+\infty[$. Calculer $f'(e)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Dérivée de $x^{x^2}$`, prompt: r`Quelle est la dérivée de $f(x)=x^{x^2}$ sur $]0\,;\,+\infty[$ ?`, type: "qcm", options: [r`$x^{x^2}\left(2x\ln x+\dfrac1x\right)$`, r`$x^{x^2}\cdot 2x\ln x$`, r`$x^{x^2}\left(2x\ln x+x\right)$`, r`$x^{x^2}\left(x^2\ln x+x\right)$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Dérivée de $(1+x)^x$`, prompt: r`Donner l'expression de la dérivée de $f(x)=(1+x)^x$ sur $]-1\,;\,+\infty[$.`, type: "expression", answer: { type: "expression", expected: "(1+x)^x*(ln(1+x)+x/(1+x))" }, difficulty: 2 },
+    { title: r`Dérivée logarithmique de $x^x$ en $e$`, prompt: r`Soit $u(x)=x^x$ sur $]0\,;\,+\infty[$. Calculer sa dérivée logarithmique $\dfrac{u'(x)}{u(x)}$ en $x=e$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Formules de dérivation des puissances`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La dérivée logarithmique de $u$ est la dérivée de $\ln u$.`, r`Si $u$ et $v$ sont dérivables avec $u>0$, alors $(u^v)'=u^v\left(v'\ln u+v\dfrac{u'}{u}\right)$.`, r`Pour tout $x>0$, $(x^x)'=x^x\ln x$.`, r`Pour tout $x>0$, $(x^{\ln x})'=\dfrac{2x^{\ln x}\ln x}{x}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Sens de variation de $x^{\ln x}$`, prompt: r`Sur quel ensemble la fonction $f(x)=x^{\ln x}$ est-elle strictement décroissante ?`, type: "qcm", options: [r`$]0\,;\,1]$`, r`$[1\,;\,+\infty[$`, r`$]0\,;\,+\infty[$`, r`$]e^{-1}\,;\,+\infty[$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Dérivée de $x^x$ en $1$`, prompt: r`Soit $f(x)=x^x$ sur $]0\,;\,+\infty[$. Calculer $f'(1)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Dérivée de $x^{2\ln x}$`, prompt: r`Donner l'expression de la dérivée de $f(x)=x^{2\ln x}$ sur $]0\,;\,+\infty[$.`, type: "expression", answer: { type: "expression", expected: "4*x^(2*ln(x))*ln(x)/x" }, difficulty: 4 },
+    { title: r`Dérivée seconde de $x^x$ en $1$`, prompt: r`Soit $f(x)=x^x$ sur $]0\,;\,+\infty[$. Calculer $f''(1)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Propriétés de $x^x$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La fonction $x\mapsto x^x$ est strictement décroissante sur $]0\,;\,1/e]$.`, r`La fonction $x\mapsto x^x$ admet un minimum en $x=\dfrac1e$.`, r`Pour tout $x>0$, $x^x\ge e^{-1/e}$.`, r`$\displaystyle\lim_{x\to0^+}x^x=0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Limite fine de $(1+x)^{1/x}$`, prompt: r`Que vaut $\displaystyle\lim_{x\to0^+}\frac{(1+x)^{1/x}-e}{x}$ ?`, type: "qcm", options: [r`$-\dfrac e2$`, r`$-e$`, r`$0$`, r`$\dfrac e2$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Dérivée de $x^{x^x}$ en $1$`, prompt: r`Soit $f(x)=x^{x^x}$ sur $]0\,;\,+\infty[$. Calculer $f'(1)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 5 },
+    { title: r`Formules et limites des puissances variables`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x>0$, la dérivée de $x^{\ln x}$ est $\dfrac{2x^{\ln x}\ln x}{x}$.`, r`Pour tout $x>1$, la dérivée de $(\ln x)^x$ est $(\ln x)^x\left(\ln(\ln x)+\dfrac1{\ln x}\right)$.`, r`$\displaystyle\lim_{x\to0^+}x^x=1$.`, r`$\displaystyle\lim_{x\to+\infty}(1+x)^{1/x}=e$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Minimum de $x^x$`, prompt: r`On admet que le minimum de $f(x)=x^x$ sur $]0\,;\,+\infty[$ vaut $e^{-1/e}$. Donner une valeur approchée de ce minimum à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.692, tolerance: 0.0005 }, difficulty: 6 },
+    { title: r`Dérivée de $(x^2+1)^{x^2}$`, prompt: r`Donner l'expression de la dérivée de $f(x)=(x^2+1)^{x^2}$ sur $\mathbb{R}$.`, type: "expression", answer: { type: "expression", expected: "(x^2+1)^(x^2)*(2*x*ln(x^2+1)+2*x^3/(x^2+1))" }, difficulty: 6 },
+  ],
+  "tle-exponentielle-p10-s1": [
+    { title: r`Limite de $\frac{\mathrm{e}^x-1}{x}$ en $0$`, prompt: r`Quelle est la limite $\lim_{x\to0}\frac{\mathrm{e}^x-1}{x}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Limite de $\frac{\mathrm{e}^x-1-x}{x^2}$ en $0$`, prompt: r`La limite $\lim_{x\to0}\frac{\mathrm{e}^x-1-x}{x^2}$ vaut :`, type: "qcm", options: [r`$0$`, r`$\frac12$`, r`$1$`, r`$\frac16$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Limite de $\frac{\mathrm{e}^{2x}-1}{x}$ en $0$`, prompt: r`A-t-on $\lim_{x\to0}\frac{\mathrm{e}^{2x}-1}{x}=2$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
+    { title: r`Limite de $\frac{\mathrm{e}^{3x}-1}{x}$ en $0$`, prompt: r`Quelle est la limite $\lim_{x\to0}\frac{\mathrm{e}^{3x}-1}{x}$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Développement limité de $\mathrm{e}^x$ à l'ordre $2$`, prompt: r`Quand $x\to0$, le développement limité de $\mathrm{e}^x$ à l'ordre $2$ est :`, type: "qcm", options: [r`$1+x+o(x^2)$`, r`$1+x+x^2+o(x^2)$`, r`$1+x+\frac{x^2}{2}+o(x^2)$`, r`$1+\frac{x^2}{2}+o(x^2)$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Limite de $\frac{\mathrm{e}^x-1-x}{x}$ en $0$`, prompt: r`Quelle est la limite $\lim_{x\to0}\frac{\mathrm{e}^x-1-x}{x}$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
+    { title: r`Limite de $\frac{\mathrm{e}^{2x}-1-2x}{x^2}$ en $0$`, prompt: r`La limite $\lim_{x\to0}\frac{\mathrm{e}^{2x}-1-2x}{x^2}$ vaut :`, type: "qcm", options: [r`$\frac12$`, r`$1$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Limite de $\frac{\mathrm{e}^x-1-x}{x^2}$ en $0$`, prompt: r`A-t-on $\lim_{x\to0}\frac{\mathrm{e}^x-1-x}{x^2}=0$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
+    { title: r`Limites de référence en $0$`, prompt: r`Cocher les affirmations vraies sur les limites de référence en $0$.`, type: "multi", options: [r`$\lim_{x\to0}\frac{\mathrm{e}^x-1}{x}=1$`, r`$\lim_{x\to0}\frac{\mathrm{e}^x-1-x}{x^2}=\frac12$`, r`$\mathrm{e}^x=1+x+\frac{x^2}{2}+o(x^2)$ quand $x\to0$`, r`$\lim_{x\to0}\frac{\mathrm{e}^x-1}{x}=+\infty$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Limite de $\frac{\mathrm{e}^{3x}-1}{2x}$ en $0$`, prompt: r`La limite $\lim_{x\to0}\frac{\mathrm{e}^{3x}-1}{2x}$ vaut :`, type: "qcm", options: [r`$\frac32$`, r`$3$`, r`$\frac23$`, r`$0$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Limite de $\frac{\mathrm{e}^{3x}-1-3x}{x^2}$ en $0$`, prompt: r`Quelle est la limite $\lim_{x\to0}\frac{\mathrm{e}^{3x}-1-3x}{x^2}$ ?`, type: "numeric", answer: { type: "numeric", value: 4.5 }, difficulty: 3 },
+    { title: r`Limite de $\frac{\mathrm{e}^x-1-x-\frac{x^2}{2}}{x^3}$ en $0$`, prompt: r`La limite $\lim_{x\to0}\frac{\mathrm{e}^x-1-x-\frac{x^2}{2}}{x^3}$ vaut :`, type: "qcm", options: [r`$\frac16$`, r`$\frac12$`, r`$0$`, r`$1$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Limite du reste d'ordre $2$`, prompt: r`A-t-on $\lim_{x\to0}\frac{\mathrm{e}^x-1-x}{x^2}=\frac12$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Développements limités de $\mathrm{e}^{2x}$ et $\mathrm{e}^{3x}$`, prompt: r`Cocher les affirmations vraies sur les développements limités en $0$.`, type: "multi", options: [r`$\lim_{x\to0}\frac{\mathrm{e}^{2x}-1-2x}{x^2}=2$`, r`$\lim_{x\to0}\frac{\mathrm{e}^{3x}-1-3x}{x^2}=\frac92$`, r`$\mathrm{e}^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$ quand $x\to0$`, r`$\lim_{x\to0}\frac{\mathrm{e}^{2x}-1-2x}{x^2}=4$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Limite de $\frac{\mathrm{e}^{4x}-1-4x}{x^2}$ en $0$`, prompt: r`Quelle est la limite $\lim_{x\to0}\frac{\mathrm{e}^{4x}-1-4x}{x^2}$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
+    { title: r`Limite de $\frac{\mathrm{e}^{3x}-1-3x}{2x^2}$ en $0$`, prompt: r`Quelle est la limite $\lim_{x\to0}\frac{\mathrm{e}^{3x}-1-3x}{2x^2}$ ?`, type: "numeric", answer: { type: "numeric", value: 2.25 }, difficulty: 4 },
+    { title: r`Limite de $\frac{\mathrm{e}^{2x}-2\mathrm{e}^x+1}{x^2}$ en $0$`, prompt: r`La limite $\lim_{x\to0}\frac{\mathrm{e}^{2x}-2\mathrm{e}^x+1}{x^2}$ vaut :`, type: "qcm", options: [r`$1$`, r`$2$`, r`$0$`, r`$\frac12$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Limite d'un carré de taux d'accroissement`, prompt: r`A-t-on $\lim_{x\to0}\frac{\mathrm{e}^{2x}-2\mathrm{e}^x+1}{x^2}=1$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Synthèse sur les développements limités de $\exp$`, prompt: r`Cocher les affirmations vraies sur les développements limités de $\exp$ en $0$.`, type: "multi", options: [r`$\lim_{x\to0}\frac{\mathrm{e}^{2x}-1-2x}{x^2}=2$`, r`$\lim_{x\to0}\frac{\mathrm{e}^{3x}-1-3x}{x^2}=\frac92$`, r`$\lim_{x\to0}\frac{\mathrm{e}^x-1-x}{x^3}=0$`, r`$\mathrm{e}^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$ quand $x\to0$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Limite de $\frac{\mathrm{e}^{6x}-1-6x}{x^2}$ en $0$`, prompt: r`Quelle est la limite $\lim_{x\to0}\frac{\mathrm{e}^{6x}-1-6x}{x^2}$ ?`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 6 },
+  ],
   "tle-logarithme-p9-s0": [
     { title: r`Valeur de $\ln(e^3)$`, prompt: r`Que vaut $\ln(e^3)$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
     { title: r`Signe de $\ln x$`, prompt: r`Vrai ou faux : pour tout $x>0$, $\ln x>0$ équivaut à $x>1$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 1 },
@@ -1016,115 +1324,49 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Logarithme décimal : bilan`, prompt: r`Parmi les affirmations suivantes sur le logarithme décimal, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $n\in\mathbb{Z}$, $\log(10^n)=n$.`, r`$\log 2+\log 5=1$.`, r`Pour tous $a,b>0$, $\log(a+b)=\log a+\log b$.`, r`$\mathrm{pH}=-\log[\mathrm{H_3O^+}]$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
     { title: r`Valeur approchée de $\log 5$`, prompt: r`Sachant que $\log 2\approx 0,3010$, que vaut $\log 5$ à $10^{-4}$ près ?`, type: "numeric", answer: { type: "numeric", value: 0.699 }, difficulty: 6 },
   ],
-  "tle-logarithme-p10-s0": [
-    { title: r`Définition intégrale de $\ln x$`, prompt: r`Pour $x>0$, quelle intégrale définit le logarithme népérien $\ln x$ ?`, type: "qcm", options: [r`$\displaystyle\int_0^x \frac{dt}{t}$`, r`$\displaystyle\int_1^x \frac{dt}{t}$`, r`$\displaystyle\int_1^x \frac{dt}{t^2}$`, r`$\displaystyle\int_0^x \frac{dt}{1+t}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Intégrale de $1/t$ sur $[1\,;\,e]$`, prompt: r`Calculer $\displaystyle\int_1^e \frac{dt}{t}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
-    { title: r`Signe de $\ln\frac12$`, prompt: r`Quel est le signe de $\ln\frac12$ ?`, type: "qcm", options: [r`positif`, r`négatif`, r`nul`, r`cela dépend du logarithme choisi`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Intégrale de $1/t$ sur $[1\,;\,e^3]$`, prompt: r`Calculer $\displaystyle\int_1^{e^3} \frac{dt}{t}$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
-    { title: r`Interprétation géométrique`, prompt: r`Vrai ou faux : pour $x>1$, $\ln x$ est l'aire, en unités d'aire, du domaine compris entre l'hyperbole $y=\frac1t$, l'axe des abscisses et les droites $t=1$ et $t=x$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
-    { title: r`Primitive de $1/t$ qui s'annule en $1$`, prompt: r`Parmi les fonctions suivantes, laquelle est la primitive de $t\mapsto\frac1t$ sur $]0\,;\,+\infty[$ qui s'annule en $1$ ?`, type: "qcm", options: [r`$t\mapsto \frac1t$`, r`$t\mapsto e^t$`, r`$t\mapsto -\frac1{t^2}$`, r`$t\mapsto \ln t$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
-    { title: r`Intégrale sur un intervalle négatif`, prompt: r`Calculer $\displaystyle\int_{-e}^{-1} \frac{dt}{t}$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 2 },
-    { title: r`Intégrale de $1/t$ sur $[-2\,;\,-1]$`, prompt: r`Que vaut $\displaystyle\int_{-2}^{-1} \frac{dt}{t}$ ?`, type: "qcm", options: [r`$-\ln 2$`, r`$\ln 2$`, r`$-1$`, r`$\frac12$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Intégrale de $2/t$ sur $[1\,;\,e]$`, prompt: r`Calculer $\displaystyle\int_1^e \frac{2}{t}\,dt$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Propriétés de $F(x)=\int_1^x\frac{dt}{t}$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$F$ est définie et dérivable sur $]0\,;\,+\infty[$.`, r`Pour tout $x>0$, $F'(x)=\frac1x$.`, r`$F(1)=0$.`, r`$F$ est strictement décroissante sur $]0\,;\,+\infty[$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Dérivée de $x\mapsto \int_1^{x^2}\frac{dt}{t}$`, prompt: r`Soit $G$ définie sur $]0\,;\,+\infty[$ par $G(x)=\displaystyle\int_1^{x^2}\frac{dt}{t}$. Que vaut $G'(x)$ ?`, type: "qcm", options: [r`$2x$`, r`$\frac{1}{x^2}$`, r`$\frac{2}{x}$`, r`$\frac{1}{x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
-    { title: r`Exponentielle d'une intégrale`, prompt: r`Calculer $\exp\left(3\displaystyle\int_1^2 \frac{dt}{t}\right)$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 3 },
-    { title: r`Inégalité issue de l'aire`, prompt: r`Pour tout $x>0$, quelle inégalité est toujours vraie ?`, type: "qcm", options: [r`$\ln x\le x-1$`, r`$\ln x\ge x-1$`, r`$\ln x\le 1-\frac1x$`, r`$\ln x\ge x$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Valeur de $G(e)$`, prompt: r`Soit $G$ définie sur $]0\,;\,+\infty[$ par $G(x)=\displaystyle\int_1^{x^2}\frac{dt}{t}$. Calculer $G(e)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
-    { title: r`Intégrales et valeurs absolues`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tous réels $a,b$ non nuls de même signe, $\displaystyle\int_a^b\frac{dt}{t}=\ln\lvert b\rvert-\ln\lvert a\rvert$.`, r`$\displaystyle\int_{-e}^{-1}\frac{dt}{t}=-1$.`, r`$\displaystyle\int_{-1}^{1}\frac{dt}{t}=0$.`, r`$\displaystyle\int_1^e\frac{dt}{t}=1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
-    { title: r`Encadrement de $\ln x$ pour $x>1$`, prompt: r`Soit $x>1$. Quel encadrement de $\ln x$ obtient-on en intégrant $\frac1x\le\frac1t\le1$ sur $[1\,;\,x]$ ?`, type: "qcm", options: [r`$x-1\le\ln x\le 1-\frac1x$`, r`$0\le\ln x\le\frac{x-1}{x}$`, r`$\frac{x-1}{x}\le\ln x\le x-1$`, r`$\ln x\ge x$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
-    { title: r`Intégrale de $(\ln t)/t$`, prompt: r`Calculer $\displaystyle\int_1^e \frac{\ln t}{t}\,dt$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 5 },
-    { title: r`Changement de variable et primitives`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x>0$, $\displaystyle\int_1^x\frac{dt}{t}=-\int_x^1\frac{dt}{t}$.`, r`La fonction $x\mapsto\int_1^x\frac{dt}{t}$ est l'unique primitive de $t\mapsto\frac1t$ sur $]0\,;\,+\infty[$.`, r`Pour $a,b>0$, le changement de variable $t=au$ donne $\displaystyle\int_a^{ab}\frac{dt}{t}=\int_1^b\frac{du}{u}$.`, r`Pour tout $x>0$, l'intégrale $\displaystyle\int_1^x\frac{dt}{t}$ représente une aire géométrique positive.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 5 },
-    { title: r`Intégrale sur un intervalle négatif large`, prompt: r`Calculer $\displaystyle\int_{-e^2}^{-e} \frac{dt}{t}$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 6 },
-    { title: r`Inégalités fines du logarithme`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x>0$, $\ln x\le x-1$.`, r`Pour tout $x>0$, $\ln x\ge 1-\frac1x$.`, r`Pour tout $x>0$, $\ln x\le\frac{x^2-1}{2x}$.`, r`Pour tout $x\in]0\,;\,1]$, $\ln x\ge\frac12\left(x-\frac1x\right)$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  "tle-exponentielle-p11-s4": [
+    { title: r`Limite de $e^{x}$ en $-\infty$`, prompt: r`Que vaut $\lim_{x\to-\infty}e^{x}$ ?`, type: "qcm", options: [r`$0$`, r`$+\infty$`, r`$-\infty$`, r`$1$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Taux d'accroissement en $0$`, prompt: r`Déterminer $\lim_{x\to0}\dfrac{e^{x}-1}{x}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Limite de $e^{x}$ en $+\infty$`, prompt: r`Vrai ou faux : $\lim_{x\to+\infty}e^{x}=+\infty$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Limite de $e^{x}+2$ en $-\infty$`, prompt: r`Déterminer $\lim_{x\to-\infty}(e^{x}+2)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Premières limites de l'exponentielle`, prompt: r`Parmi les limites suivantes, lesquelles sont correctes ?`, type: "multi", options: [r`$\lim_{x\to-\infty}e^{x}=0$`, r`$\lim_{x\to+\infty}e^{x}=+\infty$`, r`$\lim_{x\to0}\dfrac{e^{x}-1}{x}=1$`, r`$\lim_{x\to+\infty}\dfrac{e^{x}}{x}=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Limite de $\dfrac{e^{x}}{x}$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty}\dfrac{e^{x}}{x}$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$+\infty$`, r`$e$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Limite de $\dfrac{x+1}{e^{x}}$ en $+\infty$`, prompt: r`Déterminer $\lim_{x\to+\infty}\dfrac{x+1}{e^{x}}$.`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
+    { title: r`Croissance comparée $e^{x}$ et $x^2$`, prompt: r`Vrai ou faux : $\lim_{x\to+\infty}\dfrac{e^{x}}{x^2}=0$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Limite de $x e^{x}$ en $-\infty$`, prompt: r`Déterminer $\lim_{x\to-\infty}x e^{x}$.`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
+    { title: r`Croissances comparées`, prompt: r`Parmi les limites suivantes, lesquelles sont correctes ?`, type: "multi", options: [r`$\lim_{x\to+\infty}\dfrac{e^{x}}{x^2}=+\infty$`, r`$\lim_{x\to+\infty}\dfrac{x^3}{e^{x}}=0$`, r`$\lim_{x\to-\infty}x^2 e^{x}=0$`, r`$\lim_{x\to+\infty}\dfrac{e^{x}}{x}=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Limite d'un quotient en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty}\dfrac{e^{x}+1}{e^{x}-1}$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$+\infty$`, r`$-1$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Limite de $\dfrac{2e^{x}+3}{e^{x}+1}$`, prompt: r`Déterminer $\lim_{x\to+\infty}\dfrac{2e^{x}+3}{e^{x}+1}$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Asymptote en $-\infty$`, prompt: r`Vrai ou faux : la courbe de la fonction exponentielle admet l'axe des abscisses comme asymptote en $-\infty$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
+    { title: r`Limite de $\dfrac{e^{2x}-1}{x}$ en $0$`, prompt: r`Que vaut $\lim_{x\to0}\dfrac{e^{2x}-1}{x}$ ?`, type: "qcm", options: [r`$1$`, r`$2$`, r`$e^{2}$`, r`$0$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Limites en $0$ et croissances comparées`, prompt: r`Parmi les limites suivantes, lesquelles sont correctes ?`, type: "multi", options: [r`$\lim_{x\to0}\dfrac{e^{x}-1}{x}=1$`, r`$\lim_{x\to0}\dfrac{e^{2x}-1}{x}=2$`, r`$\lim_{x\to-\infty}x e^{x}=0$`, r`$\lim_{x\to+\infty}\dfrac{x^2}{e^{x}}=+\infty$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Limite de $e^{x}-x^2$ en $+\infty$`, prompt: r`Que vaut $\lim_{x\to+\infty}(e^{x}-x^2)$ ?`, type: "qcm", options: [r`$0$`, r`$-\infty$`, r`$1$`, r`$+\infty$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Limite de $(x^2+1)e^{x}$ en $-\infty$`, prompt: r`Déterminer $\lim_{x\to-\infty}(x^2+1)e^{x}$.`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 5 },
+    { title: r`Croissance comparée $e^{x}$ et $x^3$`, prompt: r`Vrai ou faux : $\lim_{x\to+\infty}\dfrac{e^{x}}{x^3}=+\infty$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 5 },
+    { title: r`Limite de $\dfrac{e^{3x}-1}{2x}$ en $0$`, prompt: r`Déterminer $\lim_{x\to0}\dfrac{e^{3x}-1}{2x}$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 6 },
+    { title: r`Synthèse sur les limites`, prompt: r`Parmi les limites suivantes, lesquelles sont correctes ?`, type: "multi", options: [r`$\lim_{x\to-\infty}e^{x}=0$`, r`$\lim_{x\to+\infty}\dfrac{e^{x}}{x^2}=+\infty$`, r`$\lim_{x\to-\infty}x^2 e^{x}=0$`, r`$\lim_{x\to0}\dfrac{e^{x}-1}{x}=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
-  "tle-logarithme-p10-s1": [
-    { title: r`Définition de $\log_b x$`, prompt: r`Soit $b>0$ avec $b\neq1$ et $x>0$. Quelle est la définition de $\log_b x$ ?`, type: "qcm", options: [r`$\dfrac{\ln b}{\ln x}$`, r`$\ln(bx)$`, r`$\dfrac{\ln x}{\ln b}$`, r`$\ln x\times\ln b$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
-    { title: r`Calcul de $\log_2 8$`, prompt: r`Calculer $\log_2 8$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
-    { title: r`Calcul de $\log_{1/2} 8$`, prompt: r`Que vaut $\log_{1/2} 8$ ?`, type: "qcm", options: [r`$3$`, r`$-3$`, r`$\frac13$`, r`$-\frac13$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Calcul de $\log_3 81$`, prompt: r`Calculer $\log_3 81$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
-    { title: r`Valeur de $\log_b b$`, prompt: r`Vrai ou faux : pour tout $b>0$ avec $b\neq1$, on a $\log_b b=1$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
-    { title: r`Simplification de $2^{\log_2 7}$`, prompt: r`Que vaut $2^{\log_2 7}$ ?`, type: "qcm", options: [r`$7$`, r`$2$`, r`$\log_2 7$`, r`$14$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Calcul de $\log_5 \frac1{25}$`, prompt: r`Calculer $\log_5 \dfrac1{25}$.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 2 },
-    { title: r`Dérivée de $\log_b x$`, prompt: r`Pour $b>0$, $b\neq1$ et $x>0$, quelle est la dérivée de $x\mapsto\log_b x$ ?`, type: "qcm", options: [r`$\frac1x$`, r`$x\ln b$`, r`$\frac{1}{x\ln b}$`, r`$\frac{\ln b}{x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Produit de deux logarithmes`, prompt: r`Calculer $\log_2 3\times\log_3 4$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Propriétés algébriques de $\log_b$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies pour $b>0$, $b\neq1$ et $x,y>0$ ?`, type: "multi", options: [r`$\log_b(xy)=\log_b x+\log_b y$`, r`$\log_b\frac{x}{y}=\log_b x-\log_b y$`, r`$\log_b(x^n)=n\log_b x$ pour tout $n\in\mathbb{Z}$`, r`$\log_b(x+y)=\log_b x+\log_b y$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Sens de variation de $\log_{1/3}$`, prompt: r`Quel est le sens de variation de la fonction $x\mapsto\log_{1/3} x$ sur $]0\,;\,+\infty[$ ?`, type: "qcm", options: [r`strictement croissante`, r`strictement décroissante`, r`constante`, r`définie seulement sur $]1\,;\,+\infty[$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Calcul de $\log_4 8$`, prompt: r`Calculer $\log_4 8$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 3 },
-    { title: r`Résolution de $\log_2 x=-3$`, prompt: r`Quelle est la solution de l'équation $\log_2 x=-3$ ?`, type: "qcm", options: [r`$-8$`, r`$8$`, r`$-\frac18$`, r`$\frac18$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
-    { title: r`Calcul de $\log_{1/2} \frac1{16}$`, prompt: r`Calculer $\log_{1/2}\dfrac1{16}$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
-    { title: r`Comparaison et monotonie`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $0<b<1$ et $0<x<y$, alors $\log_b x>\log_b y$.`, r`Si $b>1$ et $1<x<y$, alors $\log_b x<\log_b y$.`, r`Pour tout $b>0$ avec $b\neq1$ et tout $x\neq0$, $\log_b(x^2)=2\log_b x$.`, r`Si $b>1$, alors $\log_b x$ tend vers $+\infty$ quand $x$ tend vers $+\infty$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
-    { title: r`Comparer $\log_2 3$ et $\log_3 5$`, prompt: r`Lequel des deux nombres $\log_2 3$ et $\log_3 5$ est le plus grand ?`, type: "qcm", options: [r`$\log_2 3$`, r`$\log_3 5$`, r`ils sont égaux`, r`on ne peut pas les comparer`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Équation avec deux bases`, prompt: r`Résoudre dans $]0\,;\,+\infty[$ l'équation $\log_2 x+\log_4 x=3$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
-    { title: r`Changement de base et limites`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $b,c>0$ différents de $1$ et $x>0$, $\log_b x=\frac{\log_c x}{\log_c b}$.`, r`Si $0<b<1$, alors $\log_b$ est strictement décroissante sur $]0\,;\,+\infty[$.`, r`Pour tout $b>0$ avec $b\neq1$, $x\mapsto\log_b x$ est dérivable sur $[0\,;\,+\infty[$.`, r`Si $b>1$, alors $\lim_{x\to+\infty}\log_b x=+\infty$ et $\lim_{x\to0^+}\log_b x=-\infty$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
-    { title: r`Produit télescopique de logarithmes`, prompt: r`Calculer $\log_2 3\times\log_3 5\times\log_5 8$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
-    { title: r`Propriétés générales de $\log_b$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies pour $b>0$, $b\neq1$ ?`, type: "multi", options: [r`Pour tout $x>0$, $\log_b x=\frac{\ln x}{\ln b}$.`, r`Pour tous $x,y>0$, $\log_b(x+y)=\log_b x+\log_b y$.`, r`Pour tous $x,y>0$, $\log_b(xy)=\log_b x+\log_b y$.`, r`Pour tout $x>0$, $\log_b\frac1x=-\log_b x$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
-  ],
-  "tle-logarithme-p10-s2": [
-    { title: r`Limite fine de $n(x^{1/n}-1)$`, prompt: r`Pour $x>0$, quelle limite vaut $\ln x$ ?`, type: "qcm", options: [r`$\displaystyle\lim_{n\to+\infty} n\left(x^{1/n}-1\right)$`, r`$\displaystyle\lim_{n\to+\infty} \frac{x^{1/n}-1}{n}$`, r`$\displaystyle\lim_{n\to+\infty} n\left(x^n-1\right)$`, r`$\displaystyle\lim_{n\to+\infty} \left(1+\frac{x}{n}\right)^n$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Limite de $n\left((e^5)^{1/n}-1\right)$`, prompt: r`Calculer $\displaystyle\lim_{n\to+\infty} n\left((e^5)^{1/n}-1\right)$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
-    { title: r`Limite de $\left(1+\frac2n\right)^n$`, prompt: r`Que vaut $\displaystyle\lim_{n\to+\infty}\left(1+\frac2n\right)^n$ ?`, type: "qcm", options: [r`$e$`, r`$2e$`, r`$e^2$`, r`$1$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
-    { title: r`Limite de $\left(1+\frac1{2n}\right)^{4n}$`, prompt: r`Donner la limite $\displaystyle\lim_{n\to+\infty}\left(1+\frac{1}{2n}\right)^{4n}$ sous la forme d'une expression en $e$.`, type: "expression", answer: { type: "expression", expected: "exp(2)" }, difficulty: 1 },
-    { title: r`Vrai ou faux sur $\left(1-\frac1n\right)^n$`, prompt: r`Vrai ou faux : $\displaystyle\lim_{n\to+\infty}\left(1-\frac1n\right)^n=e^{-1}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
-    { title: r`Limite de $n\left((e^{-3})^{1/n}-1\right)$`, prompt: r`Calculer $\displaystyle\lim_{n\to+\infty} n\left((e^{-3})^{1/n}-1\right)$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 2 },
-    { title: r`Limite de $\left(1+\frac3n\right)^{2n}$`, prompt: r`Que vaut $\displaystyle\lim_{n\to+\infty}\left(1+\frac3n\right)^{2n}$ ?`, type: "qcm", options: [r`$e^3$`, r`$e^6$`, r`$e^2$`, r`$e^9$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Limite de $\left(1-\frac2n\right)^n$`, prompt: r`Donner la limite $\displaystyle\lim_{n\to+\infty}\left(1-\frac2n\right)^n$ sous la forme d'une expression en $e$.`, type: "expression", answer: { type: "expression", expected: "exp(-2)" }, difficulty: 2 },
-    { title: r`Propriétés des deux limites fines`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x>0$, $\displaystyle\lim_{n\to+\infty} n\left(x^{1/n}-1\right)=\ln x$.`, r`Pour tout réel $x$, $\displaystyle\lim_{n\to+\infty}\left(1+\frac{x}{n}\right)^n=e^x$.`, r`$\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac1n\right)^{1/n}-1\right)=1$.`, r`$\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{n+1}=e$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
-    { title: r`Logarithme d'une limite exponentielle`, prompt: r`Soit $L=\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{3n}$. Calculer $\ln L$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
-    { title: r`Équivalent de $x^{1/n}-1$`, prompt: r`Pour $x>0$ fixé, quel est l'équivalent de $x^{1/n}-1$ lorsque $n\to+\infty$ ?`, type: "qcm", options: [r`$\dfrac{\ln x}{n}$`, r`$\dfrac{x}{n}$`, r`$\dfrac{x-1}{n}$`, r`$\ln x$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Limite de $n\left(\left(1+\frac2n\right)^{1/n}-1\right)$`, prompt: r`Calculer $\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac2n\right)^{1/n}-1\right)$.`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
-    { title: r`Limite de $n^2\left(\left(1+\frac2n\right)^{1/n}-1\right)$`, prompt: r`Que vaut $\displaystyle\lim_{n\to+\infty} n^2\left(\left(1+\frac2n\right)^{1/n}-1\right)$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$2$`, r`$+\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
-    { title: r`Paramètre dans une limite exponentielle`, prompt: r`Soit $a$ un réel tel que $\displaystyle\lim_{n\to+\infty}\left(1+\frac{a}{n}\right)^n=e^{-4}$. Que vaut $a$ ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 4 },
-    { title: r`Combinaisons des deux limites`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\displaystyle\lim_{n\to+\infty}\left(1+\frac2n\right)^{n/2}=e$.`, r`$\displaystyle\lim_{n\to+\infty} n\left((e^2)^{1/n}-1\right)=2$.`, r`$\displaystyle\lim_{n\to+\infty} n\left(\left(\left(1+\frac1n\right)^n\right)^{1/n}-1\right)=1$.`, r`$\displaystyle\lim_{n\to+\infty}\left(1-\frac3n\right)^n=e^3$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Développement fine de $\left(1+\frac1n\right)^n$`, prompt: r`Que vaut $\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac1n\right)^n-e\right)$ ?`, type: "qcm", options: [r`$-\dfrac e2$`, r`$-e$`, r`$0$`, r`$\dfrac e2$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Limite de $n\left(n\ln\left(1+\frac1n\right)-1\right)$`, prompt: r`Calculer $\displaystyle\lim_{n\to+\infty} n\left(n\ln\left(1+\frac1n\right)-1\right)$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 5 },
-    { title: r`Développements asymptotiques fins`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac1n\right)^n-e\right)=-\dfrac e2$.`, r`$\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{n^2}e^{-n}=e^{-1/2}$.`, r`$\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac1n\right)^n-e\right)=0$.`, r`Pour tout $x>0$, $\displaystyle\lim_{n\to+\infty} n^2\left(x^{1/n}-1\right)=+\infty$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
-    { title: r`Logarithme d'une limite fine`, prompt: r`Soit $L=\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{n^2}e^{-n}$. Calculer $\ln L$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 6 },
-    { title: r`Produit de deux limites exponentielles`, prompt: r`Donner la limite $\displaystyle\lim_{n\to+\infty}\left(1+\frac3n\right)^{2n}\left(1-\frac1n\right)^n$ sous la forme d'une expression en $e$.`, type: "expression", answer: { type: "expression", expected: "exp(5)" }, difficulty: 6 },
-  ],
-  "tle-logarithme-p10-s3": [
-    { title: r`Encadrement de $\ln(1+x)$`, prompt: r`Pour tout réel $x\ge0$, quel encadrement de $\ln(1+x)$ est correct ?`, type: "qcm", options: [r`$x-\dfrac{x^2}{2}\le\ln(1+x)\le x-\dfrac{x^2}{2}+\dfrac{x^3}{3}$`, r`$x-\dfrac{x^2}{2}+\dfrac{x^3}{3}\le\ln(1+x)\le x-\dfrac{x^2}{2}$`, r`$x\le\ln(1+x)\le x+\dfrac{x^2}{2}$`, r`$\ln(1+x)\le x-\dfrac{x^2}{2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Borne inférieure en $x=2$`, prompt: r`Calculer la borne inférieure $1-\dfrac1x$ de l'encadrement $1-\dfrac1x\le\ln x$ lorsque $x=2$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
-    { title: r`Majoration fine pour $x\ge1$`, prompt: r`Pour $x\ge1$, quelle majoration fine de $\ln x$ est vraie ?`, type: "qcm", options: [r`$\ln x\le\dfrac{x-1}{2}$`, r`$\ln x\le\dfrac{x^2-1}{2x}$`, r`$\ln x\le1-\dfrac1x$`, r`$\ln x\le\dfrac{x-1}{x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Cas d'égalité de $\ln x\le x-1$`, prompt: r`Vrai ou faux : pour tout $x>0$, on a $\ln x\le x-1$, avec égalité si et seulement si $x=1$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
-    { title: r`Calcul de $H_2$`, prompt: r`Calculer $H_2=1+\dfrac12$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 2 },
-    { title: r`Borne fine en $x=2$`, prompt: r`Pour $x=2$, calculer $\dfrac12\left(x-\dfrac1x\right)$.`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 2 },
-    { title: r`Borne fine pour $0<x\le1$`, prompt: r`Pour $0<x\le1$, quelle inégalité est vraie ?`, type: "qcm", options: [r`$\ln x\le\dfrac12\left(x-\dfrac1x\right)$`, r`$\ln x\ge\dfrac12\left(x-\dfrac1x\right)$`, r`$\ln x\ge x-1$`, r`$\ln x\le1-\dfrac1x$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Arrondi de $H_3$`, prompt: r`Calculer $H_3=1+\dfrac12+\dfrac13$ et donner son arrondi au centième.`, type: "numeric", answer: { type: "numeric", value: 1.83, tolerance: 0.005 }, difficulty: 2 },
-    { title: r`Inégalités fines et harmonique`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x>0$, $1-\dfrac1x\le\ln x\le x-1$.`, r`Pour tout $x\ge0$, $x-\dfrac{x^2}{2}\le\ln(1+x)$.`, r`Pour tout $x\ge1$, $\ln x\ge\dfrac{x^2-1}{2x}$.`, r`Pour tout entier $n\ge1$, $\ln(n+1)\le H_n$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
-    { title: r`Égalité $\ln x=x-1$`, prompt: r`Résoudre dans $]0\,;\,+\infty[$ l'équation $\ln x=x-1$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
-    { title: r`Limite de $\dfrac{\ln(1+x)}{x}$`, prompt: r`Que vaut $\displaystyle\lim_{x\to0^+}\frac{\ln(1+x)}{x}$ ?`, type: "qcm", options: [r`$0$`, r`$\dfrac12$`, r`$1$`, r`$+\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
-    { title: r`Limite de $\dfrac{\ln(1+x)-x}{x^2}$`, prompt: r`Calculer $\displaystyle\lim_{x\to0^+}\frac{\ln(1+x)-x}{x^2}$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 3 },
-    { title: r`Convergence de $H_n-\ln n$`, prompt: r`Que peut-on dire de la suite $u_n=H_n-\ln n$ lorsque $n\to+\infty$ ?`, type: "qcm", options: [r`elle diverge vers $+\infty$`, r`elle converge vers $0$`, r`elle converge vers un réel $\gamma\in[0\,;\,1]$, la constante d'Euler-Mascheroni`, r`elle converge vers $1$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
-    { title: r`Seuil $H_n>2$`, prompt: r`Quel est le plus petit entier $n\ge1$ tel que $H_n>2$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
-    { title: r`Propriétés de la suite $u_n$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$H_n\sim\ln n$ quand $n\to+\infty$.`, r`La suite $u_n=H_n-\ln n$ est décroissante.`, r`Pour tout $n\ge1$, $u_n=H_n-\ln n>0$.`, r`La suite $(H_n)$ converge.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Domaine de validité de la borne fine`, prompt: r`Pour quels réels $x>0$ a-t-on $\ln x\le\dfrac{x^2-1}{2x}$ ?`, type: "qcm", options: [r`$x\ge1$`, r`$0<x\le1$`, r`tout $x>0$`, r`aucun $x>0$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Différence $u_n-u_{n+1}$`, prompt: r`On pose $u_n=H_n-\ln n$. Calculer $\displaystyle\lim_{n\to+\infty} n^2(u_n-u_{n+1})$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 5 },
-    { title: r`Étude de la fonction $g$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x\ge1$, $\ln x\le\dfrac{x^2-1}{2x}$.`, r`Pour tout $x\in]0\,;\,1]$, $\ln x\ge\dfrac{x^2-1}{2x}$.`, r`La fonction $x\mapsto\ln x-\dfrac{x^2-1}{2x}$ est croissante sur $]0\,;\,+\infty[$.`, r`Pour tout $x>0$, l'égalité $\ln x=\dfrac{x^2-1}{2x}$ a lieu si et seulement si $x=1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
-    { title: r`Reste d'ordre $4$ dans l'encadrement`, prompt: r`Calculer $\displaystyle\lim_{x\to0^+}\frac{\ln(1+x)-\left(x-\frac{x^2}{2}+\frac{x^3}{3}\right)}{x^4}$.`, type: "numeric", answer: { type: "numeric", value: -0.25 }, difficulty: 6 },
-    { title: r`Limite en $1$ de la borne fine`, prompt: r`Soit $g(x)=\ln x-\dfrac{x^2-1}{2x}$ pour $x>0$. Donner la valeur exacte de $\displaystyle\lim_{x\to1}\frac{g(x)}{(x-1)^3}$ sous forme de fraction.`, type: "expression", answer: { type: "expression", expected: "-1/6" }, difficulty: 6 },
-  ],
-  "tle-logarithme-p10-s4": [
-    { title: r`Dérivée de $x^x$`, prompt: r`Quelle est la dérivée de $f(x)=x^x$ sur $]0\,;\,+\infty[$ ?`, type: "qcm", options: [r`$x^x\ln x$`, r`$x^x(\ln x+1)$`, r`$x^x$`, r`$x^x\left(\ln x+\dfrac1x\right)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Dérivée logarithmique en $1$`, prompt: r`Soit $u(x)=x^2+1$. Calculer sa dérivée logarithmique $\dfrac{u'(x)}{u(x)}$ en $x=1$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
-    { title: r`Dérivée de $x^{3x}$`, prompt: r`Donner l'expression de la dérivée de $f(x)=x^{3x}$ sur $]0\,;\,+\infty[$.`, type: "expression", answer: { type: "expression", expected: "3*x^(3*x)*(ln(x)+1)" }, difficulty: 1 },
-    { title: r`Dérivée logarithmique de $x^3$`, prompt: r`Soit $u(x)=x^3$ sur $]0\,;\,+\infty[$. Calculer sa dérivée logarithmique $\dfrac{u'(x)}{u(x)}$ en $x=1$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
-    { title: r`Définition de la dérivée logarithmique`, prompt: r`Vrai ou faux : la dérivée logarithmique d'une fonction $u>0$ dérivable est la fonction $\dfrac{u'}{u}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
-    { title: r`Dérivée de $(\ln x)^x$ en $e$`, prompt: r`Soit $f(x)=(\ln x)^x$ sur $]1\,;\,+\infty[$. Calculer $f'(e)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
-    { title: r`Dérivée de $x^{x^2}$`, prompt: r`Quelle est la dérivée de $f(x)=x^{x^2}$ sur $]0\,;\,+\infty[$ ?`, type: "qcm", options: [r`$x^{x^2}\left(2x\ln x+\dfrac1x\right)$`, r`$x^{x^2}\cdot 2x\ln x$`, r`$x^{x^2}\left(2x\ln x+x\right)$`, r`$x^{x^2}\left(x^2\ln x+x\right)$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Dérivée de $(1+x)^x$`, prompt: r`Donner l'expression de la dérivée de $f(x)=(1+x)^x$ sur $]-1\,;\,+\infty[$.`, type: "expression", answer: { type: "expression", expected: "(1+x)^x*(ln(1+x)+x/(1+x))" }, difficulty: 2 },
-    { title: r`Dérivée logarithmique de $x^x$ en $e$`, prompt: r`Soit $u(x)=x^x$ sur $]0\,;\,+\infty[$. Calculer sa dérivée logarithmique $\dfrac{u'(x)}{u(x)}$ en $x=e$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Formules de dérivation des puissances`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La dérivée logarithmique de $u$ est la dérivée de $\ln u$.`, r`Si $u$ et $v$ sont dérivables avec $u>0$, alors $(u^v)'=u^v\left(v'\ln u+v\dfrac{u'}{u}\right)$.`, r`Pour tout $x>0$, $(x^x)'=x^x\ln x$.`, r`Pour tout $x>0$, $(x^{\ln x})'=\dfrac{2x^{\ln x}\ln x}{x}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
-    { title: r`Sens de variation de $x^{\ln x}$`, prompt: r`Sur quel ensemble la fonction $f(x)=x^{\ln x}$ est-elle strictement décroissante ?`, type: "qcm", options: [r`$]0\,;\,1]$`, r`$[1\,;\,+\infty[$`, r`$]0\,;\,+\infty[$`, r`$]e^{-1}\,;\,+\infty[$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Dérivée de $x^x$ en $1$`, prompt: r`Soit $f(x)=x^x$ sur $]0\,;\,+\infty[$. Calculer $f'(1)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
-    { title: r`Dérivée de $x^{2\ln x}$`, prompt: r`Donner l'expression de la dérivée de $f(x)=x^{2\ln x}$ sur $]0\,;\,+\infty[$.`, type: "expression", answer: { type: "expression", expected: "4*x^(2*ln(x))*ln(x)/x" }, difficulty: 4 },
-    { title: r`Dérivée seconde de $x^x$ en $1$`, prompt: r`Soit $f(x)=x^x$ sur $]0\,;\,+\infty[$. Calculer $f''(1)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
-    { title: r`Propriétés de $x^x$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La fonction $x\mapsto x^x$ est strictement décroissante sur $]0\,;\,1/e]$.`, r`La fonction $x\mapsto x^x$ admet un minimum en $x=\dfrac1e$.`, r`Pour tout $x>0$, $x^x\ge e^{-1/e}$.`, r`$\displaystyle\lim_{x\to0^+}x^x=0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Limite fine de $(1+x)^{1/x}$`, prompt: r`Que vaut $\displaystyle\lim_{x\to0^+}\frac{(1+x)^{1/x}-e}{x}$ ?`, type: "qcm", options: [r`$-\dfrac e2$`, r`$-e$`, r`$0$`, r`$\dfrac e2$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Dérivée de $x^{x^x}$ en $1$`, prompt: r`Soit $f(x)=x^{x^x}$ sur $]0\,;\,+\infty[$. Calculer $f'(1)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 5 },
-    { title: r`Formules et limites des puissances variables`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $x>0$, la dérivée de $x^{\ln x}$ est $\dfrac{2x^{\ln x}\ln x}{x}$.`, r`Pour tout $x>1$, la dérivée de $(\ln x)^x$ est $(\ln x)^x\left(\ln(\ln x)+\dfrac1{\ln x}\right)$.`, r`$\displaystyle\lim_{x\to0^+}x^x=1$.`, r`$\displaystyle\lim_{x\to+\infty}(1+x)^{1/x}=e$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
-    { title: r`Minimum de $x^x$`, prompt: r`On admet que le minimum de $f(x)=x^x$ sur $]0\,;\,+\infty[$ vaut $e^{-1/e}$. Donner une valeur approchée de ce minimum à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.692, tolerance: 0.0005 }, difficulty: 6 },
-    { title: r`Dérivée de $(x^2+1)^{x^2}$`, prompt: r`Donner l'expression de la dérivée de $f(x)=(x^2+1)^{x^2}$ sur $\mathbb{R}$.`, type: "expression", answer: { type: "expression", expected: "(x^2+1)^(x^2)*(2*x*ln(x^2+1)+2*x^3/(x^2+1))" }, difficulty: 6 },
+  "tle-exponentielle-p11-s7": [
+    { title: r`Dérivée de $2^x$`, prompt: r`Quelle est la dérivée de la fonction définie par $f(x)=2^x$ ?`, type: "qcm", options: [r`$x2^{x-1}$`, r`$2^x\ln2$`, r`$2^x$`, r`$2\ln2$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Coefficient de $(2^x)'$`, prompt: r`On donne $\ln2\approx0{,}693$. Déterminer le coefficient $k$ tel que $(2^x)'=k\times2^x$, arrondi à $0{,}01$.`, type: "numeric", answer: { type: "numeric", value: 0.69 }, difficulty: 1 },
+    { title: r`$a^x=e^{x\ln a}$`, prompt: r`Vrai ou faux : pour tout réel $a>0$ et tout réel $x$, on a $a^x=e^{x\ln a}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Limite de $(1+2/n)^n$`, prompt: r`On donne $e^2\approx7{,}389$. Déterminer $\lim_{n\to+\infty}\left(1+\dfrac{2}{n}\right)^n$, arrondie à $0{,}01$.`, type: "numeric", answer: { type: "numeric", value: 7.39 }, difficulty: 1 },
+    { title: r`Formules d'approfondissement`, prompt: r`Parmi les affirmations suivantes sur $a^x$ et $e^x$, lesquelles sont vraies ?`, type: "multi", options: [r`$a^x=e^{x\ln a}$ pour $a>0$`, r`$(2^x)'=2^x\ln2$`, r`$\lim_{x\to0}\dfrac{e^x-1-x}{x^2}=\dfrac{1}{2}$`, r`$(a^x)'=x a^{x-1}$ pour $a>0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Dérivée de $3^x$`, prompt: r`Quelle est la dérivée de la fonction définie par $f(x)=3^x$ ?`, type: "qcm", options: [r`$3^x$`, r`$x3^{x-1}$`, r`$3^x\ln3$`, r`$3\ln3$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Dérivée de $5^x$ en $0$`, prompt: r`On donne $\ln5\approx1{,}609$. Déterminer la dérivée en $0$ de la fonction définie par $f(x)=5^x$, arrondie à $0{,}01$.`, type: "numeric", answer: { type: "numeric", value: 1.61 }, difficulty: 2 },
+    { title: r`Limite de $(1+1/n)^n$ en $1$`, prompt: r`Vrai ou faux : la suite de terme général $u_n=\left(1+\dfrac{1}{n}\right)^n$ tend vers $1$ quand $n$ tend vers $+\infty$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Limite de $(e^{2x}-1-2x)/x^2$`, prompt: r`Déterminer $\lim_{x\to0}\dfrac{e^{2x}-1-2x}{x^2}$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Écritures exponentielles de $a^x$`, prompt: r`Parmi les écritures suivantes de $a^x$ avec $a>0$, lesquelles sont correctes ?`, type: "multi", options: [r`$a^x=e^{x\ln a}$`, r`$2^x=e^{x\ln2}$`, r`$e^{x\ln a}=a^x$`, r`$a^x=e^{ax}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Écriture de $a^x$ avec l'exponentielle`, prompt: r`Pour $a>0$ et $x$ réel, à quoi est égal $a^x$ ?`, type: "qcm", options: [r`$e^{ax}$`, r`$e^{x\ln a}$`, r`$e^{x+\ln a}$`, r`$a e^{x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Limite de $(e^{3x}-1-3x)/x^2$`, prompt: r`Déterminer $\lim_{x\to0}\dfrac{e^{3x}-1-3x}{x^2}$.`, type: "numeric", answer: { type: "numeric", value: 4.5 }, difficulty: 3 },
+    { title: r`$(2^x)'=x2^{x-1}$ est-elle vraie ?`, prompt: r`Vrai ou faux : pour tout réel $x$, on a $(2^x)'=x2^{x-1}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
+    { title: r`Limite de $(1+1/n)^n$`, prompt: r`Que vaut $\lim_{n\to+\infty}\left(1+\dfrac{1}{n}\right)^n$ ?`, type: "qcm", options: [r`$e$`, r`$1$`, r`$+\infty$`, r`$0$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Dérivées de $a^x$ et limites de référence`, prompt: r`Parmi les affirmations suivantes sur $a^x$, lesquelles sont vraies ?`, type: "multi", options: [r`$(a^x)'=(\ln a)a^x$ pour $a>0$`, r`$a^x=e^{x\ln a}$ pour $a>0$`, r`$\lim_{x\to0}\dfrac{e^x-1-x}{x^2}=\dfrac{1}{2}$`, r`$(a^x)'=a^x$ pour $a>0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Dérivée seconde de $2^x$`, prompt: r`Quelle est la dérivée seconde de la fonction définie par $f(x)=2^x$ ?`, type: "qcm", options: [r`$2^x\ln2$`, r`$2^x$`, r`$0$`, r`$2^x(\ln2)^2$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Dérivée de $3^x$ en $1$`, prompt: r`On donne $\ln3\approx1{,}099$. Déterminer la dérivée en $1$ de la fonction définie par $f(x)=3^x$, arrondie à $0{,}01$.`, type: "numeric", answer: { type: "numeric", value: 3.3 }, difficulty: 5 },
+    { title: r`$(a^x)'=x a^{x-1}$ est-elle vraie ?`, prompt: r`Vrai ou faux : pour tout réel $a>0$ et tout réel $x$, on a $(a^x)'=x a^{x-1}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 5 },
+    { title: r`Limite de $(e^x-1-x)/x^2$`, prompt: r`Déterminer $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 6 },
+    { title: r`Synthèse sur les approfondissements`, prompt: r`Parmi les affirmations suivantes sur $a^x$ et $e^x$, lesquelles sont vraies ?`, type: "multi", options: [r`$a^x=e^{x\ln a}$ pour $a>0$`, r`$(a^x)'=(\ln a)a^x$ pour $a>0$`, r`$\lim_{n\to+\infty}\left(1+\dfrac{1}{n}\right)^n=e$`, r`$\lim_{x\to0}\dfrac{e^x-1-x}{x^2}=1$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
 };
 
@@ -9197,6 +9439,3159 @@ La proposition D est fausse : il n'existe aucune formule pour $\ln(a+b)$ ; par e
 
 > **Conclusion.** Les bonnes réponses sont les propositions A : « $\ln(ab)=\ln a+\ln b$ pour $a,b>0$ », B : « $\ln\frac{a}{b}=\ln a-\ln b$ pour $a,b>0$ » et C : « $\ln\frac{1}{a}=-\ln a$ pour $a>0$ ».`,
   ],
+  "tle-exponentielle-p3-s1": [
+    r`**Étape 1 — Utiliser l'inégalité fondamentale.**
+Pour tout réel $x$, on a $e^x\ge 1+x$. En particulier, pour $x\ge0$, $e^x\ge1+x$. Comme $1+x$ tend vers $+\infty$ quand $x$ tend vers $+\infty$, le théorème de comparaison donne
+$$\lim_{x\to+\infty} e^x=+\infty.$$
+
+**Étape 2 — Identifier la bonne proposition.**
+La limite cherchée est $+\infty$ : c'est la proposition C.
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse : c'est en $-\infty$ que la courbe s'approche de l'axe des abscisses, pas en $+\infty$. La proposition B est fausse : $e^0=1$, mais la fonction n'est pas constante et croît vers $+\infty$. La proposition D est fausse : $e^x>0$ pour tout réel $x$, la limite ne peut pas être $-\infty$. Seule la proposition C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $+\infty$ ».`,
+    r`**Étape 1 — Effectuer le changement de variable.**
+Posons $t=-x$. Quand $x$ tend vers $-\infty$, $t$ tend vers $+\infty$. Et
+$$e^x=e^{-t}=\frac{1}{e^t}.$$
+
+**Étape 2 — Appliquer le résultat en $+\infty$.**
+On sait que $\lim_{t\to+\infty} e^t=+\infty$. Par passage à l'inverse, $\frac{1}{e^t}$ tend vers $0$ quand $t$ tend vers $+\infty$.
+
+**Étape 3 — Conclure graphiquement.**
+On obtient
+$$\lim_{x\to-\infty} e^x=0.$$
+La droite d'équation $y=0$, c'est-à-dire l'axe des abscisses, est donc une asymptote horizontale à la courbe de l'exponentielle en $-\infty$.
+
+> **Conclusion.** On obtient $\boxed{0}$.`,
+    r`**Étape 1 — Rappeler la définition d'une asymptote horizontale.**
+La droite d'équation $y=L$ est une asymptote horizontale à la courbe de $f$ en $-\infty$ si $\lim_{x\to-\infty} f(x)=L$. Ici $f(x)=e^x$ et $L=0$.
+
+**Étape 2 — Calculer la limite.**
+En posant $t=-x$, on a $e^x=\frac{1}{e^t}$ avec $t\to+\infty$. Comme $e^t\ge1+t$ tend vers $+\infty$, on obtient
+$$\lim_{x\to-\infty} e^x=0.$$
+
+**Étape 3 — Conclure.**
+La limite de $e^x$ en $-\infty$ vaut bien $0$ : la droite $y=0$ est donc une asymptote horizontale à la courbe de la fonction exponentielle en $-\infty$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Écrire l'inverse d'une exponentielle.**
+Pour tout réel $x$, $e^{-x}=\frac{1}{e^x}$. En effet, $e^{-x}\times e^x=e^0=1$.
+
+**Étape 2 — Utiliser la limite en $+\infty$.**
+Quand $x$ tend vers $+\infty$, $e^x$ tend vers $+\infty$. Le quotient $\frac{1}{e^x}$ a donc pour limite $0$ :
+$$\lim_{x\to+\infty} e^{-x}=0.$$
+
+**Étape 3 — Interpréter graphiquement.**
+La courbe de $x\mapsto e^{-x}$ s'approche de l'axe des abscisses en $+\infty$ : la droite $y=0$ est une asymptote horizontale à cette courbe en $+\infty$. On remarque que $x\mapsto e^{-x}$ est strictement décroissante sur $\mathbb{R}$.
+
+> **Conclusion.** On obtient $\boxed{0}$.`,
+    r`**Étape 1 — Calculer la limite de $e^{-x}$.**
+Quand $x$ tend vers $+\infty$, on a $\lim_{x\to+\infty} e^{-x}=0$.
+
+**Étape 2 — Utiliser les opérations sur les limites.**
+La fonction $x\mapsto 1-e^{-x}$ est la différence d'une constante et de $e^{-x}$ :
+$$\lim_{x\to+\infty}(1-e^{-x})=1-0=1.$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse : $e^{-x}$ ne tend pas vers $1$ en $+\infty$. La proposition C est fausse : pour $x>0$, $e^{-x}>0$, donc $1-e^{-x}<1$, l'expression est bornée et ne tend pas vers $-\infty$. La proposition D est fausse pour la même raison : la limite est finie et vaut $1$. Seule la proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Calculer la limite de $e^x$.**
+Quand $x$ tend vers $-\infty$, on a $\lim_{x\to-\infty} e^x=0$.
+
+**Étape 2 — Ajouter la constante $2$.**
+On somme la fonction $e^x$ et la fonction constante égale à $2$ :
+$$\lim_{x\to-\infty}(e^x+2)=0+2=2.$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition B est fausse : elle oublie la constante $2$. La proposition C est fausse : la limite d'une somme est ici la somme de limites finies, donc le résultat est $2$ et non $-\infty$. La proposition D est fausse : $e^x$ tend vers $0$ en $-\infty$, pas vers $+\infty$ (c'est $e^{-x}$ qui tend vers $+\infty$ en $-\infty$). Seule la proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2$ ».`,
+    r`**Étape 1 — Calculer la limite de $e^{-x}$.**
+Quand $x$ tend vers $+\infty$, $e^x$ tend vers $+\infty$, donc son inverse $e^{-x}$ tend vers $0$.
+
+**Étape 2 — Soustraire de $4$.**
+On a
+$$\lim_{x\to+\infty}(4-e^{-x})=4-0=4.$$
+
+**Étape 3 — Interpréter.**
+La courbe de $x\mapsto 4-e^{-x}$ s'approche de la droite d'équation $y=4$ quand $x$ tend vers $+\infty$ : cette droite est une asymptote horizontale. La fonction est croissante, car sa dérivée est $e^{-x}>0$ sur $\mathbb{R}$.
+
+> **Conclusion.** On obtient $\boxed{4}$.`,
+    r`**Étape 1 — Poser une fonction auxiliaire.**
+Pour tout réel $x$, posons $h(x)=e^x-1-x$. La fonction $h$ est dérivable sur $\mathbb{R}$ et
+$$h'(x)=e^x-1.$$
+
+**Étape 2 — Étudier les variations de $h$.**
+On a $h'(x)<0$ pour $x<0$ et $h'(x)>0$ pour $x>0$. La fonction $h$ est donc décroissante sur $]-\infty\,;\,0]$ et croissante sur $[0\,;\,+\infty[$ : elle atteint son minimum en $0$.
+
+**Étape 3 — Conclure.**
+Ce minimum vaut $h(0)=e^0-1-0=0$. On a donc $h(x)\ge0$ pour tout réel $x$, soit $e^x\ge1+x$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer la limite de $e^{-x}$.**
+En $+\infty$, on a $e^{-x}=\frac{1}{e^x}$ avec $e^x\to+\infty$, donc $e^{-x}\to0$.
+
+**Étape 2 — Ajouter la constante $2$.**
+Par somme des limites,
+$$\lim_{x\to+\infty}(2+e^{-x})=2+0=2.$$
+
+**Étape 3 — Interpréter.**
+La droite d'équation $y=2$ est une asymptote horizontale à la courbe de $x\mapsto 2+e^{-x}$ en $+\infty$. La fonction est décroissante, puisque sa dérivée vaut $-e^{-x}<0$.
+
+> **Conclusion.** On obtient $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+En $+\infty$, $e^x$ tend vers $+\infty$ : la proposition A est vraie. En $-\infty$, $e^x$ tend vers $0$ et non vers $+\infty$ : la proposition B est fausse.
+
+**Étape 2 — Vérifier les propositions C et D.**
+On a $e^{-x}=\frac{1}{e^x}$. Quand $x$ tend vers $+\infty$, $e^x\to+\infty$, donc $\frac{1}{e^x}\to0$ : la proposition C est vraie. Quand $x$ tend vers $-\infty$, $-x$ tend vers $+\infty$ et $e^{-x}$ tend vers $+\infty$, pas vers $0$ : la proposition D est fausse.
+
+**Étape 3 — Rassembler les réponses.**
+Seules les limites en $+\infty$ de $e^x$ et de $e^{-x}$ donnent respectivement $+\infty$ et $0$. Les propositions A et C sont donc les seules vraies.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to+\infty} e^x=+\infty$ » et la proposition C : « $\lim_{x\to+\infty} e^{-x}=0$ ».`,
+    r`**Étape 1 — Calculer la limite de l'exposant.**
+Quand $x$ tend vers $+\infty$, $\frac{1}{x}$ tend vers $0$, donc
+$$\lim_{x\to+\infty}\left(1-\frac{1}{x}\right)=1-0=1.$$
+
+**Étape 2 — Composer avec l'exponentielle.**
+La fonction exponentielle est continue en $1$, donc
+$$\lim_{x\to+\infty} e^{1-\frac{1}{x}}=e^1=e.$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse : $1$ est la limite si l'exposant tendait vers $0$. La proposition B est fausse : l'exposant tend vers $1$, pas vers $-\infty$. La proposition C est fausse : la limite est finie. Seule la proposition D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $e$ ».`,
+    r`**Étape 1 — Identifier la limite de $e^{-x}$.**
+Quand $x$ tend vers $+\infty$, $e^{-x}=\frac{1}{e^x}$ tend vers $0$.
+
+**Étape 2 — Calculer la limite du numérateur et du dénominateur.**
+Numérateur : $1+e^{-x}\to1+0=1$. Dénominateur : $2-e^{-x}\to2-0=2$. Le dénominateur tend vers $2\neq0$, donc par quotient des limites,
+$$\lim_{x\to+\infty}\frac{1+e^{-x}}{2-e^{-x}}=\frac{1}{2}=0{,}5.$$
+
+**Étape 3 — Vérifier.**
+La forme n'est pas indéterminée : en $+\infty$, le quotient tend vers $\frac{1}{2}$. Le résultat est bien le nombre décimal $0{,}5$.
+
+> **Conclusion.** On obtient $\boxed{0{,}5}$.`,
+    r`**Étape 1 — Calculer la limite de chaque terme.**
+Quand $x$ tend vers $+\infty$, $e^x$ tend vers $+\infty$ et $e^{-x}=\frac{1}{e^x}$ tend vers $0$.
+
+**Étape 2 — Conclure par somme.**
+La somme d'une fonction qui tend vers $+\infty$ et d'une fonction qui tend vers $0$ tend vers $+\infty$. Plus précisément, pour $x\ge0$, $e^x+e^{-x}\ge e^x\ge1+x$, donc
+$$\lim_{x\to+\infty}(e^x+e^{-x})=+\infty.$$
+
+**Étape 3 — Vérifier.**
+Il n'y a pas de forme indéterminée ici : les deux termes ne s'opposent pas, $e^{-x}$ est négligeable devant $e^x$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer la limite de $e^{-x}$.**
+Quand $x$ tend vers $+\infty$, $e^{-x}=\frac{1}{e^x}$ tend vers $0$.
+
+**Étape 2 — Calculer les limites du numérateur et du dénominateur.**
+Le numérateur $1-2e^{-x}$ tend vers $1-2\times0=1$. Le dénominateur $1+e^{-x}$ tend vers $1+0=1$. Comme le dénominateur tend vers $1\neq0$,
+$$\lim_{x\to+\infty}\frac{1-2e^{-x}}{1+e^{-x}}=\frac{1-0}{1+0}=1.$$
+
+**Étape 3 — Vérifier.**
+Le quotient admet bien une limite finie, égale à $1$, et non une forme indéterminée. On peut aussi écrire $\frac{1-2e^{-x}}{1+e^{-x}}-1=\frac{-3e^{-x}}{1+e^{-x}}$, qui tend vers $0$.
+
+> **Conclusion.** On obtient $\boxed{1}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Quand $x$ tend vers $-\infty$, posons $t=-x$ : $t$ tend vers $+\infty$ et $e^{-x}=e^t$ tend vers $+\infty$. La proposition A est vraie.
+
+**Étape 2 — Vérifier les propositions B et C.**
+Quand $x$ tend vers $+\infty$, $-x^2$ tend vers $-\infty$, donc $e^{-x^2}$ tend vers $0$ : la proposition B est vraie. Quand $x$ tend vers $+\infty$, $\frac{1}{x}$ tend vers $0$ et, par continuité de l'exponentielle en $0$, $e^{1/x}$ tend vers $e^0=1$ : la proposition C est vraie.
+
+**Étape 3 — Écarter la proposition D.**
+Quand $x$ tend vers $-\infty$, $x^2$ tend vers $+\infty$, donc $e^{x^2}$ tend vers $+\infty$, et non vers $0$. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to-\infty} e^{-x}=+\infty$ », la proposition B : « $\lim_{x\to+\infty} e^{-x^2}=0$ » et la proposition C : « $\lim_{x\to+\infty} e^{1/x}=1$ ».`,
+    r`**Étape 1 — Mettre $e^x$ en facteur.**
+Pour $x\neq0$, on factorise numérateur et dénominateur par $e^x$ :
+$$\frac{2e^x+3}{e^x-1}=\frac{e^x\left(2+3e^{-x}\right)}{e^x\left(1-e^{-x}\right)}=\frac{2+3e^{-x}}{1-e^{-x}}.$$
+
+**Étape 2 — Calculer la limite.**
+Quand $x$ tend vers $+\infty$, $e^{-x}$ tend vers $0$. Donc le numérateur tend vers $2$ et le dénominateur tend vers $1$ :
+$$\lim_{x\to+\infty}\frac{2e^x+3}{e^x-1}=\frac{2+0}{1-0}=2.$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse : le numérateur tend vers $+\infty$, pas vers $0$. La proposition B est fausse : après factorisation, la forme n'est pas indéterminée et la limite est finie. La proposition D est fausse : le quotient est positif pour $x$ assez grand. Seule la proposition C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2$ ».`,
+    r`**Étape 1 — Mettre $e^x$ en facteur.**
+Pour tout réel $x$, on factorise par $e^x$ au numérateur et au dénominateur :
+$$\frac{3e^x+1}{e^x+2}=\frac{e^x\left(3+e^{-x}\right)}{e^x\left(1+2e^{-x}\right)}=\frac{3+e^{-x}}{1+2e^{-x}}.$$
+
+**Étape 2 — Calculer la limite.**
+Quand $x$ tend vers $+\infty$, $e^{-x}$ tend vers $0$. Le numérateur tend vers $3$ et le dénominateur tend vers $1$ :
+$$\lim_{x\to+\infty}\frac{3e^x+1}{e^x+2}=\frac{3+0}{1+0}=3.$$
+
+**Étape 3 — Vérifier.**
+La forme est bien déterminée après factorisation : on n'a plus $+\infty$ au numérateur et au dénominateur. La limite est le rapport des coefficients de $e^x$, soit $3$.
+
+> **Conclusion.** On obtient $\boxed{3}$.`,
+    r`**Étape 1 — Étudier le signe de $\frac{1}{x}$ au voisinage de $0$.**
+Quand $x$ s'approche de $0$ par valeurs supérieures ($x\to0^+$), $\frac{1}{x}$ tend vers $+\infty$, donc $e^{1/x}$ tend vers $+\infty$. Quand $x$ s'approche de $0$ par valeurs inférieures ($x\to0^-$), $\frac{1}{x}$ tend vers $-\infty$, donc $e^{1/x}$ tend vers $0$.
+
+**Étape 2 — Comparer les limites à gauche et à droite.**
+Les limites à gauche et à droite en $0$ sont différentes : $0$ d'un côté et $+\infty$ de l'autre. La fonction $x\mapsto e^{1/x}$ n'admet donc aucune limite en $0$.
+
+**Étape 3 — Conclure.**
+En particulier, la limite n'est pas $1$. Pour que la limite fût $1$, il faudrait que l'exposant tende vers $0$, ce qui n'est pas le cas. L'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Factoriser par le terme dominant.**
+Pour tout réel $x$, on factorise numérateur et dénominateur par $e^{2x}$ :
+$$\frac{e^{2x}+e^x}{e^{2x}+3}=\frac{e^{2x}\left(1+e^{-x}\right)}{e^{2x}\left(1+3e^{-2x}\right)}=\frac{1+e^{-x}}{1+3e^{-2x}}.$$
+
+**Étape 2 — Calculer la limite.**
+Quand $x$ tend vers $+\infty$, $e^{-x}$ et $e^{-2x}$ tendent vers $0$. Donc le numérateur tend vers $1$ et le dénominateur tend vers $1$ :
+$$\lim_{x\to+\infty}\frac{e^{2x}+e^x}{e^{2x}+3}=\frac{1+0}{1+0}=1.$$
+
+**Étape 3 — Vérifier.**
+Sans factorisation, on aurait une forme indéterminée $\frac{+\infty}{+\infty}$. La factorisation par $e^{2x}$, terme dominant, lève l'indétermination et donne la limite $1$.
+
+> **Conclusion.** On obtient $\boxed{1}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour tout réel $x$, $e^x\ge1+x$. On le démontre en étudiant $h(x)=e^x-1-x$ : $h'(x)=e^x-1$ est négatif sur $]-\infty\,;\,0[$ et positif sur $]0\,;\,+\infty[$, donc $h$ atteint son minimum $h(0)=0$ en $0$. La proposition A est vraie.
+
+**Étape 2 — Vérifier les propositions B et C.**
+Pour $x\ge0$, $e^{x/2}\ge1+\frac{x}{2}$, donc $e^x\ge\left(1+\frac{x}{2}\right)^2\ge\frac{x^2}{4}$, et ainsi $e^x-x\ge\frac{x^2}{4}-x$, qui tend vers $+\infty$. Donc $\lim_{x\to+\infty}(e^x-x)=+\infty$ : la proposition B est vraie. En $-\infty$, $e^x$ tend vers $0$ et $-x$ tend vers $+\infty$, donc $e^x-x$ tend vers $+\infty$ et non vers $-\infty$ : la proposition C est fausse.
+
+**Étape 3 — Vérifier la proposition D.**
+Pour tout réel $x$, $e^{-x}(e^x-1)=e^{-x}e^x-e^{-x}=1-e^{-x}$. Quand $x$ tend vers $+\infty$, $e^{-x}$ tend vers $0$, donc la limite est $1$. La proposition D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout réel $x$, $e^x\ge1+x$. », la proposition B : « $\lim_{x\to+\infty} (e^x-x)=+\infty$ » et la proposition D : « $\lim_{x\to+\infty} e^{-x}(e^x-1)=1$ ».`,
+  ],
+  "tle-exponentielle-p3-s2": [
+    r`**Étape 1 — Calculer la dérivée seconde.**
+Soit $f(x)=e^x$. La fonction exponentielle est dérivable sur $\mathbb{R}$ et $f'(x)=e^x$. En dérivant à nouveau,
+$$f''(x)=e^x\qquad\text{pour tout }x\in\mathbb{R}.$$
+
+**Étape 2 — Appliquer le théorème de convexité.**
+Pour tout réel $x$, $e^x>0$, donc $f''(x)>0$ sur $\mathbb{R}$. Une fonction dont la dérivée seconde est positive sur un intervalle est convexe sur cet intervalle : l'exponentielle est convexe sur $\mathbb{R}$ tout entier (elle est même strictement convexe). C'est la proposition B.
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse : $f''(x)=e^x>0$, jamais négative, donc $f$ n'est pas concave. La proposition C est fausse : la courbe de l'exponentielle n'est pas une droite, sa dérivée seconde n'est pas nulle. La proposition D est fausse : la convexité a lieu sur $\mathbb{R}$ tout entier, et pas seulement sur $]0\,;\,+\infty[$. Seule la proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « convexe sur $\mathbb{R}$ ».`,
+    r`**Étape 1 — Calculer la dérivée première.**
+Soit $f(x)=e^x+x^2$. La dérivée de $e^x$ est $e^x$ et celle de $x^2$ est $2x$, donc
+$$f'(x)=e^x+2x\qquad\text{pour tout }x\in\mathbb{R}.$$
+
+**Étape 2 — Calculer la dérivée seconde.**
+On dérive $f'$ : la dérivée de $e^x$ est $e^x$ et celle de $2x$ est $2$. Donc
+$$f''(x)=e^x+2.$$
+
+**Étape 3 — Évaluer en $0$.**
+On remplace $x$ par $0$ et on utilise $e^0=1$ :
+$$f''(0)=e^0+2=1+2=3.$$
+On remarque que $f''(x)=e^x+2>0$ sur $\mathbb{R}$ : la fonction $f$ est convexe sur $\mathbb{R}$.
+
+> **Conclusion.** On obtient $\boxed{3}$.`,
+    r`**Étape 1 — Déterminer la tangente en $0$.**
+Soit $f(x)=e^x$. On a $f(0)=e^0=1$ et $f'(0)=e^0=1$. L'équation de la tangente en $0$ est
+$$y=f(0)+f'(0)(x-0)=1+x.$$
+
+**Étape 2 — Utiliser la convexité.**
+La fonction exponentielle est convexe sur $\mathbb{R}$, car $f''(x)=e^x>0$. Sa courbe est donc située au-dessus de chacune de ses tangentes : pour tout réel $x$,
+$$e^x\ge1+x.$$
+
+**Étape 3 — Préciser le cas d'égalité.**
+L'égalité $e^x=1+x$ a lieu exactement au point de contact, c'est-à-dire en $x=0$. Pour tout autre réel, l'inégalité est stricte. La courbe est donc bien au-dessus de sa tangente en $0$ : l'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer les dérivées successives.**
+Soit $f(x)=e^x$. La fonction exponentielle est égale à sa propre dérivée, donc
+$$f'(x)=e^x\qquad\text{et}\qquad f''(x)=e^x\qquad\text{pour tout }x\in\mathbb{R}.$$
+
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ :
+$$f''(0)=e^0=1.$$
+
+**Étape 3 — Interpréter.**
+On a $f''(x)=e^x>0$ pour tout réel $x$. La dérivée seconde de l'exponentielle est strictement positive sur $\mathbb{R}$ : c'est ce qui assure que la fonction exponentielle est convexe sur $\mathbb{R}$. La valeur en $0$ est cohérente avec ce signe.
+
+> **Conclusion.** On obtient $\boxed{1}$.`,
+    r`**Étape 1 — Calculer la valeur et la dérivée en $0$.**
+Soit $f(x)=e^x$. On a $f(0)=e^0=1$ et, comme $f'(x)=e^x$, on a $f'(0)=e^0=1$.
+
+**Étape 2 — Écrire l'équation de la tangente.**
+La tangente au point d'abscisse $0$ a pour équation
+$$y=f(0)+f'(0)(x-0)=1+1\times x=1+x.$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A, $y=x$, est fausse : cette droite passe par l'origine alors que la tangente passe par le point de la courbe de coordonnées $(0\,;\,1)$. La proposition C, $y=e x$, est l'équation de la tangente au point d'abscisse $1$ et non au point d'abscisse $0$. La proposition D est fausse : le coefficient directeur de la tangente est $f'(0)=1>0$, la tangente est croissante. Seule la proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $y=1+x$ ».`,
+    r`**Étape 1 — Calculer la valeur et la dérivée en $a$.**
+Soit $f(x)=e^x$. Pour tout réel $a$, on a $f(a)=e^a$ et $f'(a)=e^a$.
+
+**Étape 2 — Écrire l'équation de la tangente.**
+La tangente au point d'abscisse $a$ a pour équation
+$$y=f(a)+f'(a)(x-a)=e^a+e^a(x-a)=e^a(x-a)+e^a=e^a(x-a+1).$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition B, $y=e^a x+a$, a une ordonnée à l'origine qui dépend de $a$ de façon incorrecte. La proposition C, $y=e^a(x-a)$, omet le terme $e^a$ : elle ne passe pas par le point $(a\,;\,e^a)$. La proposition D, $y=e^a x-e^a$, ne passe pas non plus par le point $(a\,;\,e^a)$. Seule la proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $y=e^a(x-a+1)$ ».`,
+    r`**Étape 1 — Calculer la dérivée première.**
+Soit $f(x)=e^{2x}-x^2$. La dérivée de $e^{2x}$ est $2e^{2x}$ et celle de $-x^2$ est $-2x$, donc
+$$f'(x)=2e^{2x}-2x.$$
+
+**Étape 2 — Calculer la dérivée seconde.**
+On dérive $f'$ : la dérivée de $2e^{2x}$ est $4e^{2x}$ et celle de $-2x$ est $-2$. Ainsi,
+$$f''(x)=4e^{2x}-2.$$
+
+**Étape 3 — Évaluer en $0$.**
+On remplace $x$ par $0$ :
+$$f''(0)=4e^0-2=4\times1-2=2.$$
+
+> **Conclusion.** On obtient $\boxed{2}$.`,
+    r`**Étape 1 — Calculer les dérivées successives.**
+Soit $f(x)=e^{-x}$. On pose $u(x)=-x$, donc $f(x)=e^{u(x)}$ avec $u'(x)=-1$. Ainsi,
+$$f'(x)=-e^{-x}.$$
+En dérivant à nouveau, la dérivée de $-e^{-x}$ est $+e^{-x}$, donc
+$$f''(x)=e^{-x}\qquad\text{pour tout }x\in\mathbb{R}.$$
+
+**Étape 2 — Étudier le signe de $f''$.**
+Pour tout réel $x$, $e^{-x}>0$, donc $f''(x)>0$ sur $\mathbb{R}$.
+
+**Étape 3 — Conclure.**
+La dérivée seconde de $f$ est strictement positive sur $\mathbb{R}$ : d'après le théorème de caractérisation, $f$ est convexe sur $\mathbb{R}$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer la dérivée première.**
+Soit $f(x)=x e^x$. C'est le produit de $u(x)=x$ et de $v(x)=e^x$, avec $u'(x)=1$ et $v'(x)=e^x$. Donc
+$$f'(x)=1\times e^x+x\times e^x=(x+1)e^x.$$
+
+**Étape 2 — Calculer la dérivée seconde.**
+On dérive $(x+1)e^x$ comme un produit : $(x+1)'=1$ et $(e^x)'=e^x$, donc
+$$f''(x)=1\times e^x+(x+1)e^x=(x+2)e^x.$$
+
+**Étape 3 — Évaluer en $0$.**
+On remplace $x$ par $0$ :
+$$f''(0)=(0+2)e^0=2\times1=2.$$
+
+> **Conclusion.** On obtient $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+La fonction exponentielle est convexe sur $\mathbb{R}$, car sa dérivée seconde $e^x$ est strictement positive. Sa courbe est donc située au-dessus de chacune de ses tangentes : la proposition A est vraie. La tangente au point d'abscisse $a$ a pour équation $y=e^a+e^a(x-a)=e^a(x-a+1)$. La convexité donne donc $e^x\ge e^a(x-a+1)$ pour tous réels $a$ et $x$, avec égalité exactement au point de contact $x=a$. La proposition B est vraie.
+
+**Étape 2 — Écarter la proposition C.**
+La dérivée seconde de l'exponentielle est $f''(x)=e^x$, qui est strictement positive pour tout réel $x$, et pas seulement pour $x>0$. La fonction exponentielle est convexe sur $\mathbb{R}$ tout entier ; elle n'est jamais concave. La proposition C est fausse.
+
+**Étape 3 — Vérifier la proposition D.**
+La tangente au point d'abscisse $0$ a pour équation $y=1+x$. Comme la courbe est au-dessus de ses tangentes, on obtient $e^x\ge1+x$ pour tout réel $x$. La proposition D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La courbe de l'exponentielle est située au-dessus de chacune de ses tangentes. », la proposition B : « Pour tous réels $a$ et $x$, $e^x\ge e^a(x-a+1)$, avec égalité si et seulement si $x=a$. » et la proposition D : « Pour tout réel $x$, $e^x\ge1+x$. ».`,
+    r`**Étape 1 — Étudier la différence $e^x-1-x$.**
+Posons $h(x)=e^x-1-x$. On a $h'(x)=e^x-1$, qui est négatif pour $x<0$ et positif pour $x>0$. La fonction $h$ est donc décroissante sur $]-\infty\,;\,0]$ et croissante sur $[0\,;\,+\infty[$ : son minimum est atteint en $0$ et vaut $h(0)=e^0-1-0=0$.
+
+**Étape 2 — Conclure sur le signe.**
+On a donc $h(x)\ge0$ pour tout réel $x$, avec égalité si et seulement si $x=0$. Ainsi $e^x\ge1+x$, et l'égalité n'a lieu qu'en $x=0$.
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse : pour $x=1$, $e^1>2$, l'inégalité est stricte. La proposition B est fausse : pour $x=1$, $e\approx2{,}718$ et $1+1=2$, donc $e^1$ n'est pas égal à $2$. La proposition C est fausse puisque l'égalité a bien lieu en $x=0$. Seule la proposition D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « pour $x=0$ seulement ».`,
+    r`**Étape 1 — Calculer la dérivée seconde.**
+Soit $f(x)=x e^x$. On a $f'(x)=(x+1)e^x$, puis, en dérivant ce produit,
+$$f''(x)=e^x+(x+1)e^x=(x+2)e^x.$$
+
+**Étape 2 — Résoudre $f''(x)=0$.**
+Comme $e^x>0$ pour tout réel $x$, on a
+$$f''(x)=0\iff x+2=0\iff x=-2.$$
+
+**Étape 3 — Vérifier le changement de signe.**
+Le signe de $f''(x)$ est celui de $x+2$ : $f''$ est négative sur $]-\infty\,;\,-2[$ et positive sur $]-2\,;\,+\infty[$. La convexité change en $-2$ : la courbe de $f$ admet un point d'inflexion d'abscisse $-2$.
+
+> **Conclusion.** On obtient $\boxed{-2}$.`,
+    r`**Étape 1 — Calculer la dérivée seconde.**
+Soit $f(x)=x e^x$. On a $f'(x)=(x+1)e^x$, puis
+$$f''(x)=(x+2)e^x\qquad\text{pour tout }x\in\mathbb{R}.$$
+
+**Étape 2 — Étudier le signe de $f''$.**
+Comme $e^x>0$, le signe de $f''(x)$ est celui de $x+2$. Pour $x<-2$, on a $f''(x)<0$ : par exemple $f''(-3)=-e^{-3}<0$. La dérivée seconde n'est donc pas positive sur $\mathbb{R}$ tout entier.
+
+**Étape 3 — Conclure.**
+La fonction $f$ est concave sur $]-\infty\,;\,-2]$ et convexe sur $[-2\,;\,+\infty[$ ; elle n'est pas convexe sur $\mathbb{R}$. L'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Écrire l'équation de la tangente en $a$.**
+Soit $f(x)=e^x$. La tangente au point d'abscisse $a$ a pour équation
+$$y=f(a)+f'(a)(x-a)=e^a+e^a(x-a)=e^a(x-a+1).$$
+
+**Étape 2 — Traduire le passage par l'origine.**
+La droite passe par l'origine si et seulement si le point de coordonnées $(0\,;\,0)$ vérifie l'équation :
+$$0=e^a(0-a+1)=e^a(1-a).$$
+Or $e^a>0$ pour tout réel $a$, donc $e^a$ n'est jamais nul.
+
+**Étape 3 — Résoudre et vérifier.**
+L'équation équivaut à $1-a=0$, soit $a=1$. Pour $a=1$, la tangente a pour équation $y=e(x-1)+e=e x$, qui passe bien par l'origine.
+
+> **Conclusion.** On obtient $\boxed{1}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+La tangente au point d'abscisse $a$ a pour équation $y=f(a)+f'(a)(x-a)=e^a+e^a(x-a)=e^a(x-a)+e^a$. La proposition A est vraie. Pour $a=1$, cette équation devient $y=e(x-1)+e=e x-e+e=e x$. La proposition B est vraie.
+
+**Étape 2 — Écarter la proposition C.**
+La fonction exponentielle est convexe sur $\mathbb{R}$, car sa dérivée seconde $e^x$ est strictement positive. Sa courbe est donc située au-dessus de chacune de ses tangentes, et non en dessous. La tangente en $0$ a pour équation $y=1+x$, et l'on a $e^x\ge1+x$ : la proposition C est fausse.
+
+**Étape 3 — Écarter la proposition D.**
+Pour $x=0$, on a $e^0=1$ et $1+0=1$, donc $e^0=1+0$. L'inégalité n'est pas stricte en $x=0$ : c'est le seul point d'égalité, puisque la tangente touche la courbe en ce point. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout réel $a$, la tangente à la courbe de l'exponentielle au point d'abscisse $a$ a pour équation $y=e^a(x-a)+e^a$. » et la proposition B : « La tangente à la courbe de l'exponentielle au point d'abscisse $1$ a pour équation $y=e x$. ».`,
+    r`**Étape 1 — Calculer la dérivée première.**
+Soit $f(x)=e^{x^2}$. On pose $u(x)=x^2$, donc $u'(x)=2x$. La dérivée de $e^{u}$ est $u'e^{u}$, d'où
+$$f'(x)=2x e^{x^2}.$$
+
+**Étape 2 — Calculer la dérivée seconde.**
+On dérive le produit $2x\times e^{x^2}$ :
+$$f''(x)=2e^{x^2}+2x\times2x e^{x^2}=2(1+2x^2)e^{x^2}.$$
+
+**Étape 3 — Étudier le signe et conclure.**
+Pour tout réel $x$, $1+2x^2>0$ et $e^{x^2}>0$, donc $f''(x)>0$ sur $\mathbb{R}$. La fonction $f$ est convexe sur $\mathbb{R}$ : c'est la proposition C. La proposition A est fausse car $f''>0$. La proposition B est fausse car $f''$ est positive sur tout $\mathbb{R}$, pas seulement sur $]0\,;\,+\infty[$. La proposition D est fausse car $1+2x^2$ ne s'annule jamais et $f''$ ne change pas de signe. Seule la proposition C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « convexe sur $\mathbb{R}$ ».`,
+    r`**Étape 1 — Calculer la dérivée première.**
+Soit $f(x)=e^{2x}-a x^2$, où $a$ est un réel. La dérivée de $e^{2x}$ est $2e^{2x}$ et celle de $-a x^2$ est $-2a x$, donc
+$$f'(x)=2e^{2x}-2a x.$$
+
+**Étape 2 — Calculer la dérivée seconde.**
+On dérive $f'$ : la dérivée de $2e^{2x}$ est $4e^{2x}$ et celle de $-2a x$ est $-2a$. Ainsi,
+$$f''(x)=4e^{2x}-2a.$$
+
+**Étape 3 — Résoudre $f''(0)=0$.**
+En $x=0$, on obtient $f''(0)=4e^0-2a=4-2a$. Donc
+$$f''(0)=0\iff 4-2a=0\iff 2a=4\iff a=2.$$
+Pour $a=2$, on a bien $f''(x)=4(e^{2x}-1)$, qui s'annule en $0$.
+
+> **Conclusion.** On obtient $\boxed{2}$.`,
+    r`**Étape 1 — Calculer la dérivée seconde.**
+Soit $f(x)=e^{2x}-x^2$. On a $f'(x)=2e^{2x}-2x$, puis
+$$f''(x)=4e^{2x}-2\qquad\text{pour tout }x\in\mathbb{R}.$$
+
+**Étape 2 — Trouver un point où $f''$ est négative.**
+Prenons $x=-1$ : $f''(-1)=4e^{-2}-2$. Or $e^2>2$ (car $e>2$ et $2^2=4>2$), donc $e^{-2}<\frac{1}{2}$ et $4e^{-2}<2$. Ainsi $f''(-1)<0$.
+
+**Étape 3 — Conclure.**
+Si $f$ était convexe sur $\mathbb{R}$, sa dérivée seconde serait positive ou nulle sur $\mathbb{R}$ tout entier. La valeur négative $f''(-1)<0$ contredit cette condition : $f$ n'est pas convexe sur $\mathbb{R}$. L'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Calculer la dérivée et étudier son signe.**
+Soit $f(x)=e^x-x$. On a
+$$f'(x)=e^x-1\qquad\text{pour tout }x\in\mathbb{R}.$$
+On résout $f'(x)=0$ : $e^x=1$ équivaut à $x=0$. De plus $f'(x)<0$ pour $x<0$ et $f'(x)>0$ pour $x>0$.
+
+**Étape 2 — En déduire les variations.**
+La fonction $f$ est décroissante sur $]-\infty\,;\,0]$ et croissante sur $[0\,;\,+\infty[$ : elle admet donc un minimum en $x=0$.
+
+**Étape 3 — Calculer ce minimum.**
+On remplace $x$ par $0$ :
+$$f(0)=e^0-0=1.$$
+On retrouve ainsi que $e^x-x\ge1$ pour tout réel $x$ : c'est une réécriture de l'inégalité $e^x\ge1+x$.
+
+> **Conclusion.** On obtient $\boxed{1}$.`,
+    r`**Étape 1 — Écarter la proposition A.**
+Soit $f(x)=e^{2x}-x^2$. On a $f''(x)=4e^{2x}-2$. En $x=-1$, $f''(-1)=4e^{-2}-2<0$ car $e^2>4$. La dérivée seconde est donc négative en $-1$ : $f$ n'est pas convexe sur $\mathbb{R}$. La proposition A est fausse.
+
+**Étape 2 — Vérifier les propositions B et C.**
+La fonction exponentielle est convexe et sa tangente au point d'abscisse $a$ a pour équation $y=e^a(x-a+1)$. La courbe étant au-dessus de ses tangentes, $e^x\ge e^a(x-a+1)$ pour tous réels $a$ et $x$. La proposition B est vraie. Pour $g(x)=x e^x$, on a $g''(x)=(x+2)e^x$. Sur $[-2\,;\,+\infty[$, $x+2\ge0$ et $e^x>0$, donc $g''(x)\ge0$ : $g$ est convexe sur $[-2\,;\,+\infty[$. La proposition C est vraie.
+
+**Étape 3 — Écarter la proposition D.**
+Pour $h(x)=e^{-x}$, on a $h'(x)=-e^{-x}$ et $h''(x)=e^{-x}>0$ pour tout réel $x$. La fonction $h$ est convexe sur $\mathbb{R}$, pas concave. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Pour tous réels $a$ et $x$, $e^x\ge e^a(x-a+1)$. » et la proposition C : « La fonction $x\mapsto x e^x$ est convexe sur $[-2\,;\,+\infty[$. ».`,
+  ],
+  "tle-exponentielle-p4-s0": [
+    r`**Étape 1 — Appliquer le théorème des croissances comparées.**
+Pour tout entier $n\ge1$, on sait que
+$$\lim_{x\to+\infty} \frac{e^x}{x^n}=+\infty.$$
+Ici $n=1$, donc $\lim_{x\to+\infty} \frac{e^x}{x}=+\infty$.
+
+**Étape 2 — Retrouver le résultat par comparaison.**
+Pour $x>0$, on utilise $e^u\ge1+u$ avec $u=\frac{x}{2}$ : $e^{x/2}\ge\frac{x}{2}$, donc en élevant au carré, $e^x\ge\frac{x^2}{4}$. Ainsi $\frac{e^x}{x}\ge\frac{x}{4}$, qui tend vers $+\infty$ : on obtient bien $+\infty$.
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A, $0$, est la limite de $\frac{x}{e^x}$, pas de $\frac{e^x}{x}$. La proposition B, $1$, et la proposition D, $e$, sont fausses : le quotient tend vers $+\infty$. Seule la proposition C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $+\infty$ ».`,
+    r`**Étape 1 — Utiliser la limite de l'inverse.**
+Pour $x>0$, on a
+$$\frac{x}{e^x}=\frac{1}{\frac{e^x}{x}}.$$
+Or, d'après le théorème des croissances comparées avec $n=1$, $\lim_{x\to+\infty} \frac{e^x}{x}=+\infty$.
+
+**Étape 2 — Passer à l'inverse.**
+L'inverse d'une quantité qui tend vers $+\infty$ tend vers $0$ :
+$$\lim_{x\to+\infty} \frac{x}{e^x}=0.$$
+
+**Étape 3 — Interpréter.**
+L'exponentielle croît plus vite que $x$ : le quotient $\frac{x}{e^x}$ s'approche de $0$ quand $x$ tend vers $+\infty$. La droite $y=0$ est une asymptote horizontale à la courbe de $x\mapsto\frac{x}{e^x}$ en $+\infty$.
+
+> **Conclusion.** On obtient $\boxed{0}$.`,
+    r`**Étape 1 — Effectuer le changement de variable.**
+Quand $x$ tend vers $-\infty$, posons $t=-x$ : alors $t$ tend vers $+\infty$ et
+$$x e^x=(-t)e^{-t}=-\frac{t}{e^t}.$$
+
+**Étape 2 — Appliquer les croissances comparées.**
+On sait que $\lim_{t\to+\infty} \frac{e^t}{t}=+\infty$, donc son inverse $\frac{t}{e^t}$ tend vers $0$. Ainsi
+$$\lim_{t\to+\infty}-\frac{t}{e^t}=0.$$
+
+**Étape 3 — Conclure.**
+Par changement de variable, $\lim_{x\to-\infty} x e^x=0$. Le produit $x e^x$ fait intervenir une forme indéterminée $-\infty\times0$ en $-\infty$, mais l'exponentielle l'emporte et le produit tend vers $0$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Utiliser l'inverse d'un quotient.**
+Pour $x>0$, on écrit
+$$\frac{x^2}{e^x}=\frac{1}{\frac{e^x}{x^2}}.$$
+
+**Étape 2 — Appliquer le théorème avec $n=2$.**
+Le théorème des croissances comparées donne, pour $n=2$,
+$$\lim_{x\to+\infty} \frac{e^x}{x^2}=+\infty.$$
+Par passage à l'inverse, $\frac{x^2}{e^x}$ tend vers $0$ quand $x$ tend vers $+\infty$.
+
+**Étape 3 — Vérifier l'ordre de grandeur.**
+Pour $x>0$, on peut montrer que $e^x\ge\frac{x^3}{27}$ en prenant $u=\frac{x}{3}$ dans $e^u\ge1+u$ : alors $\frac{x^2}{e^x}\le\frac{27}{x}$, qui tend vers $0$. On retrouve bien le résultat.
+
+> **Conclusion.** On obtient $\boxed{0}$.`,
+    r`**Étape 1 — Effectuer le changement de variable.**
+Quand $x$ tend vers $-\infty$, posons $t=-x$ : $t$ tend vers $+\infty$ et
+$$x^2 e^x=(-t)^2 e^{-t}=\frac{t^2}{e^t}.$$
+
+**Étape 2 — Appliquer les croissances comparées.**
+Le théorème donne $\lim_{t\to+\infty} \frac{e^t}{t^2}=+\infty$, donc son inverse $\frac{t^2}{e^t}$ tend vers $0$.
+
+**Étape 3 — Conclure et écarter les autres propositions.**
+On a donc $\lim_{x\to-\infty} x^2 e^x=0$, soit la proposition B. La proposition A est fausse : c'est en $+\infty$ que $x^2 e^x$ tend vers $+\infty$. La proposition C est fausse : $x^2 e^x\ge0$ pour tout réel $x$, la limite ne peut pas être $-\infty$. La proposition D est fausse. Seule la proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0$ ».`,
+    r`**Étape 1 — Appliquer le théorème des croissances comparées.**
+Pour tout entier $n\ge1$,
+$$\lim_{x\to+\infty} \frac{e^x}{x^n}=+\infty.$$
+Ici $n=3$, donc $\lim_{x\to+\infty} \frac{e^x}{x^3}=+\infty$ : c'est la proposition A.
+
+**Étape 2 — Idée de la démonstration.**
+On écrit $\frac{e^x}{x^3}=\frac{e^x}{x^2}\cdot\frac{1}{x}$ ou, plus directement, on utilise $e^u\ge1+u$ avec $u=\frac{x}{4}$ : $e^{x/4}\ge\frac{x}{4}$, d'où $e^x\ge\frac{x^4}{256}$ et $\frac{e^x}{x^3}\ge\frac{x}{256}$, qui tend vers $+\infty$.
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition B, $0$, est la limite de $\frac{x^3}{e^x}$, pas de $\frac{e^x}{x^3}$. La proposition C, $1$, et la proposition D, $3$, sont fausses : le quotient tend vers $+\infty$. Seule la proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $+\infty$ ».`,
+    r`**Étape 1 — Factoriser par $e^x$.**
+Pour tout réel $x$, on met $e^x$ en facteur au numérateur et au dénominateur :
+$$\frac{e^x+x}{e^x-x}=\frac{e^x\left(1+x e^{-x}\right)}{e^x\left(1-x e^{-x}\right)}=\frac{1+x e^{-x}}{1-x e^{-x}}.$$
+
+**Étape 2 — Calculer la limite de $x e^{-x}$.**
+On a $x e^{-x}=\frac{x}{e^x}$. D'après les croissances comparées avec $n=1$,
+$$\lim_{x\to+\infty} x e^{-x}=0.$$
+
+**Étape 3 — Conclure.**
+Le numérateur tend vers $1+0=1$ et le dénominateur tend vers $1-0=1$. Par quotient des limites,
+$$\lim_{x\to+\infty} \frac{e^x+x}{e^x-x}=\frac{1}{1}=1.$$
+
+> **Conclusion.** On obtient $\boxed{1}$.`,
+    r`**Étape 1 — Rappeler le théorème.**
+Pour tout entier $n\ge1$, $\lim_{x\to+\infty} \frac{e^x}{x^n}=+\infty$. En particulier, avec $n=2$,
+$$\lim_{x\to+\infty} \frac{e^x}{x^2}=+\infty.$$
+
+**Étape 2 — Comparer avec l'affirmation.**
+L'affirmation proposée donne la limite $0$. Or le quotient $\frac{e^x}{x^2}$ ne tend pas vers $0$ : c'est son inverse $\frac{x^2}{e^x}$ qui tend vers $0$.
+
+**Étape 3 — Conclure.**
+La limite de $\frac{e^x}{x^2}$ en $+\infty$ est $+\infty$, pas $0$. L'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Effectuer le changement de variable.**
+Quand $x$ tend vers $-\infty$, posons $t=-x$ : $t$ tend vers $+\infty$ et
+$$x^3 e^x=(-t)^3 e^{-t}=-\frac{t^3}{e^t}.$$
+
+**Étape 2 — Appliquer les croissances comparées.**
+Pour $n=3$, le théorème donne $\lim_{t\to+\infty} \frac{e^t}{t^3}=+\infty$, donc $\frac{t^3}{e^t}$ tend vers $0$.
+
+**Étape 3 — Conclure.**
+On obtient
+$$\lim_{x\to-\infty} x^3 e^x=0.$$
+Le signe négatif de $-t^3$ ne change pas la limite : le produit tend vers $0$ par valeurs négatives, puisque $x^3 e^x<0$ pour $x<0$.
+
+> **Conclusion.** On obtient $\boxed{0}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Le théorème des croissances comparées donne, pour $n=1$, $\lim_{x\to+\infty} \frac{e^x}{x}=+\infty$ : la proposition A est vraie. En passant à l'inverse, $\frac{x}{e^x}=\frac{1}{e^x/x}$ tend vers $0$ : la proposition B est vraie.
+
+**Étape 2 — Vérifier la proposition C.**
+Quand $x$ tend vers $-\infty$, on pose $t=-x$ qui tend vers $+\infty$. Alors $x e^x=-t e^{-t}=-\frac{t}{e^t}$. Comme $\frac{e^t}{t}$ tend vers $+\infty$, son inverse $\frac{t}{e^t}$ tend vers $0$, donc $x e^x$ tend vers $0$. La proposition C est vraie.
+
+**Étape 3 — Écarter la proposition D.**
+La limite de $x e^x$ en $-\infty$ est $0$, et non $+\infty$ : la proposition D est fausse. En effet, $e^x$ tend vers $0$ bien plus vite que $x$ ne croît en valeur absolue.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to+\infty} \frac{e^x}{x}=+\infty$ », la proposition B : « $\lim_{x\to+\infty} \frac{x}{e^x}=0$ » et la proposition C : « $\lim_{x\to-\infty} x e^x=0$ ».`,
+    r`**Étape 1 — Factoriser par $e^x$.**
+Pour tout réel $x$, on écrit
+$$x-e^x=e^x\left(\frac{x}{e^x}-1\right).$$
+
+**Étape 2 — Calculer la limite du facteur entre parenthèses.**
+D'après les croissances comparées avec $n=1$, $\frac{x}{e^x}$ tend vers $0$ quand $x$ tend vers $+\infty$. Donc
+$$\frac{x}{e^x}-1\to0-1=-1.$$
+
+**Étape 3 — Conclure et écarter les autres propositions.**
+Le premier facteur $e^x$ tend vers $+\infty$ et le second vers $-1$. Par produit, $\lim_{x\to+\infty}(x-e^x)=-\infty$, ce qui est la proposition D. La proposition A est fausse : $e^x$ croît plus vite que $x$, donc $x-e^x$ est négatif pour $x$ assez grand. Les propositions B et C sont fausses : la limite n'est pas finie. Seule la proposition D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\infty$ ».`,
+    r`**Étape 1 — Exprimer $x$ en fonction de $X$.**
+On pose $X=2x$, donc $x=\frac{X}{2}$. En élevant au cube :
+$$x^3=\left(\frac{X}{2}\right)^3=\frac{X^3}{8}.$$
+
+**Étape 2 — Remplacer dans le quotient.**
+Comme $e^{2x}=e^X$, on obtient
+$$\frac{e^{2x}}{x^3}=\frac{e^X}{\frac{X^3}{8}}=8\times\frac{e^X}{X^3}.$$
+
+**Étape 3 — Conclure.**
+Le coefficient cherché est donc $k=8$. Quand $x$ tend vers $+\infty$, $X=2x$ tend aussi vers $+\infty$, et $\frac{e^X}{X^3}$ tend vers $+\infty$ : on en déduit que $\frac{e^{2x}}{x^3}$ tend vers $8\times(+\infty)=+\infty$.
+
+> **Conclusion.** On obtient $\boxed{8}$.`,
+    r`**Étape 1 — Utiliser l'inverse du quotient.**
+Pour $x>0$ et pour tout entier $n\ge1$,
+$$\frac{x^n}{e^x}=\frac{1}{\frac{e^x}{x^n}}.$$
+
+**Étape 2 — Appliquer le théorème.**
+Le théorème des croissances comparées affirme que, pour tout entier $n\ge1$,
+$$\lim_{x\to+\infty} \frac{e^x}{x^n}=+\infty.$$
+Par passage à l'inverse, $\frac{x^n}{e^x}$ tend vers $0$ quand $x$ tend vers $+\infty$.
+
+**Étape 3 — Conclure.**
+La limite vaut $0$ pour tout entier $n\ge1$ : l'exponentielle croît plus vite que n'importe quelle puissance de $x$ en $+\infty$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Factoriser par $e^x$.**
+Pour tout réel $x$, on factorise numérateur et dénominateur par $e^x$ :
+$$\frac{e^x-x}{e^x+x}=\frac{e^x\left(1-x e^{-x}\right)}{e^x\left(1+x e^{-x}\right)}=\frac{1-x e^{-x}}{1+x e^{-x}}.$$
+
+**Étape 2 — Calculer la limite de $x e^{-x}$.**
+On a $x e^{-x}=\frac{x}{e^x}$. D'après les croissances comparées avec $n=1$,
+$$\lim_{x\to+\infty} x e^{-x}=0.$$
+
+**Étape 3 — Conclure.**
+Le numérateur tend vers $1-0=1$ et le dénominateur tend vers $1+0=1$. Par quotient des limites,
+$$\lim_{x\to+\infty} \frac{e^x-x}{e^x+x}=\frac{1}{1}=1.$$
+
+> **Conclusion.** On obtient $\boxed{1}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour tout réel $x$, $x-e^x=e^x\left(\frac{x}{e^x}-1\right)$. Or $\frac{x}{e^x}$ tend vers $0$ en $+\infty$, donc la parenthèse tend vers $-1$ et $e^x$ tend vers $+\infty$ : par produit, $\lim_{x\to+\infty}(x-e^x)=-\infty$. La proposition A est vraie. De même, $\frac{e^x+x}{e^x-x}=\frac{1+x e^{-x}}{1-x e^{-x}}$, et $x e^{-x}$ tend vers $0$, donc le quotient tend vers $\frac{1}{1}=1$. La proposition B est vraie.
+
+**Étape 2 — Écarter la proposition C.**
+En posant $X=2x$, on a $\frac{e^{2x}}{x^3}=\frac{e^X}{(X/2)^3}=8\frac{e^X}{X^3}$. Or $\frac{e^X}{X^3}$ tend vers $+\infty$ par croissances comparées, donc $\frac{e^{2x}}{x^3}$ tend vers $+\infty$ et non vers $0$. La proposition C est fausse.
+
+**Étape 3 — Écarter la proposition D.**
+Quand $x$ tend vers $-\infty$, on pose $t=-x$ : $x e^x=-t e^{-t}=-\frac{t}{e^t}$, qui tend vers $0$ et non vers $+\infty$. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to+\infty} (x-e^x)=-\infty$ » et la proposition B : « $\lim_{x\to+\infty} \frac{e^x+x}{e^x-x}=1$ ».`,
+    r`**Étape 1 — Séparer le quotient.**
+Pour $x>0$,
+$$\frac{e^x-x^2}{x^2}=\frac{e^x}{x^2}-\frac{x^2}{x^2}=\frac{e^x}{x^2}-1.$$
+
+**Étape 2 — Calculer la limite de chaque terme.**
+D'après le théorème des croissances comparées avec $n=2$, $\lim_{x\to+\infty} \frac{e^x}{x^2}=+\infty$. En retranchant $1$, on obtient encore $+\infty$ :
+$$\lim_{x\to+\infty} \frac{e^x-x^2}{x^2}=+\infty.$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse : le terme $\frac{e^x}{x^2}$ tend vers $+\infty$, sa limite n'est pas $0$. La proposition B est fausse : le quotient vaut $\frac{e^x}{x^2}-1$, dont la limite n'est pas $1$. La proposition D est fausse : contrairement à ce qu'elle affirme, $e^x$ croît plus vite que $x^2$. Seule la proposition C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $+\infty$ ».`,
+    r`**Étape 1 — Factoriser par $e^x$ au dénominateur.**
+Pour $x>0$, on écrit
+$$\frac{x}{e^x-1}=\frac{x}{e^x\left(1-e^{-x}\right)}=\frac{\frac{x}{e^x}}{1-e^{-x}}.$$
+
+**Étape 2 — Calculer la limite de chaque partie.**
+D'après les croissances comparées avec $n=1$, $\frac{x}{e^x}$ tend vers $0$. Par ailleurs, $e^{-x}$ tend vers $0$, donc le dénominateur $1-e^{-x}$ tend vers $1$.
+
+**Étape 3 — Conclure.**
+Par quotient des limites,
+$$\lim_{x\to+\infty} \frac{x}{e^x-1}=\frac{0}{1}=0.$$
+La forme n'était pas indéterminée après factorisation : le quotient tend bien vers $0$.
+
+> **Conclusion.** On obtient $\boxed{0}$.`,
+    r`**Étape 1 — Vérifier la première limite.**
+D'après le théorème des croissances comparées avec $n=2$, $\lim_{x\to+\infty} \frac{e^x}{x^2}=+\infty$.
+
+**Étape 2 — Vérifier la seconde limite.**
+Quand $x$ tend vers $-\infty$, posons $t=-x$ qui tend vers $+\infty$ :
+$$x^2 e^x=(-t)^2 e^{-t}=\frac{t^2}{e^t}.$$
+Or $\frac{e^t}{t^2}$ tend vers $+\infty$, donc $\frac{t^2}{e^t}$ tend vers $0$ : $\lim_{x\to-\infty} x^2 e^x=0$.
+
+**Étape 3 — Conclure.**
+Les deux limites annoncées sont exactes : la première vaut $+\infty$, la seconde vaut $0$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer la dérivée de $f$.**
+Soit $f(x)=\frac{e^x}{x^2}$ sur $]0\,;\,+\infty[$. Avec $u(x)=e^x$, $u'(x)=e^x$, $v(x)=x^2$, $v'(x)=2x$ :
+$$f'(x)=\frac{e^x x^2-e^x\times2x}{x^4}=\frac{e^x(x-2)}{x^3}.$$
+
+**Étape 2 — Calculer le quotient $\frac{f'}{f}$.**
+On divise $f'$ par $f$ :
+$$\frac{f'(x)}{f(x)}=\frac{\frac{e^x(x-2)}{x^3}}{\frac{e^x}{x^2}}=\frac{x-2}{x}=1-\frac{2}{x}.$$
+
+**Étape 3 — Passer à la limite.**
+Quand $x$ tend vers $+\infty$, $\frac{2}{x}$ tend vers $0$, donc
+$$\lim_{x\to+\infty} \frac{f'(x)}{f(x)}=1-0=1.$$
+On retrouve ainsi que le taux de croissance relatif de $f$ tend vers $1$.
+
+> **Conclusion.** On obtient $\boxed{1}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Le théorème des croissances comparées énonce que, pour tout entier $n\ge1$, $\lim_{x\to+\infty} \frac{e^x}{x^n}=+\infty$. La proposition A est vraie.
+
+**Étape 2 — Écarter la proposition B et vérifier la proposition C.**
+La proposition B contredit le théorème : la limite est $+\infty$ et non $0$. Elle est fausse. Pour la proposition C, quand $x$ tend vers $-\infty$, on pose $t=-x$ qui tend vers $+\infty$ : $x^n e^x=(-1)^n t^n e^{-t}$, dont la valeur absolue vaut $\frac{t^n}{e^t}$ et tend vers $0$ par croissances comparées. Donc $x^n e^x$ tend vers $0$. La proposition C est vraie.
+
+**Étape 3 — Écarter la proposition D.**
+Pour $x>0$, on factorise par $e^x$ :
+$$\frac{e^x}{e^x+x^2}=\frac{1}{1+x^2 e^{-x}},$$
+avec $x^2 e^{-x}=\frac{x^2}{e^x}$ qui tend vers $0$. Le quotient tend donc vers $\frac{1}{1+0}=1$, et non vers $0$. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout entier $n\ge1$, $\lim_{x\to+\infty} \frac{e^x}{x^n}=+\infty$. » et la proposition C : « Pour tout entier $n\ge1$, $\lim_{x\to-\infty} x^n e^x=0$. ».`,
+  ],
+  "tle-exponentielle-p4-s1": [
+    r`**Étape 1 — Reconnaître un taux d'accroissement.**
+Soit $f$ la fonction exponentielle. Pour $x\ne0$, le quotient $\frac{e^x-1}{x}$ est le taux d'accroissement de $f$ entre $0$ et $x$ :
+$$\frac{e^x-1}{x}=\frac{f(x)-f(0)}{x-0}.$$
+
+**Étape 2 — Utiliser la dérivée en $0$.**
+La fonction exponentielle est dérivable en $0$ et $f'(0)=e^0=1$. Par définition du nombre dérivé,
+$$\lim_{x\to0}\frac{e^x-1}{x}=f'(0)=1.$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse : le quotient tend vers $1$, pas vers $0$. La proposition C est fausse : la limite est finie, égale au nombre dérivé en $0$. La proposition D confond $e^x$ en $x=1$ avec la dérivée en $0$ : $e^0=1$ et non $e$. Seule la proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Faire apparaître la forme de référence.**
+Pour $x\ne0$, on écrit
+$$\frac{e^{2x}-1}{x}=2\times\frac{e^{2x}-1}{2x}.$$
+En effet, multiplier par $2$ au numérateur et au dénominateur redonne le quotient de départ.
+
+**Étape 2 — Poser $u=2x$.**
+Quand $x$ tend vers $0$, $u=2x$ tend vers $0$ avec $u\ne0$. D'après la limite de référence,
+$$\lim_{u\to0}\frac{e^u-1}{u}=1.$$
+
+**Étape 3 — Conclure.**
+On obtient
+$$\lim_{x\to0}\frac{e^{2x}-1}{x}=2\times1=2.$$
+On peut aussi voir ce résultat comme la dérivée en $0$ de $x\mapsto e^{2x}$, qui vaut $2e^{2x}$, donc $2$ en $0$.
+
+> **Conclusion.** On obtient $\boxed{2}$.`,
+    r`**Étape 1 — Faire apparaître la forme de référence.**
+Pour $x\ne0$, on écrit
+$$\frac{e^{3x}-1}{x}=3\times\frac{e^{3x}-1}{3x}.$$
+On reconnaît le taux d'accroissement de l'exponentielle en $0$ avec la variable $u=3x$.
+
+**Étape 2 — Passer à la limite.**
+Quand $x$ tend vers $0$, $u=3x$ tend vers $0$ et $\frac{e^u-1}{u}$ tend vers $1$. Donc
+$$\lim_{x\to0}\frac{e^{3x}-1}{x}=3\times1=3.$$
+
+**Étape 3 — Conclure.**
+La limite du quotient vaut bien $3$, ce qui est conforme à l'affirmation. On peut également reconnaître la dérivée en $0$ de $x\mapsto e^{3x}$, égale à $3e^{3x}$, donc à $3$ en $0$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Faire apparaître la forme de référence.**
+Pour $x\ne0$, on écrit
+$$\frac{e^{-x}-1}{x}=-\frac{e^{-x}-1}{-x}.$$
+Posons $u=-x$ : quand $x$ tend vers $0$, $u$ tend vers $0$ et $u\ne0$.
+
+**Étape 2 — Passer à la limite.**
+D'après la limite de référence, $\lim_{u\to0}\frac{e^u-1}{u}=1$. Donc
+$$\lim_{x\to0}\frac{e^{-x}-1}{x}=-1.$$
+
+**Étape 3 — Vérifier par la dérivée.**
+La fonction $x\mapsto e^{-x}$ a pour dérivée $-e^{-x}$, qui vaut $-1$ en $0$. Le taux d'accroissement de cette fonction en $0$ a donc bien pour limite $-1$, ce qui confirme le calcul.
+
+> **Conclusion.** On obtient $\boxed{-1}$.`,
+    r`**Étape 1 — Faire apparaître la forme de référence.**
+Pour $x\ne0$, on multiplie et on divise par $5$ pour faire apparaître $5x$ au dénominateur :
+$$\frac{e^{5x}-1}{2x}=\frac{5}{2}\times\frac{e^{5x}-1}{5x}.$$
+
+**Étape 2 — Passer à la limite.**
+Quand $x$ tend vers $0$, $u=5x$ tend vers $0$ et $\frac{e^u-1}{u}$ tend vers $1$. Donc
+$$\lim_{x\to0}\frac{e^{5x}-1}{2x}=\frac{5}{2}\times1=\frac{5}{2}.$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition B, $5$, oublie la division par $2$ : c'est la limite de $\frac{e^{5x}-1}{x}$. La proposition C, $2$, ne correspond à aucun calcul correct. La proposition D, $10$, multiplie par $2$ au lieu de diviser. Seule la proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac{5}{2}$ ».`,
+    r`**Étape 1 — Factoriser le numérateur.**
+Pour tout réel $x$, on a $e^{2x}=\left(e^x\right)^2$, donc $e^{2x}-1=\left(e^x\right)^2-1$. On reconnaît une différence de carrés :
+$$e^{2x}-1=(e^x-1)(e^x+1).$$
+
+**Étape 2 — Simplifier le quotient.**
+Pour $x\ne0$, $e^x-1\ne0$, donc on peut simplifier :
+$$\frac{e^{2x}-1}{e^x-1}=e^x+1.$$
+
+**Étape 3 — Passer à la limite.**
+Quand $x$ tend vers $0$, $e^x$ tend vers $e^0=1$, donc le quotient tend vers $1+1=2$. On peut aussi écrire $\frac{e^{2x}-1}{e^x-1}=\frac{2\cdot\frac{e^{2x}-1}{2x}}{\frac{e^x-1}{x}}$, qui tend vers $\frac{2\times1}{1}=2$. La proposition A est fausse (le quotient ne tend pas vers $0$), la proposition B est fausse, la proposition D est fausse (le dénominateur tend vers $0$ en restant non nul, mais le quotient, lui, tend vers $2$). Seule la proposition C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2$ ».`,
+    r`**Étape 1 — Faire apparaître la forme de référence.**
+Pour $x\ne0$, on écrit
+$$\frac{e^{4x}-1}{x}=4\times\frac{e^{4x}-1}{4x}.$$
+On reconnaît le taux d'accroissement de l'exponentielle en $0$ avec $u=4x$.
+
+**Étape 2 — Passer à la limite.**
+Quand $x$ tend vers $0$, $u=4x$ tend vers $0$, donc $\frac{e^u-1}{u}$ tend vers $1$. Ainsi,
+$$\lim_{x\to0}\frac{e^{4x}-1}{x}=4\times1=4.$$
+
+**Étape 3 — Vérifier.**
+On peut aussi reconnaître la dérivée en $0$ de $x\mapsto e^{4x}$, qui vaut $4e^{4x}$, soit $4$ en $0$. Les deux méthodes donnent le même résultat.
+
+> **Conclusion.** On obtient $\boxed{4}$.`,
+    r`**Étape 1 — Utiliser le taux d'accroissement.**
+Pour $x\ne0$, on écrit
+$$\frac{e^x-1}{x^2}=\frac{e^x-1}{x}\times\frac{1}{x}.$$
+Le premier facteur tend vers $1$ quand $x$ tend vers $0$ : c'est la limite de référence.
+
+**Étape 2 — Étudier le second facteur.**
+Le facteur $\frac{1}{x}$ tend vers $+\infty$ quand $x$ tend vers $0$ par valeurs positives, et vers $-\infty$ quand $x$ tend vers $0$ par valeurs négatives. Le produit n'a donc pas de limite finie : il tend vers $+\infty$ à droite et vers $-\infty$ à gauche.
+
+**Étape 3 — Conclure.**
+En particulier, $\frac{e^x-1}{x^2}$ ne tend pas vers $1$. L'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Réécrire le numérateur.**
+Pour tout réel $x$, on a $1-e^{-x}=e^{-x}\left(e^x-1\right)$. En effet, $e^{-x}\times e^x=e^0=1$. Donc, pour $x\ne0$,
+$$\frac{1-e^{-x}}{x}=e^{-x}\times\frac{e^x-1}{x}.$$
+
+**Étape 2 — Calculer la limite.**
+Quand $x$ tend vers $0$, $e^{-x}$ tend vers $e^0=1$ et $\frac{e^x-1}{x}$ tend vers $1$ d'après la limite de référence. Par produit,
+$$\lim_{x\to0}\frac{1-e^{-x}}{x}=1\times1=1.$$
+
+**Étape 3 — Vérifier par la dérivée.**
+La fonction $x\mapsto 1-e^{-x}$ a pour dérivée $e^{-x}$, qui vaut $1$ en $0$. Son taux d'accroissement en $0$ a donc pour limite $1$, ce qui confirme le résultat.
+
+> **Conclusion.** On obtient $\boxed{1}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+La limite de référence donne $\lim_{x\to0}\frac{e^x-1}{x}=1$ : la proposition A est vraie. Pour la proposition B, on écrit $\frac{e^{2x}-1}{x}=2\times\frac{e^{2x}-1}{2x}$, qui tend vers $2\times1=2$ : la proposition B est vraie.
+
+**Étape 2 — Écarter la proposition C.**
+La proposition C affirme que $\frac{e^x-1}{x}$ tend vers $0$, ce qui contredit la limite de référence : ce quotient tend vers le nombre dérivé de l'exponentielle en $0$, égal à $e^0=1$. La proposition C est fausse.
+
+**Étape 3 — Vérifier la proposition D.**
+En posant $u=-x$, on a $\frac{e^{-x}-1}{x}=-\frac{e^u-1}{u}$, qui tend vers $-1$ quand $u$ tend vers $0$. La proposition D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to0} \frac{e^x-1}{x}=1$ », la proposition B : « $\lim_{x\to0} \frac{e^{2x}-1}{x}=2$ » et la proposition D : « $\lim_{x\to0} \frac{e^{-x}-1}{x}=-1$ ».`,
+    r`**Étape 1 — Faire apparaître la forme de référence.**
+Pour $x\ne0$, on écrit
+$$\frac{e^{3x}-1}{2x}=\frac{3}{2}\times\frac{e^{3x}-1}{3x}.$$
+Le quotient $\frac{e^{3x}-1}{3x}$ est le taux d'accroissement de l'exponentielle en $0$ avec $u=3x$.
+
+**Étape 2 — Passer à la limite.**
+Quand $x$ tend vers $0$, $u=3x$ tend vers $0$, donc $\frac{e^{3x}-1}{3x}$ tend vers $1$. Ainsi,
+$$\lim_{x\to0}\frac{e^{3x}-1}{2x}=\frac{3}{2}\times1=\frac{3}{2}.$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A, $3$, oublie la division par $2$. La proposition B, $\frac{2}{3}$, inverse numérateur et dénominateur. La proposition C, $0$, est fausse car la limite est non nulle. Seule la proposition D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\frac{3}{2}$ ».`,
+    r`**Étape 1 — Séparer le quotient.**
+Pour $x\ne0$, on écrit
+$$\frac{e^x-e^{-x}}{x}=\frac{e^x-1}{x}+\frac{1-e^{-x}}{x}.$$
+En effet, $(e^x-1)+(1-e^{-x})=e^x-e^{-x}$.
+
+**Étape 2 — Calculer la limite de chaque terme.**
+Le premier terme $\frac{e^x-1}{x}$ tend vers $1$. Pour le second, on écrit $\frac{1-e^{-x}}{x}=e^{-x}\times\frac{e^x-1}{x}$, qui tend vers $1\times1=1$.
+
+**Étape 3 — Conclure.**
+Par somme des limites,
+$$\lim_{x\to0}\frac{e^x-e^{-x}}{x}=1+1=2.$$
+On peut aussi voir ce quotient comme le taux d'accroissement en $0$ de $x\mapsto e^x-e^{-x}$, de dérivée $e^x+e^{-x}$, qui vaut $2$ en $0$.
+
+> **Conclusion.** On obtient $\boxed{2}$.`,
+    r`**Étape 1 — Mettre $e^x$ en facteur.**
+Pour tout réel $x$, on a $e^{2x}-e^x=e^x\left(e^x-1\right)$. Donc, pour $x$ non nul,
+$$\frac{e^{2x}-e^x}{x}=e^x\times\frac{e^x-1}{x}.$$
+
+**Étape 2 — Calculer la limite de chaque facteur.**
+Quand $x$ tend vers $0$, $e^x$ tend vers $e^0=1$. D'après la limite de référence, le taux d'accroissement $\frac{e^x-1}{x}$ tend vers $1$.
+
+**Étape 3 — Conclure.**
+Par produit des limites,
+$$\lim_{x\to0}\frac{e^{2x}-e^x}{x}=1\times1=1.$$ On peut aussi séparer : $\frac{e^{2x}-1}{x}-\frac{e^x-1}{x}$ tend vers $2-1=1$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Factoriser le numérateur.**
+Pour tout réel $x$, on a $e^{3x}=\left(e^x\right)^3$. En posant $t=e^x$, on reconnaît la différence de cubes $t^3-1=(t-1)(t^2+t+1)$ :
+$$e^{3x}-1=\left(e^x-1\right)\left(e^{2x}+e^x+1\right).$$
+
+**Étape 2 — Simplifier le quotient.**
+Pour $x$ non nul, $e^x-1$ n'est pas nul, donc on simplifie :
+$$\frac{e^{3x}-1}{e^x-1}=e^{2x}+e^x+1.$$
+
+**Étape 3 — Passer à la limite.**
+Quand $x$ tend vers $0$, $e^{2x}$ tend vers $e^0=1$ et $e^x$ tend vers $1$. Par somme,
+$$\lim_{x\to0}\frac{e^{3x}-1}{e^x-1}=1+1+1=3.$$ On retrouve le rapport des taux d'accroissement : $\frac{3\times\frac{e^{3x}-1}{3x}}{\frac{e^x-1}{x}}$ tend vers $\frac{3}{1}=3$.
+
+> **Conclusion.** On obtient $\boxed{3}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour la proposition A, on écrit $\frac{e^{2x}-1}{x}=2\times\frac{e^{2x}-1}{2x}$, qui tend vers $2\times1=2$ : la proposition A est vraie. Pour la proposition B, on utilise $1-e^{-x}=e^{-x}\left(e^x-1\right)$, donc $\frac{1-e^{-x}}{x}=e^{-x}\times\frac{e^x-1}{x}$ tend vers $1\times1=1$ : la proposition B est vraie.
+
+**Étape 2 — Écarter la proposition C.**
+La proposition C affirme que $\frac{e^x-1}{x}$ tend vers $e$. C'est faux : ce quotient est le taux d'accroissement de l'exponentielle en $0$, il tend vers le nombre dérivé $e^0=1$. La valeur $e$ est la valeur de $e^x$ en $x=1$, pas la limite cherchée.
+
+**Étape 3 — Vérifier la proposition D.**
+Quand $x$ tend vers $0$, $u=x^2$ tend vers $0$, et pour $x$ non nul on a $u>0$, donc $u$ n'est jamais nul. Ainsi $\frac{e^{x^2}-1}{x^2}=\frac{e^u-1}{u}$ tend vers $1$ : la proposition D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to0} \frac{e^{2x}-1}{x}=2$ », la proposition B : « $\lim_{x\to0} \frac{1-e^{-x}}{x}=1$ » et la proposition D : « $\lim_{x\to0} \frac{e^{x^2}-1}{x^2}=1$ ».`,
+    r`**Étape 1 — Factoriser le numérateur.**
+Pour tout réel $x$, on a $e^{2x}=\left(e^x\right)^2$, donc
+$$e^{2x}-2e^x+1=\left(e^x\right)^2-2e^x+1=\left(e^x-1\right)^2.$$
+On reconnaît l'identité remarquable $(a-b)^2=a^2-2ab+b^2$ avec $a=e^x$ et $b=1$.
+
+**Étape 2 — Faire apparaître le carré du taux d'accroissement.**
+Pour $x$ non nul,
+$$\frac{e^{2x}-2e^x+1}{x^2}=\left(\frac{e^x-1}{x}\right)^2.$$
+Or $\frac{e^x-1}{x}$ tend vers $1$ quand $x$ tend vers $0$.
+
+**Étape 3 — Conclure et écarter les autres propositions.**
+Par passage au carré, le quotient tend vers $1^2=1$ : c'est la proposition B. La proposition A, $0$, est fausse car la limite est non nulle. La proposition C, $2$, est fausse : elle confond avec la limite de $\frac{e^{2x}-1}{x}$. La proposition D, $+\infty$, est fausse car la limite est finie. Seule la proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Se ramener à la limite de référence.**
+Soit $a$ un réel. Pour $x$ non nul, on écrit
+$$\frac{e^{ax}-1}{x}=a\times\frac{e^{ax}-1}{ax}.$$
+Si $a$ est non nul, le changement de variable $u=ax$ donne une quantité qui tend vers $1$ quand $x$ tend vers $0$.
+
+**Étape 2 — Identifier la limite.**
+Ainsi $\lim_{x\to0}\frac{e^{ax}-1}{x}=a$ pour tout réel $a$ (le résultat reste vrai pour $a=0$, les deux membres valant $0$). On peut aussi voir ce quotient comme le taux d'accroissement en $0$ de $x\mapsto e^{ax}$, dont la dérivée $a e^{ax}$ vaut $a$ en $0$.
+
+**Étape 3 — Résoudre l'équation.**
+La condition $\lim_{x\to0}\frac{e^{ax}-1}{x}=5$ équivaut donc à $a=5$. Pour $a=5$, on a bien $\frac{e^{5x}-1}{x}=5\times\frac{e^{5x}-1}{5x}$, qui tend vers $5$.
+
+> **Conclusion.** On obtient $\boxed{5}$.`,
+    r`**Étape 1 — Faire apparaître un taux d'accroissement.**
+Pour $x$ non nul, on écrit
+$$\frac{e^{x^2}-1}{x}=x\times\frac{e^{x^2}-1}{x^2}.$$
+En effet, $x\times\frac{1}{x^2}=\frac{1}{x}$.
+
+**Étape 2 — Calculer la limite.**
+Posons $u=x^2$. Quand $x$ tend vers $0$, $u$ tend vers $0$, et pour $x$ non nul on a $u>0$, donc $\frac{e^u-1}{u}$ tend vers $1$. Le premier facteur $x$ tend vers $0$. Par produit,
+$$\lim_{x\to0}\frac{e^{x^2}-1}{x}=0\times1=0.$$
+
+**Étape 3 — Conclure.**
+La limite vaut bien $0$, ce qui est conforme à l'affirmation. On remarque que le quotient admet une limite finie alors que le dénominateur s'annule : le numérateur $e^{x^2}-1$ s'annule aussi, et plus vite que $x$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Faire apparaître les taux d'accroissement.**
+Pour $x$ non nul, on divise numérateur et dénominateur par $x$ :
+$$\frac{e^{3x}-1}{e^{2x}-1}=\frac{\frac{e^{3x}-1}{x}}{\frac{e^{2x}-1}{x}}=\frac{3\times\frac{e^{3x}-1}{3x}}{2\times\frac{e^{2x}-1}{2x}}.$$
+
+**Étape 2 — Passer à la limite.**
+Quand $x$ tend vers $0$, les quantités $\frac{e^{3x}-1}{3x}$ et $\frac{e^{2x}-1}{2x}$ tendent toutes deux vers $1$, d'après la limite de référence. Le quotient tend donc vers
+$$\frac{3\times1}{2\times1}=\frac{3}{2}.$$
+
+**Étape 3 — Vérifier par une autre méthode.**
+On peut aussi factoriser : $e^{3x}-1=\left(e^x-1\right)\left(e^{2x}+e^x+1\right)$ et $e^{2x}-1=\left(e^x-1\right)\left(e^x+1\right)$. Après simplification, le quotient vaut $\frac{e^{2x}+e^x+1}{e^x+1}$, qui tend vers $\frac{1+1+1}{1+1}=\frac{3}{2}$.
+
+> **Conclusion.** On obtient $\boxed{1{,}5}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Le numérateur se factorise : $e^{2x}-2e^x+1=\left(e^x-1\right)^2$. Donc, pour $x$ non nul,
+$$\frac{e^{2x}-2e^x+1}{x^2}=\left(\frac{e^x-1}{x}\right)^2.$$
+Comme $\frac{e^x-1}{x}$ tend vers $1$, ce quotient tend vers $1^2=1$. La proposition A est vraie.
+
+**Étape 2 — Vérifier la proposition B.**
+En posant $t=e^x$, on a $e^{3x}-1=t^3-1=(t-1)(t^2+t+1)$, et $e^x-1=t-1$. Pour $x$ non nul, le quotient vaut donc $e^{2x}+e^x+1$, qui tend vers $1+1+1=3$. La proposition B est vraie.
+
+**Étape 3 — Écarter les propositions C et D.**
+Pour la proposition C, on écrit $\frac{e^{2x}-1}{2x}=\frac{e^u-1}{u}$ avec $u=2x$ : cette quantité tend vers $1$, et non vers $2$. La proposition C est fausse. Pour la proposition D, on écrit $\frac{e^x-1}{x^2}=\frac{e^x-1}{x}\times\frac{1}{x}$ : le premier facteur tend vers $1$ mais $\frac{1}{x}$ n'a pas de limite finie en $0$ (le produit tend vers $+\infty$ à droite et $-\infty$ à gauche). La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to0} \frac{e^{2x}-2e^x+1}{x^2}=1$ » et la proposition B : « $\lim_{x\to0} \frac{e^{3x}-1}{e^x-1}=3$ ».`,
+  ],
+  "tle-exponentielle-p5-s0": [
+    r`**Étape 1 — Identifier $u$ et sa dérivée.**
+Pour $f(x)=e^{2x}$, on pose $u(x)=2x$. La fonction $u$ est dérivable sur $\mathbb{R}$ et $u'(x)=2$.
+**Étape 2 — Appliquer la formule.**
+On utilise $(e^u)'=u'e^u$ : $f'(x)=2e^{2x}$. Le facteur $2$ vient de la dérivée de l'exposant.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B oublie $u'$, C remplace l'exposant $2x$ par $x$ et D divise par $2$ au lieu de multiplier.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2e^{2x}$ ».`,
+    r`**Étape 1 — Poser $u(x)=-x$.**
+La fonction $u$ est dérivable sur $\mathbb{R}$ et sa dérivée est constante : $u'(x)=-1$.
+**Étape 2 — Appliquer la formule de dérivation.**
+On a $(e^u)'=u'e^u$, donc pour $f(x)=e^{-x}$ : $f'(x)=(-1)e^{-x}=-e^{-x}$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A oublie le signe moins, C et D remplacent l'exposant $-x$ par $x$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-e^{-x}$ ».`,
+    r`**Étape 1 — Dériver $e^{3x}$.**
+Avec $u(x)=3x$, on a $u'(x)=3$. La formule $(e^u)'=u'e^u$ donne $f'(x)=3e^{3x}$ pour tout réel $x$.
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f'(0)=3e^{0}=3\times1=3$.
+**Étape 3 — Conclure.**
+Le nombre dérivé demandé vaut $3$. On peut vérifier que la tangente à la courbe de $f$ en $0$ a pour pente $3$. La fonction $f$ est de plus strictement croissante sur $\mathbb{R}$ puisque $f'(x)=3e^{3x}>0$.
+
+> **Conclusion.** La réponse est $\boxed{3}$.`,
+    r`**Étape 1 — Rappeler le théorème de composition.**
+Si $u$ est dérivable sur un intervalle $I$, alors $e^u$ est dérivable sur $I$ et sa dérivée est le produit de $u'$ par $e^u$.
+**Étape 2 — Vérifier la formule.**
+On écrit $(e^u)'=u'e^u$ : c'est exactement l'égalité proposée par l'énoncé. Le facteur $u'$ traduit la règle de la fonction composée.
+**Étape 3 — Conclure.**
+L'affirmation est vraie. Il faut toutefois se souvenir que $u$ doit être dérivable sur $I$ pour appliquer cette formule.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Poser l'exposant.**
+Pour $f(x)=e^{ax+b}$, on pose $u(x)=ax+b$. Cette fonction affine est dérivable sur $\mathbb{R}$ et $u'(x)=a$.
+**Étape 2 — Appliquer la formule.**
+La dérivée de $e^u$ est $u'e^u$, donc $f'(x)=a e^{ax+b}$. Le facteur $a$ est la dérivée de l'exposant.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A oublie le facteur $a$, B confond avec la dérivée d'un produit et D supprime le $+b$ dans l'exposant.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $a e^{ax+b}$ ».`,
+    r`**Étape 1 — Reconnaître une composée.**
+La fonction $f(x)=e^{x^2}$ s'écrit $e^{u(x)}$ avec $u(x)=x^2$. La fonction $u$ est dérivable sur $\mathbb{R}$ et $u'(x)=2x$.
+**Étape 2 — Calculer la dérivée.**
+On applique $(e^u)'=u'e^u$ : $f'(x)=2x e^{x^2}$. L'exposant reste $x^2$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B oublie le facteur $2$, C dérive aussi l'exposant de manière erronée et D remplace l'exposant par $2x$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2x e^{x^2}$ ».`,
+    r`**Étape 1 — Dériver l'exposant.**
+Pour $f(x)=e^{x^2+x}$, on pose $u(x)=x^2+x$. Alors $u'(x)=2x+1$.
+**Étape 2 — Écrire la dérivée.**
+La formule $(e^u)'=u'e^u$ donne $f'(x)=(2x+1)e^{x^2+x}$.
+**Étape 3 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f'(0)=(2\times0+1)e^{0}=1\times1=1$. Le résultat est donc $1$. On peut vérifier que $f'(0)>0$, ce qui est cohérent avec la croissance locale de $f$ autour de $0$.
+
+> **Conclusion.** La réponse est $\boxed{1}$.`,
+    r`**Étape 1 — Poser $u(x)=\frac{1}{x}$.**
+Pour $x\ne0$, la fonction $u$ est dérivable et $u'(x)=-\frac{1}{x^2}$.
+**Étape 2 — Appliquer la formula de dérivation.**
+On a $(e^u)'=u'e^u$, donc $f'(x)=-\frac{1}{x^2}e^{1/x}$ sur $\mathbb{R}\setminus\{0\}$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B omet le signe moins, C oublie un facteur $x$ au dénominateur et D propose une expression qui ne correspond pas à la dérivée de l'exposant.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\frac{1}{x^2}e^{1/x}$ ».`,
+    r`**Étape 1 — Calculer la dérivée réelle.**
+Pour $f(x)=e^{x^2}$, on pose $u(x)=x^2$, donc $u'(x)=2x$. La formule $(e^u)'=u'e^u$ donne $f'(x)=2x e^{x^2}$.
+**Étape 2 — Comparer avec l'énoncé.**
+L'énoncé propose $x e^{x^2}$, c'est-à-dire la moitié de la dérivée obtenue : il manque le facteur $2$ provenant de la dérivée de $x^2$.
+**Étape 3 — Conclure.**
+La dérivée n'est pas $x e^{x^2}$ mais $2x e^{x^2}$. L'affirmation est donc fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Reconnaître la forme $u'e^u$.**
+Pour $u(x)=x^2$, on a $u'(x)=2x$. La fonction à intégrer est donc exactement $u'e^u=2x e^{x^2}$.
+**Étape 2 — Utiliser la primitive connue.**
+Une primitive de $u'e^u$ est $e^u$, donc une primitive de $2x e^{x^2}$ est $e^{x^2}$. On vérifie en dérivant : $(e^{x^2})'=2x e^{x^2}$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A est la moitié de la bonne primitive, C est double et D est le produit de $x^2$ par l'exponentielle.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $e^{x^2}$ ».`,
+    r`**Étape 1 — Poser $u(x)=x^2+3x$.**
+La fonction $u$ est dérivable sur $\mathbb{R}$ et $u'(x)=2x+3$.
+**Étape 2 — Dériver la composée.**
+On obtient $f'(x)=(2x+3)e^{x^2+3x}$ pour tout réel $x$.
+**Étape 3 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f'(0)=(2\times0+3)e^{0}=3\times1=3$. Le nombre dérivé vaut $3$. La dérivée $f'(x)=(2x+3)e^{x^2+3x}$ est bien définie et continue sur $\mathbb{R}$.
+
+> **Conclusion.** La réponse est $\boxed{3}$.`,
+    r`**Étape 1 — Énoncer la règle de composition.**
+Si $f(x)=e^{u(x)}$ avec $u$ dérivable sur $I$, alors $f$ est dérivable sur $I$ et $f'(x)=u'(x)e^{u(x)}$.
+**Étape 2 — Reconnaître la formule.**
+Cette expression correspond à la proposition D. L'exposant de l'exponentielle reste $u(x)$ et le facteur multiplicatif est $u'(x)$.
+**Étape 3 — Choisir.**
+La proposition D est correcte. A omet la dérivée de $u$, B oublie le facteur $u'$ et C met $u'$ dans l'exponentielle.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f'(x)=u'(x)e^{u(x)}$ ».`,
+    r`**Étape 1 — Dériver l'exposant.**
+Pour $f(x)=e^{2x^2-1}$, on pose $u(x)=2x^2-1$. Sa dérivée est $u'(x)=4x$.
+**Étape 2 — Écrire la dérivée.**
+La formule donne $f'(x)=4x e^{2x^2-1}$.
+**Étape 3 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f'(0)=4\times0\times e^{-1}=0$. Le facteur $4x$ s'annule en $0$, donc le nombre dérivé est nul. Cela signifie que la tangente à la courbe en $0$ est horizontale.
+
+> **Conclusion.** La réponse est $\boxed{0}$.`,
+    r`**Étape 1 — Calculer la dérivée de l'exposant.**
+Pour $x\ne0$, on pose $u(x)=\frac{1}{x}$. Alors $u'(x)=-\frac{1}{x^2}$.
+**Étape 2 — Appliquer la formule.**
+La dérivée de $e^{1/x}$ est $u'e^u$, soit $-\frac{1}{x^2}e^{1/x}$. Cette expression est bien définie sur $\mathbb{R}\setminus\{0\}$.
+**Étape 3 — Conclure.**
+L'égalité proposée correspond exactement au calcul. L'affirmation est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A : la formule générale est $(e^u)'=u'e^u$. A est vraie. B : avec $u=3x$, on a $u'=3$, donc $(e^{3x})'=3e^{3x}$. B est vraie.
+**Étape 2 — Vérifier D et réfuter C.**
+D : avec $u=x^2$, on a $u'=2x$, donc $(e^{x^2})'=2x e^{x^2}$. D est vraie. C : avec $u=-x$, on a $u'=-1$, donc $(e^{-x})'=-e^{-x}$, et non $e^{-x}$. C est fausse.
+**Étape 3 — Conclure.**
+Les égalités correctes sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $u$ dérivable, $(e^u)'=u'e^u$. », la proposition B : « $(e^{3x})'=3e^{3x}$. » et la proposition D : « $(e^{x^2})'=2x e^{x^2}$. ».`,
+    r`**Étape 1 — Identifier l'exposant.**
+Pour $f(x)=e^{x^3-x}$, on pose $u(x)=x^3-x$. Cette fonction est dérivable sur $\mathbb{R}$ et $u'(x)=3x^2-1$.
+**Étape 2 — Appliquer la formule.**
+On a $(e^u)'=u'e^u$, donc $f'(x)=(3x^2-1)e^{x^3-x}$.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A oublie la dérivée de $-x$, B omet le facteur $u'$ et D remplace l'exposant par $u'$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(3x^2-1)e^{x^3-x}$ ».`,
+    r`**Étape 1 — Calculer la dérivée.**
+Pour $f(x)=e^{x^3-x}$, on pose $u(x)=x^3-x$, d'où $u'(x)=3x^2-1$. Ainsi $f'(x)=(3x^2-1)e^{x^3-x}$.
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f'(0)=(3\times0^2-1)e^{0}=-1\times1=-1$.
+**Étape 3 — Conclure.**
+Le nombre dérivé demandé vaut $-1$. La tangente à la courbe en $0$ a donc un coefficient directeur négatif. On peut aussi écrire $f'(x)=(3x^2-1)e^{x^3-x}$, formule valable pour tout réel $x$.
+
+> **Conclusion.** La réponse est $\boxed{-1}$.`,
+    r`**Étape 1 — Vérifier A, B et C.**
+A : avec $u=2x$, $u'=2$, donc $(e^{2x})'=2e^{2x}$. A est vraie. B : la dérivée de $e^{x^2}$ est $2x e^{x^2}$, donc $e^{x^2}$ est une primitive de $2x e^{x^2}$. B est vraie. C : la dérivée de $\frac{1}{3}e^{3x}$ est $\frac{1}{3}\times3e^{3x}=e^{3x}$. C est vraie.
+**Étape 2 — Réfuter D.**
+D : la fonction $x\mapsto e^{1/x}$ n'est pas définie en $0$, donc elle n'est pas dérivable sur $\mathbb{R}$ tout entier. D est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(e^{2x})'=2e^{2x}$. », la proposition B : « $e^{x^2}$ est une primitive de $2x e^{x^2}$ sur $\mathbb{R}$. » et la proposition C : « $\frac{1}{3}e^{3x}$ est une primitive de $e^{3x}$ sur $\mathbb{R}$. ».`,
+    r`**Étape 1 — Dériver $e^{2x}$.**
+Pour $f(x)=e^{2x}$, on pose $u(x)=2x$, donc $u'(x)=2$. La formule $(e^u)'=u'e^u$ donne $f'(x)=2e^{2x}$.
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f'(0)=2e^{0}=2\times1=2$.
+**Étape 3 — Conclure.**
+Le nombre dérivé en $0$ vaut $2$. On retrouve que la tangente à la courbe en $0$ a pour coefficient directeur $2$. De plus, $f'(x)=2e^{2x}>0$ pour tout réel $x$, donc $f$ est strictement croissante.
+
+> **Conclusion.** La réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier A, B et C.**
+A : la formule de dérivation d'une composée exponentielle est $(e^u)'=u'e^u$. A est vraie. B : $u'e^u$ a pour primitive $e^u$, car la dérivée de $e^u$ est $u'e^u$. B est vraie. C : avec $u(x)=ax+b$, on a $u'=a$, donc $(e^{ax+b})'=a e^{ax+b}$. C est vraie.
+**Étape 2 — Réfuter D.**
+D : avec $u(x)=-x$, on a $u'=-1$, donc $(e^{-x})'=-e^{-x}$, et non $-e^x$. D est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $u$ dérivable sur $I$, $(e^u)'=u'e^u$. », la proposition B : « Une primitive de $u'e^u$ sur $I$ est $e^u$. » et la proposition C : « Pour tous réels $a$ et $b$, $(e^{ax+b})'=a e^{ax+b}$. ».`,
+  ],
+  "tle-exponentielle-p5-s1": [
+    r`**Étape 1 — Reconnaître la forme $e^{ax}$.**
+Pour $f(x)=e^{3x}$, on cherche une primitive de la forme $F(x)=k e^{3x}$. En dérivant, $F'(x)=3k e^{3x}$.
+**Étape 2 — Ajuster le coefficient.**
+On veut $3k=1$, donc $k=\frac{1}{3}$. Ainsi $F(x)=\frac{1}{3}e^{3x}$ vérifie $F'(x)=\frac{1}{3}\times3e^{3x}=e^{3x}$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B est la dérivée de $e^{3x}$ multipliée par un facteur incorrect, C oublie de diviser par $3$ et D modifie aussi l'exposant.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac{1}{3}e^{3x}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+Pour $f(x)=2x e^{x^2}$, on pose $u(x)=x^2$. Alors $u'(x)=2x$, donc $f=u'e^u$.
+**Étape 2 — Utiliser la primitive de $u'e^u$.**
+Une primitive de $u'e^u$ est $e^u$, donc $F(x)=e^{x^2}$ est une primitive de $f$. On vérifie : $F'(x)=2x e^{x^2}$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A est la moitié de la bonne primitive, C est double et D est le produit de $x^2$ par l'exponentielle.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $e^{x^2}$ ».`,
+    r`**Étape 1 — Écrire la forme générale des primitives.**
+La dérivée de $e^{2x}$ est $2e^{2x}$, donc une primitive de $e^{2x}$ est $\frac{1}{2}e^{2x}$. Les primitives sont $F(x)=\frac{1}{2}e^{2x}+C$.
+**Étape 2 — Imposer la condition en $0$.**
+On calcule $F(0)=\frac{1}{2}e^{0}+C=\frac{1}{2}+C$. La condition $F(0)=0$ donne $\frac{1}{2}+C=0$.
+**Étape 3 — Résoudre et conclure.**
+On obtient $C=-\frac{1}{2}$, soit $-0{,}5$. La primitive qui s'annule en $0$ est donc $F(x)=\frac{1}{2}e^{2x}-\frac{1}{2}$.
+
+> **Conclusion.** La réponse est $\boxed{-0.5}$.`,
+    r`**Étape 1 — Dériver la fonction proposée.**
+Posons $F(x)=\frac{1}{2}e^{x^2}$. Avec $u(x)=x^2$ et $u'(x)=2x$, la formule $(e^u)'=u'e^u$ donne $F'(x)=\frac{1}{2}\times2x e^{x^2}=x e^{x^2}$.
+**Étape 2 — Conclure sur la primitive.**
+On retrouve exactement la fonction $f(x)=x e^{x^2}$. Donc $F$ est bien une primitive de $f$ sur $\mathbb{R}$.
+**Étape 3 — Répondre.**
+L'affirmation proposée est vraie. On peut noter que toutes les primitives sont $\frac{1}{2}e^{x^2}+C$.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Mettre en évidence $u'e^u$.**
+Pour $f(x)=x e^{x^2}$, on a $u(x)=x^2$ et $u'(x)=2x$. On écrit $x e^{x^2}=\frac{1}{2}\times(2x)e^{x^2}$, soit $f=\frac{1}{2}u'e^u$.
+**Étape 2 — Intégrer terme à terme.**
+Une primitive de $u'e^u$ est $e^u$, donc une primitive de $f$ est $\frac{1}{2}e^{x^2}$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B oublie le coefficient $\frac{1}{2}$, C multiplie par $2$ au lieu de diviser et D est le produit de $\frac{x^2}{2}$ par l'exponentielle.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac{1}{2}e^{x^2}$ ».`,
+    r`**Étape 1 — Chercher une primitive de $e^{-x}$.**
+On sait que la dérivée de $e^{-x}$ est $-e^{-x}$. On cherche donc un coefficient $k$ tel que $(k e^{-x})'=e^{-x}$.
+**Étape 2 — Calculer le coefficient.**
+On a $(k e^{-x})'=-k e^{-x}$. Pour obtenir $e^{-x}$, il faut $-k=1$, soit $k=-1$. Ainsi $F(x)=-e^{-x}$.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A et D ont un signe ou un coefficient erroné, B change l'exposant en $x$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $-e^{-x}$ ».`,
+    r`**Étape 1 — Exprimer les primitives de $e^{2x}$.**
+Comme la dérivée de $e^{2x}$ vaut $2e^{2x}$, les primitives de $e^{2x}$ sont $F(x)=\frac{1}{2}e^{2x}+C$.
+**Étape 2 — Utiliser $F(0)=1$.**
+On a $F(0)=\frac{1}{2}e^{0}+C=\frac{1}{2}+C$. La condition donne $\frac{1}{2}+C=1$.
+**Étape 3 — Résoudre et conclure.**
+On en déduit $C=1-\frac{1}{2}=\frac{1}{2}=0{,}5$. La primitive cherchée est $F(x)=\frac{1}{2}e^{2x}+\frac{1}{2}$.
+
+> **Conclusion.** La réponse est $\boxed{0.5}$.`,
+    r`**Étape 1 — Reconnaître $u'e^u$.**
+Pour $f(x)=2x e^{x^2+1}$, on pose $u(x)=x^2+1$. Alors $u'(x)=2x$, donc $f=u'e^u$.
+**Étape 2 — Exprimer une primitive.**
+Une primitive de $u'e^u$ est $e^u$, soit $F(x)=e^{x^2+1}$. En dérivant, on obtient bien $2x e^{x^2+1}$.
+**Étape 3 — Choisir.**
+La proposition D est correcte. A divise par $2$, B multiplie par $x^2$ et C multiplie par $2$ sans justification.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $e^{x^2+1}$ ».`,
+    r`**Étape 1 — Dériver la fonction proposée.**
+Soit $F(x)=\frac{1}{3}e^{3x}$. En utilisant $(e^u)'=u'e^u$ avec $u(x)=3x$, on obtient $F'(x)=\frac{1}{3}\times3e^{3x}$.
+**Étape 2 — Simplifier.**
+Le calcul donne $F'(x)=e^{3x}$, qui est exactement la fonction de l'énoncé. Donc $F$ est une primitive de $x\mapsto e^{3x}$ sur $\mathbb{R}$.
+**Étape 3 — Répondre.**
+L'affirmation est vraie. Toutes les primitives de $e^{3x}$ sont de la forme $\frac{1}{3}e^{3x}+C$.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Poser la forme d'une primitive.**
+Pour $f(x)=e^{5x}$, on cherche $F(x)=k e^{5x}$. La dérivée est $F'(x)=5k e^{5x}$.
+**Étape 2 — Déterminer $k$.**
+On impose $5k=1$, donc $k=\frac{1}{5}$. Ainsi $F(x)=\frac{1}{5}e^{5x}$ est une primitive de $e^{5x}$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A multiplie par $5$, C oublie le coefficient et D modifie l'exposant en $x$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\frac{1}{5}e^{5x}$ ».`,
+    r`**Étape 1 — Vérifier la forme de la primitive.**
+Pour $f(x)=3x^2e^{x^3}$, on pose $u(x)=x^3$. Alors $u'(x)=3x^2$, donc $f=u'e^u$ et $F(x)=e^{x^3}$ est une primitive.
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $F(0)=e^{0^3}=e^0=1$.
+**Étape 3 — Conclure.**
+La valeur demandée est $1$. On peut ajouter une constante $C$ ; la primitive qui vaut $1$ en $0$ correspond ici à $C=0$.
+
+> **Conclusion.** La réponse est $\boxed{1}$.`,
+    r`**Étape 1 — Identifier la forme $u'e^u$.**
+Pour $x\ne0$, posons $u(x)=-\frac{1}{x}$. Sa dérivée est $u'(x)=\frac{1}{x^2}$. La fonction à intégrer est donc $u'e^u$.
+**Étape 2 — Utiliser la primitive de $u'e^u$.**
+Une primitive de $u'e^u$ est $e^u$, donc ici $F(x)=e^{-1/x}$. On vérifie : $F'(x)=\frac{1}{x^2}e^{-1/x}$.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A change le signe de l'exposant, B ajoute un signe moins global et D introduit un facteur $\frac{1}{x}$ injustifié.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $e^{-1/x}$ ».`,
+    r`**Étape 1 — Dériver la primitive proposée.**
+Soit $F(x)=\frac{1}{2}e^{2x}$. En posant $u(x)=2x$, on a $u'(x)=2$ et $F'(x)=\frac{1}{2}\times2e^{2x}=e^{2x}$.
+**Étape 2 — Évaluer la dérivée en $0$.**
+On remplace $x$ par $0$ dans $F'(x)=e^{2x}$ : $F'(0)=e^{0}=1$.
+**Étape 3 — Conclure.**
+Le nombre demandé vaut $1$. On retrouve aussi que la fonction $F$ est bien une primitive de $x\mapsto e^{2x}$.
+
+> **Conclusion.** La réponse est $\boxed{1}$.`,
+    r`**Étape 1 — Dériver la fonction proposée.**
+Pour $F(x)=2e^{2x}$, la dérivée est $F'(x)=2\times2e^{2x}=4e^{2x}$.
+**Étape 2 — Comparer avec la fonction à primitiver.**
+La fonction de l'énoncé est $f(x)=e^{2x}$. On a $F'(x)=4e^{2x}\ne e^{2x}$, donc $F$ n'est pas une primitive de $f$.
+**Étape 3 — Conclure.**
+Une primitive correcte serait $\frac{1}{2}e^{2x}+C$. L'affirmation proposée est donc fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A : la dérivée de $\frac{1}{3}e^{3x}$ est $\frac{1}{3}\times3e^{3x}=e^{3x}$. A est vraie. B : la dérivée de $\frac{1}{2}e^{x^2}$ est $\frac{1}{2}\times2x e^{x^2}=x e^{x^2}$. B est vraie.
+**Étape 2 — Vérifier C et réfuter D.**
+C : les primitives de $2x e^{x^2}$ sont $e^{x^2}+C$ avec $C\in\mathbb{R}$, car la dérivée de $e^{x^2}$ est $2x e^{x^2}$. C est vraie. D : la dérivée de $e^{x^2}$ est $2x e^{x^2}$, donc $e^{x^2}$ n'est pas une primitive de $x e^{x^2}$. D est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Une primitive de $e^{3x}$ sur $\mathbb{R}$ est $\frac{1}{3}e^{3x}$. », la proposition B : « Une primitive de $x e^{x^2}$ sur $\mathbb{R}$ est $\frac{1}{2}e^{x^2}$. » et la proposition C : « Toute primitive de $2x e^{x^2}$ sur $\mathbb{R}$ est de la forme $e^{x^2}+C$ avec $C\in\mathbb{R}$. ».`,
+    r`**Étape 1 — Reconnaître $u'e^u$.**
+Pour $f(x)=(2x+1)e^{x^2+x}$, on pose $u(x)=x^2+x$. Sa dérivée vaut $u'(x)=2x+1$, donc $f=u'e^u$.
+**Étape 2 — Exprimer une primitive.**
+Une primitive de $u'e^u$ est $e^u$, soit $F(x)=e^{x^2+x}$. On vérifie que $F'(x)=(2x+1)e^{x^2+x}$.
+**Étape 3 — Choisir.**
+La proposition D est correcte. A divise par $2$, B sépare les deux exponentielles et C multiplie par l'exposant.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $e^{x^2+x}$ ».`,
+    r`**Étape 1 — Écrire les primitives de $2x e^{x^2}$.**
+La dérivée de $e^{x^2}$ est $2x e^{x^2}$, donc les primitives sont $F(x)=e^{x^2}+C$.
+**Étape 2 — Utiliser la condition $F(0)=1$.**
+On calcule $F(0)=e^{0^2}+C=1+C$. La condition $F(0)=1$ donne $1+C=1$.
+**Étape 3 — Résoudre et conclure.**
+On obtient $C=0$. La primitive qui vaut $1$ en $0$ est simplement $F(x)=e^{x^2}$. On vérifie alors $F'(x)=2x e^{x^2}$ et $F(0)=e^0=1$.
+
+> **Conclusion.** La réponse est $\boxed{0}$.`,
+    r`**Étape 1 — Vérifier A et D.**
+A : la dérivée de $\frac{1}{2}e^{x^2}$ est $\frac{1}{2}\times2x e^{x^2}=x e^{x^2}$. A est vraie. D : la dérivée de $\frac{1}{3}e^{3x}$ est $\frac{1}{3}\times3e^{3x}=e^{3x}$. D est vraie.
+**Étape 2 — Vérifier C et réfuter B.**
+C : la dérivée de $-\frac{1}{2}e^{-2x}$ est $-\frac{1}{2}\times(-2)e^{-2x}=e^{-2x}$. C est vraie. B : la dérivée de $e^{-x}$ est $-e^{-x}$, donc $e^{-x}$ n'est pas une primitive de $e^{-x}$. B est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\frac{1}{2}e^{x^2}$ est une primitive de $x e^{x^2}$ sur $\mathbb{R}$. », la proposition C : « $-\frac{1}{2}e^{-2x}$ est une primitive de $e^{-2x}$ sur $\mathbb{R}$. » et la proposition D : « $\frac{1}{3}e^{3x}$ est une primitive de $e^{3x}$ sur $\mathbb{R}$. ».`,
+    r`**Étape 1 — Dériver $F(x)=a e^{2x}$.**
+La dérivée de $e^{2x}$ est $2e^{2x}$, donc $F'(x)=a\times2e^{2x}=2a e^{2x}$.
+**Étape 2 — Imposer la condition.**
+On veut que $F$ soit une primitive de $x\mapsto e^{2x}$, c'est-à-dire $F'(x)=e^{2x}$. Il faut donc $2a=1$.
+**Étape 3 — Résoudre et conclure.**
+On obtient $a=\frac{1}{2}=0{,}5$. Ainsi $F(x)=\frac{1}{2}e^{2x}$ est bien une primitive de $e^{2x}$.
+
+> **Conclusion.** La réponse est $\boxed{0.5}$.`,
+    r`**Étape 1 — Vérifier A, B et C.**
+A : toute fonction $u'e^u$ a pour primitive $e^u$ à une constante près, car $(e^u)'=u'e^u$. A est vraie. B : la dérivée de $e^{x^2}$ est $2x e^{x^2}$. B est vraie. C : la dérivée de $\frac{1}{2}e^{x^2}$ est $x e^{x^2}$. C est vraie.
+**Étape 2 — Réfuter D.**
+D : la dérivée de $3e^{3x}$ est $9e^{3x}$, et non $e^{3x}$. La primitive correcte est $\frac{1}{3}e^{3x}$. D est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Toute fonction de la forme $u'e^u$ admet pour primitive $e^u$ à une constante près. », la proposition B : « Une primitive de $2x e^{x^2}$ sur $\mathbb{R}$ est $e^{x^2}$. » et la proposition C : « Une primitive de $x e^{x^2}$ sur $\mathbb{R}$ est $\frac{1}{2}e^{x^2}$. ».`,
+  ],
+  "tle-exponentielle-p5-s2": [
+    r`**Étape 1 — Appliquer la formule du produit.**
+Pour $f(x)=(x+1)e^x$, on pose $u(x)=x+1$ et $v(x)=e^x$. Alors $u'(x)=1$ et $v'(x)=e^x$.
+**Étape 2 — Calculer et factoriser.**
+On a $f'(x)=u'v+uv'=1\times e^x+(x+1)e^x=e^x+(x+1)e^x=(x+2)e^x$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B est la fonction de départ, C oublie le terme issu de la dérivée de $x+1$ et D oublie le $+1$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $(x+2)e^x$ ».`,
+    r`**Étape 1 — Poser les deux facteurs.**
+Pour $f(x)=x e^x$, on prend $u(x)=x$ et $v(x)=e^x$. On a $u'(x)=1$ et $v'(x)=e^x$.
+**Étape 2 — Dériver le produit.**
+La formule $(uv)'=u'v+uv'$ donne $f'(x)=1\times e^x+x e^x=(1+x)e^x$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A est la fonction initiale, C oublie le terme $x e^x$ et D utilise un signe moins erroné.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(x+1)e^x$ ».`,
+    r`**Étape 1 — Dériver $x e^x$.**
+Pour $f(x)=x e^x$, la formule du produit donne $f'(x)=1\times e^x+x e^x=(x+1)e^x$.
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f'(0)=(0+1)e^0=1\times1=1$.
+**Étape 3 — Conclure.**
+Le nombre dérivé demandé vaut $1$. La tangente à la courbe de $f$ en $0$ a donc pour coefficient directeur $1$. On peut aussi écrire $f'(x)=(x+1)e^x$ pour tout réel $x$.
+
+> **Conclusion.** La réponse est $\boxed{1}$.`,
+    r`**Étape 1 — Dériver le produit.**
+Pour $f(x)=(x+1)e^x$, on pose $u(x)=x+1$ et $v(x)=e^x$. Ainsi $u'(x)=1$, $v'(x)=e^x$ et $f'(x)=e^x+(x+1)e^x$.
+**Étape 2 — Factoriser par $e^x$.**
+On obtient $f'(x)=(1+x+1)e^x=(x+2)e^x$. Le facteur $e^x$ reste strictement positif sur $\mathbb{R}$.
+**Étape 3 — Répondre.**
+La formule proposée par l'énoncé est exactement $f'(x)=(x+2)e^x$. L'affirmation est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Utiliser la formule du quotient.**
+Pour $f(x)=\frac{e^x}{x}$, on pose $u(x)=e^x$ et $v(x)=x$. Alors $u'(x)=e^x$ et $v'(x)=1$.
+**Étape 2 — Calculer la dérivée.**
+On a $f'(x)=\frac{u'v-uv'}{v^2}=\frac{e^x\times x-e^x\times1}{x^2}=\frac{(x-1)e^x}{x^2}$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B utilise $x+1$, C oublie le terme $-e^x$ et D inverse le signe du numérateur.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac{(x-1)e^x}{x^2}$ ».`,
+    r`**Étape 1 — Appliquer la formule du produit.**
+Pour $f(x)=x^2e^x$, on pose $u(x)=x^2$ et $v(x)=e^x$. Alors $u'(x)=2x$ et $v'(x)=e^x$.
+**Étape 2 — Calculer et factoriser.**
+On obtient $f'(x)=2x e^x+x^2e^x=(x^2+2x)e^x$.
+**Étape 3 — Choisir.**
+La proposition B est correcte. A oublie le terme $x^2e^x$, C utilise un signe moins et D oublie un facteur $x$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(x^2+2x)e^x$ ».`,
+    r`**Étape 1 — Calculer la dérivée.**
+Pour $f(x)=x^2e^x$, la formule du produit donne $f'(x)=2x e^x+x^2e^x=x(x+2)e^x$.
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f'(0)=0\times(0+2)\times e^0=0$.
+**Étape 3 — Conclure.**
+Le nombre dérivé en $0$ est nul. La tangente à la courbe de $f$ en $0$ est donc horizontale. En effet, le facteur $x$ de la dérivée $f'(x)=x(x+2)e^x$ s'annule en $0$.
+
+> **Conclusion.** La réponse est $\boxed{0}$.`,
+    r`**Étape 1 — Dériver le produit.**
+Pour $f(x)=(2x-1)e^x$, on pose $u(x)=2x-1$ et $v(x)=e^x$. Alors $u'(x)=2$ et $v'(x)=e^x$.
+**Étape 2 — Factoriser par $e^x$.**
+On a $f'(x)=2e^x+(2x-1)e^x=(2+2x-1)e^x=(2x+1)e^x$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B est la fonction initiale, C oublie le terme $(2x-1)e^x$ et D ajoute $1$ au lieu de retrancher $1$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $(2x+1)e^x$ ».`,
+    r`**Étape 1 — Dériver le quotient.**
+Pour $f(x)=\frac{e^x}{x}$ avec $x\ne0$, on utilise $\left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}$ avec $u=e^x$ et $v=x$.
+**Étape 2 — Simplifier.**
+On obtient $f'(x)=\frac{x e^x-e^x}{x^2}=\frac{(x-1)e^x}{x^2}$. Cette expression est bien définie pour $x\ne0$.
+**Étape 3 — Répondre.**
+L'énoncé donne exactement cette formule. L'affirmation est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Écrire le quotient sous forme de produit.**
+Pour $f(x)=\frac{x}{e^x}$, on a $f(x)=x e^{-x}$. On peut dériver avec la formule du produit.
+**Étape 2 — Calculer la dérivée.**
+Avec $u(x)=x$ et $v(x)=e^{-x}$, on a $u'=1$ et $v'=-e^{-x}$. Donc $f'(x)=e^{-x}-x e^{-x}=(1-x)e^{-x}$.
+**Étape 3 — Choisir.**
+La proposition C est correcte. A a le signe opposé, B ajoute les deux termes au lieu de les soustraire et D oublie le terme $-x e^{-x}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(1-x)e^{-x}$ ».`,
+    r`**Étape 1 — Dériver $(x+1)e^x$.**
+Pour $f(x)=(x+1)e^x$, la formule du produit donne $f'(x)=e^x+(x+1)e^x=(x+2)e^x$.
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $f'(0)=(0+2)e^0=2\times1=2$.
+**Étape 3 — Conclure.**
+Le nombre dérivé en $0$ vaut $2$. La tangente à la courbe de $f$ en $0$ a pour coefficient directeur $2$. On peut aussi vérifier que $f'(x)=(x+2)e^x$ pour tout réel $x$.
+
+> **Conclusion.** La réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Dériver le produit.**
+Pour $f(x)=(x^2+1)e^x$, on pose $u(x)=x^2+1$ et $v(x)=e^x$. Alors $u'(x)=2x$ et $v'(x)=e^x$.
+**Étape 2 — Factoriser.**
+On obtient $f'(x)=2x e^x+(x^2+1)e^x=(x^2+2x+1)e^x$.
+**Étape 3 — Choisir.**
+Or $x^2+2x+1=(x+1)^2$, donc $f'(x)=(x+1)^2e^x$. La proposition D est correcte ; A, B et C oublient des termes du produit.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(x+1)^2e^x$ ».`,
+    r`**Étape 1 — Calculer la dérivée de $f$.**
+Pour $f(x)=\frac{e^x}{x}$, on a $f'(x)=\frac{(x-1)e^x}{x^2}$ pour $x\ne0$.
+**Étape 2 — Évaluer en $1$.**
+On remplace $x$ par $1$ : $f'(1)=\frac{(1-1)e^1}{1^2}=\frac{0\times e}{1}=0$.
+**Étape 3 — Conclure.**
+Le nombre dérivé en $1$ est nul. La tangente à la courbe de $f$ au point d'abscisse $1$ est horizontale. En effet, le numérateur de $f'(x)$ vaut $(1-1)e^1=0$.
+
+> **Conclusion.** La réponse est $\boxed{0}$.`,
+    r`**Étape 1 — Calculer la dérivée réelle.**
+Pour $f(x)=(x+1)e^x$, on a $f'(x)=e^x+(x+1)e^x=(x+2)e^x$.
+**Étape 2 — Comparer avec l'énoncé.**
+L'énoncé propose $f'(x)=(x+3)e^x$, ce qui diffère de $(x+2)e^x$ par le terme constant. Le facteur $e^x$ ne modifie pas cette différence.
+**Étape 3 — Conclure.**
+La dérivée n'est pas celle annoncée : l'affirmation est fausse. Le bon facteur est $x+2$, pas $x+3$.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A : $(x e^x)'=1\times e^x+x e^x=(x+1)e^x$. A est vraie. B : $(x^2e^x)'=2x e^x+x^2e^x=(x^2+2x)e^x$. B est vraie.
+**Étape 2 — Vérifier C et réfuter D.**
+C : $((x+1)e^x)'=e^x+(x+1)e^x=(x+2)e^x$. C est vraie. D : pour $x\ne0$, $\left(\frac{e^x}{x}\right)'=\frac{x e^x-e^x}{x^2}=\frac{(x-1)e^x}{x^2}$, et non $\frac{(x+1)e^x}{x^2}$. D est fausse.
+**Étape 3 — Conclure.**
+Les égalités correctes sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(x e^x)'=(x+1)e^x$. », la proposition B : « $(x^2 e^x)'=(x^2+2x)e^x$. » et la proposition C : « $((x+1)e^x)'=(x+2)e^x$. ».`,
+    r`**Étape 1 — Utiliser la formule du quotient.**
+Pour $f(x)=\frac{x+1}{e^x}$, on pose $u(x)=x+1$ et $v(x)=e^x$. Alors $u'(x)=1$ et $v'(x)=e^x$.
+**Étape 2 — Calculer et simplifier.**
+On obtient $f'(x)=\frac{1\times e^x-(x+1)e^x}{e^{2x}}=\frac{(1-x-1)e^x}{e^{2x}}=\frac{-x}{e^x}=-x e^{-x}$.
+**Étape 3 — Choisir.**
+La proposition A est correcte. B omet le signe moins, C ajoute $2$ au numérateur et D utilise un numérateur erroné.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-x e^{-x}$ ».`,
+    r`**Étape 1 — Calculer la dérivée.**
+Pour $f(x)=(x+1)e^x$, on a $f'(x)=(x+2)e^x$. Le facteur $e^x$ est strictement positif pour tout réel $x$.
+**Étape 2 — Écrire l'équation.**
+Comme $e^x\ne0$, l'équation $f'(x)=0$ équivaut à $x+2=0$.
+**Étape 3 — Résoudre.**
+On obtient $x=-2$. L'abscisse cherchée est donc $-2$, et c'est en ce point que le signe de $f'$ change. En effet, $f'(x)<0$ pour $x<-2$ et $f'(x)>0$ pour $x>-2$.
+
+> **Conclusion.** La réponse est $\boxed{-2}$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A : pour $f(x)=(x+1)e^x$, $f'(x)=(x+2)e^x$ ; comme $e^x>0$, le signe de $f'$ est celui de $x+2$. A est vraie. B : pour $f(x)=x e^x$, $f'(x)=(x+1)e^x$, négatif lorsque $x<-1$, donc $f$ est décroissante sur $]-\infty\,;\,-1]$. B est vraie.
+**Étape 2 — Vérifier C et réfuter D.**
+C : $(x^2e^x)'=2x e^x+x^2e^x=x(x+2)e^x$. C est vraie. D : la dérivée de $\frac{e^x}{x}$ est $\frac{(x-1)e^x}{x^2}$, avec $x-1$ et non $x+1$. D est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $f(x)=(x+1)e^x$, $f'(x)=(x+2)e^x$ a le signe de $x+2$. », la proposition B : « Pour $f(x)=x e^x$, $f'(x)=(x+1)e^x$ et $f$ est décroissante sur $]-\infty\,;\,-1]$. » et la proposition C : « Pour $f(x)=x^2e^x$, $f'(x)=x(x+2)e^x$ sur $\mathbb{R}$. ».`,
+    r`**Étape 1 — Réécrire la fonction.**
+Pour $f(x)=\frac{x}{e^x}$, on peut écrire $f(x)=x e^{-x}$. C'est un produit de $x$ par $e^{-x}$.
+**Étape 2 — Dériver et évaluer.**
+On a $f'(x)=1\times e^{-x}+x\times(-e^{-x})=(1-x)e^{-x}$. En $x=0$, $f'(0)=(1-0)e^0=1$.
+**Étape 3 — Conclure.**
+Le nombre dérivé en $0$ vaut $1$. On peut aussi utiliser la formule du quotient et retrouver $(1-x)e^{-x}$.
+
+> **Conclusion.** La réponse est $\boxed{1}$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A : la dérivée de $x e^x$ est $1\times e^x+x e^x=(x+1)e^x$. A est vraie. B : pour $x\ne0$, $\left(\frac{e^x}{x}\right)'=\frac{x e^x-e^x}{x^2}=\frac{(x-1)e^x}{x^2}$. B est vraie.
+**Étape 2 — Vérifier C et réfuter D.**
+C : pour $f(x)=(x+1)e^x$, $f'(x)=(x+2)e^x$ ; comme $e^x>0$, le signe de $f'$ est bien celui de $x+2$. C est vraie. D : $(x^2e^x)'=2x e^x+x^2e^x=(x^2+2x)e^x$, et non $2x e^x$. D est fausse.
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La dérivée de $x\mapsto x e^x$ est $x\mapsto (x+1)e^x$. », la proposition B : « Pour $x\ne0$, la dérivée de $x\mapsto \frac{e^x}{x}$ est $x\mapsto \frac{(x-1)e^x}{x^2}$. » et la proposition C : « Pour $f(x)=(x+1)e^x$, le facteur $e^x$ reste strictement positif et le signe de $f'$ dépend de $x+2$. ».`,
+  ],
+  "tle-exponentielle-p8-s1": [
+    r`**Étape 1 — Remplacer $x$ par $0$.** La fonction $g$ est définie par $g(x)=\mathrm{e}^x-x$ pour tout réel $x$. En $x=0$, on obtient $g(0)=\mathrm{e}^{0}-0$.
+
+**Étape 2 — Utiliser $\mathrm{e}^{0}=1$.** On sait que $\mathrm{e}^{0}=1$. Donc $g(0)=1-0$.
+
+**Étape 3 — Calculer.** On trouve $g(0)=1$. Ce résultat est cohérent avec le fait que la courbe de l'exponentielle passe par le point de coordonnées $(0\,;\,1)$ et que la tangente en ce point est la droite $y=x+1$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{1}$.`,
+    r`**Étape 1 — Dériver $g$.** On a $g(x)=\mathrm{e}^x-x$. La dérivée de $\mathrm{e}^x$ est $\mathrm{e}^x$ et la dérivée de $-x$ est $-1$, donc $g'(x)=\mathrm{e}^x-1$.
+
+**Étape 2 — Étudier le signe.** On a $g'(x)>0\iff \mathrm{e}^x>1\iff \mathrm{e}^x>\mathrm{e}^0\iff x>0$ par stricte croissance de l'exponentielle. De même $g'(x)<0$ pour $x<0$, et $g'(0)=1-1=0$.
+
+**Étape 3 — Conclure.** La dérivée est strictement négative sur $]-\infty\,;\,0[$ et strictement positive sur $]0\,;\,+\infty[$ : c'est la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $g'(x)<0$ sur $]-\infty\,;\,0[$ et $g'(x)>0$ sur $]0\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Utiliser l'étude de $g(x)=\mathrm{e}^x-x$.** On a $g'(x)=\mathrm{e}^x-1$, négatif sur $]-\infty\,;\,0[$ et positif sur $]0\,;\,+\infty[$. La fonction $g$ est donc décroissante puis croissante : elle atteint son minimum en $0$.
+
+**Étape 2 — Calculer ce minimum.** On obtient $g(0)=\mathrm{e}^{0}-0=1$. Ainsi, pour tout réel $x$, $g(x)\ge 1>0$, ce qui signifie $\mathrm{e}^x-x>0$.
+
+**Étape 3 — En déduire l'inégalité demandée.** On a donc $\mathrm{e}^x>x$ pour tout réel $x$. En comparant $x$ et $1+x$, on a $x\ge 1+x$ seulement si $1\le 0$, ce qui est faux ; c'est l'inégalité $\mathrm{e}^x\ge 1+x$ qui est vraie. Cette inégalité est admise ici comme conséquence du résultat du cours. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai » : pour tout réel $x$, $\mathrm{e}^x\ge 1+x$.`,
+    r`**Étape 1 — Justifier A et B.** On a vu que la fonction $g(x)=\mathrm{e}^x-x$ atteint son minimum $g(0)=1$. Donc $\mathrm{e}^x-x\ge 1>0$, soit $\mathrm{e}^x>x$ pour tout réel $x$ : A est vraie. De plus, l'inégalité classique donne $\mathrm{e}^x\ge 1+x$ pour tout réel $x$ : B est vraie.
+
+**Étape 2 — Justifier D.** Pour tout réel $x$, la fonction exponentielle est strictement positive : $\mathrm{e}^x>0$. D est vraie.
+
+**Étape 3 — Réfuter C.** Pour $x=0$, on a $\mathrm{e}^{0}=1>0$. Or $x=0$, donc $\mathrm{e}^x\le x$ donnerait $1\le 0$, ce qui est faux. C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\mathrm{e}^x>x$ », la proposition B : « $\mathrm{e}^x\ge 1+x$ » et la proposition D : « $\mathrm{e}^x>0$ ».`,
+    r`**Étape 1 — Calculer la dérivée de $f$.** On a $f(x)=(x+1)\mathrm{e}^x$. C'est un produit : la dérivée de $x+1$ est $1$, celle de $\mathrm{e}^x$ est $\mathrm{e}^x$. Donc $f'(x)=1\times\mathrm{e}^x+(x+1)\mathrm{e}^x$.
+
+**Étape 2 — Factoriser.** On obtient $f'(x)=(1+x+1)\mathrm{e}^x=(x+2)\mathrm{e}^x$.
+
+**Étape 3 — Évaluer en $0$.** En remplaçant $x$ par $0$ : $f'(0)=(0+2)\mathrm{e}^{0}=2\times 1=2$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{2}$.`,
+    r`**Étape 1 — Calculer $f'(x)$.** Pour $f(x)=(x+1)\mathrm{e}^x$, la règle du produit donne $f'(x)=1\times\mathrm{e}^x+(x+1)\mathrm{e}^x=(x+2)\mathrm{e}^x$.
+
+**Étape 2 — Utiliser la positivité de l'exponentielle.** Pour tout réel $x$, $\mathrm{e}^x>0$. Le signe de $f'(x)$ est donc le signe de $x+2$.
+
+**Étape 3 — Dresser le signe.** On a $x+2<0$ pour $x<-2$ et $x+2>0$ pour $x>-2$. Ainsi $f'(x)<0$ sur $]-\infty\,;\,-2[$ et $f'(x)>0$ sur $]-2\,;\,+\infty[$ : c'est la proposition D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f'(x)<0$ sur $]-\infty\,;\,-2[$ et $f'(x)>0$ sur $]-2\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Poser l'équation.** On cherche les réels $x$ tels que $(x+1)\mathrm{e}^x=0$.
+
+**Étape 2 — Utiliser la positivité de l'exponentielle.** Pour tout réel $x$, $\mathrm{e}^x>0$, donc $\mathrm{e}^x\ne 0$. Le produit $(x+1)\mathrm{e}^x$ est nul si et seulement si $x+1=0$.
+
+**Étape 3 — Résoudre.** On obtient $x=-1$. On vérifie : $f(-1)=(-1+1)\mathrm{e}^{-1}=0\times\mathrm{e}^{-1}=0$. L'unique solution est donc $x=-1$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{-1}$.`,
+    r`**Étape 1 — Déterminer le signe de $f'$.** On a $f'(x)=(x+2)\mathrm{e}^x$, et $\mathrm{e}^x>0$ pour tout réel $x$. Donc $f'(x)<0$ sur $]-\infty\,;\,-2[$ et $f'(x)>0$ sur $]-2\,;\,+\infty[$.
+
+**Étape 2 — En déduire les variations.** La fonction $f$ est décroissante sur $]-\infty\,;\,-2]$ et croissante sur $[-2\,;\,+\infty[$.
+
+**Étape 3 — Conclure.** Sur $[-2\,;\,+\infty[$, la fonction $f$ est croissante et non décroissante. L'affirmation proposée est donc fausse.
+
+> **Conclusion.** La réponse est « faux » : $f$ est croissante sur $[-2\,;\,+\infty[$.`,
+    r`**Étape 1 — Valider A.** On a $g(x)=\mathrm{e}^x-x$. La dérivée de $\mathrm{e}^x$ est $\mathrm{e}^x$ et celle de $-x$ est $-1$, donc $g'(x)=\mathrm{e}^x-1$ : A est vraie.
+
+**Étape 2 — Valider C.** On a $g'(x)<0$ pour $x<0$ et $g'(x)>0$ pour $x>0$. La fonction $g$ est décroissante sur $]-\infty\,;\,0]$ puis croissante sur $[0\,;\,+\infty[$ : elle atteint son minimum en $x=0$. C est vraie.
+
+**Étape 3 — Réfuter B et D.** La fonction $g$ n'est pas décroissante sur tout $\mathbb{R}$ puisqu'elle croît sur $[0\,;\,+\infty[$ : B est fausse. Enfin $g(0)=\mathrm{e}^{0}-0=1\ne 0$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $g'(x)=\mathrm{e}^x-1$ » et la proposition C : « $g$ atteint son minimum en $x=0$ ».`,
+    r`**Étape 1 — Étudier la forme de $f$.** On a $f(x)=(x+1)\mathrm{e}^x$. Quand $x$ tend vers $-\infty$, $x+1$ tend vers $-\infty$. Pour lever l'indétermination, on écrit $f(x)=x\,\mathrm{e}^x+\mathrm{e}^x$.
+
+**Étape 2 — Utiliser les croissances comparées.** Par croissances comparées, $\lim_{x\to-\infty}x\,\mathrm{e}^x=0$. De plus, $\lim_{x\to-\infty}\mathrm{e}^x=0$ puisque $\lim_{X\to-\infty}\mathrm{e}^X=0$ avec $X=x$.
+
+**Étape 3 — Conclure.** Par somme des limites, $f(x)=x\,\mathrm{e}^x+\mathrm{e}^x$ tend vers $0+0=0$ quand $x$ tend vers $-\infty$. C'est la proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0$ ».`,
+    r`**Étape 1 — Identifier la fonction composée.** On a $h(x)=\mathrm{e}^{-x^2}$. En posant $u(x)=-x^2$, on a $h=\mathrm{e}^{u}$ avec $u(x)\to -\infty$ quand $x\to+\infty$ (car $x^2\to+\infty$).
+
+**Étape 2 — Utiliser la limite de l'exponentielle en $-\infty$.** On sait que $\lim_{X\to-\infty}\mathrm{e}^X=0$. Par composition des limites, $\lim_{x\to+\infty}\mathrm{e}^{-x^2}=0$.
+
+**Étape 3 — Donner une autre écriture.** On peut écrire $h(x)=\frac{1}{\mathrm{e}^{x^2}}$. Comme $x^2\to+\infty$, $\mathrm{e}^{x^2}\to+\infty$, et l'inverse tend vers $0$. La limite cherchée est bien $0$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{0}$.`,
+    r`**Étape 1 — Étudier le signe de $(x+1)\mathrm{e}^x$.** Pour tout réel $x$, on a $\mathrm{e}^x>0$. Le produit $(x+1)\mathrm{e}^x$ a donc le signe de $x+1$.
+
+**Étape 2 — Résoudre l'inéquation.** On a $x+1\ge 0\iff x\ge -1$. Ainsi $f(x)\ge 0$ exactement lorsque $x\ge -1$.
+
+**Étape 3 — Conclure.** L'équivalence annoncée est donc vraie pour tout réel $x$. On note que $f(-1)=0$ et que $f(x)<0$ pour $x<-1$.
+
+> **Conclusion.** La réponse est « vrai » : $f(x)\ge 0$ si et seulement si $x\ge -1$.`,
+    r`**Étape 1 — Valider A.** On a $h(x)=\mathrm{e}^{u(x)}$ avec $u(x)=-x^2$, donc $u'(x)=-2x$. La formule $(\mathrm{e}^u)'=u'\mathrm{e}^u$ donne $h'(x)=-2x\,\mathrm{e}^{-x^2}$ : A est vraie.
+
+**Étape 2 — Valider B et C.** Comme $\mathrm{e}^{-x^2}>0$, le signe de $h'(x)$ est celui de $-2x$, c'est-à-dire celui de $-x$. Pour $x<0$, $h'(x)>0$ : $h$ est croissante sur $]-\infty\,;\,0]$. B est vraie et C est fausse.
+
+**Étape 3 — Valider D.** La fonction $h$ est croissante sur $]-\infty\,;\,0]$ puis décroissante sur $[0\,;\,+\infty[$ : son maximum est $h(0)=\mathrm{e}^{0}=1$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $h'(x)=-2x\,\mathrm{e}^{-x^2}$ », la proposition B : « $h$ est croissante sur $]-\infty\,;\,0]$ » et la proposition D : « $h$ admet un maximum égal à $1$ en $x=0$ ».`,
+    r`**Étape 1 — Remplacer $x$ par $-1$.** On a $f(x)=(x+1)\mathrm{e}^x$, donc $f(-1)=(-1+1)\mathrm{e}^{-1}$.
+
+**Étape 2 — Calculer.** On obtient $f(-1)=0\times\mathrm{e}^{-1}=0$. En effet, $\mathrm{e}^{-1}>0$ mais il est multiplié par le facteur nul $0$.
+
+**Étape 3 — Interpréter.** La valeur $x=-1$ est le réel où le facteur $x+1$ s'annule : c'est l'unique antécédent de $0$ par $f$, et $f$ change de signe en $x=-1$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{0}$.`,
+    r`**Étape 1 — Étudier les variations de $f$.** On a $f'(x)=(x+2)\mathrm{e}^x$. Comme $\mathrm{e}^x>0$, $f'(x)<0$ pour $x<-2$ et $f'(x)>0$ pour $x>-2$. La fonction $f$ est décroissante sur $]-\infty\,;\,-2]$ et croissante sur $[-2\,;\,+\infty[$.
+
+**Étape 2 — Localiser le minimum.** Le minimum est donc atteint en $x=-2$. On calcule $f(-2)=(-2+1)\mathrm{e}^{-2}=-\mathrm{e}^{-2}$.
+
+**Étape 3 — Choisir la proposition.** Le minimum vaut $-\mathrm{e}^{-2}$, ce qui correspond à la proposition C. On vérifie que $f(x)\ge -\mathrm{e}^{-2}$ pour tout réel $x$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $-\mathrm{e}^{-2}$ ».`,
+    r`**Étape 1 — Rappeler la limite de l'exponentielle en $-\infty$.** On sait que $\lim_{X\to-\infty}\mathrm{e}^X=0$. Ce résultat se lit sur la courbe de l'exponentielle : la droite d'équation $y=0$ est asymptote en $-\infty$.
+
+**Étape 2 — Appliquer à la fonction.** Quand $x$ tend vers $-\infty$, on a $\mathrm{e}^x\to 0$ et non $+\infty$. La limite $+\infty$ est celle que l'on obtient quand $x$ tend vers $+\infty$.
+
+**Étape 3 — Conclure.** L'affirmation échange les deux comportements : elle est fausse.
+
+> **Conclusion.** La réponse est « faux » : quand $x$ tend vers $-\infty$, $\mathrm{e}^x$ tend vers $0$.`,
+    r`**Étape 1 — Valider A.** Pour $f(x)=(x+1)\mathrm{e}^x$, la règle du produit donne $f'(x)=1\times\mathrm{e}^x+(x+1)\mathrm{e}^x=(x+2)\mathrm{e}^x$ : A est vraie.
+
+**Étape 2 — Valider B, C et réfuter D.** La dérivée s'annule en $x=-2$ et change de signe (négative avant, positive après) : $f$ atteint son minimum en $-2$, égal à $f(-2)=-\mathrm{e}^{-2}$. B est vraie. De plus $f(x)=x\,\mathrm{e}^x+\mathrm{e}^x\to 0$ quand $x\to-\infty$ : la droite $y=0$ est asymptote en $-\infty$. C est vraie. En $x=0$, $f(0)=1$ et $f$ n'a pas de minimum en $0$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f'(x)=(x+2)\mathrm{e}^x$ », la proposition B : « $f(-2)=-\mathrm{e}^{-2}$ est le minimum de $f$ sur $\mathbb{R}$ » et la proposition C : « La droite d'équation $y=0$ est asymptote à la courbe de $f$ en $-\infty$ ».`,
+    r`**Étape 1 — Se ramener à une forme connue.** On cherche la limite de $x\,\mathrm{e}^x$ quand $x\to-\infty$. On peut poser $X=-x$, de sorte que $X\to+\infty$ et $x\,\mathrm{e}^x=-X\,\mathrm{e}^{-X}$.
+
+**Étape 2 — Utiliser les croissances comparées.** On sait que $\lim_{X\to+\infty}X\,\mathrm{e}^{-X}=0$ (l'exponentielle l'emporte sur toute puissance). Donc $-X\,\mathrm{e}^{-X}\to 0$.
+
+**Étape 3 — Conclure.** Par changement de variable, $\lim_{x\to-\infty}x\,\mathrm{e}^x=0$. C'est le résultat de cours utilisé pour l'étude de $f(x)=(x+1)\mathrm{e}^x$ en $-\infty$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{0}$.`,
+    r`**Étape 1 — Étudier $h(x)=\mathrm{e}^{-x^2}$.** La dérivée est $h'(x)=-2x\,\mathrm{e}^{-x^2}$. Comme $\mathrm{e}^{-x^2}>0$, $h'(x)>0$ pour $x<0$ et $h'(x)<0$ pour $x>0$ : $h$ est croissante puis décroissante.
+
+**Étape 2 — Localiser le maximum.** Le maximum est donc atteint en $x=0$. On calcule $h(0)=\mathrm{e}^{-0^2}=\mathrm{e}^{0}=1$.
+
+**Étape 3 — Conclure.** Le maximum cherché vaut $1$. On peut vérifier que pour tout réel $x$, $-x^2\le 0$ donc $\mathrm{e}^{-x^2}\le\mathrm{e}^{0}=1$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{1}$.`,
+    r`**Étape 1 — Écrire $h$ comme une composée.** On a $h(x)=\mathrm{e}^{-x^2}$, que l'on peut écrire $h(x)=\frac{1}{\mathrm{e}^{x^2}}$.
+
+**Étape 2 — Étudier le dénominateur.** Quand $x\to+\infty$, $x^2\to+\infty$, puis $\mathrm{e}^{x^2}\to+\infty$ car $\lim_{X\to+\infty}\mathrm{e}^X=+\infty$.
+
+**Étape 3 — Conclure.** L'inverse d'une quantité qui tend vers $+\infty$ tend vers $0$. Donc $h(x)\to 0$ quand $x\to+\infty$, ce qui correspond à la proposition D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0$ ».`,
+  ],
+  "tle-logarithme-p10-s0": [
+    r`**Étape 1 — Rappeler la définition intégrale.** 
+Pour tout réel $x>0$, on pose :
+$$\ln x=\int_1^x\frac{dt}{t}.$$
+L'intégrale est bien définie car $t\mapsto\frac1t$ est continue et strictement positive sur $]0\,;\,+\infty[$. Si $0<x<1$, la convention $\int_1^x=-\int_x^1$ donne un résultat négatif.
+
+**Étape 2 — Éliminer les autres propositions.** 
+- A fait intervenir $\int_0^x\frac{dt}{t}$, qui n'est pas défini comme intégrale ordinaire : la fonction $\frac1t$ n'est pas définie en $0$ et son intégrale diverge en $0$.
+- C utilise $\frac1{t^2}$, dont une primitive est $-\frac1t$, et non le logarithme.
+- D utilise $\frac1{1+t}$, dont une primitive est $\ln(1+t)$, ce qui donnerait $\ln(1+x)$, et non $\ln x$.
+
+**Étape 3 — Conclure.** 
+La seule définition correcte est celle de la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\displaystyle\int_1^x \frac{dt}{t}$ ».`,
+    r`**Étape 1 — Utiliser la définition intégrale.** 
+Par définition, pour $x>0$ :
+$$\ln x=\int_1^x\frac{dt}{t}.$$
+On sait de plus que $\ln$ est une primitive de $t\mapsto\frac1t$ sur $]0\,;\,+\infty[$.
+
+**Étape 2 — Calculer l'intégrale.** 
+$$\int_1^e\frac{dt}{t}=\bigl[\ln t\bigr]_1^e=\ln e-\ln1=1-0=1.$$
+
+**Étape 3 — Interpréter.** 
+Pour $x=e>1$, l'intégrale représente l'aire, en unités d'aire, du domaine compris entre l'hyperbole $y=\frac1t$, l'axe des abscisses et les droites $t=1$ et $t=e$. Cette aire vaut exactement $1$ unité d'aire : c'est une façon géométrique de retenir que $\ln e=1$.
+
+> **Conclusion.** On a $\displaystyle\int_1^e\frac{dt}{t}=\boxed{1}$.`,
+    r`**Étape 1 — Se ramener à un logarithme connu.** 
+Par la propriété algébrique $\ln\frac ab=\ln a-\ln b$ :
+$$\ln\frac12=\ln1-\ln2=-\ln2.$$
+
+**Étape 2 — Déterminer le signe.** 
+Comme $2>1$, on a $\ln2>0$ (l'intégrale $\int_1^2\frac{dt}{t}$ est l'aire sous une courbe positive). Donc $-\ln2<0$.
+
+**Étape 3 — Retrouver le signe par l'intégrale.** 
+Avec la convention d'orientation :
+$$\ln\frac12=\int_1^{1/2}\frac{dt}{t}=-\int_{1/2}^1\frac{dt}{t}<0,$$
+car $\frac1t>0$ sur $[\frac12\,;\,1]$. Le logarithme d'un réel de $]0\,;\,1[$ est donc négatif. La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « négatif ».`,
+    r`**Étape 1 — Écrire l'intégrale.** 
+On cherche :
+$$\int_1^{e^3}\frac{dt}{t}.$$
+
+**Étape 2 — Utiliser une primitive.** 
+La fonction $\ln$ est une primitive de $t\mapsto\frac1t$ sur $]0\,;\,+\infty[$, donc :
+$$\int_1^{e^3}\frac{dt}{t}=\bigl[\ln t\bigr]_1^{e^3}=\ln(e^3)-\ln1.$$
+
+**Étape 3 — Calculer.** 
+On a $\ln(e^3)=3$ et $\ln1=0$, d'où :
+$$\int_1^{e^3}\frac{dt}{t}=3-0=3.$$
+Géométriquement, pour $x=e^3>1$, l'aire sous l'hyperbole entre $1$ et $e^3$ vaut $3$ unités d'aire.
+
+> **Conclusion.** On a $\displaystyle\int_1^{e^3}\frac{dt}{t}=\boxed{3}$.`,
+    r`**Étape 1 — Se placer dans le cas $x>1$.** 
+Soit $x>1$. La fonction $t\mapsto\frac1t$ est continue et strictement positive sur $[1\,;\,x]$. L'intégrale :
+$$\int_1^x\frac{dt}{t}$$
+est donc l'aire, en unités d'aire, du domaine délimité par la courbe $y=\frac1t$, l'axe des abscisses, la droite $t=1$ et la droite $t=x$.
+
+**Étape 2 — Faire le lien avec le logarithme.** 
+Par définition, cette intégrale est égale à $\ln x$. Ainsi, pour $x>1$, $\ln x$ positif représente bien cette aire.
+
+**Étape 3 — Conclure.** 
+L'affirmation correspond exactement à l'interprétation géométrique de la définition intégrale du logarithme. Elle est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Chercher une primitive de $t\mapsto\frac1t$.** 
+Sur $]0\,;\,+\infty[$, la fonction $t\mapsto\ln t$ a pour dérivée $\frac1t$ : c'est donc une primitive de $t\mapsto\frac1t$.
+
+**Étape 2 — Imposer la condition en $1$.** 
+On vérifie $\ln1=0$. La fonction $t\mapsto\ln t$ est donc la primitive de $t\mapsto\frac1t$ qui s'annule en $1$. C'est l'unique : deux primitives d'une même fonction sur un intervalle diffèrent d'une constante, et la condition $F(1)=0$ fixe cette constante.
+
+**Étape 3 — Éliminer les autres propositions.** 
+- A : la dérivée de $\frac1t$ est $-\frac1{t^2}\neq\frac1t$.
+- B : la dérivée de $e^t$ est $e^t\neq\frac1t$.
+- C : la dérivée de $-\frac1{t^2}$ est $\frac{2}{t^3}\neq\frac1t$.
+
+Seule la proposition D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $t\mapsto \ln t$ ».`,
+    r`**Étape 1 — Identifier une primitive sur $]-\infty\,;\,0[$.** 
+Pour $t<0$, la fonction $t\mapsto\ln\lvert t\rvert$ est dérivable et a pour dérivée $\frac1t$. En effet, en posant $u=-t>0$, $\ln\lvert t\rvert=\ln u$, dont la dérivée en $t$ est $\frac{-1}{u}=\frac1t$. Ainsi :
+$$\int\frac{dt}{t}=\ln\lvert t\rvert+\text{constante}.$$
+
+**Étape 2 — Appliquer la formule entre $-e$ et $-1$.** 
+Les deux bornes sont négatives et la fonction $\frac1t$ est continue sur $[-e\,;\,-1]$ :
+$$\int_{-e}^{-1}\frac{dt}{t}=\bigl[\ln\lvert t\rvert\bigr]_{-e}^{-1}=\ln\lvert-1\rvert-\ln\lvert-e\rvert=\ln1-\ln e=0-1=-1.$$
+
+**Étape 3 — Vérifier le signe.** 
+Sur $[-e\,;\,-1]$, on a $\frac1t\le0$, donc l'intégrale est négative, ce qui est cohérent avec le résultat $-1$.
+
+> **Conclusion.** On a $\displaystyle\int_{-e}^{-1}\frac{dt}{t}=\boxed{-1}$.`,
+    r`**Étape 1 — Se placer sur un intervalle où $\frac1t$ est continue.** 
+La fonction $t\mapsto\frac1t$ est continue sur $]-\infty\,;\,0[$, en particulier sur $[-2\,;\,-1]$. Une primitive sur cet intervalle est $t\mapsto\ln\lvert t\rvert$.
+
+**Étape 2 — Calculer.** 
+$$\int_{-2}^{-1}\frac{dt}{t}=\bigl[\ln\lvert t\rvert\bigr]_{-2}^{-1}=\ln\lvert-1\rvert-\ln\lvert-2\rvert=0-\ln2=-\ln2.$$
+
+**Étape 3 — Éliminer les autres propositions.** 
+Le résultat est négatif, ce qui est cohérent avec $\frac1t<0$ sur $[-2\,;\,-1]$. Numériquement, $-1\approx-1{,}442$. Ainsi $\ln\frac12=-\ln2$ est la valeur exacte : la proposition A est correcte. La proposition B est fausse car elle donne un résultat positif, C confond avec l'intégrale de $\frac1t$ sur un autre intervalle, et D est manifestement trop petit en valeur absolue.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\ln 2$ ».`,
+    r`**Étape 1 — Factoriser par la constante $2$.** 
+Par linéarité de l'intégrale :
+$$\int_1^e\frac{2}{t}\,dt=2\int_1^e\frac{dt}{t}.$$
+
+**Étape 2 — Calculer l'intégrale de base.** 
+On sait que $\int_1^e\frac{dt}{t}=\ln e-\ln1=1$. Donc :
+$$\int_1^e\frac{2}{t}\,dt=2\times1=2.$$
+
+**Étape 3 — Vérifier avec une primitive.** 
+Une primitive de $t\mapsto\frac2t$ est $2\ln t$. Ainsi :
+$$\int_1^e\frac2t\,dt=\bigl[2\ln t\bigr]_1^e=2\ln e-2\ln1=2-0=2.$$
+Les deux méthodes donnent le même résultat.
+
+> **Conclusion.** On a $\displaystyle\int_1^e\frac{2}{t}\,dt=\boxed{2}$.`,
+    r`**Étape 1 — Vérifier A.** 
+La fonction $F(x)=\int_1^x\frac{dt}{t}$ est définie pour $x>0$, car l'intégrande $\frac1t$ est continue sur $]0\,;\,+\infty[$. Comme $\frac1t$ est continue, $F$ est dérivable sur $]0\,;\,+\infty[$ et $F'(x)=\frac1x$. A est vraie.
+
+**Étape 2 — Vérifier B et C.** 
+- B : on vient d'obtenir $F'(x)=\frac1x$ pour tout $x>0$. B est vraie.
+- C : en remplaçant $x$ par $1$, l'intégrale porte sur un intervalle réduit à un point : $F(1)=\int_1^1\frac{dt}{t}=0$. C est vraie.
+
+**Étape 3 — Éliminer D.** 
+Pour tout $x>0$, $F'(x)=\frac1x>0$. Une fonction dont la dérivée est strictement positive sur un intervalle est strictement croissante sur cet intervalle. Donc $F$ est strictement croissante, et non décroissante. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $F$ est définie et dérivable sur $]0\,;\,+\infty[$. », la proposition B : « Pour tout $x>0$, $F'(x)=\frac1x$. » et la proposition C : « $F(1)=0$. ».`,
+    r`**Étape 1 — Reconnaître une composée.** 
+Pour $x>0$, on a $G(x)=F(x^2)$ avec :
+$$F(u)=\int_1^u\frac{dt}{t}=\ln u.$$
+La fonction $x\mapsto x^2$ est dérivable sur $]0\,;\,+\infty[$ et à valeurs dans $]0\,;\,+\infty[$, tout comme $F$.
+
+**Étape 2 — Dériver par la formule de composition.** 
+$$G'(x)=F'(x^2)\times(2x)=\frac{1}{x^2}\times2x=\frac{2}{x}.$$
+
+**Étape 3 — Vérifier par une autre méthode.** 
+Comme $x>0$, on a directement :
+$$G(x)=\int_1^{x^2}\frac{dt}{t}=\ln(x^2)=2\ln x,$$
+dont la dérivée est $\frac{2}{x}$. Les deux méthodes concordent : la proposition C est correcte. Les propositions A, B et D ne correspondent pas au résultat.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{2}{x}$ ».`,
+    r`**Étape 1 — Calculer l'intégrale entre parenthèses.** 
+Par définition intégrale :
+$$\int_1^2\frac{dt}{t}=\ln2-\ln1=\ln2.$$
+
+**Étape 2 — Simplifier l'exponentielle.** 
+On obtient :
+$$\exp\left(3\int_1^2\frac{dt}{t}\right)=\exp(3\ln2)=\exp(\ln 2^3)=\exp(\ln8).$$
+
+**Étape 3 — Conclure.** 
+Comme $\exp(\ln u)=u$ pour tout $u>0$, on obtient $8$. On peut aussi écrire $e^{3\ln2}=(e^{\ln2})^3=2^3=8$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{8}$.`,
+    r`**Étape 1 — Étudier la fonction auxiliaire.** 
+Posons $g(x)=\ln x-x+1$ pour $x>0$. La fonction $g$ est dérivable et :
+$$g'(x)=\frac1x-1=\frac{1-x}{x}.$$
+Ainsi $g'(x)>0$ sur $]0\,;\,1[$ et $g'(x)<0$ sur $]1\,;\,+\infty[$ : $g$ atteint son maximum en $x=1$.
+
+**Étape 2 — Calculer ce maximum.** 
+$$g(1)=\ln1-1+1=0.$$
+Donc $g(x)\le0$ pour tout $x>0$, soit $\ln x\le x-1$, avec égalité seulement en $x=1$.
+
+**Étape 3 — Éliminer les autres propositions.** 
+- B est fausse pour $x\neq1$ (par exemple $\ln2<1$).
+- C est fausse : pour $x>1$, on a $\ln x\ge1-\frac1x$, inégalité renversée.
+- D est fausse car $\ln x$ est positif et bien plus petit que $x$ pour $x$ assez grand.
+La proposition A est donc la seule correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\ln x\le x-1$ ».`,
+    r`**Étape 1 — Exprimer $G(e)$.** 
+On a :
+$$G(e)=\int_1^{e^2}\frac{dt}{t}.$$
+
+**Étape 2 — Calculer l'intégrale.** 
+Une primitive de $\frac1t$ est $\ln t$, donc :
+$$G(e)=\bigl[\ln t\bigr]_1^{e^2}=\ln(e^2)-\ln1=2-0=2.$$
+
+**Étape 3 — Vérifier avec l'expression de $G$.** 
+Pour tout $x>0$, $G(x)=\ln(x^2)=2\ln x$. En $x=e$, on obtient $G(e)=2\ln e=2\times1=2$. Les deux calculs donnent le même résultat.
+
+> **Conclusion.** On a $G(e)=\boxed{2}$.`,
+    r`**Étape 1 — Vérifier A.** 
+Soient $a,b$ non nuls de même signe. Sur l'intervalle fermé compris entre $a$ et $b$, la fonction $t\mapsto\frac1t$ est continue et admet pour primitive $t\mapsto\ln\lvert t\rvert$. Donc :
+$$\int_a^b\frac{dt}{t}=\ln\lvert b\rvert-\ln\lvert a\rvert.$$
+A est vraie.
+
+**Étape 2 — Vérifier B et D.** 
+- B : $\int_{-e}^{-1}\frac{dt}{t}=\ln1-\ln e=0-1=-1$. B est vraie.
+- D : $\int_1^e\frac{dt}{t}=\ln e-\ln1=1$. D est vraie.
+
+**Étape 3 — Éliminer C.** 
+L'intégrale $\int_{-1}^1\frac{dt}{t}$ ne peut pas être calculée par la formule $\ln\lvert1\rvert-\ln\lvert-1\rvert$ : la fonction $\frac1t$ n'est pas définie en $0$, qui est à l'intérieur de l'intervalle. L'intégrale est en fait impropre et divergente (les aires positives et négatives ne se compensent pas dans le cadre de l'intégrale de Riemann). C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tous réels $a,b$ non nuls de même signe, $\displaystyle\int_a^b\frac{dt}{t}=\ln\lvert b\rvert-\ln\lvert a\rvert$. », la proposition B : « $\displaystyle\int_{-e}^{-1}\frac{dt}{t}=-1$. » et la proposition D : « $\displaystyle\int_1^e\frac{dt}{t}=1$. ».`,
+    r`**Étape 1 — Encadrer l'intégrande sur $[1\,;\,x]$.** 
+Soit $x>1$. Pour tout $t\in[1\,;\,x]$, on a $1\le t\le x$, donc en passant aux inverses (strictement positifs) :
+$$\frac1x\le\frac1t\le1.$$
+
+**Étape 2 — Intégrer l'encadrement.** 
+En intégrant sur $[1\,;\,x]$, l'ordre des inégalités est conservé :
+$$\int_1^x\frac1x\,dt\le\int_1^x\frac1t\,dt\le\int_1^x1\,dt.$$
+Or $\int_1^x\frac1x\,dt=\frac{x-1}{x}=1-\frac1x$, $\int_1^x\frac1t\,dt=\ln x$, et $\int_1^x1\,dt=x-1$. D'où :
+$$\frac{x-1}{x}\le\ln x\le x-1.$$
+
+**Étape 3 — Conclure.** 
+C'est exactement l'encadrement de la proposition C. Les autres propositions inversent les bornes ou sont fausses pour $x>1$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{x-1}{x}\le\ln x\le x-1$ ».`,
+    r`**Étape 1 — Choisir le changement de variable.** 
+On cherche :
+$$I=\int_1^e\frac{\ln t}{t}\,dt.$$
+Posons $u=\ln t$. La fonction $u$ est dérivable sur $[1\,;\,e]$, avec $du=\frac{dt}{t}$. Les bornes deviennent : si $t=1$, $u=\ln1=0$ ; si $t=e$, $u=\ln e=1$.
+
+**Étape 2 — Transformer l'intégrale.** 
+Ainsi :
+$$I=\int_0^1 u\,du.$$
+
+**Étape 3 — Calculer.** 
+$$I=\left[\frac{u^2}{2}\right]_0^1=\frac12-0=\frac12=0{,}5.$$
+On peut vérifier en dérivant $\frac12(\ln t)^2$ : on retrouve $\frac{\ln t}{t}$, donc cette fonction est une primitive de l'intégrande sur $[1\,;\,e]$.
+
+> **Conclusion.** On a $\displaystyle\int_1^e\frac{\ln t}{t}\,dt=\boxed{0.5}$.`,
+    r`**Étape 1 — Vérifier A.** 
+Pour tout $x>0$, l'échange des bornes change le signe de l'intégrale orientée :
+$$\int_x^1\frac{dt}{t}=-\int_1^x\frac{dt}{t}.$$
+Si $0<x<1$, c'est la convention même de la définition ; si $x>1$, la relation de Chasles appliquée à $1$, $x$ et $1$ donne le même résultat. A est donc vraie.
+
+**Étape 2 — Éliminer B et vérifier C.** 
+- B est fausse : les primitives de $\frac1t$ sur $]0\,;\,+\infty[$ sont les fonctions $t\mapsto\ln t+C$, où $C$ est une constante réelle. Une seule s'annule en $1$ (celle avec $C=0$), mais toutes sont des primitives.
+- C est vraie : avec $t=au$, on a $dt=a\,du$ et $\frac{dt}{t}=\frac{a\,du}{au}=\frac{du}{u}$. Pour $t$ allant de $a$ à $ab$, $u$ va de $1$ à $b$. Donc $\int_a^{ab}\frac{dt}{t}=\int_1^b\frac{du}{u}$.
+
+**Étape 3 — Éliminer D.** 
+Pour $0<x<1$, l'intégrale vaut $\ln x<0$. Elle représente une aire algébrique orientée, négative, et non une aire géométrique positive. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $\displaystyle\int_1^x\frac{dt}{t}=-\int_x^1\frac{dt}{t}$. » et la proposition C : « Pour $a,b>0$, le changement de variable $t=au$ donne $\displaystyle\int_a^{ab}\frac{dt}{t}=\int_1^b\frac{du}{u}$. ».`,
+    r`**Étape 1 — Reconnaître une primitive.** 
+La fonction $t\mapsto\ln\lvert t\rvert$ est une primitive de $t\mapsto\frac1t$ sur $]-\infty\,;\,0[$. Les bornes $-e^2$ et $-e$ sont toutes deux négatives, donc :
+$$\int_{-e^2}^{-e}\frac{dt}{t}=\bigl[\ln\lvert t\rvert\bigr]_{-e^2}^{-e}.$$
+
+**Étape 2 — Calculer.** 
+$$\int_{-e^2}^{-e}\frac{dt}{t}=\ln\lvert-e\rvert-\ln\lvert-e^2\rvert=\ln e-\ln(e^2)=1-2=-1.$$
+
+**Étape 3 — Contrôler le signe.** 
+Sur $[-e^2\,;\,-e]$, $t<0$ donc $\frac1t<0$ : l'intégrale doit être négative, ce qui est bien le cas. On peut aussi vérifier le résultat en posant $u=-t$ : alors $du=-dt$ et $\frac{dt}{t}=\frac{-du}{-u}=\frac{du}{u}$, tandis que les bornes $t=-e^2$ et $t=-e$ donnent $u=e^2$ et $u=e$ ; on obtient donc $\int_{e^2}^{e}\frac{du}{u}=\ln e-\ln(e^2)=-1$, ce qui est cohérent.
+
+> **Conclusion.** On a $\displaystyle\int_{-e^2}^{-e}\frac{dt}{t}=\boxed{-1}$.`,
+    r`**Étape 1 — Vérifier A.** 
+Pour tout $x>0$, la fonction $g(x)=\ln x-x+1$ a pour dérivée $\frac1x-1$, positive sur $]0\,;\,1[$ et négative sur $]1\,;\,+\infty[$. Son maximum est $g(1)=0$, donc $g(x)\le0$, soit $\ln x\le x-1$. A est vraie.
+
+**Étape 2 — Vérifier B.** 
+En appliquant A à $\frac1x>0$ : $\ln\frac1x\le\frac1x-1$, soit $-\ln x\le\frac1x-1$, d'où en multipliant par $-1$ : $\ln x\ge1-\frac1x$. B est vraie.
+
+**Étape 3 — Éliminer C et vérifier D.** 
+- C est fausse pour $0<x<1$. Par exemple en $x=\frac12$, $\ln\frac12\approx-0{,}693$ et $\frac{x^2-1}{2x}=-0{,}75$ : on a $\ln x>\frac{x^2-1}{2x}$, contrairement à l'inégalité annoncée. Plus généralement, l'inégalité $\ln x\le\frac12(x-\frac1x)$ est vraie pour $x\ge1$ et renversée pour $0<x\le1$.
+- D : posons $h(x)=\ln x-\frac12(x-\frac1x)$. Sa dérivée vaut $-\frac{(x-1)^2}{2x^2}\le0$, donc $h$ est décroissante, avec $h(1)=0$. Pour $0<x\le1$, on a $x\le1$, donc $h(x)\ge h(1)=0$, soit $\ln x\ge\frac12(x-\frac1x)$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $\ln x\le x-1$. », la proposition B : « Pour tout $x>0$, $\ln x\ge 1-\frac1x$. » et la proposition D : « Pour tout $x\in]0\,;\,1]$, $\ln x\ge\frac12\left(x-\frac1x\right)$. ».`,
+  ],
+  "tle-logarithme-p10-s1": [
+    r`**Étape 1 — Rappeler la définition.** 
+Pour $b>0$, $b\neq1$ et $x>0$, le logarithme de base $b$ est défini par :
+$$\log_b x=\frac{\ln x}{\ln b}.$$
+Cette formule permet de tout ramener au logarithme népérien.
+
+**Étape 2 — Éliminer les autres propositions.** 
+- A inverse numérateur et dénominateur : $\frac{\ln b}{\ln x}$ n'est pas la bonne expression.
+- B propose $\ln(bx)=\ln b+\ln x$, qui dépend de $b$ de façon additive et non multiplicative.
+- D propose le produit $\ln x\times\ln b$, qui n'a pas les propriétés attendues.
+
+**Étape 3 — Conclure.** 
+La seule définition correcte est la proposition C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{\ln x}{\ln b}$ ».`,
+    r`**Étape 1 — Utiliser la définition.** 
+Par définition :
+$$\log_2 8=\frac{\ln8}{\ln2}.$$
+
+**Étape 2 — Simplifier.** 
+Comme $8=2^3$, on a $\ln8=\ln(2^3)=3\ln2$. Donc :
+$$\log_2 8=\frac{3\ln2}{\ln2}=3.$$
+
+**Étape 3 — Vérifier.** 
+On a bien $2^3=8$, ce qui confirme que $\log_2 8=3$. Le logarithme de base $2$ compte l'exposant qu'il faut donner à $2$ pour obtenir $8$. Ainsi, $\log_2 8$ est l'unique réel $t$ vérifiant $2^t=8$ ; cette unicité vient de la stricte croissance de la fonction $t\mapsto2^t$ sur $\mathbb{R}$.
+
+> **Conclusion.** On a $\log_2 8=\boxed{3}$.`,
+    r`**Étape 1 — Se ramener au logarithme népérien.** 
+On écrit :
+$$\log_{1/2}8=\frac{\ln8}{\ln\frac12}.$$
+
+**Étape 2 — Calculer numérateur et dénominateur.** 
+D'une part $\ln8=3\ln2$. D'autre part $\ln\frac12=-\ln2$. Ainsi :
+$$\log_{1/2}8=\frac{3\ln2}{-\ln2}=-3.$$
+
+**Étape 3 — Contrôler.** 
+On vérifie que $\left(\frac12\right)^{-3}=2^3=8$. Le résultat est donc cohérent. La proposition B est la seule correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-3$ ».`,
+    r`**Étape 1 — Écrire le quotient.** 
+On utilise :
+$$\log_3 81=\frac{\ln81}{\ln3}.$$
+
+**Étape 2 — Simplifier.** 
+Or $81=3^4$, donc $\ln81=4\ln3$, et :
+$$\log_3 81=\frac{4\ln3}{\ln3}=4.$$
+
+**Étape 3 — Vérifier.** 
+En effet $3^4=81$. De façon générale, pour $b>0$, $b\neq1$ et $n\in\mathbb{N}$, $\log_b(b^n)=n$. Ce calcul illustre le fait que le logarithme de base $b$ transforme les puissances de $b$ en exposants : c'est la réciproque de la fonction $t\mapsto b^t$.
+
+> **Conclusion.** On a $\log_3 81=\boxed{4}$.`,
+    r`**Étape 1 — Appliquer la définition.** 
+Pour $b>0$ avec $b\neq1$ :
+$$\log_b b=\frac{\ln b}{\ln b}=1.$$
+
+**Étape 2 — Justifier la validité du quotient.** 
+Le dénominateur $\ln b$ est non nul puisque $b\neq1$. Le quotient est donc bien défini et égal à $1$.
+
+**Étape 3 — Interpréter.** 
+Cela signifie que $b^1=b$ : le logarithme de base $b$ de $b$ vaut $1$. De la même façon, $\log_b 1=\frac{\ln1}{\ln b}=0$, ce qui correspond à $b^0=1$. L'affirmation est vraie. On retiendra que $\log_b$ échange $1$ et $b$ en $0$ et $1$ respectivement, comme toute fonction réciproque de $t\mapsto b^t$.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Utiliser la fonction réciproque.** 
+Pour $b>0$, $b\neq1$, la fonction $x\mapsto\log_b x$ est la réciproque de $y\mapsto b^y$. Donc pour tout réel $y$ :
+$$b^{\log_b y}=y.$$
+
+**Étape 2 — Appliquer à $y=7$ et $b=2$.** 
+On obtient directement :
+$$2^{\log_2 7}=7,$$
+car $\log_2 7$ est l'unique réel $t$ tel que $2^t=7$.
+
+**Étape 3 — Éliminer les autres propositions.** 
+Les valeurs $2$, $\log_2 7$ et $14$ ne conviennent pas : la composée de la fonction exponentielle de base $2$ et de sa réciproque redonne l'entrée. La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $7$ ».`,
+    r`**Étape 1 — Écrire avec le logarithme népérien.** 
+On a :
+$$\log_5\frac1{25}=\frac{\ln\frac1{25}}{\ln5}.$$
+
+**Étape 2 — Simplifier.** 
+Or $\frac1{25}=5^{-2}$, donc :
+$$\ln\frac1{25}=\ln(5^{-2})=-2\ln5.$$
+Ainsi :
+$$\log_5\frac1{25}=\frac{-2\ln5}{\ln5}=-2.$$
+
+**Étape 3 — Contrôler.** 
+On vérifie que $5^{-2}=\frac1{25}$. Le résultat $-2$ est cohérent. On peut aussi le lire directement par la réciproque : $\log_5\frac1{25}$ est l'unique réel $t$ tel que $5^t=\frac1{25}=5^{-2}$, donc $t=-2$, par stricte croissance de la fonction $t\mapsto5^t$.
+
+> **Conclusion.** On a $\log_5\dfrac1{25}=\boxed{-2}$.`,
+    r`**Étape 1 — Écrire $\log_b x$ comme un quotient.** 
+Pour $x>0$ :
+$$\log_b x=\frac{\ln x}{\ln b}.$$
+La constante $\frac1{\ln b}$ ne dépend pas de $x$.
+
+**Étape 2 — Dériver.** 
+La dérivée de $\ln x$ est $\frac1x$, donc :
+$$\frac{d}{dx}\left(\frac{\ln x}{\ln b}\right)=\frac1{\ln b}\times\frac1x=\frac1{x\ln b}.$$
+
+**Étape 3 — Éliminer les autres propositions.** 
+La proposition A correspond à la dérivée de $\ln x$ ; B et D sont des expressions sans rapport avec la dérivée d'un quotient logarithmique. La seule dérivée correcte est donc C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{1}{x\ln b}$ ».`,
+    r`**Étape 1 — Changer de base.** 
+On écrit chaque logarithme avec le logarithme népérien :
+$$\log_2 3=\frac{\ln3}{\ln2}, \qquad \log_3 4=\frac{\ln4}{\ln3}.$$
+
+**Étape 2 — Multiplier et simplifier.** 
+Le produit vaut :
+$$\log_2 3\times\log_3 4=\frac{\ln3}{\ln2}\times\frac{\ln4}{\ln3}=\frac{\ln4}{\ln2}.$$
+Or $\ln4=\ln(2^2)=2\ln2$, donc :
+$$\frac{\ln4}{\ln2}=2.$$
+
+**Étape 3 — Interpréter.** 
+C'est la formule de changement de base en chaîne : $\log_2 3\times\log_3 4=\log_2 4=2$. Le résultat est bien $2$.
+
+> **Conclusion.** On a $\log_2 3\times\log_3 4=\boxed{2}$.`,
+    r`**Étape 1 — Vérifier A.** 
+En utilisant $\log_b x=\frac{\ln x}{\ln b}$ :
+$$\log_b(xy)=\frac{\ln(xy)}{\ln b}=\frac{\ln x+\ln y}{\ln b}=\frac{\ln x}{\ln b}+\frac{\ln y}{\ln b}=\log_b x+\log_b y.$$
+A est vraie.
+
+**Étape 2 — Vérifier B et C.** 
+- B : de même, $\log_b\frac xy=\frac{\ln x-\ln y}{\ln b}=\log_b x-\log_b y$. B est vraie.
+- C : pour tout $n\in\mathbb{Z}$, $\ln(x^n)=n\ln x$, donc $\log_b(x^n)=\frac{n\ln x}{\ln b}=n\log_b x$. C est vraie.
+
+**Étape 3 — Éliminer D.** 
+Pour $x=y=1$ et $b=2$ par exemple, $\log_2(x+y)=\log_2 2=1$, tandis que $\log_2 1+\log_2 1=0+0=0$. L'égalité annoncée est fausse : le logarithme transforme les produits en sommes, pas les sommes en sommes. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\log_b(xy)=\log_b x+\log_b y$ », la proposition B : « $\log_b\frac{x}{y}=\log_b x-\log_b y$ » et la proposition C : « $\log_b(x^n)=n\log_b x$ pour tout $n\in\mathbb{Z}$ ».`,
+    r`**Étape 1 — Utiliser le logarithme népérien.** 
+Pour $x>0$ :
+$$\log_{1/3}x=\frac{\ln x}{\ln\frac13}=-\frac{\ln x}{\ln3}.$$
+
+**Étape 2 — Déterminer le sens de variation.** 
+La fonction $x\mapsto\ln x$ est strictement croissante sur $]0\,;\,+\infty[$. En la multipliant par la constante strictement négative $-\frac1{\ln3}$, on obtient une fonction strictement décroissante.
+
+**Étape 3 — Conclure.** 
+La fonction $x\mapsto\log_{1/3}x$ est donc strictement décroissante sur $]0\,;\,+\infty[$. La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « strictement décroissante ».`,
+    r`**Étape 1 — Écrire le quotient.** 
+On a :
+$$\log_4 8=\frac{\ln8}{\ln4}.$$
+
+**Étape 2 — Simplifier les puissances.** 
+Comme $8=2^3$ et $4=2^2$ :
+$$\ln8=3\ln2, \qquad \ln4=2\ln2.$$
+Donc :
+$$\log_4 8=\frac{3\ln2}{2\ln2}=\frac32=1{,}5.$$
+
+**Étape 3 — Vérifier.** 
+On a $4^{3/2}=(2^2)^{3/2}=2^3=8$, ce qui confirme le résultat. Ce calcul montre aussi que $\log_4 8$ n'est pas un entier : c'est le nombre $1{,}5$, compris entre $1$ et $2$, ce qui est cohérent avec $4^1=4<8<16=4^2$ et la stricte croissance de $x\mapsto4^x$.
+
+> **Conclusion.** On a $\log_4 8=\boxed{1.5}$.`,
+    r`**Étape 1 — Passer à la forme exponentielle.** 
+L'équation $\log_2 x=-3$ signifie que $x>0$ et :
+$$2^{-3}=x.$$
+
+**Étape 2 — Calculer.** 
+Or $2^{-3}=\frac1{2^3}=\frac18$.
+
+**Étape 3 — Vérifier et éliminer.** 
+On a bien $\frac18>0$ et $\log_2\frac18=\log_2(2^{-3})=-3$. Les valeurs $-8$ et $-\frac18$ sont négatives et exclues du domaine ; $8$ donnerait $\log_2 8=3$. La proposition D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\frac18$ ».`,
+    r`**Étape 1 — Écrire avec le logarithme népérien.** 
+On a :
+$$\log_{1/2}\frac1{16}=\frac{\ln\frac1{16}}{\ln\frac12}.$$
+
+**Étape 2 — Simplifier.** 
+Or $\frac1{16}=2^{-4}$ et $\frac12=2^{-1}$. Donc :
+$$\ln\frac1{16}=-4\ln2, \qquad \ln\frac12=-\ln2.$$
+Ainsi :
+$$\log_{1/2}\frac1{16}=\frac{-4\ln2}{-\ln2}=4.$$
+
+**Étape 3 — Vérifier.** 
+On a $\left(\frac12\right)^4=\frac1{16}$, ce qui confirme le résultat.
+
+> **Conclusion.** On a $\log_{1/2}\dfrac1{16}=\boxed{4}$.`,
+    r`**Étape 1 — Vérifier A.** 
+Si $0<b<1$, alors $\ln b<0$. Pour $0<x<y$, on a $\ln x<\ln y$. En divisant par le nombre négatif $\ln b$, l'inégalité change de sens :
+$$\frac{\ln x}{\ln b}>\frac{\ln y}{\ln b}, \quad\text{c'est-à-dire}\quad \log_b x>\log_b y.$$
+A est vraie.
+
+**Étape 2 — Vérifier B et éliminer C.** 
+- B : si $b>1$, alors $\ln b>0$. Pour $1<x<y$, on a $\ln x<\ln y$, donc en divisant par $\ln b>0$ : $\log_b x<\log_b y$. B est vraie.
+- C est fausse car $\log_b x$ n'est défini que pour $x>0$ : l'écriture $\log_b x$ pour $x\neq0$ n'a pas de sens, et $\log_b(x^2)=2\log_b\lvert x\rvert$ seulement.
+
+**Étape 3 — Vérifier D.** 
+Si $b>1$, le quotient $\frac{\ln x}{\ln b}$ tend vers $+\infty$ quand $x$ tend vers $+\infty$, car $\ln x\to+\infty$ et $\ln b>0$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $0<b<1$ et $0<x<y$, alors $\log_b x>\log_b y$. », la proposition B : « Si $b>1$ et $1<x<y$, alors $\log_b x<\log_b y$. » et la proposition D : « Si $b>1$, alors $\log_b x$ tend vers $+\infty$ quand $x$ tend vers $+\infty$. ».`,
+    r`**Étape 1 — Encadrer $\log_2 3$.** 
+On compare $3$ à $2^{3/2}$. Comme $2^{3/2}=\sqrt{2^3}=\sqrt8=2\sqrt2\approx2{,}828<3$ et que la fonction $t\mapsto2^t$ est strictement croissante, on a :
+$$\log_2 3>\frac32.$$
+
+**Étape 2 — Encadrer $\log_3 5$.** 
+De même, $3^{3/2}=\sqrt{27}=3\sqrt3\approx5{,}196>5$. La fonction $t\mapsto3^t$ étant strictement croissante :
+$$\log_3 5<\frac32.$$
+
+**Étape 3 — Conclure.** 
+On obtient $\log_3 5<\frac32<\log_2 3$, donc $\log_2 3>\log_3 5$. Le plus grand des deux nombres est $\log_2 3$, ce qui correspond à la proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\log_2 3$ ».`,
+    r`**Étape 1 — Exprimer tout dans la base $2$.** 
+Pour $x>0$, on a :
+$$\log_4 x=\frac{\ln x}{\ln4}=\frac{\ln x}{2\ln2}=\frac12\log_2 x.$$
+L'équation devient :
+$$\log_2 x+\frac12\log_2 x=3.$$
+
+**Étape 2 — Résoudre.** 
+$$\frac32\log_2 x=3 \iff \log_2 x=2 \iff x=2^2=4.$$
+
+**Étape 3 — Vérifier.** 
+Pour $x=4$ : $\log_2 4=2$ et $\log_4 4=1$, donc la somme vaut $2+1=3$. La solution $x=4$ est bien dans $]0\,;\,+\infty[$ et est unique.
+
+> **Conclusion.** La solution de l'équation est $\boxed{4}$.`,
+    r`**Étape 1 — Vérifier A.** 
+Pour $x>0$ et $b,c>0$ différents de $1$ :
+$$\log_b x=\frac{\ln x}{\ln b}, \qquad \frac{\log_c x}{\log_c b}=\frac{\frac{\ln x}{\ln c}}{\frac{\ln b}{\ln c}}=\frac{\ln x}{\ln b}.$$
+Les deux expressions sont égales. A est vraie.
+
+**Étape 2 — Vérifier B.** 
+Si $0<b<1$, alors $\ln b<0$. La fonction $x\mapsto\frac{\ln x}{\ln b}$ est le quotient d'une fonction strictement croissante par une constante négative : elle est donc strictement décroissante sur $]0\,;\,+\infty[$. B est vraie.
+
+**Étape 3 — Éliminer C et vérifier D.** 
+- C est fausse car $\log_b$ n'est pas défini en $0$ : son domaine de dérivabilité est $]0\,;\,+\infty[$, pas $[0\,;\,+\infty[$.
+- D : si $b>1$, $\ln b>0$ ; quand $x\to+\infty$, $\ln x\to+\infty$, donc $\log_b x\to+\infty$ ; quand $x\to0^+$, $\ln x\to-\infty$, donc $\log_b x\to-\infty$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $b,c>0$ différents de $1$ et $x>0$, $\log_b x=\frac{\log_c x}{\log_c b}$. », la proposition B : « Si $0<b<1$, alors $\log_b$ est strictement décroissante sur $]0\,;\,+\infty[$. » et la proposition D : « Si $b>1$, alors $\lim_{x\to+\infty}\log_b x=+\infty$ et $\lim_{x\to0^+}\log_b x=-\infty$. ».`,
+    r`**Étape 1 — Décomposer le produit.** 
+On écrit chaque facteur avec le logarithme népérien :
+$$\log_2 3=\frac{\ln3}{\ln2}, \qquad \log_3 5=\frac{\ln5}{\ln3}, \qquad \log_5 8=\frac{\ln8}{\ln5}.$$
+
+**Étape 2 — Simplifier les produits.** 
+En multipliant :
+$$\log_2 3\times\log_3 5\times\log_5 8=\frac{\ln3}{\ln2}\times\frac{\ln5}{\ln3}\times\frac{\ln8}{\ln5}=\frac{\ln8}{\ln2}.$$
+Les facteurs $\ln3$ et $\ln5$ se simplifient.
+
+**Étape 3 — Calculer.** 
+Or $\ln8=\ln(2^3)=3\ln2$, donc :
+$$\frac{\ln8}{\ln2}=3.$$
+On peut aussi voir ce produit comme $\log_2 3\times\log_3 5\times\log_5 8=\log_2 8=3$.
+
+> **Conclusion.** Le produit vaut $\boxed{3}$.`,
+    r`**Étape 1 — Vérifier A et C.** 
+- A : c'est la formule de changement de base :
+$$\log_b x=\frac{\ln x}{\ln b}=\frac{\log_c x}{\log_c b},$$
+car $\log_c x=\frac{\ln x}{\ln c}$ et $\log_c b=\frac{\ln b}{\ln c}$. A est vraie.
+- C : pour $x,y>0$, $\log_b(xy)=\frac{\ln x+\ln y}{\ln b}=\log_b x+\log_b y$. C est vraie.
+
+**Étape 2 — Éliminer B.** 
+Pour $x=y=1$ et $b=2$ : $\log_2(x+y)=\log_2 2=1$, tandis que $\log_2 1+\log_2 1=0$. L'égalité $\log_b(x+y)=\log_b x+\log_b y$ est donc fausse en général. B est fausse.
+
+**Étape 3 — Vérifier D.** 
+Pour $x>0$ :
+$$\log_b\frac1x=\frac{\ln\frac1x}{\ln b}=\frac{-\ln x}{\ln b}=-\log_b x.$$
+D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $\log_b x=\frac{\ln x}{\ln b}$. », la proposition C : « Pour tous $x,y>0$, $\log_b(xy)=\log_b x+\log_b y$. » et la proposition D : « Pour tout $x>0$, $\log_b\frac1x=-\log_b x$. ».`,
+  ],
+  "tle-logarithme-p10-s2": [
+    r`**Étape 1 — Poser $u_n=x^{1/n}-1$.** 
+Soit $x>0$. Comme $x^{1/n}=e^{(\ln x)/n}$ et que $\frac{\ln x}{n}\to0$, on a $x^{1/n}\to e^0=1$, donc $u_n\to0$.
+
+**Étape 2 — Relier $u_n$ au logarithme.** 
+On a $1+u_n=x^{1/n}$, donc en prenant le logarithme :
+$$n\ln(1+u_n)=\ln x.$$
+Ainsi :
+$$n u_n=\ln x\times\frac{u_n}{\ln(1+u_n)}=\ln x\times\frac{1}{\dfrac{\ln(1+u_n)}{u_n}}.$$
+
+**Étape 3 — Passer à la limite.** 
+Comme $u_n\to0$, on sait que $\dfrac{\ln(1+u_n)}{u_n}\to1$. Donc $n u_n\to\ln x\times1=\ln x$. C'est exactement la proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\displaystyle\lim_{n\to+\infty} n\left(x^{1/n}-1\right)$ ».`,
+    r`**Étape 1 — Identifier $x$.** 
+On applique la limite fine $\displaystyle\lim_{n\to+\infty} n\left(x^{1/n}-1\right)=\ln x$ avec $x=e^5$.
+
+**Étape 2 — Calculer le logarithme.** 
+On obtient :
+$$\lim_{n\to+\infty} n\left((e^5)^{1/n}-1\right)=\ln(e^5)=5.$$
+
+**Étape 3 — Vérifier directement.** 
+En effet $(e^5)^{1/n}=e^{5/n}$. Pour $n$ grand, $e^{5/n}-1\sim\frac5n$, donc $n(e^{5/n}-1)\to5$. Le résultat est cohérent.
+
+> **Conclusion.** On a $\displaystyle\lim_{n\to+\infty} n\left((e^5)^{1/n}-1\right)=\boxed{5}$.`,
+    r`**Étape 1 — Appliquer la seconde limite fine.** 
+Pour tout réel $x$ :
+$$\lim_{n\to+\infty}\left(1+\frac{x}{n}\right)^n=e^x.$$
+Ici $x=2$, donc la limite cherchée est $e^2$.
+
+**Étape 2 — Justifier par le logarithme.** 
+Pour $n$ assez grand :
+$$\ln\left(1+\frac2n\right)^n=n\ln\left(1+\frac2n\right)=2\times\frac{\ln\left(1+\frac2n\right)}{\frac2n}.$$
+Comme $\frac2n\to0$ et $\frac{\ln(1+u)}u\to1$, ce logarithme tend vers $2$. La continuité de l'exponentielle donne la limite $e^2$.
+
+**Étape 3 — Éliminer les autres propositions.** 
+$e$ correspondrait à $x=1$, $2e$ n'est pas une puissance de $e$ de la bonne forme, et $1$ serait la limite pour $x=0$. La proposition C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $e^2$ ».`,
+    r`**Étape 1 — Se ramener à la limite fine.** 
+On écrit :
+$$\left(1+\frac{1}{2n}\right)^{4n}=\left[\left(1+\frac{1}{2n}\right)^n\right]^4.$$
+Posons $x=\frac12$ : en effet $\frac{1}{2n}=\frac{x}{n}$.
+
+**Étape 2 — Passer à la limite.** 
+D'après la seconde limite fine :
+$$\lim_{n\to+\infty}\left(1+\frac{1/2}{n}\right)^n=e^{1/2}.$$
+La fonction $t\mapsto t^4$ étant continue, on obtient :
+$$\lim_{n\to+\infty}\left(1+\frac{1}{2n}\right)^{4n}=\left(e^{1/2}\right)^4=e^2.$$
+
+**Étape 3 — Conclure.** 
+La limite demandée est donc $e^2$, qui s'écrit aussi sous la forme exp(2).
+
+> **Conclusion.** La limite est $e^2$, soit exp(2).`,
+    r`**Étape 1 — Appliquer la formule avec $x=-1$.** 
+Pour tout réel $x$ :
+$$\lim_{n\to+\infty}\left(1+\frac{x}{n}\right)^n=e^x.$$
+En choisissant $x=-1$, on obtient :
+$$\lim_{n\to+\infty}\left(1-\frac1n\right)^n=e^{-1}.$$
+
+**Étape 2 — Vérifier par le logarithme.** 
+Le logarithme du terme général vaut :
+$$n\ln\left(1-\frac1n\right)=(-1)\times\frac{\ln\left(1-\frac1n\right)}{-\frac1n}\longrightarrow(-1)\times1=-1.$$
+Après exponentiation, la limite est bien $e^{-1}$.
+
+**Étape 3 — Conclure.** 
+L'égalité annoncée est exacte. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Utiliser la formule générale.** 
+Pour $x>0$ :
+$$\lim_{n\to+\infty} n\left(x^{1/n}-1\right)=\ln x.$$
+Ici $x=e^{-3}$.
+
+**Étape 2 — Calculer.** 
+On obtient :
+$$\lim_{n\to+\infty} n\left((e^{-3})^{1/n}-1\right)=\ln(e^{-3})=-3.$$
+
+**Étape 3 — Contrôler.** 
+Comme $(e^{-3})^{1/n}=e^{-3/n}$, on a $e^{-3/n}-1\sim-\frac3n$, donc $n(e^{-3/n}-1)\to-3$. Le signe négatif est cohérent.
+
+> **Conclusion.** La limite vaut $\boxed{-3}$.`,
+    r`**Étape 1 — Se ramener à la limite fine.** 
+On écrit :
+$$\left(1+\frac3n\right)^{2n}=\left[\left(1+\frac3n\right)^n\right]^2.$$
+
+**Étape 2 — Calculer la limite interne.** 
+Avec $x=3$, la seconde limite fine donne :
+$$\lim_{n\to+\infty}\left(1+\frac3n\right)^n=e^3.$$
+Par continuité de $t\mapsto t^2$ :
+$$\lim_{n\to+\infty}\left(1+\frac3n\right)^{2n}=\left(e^3\right)^2=e^6.$$
+
+**Étape 3 — Conclure.** 
+La limite est $e^6$, ce qui correspond à la proposition B. Les autres valeurs $e^3$, $e^2$ et $e^9$ ne conviennent pas.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $e^6$ ».`,
+    r`**Étape 1 — Appliquer la formule.** 
+Pour $x=-2$ :
+$$\lim_{n\to+\infty}\left(1-\frac2n\right)^n=e^{-2}.$$
+
+**Étape 2 — Justifier par le logarithme.** 
+$$\ln\left(1-\frac2n\right)^n=n\ln\left(1-\frac2n\right)=(-2)\times\frac{\ln\left(1-\frac2n\right)}{-\frac2n}\longrightarrow-2.$$
+L'exponentielle étant continue, le terme initial tend vers $e^{-2}$.
+
+**Étape 3 — Conclure.** 
+La limite demandée est $e^{-2}$, soit exp(-2).
+
+> **Conclusion.** La limite est $e^{-2}$, soit exp(-2).`,
+    r`**Étape 1 — Vérifier A et B.** 
+- A : c'est la première limite fine démontrée dans le cours, valable pour tout $x>0$ : $n(x^{1/n}-1)\to\ln x$. A est vraie.
+- B : c'est la seconde limite fine, valable pour tout réel $x$ : $(1+x/n)^n\to e^x$. B est vraie.
+
+**Étape 2 — Éliminer C.** 
+Considérons $x_n=1+\frac1n$. Alors $\left(1+\frac1n\right)^{1/n}=x_n^{1/n}$, et d'après l'équivalent $x_n^{1/n}-1\sim\frac{\ln x_n}{n}$. Donc :
+$$n\left(\left(1+\frac1n\right)^{1/n}-1\right)\sim\ln\left(1+\frac1n\right)\longrightarrow0.$$
+La limite est $0$, et non $1$. C est fausse.
+
+**Étape 3 — Vérifier D.** 
+$$\left(1+\frac1n\right)^{n+1}=\left(1+\frac1n\right)^n\times\left(1+\frac1n\right)\longrightarrow e\times1=e.$$
+D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $\displaystyle\lim_{n\to+\infty} n\left(x^{1/n}-1\right)=\ln x$. », la proposition B : « Pour tout réel $x$, $\displaystyle\lim_{n\to+\infty}\left(1+\frac{x}{n}\right)^n=e^x$. » et la proposition D : « $\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{n+1}=e$. ».`,
+    r`**Étape 1 — Calculer $L$.** 
+On a :
+$$\left(1+\frac1n\right)^{3n}=\left[\left(1+\frac1n\right)^n\right]^3.$$
+Comme $\left(1+\frac1n\right)^n\to e$, on obtient $L=e^3$.
+
+**Étape 2 — Prendre le logarithme.** 
+$$\ln L=\ln(e^3)=3.$$
+
+**Étape 3 — Vérifier.** 
+Directement, $\ln\left(1+\frac1n\right)^{3n}=3n\ln\left(1+\frac1n\right)\to3$, donc $\ln L=3$. Les deux méthodes concordent.
+
+> **Conclusion.** On a $\ln L=\boxed{3}$.`,
+    r`**Étape 1 — Écrire $x^{1/n}$ avec l'exponentielle.** 
+Pour $x>0$ :
+$$x^{1/n}=e^{\frac{\ln x}{n}}.$$
+Posons $u=\frac{\ln x}{n}$. Lorsque $n\to+\infty$, $u\to0$.
+
+**Étape 2 — Utiliser l'équivalent de $e^u-1$.** 
+On sait que $e^u-1\sim u$ quand $u\to0$. Donc :
+$$x^{1/n}-1=e^u-1\sim u=\frac{\ln x}{n}.$$
+Ainsi $x^{1/n}-1$ est équivalent à $\dfrac{\ln x}{n}$.
+
+**Étape 3 — Conclure.** 
+C'est la proposition A. Les propositions B, C et D ne correspondent pas au comportement asymptotique correct.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{\ln x}{n}$ ».`,
+    r`**Étape 1 — Mettre sous forme exponentielle.** 
+Pour $n$ assez grand, $1+\frac2n>0$, donc :
+$$\left(1+\frac2n\right)^{1/n}=\exp\left(\frac{1}{n}\ln\left(1+\frac2n\right)\right).$$
+
+**Étape 2 — Donner un équivalent de l'exposant.** 
+Comme $\ln(1+u)\sim u$ en $0$ et $\frac2n\to0$ :
+$$\ln\left(1+\frac2n\right)\sim\frac2n,$$
+d'où :
+$$\frac1n\ln\left(1+\frac2n\right)\sim\frac{2}{n^2}\longrightarrow0.$$
+Ainsi $\left(1+\frac2n\right)^{1/n}-1\sim\dfrac{2}{n^2}$.
+
+**Étape 3 — Multiplier par $n$.** 
+$$n\left(\left(1+\frac2n\right)^{1/n}-1\right)\sim n\times\frac{2}{n^2}=\frac2n\longrightarrow0.$$
+La limite est donc $0$.
+
+> **Conclusion.** La limite vaut $\boxed{0}$.`,
+    r`**Étape 1 — Développer l'exposant.** 
+Écrivons :
+$$\left(1+\frac2n\right)^{1/n}=\exp\left(\frac1n\ln\left(1+\frac2n\right)\right).$$
+Pour $n$ grand, $\ln\left(1+\frac2n\right)=\frac2n+O\left(\frac1{n^2}\right)$. Donc :
+$$\frac1n\ln\left(1+\frac2n\right)=\frac{2}{n^2}+O\left(\frac1{n^3}\right).$$
+
+**Étape 2 — Utiliser $e^u-1\sim u$.** 
+Posons $u_n=\frac1n\ln\left(1+\frac2n\right)$. Alors $u_n\sim\frac{2}{n^2}$ et :
+$$\left(1+\frac2n\right)^{1/n}-1=e^{u_n}-1\sim u_n\sim\frac{2}{n^2}.$$
+
+**Étape 3 — Multiplier par $n^2$.** 
+$$n^2\left(\left(1+\frac2n\right)^{1/n}-1\right)\longrightarrow2.$$
+La proposition C est donc correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2$ ».`,
+    r`**Étape 1 — Appliquer la seconde limite fine.** 
+Pour tout réel $a$ :
+$$\lim_{n\to+\infty}\left(1+\frac{a}{n}\right)^n=e^a.$$
+L'hypothèse donne donc $e^a=e^{-4}$.
+
+**Étape 2 — Identifier $a$.** 
+La fonction exponentielle est strictement croissante sur $\mathbb{R}$, donc injective :
+$$e^a=e^{-4}\iff a=-4.$$
+
+**Étape 3 — Vérifier.** 
+Pour $a=-4$, on obtient bien $\left(1-\frac4n\right)^n\to e^{-4}$. La valeur $a=-4$ est l'unique solution.
+
+> **Conclusion.** On a $a=\boxed{-4}$.`,
+    r`**Étape 1 — Vérifier A.** 
+On écrit :
+$$\left(1+\frac2n\right)^{n/2}=\left[\left(1+\frac2n\right)^n\right]^{1/2}.$$
+Comme $\left(1+\frac2n\right)^n\to e^2$, on obtient $\left(e^2\right)^{1/2}=e$. A est vraie.
+
+**Étape 2 — Vérifier B et C.** 
+- B : avec $x=e^2>0$, la limite $n(x^{1/n}-1)\to\ln x$ donne $\ln(e^2)=2$. B est vraie.
+- C : posons $x_n=\left(1+\frac1n\right)^n>0$. Alors $n(x_n^{1/n}-1)\sim\ln x_n=n\ln\left(1+\frac1n\right)\to1$. C est vraie.
+
+**Étape 3 — Éliminer D.** 
+En appliquant la formule avec $x=-3$ :
+$$\lim_{n\to+\infty}\left(1-\frac3n\right)^n=e^{-3}\neq e^3.$$
+D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\displaystyle\lim_{n\to+\infty}\left(1+\frac2n\right)^{n/2}=e$. », la proposition B : « $\displaystyle\lim_{n\to+\infty} n\left((e^2)^{1/n}-1\right)=2$. » et la proposition C : « $\displaystyle\lim_{n\to+\infty} n\left(\left(\left(1+\frac1n\right)^n\right)^{1/n}-1\right)=1$. ».`,
+    r`**Étape 1 — Développer le logarithme.** 
+Pour $t=\frac1n$, le développement de $\ln(1+t)$ donne :
+$$\ln\left(1+\frac1n\right)=\frac1n-\frac1{2n^2}+\frac1{3n^3}+O\left(\frac1{n^4}\right).$$
+En multipliant par $n$ :
+$$n\ln\left(1+\frac1n\right)=1-\frac1{2n}+\frac1{3n^2}+O\left(\frac1{n^3}\right).$$
+
+**Étape 2 — Développer l'exponentielle.** 
+Ainsi :
+$$\left(1+\frac1n\right)^n=\exp\left(1-\frac1{2n}+O\left(\frac1{n^2}\right)\right)=e\left(1-\frac1{2n}+O\left(\frac1{n^2}\right)\right).$$
+Donc :
+$$\left(1+\frac1n\right)^n-e=e\left(-\frac1{2n}+O\left(\frac1{n^2}\right)\right).$$
+
+**Étape 3 — Multiplier par $n$ et conclure.** 
+$$n\left(\left(1+\frac1n\right)^n-e\right)=e\left(-\frac12+O\left(\frac1n\right)\right)\longrightarrow-\frac e2.$$
+La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\dfrac e2$ ».`,
+    r`**Étape 1 — Développer $n\ln\left(1+\frac1n\right)$.** 
+Comme ci-dessus :
+$$n\ln\left(1+\frac1n\right)=1-\frac1{2n}+\frac1{3n^2}+O\left(\frac1{n^3}\right).$$
+Donc :
+$$n\ln\left(1+\frac1n\right)-1=-\frac1{2n}+\frac1{3n^2}+O\left(\frac1{n^3}\right).$$
+
+**Étape 2 — Multiplier par $n$.** 
+$$n\left(n\ln\left(1+\frac1n\right)-1\right)=-\frac12+\frac1{3n}+O\left(\frac1{n^2}\right).$$
+
+**Étape 3 — Passer à la limite.** 
+Les termes en $\frac1n$ et $\frac1{n^2}$ tendent vers $0$, donc la limite vaut $-\frac12=-0{,}5$.
+
+> **Conclusion.** La limite vaut $\boxed{-0.5}$.`,
+    r`**Étape 1 — Vérifier A.** 
+Le développement établi précédemment donne :
+$$\left(1+\frac1n\right)^n=e\left(1-\frac1{2n}+O\left(\frac1{n^2}\right)\right).$$
+Ainsi $n\left(\left(1+\frac1n\right)^n-e\right)\to-\frac e2$. A est vraie.
+
+**Étape 2 — Vérifier B.** 
+On a :
+$$\ln\left(\left(1+\frac1n\right)^{n^2}e^{-n}\right)=n^2\ln\left(1+\frac1n\right)-n.$$
+Or $n^2\ln\left(1+\frac1n\right)=n-\frac12+\frac1{3n}+O\left(\frac1{n^2}\right)$. Donc le logarithme tend vers $-\frac12$, et l'expression tend vers $e^{-1/2}$. B est vraie.
+
+**Étape 3 — Éliminer C et vérifier D.** 
+- C est fausse : la limite de $n\left(\left(1+\frac1n\right)^n-e\right)$ vaut $-\frac e2$, et non $0$.
+- D : pour $x>0$, $x^{1/n}-1\sim\frac{\ln x}{n}$, donc $n^2(x^{1/n}-1)\sim n\ln x\to+\infty$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac1n\right)^n-e\right)=-\dfrac e2$. », la proposition B : « $\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{n^2}e^{-n}=e^{-1/2}$. » et la proposition D : « Pour tout $x>0$, $\displaystyle\lim_{n\to+\infty} n^2\left(x^{1/n}-1\right)=+\infty$. ».`,
+    r`**Étape 1 — Prendre le logarithme de $L$.** 
+On a :
+$$\ln\left(\left(1+\frac1n\right)^{n^2}e^{-n}\right)=n^2\ln\left(1+\frac1n\right)-n.$$
+
+**Étape 2 — Développer.** 
+Or :
+$$n^2\ln\left(1+\frac1n\right)=n^2\left(\frac1n-\frac1{2n^2}+\frac1{3n^3}+O\left(\frac1{n^4}\right)\right)=n-\frac12+\frac1{3n}+O\left(\frac1{n^2}\right).$$
+Donc :
+$$n^2\ln\left(1+\frac1n\right)-n=-\frac12+\frac1{3n}+O\left(\frac1{n^2}\right)\longrightarrow-\frac12.$$
+
+**Étape 3 — Conclure.** 
+Ainsi $\ln L=-\frac12$, et $L=e^{-1/2}$. On a bien $\ln L=-0{,}5$.
+
+> **Conclusion.** On a $\ln L=\boxed{-0.5}$.`,
+    r`**Étape 1 — Calculer chaque facteur.** 
+D'une part :
+$$\left(1+\frac3n\right)^{2n}=\left[\left(1+\frac3n\right)^n\right]^2\longrightarrow\left(e^3\right)^2=e^6.$$
+D'autre part :
+$$\left(1-\frac1n\right)^n\longrightarrow e^{-1}.$$
+
+**Étape 2 — Multiplier les limites.** 
+Les deux suites convergent, donc leur produit converge vers le produit des limites :
+$$\left(1+\frac3n\right)^{2n}\left(1-\frac1n\right)^n\longrightarrow e^6\times e^{-1}=e^5.$$
+
+**Étape 3 — Conclure.** 
+La limite cherchée est $e^5$, c'est-à-dire exp(5).
+
+> **Conclusion.** La limite est $e^5$, soit exp(5).`,
+  ],
+  "tle-logarithme-p10-s3": [
+    r`**Étape 1 — Rappeler l'encadrement du cours.** 
+Pour tout réel $x\ge0$, l'encadrement fin de $\ln(1+x)$ est :
+$$x-\frac{x^2}{2}\le\ln(1+x)\le x-\frac{x^2}{2}+\frac{x^3}{3}.$$
+Il s'obtient en intégrant deux fois l'inégalité $1-t\le\frac1{1+t}\le1-t+t^2$ sur $[0\,;\,x]$.
+
+**Étape 2 — Éliminer les autres propositions.** 
+- B inverse les deux bornes, ce qui est faux dès que $x>0$ puisque $\frac{x^3}{3}>0$.
+- C donne $\ln(1+x)\ge x$ : c'est faux pour $x>0$, car $\ln(1+x)<x$.
+- D affirme $\ln(1+x)\le x-\frac{x^2}{2}$ : pour $x>0$, le vrai encadrement donne au contraire $\ln(1+x)\ge x-\frac{x^2}{2}$.
+
+**Étape 3 — Conclure.** 
+La seule proposition correcte est la proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x-\dfrac{x^2}{2}\le\ln(1+x)\le x-\dfrac{x^2}{2}+\dfrac{x^3}{3}$ ».`,
+    r`**Étape 1 — Remplacer $x$ par $2$.** 
+L'encadrement $1-\frac1x\le\ln x$ donne, pour $x=2$ :
+$$1-\frac12\le\ln2.$$
+
+**Étape 2 — Calculer la borne.** 
+$$1-\frac12=\frac12=0{,}5.$$
+
+**Étape 3 — Interpréter.** 
+La borne inférieure vaut donc $0{,}5$, et l'encadrement s'écrit $0{,}5\le\ln2\le2-1=1$. On sait en effet que $\ln2\approx0{,}693$, bien compris entre $0{,}5$ et $1$.
+
+> **Conclusion.** La borne inférieure vaut $\boxed{0.5}$.`,
+    r`**Étape 1 — Rappeler la borne fine.** 
+Pour $x\ge1$, le cours donne :
+$$\ln x\le\frac12\left(x-\frac1x\right)=\frac{x^2-1}{2x}.$$
+Cette inégalité est plus fine que $\ln x\le x-1$ loin de $1$.
+
+**Étape 2 — Justifier cette borne.** 
+Posons $g(x)=\ln x-\frac12\left(x-\frac1x\right)$. Alors :
+$$g'(x)=\frac1x-\frac12\left(1+\frac1{x^2}\right)=-\frac{(x-1)^2}{2x^2}\le0.$$
+La fonction $g$ est donc décroissante, avec $g(1)=0$. Pour $x\ge1$, on a $g(x)\le g(1)=0$, d'où l'inégalité.
+
+**Étape 3 — Éliminer les autres propositions.** 
+- A est fausse en $x=2$ : $\ln2\approx0{,}693>0{,}5$.
+- C et D donnent des majorants négatifs ou trop petits sur $]1\,;\,+\infty[$.
+La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\ln x\le\dfrac{x^2-1}{2x}$ ».`,
+    r`**Étape 1 — Utiliser l'étude de $x\mapsto\ln x-x+1$.** 
+Posons $h(x)=\ln x-x+1$ pour $x>0$. Sa dérivée vaut :
+$$h'(x)=\frac1x-1=\frac{1-x}{x}.$$
+Elle est positive sur $]0\,;\,1[$ et négative sur $]1\,;\,+\infty[$ : $h$ atteint donc son maximum en $x=1$.
+
+**Étape 2 — Calculer le maximum.** 
+$$h(1)=\ln1-1+1=0.$$
+Ainsi $h(x)\le0$ pour tout $x>0$, c'est-à-dire $\ln x\le x-1$.
+
+**Étape 3 — Étudier le cas d'égalité.** 
+Comme $h$ est strictement croissante sur $]0\,;\,1[$ et strictement décroissante sur $]1\,;\,+\infty[$, on a $h(x)<0$ pour tout $x\neq1$. L'égalité $\ln x=x-1$ n'a donc lieu qu'en $x=1$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Appliquer la définition de $H_n$.** 
+Pour $n=2$ :
+$$H_2=1+\frac12.$$
+
+**Étape 2 — Calculer.** 
+$$H_2=\frac22+\frac12=\frac32=1{,}5.$$
+
+**Étape 3 — Vérifier.** 
+On a donc $H_2=1{,}5$. L'encadrement $\ln(2+1)\le H_2$ s'écrit $\ln3\le1{,}5$, ce qui est vrai puisque $\ln3\approx1{,}099$. De même $H_2\le1+\ln2\approx1{,}693$. Plus généralement, $H_n$ est la somme des inverses des entiers de $1$ à $n$, et la suite $(H_n)$ est strictement croissante ; ici le calcul direct donne la valeur exacte $H_2=\frac32$.
+
+> **Conclusion.** On a $H_2=\boxed{1.5}$.`,
+    r`**Étape 1 — Remplacer $x$ par $2$.** 
+On cherche :
+$$\frac12\left(2-\frac12\right).$$
+
+**Étape 2 — Calculer.** 
+$$2-\frac12=\frac32, \qquad \frac12\times\frac32=\frac34=0{,}75.$$
+
+**Étape 3 — Interpréter.** 
+Pour $x=2$, la borne fine vaut $0{,}75$. On a donc $\ln2\le0{,}75$, ce qui est cohérent avec $\ln2\approx0{,}693$. Cette borne $0{,}75$ est plus petite que la borne grossière $x-1=1$.
+
+> **Conclusion.** La valeur demandée est $\boxed{0.75}$.`,
+    r`**Étape 1 — Rappeler l'étude de la fonction $g$.** 
+Posons $g(x)=\ln x-\frac12\left(x-\frac1x\right)$ pour $x>0$. On a :
+$$g'(x)=\frac1x-\frac12\left(1+\frac1{x^2}\right)=-\frac{(x-1)^2}{2x^2}\le0.$$
+La fonction $g$ est donc décroissante sur $]0\,;\,+\infty[$, et $g(1)=0$.
+
+**Étape 2 — En déduire le signe pour $0<x\le1$.** 
+Si $0<x\le1$, la décroissance de $g$ donne $g(x)\ge g(1)=0$. Ainsi :
+$$\ln x-\frac12\left(x-\frac1x\right)\ge0,$$
+c'est-à-dire $\ln x\ge\frac12\left(x-\frac1x\right)$.
+
+**Étape 3 — Éliminer les autres propositions.** 
+A est l'inégalité renversée, fausse pour $x<1$. C affirme $\ln x\ge x-1$, faux car $\ln x\le x-1$ avec inégalité stricte pour $x\neq1$. D est également fausse, la borne $1-\frac1x$ étant inférieure à $x-1$ sur $]0\,;\,1[$. La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\ln x\ge\dfrac12\left(x-\dfrac1x\right)$ ».`,
+    r`**Étape 1 — Calculer $H_3$ exactement.** 
+$$H_3=1+\frac12+\frac13.$$
+En réduisant au dénominateur $6$ :
+$$H_3=\frac66+\frac36+\frac26=\frac{11}{6}.$$
+
+**Étape 2 — Donner la valeur décimale.** 
+$$\frac{11}{6}=1{,}8333\ldots$$
+
+**Étape 3 — Arrondir au centième.** 
+La troisième décimale est un $3$, donc l'arrondi au centième est $1{,}83$. On vérifie que $H_3$ est bien compris entre $\ln4\approx1{,}386$ et $1+\ln3\approx2{,}099$.
+
+> **Conclusion.** L'arrondi au centième de $H_3$ est $\boxed{1.83}$.`,
+    r`**Étape 1 — Vérifier A.** 
+L'encadrement classique $1-\frac1x\le\ln x\le x-1$ est valable pour tout $x>0$, avec égalité en $x=1$ seulement. A est vraie.
+
+**Étape 2 — Vérifier B et éliminer C.** 
+- B : l'encadrement fin du cours pour $x\ge0$ donne $x-\frac{x^2}{2}\le\ln(1+x)$ (la borne inférieure). B est vraie.
+- C est fausse : pour $x\ge1$, l'inégalité fine est renversée, $\ln x\le\frac{x^2-1}{2x}$. Par exemple en $x=2$, $\ln2\approx0{,}693<\frac34=0{,}75$.
+
+**Étape 3 — Vérifier D.** 
+En appliquant $1-\frac1u\le\ln u\le u-1$ à $u=\frac{k+1}{k}$, on obtient $\frac1{k+1}\le\ln\frac{k+1}{k}$. En sommant de $k=1$ à $n$ :
+$$\sum_{k=1}^n\frac1{k+1}\le\sum_{k=1}^n\ln\frac{k+1}{k}=\ln(n+1).$$
+Le membre de gauche vaut $H_n-1+\frac1{n+1}$, et l'inégalité donne bien $\ln(n+1)\le H_n$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $1-\dfrac1x\le\ln x\le x-1$. », la proposition B : « Pour tout $x\ge0$, $x-\dfrac{x^2}{2}\le\ln(1+x)$. » et la proposition D : « Pour tout entier $n\ge1$, $\ln(n+1)\le H_n$. ».`,
+    r`**Étape 1 — Poser une fonction auxiliaire.** 
+L'équation $\ln x=x-1$ équivaut à $h(x)=0$ où :
+$$h(x)=\ln x-x+1.$$
+On a vu que $h'(x)=\frac{1-x}{x}$, positive sur $]0\,;\,1[$ et négative sur $]1\,;\,+\infty[$.
+
+**Étape 2 — Déterminer le maximum.** 
+La fonction $h$ atteint donc son maximum en $x=1$, avec :
+$$h(1)=\ln1-1+1=0.$$
+Comme ce maximum vaut $0$ et qu'il est atteint uniquement en $x=1$, on a $h(x)<0$ pour tout $x\neq1$.
+
+**Étape 3 — Conclure.** 
+La seule solution de $h(x)=0$ dans $]0\,;\,+\infty[$ est $x=1$.
+
+> **Conclusion.** L'unique solution est $x=\boxed{1}$.`,
+    r`**Étape 1 — Encadrer $\ln(1+x)$ pour $x\ge0$.** 
+Le cours donne :
+$$x-\frac{x^2}{2}\le\ln(1+x)\le x-\frac{x^2}{2}+\frac{x^3}{3}.$$
+En divisant par $x>0$ :
+$$1-\frac x2\le\frac{\ln(1+x)}{x}\le1-\frac x2+\frac{x^2}{3}.$$
+
+**Étape 2 — Passer à la limite.** 
+Quand $x\to0^+$, les deux bornes tendent vers $1$. D'après le théorème des gendarmes :
+$$\lim_{x\to0^+}\frac{\ln(1+x)}{x}=1.$$
+
+**Étape 3 — Conclure.** 
+La limite vaut $1$, ce qui correspond à la proposition C. C'est aussi le taux d'accroissement de $t\mapsto\ln(1+t)$ en $0$, égal à sa dérivée en $0$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $1$ ».`,
+    r`**Étape 1 — Utiliser la borne inférieure.** 
+Pour $x\ge0$ :
+$$\ln(1+x)\ge x-\frac{x^2}{2}.$$
+En retranchant $x$ :
+$$\ln(1+x)-x\ge-\frac{x^2}{2}.$$
+Comme $x>0$, en divisant par $x^2$ :
+$$\frac{\ln(1+x)-x}{x^2}\ge-\frac12.$$
+
+**Étape 2 — Utiliser la borne supérieure.** 
+De même :
+$$\ln(1+x)\le x-\frac{x^2}{2}+\frac{x^3}{3},$$
+d'où, en divisant par $x^2$ :
+$$\frac{\ln(1+x)-x}{x^2}\le-\frac12+\frac x3.$$
+
+**Étape 3 — Appliquer le théorème des gendarmes.** 
+Quand $x\to0^+$, $-\frac12+\frac x3\to-\frac12$. Le quotient est donc encadré par deux quantités qui tendent vers $-\frac12$, d'où :
+$$\lim_{x\to0^+}\frac{\ln(1+x)-x}{x^2}=-\frac12=-0{,}5.$$
+
+> **Conclusion.** La limite vaut $\boxed{-0.5}$.`,
+    r`**Étape 1 — Montrer que $(u_n)$ est décroissante.** 
+On a :
+$$u_{n+1}-u_n=H_{n+1}-\ln(n+1)-H_n+\ln n=\frac1{n+1}-\ln\frac{n+1}{n}.$$
+Or l'inégalité $\ln(1+t)\ge\frac{t}{1+t}$ appliquée à $t=\frac1n$ donne $\ln\frac{n+1}{n}\ge\frac1{n+1}$. Donc $u_{n+1}-u_n\le0$ : la suite est décroissante.
+
+**Étape 2 — Montrer qu'elle est minorée.** 
+D'après l'encadrement de $H_n$ :
+$$H_n\ge\ln(n+1),$$
+donc $u_n=H_n-\ln n\ge\ln(n+1)-\ln n=\ln\left(1+\frac1n\right)>0$. La suite est minorée par $0$.
+
+**Étape 3 — Conclure.** 
+Décroissante et minorée, $(u_n)$ converge vers un réel $\gamma\ge0$. De plus $u_n\le u_1=1$, donc $\gamma\in[0\,;\,1]$. C'est la constante d'Euler-Mascheroni. La proposition C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « elle converge vers un réel $\gamma\in[0\,;\,1]$, la constante d'Euler-Mascheroni ».`,
+    r`**Étape 1 — Calculer les premiers termes.** 
+On a $H_1=1<2$, $H_2=1+\frac12=1{,}5<2$, puis :
+$$H_3=1+\frac12+\frac13=\frac{11}{6}\approx1{,}833<2.$$
+En revanche :
+$$H_4=H_3+\frac14=\frac{11}{6}+\frac14=\frac{22}{12}+\frac3{12}=\frac{25}{12}\approx2{,}083>2.$$
+
+**Étape 2 — Utiliser la croissance de $H_n$.** 
+La suite $(H_n)$ est strictement croissante, car $H_{n+1}-H_n=\frac1{n+1}>0$. Donc pour tout $n\ge4$, $H_n\ge H_4>2$, tandis que $H_1,H_2,H_3<2$.
+
+**Étape 3 — Conclure.** 
+Le plus petit entier $n$ tel que $H_n>2$ est donc $n=4$.
+
+> **Conclusion.** Le plus petit entier convenable est $\boxed{4}$.`,
+    r`**Étape 1 — Vérifier A.** 
+L'encadrement $\ln(n+1)\le H_n\le1+\ln n$ donne, en divisant par $\ln n$ (strictement positif pour $n\ge2$) :
+$$\frac{\ln(n+1)}{\ln n}\le\frac{H_n}{\ln n}\le1+\frac1{\ln n}.$$
+Or $\frac{\ln(n+1)}{\ln n}=1+\frac{\ln(1+1/n)}{\ln n}\to1$. Donc $H_n/\ln n\to1$, c'est-à-dire $H_n\sim\ln n$. A est vraie.
+
+**Étape 2 — Vérifier B et C.** 
+- B : on a déjà établi $u_{n+1}-u_n=\frac1{n+1}-\ln\left(1+\frac1n\right)\le0$. B est vraie.
+- C : $u_n=H_n-\ln n\ge\ln(n+1)-\ln n=\ln(1+1/n)>0$. C est vraie.
+
+**Étape 3 — Éliminer D.** 
+Comme $H_n\ge\ln(n+1)$ et que $\ln(n+1)\to+\infty$, la suite $(H_n)$ diverge vers $+\infty$ ; elle ne converge pas. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $H_n\sim\ln n$ quand $n\to+\infty$. », la proposition B : « La suite $u_n=H_n-\ln n$ est décroissante. » et la proposition C : « Pour tout $n\ge1$, $u_n=H_n-\ln n>0$. ».`,
+    r`**Étape 1 — Étudier la fonction $g$.** 
+Posons $g(x)=\ln x-\frac{x^2-1}{2x}=\ln x-\frac12\left(x-\frac1x\right)$ pour $x>0$. On calcule :
+$$g'(x)=\frac1x-\frac12\left(1+\frac1{x^2}\right)=\frac{2x-x^2-1}{2x^2}=-\frac{(x-1)^2}{2x^2}\le0.$$
+La fonction $g$ est donc décroissante sur $]0\,;\,+\infty[$ et $g(1)=0$.
+
+**Étape 2 — Discuter suivant la position de $x$ par rapport à $1$.** 
+- Si $x\ge1$, la décroissance donne $g(x)\le g(1)=0$, c'est-à-dire $\ln x\le\frac{x^2-1}{2x}$.
+- Si $0<x\le1$, on a $g(x)\ge g(1)=0$, donc l'inégalité est renversée : $\ln x\ge\frac{x^2-1}{2x}$.
+
+**Étape 3 — Conclure.** 
+L'inégalité demandée est donc vraie exactement pour $x\ge1$. La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\ge1$ ».`,
+    r`**Étape 1 — Exprimer la différence.** 
+On a :
+$$u_n-u_{n+1}=(H_n-\ln n)-(H_{n+1}-\ln(n+1))=\ln\frac{n+1}{n}-\frac1{n+1}.$$
+Donc :
+$$u_n-u_{n+1}=\ln\left(1+\frac1n\right)-\frac1{n+1}.$$
+
+**Étape 2 — Développer asymptotiquement.** 
+Quand $n\to+\infty$ :
+$$\ln\left(1+\frac1n\right)=\frac1n-\frac1{2n^2}+\frac1{3n^3}+O\left(\frac1{n^4}\right),$$
+et :
+$$\frac1{n+1}=\frac1n\times\frac1{1+\frac1n}=\frac1n-\frac1{n^2}+\frac1{n^3}+O\left(\frac1{n^4}\right).$$
+Par différence :
+$$u_n-u_{n+1}=\frac1{2n^2}-\frac2{3n^3}+O\left(\frac1{n^4}\right).$$
+
+**Étape 3 — Multiplier par $n^2$.** 
+$$n^2(u_n-u_{n+1})=\frac12-\frac2{3n}+O\left(\frac1{n^2}\right)\longrightarrow\frac12=0{,}5.$$
+
+> **Conclusion.** La limite vaut $\boxed{0.5}$.`,
+    r`**Étape 1 — Vérifier A.** 
+Pour $x\ge1$, l'étude de $g(x)=\ln x-\frac{x^2-1}{2x}$ montre que $g'(x)=-\frac{(x-1)^2}{2x^2}\le0$. Donc $g(x)\le g(1)=0$, soit $\ln x\le\frac{x^2-1}{2x}$. A est vraie.
+
+**Étape 2 — Vérifier B.** 
+Pour $0<x\le1$, la décroissance de $g$ sur $]0\,;\,1]$ donne cette fois $g(x)\ge g(1)=0$. Ainsi $\ln x\ge\frac{x^2-1}{2x}$. B est vraie.
+
+**Étape 3 — Éliminer C et vérifier D.** 
+- C est fausse : $g'(x)=-\frac{(x-1)^2}{2x^2}\le0$, donc $g$ est décroissante, et non croissante, sur son domaine.
+- D : l'égalité $g(x)=0$ signifie $\ln x=\frac{x^2-1}{2x}$. Comme $g' \le0$ avec $g'$ nul seulement en $1$, la fonction $g$ est strictement décroissante et ne s'annule qu'en $x=1$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x\ge1$, $\ln x\le\dfrac{x^2-1}{2x}$. », la proposition B : « Pour tout $x\in]0\,;\,1]$, $\ln x\ge\dfrac{x^2-1}{2x}$. » et la proposition D : « Pour tout $x>0$, l'égalité $\ln x=\dfrac{x^2-1}{2x}$ a lieu si et seulement si $x=1$. ».`,
+    r`**Étape 1 — Utiliser le développement de $\ln(1+x)$.** 
+Pour $x>0$ assez petit, le développement de Taylor-Young de $\ln(1+x)$ en $0$ donne :
+$$\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+o(x^4).$$
+
+**Étape 2 — Retrancher le polynôme.** 
+On en déduit :
+$$\ln(1+x)-\left(x-\frac{x^2}{2}+\frac{x^3}{3}\right)=-\frac{x^4}{4}+o(x^4).$$
+
+**Étape 3 — Diviser par $x^4$.** 
+Pour $x>0$ :
+$$\frac{\ln(1+x)-\left(x-\frac{x^2}{2}+\frac{x^3}{3}\right)}{x^4}=-\frac14+o(1)\longrightarrow-\frac14=-0{,}25.$$
+
+> **Conclusion.** La limite vaut $\boxed{-0.25}$.`,
+    r`**Étape 1 — Développer les deux termes en $h=x-1$.** 
+Posons $h=x-1$, de sorte que $x=1+h$ et $h\to0$. D'une part :
+$$\ln(1+h)=h-\frac{h^2}{2}+\frac{h^3}{3}+O(h^4).$$
+D'autre part :
+$$\frac{x^2-1}{2x}=\frac12\left((1+h)-\frac1{1+h}\right).$$
+Or $\frac1{1+h}=1-h+h^2-h^3+O(h^4)$, donc :
+$$\frac12\left((1+h)-\frac1{1+h}\right)=\frac12\left(2h-h^2+h^3+O(h^4)\right)=h-\frac{h^2}{2}+\frac{h^3}{2}+O(h^4).$$
+
+**Étape 2 — Former $g(1+h)$.** 
+En soustrayant :
+$$g(1+h)=\left(h-\frac{h^2}{2}+\frac{h^3}{3}\right)-\left(h-\frac{h^2}{2}+\frac{h^3}{2}\right)+O(h^4)=-\frac{h^3}{6}+O(h^4).$$
+
+**Étape 3 — Diviser par $h^3$ et conclure.** 
+Pour $h\neq0$ :
+$$\frac{g(1+h)}{h^3}=-\frac16+O(h)\longrightarrow-\frac16.$$
+La limite vaut donc $-\frac16$, soit -1/6.
+
+> **Conclusion.** La limite vaut $-\dfrac16$, c'est-à-dire -1/6.`,
+  ],
+  "tle-logarithme-p10-s4": [
+    r`**Étape 1 — Écrire $x^x$ avec l'exponentielle.** 
+Pour $x>0$ :
+$$x^x=e^{x\ln x}.$$
+La fonction $x\mapsto\ln x$ est dérivable sur $]0\,;\,+\infty[$, donc $x^x$ l'est aussi.
+
+**Étape 2 — Dériver la composée.** 
+En posant $u(x)=x\ln x$, on a $u'(x)=\ln x+x\times\frac1x=\ln x+1$. Donc :
+$$(x^x)'=e^{x\ln x}\times u'(x)=x^x(\ln x+1).$$
+
+**Étape 3 — Éliminer les autres propositions.** 
+- A oublie la dérivée de l'exposant $x$, qui apporte le terme $+1$.
+- C est le résultat d'une application erronée de la formule $(x^n)'=nx^{n-1}$ avec un exposant variable.
+- D ajoute un terme $\frac1x$ qui n'apparaît pas dans la dérivée de $x\ln x$.
+La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x^x(\ln x+1)$ ».`,
+    r`**Étape 1 — Calculer $u'$.** 
+On a $u(x)=x^2+1$, donc :
+$$u'(x)=2x.$$
+Pour tout $x$, $u(x)\ge1>0$, donc $\ln u$ est bien défini et dérivable.
+
+**Étape 2 — Former la dérivée logarithmique.** 
+$$\frac{u'(x)}{u(x)}=\frac{2x}{x^2+1}.$$
+
+**Étape 3 — Évaluer en $x=1$.** 
+$$\frac{u'(1)}{u(1)}=\frac{2\times1}{1^2+1}=\frac22=1.$$
+On vérifie que $u(1)=2>0$, donc le quotient est bien défini. La dérivée logarithmique mesure ici la variation relative de $u$ au voisinage de $1$.
+
+> **Conclusion.** La dérivée logarithmique en $1$ vaut $\boxed{1}$.`,
+    r`**Étape 1 — Passer à l'exponentielle.** 
+Pour $x>0$ :
+$$f(x)=x^{3x}=e^{3x\ln x}.$$
+
+**Étape 2 — Dériver.** 
+La dérivée de l'exposant $3x\ln x$ est :
+$$3\ln x+3x\times\frac1x=3(\ln x+1).$$
+Ainsi :
+$$f'(x)=e^{3x\ln x}\times3(\ln x+1)=3x^{3x}(\ln x+1).$$
+
+**Étape 3 — Conclure.** 
+La dérivée de $f$ sur $]0\,;\,+\infty[$ est donc :
+$$f'(x)=3x^{3x}(\ln x+1).$$
+On vérifie la cohérence avec la formule générale $(u^v)'=u^v(v'\ln u+v\frac{u'}u)$ pour $u(x)=v(x)=x$, qui donne $x^x(\ln x+1)$ lorsque les deux exposants coïncident, et ici le facteur $3$ provient de l'exposant $3x$.
+
+> **Conclusion.** La dérivée est $\boxed{3x^{3x}(\ln x+1)}$, soit $3*x^(3*x)*(ln(x)+1)$.`,
+    r`**Étape 1 — Calculer la dérivée logarithmique.** 
+Pour $u(x)=x^3>0$ sur $]0\,;\,+\infty[$ :
+$$\frac{u'(x)}{u(x)}=\frac{3x^2}{x^3}=\frac3x.$$
+On peut aussi écrire $\frac{u'}u=(\ln u)'=(\ln x^3)'=(3\ln x)'=\frac3x$.
+
+**Étape 2 — Évaluer en $x=1$.** 
+$$\frac{u'(1)}{u(1)}=\frac31=3.$$
+
+**Étape 3 — Vérifier.** 
+On a $u(1)=1$ et $u'(1)=3\times1^2=3$, donc le quotient vaut bien $3$. Le résultat est cohérent avec la formule $u'/u$ pour $u(x)=x^3$.
+
+> **Conclusion.** La dérivée logarithmique en $1$ vaut $\boxed{3}$.`,
+    r`**Étape 1 — Dériver $\ln u$.** 
+Soit $u>0$ dérivable sur un intervalle $I$. La fonction $\ln u$ est définie et dérivable sur $I$, et pour tout $x\in I$ :
+$$(\ln u)'(x)=\frac{u'(x)}{u(x)}.$$
+En effet, la dérivée de $\ln$ est l'inverse et on applique la formule de composition.
+
+**Étape 2 — Interpréter.** 
+La dérivée logarithmique de $u$ est donc exactement $\frac{u'}{u}$. Elle mesure la variation relative de $u$ et intervient dans la formule de dérivation de $u^v$.
+
+**Étape 3 — Conclure.** 
+L'égalité annoncée est la définition même de la dérivée logarithmique. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Écrire $f$ avec l'exponentielle.** 
+Pour $x>1$, $\ln x>0$ et :
+$$f(x)=(\ln x)^x=e^{x\ln(\ln x)}.$$
+
+**Étape 2 — Calculer la dérivée.** 
+La dérivée de l'exposant $x\ln(\ln x)$ vaut :
+$$\ln(\ln x)+x\times\frac{1}{\ln x}\times\frac1x=\ln(\ln x)+\frac1{\ln x}.$$
+Donc :
+$$f'(x)=(\ln x)^x\left(\ln(\ln x)+\frac1{\ln x}\right).$$
+
+**Étape 3 — Évaluer en $x=e$.** 
+On a $\ln e=1$, $\ln(\ln e)=\ln1=0$ et $\frac1{\ln e}=1$. Ainsi $f(e)=1^e=1$ et :
+$$f'(e)=1\times(0+1)=1.$$
+
+> **Conclusion.** On a $f'(e)=\boxed{1}$.`,
+    r`**Étape 1 — Écrire $f(x)=e^{x^2\ln x}$.** 
+Pour $x>0$ :
+$$f(x)=x^{x^2}=e^{x^2\ln x}.$$
+
+**Étape 2 — Dériver l'exposant.** 
+Posons $h(x)=x^2\ln x$. Alors :
+$$h'(x)=2x\ln x+x^2\times\frac1x=2x\ln x+x.$$
+Donc :
+$$f'(x)=e^{x^2\ln x}\times h'(x)=x^{x^2}\left(2x\ln x+x\right).$$
+
+**Étape 3 — Éliminer les autres propositions.** 
+- A utilise $\frac1x$ à la place de $x$, ce qui correspondrait à un exposant $x$.
+- B oublie la dérivée de $x^2$, c'est-à-dire le terme $x$.
+- D utilise $x^2\ln x$ au lieu de $2x\ln x$, confusion entre $v$ et $v'$.
+La proposition C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x^{x^2}\left(2x\ln x+x\right)$ ».`,
+    r`**Étape 1 — Mettre sous forme exponentielle.** 
+Pour $x>-1$ :
+$$f(x)=(1+x)^x=e^{x\ln(1+x)}.$$
+
+**Étape 2 — Dériver.** 
+La dérivée de l'exposant $x\ln(1+x)$ est :
+$$\ln(1+x)+x\times\frac1{1+x}=\ln(1+x)+\frac{x}{1+x}.$$
+En multipliant par $e^{x\ln(1+x)}=(1+x)^x$, on obtient :
+$$f'(x)=(1+x)^x\left(\ln(1+x)+\frac{x}{1+x}\right).$$
+
+**Étape 3 — Conclure.** 
+Cette formule est valable sur $]-1\,;\,+\infty[$ et coïncide avec la formule générale $(u^v)'=u^v\left(v'\ln u+v\frac{u'}u\right)$ pour $u(x)=1+x$ et $v(x)=x$.
+
+> **Conclusion.** La dérivée est $\boxed{(1+x)^x\left(\ln(1+x)+\frac{x}{1+x}\right)}$, soit $(1+x)^x*(ln(1+x)+x/(1+x))$.`,
+    r`**Étape 1 — Calculer la dérivée logarithmique.** 
+Pour $u(x)=x^x=e^{x\ln x}$ :
+$$\frac{u'(x)}{u(x)}=(\ln u)'(x)=(x\ln x)'=\ln x+x\times\frac1x=\ln x+1.$$
+On retrouve bien $u'(x)=x^x(\ln x+1)$.
+
+**Étape 2 — Évaluer en $x=e$.** 
+$$\frac{u'(e)}{u(e)}=\ln e+1=1+1=2.$$
+
+**Étape 3 — Vérifier.** 
+On a $u(e)=e^e$, donc $u'(e)=e^e\times2$, et le quotient par $u(e)$ redonne bien $2$. Le résultat est cohérent.
+
+> **Conclusion.** La dérivée logarithmique en $e$ vaut $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier A.** 
+Si $u>0$ est dérivable, alors $\ln u$ est dérivable et $(\ln u)'=\frac{u'}{u}$ par composition. C'est la définition de la dérivée logarithmique de $u$. A est vraie.
+
+**Étape 2 — Vérifier B et éliminer C.** 
+- B : en écrivant $u^v=e^{v\ln u}$ :
+$$(u^v)'=e^{v\ln u}\left(v'\ln u+v\frac{u'}{u}\right)=u^v\left(v'\ln u+v\frac{u'}{u}\right).$$
+B est vraie.
+- C est fausse : la dérivée de $x^x$ est $x^x(\ln x+1)$, et non $x^x\ln x$.
+
+**Étape 3 — Vérifier D.** 
+Pour $f(x)=x^{\ln x}=e^{(\ln x)^2}$ :
+$$f'(x)=e^{(\ln x)^2}\times2\ln x\times\frac1x=2x^{\ln x}\frac{\ln x}{x}=\frac{2x^{\ln x}\ln x}{x}.$$
+D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La dérivée logarithmique de $u$ est la dérivée de $\ln u$. », la proposition B : « Si $u$ et $v$ sont dérivables avec $u>0$, alors $(u^v)'=u^v\left(v'\ln u+v\dfrac{u'}{u}\right)$. » et la proposition D : « Pour tout $x>0$, $(x^{\ln x})'=\dfrac{2x^{\ln x}\ln x}{x}$. ».`,
+    r`**Étape 1 — Calculer la dérivée.** 
+Pour $x>0$ :
+$$f(x)=x^{\ln x}=e^{(\ln x)^2}.$$
+En dérivant :
+$$f'(x)=e^{(\ln x)^2}\times2\ln x\times\frac1x=\frac{2x^{\ln x}\ln x}{x}.$$
+
+**Étape 2 — Étudier le signe.** 
+Le facteur $2x^{\ln x}/x$ est strictement positif, donc $f'(x)$ a le signe de $\ln x$. Ainsi :
+- $f'(x)<0$ pour $0<x<1$ ;
+- $f'(x)>0$ pour $x>1$ ;
+- $f'(1)=0$.
+
+**Étape 3 — Conclure.** 
+La fonction $f$ est donc strictement décroissante sur $]0\,;\,1]$, puis strictement croissante sur $[1\,;\,+\infty[$. La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $]0\,;\,1]$ ».`,
+    r`**Étape 1 — Utiliser la dérivée de $x^x$.** 
+On a :
+$$f'(x)=x^x(\ln x+1).$$
+
+**Étape 2 — Évaluer en $x=1$.** 
+$$f'(1)=1^1(\ln1+1)=1\times(0+1)=1.$$
+
+**Étape 3 — Vérifier par la dérivée logarithmique.** 
+Pour $f(x)=x^x$, $\frac{f'(x)}{f(x)}=\ln x+1$, donc $f'(1)=f(1)(\ln1+1)=1\times1=1$. Les deux méthodes concordent et donnent la même valeur. On peut aussi vérifier que $f$ est dérivable en $1$ et que le coefficient directeur de la tangente en ce point vaut $1$.
+
+> **Conclusion.** On a $f'(1)=\boxed{1}$.`,
+    r`**Étape 1 — Écrire $f$ comme une exponentielle.** 
+Pour $x>0$ :
+$$f(x)=x^{2\ln x}=e^{2(\ln x)^2}.$$
+
+**Étape 2 — Dériver la composée.** 
+La dérivée de $2(\ln x)^2$ est :
+$$2\times2\ln x\times\frac1x=\frac{4\ln x}{x}.$$
+Donc :
+$$f'(x)=e^{2(\ln x)^2}\times\frac{4\ln x}{x}=x^{2\ln x}\times\frac{4\ln x}{x}.$$
+
+**Étape 3 — Conclure.** 
+Ainsi :
+$$f'(x)=\frac{4x^{2\ln x}\ln x}{x}.$$
+
+> **Conclusion.** La dérivée est $\boxed{\frac{4x^{2\ln x}\ln x}{x}}$, soit $4*x^(2*ln(x))*ln(x)/x$.`,
+    r`**Étape 1 — Dériver deux fois $x^x$.** 
+On a $f(x)=x^x$ et :
+$$f'(x)=x^x(\ln x+1).$$
+En dérivant ce produit :
+$$f''(x)=x^x(\ln x+1)^2+x^x\times\frac1x=x^x\left((\ln x+1)^2+\frac1x\right).$$
+
+**Étape 2 — Évaluer en $x=1$.** 
+$$f''(1)=1^1\left((\ln1+1)^2+\frac11\right)=1\times(1+1)=2.$$
+En effet $f(1)=1$ et $f'(1)=1$.
+
+**Étape 3 — Vérifier.** 
+La formule donne bien $f''(1)=2$, résultat cohérent avec le développement de $x^x$ au voisinage de $1$.
+
+> **Conclusion.** On a $f''(1)=\boxed{2}$.`,
+    r`**Étape 1 — Étudier les variations de $x^x$.** 
+Pour $x>0$, $x^x=e^{x\ln x}$, donc :
+$$(x^x)'=x^x(\ln x+1).$$
+Le signe est celui de $\ln x+1$ : négatif si $0<x<e^{-1}$, positif si $x>e^{-1}$. La fonction décroît donc sur $]0\,;\,1/e]$ et croît sur $[1/e\,;\,+\infty[$. A et B sont vraies.
+
+**Étape 2 — En déduire le minimum.** 
+Le minimum est atteint en $x=e^{-1}$ et vaut :
+$$\left(e^{-1}\right)^{e^{-1}}=e^{-1/e}.$$
+Ainsi $x^x\ge e^{-1/e}$ pour tout $x>0$. C est vraie.
+
+**Étape 3 — Éliminer D.** 
+On a $x^x=e^{x\ln x}$. Or $\lim_{x\to0^+}x\ln x=0$ (croissances comparées), donc :
+$$\lim_{x\to0^+}x^x=e^0=1\neq0.$$
+D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La fonction $x\mapsto x^x$ est strictement décroissante sur $]0\,;\,1/e]$. », la proposition B : « La fonction $x\mapsto x^x$ admet un minimum en $x=\dfrac1e$. » et la proposition C : « Pour tout $x>0$, $x^x\ge e^{-1/e}$. ».`,
+    r`**Étape 1 — Développer le logarithme.** 
+Pour $x>0$ petit :
+$$\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}+O(x^4).$$
+Donc :
+$$\frac{\ln(1+x)}{x}=1-\frac x2+\frac{x^2}{3}+O(x^3).$$
+
+**Étape 2 — Développer l'exponentielle.** 
+Comme $(1+x)^{1/x}=e^{\frac{\ln(1+x)}{x}}$ :
+$$(1+x)^{1/x}=e\times\exp\left(-\frac x2+O(x^2)\right)=e\left(1-\frac x2+O(x^2)\right).$$
+Ainsi :
+$$(1+x)^{1/x}-e=-\frac e2x+O(x^2).$$
+
+**Étape 3 — Diviser par $x$ et conclure.** 
+$$\frac{(1+x)^{1/x}-e}{x}=-\frac e2+O(x)\longrightarrow-\frac e2.$$
+La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\dfrac e2$ ».`,
+    r`**Étape 1 — Poser $g(x)=x^x$.** 
+On a $g(x)=e^{x\ln x}$ et :
+$$g'(x)=x^x(\ln x+1).$$
+Donc $g(1)=1$ et $g'(1)=1$.
+
+**Étape 2 — Dériver $f(x)=x^{g(x)}$.** 
+Pour $x>0$ :
+$$f(x)=x^{x^x}=e^{g(x)\ln x}.$$
+Ainsi :
+$$f'(x)=e^{g(x)\ln x}\left(g'(x)\ln x+g(x)\times\frac1x\right)=f(x)\left(g'(x)\ln x+\frac{g(x)}{x}\right).$$
+
+**Étape 3 — Évaluer en $x=1$.** 
+$$f(1)=1^{1^1}=1, \qquad f'(1)=1\times\left(g'(1)\ln1+\frac{g(1)}1\right)=1\times(0+1)=1.$$
+
+> **Conclusion.** On a $f'(1)=\boxed{1}$.`,
+    r`**Étape 1 — Vérifier A et B.** 
+- A : $x^{\ln x}=e^{(\ln x)^2}$, donc sa dérivée est $e^{(\ln x)^2}\times\frac{2\ln x}{x}=\frac{2x^{\ln x}\ln x}{x}$. A est vraie.
+- B : $(\ln x)^x=e^{x\ln(\ln x)}$. La dérivée de $x\ln(\ln x)$ est $\ln(\ln x)+x\times\frac1{\ln x}\times\frac1x=\ln(\ln x)+\frac1{\ln x}$. Donc la dérivée est $(\ln x)^x\left(\ln(\ln x)+\frac1{\ln x}\right)$. B est vraie.
+
+**Étape 2 — Vérifier C.** 
+Pour $x>0$, $x^x=e^{x\ln x}$. Or $\lim_{x\to0^+}x\ln x=0$ par croissances comparées. Par continuité de l'exponentielle :
+$$\lim_{x\to0^+}x^x=e^0=1.$$
+C est vraie.
+
+**Étape 3 — Éliminer D.** 
+Quand $x\to+\infty$, $\frac{\ln(1+x)}{x}\to0$, donc :
+$$\lim_{x\to+\infty}(1+x)^{1/x}=\lim_{x\to+\infty}e^{\frac{\ln(1+x)}{x}}=e^0=1.$$
+La limite vaut $1$, et non $e$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, la dérivée de $x^{\ln x}$ est $\dfrac{2x^{\ln x}\ln x}{x}$. », la proposition B : « Pour tout $x>1$, la dérivée de $(\ln x)^x$ est $(\ln x)^x\left(\ln(\ln x)+\dfrac1{\ln x}\right)$. » et la proposition C : « $\displaystyle\lim_{x\to0^+}x^x=1$. ».`,
+    r`**Étape 1 — Localiser le minimum.** 
+On a $(x^x)'=x^x(\ln x+1)$ pour $x>0$. La dérivée s'annule lorsque $\ln x+1=0$, soit $x=e^{-1}$. Elle est négative avant et positive après : le minimum est donc atteint en $x=e^{-1}$.
+
+**Étape 2 — Calculer ce minimum.** 
+Sa valeur est :
+$$\left(e^{-1}\right)^{e^{-1}}=e^{-1/e}.$$
+
+**Étape 3 — Donner l'arrondi demandé.** 
+Or $\frac1e\approx0{,}367879$, donc :
+$$e^{-1/e}\approx e^{-0{,}367879}\approx0{,}6922.$$
+À $10^{-3}$ près, le minimum vaut donc $0{,}692$.
+
+> **Conclusion.** Le minimum approché à $10^{-3}$ près est $\boxed{0.692}$.`,
+    r`**Étape 1 — Écrire $f$ sous forme exponentielle.** 
+Pour tout $x\in\mathbb{R}$ :
+$$f(x)=(x^2+1)^{x^2}=e^{x^2\ln(x^2+1)}.$$
+
+**Étape 2 — Dériver l'exposant.** 
+Posons $h(x)=x^2\ln(x^2+1)$. Alors :
+$$h'(x)=2x\ln(x^2+1)+x^2\times\frac{2x}{x^2+1}=2x\ln(x^2+1)+\frac{2x^3}{x^2+1}.$$
+
+**Étape 3 — Conclure.** 
+En multipliant par $f(x)=e^{h(x)}$ :
+$$f'(x)=(x^2+1)^{x^2}\left(2x\ln(x^2+1)+\frac{2x^3}{x^2+1}\right).$$
+
+> **Conclusion.** La dérivée est $\boxed{(x^2+1)^{x^2}\left(2x\ln(x^2+1)+\frac{2x^3}{x^2+1}\right)}$, soit $(x^2+1)^(x^2)*(2*x*ln(x^2+1)+2*x^3/(x^2+1))$.`,
+  ],
+  "tle-exponentielle-p10-s1": [
+    r`**Étape 1 — Reconnaître une limite de référence.**
+Le cours donne $\lim_{x\to0}\frac{\mathrm{e}^x-1}{x}=1$. Cette limite traduit le comportement de l'exponentielle au voisinage de $0$.
+
+**Étape 2 — Justifier par le taux d'accroissement.**
+Pour $x\ne0$, on écrit $\frac{\mathrm{e}^x-1}{x}=\frac{\mathrm{e}^x-\mathrm{e}^0}{x-0}$. C'est le taux d'accroissement de la fonction exponentielle entre $0$ et $x$. Quand $x\to0$, il tend vers le nombre dérivé $\exp'(0)$.
+
+**Étape 3 — Conclure.**
+Comme $\exp'(x)=\mathrm{e}^x$, on a $\exp'(0)=\mathrm{e}^0=1$. La limite cherchée est donc $1$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{1}$.`,
+    r`**Étape 1 — Écrire le développement limité.**
+Quand $x\to0$, le développement limité de $\mathrm{e}^x$ à l'ordre $2$ est $\mathrm{e}^x=1+x+\frac{x^2}{2}+o(x^2)$.
+
+**Étape 2 — Simplifier le quotient.**
+En retranchant $1+x$, on obtient $\mathrm{e}^x-1-x=\frac{x^2}{2}+o(x^2)$. En divisant par $x^2$ pour $x\ne0$, il vient $\frac{\mathrm{e}^x-1-x}{x^2}=\frac12+o(1)$.
+
+**Étape 3 — Conclure.**
+Le quotient tend donc vers $\frac12$, ce qui correspond à la proposition B. Les valeurs $0$, $1$ et $\frac16$ sont incorrectes.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\frac12$ ».`,
+    r`**Étape 1 — Faire apparaître la limite de référence.**
+Pour $x\ne0$, on écrit $\frac{\mathrm{e}^{2x}-1}{x}=2\times\frac{\mathrm{e}^{2x}-1}{2x}$.
+
+**Étape 2 — Changer de variable.**
+On pose $u=2x$. Quand $x\to0$, on a $u\to0$. Or $\lim_{u\to0}\frac{\mathrm{e}^u-1}{u}=1$. Donc $\frac{\mathrm{e}^{2x}-1}{2x}\to1$.
+
+**Étape 3 — Conclure.**
+Par produit par $2$, on obtient $\frac{\mathrm{e}^{2x}-1}{x}\to2\times1=2$. L'égalité proposée est vraie et la réponse est positive. On peut vérifier que le facteur $2$ vient bien du coefficient de $x$ dans l'exposant.
+
+> **Conclusion.** La réponse est « oui » : on a bien $\lim_{x\to0}\frac{\mathrm{e}^{2x}-1}{x}=2$.`,
+    r`**Étape 1 — Faire apparaître la limite de référence.**
+Pour $x\ne0$, on écrit $\frac{\mathrm{e}^{3x}-1}{x}=3\times\frac{\mathrm{e}^{3x}-1}{3x}$.
+
+**Étape 2 — Changer de variable.**
+On pose $u=3x$. Quand $x\to0$, $u\to0$, et la limite de référence donne $\frac{\mathrm{e}^u-1}{u}\to1$.
+
+**Étape 3 — Conclure.**
+Par produit par $3$, on obtient $\frac{\mathrm{e}^{3x}-1}{x}\to3\times1=3$. La limite cherchée est donc $3$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{3}$.`,
+    r`**Étape 1 — Rappeler le développement limité de $\exp$ à l'ordre $2$.**
+Quand $x\to0$, on a $\mathrm{e}^x=1+x+\frac{x^2}{2}+o(x^2)$. Le terme $o(x^2)$ est un reste négligeable devant $x^2$.
+
+**Étape 2 — Identifier les coefficients.**
+Le coefficient de $x$ vaut $1$ et le coefficient de $x^2$ vaut $\frac12$. L'écriture $1+x+\frac{x^2}{2}+o(x^2)$ correspond donc à la proposition C.
+
+**Étape 3 — Conclure.**
+Les propositions A, B et D sont incorrectes : elles oublient le terme en $x$, remplacent $\frac12$ par $1$ ou suppriment le terme en $x$. La bonne réponse est la proposition C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $1+x+\frac{x^2}{2}+o(x^2)$ ».`,
+    r`**Étape 1 — Utiliser le développement limité.**
+Quand $x\to0$, on a $\mathrm{e}^x-1-x=\frac{x^2}{2}+o(x^2)$.
+
+**Étape 2 — Diviser par $x$.**
+Pour $x\ne0$, on écrit $\frac{\mathrm{e}^x-1-x}{x}=\frac{x}{2}+o(x)$. Or $\frac{x}{2}\to0$ et $o(x)\to0$ quand $x\to0$.
+
+**Étape 3 — Conclure.**
+La limite cherchée est donc $0$. On peut aussi remarquer que $\frac{\mathrm{e}^x-1-x}{x}=x\times\frac{\mathrm{e}^x-1-x}{x^2}$, produit de $x\to0$ par un quotient qui tend vers $\frac12$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{0}$.`,
+    r`**Étape 1 — Changer de variable.**
+On pose $u=2x$. Quand $x\to0$, $u\to0$. En remplaçant, $\frac{\mathrm{e}^{2x}-1-2x}{x^2}=\frac{\mathrm{e}^u-1-u}{(u/2)^2}=4\,\frac{\mathrm{e}^u-1-u}{u^2}$.
+
+**Étape 2 — Utiliser la limite de référence.**
+Le cours donne $\lim_{u\to0}\frac{\mathrm{e}^u-1-u}{u^2}=\frac12$. Le quotient étudié tend donc vers $4\times\frac12=2$.
+
+**Étape 3 — Conclure.**
+La limite vaut $2$, ce qui correspond à la proposition C. Les valeurs $\frac12$, $1$ et $4$ sont incorrectes.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2$ ».`,
+    r`**Étape 1 — Rappeler le développement limité.**
+Quand $x\to0$, on a $\mathrm{e}^x=1+x+\frac{x^2}{2}+o(x^2)$, donc $\mathrm{e}^x-1-x=\frac{x^2}{2}+o(x^2)$.
+
+**Étape 2 — Diviser par $x^2$.**
+Pour $x\ne0$, on obtient $\frac{\mathrm{e}^x-1-x}{x^2}=\frac12+o(1)$. Le quotient tend donc vers $\frac12$ et non vers $0$.
+
+**Étape 3 — Conclure.**
+L'égalité proposée est fausse. La réponse à la question posée est négative. On peut vérifier que le terme dominant du numérateur est bien $\frac{x^2}{2}$.
+
+> **Conclusion.** La réponse est « non » : on a $\lim_{x\to0}\frac{\mathrm{e}^x-1-x}{x^2}=\frac12$ et non $0$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A est vraie : c'est la limite de référence $\lim_{x\to0}\frac{\mathrm{e}^x-1}{x}=1$. B est vraie : le développement limité $\mathrm{e}^x=1+x+\frac{x^2}{2}+o(x^2)$ donne, après soustraction de $1+x$ et division par $x^2$, la limite $\frac12$.
+
+**Étape 2 — Vérifier C et réfuter D.**
+C est vraie : c'est l'écriture du développement limité de l'exponentielle à l'ordre $2$ en $0$. D est fausse : la limite vaut $1$ et non $+\infty$.
+
+**Étape 3 — Conclure.**
+Les affirmations A, B et C sont vraies, D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to0}\frac{\mathrm{e}^x-1}{x}=1$ », la proposition B : « $\lim_{x\to0}\frac{\mathrm{e}^x-1-x}{x^2}=\frac12$ » et la proposition C : « $\mathrm{e}^x=1+x+\frac{x^2}{2}+o(x^2)$ quand $x\to0$ ».`,
+    r`**Étape 1 — Mettre le coefficient en évidence.**
+Pour $x\ne0$, on écrit $\frac{\mathrm{e}^{3x}-1}{2x}=\frac{3}{2}\times\frac{\mathrm{e}^{3x}-1}{3x}$.
+
+**Étape 2 — Passer à la limite.**
+Avec $u=3x\to0$, on sait que $\frac{\mathrm{e}^u-1}{u}\to1$. Donc $\frac{\mathrm{e}^{3x}-1}{3x}\to1$ et le quotient étudié tend vers $\frac32\times1=\frac32$.
+
+**Étape 3 — Conclure.**
+La limite vaut $\frac32$, ce qui correspond à la proposition A. Les valeurs $3$, $\frac23$ et $0$ sont incorrectes.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac32$ ».`,
+    r`**Étape 1 — Changer de variable.**
+On pose $u=3x$. Quand $x\to0$, $u\to0$. On écrit $\frac{\mathrm{e}^{3x}-1-3x}{x^2}=9\times\frac{\mathrm{e}^u-1-u}{u^2}$.
+
+**Étape 2 — Utiliser la limite de référence.**
+Quand $u\to0$, $\frac{\mathrm{e}^u-1-u}{u^2}\to\frac12$. Par produit par $9$, le quotient tend vers $9\times\frac12=\frac92$.
+
+**Étape 3 — Conclure.**
+La limite cherchée est $\frac92=4{,}5$. On peut vérifier que le facteur $9$ vient de $x^2=(u/3)^2=\frac{u^2}{9}$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{4{,}5}$.`,
+    r`**Étape 1 — Utiliser le développement limité à l'ordre $3$.**
+Quand $x\to0$, on a $\mathrm{e}^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$.
+
+**Étape 2 — Simplifier le quotient.**
+En retranchant $1+x+\frac{x^2}{2}$, on obtient $\mathrm{e}^x-1-x-\frac{x^2}{2}=\frac{x^3}{6}+o(x^3)$. En divisant par $x^3$ pour $x\ne0$, il vient $\frac16+o(1)$.
+
+**Étape 3 — Conclure.**
+Le quotient tend vers $\frac16$, ce qui correspond à la proposition A. Les valeurs $\frac12$, $0$ et $1$ sont incorrectes.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac16$ ».`,
+    r`**Étape 1 — Reconnaître la limite de référence.**
+Le développement limité $\mathrm{e}^x=1+x+\frac{x^2}{2}+o(x^2)$ donne $\mathrm{e}^x-1-x=\frac{x^2}{2}+o(x^2)$.
+
+**Étape 2 — Diviser par $x^2$.**
+Pour $x\ne0$, on obtient $\frac{\mathrm{e}^x-1-x}{x^2}=\frac12+o(1)$. En passant à la limite quand $x\to0$, on trouve $\frac12$.
+
+**Étape 3 — Conclure.**
+L'égalité proposée est donc vraie, et la réponse est positive. On peut vérifier que le reste $o(x^2)$ divisé par $x^2$ tend bien vers $0$.
+
+> **Conclusion.** La réponse est « oui » : on a bien $\lim_{x\to0}\frac{\mathrm{e}^x-1-x}{x^2}=\frac12$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A est vraie : avec $u=2x$, $\frac{\mathrm{e}^{2x}-1-2x}{x^2}=4\frac{\mathrm{e}^u-1-u}{u^2}\to4\times\frac12=2$. B est vraie : avec $u=3x$, on obtient de même $9\times\frac12=\frac92$.
+
+**Étape 2 — Vérifier C et réfuter D.**
+C est vraie : c'est le développement limité de l'exponentielle à l'ordre $3$ en $0$. D est fausse : la limite vaut $2$ et non $4$, car le facteur provenant du changement de variable est $4$.
+
+**Étape 3 — Conclure.**
+Les affirmations A, B et C sont vraies, D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to0}\frac{\mathrm{e}^{2x}-1-2x}{x^2}=2$ », la proposition B : « $\lim_{x\to0}\frac{\mathrm{e}^{3x}-1-3x}{x^2}=\frac92$ » et la proposition C : « $\mathrm{e}^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$ quand $x\to0$ ».`,
+    r`**Étape 1 — Changer de variable.**
+On pose $u=4x$. Quand $x\to0$, $u\to0$, et $\frac{\mathrm{e}^{4x}-1-4x}{x^2}=16\times\frac{\mathrm{e}^u-1-u}{u^2}$.
+
+**Étape 2 — Passer à la limite.**
+Comme $\frac{\mathrm{e}^u-1-u}{u^2}\to\frac12$, le quotient tend vers $16\times\frac12=8$.
+
+**Étape 3 — Conclure.**
+La limite cherchée est $8$. On peut vérifier que le facteur $16$ est cohérent avec le développement limité : $\mathrm{e}^{4x}-1-4x=\frac{(4x)^2}{2}+o(x^2)=8x^2+o(x^2)$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{8}$.`,
+    r`**Étape 1 — Changer de variable.**
+On pose $u=3x$. Quand $x\to0$, $u\to0$, et $\frac{\mathrm{e}^{3x}-1-3x}{2x^2}=\frac{9}{2}\times\frac{\mathrm{e}^u-1-u}{u^2}$.
+
+**Étape 2 — Passer à la limite.**
+Comme $\frac{\mathrm{e}^u-1-u}{u^2}\to\frac12$, le quotient tend vers $\frac92\times\frac12=\frac94$.
+
+**Étape 3 — Conclure.**
+La limite cherchée est $\frac94=2{,}25$. On peut vérifier directement avec le développement limité : $\mathrm{e}^{3x}-1-3x=\frac{9x^2}{2}+o(x^2)$, puis la division par $2x^2$ donne $\frac94$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{2{,}25}$.`,
+    r`**Étape 1 — Factoriser le numérateur.**
+Pour tout réel $x$, on reconnaît un carré : $\mathrm{e}^{2x}-2\mathrm{e}^x+1=(\mathrm{e}^x-1)^2$. Ainsi, pour $x\ne0$, $\frac{\mathrm{e}^{2x}-2\mathrm{e}^x+1}{x^2}=\left(\frac{\mathrm{e}^x-1}{x}\right)^2$.
+
+**Étape 2 — Passer à la limite.**
+Quand $x\to0$, $\frac{\mathrm{e}^x-1}{x}\to1$. Par continuité de la fonction carré, le carré tend vers $1^2=1$.
+
+**Étape 3 — Conclure.**
+La limite vaut $1$, ce qui correspond à la proposition A. Les valeurs $2$, $0$ et $\frac12$ sont incorrectes.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $1$ ».`,
+    r`**Étape 1 — Factoriser le numérateur.**
+On remarque que $\mathrm{e}^{2x}-2\mathrm{e}^x+1=(\mathrm{e}^x-1)^2$. Pour $x\ne0$, le quotient s'écrit donc $\left(\frac{\mathrm{e}^x-1}{x}\right)^2$.
+
+**Étape 2 — Passer à la limite.**
+Quand $x\to0$, $\frac{\mathrm{e}^x-1}{x}\to1$, donc son carré tend vers $1$. La limite du quotient est bien $1$.
+
+**Étape 3 — Conclure.**
+L'égalité proposée est vraie, et la réponse est positive. On peut vérifier que le quotient est toujours positif, ce qui est cohérent avec une limite égale à $1$.
+
+> **Conclusion.** La réponse est « oui » : on a bien $\lim_{x\to0}\frac{\mathrm{e}^{2x}-2\mathrm{e}^x+1}{x^2}=1$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A est vraie : avec $u=2x$, le quotient vaut $4\frac{\mathrm{e}^u-1-u}{u^2}\to4\times\frac12=2$. B est vraie : avec $u=3x$, le quotient vaut $9\frac{\mathrm{e}^u-1-u}{u^2}\to9\times\frac12=\frac92$.
+
+**Étape 2 — Réfuter C et vérifier D.**
+C est fausse : le développement limité donne $\mathrm{e}^x-1-x=\frac{x^2}{2}+o(x^2)$, donc $\frac{\mathrm{e}^x-1-x}{x^3}=\frac{1}{2x}+o\left(\frac1x\right)$, qui n'a pas de limite finie en $0$. D est vraie : c'est le développement limité de l'exponentielle à l'ordre $3$.
+
+**Étape 3 — Conclure.**
+Les affirmations A, B et D sont vraies, C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to0}\frac{\mathrm{e}^{2x}-1-2x}{x^2}=2$ », la proposition B : « $\lim_{x\to0}\frac{\mathrm{e}^{3x}-1-3x}{x^2}=\frac92$ » et la proposition D : « $\mathrm{e}^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$ quand $x\to0$ ».`,
+    r`**Étape 1 — Changer de variable.**
+On pose $u=6x$. Quand $x\to0$, $u\to0$, et $\frac{\mathrm{e}^{6x}-1-6x}{x^2}=36\times\frac{\mathrm{e}^u-1-u}{u^2}$.
+
+**Étape 2 — Passer à la limite.**
+Comme $\frac{\mathrm{e}^u-1-u}{u^2}\to\frac12$, le quotient tend vers $36\times\frac12=18$.
+
+**Étape 3 — Conclure.**
+La limite cherchée est $18$. On peut vérifier avec le développement limité : $\mathrm{e}^{6x}-1-6x=\frac{(6x)^2}{2}+o(x^2)=18x^2+o(x^2)$, donc le quotient tend vers $18$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{18}$.`,
+  ],
   "tle-logarithme-p9-s0": [
     r`**Étape 1 — Reconnaître la forme $\ln(e^y)$.**
 Pour tout réel $y$, la définition du logarithme népérien comme réciproque de l'exponentielle donne $\ln(e^y)=y$. De plus $e^3>0$, donc l'expression $\ln(e^3)$ a bien un sens.
@@ -10972,1370 +14367,456 @@ On retrouve la valeur usuelle $\log 5\approx 0,6990$ du formulaire.
 
 > **Conclusion.** On a $\log 5\approx\boxed{0.699}$.`,
   ],
-  "tle-logarithme-p10-s0": [
-    r`**Étape 1 — Rappeler la définition intégrale.** 
-Pour tout réel $x>0$, on pose :
-$$\ln x=\int_1^x\frac{dt}{t}.$$
-L'intégrale est bien définie car $t\mapsto\frac1t$ est continue et strictement positive sur $]0\,;\,+\infty[$. Si $0<x<1$, la convention $\int_1^x=-\int_x^1$ donne un résultat négatif.
-
-**Étape 2 — Éliminer les autres propositions.** 
-- A fait intervenir $\int_0^x\frac{dt}{t}$, qui n'est pas défini comme intégrale ordinaire : la fonction $\frac1t$ n'est pas définie en $0$ et son intégrale diverge en $0$.
-- C utilise $\frac1{t^2}$, dont une primitive est $-\frac1t$, et non le logarithme.
-- D utilise $\frac1{1+t}$, dont une primitive est $\ln(1+t)$, ce qui donnerait $\ln(1+x)$, et non $\ln x$.
-
-**Étape 3 — Conclure.** 
-La seule définition correcte est celle de la proposition B.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $\displaystyle\int_1^x \frac{dt}{t}$ ».`,
-    r`**Étape 1 — Utiliser la définition intégrale.** 
-Par définition, pour $x>0$ :
-$$\ln x=\int_1^x\frac{dt}{t}.$$
-On sait de plus que $\ln$ est une primitive de $t\mapsto\frac1t$ sur $]0\,;\,+\infty[$.
-
-**Étape 2 — Calculer l'intégrale.** 
-$$\int_1^e\frac{dt}{t}=\bigl[\ln t\bigr]_1^e=\ln e-\ln1=1-0=1.$$
-
-**Étape 3 — Interpréter.** 
-Pour $x=e>1$, l'intégrale représente l'aire, en unités d'aire, du domaine compris entre l'hyperbole $y=\frac1t$, l'axe des abscisses et les droites $t=1$ et $t=e$. Cette aire vaut exactement $1$ unité d'aire : c'est une façon géométrique de retenir que $\ln e=1$.
-
-> **Conclusion.** On a $\displaystyle\int_1^e\frac{dt}{t}=\boxed{1}$.`,
-    r`**Étape 1 — Se ramener à un logarithme connu.** 
-Par la propriété algébrique $\ln\frac ab=\ln a-\ln b$ :
-$$\ln\frac12=\ln1-\ln2=-\ln2.$$
-
-**Étape 2 — Déterminer le signe.** 
-Comme $2>1$, on a $\ln2>0$ (l'intégrale $\int_1^2\frac{dt}{t}$ est l'aire sous une courbe positive). Donc $-\ln2<0$.
-
-**Étape 3 — Retrouver le signe par l'intégrale.** 
-Avec la convention d'orientation :
-$$\ln\frac12=\int_1^{1/2}\frac{dt}{t}=-\int_{1/2}^1\frac{dt}{t}<0,$$
-car $\frac1t>0$ sur $[\frac12\,;\,1]$. Le logarithme d'un réel de $]0\,;\,1[$ est donc négatif. La proposition B est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition B : « négatif ».`,
-    r`**Étape 1 — Écrire l'intégrale.** 
-On cherche :
-$$\int_1^{e^3}\frac{dt}{t}.$$
-
-**Étape 2 — Utiliser une primitive.** 
-La fonction $\ln$ est une primitive de $t\mapsto\frac1t$ sur $]0\,;\,+\infty[$, donc :
-$$\int_1^{e^3}\frac{dt}{t}=\bigl[\ln t\bigr]_1^{e^3}=\ln(e^3)-\ln1.$$
-
-**Étape 3 — Calculer.** 
-On a $\ln(e^3)=3$ et $\ln1=0$, d'où :
-$$\int_1^{e^3}\frac{dt}{t}=3-0=3.$$
-Géométriquement, pour $x=e^3>1$, l'aire sous l'hyperbole entre $1$ et $e^3$ vaut $3$ unités d'aire.
-
-> **Conclusion.** On a $\displaystyle\int_1^{e^3}\frac{dt}{t}=\boxed{3}$.`,
-    r`**Étape 1 — Se placer dans le cas $x>1$.** 
-Soit $x>1$. La fonction $t\mapsto\frac1t$ est continue et strictement positive sur $[1\,;\,x]$. L'intégrale :
-$$\int_1^x\frac{dt}{t}$$
-est donc l'aire, en unités d'aire, du domaine délimité par la courbe $y=\frac1t$, l'axe des abscisses, la droite $t=1$ et la droite $t=x$.
-
-**Étape 2 — Faire le lien avec le logarithme.** 
-Par définition, cette intégrale est égale à $\ln x$. Ainsi, pour $x>1$, $\ln x$ positif représente bien cette aire.
-
-**Étape 3 — Conclure.** 
-L'affirmation correspond exactement à l'interprétation géométrique de la définition intégrale du logarithme. Elle est donc vraie.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Chercher une primitive de $t\mapsto\frac1t$.** 
-Sur $]0\,;\,+\infty[$, la fonction $t\mapsto\ln t$ a pour dérivée $\frac1t$ : c'est donc une primitive de $t\mapsto\frac1t$.
-
-**Étape 2 — Imposer la condition en $1$.** 
-On vérifie $\ln1=0$. La fonction $t\mapsto\ln t$ est donc la primitive de $t\mapsto\frac1t$ qui s'annule en $1$. C'est l'unique : deux primitives d'une même fonction sur un intervalle diffèrent d'une constante, et la condition $F(1)=0$ fixe cette constante.
-
-**Étape 3 — Éliminer les autres propositions.** 
-- A : la dérivée de $\frac1t$ est $-\frac1{t^2}\neq\frac1t$.
-- B : la dérivée de $e^t$ est $e^t\neq\frac1t$.
-- C : la dérivée de $-\frac1{t^2}$ est $\frac{2}{t^3}\neq\frac1t$.
-
-Seule la proposition D convient.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $t\mapsto \ln t$ ».`,
-    r`**Étape 1 — Identifier une primitive sur $]-\infty\,;\,0[$.** 
-Pour $t<0$, la fonction $t\mapsto\ln\lvert t\rvert$ est dérivable et a pour dérivée $\frac1t$. En effet, en posant $u=-t>0$, $\ln\lvert t\rvert=\ln u$, dont la dérivée en $t$ est $\frac{-1}{u}=\frac1t$. Ainsi :
-$$\int\frac{dt}{t}=\ln\lvert t\rvert+\text{constante}.$$
-
-**Étape 2 — Appliquer la formule entre $-e$ et $-1$.** 
-Les deux bornes sont négatives et la fonction $\frac1t$ est continue sur $[-e\,;\,-1]$ :
-$$\int_{-e}^{-1}\frac{dt}{t}=\bigl[\ln\lvert t\rvert\bigr]_{-e}^{-1}=\ln\lvert-1\rvert-\ln\lvert-e\rvert=\ln1-\ln e=0-1=-1.$$
-
-**Étape 3 — Vérifier le signe.** 
-Sur $[-e\,;\,-1]$, on a $\frac1t\le0$, donc l'intégrale est négative, ce qui est cohérent avec le résultat $-1$.
-
-> **Conclusion.** On a $\displaystyle\int_{-e}^{-1}\frac{dt}{t}=\boxed{-1}$.`,
-    r`**Étape 1 — Se placer sur un intervalle où $\frac1t$ est continue.** 
-La fonction $t\mapsto\frac1t$ est continue sur $]-\infty\,;\,0[$, en particulier sur $[-2\,;\,-1]$. Une primitive sur cet intervalle est $t\mapsto\ln\lvert t\rvert$.
-
-**Étape 2 — Calculer.** 
-$$\int_{-2}^{-1}\frac{dt}{t}=\bigl[\ln\lvert t\rvert\bigr]_{-2}^{-1}=\ln\lvert-1\rvert-\ln\lvert-2\rvert=0-\ln2=-\ln2.$$
-
-**Étape 3 — Éliminer les autres propositions.** 
-Le résultat est négatif, ce qui est cohérent avec $\frac1t<0$ sur $[-2\,;\,-1]$. Numériquement, $-1\approx-1{,}442$. Ainsi $\ln\frac12=-\ln2$ est la valeur exacte : la proposition A est correcte. La proposition B est fausse car elle donne un résultat positif, C confond avec l'intégrale de $\frac1t$ sur un autre intervalle, et D est manifestement trop petit en valeur absolue.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $-\ln 2$ ».`,
-    r`**Étape 1 — Factoriser par la constante $2$.** 
-Par linéarité de l'intégrale :
-$$\int_1^e\frac{2}{t}\,dt=2\int_1^e\frac{dt}{t}.$$
-
-**Étape 2 — Calculer l'intégrale de base.** 
-On sait que $\int_1^e\frac{dt}{t}=\ln e-\ln1=1$. Donc :
-$$\int_1^e\frac{2}{t}\,dt=2\times1=2.$$
-
-**Étape 3 — Vérifier avec une primitive.** 
-Une primitive de $t\mapsto\frac2t$ est $2\ln t$. Ainsi :
-$$\int_1^e\frac2t\,dt=\bigl[2\ln t\bigr]_1^e=2\ln e-2\ln1=2-0=2.$$
-Les deux méthodes donnent le même résultat.
-
-> **Conclusion.** On a $\displaystyle\int_1^e\frac{2}{t}\,dt=\boxed{2}$.`,
-    r`**Étape 1 — Vérifier A.** 
-La fonction $F(x)=\int_1^x\frac{dt}{t}$ est définie pour $x>0$, car l'intégrande $\frac1t$ est continue sur $]0\,;\,+\infty[$. Comme $\frac1t$ est continue, $F$ est dérivable sur $]0\,;\,+\infty[$ et $F'(x)=\frac1x$. A est vraie.
-
-**Étape 2 — Vérifier B et C.** 
-- B : on vient d'obtenir $F'(x)=\frac1x$ pour tout $x>0$. B est vraie.
-- C : en remplaçant $x$ par $1$, l'intégrale porte sur un intervalle réduit à un point : $F(1)=\int_1^1\frac{dt}{t}=0$. C est vraie.
-
-**Étape 3 — Éliminer D.** 
-Pour tout $x>0$, $F'(x)=\frac1x>0$. Une fonction dont la dérivée est strictement positive sur un intervalle est strictement croissante sur cet intervalle. Donc $F$ est strictement croissante, et non décroissante. D est fausse.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $F$ est définie et dérivable sur $]0\,;\,+\infty[$. », la proposition B : « Pour tout $x>0$, $F'(x)=\frac1x$. » et la proposition C : « $F(1)=0$. ».`,
-    r`**Étape 1 — Reconnaître une composée.** 
-Pour $x>0$, on a $G(x)=F(x^2)$ avec :
-$$F(u)=\int_1^u\frac{dt}{t}=\ln u.$$
-La fonction $x\mapsto x^2$ est dérivable sur $]0\,;\,+\infty[$ et à valeurs dans $]0\,;\,+\infty[$, tout comme $F$.
-
-**Étape 2 — Dériver par la formule de composition.** 
-$$G'(x)=F'(x^2)\times(2x)=\frac{1}{x^2}\times2x=\frac{2}{x}.$$
-
-**Étape 3 — Vérifier par une autre méthode.** 
-Comme $x>0$, on a directement :
-$$G(x)=\int_1^{x^2}\frac{dt}{t}=\ln(x^2)=2\ln x,$$
-dont la dérivée est $\frac{2}{x}$. Les deux méthodes concordent : la proposition C est correcte. Les propositions A, B et D ne correspondent pas au résultat.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $\frac{2}{x}$ ».`,
-    r`**Étape 1 — Calculer l'intégrale entre parenthèses.** 
-Par définition intégrale :
-$$\int_1^2\frac{dt}{t}=\ln2-\ln1=\ln2.$$
-
-**Étape 2 — Simplifier l'exponentielle.** 
-On obtient :
-$$\exp\left(3\int_1^2\frac{dt}{t}\right)=\exp(3\ln2)=\exp(\ln 2^3)=\exp(\ln8).$$
-
-**Étape 3 — Conclure.** 
-Comme $\exp(\ln u)=u$ pour tout $u>0$, on obtient $8$. On peut aussi écrire $e^{3\ln2}=(e^{\ln2})^3=2^3=8$.
-
-> **Conclusion.** La valeur cherchée est $\boxed{8}$.`,
-    r`**Étape 1 — Étudier la fonction auxiliaire.** 
-Posons $g(x)=\ln x-x+1$ pour $x>0$. La fonction $g$ est dérivable et :
-$$g'(x)=\frac1x-1=\frac{1-x}{x}.$$
-Ainsi $g'(x)>0$ sur $]0\,;\,1[$ et $g'(x)<0$ sur $]1\,;\,+\infty[$ : $g$ atteint son maximum en $x=1$.
-
-**Étape 2 — Calculer ce maximum.** 
-$$g(1)=\ln1-1+1=0.$$
-Donc $g(x)\le0$ pour tout $x>0$, soit $\ln x\le x-1$, avec égalité seulement en $x=1$.
-
-**Étape 3 — Éliminer les autres propositions.** 
-- B est fausse pour $x\neq1$ (par exemple $\ln2<1$).
-- C est fausse : pour $x>1$, on a $\ln x\ge1-\frac1x$, inégalité renversée.
-- D est fausse car $\ln x$ est positif et bien plus petit que $x$ pour $x$ assez grand.
-La proposition A est donc la seule correcte.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $\ln x\le x-1$ ».`,
-    r`**Étape 1 — Exprimer $G(e)$.** 
-On a :
-$$G(e)=\int_1^{e^2}\frac{dt}{t}.$$
-
-**Étape 2 — Calculer l'intégrale.** 
-Une primitive de $\frac1t$ est $\ln t$, donc :
-$$G(e)=\bigl[\ln t\bigr]_1^{e^2}=\ln(e^2)-\ln1=2-0=2.$$
-
-**Étape 3 — Vérifier avec l'expression de $G$.** 
-Pour tout $x>0$, $G(x)=\ln(x^2)=2\ln x$. En $x=e$, on obtient $G(e)=2\ln e=2\times1=2$. Les deux calculs donnent le même résultat.
-
-> **Conclusion.** On a $G(e)=\boxed{2}$.`,
-    r`**Étape 1 — Vérifier A.** 
-Soient $a,b$ non nuls de même signe. Sur l'intervalle fermé compris entre $a$ et $b$, la fonction $t\mapsto\frac1t$ est continue et admet pour primitive $t\mapsto\ln\lvert t\rvert$. Donc :
-$$\int_a^b\frac{dt}{t}=\ln\lvert b\rvert-\ln\lvert a\rvert.$$
-A est vraie.
-
-**Étape 2 — Vérifier B et D.** 
-- B : $\int_{-e}^{-1}\frac{dt}{t}=\ln1-\ln e=0-1=-1$. B est vraie.
-- D : $\int_1^e\frac{dt}{t}=\ln e-\ln1=1$. D est vraie.
-
-**Étape 3 — Éliminer C.** 
-L'intégrale $\int_{-1}^1\frac{dt}{t}$ ne peut pas être calculée par la formule $\ln\lvert1\rvert-\ln\lvert-1\rvert$ : la fonction $\frac1t$ n'est pas définie en $0$, qui est à l'intérieur de l'intervalle. L'intégrale est en fait impropre et divergente (les aires positives et négatives ne se compensent pas dans le cadre de l'intégrale de Riemann). C est fausse.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tous réels $a,b$ non nuls de même signe, $\displaystyle\int_a^b\frac{dt}{t}=\ln\lvert b\rvert-\ln\lvert a\rvert$. », la proposition B : « $\displaystyle\int_{-e}^{-1}\frac{dt}{t}=-1$. » et la proposition D : « $\displaystyle\int_1^e\frac{dt}{t}=1$. ».`,
-    r`**Étape 1 — Encadrer l'intégrande sur $[1\,;\,x]$.** 
-Soit $x>1$. Pour tout $t\in[1\,;\,x]$, on a $1\le t\le x$, donc en passant aux inverses (strictement positifs) :
-$$\frac1x\le\frac1t\le1.$$
-
-**Étape 2 — Intégrer l'encadrement.** 
-En intégrant sur $[1\,;\,x]$, l'ordre des inégalités est conservé :
-$$\int_1^x\frac1x\,dt\le\int_1^x\frac1t\,dt\le\int_1^x1\,dt.$$
-Or $\int_1^x\frac1x\,dt=\frac{x-1}{x}=1-\frac1x$, $\int_1^x\frac1t\,dt=\ln x$, et $\int_1^x1\,dt=x-1$. D'où :
-$$\frac{x-1}{x}\le\ln x\le x-1.$$
-
-**Étape 3 — Conclure.** 
-C'est exactement l'encadrement de la proposition C. Les autres propositions inversent les bornes ou sont fausses pour $x>1$.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $\frac{x-1}{x}\le\ln x\le x-1$ ».`,
-    r`**Étape 1 — Choisir le changement de variable.** 
-On cherche :
-$$I=\int_1^e\frac{\ln t}{t}\,dt.$$
-Posons $u=\ln t$. La fonction $u$ est dérivable sur $[1\,;\,e]$, avec $du=\frac{dt}{t}$. Les bornes deviennent : si $t=1$, $u=\ln1=0$ ; si $t=e$, $u=\ln e=1$.
-
-**Étape 2 — Transformer l'intégrale.** 
-Ainsi :
-$$I=\int_0^1 u\,du.$$
-
-**Étape 3 — Calculer.** 
-$$I=\left[\frac{u^2}{2}\right]_0^1=\frac12-0=\frac12=0{,}5.$$
-On peut vérifier en dérivant $\frac12(\ln t)^2$ : on retrouve $\frac{\ln t}{t}$, donc cette fonction est une primitive de l'intégrande sur $[1\,;\,e]$.
-
-> **Conclusion.** On a $\displaystyle\int_1^e\frac{\ln t}{t}\,dt=\boxed{0.5}$.`,
-    r`**Étape 1 — Vérifier A.** 
-Pour tout $x>0$, l'échange des bornes change le signe de l'intégrale orientée :
-$$\int_x^1\frac{dt}{t}=-\int_1^x\frac{dt}{t}.$$
-Si $0<x<1$, c'est la convention même de la définition ; si $x>1$, la relation de Chasles appliquée à $1$, $x$ et $1$ donne le même résultat. A est donc vraie.
-
-**Étape 2 — Éliminer B et vérifier C.** 
-- B est fausse : les primitives de $\frac1t$ sur $]0\,;\,+\infty[$ sont les fonctions $t\mapsto\ln t+C$, où $C$ est une constante réelle. Une seule s'annule en $1$ (celle avec $C=0$), mais toutes sont des primitives.
-- C est vraie : avec $t=au$, on a $dt=a\,du$ et $\frac{dt}{t}=\frac{a\,du}{au}=\frac{du}{u}$. Pour $t$ allant de $a$ à $ab$, $u$ va de $1$ à $b$. Donc $\int_a^{ab}\frac{dt}{t}=\int_1^b\frac{du}{u}$.
-
-**Étape 3 — Éliminer D.** 
-Pour $0<x<1$, l'intégrale vaut $\ln x<0$. Elle représente une aire algébrique orientée, négative, et non une aire géométrique positive. D est fausse.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $\displaystyle\int_1^x\frac{dt}{t}=-\int_x^1\frac{dt}{t}$. » et la proposition C : « Pour $a,b>0$, le changement de variable $t=au$ donne $\displaystyle\int_a^{ab}\frac{dt}{t}=\int_1^b\frac{du}{u}$. ».`,
-    r`**Étape 1 — Reconnaître une primitive.** 
-La fonction $t\mapsto\ln\lvert t\rvert$ est une primitive de $t\mapsto\frac1t$ sur $]-\infty\,;\,0[$. Les bornes $-e^2$ et $-e$ sont toutes deux négatives, donc :
-$$\int_{-e^2}^{-e}\frac{dt}{t}=\bigl[\ln\lvert t\rvert\bigr]_{-e^2}^{-e}.$$
-
-**Étape 2 — Calculer.** 
-$$\int_{-e^2}^{-e}\frac{dt}{t}=\ln\lvert-e\rvert-\ln\lvert-e^2\rvert=\ln e-\ln(e^2)=1-2=-1.$$
-
-**Étape 3 — Contrôler le signe.** 
-Sur $[-e^2\,;\,-e]$, $t<0$ donc $\frac1t<0$ : l'intégrale doit être négative, ce qui est bien le cas. On peut aussi vérifier le résultat en posant $u=-t$ : alors $du=-dt$ et $\frac{dt}{t}=\frac{-du}{-u}=\frac{du}{u}$, tandis que les bornes $t=-e^2$ et $t=-e$ donnent $u=e^2$ et $u=e$ ; on obtient donc $\int_{e^2}^{e}\frac{du}{u}=\ln e-\ln(e^2)=-1$, ce qui est cohérent.
-
-> **Conclusion.** On a $\displaystyle\int_{-e^2}^{-e}\frac{dt}{t}=\boxed{-1}$.`,
-    r`**Étape 1 — Vérifier A.** 
-Pour tout $x>0$, la fonction $g(x)=\ln x-x+1$ a pour dérivée $\frac1x-1$, positive sur $]0\,;\,1[$ et négative sur $]1\,;\,+\infty[$. Son maximum est $g(1)=0$, donc $g(x)\le0$, soit $\ln x\le x-1$. A est vraie.
-
-**Étape 2 — Vérifier B.** 
-En appliquant A à $\frac1x>0$ : $\ln\frac1x\le\frac1x-1$, soit $-\ln x\le\frac1x-1$, d'où en multipliant par $-1$ : $\ln x\ge1-\frac1x$. B est vraie.
-
-**Étape 3 — Éliminer C et vérifier D.** 
-- C est fausse pour $0<x<1$. Par exemple en $x=\frac12$, $\ln\frac12\approx-0{,}693$ et $\frac{x^2-1}{2x}=-0{,}75$ : on a $\ln x>\frac{x^2-1}{2x}$, contrairement à l'inégalité annoncée. Plus généralement, l'inégalité $\ln x\le\frac12(x-\frac1x)$ est vraie pour $x\ge1$ et renversée pour $0<x\le1$.
-- D : posons $h(x)=\ln x-\frac12(x-\frac1x)$. Sa dérivée vaut $-\frac{(x-1)^2}{2x^2}\le0$, donc $h$ est décroissante, avec $h(1)=0$. Pour $0<x\le1$, on a $x\le1$, donc $h(x)\ge h(1)=0$, soit $\ln x\ge\frac12(x-\frac1x)$. D est vraie.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $\ln x\le x-1$. », la proposition B : « Pour tout $x>0$, $\ln x\ge 1-\frac1x$. » et la proposition D : « Pour tout $x\in]0\,;\,1]$, $\ln x\ge\frac12\left(x-\frac1x\right)$. ».`,
-  ],
-  "tle-logarithme-p10-s1": [
-    r`**Étape 1 — Rappeler la définition.** 
-Pour $b>0$, $b\neq1$ et $x>0$, le logarithme de base $b$ est défini par :
-$$\log_b x=\frac{\ln x}{\ln b}.$$
-Cette formule permet de tout ramener au logarithme népérien.
-
-**Étape 2 — Éliminer les autres propositions.** 
-- A inverse numérateur et dénominateur : $\frac{\ln b}{\ln x}$ n'est pas la bonne expression.
-- B propose $\ln(bx)=\ln b+\ln x$, qui dépend de $b$ de façon additive et non multiplicative.
-- D propose le produit $\ln x\times\ln b$, qui n'a pas les propriétés attendues.
-
-**Étape 3 — Conclure.** 
-La seule définition correcte est la proposition C.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{\ln x}{\ln b}$ ».`,
-    r`**Étape 1 — Utiliser la définition.** 
-Par définition :
-$$\log_2 8=\frac{\ln8}{\ln2}.$$
-
-**Étape 2 — Simplifier.** 
-Comme $8=2^3$, on a $\ln8=\ln(2^3)=3\ln2$. Donc :
-$$\log_2 8=\frac{3\ln2}{\ln2}=3.$$
-
-**Étape 3 — Vérifier.** 
-On a bien $2^3=8$, ce qui confirme que $\log_2 8=3$. Le logarithme de base $2$ compte l'exposant qu'il faut donner à $2$ pour obtenir $8$. Ainsi, $\log_2 8$ est l'unique réel $t$ vérifiant $2^t=8$ ; cette unicité vient de la stricte croissance de la fonction $t\mapsto2^t$ sur $\mathbb{R}$.
-
-> **Conclusion.** On a $\log_2 8=\boxed{3}$.`,
-    r`**Étape 1 — Se ramener au logarithme népérien.** 
-On écrit :
-$$\log_{1/2}8=\frac{\ln8}{\ln\frac12}.$$
-
-**Étape 2 — Calculer numérateur et dénominateur.** 
-D'une part $\ln8=3\ln2$. D'autre part $\ln\frac12=-\ln2$. Ainsi :
-$$\log_{1/2}8=\frac{3\ln2}{-\ln2}=-3.$$
-
-**Étape 3 — Contrôler.** 
-On vérifie que $\left(\frac12\right)^{-3}=2^3=8$. Le résultat est donc cohérent. La proposition B est la seule correcte.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $-3$ ».`,
-    r`**Étape 1 — Écrire le quotient.** 
-On utilise :
-$$\log_3 81=\frac{\ln81}{\ln3}.$$
-
-**Étape 2 — Simplifier.** 
-Or $81=3^4$, donc $\ln81=4\ln3$, et :
-$$\log_3 81=\frac{4\ln3}{\ln3}=4.$$
-
-**Étape 3 — Vérifier.** 
-En effet $3^4=81$. De façon générale, pour $b>0$, $b\neq1$ et $n\in\mathbb{N}$, $\log_b(b^n)=n$. Ce calcul illustre le fait que le logarithme de base $b$ transforme les puissances de $b$ en exposants : c'est la réciproque de la fonction $t\mapsto b^t$.
-
-> **Conclusion.** On a $\log_3 81=\boxed{4}$.`,
-    r`**Étape 1 — Appliquer la définition.** 
-Pour $b>0$ avec $b\neq1$ :
-$$\log_b b=\frac{\ln b}{\ln b}=1.$$
-
-**Étape 2 — Justifier la validité du quotient.** 
-Le dénominateur $\ln b$ est non nul puisque $b\neq1$. Le quotient est donc bien défini et égal à $1$.
-
-**Étape 3 — Interpréter.** 
-Cela signifie que $b^1=b$ : le logarithme de base $b$ de $b$ vaut $1$. De la même façon, $\log_b 1=\frac{\ln1}{\ln b}=0$, ce qui correspond à $b^0=1$. L'affirmation est vraie. On retiendra que $\log_b$ échange $1$ et $b$ en $0$ et $1$ respectivement, comme toute fonction réciproque de $t\mapsto b^t$.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Utiliser la fonction réciproque.** 
-Pour $b>0$, $b\neq1$, la fonction $x\mapsto\log_b x$ est la réciproque de $y\mapsto b^y$. Donc pour tout réel $y$ :
-$$b^{\log_b y}=y.$$
-
-**Étape 2 — Appliquer à $y=7$ et $b=2$.** 
-On obtient directement :
-$$2^{\log_2 7}=7,$$
-car $\log_2 7$ est l'unique réel $t$ tel que $2^t=7$.
-
-**Étape 3 — Éliminer les autres propositions.** 
-Les valeurs $2$, $\log_2 7$ et $14$ ne conviennent pas : la composée de la fonction exponentielle de base $2$ et de sa réciproque redonne l'entrée. La proposition A est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $7$ ».`,
-    r`**Étape 1 — Écrire avec le logarithme népérien.** 
-On a :
-$$\log_5\frac1{25}=\frac{\ln\frac1{25}}{\ln5}.$$
-
-**Étape 2 — Simplifier.** 
-Or $\frac1{25}=5^{-2}$, donc :
-$$\ln\frac1{25}=\ln(5^{-2})=-2\ln5.$$
-Ainsi :
-$$\log_5\frac1{25}=\frac{-2\ln5}{\ln5}=-2.$$
-
-**Étape 3 — Contrôler.** 
-On vérifie que $5^{-2}=\frac1{25}$. Le résultat $-2$ est cohérent. On peut aussi le lire directement par la réciproque : $\log_5\frac1{25}$ est l'unique réel $t$ tel que $5^t=\frac1{25}=5^{-2}$, donc $t=-2$, par stricte croissance de la fonction $t\mapsto5^t$.
-
-> **Conclusion.** On a $\log_5\dfrac1{25}=\boxed{-2}$.`,
-    r`**Étape 1 — Écrire $\log_b x$ comme un quotient.** 
-Pour $x>0$ :
-$$\log_b x=\frac{\ln x}{\ln b}.$$
-La constante $\frac1{\ln b}$ ne dépend pas de $x$.
-
-**Étape 2 — Dériver.** 
-La dérivée de $\ln x$ est $\frac1x$, donc :
-$$\frac{d}{dx}\left(\frac{\ln x}{\ln b}\right)=\frac1{\ln b}\times\frac1x=\frac1{x\ln b}.$$
-
-**Étape 3 — Éliminer les autres propositions.** 
-La proposition A correspond à la dérivée de $\ln x$ ; B et D sont des expressions sans rapport avec la dérivée d'un quotient logarithmique. La seule dérivée correcte est donc C.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $\frac{1}{x\ln b}$ ».`,
-    r`**Étape 1 — Changer de base.** 
-On écrit chaque logarithme avec le logarithme népérien :
-$$\log_2 3=\frac{\ln3}{\ln2}, \qquad \log_3 4=\frac{\ln4}{\ln3}.$$
-
-**Étape 2 — Multiplier et simplifier.** 
-Le produit vaut :
-$$\log_2 3\times\log_3 4=\frac{\ln3}{\ln2}\times\frac{\ln4}{\ln3}=\frac{\ln4}{\ln2}.$$
-Or $\ln4=\ln(2^2)=2\ln2$, donc :
-$$\frac{\ln4}{\ln2}=2.$$
-
-**Étape 3 — Interpréter.** 
-C'est la formule de changement de base en chaîne : $\log_2 3\times\log_3 4=\log_2 4=2$. Le résultat est bien $2$.
-
-> **Conclusion.** On a $\log_2 3\times\log_3 4=\boxed{2}$.`,
-    r`**Étape 1 — Vérifier A.** 
-En utilisant $\log_b x=\frac{\ln x}{\ln b}$ :
-$$\log_b(xy)=\frac{\ln(xy)}{\ln b}=\frac{\ln x+\ln y}{\ln b}=\frac{\ln x}{\ln b}+\frac{\ln y}{\ln b}=\log_b x+\log_b y.$$
-A est vraie.
-
-**Étape 2 — Vérifier B et C.** 
-- B : de même, $\log_b\frac xy=\frac{\ln x-\ln y}{\ln b}=\log_b x-\log_b y$. B est vraie.
-- C : pour tout $n\in\mathbb{Z}$, $\ln(x^n)=n\ln x$, donc $\log_b(x^n)=\frac{n\ln x}{\ln b}=n\log_b x$. C est vraie.
-
-**Étape 3 — Éliminer D.** 
-Pour $x=y=1$ et $b=2$ par exemple, $\log_2(x+y)=\log_2 2=1$, tandis que $\log_2 1+\log_2 1=0+0=0$. L'égalité annoncée est fausse : le logarithme transforme les produits en sommes, pas les sommes en sommes. D est fausse.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $\log_b(xy)=\log_b x+\log_b y$ », la proposition B : « $\log_b\frac{x}{y}=\log_b x-\log_b y$ » et la proposition C : « $\log_b(x^n)=n\log_b x$ pour tout $n\in\mathbb{Z}$ ».`,
-    r`**Étape 1 — Utiliser le logarithme népérien.** 
-Pour $x>0$ :
-$$\log_{1/3}x=\frac{\ln x}{\ln\frac13}=-\frac{\ln x}{\ln3}.$$
-
-**Étape 2 — Déterminer le sens de variation.** 
-La fonction $x\mapsto\ln x$ est strictement croissante sur $]0\,;\,+\infty[$. En la multipliant par la constante strictement négative $-\frac1{\ln3}$, on obtient une fonction strictement décroissante.
-
-**Étape 3 — Conclure.** 
-La fonction $x\mapsto\log_{1/3}x$ est donc strictement décroissante sur $]0\,;\,+\infty[$. La proposition B est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition B : « strictement décroissante ».`,
-    r`**Étape 1 — Écrire le quotient.** 
-On a :
-$$\log_4 8=\frac{\ln8}{\ln4}.$$
-
-**Étape 2 — Simplifier les puissances.** 
-Comme $8=2^3$ et $4=2^2$ :
-$$\ln8=3\ln2, \qquad \ln4=2\ln2.$$
-Donc :
-$$\log_4 8=\frac{3\ln2}{2\ln2}=\frac32=1{,}5.$$
-
-**Étape 3 — Vérifier.** 
-On a $4^{3/2}=(2^2)^{3/2}=2^3=8$, ce qui confirme le résultat. Ce calcul montre aussi que $\log_4 8$ n'est pas un entier : c'est le nombre $1{,}5$, compris entre $1$ et $2$, ce qui est cohérent avec $4^1=4<8<16=4^2$ et la stricte croissance de $x\mapsto4^x$.
-
-> **Conclusion.** On a $\log_4 8=\boxed{1.5}$.`,
-    r`**Étape 1 — Passer à la forme exponentielle.** 
-L'équation $\log_2 x=-3$ signifie que $x>0$ et :
-$$2^{-3}=x.$$
-
-**Étape 2 — Calculer.** 
-Or $2^{-3}=\frac1{2^3}=\frac18$.
-
-**Étape 3 — Vérifier et éliminer.** 
-On a bien $\frac18>0$ et $\log_2\frac18=\log_2(2^{-3})=-3$. Les valeurs $-8$ et $-\frac18$ sont négatives et exclues du domaine ; $8$ donnerait $\log_2 8=3$. La proposition D est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition D : « $\frac18$ ».`,
-    r`**Étape 1 — Écrire avec le logarithme népérien.** 
-On a :
-$$\log_{1/2}\frac1{16}=\frac{\ln\frac1{16}}{\ln\frac12}.$$
-
-**Étape 2 — Simplifier.** 
-Or $\frac1{16}=2^{-4}$ et $\frac12=2^{-1}$. Donc :
-$$\ln\frac1{16}=-4\ln2, \qquad \ln\frac12=-\ln2.$$
-Ainsi :
-$$\log_{1/2}\frac1{16}=\frac{-4\ln2}{-\ln2}=4.$$
-
-**Étape 3 — Vérifier.** 
-On a $\left(\frac12\right)^4=\frac1{16}$, ce qui confirme le résultat.
-
-> **Conclusion.** On a $\log_{1/2}\dfrac1{16}=\boxed{4}$.`,
-    r`**Étape 1 — Vérifier A.** 
-Si $0<b<1$, alors $\ln b<0$. Pour $0<x<y$, on a $\ln x<\ln y$. En divisant par le nombre négatif $\ln b$, l'inégalité change de sens :
-$$\frac{\ln x}{\ln b}>\frac{\ln y}{\ln b}, \quad\text{c'est-à-dire}\quad \log_b x>\log_b y.$$
-A est vraie.
-
-**Étape 2 — Vérifier B et éliminer C.** 
-- B : si $b>1$, alors $\ln b>0$. Pour $1<x<y$, on a $\ln x<\ln y$, donc en divisant par $\ln b>0$ : $\log_b x<\log_b y$. B est vraie.
-- C est fausse car $\log_b x$ n'est défini que pour $x>0$ : l'écriture $\log_b x$ pour $x\neq0$ n'a pas de sens, et $\log_b(x^2)=2\log_b\lvert x\rvert$ seulement.
-
-**Étape 3 — Vérifier D.** 
-Si $b>1$, le quotient $\frac{\ln x}{\ln b}$ tend vers $+\infty$ quand $x$ tend vers $+\infty$, car $\ln x\to+\infty$ et $\ln b>0$. D est vraie.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $0<b<1$ et $0<x<y$, alors $\log_b x>\log_b y$. », la proposition B : « Si $b>1$ et $1<x<y$, alors $\log_b x<\log_b y$. » et la proposition D : « Si $b>1$, alors $\log_b x$ tend vers $+\infty$ quand $x$ tend vers $+\infty$. ».`,
-    r`**Étape 1 — Encadrer $\log_2 3$.** 
-On compare $3$ à $2^{3/2}$. Comme $2^{3/2}=\sqrt{2^3}=\sqrt8=2\sqrt2\approx2{,}828<3$ et que la fonction $t\mapsto2^t$ est strictement croissante, on a :
-$$\log_2 3>\frac32.$$
-
-**Étape 2 — Encadrer $\log_3 5$.** 
-De même, $3^{3/2}=\sqrt{27}=3\sqrt3\approx5{,}196>5$. La fonction $t\mapsto3^t$ étant strictement croissante :
-$$\log_3 5<\frac32.$$
-
-**Étape 3 — Conclure.** 
-On obtient $\log_3 5<\frac32<\log_2 3$, donc $\log_2 3>\log_3 5$. Le plus grand des deux nombres est $\log_2 3$, ce qui correspond à la proposition A.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $\log_2 3$ ».`,
-    r`**Étape 1 — Exprimer tout dans la base $2$.** 
-Pour $x>0$, on a :
-$$\log_4 x=\frac{\ln x}{\ln4}=\frac{\ln x}{2\ln2}=\frac12\log_2 x.$$
-L'équation devient :
-$$\log_2 x+\frac12\log_2 x=3.$$
-
-**Étape 2 — Résoudre.** 
-$$\frac32\log_2 x=3 \iff \log_2 x=2 \iff x=2^2=4.$$
-
-**Étape 3 — Vérifier.** 
-Pour $x=4$ : $\log_2 4=2$ et $\log_4 4=1$, donc la somme vaut $2+1=3$. La solution $x=4$ est bien dans $]0\,;\,+\infty[$ et est unique.
-
-> **Conclusion.** La solution de l'équation est $\boxed{4}$.`,
-    r`**Étape 1 — Vérifier A.** 
-Pour $x>0$ et $b,c>0$ différents de $1$ :
-$$\log_b x=\frac{\ln x}{\ln b}, \qquad \frac{\log_c x}{\log_c b}=\frac{\frac{\ln x}{\ln c}}{\frac{\ln b}{\ln c}}=\frac{\ln x}{\ln b}.$$
-Les deux expressions sont égales. A est vraie.
-
-**Étape 2 — Vérifier B.** 
-Si $0<b<1$, alors $\ln b<0$. La fonction $x\mapsto\frac{\ln x}{\ln b}$ est le quotient d'une fonction strictement croissante par une constante négative : elle est donc strictement décroissante sur $]0\,;\,+\infty[$. B est vraie.
-
-**Étape 3 — Éliminer C et vérifier D.** 
-- C est fausse car $\log_b$ n'est pas défini en $0$ : son domaine de dérivabilité est $]0\,;\,+\infty[$, pas $[0\,;\,+\infty[$.
-- D : si $b>1$, $\ln b>0$ ; quand $x\to+\infty$, $\ln x\to+\infty$, donc $\log_b x\to+\infty$ ; quand $x\to0^+$, $\ln x\to-\infty$, donc $\log_b x\to-\infty$. D est vraie.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $b,c>0$ différents de $1$ et $x>0$, $\log_b x=\frac{\log_c x}{\log_c b}$. », la proposition B : « Si $0<b<1$, alors $\log_b$ est strictement décroissante sur $]0\,;\,+\infty[$. » et la proposition D : « Si $b>1$, alors $\lim_{x\to+\infty}\log_b x=+\infty$ et $\lim_{x\to0^+}\log_b x=-\infty$. ».`,
-    r`**Étape 1 — Décomposer le produit.** 
-On écrit chaque facteur avec le logarithme népérien :
-$$\log_2 3=\frac{\ln3}{\ln2}, \qquad \log_3 5=\frac{\ln5}{\ln3}, \qquad \log_5 8=\frac{\ln8}{\ln5}.$$
-
-**Étape 2 — Simplifier les produits.** 
-En multipliant :
-$$\log_2 3\times\log_3 5\times\log_5 8=\frac{\ln3}{\ln2}\times\frac{\ln5}{\ln3}\times\frac{\ln8}{\ln5}=\frac{\ln8}{\ln2}.$$
-Les facteurs $\ln3$ et $\ln5$ se simplifient.
-
-**Étape 3 — Calculer.** 
-Or $\ln8=\ln(2^3)=3\ln2$, donc :
-$$\frac{\ln8}{\ln2}=3.$$
-On peut aussi voir ce produit comme $\log_2 3\times\log_3 5\times\log_5 8=\log_2 8=3$.
-
-> **Conclusion.** Le produit vaut $\boxed{3}$.`,
-    r`**Étape 1 — Vérifier A et C.** 
-- A : c'est la formule de changement de base :
-$$\log_b x=\frac{\ln x}{\ln b}=\frac{\log_c x}{\log_c b},$$
-car $\log_c x=\frac{\ln x}{\ln c}$ et $\log_c b=\frac{\ln b}{\ln c}$. A est vraie.
-- C : pour $x,y>0$, $\log_b(xy)=\frac{\ln x+\ln y}{\ln b}=\log_b x+\log_b y$. C est vraie.
-
-**Étape 2 — Éliminer B.** 
-Pour $x=y=1$ et $b=2$ : $\log_2(x+y)=\log_2 2=1$, tandis que $\log_2 1+\log_2 1=0$. L'égalité $\log_b(x+y)=\log_b x+\log_b y$ est donc fausse en général. B est fausse.
-
-**Étape 3 — Vérifier D.** 
-Pour $x>0$ :
-$$\log_b\frac1x=\frac{\ln\frac1x}{\ln b}=\frac{-\ln x}{\ln b}=-\log_b x.$$
-D est vraie.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $\log_b x=\frac{\ln x}{\ln b}$. », la proposition C : « Pour tous $x,y>0$, $\log_b(xy)=\log_b x+\log_b y$. » et la proposition D : « Pour tout $x>0$, $\log_b\frac1x=-\log_b x$. ».`,
-  ],
-  "tle-logarithme-p10-s2": [
-    r`**Étape 1 — Poser $u_n=x^{1/n}-1$.** 
-Soit $x>0$. Comme $x^{1/n}=e^{(\ln x)/n}$ et que $\frac{\ln x}{n}\to0$, on a $x^{1/n}\to e^0=1$, donc $u_n\to0$.
-
-**Étape 2 — Relier $u_n$ au logarithme.** 
-On a $1+u_n=x^{1/n}$, donc en prenant le logarithme :
-$$n\ln(1+u_n)=\ln x.$$
-Ainsi :
-$$n u_n=\ln x\times\frac{u_n}{\ln(1+u_n)}=\ln x\times\frac{1}{\dfrac{\ln(1+u_n)}{u_n}}.$$
-
-**Étape 3 — Passer à la limite.** 
-Comme $u_n\to0$, on sait que $\dfrac{\ln(1+u_n)}{u_n}\to1$. Donc $n u_n\to\ln x\times1=\ln x$. C'est exactement la proposition A.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $\displaystyle\lim_{n\to+\infty} n\left(x^{1/n}-1\right)$ ».`,
-    r`**Étape 1 — Identifier $x$.** 
-On applique la limite fine $\displaystyle\lim_{n\to+\infty} n\left(x^{1/n}-1\right)=\ln x$ avec $x=e^5$.
-
-**Étape 2 — Calculer le logarithme.** 
-On obtient :
-$$\lim_{n\to+\infty} n\left((e^5)^{1/n}-1\right)=\ln(e^5)=5.$$
-
-**Étape 3 — Vérifier directement.** 
-En effet $(e^5)^{1/n}=e^{5/n}$. Pour $n$ grand, $e^{5/n}-1\sim\frac5n$, donc $n(e^{5/n}-1)\to5$. Le résultat est cohérent.
-
-> **Conclusion.** On a $\displaystyle\lim_{n\to+\infty} n\left((e^5)^{1/n}-1\right)=\boxed{5}$.`,
-    r`**Étape 1 — Appliquer la seconde limite fine.** 
-Pour tout réel $x$ :
-$$\lim_{n\to+\infty}\left(1+\frac{x}{n}\right)^n=e^x.$$
-Ici $x=2$, donc la limite cherchée est $e^2$.
-
-**Étape 2 — Justifier par le logarithme.** 
-Pour $n$ assez grand :
-$$\ln\left(1+\frac2n\right)^n=n\ln\left(1+\frac2n\right)=2\times\frac{\ln\left(1+\frac2n\right)}{\frac2n}.$$
-Comme $\frac2n\to0$ et $\frac{\ln(1+u)}u\to1$, ce logarithme tend vers $2$. La continuité de l'exponentielle donne la limite $e^2$.
-
-**Étape 3 — Éliminer les autres propositions.** 
-$e$ correspondrait à $x=1$, $2e$ n'est pas une puissance de $e$ de la bonne forme, et $1$ serait la limite pour $x=0$. La proposition C est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $e^2$ ».`,
-    r`**Étape 1 — Se ramener à la limite fine.** 
-On écrit :
-$$\left(1+\frac{1}{2n}\right)^{4n}=\left[\left(1+\frac{1}{2n}\right)^n\right]^4.$$
-Posons $x=\frac12$ : en effet $\frac{1}{2n}=\frac{x}{n}$.
-
-**Étape 2 — Passer à la limite.** 
-D'après la seconde limite fine :
-$$\lim_{n\to+\infty}\left(1+\frac{1/2}{n}\right)^n=e^{1/2}.$$
-La fonction $t\mapsto t^4$ étant continue, on obtient :
-$$\lim_{n\to+\infty}\left(1+\frac{1}{2n}\right)^{4n}=\left(e^{1/2}\right)^4=e^2.$$
-
-**Étape 3 — Conclure.** 
-La limite demandée est donc $e^2$, qui s'écrit aussi sous la forme exp(2).
-
-> **Conclusion.** La limite est $e^2$, soit exp(2).`,
-    r`**Étape 1 — Appliquer la formule avec $x=-1$.** 
-Pour tout réel $x$ :
-$$\lim_{n\to+\infty}\left(1+\frac{x}{n}\right)^n=e^x.$$
-En choisissant $x=-1$, on obtient :
-$$\lim_{n\to+\infty}\left(1-\frac1n\right)^n=e^{-1}.$$
-
-**Étape 2 — Vérifier par le logarithme.** 
-Le logarithme du terme général vaut :
-$$n\ln\left(1-\frac1n\right)=(-1)\times\frac{\ln\left(1-\frac1n\right)}{-\frac1n}\longrightarrow(-1)\times1=-1.$$
-Après exponentiation, la limite est bien $e^{-1}$.
-
-**Étape 3 — Conclure.** 
-L'égalité annoncée est exacte. L'affirmation est vraie.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Utiliser la formule générale.** 
-Pour $x>0$ :
-$$\lim_{n\to+\infty} n\left(x^{1/n}-1\right)=\ln x.$$
-Ici $x=e^{-3}$.
-
-**Étape 2 — Calculer.** 
-On obtient :
-$$\lim_{n\to+\infty} n\left((e^{-3})^{1/n}-1\right)=\ln(e^{-3})=-3.$$
-
-**Étape 3 — Contrôler.** 
-Comme $(e^{-3})^{1/n}=e^{-3/n}$, on a $e^{-3/n}-1\sim-\frac3n$, donc $n(e^{-3/n}-1)\to-3$. Le signe négatif est cohérent.
-
-> **Conclusion.** La limite vaut $\boxed{-3}$.`,
-    r`**Étape 1 — Se ramener à la limite fine.** 
-On écrit :
-$$\left(1+\frac3n\right)^{2n}=\left[\left(1+\frac3n\right)^n\right]^2.$$
-
-**Étape 2 — Calculer la limite interne.** 
-Avec $x=3$, la seconde limite fine donne :
-$$\lim_{n\to+\infty}\left(1+\frac3n\right)^n=e^3.$$
-Par continuité de $t\mapsto t^2$ :
-$$\lim_{n\to+\infty}\left(1+\frac3n\right)^{2n}=\left(e^3\right)^2=e^6.$$
-
-**Étape 3 — Conclure.** 
-La limite est $e^6$, ce qui correspond à la proposition B. Les autres valeurs $e^3$, $e^2$ et $e^9$ ne conviennent pas.
-
-> **Conclusion.** La bonne réponse est la proposition B : « $e^6$ ».`,
-    r`**Étape 1 — Appliquer la formule.** 
-Pour $x=-2$ :
-$$\lim_{n\to+\infty}\left(1-\frac2n\right)^n=e^{-2}.$$
-
-**Étape 2 — Justifier par le logarithme.** 
-$$\ln\left(1-\frac2n\right)^n=n\ln\left(1-\frac2n\right)=(-2)\times\frac{\ln\left(1-\frac2n\right)}{-\frac2n}\longrightarrow-2.$$
-L'exponentielle étant continue, le terme initial tend vers $e^{-2}$.
-
-**Étape 3 — Conclure.** 
-La limite demandée est $e^{-2}$, soit exp(-2).
-
-> **Conclusion.** La limite est $e^{-2}$, soit exp(-2).`,
-    r`**Étape 1 — Vérifier A et B.** 
-- A : c'est la première limite fine démontrée dans le cours, valable pour tout $x>0$ : $n(x^{1/n}-1)\to\ln x$. A est vraie.
-- B : c'est la seconde limite fine, valable pour tout réel $x$ : $(1+x/n)^n\to e^x$. B est vraie.
-
-**Étape 2 — Éliminer C.** 
-Considérons $x_n=1+\frac1n$. Alors $\left(1+\frac1n\right)^{1/n}=x_n^{1/n}$, et d'après l'équivalent $x_n^{1/n}-1\sim\frac{\ln x_n}{n}$. Donc :
-$$n\left(\left(1+\frac1n\right)^{1/n}-1\right)\sim\ln\left(1+\frac1n\right)\longrightarrow0.$$
-La limite est $0$, et non $1$. C est fausse.
-
-**Étape 3 — Vérifier D.** 
-$$\left(1+\frac1n\right)^{n+1}=\left(1+\frac1n\right)^n\times\left(1+\frac1n\right)\longrightarrow e\times1=e.$$
-D est vraie.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $\displaystyle\lim_{n\to+\infty} n\left(x^{1/n}-1\right)=\ln x$. », la proposition B : « Pour tout réel $x$, $\displaystyle\lim_{n\to+\infty}\left(1+\frac{x}{n}\right)^n=e^x$. » et la proposition D : « $\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{n+1}=e$. ».`,
-    r`**Étape 1 — Calculer $L$.** 
-On a :
-$$\left(1+\frac1n\right)^{3n}=\left[\left(1+\frac1n\right)^n\right]^3.$$
-Comme $\left(1+\frac1n\right)^n\to e$, on obtient $L=e^3$.
-
-**Étape 2 — Prendre le logarithme.** 
-$$\ln L=\ln(e^3)=3.$$
-
-**Étape 3 — Vérifier.** 
-Directement, $\ln\left(1+\frac1n\right)^{3n}=3n\ln\left(1+\frac1n\right)\to3$, donc $\ln L=3$. Les deux méthodes concordent.
-
-> **Conclusion.** On a $\ln L=\boxed{3}$.`,
-    r`**Étape 1 — Écrire $x^{1/n}$ avec l'exponentielle.** 
-Pour $x>0$ :
-$$x^{1/n}=e^{\frac{\ln x}{n}}.$$
-Posons $u=\frac{\ln x}{n}$. Lorsque $n\to+\infty$, $u\to0$.
-
-**Étape 2 — Utiliser l'équivalent de $e^u-1$.** 
-On sait que $e^u-1\sim u$ quand $u\to0$. Donc :
-$$x^{1/n}-1=e^u-1\sim u=\frac{\ln x}{n}.$$
-Ainsi $x^{1/n}-1$ est équivalent à $\dfrac{\ln x}{n}$.
-
-**Étape 3 — Conclure.** 
-C'est la proposition A. Les propositions B, C et D ne correspondent pas au comportement asymptotique correct.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{\ln x}{n}$ ».`,
-    r`**Étape 1 — Mettre sous forme exponentielle.** 
-Pour $n$ assez grand, $1+\frac2n>0$, donc :
-$$\left(1+\frac2n\right)^{1/n}=\exp\left(\frac{1}{n}\ln\left(1+\frac2n\right)\right).$$
-
-**Étape 2 — Donner un équivalent de l'exposant.** 
-Comme $\ln(1+u)\sim u$ en $0$ et $\frac2n\to0$ :
-$$\ln\left(1+\frac2n\right)\sim\frac2n,$$
-d'où :
-$$\frac1n\ln\left(1+\frac2n\right)\sim\frac{2}{n^2}\longrightarrow0.$$
-Ainsi $\left(1+\frac2n\right)^{1/n}-1\sim\dfrac{2}{n^2}$.
-
-**Étape 3 — Multiplier par $n$.** 
-$$n\left(\left(1+\frac2n\right)^{1/n}-1\right)\sim n\times\frac{2}{n^2}=\frac2n\longrightarrow0.$$
-La limite est donc $0$.
-
-> **Conclusion.** La limite vaut $\boxed{0}$.`,
-    r`**Étape 1 — Développer l'exposant.** 
-Écrivons :
-$$\left(1+\frac2n\right)^{1/n}=\exp\left(\frac1n\ln\left(1+\frac2n\right)\right).$$
-Pour $n$ grand, $\ln\left(1+\frac2n\right)=\frac2n+O\left(\frac1{n^2}\right)$. Donc :
-$$\frac1n\ln\left(1+\frac2n\right)=\frac{2}{n^2}+O\left(\frac1{n^3}\right).$$
-
-**Étape 2 — Utiliser $e^u-1\sim u$.** 
-Posons $u_n=\frac1n\ln\left(1+\frac2n\right)$. Alors $u_n\sim\frac{2}{n^2}$ et :
-$$\left(1+\frac2n\right)^{1/n}-1=e^{u_n}-1\sim u_n\sim\frac{2}{n^2}.$$
-
-**Étape 3 — Multiplier par $n^2$.** 
-$$n^2\left(\left(1+\frac2n\right)^{1/n}-1\right)\longrightarrow2.$$
-La proposition C est donc correcte.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $2$ ».`,
-    r`**Étape 1 — Appliquer la seconde limite fine.** 
-Pour tout réel $a$ :
-$$\lim_{n\to+\infty}\left(1+\frac{a}{n}\right)^n=e^a.$$
-L'hypothèse donne donc $e^a=e^{-4}$.
-
-**Étape 2 — Identifier $a$.** 
-La fonction exponentielle est strictement croissante sur $\mathbb{R}$, donc injective :
-$$e^a=e^{-4}\iff a=-4.$$
-
-**Étape 3 — Vérifier.** 
-Pour $a=-4$, on obtient bien $\left(1-\frac4n\right)^n\to e^{-4}$. La valeur $a=-4$ est l'unique solution.
-
-> **Conclusion.** On a $a=\boxed{-4}$.`,
-    r`**Étape 1 — Vérifier A.** 
-On écrit :
-$$\left(1+\frac2n\right)^{n/2}=\left[\left(1+\frac2n\right)^n\right]^{1/2}.$$
-Comme $\left(1+\frac2n\right)^n\to e^2$, on obtient $\left(e^2\right)^{1/2}=e$. A est vraie.
-
-**Étape 2 — Vérifier B et C.** 
-- B : avec $x=e^2>0$, la limite $n(x^{1/n}-1)\to\ln x$ donne $\ln(e^2)=2$. B est vraie.
-- C : posons $x_n=\left(1+\frac1n\right)^n>0$. Alors $n(x_n^{1/n}-1)\sim\ln x_n=n\ln\left(1+\frac1n\right)\to1$. C est vraie.
-
-**Étape 3 — Éliminer D.** 
-En appliquant la formule avec $x=-3$ :
-$$\lim_{n\to+\infty}\left(1-\frac3n\right)^n=e^{-3}\neq e^3.$$
-D est fausse.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $\displaystyle\lim_{n\to+\infty}\left(1+\frac2n\right)^{n/2}=e$. », la proposition B : « $\displaystyle\lim_{n\to+\infty} n\left((e^2)^{1/n}-1\right)=2$. » et la proposition C : « $\displaystyle\lim_{n\to+\infty} n\left(\left(\left(1+\frac1n\right)^n\right)^{1/n}-1\right)=1$. ».`,
-    r`**Étape 1 — Développer le logarithme.** 
-Pour $t=\frac1n$, le développement de $\ln(1+t)$ donne :
-$$\ln\left(1+\frac1n\right)=\frac1n-\frac1{2n^2}+\frac1{3n^3}+O\left(\frac1{n^4}\right).$$
-En multipliant par $n$ :
-$$n\ln\left(1+\frac1n\right)=1-\frac1{2n}+\frac1{3n^2}+O\left(\frac1{n^3}\right).$$
-
-**Étape 2 — Développer l'exponentielle.** 
-Ainsi :
-$$\left(1+\frac1n\right)^n=\exp\left(1-\frac1{2n}+O\left(\frac1{n^2}\right)\right)=e\left(1-\frac1{2n}+O\left(\frac1{n^2}\right)\right).$$
-Donc :
-$$\left(1+\frac1n\right)^n-e=e\left(-\frac1{2n}+O\left(\frac1{n^2}\right)\right).$$
-
-**Étape 3 — Multiplier par $n$ et conclure.** 
-$$n\left(\left(1+\frac1n\right)^n-e\right)=e\left(-\frac12+O\left(\frac1n\right)\right)\longrightarrow-\frac e2.$$
-La proposition A est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $-\dfrac e2$ ».`,
-    r`**Étape 1 — Développer $n\ln\left(1+\frac1n\right)$.** 
-Comme ci-dessus :
-$$n\ln\left(1+\frac1n\right)=1-\frac1{2n}+\frac1{3n^2}+O\left(\frac1{n^3}\right).$$
-Donc :
-$$n\ln\left(1+\frac1n\right)-1=-\frac1{2n}+\frac1{3n^2}+O\left(\frac1{n^3}\right).$$
-
-**Étape 2 — Multiplier par $n$.** 
-$$n\left(n\ln\left(1+\frac1n\right)-1\right)=-\frac12+\frac1{3n}+O\left(\frac1{n^2}\right).$$
-
-**Étape 3 — Passer à la limite.** 
-Les termes en $\frac1n$ et $\frac1{n^2}$ tendent vers $0$, donc la limite vaut $-\frac12=-0{,}5$.
-
-> **Conclusion.** La limite vaut $\boxed{-0.5}$.`,
-    r`**Étape 1 — Vérifier A.** 
-Le développement établi précédemment donne :
-$$\left(1+\frac1n\right)^n=e\left(1-\frac1{2n}+O\left(\frac1{n^2}\right)\right).$$
-Ainsi $n\left(\left(1+\frac1n\right)^n-e\right)\to-\frac e2$. A est vraie.
-
-**Étape 2 — Vérifier B.** 
-On a :
-$$\ln\left(\left(1+\frac1n\right)^{n^2}e^{-n}\right)=n^2\ln\left(1+\frac1n\right)-n.$$
-Or $n^2\ln\left(1+\frac1n\right)=n-\frac12+\frac1{3n}+O\left(\frac1{n^2}\right)$. Donc le logarithme tend vers $-\frac12$, et l'expression tend vers $e^{-1/2}$. B est vraie.
-
-**Étape 3 — Éliminer C et vérifier D.** 
-- C est fausse : la limite de $n\left(\left(1+\frac1n\right)^n-e\right)$ vaut $-\frac e2$, et non $0$.
-- D : pour $x>0$, $x^{1/n}-1\sim\frac{\ln x}{n}$, donc $n^2(x^{1/n}-1)\sim n\ln x\to+\infty$. D est vraie.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $\displaystyle\lim_{n\to+\infty} n\left(\left(1+\frac1n\right)^n-e\right)=-\dfrac e2$. », la proposition B : « $\displaystyle\lim_{n\to+\infty}\left(1+\frac1n\right)^{n^2}e^{-n}=e^{-1/2}$. » et la proposition D : « Pour tout $x>0$, $\displaystyle\lim_{n\to+\infty} n^2\left(x^{1/n}-1\right)=+\infty$. ».`,
-    r`**Étape 1 — Prendre le logarithme de $L$.** 
-On a :
-$$\ln\left(\left(1+\frac1n\right)^{n^2}e^{-n}\right)=n^2\ln\left(1+\frac1n\right)-n.$$
-
-**Étape 2 — Développer.** 
-Or :
-$$n^2\ln\left(1+\frac1n\right)=n^2\left(\frac1n-\frac1{2n^2}+\frac1{3n^3}+O\left(\frac1{n^4}\right)\right)=n-\frac12+\frac1{3n}+O\left(\frac1{n^2}\right).$$
-Donc :
-$$n^2\ln\left(1+\frac1n\right)-n=-\frac12+\frac1{3n}+O\left(\frac1{n^2}\right)\longrightarrow-\frac12.$$
-
-**Étape 3 — Conclure.** 
-Ainsi $\ln L=-\frac12$, et $L=e^{-1/2}$. On a bien $\ln L=-0{,}5$.
-
-> **Conclusion.** On a $\ln L=\boxed{-0.5}$.`,
-    r`**Étape 1 — Calculer chaque facteur.** 
-D'une part :
-$$\left(1+\frac3n\right)^{2n}=\left[\left(1+\frac3n\right)^n\right]^2\longrightarrow\left(e^3\right)^2=e^6.$$
-D'autre part :
-$$\left(1-\frac1n\right)^n\longrightarrow e^{-1}.$$
-
-**Étape 2 — Multiplier les limites.** 
-Les deux suites convergent, donc leur produit converge vers le produit des limites :
-$$\left(1+\frac3n\right)^{2n}\left(1-\frac1n\right)^n\longrightarrow e^6\times e^{-1}=e^5.$$
-
-**Étape 3 — Conclure.** 
-La limite cherchée est $e^5$, c'est-à-dire exp(5).
-
-> **Conclusion.** La limite est $e^5$, soit exp(5).`,
-  ],
-  "tle-logarithme-p10-s3": [
-    r`**Étape 1 — Rappeler l'encadrement du cours.** 
-Pour tout réel $x\ge0$, l'encadrement fin de $\ln(1+x)$ est :
-$$x-\frac{x^2}{2}\le\ln(1+x)\le x-\frac{x^2}{2}+\frac{x^3}{3}.$$
-Il s'obtient en intégrant deux fois l'inégalité $1-t\le\frac1{1+t}\le1-t+t^2$ sur $[0\,;\,x]$.
-
-**Étape 2 — Éliminer les autres propositions.** 
-- B inverse les deux bornes, ce qui est faux dès que $x>0$ puisque $\frac{x^3}{3}>0$.
-- C donne $\ln(1+x)\ge x$ : c'est faux pour $x>0$, car $\ln(1+x)<x$.
-- D affirme $\ln(1+x)\le x-\frac{x^2}{2}$ : pour $x>0$, le vrai encadrement donne au contraire $\ln(1+x)\ge x-\frac{x^2}{2}$.
-
-**Étape 3 — Conclure.** 
-La seule proposition correcte est la proposition A.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $x-\dfrac{x^2}{2}\le\ln(1+x)\le x-\dfrac{x^2}{2}+\dfrac{x^3}{3}$ ».`,
-    r`**Étape 1 — Remplacer $x$ par $2$.** 
-L'encadrement $1-\frac1x\le\ln x$ donne, pour $x=2$ :
-$$1-\frac12\le\ln2.$$
-
-**Étape 2 — Calculer la borne.** 
-$$1-\frac12=\frac12=0{,}5.$$
-
-**Étape 3 — Interpréter.** 
-La borne inférieure vaut donc $0{,}5$, et l'encadrement s'écrit $0{,}5\le\ln2\le2-1=1$. On sait en effet que $\ln2\approx0{,}693$, bien compris entre $0{,}5$ et $1$.
-
-> **Conclusion.** La borne inférieure vaut $\boxed{0.5}$.`,
-    r`**Étape 1 — Rappeler la borne fine.** 
-Pour $x\ge1$, le cours donne :
-$$\ln x\le\frac12\left(x-\frac1x\right)=\frac{x^2-1}{2x}.$$
-Cette inégalité est plus fine que $\ln x\le x-1$ loin de $1$.
-
-**Étape 2 — Justifier cette borne.** 
-Posons $g(x)=\ln x-\frac12\left(x-\frac1x\right)$. Alors :
-$$g'(x)=\frac1x-\frac12\left(1+\frac1{x^2}\right)=-\frac{(x-1)^2}{2x^2}\le0.$$
-La fonction $g$ est donc décroissante, avec $g(1)=0$. Pour $x\ge1$, on a $g(x)\le g(1)=0$, d'où l'inégalité.
-
-**Étape 3 — Éliminer les autres propositions.** 
-- A est fausse en $x=2$ : $\ln2\approx0{,}693>0{,}5$.
-- C et D donnent des majorants négatifs ou trop petits sur $]1\,;\,+\infty[$.
+  "tle-exponentielle-p11-s4": [
+    r`**Étape 1 — Se rappeler le comportement de l'exponentielle en $-\infty$.**
+La fonction exponentielle est strictement croissante et positive sur $\mathbb{R}$. Lorsque $x$ devient très négatif, $e^{x}$ devient très petit, tout en restant strictement positif.
+
+**Étape 2 — Conclure sur la limite.**
+Ainsi
+$$\lim_{x\to-\infty}e^{x}=0.$$
+La droite d'équation $y=0$, c'est-à-dire l'axe des abscisses, est une asymptote à la courbe en $-\infty$.
+
+**Étape 3 — Choisir la proposition.**
+La proposition A est correcte. Les valeurs $+\infty$, $-\infty$ et $1$ ne conviennent pas.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0$ ».`,
+    r`**Étape 1 — Reconnaître un taux d'accroissement.**
+Le quotient $\dfrac{e^{x}-1}{x}$ s'écrit $\dfrac{e^{x}-e^{0}}{x-0}$. C'est le taux d'accroissement de la fonction exponentielle entre $0$ et $x$.
+
+**Étape 2 — Utiliser le nombre dérivé en $0$.**
+Quand $x$ tend vers $0$, ce taux tend vers $f'(0)=e^{0}=1$.
+
+**Étape 3 — Conclure.**
+La limite demandée vaut donc $1$. C'est aussi la pente de la tangente à la courbe en $0$, d'équation $y=1+x$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{1}$.`,
+    r`**Étape 1 — Rappeler le comportement en $+\infty$.**
+La fonction exponentielle est strictement croissante et elle prend des valeurs aussi grandes que l'on veut lorsque $x$ devient grand.
+
+**Étape 2 — Conclure sur la limite.**
+On a donc
+$$\lim_{x\to+\infty}e^{x}=+\infty.$$
+Cela signifie que pour tout réel $M$, il existe un réel $x_0$ tel que $e^{x}>M$ pour $x>x_0$.
+
+**Étape 3 — Répondre.**
+La limite annoncée est bien $+\infty$ : l'affirmation est vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Utiliser la linéarité de la limite.**
+On sait que $\lim_{x\to-\infty}e^{x}=0$. La fonction $x\mapsto e^{x}+2$ est la somme de l'exponentielle et de la fonction constante égale à $2$.
+
+**Étape 2 — Calculer la limite.**
+On obtient
+$$\lim_{x\to-\infty}(e^{x}+2)=0+2=2.$$
+
+**Étape 3 — Conclure.**
+La limite cherchée est $2$. La droite d'équation $y=2$ est une asymptote horizontale à la courbe de $x\mapsto e^{x}+2$ en $-\infty$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier les trois premières limites.**
+En $-\infty$, $e^{x}$ tend vers $0$ : la proposition A est vraie. En $+\infty$, $e^{x}$ tend vers $+\infty$ : la proposition B est vraie. Le taux d'accroissement en $0$ donne $\lim_{x\to0}\dfrac{e^{x}-1}{x}=1$ : la proposition C est vraie.
+
+**Étape 2 — Réfuter la proposition D.**
+Par croissances comparées, $\dfrac{e^{x}}{x}$ tend vers $+\infty$ quand $x$ tend vers $+\infty$, et non vers $0$. La proposition D est fausse.
+
+**Étape 3 — Conclure.**
+Les limites correctes sont celles des propositions A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to-\infty}e^{x}=0$ », la proposition B : « $\lim_{x\to+\infty}e^{x}=+\infty$ » et la proposition C : « $\lim_{x\to0}\dfrac{e^{x}-1}{x}=1$ ».`,
+    r`**Étape 1 — Appliquer la croissance comparée.**
+Pour tout entier $n\ge1$, on a $\lim_{x\to+\infty}\dfrac{e^{x}}{x^n}=+\infty$. Ici $n=1$.
+
+**Étape 2 — Conclure sur la limite.**
+On obtient donc
+$$\lim_{x\to+\infty}\frac{e^{x}}{x}=+\infty.$$
+L'exponentielle croît plus vite que la fonction $x\mapsto x$ lorsque $x$ tend vers $+\infty$.
+
+**Étape 3 — Choisir la proposition.**
+La proposition C est correcte. Les valeurs $0$, $1$ et $e$ ne conviennent pas.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $+\infty$ ».`,
+    r`**Étape 1 — Appliquer la croissance comparée.**
+Pour tout entier $n\ge1$, on a $\lim_{x\to+\infty}\dfrac{x^n}{e^{x}}=0$. Ici le numérateur est $x+1=x^1+1$.
+
+**Étape 2 — Calculer la limite.**
+On écrit $\dfrac{x+1}{e^{x}}=\dfrac{x}{e^{x}}+\dfrac{1}{e^{x}}$. Le premier terme tend vers $0$ par croissance comparée, et le second tend aussi vers $0$ car $e^{x}\to+\infty$.
+
+**Étape 3 — Conclure.**
+La limite cherchée est $0$. L'exponentielle l'emporte sur toute fonction polynôme en $+\infty$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{0}$.`,
+    r`**Étape 1 — Rappeler la croissance comparée.**
+Pour tout entier $n\ge1$, on a $\lim_{x\to+\infty}\dfrac{e^{x}}{x^n}=+\infty$. Ici $n=2$.
+
+**Étape 2 — Comparer avec l'affirmation.**
+L'affirmation propose la limite $0$, qui est celle de $\dfrac{x^2}{e^{x}}$, et non celle de $\dfrac{e^{x}}{x^2}$. Les deux quotients sont inverses l'un de l'autre.
+
+**Étape 3 — Conclure.**
+On a $\lim_{x\to+\infty}\dfrac{e^{x}}{x^2}=+\infty$. L'affirmation est donc fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Appliquer la croissance comparée en $-\infty$.**
+Pour tout entier $n\ge1$, on a $\lim_{x\to-\infty}x^n e^{x}=0$. Ici $n=1$.
+
+**Étape 2 — Conclure sur la limite.**
+On obtient directement
+$$\lim_{x\to-\infty}x e^{x}=0.$$
+En $-\infty$, $x$ tend vers $-\infty$ mais $e^{x}$ tend vers $0$ beaucoup plus vite, ce qui donne un produit qui tend vers $0$.
+
+**Étape 3 — Vérifier le signe.**
+Pour $x<0$, $x e^{x}<0$, et cette quantité se rapproche de $0$ par valeurs négatives. La limite est bien $0$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{0}$.`,
+    r`**Étape 1 — Vérifier les deux premières propositions.**
+Par croissance comparée, $\dfrac{e^{x}}{x^2}$ tend vers $+\infty$ en $+\infty$ : la proposition A est vraie. De même $\dfrac{x^3}{e^{x}}$ tend vers $0$ en $+\infty$ : la proposition B est vraie.
+
+**Étape 2 — Vérifier la proposition C.**
+En $-\infty$, la croissance comparée donne $\lim_{x\to-\infty}x^2 e^{x}=0$ : la proposition C est vraie.
+
+**Étape 3 — Réfuter la proposition D.**
+On a $\lim_{x\to+\infty}\dfrac{e^{x}}{x}=+\infty$, et non $0$. La proposition D est fausse. Les limites correctes sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to+\infty}\dfrac{e^{x}}{x^2}=+\infty$ », la proposition B : « $\lim_{x\to+\infty}\dfrac{x^3}{e^{x}}=0$ » et la proposition C : « $\lim_{x\to-\infty}x^2 e^{x}=0$ ».`,
+    r`**Étape 1 — Factoriser par $e^{x}$.**
+Pour $x\neq0$, on écrit
+$$\frac{e^{x}+1}{e^{x}-1}=\frac{e^{x}(1+e^{-x})}{e^{x}(1-e^{-x})}=\frac{1+e^{-x}}{1-e^{-x}}.$$
+
+**Étape 2 — Calculer la limite.**
+Quand $x$ tend vers $+\infty$, $e^{-x}$ tend vers $0$. Le quotient tend donc vers
+$$\frac{1+0}{1-0}=1.$$
+
+**Étape 3 — Conclure.**
+La limite vaut $1$, ce qui correspond à la proposition B. La droite d'équation $y=1$ est une asymptote horizontale en $+\infty$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Factoriser par $e^{x}$.**
+On écrit
+$$\frac{2e^{x}+3}{e^{x}+1}=\frac{e^{x}(2+3e^{-x})}{e^{x}(1+e^{-x})}=\frac{2+3e^{-x}}{1+e^{-x}}.$$
+
+**Étape 2 — Calculer la limite.**
+Quand $x$ tend vers $+\infty$, $e^{-x}$ tend vers $0$. Le quotient tend donc vers
+$$\frac{2+0}{1+0}=2.$$
+
+**Étape 3 — Conclure.**
+La limite cherchée est $2$. Elle ne dépend que des coefficients dominants du numérateur et du dénominateur.
+
+> **Conclusion.** La valeur cherchée est $\boxed{2}$.`,
+    r`**Étape 1 — Rappeler la limite en $-\infty$.**
+On a $\lim_{x\to-\infty}e^{x}=0$. La courbe de l'exponentielle se rapproche donc de la droite d'équation $y=0$.
+
+**Étape 2 — Interpréter graphiquement.**
+La droite $y=0$ est l'axe des abscisses. Comme la distance entre la courbe et cet axe tend vers $0$ quand $x$ tend vers $-\infty$, cet axe est une asymptote horizontale à la courbe.
+
+**Étape 3 — Conclure.**
+L'affirmation est vraie : la courbe de l'exponentielle admet bien l'axe des abscisses comme asymptote en $-\infty$.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Se ramener au taux d'accroissement en $0$.**
+On a $\lim_{t\to0}\dfrac{e^{t}-1}{t}=1$. Posons $t=2x$. Quand $x$ tend vers $0$, $t$ tend aussi vers $0$.
+
+**Étape 2 — Réécrire le quotient.**
+On écrit
+$$\frac{e^{2x}-1}{x}=2\times\frac{e^{2x}-1}{2x}=2\times\frac{e^{t}-1}{t}.$$
+
+**Étape 3 — Calculer la limite.**
+Ainsi
+$$\lim_{x\to0}\frac{e^{2x}-1}{x}=2\times1=2.$$
 La proposition B est correcte.
 
-> **Conclusion.** La bonne réponse est la proposition B : « $\ln x\le\dfrac{x^2-1}{2x}$ ».`,
-    r`**Étape 1 — Utiliser l'étude de $x\mapsto\ln x-x+1$.** 
-Posons $h(x)=\ln x-x+1$ pour $x>0$. Sa dérivée vaut :
-$$h'(x)=\frac1x-1=\frac{1-x}{x}.$$
-Elle est positive sur $]0\,;\,1[$ et négative sur $]1\,;\,+\infty[$ : $h$ atteint donc son maximum en $x=1$.
+> **Conclusion.** La bonne réponse est la proposition B : « $2$ ».`,
+    r`**Étape 1 — Vérifier les deux premières limites.**
+Le taux d'accroissement en $0$ donne $\lim_{x\to0}\dfrac{e^{x}-1}{x}=1$ : la proposition A est vraie. En posant $t=2x$, on obtient $\lim_{x\to0}\dfrac{e^{2x}-1}{x}=2$ : la proposition B est vraie.
 
-**Étape 2 — Calculer le maximum.** 
-$$h(1)=\ln1-1+1=0.$$
-Ainsi $h(x)\le0$ pour tout $x>0$, c'est-à-dire $\ln x\le x-1$.
+**Étape 2 — Vérifier la proposition C.**
+Par croissance comparée en $-\infty$, $\lim_{x\to-\infty}x e^{x}=0$ : la proposition C est vraie.
 
-**Étape 3 — Étudier le cas d'égalité.** 
-Comme $h$ est strictement croissante sur $]0\,;\,1[$ et strictement décroissante sur $]1\,;\,+\infty[$, on a $h(x)<0$ pour tout $x\neq1$. L'égalité $\ln x=x-1$ n'a donc lieu qu'en $x=1$. L'affirmation est vraie.
+**Étape 3 — Réfuter la proposition D.**
+On sait que $\lim_{x\to+\infty}\dfrac{x^2}{e^{x}}=0$, et non $+\infty$. La proposition D est fausse. Les limites correctes sont A, B et C.
 
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Appliquer la définition de $H_n$.** 
-Pour $n=2$ :
-$$H_2=1+\frac12.$$
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to0}\dfrac{e^{x}-1}{x}=1$ », la proposition B : « $\lim_{x\to0}\dfrac{e^{2x}-1}{x}=2$ » et la proposition C : « $\lim_{x\to-\infty}x e^{x}=0$ ».`,
+    r`**Étape 1 — Factoriser par $e^{x}$.**
+On écrit
+$$e^{x}-x^2=e^{x}\left(1-\frac{x^2}{e^{x}}\right).$$
 
-**Étape 2 — Calculer.** 
-$$H_2=\frac22+\frac12=\frac32=1{,}5.$$
+**Étape 2 — Utiliser la croissance comparée.**
+Par croissances comparées, $\lim_{x\to+\infty}\dfrac{x^2}{e^{x}}=0$. Donc le facteur entre parenthèses tend vers $1$.
 
-**Étape 3 — Vérifier.** 
-On a donc $H_2=1{,}5$. L'encadrement $\ln(2+1)\le H_2$ s'écrit $\ln3\le1{,}5$, ce qui est vrai puisque $\ln3\approx1{,}099$. De même $H_2\le1+\ln2\approx1{,}693$. Plus généralement, $H_n$ est la somme des inverses des entiers de $1$ à $n$, et la suite $(H_n)$ est strictement croissante ; ici le calcul direct donne la valeur exacte $H_2=\frac32$.
+**Étape 3 — Conclure.**
+Comme $e^{x}$ tend vers $+\infty$ et que l'autre facteur tend vers $1$, le produit tend vers $+\infty$. La proposition D est correcte.
 
-> **Conclusion.** On a $H_2=\boxed{1.5}$.`,
-    r`**Étape 1 — Remplacer $x$ par $2$.** 
-On cherche :
-$$\frac12\left(2-\frac12\right).$$
+> **Conclusion.** La bonne réponse est la proposition D : « $+\infty$ ».`,
+    r`**Étape 1 — Développer l'expression.**
+On a $(x^2+1)e^{x}=x^2e^{x}+e^{x}$.
 
-**Étape 2 — Calculer.** 
-$$2-\frac12=\frac32, \qquad \frac12\times\frac32=\frac34=0{,}75.$$
+**Étape 2 — Calculer chaque limite.**
+Par croissance comparée en $-\infty$, $\lim_{x\to-\infty}x^2e^{x}=0$. De plus $\lim_{x\to-\infty}e^{x}=0$. Par somme, la limite du tout vaut $0+0=0$.
 
-**Étape 3 — Interpréter.** 
-Pour $x=2$, la borne fine vaut $0{,}75$. On a donc $\ln2\le0{,}75$, ce qui est cohérent avec $\ln2\approx0{,}693$. Cette borne $0{,}75$ est plus petite que la borne grossière $x-1=1$.
+**Étape 3 — Conclure.**
+La limite cherchée est $0$. Le polynôme $x^2+1$ tend vers $+\infty$, mais l'exponentielle tend vers $0$ assez vite pour que le produit tende vers $0$.
 
-> **Conclusion.** La valeur demandée est $\boxed{0.75}$.`,
-    r`**Étape 1 — Rappeler l'étude de la fonction $g$.** 
-Posons $g(x)=\ln x-\frac12\left(x-\frac1x\right)$ pour $x>0$. On a :
-$$g'(x)=\frac1x-\frac12\left(1+\frac1{x^2}\right)=-\frac{(x-1)^2}{2x^2}\le0.$$
-La fonction $g$ est donc décroissante sur $]0\,;\,+\infty[$, et $g(1)=0$.
+> **Conclusion.** La valeur cherchée est $\boxed{0}$.`,
+    r`**Étape 1 — Appliquer la croissance comparée.**
+Pour tout entier $n\ge1$, on a $\lim_{x\to+\infty}\dfrac{e^{x}}{x^n}=+\infty$. Ici $n=3$.
 
-**Étape 2 — En déduire le signe pour $0<x\le1$.** 
-Si $0<x\le1$, la décroissance de $g$ donne $g(x)\ge g(1)=0$. Ainsi :
-$$\ln x-\frac12\left(x-\frac1x\right)\ge0,$$
-c'est-à-dire $\ln x\ge\frac12\left(x-\frac1x\right)$.
+**Étape 2 — Conclure sur la limite.**
+On obtient donc
+$$\lim_{x\to+\infty}\frac{e^{x}}{x^3}=+\infty.$$
+L'exponentielle croît plus vite que toute puissance de $x$ en $+\infty$.
 
-**Étape 3 — Éliminer les autres propositions.** 
-A est l'inégalité renversée, fausse pour $x<1$. C affirme $\ln x\ge x-1$, faux car $\ln x\le x-1$ avec inégalité stricte pour $x\neq1$. D est également fausse, la borne $1-\frac1x$ étant inférieure à $x-1$ sur $]0\,;\,1[$. La proposition B est correcte.
+**Étape 3 — Répondre.**
+La limite annoncée est $+\infty$ : l'affirmation est vraie.
 
-> **Conclusion.** La bonne réponse est la proposition B : « $\ln x\ge\dfrac12\left(x-\dfrac1x\right)$ ».`,
-    r`**Étape 1 — Calculer $H_3$ exactement.** 
-$$H_3=1+\frac12+\frac13.$$
-En réduisant au dénominateur $6$ :
-$$H_3=\frac66+\frac36+\frac26=\frac{11}{6}.$$
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Se ramener au taux d'accroissement en $0$.**
+On sait que $\lim_{t\to0}\dfrac{e^{t}-1}{t}=1$. Posons $t=3x$. Alors
+$$\frac{e^{3x}-1}{x}=3\times\frac{e^{3x}-1}{3x}=3\times\frac{e^{t}-1}{t}.$$
 
-**Étape 2 — Donner la valeur décimale.** 
-$$\frac{11}{6}=1{,}8333\ldots$$
+**Étape 2 — Calculer la limite.**
+Quand $x$ tend vers $0$, $t$ tend vers $0$, donc le quotient tend vers $1$. Ainsi
+$$\lim_{x\to0}\frac{e^{3x}-1}{x}=3.$$
 
-**Étape 3 — Arrondir au centième.** 
-La troisième décimale est un $3$, donc l'arrondi au centième est $1{,}83$. On vérifie que $H_3$ est bien compris entre $\ln4\approx1{,}386$ et $1+\ln3\approx2{,}099$.
+**Étape 3 — Tenir compte du dénominateur $2x$.**
+On divise ensuite par $2$ :
+$$\lim_{x\to0}\frac{e^{3x}-1}{2x}=\frac{3}{2}=1{,}5.$$
+La valeur numérique cherchée est donc $1{,}5$.
 
-> **Conclusion.** L'arrondi au centième de $H_3$ est $\boxed{1.83}$.`,
-    r`**Étape 1 — Vérifier A.** 
-L'encadrement classique $1-\frac1x\le\ln x\le x-1$ est valable pour tout $x>0$, avec égalité en $x=1$ seulement. A est vraie.
+> **Conclusion.** La valeur cherchée est $\boxed{1{,}5}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+En $-\infty$, $e^{x}$ tend vers $0$ : la proposition A est vraie. En $+\infty$, $\dfrac{e^{x}}{x^2}$ tend vers $+\infty$ par croissance comparée : la proposition B est vraie.
 
-**Étape 2 — Vérifier B et éliminer C.** 
-- B : l'encadrement fin du cours pour $x\ge0$ donne $x-\frac{x^2}{2}\le\ln(1+x)$ (la borne inférieure). B est vraie.
-- C est fausse : pour $x\ge1$, l'inégalité fine est renversée, $\ln x\le\frac{x^2-1}{2x}$. Par exemple en $x=2$, $\ln2\approx0{,}693<\frac34=0{,}75$.
+**Étape 2 — Vérifier la proposition C.**
+En $-\infty$, la croissance comparée donne $\lim_{x\to-\infty}x^2e^{x}=0$ : la proposition C est vraie.
 
-**Étape 3 — Vérifier D.** 
-En appliquant $1-\frac1u\le\ln u\le u-1$ à $u=\frac{k+1}{k}$, on obtient $\frac1{k+1}\le\ln\frac{k+1}{k}$. En sommant de $k=1$ à $n$ :
-$$\sum_{k=1}^n\frac1{k+1}\le\sum_{k=1}^n\ln\frac{k+1}{k}=\ln(n+1).$$
-Le membre de gauche vaut $H_n-1+\frac1{n+1}$, et l'inégalité donne bien $\ln(n+1)\le H_n$. D est vraie.
+**Étape 3 — Réfuter la proposition D.**
+Le taux d'accroissement en $0$ donne $\lim_{x\to0}\dfrac{e^{x}-1}{x}=1$, et non $0$. La proposition D est fausse. Les limites correctes sont A, B et C.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, $1-\dfrac1x\le\ln x\le x-1$. », la proposition B : « Pour tout $x\ge0$, $x-\dfrac{x^2}{2}\le\ln(1+x)$. » et la proposition D : « Pour tout entier $n\ge1$, $\ln(n+1)\le H_n$. ».`,
-    r`**Étape 1 — Poser une fonction auxiliaire.** 
-L'équation $\ln x=x-1$ équivaut à $h(x)=0$ où :
-$$h(x)=\ln x-x+1.$$
-On a vu que $h'(x)=\frac{1-x}{x}$, positive sur $]0\,;\,1[$ et négative sur $]1\,;\,+\infty[$.
-
-**Étape 2 — Déterminer le maximum.** 
-La fonction $h$ atteint donc son maximum en $x=1$, avec :
-$$h(1)=\ln1-1+1=0.$$
-Comme ce maximum vaut $0$ et qu'il est atteint uniquement en $x=1$, on a $h(x)<0$ pour tout $x\neq1$.
-
-**Étape 3 — Conclure.** 
-La seule solution de $h(x)=0$ dans $]0\,;\,+\infty[$ est $x=1$.
-
-> **Conclusion.** L'unique solution est $x=\boxed{1}$.`,
-    r`**Étape 1 — Encadrer $\ln(1+x)$ pour $x\ge0$.** 
-Le cours donne :
-$$x-\frac{x^2}{2}\le\ln(1+x)\le x-\frac{x^2}{2}+\frac{x^3}{3}.$$
-En divisant par $x>0$ :
-$$1-\frac x2\le\frac{\ln(1+x)}{x}\le1-\frac x2+\frac{x^2}{3}.$$
-
-**Étape 2 — Passer à la limite.** 
-Quand $x\to0^+$, les deux bornes tendent vers $1$. D'après le théorème des gendarmes :
-$$\lim_{x\to0^+}\frac{\ln(1+x)}{x}=1.$$
-
-**Étape 3 — Conclure.** 
-La limite vaut $1$, ce qui correspond à la proposition C. C'est aussi le taux d'accroissement de $t\mapsto\ln(1+t)$ en $0$, égal à sa dérivée en $0$.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $1$ ».`,
-    r`**Étape 1 — Utiliser la borne inférieure.** 
-Pour $x\ge0$ :
-$$\ln(1+x)\ge x-\frac{x^2}{2}.$$
-En retranchant $x$ :
-$$\ln(1+x)-x\ge-\frac{x^2}{2}.$$
-Comme $x>0$, en divisant par $x^2$ :
-$$\frac{\ln(1+x)-x}{x^2}\ge-\frac12.$$
-
-**Étape 2 — Utiliser la borne supérieure.** 
-De même :
-$$\ln(1+x)\le x-\frac{x^2}{2}+\frac{x^3}{3},$$
-d'où, en divisant par $x^2$ :
-$$\frac{\ln(1+x)-x}{x^2}\le-\frac12+\frac x3.$$
-
-**Étape 3 — Appliquer le théorème des gendarmes.** 
-Quand $x\to0^+$, $-\frac12+\frac x3\to-\frac12$. Le quotient est donc encadré par deux quantités qui tendent vers $-\frac12$, d'où :
-$$\lim_{x\to0^+}\frac{\ln(1+x)-x}{x^2}=-\frac12=-0{,}5.$$
-
-> **Conclusion.** La limite vaut $\boxed{-0.5}$.`,
-    r`**Étape 1 — Montrer que $(u_n)$ est décroissante.** 
-On a :
-$$u_{n+1}-u_n=H_{n+1}-\ln(n+1)-H_n+\ln n=\frac1{n+1}-\ln\frac{n+1}{n}.$$
-Or l'inégalité $\ln(1+t)\ge\frac{t}{1+t}$ appliquée à $t=\frac1n$ donne $\ln\frac{n+1}{n}\ge\frac1{n+1}$. Donc $u_{n+1}-u_n\le0$ : la suite est décroissante.
-
-**Étape 2 — Montrer qu'elle est minorée.** 
-D'après l'encadrement de $H_n$ :
-$$H_n\ge\ln(n+1),$$
-donc $u_n=H_n-\ln n\ge\ln(n+1)-\ln n=\ln\left(1+\frac1n\right)>0$. La suite est minorée par $0$.
-
-**Étape 3 — Conclure.** 
-Décroissante et minorée, $(u_n)$ converge vers un réel $\gamma\ge0$. De plus $u_n\le u_1=1$, donc $\gamma\in[0\,;\,1]$. C'est la constante d'Euler-Mascheroni. La proposition C est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition C : « elle converge vers un réel $\gamma\in[0\,;\,1]$, la constante d'Euler-Mascheroni ».`,
-    r`**Étape 1 — Calculer les premiers termes.** 
-On a $H_1=1<2$, $H_2=1+\frac12=1{,}5<2$, puis :
-$$H_3=1+\frac12+\frac13=\frac{11}{6}\approx1{,}833<2.$$
-En revanche :
-$$H_4=H_3+\frac14=\frac{11}{6}+\frac14=\frac{22}{12}+\frac3{12}=\frac{25}{12}\approx2{,}083>2.$$
-
-**Étape 2 — Utiliser la croissance de $H_n$.** 
-La suite $(H_n)$ est strictement croissante, car $H_{n+1}-H_n=\frac1{n+1}>0$. Donc pour tout $n\ge4$, $H_n\ge H_4>2$, tandis que $H_1,H_2,H_3<2$.
-
-**Étape 3 — Conclure.** 
-Le plus petit entier $n$ tel que $H_n>2$ est donc $n=4$.
-
-> **Conclusion.** Le plus petit entier convenable est $\boxed{4}$.`,
-    r`**Étape 1 — Vérifier A.** 
-L'encadrement $\ln(n+1)\le H_n\le1+\ln n$ donne, en divisant par $\ln n$ (strictement positif pour $n\ge2$) :
-$$\frac{\ln(n+1)}{\ln n}\le\frac{H_n}{\ln n}\le1+\frac1{\ln n}.$$
-Or $\frac{\ln(n+1)}{\ln n}=1+\frac{\ln(1+1/n)}{\ln n}\to1$. Donc $H_n/\ln n\to1$, c'est-à-dire $H_n\sim\ln n$. A est vraie.
-
-**Étape 2 — Vérifier B et C.** 
-- B : on a déjà établi $u_{n+1}-u_n=\frac1{n+1}-\ln\left(1+\frac1n\right)\le0$. B est vraie.
-- C : $u_n=H_n-\ln n\ge\ln(n+1)-\ln n=\ln(1+1/n)>0$. C est vraie.
-
-**Étape 3 — Éliminer D.** 
-Comme $H_n\ge\ln(n+1)$ et que $\ln(n+1)\to+\infty$, la suite $(H_n)$ diverge vers $+\infty$ ; elle ne converge pas. D est fausse.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $H_n\sim\ln n$ quand $n\to+\infty$. », la proposition B : « La suite $u_n=H_n-\ln n$ est décroissante. » et la proposition C : « Pour tout $n\ge1$, $u_n=H_n-\ln n>0$. ».`,
-    r`**Étape 1 — Étudier la fonction $g$.** 
-Posons $g(x)=\ln x-\frac{x^2-1}{2x}=\ln x-\frac12\left(x-\frac1x\right)$ pour $x>0$. On calcule :
-$$g'(x)=\frac1x-\frac12\left(1+\frac1{x^2}\right)=\frac{2x-x^2-1}{2x^2}=-\frac{(x-1)^2}{2x^2}\le0.$$
-La fonction $g$ est donc décroissante sur $]0\,;\,+\infty[$ et $g(1)=0$.
-
-**Étape 2 — Discuter suivant la position de $x$ par rapport à $1$.** 
-- Si $x\ge1$, la décroissance donne $g(x)\le g(1)=0$, c'est-à-dire $\ln x\le\frac{x^2-1}{2x}$.
-- Si $0<x\le1$, on a $g(x)\ge g(1)=0$, donc l'inégalité est renversée : $\ln x\ge\frac{x^2-1}{2x}$.
-
-**Étape 3 — Conclure.** 
-L'inégalité demandée est donc vraie exactement pour $x\ge1$. La proposition A est correcte.
-
-> **Conclusion.** La bonne réponse est la proposition A : « $x\ge1$ ».`,
-    r`**Étape 1 — Exprimer la différence.** 
-On a :
-$$u_n-u_{n+1}=(H_n-\ln n)-(H_{n+1}-\ln(n+1))=\ln\frac{n+1}{n}-\frac1{n+1}.$$
-Donc :
-$$u_n-u_{n+1}=\ln\left(1+\frac1n\right)-\frac1{n+1}.$$
-
-**Étape 2 — Développer asymptotiquement.** 
-Quand $n\to+\infty$ :
-$$\ln\left(1+\frac1n\right)=\frac1n-\frac1{2n^2}+\frac1{3n^3}+O\left(\frac1{n^4}\right),$$
-et :
-$$\frac1{n+1}=\frac1n\times\frac1{1+\frac1n}=\frac1n-\frac1{n^2}+\frac1{n^3}+O\left(\frac1{n^4}\right).$$
-Par différence :
-$$u_n-u_{n+1}=\frac1{2n^2}-\frac2{3n^3}+O\left(\frac1{n^4}\right).$$
-
-**Étape 3 — Multiplier par $n^2$.** 
-$$n^2(u_n-u_{n+1})=\frac12-\frac2{3n}+O\left(\frac1{n^2}\right)\longrightarrow\frac12=0{,}5.$$
-
-> **Conclusion.** La limite vaut $\boxed{0.5}$.`,
-    r`**Étape 1 — Vérifier A.** 
-Pour $x\ge1$, l'étude de $g(x)=\ln x-\frac{x^2-1}{2x}$ montre que $g'(x)=-\frac{(x-1)^2}{2x^2}\le0$. Donc $g(x)\le g(1)=0$, soit $\ln x\le\frac{x^2-1}{2x}$. A est vraie.
-
-**Étape 2 — Vérifier B.** 
-Pour $0<x\le1$, la décroissance de $g$ sur $]0\,;\,1]$ donne cette fois $g(x)\ge g(1)=0$. Ainsi $\ln x\ge\frac{x^2-1}{2x}$. B est vraie.
-
-**Étape 3 — Éliminer C et vérifier D.** 
-- C est fausse : $g'(x)=-\frac{(x-1)^2}{2x^2}\le0$, donc $g$ est décroissante, et non croissante, sur son domaine.
-- D : l'égalité $g(x)=0$ signifie $\ln x=\frac{x^2-1}{2x}$. Comme $g' \le0$ avec $g'$ nul seulement en $1$, la fonction $g$ est strictement décroissante et ne s'annule qu'en $x=1$. D est vraie.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x\ge1$, $\ln x\le\dfrac{x^2-1}{2x}$. », la proposition B : « Pour tout $x\in]0\,;\,1]$, $\ln x\ge\dfrac{x^2-1}{2x}$. » et la proposition D : « Pour tout $x>0$, l'égalité $\ln x=\dfrac{x^2-1}{2x}$ a lieu si et seulement si $x=1$. ».`,
-    r`**Étape 1 — Utiliser le développement de $\ln(1+x)$.** 
-Pour $x>0$ assez petit, le développement de Taylor-Young de $\ln(1+x)$ en $0$ donne :
-$$\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\frac{x^4}{4}+o(x^4).$$
-
-**Étape 2 — Retrancher le polynôme.** 
-On en déduit :
-$$\ln(1+x)-\left(x-\frac{x^2}{2}+\frac{x^3}{3}\right)=-\frac{x^4}{4}+o(x^4).$$
-
-**Étape 3 — Diviser par $x^4$.** 
-Pour $x>0$ :
-$$\frac{\ln(1+x)-\left(x-\frac{x^2}{2}+\frac{x^3}{3}\right)}{x^4}=-\frac14+o(1)\longrightarrow-\frac14=-0{,}25.$$
-
-> **Conclusion.** La limite vaut $\boxed{-0.25}$.`,
-    r`**Étape 1 — Développer les deux termes en $h=x-1$.** 
-Posons $h=x-1$, de sorte que $x=1+h$ et $h\to0$. D'une part :
-$$\ln(1+h)=h-\frac{h^2}{2}+\frac{h^3}{3}+O(h^4).$$
-D'autre part :
-$$\frac{x^2-1}{2x}=\frac12\left((1+h)-\frac1{1+h}\right).$$
-Or $\frac1{1+h}=1-h+h^2-h^3+O(h^4)$, donc :
-$$\frac12\left((1+h)-\frac1{1+h}\right)=\frac12\left(2h-h^2+h^3+O(h^4)\right)=h-\frac{h^2}{2}+\frac{h^3}{2}+O(h^4).$$
-
-**Étape 2 — Former $g(1+h)$.** 
-En soustrayant :
-$$g(1+h)=\left(h-\frac{h^2}{2}+\frac{h^3}{3}\right)-\left(h-\frac{h^2}{2}+\frac{h^3}{2}\right)+O(h^4)=-\frac{h^3}{6}+O(h^4).$$
-
-**Étape 3 — Diviser par $h^3$ et conclure.** 
-Pour $h\neq0$ :
-$$\frac{g(1+h)}{h^3}=-\frac16+O(h)\longrightarrow-\frac16.$$
-La limite vaut donc $-\frac16$, soit -1/6.
-
-> **Conclusion.** La limite vaut $-\dfrac16$, c'est-à-dire -1/6.`,
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{x\to-\infty}e^{x}=0$ », la proposition B : « $\lim_{x\to+\infty}\dfrac{e^{x}}{x^2}=+\infty$ » et la proposition C : « $\lim_{x\to-\infty}x^2 e^{x}=0$ ».`,
   ],
-  "tle-logarithme-p10-s4": [
-    r`**Étape 1 — Écrire $x^x$ avec l'exponentielle.** 
-Pour $x>0$ :
-$$x^x=e^{x\ln x}.$$
-La fonction $x\mapsto\ln x$ est dérivable sur $]0\,;\,+\infty[$, donc $x^x$ l'est aussi.
+  "tle-exponentielle-p11-s7": [
+    r`**Étape 1 — Écrire $2^x$ avec l'exponentielle.**
+Pour $a>0$ et $x$ réel, on a $a^x=e^{x\ln a}$. Avec $a=2$, on obtient
+$$f(x)=2^x=e^{x\ln2}.$$
 
-**Étape 2 — Dériver la composée.** 
-En posant $u(x)=x\ln x$, on a $u'(x)=\ln x+x\times\frac1x=\ln x+1$. Donc :
-$$(x^x)'=e^{x\ln x}\times u'(x)=x^x(\ln x+1).$$
+**Étape 2 — Dériver la fonction composée.**
+On pose $u(x)=x\ln2$. Alors $u'(x)=\ln2$. La formule $(e^{u})'=u'e^{u}$ donne
+$$f'(x)=\ln2\times e^{x\ln2}=2^x\ln2.$$
 
-**Étape 3 — Éliminer les autres propositions.** 
-- A oublie la dérivée de l'exposant $x$, qui apporte le terme $+1$.
-- C est le résultat d'une application erronée de la formule $(x^n)'=nx^{n-1}$ avec un exposant variable.
-- D ajoute un terme $\frac1x$ qui n'apparaît pas dans la dérivée de $x\ln x$.
-La proposition B est correcte.
+**Étape 3 — Choisir la proposition.**
+La dérivée est $2^x\ln2$, ce qui correspond à la proposition B. La proposition A applique à tort la règle des puissances $(x^n)'=nx^{n-1}$, la proposition C oublie le facteur $\ln2$ et la proposition D oublie $2^x$.
 
-> **Conclusion.** La bonne réponse est la proposition B : « $x^x(\ln x+1)$ ».`,
-    r`**Étape 1 — Calculer $u'$.** 
-On a $u(x)=x^2+1$, donc :
-$$u'(x)=2x.$$
-Pour tout $x$, $u(x)\ge1>0$, donc $\ln u$ est bien défini et dérivable.
+> **Conclusion.** La bonne réponse est la proposition B : « $2^x\ln2$ ».`,
+    r`**Étape 1 — Rappeler la dérivée de $a^x$.**
+Pour $a>0$, la fonction $x\mapsto a^x$ s'écrit $e^{x\ln a}$ et sa dérivée est $(\ln a)a^x$. Ici $a=2$.
 
-**Étape 2 — Former la dérivée logarithmique.** 
-$$\frac{u'(x)}{u(x)}=\frac{2x}{x^2+1}.$$
+**Étape 2 — Identifier le coefficient.**
+On a donc
+$$(2^x)'=(\ln2)\times2^x.$$
+Le coefficient cherché est $k=\ln2\approx0{,}693$.
 
-**Étape 3 — Évaluer en $x=1$.** 
-$$\frac{u'(1)}{u(1)}=\frac{2\times1}{1^2+1}=\frac22=1.$$
-On vérifie que $u(1)=2>0$, donc le quotient est bien défini. La dérivée logarithmique mesure ici la variation relative de $u$ au voisinage de $1$.
+**Étape 3 — Arrondir au centième.**
+Le chiffre des centièmes de $0{,}693$ est $9$ et le chiffre suivant est $3$, donc on conserve $9$. L'arrondi est $0{,}69$. On vérifie que $k$ ne dépend pas de $x$ : c'est une constante.
 
-> **Conclusion.** La dérivée logarithmique en $1$ vaut $\boxed{1}$.`,
-    r`**Étape 1 — Passer à l'exponentielle.** 
-Pour $x>0$ :
-$$f(x)=x^{3x}=e^{3x\ln x}.$$
+> **Conclusion.** La valeur approchée cherchée est $\boxed{0{,}69}$.`,
+    r`**Étape 1 — Relier $a^x$ à l'exponentielle.**
+Pour $a>0$, on a $a=e^{\ln a}$. En élevant les deux membres à la puissance $x$ pour $x$ réel, on obtient
+$$a^x=\left(e^{\ln a}\right)^x=e^{x\ln a}.$$
 
-**Étape 2 — Dériver.** 
-La dérivée de l'exposant $3x\ln x$ est :
-$$3\ln x+3x\times\frac1x=3(\ln x+1).$$
-Ainsi :
-$$f'(x)=e^{3x\ln x}\times3(\ln x+1)=3x^{3x}(\ln x+1).$$
+**Étape 2 — Vérifier sur un exemple.**
+Prenons $a=4$ et $x=3$. Le membre de gauche vaut $4^3=64$. Le membre de droite vaut $e^{3\ln4}=e^{\ln(4^3)}=e^{\ln64}=64$. Les deux membres coïncident.
 
-**Étape 3 — Conclure.** 
-La dérivée de $f$ sur $]0\,;\,+\infty[$ est donc :
-$$f'(x)=3x^{3x}(\ln x+1).$$
-On vérifie la cohérence avec la formule générale $(u^v)'=u^v(v'\ln u+v\frac{u'}u)$ pour $u(x)=v(x)=x$, qui donne $x^x(\ln x+1)$ lorsque les deux exposants coïncident, et ici le facteur $3$ provient de l'exposant $3x$.
+**Étape 3 — Conclure.**
+L'égalité $a^x=e^{x\ln a}$ est vraie pour tout réel $a>0$ et tout réel $x$. C'est la définition de la puissance réelle, qui généralise les puissances entières.
 
-> **Conclusion.** La dérivée est $\boxed{3x^{3x}(\ln x+1)}$, soit $3*x^(3*x)*(ln(x)+1)$.`,
-    r`**Étape 1 — Calculer la dérivée logarithmique.** 
-Pour $u(x)=x^3>0$ sur $]0\,;\,+\infty[$ :
-$$\frac{u'(x)}{u(x)}=\frac{3x^2}{x^3}=\frac3x.$$
-On peut aussi écrire $\frac{u'}u=(\ln u)'=(\ln x^3)'=(3\ln x)'=\frac3x$.
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Reconnaître une limite de référence.**
+On sait que $\lim_{n\to+\infty}\left(1+\dfrac{1}{n}\right)^n=e$. Il faut se ramener à cette forme avec l'expression $\left(1+\dfrac{2}{n}\right)^n$.
 
-**Étape 2 — Évaluer en $x=1$.** 
-$$\frac{u'(1)}{u(1)}=\frac31=3.$$
+**Étape 2 — Effectuer le changement d'indice.**
+On écrit
+$$\left(1+\frac{2}{n}\right)^n=\left[\left(1+\frac{1}{n/2}\right)^{n/2}\right]^2.$$
+En posant $m=\dfrac{n}{2}$, on a $m\to+\infty$ quand $n\to+\infty$, donc la quantité entre crochets tend vers $e$.
 
-**Étape 3 — Vérifier.** 
-On a $u(1)=1$ et $u'(1)=3\times1^2=3$, donc le quotient vaut bien $3$. Le résultat est cohérent avec la formule $u'/u$ pour $u(x)=x^3$.
+**Étape 3 — Conclure.**
+Le carré tend vers $e^2\approx7{,}389$. L'arrondi au centième est $7{,}39$. On retiendra que $\left(1+\dfrac{c}{n}\right)^n$ tend vers $e^c$.
 
-> **Conclusion.** La dérivée logarithmique en $1$ vaut $\boxed{3}$.`,
-    r`**Étape 1 — Dériver $\ln u$.** 
-Soit $u>0$ dérivable sur un intervalle $I$. La fonction $\ln u$ est définie et dérivable sur $I$, et pour tout $x\in I$ :
-$$(\ln u)'(x)=\frac{u'(x)}{u(x)}.$$
-En effet, la dérivée de $\ln$ est l'inverse et on applique la formule de composition.
+> **Conclusion.** La valeur approchée cherchée est $\boxed{7{,}39}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour $a>0$, l'écriture $a^x=e^{x\ln a}$ est la définition de la puissance réelle : la proposition A est vraie. En dérivant cette composée, on obtient $(2^x)'=(\ln2)2^x$ : la proposition B est vraie.
 
-**Étape 2 — Interpréter.** 
-La dérivée logarithmique de $u$ est donc exactement $\frac{u'}{u}$. Elle mesure la variation relative de $u$ et intervient dans la formule de dérivation de $u^v$.
+**Étape 2 — Vérifier la proposition C.**
+Le développement de l'exponentielle en $0$ donne $e^x=1+x+\dfrac{x^2}{2}+x^2\varepsilon(x)$ avec $\varepsilon(x)\to0$. Ainsi $\dfrac{e^x-1-x}{x^2}\to\dfrac{1}{2}$ : la proposition C est vraie.
 
-**Étape 3 — Conclure.** 
-L'égalité annoncée est la définition même de la dérivée logarithmique. L'affirmation est vraie.
+**Étape 3 — Réfuter la proposition D.**
+La règle $(x^n)'=nx^{n-1}$ concerne une puissance de la variable $x$, et non une fonction $a^x$ de base constante. Pour $a=2$ par exemple, on a $(2^x)'=2^x\ln2$, qui n'est pas $x2^{x-1}$. La proposition D est fausse. Les affirmations vraies sont A, B et C.
 
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Écrire $f$ avec l'exponentielle.** 
-Pour $x>1$, $\ln x>0$ et :
-$$f(x)=(\ln x)^x=e^{x\ln(\ln x)}.$$
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $a^x=e^{x\ln a}$ pour $a>0$ », la proposition B : « $(2^x)'=2^x\ln2$ » et la proposition C : « $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}=\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Écrire $3^x$ avec l'exponentielle.**
+Pour $a>0$, on a $a^x=e^{x\ln a}$. Avec $a=3$, on obtient
+$$f(x)=3^x=e^{x\ln3}.$$
 
-**Étape 2 — Calculer la dérivée.** 
-La dérivée de l'exposant $x\ln(\ln x)$ vaut :
-$$\ln(\ln x)+x\times\frac{1}{\ln x}\times\frac1x=\ln(\ln x)+\frac1{\ln x}.$$
-Donc :
-$$f'(x)=(\ln x)^x\left(\ln(\ln x)+\frac1{\ln x}\right).$$
+**Étape 2 — Dériver la fonction composée.**
+On pose $u(x)=x\ln3$, donc $u'(x)=\ln3$. La formule $(e^{u})'=u'e^{u}$ donne
+$$f'(x)=\ln3\times e^{x\ln3}=3^x\ln3.$$
 
-**Étape 3 — Évaluer en $x=e$.** 
-On a $\ln e=1$, $\ln(\ln e)=\ln1=0$ et $\frac1{\ln e}=1$. Ainsi $f(e)=1^e=1$ et :
-$$f'(e)=1\times(0+1)=1.$$
+**Étape 3 — Choisir la proposition.**
+La proposition C est correcte. La proposition A oublie le facteur $\ln3$, la proposition B applique à tort la règle des puissances et la proposition D oublie le facteur $3^x$.
 
-> **Conclusion.** On a $f'(e)=\boxed{1}$.`,
-    r`**Étape 1 — Écrire $f(x)=e^{x^2\ln x}$.** 
-Pour $x>0$ :
-$$f(x)=x^{x^2}=e^{x^2\ln x}.$$
+> **Conclusion.** La bonne réponse est la proposition C : « $3^x\ln3$ ».`,
+    r`**Étape 1 — Calculer la dérivée de $5^x$.**
+Pour $a>0$, la dérivée de $x\mapsto a^x$ est $x\mapsto(\ln a)a^x$. Ici $a=5$, donc
+$$f'(x)=(\ln5)5^x.$$
 
-**Étape 2 — Dériver l'exposant.** 
-Posons $h(x)=x^2\ln x$. Alors :
-$$h'(x)=2x\ln x+x^2\times\frac1x=2x\ln x+x.$$
-Donc :
-$$f'(x)=e^{x^2\ln x}\times h'(x)=x^{x^2}\left(2x\ln x+x\right).$$
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ :
+$$f'(0)=(\ln5)5^0=\ln5\times1=\ln5.$$
+On donne $\ln5\approx1{,}609$.
 
-**Étape 3 — Éliminer les autres propositions.** 
-- A utilise $\frac1x$ à la place de $x$, ce qui correspondrait à un exposant $x$.
-- B oublie la dérivée de $x^2$, c'est-à-dire le terme $x$.
-- D utilise $x^2\ln x$ au lieu de $2x\ln x$, confusion entre $v$ et $v'$.
-La proposition C est correcte.
+**Étape 3 — Arrondir au centième.**
+Le chiffre des centièmes de $1{,}609$ est $0$ et le chiffre suivant est $9$, donc on arrondit à $1{,}61$. La dérivée en $0$ vaut bien $\ln5$, indépendamment du facteur $5^0=1$.
 
-> **Conclusion.** La bonne réponse est la proposition C : « $x^{x^2}\left(2x\ln x+x\right)$ ».`,
-    r`**Étape 1 — Mettre sous forme exponentielle.** 
-Pour $x>-1$ :
-$$f(x)=(1+x)^x=e^{x\ln(1+x)}.$$
+> **Conclusion.** La valeur approchée cherchée est $\boxed{1{,}61}$.`,
+    r`**Étape 1 — Calculer les premiers termes.**
+Pour $n=1$, $u_1=2$. Pour $n=2$, $u_2=\left(\dfrac{3}{2}\right)^2=2{,}25$. Pour $n=10$, $u_{10}=1{,}1^{10}\approx2{,}59$. La suite croît et dépasse déjà $2$, donc elle ne peut pas tendre vers $1$.
 
-**Étape 2 — Dériver.** 
-La dérivée de l'exposant $x\ln(1+x)$ est :
-$$\ln(1+x)+x\times\frac1{1+x}=\ln(1+x)+\frac{x}{1+x}.$$
-En multipliant par $e^{x\ln(1+x)}=(1+x)^x$, on obtient :
-$$f'(x)=(1+x)^x\left(\ln(1+x)+\frac{x}{1+x}\right).$$
+**Étape 2 — Utiliser la limite de référence.**
+Le cours donne
+$$\lim_{n\to+\infty}\left(1+\frac{1}{n}\right)^n=e\approx2{,}718.$$
 
-**Étape 3 — Conclure.** 
-Cette formule est valable sur $]-1\,;\,+\infty[$ et coïncide avec la formule générale $(u^v)'=u^v\left(v'\ln u+v\frac{u'}u\right)$ pour $u(x)=1+x$ et $v(x)=x$.
+**Étape 3 — Conclure.**
+La limite est $e$, et non $1$. L'affirmation est donc fausse.
 
-> **Conclusion.** La dérivée est $\boxed{(1+x)^x\left(\ln(1+x)+\frac{x}{1+x}\right)}$, soit $(1+x)^x*(ln(1+x)+x/(1+x))$.`,
-    r`**Étape 1 — Calculer la dérivée logarithmique.** 
-Pour $u(x)=x^x=e^{x\ln x}$ :
-$$\frac{u'(x)}{u(x)}=(\ln u)'(x)=(x\ln x)'=\ln x+x\times\frac1x=\ln x+1.$$
-On retrouve bien $u'(x)=x^x(\ln x+1)$.
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Se ramener à la limite de référence.**
+On sait que $\lim_{u\to0}\dfrac{e^u-1-u}{u^2}=\dfrac{1}{2}$. On pose $u=2x$. Quand $x$ tend vers $0$, $u$ tend aussi vers $0$.
 
-**Étape 2 — Évaluer en $x=e$.** 
-$$\frac{u'(e)}{u(e)}=\ln e+1=1+1=2.$$
+**Étape 2 — Réécrire le quotient.**
+On a $x=\dfrac{u}{2}$, donc $x^2=\dfrac{u^2}{4}$ et
+$$\frac{e^{2x}-1-2x}{x^2}=\frac{e^u-1-u}{u^2/4}=4\times\frac{e^u-1-u}{u^2}.$$
 
-**Étape 3 — Vérifier.** 
-On a $u(e)=e^e$, donc $u'(e)=e^e\times2$, et le quotient par $u(e)$ redonne bien $2$. Le résultat est cohérent.
+**Étape 3 — Calculer la limite.**
+Le quotient en $u$ tend vers $\dfrac{1}{2}$, donc l'expression tend vers $4\times\dfrac{1}{2}=2$. La limite cherchée vaut $2$.
 
-> **Conclusion.** La dérivée logarithmique en $e$ vaut $\boxed{2}$.`,
-    r`**Étape 1 — Vérifier A.** 
-Si $u>0$ est dérivable, alors $\ln u$ est dérivable et $(\ln u)'=\frac{u'}{u}$ par composition. C'est la définition de la dérivée logarithmique de $u$. A est vraie.
+> **Conclusion.** La valeur cherchée est $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour $a>0$, on a $a^x=e^{x\ln a}$ : la proposition A est vraie. En particulier, avec $a=2$, on obtient $2^x=e^{x\ln2}$ : la proposition B est vraie.
 
-**Étape 2 — Vérifier B et éliminer C.** 
-- B : en écrivant $u^v=e^{v\ln u}$ :
-$$(u^v)'=e^{v\ln u}\left(v'\ln u+v\frac{u'}{u}\right)=u^v\left(v'\ln u+v\frac{u'}{u}\right).$$
-B est vraie.
-- C est fausse : la dérivée de $x^x$ est $x^x(\ln x+1)$, et non $x^x\ln x$.
+**Étape 2 — Vérifier la proposition C.**
+L'égalité $e^{x\ln a}=a^x$ est la même relation lue dans l'autre sens : la proposition C est vraie.
 
-**Étape 3 — Vérifier D.** 
-Pour $f(x)=x^{\ln x}=e^{(\ln x)^2}$ :
-$$f'(x)=e^{(\ln x)^2}\times2\ln x\times\frac1x=2x^{\ln x}\frac{\ln x}{x}=\frac{2x^{\ln x}\ln x}{x}.$$
-D est vraie.
+**Étape 3 — Réfuter la proposition D.**
+L'exposant est $x\ln a$, et non $ax$. Par exemple, pour $a=2$ et $x=1$, $a^x=2$ tandis que $e^{ax}=e^2\approx7{,}389$. La proposition D est fausse. Les écritures correctes sont A, B et C.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « La dérivée logarithmique de $u$ est la dérivée de $\ln u$. », la proposition B : « Si $u$ et $v$ sont dérivables avec $u>0$, alors $(u^v)'=u^v\left(v'\ln u+v\dfrac{u'}{u}\right)$. » et la proposition D : « Pour tout $x>0$, $(x^{\ln x})'=\dfrac{2x^{\ln x}\ln x}{x}$. ».`,
-    r`**Étape 1 — Calculer la dérivée.** 
-Pour $x>0$ :
-$$f(x)=x^{\ln x}=e^{(\ln x)^2}.$$
-En dérivant :
-$$f'(x)=e^{(\ln x)^2}\times2\ln x\times\frac1x=\frac{2x^{\ln x}\ln x}{x}.$$
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $a^x=e^{x\ln a}$ », la proposition B : « $2^x=e^{x\ln2}$ » et la proposition C : « $e^{x\ln a}=a^x$ ».`,
+    r`**Étape 1 — Utiliser la définition de la puissance réelle.**
+Pour $a>0$, on a $a=e^{\ln a}$. En élevant à la puissance $x$, on obtient $a^x=e^{x\ln a}$. C'est l'écriture exponentielle de $a^x$.
 
-**Étape 2 — Étudier le signe.** 
-Le facteur $2x^{\ln x}/x$ est strictement positif, donc $f'(x)$ a le signe de $\ln x$. Ainsi :
-- $f'(x)<0$ pour $0<x<1$ ;
-- $f'(x)>0$ pour $x>1$ ;
-- $f'(1)=0$.
+**Étape 2 — Écarter les autres propositions.**
+La proposition A donne $e^{ax}$, qui n'est pas $a^x$ en général. La proposition C propose $e^{x+\ln a}=e^x\times a$, qui est un produit et non une puissance. La proposition D donne $ae^x$, également différent.
 
-**Étape 3 — Conclure.** 
-La fonction $f$ est donc strictement décroissante sur $]0\,;\,1]$, puis strictement croissante sur $[1\,;\,+\infty[$. La proposition A est correcte.
+**Étape 3 — Conclure.**
+L'écriture correcte est $e^{x\ln a}$, ce qui correspond à la proposition B.
 
-> **Conclusion.** La bonne réponse est la proposition A : « $]0\,;\,1]$ ».`,
-    r`**Étape 1 — Utiliser la dérivée de $x^x$.** 
-On a :
-$$f'(x)=x^x(\ln x+1).$$
+> **Conclusion.** La bonne réponse est la proposition B : « $e^{x\ln a}$ ».`,
+    r`**Étape 1 — Se ramener à la limite de référence.**
+On sait que $\lim_{u\to0}\dfrac{e^u-1-u}{u^2}=\dfrac{1}{2}$. On pose $u=3x$. Quand $x$ tend vers $0$, $u$ tend vers $0$.
 
-**Étape 2 — Évaluer en $x=1$.** 
-$$f'(1)=1^1(\ln1+1)=1\times(0+1)=1.$$
+**Étape 2 — Réécrire le quotient.**
+On a $x=\dfrac{u}{3}$, donc $x^2=\dfrac{u^2}{9}$ et
+$$\frac{e^{3x}-1-3x}{x^2}=\frac{e^u-1-u}{u^2/9}=9\times\frac{e^u-1-u}{u^2}.$$
 
-**Étape 3 — Vérifier par la dérivée logarithmique.** 
-Pour $f(x)=x^x$, $\frac{f'(x)}{f(x)}=\ln x+1$, donc $f'(1)=f(1)(\ln1+1)=1\times1=1$. Les deux méthodes concordent et donnent la même valeur. On peut aussi vérifier que $f$ est dérivable en $1$ et que le coefficient directeur de la tangente en ce point vaut $1$.
+**Étape 3 — Calculer la limite.**
+Le quotient en $u$ tend vers $\dfrac{1}{2}$, donc l'expression tend vers $9\times\dfrac{1}{2}=4{,}5$. La limite cherchée est $4{,}5$.
 
-> **Conclusion.** On a $f'(1)=\boxed{1}$.`,
-    r`**Étape 1 — Écrire $f$ comme une exponentielle.** 
-Pour $x>0$ :
-$$f(x)=x^{2\ln x}=e^{2(\ln x)^2}.$$
+> **Conclusion.** La valeur cherchée est $\boxed{4{,}5}$.`,
+    r`**Étape 1 — Rappeler la dérivée correcte.**
+Pour $a>0$, on écrit $2^x=e^{x\ln2}$ et on dérive la composée :
+$$(2^x)'=(\ln2)2^x.$$
 
-**Étape 2 — Dériver la composée.** 
-La dérivée de $2(\ln x)^2$ est :
-$$2\times2\ln x\times\frac1x=\frac{4\ln x}{x}.$$
-Donc :
-$$f'(x)=e^{2(\ln x)^2}\times\frac{4\ln x}{x}=x^{2\ln x}\times\frac{4\ln x}{x}.$$
+**Étape 2 — Chercher un contre-exemple.**
+L'affirmation propose $2^x\ln2=x2^{x-1}$. En $x=0$, la dérivée correcte vaut $2^0\ln2=\ln2\approx0{,}693$, tandis que l'expression proposée vaut $0\times2^{-1}=0$.
 
-**Étape 3 — Conclure.** 
-Ainsi :
-$$f'(x)=\frac{4x^{2\ln x}\ln x}{x}.$$
+**Étape 3 — Conclure.**
+Les deux expressions ne coïncident pas : la règle des puissances $(x^n)'=nx^{n-1}$ ne s'applique pas à $2^x$. L'affirmation est fausse.
 
-> **Conclusion.** La dérivée est $\boxed{\frac{4x^{2\ln x}\ln x}{x}}$, soit $4*x^(2*ln(x))*ln(x)/x$.`,
-    r`**Étape 1 — Dériver deux fois $x^x$.** 
-On a $f(x)=x^x$ et :
-$$f'(x)=x^x(\ln x+1).$$
-En dérivant ce produit :
-$$f''(x)=x^x(\ln x+1)^2+x^x\times\frac1x=x^x\left((\ln x+1)^2+\frac1x\right).$$
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Reconnaître une limite de référence.**
+On sait que la suite de terme général $\left(1+\dfrac{1}{n}\right)^n$ tend vers $e$ quand $n$ tend vers $+\infty$. C'est le nombre dont le logarithme népérien vaut $1$.
 
-**Étape 2 — Évaluer en $x=1$.** 
-$$f''(1)=1^1\left((\ln1+1)^2+\frac11\right)=1\times(1+1)=2.$$
-En effet $f(1)=1$ et $f'(1)=1$.
+**Étape 2 — Comparer avec les propositions.**
+La limite n'est ni $1$, ni $+\infty$, ni $0$. Les valeurs $u_1=2$, $u_2=2{,}25$, $u_{10}\approx2{,}59$ augmentent vers $e\approx2{,}718$.
 
-**Étape 3 — Vérifier.** 
-La formule donne bien $f''(1)=2$, résultat cohérent avec le développement de $x^x$ au voisinage de $1$.
+**Étape 3 — Conclure.**
+La proposition A est correcte. Cette limite définit le nombre $e$ et sert de base à la fonction exponentielle.
 
-> **Conclusion.** On a $f''(1)=\boxed{2}$.`,
-    r`**Étape 1 — Étudier les variations de $x^x$.** 
-Pour $x>0$, $x^x=e^{x\ln x}$, donc :
-$$(x^x)'=x^x(\ln x+1).$$
-Le signe est celui de $\ln x+1$ : négatif si $0<x<e^{-1}$, positif si $x>e^{-1}$. La fonction décroît donc sur $]0\,;\,1/e]$ et croît sur $[1/e\,;\,+\infty[$. A et B sont vraies.
+> **Conclusion.** La bonne réponse est la proposition A : « $e$ ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour $a>0$, on écrit $a^x=e^{x\ln a}$ et on dérive la composée : $(a^x)'=(\ln a)a^x$. La proposition A est vraie. L'écriture $a^x=e^{x\ln a}$ est la définition : la proposition B est vraie.
 
-**Étape 2 — En déduire le minimum.** 
-Le minimum est atteint en $x=e^{-1}$ et vaut :
-$$\left(e^{-1}\right)^{e^{-1}}=e^{-1/e}.$$
-Ainsi $x^x\ge e^{-1/e}$ pour tout $x>0$. C est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Le développement de l'exponentielle en $0$ s'écrit $e^x=1+x+\dfrac{x^2}{2}+x^2\varepsilon(x)$ avec $\varepsilon(x)\to0$. Donc $\dfrac{e^x-1-x}{x^2}\to\dfrac{1}{2}$ : la proposition C est vraie.
 
-**Étape 3 — Éliminer D.** 
-On a $x^x=e^{x\ln x}$. Or $\lim_{x\to0^+}x\ln x=0$ (croissances comparées), donc :
-$$\lim_{x\to0^+}x^x=e^0=1\neq0.$$
-D est fausse.
+**Étape 3 — Réfuter la proposition D.**
+La dérivée est $(\ln a)a^x$, et non $a^x$, sauf dans le cas particulier $a=e$ où $\ln a=1$. Pour $a=2$, on obtient $(\ln2)2^x\neq2^x$. La proposition D est fausse. Les affirmations vraies sont A, B et C.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « La fonction $x\mapsto x^x$ est strictement décroissante sur $]0\,;\,1/e]$. », la proposition B : « La fonction $x\mapsto x^x$ admet un minimum en $x=\dfrac1e$. » et la proposition C : « Pour tout $x>0$, $x^x\ge e^{-1/e}$. ».`,
-    r`**Étape 1 — Développer le logarithme.** 
-Pour $x>0$ petit :
-$$\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}+O(x^4).$$
-Donc :
-$$\frac{\ln(1+x)}{x}=1-\frac x2+\frac{x^2}{3}+O(x^3).$$
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(a^x)'=(\ln a)a^x$ pour $a>0$ », la proposition B : « $a^x=e^{x\ln a}$ pour $a>0$ » et la proposition C : « $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}=\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Calculer la dérivée première.**
+On écrit $f(x)=2^x=e^{x\ln2}$. La dérivée est
+$$f'(x)=(\ln2)2^x.$$
 
-**Étape 2 — Développer l'exponentielle.** 
-Comme $(1+x)^{1/x}=e^{\frac{\ln(1+x)}{x}}$ :
-$$(1+x)^{1/x}=e\times\exp\left(-\frac x2+O(x^2)\right)=e\left(1-\frac x2+O(x^2)\right).$$
-Ainsi :
-$$(1+x)^{1/x}-e=-\frac e2x+O(x^2).$$
+**Étape 2 — Dériver une seconde fois.**
+La constante $\ln2$ reste en facteur et on dérive $2^x$ :
+$$f''(x)=(\ln2)\times(\ln2)2^x=(\ln2)^2 2^x.$$
 
-**Étape 3 — Diviser par $x$ et conclure.** 
-$$\frac{(1+x)^{1/x}-e}{x}=-\frac e2+O(x)\longrightarrow-\frac e2.$$
-La proposition A est correcte.
+**Étape 3 — Choisir la proposition.**
+La dérivée seconde est $2^x(\ln2)^2$, ce qui correspond à la proposition D. La proposition A est seulement la dérivée première, la proposition B oublie tous les facteurs $\ln2$ et la proposition C est fausse car la fonction n'est pas affine.
 
-> **Conclusion.** La bonne réponse est la proposition A : « $-\dfrac e2$ ».`,
-    r`**Étape 1 — Poser $g(x)=x^x$.** 
-On a $g(x)=e^{x\ln x}$ et :
-$$g'(x)=x^x(\ln x+1).$$
-Donc $g(1)=1$ et $g'(1)=1$.
+> **Conclusion.** La bonne réponse est la proposition D : « $2^x(\ln2)^2$ ».`,
+    r`**Étape 1 — Calculer la dérivée de $3^x$.**
+Pour $a>0$, la dérivée de $x\mapsto a^x$ est $x\mapsto(\ln a)a^x$. Ici $a=3$, donc
+$$f'(x)=(\ln3)3^x.$$
 
-**Étape 2 — Dériver $f(x)=x^{g(x)}$.** 
-Pour $x>0$ :
-$$f(x)=x^{x^x}=e^{g(x)\ln x}.$$
-Ainsi :
-$$f'(x)=e^{g(x)\ln x}\left(g'(x)\ln x+g(x)\times\frac1x\right)=f(x)\left(g'(x)\ln x+\frac{g(x)}{x}\right).$$
+**Étape 2 — Évaluer en $1$.**
+On remplace $x$ par $1$ :
+$$f'(1)=(\ln3)\times3^1=3\ln3.$$
+Avec $\ln3\approx1{,}099$, on obtient $3\times1{,}099=3{,}297$.
 
-**Étape 3 — Évaluer en $x=1$.** 
-$$f(1)=1^{1^1}=1, \qquad f'(1)=1\times\left(g'(1)\ln1+\frac{g(1)}1\right)=1\times(0+1)=1.$$
+**Étape 3 — Arrondir au centième.**
+Le chiffre des centièmes de $3{,}297$ est $9$ et le chiffre suivant est $7$, donc on arrondit à $3{,}30$. La dérivée en $1$ vaut environ $3{,}30$.
 
-> **Conclusion.** On a $f'(1)=\boxed{1}$.`,
-    r`**Étape 1 — Vérifier A et B.** 
-- A : $x^{\ln x}=e^{(\ln x)^2}$, donc sa dérivée est $e^{(\ln x)^2}\times\frac{2\ln x}{x}=\frac{2x^{\ln x}\ln x}{x}$. A est vraie.
-- B : $(\ln x)^x=e^{x\ln(\ln x)}$. La dérivée de $x\ln(\ln x)$ est $\ln(\ln x)+x\times\frac1{\ln x}\times\frac1x=\ln(\ln x)+\frac1{\ln x}$. Donc la dérivée est $(\ln x)^x\left(\ln(\ln x)+\frac1{\ln x}\right)$. B est vraie.
+> **Conclusion.** La valeur approchée cherchée est $\boxed{3{,}30}$.`,
+    r`**Étape 1 — Rappeler la dérivée correcte.**
+Pour $a>0$, on écrit $a^x=e^{x\ln a}$ et la formule de composition donne
+$$(a^x)'=(\ln a)a^x.$$
+L'expression proposée $xa^{x-1}$ est la dérivée de $x^n$ lorsque $n$ est un exposant constant, pas celle de $a^x$.
 
-**Étape 2 — Vérifier C.** 
-Pour $x>0$, $x^x=e^{x\ln x}$. Or $\lim_{x\to0^+}x\ln x=0$ par croissances comparées. Par continuité de l'exponentielle :
-$$\lim_{x\to0^+}x^x=e^0=1.$$
-C est vraie.
+**Étape 2 — Donner un contre-exemple.**
+Prenons $a=2$ et $x=0$. La dérivée correcte vaut $(\ln2)2^0=\ln2\approx0{,}693$. L'expression proposée vaut $0\times2^{-1}=0$. Les deux valeurs diffèrent.
 
-**Étape 3 — Éliminer D.** 
-Quand $x\to+\infty$, $\frac{\ln(1+x)}{x}\to0$, donc :
-$$\lim_{x\to+\infty}(1+x)^{1/x}=\lim_{x\to+\infty}e^{\frac{\ln(1+x)}{x}}=e^0=1.$$
-La limite vaut $1$, et non $e$. D est fausse.
+**Étape 3 — Conclure.**
+L'égalité $(a^x)'=xa^{x-1}$ est fausse en général. L'affirmation est fausse.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $x>0$, la dérivée de $x^{\ln x}$ est $\dfrac{2x^{\ln x}\ln x}{x}$. », la proposition B : « Pour tout $x>1$, la dérivée de $(\ln x)^x$ est $(\ln x)^x\left(\ln(\ln x)+\dfrac1{\ln x}\right)$. » et la proposition C : « $\displaystyle\lim_{x\to0^+}x^x=1$. ».`,
-    r`**Étape 1 — Localiser le minimum.** 
-On a $(x^x)'=x^x(\ln x+1)$ pour $x>0$. La dérivée s'annule lorsque $\ln x+1=0$, soit $x=e^{-1}$. Elle est négative avant et positive après : le minimum est donc atteint en $x=e^{-1}$.
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Reconnaître une limite de référence.**
+Le cours énonce que
+$$\lim_{x\to0}\frac{e^x-1-x}{x^2}=\frac{1}{2}.$$
+Cette limite précise le comportement de l'exponentielle au voisinage de $0$, après le terme $1+x$.
 
-**Étape 2 — Calculer ce minimum.** 
-Sa valeur est :
-$$\left(e^{-1}\right)^{e^{-1}}=e^{-1/e}.$$
+**Étape 2 — Écarter la confusion avec le taux d'accroissement.**
+On sait seulement que $\dfrac{e^x-1}{x}$ tend vers $1$. Ici on retire en plus le terme $x$, ce qui fait apparaître un reste d'ordre $x^2$, dont le coefficient est $\dfrac{1}{2}$.
 
-**Étape 3 — Donner l'arrondi demandé.** 
-Or $\frac1e\approx0{,}367879$, donc :
-$$e^{-1/e}\approx e^{-0{,}367879}\approx0{,}6922.$$
-À $10^{-3}$ près, le minimum vaut donc $0{,}692$.
+**Étape 3 — Conclure.**
+La limite cherchée vaut $0{,}5$, et non $1$ ni $0$. En effet, $e^x=1+x+\dfrac{x^2}{2}+x^2\varepsilon(x)$ avec $\varepsilon(x)\to0$ donne le résultat en divisant par $x^2$.
 
-> **Conclusion.** Le minimum approché à $10^{-3}$ près est $\boxed{0.692}$.`,
-    r`**Étape 1 — Écrire $f$ sous forme exponentielle.** 
-Pour tout $x\in\mathbb{R}$ :
-$$f(x)=(x^2+1)^{x^2}=e^{x^2\ln(x^2+1)}.$$
+> **Conclusion.** La valeur cherchée est $\boxed{0{,}5}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour $a>0$, la définition de la puissance réelle donne $a^x=e^{x\ln a}$ : la proposition A est vraie. En dérivant la composée, on obtient $(a^x)'=(\ln a)a^x$ : la proposition B est vraie.
 
-**Étape 2 — Dériver l'exposant.** 
-Posons $h(x)=x^2\ln(x^2+1)$. Alors :
-$$h'(x)=2x\ln(x^2+1)+x^2\times\frac{2x}{x^2+1}=2x\ln(x^2+1)+\frac{2x^3}{x^2+1}.$$
+**Étape 2 — Vérifier la proposition C.**
+La limite de référence $\lim_{n\to+\infty}\left(1+\dfrac{1}{n}\right)^n=e$ est vraie : la proposition C est vraie.
 
-**Étape 3 — Conclure.** 
-En multipliant par $f(x)=e^{h(x)}$ :
-$$f'(x)=(x^2+1)^{x^2}\left(2x\ln(x^2+1)+\frac{2x^3}{x^2+1}\right).$$
+**Étape 3 — Réfuter la proposition D.**
+La limite correcte est $\lim_{x\to0}\dfrac{e^x-1-x}{x^2}=\dfrac{1}{2}$, et non $1$. Par exemple, pour $x=0{,}1$, le quotient vaut environ $0{,}517$, proche de $0{,}5$. La proposition D est fausse. Les affirmations vraies sont A, B et C.
 
-> **Conclusion.** La dérivée est $\boxed{(x^2+1)^{x^2}\left(2x\ln(x^2+1)+\frac{2x^3}{x^2+1}\right)}$, soit $(x^2+1)^(x^2)*(2*x*ln(x^2+1)+2*x^3/(x^2+1))$.`,
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $a^x=e^{x\ln a}$ pour $a>0$ », la proposition B : « $(a^x)'=(\ln a)a^x$ pour $a>0$ » et la proposition C : « $\lim_{n\to+\infty}\left(1+\dfrac{1}{n}\right)^n=e$ ».`,
   ],
 };

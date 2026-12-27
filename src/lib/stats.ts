@@ -1,4 +1,5 @@
 import type { Chapter, Exercise, Level } from "../data/types";
+import { examIdGroup } from "../data/exams";
 import type { Attempt, ExamSession, ReviewItem } from "./api";
 
 export interface ExerciseProgress {
@@ -271,9 +272,14 @@ export function formatMinutes(totalSeconds: number): string {
   return m ? `${h} h ${String(m).padStart(2, "0")}` : `${h} h`;
 }
 
+/**
+ * Copies terminées d'un examen, y compris celles enregistrées sous un ancien
+ * identifiant de DS désormais aliasé (chapitres fusionnés ou renommés).
+ */
 export function examSessionsFor(sessions: ExamSession[], examId: string): ExamSession[] {
+  const ids = new Set(examIdGroup(examId));
   return sessions
-    .filter((s) => s.examId === examId && s.status === "finished")
+    .filter((s) => ids.has(s.examId) && s.status === "finished")
     .sort((a, b) => (b.finishedAt ?? b.startedAt).localeCompare(a.finishedAt ?? a.startedAt));
 }
 

@@ -1,8 +1,5 @@
-import type { Chapter, Exam, ExamQuestion, LevelId } from "./types";
-import { secondeChapters } from "./seconde";
-import { premiereChapters } from "./premiere";
-import { terminaleChapters } from "./terminale";
-import { expertesChapters } from "./expertes";
+import type { Chapter, Exam, ExamQuestion, LevelId, Theme } from "./types";
+import { allSpecs, sourceById } from "./reorg";
 import { secondeExtrasA } from "./seconde-extras-a";
 import { secondeExtrasB } from "./seconde-extras-b";
 import { premiereExtrasA } from "./premiere-extras-a";
@@ -48,12 +45,24 @@ for (const map of [
   }
 }
 
+/** Chapitre réorganisé auquel rattacher un DS (identifiant, titre, niveau, thème). */
+interface ExamTarget {
+  id: string;
+  title: string;
+  levelId: LevelId;
+  theme: Theme;
+}
+
 /**
- * Construit un DS de chapitre à partir des exercices du chapitre.
- * On garde jusqu'à 5 exercices (les plus représentatifs) et on répartit 20 points.
+ * Construit un DS de chapitre à partir des exercices du chapitre (après
+ * réorganisation : du premier ancien chapitre du pool, celui qui porte
+ * l'identifiant conservé). On garde jusqu'à 5 exercices (les plus
+ * représentatifs) et on répartit 20 points. Renvoie null si le chapitre n'a
+ * aucun exercice (chapitre nouveau, sans pool).
  */
-function chapterExam(chapter: Chapter): Exam {
-  const exs = chapter.exercises;
+function chapterExam(origin: Chapter, target: ExamTarget): Exam | null {
+  const exs = origin.exercises;
+  if (exs.length === 0) return null;
   let picked = exs;
   if (exs.length > 5) {
     // On garde un exercice d'application, deux d'entraînement et les plus exigeants.
@@ -85,16 +94,16 @@ function chapterExam(chapter: Chapter): Exam {
   const questions: ExamQuestion[] = picked.map((e, i) => ({ exerciseId: e.id, points: points[i] }));
 
   return {
-    id: `ds-${chapter.id}`,
-    levelId: chapter.levelId,
-    chapterId: chapter.id,
-    title: `DS — ${chapter.title}`,
+    id: `ds-${target.id}`,
+    levelId: target.levelId,
+    chapterId: target.id,
+    title: `DS — ${target.title}`,
     kind: "ds",
     durationMin: 55,
     description:
       "Devoir surveillé de chapitre : les exercices du chapitre, sans indice ni corrigé, avec un chronomètre. Rédige sur feuille puis saisis ta réponse finale pour chaque exercice.",
     questions,
-    tags: [chapter.theme],
+    tags: [target.theme],
   };
 }
 
@@ -103,19 +112,21 @@ function chapterExam(chapter: Chapter): Exam {
  * supplémentaires (1 application, 2 entraînements, 2 niveaux grand lycée),
  * pour un total de 20 points en 55 minutes. L'identifiant `ds2-…` laisse
  * intact le premier DS `ds-…` et les copies déjà enregistrées.
+ * Les compteurs d'extras et de problèmes grands lycées restent indexés par
+ * l'ancien chapitre d'origine (`origin.id`).
  */
-function chapterExam2(chapter: Chapter): Exam | null {
-  const extraCount = EXTRA_COUNTS[chapter.id] ?? 0;
+function chapterExam2(origin: Chapter, target: ExamTarget): Exam | null {
+  const extraCount = EXTRA_COUNTS[origin.id] ?? 0;
   if (extraCount < 5) return null;
   // Les extras sont suivis des problèmes « type LLG / Henry-IV » (difficulté 4),
   // eux-mêmes suivis de la banque d'entraînement (difficulté 1 à 3). On repère
   // le dernier problème de difficulté 4 pour retrouver la fin du bloc des extras
   // et ne pas modifier les DS n°2 existants.
-  const grandCount = GRAND_COUNTS[chapter.id] ?? 0;
-  const lastGrand = chapter.exercises.map((e) => e.difficulty).lastIndexOf(4);
-  const bankCount = lastGrand >= 0 ? chapter.exercises.length - 1 - lastGrand : 0;
-  const extraEnd = chapter.exercises.length - bankCount - grandCount;
-  const extras = chapter.exercises.slice(extraEnd - extraCount, extraEnd);
+  const grandCount = GRAND_COUNTS[origin.id] ?? 0;
+  const lastGrand = origin.exercises.map((e) => e.difficulty).lastIndexOf(4);
+  const bankCount = lastGrand >= 0 ? origin.exercises.length - 1 - lastGrand : 0;
+  const extraEnd = origin.exercises.length - bankCount - grandCount;
+  const extras = origin.exercises.slice(extraEnd - extraCount, extraEnd);
   const byDiff = (d: number) => extras.filter((e) => e.difficulty === d);
   const picked = [...byDiff(1).slice(0, 1), ...byDiff(2).slice(0, 2), ...byDiff(3).slice(0, 2)];
   if (picked.length < 5) {
@@ -127,16 +138,16 @@ function chapterExam2(chapter: Chapter): Exam | null {
   if (picked.length !== 5) return null;
   const points = [3, 4, 4, 4.5, 4.5];
   return {
-    id: `ds2-${chapter.id}`,
-    levelId: chapter.levelId,
-    chapterId: chapter.id,
-    title: `DS — ${chapter.title} (n°2)`,
+    id: `ds2-${target.id}`,
+    levelId: target.levelId,
+    chapterId: target.id,
+    title: `DS — ${target.title} (n°2)`,
     kind: "ds",
     durationMin: 55,
     description:
       "Deuxième devoir surveillé du chapitre, à dominante « niveau grand lycée » : cinq exercices inédits (application, entraînement, problèmes de synthèse), sans indice ni corrigé, avec un chronomètre.",
     questions: picked.map((e, i) => ({ exerciseId: e.id, points: points[i] })),
-    tags: [chapter.theme, "Sujet n°2"],
+    tags: [target.theme, "Sujet n°2"],
   };
 }
 
@@ -167,20 +178,70 @@ function buildFromIds(
 /**
  * Table d'alias des DS de chapitre : ancien identifiant (`ds-<ancienChapitre>`
  * ou `ds2-<ancienChapitre>`) → identifiant du DS du chapitre réorganisé qui
- * reprend les exercices de l'ancien chapitre. Vide tant que les chapitres ne
- * sont pas réorganisés ; les identifiants hors DS (DS blancs, devoirs type
- * grands lycées, concours) restent inchangés.
+ * reprend les exercices de l'ancien chapitre. Seuls les anciens chapitres
+ * fusionnés dans un autre chapitre (ou renommés) sont aliasés : leur DS garde
+ * les mêmes questions, rattachées au nouveau chapitre. Les identifiants hors
+ * DS (DS blancs, devoirs type grands lycées, concours) restent inchangés.
  */
 export const examAliases: Record<string, string> = {};
 
-export function buildExams(): Exam[] {
-  const chapters = [...secondeChapters, ...premiereChapters, ...terminaleChapters, ...expertesChapters];
-  const chapterExams = chapters.flatMap((chapter) => {
-    const first = chapterExam(chapter);
-    const second = chapterExam2(chapter);
-    return second ? [first, second] : [first];
-  });
+/**
+ * DS de chapitre des 46 chapitres réorganisés : un DS (et un DS n°2) par
+ * chapitre disposant d'un pool d'exercices, construit sur le premier ancien
+ * chapitre du pool (celui dont l'identifiant est conservé quand il existe).
+ * Les chapitres nouveaux sans pool n'ont pas encore d'exercices, donc pas de DS.
+ */
+const chapterExams: Exam[] = [];
+for (const spec of allSpecs) {
+  const pools = spec.exercisePools ?? [];
+  if (pools.length === 0) continue;
+  const originId = pools[0];
+  const origin = sourceById[originId]?.chapter;
+  if (!origin) throw new Error(`Pool d'exercices inconnu pour le DS : ${originId} (chapitre ${spec.id})`);
+  const target: ExamTarget = { id: spec.id, title: spec.title, levelId: spec.levelId, theme: spec.theme };
+  const first = chapterExam(origin, target);
+  const second = chapterExam2(origin, target);
+  if (first) chapterExams.push(first);
+  if (second) chapterExams.push(second);
+  for (const oldId of pools) {
+    if (oldId === spec.id) continue;
+    if (first) examAliases[`ds-${oldId}`] = `ds-${spec.id}`;
+    if (second) examAliases[`ds2-${oldId}`] = `ds2-${spec.id}`;
+  }
+}
 
+/**
+ * Définitions historiques des DS des chapitres fusionnés ou renommés : elles
+ * ne figurent pas dans la liste des épreuves (`exams`), mais restent
+ * résolubles via `examMap` pour rouvrir une copie enregistrée sous l'ancien
+ * identifiant (`ds-…` ou `ds2-…`) avec ses questions et son barème d'origine.
+ */
+export const legacyExams: Record<string, Exam> = {};
+for (const from of Object.keys(examAliases)) {
+  const isDs2 = from.startsWith("ds2-");
+  const oldId = isDs2 ? from.slice(4) : from.slice(3);
+  const origin = sourceById[oldId]?.chapter;
+  if (!origin) continue;
+  const target: ExamTarget = { id: oldId, title: origin.title, levelId: origin.levelId, theme: origin.theme };
+  const built = isDs2 ? chapterExam2(origin, target) : chapterExam(origin, target);
+  if (built) legacyExams[built.id] = built;
+}
+
+/** Identifiants d'examens à regrouper sous `examId` : l'identifiant courant et ses anciens alias. */
+export function examIdGroup(examId: string): string[] {
+  const ids = [examId];
+  for (const [from, to] of Object.entries(examAliases)) if (to === examId) ids.push(from);
+  return ids;
+}
+
+/** Résout un identifiant d'examen (ancien identifiant aliasé ou courant) vers l'identifiant courant. */
+export function resolveExamId(examId: string): string {
+  let cur = examId;
+  for (let i = 0; i < 5 && examAliases[cur]; i++) cur = examAliases[cur];
+  return cur;
+}
+
+export function buildExams(): Exam[] {
   const blancs: Exam[] = [
     // ----------------------------- Seconde -----------------------------
     buildFromIds(

@@ -1,9 +1,6 @@
 import type { Chapter, Exam, Exercise, Level } from "./types";
-import { secondeChapters } from "./seconde";
-import { premiereChapters } from "./premiere";
-import { terminaleChapters } from "./terminale";
-import { expertesChapters } from "./expertes";
-import { buildExams } from "./exams";
+import { reorgChapters } from "./reorg";
+import { buildExams, legacyExams } from "./exams";
 import { applyDetailedSolutions } from "./corriges";
 import { cahierExerciseMap, asRunnerExercise } from "./cahier";
 
@@ -18,7 +15,7 @@ export const levels: Level[] = [
     description:
       "Logique, calcul algébrique, fonctions, géométrie repérée, statistiques et probabilités : le socle complet de la Seconde, avec le vocabulaire et les méthodes qui reviendront chaque année.",
     accent: "#2f6b4f",
-    chapters: secondeChapters.map(applyDetailedSolutions),
+    chapters: reorgChapters.seconde.map(applyDetailedSolutions),
   },
   {
     id: "premiere",
@@ -30,7 +27,7 @@ export const levels: Level[] = [
     description:
       "Le programme de spécialité en vigueur à la rentrée 2026, avec l'épreuve anticipée de juin 2027 : 2 h, coefficient 2, sans calculatrice, 6 points d'automatismes et 14 points d'exercices.",
     accent: "#b4532a",
-    chapters: premiereChapters.map(applyDetailedSolutions),
+    chapters: reorgChapters.premiere.map(applyDetailedSolutions),
   },
   {
     id: "terminale",
@@ -42,7 +39,7 @@ export const levels: Level[] = [
     description:
       "Le nouveau programme de spécialité de Terminale, applicable à la rentrée 2027 : limites, continuité, dérivation et convexité, ln et exp, calcul intégral, géométrie dans l'espace, combinatoire et échantillonnage.",
     accent: "#2b4c7e",
-    chapters: terminaleChapters.map(applyDetailedSolutions),
+    chapters: reorgChapters.terminale.map(applyDetailedSolutions),
   },
   {
     id: "expertes",
@@ -54,7 +51,7 @@ export const levels: Level[] = [
     description:
       "L'option Maths expertes : nombres complexes et géométrie, arithmétique (congruences, Bézout, Fermat), matrices et graphes, chaînes de Markov. Pour aller plus loin que la spécialité.",
     accent: "#6b3f7a",
-    chapters: expertesChapters.map(applyDetailedSolutions),
+    chapters: reorgChapters.expertes.map(applyDetailedSolutions),
   },
 ];
 
@@ -85,7 +82,11 @@ for (const ex of Object.values(cahierExerciseMap)) {
 export const allExercises: Exercise[] = Object.values(exerciseMap);
 
 export const exams: Exam[] = buildExams();
-export const examMap: Record<string, Exam> = Object.fromEntries(exams.map((e) => [e.id, e]));
+// Les DS historiques (chapitres fusionnés ou renommés) restent résolubles par
+// leur ancien identifiant pour les copies déjà enregistrées.
+export const examMap: Record<string, Exam> = Object.fromEntries(
+  [...exams, ...Object.values(legacyExams)].map((e) => [e.id, e]),
+);
 
 export function examsForLevel(levelId: string): Exam[] {
   return exams.filter((e) => e.levelId === levelId && e.kind !== "ds");
@@ -103,4 +104,5 @@ export function totalPoints(exam: Exam): number {
   return exam.questions.reduce((sum, q) => sum + q.points, 0);
 }
 
+export { legacyExams };
 export * from "./types";
