@@ -9,9 +9,10 @@ import type {
 
 /**
  * Cahier d'entraînement par sous-partie : pour chaque sous-partie du cours
- * (notion), 20 exercices classés par difficulté croissante (5 de difficulté 1,
- * 5 de difficulté 2, 5 de difficulté 3, 5 de difficulté 4). Les corrigés
- * détaillés sont stockés à part et consultables dans l'onglet « Corrigés ».
+ * (notion), 20 exercices classés par difficulté croissante (4 de difficulté 1,
+ * 4 de difficulté 2, 4 de difficulté 3, 4 de difficulté 4, 2 de difficulté 5
+ * et 2 de difficulté 6, soit 4/4/4/4/2/2). Les corrigés détaillés sont
+ * stockés à part et consultables dans l'onglet « Corrigés ».
  */
 export interface CahierExerciseInput {
   title: string;
@@ -74,5 +75,6 @@ export function asRunnerExercise(ex: CahierExercise): Exercise {
     difficulty: ex.difficulty,
     points: ex.difficulty,
     source: "Cahier par sous-partie",
+    // (les points suivent le niveau de difficulté : 1 à 6)
   };
 }

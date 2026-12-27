@@ -8,7 +8,8 @@ export type Theme =
   | "Algorithmique"
   | "Transversal";
 
-export type Difficulty = 1 | 2 | 3 | 4;
+/** Six niveaux : 4 exercices de difficulté 1 à 4, puis 2 de difficulté 5 et 2 de difficulté 6 par sous-partie. */
+export type Difficulty = 1 | 2 | 3 | 4 | 5 | 6;
 
 export type ExerciseType = "qcm" | "multi" | "numeric" | "expression" | "short";
 
@@ -157,10 +158,12 @@ export function enrichChapter(chapter: Chapter, pack?: CoursePack): Chapter {
 }
 
 export const DIFFICULTY_LABEL: Record<Difficulty, string> = {
-  1: "Application",
-  2: "Entraînement",
-  3: "Niveau grand lycée",
-  4: "Type LLG / Henry-IV",
+  1: "Débutant",
+  2: "Application directe",
+  3: "Intermédiaire",
+  4: "Difficile",
+  5: "Très difficile",
+  6: "Synthèse type bac",
 };
 
 export const EXERCISE_TYPE_LABEL: Record<ExerciseType, string> = {

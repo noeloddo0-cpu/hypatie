@@ -173,25 +173,12 @@ export function Badge({
   );
 }
 
-export function DifficultyMeter({ level, className }: { level: 1 | 2 | 3 | 4; className?: string }) {
+export function DifficultyMeter({ level, className }: { level: 1 | 2 | 3 | 4 | 5 | 6; className?: string }) {
+  const tone = level >= 5 ? "bg-plum" : level === 4 ? "bg-terra" : level === 3 ? "bg-ochre" : "bg-pine";
   return (
-    <span className={cn("inline-flex items-center gap-[3px]", className)} aria-hidden="true">
-      {[1, 2, 3, 4].map((n) => (
-        <span
-          key={n}
-          className={cn(
-            "h-[7px] w-[7px] rounded-[2px]",
-            n <= level
-              ? level === 4
-                ? "bg-plum"
-                : level === 3
-                  ? "bg-terra"
-                  : level === 2
-                    ? "bg-ochre"
-                    : "bg-pine"
-              : "bg-rule-strong/50",
-          )}
-        />
+    <span className={cn("inline-flex items-center gap-[2.5px]", className)} aria-hidden="true">
+      {[1, 2, 3, 4, 5, 6].map((n) => (
+        <span key={n} className={cn("h-[7px] w-[5px] rounded-[2px]", n <= level ? tone : "bg-rule-strong/50")} />
       ))}
     </span>
   );

@@ -13,7 +13,7 @@ export const bank: Record<string, CahierExerciseInput[]> = {
 [code]
 y = x + 1
 print(y * 2)
-[/code]`, type: "expression", answer: { type: "expression", expected: "2*x+2", variable: "x" }, difficulty: 1 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "2*x+2", variable: "x" }, difficulty: 2 },
     { title: r`Propriété d'un algorithme`, prompt: r`Parmi les propriétés suivantes, laquelle n'est pas une propriété attendue d'un algorithme ?`, type: "qcm", options: [r`Être fini.`, r`Être non ambigu.`, r`Contenir une infinité d'instructions.`, r`Permettre de résoudre le problème visé.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Trace d'affectations`, prompt: r`On considère le programme ci-dessous pour un entier $a$. Quelle valeur est affichée ?
 [code]
@@ -23,12 +23,12 @@ a = b * 2
 print(a)
 [/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
     { title: r`Finitude d'un algorithme`, prompt: r`Pour un entier naturel $n$, un algorithme doit-il s'arrêter après un nombre fini d'opérations ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Qualités d'un code lisible`, prompt: r`Lesquelles des pratiques suivantes sont attendues dans un code de niveau grands lycées ?`, type: "multi", options: [r`Des noms de variables parlants.`, r`Une indentation rigoureuse.`, r`Des commentaires utiles.`, r`Un code qui marche sur un seul exemple sans justification.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Qualités d'un code lisible`, prompt: r`Lesquelles des pratiques suivantes sont attendues dans un code de niveau grands lycées ?`, type: "multi", options: [r`Des noms de variables parlants.`, r`Une indentation rigoureuse.`, r`Des commentaires utiles.`, r`Un code qui marche sur un seul exemple sans justification.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Expression d'un résultat`, prompt: r`Pour un réel $x$ donné, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ représente la valeur finale de la variable [[resultat]] ?
 [code]
 n = x + 1
 resultat = 3 * n - 2
-[/code]`, type: "expression", answer: { type: "expression", expected: "3*x+1", variable: "x" }, difficulty: 2 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "3*x+1", variable: "x" }, difficulty: 3 },
     { title: r`Somme des quatre premiers entiers`, prompt: r`Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 s = 0
@@ -50,20 +50,20 @@ n = 1
 while n < 100:
     n = n * 2
 print(n)
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
     { title: r`Analyser une boucle simple`, prompt: r`On considère le programme ci-dessous. Lesquelles des affirmations suivantes sont vraies ?
 [code]
 s = 0
 for k in range(3):
     s = s + 2
 print(s)
-[/code]`, type: "multi", options: [r`La boucle effectue $3$ tours.`, r`La valeur finale de $s$ est $6$.`, r`La valeur finale de $s$ est $8$.`, r`Si on remplace range(3) par range(0), le programme affiche $0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+[/code]`, type: "multi", options: [r`La boucle effectue $3$ tours.`, r`La valeur finale de $s$ est $6$.`, r`La valeur finale de $s$ est $8$.`, r`Si on remplace range(3) par range(0), le programme affiche $0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Somme des entiers jusqu'à $x$`, prompt: r`Pour un entier $x\ge1$, on exécute le programme ci-dessous. Quelle expression algébrique en fonction de $x$ est égale à la valeur finale de $s$ ?
 [code]
 s = 0
 for k in range(1, x + 1):
     s = s + k
-[/code]`, type: "expression", answer: { type: "expression", expected: "x*(x+1)/2", variable: "x" }, difficulty: 3 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x*(x+1)/2", variable: "x" }, difficulty: 4 },
     { title: r`Compter les opérations imbriquées`, prompt: r`Pour un entier $n\ge1$, combien de fois l'instruction [[s = s + 1]] est-elle exécutée dans le programme ci-dessous ?
 [code]
 s = 0
@@ -79,7 +79,7 @@ while n > 1:
     n = n // 2
     etapes = etapes + 1
 print(etapes)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 5 },
     { title: r`Arrêt sur un cas précis`, prompt: r`Pour $n=12$, le programme ci-dessous s'arrête-t-il ? Répondre oui ou non.
 [code]
 n = 12
@@ -89,7 +89,7 @@ while n != 1:
     else:
         n = 3 * n + 1
 print(n)
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
     { title: r`Somme des entiers pairs`, prompt: r`On considère le programme ci-dessous. Lesquelles des affirmations suivantes sont vraies ?
 [code]
 s = 0
@@ -97,14 +97,14 @@ for k in range(1, 11):
     if k % 2 == 0:
         s = s + k
 print(s)
-[/code]`, type: "multi", options: [r`La boucle parcourt les entiers de $1$ à $10$ inclus.`, r`Le programme calcule la somme des entiers pairs compris entre $1$ et $10$.`, r`La valeur affichée est $30$.`, r`La valeur affichée est $55$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`La boucle parcourt les entiers de $1$ à $10$ inclus.`, r`Le programme calcule la somme des entiers pairs compris entre $1$ et $10$.`, r`La valeur affichée est $30$.`, r`La valeur affichée est $55$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Somme des nombres impairs`, prompt: r`Pour un entier $x\ge1$, on exécute le programme ci-dessous. Quelle expression algébrique en fonction de $x$ est égale à la valeur finale de $s$ ?
 [code]
 s = 0
 for i in range(1, x + 1):
     s = s + 2 * i - 1
 print(s)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x^2", variable: "x" }, difficulty: 4 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x^2", variable: "x" }, difficulty: 6 },
   ],
   "2nde-python-p1-s0": [
     { title: r`Type de l'entier 42`, prompt: r`Quel est le type Python de la valeur $42$ ?`, type: "qcm", options: [r`[[int]]`, r`[[float]]`, r`[[bool]]`, r`[[str]]`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
@@ -116,17 +116,17 @@ print(s)
 y = float(x)
 z = y * 2
 print(z)
-[/code]`, type: "expression", answer: { type: "expression", expected: "2*x", variable: "x" }, difficulty: 1 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "2*x", variable: "x" }, difficulty: 2 },
     { title: r`Valeur et type de 7 / 2`, prompt: r`En Python, que vaut l'expression $7/2$ et quel est son type ?`, type: "qcm", options: [r`La valeur $3$, de type [[int]].`, r`La valeur $3{,}5$, de type [[float]].`, r`La valeur $4$, de type [[int]].`, r`La valeur $3{,}5$, de type [[str]].`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Somme de deux conversions`, prompt: r`On considère les entiers $7$ et $8$. Que vaut [[int("7") + int("8")]] ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 2 },
     { title: r`Conversion directe d'un décimal`, prompt: r`Pour le nombre $3{,}5$, l'instruction [[int("3.5")]] s'exécute-t-elle sans erreur ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Conversions valides`, prompt: r`Lesquelles des conversions suivantes s'exécutent sans erreur en Python ?`, type: "multi", options: [r`[[int("42")]]`, r`[[float("3.5")]]`, r`[[int("3.5")]]`, r`[[str(17)]]`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Conversions valides`, prompt: r`Lesquelles des conversions suivantes s'exécutent sans erreur en Python ?`, type: "multi", options: [r`[[int("42")]]`, r`[[float("3.5")]]`, r`[[int("3.5")]]`, r`[[str(17)]]`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Moitié d'un flottant`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = float(x)
 b = a / 2
 print(b)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x/2", variable: "x" }, difficulty: 2 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x/2", variable: "x" }, difficulty: 3 },
     { title: r`Type d'une expression mixte`, prompt: r`On exécute le programme ci-dessous. Que vaut [[c]] et quel est son type ?
 [code]
 a = int("12")
@@ -139,36 +139,36 @@ c = a * 2 + b
 x = y + 1
 y = 2
 [/code]
-Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
-    { title: r`Instructions en erreur`, prompt: r`Lesquelles des instructions suivantes provoquent une erreur à l'exécution en Python ?`, type: "multi", options: [r`[[int("3.5")]]`, r`[[float("3.5")]]`, r`[[int("42") + 1]]`, r`[[str(17) + 1]]`], answer: { type: "multi", correct: [0, 3] }, difficulty: 3 },
+Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
+    { title: r`Instructions en erreur`, prompt: r`Lesquelles des instructions suivantes provoquent une erreur à l'exécution en Python ?`, type: "multi", options: [r`[[int("3.5")]]`, r`[[float("3.5")]]`, r`[[int("42") + 1]]`, r`[[str(17) + 1]]`], answer: { type: "multi", correct: [0, 3] }, difficulty: 4 },
     { title: r`Carré divisé par deux`, prompt: r`Pour un entier naturel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ représente la valeur finale de [[c]] ?
 [code]
 a = x * x
 b = float(a)
 c = b / 2
-[/code]`, type: "expression", answer: { type: "expression", expected: "x^2/2", variable: "x" }, difficulty: 3 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x^2/2", variable: "x" }, difficulty: 4 },
     { title: r`Entier exact et flottant`, prompt: r`On compare [[10**20]] et [[10.0**20]]. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`Les deux valeurs sont de type [[int]] et exactes.`, r`La première est de type [[float]], la seconde de type [[int]].`, r`Les deux valeurs sont de type [[float]] et purement approchées.`, r`Un entier exact, puis un flottant approché.`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
     { title: r`Quotient et reste de 1024`, prompt: r`On considère $2^{10}=1024$. Que vaut l'expression [[a - b - c]] après le programme ci-dessous ?
 [code]
 a = 2 ** 10
 b = a // 3
 c = a % 3
-[/code]`, type: "numeric", answer: { type: "numeric", value: 682 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 682 }, difficulty: 5 },
     { title: r`Grands entiers et égalité`, prompt: r`Pour l'entier $n=10^{20}$, le programme ci-dessous affiche-t-il [[True]] ?
 [code]
 n = 10 ** 20
 m = n + 1
 print(m == n)
 [/code]
-Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Noms de variables valides`, prompt: r`Parmi les noms de variables suivants, lesquels sont valides en Python ?`, type: "multi", options: [r`[[2note]]`, r`[[note_2]]`, r`[[_total]]`, r`[[if]]`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
+Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Noms de variables valides`, prompt: r`Parmi les noms de variables suivants, lesquels sont valides en Python ?`, type: "multi", options: [r`[[2note]]`, r`[[note_2]]`, r`[[_total]]`, r`[[if]]`], answer: { type: "multi", correct: [1, 2] }, difficulty: 6 },
     { title: r`Développer une différence de carrés`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression développée en fonction de $x$ est affichée ?
 [code]
 u = float(x) + 1
 v = u * u
 w = v - x * x
 print(w)
-[/code]`, type: "expression", answer: { type: "expression", expected: "2*x+1", variable: "x" }, difficulty: 4 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "2*x+1", variable: "x" }, difficulty: 6 },
   ],
   "2nde-python-p1-s1": [
     { title: r`Quotient entier de 7 par 2`, prompt: r`Que vaut l'expression $7//2$ en Python ?`, type: "qcm", options: [r`$3$`, r`$3{,}5$`, r`$4$`, r`$1$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
@@ -179,20 +179,20 @@ print(w)
 [code]
 y = x * x + 1
 print(y)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x^2+1", variable: "x" }, difficulty: 1 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x^2+1", variable: "x" }, difficulty: 2 },
     { title: r`Quotient et reste de 17 par 5`, prompt: r`On pose $a=17$ et $b=5$. Que valent [[a // b]] et [[a % b]] ?`, type: "qcm", options: [r`$q=3$ et $r=1$`, r`$q=2$ et $r=3$`, r`$q=3$ et $r=2$`, r`$q=3{,}4$ et $r=2$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Puissance de deux`, prompt: r`On considère la puissance $2^{10}$. Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 print(2 ** 10)
 [/code]`, type: "numeric", answer: { type: "numeric", value: 1024 }, difficulty: 2 },
     { title: r`Reste euclidien de 23 par 5`, prompt: r`Pour $a=23$ et $b=5$, l'expression [[a % b]] est-elle égale au reste de la division euclidienne de $a$ par $b$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Expressions entières égales à 1`, prompt: r`Lesquelles des expressions suivantes sont des entiers égaux à $1$ ?`, type: "multi", options: [r`[[7 % 3]]`, r`[[8 // 7]]`, r`[[5 / 5]]`, r`[[9 // 3]]`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Expressions entières égales à 1`, prompt: r`Lesquelles des expressions suivantes sont des entiers égaux à $1$ ?`, type: "multi", options: [r`[[7 % 3]]`, r`[[8 // 7]]`, r`[[5 / 5]]`, r`[[9 // 3]]`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
     { title: r`Diviser un double par deux`, prompt: r`Pour un entier naturel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 y = 2 * x
 z = y // 2
 print(z)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x", variable: "x" }, difficulty: 2 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x", variable: "x" }, difficulty: 3 },
     { title: r`Puissance puis modulo`, prompt: r`On exécute le programme ci-dessous. Que vaut [[r]] ?
 [code]
 r = 2 ** 10 % 7
@@ -205,24 +205,24 @@ q = a // b
 r = a % b
 print(q * q + r * r * r)
 [/code]`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 3 },
-    { title: r`Identité euclidienne`, prompt: r`Pour $a=23$ et $b=5$, a-t-on l'égalité $a=b\times(a//b)+a\%b$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Propriétés du quotient et du reste`, prompt: r`Soient $a$ et $b$ des entiers avec $b>0$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Le reste $a % b$ est compris entre $0$ et $b-1$.`, r`Le quotient $a // b$ est toujours un entier.`, r`Le produit du quotient par $b$, augmenté du reste, redonne $a$.`, r`La division réelle $a/b$ donne toujours le même résultat que $a//b$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Identité euclidienne`, prompt: r`Pour $a=23$ et $b=5$, a-t-on l'égalité $a=b\times(a//b)+a\%b$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Propriétés du quotient et du reste`, prompt: r`Soient $a$ et $b$ des entiers avec $b>0$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Le reste $a % b$ est compris entre $0$ et $b-1$.`, r`Le quotient $a // b$ est toujours un entier.`, r`Le produit du quotient par $b$, augmenté du reste, redonne $a$.`, r`La division réelle $a/b$ donne toujours le même résultat que $a//b$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Double, moitié et parité`, prompt: r`Pour un entier naturel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 y = x * 2
 z = y // 2 + y % 2
 print(z)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x", variable: "x" }, difficulty: 3 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x", variable: "x" }, difficulty: 4 },
     { title: r`Chiffre des unités de 3 puissance 100`, prompt: r`Quel est le chiffre des unités de $3^{100}$ ?`, type: "qcm", options: [r`$3$`, r`$1$`, r`$7$`, r`$9$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Reste de 2 puissance 100 modulo 7`, prompt: r`Quel est le reste de la division euclidienne de $2^{100}$ par $7$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
-    { title: r`Divisibilité de 2 puissance 100 moins 1`, prompt: r`Le nombre $2^{100}-1$ est-il divisible par $3$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Congruences et puissances`, prompt: r`Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$2^{10}$ et $10^{2}$ ont le même reste dans la division par $7$.`, r`$3^{4}-1$ est divisible par $5$.`, r`$5^{3}$ a pour reste $1$ dans la division par $4$.`, r`$2^{5}+1$ est divisible par $5$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Reste de 2 puissance 100 modulo 7`, prompt: r`Quel est le reste de la division euclidienne de $2^{100}$ par $7$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Divisibilité de 2 puissance 100 moins 1`, prompt: r`Le nombre $2^{100}-1$ est-il divisible par $3$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Congruences et puissances`, prompt: r`Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$2^{10}$ et $10^{2}$ ont le même reste dans la division par $7$.`, r`$3^{4}-1$ est divisible par $5$.`, r`$5^{3}$ a pour reste $1$ dans la division par $4$.`, r`$2^{5}+1$ est divisible par $5$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Moitié d'un produit de deux entiers consécutifs`, prompt: r`Pour un entier naturel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = x * (x + 1)
 b = a // 2
 print(b - a % 2)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x*(x+1)/2", variable: "x" }, difficulty: 4 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x*(x+1)/2", variable: "x" }, difficulty: 6 },
   ],
   "2nde-python-p1-s2": [
     { title: r`Addition et multiplication`, prompt: r`Quelle valeur est affichée par le programme ci-dessous ?
@@ -239,7 +239,7 @@ print((2 + 3) * 4)
 [code]
 y = 2 + 3 * x
 print(y)
-[/code]`, type: "expression", answer: { type: "expression", expected: "3*x+2", variable: "x" }, difficulty: 1 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "3*x+2", variable: "x" }, difficulty: 2 },
     { title: r`Soustractions successives`, prompt: r`Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 print(10 - 3 - 2)
@@ -252,12 +252,12 @@ print(3 + 4 * 5 - 2)
 [code]
 -2 ** 2
 [/code]`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Expressions égales à 16`, prompt: r`Lesquelles des expressions suivantes sont égales à $16$ ?`, type: "multi", options: [r`$2 ** 4$`, r`$2 ** 3 ** 2$`, r`$(-2) ** 4$`, r`$-2 ** 4$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Expressions égales à 16`, prompt: r`Lesquelles des expressions suivantes sont égales à $16$ ?`, type: "multi", options: [r`$2 ** 4$`, r`$2 ** 3 ** 2$`, r`$(-2) ** 4$`, r`$-2 ** 4$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
     { title: r`Double de x plus un puis moins trois`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression réduite en fonction de $x$ est affichée ?
 [code]
 y = (x + 1) * 2 - 3
 print(y)
-[/code]`, type: "expression", answer: { type: "expression", expected: "2*x-1", variable: "x" }, difficulty: 2 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "2*x-1", variable: "x" }, difficulty: 3 },
     { title: r`Puissances associées à droite`, prompt: r`Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 print(2 ** 3 ** 2)
@@ -271,14 +271,14 @@ print(a)
 [code]
 print(2 ** 3 ** 2)
 print((2 ** 3) ** 2)
-[/code]`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
-    { title: r`Comparer des calculs`, prompt: r`Lesquelles des égalités suivantes sont vraies en Python ?`, type: "multi", options: [r`$2 + 3 * 4 = 14$`, r`$(2 + 3) * 4 = 20$`, r`$2 ** 3 ** 2 = 64$`, r`$10 - 3 - 2 = 5$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
+    { title: r`Comparer des calculs`, prompt: r`Lesquelles des égalités suivantes sont vraies en Python ?`, type: "multi", options: [r`$2 + 3 * 4 = 14$`, r`$(2 + 3) * 4 = 20$`, r`$2 ** 3 ** 2 = 64$`, r`$10 - 3 - 2 = 5$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Carré d'une expression`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression factorisée en fonction de $x$ est affichée ?
 [code]
 a = 2 + x * 3
 b = a ** 2
 print(b)
-[/code]`, type: "expression", answer: { type: "expression", expected: "(3*x+2)^2", variable: "x" }, difficulty: 3 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "(3*x+2)^2", variable: "x" }, difficulty: 4 },
     { title: r`Signe moins et deux puissances`, prompt: r`Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 print(-3 ** 2 + (-3) ** 2)
@@ -286,16 +286,16 @@ print(-3 ** 2 + (-3) ** 2)
     { title: r`Puissance d'une puissance sans parenthèses`, prompt: r`On considère la puissance $2^{2^3}$. Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 print(2 ** 2 ** 3)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 256 }, difficulty: 4 },
-    { title: r`Exposant nul dans une tour de puissances`, prompt: r`En Python, l'expression $2^{3^0}$, écrite à l'aide de l'opérateur de puissance, vaut-elle $2$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Égalités avec des puissances`, prompt: r`Lesquelles des expressions suivantes sont égales à $512$ ?`, type: "multi", options: [r`$2 ** 3 ** 2$`, r`$2 ** (3 ** 2)$`, r`$(2 ** 3) ** 2$`, r`$2 ** 9$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 256 }, difficulty: 5 },
+    { title: r`Exposant nul dans une tour de puissances`, prompt: r`En Python, l'expression $2^{3^0}$, écrite à l'aide de l'opérateur de puissance, vaut-elle $2$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Égalités avec des puissances`, prompt: r`Lesquelles des expressions suivantes sont égales à $512$ ?`, type: "multi", options: [r`$2 ** 3 ** 2$`, r`$2 ** (3 ** 2)$`, r`$(2 ** 3) ** 2$`, r`$2 ** 9$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
     { title: r`Combinaison de trois expressions`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression développée et réduite en fonction de $x$ est affichée ?
 [code]
 a = x ** 2
 b = -3 * a + 2 * x
 c = (x + 1) ** 2
 print(b + c)
-[/code]`, type: "expression", answer: { type: "expression", expected: "-2*x^2+4*x+1", variable: "x" }, difficulty: 4 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "-2*x^2+4*x+1", variable: "x" }, difficulty: 6 },
   ],
   "2nde-python-p1-s3": [
     { title: r`Réaffecter une variable`, prompt: r`On exécute le programme ci-dessous. Que vaut [[x]] à la fin ?
@@ -317,7 +317,7 @@ print(a)
 x = x + 2
 y = x * 3
 print(y)
-[/code]`, type: "expression", answer: { type: "expression", expected: "3*x+6", variable: "x" }, difficulty: 1 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "3*x+6", variable: "x" }, difficulty: 2 },
     { title: r`Échange simultané`, prompt: r`Quelle est la sortie du programme ci-dessous ?
 [code]
 a = 1
@@ -333,14 +333,14 @@ x -= 3
 print(x)
 [/code]`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 2 },
     { title: r`Copie de valeur`, prompt: r`Après les affectations $a=3$, $b=a$ puis $a=5$, la variable $b$ vaut-elle $5$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Échanger deux variables`, prompt: r`Pour des variables $a$ et $b$ contenant des entiers, lesquelles des méthodes suivantes échangent leurs valeurs ?`, type: "multi", options: [r`[[a, b = b, a]]`, r`[[a = b]] puis [[b = a]]`, r`[[t = a]], puis [[a = b]], puis [[b = t]]`, r`[[a = b]] puis [[a = b]]`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Échanger deux variables`, prompt: r`Pour des variables $a$ et $b$ contenant des entiers, lesquelles des méthodes suivantes échangent leurs valeurs ?`, type: "multi", options: [r`[[a, b = b, a]]`, r`[[a = b]] puis [[b = a]]`, r`[[t = a]], puis [[a = b]], puis [[b = t]]`, r`[[a = b]] puis [[a = b]]`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
     { title: r`Suite de deux affectations`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = x
 b = a + 1
 a = b * 2
 print(a)
-[/code]`, type: "expression", answer: { type: "expression", expected: "2*x+2", variable: "x" }, difficulty: 2 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "2*x+2", variable: "x" }, difficulty: 3 },
     { title: r`Affectations séquentielles`, prompt: r`Quelle est la sortie du programme ci-dessous ?
 [code]
 a = 2
@@ -359,7 +359,7 @@ b = c
 c = a
 print(c)
 [/code]`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Une variable recopiée`, prompt: r`On part de $x=2$ et on pose $y=x+1$. Après l'instruction [[x += 3]], la valeur de $y$ change-t-elle ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
+    { title: r`Une variable recopiée`, prompt: r`On part de $x=2$ et on pose $y=x+1$. Après l'instruction [[x += 3]], la valeur de $y$ change-t-elle ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
     { title: r`Programme avec affectations abrégées`, prompt: r`On exécute le programme ci-dessous. Lesquelles des affirmations suivantes sont vraies ?
 [code]
 a = 5
@@ -368,14 +368,14 @@ a += b
 b = a - b
 a -= b
 print(a, b)
-[/code]`, type: "multi", options: [r`Après la deuxième ligne, $a$ vaut $7$.`, r`Après la troisième ligne, $b$ vaut $5$.`, r`À la fin, $a$ vaut $5$ et $b$ vaut $2$.`, r`À la fin, $a$ vaut $2$ et $b$ vaut $5$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+[/code]`, type: "multi", options: [r`Après la deuxième ligne, $a$ vaut $7$.`, r`Après la troisième ligne, $b$ vaut $5$.`, r`À la fin, $a$ vaut $5$ et $b$ vaut $2$.`, r`À la fin, $a$ vaut $2$ et $b$ vaut $5$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Échange puis affichage`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = x + 1
 b = 2 * a
 a, b = b, a
 print(b)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x+1", variable: "x" }, difficulty: 3 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x+1", variable: "x" }, difficulty: 4 },
     { title: r`Échange simultané de deux calculs`, prompt: r`Quelle est la sortie du programme ci-dessous ?
 [code]
 x = 4
@@ -390,8 +390,8 @@ b = 1
 for _ in range(5):
     a, b = b, a + b
 print(b)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
-    { title: r`Calcul simultané avec deux variables`, prompt: r`Pour $a=1$ et $b=2$, après l'affectation simultanée [[a, b = a + b, a - b]], la nouvelle valeur de $b$ est-elle $-1$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 5 },
+    { title: r`Calcul simultané avec deux variables`, prompt: r`Pour $a=1$ et $b=2$, après l'affectation simultanée [[a, b = a + b, a - b]], la nouvelle valeur de $b$ est-elle $-1$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
     { title: r`Échange puis opérations abrégées`, prompt: r`On exécute le programme ci-dessous. Lesquelles des affirmations suivantes sont vraies ?
 [code]
 a = 2
@@ -400,7 +400,7 @@ a, b = b, a
 a += b
 b -= a
 print(a, b)
-[/code]`, type: "multi", options: [r`Après l'échange, $a$ vaut $5$ et $b$ vaut $2$.`, r`Après [[a += b]], $a$ vaut $7$.`, r`À la fin, $b$ vaut $-5$.`, r`À la fin, $a$ vaut $12$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`Après l'échange, $a$ vaut $5$ et $b$ vaut $2$.`, r`Après [[a += b]], $a$ vaut $7$.`, r`À la fin, $b$ vaut $-5$.`, r`À la fin, $a$ vaut $12$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Échange et combinaison linéaire`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression réduite en fonction de $x$ est affichée ?
 [code]
 a = x + 1
@@ -408,7 +408,7 @@ b = 2 * x
 a, b = b, a
 c = 3 * a - b + 1
 print(c)
-[/code]`, type: "expression", answer: { type: "expression", expected: "5*x", variable: "x" }, difficulty: 4 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "5*x", variable: "x" }, difficulty: 6 },
   ],
   "2nde-python-p1-s4": [
     { title: r`Type renvoyé par input`, prompt: r`Quel type de valeur la fonction [[input]] renvoie-t-elle toujours ?`, type: "qcm", options: [r`[[int]]`, r`[[float]]`, r`[[str]]`, r`[[bool]]`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
@@ -423,7 +423,7 @@ age = int(input("Quel age ? "))
 a = int(input())
 b = a + 3
 print(b)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x+3", variable: "x" }, difficulty: 1 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x+3", variable: "x" }, difficulty: 2 },
     { title: r`Afficher un texte entre guillemets`, prompt: r`On considère le calcul $3+4$. Qu'affiche exactement l'instruction [[print("3 + 4")]] ?`, type: "qcm", options: [r`[[3 + 4]]`, r`$7$`, r`[["3 + 4"]]`, r`[[34]]`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Âge dans une f-string`, prompt: r`Un utilisateur saisit l'âge $15$. On exécute le programme ci-dessous. Quel nombre apparaît dans l'affichage ?
 [code]
@@ -431,13 +431,13 @@ age = int(input())
 print(f"Dans deux ans, vous aurez {age + 2} ans.")
 [/code]`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 2 },
     { title: r`Chaîne saisie et addition`, prompt: r`Pour l'entier $15$, après l'instruction [[age = input()]], l'expression [[age + 2]] s'exécute-t-elle sans erreur ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Affichages de Bonjour Python`, prompt: r`Lesquelles des instructions suivantes affichent-elles exactement [[Bonjour Python]] ?`, type: "multi", options: [r`[[print("Bonjour", "Python")]]`, r`[[print("Bonjour" + "Python")]]`, r`[[print("Bonjour", "Python", sep="-")]]`, r`[[print("Bonjour " + "Python")]]`], answer: { type: "multi", correct: [0, 3] }, difficulty: 2 },
+    { title: r`Affichages de Bonjour Python`, prompt: r`Lesquelles des instructions suivantes affichent-elles exactement [[Bonjour Python]] ?`, type: "multi", options: [r`[[print("Bonjour", "Python")]]`, r`[[print("Bonjour" + "Python")]]`, r`[[print("Bonjour", "Python", sep="-")]]`, r`[[print("Bonjour " + "Python")]]`], answer: { type: "multi", correct: [0, 3] }, difficulty: 3 },
     { title: r`Double plus un saisi`, prompt: r`Pour un réel $x$ saisi par l'utilisateur, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 x = float(input())
 y = x * 2 + 1
 print(y)
-[/code]`, type: "expression", answer: { type: "expression", expected: "2*x+1", variable: "x" }, difficulty: 2 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "2*x+1", variable: "x" }, difficulty: 3 },
     { title: r`Type après conversion`, prompt: r`On exécute le programme ci-dessous et l'utilisateur saisit l'entier $12$. Quel est le type de [[n]] ?
 [code]
 n = int(input())
@@ -448,14 +448,14 @@ a = input()
 b = int(input())
 print(a + str(b))
 [/code]`, type: "numeric", answer: { type: "numeric", value: 45 }, difficulty: 3 },
-    { title: r`Conversion d'une saisie décimale`, prompt: r`Après l'instruction [[a = input()]], si l'utilisateur tape le nombre $3{,}5$, l'expression [[float(a)]] vaut-elle $3{,}5$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Propriétés de input et print`, prompt: r`À propos de la saisie et de l'affichage en Python, pour des entiers comme $3$ et $4$, lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`[[input]] renvoie une chaîne de caractères même si l'utilisateur tape des chiffres.`, r`[[int(input())]] convertit la saisie en entier lorsqu'elle représente un entier.`, r`[[print(3, 4)]] affiche [[3 4]] avec une espace entre les deux valeurs.`, r`[[print(3, 4)]] affiche [[34]] sans espace.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Conversion d'une saisie décimale`, prompt: r`Après l'instruction [[a = input()]], si l'utilisateur tape le nombre $3{,}5$, l'expression [[float(a)]] vaut-elle $3{,}5$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Propriétés de input et print`, prompt: r`À propos de la saisie et de l'affichage en Python, pour des entiers comme $3$ et $4$, lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`[[input]] renvoie une chaîne de caractères même si l'utilisateur tape des chiffres.`, r`[[int(input())]] convertit la saisie en entier lorsqu'elle représente un entier.`, r`[[print(3, 4)]] affiche [[3 4]] avec une espace entre les deux valeurs.`, r`[[print(3, 4)]] affiche [[34]] sans espace.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Moitié entière augmentée de 1`, prompt: r`Pour un entier naturel pair $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = int(input())
 b = a // 2
 print(b + 1)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x/2+1", variable: "x" }, difficulty: 3 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x/2+1", variable: "x" }, difficulty: 4 },
     { title: r`F-string avec deux calculs`, prompt: r`On exécute le programme ci-dessous. Quelle est la sortie affichée ?
 [code]
 x = 5
@@ -467,24 +467,24 @@ a = int(input())
 b = int(input())
 c = float(input())
 print(a + b * c)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 6.5 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 6.5 }, difficulty: 5 },
     { title: r`F-string et guillemets`, prompt: r`On pose $x=7$. Le programme ci-dessous affiche-t-il le nombre $7$ sans guillemets ? Répondre oui ou non.
 [code]
 x = 7
 print(f"{x}")
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
     { title: r`Trois façons d'afficher une phrase`, prompt: r`On exécute le programme ci-dessous. L'utilisateur saisit le prénom Ada puis l'entier $17$. Lesquelles des instructions suivantes affichent-elles exactement [[Ada a 17 ans]] ?
 [code]
 nom = input()
 age = int(input())
-[/code]`, type: "multi", options: [r`[[print(nom, "a", age, "ans")]]`, r`[[print(nom + " a " + str(age) + " ans")]]`, r`[[print(f"{nom} a {age} ans")]]`, r`[[print(nom + " a " + age + " ans")]]`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`[[print(nom, "a", age, "ans")]]`, r`[[print(nom + " a " + str(age) + " ans")]]`, r`[[print(f"{nom} a {age} ans")]]`, r`[[print(nom + " a " + age + " ans")]]`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Carré plus x plus un`, prompt: r`Pour un réel $x$ saisi par l'utilisateur, on exécute le programme ci-dessous. Quelle expression développée en fonction de $x$ est affichée ?
 [code]
 x = float(input())
 y = x * x
 z = x + 1
 print(y + z)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x^2+x+1", variable: "x" }, difficulty: 4 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x^2+x+1", variable: "x" }, difficulty: 6 },
   ],
   "2nde-python-p1-s5": [
     { title: r`Égalité de 0,1 + 0,2 et de 0,3`, prompt: r`On considère les nombres $0{,}1+0{,}2$ et $0{,}3$. Que vaut l'expression [[0.1 + 0.2 == 0.3]] ?`, type: "qcm", options: [r`[[True]]`, r`[[False]]`, r`$0{,}3$`, r`[[ValueError]]`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -496,30 +496,30 @@ print(y + z)
 y = x / 2
 z = y * 2
 print(z)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x", variable: "x" }, difficulty: 1 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x", variable: "x" }, difficulty: 2 },
     { title: r`Tester avec une tolérance`, prompt: r`On considère $0{,}1+0{,}2$ et $0{,}3$. Que vaut l'expression [[abs(0.1 + 0.2 - 0.3) < 1e-10]] ?`, type: "qcm", options: [r`[[False]]`, r`$0{,}3$`, r`[[True]]`, r`$-0{,}3$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Division réelle de 10 par 4`, prompt: r`On considère les entiers $10$ et $4$. Que vaut la valeur numérique de la division réelle $10/4$ en Python ?`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 2 },
     { title: r`Tester l'égalité de flottants`, prompt: r`Pour $0{,}1+0{,}2$ et $0{,}3$, peut-on tester l'égalité des deux flottants avec [[==]] sans précaution ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Tests adaptés à une tolérance`, prompt: r`Pour deux flottants $x$ et $y$ issus de calculs, lesquels des tests suivants sont adaptés pour vérifier qu'ils sont égaux à une tolérance près ?`, type: "multi", options: [r`[[abs(x - y) < 1e-10]]`, r`[[x == y]]`, r`[[abs(x - y) < 1e-6]]`, r`[[x - y < 0]]`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Tests adaptés à une tolérance`, prompt: r`Pour deux flottants $x$ et $y$ issus de calculs, lesquels des tests suivants sont adaptés pour vérifier qu'ils sont égaux à une tolérance près ?`, type: "multi", options: [r`[[abs(x - y) < 1e-10]]`, r`[[x == y]]`, r`[[abs(x - y) < 1e-6]]`, r`[[x - y < 0]]`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
     { title: r`Flottant multiplié puis divisé`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 y = x * 1.5
 z = y / 3
 print(z)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x/2", variable: "x" }, difficulty: 2 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x/2", variable: "x" }, difficulty: 3 },
     { title: r`Affichage de 0,1 + 0,2`, prompt: r`On considère l'addition $0{,}1+0{,}2$ en Python. Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 print(0.1 + 0.2)
 [/code]`, type: "qcm", options: [r`[[0.30000000000000004]]`, r`[[0.3]]`, r`[[0.3000000000000004]]`, r`[[0.4]]`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Nombre de décimales affichées`, prompt: r`On considère le calcul $0{,}1+0{,}2$ en Python. Combien de chiffres après la virgule compte l'affichage de [[0.1 + 0.2]] ?`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 3 },
-    { title: r`Petit écart sous tolérance`, prompt: r`On considère l'écart entre $0{,}1+0{,}2$ et $0{,}3$. Cet écart est-il inférieur à $10^{-10}$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Propriétés des flottants`, prompt: r`À propos des nombres $0{,}1+0{,}2$ et $0{,}3$ en Python, lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`[[0.1 + 0.2 == 0.3]] vaut [[True]].`, r`[[abs(0.1 + 0.2 - 0.3) < 1e-10]] vaut [[True]].`, r`Les flottants sont codés en binaire avec une précision finie.`, r`Les entiers Python sont stockés exactement.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 3 },
+    { title: r`Petit écart sous tolérance`, prompt: r`On considère l'écart entre $0{,}1+0{,}2$ et $0{,}3$. Cet écart est-il inférieur à $10^{-10}$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Propriétés des flottants`, prompt: r`À propos des nombres $0{,}1+0{,}2$ et $0{,}3$ en Python, lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`[[0.1 + 0.2 == 0.3]] vaut [[True]].`, r`[[abs(0.1 + 0.2 - 0.3) < 1e-10]] vaut [[True]].`, r`Les flottants sont codés en binaire avec une précision finie.`, r`Les entiers Python sont stockés exactement.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
     { title: r`Combinaison de trois coefficients`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 y = x * 0.1 + x * 0.2
 z = y / 0.3
 print(z)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x", variable: "x" }, difficulty: 3 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x", variable: "x" }, difficulty: 4 },
     { title: r`Bonne condition de tolérance`, prompt: r`On veut tester si deux flottants $x$ et $y$ sont égaux à $10^{-9}$ près. Quelle condition faut-il écrire ?`, type: "qcm", options: [r`[[x == y]]`, r`[[x - y < 1e-9]]`, r`[[abs(x - y) > 1e-9]]`, r`[[abs(x - y) < 1e-9]]`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
     { title: r`Accumulation de 0,1`, prompt: r`On exécute le programme ci-dessous, qui additionne $10$ fois le nombre $0{,}1$. Quelle valeur entière est affichée à la fin ?
 [code]
@@ -527,20 +527,20 @@ s = 0.0
 for i in range(10):
     s += 0.1
 print(int(s * 10))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 5 },
     { title: r`Tolérance très fine`, prompt: r`On exécute le programme ci-dessous. Pour $x=0{,}1+0{,}2$, affiche-t-il [[True]] ? Répondre oui ou non.
 [code]
 x = 0.1 + 0.2
 print(abs(x - 0.3) < 1e-12)
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Comparer des flottants`, prompt: r`Pour deux flottants $x$ et $y$ résultats de calculs, lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Un test d'égalité avec [[==]] est fiable pour des flottants calculés.`, r`On peut utiliser une tolérance comme [[abs(x - y) < 1e-10]].`, r`Les erreurs d'arrondi peuvent s'accumuler dans une boucle.`, r`Les entiers Python subissent les mêmes erreurs d'arrondi que les flottants.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Comparer des flottants`, prompt: r`Pour deux flottants $x$ et $y$ résultats de calculs, lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Un test d'égalité avec [[==]] est fiable pour des flottants calculés.`, r`On peut utiliser une tolérance comme [[abs(x - y) < 1e-10]].`, r`Les erreurs d'arrondi peuvent s'accumuler dans une boucle.`, r`Les entiers Python subissent les mêmes erreurs d'arrondi que les flottants.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 6 },
     { title: r`Somme de trois dixièmes de x`, prompt: r`Pour un réel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = x * 0.1
 b = x * 0.2
 c = x * 0.3
 print(a + b + c)
-[/code]`, type: "expression", answer: { type: "expression", expected: "0.6*x", variable: "x" }, difficulty: 4 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "0.6*x", variable: "x" }, difficulty: 6 },
   ],
   "2nde-python-p1-s6": [
     { title: r`Quotient entier de -7 par 2`, prompt: r`Que vaut l'expression $(-7)//2$ en Python ?`, type: "qcm", options: [r`$-4$`, r`$-3$`, r`$3$`, r`$4$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
@@ -551,154 +551,154 @@ print(a + b + c)
 [code]
 y = -7 // 2 + x
 print(y)
-[/code]`, type: "expression", answer: { type: "expression", expected: "x-4", variable: "x" }, difficulty: 1 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "x-4", variable: "x" }, difficulty: 2 },
     { title: r`Quotient et reste de -10 par 3`, prompt: r`On pose $a=-10$ et $b=3$. Que valent [[a // b]] et [[a % b]] en Python ?`, type: "qcm", options: [r`$q=-3$ et $r=-1$`, r`$q=-4$ et $r=1$`, r`$q=-4$ et $r=2$`, r`$q=-3$ et $r=2$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Reste de -17 par 5`, prompt: r`Pour l'entier $-17$ et le diviseur $5$, que vaut [[-17 % 5]] en Python ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
     { title: r`Signe du reste`, prompt: r`Pour $a=-17$ et $b=5$, le reste [[a % b]] calculé par Python est-il négatif ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Restes égaux à 3 modulo 4`, prompt: r`Lesquelles des expressions suivantes valent $3$ en Python ?`, type: "multi", options: [r`[[-1 % 4]]`, r`[[-5 % 4]]`, r`[[-4 % 4]]`, r`[[7 % 4]]`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Restes égaux à 3 modulo 4`, prompt: r`Lesquelles des expressions suivantes valent $3$ en Python ?`, type: "multi", options: [r`[[-1 % 4]]`, r`[[-5 % 4]]`, r`[[-4 % 4]]`, r`[[7 % 4]]`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Moitié entière d'un négatif pair`, prompt: r`Pour un entier naturel pair $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = -x
 b = a // 2
 print(b)
-[/code]`, type: "expression", answer: { type: "expression", expected: "-x/2", variable: "x" }, difficulty: 2 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "-x/2", variable: "x" }, difficulty: 3 },
     { title: r`Quotient et reste de -1 par 4`, prompt: r`On pose $a=-1$ et $b=4$. Que valent [[a // b]] et [[a % b]] en Python ?`, type: "qcm", options: [r`$q=0$ et $r=-1$`, r`$q=-1$ et $r=1$`, r`$q=0$ et $r=3$`, r`$q=-1$ et $r=3$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
     { title: r`Quotient entier de -100 par 7`, prompt: r`On considère les entiers $-100$ et $7$. Que vaut l'expression $(-100)//7$ en Python ?`, type: "numeric", answer: { type: "numeric", value: -15 }, difficulty: 3 },
-    { title: r`Vérifier une division euclidienne`, prompt: r`Pour $a=-13$ et $b=5$, a-t-on l'égalité $-13=5\times(-3)+2$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Division de -23 par 6`, prompt: r`On pose $a=-23$ et $b=6$. Lesquelles des affirmations suivantes sont vraies en Python ?`, type: "multi", options: [r`[[a // b == -4]]`, r`[[a % b == 1]]`, r`L'égalité $a=b\times(a//b)+a%b$ est vérifiée.`, r`Le reste vaut $-1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Vérifier une division euclidienne`, prompt: r`Pour $a=-13$ et $b=5$, a-t-on l'égalité $-13=5\times(-3)+2$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Division de -23 par 6`, prompt: r`On pose $a=-23$ et $b=6$. Lesquelles des affirmations suivantes sont vraies en Python ?`, type: "multi", options: [r`[[a // b == -4]]`, r`[[a % b == 1]]`, r`L'égalité $a=b\times(a//b)+a%b$ est vérifiée.`, r`Le reste vaut $-1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Moitié entière d'un négatif impair`, prompt: r`Pour un entier naturel impair $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = -(x + 1)
 b = a // 2
 print(b)
-[/code]`, type: "expression", answer: { type: "expression", expected: "-(x+1)/2", variable: "x" }, difficulty: 3 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "-(x+1)/2", variable: "x" }, difficulty: 4 },
     { title: r`Retrouver un dividende`, prompt: r`On cherche un entier $a$ tel que $a//7=-4$ et $a\%7=1$ en Python. Que vaut $a$ ?`, type: "qcm", options: [r`$-29$`, r`$-27$`, r`$-28$`, r`$27$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Somme du quotient et du reste`, prompt: r`On pose $a=-2025$ et $b=7$. Que vaut la somme $a//b+a\%b$ en Python ?`, type: "numeric", answer: { type: "numeric", value: -285 }, difficulty: 4 },
+    { title: r`Somme du quotient et du reste`, prompt: r`On pose $a=-2025$ et $b=7$. Que vaut la somme $a//b+a\%b$ en Python ?`, type: "numeric", answer: { type: "numeric", value: -285 }, difficulty: 5 },
     { title: r`Boucle sur -1`, prompt: r`Pour $a=-1$, le programme ci-dessous s'arrête-t-il ? Répondre oui ou non.
 [code]
 a = -1
 while a != 0:
     a = a // 2
 print(a)
-[/code]`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Propriétés de la division plancher`, prompt: r`Pour un entier $a$ et un entier $b>0$, lesquelles des affirmations suivantes sont vraies en Python ?`, type: "multi", options: [r`Si $a<0$, $a//b$ est le plus grand entier inférieur ou égal à $a/b$.`, r`Le reste $a%b$ est toujours compris entre $0$ et $b-1$, même si $a<0$.`, r`L'égalité $a=b\times(a//b)+a%b$ est toujours vérifiée.`, r`$a//b$ s'obtient en supprimant la partie décimale de $a/b$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Propriétés de la division plancher`, prompt: r`Pour un entier $a$ et un entier $b>0$, lesquelles des affirmations suivantes sont vraies en Python ?`, type: "multi", options: [r`Si $a<0$, $a//b$ est le plus grand entier inférieur ou égal à $a/b$.`, r`Le reste $a%b$ est toujours compris entre $0$ et $b-1$, même si $a<0$.`, r`L'égalité $a=b\times(a//b)+a%b$ est toujours vérifiée.`, r`$a//b$ s'obtient en supprimant la partie décimale de $a/b$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Quotient et reste pour un impair négatif`, prompt: r`Pour un entier naturel impair $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = -x
 q = a // 2
 r = a % 2
 print(q + r)
-[/code]`, type: "expression", answer: { type: "expression", expected: "(1-x)/2", variable: "x" }, difficulty: 4 },
+[/code]`, type: "expression", answer: { type: "expression", expected: "(1-x)/2", variable: "x" }, difficulty: 6 },
   ],
   "2nde-python-p2-s0": [
     { title: r`Évaluation de True and False`, prompt: r`En Python, quelle est la valeur de l'expression [[True and False]] ?`, type: "qcm", options: [r`[[True]]`, r`[[False]]`, r`[[0]]`, r`Une erreur de syntaxe.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Nombre de lignes d'une table de vérité`, prompt: r`Pour deux variables booléennes $P$ et $Q$, combien de lignes comporte la table de vérité complète ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
     { title: r`Condition pour que P or Q soit faux`, prompt: r`L'expression [[P or Q]] est fausse uniquement lorsque :`, type: "qcm", options: [r`$P$ est vrai et $Q$ est faux.`, r`$P$ est faux et $Q$ est vrai.`, r`$P$ et $Q$ sont tous deux faux.`, r`$P$ et $Q$ sont tous deux vrais.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Expressions vraies pour P vrai et Q faux`, prompt: r`On pose $P=\text{True}$ et $Q=\text{False}$. Quelles expressions sont vraies ?`, type: "multi", options: [r`[[P and not Q]]`, r`[[P or Q]]`, r`[[not P and Q]]`, r`[[P and Q]]`], answer: { type: "multi", correct: [0, 1] }, difficulty: 1 },
-    { title: r`Opérateur du « et » logique`, prompt: r`Quel opérateur Python correspond au « et » logique de deux booléens $P$ et $Q$ ?`, type: "short", answer: { type: "short", accepted: ["and"] }, difficulty: 1 },
+    { title: r`Opérateur du « et » logique`, prompt: r`Quel opérateur Python correspond au « et » logique de deux booléens $P$ et $Q$ ?`, type: "short", answer: { type: "short", accepted: ["and"] }, difficulty: 2 },
     { title: r`Lignes vraies de P and Q`, prompt: r`Combien de lignes de la table de vérité de [[P and Q]] donnent la valeur [[True]] pour des booléens $P$ et $Q$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
     { title: r`Priorité de not, and, or`, prompt: r`En Python, quelle est la valeur de l'expression [[not True or True and False]] ?`, type: "qcm", options: [r`[[False]]`, r`[[True]]`, r`Une erreur de syntaxe.`, r`[[None]]`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Expressions vraies pour P et Q vrais`, prompt: r`On pose $P=\text{True}$ et $Q=\text{True}$. Quelles expressions sont vraies ?`, type: "multi", options: [r`[[P and Q]]`, r`[[P or Q]]`, r`[[not P]]`, r`[[P and not Q]]`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
-    { title: r`Lignes vraies de P or Q`, prompt: r`Combien de lignes de la table de vérité de [[P or Q]] donnent la valeur [[True]] pour des booléens $P$ et $Q$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
-    { title: r`Opérateur du « ou » inclusif`, prompt: r`Quel opérateur Python correspond au « ou » inclusif de deux booléens $P$ et $Q$ ?`, type: "short", answer: { type: "short", accepted: ["or"] }, difficulty: 2 },
+    { title: r`Lignes vraies de P or Q`, prompt: r`Combien de lignes de la table de vérité de [[P or Q]] donnent la valeur [[True]] pour des booléens $P$ et $Q$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Opérateur du « ou » inclusif`, prompt: r`Quel opérateur Python correspond au « ou » inclusif de deux booléens $P$ et $Q$ ?`, type: "short", answer: { type: "short", accepted: ["or"] }, difficulty: 3 },
     { title: r`Entiers vérifiant un encadrement`, prompt: r`Combien y a-t-il d'entiers $x$ tels que l'expression [[(x > 0) and (x <= 3)]] soit vraie ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
     { title: r`Négation de P or Q`, prompt: r`À quelle expression l'expression [[not (P or Q)]] est-elle équivalente pour tous booléens $P$ et $Q$ ?`, type: "qcm", options: [r`[[not P or not Q]]`, r`[[not P and Q]]`, r`[[P and Q]]`, r`[[not P and not Q]]`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Expressions toujours fausses`, prompt: r`Pour des booléens $P$ et $Q$ quelconques, quelles expressions sont toujours fausses ?`, type: "multi", options: [r`[[P and not P]]`, r`[[P and False]]`, r`[[P or not P]]`, r`[[not (P or not P)]]`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
-    { title: r`Lignes vraies de (P and Q) or (not P and not Q)`, prompt: r`Combien de lignes de la table de vérité de l'expression [[(P and Q) or (not P and not Q)]] donnent [[True]] pour des booléens $P$ et $Q$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Priorité de not sur and`, prompt: r`Vrai ou faux : dans l'expression [[not P and Q]], l'opérateur [[not]] est évalué avant [[and]] pour des booléens $P$ et $Q$.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
+    { title: r`Expressions toujours fausses`, prompt: r`Pour des booléens $P$ et $Q$ quelconques, quelles expressions sont toujours fausses ?`, type: "multi", options: [r`[[P and not P]]`, r`[[P and False]]`, r`[[P or not P]]`, r`[[not (P or not P)]]`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Lignes vraies de (P and Q) or (not P and not Q)`, prompt: r`Combien de lignes de la table de vérité de l'expression [[(P and Q) or (not P and not Q)]] donnent [[True]] pour des booléens $P$ et $Q$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Priorité de not sur and`, prompt: r`Vrai ou faux : dans l'expression [[not P and Q]], l'opérateur [[not]] est évalué avant [[and]] pour des booléens $P$ et $Q$.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
     { title: r`Comptage d'expressions vraies`, prompt: r`On pose $P=\text{True}$ et $Q=\text{False}$. Combien, parmi les quatre expressions [[P and Q]], [[P or Q]], [[not P]] et [[not Q]], sont vraies ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
-    { title: r`Priorité de and sur or`, prompt: r`En Python, quelle est la valeur de l'expression [[True or False and False]] ?`, type: "qcm", options: [r`[[False]]`, r`[[True]]`, r`Une erreur de syntaxe.`, r`[[None]]`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Expressions vraies pour P faux et Q vrai`, prompt: r`On pose $P=\text{False}$ et $Q=\text{True}$. Quelles expressions sont vraies ?`, type: "multi", options: [r`[[P or Q]]`, r`[[not P and Q]]`, r`[[P and Q]]`, r`[[not (P or Q)]]`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
-    { title: r`Lignes vraies de P and (not Q)`, prompt: r`Combien de lignes de la table de vérité de [[P and (not Q)]] donnent la valeur [[True]] pour des booléens $P$ et $Q$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
-    { title: r`Multiples de 2 ou de 3`, prompt: r`Pour $x$ entier compris entre $1$ et $10$, combien de valeurs rendent l'expression [[(x % 2 == 0) or (x % 3 == 0)]] vraie ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 4 },
+    { title: r`Priorité de and sur or`, prompt: r`En Python, quelle est la valeur de l'expression [[True or False and False]] ?`, type: "qcm", options: [r`[[False]]`, r`[[True]]`, r`Une erreur de syntaxe.`, r`[[None]]`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Expressions vraies pour P faux et Q vrai`, prompt: r`On pose $P=\text{False}$ et $Q=\text{True}$. Quelles expressions sont vraies ?`, type: "multi", options: [r`[[P or Q]]`, r`[[not P and Q]]`, r`[[P and Q]]`, r`[[not (P or Q)]]`], answer: { type: "multi", correct: [0, 1] }, difficulty: 5 },
+    { title: r`Lignes vraies de P and (not Q)`, prompt: r`Combien de lignes de la table de vérité de [[P and (not Q)]] donnent la valeur [[True]] pour des booléens $P$ et $Q$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+    { title: r`Multiples de 2 ou de 3`, prompt: r`Pour $x$ entier compris entre $1$ et $10$, combien de valeurs rendent l'expression [[(x % 2 == 0) or (x % 3 == 0)]] vraie ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 6 },
   ],
   "2nde-python-p2-s1": [
     { title: r`Équivalence de 0 <= x <= 1`, prompt: r`En Python, l'expression [[0 <= x <= 1]] est équivalente à :`, type: "qcm", options: [r`$x \le 0$ et $x \le 1$`, r`$0 \le x$ et $x \le 1$`, r`$0 \le x$ ou $x \le 1$`, r`$x \le 0$ ou $x \le 1$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Entiers de l'intervalle [2 ; 5[`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[2 <= x < 5]] ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
     { title: r`Intervalle associé à 2 <= x < 5`, prompt: r`À quel intervalle de $\mathbb{R}$ correspond l'expression Python [[2 <= x < 5]] ?`, type: "qcm", options: [r`$x\in[2\,;\,5]$`, r`$x\in]2\,;\,5]$`, r`$x\in[2\,;\,5[$`, r`$x\in]2\,;\,5[$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Expressions équivalentes à 1 <= x <= 4`, prompt: r`Pour un réel $x$, quelles expressions Python sont équivalentes à [[1 <= x <= 4]] ?`, type: "multi", options: [r`[[1 <= x and x <= 4]]`, r`[[x >= 1 and x <= 4]]`, r`[[1 <= x or x <= 4]]`, r`[[not (x < 1 or x > 4)]]`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
-    { title: r`Opérateur implicite d'une chaîne`, prompt: r`Pour un réel $x$, dans l'expression Python [[0 <= x <= 1]], les deux comparaisons sont reliées implicitement par l'opérateur logique ...`, type: "short", answer: { type: "short", accepted: ["and"] }, difficulty: 1 },
+    { title: r`Opérateur implicite d'une chaîne`, prompt: r`Pour un réel $x$, dans l'expression Python [[0 <= x <= 1]], les deux comparaisons sont reliées implicitement par l'opérateur logique ...`, type: "short", answer: { type: "short", accepted: ["and"] }, difficulty: 2 },
     { title: r`Entiers de l'intervalle ]-1 ; 2]`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[-1 < x <= 2]] ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
     { title: r`Signification de x < 3 < y`, prompt: r`En Python, que signifie l'expression [[x < 3 < y]] ?`, type: "qcm", options: [r`$x<3$ et $3<y$`, r`$x<3$ ou $3<y$`, r`$x<y<3$`, r`$x<3$ et $y<3$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Chaînes vraies pour x = 2`, prompt: r`On pose $x=2$. Quelles expressions Python sont vraies ?`, type: "multi", options: [r`[[1 <= x <= 3]]`, r`[[0 < x < 2]]`, r`[[x == 2 <= 4]]`, r`[[2 <= x < 5]]`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
-    { title: r`Entiers de l'intervalle [0 ; 10[`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[0 <= x < 10]] ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
-    { title: r`Chaîne contre ou logique`, prompt: r`Vrai ou faux : pour un réel $x$, l'expression Python [[2 <= x < 5]] est équivalente à [[2 <= x or x < 5]].`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Entiers de l'intervalle [0 ; 10[`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[0 <= x < 10]] ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 3 },
+    { title: r`Chaîne contre ou logique`, prompt: r`Vrai ou faux : pour un réel $x$, l'expression Python [[2 <= x < 5]] est équivalente à [[2 <= x or x < 5]].`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
     { title: r`Entiers de l'intervalle [-3 ; 3]`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[-3 <= x <= 3]] ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
     { title: r`Négation de 2 <= x < 5`, prompt: r`Pour un réel $x$, à quelle condition l'expression [[not (2 <= x < 5)]] est-elle vraie ?`, type: "qcm", options: [r`$2 \le x < 5$`, r`$x < 2$ et $x \ge 5$`, r`$2 < x \le 5$`, r`$x < 2$ ou $x \ge 5$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Propriétés des comparaisons en chaîne`, prompt: r`Pour un réel $x$, quelles affirmations sur les comparaisons en chaîne Python sont vraies ?`, type: "multi", options: [r`[[0 <= x <= 1]] est équivalent à [[0 <= x and x <= 1]].`, r`Dans [[0 <= x <= 1]], l'expression [[x]] n'est évaluée qu'une fois.`, r`[[2 <= x < 5]] traduit $x\in[2\,;\,5[$.`, r`[[2 <= x < 5]] est équivalent à [[2 <= x or x < 5]].`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Entiers de l'intervalle ]1 ; 5]`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[1 < x <= 5]] ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
-    { title: r`Traduire x dans [2 ; 5[`, prompt: r`Traduire l'appartenance $x\in[2\,;\,5[$ par une comparaison en chaîne Python.`, type: "short", answer: { type: "short", accepted: ["2 <= x < 5"] }, difficulty: 3 },
+    { title: r`Propriétés des comparaisons en chaîne`, prompt: r`Pour un réel $x$, quelles affirmations sur les comparaisons en chaîne Python sont vraies ?`, type: "multi", options: [r`[[0 <= x <= 1]] est équivalent à [[0 <= x and x <= 1]].`, r`Dans [[0 <= x <= 1]], l'expression [[x]] n'est évaluée qu'une fois.`, r`[[2 <= x < 5]] traduit $x\in[2\,;\,5[$.`, r`[[2 <= x < 5]] est équivalent à [[2 <= x or x < 5]].`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Entiers de l'intervalle ]1 ; 5]`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[1 < x <= 5]] ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Traduire x dans [2 ; 5[`, prompt: r`Traduire l'appartenance $x\in[2\,;\,5[$ par une comparaison en chaîne Python.`, type: "short", answer: { type: "short", accepted: ["2 <= x < 5"] }, difficulty: 4 },
     { title: r`Entiers de l'intervalle [-2 ; 3[`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[-2 <= x < 3]] ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
-    { title: r`Intervalle associé à 1 < x <= 3`, prompt: r`À quel intervalle correspond l'expression Python [[1 < x <= 3]] ?`, type: "qcm", options: [r`$x\in[1\,;\,3]$`, r`$x\in]1\,;\,3]$`, r`$x\in[1\,;\,3[$`, r`$x\in]1\,;\,3[$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Chaînes vraies pour x = 0`, prompt: r`On pose $x=0$. Quelles expressions Python sont vraies ?`, type: "multi", options: [r`[[-1 <= x <= 1]]`, r`[[0 < x]]`, r`[[x == 0 < 5]]`, r`[[-2 < x < 2]]`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
-    { title: r`Entiers de l'intervalle ]0 ; 1[`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[0 < x < 1]] ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 4 },
-    { title: r`Entiers de l'intervalle [-5 ; 5]`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[-5 <= x <= 5]] ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 4 },
+    { title: r`Intervalle associé à 1 < x <= 3`, prompt: r`À quel intervalle correspond l'expression Python [[1 < x <= 3]] ?`, type: "qcm", options: [r`$x\in[1\,;\,3]$`, r`$x\in]1\,;\,3]$`, r`$x\in[1\,;\,3[$`, r`$x\in]1\,;\,3[$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Chaînes vraies pour x = 0`, prompt: r`On pose $x=0$. Quelles expressions Python sont vraies ?`, type: "multi", options: [r`[[-1 <= x <= 1]]`, r`[[0 < x]]`, r`[[x == 0 < 5]]`, r`[[-2 < x < 2]]`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 5 },
+    { title: r`Entiers de l'intervalle ]0 ; 1[`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[0 < x < 1]] ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 6 },
+    { title: r`Entiers de l'intervalle [-5 ; 5]`, prompt: r`Combien d'entiers $x$ vérifient l'expression Python [[-5 <= x <= 5]] ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 6 },
   ],
   "2nde-python-p2-s2": [
     { title: r`Comportement de P and Q si P est faux`, prompt: r`Dans l'expression [[P and Q]], si $P$ est faux, que fait Python ?`, type: "qcm", options: [r`Il évalue $Q$ puis renvoie [[True]].`, r`Il n'évalue pas $Q$ et renvoie [[False]].`, r`Il n'évalue pas $Q$ et renvoie [[True]].`, r`Il lève une erreur.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Division protégée avec x = 0`, prompt: r`On pose $x=0$. Combien de fois l'expression [[10 / x]] est-elle évaluée dans [[x != 0 and 10 / x > 2]] ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
     { title: r`Comportement de P or Q si P est vrai`, prompt: r`Dans l'expression [[P or Q]], si $P$ est vrai, que fait Python ?`, type: "qcm", options: [r`Il évalue $Q$ puis renvoie [[False]].`, r`Il n'évalue pas $Q$ et renvoie [[False]].`, r`Il n'évalue pas $Q$ et renvoie [[True]].`, r`Il lève une erreur.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Expressions sans erreur pour x = 0`, prompt: r`Avec $x=0$, quelles expressions Python s'évaluent sans erreur ?`, type: "multi", options: [r`[[x != 0 and 10 / x > 2]]`, r`[[x == 0 or 10 / x > 2]]`, r`[[10 / x > 2 and x != 0]]`, r`[[x == 0 or x != 0]]`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
-    { title: r`Nom de l'évaluation conditionnelle`, prompt: r`Comment appelle-t-on l'évaluation de [[P and Q]] qui ne calcule $Q$ que si $P$ est vrai ?`, type: "short", answer: { type: "short", accepted: ["paresseuse", "court-circuit"] }, difficulty: 1 },
+    { title: r`Nom de l'évaluation conditionnelle`, prompt: r`Comment appelle-t-on l'évaluation de [[P and Q]] qui ne calcule $Q$ que si $P$ est vrai ?`, type: "short", answer: { type: "short", accepted: ["paresseuse", "court-circuit"] }, difficulty: 2 },
     { title: r`Division évaluée avec x = 5`, prompt: r`On pose $x=5$. Combien de fois l'expression [[10 / x]] est-elle évaluée dans [[x != 0 and 10 / x > 2]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
     { title: r`Court-circuit de or avec une division`, prompt: r`En Python, quelle est la valeur de l'expression [[True or (1 / 0 == 0)]] ?`, type: "qcm", options: [r`[[True]]`, r`[[False]]`, r`[[ZeroDivisionError]]`, r`[[None]]`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Propriétés du court-circuit`, prompt: r`Quelles affirmations sur l'évaluation paresseuse en Python sont vraies ?`, type: "multi", options: [r`Dans [[P and Q]], si $P$ est faux, $Q$ n'est pas évalué.`, r`Dans [[P or Q]], si $P$ est vrai, $Q$ n'est pas évalué.`, r`Dans [[P and Q]], si $P$ est vrai, $Q$ est évalué.`, r`Dans [[P or Q]], si $P$ est faux, $Q$ n'est pas évalué.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Division évaluée avec x = 2`, prompt: r`On pose $x=2$. Combien de fois l'expression [[10 / x]] est-elle évaluée dans [[x == 0 or 10 / x > 2]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
-    { title: r`Court-circuit de or si P est vrai`, prompt: r`Vrai ou faux : dans [[P or Q]], si $P$ est vrai, $Q$ n'est pas évalué.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Division évaluée avec x = 2`, prompt: r`On pose $x=2$. Combien de fois l'expression [[10 / x]] est-elle évaluée dans [[x == 0 or 10 / x > 2]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Court-circuit de or si P est vrai`, prompt: r`Vrai ou faux : dans [[P or Q]], si $P$ est vrai, $Q$ n'est pas évalué.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
     { title: r`Double protection avec x = 0`, prompt: r`On pose $x=0$. Combien de fois l'expression [[10 / x]] est-elle évaluée dans [[(x != 0 and 10 / x > 2) or x == 0]] ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
     { title: r`Condition protégeant une division`, prompt: r`Pour éviter une division par zéro dans [[10 / x > 2]], quelle condition Python utilise-t-on ?`, type: "qcm", options: [r`[[x == 0 and 10 / x > 2]]`, r`[[x != 0 or 10 / x > 2]]`, r`[[10 / x > 2 and x != 0]]`, r`[[x != 0 and 10 / x > 2]]`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Expressions levant une erreur pour x = 0`, prompt: r`Avec $x=0$, quelles expressions Python lèvent une erreur de division par zéro ?`, type: "multi", options: [r`[[10 / x > 2]]`, r`[[x != 0 and 10 / x > 2]]`, r`[[x == 0 or 10 / x > 2]]`, r`[[10 / x > 2 and x != 0]]`], answer: { type: "multi", correct: [0, 3] }, difficulty: 3 },
-    { title: r`Nombre d'opérandes évalués dans P and Q`, prompt: r`On exécute [[P and Q]] avec $P=\text{False}$. Combien d'opérandes ($P$ et $Q$) sont évalués ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
-    { title: r`Q est-il évalué dans P and Q ?`, prompt: r`Dans [[P and Q]], si $P$ est faux, $Q$ est-il évalué ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
+    { title: r`Expressions levant une erreur pour x = 0`, prompt: r`Avec $x=0$, quelles expressions Python lèvent une erreur de division par zéro ?`, type: "multi", options: [r`[[10 / x > 2]]`, r`[[x != 0 and 10 / x > 2]]`, r`[[x == 0 or 10 / x > 2]]`, r`[[10 / x > 2 and x != 0]]`], answer: { type: "multi", correct: [0, 3] }, difficulty: 4 },
+    { title: r`Nombre d'opérandes évalués dans P and Q`, prompt: r`On exécute [[P and Q]] avec $P=\text{False}$. Combien d'opérandes ($P$ et $Q$) sont évalués ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Q est-il évalué dans P and Q ?`, prompt: r`Dans [[P and Q]], si $P$ est faux, $Q$ est-il évalué ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
     { title: r`Nombre d'opérandes évalués dans P or Q`, prompt: r`On exécute [[P or Q]] avec $P=\text{True}$. Combien d'opérandes ($P$ et $Q$) sont évalués ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
-    { title: r`Court-circuit de and avec une division`, prompt: r`En Python, quelle est la valeur de l'expression [[False and (1 / 0 == 0)]] ?`, type: "qcm", options: [r`[[True]]`, r`[[False]]`, r`[[ZeroDivisionError]]`, r`[[None]]`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Expressions sûres donnant True pour x = 0`, prompt: r`Avec $x=0$, quelles expressions Python s'évaluent sans erreur et donnent [[True]] ?`, type: "multi", options: [r`[[x == 0 or 10 / x > 2]]`, r`[[x != 0 and 10 / x > 2]]`, r`[[x == 0 and 10 / x > 2]]`, r`[[not (x != 0) or x == 0]]`], answer: { type: "multi", correct: [0, 3] }, difficulty: 4 },
-    { title: r`Nombre d'opérandes évalués dans P or Q avec P faux`, prompt: r`On exécute [[P or Q]] avec $P=\text{False}$ et $Q=\text{True}$. Combien d'opérandes ($P$ et $Q$) sont évalués ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
-    { title: r`Nombre d'opérandes évalués dans P and Q avec P vrai`, prompt: r`On exécute [[P and Q]] avec $P=\text{True}$ et $Q=\text{False}$. Combien d'opérandes ($P$ et $Q$) sont évalués ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Court-circuit de and avec une division`, prompt: r`En Python, quelle est la valeur de l'expression [[False and (1 / 0 == 0)]] ?`, type: "qcm", options: [r`[[True]]`, r`[[False]]`, r`[[ZeroDivisionError]]`, r`[[None]]`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Expressions sûres donnant True pour x = 0`, prompt: r`Avec $x=0$, quelles expressions Python s'évaluent sans erreur et donnent [[True]] ?`, type: "multi", options: [r`[[x == 0 or 10 / x > 2]]`, r`[[x != 0 and 10 / x > 2]]`, r`[[x == 0 and 10 / x > 2]]`, r`[[not (x != 0) or x == 0]]`], answer: { type: "multi", correct: [0, 3] }, difficulty: 5 },
+    { title: r`Nombre d'opérandes évalués dans P or Q avec P faux`, prompt: r`On exécute [[P or Q]] avec $P=\text{False}$ et $Q=\text{True}$. Combien d'opérandes ($P$ et $Q$) sont évalués ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
+    { title: r`Nombre d'opérandes évalués dans P and Q avec P vrai`, prompt: r`On exécute [[P and Q]] avec $P=\text{True}$ et $Q=\text{False}$. Combien d'opérandes ($P$ et $Q$) sont évalués ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
   ],
   "2nde-python-p2-s3": [
     { title: r`Mot-clé du cas faux`, prompt: r`Quelle instruction exécute un bloc lorsque la condition d'un [[if]] est fausse ?`, type: "qcm", options: [r`[[elif]]`, r`[[else]]`, r`[[for]]`, r`[[while]]`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Fonction définie par morceaux en -3`, prompt: r`Soit $f(x)=x^2$ si $x<0$, $f(x)=x+1$ si $0\le x\le 2$, et $f(x)=3x-1$ si $x>2$. Calculer $f(-3)$.`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 1 },
     { title: r`Nombre de blocs exécutés`, prompt: r`Dans une instruction [[if]] / [[elif]] / [[else]], combien de blocs sont exécutés au maximum ?`, type: "qcm", options: [r`$0$`, r`$2$`, r`$1$`, r`Autant que de conditions vraies.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Lignes syntaxiquement correctes`, prompt: r`Parmi ces lignes de code Python, lesquelles sont syntaxiquement correctes ?`, type: "multi", options: [r`[[if x == 3:]]`, r`[[if x = 3:]]`, r`[[elif x < 0:]]`, r`[[else x > 0:]]`], answer: { type: "multi", correct: [0, 2] }, difficulty: 1 },
-    { title: r`Mot-clé du cas contraire`, prompt: r`Quel mot-clé Python complète un [[if]] pour traiter le cas où la condition sur $x$ est fausse ?`, type: "short", answer: { type: "short", accepted: ["else"] }, difficulty: 1 },
+    { title: r`Mot-clé du cas contraire`, prompt: r`Quel mot-clé Python complète un [[if]] pour traiter le cas où la condition sur $x$ est fausse ?`, type: "short", answer: { type: "short", accepted: ["else"] }, difficulty: 2 },
     { title: r`Fonction définie par morceaux en 0`, prompt: r`Soit $f(x)=x^2$ si $x<0$, $f(x)=x+1$ si $0\le x\le 2$, et $f(x)=3x-1$ si $x>2$. Calculer $f(0)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
     { title: r`Pourquoi x == 3 or 4 est toujours vrai`, prompt: r`Pourquoi l'expression [[x == 3 or 4]] est-elle toujours vraie dans un [[if]] ?`, type: "qcm", options: [r`Parce que 4 est un entier non nul, considéré comme vrai dans une condition.`, r`Parce que Python remplace automatiquement 4 par x == 4.`, r`Parce que or est prioritaire sur ==.`, r`Parce que 4 est un booléen.`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Propriétés de if / elif / else`, prompt: r`Quelles affirmations sur l'instruction conditionnelle [[if]] / [[elif]] / [[else]] sont vraies ?`, type: "multi", options: [r`Au plus un seul bloc est exécuté.`, r`Un [[elif]] n'est évalué que si les conditions précédentes sont fausses.`, r`Le [[else]] est facultatif.`, r`Deux blocs peuvent être exécutés si deux conditions sont vraies.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Fonction définie par morceaux en 2`, prompt: r`Soit $f(x)=x^2$ si $x<0$, $f(x)=x+1$ si $0\le x\le 2$, et $f(x)=3x-1$ si $x>2$. Calculer $f(2)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
-    { title: r`Syntaxe obligatoire du if`, prompt: r`Vrai ou faux : dans une instruction [[if]] sur $x$, le deux-points et l'indentation sont obligatoires.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Fonction définie par morceaux en 2`, prompt: r`Soit $f(x)=x^2$ si $x<0$, $f(x)=x+1$ si $0\le x\le 2$, et $f(x)=3x-1$ si $x>2$. Calculer $f(2)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Syntaxe obligatoire du if`, prompt: r`Vrai ou faux : dans une instruction [[if]] sur $x$, le deux-points et l'indentation sont obligatoires.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
     { title: r`Années bissextiles de 2000 à 2025`, prompt: r`Une année $a$ est bissextile si [[(a % 4 == 0 and a % 100 != 0) or a % 400 == 0]]. Combien d'années bissextiles y a-t-il entre $2000$ et $2025$ inclus ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
     { title: r`Ordre des elif`, prompt: r`On écrit [[if age < 60:]] ... [[elif age < 12:]] ... Quel est le problème ?`, type: "qcm", options: [r`Il faut écrire else à la place de elif.`, r`La condition age < 12 est toujours fausse.`, r`Python interdit deux comparaisons avec age.`, r`Les enfants de moins de 12 ans sont capturés par le premier test age < 60.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Années bissextiles : cas particuliers`, prompt: r`Une année $a$ est bissextile si [[(a % 4 == 0 and a % 100 != 0) or a % 400 == 0]]. Quelles années sont bissextiles ?`, type: "multi", options: [r`$2000$`, r`$1900$`, r`$2024$`, r`$2023$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
-    { title: r`Seconde fonction en 1`, prompt: r`Soit $g(x)=2x+1$ si $x<1$, $g(x)=x^2$ si $1\le x\le 3$, et $g(x)=10-x$ si $x>3$. Calculer $g(1)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
-    { title: r`Mot-clé de condition intermédiaire`, prompt: r`Quel mot-clé permet d'ajouter une condition intermédiaire après un [[if]] pour un réel $x$ ?`, type: "short", answer: { type: "short", accepted: ["elif"] }, difficulty: 3 },
+    { title: r`Années bissextiles : cas particuliers`, prompt: r`Une année $a$ est bissextile si [[(a % 4 == 0 and a % 100 != 0) or a % 400 == 0]]. Quelles années sont bissextiles ?`, type: "multi", options: [r`$2000$`, r`$1900$`, r`$2024$`, r`$2023$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Seconde fonction en 1`, prompt: r`Soit $g(x)=2x+1$ si $x<1$, $g(x)=x^2$ si $1\le x\le 3$, et $g(x)=10-x$ si $x>3$. Calculer $g(1)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Mot-clé de condition intermédiaire`, prompt: r`Quel mot-clé permet d'ajouter une condition intermédiaire après un [[if]] pour un réel $x$ ?`, type: "short", answer: { type: "short", accepted: ["elif"] }, difficulty: 4 },
     { title: r`Seconde fonction en 4`, prompt: r`Soit $g(x)=2x+1$ si $x<1$, $g(x)=x^2$ si $1\le x\le 3$, et $g(x)=10-x$ si $x>3$. Calculer $g(4)$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
-    { title: r`Deux if séparés pour x = 0`, prompt: r`On écrit deux tests séparés : [[if x > 0:]] ... puis [[if x < 0:]] ... Que se passe-t-il pour $x=0$ ?`, type: "qcm", options: [r`Le premier bloc est exécuté.`, r`Aucun des deux blocs n'est exécuté.`, r`Les deux blocs sont exécutés.`, r`Python lève une erreur.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Valeurs de la fonction par morceaux`, prompt: r`Soit $f(x)=x^2$ si $x<0$, $f(x)=x+1$ si $0\le x\le 2$, et $f(x)=3x-1$ si $x>2$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f(-2)=4$`, r`$f(0)=1$`, r`$f(2)=3$`, r`$f(0)=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Années bissextiles de 1800 à 1900`, prompt: r`Une année $a$ est bissextile si [[(a % 4 == 0 and a % 100 != 0) or a % 400 == 0]]. Combien d'années bissextiles y a-t-il entre $1800$ et $1900$ inclus ?`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 4 },
-    { title: r`Somme de deux valeurs par morceaux`, prompt: r`Soit $h(x)=x^2$ si $x\le -1$, $h(x)=2x+3$ si $-1<x<2$, et $h(x)=5$ si $x\ge 2$. Calculer $h(-1)+h(2)$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
+    { title: r`Deux if séparés pour x = 0`, prompt: r`On écrit deux tests séparés : [[if x > 0:]] ... puis [[if x < 0:]] ... Que se passe-t-il pour $x=0$ ?`, type: "qcm", options: [r`Le premier bloc est exécuté.`, r`Aucun des deux blocs n'est exécuté.`, r`Les deux blocs sont exécutés.`, r`Python lève une erreur.`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Valeurs de la fonction par morceaux`, prompt: r`Soit $f(x)=x^2$ si $x<0$, $f(x)=x+1$ si $0\le x\le 2$, et $f(x)=3x-1$ si $x>2$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f(-2)=4$`, r`$f(0)=1$`, r`$f(2)=3$`, r`$f(0)=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Années bissextiles de 1800 à 1900`, prompt: r`Une année $a$ est bissextile si [[(a % 4 == 0 and a % 100 != 0) or a % 400 == 0]]. Combien d'années bissextiles y a-t-il entre $1800$ et $1900$ inclus ?`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 6 },
+    { title: r`Somme de deux valeurs par morceaux`, prompt: r`Soit $h(x)=x^2$ si $x\le -1$, $h(x)=2x+3$ si $-1<x<2$, et $h(x)=5$ si $x\ge 2$. Calculer $h(-1)+h(2)$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 6 },
   ],
   "2nde-python-p3-s0": [
     { title: r`Contenu de range(5)`, prompt: r`Pour $n=5$, que renvoie l'expression Python [[list(range(5))]] ?`, type: "qcm", options: [r`[1, 2, 3, 4, 5]`, r`[0, 1, 2, 3, 4]`, r`[0, 1, 2, 3, 4, 5]`, r`[5]`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Nombre de valeurs de range(5)`, prompt: r`Combien de valeurs contient l'objet [[range(5)]], c'est-à-dire combien d'entiers $k$ vérifient $0\le k<5$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
     { title: r`Valeurs parcourues par range(1, 6)`, prompt: r`Pour $a=1$ et $b=6$, quelles valeurs parcourt [[range(1, 6)]] ?`, type: "qcm", options: [r`0, 1, 2, 3, 4, 5`, r`1, 2, 3, 4, 5, 6`, r`1, 2, 3, 4, 5`, r`1, 2, 3, 4`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Ranges contenant la valeur 3`, prompt: r`Parmi les objets [[range]] suivants, lesquels contiennent l'entier $3$ ?`, type: "multi", options: [r`[[range(3)]]`, r`[[range(1, 4)]]`, r`[[range(0, 5, 2)]]`, r`[[range(4, 1, -1)]]`], answer: { type: "multi", correct: [1, 3] }, difficulty: 1 },
-    { title: r`Dernière valeur de range(5)`, prompt: r`Quelle est la dernière valeur parcourue par [[range(5)]], c'est-à-dire la plus grande valeur de $i$ obtenue dans [[for i in range(5):]] ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 1 },
+    { title: r`Dernière valeur de range(5)`, prompt: r`Quelle est la dernière valeur parcourue par [[range(5)]], c'est-à-dire la plus grande valeur de $i$ obtenue dans [[for i in range(5):]] ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 2 },
     { title: r`Nombre de valeurs de range(1, 6)`, prompt: r`Combien de valeurs contient [[range(1, 6)]], c'est-à-dire combien d'entiers $k$ vérifient $1\le k<6$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 2 },
     { title: r`Contenu de range(0, 10, 2)`, prompt: r`Pour $a=0$, $b=10$ et $p=2$, que renvoie [[list(range(0, 10, 2))]] ?`, type: "qcm", options: [r`[0, 2, 4, 6, 8]`, r`[0, 2, 4, 6, 8, 10]`, r`[2, 4, 6, 8, 10]`, r`[0, 1, 2, 3, 4]`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Ranges vides`, prompt: r`Parmi les objets [[range]] suivants, lesquels sont vides ?`, type: "multi", options: [r`[[range(3, 3)]]`, r`[[range(5, 2)]]`, r`[[range(2, 5, -1)]]`, r`[[range(1, 4)]]`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Somme des valeurs de range(1, 5)`, prompt: r`Calculer la somme $S=\sum_{k\in\text{range}(1,5)} k$ des valeurs parcourues par [[range(1, 5)]].`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
-    { title: r`Pas de range(0, 10, 2)`, prompt: r`Dans l'objet [[range(0, 10, 2)]], quel est le pas $p$ de la progression arithmétique ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 2 },
+    { title: r`Somme des valeurs de range(1, 5)`, prompt: r`Calculer la somme $S=\sum_{k\in\text{range}(1,5)} k$ des valeurs parcourues par [[range(1, 5)]].`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 3 },
+    { title: r`Pas de range(0, 10, 2)`, prompt: r`Dans l'objet [[range(0, 10, 2)]], quel est le pas $p$ de la progression arithmétique ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 3 },
     { title: r`Nombre de valeurs de range(5, 0, -1)`, prompt: r`Combien de valeurs contient [[range(5, 0, -1)]], c'est-à-dire combien d'entiers $k$ vérifient $k=5-j$ avec $j\ge 0$ et $k>0$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
     { title: r`Contenu de range(5, 0, -1)`, prompt: r`Pour $a=5$, $b=0$ et $p=-1$, que renvoie [[list(range(5, 0, -1))]] ?`, type: "qcm", options: [r`[0, 1, 2, 3, 4, 5]`, r`[1, 2, 3, 4, 5]`, r`[5, 4, 3, 2, 1, 0]`, r`[5, 4, 3, 2, 1]`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Ranges contenant la valeur 10`, prompt: r`Parmi les objets [[range]] suivants, lesquels contiennent l'entier $10$ ?`, type: "multi", options: [r`[[range(10)]]`, r`[[range(1, 11)]]`, r`[[range(0, 20, 5)]]`, r`[[range(10, 0, -2)]]`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 3 },
-    { title: r`Somme des valeurs de range(0, 10, 2)`, prompt: r`Calculer la somme $S=\sum_{k\in\text{range}(0,10,2)} k$ des valeurs parcourues par [[range(0, 10, 2)]].`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 3 },
-    { title: r`Nombre de valeurs de range(2, 10, 3)`, prompt: r`Combien de valeurs contient [[range(2, 10, 3)]], c'est-à-dire combien d'entiers $k$ s'écrivent $k=2+3j$ avec $j\ge 0$ et $k<10$ ?`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 3 },
+    { title: r`Ranges contenant la valeur 10`, prompt: r`Parmi les objets [[range]] suivants, lesquels contiennent l'entier $10$ ?`, type: "multi", options: [r`[[range(10)]]`, r`[[range(1, 11)]]`, r`[[range(0, 20, 5)]]`, r`[[range(10, 0, -2)]]`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
+    { title: r`Somme des valeurs de range(0, 10, 2)`, prompt: r`Calculer la somme $S=\sum_{k\in\text{range}(0,10,2)} k$ des valeurs parcourues par [[range(0, 10, 2)]].`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 4 },
+    { title: r`Nombre de valeurs de range(2, 10, 3)`, prompt: r`Combien de valeurs contient [[range(2, 10, 3)]], c'est-à-dire combien d'entiers $k$ s'écrivent $k=2+3j$ avec $j\ge 0$ et $k<10$ ?`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 4 },
     { title: r`Nombre de valeurs de range(10, 0, -3)`, prompt: r`Combien de valeurs contient [[range(10, 0, -3)]], c'est-à-dire combien d'entiers $k$ s'écrivent $k=10-3j$ avec $j\ge 0$ et $k>0$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
-    { title: r`Contenu de range(10, 0, -3)`, prompt: r`Pour $a=10$, $b=0$ et $p=-3$, que renvoie [[list(range(10, 0, -3))]] ?`, type: "qcm", options: [r`[10, 7, 4, 1, 0]`, r`[10, 7, 4, 1]`, r`[10, 7, 4]`, r`[1, 4, 7, 10]`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Boucles de quatre tours`, prompt: r`Parmi les boucles [[for i in range(...):]] suivantes, lesquelles font exactement $4$ tours ?`, type: "multi", options: [r`[[range(4)]]`, r`[[range(1, 5)]]`, r`[[range(0, 8, 2)]]`, r`[[range(5, 0, -1)]]`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Somme des valeurs de range(10, 0, -3)`, prompt: r`Calculer la somme $S=\sum_{k\in\text{range}(10,0,-3)} k$ des valeurs parcourues par [[range(10, 0, -3)]].`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 4 },
-    { title: r`Dernière valeur de range(10, 0, -3)`, prompt: r`Quelle est la dernière valeur parcourue par [[range(10, 0, -3)]], c'est-à-dire la plus petite valeur de $i$ obtenue dans [[for i in range(10, 0, -3):]] ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 4 },
+    { title: r`Contenu de range(10, 0, -3)`, prompt: r`Pour $a=10$, $b=0$ et $p=-3$, que renvoie [[list(range(10, 0, -3))]] ?`, type: "qcm", options: [r`[10, 7, 4, 1, 0]`, r`[10, 7, 4, 1]`, r`[10, 7, 4]`, r`[1, 4, 7, 10]`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Boucles de quatre tours`, prompt: r`Parmi les boucles [[for i in range(...):]] suivantes, lesquelles font exactement $4$ tours ?`, type: "multi", options: [r`[[range(4)]]`, r`[[range(1, 5)]]`, r`[[range(0, 8, 2)]]`, r`[[range(5, 0, -1)]]`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Somme des valeurs de range(10, 0, -3)`, prompt: r`Calculer la somme $S=\sum_{k\in\text{range}(10,0,-3)} k$ des valeurs parcourues par [[range(10, 0, -3)]].`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 6 },
+    { title: r`Dernière valeur de range(10, 0, -3)`, prompt: r`Quelle est la dernière valeur parcourue par [[range(10, 0, -3)]], c'est-à-dire la plus petite valeur de $i$ obtenue dans [[for i in range(10, 0, -3):]] ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 6 },
   ],
   "2nde-python-p3-s1": [
     { title: r`Valeur finale de la somme`, prompt: r`On exécute le programme suivant :
@@ -723,7 +723,7 @@ produit = 1
 for k in range(1, 4):
     produit = produit * k
 [/code]
-Quelle est la valeur finale de $produit$ ?`, type: "short", answer: { type: "short", accepted: ["6"] }, difficulty: 1 },
+Quelle est la valeur finale de $produit$ ?`, type: "short", answer: { type: "short", accepted: ["6"] }, difficulty: 2 },
     { title: r`Somme des entiers de 1 à 10`, prompt: r`On exécute :
 [code]
 s = 0
@@ -746,7 +746,7 @@ produit = 1
 for k in range(1, 6):
     produit = produit * k
 [/code]
-Quelle est la valeur finale de $produit$ ?`, type: "numeric", answer: { type: "numeric", value: 120 }, difficulty: 2 },
+Quelle est la valeur finale de $produit$ ?`, type: "numeric", answer: { type: "numeric", value: 120 }, difficulty: 3 },
     { title: r`Compteur de multiples de 7`, prompt: r`On exécute :
 [code]
 compteur = 0
@@ -754,7 +754,7 @@ for n in range(1, 101):
     if n % 7 == 0:
         compteur = compteur + 1
 [/code]
-Quelle est la valeur finale de $compteur$ ?`, type: "short", answer: { type: "short", accepted: ["14"] }, difficulty: 2 },
+Quelle est la valeur finale de $compteur$ ?`, type: "short", answer: { type: "short", accepted: ["14"] }, difficulty: 3 },
     { title: r`Somme des entiers de 1 à 100`, prompt: r`On exécute :
 [code]
 s = 0
@@ -763,7 +763,7 @@ for i in range(1, 101):
 [/code]
 Quelle est la valeur finale de $s$ ?`, type: "numeric", answer: { type: "numeric", value: 5050 }, difficulty: 3 },
     { title: r`Initialisation placée dans la boucle`, prompt: r`Dans un compteur de multiples de $7$, que se passe-t-il si l'instruction [[compteur = 0]] est placée à l'intérieur de la boucle plutôt qu'avant ?`, type: "qcm", options: [r`Le compteur compte correctement tous les multiples de 7.`, r`Le compteur vaut toujours 0.`, r`Le compteur vaut 100 à la fin.`, r`Il est remis à zéro à chaque tour.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Fragments calculant la somme 1 + ... + 10`, prompt: r`Pour calculer la somme $S=1+2+\dots+10$, quels fragments de code sont corrects ?`, type: "multi", options: [r`[[s = 0]] puis [[for i in range(1, 11): s = s + i]]`, r`[[s = 0]] puis [[for i in range(1, 10): s = s + i]]`, r`[[s = 1]] puis [[for i in range(1, 11): s = s + i]]`, r`[[s = 0]] puis [[for i in range(11): s = s + i]]`], answer: { type: "multi", correct: [0, 3] }, difficulty: 3 },
+    { title: r`Fragments calculant la somme 1 + ... + 10`, prompt: r`Pour calculer la somme $S=1+2+\dots+10$, quels fragments de code sont corrects ?`, type: "multi", options: [r`[[s = 0]] puis [[for i in range(1, 11): s = s + i]]`, r`[[s = 0]] puis [[for i in range(1, 10): s = s + i]]`, r`[[s = 1]] puis [[for i in range(1, 11): s = s + i]]`, r`[[s = 0]] puis [[for i in range(11): s = s + i]]`], answer: { type: "multi", correct: [0, 3] }, difficulty: 4 },
     { title: r`Somme des entiers pairs jusqu'à 20`, prompt: r`On exécute :
 [code]
 s = 0
@@ -771,14 +771,14 @@ for i in range(1, 21):
     if i % 2 == 0:
         s = s + i
 [/code]
-Quelle est la valeur finale de $s$ ?`, type: "numeric", answer: { type: "numeric", value: 110 }, difficulty: 3 },
+Quelle est la valeur finale de $s$ ?`, type: "numeric", answer: { type: "numeric", value: 110 }, difficulty: 4 },
     { title: r`Produit des entiers de 2 à 4`, prompt: r`On exécute :
 [code]
 produit = 1
 for k in range(2, 5):
     produit = produit * k
 [/code]
-Quelle est la valeur finale de $produit$ ?`, type: "short", answer: { type: "short", accepted: ["24"] }, difficulty: 3 },
+Quelle est la valeur finale de $produit$ ?`, type: "short", answer: { type: "short", accepted: ["24"] }, difficulty: 4 },
     { title: r`Somme des multiples de 3 jusqu'à 100`, prompt: r`On exécute :
 [code]
 s = 0
@@ -793,8 +793,8 @@ s = 0
 for i in range(1, 6):
     s = s + i * i
 [/code]
-Quelle est la valeur finale de $s$ ?`, type: "qcm", options: [r`55`, r`35`, r`15`, r`120`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Fragments calculant 5!`, prompt: r`Pour calculer $5!=1\times2\times3\times4\times5$, quels fragments de code sont corrects ?`, type: "multi", options: [r`[[produit = 1]] puis une boucle sur [[range(1, 6)]] qui multiplie [[produit]] par [[k]]`, r`[[produit = 1]] puis une boucle sur [[range(1, 5)]] qui multiplie [[produit]] par [[k]]`, r`[[produit = 1]] puis une boucle sur [[range(2, 6)]] qui multiplie [[produit]] par [[k]]`, r`[[produit = 0]] puis une boucle sur [[range(1, 6)]] qui multiplie [[produit]] par [[k]]`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+Quelle est la valeur finale de $s$ ?`, type: "qcm", options: [r`55`, r`35`, r`15`, r`120`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Fragments calculant 5!`, prompt: r`Pour calculer $5!=1\times2\times3\times4\times5$, quels fragments de code sont corrects ?`, type: "multi", options: [r`[[produit = 1]] puis une boucle sur [[range(1, 6)]] qui multiplie [[produit]] par [[k]]`, r`[[produit = 1]] puis une boucle sur [[range(1, 5)]] qui multiplie [[produit]] par [[k]]`, r`[[produit = 1]] puis une boucle sur [[range(2, 6)]] qui multiplie [[produit]] par [[k]]`, r`[[produit = 0]] puis une boucle sur [[range(1, 6)]] qui multiplie [[produit]] par [[k]]`], answer: { type: "multi", correct: [0, 2] }, difficulty: 5 },
     { title: r`Compteur de multiples de 14`, prompt: r`On exécute :
 [code]
 compteur = 0
@@ -802,14 +802,14 @@ for n in range(1, 101):
     if n % 7 == 0 and n % 2 == 0:
         compteur = compteur + 1
 [/code]
-Quelle est la valeur finale de $compteur$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 4 },
+Quelle est la valeur finale de $compteur$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 6 },
     { title: r`Somme des carrés de 1 à 4`, prompt: r`On exécute :
 [code]
 s = 0
 for i in range(1, 5):
     s = s + i * i
 [/code]
-Quelle est la valeur finale de $s$ ?`, type: "short", answer: { type: "short", accepted: ["30"] }, difficulty: 4 },
+Quelle est la valeur finale de $s$ ?`, type: "short", answer: { type: "short", accepted: ["30"] }, difficulty: 6 },
   ],
   "2nde-python-p3-s2": [
     { title: r`Trace de la somme 1 + 2 + 3`, prompt: r`On exécute :
@@ -839,7 +839,7 @@ s = 0
 for i in range(1, 3):
     s = s + i
 [/code]
-Quelle est la valeur finale de $s$ ?`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 1 },
+Quelle est la valeur finale de $s$ ?`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 2 },
     { title: r`Trace avec le terme 2i`, prompt: r`On exécute :
 [code]
 s = 0
@@ -867,13 +867,13 @@ p = 1
 for k in range(1, 5):
     p = p * k
 [/code]
-Quelle est la valeur finale de $p$ ?`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 2 },
+Quelle est la valeur finale de $p$ ?`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 3 },
     { title: r`Valeur de i après range(0, 5)`, prompt: r`On exécute :
 [code]
 for i in range(0, 5):
     s = i
 [/code]
-Que vaut la variable $i$ après la boucle ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 2 },
+Que vaut la variable $i$ après la boucle ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 3 },
     { title: r`Trace de la somme des carrés`, prompt: r`On exécute :
 [code]
 s = 0
@@ -894,20 +894,20 @@ s = 0
 for i in range(1, 5):
     s = s + i
 [/code]
-Quels couples $(i,s)$ apparaissent après la mise à jour de $s$ ?`, type: "multi", options: [r`$(1,1)$`, r`$(2,3)$`, r`$(3,6)$`, r`$(4,9)$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+Quels couples $(i,s)$ apparaissent après la mise à jour de $s$ ?`, type: "multi", options: [r`$(1,1)$`, r`$(2,3)$`, r`$(3,6)$`, r`$(4,9)$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Trace de la somme des carrés jusqu'à 4`, prompt: r`On exécute :
 [code]
 s = 0
 for i in range(1, 5):
     s = s + i * i
 [/code]
-Quelle est la valeur finale de $s$ ?`, type: "numeric", answer: { type: "numeric", value: 30 }, difficulty: 3 },
+Quelle est la valeur finale de $s$ ?`, type: "numeric", answer: { type: "numeric", value: 30 }, difficulty: 4 },
     { title: r`Valeur de i après range(2, 6)`, prompt: r`On exécute :
 [code]
 for i in range(2, 6):
     s = i
 [/code]
-Que vaut la variable $i$ après la boucle ?`, type: "short", answer: { type: "short", accepted: ["5"] }, difficulty: 3 },
+Que vaut la variable $i$ après la boucle ?`, type: "short", answer: { type: "short", accepted: ["5"] }, difficulty: 4 },
     { title: r`Trace avec un test de parité`, prompt: r`On exécute :
 [code]
 s = 0
@@ -922,8 +922,8 @@ s = 0
 for i in range(1, 5):
     s = s + i
 [/code]
-Que vaut la variable $i$ après la boucle ?`, type: "qcm", options: [r`3`, r`4`, r`5`, r`0`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Boucle avec underscore`, prompt: r`Pour une boucle [[for _ in range(n):]] avec $n\ge 1$, quelles affirmations sont vraies ?`, type: "multi", options: [r`L'underscore [[_]] est une variable de boucle valide.`, r`On l'utilise quand la valeur de la variable de boucle n'est pas nécessaire.`, r`La boucle s'exécute $n$ fois.`, r`Cela supprime la boucle et n'exécute rien.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+Que vaut la variable $i$ après la boucle ?`, type: "qcm", options: [r`3`, r`4`, r`5`, r`0`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Boucle avec underscore`, prompt: r`Pour une boucle [[for _ in range(n):]] avec $n\ge 1$, quelles affirmations sont vraies ?`, type: "multi", options: [r`L'underscore [[_]] est une variable de boucle valide.`, r`On l'utilise quand la valeur de la variable de boucle n'est pas nécessaire.`, r`La boucle s'exécute $n$ fois.`, r`Cela supprime la boucle et n'exécute rien.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
     { title: r`Trace avec un test de parité sur les impairs`, prompt: r`On exécute :
 [code]
 s = 0
@@ -931,14 +931,14 @@ for i in range(1, 6):
     if i % 2 == 1:
         s = s + i
 [/code]
-Quelle est la valeur finale de $s$ ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 4 },
+Quelle est la valeur finale de $s$ ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 6 },
     { title: r`Trace de la somme 2 + 3 + 4`, prompt: r`On exécute :
 [code]
 s = 0
 for i in range(2, 5):
     s = s + i
 [/code]
-Quelle est la valeur finale de $s$ ?`, type: "short", answer: { type: "short", accepted: ["9"] }, difficulty: 4 },
+Quelle est la valeur finale de $s$ ?`, type: "short", answer: { type: "short", accepted: ["9"] }, difficulty: 6 },
   ],
   "2nde-python-p3-s3": [
     { title: r`Nombre d'exécutions du bloc intérieur`, prompt: r`Pour $n=3$ et $p=4$, combien de fois le bloc intérieur est-il exécuté dans :
@@ -960,7 +960,7 @@ for i in range(3):
 for i in range(2):
     for j in range(3):
         bloc
-[/code]`, type: "short", answer: { type: "short", accepted: ["6"] }, difficulty: 1 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["6"] }, difficulty: 2 },
     { title: r`Produit de 4 et 3 tours`, prompt: r`Pour $n=4$ et $p=3$, combien de fois le bloc intérieur est-il exécuté dans :
 [code]
 for i in range(4):
@@ -974,8 +974,8 @@ for i in range(4):
 for i in range(1, 4):
     for j in range(1, 5):
         bloc
-[/code]`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 2 },
-    { title: r`Nombre de valeurs de range(5)`, prompt: r`Combien de valeurs contient [[range(5)]], c'est-à-dire combien d'entiers $k$ vérifient $0\le k<5$ ?`, type: "short", answer: { type: "short", accepted: ["5"] }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 3 },
+    { title: r`Nombre de valeurs de range(5)`, prompt: r`Combien de valeurs contient [[range(5)]], c'est-à-dire combien d'entiers $k$ vérifient $0\le k<5$ ?`, type: "short", answer: { type: "short", accepted: ["5"] }, difficulty: 3 },
     { title: r`Produit de 3 et 3 tours`, prompt: r`Pour $n=3$ et $p=3$, combien de fois le bloc intérieur est-il exécuté dans :
 [code]
 for i in range(1, 4):
@@ -983,14 +983,14 @@ for i in range(1, 4):
         bloc
 [/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 3 },
     { title: r`Modifier i dans le bloc`, prompt: r`Que se passe-t-il si on modifie la variable $i$ à l'intérieur du bloc d'une boucle [[for i in range(...):]] ?`, type: "qcm", options: [r`La boucle s'arrête immédiatement et ignore le reste.`, r`La suite des valeurs parcourues par for est modifiée.`, r`Python lève une erreur de syntaxe.`, r`La boucle suit range jusqu'au bout.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Couples de boucles exécutées 12 fois`, prompt: r`Quels couples de boucles imbriquées exécutent leur bloc exactement $12$ fois ?`, type: "multi", options: [r`[[range(3)]] à l'extérieur et [[range(4)]] à l'intérieur`, r`[[range(2)]] à l'extérieur et [[range(6)]] à l'intérieur`, r`[[range(4)]] à l'extérieur et [[range(4)]] à l'intérieur`, r`[[range(1, 5)]] à l'extérieur et [[range(3)]] à l'intérieur`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Couples de boucles exécutées 12 fois`, prompt: r`Quels couples de boucles imbriquées exécutent leur bloc exactement $12$ fois ?`, type: "multi", options: [r`[[range(3)]] à l'extérieur et [[range(4)]] à l'intérieur`, r`[[range(2)]] à l'extérieur et [[range(6)]] à l'intérieur`, r`[[range(4)]] à l'extérieur et [[range(4)]] à l'intérieur`, r`[[range(1, 5)]] à l'extérieur et [[range(3)]] à l'intérieur`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Produit de 3 et 3 tours avec bornes`, prompt: r`Pour $a=2$, $b=5$ et $p=3$, combien de fois le bloc intérieur est-il exécuté dans :
 [code]
 for i in range(2, 5):
     for j in range(3):
         bloc
-[/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 3 },
-    { title: r`Nombre de valeurs de range(1, 7)`, prompt: r`Combien de valeurs parcourt [[range(1, 7)]], c'est-à-dire combien d'entiers $k$ vérifient $1\le k<7$ ?`, type: "short", answer: { type: "short", accepted: ["6"] }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 4 },
+    { title: r`Nombre de valeurs de range(1, 7)`, prompt: r`Combien de valeurs parcourt [[range(1, 7)]], c'est-à-dire combien d'entiers $k$ vérifient $1\le k<7$ ?`, type: "short", answer: { type: "short", accepted: ["6"] }, difficulty: 4 },
     { title: r`Boucle intérieure dépendant de i`, prompt: r`Pour $n=4$, combien de fois le bloc intérieur est-il exécuté dans :
 [code]
 for i in range(1, 5):
@@ -1002,20 +1002,20 @@ for i in range(1, 5):
 for i in range(1, 4):
     for j in range(1, 3):
         bloc
-[/code]`, type: "qcm", options: [r`6`, r`5`, r`9`, r`3 + 2 = 5`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Erreurs classiques avec range`, prompt: r`Quelles affirmations sur [[range]] et les boucles sont vraies pour $n=6$ ?`, type: "multi", options: [r`[[range(1, 6)]] ne contient pas $6$.`, r`Pour aller de $1$ à $6$ inclus, il faut [[range(1, 7)]].`, r`[[range(5)]] contient $5$ éléments.`, r`Modifier $i$ dans le bloc change la suite des valeurs parcourues par for.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`6`, r`5`, r`9`, r`3 + 2 = 5`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Erreurs classiques avec range`, prompt: r`Quelles affirmations sur [[range]] et les boucles sont vraies pour $n=6$ ?`, type: "multi", options: [r`[[range(1, 6)]] ne contient pas $6$.`, r`Pour aller de $1$ à $6$ inclus, il faut [[range(1, 7)]].`, r`[[range(5)]] contient $5$ éléments.`, r`Modifier $i$ dans le bloc change la suite des valeurs parcourues par for.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
     { title: r`Produit de 4 et 2 tours`, prompt: r`Pour $n=4$ et $p=2$, combien de fois le bloc intérieur est-il exécuté dans :
 [code]
 for i in range(1, 5):
     for j in range(1, 3):
         bloc
-[/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 6 },
     { title: r`Produit de 2 et 2 tours`, prompt: r`Pour $n=2$ et $p=2$, combien de fois le bloc intérieur est-il exécuté dans :
 [code]
 for i in range(2):
     for j in range(2):
         bloc
-[/code]`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 6 },
   ],
   "2nde-python-p4-s0": [
     { title: r`Valeur finale d'une boucle while`, prompt: r`On exécute le programme ci-dessous avec la valeur initiale $k=5$. Quelle valeur est affichée ?
@@ -1033,7 +1033,7 @@ while n > 1:
 print(n)
 [/code]`, type: "qcm", options: [r`$0$`, r`$1$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Affirmations vraies sur une boucle while`, prompt: r`Parmi les affirmations suivantes sur une boucle [[while condition:]], lesquelles sont vraies ?`, type: "multi", options: [r`La condition est évaluée avant chaque tour.`, r`Le corps est exécuté au moins une fois, même si la condition est fausse au départ.`, r`Si la condition reste vraie indéfiniment, la boucle ne s'arrête jamais.`, r`Il est possible que le corps soit exécuté zéro fois.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 1 },
-    { title: r`Conséquence d'une condition initialement fausse`, prompt: r`Que se passe-t-il si la condition d'une boucle [[while]] est fausse avant le premier tour ?`, type: "qcm", options: [r`Le programme s'arrête avec une erreur.`, r`La boucle s'exécute une fois.`, r`Le corps de la boucle n'est pas exécuté et l'on passe aux instructions suivantes.`, r`La condition est automatiquement remplacée par [[True]].`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Conséquence d'une condition initialement fausse`, prompt: r`Que se passe-t-il si la condition d'une boucle [[while]] est fausse avant le premier tour ?`, type: "qcm", options: [r`Le programme s'arrête avec une erreur.`, r`La boucle s'exécute une fois.`, r`Le corps de la boucle n'est pas exécuté et l'on passe aux instructions suivantes.`, r`La condition est automatiquement remplacée par [[True]].`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Somme des entiers de $1$ à $6$`, prompt: r`Quelle valeur est affichée par le programme ci-dessous, qui calcule la somme des entiers de $1$ à $6$ ?
 [code]
 s = 0
@@ -1063,13 +1063,13 @@ n = 12
 while n % 2 == 0:
     n = n // 2
 print(n)
-[/code]`, type: "multi", options: [r`La boucle s'exécute exactement trois fois.`, r`À la sortie de la boucle, la variable [[n]] vaut $3$.`, r`La condition est encore vraie lorsque [[n]] vaut $3$.`, r`Le programme affiche $3$.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 2 },
+[/code]`, type: "multi", options: [r`La boucle s'exécute exactement trois fois.`, r`À la sortie de la boucle, la variable [[n]] vaut $3$.`, r`La condition est encore vraie lorsque [[n]] vaut $3$.`, r`Le programme affiche $3$.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 3 },
     { title: r`Nombre de tours pour dépasser $100$`, prompt: r`En partant de $k=1$, combien de fois le corps de la boucle est-il exécuté dans le programme ci-dessous ?
 [code]
 k = 1
 while k < 100:
     k = k * 2
-[/code]`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
     { title: r`Deux compteurs dans une boucle while`, prompt: r`On part de $a=3$ et $b=0$. Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 a = 3
@@ -1080,7 +1080,7 @@ while a > 0:
 print(b)
 [/code]`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
     { title: r`Bonne condition pour une somme`, prompt: r`On veut calculer la somme $2+3+\cdots+7$ avec une boucle [[while]]. On initialise [[n = 2]] et [[s = 0]], et le corps contient [[s = s + n]] puis [[n = n + 1]]. Quelle condition écrire après [[while]] ?`, type: "qcm", options: [r`$n \le 7$`, r`$n < 7$`, r`$n \le 8$`, r`$n < 2$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Boucle infinie par oubli de mise à jour`, prompt: r`Vrai ou faux : une boucle [[while k < 5:]] dont le corps ne modifie jamais la variable $k$ peut ne jamais s'arrêter. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 3 },
+    { title: r`Boucle infinie par oubli de mise à jour`, prompt: r`Vrai ou faux : une boucle [[while k < 5:]] dont le corps ne modifie jamais la variable $k$ peut ne jamais s'arrêter. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 4 },
     { title: r`Puissances de $2$ et divisions par $3$`, prompt: r`Avec $n=20$ et $p=1$ au départ, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 n = 20
@@ -1089,14 +1089,14 @@ while n > 0:
     p = p * 2
     n = n // 3
 print(p)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
     { title: r`Condition jamais atteinte`, prompt: r`Que se passe-t-il lorsqu'on exécute le programme ci-dessous ?
 [code]
 x = 10
 while x != 0:
     x = x - 4
 print(x)
-[/code]`, type: "qcm", options: [r`Le programme affiche $0$.`, r`Le programme ne s'arrête jamais car $x$ n'atteint jamais $0$.`, r`Le programme affiche $-2$.`, r`Le programme s'arrête après exactement deux tours.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+[/code]`, type: "qcm", options: [r`Le programme affiche $0$.`, r`Le programme ne s'arrête jamais car $x$ n'atteint jamais $0$.`, r`Le programme affiche $-2$.`, r`Le programme s'arrête après exactement deux tours.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
     { title: r`Somme d'une boucle while imbriquée`, prompt: r`Pour $i$ et $j$ entiers, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 s = 0
@@ -1117,20 +1117,20 @@ while a < b:
     a = a * 2
     b = b - 3
 print(a, b)
-[/code]`, type: "multi", options: [r`La boucle s'exécute quatre fois.`, r`À la sortie de la boucle, [[a]] vaut $16$ et [[b]] vaut $8$.`, r`La condition [[a < b]] est encore vraie après le quatrième tour.`, r`Le programme affiche $16$ et $8$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`La boucle s'exécute quatre fois.`, r`À la sortie de la boucle, [[a]] vaut $16$ et [[b]] vaut $8$.`, r`La condition [[a < b]] est encore vraie après le quatrième tour.`, r`Le programme affiche $16$ et $8$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
     { title: r`Terminaison par division entière`, prompt: r`Vrai ou faux : pour tout entier initial $n \ge 0$, la boucle ci-dessous s'arrête.
 [code]
 while n > 0:
     n = n // 3
 [/code]
-Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 4 },
+Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 5 },
     { title: r`Nombre de tests de la condition`, prompt: r`Combien de valeurs différentes de $x$ sont testées dans la condition avant l'arrêt du programme ci-dessous ?
 [code]
 x = 100
 while x > 1:
     x = x // 2
 print(x)
-[/code]`, type: "qcm", options: [r`$5$`, r`$8$`, r`$100$`, r`$7$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$5$`, r`$8$`, r`$100$`, r`$7$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
     { title: r`Trace d'une boucle à deux variables`, prompt: r`Quelle est la valeur finale de la variable $x$ dans le programme ci-dessous ?
 [code]
 x = 2
@@ -1139,7 +1139,7 @@ while y - x > 10:
     x = x + 3
     y = y - 4
 print(x, y)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 6 },
   ],
   "2nde-python-p4-s1": [
     { title: r`Tours d'une soustraction par $2$`, prompt: r`On part de $a=12$ et on exécute le programme ci-dessous. Combien de fois le corps de la boucle est-il exécuté ?
@@ -1158,7 +1158,7 @@ n = 7
 while n > 0:
     n = n - 1
 print(n)
-[/code]`, type: "qcm", options: [r`$n$`, r`le nombre $7$`, r`l'instruction [[print(n)]]`, r`la condition $n>0$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+[/code]`, type: "qcm", options: [r`$n$`, r`le nombre $7$`, r`l'instruction [[print(n)]]`, r`la condition $n>0$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Nombre de tours avec seuil`, prompt: r`La variable $k$ vaut $15$ au départ. Combien de tours effectue la boucle ci-dessous ?
 [code]
 k = 15
@@ -1187,7 +1187,7 @@ d = 18
 while d > 6:
     d = d - 3
 print(d)
-[/code]`, type: "multi", options: [r`La boucle s'exécute exactement quatre fois.`, r`La quantité $d-6$ est strictement positive et diminue de $3$ à chaque tour.`, r`La variable [[d]] vaut $9$ à la sortie de la boucle.`, r`Le programme affiche $6$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+[/code]`, type: "multi", options: [r`La boucle s'exécute exactement quatre fois.`, r`La quantité $d-6$ est strictement positive et diminue de $3$ à chaque tour.`, r`La variable [[d]] vaut $9$ à la sortie de la boucle.`, r`Le programme affiche $6$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Divisions successives de $24$`, prompt: r`Avec $n=24$ au départ, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 s = 0
@@ -1196,7 +1196,7 @@ while n > 0:
     s = s + 1
     n = n // 2
 print(s)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
     { title: r`Écart qui diminue de $5$`, prompt: r`Pour $a=4$ et $b=31$, combien de tours effectue la boucle ci-dessous ?
 [code]
 a = 4
@@ -1218,21 +1218,21 @@ k = 0
 while k < 10:
     k = k + 2
 [/code]
-Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 3 },
+Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 4 },
     { title: r`Soustraction répétée jusqu'à devenir négative`, prompt: r`Pour $v=10$, combien de tours ont été nécessaires dans le programme ci-dessous ?
 [code]
 v = 10
 while v > 0:
     v = v - 3
 print(v)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
     { title: r`Tours d'une division par $3$`, prompt: r`On exécute le programme ci-dessous. Que peut-on dire de l'arrêt de la boucle ?
 [code]
 u = 81
 while u > 1:
     u = u // 3
 print(u)
-[/code]`, type: "qcm", options: [r`La boucle s'arrête après trois tours.`, r`La boucle s'arrête après quatre tours et affiche $1$, car $u$ diminue strictement.`, r`La boucle ne s'arrête jamais.`, r`La boucle affiche $81$.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+[/code]`, type: "qcm", options: [r`La boucle s'arrête après trois tours.`, r`La boucle s'arrête après quatre tours et affiche $1$, car $u$ diminue strictement.`, r`La boucle ne s'arrête jamais.`, r`La boucle affiche $81$.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
     { title: r`Valeur finale de $a$ avec deux mises à jour`, prompt: r`Pour $a=20$ et $b=3$, quelle est la valeur finale de la variable $a$ dans le programme ci-dessous ?
 [code]
 a = 20
@@ -1250,13 +1250,13 @@ while p > q:
     p = p - 2
     q = q + 1
 print(p, q)
-[/code]`, type: "multi", options: [r`La boucle s'exécute exactement deux fois.`, r`La quantité $p-q$ vaut $4$ au départ et devient négative après le deuxième tour.`, r`La boucle s'arrête avec $p=3$ et $q=2$.`, r`Le programme affiche $1$ et $3$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`La boucle s'exécute exactement deux fois.`, r`La quantité $p-q$ vaut $4$ au départ et devient négative après le deuxième tour.`, r`La boucle s'arrête avec $p=3$ et $q=2$.`, r`Le programme affiche $1$ et $3$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
     { title: r`Terminaison pour tout $N \ge 2$`, prompt: r`Vrai ou faux : pour tout entier $N \ge 2$, la boucle ci-dessous se termine, car la quantité $N$ diminue strictement à chaque tour tout en restant positive ou nulle.
 [code]
 while N > 1:
     N = N // 2
 [/code]
-Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 4 },
+Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 5 },
     { title: r`Trace d'une division par $4$`, prompt: r`Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 x = 500
@@ -1265,7 +1265,7 @@ while x > 20:
     x = x // 4
     y = y + x
 print(y)
-[/code]`, type: "qcm", options: [r`$163$`, r`$156$`, r`$125$`, r`$31$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$163$`, r`$156$`, r`$125$`, r`$31$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
     { title: r`Boucle alternant division et soustraction`, prompt: r`Pour $n=50$, combien de tours effectue la boucle ci-dessous ?
 [code]
 n = 50
@@ -1277,7 +1277,7 @@ while n > 1:
         n = n - 3
     etapes = etapes + 1
 print(etapes, n)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 6 },
   ],
   "2nde-python-p4-s2": [
     { title: r`Premier break dans une boucle while True`, prompt: r`Avec $n=1$ au départ, quelle valeur est affichée par le programme ci-dessous ?
@@ -1300,7 +1300,7 @@ while True:
     if k == 3:
         break
 print(k)
-[/code]`, type: "qcm", options: [r`$1$`, r`$3$`, r`$4$`, r`$0$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+[/code]`, type: "qcm", options: [r`$1$`, r`$3$`, r`$4$`, r`$0$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Break dans une boucle for`, prompt: r`Quelle valeur est affichée par le programme ci-dessous, qui s'interrompt lorsque $i$ vaut $5$ ?
 [code]
 s = 0
@@ -1337,7 +1337,7 @@ while i < 8:
     if i == 6:
         break
 print(i)
-[/code]`, type: "multi", options: [r`La boucle s'arrête dès que $i$ vaut $6$.`, r`La boucle effectue exactement trois tours.`, r`L'instruction finale affiche $8$.`, r`Sans le [[break]], la boucle se serait arrêtée avec $i=8$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+[/code]`, type: "multi", options: [r`La boucle s'arrête dès que $i$ vaut $6$.`, r`La boucle effectue exactement trois tours.`, r`L'instruction finale affiche $8$.`, r`Sans le [[break]], la boucle se serait arrêtée avec $i=8$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Premier multiple de $5$ dépassant $17$`, prompt: r`En partant de $c=0$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 c = 0
@@ -1346,7 +1346,7 @@ while True:
     if c >= 17:
         break
 print(c)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 3 },
     { title: r`Break avant la mise à jour de $b$`, prompt: r`Quelle est la valeur finale de la variable $a$ dans le programme ci-dessous ?
 [code]
 a = 3
@@ -1367,7 +1367,7 @@ while True:
         break
 print(n)
 [/code]`, type: "qcm", options: [r`Le programme affiche $6$.`, r`Le programme affiche $10$.`, r`Le programme ne s'arrête jamais.`, r`Le programme affiche $12$.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Break dans une condition jamais vraie`, prompt: r`Vrai ou faux : dans une boucle [[while True:]], si le [[break]] se trouve dans une condition toujours fausse, par exemple $0>1$, la boucle ne s'arrête jamais. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 3 },
+    { title: r`Break dans une condition jamais vraie`, prompt: r`Vrai ou faux : dans une boucle [[while True:]], si le [[break]] se trouve dans une condition toujours fausse, par exemple $0>1$, la boucle ne s'arrête jamais. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 4 },
     { title: r`Puissances de $3$ jusqu'à dépasser $30$`, prompt: r`Avec $t=1$ au départ, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 t = 1
@@ -1376,7 +1376,7 @@ while True:
     if t > 30:
         break
 print(t)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 81 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 81 }, difficulty: 4 },
     { title: r`Doublements avec seuil`, prompt: r`Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 x = 2
@@ -1385,7 +1385,7 @@ while x < 30:
     if x > 12:
         break
 print(x)
-[/code]`, type: "qcm", options: [r`$8$`, r`$32$`, r`$16$`, r`$12$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+[/code]`, type: "qcm", options: [r`$8$`, r`$32$`, r`$16$`, r`$12$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
     { title: r`Break dans une boucle intérieure`, prompt: r`Combien vaut la variable $s$ à la sortie du programme ci-dessous ?
 [code]
 s = 0
@@ -1405,8 +1405,8 @@ while True:
     else:
         break
 print(n)
-[/code]`, type: "multi", options: [r`La boucle effectue exactement trois tours.`, r`La boucle s'arrête lorsque $n$ est impair.`, r`Le programme affiche $12$.`, r`Si l'on remplace $12$ par $11$, la boucle s'arrête dès le premier tour.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
-    { title: r`Portée du break dans des boucles imbriquées`, prompt: r`Lorsque deux boucles sont imbriquées sur des variables $i$ et $j$, un [[break]] placé dans la boucle intérieure fait sortir à la fois de la boucle intérieure et de la boucle extérieure. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`La boucle effectue exactement trois tours.`, r`La boucle s'arrête lorsque $n$ est impair.`, r`Le programme affiche $12$.`, r`Si l'on remplace $12$ par $11$, la boucle s'arrête dès le premier tour.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Portée du break dans des boucles imbriquées`, prompt: r`Lorsque deux boucles sont imbriquées sur des variables $i$ et $j$, un [[break]] placé dans la boucle intérieure fait sortir à la fois de la boucle intérieure et de la boucle extérieure. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 5 },
     { title: r`Valeurs affichées avant le break`, prompt: r`Quelle sortie obtient-on en exécutant le programme ci-dessous ?
 [code]
 k = 0
@@ -1417,7 +1417,7 @@ while True:
         break
     s = s + k
 print(k, s)
-[/code]`, type: "qcm", options: [r`$3$ et $6$`, r`$4$ et $6$`, r`$4$ et $10$`, r`$5$ et $10$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$3$ et $6$`, r`$4$ et $6$`, r`$4$ et $10$`, r`$5$ et $10$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
     { title: r`Comparaison de deux suites`, prompt: r`Quelle est la valeur finale de la variable $a$ dans le programme ci-dessous ?
 [code]
 a = 1
@@ -1428,7 +1428,7 @@ while True:
     if a >= b:
         break
 print(a, b)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 6 },
   ],
   "2nde-python-p5-s0": [
     { title: r`Valeur renvoyée par une fonction`, prompt: r`Pour $x=7$, quelle valeur renvoie l'appel [[triple(7)]] avec la fonction ci-dessous ?
@@ -1443,7 +1443,7 @@ def triple(x):
 [code]
 def volume_cube(c):
     return c * c * c
-[/code]`, type: "qcm", options: [r`$27$`, r`$9$`, r`$3$`, r`$81$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+[/code]`, type: "qcm", options: [r`$27$`, r`$9$`, r`$3$`, r`$81$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Prix toutes taxes comprises`, prompt: r`Pour un taux égal à $0{,}2$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def prix_ttc(prix_ht, taux):
@@ -1468,14 +1468,14 @@ def air_rectangle(l, h):
     return l * h
 
 print(air_rectangle(4, 3))
-[/code]`, type: "multi", options: [r`La fonction possède deux paramètres.`, r`L'appel [[air_rectangle(4, 3)]] renvoie $12$.`, r`La fonction affiche elle-même le résultat par un [[print]] interne.`, r`L'instruction [[print(air_rectangle(4, 3))]] affiche $12$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+[/code]`, type: "multi", options: [r`La fonction possède deux paramètres.`, r`L'appel [[air_rectangle(4, 3)]] renvoie $12$.`, r`La fonction affiche elle-même le résultat par un [[print]] interne.`, r`L'instruction [[print(air_rectangle(4, 3))]] affiche $12$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Reste d'une division`, prompt: r`Pour $a=29$ et $b=6$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def reste(a, b):
     return a % b
 
 print(reste(29, 6))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
     { title: r`Argument calculé avant l'appel`, prompt: r`Lorsque $a=3+1$ et $b=5$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def mystere(a, b):
@@ -1499,7 +1499,7 @@ print(g(3))
 def f(a, b=4):
     return a + b
 [/code]
-Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 3 },
+Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 4 },
     { title: r`Somme des cubes dans une fonction`, prompt: r`Pour $n=4$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def somme_cubes(n):
@@ -1509,7 +1509,7 @@ def somme_cubes(n):
     return s
 
 print(somme_cubes(4))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 100 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 100 }, difficulty: 4 },
     { title: r`Boucle while dans une fonction`, prompt: r`Quelle est la valeur de [[compte(5)]] pour la fonction ci-dessous ?
 [code]
 def compte(n):
@@ -1517,7 +1517,7 @@ def compte(n):
     while c < n:
         c = c + 2
     return c
-[/code]`, type: "qcm", options: [r`$5$`, r`$6$`, r`$4$`, r`$10$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+[/code]`, type: "qcm", options: [r`$5$`, r`$6$`, r`$4$`, r`$10$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
     { title: r`Composition d'une fonction avec elle-même`, prompt: r`Lorsque $n=2$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def etape(x):
@@ -1540,7 +1540,7 @@ def h(x):
     return f(f(x)) + x
 
 print(h(2))
-[/code]`, type: "multi", options: [r`L'appel [[f(2)]] renvoie $5$.`, r`L'appel [[f(f(2))]] renvoie $11$.`, r`L'appel [[h(2)]] renvoie $11$.`, r`Le programme affiche $13$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`L'appel [[f(2)]] renvoie $5$.`, r`L'appel [[f(f(2))]] renvoie $11$.`, r`L'appel [[h(2)]] renvoie $11$.`, r`Le programme affiche $13$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
     { title: r`Fonction de signe`, prompt: r`Vrai ou faux : la fonction [[signe(n)]] ci-dessous renvoie $1$ lorsque $n>0$, $-1$ lorsque $n<0$, et $0$ lorsque $n=0$.
 [code]
 def signe(n):
@@ -1550,14 +1550,14 @@ def signe(n):
         return -1
     return 0
 [/code]
-Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 4 },
+Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 5 },
     { title: r`Réaffectations successives des paramètres`, prompt: r`Quelle est la valeur de [[f(1, 4)]] pour la fonction ci-dessous ?
 [code]
 def f(a, b):
     a = b + 2
     b = a + b
     return a * b
-[/code]`, type: "qcm", options: [r`$60$`, r`$24$`, r`$48$`, r`$9$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$60$`, r`$24$`, r`$48$`, r`$9$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
     { title: r`Somme pondérée dans une fonction`, prompt: r`Pour $n=4$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def g(n):
@@ -1570,7 +1570,7 @@ def g(n):
     return s
 
 print(g(4))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 6 },
   ],
   "2nde-python-p5-s1": [
     { title: r`Paramètre local modifié`, prompt: r`Avec la variable globale $x=4$, quelle valeur renvoie l'appel [[f(2)]] pour la fonction ci-dessous ?
@@ -1589,7 +1589,7 @@ def g():
     y = 3
     return y
 print(g())
-[/code]`, type: "qcm", options: [r`$10$`, r`$0$`, r`$3$`, r`$13$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+[/code]`, type: "qcm", options: [r`$10$`, r`$0$`, r`$3$`, r`$13$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Variable globale inchangée après l'appel`, prompt: r`La variable globale vaut $a=7$. Quelle valeur est affichée par l'instruction finale du programme ci-dessous ?
 [code]
 a = 7
@@ -1625,7 +1625,7 @@ def calcul():
 
 x = 5
 print(calcul(), x)
-[/code]`, type: "multi", options: [r`[[calcul()]] renvoie $6$.`, r`La variable globale [[x]] vaut $5$ après l'appel.`, r`La variable [[r]] existe encore dans le programme principal après l'appel.`, r`L'instruction [[print]] affiche $6$ puis $5$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+[/code]`, type: "multi", options: [r`[[calcul()]] renvoie $6$.`, r`La variable globale [[x]] vaut $5$ après l'appel.`, r`La variable [[r]] existe encore dans le programme principal après l'appel.`, r`L'instruction [[print]] affiche $6$ puis $5$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Somme de la globale et du retour`, prompt: r`Avec $x=2$ au départ, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def f(x):
@@ -1635,7 +1635,7 @@ def f(x):
 x = 2
 y = f(x)
 print(x + y)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 3 },
     { title: r`Variable globale et variable locale dans un produit`, prompt: r`Avec $x=1$ au départ, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 x = 1
@@ -1661,7 +1661,7 @@ def f(n):
     return n
 f(4)
 [/code]
-Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 3 },
+Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 4 },
     { title: r`Trois variables après deux portées`, prompt: r`Quelle est la valeur de la somme $a+b+c$ à la fin du programme ci-dessous ?
 [code]
 def g(a):
@@ -1672,7 +1672,7 @@ a = 5
 b = 10
 c = g(a)
 print(a, b, c)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 4 },
     { title: r`Deux fonctions et une globale`, prompt: r`Quelle est la sortie du programme ci-dessous ?
 [code]
 x = 2
@@ -1684,7 +1684,7 @@ def g():
     return x + 1
 
 print(f(), g())
-[/code]`, type: "qcm", options: [r`$4$ puis $4$`, r`$4$ puis $3$`, r`$5$ puis $3$`, r`$2$ puis $3$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+[/code]`, type: "qcm", options: [r`$4$ puis $4$`, r`$4$ puis $3$`, r`$5$ puis $3$`, r`$2$ puis $3$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
     { title: r`Fonction imbriquée et portée locale`, prompt: r`Quelle est la valeur de $x+y$ à la fin du programme ci-dessous ?
 [code]
 x = 2
@@ -1708,7 +1708,7 @@ def g():
     return x * 2
 
 print(f(), g(), x)
-[/code]`, type: "multi", options: [r`[[f()]] renvoie $3$.`, r`[[g()]] renvoie $8$.`, r`La variable globale [[x]] vaut $2$ à la fin.`, r`Le programme affiche $3$, $8$ puis $4$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`[[f()]] renvoie $3$.`, r`[[g()]] renvoie $8$.`, r`La variable globale [[x]] vaut $2$ à la fin.`, r`Le programme affiche $3$, $8$ puis $4$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
     { title: r`Utilisation interdite d'une locale`, prompt: r`Vrai ou faux : dans le programme ci-dessous, la variable $y$ définie dans la fonction [[f]] peut être utilisée dans le programme principal sans erreur.
 [code]
 def f():
@@ -1718,7 +1718,7 @@ def f():
 print(f())
 print(y)
 [/code]
-Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 4 },
+Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 5 },
     { title: r`Globale et retour de fonction`, prompt: r`Quelle est la sortie du programme ci-dessous ?
 [code]
 x = 5
@@ -1728,7 +1728,7 @@ def f():
 
 y = f()
 print(x, y)
-[/code]`, type: "qcm", options: [r`$3$ puis $5$`, r`$5$ puis $5$`, r`$5$ puis $3$`, r`$3$ puis $3$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$3$ puis $5$`, r`$5$ puis $5$`, r`$5$ puis $3$`, r`$3$ puis $3$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
     { title: r`Deux fonctions aux paramètres homonymes`, prompt: r`Quelle est la valeur de $y$ à la fin du programme ci-dessous ?
 [code]
 def f(a):
@@ -1742,7 +1742,7 @@ def g(b):
 x = 4
 y = f(x) + g(x)
 print(x, y)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 6 },
   ],
   "2nde-python-p5-s2": [
     { title: r`Valeur affichée par un retour`, prompt: r`Pour $x=6$, quelle valeur est affichée par le programme ci-dessous ?
@@ -1758,7 +1758,7 @@ print(double(6))
 [code]
 def affiche(n):
     print(n)
-[/code]`, type: "qcm", options: [r`$3$`, r`$0$`, r`$\text{None}$`, r`une chaîne vide`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+[/code]`, type: "qcm", options: [r`$3$`, r`$0$`, r`$\text{None}$`, r`une chaîne vide`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Affichage intérieur et valeur renvoyée`, prompt: r`Pour l'appel $f(4)$, quelle valeur est affichée par le dernier [[print]] du programme ci-dessous ?
 [code]
 def f(x):
@@ -1789,7 +1789,7 @@ def aire(l):
 
 c = aire(5)
 print(c)
-[/code]`, type: "multi", options: [r`La fonction [[aire]] renvoie $25$.`, r`La fonction [[aire]] affiche $25$ pendant son exécution.`, r`La variable [[c]] vaut $25$.`, r`L'instruction finale affiche $25$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+[/code]`, type: "multi", options: [r`La fonction [[aire]] renvoie $25$.`, r`La fonction [[aire]] affiche $25$ pendant son exécution.`, r`La variable [[c]] vaut $25$.`, r`L'instruction finale affiche $25$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
     { title: r`Enchaîner deux appels`, prompt: r`Que vaut la variable $b$ à la fin du programme ci-dessous ?
 [code]
 def f(x):
@@ -1798,7 +1798,7 @@ def f(x):
 a = f(2)
 b = f(a)
 print(b)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 3 },
     { title: r`Deux calculs avant une somme`, prompt: r`Quelle valeur est affichée par le dernier [[print]] du programme ci-dessous, qui utilise $f(3)$ et $f(4)$ ?
 [code]
 def f(x):
@@ -1817,7 +1817,7 @@ def mystere(n):
 x = mystere(4)
 print(x)
 [/code]`, type: "qcm", options: [r`Il affiche $4$.`, r`Il affiche $\text{None}$.`, r`Il n'affiche rien.`, r`Il affiche $5$.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Return d'un appel à print`, prompt: r`Vrai ou faux : écrire [[return print(3)]] dans une fonction renvoie la valeur $3$ à l'appelant. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 3 },
+    { title: r`Return d'un appel à print`, prompt: r`Vrai ou faux : écrire [[return print(3)]] dans une fonction renvoie la valeur $3$ à l'appelant. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 4 },
     { title: r`Produit de deux valeurs renvoyées`, prompt: r`Quelle valeur est affichée par le programme ci-dessous, qui utilise le produit $h(2)\times h(3)$ ?
 [code]
 def h(n):
@@ -1825,7 +1825,7 @@ def h(n):
 
 x = h(2) * h(3)
 print(x)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 4 },
     { title: r`Ordre d'un affichage et d'un retour`, prompt: r`Quelle est la sortie du programme ci-dessous ?
 [code]
 def f(x):
@@ -1833,7 +1833,7 @@ def f(x):
     return x
 
 print(f(2))
-[/code]`, type: "qcm", options: [r`Le programme affiche seulement $2$.`, r`Le programme affiche d'abord A, puis $2$.`, r`Le programme affiche d'abord $2$, puis A.`, r`Le programme n'affiche rien.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+[/code]`, type: "qcm", options: [r`Le programme affiche seulement $2$.`, r`Le programme affiche d'abord A, puis $2$.`, r`Le programme affiche d'abord $2$, puis A.`, r`Le programme n'affiche rien.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
     { title: r`Boucle avec affichage et somme renvoyée`, prompt: r`Pour l'appel $f(3)$, quelle valeur est affichée par le dernier [[print]] du programme ci-dessous ?
 [code]
 def f(n):
@@ -1853,8 +1853,8 @@ def f(x):
 
 a = f(3)
 print(a)
-[/code]`, type: "multi", options: [r`La fonction affiche $4$ pendant son exécution.`, r`La fonction renvoie $5$ à l'appelant.`, r`La variable [[a]] reçoit la valeur $4$.`, r`Le programme affiche $5$ après l'appel.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
-    { title: r`Utiliser une fonction sans return dans une expression`, prompt: r`Vrai ou faux : une fonction qui ne contient qu'une instruction [[print(x)]] et aucun [[return]] peut être utilisée dans une expression comme $2\times f(3)+1$ pour calculer $2x+1$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`La fonction affiche $4$ pendant son exécution.`, r`La fonction renvoie $5$ à l'appelant.`, r`La variable [[a]] reçoit la valeur $4$.`, r`Le programme affiche $5$ après l'appel.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Utiliser une fonction sans return dans une expression`, prompt: r`Vrai ou faux : une fonction qui ne contient qu'une instruction [[print(x)]] et aucun [[return]] peut être utilisée dans une expression comme $2\times f(3)+1$ pour calculer $2x+1$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 5 },
     { title: r`Affichage conditionnel et somme`, prompt: r`Quelle sortie obtient-on en exécutant le programme ci-dessous ?
 [code]
 def f(x):
@@ -1864,7 +1864,7 @@ def f(x):
     return x * x
 
 print(f(-2) + f(3))
-[/code]`, type: "qcm", options: [r`Seulement $9$.`, r`Seulement négatif.`, r`négatif puis $9$.`, r`$4$ puis $9$.`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`Seulement $9$.`, r`Seulement négatif.`, r`négatif puis $9$.`, r`$4$ puis $9$.`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
     { title: r`Compter les affichages d'une chaîne d'appels`, prompt: r`Combien de lignes le programme ci-dessous affiche-t-il au total, en tenant compte des appels $f(2)$, $f(a)$ et $f(b)$ ?
 [code]
 def f(x):
@@ -1875,7 +1875,7 @@ a = f(2)
 b = f(a)
 c = f(b)
 print(c)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
   ],
   "2nde-python-p5-s3": [
     { title: r`Deux returns dans une fonction minimum`, prompt: r`Pour $a=7$ et $b=4$, quelle valeur est affichée par le programme ci-dessous ?
@@ -1898,7 +1898,7 @@ def f(x):
     return x - 1
 
 print(f(-3))
-[/code]`, type: "qcm", options: [r`$-4$`, r`$-6$`, r`$0$`, r`$-2$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+[/code]`, type: "qcm", options: [r`$-4$`, r`$-6$`, r`$0$`, r`$-2$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Branche else avec return`, prompt: r`Pour $a=4$ et $b=9$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def calcul(a, b):
@@ -1926,7 +1926,7 @@ def f(x):
     if x < 0:
         return 0
     return x + 1
-[/code]`, type: "multi", options: [r`[[f(-4)]] renvoie $0$.`, r`[[f(2)]] renvoie $3$.`, r`[[f(2)]] renvoie $2$.`, r`[[f(0)]] renvoie $1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+[/code]`, type: "multi", options: [r`[[f(-4)]] renvoie $0$.`, r`[[f(2)]] renvoie $3$.`, r`[[f(2)]] renvoie $2$.`, r`[[f(0)]] renvoie $1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Return dans une boucle for`, prompt: r`Pour $n=10$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def premier_multiple(n):
@@ -1936,7 +1936,7 @@ def premier_multiple(n):
     return -1
 
 print(premier_multiple(10))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 3 },
     { title: r`Trois branches avec elif`, prompt: r`Pour $a=9$ et $b=4$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def mystere(a, b):
@@ -1958,7 +1958,7 @@ def f(n):
         return 2
     return 3
 [/code]
-Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 3 },
+Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 4 },
     { title: r`Cumul interrompu par un return`, prompt: r`Pour $n=6$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def cherche(n):
@@ -1970,7 +1970,7 @@ def cherche(n):
     return -1
 
 print(cherche(6))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 4 },
     { title: r`Trois appels et trois sorties`, prompt: r`Quelle sortie obtient-on avec le programme ci-dessous ?
 [code]
 def f(x):
@@ -1982,7 +1982,7 @@ def f(x):
         return 1
 
 print(f(-3), f(0), f(4))
-[/code]`, type: "qcm", options: [r`$-1$ puis $0$ puis $1$`, r`$1$ puis $0$ puis $-1$`, r`$-1$ puis $1$ puis $0$`, r`$0$ puis $1$ puis $-1$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+[/code]`, type: "qcm", options: [r`$-1$ puis $0$ puis $1$`, r`$1$ puis $0$ puis $-1$`, r`$-1$ puis $1$ puis $0$`, r`$0$ puis $1$ puis $-1$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
     { title: r`Returns successifs dans une fonction`, prompt: r`Pour $a=3$ et $b=-7$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def f(a, b):
@@ -2002,7 +2002,7 @@ def f(n):
     if n % 2 == 0:
         return n // 2
     return 3 * n + 1
-[/code]`, type: "multi", options: [r`[[f(8)]] renvoie $4$.`, r`[[f(4)]] renvoie $3$.`, r`[[f(5)]] renvoie $16$.`, r`[[f(1)]] renvoie $4$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`[[f(8)]] renvoie $4$.`, r`[[f(4)]] renvoie $3$.`, r`[[f(5)]] renvoie $16$.`, r`[[f(1)]] renvoie $4$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 5 },
     { title: r`Deux branches exhaustives`, prompt: r`Vrai ou faux : pour tout entier $n$, l'appel [[categorie(n)]] exécute exactement une des deux instructions [[return]] de la fonction ci-dessous.
 [code]
 def categorie(age):
@@ -2011,7 +2011,7 @@ def categorie(age):
     else:
         return "mineur"
 [/code]
-Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 4 },
+Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 5 },
     { title: r`Return au deuxième tour d'une boucle`, prompt: r`Quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def f(n):
@@ -2023,7 +2023,7 @@ def f(n):
     return s * 2
 
 print(f(5))
-[/code]`, type: "qcm", options: [r`$10$`, r`$15$`, r`$3$`, r`$2$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$10$`, r`$15$`, r`$3$`, r`$2$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
     { title: r`Tarifs avec plusieurs returns`, prompt: r`Quelle valeur est affichée par le programme ci-dessous, où les appels utilisent les âges $70$, $20$ et $8$ ?
 [code]
 def tarif(age, etudiant):
@@ -2036,7 +2036,7 @@ def tarif(age, etudiant):
     return 9
 
 print(tarif(70, False) + tarif(20, True) + tarif(8, False))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 19 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 19 }, difficulty: 6 },
   ],
   "2nde-python-p5-s4": [
     { title: r`Périmètre d'un rectangle`, prompt: r`Pour une longueur de $7$ et une largeur de $3$, quelle valeur est affichée par le programme ci-dessous ?
@@ -2049,7 +2049,7 @@ print(perimetre_rectangle(7, 3))
     { title: r`Choisir un nom explicite`, prompt: r`Quel nom de fonction est le plus explicite pour calculer la moyenne de deux nombres ?`, type: "qcm", options: [r`[[m]]`, r`[[calcul_moyenne]]`, r`[[fonction1]]`, r`[[x]]`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Lisibilité d'une fonction`, prompt: r`Vrai ou faux : une fonction $f$ bien nommée et qui réalise une seule chose est plus facile à relire et à tester. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 1 },
     { title: r`Affirmations sur les bonnes pratiques`, prompt: r`Parmi les affirmations suivantes, lesquelles correspondent à de bonnes pratiques de programmation ?`, type: "multi", options: [r`Choisir un nom de fonction explicite, souvent un verbe ou un prédicat.`, r`Faire en sorte qu'une fonction réalise une seule tâche bien identifiée.`, r`Modifier plusieurs variables globales à l'intérieur de la fonction pour simplifier.`, r`Séparer la définition de la fonction de ses appels de test.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
-    { title: r`Mauvais nombre d'arguments`, prompt: r`Que se passe-t-il si l'on appelle une fonction avec un mauvais nombre d'arguments ?`, type: "qcm", options: [r`Le programme affiche $None$.`, r`La fonction utilise automatiquement $0$ pour les arguments manquants.`, r`La fonction est appelée deux fois.`, r`Python lève une erreur TypeError.`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Mauvais nombre d'arguments`, prompt: r`Que se passe-t-il si l'on appelle une fonction avec un mauvais nombre d'arguments ?`, type: "qcm", options: [r`Le programme affiche $None$.`, r`La fonction utilise automatiquement $0$ pour les arguments manquants.`, r`La fonction est appelée deux fois.`, r`Python lève une erreur TypeError.`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
     { title: r`Périmètre d'un carré`, prompt: r`Pour un côté de $6$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def perimetre_carre(cote):
@@ -2063,14 +2063,14 @@ print(perimetre_carre(6))
 def f(x):
 return x + 1
 [/code]`, type: "qcm", options: [r`Le programme affiche correctement $x+1$.`, r`Python lève une erreur IndentationError, car le corps de la fonction n'est pas indenté.`, r`La fonction renvoie $None$, sans erreur.`, r`La fonction affiche $x+1$ au lieu de le renvoyer.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Écritures incorrectes`, prompt: r`Parmi les écritures suivantes en Python, lesquelles sont incorrectes ?`, type: "multi", options: [r`[[return x]] placé dans le programme principal, hors de toute fonction.`, r`[[def f(x)]] suivi d'un corps indenté.`, r`[[def f(x):]] sans bloc indenté.`, r`[[def f(x): return x + 1]] écrit sur une seule ligne.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Écritures incorrectes`, prompt: r`Parmi les écritures suivantes en Python, lesquelles sont incorrectes ?`, type: "multi", options: [r`[[return x]] placé dans le programme principal, hors de toute fonction.`, r`[[def f(x)]] suivi d'un corps indenté.`, r`[[def f(x):]] sans bloc indenté.`, r`[[def f(x): return x + 1]] écrit sur une seule ligne.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
     { title: r`Une fonction, un calcul`, prompt: r`Pour une distance $d=150$ et une durée $t=3$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def vitesse(distance, duree):
     return distance / duree
 
 print(vitesse(150, 3))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 3 },
     { title: r`Éviter de modifier une globale`, prompt: r`Avec une valeur initiale $total=10$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 total = 10
@@ -2082,7 +2082,7 @@ total = ajoute(total)
 print(total)
 [/code]`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 3 },
     { title: r`Pourquoi éviter les globales modifiées`, prompt: r`Pourquoi est-il déconseillé de modifier directement une variable globale dans une fonction ?`, type: "qcm", options: [r`Cela rend la fonction plus difficile à tester et à réutiliser, car son résultat dépend d'un état extérieur.`, r`Python interdit toute lecture d'une variable globale.`, r`Cela transforme obligatoirement la fonction en procédure sans paramètres.`, r`Cela supprime automatiquement la variable globale.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Return dans une boucle`, prompt: r`Vrai ou faux : dans une fonction $f$, une instruction [[return]] placée dans une boucle [[for]] interrompt immédiatement l'exécution de la fonction, même si la boucle n'est pas terminée. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 3 },
+    { title: r`Return dans une boucle`, prompt: r`Vrai ou faux : dans une fonction $f$, une instruction [[return]] placée dans une boucle [[for]] interrompt immédiatement l'exécution de la fonction, même si la boucle n'est pas terminée. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "oui"] }, difficulty: 4 },
     { title: r`Accumuler puis renvoyer`, prompt: r`Pour $n=5$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def somme_carres(n):
@@ -2092,7 +2092,7 @@ def somme_carres(n):
     return s
 
 print(somme_carres(5))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 55 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 55 }, difficulty: 4 },
     { title: r`Instruction morte après un return`, prompt: r`Quelle est la sortie du programme ci-dessous ?
 [code]
 def f(x):
@@ -2100,7 +2100,7 @@ def f(x):
     print("fin")
 
 print(f(4))
-[/code]`, type: "qcm", options: [r`Le programme affiche $5$, puis le mot fin.`, r`Le programme affiche le mot fin, puis $5$.`, r`Le programme affiche seulement $5$.`, r`Le programme n'affiche rien.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+[/code]`, type: "qcm", options: [r`Le programme affiche $5$, puis le mot fin.`, r`Le programme affiche le mot fin, puis $5$.`, r`Le programme affiche seulement $5$.`, r`Le programme n'affiche rien.`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
     { title: r`Compter les nombres pairs`, prompt: r`Pour $N=12$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def nombre_pairs(jusqua):
@@ -2119,23 +2119,23 @@ def double_somme(a, b):
 
 r = double_somme(3, 4)
 print(r)
-[/code]`, type: "multi", options: [r`La fonction possède un nom explicite.`, r`La fonction réalise un seul calcul bien identifié.`, r`La fonction modifie une variable globale pour renvoyer son résultat.`, r`L'instruction finale affiche $14$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
-    { title: r`Où placer les tests`, prompt: r`Vrai ou faux : pour tester une fonction $f$, il est recommandé de mélanger les appels de test à l'intérieur de la définition de la fonction, entre deux lignes du corps. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 4 },
-    { title: r`Quelle pratique améliore la lisibilité`, prompt: r`Quelle pratique améliore le plus la lisibilité d'un programme Python ?`, type: "qcm", options: [r`Regrouper toutes les instructions sur une seule ligne.`, r`Utiliser des noms de variables à une lettre et supprimer les indentations.`, r`Définir des fonctions aux noms explicites, indentées et testées séparément.`, r`Modifier les variables globales dans chaque fonction.`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`La fonction possède un nom explicite.`, r`La fonction réalise un seul calcul bien identifié.`, r`La fonction modifie une variable globale pour renvoyer son résultat.`, r`L'instruction finale affiche $14$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Où placer les tests`, prompt: r`Vrai ou faux : pour tester une fonction $f$, il est recommandé de mélanger les appels de test à l'intérieur de la définition de la fonction, entre deux lignes du corps. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "non"] }, difficulty: 5 },
+    { title: r`Quelle pratique améliore la lisibilité`, prompt: r`Quelle pratique améliore le plus la lisibilité d'un programme Python ?`, type: "qcm", options: [r`Regrouper toutes les instructions sur une seule ligne.`, r`Utiliser des noms de variables à une lettre et supprimer les indentations.`, r`Définir des fonctions aux noms explicites, indentées et testées séparément.`, r`Modifier les variables globales dans chaque fonction.`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
     { title: r`Prix après remise`, prompt: r`Pour un prix de $200$ et une remise de $35$, quelle valeur est affichée par le programme ci-dessous ?
 [code]
 def prix_reduit(prix, remise):
     return prix - remise
 
 print(prix_reduit(200, 35))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 165 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 165 }, difficulty: 6 },
   ],
   "2nde-python-p6-s0": [
     { title: r`Lire un élément par son indice`, prompt: r`On considère la liste $L=[5, 2, 8, 3]$. Quelle valeur renvoie l'expression $L[1]$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
     { title: r`Indices valides d'une liste`, prompt: r`Pour une liste $L$ de longueur $n$, les indices valides sont :`, type: "qcm", options: [r`$0,1,\dots,n$`, r`$1,2,\dots,n$`, r`$0,1,\dots,n-1$`, r`$-n,\dots,-1$ uniquement`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Dernier élément avec un indice négatif`, prompt: r`On considère la liste $L=[4, 7, 1, 9, 6]$. L'expression $L[-1]$ renvoie-t-elle la valeur $6$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Avant-dernier élément`, prompt: r`On considère la liste $L=[10, 20, 30, 40, 50]$. Quelle valeur renvoie l'expression $L[-2]$ ?`, type: "numeric", answer: { type: "numeric", value: 40 }, difficulty: 1 },
-    { title: r`Longueur d'une liste avec répétitions`, prompt: r`Quelle est la longueur de la liste $L=[3, 1, 4, 1, 5, 9, 2]$ ?`, type: "qcm", options: [r`$6$`, r`$7$`, r`$8$`, r`$3$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Longueur d'une liste avec répétitions`, prompt: r`Quelle est la longueur de la liste $L=[3, 1, 4, 1, 5, 9, 2]$ ?`, type: "qcm", options: [r`$6$`, r`$7$`, r`$8$`, r`$3$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Somme de deux éléments par indice`, prompt: r`On exécute le programme ci-dessous pour la liste $L=[12, 8, 17, 14]$. Quelle valeur est affichée ?
 [code]
 L = [12, 8, 17, 14]
@@ -2143,21 +2143,21 @@ print(L[0] + L[2])
 [/code]`, type: "numeric", answer: { type: "numeric", value: 29 }, difficulty: 2 },
     { title: r`Indice négatif $-3$`, prompt: r`On considère la liste $L=[2, 5, 9, 4]$. Quelle valeur renvoie l'expression $L[-3]$ ?`, type: "qcm", options: [r`$5$`, r`$9$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Indice égal à la longueur`, prompt: r`Pour $L=[7, 3, 8]$, l'expression $L[3]$ renvoie-t-elle une valeur de la liste ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Affirmations vraies sur les indices de $L$`, prompt: r`On considère la liste $L=[6, 1, 9, 4]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L[0]=6$`, r`$L[-1]=4$`, r`$L[-4]=6$`, r`$L[4]=4$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Trouver l'indice d'une valeur`, prompt: r`On considère la liste $L=[3, 7, 2, 8, 5]$. Quelle est la valeur de l'indice de l'élément $8$ dans la liste $L$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Affirmations vraies sur les indices de $L$`, prompt: r`On considère la liste $L=[6, 1, 9, 4]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L[0]=6$`, r`$L[-1]=4$`, r`$L[-4]=6$`, r`$L[4]=4$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Trouver l'indice d'une valeur`, prompt: r`On considère la liste $L=[3, 7, 2, 8, 5]$. Quelle est la valeur de l'indice de l'élément $8$ dans la liste $L$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
     { title: r`Avant-dernier par indice négatif`, prompt: r`On considère la liste $L=[4, 9, 2, 7, 5]$. Que vaut $L[-2]$ ?`, type: "qcm", options: [r`$2$`, r`$5$`, r`$9$`, r`$7$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
     { title: r`Indice calculé avec [[len]]`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[8, 3, 5, 2]$. Quelle valeur est affichée ?
 [code]
 L = [8, 3, 5, 2]
 print(L[len(L) - 1])
 [/code]`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Indice négatif égal à l'opposé de la longueur`, prompt: r`Pour $L=[1, 2, 3]$, l'indice $-3$ est-il un indice valide ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Indices valides et invalides`, prompt: r`On considère la liste $L=[2, 4, 6, 8, 10]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L[5]$ provoque une erreur IndexError`, r`$L[-5]=2$`, r`$L[-6]$ provoque une erreur IndexError`, r`$L[1]=4$ et $L[-1]=8$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Indice négatif égal à l'opposé de la longueur`, prompt: r`Pour $L=[1, 2, 3]$, l'indice $-3$ est-il un indice valide ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Indices valides et invalides`, prompt: r`On considère la liste $L=[2, 4, 6, 8, 10]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L[5]$ provoque une erreur IndexError`, r`$L[-5]=2$`, r`$L[-6]$ provoque une erreur IndexError`, r`$L[1]=4$ et $L[-1]=8$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Indice [[len(L) - 2]]`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[5, 1, 7, 3, 9, 2]$. Quelle valeur est affichée ?
 [code]
 L = [5, 1, 7, 3, 9, 2]
 print(L[len(L) - 2])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 4 },
     { title: r`Expression de l'avant-dernier élément`, prompt: r`On considère la liste $L=[3, 6, 9, 12, 15]$. Quelle expression renvoie l'avant-dernier élément de la liste ?`, type: "qcm", options: [r`$L[-1]$`, r`$L[-2]$`, r`$L[2]$`, r`$L[len(L)]$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
     { title: r`Somme d'éléments repérés par des indices`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[4, 1, 7, 9, 3]$. Quelle valeur est affichée ?
 [code]
@@ -2165,22 +2165,22 @@ L = [4, 1, 7, 9, 3]
 i = len(L) - 1
 j = 2
 print(L[i] + L[j])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 4 },
-    { title: r`Indice $-4$ dans une liste de longueur $4$`, prompt: r`Soit $L=[1, 2, 3, 4]$. L'expression $L[-4]$ renvoie-t-elle le premier élément de la liste ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Expressions sans erreur`, prompt: r`Soit $L=[5, 2, 8]$. Cocher toutes les expressions qui ne provoquent pas d'erreur.`, type: "multi", options: [r`$L[2]$`, r`$L[-3]$`, r`$L[len(L)]$`, r`$L[-1]$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 5 },
+    { title: r`Indice $-4$ dans une liste de longueur $4$`, prompt: r`Soit $L=[1, 2, 3, 4]$. L'expression $L[-4]$ renvoie-t-elle le premier élément de la liste ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Expressions sans erreur`, prompt: r`Soit $L=[5, 2, 8]$. Cocher toutes les expressions qui ne provoquent pas d'erreur.`, type: "multi", options: [r`$L[2]$`, r`$L[-3]$`, r`$L[len(L)]$`, r`$L[-1]$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
     { title: r`Sortie de deux accès par indice`, prompt: r`On exécute le programme ci-dessous avec $L=[12, 8, 17, 14]$. Quelle est la sortie affichée ?
 [code]
 L = [12, 8, 17, 14]
 i = 1
 print(L[i], L[i + 1])
-[/code]`, type: "qcm", options: [r`$12\ 8$`, r`$8\ 17$`, r`$17\ 14$`, r`$8\ 14$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$12\ 8$`, r`$8\ 17$`, r`$17\ 14$`, r`$8\ 14$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
   ],
   "2nde-python-p6-s1": [
     { title: r`Lire un élément d'une tranche`, prompt: r`On considère la liste $L=[12, 8, 17, 14, 9]$. Quelle valeur renvoie l'expression $L[1:3][1]$ ?`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 1 },
     { title: r`Tranche $L[1:3]$`, prompt: r`On considère la liste $L=[5, 2, 8, 3, 7]$. Que vaut la tranche $L[1:3]$ ?`, type: "qcm", options: [r`$[2, 8]$`, r`$[2, 8, 3]$`, r`$[5, 2]$`, r`$[8, 3]$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Vérifier $L[:2]$`, prompt: r`On considère la liste $L=[4, 9, 2, 7, 5]$. La tranche $L[:2]$ renvoie-t-elle la liste $[4, 9]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Longueur d'une tranche jusqu'au bout`, prompt: r`On considère la liste $L=[10, 20, 30, 40, 50, 60]$. Quelle valeur renvoie l'expression $len(L[2:6])$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
-    { title: r`Tranche depuis le début`, prompt: r`On considère la liste $L=[12, 8, 17, 14]$. Que vaut la tranche $L[:3]$ ?`, type: "qcm", options: [r`$[12, 8]$`, r`$[8, 17]$`, r`$[12, 8, 17, 14]$`, r`$[12, 8, 17]$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Tranche depuis le début`, prompt: r`On considère la liste $L=[12, 8, 17, 14]$. Que vaut la tranche $L[:3]$ ?`, type: "qcm", options: [r`$[12, 8]$`, r`$[8, 17]$`, r`$[12, 8, 17, 14]$`, r`$[12, 8, 17]$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
     { title: r`Somme d'une tranche`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[3, 7, 1, 9, 5, 2]$. Quelle valeur est affichée ?
 [code]
 L = [3, 7, 1, 9, 5, 2]
@@ -2188,37 +2188,37 @@ print(L[2] + L[3] + L[4])
 [/code]`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 2 },
     { title: r`Tranche jusqu'à la fin avec [[len]]`, prompt: r`On considère la liste $L=[6, 4, 9, 2, 8]$. Que vaut la tranche $L[2:len(L)]$ ?`, type: "qcm", options: [r`$[4, 9, 2]$`, r`$[9, 2, 8]$`, r`$[4, 9, 2, 8]$`, r`$[9, 2]$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Tranche vide $L[2:2]$`, prompt: r`Pour la liste $L=[1, 2, 3, 4, 5]$, la tranche $L[2:2]$ est-elle vide ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Affirmations vraies sur les tranches de $L$`, prompt: r`On considère la liste $L=[10, 11, 12, 13, 14, 15]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L[1:4]=[11, 12, 13]$`, r`$L[:2]=[10, 11]$`, r`$L[4:]=[14, 15]$`, r`$L[1:4]$ contient $4$ éléments`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Affirmations vraies sur les tranches de $L$`, prompt: r`On considère la liste $L=[10, 11, 12, 13, 14, 15]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L[1:4]=[11, 12, 13]$`, r`$L[:2]=[10, 11]$`, r`$L[4:]=[14, 15]$`, r`$L[1:4]$ contient $4$ éléments`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Enchaîner tranche et indice`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[2, 5, 8, 11, 14]$. Quelle valeur est affichée ?
 [code]
 L = [2, 5, 8, 11, 14]
 print(L[1:4][2])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 3 },
     { title: r`Somme des éléments de $L[2:6]$`, prompt: r`On considère la liste $L=[4, 1, 7, 3, 9, 2, 6]$. Quelle est la somme des éléments de la tranche $L[2:6]$ ?`, type: "numeric", answer: { type: "numeric", value: 21 }, difficulty: 3 },
     { title: r`Tranche $L[2:5]$`, prompt: r`On considère la liste $L=[0, 1, 2, 3, 4, 5, 6]$. Que vaut la tranche $L[2:5]$ ?`, type: "qcm", options: [r`$[1, 2, 3]$`, r`$[2, 3, 4, 5]$`, r`$[2, 3, 4]$`, r`$[3, 4, 5]$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
-    { title: r`La borne de fin est-elle incluse ?`, prompt: r`Dans une tranche $L[a:b]$, l'élément d'indice $b$ est-il inclus dans la nouvelle liste ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
-    { title: r`Tranches et liste entière`, prompt: r`On considère la liste $L=[8, 2, 5, 9, 4, 7]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L[:3]=[8, 2, 5]$`, r`$L[3:]=[9, 4, 7]$`, r`$L[:]$ donne toute la liste`, r`$L[2:5]$ contient $4$ éléments`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`La borne de fin est-elle incluse ?`, prompt: r`Dans une tranche $L[a:b]$, l'élément d'indice $b$ est-il inclus dans la nouvelle liste ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
+    { title: r`Tranches et liste entière`, prompt: r`On considère la liste $L=[8, 2, 5, 9, 4, 7]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L[:3]=[8, 2, 5]$`, r`$L[3:]=[9, 4, 7]$`, r`$L[:]$ donne toute la liste`, r`$L[2:5]$ contient $4$ éléments`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Concaténer deux tranches`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[5, 1, 7, 3, 9, 2, 8]$. Quelle valeur est affichée ?
 [code]
 L = [5, 1, 7, 3, 9, 2, 8]
 debut = L[:3]
 fin = L[4:]
 print(len(debut + fin))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
     { title: r`Tranche d'une tranche`, prompt: r`On considère la liste $L=[7, 4, 9, 2, 5, 8]$ et l'on pose $M=L[1:5]$. Que vaut la tranche $M[1:3]$ ?`, type: "qcm", options: [r`$[9, 2]$`, r`$[4, 9]$`, r`$[2, 5]$`, r`$[9, 2, 5]$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
     { title: r`Somme d'une tranche particulière`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[3, 1, 4, 1, 5, 9, 2]$. Quelle valeur est affichée ?
 [code]
 L = [3, 1, 4, 1, 5, 9, 2]
 print(L[2] + L[3] + L[4] + L[5])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 19 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 19 }, difficulty: 5 },
     { title: r`Une tranche est-elle indépendante de $L$ ?`, prompt: r`On exécute le programme ci-dessous. La liste $L$ est-elle modifiée après l'affectation $A[1]=99$ ?
 [code]
 L = [1, 2, 3, 4, 5]
 A = L[1:4]
 A[1] = 99
-[/code]`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Affirmations vraies sur les tranches`, prompt: r`On considère la liste $L=[4, 8, 15, 16, 23, 42]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L[1:4]=[8, 15, 16]$`, r`$L[:]$ crée une nouvelle liste`, r`$L[4:]=[23, 42]$`, r`$L[0:3]$ et $L[:3]$ sont différentes`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Somme de deux tranches par concaténation`, prompt: r`On considère la liste $L=[2, 4, 6, 8, 10, 12]$, et l'on pose $A=L[1:4]$ et $B=L[3:6]$. Que vaut la liste $A+B$ ?`, type: "qcm", options: [r`$[4, 6, 8, 10, 12]$`, r`$[4, 6, 8, 6, 8, 10, 12]$`, r`$[2, 4, 6, 8, 10, 12]$`, r`$[4, 6, 8, 8, 10, 12]$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Affirmations vraies sur les tranches`, prompt: r`On considère la liste $L=[4, 8, 15, 16, 23, 42]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L[1:4]=[8, 15, 16]$`, r`$L[:]$ crée une nouvelle liste`, r`$L[4:]=[23, 42]$`, r`$L[0:3]$ et $L[:3]$ sont différentes`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Somme de deux tranches par concaténation`, prompt: r`On considère la liste $L=[2, 4, 6, 8, 10, 12]$, et l'on pose $A=L[1:4]$ et $B=L[3:6]$. Que vaut la liste $A+B$ ?`, type: "qcm", options: [r`$[4, 6, 8, 10, 12]$`, r`$[4, 6, 8, 6, 8, 10, 12]$`, r`$[2, 4, 6, 8, 10, 12]$`, r`$[4, 6, 8, 8, 10, 12]$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
   ],
   "2nde-python-p6-s2": [
     { title: r`Modifier un élément par affectation`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[12, 8, 17, 14]$. Quelle valeur est affichée ?
@@ -2230,7 +2230,7 @@ print(L[1] + L[3])
     { title: r`Méthode pour ajouter à la fin`, prompt: r`Quelle méthode permet d'ajouter une valeur à la fin d'une liste $L$ en Python ?`, type: "qcm", options: [r`[[L.add(valeur)]]`, r`[[L.append(valeur)]]`, r`[[L.insert(valeur)]]`, r`[[L.push(valeur)]]`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Supprimer une valeur avec [[remove]]`, prompt: r`On exécute $L=[4, 9, 2]$ puis $L.remove(9)$. La liste $L$ vaut-elle alors $[4, 2]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Longueur après un [[append]]`, prompt: r`On exécute $L=[5, 3, 8]$ puis $L.append(1)$. Quelle est la nouvelle longueur de la liste $L$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
-    { title: r`Supprimer par indice avec [[del]]`, prompt: r`On considère la liste $L=[7, 2, 5]$. Que vaut $L$ après l'instruction [[del L[1]]] ?`, type: "qcm", options: [r`$[2, 5]$`, r`$[7, 2]$`, r`$[7, 5]$`, r`$[5, 7]$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Supprimer par indice avec [[del]]`, prompt: r`On considère la liste $L=[7, 2, 5]$. Que vaut $L$ après l'instruction [[del L[1]]] ?`, type: "qcm", options: [r`$[2, 5]$`, r`$[7, 2]$`, r`$[7, 5]$`, r`$[5, 7]$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Valeur renvoyée par [[pop]]`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[10, 20, 30]$. Quelle valeur est affichée ?
 [code]
 L = [10, 20, 30]
@@ -2239,14 +2239,14 @@ print(x + L[1])
 [/code]`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 2 },
     { title: r`Que renvoie [[L.pop()]] ?`, prompt: r`On considère la liste $L=[3, 6, 9]$. Que renvoie l'expression [[L.pop()]] ?`, type: "qcm", options: [r`$9$`, r`$3$`, r`$6$`, r`$[3, 6]$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Effet de [[pop]] sur la liste`, prompt: r`On exécute $L=[1, 2, 3]$ puis $L.pop()$. La liste $L$ contient-elle encore la valeur $3$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Affirmations vraies sur les modifications`, prompt: r`On considère la liste $L=[4, 1, 7, 1]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`[[L.remove(1)]] supprime la première occurrence de $1$`, r`après [[L.remove(1)]], $L=[4, 7, 1]$`, r`l'expression [[7 in L]] vaut True`, r`l'expression [[5 in L]] vaut True`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Affirmations vraies sur les modifications`, prompt: r`On considère la liste $L=[4, 1, 7, 1]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`[[L.remove(1)]] supprime la première occurrence de $1$`, r`après [[L.remove(1)]], $L=[4, 7, 1]$`, r`l'expression [[7 in L]] vaut True`, r`l'expression [[5 in L]] vaut True`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Affectation puis ajout`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[2, 4, 6]$. Quelle valeur est affichée ?
 [code]
 L = [2, 4, 6]
 L[0] = 5
 L.append(8)
 print(L[0] + L[-1])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 3 },
     { title: r`[[remove]] puis [[append]]`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[1, 2, 3, 4, 5]$. Quelle valeur est affichée ?
 [code]
 L = [1, 2, 3, 4, 5]
@@ -2255,14 +2255,14 @@ L.append(6)
 print(L[-1] - L[1])
 [/code]`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
     { title: r`La concaténation crée une nouvelle liste`, prompt: r`On exécute $L_1=[1, 2]$, $L_2=[3, 4]$, $L_3=L_1+L_2$, puis $L_1.append(9)$. Que vaut $L_3$ ?`, type: "qcm", options: [r`$[1, 2, 3, 4, 9]$`, r`$[1, 2, 3, 4]$`, r`$[3, 4]$`, r`$[1, 2]$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Répétition d'une liste par multiplication`, prompt: r`On considère la liste $L=[2, 5, 8]$. La liste $L*2$ est-elle égale à $[2, 5, 8, 2, 5, 8]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Affirmations vraies sur $L=[6, 3, 9]$`, prompt: r`On considère la liste $L=[6, 3, 9]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`après [[del L[0]]], $L=[3, 9]$`, r`[[L.pop()]] renvoie $9$`, r`[[L.append(4)]] ajoute $4$ à la fin de $L$`, r`[[L.remove(3)]] supprime toutes les occurrences de $3$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Répétition d'une liste par multiplication`, prompt: r`On considère la liste $L=[2, 5, 8]$. La liste $L*2$ est-elle égale à $[2, 5, 8, 2, 5, 8]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Affirmations vraies sur $L=[6, 3, 9]$`, prompt: r`On considère la liste $L=[6, 3, 9]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`après [[del L[0]]], $L=[3, 9]$`, r`[[L.pop()]] renvoie $9$`, r`[[L.append(4)]] ajoute $4$ à la fin de $L$`, r`[[L.remove(3)]] supprime toutes les occurrences de $3$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Suppression de la première occurrence`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[3, 1, 4, 1, 5]$. Quelle valeur est affichée ?
 [code]
 L = [3, 1, 4, 1, 5]
 L.remove(1)
 print(L[1] + L[2])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
     { title: r`Enchaîner [[remove]] et [[pop]]`, prompt: r`On considère la liste $L=[5, 2, 8, 2, 7]$. On exécute $L.remove(2)$ puis $L.pop()$. Que vaut $L$ ?`, type: "qcm", options: [r`$[5, 8, 2, 7]$`, r`$[5, 8, 7]$`, r`$[5, 2, 8]$`, r`$[5, 8, 2]$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
     { title: r`Programme combinant [[pop]], [[del]] et [[append]]`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[4, 6, 2, 8]$. Quelle valeur est affichée ?
 [code]
@@ -2271,16 +2271,16 @@ x = L.pop()
 del L[0]
 L.append(x)
 print(L[1] * L[2])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 4 },
-    { title: r`Vérifier une suite de modifications`, prompt: r`On exécute $L=[2, 4, 6]$, puis $L.remove(4)$, puis $L.pop()$. La liste $L$ vaut-elle $[2]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Affirmations vraies sur les opérations`, prompt: r`On considère la liste $L=[3, 7, 2]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L*2=[3, 7, 2, 3, 7, 2]$`, r`$L+[5]=[3, 7, 2, 5]$ sans modifier $L$`, r`l'expression [[8 in L]] vaut False`, r`l'expression $L*2$ modifie la liste $L$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 5 },
+    { title: r`Vérifier une suite de modifications`, prompt: r`On exécute $L=[2, 4, 6]$, puis $L.remove(4)$, puis $L.pop()$. La liste $L$ vaut-elle $[2]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Affirmations vraies sur les opérations`, prompt: r`On considère la liste $L=[3, 7, 2]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$L*2=[3, 7, 2, 3, 7, 2]$`, r`$L+[5]=[3, 7, 2, 5]$ sans modifier $L$`, r`l'expression [[8 in L]] vaut False`, r`l'expression $L*2$ modifie la liste $L$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Trois modifications successives`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[8, 3, 5]$. Que vaut $L$ à la fin ?
 [code]
 L = [8, 3, 5]
 L.append(2)
 L[1] = 7
 del L[0]
-[/code]`, type: "qcm", options: [r`$[8, 7, 5, 2]$`, r`$[7, 5]$`, r`$[8, 5, 2]$`, r`$[7, 5, 2]$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$[8, 7, 5, 2]$`, r`$[7, 5]$`, r`$[8, 5, 2]$`, r`$[7, 5, 2]$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
   ],
   "2nde-python-p6-s3": [
     { title: r`Somme des éléments avec [[for x in L]]`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[12, 8, 17, 14]$. Quelle valeur est affichée ?
@@ -2311,7 +2311,7 @@ print(c)
 L = [5, 9, 2, 7]
 for i in range(len(L)):
     print(i)
-[/code]`, type: "qcm", options: [r`$1, 2, 3, 4$`, r`$5, 9, 2, 7$`, r`$4$`, r`$0, 1, 2, 3$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+[/code]`, type: "qcm", options: [r`$1, 2, 3, 4$`, r`$5, 9, 2, 7$`, r`$4$`, r`$0, 1, 2, 3$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
     { title: r`Somme conditionnelle`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[4, 10, 6, 2]$. Quelle valeur est affichée ?
 [code]
 L = [4, 10, 6, 2]
@@ -2331,13 +2331,13 @@ for x in L:
 print(c)
 [/code]`, type: "qcm", options: [r`$2$`, r`$1$`, r`$3$`, r`$0$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Dernière valeur prise par [[i]]`, prompt: r`Dans une boucle [[for i in range(len(L)):]] où la liste $L$ a pour longueur $4$, la variable $i$ prend-elle la valeur $4$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Affirmations vraies sur [[for x in L]]`, prompt: r`On considère la liste $L=[5, 2, 9]$. Cocher toutes les affirmations vraies sur la boucle [[for x in L: print(x)]].`, type: "multi", options: [r`$x$ prend successivement les valeurs $5$, $2$ et $9$`, r`après la boucle, $x$ vaut $9$`, r`$x$ reçoit une valeur de la liste et non un indice`, r`$x$ prend successivement les indices $0$, $1$ et $2$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Affirmations vraies sur [[for x in L]]`, prompt: r`On considère la liste $L=[5, 2, 9]$. Cocher toutes les affirmations vraies sur la boucle [[for x in L: print(x)]].`, type: "multi", options: [r`$x$ prend successivement les valeurs $5$, $2$ et $9$`, r`après la boucle, $x$ vaut $9$`, r`$x$ reçoit une valeur de la liste et non un indice`, r`$x$ prend successivement les indices $0$, $1$ et $2$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Dernière valeur affichée`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[3, 6, 9]$. Quelle est la dernière valeur affichée ?
 [code]
 L = [3, 6, 9]
 for x in L:
     print(x * 2)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 3 },
     { title: r`Somme pondérée par les indices`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[5, 2, 8, 3]$. Quelle valeur est affichée ?
 [code]
 L = [5, 2, 8, 3]
@@ -2360,8 +2360,8 @@ for x in L:
     if x % 2 == 0:
         c = c + 1
 print(c)
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Somme et moyenne`, prompt: r`On exécute le programme ci-dessous avec $L=[4, 6, 8, 2]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`à la fin, [[total]] vaut $20$`, r`la moyenne affichée vaut $5{,}0$`, r`[[total]] contient la somme des éléments de $L$`, r`la moyenne affichée est le produit des éléments de $L$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Somme et moyenne`, prompt: r`On exécute le programme ci-dessous avec $L=[4, 6, 8, 2]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`à la fin, [[total]] vaut $20$`, r`la moyenne affichée vaut $5{,}0$`, r`[[total]] contient la somme des éléments de $L$`, r`la moyenne affichée est le produit des éléments de $L$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Recherche du maximum`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[2, 5, 1, 4]$. Quelle valeur est affichée ?
 [code]
 L = [2, 5, 1, 4]
@@ -2370,7 +2370,7 @@ for x in L:
     if x > m:
         m = x
 print(m)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
     { title: r`Somme des éléments d'indices pairs`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[2, 4, 6, 8]$. Quelle valeur est affichée ?
 [code]
 L = [2, 4, 6, 8]
@@ -2387,7 +2387,7 @@ s = 0
 for i in range(len(L)):
     s = s + L[i] * (i + 1)
 print(s)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 95 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 95 }, difficulty: 5 },
     { title: r`Vérifier un compteur conditionnel`, prompt: r`On exécute le programme ci-dessous avec $L=[8, 3, 6]$. Le programme affiche-t-il $2$ ?
 [code]
 L = [8, 3, 6]
@@ -2396,8 +2396,8 @@ for x in L:
     if x > 5:
         c = c + 1
 print(c)
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Parcours par valeur et parcours par indice`, prompt: r`On considère une liste $L=[5, 1, 4]$. Cocher toutes les affirmations vraies sur les boucles de parcours.`, type: "multi", options: [r`[[for i in range(len(L)):]] fait prendre à $i$ les valeurs $0$, $1$ et $2$`, r`dans un parcours par indice, on accède à l'élément par $L[i]$`, r`[[for x in L:]] fait prendre à $x$ directement les valeurs de la liste`, r`[[for i in range(len(L)):]] fait prendre à $i$ directement les valeurs $5$, $1$ et $4$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Parcours par valeur et parcours par indice`, prompt: r`On considère une liste $L=[5, 1, 4]$. Cocher toutes les affirmations vraies sur les boucles de parcours.`, type: "multi", options: [r`[[for i in range(len(L)):]] fait prendre à $i$ les valeurs $0$, $1$ et $2$`, r`dans un parcours par indice, on accède à l'élément par $L[i]$`, r`[[for x in L:]] fait prendre à $x$ directement les valeurs de la liste`, r`[[for i in range(len(L)):]] fait prendre à $i$ directement les valeurs $5$, $1$ et $4$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Compter les valeurs paires`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[3, 1, 4, 2]$. Quelle valeur est affichée ?
 [code]
 L = [3, 1, 4, 2]
@@ -2406,7 +2406,7 @@ for x in L:
     if x % 2 == 0:
         c = c + 1
 print(c)
-[/code]`, type: "qcm", options: [r`$1$`, r`$2$`, r`$3$`, r`$4$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$1$`, r`$2$`, r`$3$`, r`$4$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
   ],
   "2nde-python-p6-s4": [
     { title: r`Longueur d'une liste construite par [[append]]`, prompt: r`On construit la liste $carres$ avec le programme ci-dessous. Quelle valeur est affichée ?
@@ -2435,7 +2435,7 @@ print(L[3])
 L = []
 for i in range(1, 4):
     L.append(i ** 2)
-[/code]`, type: "qcm", options: [r`$[1, 2, 3]$`, r`$[4, 9, 16]$`, r`$[1, 4, 9]$`, r`$[1, 4, 9, 16]$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+[/code]`, type: "qcm", options: [r`$[1, 2, 3]$`, r`$[4, 9, 16]$`, r`$[1, 4, 9]$`, r`$[1, 4, 9, 16]$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Dernier carré construit`, prompt: r`On exécute le programme ci-dessous, qui construit les carrés des entiers de $1$ à $5$. Quelle valeur est affichée ?
 [code]
 L = []
@@ -2455,14 +2455,14 @@ for x in L:
 L = []
 for i in range(1, 4):
     L.append(i * 10)
-[/code]`, type: "multi", options: [r`$L=[10, 20, 30]$`, r`$len(L)=3$`, r`$L[1]=20$`, r`$L[3]=30$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+[/code]`, type: "multi", options: [r`$L=[10, 20, 30]$`, r`$len(L)=3$`, r`$L[1]=20$`, r`$L[3]=30$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Modifier par les indices`, prompt: r`On exécute le programme ci-dessous avec la liste $L=[2, 4, 6]$. Quelle valeur est affichée ?
 [code]
 L = [2, 4, 6]
 for i in range(len(L)):
     L[i] = L[i] + 1
 print(L[2])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
     { title: r`Construire avec une condition`, prompt: r`On exécute le programme ci-dessous, qui sélectionne les entiers pairs $i$ tels que $1\le i\le 4$. Quelle valeur est affichée ?
 [code]
 L = []
@@ -2483,15 +2483,15 @@ L = []
 for i in range(1, 4):
     L.append(i)
 L.append(L[0] + L[2])
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Danger de [[append]] pendant le parcours`, prompt: r`On considère une liste $L$ non vide et l'instruction [[for x in L: L.append(x)]]. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`la liste $L$ grandit pendant qu'on la parcourt`, r`la boucle peut ne jamais finir`, r`il faut éviter ce procédé`, r`c'est la bonne méthode pour dupliquer une liste`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Danger de [[append]] pendant le parcours`, prompt: r`On considère une liste $L$ non vide et l'instruction [[for x in L: L.append(x)]]. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`la liste $L$ grandit pendant qu'on la parcourt`, r`la boucle peut ne jamais finir`, r`il faut éviter ce procédé`, r`c'est la bonne méthode pour dupliquer une liste`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Somme de deux carrés construits`, prompt: r`On exécute le programme ci-dessous, qui construit les carrés $i^2$ pour $1\le i\le 5$. Quelle valeur est affichée ?
 [code]
 L = []
 for i in range(1, 6):
     L.append(i ** 2)
 print(L[1] + L[3])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 4 },
     { title: r`Construire avec un test sur l'indice`, prompt: r`On exécute le programme ci-dessous. Que vaut la liste $L$ à la fin ?
 [code]
 L = []
@@ -2505,7 +2505,7 @@ L = [3, 1, 4]
 for i in range(len(L)):
     L[i] = L[i] + i
 print(L[0] + L[1] + L[2])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 5 },
     { title: r`Recopier en doublant les valeurs`, prompt: r`On exécute le programme ci-dessous. La liste $M$ vaut-elle $[2, 4, 6]$ à la fin ? Répondre par oui ou non.
 [code]
 L = []
@@ -2514,20 +2514,20 @@ for i in range(1, 4):
 M = []
 for x in L:
     M.append(x * 2)
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
     { title: r`Affirmations vraies sur les carrés pairs`, prompt: r`On exécute le programme ci-dessous. Cocher toutes les affirmations vraies sur la liste $L$ obtenue.
 [code]
 L = []
 for i in range(1, 5):
     if i % 2 == 0:
         L.append(i ** 2)
-[/code]`, type: "multi", options: [r`$L=[4, 16]$`, r`$len(L)=2$`, r`$L[0]=4$`, r`$L$ contient les quatre carrés $1$, $4$, $9$ et $16$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`$L=[4, 16]$`, r`$len(L)=2$`, r`$L[0]=4$`, r`$L$ contient les quatre carrés $1$, $4$, $9$ et $16$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Modifier avec [[i]] dans l'expression`, prompt: r`On exécute le programme ci-dessous avec $L=[2, 3, 4]$. Que vaut la liste $L$ à la fin ?
 [code]
 L = [2, 3, 4]
 for i in range(len(L)):
     L[i] = L[i] + 2 * i
-[/code]`, type: "qcm", options: [r`$[4, 7, 10]$`, r`$[2, 3, 4]$`, r`$[2, 5, 8]$`, r`$[3, 5, 7]$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$[4, 7, 10]$`, r`$[2, 3, 4]$`, r`$[2, 5, 8]$`, r`$[3, 5, 7]$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
   ],
   "2nde-python-p6-s5": [
     { title: r`Effet d'un alias après [[append]]`, prompt: r`On exécute le programme ci-dessous avec $a=[1, 2, 3]$. Quelle valeur est affichée ?
@@ -2546,7 +2546,7 @@ b = a
 b[0] = 9
 print(a[0])
 [/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 1 },
-    { title: r`Obtenir une copie indépendante`, prompt: r`Pour obtenir une copie indépendante d'une liste $a$, quelle instruction peut-on utiliser ?`, type: "qcm", options: [r`[[b = a]]`, r`[[b = a[0]]]`, r`[[b = a[:]]]`, r`[[b = a + 0]]`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Obtenir une copie indépendante`, prompt: r`Pour obtenir une copie indépendante d'une liste $a$, quelle instruction peut-on utiliser ?`, type: "qcm", options: [r`[[b = a]]`, r`[[b = a[0]]]`, r`[[b = a[:]]]`, r`[[b = a + 0]]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Copie puis modification`, prompt: r`On exécute le programme ci-dessous avec $a=[10, 20, 30]$. Quelle valeur est affichée ?
 [code]
 a = [10, 20, 30]
@@ -2556,14 +2556,14 @@ print(a[1] + b[1])
 [/code]`, type: "numeric", answer: { type: "numeric", value: 119 }, difficulty: 2 },
     { title: r`Alias et [[append]]`, prompt: r`On exécute $a=[1, 2]$, $b=a$, puis $b.append(3)$. Que vaut la liste $a$ ?`, type: "qcm", options: [r`$[1, 2, 3]$`, r`$[1, 2]$`, r`$[3]$`, r`$[1, 2, 3, 3]$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Un alias modifie-t-il l'original ?`, prompt: r`On exécute $a=[1, 2, 3]$, $b=a$, puis $b.append(4)$. La liste $a$ est-elle modifiée ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Affirmations vraies sur un alias`, prompt: r`On exécute $a=[3, 1, 4]$ puis $b=a$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$b$ est un alias de $a$`, r`$b.append(5)$ modifie aussi $a$`, r`$a[0]=9$ modifie aussi $b$`, r`$b$ est une copie indépendante de $a$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Affirmations vraies sur un alias`, prompt: r`On exécute $a=[3, 1, 4]$ puis $b=a$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$b$ est un alias de $a$`, r`$b.append(5)$ modifie aussi $a$`, r`$a[0]=9$ modifie aussi $b$`, r`$b$ est une copie indépendante de $a$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Copie avec [[list]]`, prompt: r`On exécute le programme ci-dessous avec $a=[2, 4, 6]$. Quelle valeur est affichée ?
 [code]
 a = [2, 4, 6]
 b = list(a)
 b.append(8)
 print(len(a) + len(b))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
     { title: r`Copie, indice et [[append]]`, prompt: r`On exécute le programme ci-dessous avec $a=[1, 2, 3]$. Quelle valeur est affichée ?
 [code]
 a = [1, 2, 3]
@@ -2573,8 +2573,8 @@ b.append(4)
 print(a[0] + len(b))
 [/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
     { title: r`Comparer alias et copie`, prompt: r`On exécute $a=[5, 6]$, $b=a$, $c=a[:]$, puis $b.append(7)$ et $c.append(8)$. Que valent $a$ et $c$ ?`, type: "qcm", options: [r`$a=[5, 6, 7, 8]$ et $c=[5, 6, 8]$`, r`$a=[5, 6]$ et $c=[5, 6, 8]$`, r`$a=[5, 6, 8]$ et $c=[5, 6, 7]$`, r`$a=[5, 6, 7]$ et $c=[5, 6, 8]$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Deux copies, deux comportements`, prompt: r`On exécute $a=[1, 2]$, $b=a$, $c=a[:]$, puis $b.append(3)$ et $c.append(4)$. La liste $a$ vaut-elle $[1, 2, 3]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Alias et copie côte à côte`, prompt: r`On exécute $a=[2, 4]$, $b=a$, $c=a[:]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`modifier $b$ modifie $a$`, r`modifier $c$ ne modifie pas $a$`, r`$b$ et $a$ désignent la même liste`, r`$c$ et $a$ désignent la même liste`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Deux copies, deux comportements`, prompt: r`On exécute $a=[1, 2]$, $b=a$, $c=a[:]$, puis $b.append(3)$ et $c.append(4)$. La liste $a$ vaut-elle $[1, 2, 3]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Alias et copie côte à côte`, prompt: r`On exécute $a=[2, 4]$, $b=a$, $c=a[:]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`modifier $b$ modifie $a$`, r`modifier $c$ ne modifie pas $a$`, r`$b$ et $a$ désignent la même liste`, r`$c$ et $a$ désignent la même liste`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Alias et copie avec deux indices`, prompt: r`On exécute le programme ci-dessous avec $a=[7, 8, 5]$. Quelle valeur est affichée ?
 [code]
 a = [7, 8, 5]
@@ -2583,7 +2583,7 @@ c = a[:]
 b[1] = 0
 c[2] = 0
 print(a[0] + a[1] + a[2])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 4 },
     { title: r`Copie d'un alias`, prompt: r`On exécute le programme ci-dessous avec $a=[1, 2]$. Que vaut la liste $c$ à la fin ?
 [code]
 a = [1, 2]
@@ -2600,9 +2600,9 @@ b[0] = 1
 c[1] = 9
 b.append(5)
 print(a[0] * a[2] + len(a))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 4 },
-    { title: r`Réaffecter un alias avec [[+]]`, prompt: r`On exécute $a=[1, 2]$, $b=a$, puis $b=b+[3]$. La liste $a$ est-elle modifiée ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Affirmations vraies sur copie et alias`, prompt: r`On exécute $a=[3, 5]$, $b=a[:]$, $c=a$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$b$ est une copie indépendante de $a$`, r`$c$ est un alias de $a$`, r`$c.append(7)$ modifie $a$`, r`$b.append(7)$ modifie $a$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 5 },
+    { title: r`Réaffecter un alias avec [[+]]`, prompt: r`On exécute $a=[1, 2]$, $b=a$, puis $b=b+[3]$. La liste $a$ est-elle modifiée ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Affirmations vraies sur copie et alias`, prompt: r`On exécute $a=[3, 5]$, $b=a[:]$, $c=a$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$b$ est une copie indépendante de $a$`, r`$c$ est un alias de $a$`, r`$c.append(7)$ modifie $a$`, r`$b.append(7)$ modifie $a$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Alias et copie avec modification`, prompt: r`On exécute le programme ci-dessous avec $a=[1, 2, 3]$. Que valent $a$ et $c$ à la fin ?
 [code]
 a = [1, 2, 3]
@@ -2610,14 +2610,14 @@ b = a
 c = a[:]
 b[1] = 5
 c.append(4)
-[/code]`, type: "qcm", options: [r`$a=[1, 5, 3]$ et $c=[1, 2, 3]$`, r`$a=[1, 2, 3]$ et $c=[1, 2, 3, 4]$`, r`$a=[1, 5, 3]$ et $c=[1, 2, 3, 4]$`, r`$a=[1, 5, 3, 4]$ et $c=[1, 2, 3, 4]$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$a=[1, 5, 3]$ et $c=[1, 2, 3]$`, r`$a=[1, 2, 3]$ et $c=[1, 2, 3, 4]$`, r`$a=[1, 5, 3]$ et $c=[1, 2, 3, 4]$`, r`$a=[1, 5, 3, 4]$ et $c=[1, 2, 3, 4]$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
   ],
   "2nde-python-p6-s6": [
     { title: r`Somme avec [[sum]]`, prompt: r`On considère la liste $L=[4, 9, 2, 7]$. Que renvoie l'expression [[sum(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 1 },
     { title: r`Calculer [[sum([3, 5, 2])]]`, prompt: r`Que renvoie l'expression [[sum([3, 5, 2])]] ?`, type: "qcm", options: [r`$8$`, r`$10$`, r`$3$`, r`$30$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Somme d'une liste vide`, prompt: r`La fonction $sum$ appliquée à la liste vide $[]$ renvoie-t-elle $0$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Maximum d'une liste`, prompt: r`On considère la liste $L=[6, 12, 8, 3]$. Que renvoie l'expression [[max(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 1 },
-    { title: r`Minimum d'une liste`, prompt: r`Que renvoie l'expression [[min([7, 2, 9, 4])]] ?`, type: "qcm", options: [r`$7$`, r`$9$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Minimum d'une liste`, prompt: r`Que renvoie l'expression [[min([7, 2, 9, 4])]] ?`, type: "qcm", options: [r`$7$`, r`$9$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Écart entre maximum et minimum`, prompt: r`On exécute le programme ci-dessous avec $L=[5, 3, 9, 1]$. Quelle valeur est affichée ?
 [code]
 L = [5, 3, 9, 1]
@@ -2625,13 +2625,13 @@ print(max(L) - min(L))
 [/code]`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 2 },
     { title: r`Rôle de [[sorted]]`, prompt: r`Que fait l'expression [[sorted(L)]] pour une liste $L$ ?`, type: "qcm", options: [r`elle trie $L$ en place et renvoie None`, r`elle renvoie une nouvelle liste triée sans modifier $L$`, r`elle renvoie seulement le plus petit élément de $L$`, r`elle supprime les doublons de $L$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`[[sorted]] modifie-t-elle la liste ?`, prompt: r`On exécute $L=[3, 1, 2]$ puis $M=sorted(L)$. La liste $L$ vaut-elle encore $[3, 1, 2]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Affirmations vraies sur le tri`, prompt: r`On considère la liste $L=[4, 1, 3, 2]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`[[sorted(L)]] vaut $[1, 2, 3, 4]$`, r`[[L.sort()]] trie $L$ en place`, r`après [[L.sort()]], $L=[1, 2, 3, 4]$`, r`[[sorted(L)]] modifie la liste $L$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Affirmations vraies sur le tri`, prompt: r`On considère la liste $L=[4, 1, 3, 2]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`[[sorted(L)]] vaut $[1, 2, 3, 4]$`, r`[[L.sort()]] trie $L$ en place`, r`après [[L.sort()]], $L=[1, 2, 3, 4]$`, r`[[sorted(L)]] modifie la liste $L$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Trier puis lire les extrêmes`, prompt: r`On exécute le programme ci-dessous avec $L=[4, 1, 3]$. Quelle valeur est affichée ?
 [code]
 L = [4, 1, 3]
 L.sort()
 print(L[0] + L[-1])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
     { title: r`Écart max moins min`, prompt: r`On exécute le programme ci-dessous avec $L=[2, 5, 1, 4]$. Quelle valeur est affichée ?
 [code]
 L = [2, 5, 1, 4]
@@ -2640,14 +2640,14 @@ M = max(L)
 print(M - m)
 [/code]`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
     { title: r`Comportement de [[max([])]]`, prompt: r`Que fait l'appel [[max([])]] en Python ?`, type: "qcm", options: [r`il renvoie $0$`, r`il renvoie None`, r`il lève une erreur ValueError`, r`il renvoie la liste vide $[]$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
-    { title: r`[[max]] sur liste vide`, prompt: r`L'appel $max([])$ sur la liste vide lève-t-il une erreur ValueError ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Affirmations vraies sur les listes vides`, prompt: r`On considère la liste vide $L=[]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`[[sum(L)]] vaut $0$`, r`[[max(L)]] lève une erreur ValueError`, r`[[min(L)]] lève une erreur ValueError`, r`[[sorted(L)]] lève une erreur ValueError`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`[[max]] sur liste vide`, prompt: r`L'appel $max([])$ sur la liste vide lève-t-il une erreur ValueError ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Affirmations vraies sur les listes vides`, prompt: r`On considère la liste vide $L=[]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`[[sum(L)]] vaut $0$`, r`[[max(L)]] lève une erreur ValueError`, r`[[min(L)]] lève une erreur ValueError`, r`[[sorted(L)]] lève une erreur ValueError`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Extrêmes d'une liste triée`, prompt: r`On exécute le programme ci-dessous avec $L=[3, 7, 2, 8, 5]$. Quelle valeur est affichée ?
 [code]
 L = [3, 7, 2, 8, 5]
 M = sorted(L)
 print(M[0] + M[-1])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 4 },
     { title: r`Valeur de retour de [[sort]]`, prompt: r`On exécute le programme ci-dessous avec $L=[3, 1, 2]$. Que valent $L$ et $M$ à la fin ?
 [code]
 L = [3, 1, 2]
@@ -2661,8 +2661,8 @@ for x in L:
     if x > m:
         m = x
 print(m + min(L))
-[/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 4 },
-    { title: r`[[sorted]] puis [[append]]`, prompt: r`On exécute $L=[3, 1, 2]$, $M=sorted(L)$, puis $M.append(4)$. La liste $L$ est-elle modifiée ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 5 },
+    { title: r`[[sorted]] puis [[append]]`, prompt: r`On exécute $L=[3, 1, 2]$, $M=sorted(L)$, puis $M.append(4)$. La liste $L$ est-elle modifiée ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
     { title: r`Affirmations vraies sur le maximum`, prompt: r`On considère le programme ci-dessous avec $L=[4, 7, 2, 9]$. Cocher toutes les affirmations vraies.
 [code]
 L = [4, 7, 2, 9]
@@ -2670,38 +2670,38 @@ m = L[0]
 for x in L:
     if x > m:
         m = x
-[/code]`, type: "multi", options: [r`à la fin, $m=9$`, r`initialement, $m=L[0]=4$`, r`la boucle compare chaque valeur $x$ au maximum provisoire $m$`, r`à la fin, $m$ vaut la somme des éléments de $L$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "multi", options: [r`à la fin, $m=9$`, r`initialement, $m=L[0]=4$`, r`la boucle compare chaque valeur $x$ au maximum provisoire $m$`, r`à la fin, $m$ vaut la somme des éléments de $L$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`[[sorted]] et [[sort]] dans le même programme`, prompt: r`On exécute le programme ci-dessous avec $L=[4, 1, 3]$. Que valent $L$ et $M$ à la fin ?
 [code]
 L = [4, 1, 3]
 M = sorted(L)
 L.sort()
-[/code]`, type: "qcm", options: [r`$L=[4, 1, 3]$ et $M=[1, 3, 4]$`, r`$L=[1, 3, 4]$ et $M=[4, 1, 3]$`, r`$L=[1, 3, 4]$ et $M$ vaut None`, r`$L=[1, 3, 4]$ et $M=[1, 3, 4]$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$L=[4, 1, 3]$ et $M=[1, 3, 4]$`, r`$L=[1, 3, 4]$ et $M=[4, 1, 3]$`, r`$L=[1, 3, 4]$ et $M$ vaut None`, r`$L=[1, 3, 4]$ et $M=[1, 3, 4]$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
   ],
   "2nde-python-p6-s7": [
     { title: r`Premier accès dans une liste de listes`, prompt: r`On considère la liste de listes $M=[[1, 2], [3, 4]]$. Quelle valeur renvoie l'expression $M[1][0]$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
     { title: r`Lire $M[0][1]$`, prompt: r`On considère la liste de listes $M=[[5, 8], [2, 7]]$. Que vaut l'expression $M[0][1]$ ?`, type: "qcm", options: [r`$5$`, r`$8$`, r`$2$`, r`$7$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Vérifier un élément de la deuxième ligne`, prompt: r`On considère $M=[[1, 2, 3], [4, 5, 6]]$. L'expression $M[1][2]$ vaut-elle $6$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Somme de deux éléments`, prompt: r`On considère $M=[[4, 6], [8, 10]]$. Quelle valeur renvoie l'expression $M[0][0]+M[1][1]$ ?`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 1 },
-    { title: r`Que vaut une ligne entière ?`, prompt: r`On considère $M=[[1, 2], [3, 4]]$. Que vaut l'expression $M[1]$ ?`, type: "qcm", options: [r`$1$`, r`$3$`, r`$[3, 4]$`, r`$[1, 2]$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Que vaut une ligne entière ?`, prompt: r`On considère $M=[[1, 2], [3, 4]]$. Que vaut l'expression $M[1]$ ?`, type: "qcm", options: [r`$1$`, r`$3$`, r`$[3, 4]$`, r`$[1, 2]$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Longueur d'une ligne`, prompt: r`On considère $M=[[1, 2, 3, 4], [5, 6, 7, 8]]$. Quelle valeur renvoie l'expression $len(M[0])$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
     { title: r`Accès dans la troisième ligne`, prompt: r`On considère $M=[[2, 4], [6, 8], [1, 3]]$. Que vaut l'expression $M[2][1]$ ?`, type: "qcm", options: [r`$3$`, r`$6$`, r`$8$`, r`$1$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Nombre de lignes`, prompt: r`On considère $M=[[1, 2], [3, 4]]$. La longueur $len(M)$ vaut-elle $2$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Affirmations vraies sur $M=[[1, 2], [3, 4]]$`, prompt: r`On considère la liste de listes $M=[[1, 2], [3, 4]]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$M[0][1]=2$`, r`$M[1][0]=3$`, r`$len(M)=2$`, r`$M[1]=4$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Affirmations vraies sur $M=[[1, 2], [3, 4]]$`, prompt: r`On considère la liste de listes $M=[[1, 2], [3, 4]]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$M[0][1]=2$`, r`$M[1][0]=3$`, r`$len(M)=2$`, r`$M[1]=4$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Modifier un élément imbriqué`, prompt: r`On exécute le programme ci-dessous avec $M=[[1, 2], [3, 4]]$. Quelle valeur est affichée ?
 [code]
 M = [[1, 2], [3, 4]]
 M[1][0] = 9
 print(M[1][0] * M[0][1])
-[/code]`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 3 },
     { title: r`Somme de trois éléments ciblés`, prompt: r`On exécute le programme ci-dessous avec $M=[[2, 5, 1], [4, 3, 6]]$. Quelle valeur est affichée ?
 [code]
 M = [[2, 5, 1], [4, 3, 6]]
 print(M[1][0] + M[0][2] + M[1][2])
 [/code]`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 3 },
     { title: r`Identifier une ligne`, prompt: r`On considère $M=[[1, 2], [3, 4], [5, 6]]$. Que vaut l'expression $M[1]$ ?`, type: "qcm", options: [r`$[1, 2]$`, r`$[5, 6]$`, r`$[2, 4]$`, r`$[3, 4]$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Toutes les lignes ont-elles la même longueur ?`, prompt: r`On considère $M=[[1, 2, 3], [4, 5, 6]]$. Chacune des deux lignes de $M$ contient-elle $3$ éléments ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Affirmations vraies sur les lignes`, prompt: r`On considère la liste de listes $M=[[1, 2], [3, 4]]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$M[0]=[1, 2]$`, r`$M[1][1]=4$`, r`$len(M[0])=2$`, r`$M[0][2]$ existe et vaut $0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Toutes les lignes ont-elles la même longueur ?`, prompt: r`On considère $M=[[1, 2, 3], [4, 5, 6]]$. Chacune des deux lignes de $M$ contient-elle $3$ éléments ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Affirmations vraies sur les lignes`, prompt: r`On considère la liste de listes $M=[[1, 2], [3, 4]]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`$M[0]=[1, 2]$`, r`$M[1][1]=4$`, r`$len(M[0])=2$`, r`$M[0][2]$ existe et vaut $0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Somme de tous les éléments`, prompt: r`On exécute le programme ci-dessous avec $M=[[2, 4], [6, 8]]$. Quelle valeur est affichée ?
 [code]
 M = [[2, 4], [6, 8]]
@@ -2710,7 +2710,7 @@ for ligne in M:
     for x in ligne:
         total = total + x
 print(total)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 4 },
     { title: r`Accès dans une matrice $3\times 3$`, prompt: r`On considère $M=[[1, 2, 3], [4, 5, 6], [7, 8, 9]]$. Que vaut l'expression $M[2][1]$ ?`, type: "qcm", options: [r`$2$`, r`$4$`, r`$8$`, r`$9$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
     { title: r`Somme des éléments diagonaux`, prompt: r`On exécute le programme ci-dessous avec $M=[[1, 2, 3], [4, 5, 6]]$. Quelle valeur est affichée ?
 [code]
@@ -2719,14 +2719,14 @@ total = 0
 for i in range(len(M)):
     total = total + M[i][i]
 print(total)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 5 },
     { title: r`Modifier la diagonale`, prompt: r`On exécute le programme ci-dessous avec $M=[[1, 2], [3, 4]]$. Après la boucle, la somme $M[0][0]+M[1][1]$ vaut-elle $0$ ? Répondre par oui ou non.
 [code]
 M = [[1, 2], [3, 4]]
 for i in range(len(M)):
     M[i][i] = 0
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Affirmations vraies sur une matrice $2\times 3$`, prompt: r`On considère la liste de listes $M=[[1, 2, 3], [4, 5, 6]]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`le nombre de lignes est $len(M)=2$`, r`le nombre de colonnes est $len(M[0])=3$`, r`$M[1][2]=6$`, r`$M[2][0]$ existe`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Affirmations vraies sur une matrice $2\times 3$`, prompt: r`On considère la liste de listes $M=[[1, 2, 3], [4, 5, 6]]$. Cocher toutes les affirmations vraies.`, type: "multi", options: [r`le nombre de lignes est $len(M)=2$`, r`le nombre de colonnes est $len(M[0])=3$`, r`$M[1][2]=6$`, r`$M[2][0]$ existe`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Somme de la première colonne`, prompt: r`On exécute le programme ci-dessous avec $M=[[1, 2], [3, 4], [5, 6]]$. Quelle valeur est affichée ?
 [code]
 M = [[1, 2], [3, 4], [5, 6]]
@@ -2734,7 +2734,7 @@ total = 0
 for ligne in M:
     total = total + ligne[0]
 print(total)
-[/code]`, type: "qcm", options: [r`$9$`, r`$6$`, r`$15$`, r`$5$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$9$`, r`$6$`, r`$15$`, r`$5$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
   ],
   "2nde-python-p7-s0": [
     { title: r`Exécuter la fonction somme sur $[4,9,2,7]$`, prompt: r`On considère la liste $L=[4,9,2,7]$ et la fonction suivante :
@@ -2756,7 +2756,7 @@ def somme(L):
 [/code]`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 1 },
     { title: r`Initialisation correcte de l'accumulateur`, prompt: r`Quelle instruction d'initialisation faut-il placer avant la boucle pour que l'algorithme de la somme de tous les éléments de $L$ fonctionne, y compris lorsque $L$ est vide ?`, type: "qcm", options: [r`[[s = 0]]`, r`[[s = 1]]`, r`[[s = L[0]]]`, r`[[s = len(L)]]`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Valeur renvoyée pour la liste vide`, prompt: r`On appelle la fonction [[somme]] avec la liste vide $L=[]$. Quelle valeur renvoie-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
-    { title: r`Nombre d'additions pour six éléments`, prompt: r`Combien d'additions l'instruction [[s = s + x]] est-elle exécutée lors de l'appel [[somme([3, 8, 5, 1, 9, 2])]] ?`, type: "qcm", options: [r`$5$`, r`$7$`, r`$6$`, r`$26$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Nombre d'additions pour six éléments`, prompt: r`Combien d'additions l'instruction [[s = s + x]] est-elle exécutée lors de l'appel [[somme([3, 8, 5, 1, 9, 2])]] ?`, type: "qcm", options: [r`$5$`, r`$7$`, r`$6$`, r`$26$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Effet d'une initialisation à $1$`, prompt: r`On considère la liste $L=[2,4,6]$ et la fonction suivante :
 [code]
 def somme_hasard(L):
@@ -2768,7 +2768,7 @@ def somme_hasard(L):
 Quelle valeur renvoie [[somme_hasard(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 2 },
     { title: r`Placement du [[return s]]`, prompt: r`Dans la fonction [[somme]], où faut-il placer l'instruction [[return s]] pour que la fonction renvoie la somme complète des éléments de $L$ ?`, type: "qcm", options: [r`avant la boucle [[for]]`, r`à l'intérieur de la boucle, juste après [[s = s + x]]`, r`à la place de l'initialisation [[s = 0]]`, r`après la boucle [[for]], au même niveau qu'elle`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
     { title: r`Un [[return]] à l'intérieur de la boucle`, prompt: r`Vrai ou faux : si l'on place [[return s]] à l'intérieur de la boucle [[for]], la fonction [[somme]] renvoie la somme complète de tous les éléments de la liste $L$.`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 2 },
-    { title: r`Coût pour une liste de $37$ éléments`, prompt: r`Pour une liste $L$ de longueur $n=37$, combien d'additions la fonction [[somme]] effectue-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 37 }, difficulty: 2 },
+    { title: r`Coût pour une liste de $37$ éléments`, prompt: r`Pour une liste $L$ de longueur $n=37$, combien d'additions la fonction [[somme]] effectue-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 37 }, difficulty: 3 },
     { title: r`Analyser une fonction de somme`, prompt: r`On considère la fonction suivante :
 [code]
 def somme(L):
@@ -2777,7 +2777,7 @@ def somme(L):
         s = s + x
     return s
 [/code]
-Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[somme([2, 5, 9])]] renvoie $16$.`, r`[[somme([])]] renvoie $0$.`, r`La fonction renvoie une erreur si $L$ contient des nombres négatifs.`, r`[[somme([3, -3])]] renvoie $0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[somme([2, 5, 9])]] renvoie $16$.`, r`[[somme([])]] renvoie $0$.`, r`La fonction renvoie une erreur si $L$ contient des nombres négatifs.`, r`[[somme([3, -3])]] renvoie $0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Somme avec nombres négatifs et zéro`, prompt: r`On considère la liste $L=[7,-4,0,-8,5]$. Quelle valeur renvoie l'appel [[somme(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
     { title: r`Deux appels successifs à [[somme]]`, prompt: r`On exécute le programme suivant :
 [code]
@@ -2791,7 +2791,7 @@ L = [5, -2, 7]
 print(somme(L), somme([]))
 [/code]
 Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[12 0]]`, r`[[10 0]]`, r`[[12 1]]`, r`[[0 12]]`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Ajouter l'élément $0$ à une liste`, prompt: r`Vrai ou faux : pour toute liste de nombres $L$, ajouter l'élément $0$ à la liste ne modifie pas la valeur renvoyée par la fonction [[somme]].`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 3 },
+    { title: r`Ajouter l'élément $0$ à une liste`, prompt: r`Vrai ou faux : pour toute liste de nombres $L$, ajouter l'élément $0$ à la liste ne modifie pas la valeur renvoyée par la fonction [[somme]].`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
     { title: r`Somme conditionnelle des éléments positifs`, prompt: r`On exécute le programme suivant :
 [code]
 s = 0
@@ -2799,8 +2799,8 @@ for x in [4, -7, 9, -2]:
     if x > 0:
         s = s + x
 [/code]
-Quelle est la valeur de $s$ à la fin de l'exécution ?`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 3 },
-    { title: r`Rôle de l'initialisation et coût de la boucle`, prompt: r`On analyse la fonction [[somme]] qui calcule la somme des éléments d'une liste $L$ de longueur $n$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Omettre l'initialisation [[s = 0]] ne pose aucun problème.`, r`Avec une liste vide, la boucle ne s'exécute jamais et la fonction renvoie $0$.`, r`Pour une liste de $n$ éléments, la boucle effectue $n$ tours.`, r`Le coût de l'algorithme est quadratique en la taille de la liste.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 3 },
+Quelle est la valeur de $s$ à la fin de l'exécution ?`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 4 },
+    { title: r`Rôle de l'initialisation et coût de la boucle`, prompt: r`On analyse la fonction [[somme]] qui calcule la somme des éléments d'une liste $L$ de longueur $n$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Omettre l'initialisation [[s = 0]] ne pose aucun problème.`, r`Avec une liste vide, la boucle ne s'exécute jamais et la fonction renvoie $0$.`, r`Pour une liste de $n$ éléments, la boucle effectue $n$ tours.`, r`Le coût de l'algorithme est quadratique en la taille de la liste.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
     { title: r`Somme des entiers de $1$ à $10$`, prompt: r`Que renvoie l'appel [[somme(list(range(1, 11)))]] pour la somme des entiers de $1$ à $10$ ?`, type: "numeric", answer: { type: "numeric", value: 55 }, difficulty: 4 },
     { title: r`Erreur de mise à jour dans la boucle`, prompt: r`On exécute le programme suivant :
 [code]
@@ -2812,8 +2812,8 @@ def somme(L):
 
 print(somme([4, 7, 2, 9]))
 [/code]
-Quelle valeur est affichée ?`, type: "qcm", options: [r`$9$`, r`$22$`, r`$0$`, r`$7$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Indentation de [[return s]]`, prompt: r`Vrai ou faux : dans la fonction [[somme]] qui calcule la somme des éléments de $L$, l'instruction [[return s]] doit être écrite au même niveau d'indentation que [[for]], et non à l'intérieur de la boucle.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "qcm", options: [r`$9$`, r`$22$`, r`$0$`, r`$7$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Indentation de [[return s]]`, prompt: r`Vrai ou faux : dans la fonction [[somme]] qui calcule la somme des éléments de $L$, l'instruction [[return s]] doit être écrite au même niveau d'indentation que [[for]], et non à l'intérieur de la boucle.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 5 },
     { title: r`Somme des entiers de $1$ à $20$`, prompt: r`On exécute le programme suivant :
 [code]
 s = 0
@@ -2821,7 +2821,7 @@ for k in range(1, 21):
     s = s + k
 print(s)
 [/code]
-Quelle valeur de $s$ est affichée ?`, type: "numeric", answer: { type: "numeric", value: 210 }, difficulty: 4 },
+Quelle valeur de $s$ est affichée ?`, type: "numeric", answer: { type: "numeric", value: 210 }, difficulty: 6 },
     { title: r`Somme des éléments strictement positifs`, prompt: r`On considère la fonction suivante :
 [code]
 def somme_positifs(L):
@@ -2831,7 +2831,7 @@ def somme_positifs(L):
             s = s + x
     return s
 [/code]
-Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[somme_positifs([-3, 4, -1, 8])]] vaut $12$.`, r`[[somme_positifs([-3, -1])]] vaut $0$.`, r`L'instruction [[s = s + x]] s'exécute pour chaque élément de $L$.`, r`Pour la liste vide, la fonction renvoie $0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[somme_positifs([-3, 4, -1, 8])]] vaut $12$.`, r`[[somme_positifs([-3, -1])]] vaut $0$.`, r`L'instruction [[s = s + x]] s'exécute pour chaque élément de $L$.`, r`Pour la liste vide, la fonction renvoie $0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
   ],
   "2nde-python-p7-s1": [
     { title: r`Exécuter [[maximum]] sur $[7,3,12,5]$`, prompt: r`On considère la liste $L=[7,3,12,5]$ et la fonction suivante :
@@ -2847,7 +2847,7 @@ Quelle valeur renvoie l'appel [[maximum(L)]] ?`, type: "numeric", answer: { type
     { title: r`Initialisation de $m$ par $L[0]$`, prompt: r`Vrai ou faux : dans l'algorithme du maximum d'une liste non vide $L$, il faut initialiser $m$ avec $L[0]$ plutôt qu'avec $0$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 1 },
     { title: r`Maximum d'une liste de nombres négatifs`, prompt: r`Quelle valeur renvoie [[maximum([-9, -4, -11, -6])]] ?`, type: "qcm", options: [r`$-4$`, r`$0$`, r`$-11$`, r`$-9$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Maximum d'une liste réduite à un élément`, prompt: r`On considère la liste $L=[4]$. Quelle valeur renvoie la fonction [[maximum(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
-    { title: r`Appel de [[maximum]] avec une liste vide`, prompt: r`Que se passe-t-il lorsqu'on appelle la fonction [[maximum]] avec la liste vide $L=[]$ ?`, type: "qcm", options: [r`Elle renvoie $0$.`, r`Elle lève une erreur [[IndexError]].`, r`Elle renvoie $-1$.`, r`Elle renvoie [[None]].`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Appel de [[maximum]] avec une liste vide`, prompt: r`Que se passe-t-il lorsqu'on appelle la fonction [[maximum]] avec la liste vide $L=[]$ ?`, type: "qcm", options: [r`Elle renvoie $0$.`, r`Elle lève une erreur [[IndexError]].`, r`Elle renvoie $-1$.`, r`Elle renvoie [[None]].`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Effet d'une initialisation $m=0$`, prompt: r`On considère la liste $L=[-5,-2,-9]$ et la fonction suivante :
 [code]
 def maximum_naif(L):
@@ -2860,7 +2860,7 @@ def maximum_naif(L):
 Quelle valeur renvoie [[maximum_naif(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
     { title: r`Valeur de $m$ après la boucle`, prompt: r`Dans la fonction [[maximum]], avec l'initialisation $m=L[0]$, que représente la valeur de $m$ à la sortie de la boucle [[for]] ?`, type: "qcm", options: [r`le premier élément de $L$`, r`le dernier élément de $L$`, r`le plus grand élément de $L$`, r`la somme des éléments de $L$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Maximum de $[-5,-2,-9]$`, prompt: r`On considère la liste $L=[-5,-2,-9]$. Vrai ou faux : la fonction [[maximum]] renvoie $-2$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
-    { title: r`Nombre de comparaisons pour $n=7$`, prompt: r`Pour une liste non vide $L$ de longueur $n=7$, combien de comparaisons [[x > m]] la fonction [[maximum]] effectue-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 2 },
+    { title: r`Nombre de comparaisons pour $n=7$`, prompt: r`Pour une liste non vide $L$ de longueur $n=7$, combien de comparaisons [[x > m]] la fonction [[maximum]] effectue-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
     { title: r`Invariant de boucle et initialisation du maximum`, prompt: r`On considère la fonction [[maximum]] qui parcourt une liste non vide $L$ :
 [code]
 def maximum(L):
@@ -2870,7 +2870,7 @@ def maximum(L):
             m = x
     return m
 [/code]
-Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Après avoir examiné les $k$ premiers éléments, $m$ est le maximum de ces $k$ éléments.`, r`En initialisant [[m = 0]], la fonction reste correcte pour une liste d'entiers tous négatifs.`, r`L'instruction [[return m]] doit être placée après la boucle.`, r`La fonction modifie la liste $L$ pendant son exécution.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Après avoir examiné les $k$ premiers éléments, $m$ est le maximum de ces $k$ éléments.`, r`En initialisant [[m = 0]], la fonction reste correcte pour une liste d'entiers tous négatifs.`, r`L'instruction [[return m]] doit être placée après la boucle.`, r`La fonction modifie la liste $L$ pendant son exécution.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
     { title: r`Maximum d'une liste avec répétitions`, prompt: r`On considère la liste $L=[3,15,8,15,2]$. Quelle valeur renvoie l'appel [[maximum(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 3 },
     { title: r`Deux appels à [[maximum]]`, prompt: r`On exécute le programme suivant :
 [code]
@@ -2885,7 +2885,7 @@ L = [4, 9, 2, 9, 5]
 print(maximum(L), maximum([-1]))
 [/code]
 Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[9 0]]`, r`[[9 -1]]`, r`[[4 9]]`, r`[[9 1]]`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Premier tour de la boucle du maximum`, prompt: r`Dans la fonction [[maximum]], on initialise $m=L[0]$. Vrai ou faux : lors du premier tour de la boucle, avec $x=L[0]$, la condition $x>m$ est fausse et $m$ reste inchangé.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 3 },
+    { title: r`Premier tour de la boucle du maximum`, prompt: r`Dans la fonction [[maximum]], on initialise $m=L[0]$. Vrai ou faux : lors du premier tour de la boucle, avec $x=L[0]$, la condition $x>m$ est fausse et $m$ reste inchangé.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
     { title: r`Compter les mises à jour de $m$`, prompt: r`On exécute le programme suivant :
 [code]
 L = [3, 7, 2, 9, 4]
@@ -2894,8 +2894,8 @@ for x in L:
     if x > m:
         m = x
 [/code]
-Combien de fois l'affectation [[m = x]] sur la variable $m$ est-elle exécutée ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
-    { title: r`Correction et cas limites du maximum`, prompt: r`Parmi les affirmations suivantes sur l'algorithme du maximum d'une liste non vide $L$, lesquelles sont vraies ?`, type: "multi", options: [r`Sur une liste non vide, la boucle effectue exactement [[len(L)]] tours.`, r`L'appel [[maximum([])]] lève une erreur [[IndexError]].`, r`Le maximum d'une liste de nombres est toujours positif ou nul.`, r`L'invariant de boucle permet de prouver que la fonction renvoie bien le maximum.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+Combien de fois l'affectation [[m = x]] sur la variable $m$ est-elle exécutée ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Correction et cas limites du maximum`, prompt: r`Parmi les affirmations suivantes sur l'algorithme du maximum d'une liste non vide $L$, lesquelles sont vraies ?`, type: "multi", options: [r`Sur une liste non vide, la boucle effectue exactement [[len(L)]] tours.`, r`L'appel [[maximum([])]] lève une erreur [[IndexError]].`, r`Le maximum d'une liste de nombres est toujours positif ou nul.`, r`L'invariant de boucle permet de prouver que la fonction renvoie bien le maximum.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Maximum des entiers de $-5$ à $3$`, prompt: r`Quelle valeur renvoie l'appel [[maximum(list(range(-5, 4)))]] pour les entiers de $-5$ à $3$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
     { title: r`Erreur de comparaison dans la boucle`, prompt: r`On exécute le programme suivant :
 [code]
@@ -2908,8 +2908,8 @@ def maximum(L):
 
 print(maximum([4, 9, 2, 7]))
 [/code]
-Quelle valeur est affichée ?`, type: "qcm", options: [r`$9$`, r`$4$`, r`$7$`, r`$2$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
-    { title: r`Liste vide et accès à $L[0]$`, prompt: r`Vrai ou faux : la fonction [[maximum]] lève une erreur [[IndexError]] lorsqu'elle est appelée avec la liste vide $L=[]$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "qcm", options: [r`$9$`, r`$4$`, r`$7$`, r`$2$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Liste vide et accès à $L[0]$`, prompt: r`Vrai ou faux : la fonction [[maximum]] lève une erreur [[IndexError]] lorsqu'elle est appelée avec la liste vide $L=[]$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 5 },
     { title: r`Boucle sur une tranche $L[1:]$`, prompt: r`On exécute le programme suivant :
 [code]
 L = [12, 5, 18, 7]
@@ -2919,8 +2919,8 @@ for x in L[1:]:
         m = x
 print(m)
 [/code]
-Quelle valeur de $m$ est affichée ?`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 4 },
-    { title: r`Synthèse sur le maximum et ses cas limites`, prompt: r`On considère l'algorithme du maximum d'une liste non vide $L$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Avec la liste vide, la fonction correcte échoue car l'indice $0$ n'existe pas.`, r`Si tous les éléments sont négatifs, la fonction correcte renvoie le moins négatif, c'est-à-dire le plus grand.`, r`Initialiser $m=0$ donnerait un résultat faux lorsque tous les éléments sont négatifs.`, r`Le maximum d'une liste non vide est nécessairement égal à son dernier élément.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+Quelle valeur de $m$ est affichée ?`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 6 },
+    { title: r`Synthèse sur le maximum et ses cas limites`, prompt: r`On considère l'algorithme du maximum d'une liste non vide $L$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Avec la liste vide, la fonction correcte échoue car l'indice $0$ n'existe pas.`, r`Si tous les éléments sont négatifs, la fonction correcte renvoie le moins négatif, c'est-à-dire le plus grand.`, r`Initialiser $m=0$ donnerait un résultat faux lorsque tous les éléments sont négatifs.`, r`Le maximum d'une liste non vide est nécessairement égal à son dernier élément.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
   "2nde-python-p7-s2": [
     { title: r`Moyenne de la liste $[6,10,11,13]$`, prompt: r`On considère la liste $L=[6,10,11,13]$ et la fonction suivante :
@@ -2942,11 +2942,11 @@ def moyenne(L):
 [/code]`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 1 },
     { title: r`Appel de [[moyenne]] avec la liste vide $[]$`, prompt: r`Que se passe-t-il lorsque l'on appelle la fonction [[moyenne]] avec la liste vide $L=[]$ ?`, type: "qcm", options: [r`Elle renvoie $0$.`, r`Elle lève une [[ZeroDivisionError]].`, r`Elle lève une [[IndexError]].`, r`Elle renvoie [[None]].`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Moyenne de $[8,12,16]$`, prompt: r`Pour la liste $L=[8,12,16]$, la somme des éléments vaut $36$. Quelle valeur renvoie [[moyenne(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 1 },
-    { title: r`Précondition pour diviser par $n$`, prompt: r`La fonction [[moyenne]] se termine par [[return s / len(L)]]. Quelle condition sur la liste $L$ de longueur $n$ garantit que cette division est possible ?`, type: "qcm", options: [r`$n \ge 0$`, r`$n > 0$`, r`$n \ge 2$`, r`$L$ doit contenir au moins un nombre négatif`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Précondition pour diviser par $n$`, prompt: r`La fonction [[moyenne]] se termine par [[return s / len(L)]]. Quelle condition sur la liste $L$ de longueur $n$ garantit que cette division est possible ?`, type: "qcm", options: [r`$n \ge 0$`, r`$n > 0$`, r`$n \ge 2$`, r`$L$ doit contenir au moins un nombre négatif`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Moyenne de $[12,8,17,14]$`, prompt: r`On considère la liste $L=[12,8,17,14]$. Quelle valeur exacte renvoie l'appel [[moyenne(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 12.75 }, difficulty: 2 },
     { title: r`Moyenne d'une liste constante $[3,3,3]$`, prompt: r`Vrai ou faux : pour la liste $L=[3,3,3]$, la fonction [[moyenne(L)]] renvoie $3.0$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
     { title: r`Moyenne des notes $[8,11,14,9,13]$`, prompt: r`Un élève a obtenu les notes $L=[8,11,14,9,13]$. Quelle est sa moyenne ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 2 },
-    { title: r`Instruction de retour correcte pour la moyenne`, prompt: r`Dans la fonction [[moyenne(L)]] qui calcule d'abord la somme $s$ des éléments de $L$, quelle instruction [[return]] faut-il écrire pour renvoyer la moyenne de $L$ ?`, type: "qcm", options: [r`[[return s // len(L)]]`, r`[[return len(L) / s]]`, r`[[return s / len(L)]]`, r`[[return s % len(L)]]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Instruction de retour correcte pour la moyenne`, prompt: r`Dans la fonction [[moyenne(L)]] qui calcule d'abord la somme $s$ des éléments de $L$, quelle instruction [[return]] faut-il écrire pour renvoyer la moyenne de $L$ ?`, type: "qcm", options: [r`[[return s // len(L)]]`, r`[[return len(L) / s]]`, r`[[return s / len(L)]]`, r`[[return s % len(L)]]`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
     { title: r`Analyser la fonction [[moyenne]]`, prompt: r`On considère la fonction suivante :
 [code]
 def moyenne(L):
@@ -2955,7 +2955,7 @@ def moyenne(L):
         s = s + x
     return s / len(L)
 [/code]
-Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[moyenne([2, 4, 6])]] vaut $4.0$.`, r`Pour une liste de longueur $n$, la boucle effectue $n$ tours.`, r`[[moyenne([7, 8])]] vaut $7.5$.`, r`La fonction renvoie toujours un entier.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[moyenne([2, 4, 6])]] vaut $4.0$.`, r`Pour une liste de longueur $n$, la boucle effectue $n$ tours.`, r`[[moyenne([7, 8])]] vaut $7.5$.`, r`La fonction renvoie toujours un entier.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Moyenne de six notes $[12,15,9,14,10,12]$`, prompt: r`On considère la liste de notes $L=[12,15,9,14,10,12]$. Quelle valeur renvoie [[moyenne(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 3 },
     { title: r`Deux appels successifs à [[moyenne]]`, prompt: r`On exécute le programme suivant :
 [code]
@@ -2968,8 +2968,8 @@ def moyenne(L):
 print(moyenne([2, 4, 6]), moyenne([5, 5]))
 [/code]
 Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[4.0 5.0]]`, r`[[4 5]]`, r`[[4.0 5]]`, r`[[5.0 4.0]]`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Ajouter la moyenne $m$ à la liste`, prompt: r`Soit $L$ une liste non vide de moyenne $m$. Vrai ou faux : si l'on ajoute à $L$ un nouvel élément égal à $m$, la moyenne de la nouvelle liste reste égale à $m$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 3 },
-    { title: r`Moyenne des entiers de $1$ à $10$`, prompt: r`Que renvoie l'appel [[moyenne(list(range(1, 11)))]] pour les entiers de $1$ à $10$ ?`, type: "numeric", answer: { type: "numeric", value: 5.5 }, difficulty: 3 },
+    { title: r`Ajouter la moyenne $m$ à la liste`, prompt: r`Soit $L$ une liste non vide de moyenne $m$. Vrai ou faux : si l'on ajoute à $L$ un nouvel élément égal à $m$, la moyenne de la nouvelle liste reste égale à $m$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+    { title: r`Moyenne des entiers de $1$ à $10$`, prompt: r`Que renvoie l'appel [[moyenne(list(range(1, 11)))]] pour les entiers de $1$ à $10$ ?`, type: "numeric", answer: { type: "numeric", value: 5.5 }, difficulty: 4 },
     { title: r`Moyenne avec un compteur mal initialisé`, prompt: r`On exécute le programme suivant :
 [code]
 L = [4, 6, 8]
@@ -2979,7 +2979,7 @@ for x in L:
     s = s + x
 print(s / n)
 [/code]
-Que se passe-t-il à l'exécution ?`, type: "multi", options: [r`Le programme lève une [[ZeroDivisionError]].`, r`La variable $n$ vaut $0$ à la fin de la boucle.`, r`Le programme affiche $6.0$.`, r`Il manque l'instruction [[n = n + 1]] dans la boucle.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+Que se passe-t-il à l'exécution ?`, type: "multi", options: [r`Le programme lève une [[ZeroDivisionError]].`, r`La variable $n$ vaut $0$ à la fin de la boucle.`, r`Le programme affiche $6.0$.`, r`Il manque l'instruction [[n = n + 1]] dans la boucle.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Moyenne de $[17,8,12,3]$`, prompt: r`On considère la liste $L=[17,8,12,3]$. Quelle valeur renvoie l'appel [[moyenne(L)]] ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 4 },
     { title: r`Division entière au lieu de la division décimale`, prompt: r`On exécute le programme suivant :
 [code]
@@ -2991,8 +2991,8 @@ def moyenne_bug(L):
 
 print(moyenne_bug([7, 9, 10]))
 [/code]
-Quelle valeur est affichée ?`, type: "qcm", options: [r`$8.666\ldots$`, r`$8$`, r`$9$`, r`$26$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Moyenne d'une liste de nombres négatifs`, prompt: r`Vrai ou faux : la moyenne de la liste $L=[-4,-2]$ est un nombre négatif.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "qcm", options: [r`$8.666\ldots$`, r`$8$`, r`$9$`, r`$26$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Moyenne d'une liste de nombres négatifs`, prompt: r`Vrai ou faux : la moyenne de la liste $L=[-4,-2]$ est un nombre négatif.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 5 },
     { title: r`Moyenne des éléments pairs de $[4,7,8,11,12]$`, prompt: r`On exécute le programme suivant, où la liste $L=[4,7,8,11,12]$ :
 [code]
 L = [4, 7, 8, 11, 12]
@@ -3004,8 +3004,8 @@ for x in L:
         c = c + 1
 print(s / c)
 [/code]
-Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
-    { title: r`Synthèse sur la fonction [[moyenne]]`, prompt: r`On considère la fonction [[moyenne]] qui calcule la moyenne des éléments d'une liste non vide $L$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $L=[0,0,0]$, la fonction renvoie $0.0$.`, r`Pour $L=[-3, 3]$, la fonction renvoie $0.0$.`, r`La moyenne de $L$ est la somme $s$ divisée par $n=\operatorname{len}(L)$.`, r`La fonction renvoie la somme $s$ des éléments de $L$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 6 },
+    { title: r`Synthèse sur la fonction [[moyenne]]`, prompt: r`On considère la fonction [[moyenne]] qui calcule la moyenne des éléments d'une liste non vide $L$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $L=[0,0,0]$, la fonction renvoie $0.0$.`, r`Pour $L=[-3, 3]$, la fonction renvoie $0.0$.`, r`La moyenne de $L$ est la somme $s$ divisée par $n=\operatorname{len}(L)$.`, r`La fonction renvoie la somme $s$ des éléments de $L$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
   "2nde-python-p7-s3": [
     { title: r`Compter les éléments supérieurs à $10$`, prompt: r`On considère la fonction suivante et la liste $L=[12,8,17,14]$ :
@@ -3021,11 +3021,11 @@ Quelle valeur renvoie l'appel [[compter_superieurs(L, 10)]] ?`, type: "numeric",
     { title: r`Effet d'un seuil égal à un élément`, prompt: r`Vrai ou faux : pour la liste $L=[5,10,15]$ et le seuil $10$, la fonction [[compter_superieurs(L, 10)]] renvoie $2$.`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 1 },
     { title: r`Initialisation du compteur $c$`, prompt: r`Dans la fonction [[compter_superieurs(L, seuil)]], quelle valeur faut-il donner au compteur $c$ avant la boucle pour que le comptage soit correct ?`, type: "qcm", options: [r`[[c = 0]]`, r`[[c = 1]]`, r`[[c = len(L)]]`, r`[[c = seuil]]`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Compter les valeurs supérieures à $7$`, prompt: r`Pour la liste $L=[3,9,4,12,7]$, combien d'éléments sont strictement supérieurs à $7$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
-    { title: r`Résultat sur la liste vide $[]$`, prompt: r`Que renvoie la fonction [[compter_superieurs(L, 5)]] lorsque la liste est vide $L=[]$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$-1$`, r`[[None]]`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Résultat sur la liste vide $[]$`, prompt: r`Que renvoie la fonction [[compter_superieurs(L, 5)]] lorsque la liste est vide $L=[]$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$-1$`, r`[[None]]`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Compter les éléments supérieurs à $-2$`, prompt: r`On considère la liste $L=[-3,2,-7,5,0]$. Quelle valeur renvoie l'appel [[compter_superieurs(L, -2)]] ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
     { title: r`Seuil plus grand que tous les éléments`, prompt: r`Vrai ou faux : si le seuil est strictement supérieur à tous les éléments de la liste $L$, la fonction [[compter_superieurs(L, seuil)]] renvoie $0$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
     { title: r`Compter les notes supérieures à $11$`, prompt: r`Un professeur relève les notes $L=[8,12,15,9,17,11]$. Combien d'élèves ont une note strictement supérieure à $11$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
-    { title: r`Placement du [[return c]]`, prompt: r`Dans la fonction [[compter_superieurs(L, seuil)]], où faut-il placer l'instruction [[return c]] pour que la fonction compte tous les éléments supérieurs au seuil ?`, type: "qcm", options: [r`avant la boucle [[for]]`, r`dans le bloc [[if x > seuil]], juste après [[c = c + 1]]`, r`après la boucle [[for]], au même niveau qu'elle`, r`à la place de [[c = 0]]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Placement du [[return c]]`, prompt: r`Dans la fonction [[compter_superieurs(L, seuil)]], où faut-il placer l'instruction [[return c]] pour que la fonction compte tous les éléments supérieurs au seuil ?`, type: "qcm", options: [r`avant la boucle [[for]]`, r`dans le bloc [[if x > seuil]], juste après [[c = c + 1]]`, r`après la boucle [[for]], au même niveau qu'elle`, r`à la place de [[c = 0]]`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
     { title: r`Analyser la fonction [[compter_superieurs]]`, prompt: r`On considère la fonction suivante :
 [code]
 def compter_superieurs(L, seuil):
@@ -3035,7 +3035,7 @@ def compter_superieurs(L, seuil):
             c = c + 1
     return c
 [/code]
-Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[compter_superieurs([1, 2, 3, 4], 2)]] renvoie $2$.`, r`La comparaison [[x > seuil]] exclut les éléments égaux au seuil.`, r`Pour une liste de longueur $n$, la boucle effectue $n$ tours.`, r`La fonction modifie la liste $L$ en supprimant les éléments trop petits.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[compter_superieurs([1, 2, 3, 4], 2)]] renvoie $2$.`, r`La comparaison [[x > seuil]] exclut les éléments égaux au seuil.`, r`Pour une liste de longueur $n$, la boucle effectue $n$ tours.`, r`La fonction modifie la liste $L$ en supprimant les éléments trop petits.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Compter les entiers de $1$ à $10$ supérieurs à $6$`, prompt: r`On considère la liste $L=\operatorname{list}(\operatorname{range}(1,11))=[1,2,\ldots,10]$. Combien de ses éléments sont strictement supérieurs à $6$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
     { title: r`Deux seuils pour une même liste $[2,5,8,3]$`, prompt: r`On exécute le programme suivant :
 [code]
@@ -3049,7 +3049,7 @@ def compter_superieurs(L, seuil):
 print(compter_superieurs([2, 5, 8, 3], 4), compter_superieurs([2, 5, 8, 3], 8))
 [/code]
 Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[2 0]]`, r`[[2 1]]`, r`[[3 0]]`, r`[[0 2]]`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Compter les éléments supérieurs à $2$ dans $[1,2,3,4]$`, prompt: r`Vrai ou faux : l'appel [[compter_superieurs([1, 2, 3, 4], 2)]] renvoie $3$, car les éléments $3$ et $4$ dépassent $2$.`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 3 },
+    { title: r`Compter les éléments supérieurs à $2$ dans $[1,2,3,4]$`, prompt: r`Vrai ou faux : l'appel [[compter_superieurs([1, 2, 3, 4], 2)]] renvoie $3$, car les éléments $3$ et $4$ dépassent $2$.`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 4 },
     { title: r`Condition [[x >= seuil]] dans une boucle`, prompt: r`On exécute le programme suivant avec le seuil $12$ et la liste $L=[10,14,12,18,13]$ :
 [code]
 L = [10, 14, 12, 18, 13]
@@ -3060,8 +3060,8 @@ for x in L:
         c = c + 1
 print(c)
 [/code]
-Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
-    { title: r`Compteur initialisé à $1$`, prompt: r`On considère la fonction [[compter_superieurs(L, seuil)]] modifiée en initialisant le compteur à $c=1$ au lieu de $c=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour la liste vide $L=[]$, la fonction renvoie $1$ au lieu de $0$.`, r`Pour $L=[12,8,17,14]$ et $seuil=10$, la fonction renvoie $4$ au lieu de $3$.`, r`L'initialisation à $1$ ne change jamais le résultat.`, r`La fonction renvoie le nombre d'éléments supérieurs au seuil augmenté de $1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Compteur initialisé à $1$`, prompt: r`On considère la fonction [[compter_superieurs(L, seuil)]] modifiée en initialisant le compteur à $c=1$ au lieu de $c=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour la liste vide $L=[]$, la fonction renvoie $1$ au lieu de $0$.`, r`Pour $L=[12,8,17,14]$ et $seuil=10$, la fonction renvoie $4$ au lieu de $3$.`, r`L'initialisation à $1$ ne change jamais le résultat.`, r`La fonction renvoie le nombre d'éléments supérieurs au seuil augmenté de $1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Compter les éléments supérieurs à la moyenne`, prompt: r`On considère la liste $L=[6,10,14,8,12]$. Combien d'éléments de $L$ sont strictement supérieurs à la moyenne de $L$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
     { title: r`Condition inversée [[x < seuil]]`, prompt: r`On exécute le programme suivant :
 [code]
@@ -3074,10 +3074,10 @@ def compter_inverses(L, seuil):
 
 print(compter_inverses([12, 8, 17, 14], 10))
 [/code]
-Quelle valeur est affichée ?`, type: "qcm", options: [r`$3$`, r`$1$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Remplacer $>$ par $\ge$ dans la condition`, prompt: r`Vrai ou faux : si l'on remplace la condition $x > seuil$ par $x \ge seuil$ dans la fonction [[compter_superieurs]], le compteur obtenu peut être supérieur ou égal à celui obtenu avec $x > seuil$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
-    { title: r`Éléments supérieurs à la moyenne de $[4,9,6,15,11]$`, prompt: r`On considère la liste $L=[4,9,6,15,11]$. Combien d'éléments de $L$ sont strictement supérieurs à la moyenne $\bar{x}$ de $L$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
-    { title: r`Synthèse sur le comptage avec seuil`, prompt: r`On considère la fonction [[compter_superieurs(L, seuil)]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si tous les éléments de $L$ sont inférieurs ou égaux au seuil, la fonction renvoie $0$.`, r`La fonction renvoie toujours un entier compris entre $0$ et $\operatorname{len}(L)$.`, r`Un élément égal au seuil est compté par la condition $x > seuil$.`, r`Pour $L=[7,7,7]$ et $seuil=6$, la fonction renvoie $3$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "qcm", options: [r`$3$`, r`$1$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Remplacer $>$ par $\ge$ dans la condition`, prompt: r`Vrai ou faux : si l'on remplace la condition $x > seuil$ par $x \ge seuil$ dans la fonction [[compter_superieurs]], le compteur obtenu peut être supérieur ou égal à celui obtenu avec $x > seuil$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 5 },
+    { title: r`Éléments supérieurs à la moyenne de $[4,9,6,15,11]$`, prompt: r`On considère la liste $L=[4,9,6,15,11]$. Combien d'éléments de $L$ sont strictement supérieurs à la moyenne $\bar{x}$ de $L$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
+    { title: r`Synthèse sur le comptage avec seuil`, prompt: r`On considère la fonction [[compter_superieurs(L, seuil)]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si tous les éléments de $L$ sont inférieurs ou égaux au seuil, la fonction renvoie $0$.`, r`La fonction renvoie toujours un entier compris entre $0$ et $\operatorname{len}(L)$.`, r`Un élément égal au seuil est compté par la condition $x > seuil$.`, r`Pour $L=[7,7,7]$ et $seuil=6$, la fonction renvoie $3$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
   ],
   "2nde-python-p7-s4": [
     { title: r`Recherche de $17$ dans $[12,8,17,14]$`, prompt: r`On considère la liste $L=[12,8,17,14]$ et la fonction suivante :
@@ -3092,11 +3092,11 @@ Quelle valeur renvoie l'appel [[position(L, 17)]] ?`, type: "numeric", answer: {
     { title: r`Recherche d'une valeur absente : $x=10$`, prompt: r`Vrai ou faux : pour la liste $L=[12,8,17,14]$, l'appel [[position(L, 10)]] renvoie $-1$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 1 },
     { title: r`Valeur renvoyée lorsque $x$ est absent`, prompt: r`Que renvoie la fonction [[position(L, x)]] lorsque la valeur $x$ n'apparaît pas dans la liste $L$ ?`, type: "qcm", options: [r`$0$`, r`$-1$`, r`$\operatorname{len}(L)$`, r`$1$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Première occurrence de $9$ dans $[5,9,3,9,7]$`, prompt: r`Les indices d'une liste Python commencent à $0$. Que renvoie l'appel [[position([5, 9, 3, 9, 7], 9)]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
-    { title: r`Position de $4$ dans $[4,6,8]$`, prompt: r`Que renvoie l'appel [[position([4, 6, 8], 4)]] ?`, type: "qcm", options: [r`$1$`, r`$-1$`, r`$0$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Position de $4$ dans $[4,6,8]$`, prompt: r`Que renvoie l'appel [[position([4, 6, 8], 4)]] ?`, type: "qcm", options: [r`$1$`, r`$-1$`, r`$0$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Position de $12$ dans $[12,8,17,14]$`, prompt: r`On considère la liste $L=[12,8,17,14]$. Quelle valeur renvoie l'appel [[position(L, 12)]] ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
     { title: r`Parcours des indices avec [[range(len(L))]]`, prompt: r`Vrai ou faux : dans la fonction [[position]], l'instruction [[for i in range(len(L))]] permet de parcourir successivement tous les indices de $0$ à $\operatorname{len}(L)-1$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
     { title: r`Position de $3$ dans $[3,7,3,5]$`, prompt: r`On considère la liste $L=[3,7,3,5]$. Quelle valeur renvoie l'appel [[position(L, 3)]] ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
-    { title: r`Rôle du [[return -1]] final`, prompt: r`Dans la fonction [[position(L, x)]], où se trouve l'instruction [[return -1]] ?`, type: "qcm", options: [r`dans le bloc [[if L[i] == x]]`, r`avant la boucle [[for]]`, r`elle n'existe pas dans la fonction`, r`après la boucle [[for]], au même niveau qu'elle`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Rôle du [[return -1]] final`, prompt: r`Dans la fonction [[position(L, x)]], où se trouve l'instruction [[return -1]] ?`, type: "qcm", options: [r`dans le bloc [[if L[i] == x]]`, r`avant la boucle [[for]]`, r`elle n'existe pas dans la fonction`, r`après la boucle [[for]], au même niveau qu'elle`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
     { title: r`Analyser la recherche linéaire`, prompt: r`On considère la fonction [[position(L, x)]] suivante :
 [code]
 def position(L, x):
@@ -3105,7 +3105,7 @@ def position(L, x):
             return i
     return -1
 [/code]
-Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[position([6, 2, 9], 9)]] vaut $2$.`, r`[[position([6, 2, 9], 4)]] vaut $-1$.`, r`La fonction s'arrête dès la première occurrence de $x$ trouvée.`, r`La boucle se poursuit toujours jusqu'au bout de la liste, même si $x$ est trouvé au début.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[position([6, 2, 9], 9)]] vaut $2$.`, r`[[position([6, 2, 9], 4)]] vaut $-1$.`, r`La fonction s'arrête dès la première occurrence de $x$ trouvée.`, r`La boucle se poursuit toujours jusqu'au bout de la liste, même si $x$ est trouvé au début.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Position de $12$ dans les entiers de $5$ à $14$`, prompt: r`On considère la liste $L=\operatorname{list}(\operatorname{range}(5,15))$, qui contient les entiers de $5$ à $14$. Quelle valeur renvoie l'appel [[position(L, 12)]] ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
     { title: r`Deux recherches dans $[2,5,8]$`, prompt: r`On exécute le programme suivant :
 [code]
@@ -3118,7 +3118,7 @@ def position(L, x):
 print(position([2, 5, 8], 5), position([2, 5, 8], 7))
 [/code]
 Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[1 -1]]`, r`[[1 2]]`, r`[[2 -1]]`, r`[[-1 1]]`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Déplacer [[return i]] après la boucle`, prompt: r`Vrai ou faux : dans la fonction [[position(L, x)]], pour une liste $L$ non vide, on peut déplacer l'instruction [[return i]] après la boucle [[for]] sans modifier le résultat renvoyé.`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 3 },
+    { title: r`Déplacer [[return i]] après la boucle`, prompt: r`Vrai ou faux : dans la fonction [[position(L, x)]], pour une liste $L$ non vide, on peut déplacer l'instruction [[return i]] après la boucle [[for]] sans modifier le résultat renvoyé.`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 4 },
     { title: r`Compter les comparaisons pour $x=5$ absent`, prompt: r`On exécute le programme suivant pour rechercher $x=5$ dans la liste $L=[4,7,2,9]$ :
 [code]
 def position(L, x):
@@ -3127,8 +3127,8 @@ def position(L, x):
             return i
     return -1
 [/code]
-Combien de comparaisons [[L[i] == x]] sont-elles effectuées avant d'atteindre [[return -1]] ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
-    { title: r`Comparer [[position]] et [[L.index]]`, prompt: r`On compare la fonction [[position(L, x)]] à la méthode native [[L.index(x)]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[L.index(x)]] lève une [[ValueError]] si $x$ n'est pas dans $L$.`, r`La fonction [[position(L, x)]] renvoie $-1$ au lieu de lever une erreur lorsque $x$ est absent.`, r`[[L.index(x)]] renvoie l'indice de la première occurrence de $x$.`, r`La fonction [[position(L, x)]] renvoie [[None]] lorsque $x$ est absent.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+Combien de comparaisons [[L[i] == x]] sont-elles effectuées avant d'atteindre [[return -1]] ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Comparer [[position]] et [[L.index]]`, prompt: r`On compare la fonction [[position(L, x)]] à la méthode native [[L.index(x)]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[L.index(x)]] lève une [[ValueError]] si $x$ n'est pas dans $L$.`, r`La fonction [[position(L, x)]] renvoie $-1$ au lieu de lever une erreur lorsque $x$ est absent.`, r`[[L.index(x)]] renvoie l'indice de la première occurrence de $x$.`, r`La fonction [[position(L, x)]] renvoie [[None]] lorsque $x$ est absent.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Position de $11$ dans $[6,11,4,9,11,2]$`, prompt: r`On considère la liste $L=[6,11,4,9,11,2]$. Quelle valeur renvoie l'appel [[position(L, 11)]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
     { title: r`[[return -1]] trop indenté dans la boucle`, prompt: r`On exécute le programme suivant :
 [code]
@@ -3140,8 +3140,8 @@ def position_bug(L, x):
 
 print(position_bug([12, 8, 17, 14], 17))
 [/code]
-Quelle valeur est affichée ?`, type: "qcm", options: [r`$2$`, r`$-1$`, r`$0$`, r`$17$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Recherche de $5$ dans $[4,7,2]$`, prompt: r`Vrai ou faux : l'appel [[position([4, 7, 2], 5)]] renvoie $-1$, valeur qui signale l'absence de $5$ dans la liste.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "qcm", options: [r`$2$`, r`$-1$`, r`$0$`, r`$17$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Recherche de $5$ dans $[4,7,2]$`, prompt: r`Vrai ou faux : l'appel [[position([4, 7, 2], 5)]] renvoie $-1$, valeur qui signale l'absence de $5$ dans la liste.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 5 },
     { title: r`Recherche avec une boucle [[while]]`, prompt: r`On exécute le programme suivant, où $L=[5,2,9,2]$ et $x=2$ :
 [code]
 def position_while(L, x):
@@ -3152,8 +3152,8 @@ def position_while(L, x):
         return -1
     return i
 [/code]
-Quelle valeur renvoie l'appel [[position_while(L, x)]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
-    { title: r`Synthèse sur la recherche linéaire`, prompt: r`On considère la fonction [[position(L, x)]] de recherche linéaire d'une valeur $x$ dans une liste $L$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Au pire, la fonction effectue $n$ comparaisons pour une liste de longueur $n$.`, r`Sur la liste vide $L=[]$, la fonction [[position(L, 5)]] renvoie $-1$.`, r`Le [[return i]] placé dans la boucle interrompt immédiatement la fonction.`, r`La fonction renvoie l'indice de la dernière occurrence de $x$ dans $L$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+Quelle valeur renvoie l'appel [[position_while(L, x)]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+    { title: r`Synthèse sur la recherche linéaire`, prompt: r`On considère la fonction [[position(L, x)]] de recherche linéaire d'une valeur $x$ dans une liste $L$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Au pire, la fonction effectue $n$ comparaisons pour une liste de longueur $n$.`, r`Sur la liste vide $L=[]$, la fonction [[position(L, 5)]] renvoie $-1$.`, r`Le [[return i]] placé dans la boucle interrompt immédiatement la fonction.`, r`La fonction renvoie l'indice de la dernière occurrence de $x$ dans $L$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
   "2nde-python-p7-s5": [
     { title: r`Compter les occurrences de $3$ dans $[3,7,3,5,3]$`, prompt: r`On considère la liste $L=[3,7,3,5,3]$ et la fonction suivante :
@@ -3169,11 +3169,11 @@ Quelle valeur renvoie l'appel [[occurrences(L, 3)]] ?`, type: "numeric", answer:
     { title: r`Occurrences de $2$ dans $[1,2,2,4]$`, prompt: r`Vrai ou faux : pour la liste $L=[1,2,2,4]$, la fonction [[occurrences(L, 2)]] renvoie $2$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 1 },
     { title: r`Valeur renvoyée si $x$ n'apparaît jamais`, prompt: r`Que renvoie la fonction [[occurrences(L, x)]] lorsque la valeur $x$ n'apparaît aucune fois dans la liste $L$ ?`, type: "qcm", options: [r`$1$`, r`$-1$`, r`$0$`, r`$\operatorname{len}(L)$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Compter les occurrences de $8$`, prompt: r`On considère la liste $L=[8,5,8,8,2,8]$. Quelle valeur renvoie l'appel [[occurrences(L, 8)]] ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
-    { title: r`Initialisation du compteur d'occurrences`, prompt: r`Dans la fonction [[occurrences(L, x)]], quelle valeur faut-il donner au compteur $c$ avant la boucle pour compter correctement les occurrences de $x$ ?`, type: "qcm", options: [r`[[c = 0]]`, r`[[c = 1]]`, r`[[c = x]]`, r`[[c = len(L)]]`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Initialisation du compteur d'occurrences`, prompt: r`Dans la fonction [[occurrences(L, x)]], quelle valeur faut-il donner au compteur $c$ avant la boucle pour compter correctement les occurrences de $x$ ?`, type: "qcm", options: [r`[[c = 0]]`, r`[[c = 1]]`, r`[[c = x]]`, r`[[c = len(L)]]`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Occurrences de $-2$ dans $[-2,5,-2,0,-2]$`, prompt: r`On considère la liste $L=[-2,5,-2,0,-2]$. Quelle valeur renvoie l'appel [[occurrences(L, -2)]] ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
     { title: r`Occurrences de $7$ dans $[7,7]$`, prompt: r`Vrai ou faux : pour la liste $L=[7,7]$, la fonction [[occurrences(L, 7)]] renvoie $2$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
     { title: r`Occurrences de $12$ dans $[12,8,12,14,12,9]$`, prompt: r`On considère la liste $L=[12,8,12,14,12,9]$. Quelle valeur renvoie l'appel [[occurrences(L, 12)]] ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
-    { title: r`Pourquoi [[return c]] est placé après la boucle`, prompt: r`Dans la fonction [[occurrences(L, x)]], pourquoi l'instruction [[return c]] doit-elle être placée après la boucle [[for]] ?`, type: "qcm", options: [r`Parce que Python l'exige obligatoirement dans toute fonction.`, r`Parce qu'un [[return]] placé dans la boucle arrêterait la fonction dès le premier tour, avant de compter toutes les occurrences.`, r`Pour éviter une erreur [[IndexError]] sur la liste $L$.`, r`Pour convertir le compteur $c$ en [[float]].`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Pourquoi [[return c]] est placé après la boucle`, prompt: r`Dans la fonction [[occurrences(L, x)]], pourquoi l'instruction [[return c]] doit-elle être placée après la boucle [[for]] ?`, type: "qcm", options: [r`Parce que Python l'exige obligatoirement dans toute fonction.`, r`Parce qu'un [[return]] placé dans la boucle arrêterait la fonction dès le premier tour, avant de compter toutes les occurrences.`, r`Pour éviter une erreur [[IndexError]] sur la liste $L$.`, r`Pour convertir le compteur $c$ en [[float]].`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
     { title: r`Analyser la fonction [[occurrences]]`, prompt: r`On considère la fonction suivante :
 [code]
 def occurrences(L, x):
@@ -3183,7 +3183,7 @@ def occurrences(L, x):
             c = c + 1
     return c
 [/code]
-Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[occurrences([1, 4, 1, 1], 1)]] renvoie $3$.`, r`Pour une liste de longueur $n$, la boucle effectue $n$ tours.`, r`[[occurrences([5, 5, 7], 9)]] renvoie $0$.`, r`Si $x$ apparaît une seule fois dans $L$, la fonction renvoie $0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[occurrences([1, 4, 1, 1], 1)]] renvoie $3$.`, r`Pour une liste de longueur $n$, la boucle effectue $n$ tours.`, r`[[occurrences([5, 5, 7], 9)]] renvoie $0$.`, r`Si $x$ apparaît une seule fois dans $L$, la fonction renvoie $0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Occurrences de $7$ dans les entiers de $1$ à $10$`, prompt: r`On considère la liste $L=\operatorname{list}(\operatorname{range}(1,11))$, qui contient les entiers de $1$ à $10$. Quelle valeur renvoie l'appel [[occurrences(L, 7)]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
     { title: r`Deux comptages pour $L=[2,3,2]$`, prompt: r`On exécute le programme suivant, où la liste $L=[2,3,2]$ :
 [code]
@@ -3197,7 +3197,7 @@ def occurrences(L, x):
 print(occurrences([2, 3, 2], 2), occurrences([2, 3, 2], 5))
 [/code]
 Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[2 0]]`, r`[[2 1]]`, r`[[0 2]]`, r`[[1 2]]`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Même nombre de $1$ et de $2$ dans $[1,2,1,2]$`, prompt: r`Vrai ou faux : pour la liste $L=[1,2,1,2]$, les appels [[occurrences(L, 1)]] et [[occurrences(L, 2)]] renvoient le même résultat, égal à $2$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 3 },
+    { title: r`Même nombre de $1$ et de $2$ dans $[1,2,1,2]$`, prompt: r`Vrai ou faux : pour la liste $L=[1,2,1,2]$, les appels [[occurrences(L, 1)]] et [[occurrences(L, 2)]] renvoient le même résultat, égal à $2$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
     { title: r`Compter les occurrences du premier élément`, prompt: r`On exécute le programme suivant, où la liste $L=[4,7,4,9,4]$ :
 [code]
 L = [4, 7, 4, 9, 4]
@@ -3207,8 +3207,8 @@ for y in L:
         c = c + 1
 print(c)
 [/code]
-Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
-    { title: r`Comparer [[occurrences]] et la méthode [[count]]`, prompt: r`On compare la fonction [[occurrences(L, x)]] à la méthode native [[L.count(x)]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[occurrences([1, 2, 1], 1)]] vaut $2$.`, r`[[L.count(x)]] renvoie le nombre d'occurrences de $x$ dans $L$ sans lever d'erreur si $x$ est absent.`, r`Si $x$ est absent de $L$, la fonction [[occurrences(L, x)]] renvoie $0$.`, r`Si $x$ est absent de $L$, la fonction [[occurrences(L, x)]] renvoie $-1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Comparer [[occurrences]] et la méthode [[count]]`, prompt: r`On compare la fonction [[occurrences(L, x)]] à la méthode native [[L.count(x)]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[occurrences([1, 2, 1], 1)]] vaut $2$.`, r`[[L.count(x)]] renvoie le nombre d'occurrences de $x$ dans $L$ sans lever d'erreur si $x$ est absent.`, r`Si $x$ est absent de $L$, la fonction [[occurrences(L, x)]] renvoie $0$.`, r`Si $x$ est absent de $L$, la fonction [[occurrences(L, x)]] renvoie $-1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Occurrences de $11$ dans $[11,4,11,7,11,4,11]$`, prompt: r`On considère la liste $L=[11,4,11,7,11,4,11]$. Quelle valeur renvoie l'appel [[occurrences(L, 11)]] ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
     { title: r`[[return c]] placé dans le bloc [[if]]`, prompt: r`On exécute le programme suivant pour $x=3$ :
 [code]
@@ -3222,8 +3222,8 @@ def occurrences_bug(L, x):
 
 print(occurrences_bug([3, 5, 3, 3], 3))
 [/code]
-Quelle valeur est affichée ?`, type: "qcm", options: [r`$3$`, r`$1$`, r`$0$`, r`$2$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Occurrences dans la liste vide $[]$`, prompt: r`Vrai ou faux : pour la liste vide $L=[]$ et $x=5$, la fonction [[occurrences(L, x)]] renvoie $0$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "qcm", options: [r`$3$`, r`$1$`, r`$0$`, r`$2$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Occurrences dans la liste vide $[]$`, prompt: r`Vrai ou faux : pour la liste vide $L=[]$ et $x=5$, la fonction [[occurrences(L, x)]] renvoie $0$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 5 },
     { title: r`Compter les occurrences du maximum`, prompt: r`On exécute le programme suivant sur la liste $L=[3,7,5,7,2,7]$ :
 [code]
 L = [3, 7, 5, 7, 2, 7]
@@ -3237,8 +3237,8 @@ for x in L:
         c = c + 1
 print(c)
 [/code]
-Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
-    { title: r`Synthèse sur le comptage d'occurrences`, prompt: r`On considère la fonction [[occurrences(L, x)]] qui compte les occurrences de $x$ dans une liste $L$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour une liste de longueur $n$, la boucle effectue exactement $n$ tours.`, r`Sur la liste vide $L=[]$, la fonction [[occurrences(L, 4)]] renvoie $0$.`, r`La fonction ne modifie pas la liste $L$.`, r`La fonction renvoie l'indice de la première occurrence de $x$ dans $L$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
+    { title: r`Synthèse sur le comptage d'occurrences`, prompt: r`On considère la fonction [[occurrences(L, x)]] qui compte les occurrences de $x$ dans une liste $L$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour une liste de longueur $n$, la boucle effectue exactement $n$ tours.`, r`Sur la liste vide $L=[]$, la fonction [[occurrences(L, 4)]] renvoie $0$.`, r`La fonction ne modifie pas la liste $L$.`, r`La fonction renvoie l'indice de la première occurrence de $x$ dans $L$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
   "2nde-python-p7-s6": [
     { title: r`$91$ est-il divisible par $7$ ?`, prompt: r`Vrai ou faux : l'entier $91$ est divisible par $7$, car on peut écrire $91=7\times 13$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 1 },
@@ -3250,17 +3250,17 @@ def est_divisible(a, b):
 [/code]
 Que renvoie l'appel [[est_divisible(92, 7)]] ?`, type: "qcm", options: [r`[[True]]`, r`[[False]]`, r`$1$`, r`$13$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Quotient de $84$ par $7$`, prompt: r`L'entier $84$ est divisible par $7$. Quel entier renvoie l'expression [[84 // 7]], c'est-à-dire le quotient de $84$ par $7$ ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 1 },
-    { title: r`Condition de divisibilité en Python`, prompt: r`Pour deux entiers $a$ et $b$ avec $b\ne 0$, quelle expression Python est vraie si et seulement si $a$ est divisible par $b$ ?`, type: "qcm", options: [r`[[a // b == 0]]`, r`[[a % b == 1]]`, r`[[a % b == 0]]`, r`[[a + b == 0]]`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Condition de divisibilité en Python`, prompt: r`Pour deux entiers $a$ et $b$ avec $b\ne 0$, quelle expression Python est vraie si et seulement si $a$ est divisible par $b$ ?`, type: "qcm", options: [r`[[a // b == 0]]`, r`[[a % b == 1]]`, r`[[a % b == 0]]`, r`[[a + b == 0]]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Reste de $156$ divisé par $12$`, prompt: r`On considère les entiers $a=156$ et $b=12$. Quel entier renvoie l'expression [[a % b]] ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
     { title: r`Divisibilité par $6$ et par $2$, $3$`, prompt: r`Vrai ou faux : si un entier $a$ est divisible par $6$, alors $a$ est divisible par $2$ et par $3$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
     { title: r`Plus grand multiple de $6$ inférieur à $40$`, prompt: r`Quel est le plus grand entier naturel $d\le 40$ qui soit divisible par $6$ ?`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 2 },
-    { title: r`Divisibilité par $6$ équivalente à $2$ et $3$`, prompt: r`Pour un entier $a$, à quelle condition l'expression $a \equiv 0 \pmod 6$ est-elle équivalente ?`, type: "qcm", options: [r`$a$ est divisible par $2$ et par $3$.`, r`$a$ est divisible par $2$ ou par $3$.`, r`$a$ est divisible par $12$.`, r`$a$ est divisible par $5$.`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Divisibilité par $6$ équivalente à $2$ et $3$`, prompt: r`Pour un entier $a$, à quelle condition l'expression $a \equiv 0 \pmod 6$ est-elle équivalente ?`, type: "qcm", options: [r`$a$ est divisible par $2$ et par $3$.`, r`$a$ est divisible par $2$ ou par $3$.`, r`$a$ est divisible par $12$.`, r`$a$ est divisible par $5$.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Analyser la fonction [[est_divisible]]`, prompt: r`On considère la fonction suivante :
 [code]
 def est_divisible(a, b):
     return a % b == 0
 [/code]
-Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[est_divisible(91, 7)]] renvoie [[True]].`, r`[[est_divisible(92, 7)]] renvoie [[False]].`, r`[[est_divisible(0, 4)]] renvoie [[True]].`, r`[[est_divisible(4, 0)]] renvoie [[False]].`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[est_divisible(91, 7)]] renvoie [[True]].`, r`[[est_divisible(92, 7)]] renvoie [[False]].`, r`[[est_divisible(0, 4)]] renvoie [[True]].`, r`[[est_divisible(4, 0)]] renvoie [[False]].`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Reste de $4\,872$ divisé par $9$`, prompt: r`On considère l'entier $N=4\,872$. Quel est le reste de la division euclidienne de $N$ par $9$, c'est-à-dire la valeur de $N\bmod 9$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
     { title: r`Deux tests de divisibilité pour $45$`, prompt: r`On exécute le programme suivant :
 [code]
@@ -3270,9 +3270,9 @@ def est_divisible(a, b):
 print(est_divisible(45, 9), est_divisible(45, 6))
 [/code]
 Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[True True]]`, r`[[False False]]`, r`[[False True]]`, r`[[True False]]`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Divisibilité de $0$ par $5$`, prompt: r`Vrai ou faux : l'entier $0$ est divisible par $5$, car $0=5\times 0$ et $0\bmod 5=0$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 3 },
-    { title: r`Multiples de $4$ entre $1$ et $20$`, prompt: r`Combien d'entiers compris entre $1$ et $20$ inclus sont divisibles par $4$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
-    { title: r`Analyser les cas limites de [[est_divisible]]`, prompt: r`On considère la fonction [[est_divisible(a, b)]] définie par [[return a % b == 0]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`L'appel [[est_divisible(10, 0)]] lève une [[ZeroDivisionError]].`, r`Pour $a=-9$ et $b=3$, [[est_divisible(a, b)]] renvoie [[True]].`, r`Lorsque $b\ne 0$, la condition [[a % b == 0]] est équivalente à « $b$ divise $a$ ».`, r`La fonction renvoie toujours le reste de la division de $a$ par $b$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Divisibilité de $0$ par $5$`, prompt: r`Vrai ou faux : l'entier $0$ est divisible par $5$, car $0=5\times 0$ et $0\bmod 5=0$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+    { title: r`Multiples de $4$ entre $1$ et $20$`, prompt: r`Combien d'entiers compris entre $1$ et $20$ inclus sont divisibles par $4$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Analyser les cas limites de [[est_divisible]]`, prompt: r`On considère la fonction [[est_divisible(a, b)]] définie par [[return a % b == 0]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`L'appel [[est_divisible(10, 0)]] lève une [[ZeroDivisionError]].`, r`Pour $a=-9$ et $b=3$, [[est_divisible(a, b)]] renvoie [[True]].`, r`Lorsque $b\ne 0$, la condition [[a % b == 0]] est équivalente à « $b$ divise $a$ ».`, r`La fonction renvoie toujours le reste de la division de $a$ par $b$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Nombres divisibles par $6$ et par $8$`, prompt: r`Combien d'entiers de $1$ à $100$ inclus sont divisibles à la fois par $6$ et par $8$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
     { title: r`Confusion entre division et divisibilité`, prompt: r`On exécute le programme suivant :
 [code]
@@ -3281,10 +3281,10 @@ def est_divisible(a, b):
 
 print(est_divisible(91, 7), est_divisible(7, 91))
 [/code]
-Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[True False]]`, r`[[False True]]`, r`[[True True]]`, r`[[False False]]`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Définition par le reste nul`, prompt: r`Vrai ou faux : pour deux entiers $a$ et $b$ avec $b\ne 0$, l'entier $a$ est divisible par $b$ si et seulement si le reste de la division euclidienne de $a$ par $b$ est nul.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
-    { title: r`Reste de $N+2$ modulo $7$`, prompt: r`Un entier $N$ vérifie $N\bmod 7=5$. Quel est le reste de la division euclidienne de $N+2$ par $7$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 4 },
-    { title: r`Synthèse sur la divisibilité`, prompt: r`On considère la fonction [[est_divisible(a, b)]] définie par [[a % b == 0]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[est_divisible(0, 7)]] renvoie [[True]].`, r`[[est_divisible(7, 0)]] lève une [[ZeroDivisionError]].`, r`Un entier divisible par $4$ et par $3$ est divisible par $12$.`, r`Pour tous entiers $a$ et $b$ non nuls, $a\bmod b=0$ équivaut à $b\bmod a=0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[True False]]`, r`[[False True]]`, r`[[True True]]`, r`[[False False]]`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Définition par le reste nul`, prompt: r`Vrai ou faux : pour deux entiers $a$ et $b$ avec $b\ne 0$, l'entier $a$ est divisible par $b$ si et seulement si le reste de la division euclidienne de $a$ par $b$ est nul.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 5 },
+    { title: r`Reste de $N+2$ modulo $7$`, prompt: r`Un entier $N$ vérifie $N\bmod 7=5$. Quel est le reste de la division euclidienne de $N+2$ par $7$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 6 },
+    { title: r`Synthèse sur la divisibilité`, prompt: r`On considère la fonction [[est_divisible(a, b)]] définie par [[a % b == 0]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[est_divisible(0, 7)]] renvoie [[True]].`, r`[[est_divisible(7, 0)]] lève une [[ZeroDivisionError]].`, r`Un entier divisible par $4$ et par $3$ est divisible par $12$.`, r`Pour tous entiers $a$ et $b$ non nuls, $a\bmod b=0$ équivaut à $b\bmod a=0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
   "2nde-python-p7-s7": [
     { title: r`Nombre de diviseurs de $12$`, prompt: r`On considère la fonction suivante et l'entier $n=12$ :
@@ -3310,12 +3310,12 @@ def est_premier(n):
 [/code]
 Que renvoie l'appel [[est_premier(1)]] ?`, type: "qcm", options: [r`$1$`, r`[[None]]`, r`[[False]]`, r`[[True]]`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Nombre de diviseurs de $7$`, prompt: r`Combien de diviseurs positifs possède l'entier $7$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
-    { title: r`Caractérisation d'un nombre premier`, prompt: r`Parmi les affirmations suivantes, laquelle caractérise un nombre premier $n\ge 2$ ?`, type: "qcm", options: [r`$n$ possède au moins deux diviseurs.`, r`$n$ possède exactement un diviseur.`, r`$n$ est impair.`, r`$n$ possède exactement deux diviseurs : $1$ et $n$.`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Caractérisation d'un nombre premier`, prompt: r`Parmi les affirmations suivantes, laquelle caractérise un nombre premier $n\ge 2$ ?`, type: "qcm", options: [r`$n$ possède au moins deux diviseurs.`, r`$n$ possède exactement un diviseur.`, r`$n$ est impair.`, r`$n$ possède exactement deux diviseurs : $1$ et $n$.`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
     { title: r`Somme des diviseurs de $8$`, prompt: r`On considère la liste des diviseurs positifs de $8$. Quelle est la somme de tous les éléments de cette liste ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 2 },
     { title: r`$1$ est-il un nombre premier ?`, prompt: r`Vrai ou faux : l'entier $1$ n'est pas un nombre premier, et la fonction [[est_premier(1)]] renvoie [[False]].`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
     { title: r`Nombre de diviseurs de $36$`, prompt: r`On considère la fonction [[diviseurs(n)]] qui renvoie la liste de tous les diviseurs positifs de $n$. Combien d'éléments contient la liste [[diviseurs(36)]] ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 2 },
-    { title: r`Valeur de [[est_premier(2)]]`, prompt: r`Que renvoie la fonction [[est_premier(n)]] ci-dessus pour $n=2$, sachant que la boucle [[for d in range(2, n)]] ne s'exécute aucun tour ?`, type: "qcm", options: [r`[[True]]`, r`[[False]]`, r`[[None]]`, r`$2$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Analyser les fonctions de diviseurs et de primalité`, prompt: r`On considère les fonctions [[diviseurs(n)]] et [[est_premier(n)]] définies dans le cours, pour un entier $n\ge 1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[diviseurs(6)]] renvoie la liste $[1,2,3,6]$.`, r`[[est_premier(6)]] renvoie [[False]].`, r`[[est_premier(13)]] renvoie [[True]].`, r`La liste [[diviseurs(n)]] contient toujours $0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Valeur de [[est_premier(2)]]`, prompt: r`Que renvoie la fonction [[est_premier(n)]] ci-dessus pour $n=2$, sachant que la boucle [[for d in range(2, n)]] ne s'exécute aucun tour ?`, type: "qcm", options: [r`[[True]]`, r`[[False]]`, r`[[None]]`, r`$2$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Analyser les fonctions de diviseurs et de primalité`, prompt: r`On considère les fonctions [[diviseurs(n)]] et [[est_premier(n)]] définies dans le cours, pour un entier $n\ge 1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[diviseurs(6)]] renvoie la liste $[1,2,3,6]$.`, r`[[est_premier(6)]] renvoie [[False]].`, r`[[est_premier(13)]] renvoie [[True]].`, r`La liste [[diviseurs(n)]] contient toujours $0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Nombres premiers entre $1$ et $20$`, prompt: r`Combien de nombres premiers y a-t-il parmi les entiers de $1$ à $20$ inclus ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 3 },
     { title: r`Trois appels à [[est_premier]]`, prompt: r`On exécute le programme suivant :
 [code]
@@ -3330,9 +3330,9 @@ def est_premier(n):
 print(est_premier(1), est_premier(2), est_premier(9))
 [/code]
 Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[True True False]]`, r`[[False True False]]`, r`[[False True True]]`, r`[[False False False]]`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Boucle vide de [[range(2, 2)]]`, prompt: r`Vrai ou faux : pour $n=2$, la boucle [[range(2, 2)]] est vide, la fonction [[est_premier(2)]] ne trouve aucun diviseur $d$ tel que $n\bmod d=0$ et renvoie donc [[True]].`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 3 },
-    { title: r`Plus petit nombre premier supérieur à $20$`, prompt: r`Quel est le plus petit nombre premier strictement supérieur à $20$ ?`, type: "numeric", answer: { type: "numeric", value: 23 }, difficulty: 3 },
-    { title: r`Amélioration du test de primalité par $\sqrt{n}$`, prompt: r`Pour accélérer le test de primalité d'un entier $n\ge 2$, on ne teste que les diviseurs $d$ tels que $2\le d\le\sqrt{n}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $n$ est composé, il possède un diviseur $d$ vérifiant $2\le d\le\sqrt{n}$.`, r`Il suffit de tester les diviseurs jusqu'à $\sqrt{n}$ pour décider si $n$ est premier.`, r`Pour $n=97$, il suffit de tester les diviseurs $d$ de $2$ à $9$, car $\sqrt{97}<10$.`, r`Le test limité à $\sqrt{n}$ déclare premier le nombre composé $49$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Boucle vide de [[range(2, 2)]]`, prompt: r`Vrai ou faux : pour $n=2$, la boucle [[range(2, 2)]] est vide, la fonction [[est_premier(2)]] ne trouve aucun diviseur $d$ tel que $n\bmod d=0$ et renvoie donc [[True]].`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+    { title: r`Plus petit nombre premier supérieur à $20$`, prompt: r`Quel est le plus petit nombre premier strictement supérieur à $20$ ?`, type: "numeric", answer: { type: "numeric", value: 23 }, difficulty: 4 },
+    { title: r`Amélioration du test de primalité par $\sqrt{n}$`, prompt: r`Pour accélérer le test de primalité d'un entier $n\ge 2$, on ne teste que les diviseurs $d$ tels que $2\le d\le\sqrt{n}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $n$ est composé, il possède un diviseur $d$ vérifiant $2\le d\le\sqrt{n}$.`, r`Il suffit de tester les diviseurs jusqu'à $\sqrt{n}$ pour décider si $n$ est premier.`, r`Pour $n=97$, il suffit de tester les diviseurs $d$ de $2$ à $9$, car $\sqrt{97}<10$.`, r`Le test limité à $\sqrt{n}$ déclare premier le nombre composé $49$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Nombre de diviseurs de $N=2^3\times 3^2$`, prompt: r`On considère l'entier $N=2^3\times 3^2=72$. Combien de diviseurs positifs possède $N$ ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 4 },
     { title: r`Oubli du test $n<2$`, prompt: r`On exécute le programme suivant :
 [code]
@@ -3344,8 +3344,8 @@ def est_premier_bug(n):
 
 print(est_premier_bug(1))
 [/code]
-Quelle valeur est affichée ?`, type: "qcm", options: [r`[[True]]`, r`[[False]]`, r`$1$`, r`[[None]]`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Diviseurs $1$ et $n$ de la liste [[diviseurs]]`, prompt: r`Vrai ou faux : pour tout entier $n\ge 1$, la liste [[diviseurs(n)]] contient au moins les éléments $1$ et $n$ (elle commence par $1$ et se termine par $n$).`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "qcm", options: [r`[[True]]`, r`[[False]]`, r`$1$`, r`[[None]]`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Diviseurs $1$ et $n$ de la liste [[diviseurs]]`, prompt: r`Vrai ou faux : pour tout entier $n\ge 1$, la liste [[diviseurs(n)]] contient au moins les éléments $1$ et $n$ (elle commence par $1$ et se termine par $n$).`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 5 },
     { title: r`Compter les nombres premiers d'une liste`, prompt: r`On exécute le programme suivant sur la liste $L=[4,7,9,11,12,13]$ :
 [code]
 def est_premier(n):
@@ -3363,8 +3363,8 @@ for x in L:
         c = c + 1
 print(c)
 [/code]
-Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
-    { title: r`Synthèse sur les diviseurs et la primalité`, prompt: r`On considère les fonctions [[diviseurs(n)]] et [[est_premier(n)]] du cours. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[diviseurs(1)]] renvoie la liste $[1]$.`, r`[[est_premier(0)]] renvoie [[False]].`, r`Pour un nombre premier $n\ge 3$, le test naïf effectue $n-2$ divisions.`, r`Tout entier impair est un nombre premier.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
+    { title: r`Synthèse sur les diviseurs et la primalité`, prompt: r`On considère les fonctions [[diviseurs(n)]] et [[est_premier(n)]] du cours. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`[[diviseurs(1)]] renvoie la liste $[1]$.`, r`[[est_premier(0)]] renvoie [[False]].`, r`Pour un nombre premier $n\ge 3$, le test naïf effectue $n-2$ divisions.`, r`Tout entier impair est un nombre premier.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
   "2nde-python-p7-s8": [
     { title: r`Valeur de $a$ après $10$ tours`, prompt: r`On considère la suite de Fibonacci définie par $F_0=0$, $F_1=1$ et $F_{n+2}=F_{n+1}+F_n$. On exécute le programme suivant :
@@ -3378,7 +3378,7 @@ Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", valu
     { title: r`Les deux premiers termes $F_0=0$ et $F_1=1$`, prompt: r`Vrai ou faux : les deux premiers termes de la suite de Fibonacci utilisés dans le programme sont $F_0=0$ et $F_1=1$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 1 },
     { title: r`Effet d'un tour d'affectation simultanée`, prompt: r`On part de $a=0$ et $b=1$. Quelles sont les valeurs de $a$ et $b$ après l'instruction [[a, b = b, a + b]] ?`, type: "qcm", options: [r`$a=1$ et $b=0$`, r`$a=1$ et $b=1$`, r`$a=0$ et $b=1$`, r`$a=1$ et $b=2$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Terme $F_6$ de la suite de Fibonacci`, prompt: r`On note $F_0=0$, $F_1=1$ et $F_{n+2}=F_{n+1}+F_n$ pour tout $n\ge 0$. Quelle est la valeur de $F_6$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 1 },
-    { title: r`Rôle de l'affectation simultanée`, prompt: r`Dans le programme de Fibonacci, quel est l'effet de l'instruction $a,b=b,a+b$ ?`, type: "qcm", options: [r`Elle échange simplement les valeurs de $a$ et $b$.`, r`Elle affecte $b$ à $a$, puis calcule $a+b$ avec la nouvelle valeur de $a$.`, r`Elle calcule $b$ et $a+b$ avec les anciennes valeurs, puis affecte simultanément le premier résultat à $a$ et le second à $b$.`, r`Elle remplace $a$ et $b$ par leur moyenne.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Rôle de l'affectation simultanée`, prompt: r`Dans le programme de Fibonacci, quel est l'effet de l'instruction $a,b=b,a+b$ ?`, type: "qcm", options: [r`Elle échange simplement les valeurs de $a$ et $b$.`, r`Elle affecte $b$ à $a$, puis calcule $a+b$ avec la nouvelle valeur de $a$.`, r`Elle calcule $b$ et $a+b$ avec les anciennes valeurs, puis affecte simultanément le premier résultat à $a$ et le second à $b$.`, r`Elle remplace $a$ et $b$ par leur moyenne.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Valeur de $a$ après $7$ tours`, prompt: r`On exécute le programme suivant, avec $F_0=0$ et $F_1=1$ :
 [code]
 a, b = 0, 1
@@ -3396,14 +3396,14 @@ for i in range(5):
     a, b = b, a + b
 print(a, b)
 [/code]
-Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[3 5]]`, r`[[5 13]]`, r`[[8 13]]`, r`[[5 8]]`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[3 5]]`, r`[[5 13]]`, r`[[8 13]]`, r`[[5 8]]`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
     { title: r`Analyser le programme de Fibonacci`, prompt: r`On considère le programme suivant :
 [code]
 a, b = 0, 1
 for i in range(3):
     a, b = b, a + b
 [/code]
-Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`À la fin de l'exécution, $a=2$.`, r`À chaque tour, la nouvelle valeur de $b$ est la somme des anciennes valeurs de $a$ et de $b$.`, r`L'initialisation $a=0$, $b=1$ correspond aux termes $F_0$ et $F_1$.`, r`Remplacer l'affectation simultanée par [[a = b]] puis [[b = a + b]] donne exactement le même résultat.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`À la fin de l'exécution, $a=2$.`, r`À chaque tour, la nouvelle valeur de $b$ est la somme des anciennes valeurs de $a$ et de $b$.`, r`L'initialisation $a=0$, $b=1$ correspond aux termes $F_0$ et $F_1$.`, r`Remplacer l'affectation simultanée par [[a = b]] puis [[b = a + b]] donne exactement le même résultat.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Somme des termes $F_0$ à $F_9$`, prompt: r`On considère la suite de Fibonacci $F_0=0$, $F_1=1$, $F_{n+2}=F_{n+1}+F_n$. Quelle est la somme $F_0+F_1+\cdots+F_9$ des dix premiers termes ?`, type: "numeric", answer: { type: "numeric", value: 88 }, difficulty: 3 },
     { title: r`Valeur de $b$ après $4$ tours`, prompt: r`On exécute le programme suivant :
 [code]
@@ -3413,9 +3413,9 @@ for i in range(4):
 print(b)
 [/code]
 Quelle valeur est affichée ?`, type: "qcm", options: [r`$5$`, r`$3$`, r`$8$`, r`$2$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Invariant $a=F_n$ et $b=F_{n+1}$`, prompt: r`Vrai ou faux : dans le programme de Fibonacci, après $n$ tours de boucle, la variable $a$ vaut $F_n$ et la variable $b$ vaut $F_{n+1}$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 3 },
-    { title: r`Nombre de tours pour obtenir $a=21$`, prompt: r`Dans le programme [[a, b = 0, 1]] suivi de $k$ tours de [[a, b = b, a + b]], combien de tours $k$ faut-il pour que $a$ vaille $21$, c'est-à-dire $F_8$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 3 },
-    { title: r`Affectation simultanée et version séquentielle`, prompt: r`On compare l'affectation simultanée $a,b=b,a+b$ à la version séquentielle [[a = b]] suivie de [[b = a + b]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Avec l'affectation simultanée, après $4$ tours on a $a=3$ et $b=5$.`, r`Avec la version séquentielle, après $4$ tours on obtient $a=8$ et $b=16$.`, r`Les deux versions donnent toujours le même résultat.`, r`L'affectation simultanée évalue d'abord $b$ et $a+b$ avec les anciennes valeurs avant de modifier $a$ et $b$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Invariant $a=F_n$ et $b=F_{n+1}$`, prompt: r`Vrai ou faux : dans le programme de Fibonacci, après $n$ tours de boucle, la variable $a$ vaut $F_n$ et la variable $b$ vaut $F_{n+1}$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+    { title: r`Nombre de tours pour obtenir $a=21$`, prompt: r`Dans le programme [[a, b = 0, 1]] suivi de $k$ tours de [[a, b = b, a + b]], combien de tours $k$ faut-il pour que $a$ vaille $21$, c'est-à-dire $F_8$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
+    { title: r`Affectation simultanée et version séquentielle`, prompt: r`On compare l'affectation simultanée $a,b=b,a+b$ à la version séquentielle [[a = b]] suivie de [[b = a + b]]. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Avec l'affectation simultanée, après $4$ tours on a $a=3$ et $b=5$.`, r`Avec la version séquentielle, après $4$ tours on obtient $a=8$ et $b=16$.`, r`Les deux versions donnent toujours le même résultat.`, r`L'affectation simultanée évalue d'abord $b$ et $a+b$ avec les anciennes valeurs avant de modifier $a$ et $b$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Terme $F_12$ de la suite de Fibonacci`, prompt: r`Avec $F_0=0$, $F_1=1$ et $F_{n+2}=F_{n+1}+F_n$, quelle est la valeur du terme $F_{12}$ ?`, type: "numeric", answer: { type: "numeric", value: 144 }, difficulty: 4 },
     { title: r`Bug de l'affectation séquentielle`, prompt: r`On exécute le programme suivant :
 [code]
@@ -3425,8 +3425,8 @@ for i in range(5):
     b = a + b
 print(a, b)
 [/code]
-Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[16 32]]`, r`[[5 8]]`, r`[[8 16]]`, r`[[32 16]]`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Relation de récurrence $F_{n+2}=F_{n+1}+F_n$`, prompt: r`Vrai ou faux : la suite de Fibonacci vérifie $F_{n+2}=F_{n+1}+F_n$ pour tout entier $n\ge 0$, avec $F_0=0$ et $F_1=1$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 4 },
+Quelle est la sortie affichée ?`, type: "qcm", options: [r`[[16 32]]`, r`[[5 8]]`, r`[[8 16]]`, r`[[32 16]]`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Relation de récurrence $F_{n+2}=F_{n+1}+F_n$`, prompt: r`Vrai ou faux : la suite de Fibonacci vérifie $F_{n+2}=F_{n+1}+F_n$ pour tout entier $n\ge 0$, avec $F_0=0$ et $F_1=1$.`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 5 },
     { title: r`Somme des huit premiers termes dans une boucle`, prompt: r`On exécute le programme suivant, qui additionne les termes $F_0$ à $F_7$ de la suite de Fibonacci :
 [code]
 a, b = 0, 1
@@ -3436,15 +3436,15 @@ for i in range(8):
     a, b = b, a + b
 print(s)
 [/code]
-Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 33 }, difficulty: 4 },
-    { title: r`Synthèse sur la suite de Fibonacci`, prompt: r`On considère le programme de calcul des termes de la suite de Fibonacci avec $F_0=0$, $F_1=1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`L'affectation $a,b=b,a+b$ utilise l'ancienne valeur de $a$ pour calculer le nouveau $b$.`, r`Le cinquième terme vérifie $F_5=5$.`, r`La boucle [[for i in range(10)]] effectue exactement $10$ tours.`, r`Le programme calcule $F_{10}$ de façon récursive, en appelant la fonction $F$ sur $n-1$ et $n-2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 33 }, difficulty: 6 },
+    { title: r`Synthèse sur la suite de Fibonacci`, prompt: r`On considère le programme de calcul des termes de la suite de Fibonacci avec $F_0=0$, $F_1=1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`L'affectation $a,b=b,a+b$ utilise l'ancienne valeur de $a$ pour calculer le nouveau $b$.`, r`Le cinquième terme vérifie $F_5=5$.`, r`La boucle [[for i in range(10)]] effectue exactement $10$ tours.`, r`Le programme calcule $F_{10}$ de façon récursive, en appelant la fonction $F$ sur $n-1$ et $n-2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
   "2nde-python-p8-s0": [
     { title: r`Instruction pour simuler un dé`, prompt: r`En Python, quelle instruction du module [[random]] simule un lancer d'un dé équilibré à six faces numérotées de $1$ à $6$ ?`, type: "qcm", options: [r`[[random.randint(0, 6)]]`, r`[[random.randint(1, 6)]]`, r`[[random.randint(1, 5)]]`, r`[[random.random(1, 6)]]`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Nombre d'issues d'un dé simulé`, prompt: r`On appelle [[random.randint(1, 6)]] pour simuler un lancer de dé. Combien y a-t-il d'issues possibles parmi les entiers de $1$ à $6$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 1 },
     { title: r`Valeur $0$ et randint`, prompt: r`Peut-on obtenir la valeur $0$ avec l'appel [[random.randint(1, 6)]] ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
     { title: r`Fréquence observée d'un $6$`, prompt: r`On simule $1000$ lancers d'un dé équilibré à six faces et on compte les $6$ obtenus. La fréquence observée des $6$ est :`, type: "qcm", options: [r`exactement égale à $\frac{1}{6}$`, r`proche de $\frac{1}{6}$ sans être forcément égale`, r`toujours égale à $0$`, r`toujours égale à $6$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Fréquence des $6$ sur $200$ lancers`, prompt: r`Un script simule $200$ lancers d'un dé et obtient $32$ fois le numéro $6$. Quelle est la fréquence observée des $6$ ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.16 }, difficulty: 1 },
+    { title: r`Fréquence des $6$ sur $200$ lancers`, prompt: r`Un script simule $200$ lancers d'un dé et obtient $32$ fois le numéro $6$. Quelle est la fréquence observée des $6$ ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.16 }, difficulty: 2 },
     { title: r`Nombre de tours d'une simulation`, prompt: r`Dans le programme ci-dessous, combien de fois le corps de la boucle [[for]] est-il exécuté ?
 [code]
 import random
@@ -3455,11 +3455,11 @@ for i in range(500):
 [/code]`, type: "qcm", options: [r`$50$ fois`, r`$6$ fois`, r`$500$ fois`, r`$501$ fois`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Estimation d'une probabilité`, prompt: r`On simule $400$ lancers d'un dé équilibré et on obtient $68$ fois le $6$. Quelle probabilité est estimée par cette simulation ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.17 }, difficulty: 2 },
     { title: r`Variable de boucle inutilisée`, prompt: r`Dans [[for i in range(100):]], la variable $i$ n'est pas utilisée dans le corps de la boucle. Peut-on la remplacer par [[_]] sans changer le nombre de tours ni le résultat ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Valeur renvoyée par random.random()`, prompt: r`Que renvoie l'appel [[random.random()]] en Python ?`, type: "qcm", options: [r`un entier entre $0$ et $1$ inclus`, r`un flottant choisi pseudo-aléatoirement dans $[0\,;\,1[$`, r`un flottant dans $[1\,;\,6[$`, r`un entier entre $1$ et $6$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Fréquence sur $2500$ lancers`, prompt: r`On simule $2500$ lancers d'un dé et on obtient $410$ fois le $6$. Quelle est la fréquence observée des $6$ ? Donner le résultat sous forme décimale exacte.`, type: "numeric", answer: { type: "numeric", value: 0.164 }, difficulty: 2 },
+    { title: r`Valeur renvoyée par random.random()`, prompt: r`Que renvoie l'appel [[random.random()]] en Python ?`, type: "qcm", options: [r`un entier entre $0$ et $1$ inclus`, r`un flottant choisi pseudo-aléatoirement dans $[0\,;\,1[$`, r`un flottant dans $[1\,;\,6[$`, r`un entier entre $1$ et $6$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Fréquence sur $2500$ lancers`, prompt: r`On simule $2500$ lancers d'un dé et on obtient $410$ fois le $6$. Quelle est la fréquence observée des $6$ ? Donner le résultat sous forme décimale exacte.`, type: "numeric", answer: { type: "numeric", value: 0.164 }, difficulty: 3 },
     { title: r`Bonne méthode de simulation`, prompt: r`On veut estimer la probabilité d'obtenir un $6$ avec un dé équilibré à six faces. Quelle simulation est la plus adaptée ?`, type: "qcm", options: [r`Compter les $6$ dans $1000$ lancers simulés par [[random.randint(1, 6)]] puis diviser par $1000$.`, r`Effectuer un seul lancer simulé et conclure.`, r`Compter les $6$ dans $10$ lancers simulés puis diviser par $10$.`, r`Utiliser [[random.randint(1, 7)]] pour simuler un dé à six faces.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Propriétés de randint(1, 6)`, prompt: r`Parmi les affirmations suivantes sur la simulation d'un lancer de dé équilibré à six faces, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`[[random.randint(1, 6)]] renvoie un entier compris entre $1$ et $6$ inclus.`, r`[[random.randint(1, 6)]] peut renvoyer $7$.`, r`La fréquence observée d'un $6$ sur un grand nombre de lancers est généralement proche de $\frac{1}{6}$.`, r`Augmenter le nombre de lancers supprime totalement les fluctuations.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
-    { title: r`Fréquence arrondie au millième`, prompt: r`On simule $n = 8000$ lancers d'un dé et on compte $1325$ fois le $6$. Quelle est la fréquence observée des $6$ ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 0.166, tolerance: 0.0005 }, difficulty: 3 },
+    { title: r`Fréquence arrondie au millième`, prompt: r`On simule $n = 8000$ lancers d'un dé et on compte $1325$ fois le $6$. Quelle est la fréquence observée des $6$ ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 0.166, tolerance: 0.0005 }, difficulty: 4 },
     { title: r`Ce que représente la sortie`, prompt: r`On exécute le programme ci-dessous. Que représente la valeur affichée ?
 [code]
 import random
@@ -3469,7 +3469,7 @@ for i in range(1000):
     if random.randint(1, 6) == 6:
         compteur = compteur + 1
 print(compteur / 1000)
-[/code]`, type: "qcm", options: [r`le nombre de $6$ obtenus`, r`la probabilité exacte d'obtenir un $6$`, r`la somme des valeurs obtenues`, r`la fréquence observée des $6$ sur $1000$ lancers`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+[/code]`, type: "qcm", options: [r`le nombre de $6$ obtenus`, r`la probabilité exacte d'obtenir un $6$`, r`la somme des valeurs obtenues`, r`la fréquence observée des $6$ sur $1000$ lancers`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
     { title: r`Analyse d'un programme de simulation`, prompt: r`On considère le programme ci-dessous. Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)
 [code]
 import random
@@ -3480,19 +3480,19 @@ for i in range(n):
     if random.randint(1, 6) == 6:
         compteur = compteur + 1
 print(compteur / n)
-[/code]`, type: "multi", options: [r`La variable [[compteur]] compte le nombre de $6$ obtenus.`, r`Le quotient [[compteur / n]] est la fréquence observée des $6$.`, r`La sortie est exactement $\frac{1}{6}$ à chaque exécution.`, r`On peut remplacer [[for i in range(n):]] par [[for _ in range(n):]] sans changer le comportement de la boucle.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+[/code]`, type: "multi", options: [r`La variable [[compteur]] compte le nombre de $6$ obtenus.`, r`Le quotient [[compteur / n]] est la fréquence observée des $6$.`, r`La sortie est exactement $\frac{1}{6}$ à chaque exécution.`, r`On peut remplacer [[for i in range(n):]] par [[for _ in range(n):]] sans changer le comportement de la boucle.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Erreur de borne avec randint`, prompt: r`Un élève écrit [[random.randint(1, 7)]] pour simuler un dé équilibré à six faces. Que peut-on dire ?`, type: "qcm", options: [r`C'est correct : les deux bornes sont exclues.`, r`C'est incorrect : la borne $7$ est incluse, cela simule un dé à sept faces.`, r`C'est incorrect : il faut écrire [[random.randint(0, 6)]].`, r`C'est correct : cela donne exactement six issues.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Fréquence arrondie de $842$ succès`, prompt: r`Sur $5000$ lancers simulés d'un dé, le numéro $6$ est sorti $842$ fois. Quelle fréquence observe-t-on ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 0.168, tolerance: 0.0005 }, difficulty: 4 },
-    { title: r`Générateurs pseudo-aléatoires en Python`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`[[random.choice([1, 2, 3, 4, 5, 6])]] peut simuler un lancer de dé à six faces.`, r`[[random.random()]] renvoie toujours un flottant dans $[0\,;\,1[$.`, r`[[random.randint(1, 6)]] renvoie un flottant.`, r`Si la fréquence simulée est proche de $\frac{1}{6}$, cela démontre que la probabilité exacte vaut $\frac{1}{6}$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
-    { title: r`Stabilité de la fréquence`, prompt: r`Vrai ou faux : augmenter le nombre de lancers d'une simulation rend la fréquence observée plus stable autour de la probabilité théorique $p$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
-    { title: r`Valeur vraisemblable de la fréquence`, prompt: r`On simule $10000$ lancers d'un dé équilibré et on note $F$ la fréquence observée des $6$. Quelle valeur de $F$ est la plus vraisemblable ?`, type: "qcm", options: [r`$0{,}1667$`, r`$0{,}5$`, r`$0$`, r`$1$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Fréquence arrondie de $842$ succès`, prompt: r`Sur $5000$ lancers simulés d'un dé, le numéro $6$ est sorti $842$ fois. Quelle fréquence observe-t-on ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 0.168, tolerance: 0.0005 }, difficulty: 5 },
+    { title: r`Générateurs pseudo-aléatoires en Python`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`[[random.choice([1, 2, 3, 4, 5, 6])]] peut simuler un lancer de dé à six faces.`, r`[[random.random()]] renvoie toujours un flottant dans $[0\,;\,1[$.`, r`[[random.randint(1, 6)]] renvoie un flottant.`, r`Si la fréquence simulée est proche de $\frac{1}{6}$, cela démontre que la probabilité exacte vaut $\frac{1}{6}$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 5 },
+    { title: r`Stabilité de la fréquence`, prompt: r`Vrai ou faux : augmenter le nombre de lancers d'une simulation rend la fréquence observée plus stable autour de la probabilité théorique $p$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 6 },
+    { title: r`Valeur vraisemblable de la fréquence`, prompt: r`On simule $10000$ lancers d'un dé équilibré et on note $F$ la fréquence observée des $6$. Quelle valeur de $F$ est la plus vraisemblable ?`, type: "qcm", options: [r`$0{,}1667$`, r`$0{,}5$`, r`$0$`, r`$1$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
   ],
   "2nde-python-p8-s1": [
     { title: r`Simuler la somme de deux dés`, prompt: r`On veut simuler la somme $S$ de deux dés équilibrés à six faces en Python. Quelle instruction écrit-on après avoir importé le module [[random]] ?`, type: "qcm", options: [r`[[s = random.randint(1, 6) + random.randint(1, 6)]]`, r`[[s = random.randint(2, 12)]]`, r`[[s = random.randint(1, 12)]]`, r`le double de [[random.randint(1, 6)]]`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Fréquence observée de la somme $7$`, prompt: r`Un programme simule $2000$ sommes de deux dés et compte $336$ fois la somme $7$. Quelle est la fréquence observée de la somme $7$ ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.168 }, difficulty: 1 },
     { title: r`Deux appels indépendants`, prompt: r`Vrai ou faux : pour simuler la somme $S$ de deux dés équilibrés, il faut deux appels indépendants à [[random.randint(1, 6)]], un pour chaque dé. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
     { title: r`Valeurs possibles d'une somme`, prompt: r`On lance deux dés équilibrés et on note $S$ la somme des deux numéros obtenus. Quelles sont les valeurs possibles de $S$ ?`, type: "qcm", options: [r`les entiers de $1$ à $12$`, r`les entiers de $2$ à $12$`, r`les entiers de $1$ à $6$`, r`les entiers pairs de $2$ à $12$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Estimation de la somme $7$`, prompt: r`On simule $500$ sommes de deux dés et on compte $85$ fois la somme $7$. Quelle fréquence observe-t-on pour la somme $7$ ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.17 }, difficulty: 1 },
+    { title: r`Estimation de la somme $7$`, prompt: r`On simule $500$ sommes de deux dés et on compte $85$ fois la somme $7$. Quelle fréquence observe-t-on pour la somme $7$ ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.17 }, difficulty: 2 },
     { title: r`Rôle d'un programme de simulation`, prompt: r`On exécute le programme ci-dessous. Que calcule la valeur affichée ?
 [code]
 import random
@@ -3508,12 +3508,12 @@ print(favorables / n)
 [/code]`, type: "qcm", options: [r`le nombre total de lancers de dés`, r`la fréquence observée des sommes égales à $7$ sur $1000$ simulations`, r`la probabilité exacte d'obtenir une somme égale à $7$`, r`la somme des deux dés au dernier tour`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Fréquence arrondie au millième`, prompt: r`Sur $4000$ simulations de la somme de deux dés, la somme $7$ apparaît $665$ fois. Quelle est la fréquence observée de la somme $7$ ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 0.166, tolerance: 0.0005 }, difficulty: 2 },
     { title: r`Erreur du doublement d'un dé`, prompt: r`Peut-on écrire [[d = random.randint(1, 6)]] puis [[s = d + d]] pour simuler correctement la somme $S$ de deux dés équilibrés ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Couples donnant la somme $7$`, prompt: r`On lance deux dés équilibrés à six faces, numérotés de $1$ à $6$. Combien y a-t-il de couples $(d_1, d_2)$ donnant une somme égale à $7$ ?`, type: "qcm", options: [r`$4$ couples`, r`$5$ couples`, r`$6$ couples`, r`$7$ couples`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Nombre de couples de résultats`, prompt: r`Dans l'arbre des possibles de deux lancers d'un dé équilibré à six faces, combien y a-t-il de couples de résultats $(d_1, d_2)$ ?`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 2 },
+    { title: r`Couples donnant la somme $7$`, prompt: r`On lance deux dés équilibrés à six faces, numérotés de $1$ à $6$. Combien y a-t-il de couples $(d_1, d_2)$ donnant une somme égale à $7$ ?`, type: "qcm", options: [r`$4$ couples`, r`$5$ couples`, r`$6$ couples`, r`$7$ couples`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Nombre de couples de résultats`, prompt: r`Dans l'arbre des possibles de deux lancers d'un dé équilibré à six faces, combien y a-t-il de couples de résultats $(d_1, d_2)$ ?`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 3 },
     { title: r`Origine des fluctuations`, prompt: r`On simule la somme de deux dés et on observe une fréquence des sommes égales à $7$ différente de $\frac{1}{6}$. Pourquoi ?`, type: "qcm", options: [r`parce que les dés simulés ne sont pas équilibrés`, r`parce que la simulation ne fait qu'un nombre fini de lancers et subit les fluctuations du hasard`, r`parce que $\frac{1}{6}$ n'est pas la bonne probabilité théorique`, r`parce que Python arrondit toujours à l'entier`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
     { title: r`Propriétés des sommes de deux dés`, prompt: r`Parmi les affirmations suivantes sur la somme de deux dés équilibrés, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`La somme $7$ peut s'obtenir avec $6$ couples différents de résultats.`, r`La probabilité théorique d'obtenir la somme $7$ vaut $\frac{6}{36} = \frac{1}{6}$.`, r`Les sommes $2$ et $12$ ont la même probabilité théorique $\frac{1}{36}$.`, r`La somme $7$ est moins probable que la somme $2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Fréquence sur $10000$ simulations`, prompt: r`On simule $10000$ sommes de deux dés équilibrés ; la somme $7$ apparaît $1687$ fois. Quelle est la fréquence observée de la somme $7$ ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 0.169, tolerance: 0.0005 }, difficulty: 3 },
-    { title: r`Expression de la fréquence`, prompt: r`Après une boucle qui a répété $n$ fois la simulation de deux dés, la variable [[favorables]] contient le nombre de sommes égales à $7$. Quelle expression Python calcule la fréquence observée $\frac{\text{favorables}}{n}$ ?`, type: "qcm", options: [r`le produit de [[favorables]] par [[n]]`, r`[[n / favorables]]`, r`[[favorables + n]]`, r`[[favorables / n]]`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Fréquence sur $10000$ simulations`, prompt: r`On simule $10000$ sommes de deux dés équilibrés ; la somme $7$ apparaît $1687$ fois. Quelle est la fréquence observée de la somme $7$ ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 0.169, tolerance: 0.0005 }, difficulty: 4 },
+    { title: r`Expression de la fréquence`, prompt: r`Après une boucle qui a répété $n$ fois la simulation de deux dés, la variable [[favorables]] contient le nombre de sommes égales à $7$. Quelle expression Python calcule la fréquence observée $\frac{\text{favorables}}{n}$ ?`, type: "qcm", options: [r`le produit de [[favorables]] par [[n]]`, r`[[n / favorables]]`, r`[[favorables + n]]`, r`[[favorables / n]]`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
     { title: r`Analyse d'une simulation de somme`, prompt: r`On considère le programme ci-dessous. Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)
 [code]
 import random
@@ -3526,19 +3526,19 @@ for i in range(n):
     if d1 + d2 == 7:
         favorables = favorables + 1
 print(favorables / n)
-[/code]`, type: "multi", options: [r`[[d1]] et [[d2]] sont deux tirages indépendants d'un dé à six faces.`, r`La variable [[favorables]] compte le nombre de fois où la somme vaut $7$.`, r`Le résultat affiché est toujours exactement $\frac{1}{6}$.`, r`Le programme compte le nombre total de tirages de dés.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+[/code]`, type: "multi", options: [r`[[d1]] et [[d2]] sont deux tirages indépendants d'un dé à six faces.`, r`La variable [[favorables]] compte le nombre de fois où la somme vaut $7$.`, r`Le résultat affiché est toujours exactement $\frac{1}{6}$.`, r`Le programme compte le nombre total de tirages de dés.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
     { title: r`Erreur de borne sur le second dé`, prompt: r`Un élève écrit [[d1 = random.randint(1, 6)]] puis [[d2 = random.randint(1, 7)]] pour simuler la somme $S$ de deux dés à six faces. Que peut-on dire ?`, type: "qcm", options: [r`cela simule correctement deux dés à six faces`, r`le second dé a sept faces : la somme peut atteindre $13$ et la probabilité d'obtenir $7$ est faussée`, r`cela ne change rien car la borne $7$ est exclue`, r`le programme ne peut pas s'exécuter`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Estimation de la somme $7$ sur $5000$ simulations`, prompt: r`On veut estimer la probabilité que la somme de deux dés équilibrés soit égale à $7$. Sur $5000$ simulations, on obtient $840$ fois la somme $7$. Donner la fréquence observée, arrondie au millième.`, type: "numeric", answer: { type: "numeric", value: 0.168, tolerance: 0.0005 }, difficulty: 4 },
-    { title: r`Vraies affirmations sur la somme de deux dés`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour simuler la somme de deux dés, on additionne deux appels indépendants à [[random.randint(1, 6)]].`, r`La somme de deux dés équilibrés peut prendre $36$ valeurs différentes.`, r`Parmi les $36$ couples équiprobables, $6$ donnent la somme $7$.`, r`La probabilité théorique d'obtenir une somme égale à $7$ vaut $\frac{1}{12}$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
-    { title: r`Valeur minimale d'une somme`, prompt: r`Vrai ou faux : la somme de deux dés simulés par [[random.randint(1, 6) + random.randint(1, 6)]] peut prendre la valeur $1$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
-    { title: r`Comparaison sur un petit nombre de lancers`, prompt: r`On compare la probabilité théorique d'obtenir la somme $7$, qui vaut $\frac{1}{6}$, à la fréquence observée sur seulement $10$ simulations. Que peut-on dire ?`, type: "qcm", options: [r`la fréquence sur $10$ lancers est toujours exactement égale à $\frac{1}{6}$`, r`la fréquence sur $10$ lancers peut être assez éloignée de $\frac{1}{6}$`, r`la fréquence sur $10$ lancers est forcément égale à $0$`, r`la probabilité théorique change à chaque simulation`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Estimation de la somme $7$ sur $5000$ simulations`, prompt: r`On veut estimer la probabilité que la somme de deux dés équilibrés soit égale à $7$. Sur $5000$ simulations, on obtient $840$ fois la somme $7$. Donner la fréquence observée, arrondie au millième.`, type: "numeric", answer: { type: "numeric", value: 0.168, tolerance: 0.0005 }, difficulty: 5 },
+    { title: r`Vraies affirmations sur la somme de deux dés`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour simuler la somme de deux dés, on additionne deux appels indépendants à [[random.randint(1, 6)]].`, r`La somme de deux dés équilibrés peut prendre $36$ valeurs différentes.`, r`Parmi les $36$ couples équiprobables, $6$ donnent la somme $7$.`, r`La probabilité théorique d'obtenir une somme égale à $7$ vaut $\frac{1}{12}$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 5 },
+    { title: r`Valeur minimale d'une somme`, prompt: r`Vrai ou faux : la somme de deux dés simulés par [[random.randint(1, 6) + random.randint(1, 6)]] peut prendre la valeur $1$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 6 },
+    { title: r`Comparaison sur un petit nombre de lancers`, prompt: r`On compare la probabilité théorique d'obtenir la somme $7$, qui vaut $\frac{1}{6}$, à la fréquence observée sur seulement $10$ simulations. Que peut-on dire ?`, type: "qcm", options: [r`la fréquence sur $10$ lancers est toujours exactement égale à $\frac{1}{6}$`, r`la fréquence sur $10$ lancers peut être assez éloignée de $\frac{1}{6}$`, r`la fréquence sur $10$ lancers est forcément égale à $0$`, r`la probabilité théorique change à chaque simulation`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
   ],
   "2nde-python-p8-s2": [
     { title: r`Probabilité de tomber dans le quart de disque`, prompt: r`Dans la méthode de Monte-Carlo pour estimer $\pi$, on tire un point $(x\,;\,y)$ au hasard dans le carré $[0\,;\,1]^2$ avec [[x = random.random()]] et [[y = random.random()]]. Quelle est la probabilité théorique que ce point soit dans le quart de disque $x^2 + y^2 \le 1$ ?`, type: "qcm", options: [r`$\frac{\pi}{4}$`, r`$\frac{\pi}{2}$`, r`$\pi$`, r`$\frac{1}{4}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Estimation de $\pi$ avec $100000$ points`, prompt: r`Dans une simulation de Monte-Carlo avec $n = 100000$ points, $78450$ points tombent dans le quart de disque. Quelle valeur de $\pi$ obtient-on avec la formule $4 \times \frac{\text{dans}}{n}$ ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 3.138 }, difficulty: 1 },
     { title: r`Tirage d'une coordonnée`, prompt: r`Peut-on utiliser [[random.random()]] pour tirer une coordonnée $x$ dans l'intervalle $[0\,;\,1[$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Formule d'estimation de $\pi$`, prompt: r`On tire $n$ points dans le carré $[0\,;\,1]^2$ et on note [[dans]] le nombre de points situés dans le quart de disque unité. Quelle formule donne une estimation de $\pi$ ?`, type: "qcm", options: [r`$\dfrac{\text{dans}}{4n}$`, r`$\dfrac{n}{4\times\text{dans}}$`, r`$4n\times\text{dans}$`, r`$\dfrac{4\times\text{dans}}{n}$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
-    { title: r`Estimation pour $2000$ points`, prompt: r`On estime $\pi$ avec $n = 2000$ points et [[dans]] $= 1571$. Quelle valeur de $\pi$ obtient-on ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 3.142, tolerance: 0.0005 }, difficulty: 1 },
+    { title: r`Estimation pour $2000$ points`, prompt: r`On estime $\pi$ avec $n = 2000$ points et [[dans]] $= 1571$. Quelle valeur de $\pi$ obtient-on ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 3.142, tolerance: 0.0005 }, difficulty: 2 },
     { title: r`Rôle de la variable dans`, prompt: r`On exécute le programme ci-dessous. Que représente la variable [[dans]] ?
 [code]
 import random
@@ -3554,12 +3554,12 @@ print(4 * dans / n)
 [/code]`, type: "qcm", options: [r`le nombre total de points tirés`, r`le nombre de points situés dans le quart de disque unité`, r`la valeur estimée de $\pi$`, r`le nombre de points situés hors du carré`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Estimation exacte pour $5000$ points`, prompt: r`On simule $n = 5000$ points et on compte $3920$ points dans le quart de disque. Quelle valeur de $\pi$ obtient-on ? Donner le résultat sous forme décimale exacte.`, type: "numeric", answer: { type: "numeric", value: 3.136 }, difficulty: 2 },
     { title: r`Valeur exacte et simulation`, prompt: r`Vrai ou faux : la méthode de Monte-Carlo fournit la valeur exacte de $\pi$ dès que le nombre $n$ de points est assez grand. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
-    { title: r`Simuler un point du carré`, prompt: r`Comment simule-t-on un point $(x\,;\,y)$ uniformément dans le carré $[0\,;\,1]^2$ en Python ?`, type: "qcm", options: [r`[[x = random.randint(0, 1)]] et [[y = random.randint(0, 1)]]`, r`[[x = random.random(0, 1)]] et [[y = random.random(0, 1)]]`, r`[[x = random.random()]] et [[y = random.random()]]`, r`[[x = 1]] et [[y = 1]]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
-    { title: r`Estimation pour $400$ points`, prompt: r`On tire $n = 400$ points et on en trouve $318$ dans le quart de disque. Quelle estimation de $\pi$ obtient-on ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 3.18 }, difficulty: 2 },
+    { title: r`Simuler un point du carré`, prompt: r`Comment simule-t-on un point $(x\,;\,y)$ uniformément dans le carré $[0\,;\,1]^2$ en Python ?`, type: "qcm", options: [r`[[x = random.randint(0, 1)]] et [[y = random.randint(0, 1)]]`, r`[[x = random.random(0, 1)]] et [[y = random.random(0, 1)]]`, r`[[x = random.random()]] et [[y = random.random()]]`, r`[[x = 1]] et [[y = 1]]`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Estimation pour $400$ points`, prompt: r`On tire $n = 400$ points et on en trouve $318$ dans le quart de disque. Quelle estimation de $\pi$ obtient-on ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 3.18 }, difficulty: 3 },
     { title: r`Justification par les aires`, prompt: r`Pourquoi la probabilité qu'un point tiré uniformément dans $[0\,;\,1]^2$ soit dans le quart de disque unité vaut-elle $\frac{\pi}{4}$ ?`, type: "qcm", options: [r`parce que l'aire du quart de disque vaut $\frac{\pi}{4}$ et celle du carré vaut $1$ : le rapport des aires donne la probabilité`, r`parce que le quart de disque contient exactement $\pi$ points`, r`parce que l'aire du carré vaut $\frac{\pi}{4}$`, r`parce que l'inégalité $x^2 + y^2 \le 1$ est toujours vraie dans le carré`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Principe de la méthode de Monte-Carlo`, prompt: r`Parmi les affirmations suivantes sur la méthode de Monte-Carlo pour estimer $\pi$, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Un point est compté dans le quart de disque lorsque $x^2 + y^2 \le 1$.`, r`La proportion de points dans le quart de disque estime $\frac{\pi}{4}$.`, r`La valeur estimée de $\pi$ est $4 \times \frac{\text{dans}}{n}$.`, r`Il suffit de $n = 1$ point pour obtenir une bonne estimation de $\pi$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Estimation arrondie au centième`, prompt: r`On effectue $n = 20000$ tirages et $15708$ points tombent dans le quart de disque. Quelle estimation de $\pi$ obtient-on ? Arrondir au centième.`, type: "numeric", answer: { type: "numeric", value: 3.14, tolerance: 0.005 }, difficulty: 3 },
-    { title: r`Effet de l'augmentation de $n$`, prompt: r`Que se passe-t-il lorsqu'on augmente le nombre $n$ de points dans la méthode de Monte-Carlo ?`, type: "qcm", options: [r`l'estimation de $\pi$ perd en précision et le temps de calcul diminue`, r`l'estimation de $\pi$ est en général plus précise, mais le temps de calcul augmente proportionnellement à $n$`, r`l'estimation devient exacte dès que $n > 100$`, r`le temps de calcul ne change pas et la précision ne change pas`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Estimation arrondie au centième`, prompt: r`On effectue $n = 20000$ tirages et $15708$ points tombent dans le quart de disque. Quelle estimation de $\pi$ obtient-on ? Arrondir au centième.`, type: "numeric", answer: { type: "numeric", value: 3.14, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Effet de l'augmentation de $n$`, prompt: r`Que se passe-t-il lorsqu'on augmente le nombre $n$ de points dans la méthode de Monte-Carlo ?`, type: "qcm", options: [r`l'estimation de $\pi$ perd en précision et le temps de calcul diminue`, r`l'estimation de $\pi$ est en général plus précise, mais le temps de calcul augmente proportionnellement à $n$`, r`l'estimation devient exacte dès que $n > 100$`, r`le temps de calcul ne change pas et la précision ne change pas`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
     { title: r`Analyse d'un programme de Monte-Carlo`, prompt: r`On considère le programme ci-dessous. Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)
 [code]
 import random
@@ -3572,55 +3572,55 @@ for i in range(n):
     if x * x + y * y <= 1:
         dans = dans + 1
 print(4 * dans / n)
-[/code]`, type: "multi", options: [r`[[x]] et [[y]] sont des flottants tirés dans $[0\,;\,1[$.`, r`La condition teste si le point est dans le quart de disque unité.`, r`La boucle est exécutée $n = 100000$ fois.`, r`[[dans]] compte le nombre de points situés à l'extérieur du quart de disque.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+[/code]`, type: "multi", options: [r`[[x]] et [[y]] sont des flottants tirés dans $[0\,;\,1[$.`, r`La condition teste si le point est dans le quart de disque unité.`, r`La boucle est exécutée $n = 100000$ fois.`, r`[[dans]] compte le nombre de points situés à l'extérieur du quart de disque.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Inégalité stricte au bord du disque`, prompt: r`Un élève écrit le test ci-dessous au lieu de la condition d'appartenance au quart de disque.
 [code]
 if x * x + y * y < 1:
 [/code]
 Que peut-on dire de cette modification ?`, type: "qcm", options: [r`cela change beaucoup le résultat car le bord du quart de disque a une aire importante`, r`cela ne change pratiquement pas l'estimation, car la frontière est d'aire nulle : seuls les points du bord seraient exclus`, r`le programme ne peut plus s'exécuter`, r`cela revient à compter les points situés hors du quart de disque`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Estimation arrondie au millième`, prompt: r`Sur $n = 10000$ points simulés, $7861$ tombent dans le quart de disque. Donner l'estimation de $\pi$ obtenue, arrondie au millième.`, type: "numeric", answer: { type: "numeric", value: 3.144, tolerance: 0.0005 }, difficulty: 4 },
-    { title: r`Statut d'une estimation de $\pi$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`La méthode de Monte-Carlo donne une estimation numérique de $\pi$, pas sa valeur exacte.`, r`Avec $n = 100000$, l'estimation de $\pi$ est généralement proche de $3{,}14$.`, r`La méthode utilise des tirages pseudo-aléatoires de coordonnées dans $[0\,;\,1[$.`, r`Si l'estimation vaut $3{,}15$, alors $\pi$ vaut certainement $3{,}15$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Formule d'estimation et proportion`, prompt: r`Vrai ou faux : dans la méthode de Monte-Carlo, on estime $\pi$ par la formule $4 \times \frac{\text{dans}}{n}$ où [[dans]] est le nombre de points situés dans le quart de disque unité. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
-    { title: r`Interpréter une estimation de $3{,}16$`, prompt: r`On obtient une estimation de $\pi$ égale à $3{,}16$ avec $n = 500$ points. Que peut-on conclure ?`, type: "qcm", options: [r`$\pi$ vaut exactement $3{,}16$`, r`l'estimation est proche de $\pi$ mais comporte une incertitude due aux tirages ; augmenter $n$ réduit typiquement les fluctuations`, r`la méthode est fausse car $\pi$ vaut exactement $3{,}14$`, r`l'estimation est exacte car $n = 500$ est grand`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Estimation arrondie au millième`, prompt: r`Sur $n = 10000$ points simulés, $7861$ tombent dans le quart de disque. Donner l'estimation de $\pi$ obtenue, arrondie au millième.`, type: "numeric", answer: { type: "numeric", value: 3.144, tolerance: 0.0005 }, difficulty: 5 },
+    { title: r`Statut d'une estimation de $\pi$`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`La méthode de Monte-Carlo donne une estimation numérique de $\pi$, pas sa valeur exacte.`, r`Avec $n = 100000$, l'estimation de $\pi$ est généralement proche de $3{,}14$.`, r`La méthode utilise des tirages pseudo-aléatoires de coordonnées dans $[0\,;\,1[$.`, r`Si l'estimation vaut $3{,}15$, alors $\pi$ vaut certainement $3{,}15$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Formule d'estimation et proportion`, prompt: r`Vrai ou faux : dans la méthode de Monte-Carlo, on estime $\pi$ par la formule $4 \times \frac{\text{dans}}{n}$ où [[dans]] est le nombre de points situés dans le quart de disque unité. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 6 },
+    { title: r`Interpréter une estimation de $3{,}16$`, prompt: r`On obtient une estimation de $\pi$ égale à $3{,}16$ avec $n = 500$ points. Que peut-on conclure ?`, type: "qcm", options: [r`$\pi$ vaut exactement $3{,}16$`, r`l'estimation est proche de $\pi$ mais comporte une incertitude due aux tirages ; augmenter $n$ réduit typiquement les fluctuations`, r`la méthode est fausse car $\pi$ vaut exactement $3{,}14$`, r`l'estimation est exacte car $n = 500$ est grand`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
   ],
   "2nde-python-p8-s3": [
     { title: r`Énoncé de la loi des grands nombres`, prompt: r`On répète $n$ fois une expérience aléatoire et on note $F_n$ la fréquence observée d'un événement de probabilité $p$. Que dit la loi des grands nombres ?`, type: "qcm", options: [r`pour $n$ grand, $F_n$ est proche de $p$ avec une probabilité très grande`, r`pour $n$ grand, $F_n$ est exactement égale à $p$`, r`$F_n$ est toujours égale à $p$ dès le premier lancer`, r`pour $n$ grand, $F_n$ s'éloigne de $p$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Calcul de $p(1-p)$`, prompt: r`On considère un événement de probabilité $p = 0{,}2$, répété $n = 1000$ fois de façon indépendante. Calculer $p(1-p)$.`, type: "numeric", answer: { type: "numeric", value: 0.16 }, difficulty: 1 },
     { title: r`Égalité exacte avec $p$`, prompt: r`Vrai ou faux : la loi des grands nombres affirme que la fréquence observée $F_n$ est exactement égale à $p$ pour $n$ grand. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
     { title: r`Objet de la loi des grands nombres`, prompt: r`La loi des grands nombres compare principalement :`, type: "qcm", options: [r`la fréquence observée $F_n$ à la probabilité théorique $p$`, r`la somme des valeurs d'un dé à sa moyenne`, r`la valeur maximale d'une série à sa valeur minimale`, r`la moyenne d'une fonction affine à son coefficient`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Probabilité théorique d'un cœur`, prompt: r`On tire une carte au hasard dans un jeu de $32$ cartes et on note $A$ l'événement « tirer un cœur ». Quelle est la probabilité théorique $p$ de $A$ ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 1 },
+    { title: r`Probabilité théorique d'un cœur`, prompt: r`On tire une carte au hasard dans un jeu de $32$ cartes et on note $A$ l'événement « tirer un cœur ». Quelle est la probabilité théorique $p$ de $A$ ? Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 2 },
     { title: r`Écart typique pour $10000$ lancers`, prompt: r`On répète $n = 10000$ fois une expérience de probabilité $p = \frac{1}{6}$ et on note $F_n$ la fréquence observée. Quel est l'ordre de grandeur de l'écart typique $|F_n - p|$ ?`, type: "qcm", options: [r`environ $0{,}37$`, r`environ $0{,}037$`, r`environ $0{,}0037$`, r`environ $0{,}00037$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Écart typique pour $p=0{,}5$ et $n=400$`, prompt: r`Pour $p = 0{,}5$ et $n = 400$, calculer l'écart typique $\sqrt{\frac{p(1-p)}{n}}$. Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.025 }, difficulty: 2 },
     { title: r`Division de $n$ par $100$`, prompt: r`Vrai ou faux : lorsqu'on divise $n$ par $100$, l'écart typique $\sqrt{\frac{p(1-p)}{n}}$ est divisé par $10$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
-    { title: r`Formulation limite de la loi`, prompt: r`On note $N_n$ le nombre de réalisations d'un événement $A$ de probabilité $p$ sur $n$ répétitions indépendantes, et $F_n = \frac{N_n}{n}$. Pour tout $\varepsilon > 0$, la loi des grands nombres s'écrit :`, type: "qcm", options: [r`$\lim_{n\to+\infty} P\left(|F_n - p| \ge \varepsilon\right) = 0$`, r`$\lim_{n\to+\infty} P\left(|F_n - p| \ge \varepsilon\right) = 1$`, r`$\lim_{n\to+\infty} F_n = p$ pour toute suite de tirages`, r`$\lim_{n\to+\infty} P\left(F_n = p\right) = 0$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Écart typique pour $p=0{,}2$ et $n=100$`, prompt: r`Pour $p = 0{,}2$ et $n = 100$, calculer l'écart typique $\sqrt{\frac{p(1-p)}{n}}$. Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.04 }, difficulty: 2 },
+    { title: r`Formulation limite de la loi`, prompt: r`On note $N_n$ le nombre de réalisations d'un événement $A$ de probabilité $p$ sur $n$ répétitions indépendantes, et $F_n = \frac{N_n}{n}$. Pour tout $\varepsilon > 0$, la loi des grands nombres s'écrit :`, type: "qcm", options: [r`$\lim_{n\to+\infty} P\left(|F_n - p| \ge \varepsilon\right) = 0$`, r`$\lim_{n\to+\infty} P\left(|F_n - p| \ge \varepsilon\right) = 1$`, r`$\lim_{n\to+\infty} F_n = p$ pour toute suite de tirages`, r`$\lim_{n\to+\infty} P\left(F_n = p\right) = 0$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Écart typique pour $p=0{,}2$ et $n=100$`, prompt: r`Pour $p = 0{,}2$ et $n = 100$, calculer l'écart typique $\sqrt{\frac{p(1-p)}{n}}$. Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.04 }, difficulty: 3 },
     { title: r`Retard et indépendance des lancers`, prompt: r`Après plusieurs lancers d'un dé équilibré, on a obtenu moins de $6$ que prévu. La loi des grands nombres dit-elle que les lancers suivants vont compenser ce retard ?`, type: "qcm", options: [r`oui, le dé a une mémoire qui compense le retard`, r`non, chaque lancer est indépendant ; l'écart initial devient simplement négligeable devant le nombre total de lancers`, r`oui, car la fréquence doit rester constante à chaque lancer`, r`non, car la fréquence ne se stabilise jamais`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
     { title: r`Ce que dit et ne dit pas la loi`, prompt: r`Parmi les affirmations suivantes sur la loi des grands nombres, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour $n$ grand, la fréquence observée $F_n$ a une probabilité très grande d'être proche de $p$.`, r`La suite des fréquences $F_n$ est toujours monotone et se rapproche régulièrement de $p$.`, r`Chaque lancer est indépendant : le dé n'a pas de mémoire.`, r`La loi des grands nombres permet de démontrer la valeur exacte d'une probabilité.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
-    { title: r`Écart typique pour un million de lancers`, prompt: r`On répète $n = 1\,000\,000$ fois une expérience de probabilité $p = \frac{1}{6}$. Donner l'ordre de grandeur de l'écart typique $\sqrt{\frac{p(1-p)}{n}}$, c'est-à-dire sa valeur arrondie à $10^{-5}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.00037, tolerance: 0.000005 }, difficulty: 3 },
-    { title: r`Écart typique pour $100$ lancers`, prompt: r`On simule $n = 100$ lancers d'un dé équilibré et on observe la fréquence $F_n$ des $6$. Que vaut l'ordre de grandeur de l'écart typique $|F_n - p|$ avec $p = \frac{1}{6}$ ?`, type: "qcm", options: [r`environ $0{,}00037$`, r`environ $0{,}0037$`, r`environ $0{,}037$`, r`l'écart typique est nul`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
-    { title: r`Statut d'une simulation`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Une simulation donne une estimation numérique de $p$, pas une preuve de la loi des grands nombres.`, r`La loi des grands nombres ne dit pas que la fréquence observée est monotone.`, r`Sur $n = 100000$ lancers, la probabilité que $|F_n - p| \ge \varepsilon$ est généralement très petite pour $\varepsilon$ fixé.`, r`La fréquence observée $F_n$ dépend de $n$ mais pas des résultats des lancers.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Écart typique pour un million de lancers`, prompt: r`On répète $n = 1\,000\,000$ fois une expérience de probabilité $p = \frac{1}{6}$. Donner l'ordre de grandeur de l'écart typique $\sqrt{\frac{p(1-p)}{n}}$, c'est-à-dire sa valeur arrondie à $10^{-5}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.00037, tolerance: 0.000005 }, difficulty: 4 },
+    { title: r`Écart typique pour $100$ lancers`, prompt: r`On simule $n = 100$ lancers d'un dé équilibré et on observe la fréquence $F_n$ des $6$. Que vaut l'ordre de grandeur de l'écart typique $|F_n - p|$ avec $p = \frac{1}{6}$ ?`, type: "qcm", options: [r`environ $0{,}00037$`, r`environ $0{,}0037$`, r`environ $0{,}037$`, r`l'écart typique est nul`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Statut d'une simulation`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Une simulation donne une estimation numérique de $p$, pas une preuve de la loi des grands nombres.`, r`La loi des grands nombres ne dit pas que la fréquence observée est monotone.`, r`Sur $n = 100000$ lancers, la probabilité que $|F_n - p| \ge \varepsilon$ est généralement très petite pour $\varepsilon$ fixé.`, r`La fréquence observée $F_n$ dépend de $n$ mais pas des résultats des lancers.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Effet d'une division de $n$ par $100$`, prompt: r`Un événement de probabilité $p = \frac{1}{6}$ est répété $n$ fois. On divise $n$ par $100$. Que devient l'écart typique $\sqrt{\frac{p(1-p)}{n}}$ ?`, type: "qcm", options: [r`il est divisé par $100$`, r`il est multiplié par $10$`, r`il ne change pas`, r`il est divisé par $10$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
-    { title: r`Écart typique pour $p=0{,}5$ et $n=10000$`, prompt: r`Pour $p = 0{,}5$ et $n = 10000$, calculer l'écart typique $\sqrt{\frac{p(1-p)}{n}}$. Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.005 }, difficulty: 4 },
-    { title: r`Écart typique et interprétation`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`L'écart typique entre $F_n$ et $p$ est de l'ordre de $\sqrt{\frac{p(1-p)}{n}}$.`, r`La loi des grands nombres affirme que $F_n$ est exactement égal à $p$ pour tout $n$.`, r`Répéter l'expérience un grand nombre de fois de façon indépendante rend la fréquence observée proche de $p$ avec une probabilité très grande.`, r`La loi des grands nombres est une preuve que le dé utilisé est équilibré.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
-    { title: r`Monotonie de la fréquence`, prompt: r`Vrai ou faux : la loi des grands nombres affirme que la fréquence observée $F_n$ est monotone et ne peut jamais s'éloigner de $p$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
-    { title: r`Compensation d'un écart initial`, prompt: r`Un joueur a obtenu moins de $6$ que prévu sur les $100$ premiers lancers d'un dé équilibré. Que se passe-t-il pour la suite ?`, type: "qcm", options: [r`le dé a mémorisé le retard et va compenser avec plus de $6$`, r`les lancers sont indépendants : l'écart initial devient négligeable devant le nombre total de lancers, sans compensation`, r`la fréquence des $6$ restera toujours inférieure à $\frac{1}{6}$`, r`la probabilité théorique d'obtenir $6$ augmente après un lancer sans $6$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Écart typique pour $p=0{,}5$ et $n=10000$`, prompt: r`Pour $p = 0{,}5$ et $n = 10000$, calculer l'écart typique $\sqrt{\frac{p(1-p)}{n}}$. Donner le résultat sous forme décimale.`, type: "numeric", answer: { type: "numeric", value: 0.005 }, difficulty: 5 },
+    { title: r`Écart typique et interprétation`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`L'écart typique entre $F_n$ et $p$ est de l'ordre de $\sqrt{\frac{p(1-p)}{n}}$.`, r`La loi des grands nombres affirme que $F_n$ est exactement égal à $p$ pour tout $n$.`, r`Répéter l'expérience un grand nombre de fois de façon indépendante rend la fréquence observée proche de $p$ avec une probabilité très grande.`, r`La loi des grands nombres est une preuve que le dé utilisé est équilibré.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 5 },
+    { title: r`Monotonie de la fréquence`, prompt: r`Vrai ou faux : la loi des grands nombres affirme que la fréquence observée $F_n$ est monotone et ne peut jamais s'éloigner de $p$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 6 },
+    { title: r`Compensation d'un écart initial`, prompt: r`Un joueur a obtenu moins de $6$ que prévu sur les $100$ premiers lancers d'un dé équilibré. Que se passe-t-il pour la suite ?`, type: "qcm", options: [r`le dé a mémorisé le retard et va compenser avec plus de $6$`, r`les lancers sont indépendants : l'écart initial devient négligeable devant le nombre total de lancers, sans compensation`, r`la fréquence des $6$ restera toujours inférieure à $\frac{1}{6}$`, r`la probabilité théorique d'obtenir $6$ augmente après un lancer sans $6$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
   ],
   "2nde-python-p8-s4": [
     { title: r`Rôle de random.seed`, prompt: r`En Python, à quoi sert l'instruction [[random.seed(2026)]] ?`, type: "qcm", options: [r`à fixer la graine du générateur pseudo-aléatoire, rendant la suite de nombres reproductible`, r`à générer une liste de $2026$ nombres`, r`à empêcher définitivement tout hasard`, r`à accélérer la boucle de simulation`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Même graine, même suite`, prompt: r`Deux programmes identiques commencent par [[import random]] puis [[random.seed(7)]]. Produisent-ils la même suite de nombres pseudo-aléatoires avec la graine $7$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Deux exécutions avec la même graine`, prompt: r`Un programme simule $500$ lancers après avoir fixé la graine. On l'exécute deux fois avec la même graine. Combien de valeurs différentes observe-t-on pour la fréquence finale ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
     { title: r`Absence de graine fixée`, prompt: r`Que se passe-t-il si l'on ne fixe pas la graine avant une simulation en Python ?`, type: "qcm", options: [r`le programme ne s'exécute pas`, r`la sortie est toujours exactement la même à chaque exécution`, r`la sortie change d'une exécution à l'autre`, r`Python renvoie une erreur de syntaxe`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
-    { title: r`Dernière graine fixée`, prompt: r`Un élève écrit [[random.seed(100)]] puis [[random.seed(200)]] avant sa boucle de simulation. Quelle graine $g$ est finalement utilisée ?`, type: "numeric", answer: { type: "numeric", value: 200 }, difficulty: 1 },
+    { title: r`Dernière graine fixée`, prompt: r`Un élève écrit [[random.seed(100)]] puis [[random.seed(200)]] avant sa boucle de simulation. Quelle graine $g$ est finalement utilisée ?`, type: "numeric", answer: { type: "numeric", value: 200 }, difficulty: 2 },
     { title: r`Graine et débogage`, prompt: r`Pourquoi fixe-t-on une graine dans un programme de simulation que l'on veut déboguer ?`, type: "qcm", options: [r`pour obtenir la valeur exacte de la probabilité`, r`pour supprimer le module [[random]]`, r`pour rendre la simulation plus rapide`, r`pour reproduire exactement les mêmes résultats à chaque exécution`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
     { title: r`Intervalle favorable pour $p = 0{,}3$`, prompt: r`On veut simuler un événement de probabilité $p = 0{,}3$ avec [[u = random.random()]]. On compte l'événement si $u < p$. Comme $u$ est dans $[0\,;\,1[$, quelle est la longueur de l'intervalle favorable ?`, type: "numeric", answer: { type: "numeric", value: 0.3 }, difficulty: 2 },
     { title: r`Sortie sans graine fixée`, prompt: r`Vrai ou faux : sans fixation de graine, relancer un programme de simulation peut donner une sortie différente, par exemple une fréquence $F_n$ différente. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
-    { title: r`Deux simulations avec la même graine`, prompt: r`On veut que deux simulations différentes aient exactement la même graine initiale. Que fait-on ?`, type: "qcm", options: [r`on appelle [[random.random()]] deux fois`, r`on fixe [[random.seed(k)]] avec la même valeur $k$ avant chaque simulation`, r`on modifie $k$ à chaque exécution`, r`on supprime [[import random]]`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
-    { title: r`Graine après deux appels`, prompt: r`Un élève écrit [[random.seed(100)]] puis [[random.seed(200)]] avant sa boucle de simulation. Quelle graine $g$ est finalement utilisée ?`, type: "numeric", answer: { type: "numeric", value: 200 }, difficulty: 2 },
+    { title: r`Deux simulations avec la même graine`, prompt: r`On veut que deux simulations différentes aient exactement la même graine initiale. Que fait-on ?`, type: "qcm", options: [r`on appelle [[random.random()]] deux fois`, r`on fixe [[random.seed(k)]] avec la même valeur $k$ avant chaque simulation`, r`on modifie $k$ à chaque exécution`, r`on supprime [[import random]]`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Graine après deux appels`, prompt: r`Un élève écrit [[random.seed(100)]] puis [[random.seed(200)]] avant sa boucle de simulation. Quelle graine $g$ est finalement utilisée ?`, type: "numeric", answer: { type: "numeric", value: 200 }, difficulty: 3 },
     { title: r`Placement de random.seed`, prompt: r`Dans un programme, où faut-il placer [[random.seed(2026)]] pour rendre la simulation reproductible ?`, type: "qcm", options: [r`une seule fois avant la boucle de simulation`, r`à chaque tour de la boucle`, r`après la boucle`, r`dans chaque instruction d'affichage`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Propriétés de la graine`, prompt: r`Parmi les affirmations suivantes sur [[random.seed(42)]], lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Deux exécutions du même programme avec la même graine donnent les mêmes nombres pseudo-aléatoires.`, r`Changer la graine peut changer la suite de nombres obtenus.`, r`Avec la graine fixée, le générateur devient déterministe : la suite est entièrement déterminée par la graine.`, r`Avec la graine fixée, la fréquence simulée devient exactement égale à la probabilité théorique.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Relance avec la même graine`, prompt: r`On fixe la graine avec [[random.seed(5)]] puis on exécute une simulation qui tire une suite de nombres. On relance le programme avec la même graine $5$. Combien de tirages diffèrent de la première exécution ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 3 },
-    { title: r`Simuler un événement de probabilité $0{,}25$`, prompt: r`Pour simuler un événement de probabilité $p = 0{,}25$ avec [[u = random.random()]], on compte l'événement si :`, type: "qcm", options: [r`$u > 0{,}75$`, r`$u < 0{,}25$`, r`$u = 0{,}25$`, r`$u \ge 0{,}75$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Erreurs fréquentes en simulation`, prompt: r`Parmi les affirmations suivantes sur les erreurs fréquentes en simulation, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Écrire [[random.randint(1, 7)]] pour simuler un dé à six faces est une erreur, car la borne $7$ est incluse.`, r`Diviser par $n = 0$ provoque une [[ZeroDivisionError]].`, r`Relancer un programme sans graine fixée et s'étonner que le résultat change est une erreur de compréhension.`, r`Tester $n = 1$ tirage suffit pour estimer précisément une probabilité.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Relance avec la même graine`, prompt: r`On fixe la graine avec [[random.seed(5)]] puis on exécute une simulation qui tire une suite de nombres. On relance le programme avec la même graine $5$. Combien de tirages diffèrent de la première exécution ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 4 },
+    { title: r`Simuler un événement de probabilité $0{,}25$`, prompt: r`Pour simuler un événement de probabilité $p = 0{,}25$ avec [[u = random.random()]], on compte l'événement si :`, type: "qcm", options: [r`$u > 0{,}75$`, r`$u < 0{,}25$`, r`$u = 0{,}25$`, r`$u \ge 0{,}75$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Erreurs fréquentes en simulation`, prompt: r`Parmi les affirmations suivantes sur les erreurs fréquentes en simulation, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Écrire [[random.randint(1, 7)]] pour simuler un dé à six faces est une erreur, car la borne $7$ est incluse.`, r`Diviser par $n = 0$ provoque une [[ZeroDivisionError]].`, r`Relancer un programme sans graine fixée et s'étonner que le résultat change est une erreur de compréhension.`, r`Tester $n = 1$ tirage suffit pour estimer précisément une probabilité.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Sortie d'un programme avec graine`, prompt: r`On exécute deux fois de suite le programme ci-dessous. Que peut-on dire de la sortie ?
 [code]
 import random
@@ -3631,17 +3631,17 @@ for i in range(1000):
         compteur = compteur + 1
 print(compteur / 1000)
 [/code]`, type: "qcm", options: [r`elle est forcément différente à chaque exécution`, r`elle vaut exactement $\frac{1}{6}$`, r`elle provoque une erreur car la graine est fixée`, r`elle est exactement la même aux deux exécutions`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
-    { title: r`Découpage en cinq intervalles`, prompt: r`On veut simuler un événement de probabilité $p = 0{,}2$ en découpant $[0\,;\,1[$ en $5$ intervalles de même longueur. Quelle est la longueur de chaque intervalle ?`, type: "numeric", answer: { type: "numeric", value: 0.2 }, difficulty: 4 },
-    { title: r`Graine, déterminisme et débogage`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Fixer la graine permet de rejouer exactement une simulation pour la déboguer.`, r`Deux graines différentes donnent toujours exactement la même suite de nombres.`, r`Un générateur pseudo-aléatoire est déterministe une fois la graine fixée.`, r`Fixer la graine garantit que la simulation donne la valeur exacte de la probabilité.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
-    { title: r`Borne incluse de randint`, prompt: r`Vrai ou faux : avec [[random.randint(1, 7)]], la valeur $7$ peut être obtenue. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
-    { title: r`Changement de graine`, prompt: r`Un élève exécute un programme avec [[random.seed(2026)]], note la sortie, puis remplace la graine par [[random.seed(2027)]]. Que peut-on dire ?`, type: "qcm", options: [r`la sortie sera nécessairement identique`, r`la sortie peut être différente, car la suite pseudo-aléatoire dépend de la graine`, r`le programme ne peut plus s'exécuter`, r`la sortie devient exactement la probabilité théorique`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Découpage en cinq intervalles`, prompt: r`On veut simuler un événement de probabilité $p = 0{,}2$ en découpant $[0\,;\,1[$ en $5$ intervalles de même longueur. Quelle est la longueur de chaque intervalle ?`, type: "numeric", answer: { type: "numeric", value: 0.2 }, difficulty: 5 },
+    { title: r`Graine, déterminisme et débogage`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Fixer la graine permet de rejouer exactement une simulation pour la déboguer.`, r`Deux graines différentes donnent toujours exactement la même suite de nombres.`, r`Un générateur pseudo-aléatoire est déterministe une fois la graine fixée.`, r`Fixer la graine garantit que la simulation donne la valeur exacte de la probabilité.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 5 },
+    { title: r`Borne incluse de randint`, prompt: r`Vrai ou faux : avec [[random.randint(1, 7)]], la valeur $7$ peut être obtenue. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 6 },
+    { title: r`Changement de graine`, prompt: r`Un élève exécute un programme avec [[random.seed(2026)]], note la sortie, puis remplace la graine par [[random.seed(2027)]]. Que peut-on dire ?`, type: "qcm", options: [r`la sortie sera nécessairement identique`, r`la sortie peut être différente, car la suite pseudo-aléatoire dépend de la graine`, r`le programme ne peut plus s'exécuter`, r`la sortie devient exactement la probabilité théorique`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
   ],
   "2nde-python-p9-s0": [
     { title: r`Tester une égalité`, prompt: r`On veut tester si la variable $x$ vaut $3$ dans une instruction [[if]]. Quelle condition écrit-on ?`, type: "qcm", options: [r`[[if x = 3:]]`, r`[[if x == 3:]]`, r`[[if x === 3:]]`, r`[[if x != 3:]]`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Valeurs parcourues par range(5)`, prompt: r`Que parcourt la boucle [[for i in range(5):]] ?`, type: "qcm", options: [r`les entiers $0, 1, 2, 3, 4$`, r`les entiers $0, 1, 2, 3, 4, 5$`, r`les entiers $1, 2, 3, 4, 5$`, r`les entiers $1, 2, 3, 4, 5, 6$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Quotient entier de $7$ par $2$`, prompt: r`En Python, que vaut l'expression $7 // 2$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
     { title: r`Type renvoyé par input`, prompt: r`Vrai ou faux : [[input()]] renvoie toujours une chaîne de caractères, par exemple [["5"]] lorsque l'utilisateur saisit $5$.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
-    { title: r`Valeur renvoyée sans return`, prompt: r`En Python, que renvoie une fonction $f$ qui affiche un résultat avec [[print]] mais ne contient aucune instruction [[return]] ?`, type: "qcm", options: [r`$0$`, r`[[None]]`, r`le résultat affiché`, r`une erreur [[SyntaxError]]`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Valeur renvoyée sans return`, prompt: r`En Python, que renvoie une fonction $f$ qui affiche un résultat avec [[print]] mais ne contient aucune instruction [[return]] ?`, type: "qcm", options: [r`$0$`, r`[[None]]`, r`le résultat affiché`, r`une erreur [[SyntaxError]]`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Parcourir de $1$ à $n$`, prompt: r`Quelle boucle parcourt exactement les entiers de $1$ à $n$ inclus ?`, type: "qcm", options: [r`[[for i in range(n):]]`, r`[[for i in range(1, n):]]`, r`[[for i in range(1, n + 1):]]`, r`[[for i in range(0, n + 1):]]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Somme accumulée dans une boucle`, prompt: r`Quelle valeur $s$ affiche le programme ci-dessous ?
 [code]
@@ -3655,12 +3655,12 @@ print(s)
 [code]
 for x in L:
     x = x + 1
-[/code]`, type: "qcm", options: [r`$[1, 2, 3]$`, r`$[2, 3, 4]$`, r`$[1, 2, 3, 4]$`, r`une erreur [[TypeError]]`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Indice du dernier élément`, prompt: r`Une liste $L$ contient $n = 4$ éléments. Quel est l'indice du dernier élément de $L$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+[/code]`, type: "qcm", options: [r`$[1, 2, 3]$`, r`$[2, 3, 4]$`, r`$[1, 2, 3, 4]$`, r`une erreur [[TypeError]]`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Indice du dernier élément`, prompt: r`Une liste $L$ contient $n = 4$ éléments. Quel est l'indice du dernier élément de $L$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
     { title: r`Erreur lors d'un modulo par zéro`, prompt: r`Quelle erreur Python lève l'exécution de [[7 % 0]] (reste de la division de $7$ par $0$) ?`, type: "qcm", options: [r`[[ZeroDivisionError]]`, r`[[SyntaxError]]`, r`[[IndexError]]`, r`[[ValueError]]`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Conversion d'une chaîne en entier`, prompt: r`Que vaut l'expression [[int("3") + 4]], c'est-à-dire $3 + 4$ après conversion de la chaîne [["3"]] ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
-    { title: r`Condition pour un intervalle`, prompt: r`On veut tester si un réel $x$ appartient à l'intervalle $[2\,;\,5[$. Quelle condition Python est correcte ?`, type: "qcm", options: [r`[[if x >= 2 or x < 5:]]`, r`[[if x >= 2 and x < 5:]]`, r`[[if 2 <= x <= 5:]]`, r`[[if x > 2 and x < 5:]]`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Erreurs fréquentes à repérer`, prompt: r`Parmi les affirmations suivantes sur les pièges du langage Python, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`[[7 / 2]] vaut $3{,}5$ tandis que [[7 // 2]] vaut $3$.`, r`Après [[if]], [[elif]], [[else]], [[for]] ou [[while]], il faut un deux-points et un bloc indenté de façon cohérente.`, r`[[input()]] renvoie une chaîne, qu'il faut convertir avec [[int]] ou [[float]] pour faire des calculs.`, r`Une fonction qui affiche avec [[print]] renvoie automatiquement la valeur affichée.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Condition pour un intervalle`, prompt: r`On veut tester si un réel $x$ appartient à l'intervalle $[2\,;\,5[$. Quelle condition Python est correcte ?`, type: "qcm", options: [r`[[if x >= 2 or x < 5:]]`, r`[[if x >= 2 and x < 5:]]`, r`[[if 2 <= x <= 5:]]`, r`[[if x > 2 and x < 5:]]`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Erreurs fréquentes à repérer`, prompt: r`Parmi les affirmations suivantes sur les pièges du langage Python, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`[[7 / 2]] vaut $3{,}5$ tandis que [[7 // 2]] vaut $3$.`, r`Après [[if]], [[elif]], [[else]], [[for]] ou [[while]], il faut un deux-points et un bloc indenté de façon cohérente.`, r`[[input()]] renvoie une chaîne, qu'il faut convertir avec [[int]] ou [[float]] pour faire des calculs.`, r`Une fonction qui affiche avec [[print]] renvoie automatiquement la valeur affichée.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Accumulateur réinitialisé dans la boucle`, prompt: r`Quelle valeur $s$ affiche le programme ci-dessous ?
 [code]
 s = 0
@@ -3668,17 +3668,17 @@ for i in range(4):
     s = 0
     s = s + i
 print(s)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
     { title: r`Comparer deux flottants`, prompt: r`On veut tester si deux flottants $x$ et $y$ sont égaux à une petite imprécision près. Quelle condition est adaptée ?`, type: "qcm", options: [r`[[x == y]]`, r`[[abs(x - y) < 1e-9]]`, r`[[x = y]]`, r`[[abs(x - y) > 1e-9]]`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Conditions, variables et portée`, prompt: r`Parmi les affirmations suivantes sur les conditions et les variables en Python, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`[[if x == 3 or 4:]] est toujours vrai car $4$ est un entier non nul.`, r`Pour tester si $x$ appartient à $[2\,;\,5[$, on peut écrire [[2 <= x < 5]].`, r`Dans une suite de [[elif]], l'ordre des conditions peut changer le résultat si les conditions ne sont pas exclusives.`, r`Une variable affectée dans une fonction reste accessible après la fin de l'appel.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Conditions, variables et portée`, prompt: r`Parmi les affirmations suivantes sur les conditions et les variables en Python, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`[[if x == 3 or 4:]] est toujours vrai car $4$ est un entier non nul.`, r`Pour tester si $x$ appartient à $[2\,;\,5[$, on peut écrire [[2 <= x < 5]].`, r`Dans une suite de [[elif]], l'ordre des conditions peut changer le résultat si les conditions ne sont pas exclusives.`, r`Une variable affectée dans une fonction reste accessible après la fin de l'appel.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
     { title: r`Boucle while qui ne s'arrête pas`, prompt: r`Vrai ou faux : dans le programme ci-dessous, la boucle [[while]] s'arrête au bout de $5$ tours.
 [code]
 i = 0
 while i < 5:
     print(i)
-[/code]`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
-    { title: r`Indices et listes : cas limites`, prompt: r`Parmi les affirmations suivantes sur les listes en Python, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour une liste $L$ de longueur $n$, le dernier indice valide est [[len(L) - 1]].`, r`L'accès [[L[len(L)]]] lève une [[IndexError]].`, r`[[L[-1]]] désigne le dernier élément de la liste $L$.`, r`[[max([])]] renvoie $0$ pour une liste vide.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Fréquence observée dans une simulation`, prompt: r`Un programme simule $n = 250$ lancers d'un dé équilibré à six faces avec [[random.randint(1, 6)]]. Il compte $42$ fois le numéro $6$. Quelle fréquence observée des $6$ obtient-on ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 0.168, tolerance: 0.0005 }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 5 },
+    { title: r`Indices et listes : cas limites`, prompt: r`Parmi les affirmations suivantes sur les listes en Python, lesquelles sont vraies ? (Plusieurs réponses possibles.)`, type: "multi", options: [r`Pour une liste $L$ de longueur $n$, le dernier indice valide est [[len(L) - 1]].`, r`L'accès [[L[len(L)]]] lève une [[IndexError]].`, r`[[L[-1]]] désigne le dernier élément de la liste $L$.`, r`[[max([])]] renvoie $0$ pour une liste vide.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Fréquence observée dans une simulation`, prompt: r`Un programme simule $n = 250$ lancers d'un dé équilibré à six faces avec [[random.randint(1, 6)]]. Il compte $42$ fois le numéro $6$. Quelle fréquence observée des $6$ obtient-on ? Arrondir au millième.`, type: "numeric", answer: { type: "numeric", value: 0.168, tolerance: 0.0005 }, difficulty: 6 },
   ],
   "2nde-python-p10-s0": [
     { title: r`Définition d'un invariant de boucle`, prompt: r`Une propriété $I$ est un invariant d'une boucle [[while]] si :`, type: "qcm", options: [r`$I$ est vraie uniquement avant la boucle.`, r`$I$ est vraie avant la boucle et reste vraie après chaque tour.`, r`$I$ est vraie uniquement à la sortie de la boucle, après la dernière exécution du corps.`, r`$I$ est fausse pendant toute l'exécution de la boucle.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -3704,7 +3704,7 @@ def maximum(L):
             m = L[k]
         k = k + 1
     return m
-[/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 1 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 2 },
     { title: r`Invariant de l'algorithme du maximum`, prompt: r`Dans la fonction [[maximum(L)]] ci-dessous, quelle propriété est vraie avant chaque test de la boucle ?
 [code]
 def maximum(L):
@@ -3733,14 +3733,14 @@ def pgcd(a, b):
     while b != 0:
         a, b = b, a % b
     return a
-[/code]`, type: "multi", options: [r`$\operatorname{pgcd}(a,b)=\operatorname{pgcd}(b,r)$`, r`$r=a-qb$ avec $q=a//b$`, r`Le variant est $a$, qui augmente à chaque tour.`, r`On a $0\le r<b$, donc le nouveau $b$ diminue strictement.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+[/code]`, type: "multi", options: [r`$\operatorname{pgcd}(a,b)=\operatorname{pgcd}(b,r)$`, r`$r=a-qb$ avec $q=a//b$`, r`Le variant est $a$, qui augmente à chaque tour.`, r`On a $0\le r<b$, donc le nouveau $b$ diminue strictement.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Valeur renvoyée par l'algorithme d'Euclide`, prompt: r`Pour $a=48$ et $b=18$, quelle valeur renvoie l'appel [[pgcd(48, 18)]] ?
 [code]
 def pgcd(a, b):
     while b != 0:
         a, b = b, a % b
     return a
-[/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 3 },
     { title: r`Invariant d'une somme de carrés`, prompt: r`Dans la fonction ci-dessous, quelle propriété est vraie avant chaque test de la boucle ?
 [code]
 def somme_carres(n):
@@ -3758,7 +3758,7 @@ def pgcd(a, b):
         a, b = b, a % b
     return a
 [/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 3 },
-    { title: r`Persistance de l'invariant`, prompt: r`Si une propriété $I$ est vraie avant une boucle et reste vraie après chaque exécution du corps, est-elle vraie à la sortie de la boucle ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
+    { title: r`Persistance de l'invariant`, prompt: r`Si une propriété $I$ est vraie avant une boucle et reste vraie après chaque exécution du corps, est-elle vraie à la sortie de la boucle ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
     { title: r`Analyse d'une somme de carrés`, prompt: r`On considère la fonction ci-dessous. Parmi les propositions suivantes, lesquelles sont vraies ?
 [code]
 def somme_carres(n):
@@ -3768,7 +3768,7 @@ def somme_carres(n):
         s = s + i * i
         i = i + 1
     return s
-[/code]`, type: "multi", options: [r`Avant chaque test, $s=1^2+\cdots+(i-1)^2$ et $1\le i\le n+1$.`, r`À la sortie de la boucle, on a $i=n+1$.`, r`La valeur renvoyée est $\frac{n(n+1)(2n+1)}{6}$.`, r`La boucle effectue exactement $n+1$ tours pour $n\ge 1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+[/code]`, type: "multi", options: [r`Avant chaque test, $s=1^2+\cdots+(i-1)^2$ et $1\le i\le n+1$.`, r`À la sortie de la boucle, on a $i=n+1$.`, r`La valeur renvoyée est $\frac{n(n+1)(2n+1)}{6}$.`, r`La boucle effectue exactement $n+1$ tours pour $n\ge 1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Comptage des incrémentations dans une recherche`, prompt: r`On considère la fonction ci-dessous. Pour [[L = [3, 7, 1, 9, 4, 7]]] et $x=9$, combien de fois l'instruction [[i = i + 1]] est-elle exécutée ?
 [code]
 def recherche(L, x):
@@ -3778,7 +3778,7 @@ def recherche(L, x):
     if i < len(L):
         return i
     return -1
-[/code]`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
     { title: r`Invariant d'une somme de nombres impairs`, prompt: r`Dans la fonction ci-dessous, quelle propriété est vraie avant chaque test de la boucle ?
 [code]
 def mystere(n):
@@ -3798,9 +3798,9 @@ def recherche(L, x):
     if i < len(L):
         return i
     return -1
-[/code]`, type: "qcm", options: [r`$x$ est présent au moins une fois dans le sous-tableau $L[0],\dots,L[i-1]$ et $0\le i\le\operatorname{len}(L)$`, r`aucun élément de $L[0],\dots,L[i-1]$ n'est égal à $x$ et $0\le i\le\operatorname{len}(L)$`, r`$L[i]=x$`, r`$i$ est le maximum de la liste $L$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Invariant de l'algorithme par soustractions`, prompt: r`Pour $a>b>0$, l'égalité $\operatorname{pgcd}(a,b)=\operatorname{pgcd}(a-b,b)$ permet-elle de justifier l'invariant de l'algorithme qui remplace [[a]] par [[a - b]] ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Ingrédients d'une preuve de correction`, prompt: r`Parmi les propositions suivantes, lesquelles sont nécessaires pour prouver la correction d'une boucle par invariant ?`, type: "multi", options: [r`L'invariant est vrai avant la première exécution du corps.`, r`L'invariant est conservé par chaque tour de la boucle.`, r`À la sortie, l'invariant et la négation de la condition donnent le résultat.`, r`Vérifier le programme sur un seul exemple suffit à prouver sa correction pour tout $n$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$x$ est présent au moins une fois dans le sous-tableau $L[0],\dots,L[i-1]$ et $0\le i\le\operatorname{len}(L)$`, r`aucun élément de $L[0],\dots,L[i-1]$ n'est égal à $x$ et $0\le i\le\operatorname{len}(L)$`, r`$L[i]=x$`, r`$i$ est le maximum de la liste $L$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Invariant de l'algorithme par soustractions`, prompt: r`Pour $a>b>0$, l'égalité $\operatorname{pgcd}(a,b)=\operatorname{pgcd}(a-b,b)$ permet-elle de justifier l'invariant de l'algorithme qui remplace [[a]] par [[a - b]] ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Ingrédients d'une preuve de correction`, prompt: r`Parmi les propositions suivantes, lesquelles sont nécessaires pour prouver la correction d'une boucle par invariant ?`, type: "multi", options: [r`L'invariant est vrai avant la première exécution du corps.`, r`L'invariant est conservé par chaque tour de la boucle.`, r`À la sortie, l'invariant et la négation de la condition donnent le résultat.`, r`Vérifier le programme sur un seul exemple suffit à prouver sa correction pour tout $n$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Suite définie par une boucle`, prompt: r`Pour $n=11$, quelle valeur renvoie l'appel [[f(11)]] ?
 [code]
 def f(n):
@@ -3811,7 +3811,7 @@ def f(n):
         a, b = b, a + b
         i = i + 1
     return a
-[/code]`, type: "numeric", answer: { type: "numeric", value: 89 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 89 }, difficulty: 6 },
   ],
   "2nde-python-p10-s1": [
     { title: r`Coût d'un parcours de liste`, prompt: r`On parcourt une liste de longueur $n$ avec une seule boucle [[for x in L:]]. Quelle est la complexité de cet algorithme en fonction de $n$ ?`, type: "qcm", options: [r`$O(1)$`, r`$O(n)$`, r`$O(n^2)$`, r`$O(\log n)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -3831,7 +3831,7 @@ for i in range(n):
     for j in range(n):
         c = c + 1
 print(c)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 400 }, difficulty: 1 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 400 }, difficulty: 2 },
     { title: r`Nombre de tours d'une boucle doublante`, prompt: r`Pour $n=64$, combien de tours la boucle ci-dessous effectue-t-elle ?
 [code]
 k = 1
@@ -3850,7 +3850,7 @@ for i in range(n):
 print(c)
 [/code]`, type: "numeric", answer: { type: "numeric", value: 5050 }, difficulty: 2 },
     { title: r`Seuil de vingt-cinq tours`, prompt: r`Pour $n=1\,000\,000$, une boucle qui double $k$ à partir de $1$ jusqu'à ce que $k\ge n$ effectue-t-elle moins de $25$ tours ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Propriétés des boucles imbriquées`, prompt: r`Parmi les propositions suivantes sur les boucles imbriquées, lesquelles sont vraies ?`, type: "multi", options: [r`Deux boucles de $n$ tours chacune donnent $n^2$ exécutions du bloc intérieur.`, r`Une boucle intérieure [[range(i, n)]] donne $\frac{n(n+1)}{2}$ exécutions.`, r`Un coût de la forme $Cn^2$ est dit quadratique.`, r`Une boucle qui divise $k$ par $2$ à chaque tour est de complexité $O(n^2)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Propriétés des boucles imbriquées`, prompt: r`Parmi les propositions suivantes sur les boucles imbriquées, lesquelles sont vraies ?`, type: "multi", options: [r`Deux boucles de $n$ tours chacune donnent $n^2$ exécutions du bloc intérieur.`, r`Une boucle intérieure [[range(i, n)]] donne $\frac{n(n+1)}{2}$ exécutions.`, r`Un coût de la forme $Cn^2$ est dit quadratique.`, r`Une boucle qui divise $k$ par $2$ à chaque tour est de complexité $O(n^2)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Boucle triangulaire de taille trente`, prompt: r`Pour $n=30$, combien de fois l'instruction [[c = c + 1]] est-elle exécutée dans le programme ci-dessous ?
 [code]
 c = 0
@@ -3858,7 +3858,7 @@ for i in range(n):
     for j in range(i, n):
         c = c + 1
 print(c)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 465 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 465 }, difficulty: 3 },
     { title: r`Boucle triangulaire stricte`, prompt: r`Pour $n=50$, combien de fois l'instruction [[c = c + 1]] est-elle exécutée dans le programme ci-dessous ?
 [code]
 c = 0
@@ -3876,12 +3876,12 @@ for i in range(n):
         c = c + 1
         j = j * 2
 [/code]`, type: "qcm", options: [r`$1024$ fois, complexité $O(n)$.`, r`$10240$ fois, complexité $O(n^2)$.`, r`$2048$ fois, complexité $O(n\log n)$.`, r`$10240$ fois, complexité $O(n\log n)$.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Majoration par un multiple de n au carré`, prompt: r`Un algorithme dont le nombre exact d'opérations est $n^2+n$, pour $n\ge 1$, est-il de complexité $O(n^2)$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
+    { title: r`Majoration par un multiple de n au carré`, prompt: r`Un algorithme dont le nombre exact d'opérations est $n^2+n$, pour $n\ge 1$, est-il de complexité $O(n^2)$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
     { title: r`Analyse d'une boucle logarithmique`, prompt: r`Parmi les propositions suivantes sur la boucle ci-dessous partant de $k=1$, lesquelles sont vraies ?
 [code]
 while k < n:
     k = k * 2
-[/code]`, type: "multi", options: [r`Pour $n=1024$, la boucle effectue $10$ tours.`, r`Le nombre de tours est majoré par $\lceil \log_2 n\rceil$.`, r`On a $2^{10}=1024$.`, r`Cette boucle a un coût quadratique en $n$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+[/code]`, type: "multi", options: [r`Pour $n=1024$, la boucle effectue $10$ tours.`, r`Le nombre de tours est majoré par $\lceil \log_2 n\rceil$.`, r`On a $2^{10}=1024$.`, r`Cette boucle a un coût quadratique en $n$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Puissances de deux jusqu'au million`, prompt: r`Pour $N=10^6$, combien de fois l'instruction [[c = c + 1]] est-elle exécutée dans le programme ci-dessous ?
 [code]
 k = 1
@@ -3890,7 +3890,7 @@ while k <= N:
     c = c + 1
     k = k * 2
 print(c)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 4 },
     { title: r`Coût exact d'une boucle triangulaire`, prompt: r`Pour $n=100$, combien de fois le bloc intérieur est-il exécuté, et quelle est la complexité du programme ci-dessous ?
 [code]
 c = 0
@@ -3898,9 +3898,9 @@ for i in range(n):
     for j in range(i, n):
         c = c + 1
 [/code]`, type: "qcm", options: [r`$5050$ fois, complexité $O(n^2)$.`, r`$4950$ fois, complexité $O(n^2)$.`, r`$10000$ fois, complexité $O(n)$.`, r`$5050$ fois, avec une complexité $O(n)$ car la boucle intérieure dépend de $i$.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Plus grand entier sous un seuil quadratique`, prompt: r`Quel est le plus grand entier $n\ge 1$ tel que le nombre d'exécutions $\frac{n(n+1)}{2}$ ne dépasse pas $5000$ ?`, type: "qcm", options: [r`$99$`, r`$100$`, r`$101$`, r`$98$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Divisions successives par trois`, prompt: r`Une boucle qui divise $k$ par $3$ à partir de $k=3^{10}$, avec [[k = k // 3]] et la condition $k>1$, effectue-t-elle exactement $10$ tours pour atteindre $k=1$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Coût linéaire avec terme constant`, prompt: r`Un algorithme a un coût exact de $2n+3$ opérations pour une taille $n\ge 1$. Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $n=10$, le coût est $23$.`, r`Pour $n=100$, le coût est $203$.`, r`Le coût est majoré par $5n$ pour tout $n\ge 1$.`, r`Le coût est en $O(\log n)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Plus grand entier sous un seuil quadratique`, prompt: r`Quel est le plus grand entier $n\ge 1$ tel que le nombre d'exécutions $\frac{n(n+1)}{2}$ ne dépasse pas $5000$ ?`, type: "qcm", options: [r`$99$`, r`$100$`, r`$101$`, r`$98$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Divisions successives par trois`, prompt: r`Une boucle qui divise $k$ par $3$ à partir de $k=3^{10}$, avec [[k = k // 3]] et la condition $k>1$, effectue-t-elle exactement $10$ tours pour atteindre $k=1$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Coût linéaire avec terme constant`, prompt: r`Un algorithme a un coût exact de $2n+3$ opérations pour une taille $n\ge 1$. Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $n=10$, le coût est $23$.`, r`Pour $n=100$, le coût est $203$.`, r`Le coût est majoré par $5n$ pour tout $n\ge 1$.`, r`Le coût est en $O(\log n)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Somme des quotients dans une boucle`, prompt: r`Pour $n=20$, quelle est la valeur finale de $c$ dans le programme ci-dessous ?
 [code]
 c = 0
@@ -3908,7 +3908,7 @@ for i in range(1, n + 1):
     for j in range(i, n + 1, i):
         c = c + 1
 print(c)
-[/code]`, type: "numeric", answer: { type: "numeric", value: 66 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 66 }, difficulty: 6 },
   ],
   "2nde-python-p10-s2": [
     { title: r`Condition d'application de la dichotomie`, prompt: r`Quelle condition la liste $L$ doit-elle vérifier pour appliquer la recherche dichotomique ?`, type: "qcm", options: [r`Elle doit être triée par ordre croissant.`, r`Elle doit être vide.`, r`Elle doit contenir uniquement des entiers positifs.`, r`Elle doit être triée par ordre décroissant pour que la méthode s'applique.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
@@ -3929,7 +3929,7 @@ def recherche_dicho(L, x):
 [/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 1 },
     { title: r`Comparaison avec l'élément central`, prompt: r`Dans une liste triée de longueur $n$, la recherche dichotomique compare-t-elle $x$ à l'élément situé au milieu de l'intervalle de recherche ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Principes de la dichotomie`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies pour la recherche dichotomique ?`, type: "multi", options: [r`La liste doit être triée.`, r`On compare $x$ à $L[milieu]$.`, r`À chaque tour, on élimine au moins la moitié des candidats.`, r`La recherche dichotomique fonctionne aussi sur une liste non triée.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Taille restante après une comparaison`, prompt: r`Une liste triée contient $n=100$ éléments. Après une comparaison qui ne trouve pas $x$, quel est le nombre maximal d'éléments encore candidats dans l'intervalle de recherche ?`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 1 },
+    { title: r`Taille restante après une comparaison`, prompt: r`Une liste triée contient $n=100$ éléments. Après une comparaison qui ne trouve pas $x$, quel est le nombre maximal d'éléments encore candidats dans l'intervalle de recherche ?`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 2 },
     { title: r`Nombre maximal de comparaisons pour quinze éléments`, prompt: r`Quel est le nombre maximal de comparaisons effectuées par la recherche dichotomique dans une liste triée de $15$ éléments ?`, type: "qcm", options: [r`$3$ comparaisons`, r`$4$ comparaisons`, r`$5$ comparaisons`, r`$15$ comparaisons`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Tours d'une recherche infructueuse`, prompt: r`Pour $L=[1,3,5,7,9,11,13,15]$ et $x=8$, combien de tours la boucle de la recherche dichotomique ci-dessous effectue-t-elle avant de renvoyer $-1$ ?
 [code]
@@ -3947,8 +3947,8 @@ def recherche_dicho(L, x):
     return -1
 [/code]`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
     { title: r`Majoration logarithmique pour mille éléments`, prompt: r`Dans une liste triée de longueur $n=1000$, la recherche dichotomique effectue-t-elle au plus $10$ comparaisons dans le pire des cas ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Comparaisons selon la taille de la liste`, prompt: r`Parmi les propositions suivantes sur le nombre maximal de comparaisons de la recherche dichotomique, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $n=63$, il en faut au plus $6$.`, r`Pour $n=64$, il en faut au plus $7$.`, r`Ce nombre maximal croît comme $\log_2 n$.`, r`Ce nombre maximal est de l'ordre de $n$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Recherche de vingt dans une liste de dix termes`, prompt: r`Pour $L=[1,3,5,7,9,11,13,15,17,19]$ et $x=20$, combien de tours la boucle de la recherche dichotomique effectue-t-elle avant de renvoyer $-1$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Comparaisons selon la taille de la liste`, prompt: r`Parmi les propositions suivantes sur le nombre maximal de comparaisons de la recherche dichotomique, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $n=63$, il en faut au plus $6$.`, r`Pour $n=64$, il en faut au plus $7$.`, r`Ce nombre maximal croît comme $\log_2 n$.`, r`Ce nombre maximal est de l'ordre de $n$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Recherche de vingt dans une liste de dix termes`, prompt: r`Pour $L=[1,3,5,7,9,11,13,15,17,19]$ et $x=20$, combien de tours la boucle de la recherche dichotomique effectue-t-elle avant de renvoyer $-1$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
     { title: r`Taille maximale pour cinq comparaisons`, prompt: r`Quelle est la taille maximale $n$ d'une liste triée pour laquelle la recherche dichotomique effectue au plus $5$ comparaisons dans le pire des cas ?`, type: "numeric", answer: { type: "numeric", value: 31 }, difficulty: 3 },
     { title: r`Invariant de la recherche dichotomique`, prompt: r`Dans la fonction ci-dessous, quelle propriété est vraie avant chaque test de la boucle ?
 [code]
@@ -3965,7 +3965,7 @@ def recherche_dicho(L, x):
             fin = milieu - 1
     return -1
 [/code]`, type: "qcm", options: [r`L'élément $L[milieu]$ est toujours égal à $x$.`, r`Tous les éléments de $L$ sont inférieurs à $x$.`, r`La liste $L$ n'est pas triée, ce qui permet d'éliminer une moitié à chaque tour.`, r`Si $x$ est dans $L$, alors $x$ se trouve à un indice compris entre [[debut]] et [[fin]].`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Élimination de la partie gauche`, prompt: r`Dans une liste triée, après avoir constaté que $L[milieu]<x$, peut-on éliminer tous les indices inférieurs ou égaux à $milieu$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
+    { title: r`Élimination de la partie gauche`, prompt: r`Dans une liste triée, après avoir constaté que $L[milieu]<x$, peut-on éliminer tous les indices inférieurs ou égaux à $milieu$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
     { title: r`Mise à jour des bornes`, prompt: r`Parmi les propositions suivantes sur la recherche dichotomique ci-dessous, lesquelles sont vraies ?
 [code]
 def recherche_dicho(L, x):
@@ -3980,8 +3980,8 @@ def recherche_dicho(L, x):
         else:
             fin = milieu - 1
     return -1
-[/code]`, type: "multi", options: [r`Si $L[milieu]<x$, on peut poser [[debut = milieu + 1]].`, r`Si $L[milieu]>x$, on peut poser [[fin = milieu - 1]].`, r`La condition d'arrêt de la boucle est [[debut > fin]].`, r`Si la boucle se termine avec [[debut <= fin]], alors $x$ est absent.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Recherche du dernier élément`, prompt: r`Pour $L=[1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31]$ et $x=31$, combien de tours la boucle de la recherche dichotomique effectue-t-elle avant de trouver $x$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+[/code]`, type: "multi", options: [r`Si $L[milieu]<x$, on peut poser [[debut = milieu + 1]].`, r`Si $L[milieu]>x$, on peut poser [[fin = milieu - 1]].`, r`La condition d'arrêt de la boucle est [[debut > fin]].`, r`Si la boucle se termine avec [[debut <= fin]], alors $x$ est absent.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Recherche du dernier élément`, prompt: r`Pour $L=[1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31]$ et $x=31$, combien de tours la boucle de la recherche dichotomique effectue-t-elle avant de trouver $x$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
     { title: r`Valeur renvoyée en présence de doublons`, prompt: r`Dans une liste triée contenant plusieurs fois la valeur $x$, que garantit la fonction de recherche dichotomique ci-dessous lorsqu'elle renvoie un indice ?
 [code]
 def recherche_dicho(L, x):
@@ -3997,54 +3997,54 @@ def recherche_dicho(L, x):
             fin = milieu - 1
     return -1
 [/code]`, type: "qcm", options: [r`Elle renvoie toujours le premier indice où apparaît $x$.`, r`Elle renvoie toujours le dernier indice où apparaît $x$.`, r`Elle renvoie un indice où $L[indice]=x$, sans garantir que ce soit le premier.`, r`Elle renvoie nécessairement $-1$ dès que $x$ apparaît plusieurs fois dans la liste.`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
-    { title: r`Cas limite d'une liste de puissance de deux`, prompt: r`Pour une liste triée de $1024=2^{10}$ éléments, combien de comparaisons la recherche dichotomique effectue-t-elle au maximum dans le pire des cas ?`, type: "qcm", options: [r`$10$ comparaisons`, r`$11$ comparaisons`, r`$12$ comparaisons`, r`$1024$ comparaisons`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Exactitude du nombre de comparaisons`, prompt: r`Une recherche dichotomique sur une liste triée de longueur $n$ effectue-t-elle toujours exactement $\lceil \log_2(n+1)\rceil$ comparaisons, quel que soit $x$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Variante pour la première occurrence`, prompt: r`Parmi les propositions suivantes sur la recherche du premier indice d'une valeur $x$ dans une liste triée, lesquelles sont vraies ?`, type: "multi", options: [r`Après avoir trouvé $x$ en $milieu$, il faut poursuivre la recherche dans la partie gauche.`, r`La complexité reste logarithmique si l'on conserve la borne [[fin = milieu - 1]] après avoir trouvé $x$.`, r`La recherche dichotomique exige que la liste soit triée pour éliminer une moitié.`, r`Sur une liste non triée, la recherche dichotomique reste logarithmique.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Pire cas pour un million de valeurs`, prompt: r`Pour une liste triée de $n=2^{20}$ éléments, quel est le nombre maximal de comparaisons effectuées par la recherche dichotomique dans le pire des cas ?`, type: "numeric", answer: { type: "numeric", value: 21 }, difficulty: 4 },
+    { title: r`Cas limite d'une liste de puissance de deux`, prompt: r`Pour une liste triée de $1024=2^{10}$ éléments, combien de comparaisons la recherche dichotomique effectue-t-elle au maximum dans le pire des cas ?`, type: "qcm", options: [r`$10$ comparaisons`, r`$11$ comparaisons`, r`$12$ comparaisons`, r`$1024$ comparaisons`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Exactitude du nombre de comparaisons`, prompt: r`Une recherche dichotomique sur une liste triée de longueur $n$ effectue-t-elle toujours exactement $\lceil \log_2(n+1)\rceil$ comparaisons, quel que soit $x$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Variante pour la première occurrence`, prompt: r`Parmi les propositions suivantes sur la recherche du premier indice d'une valeur $x$ dans une liste triée, lesquelles sont vraies ?`, type: "multi", options: [r`Après avoir trouvé $x$ en $milieu$, il faut poursuivre la recherche dans la partie gauche.`, r`La complexité reste logarithmique si l'on conserve la borne [[fin = milieu - 1]] après avoir trouvé $x$.`, r`La recherche dichotomique exige que la liste soit triée pour éliminer une moitié.`, r`Sur une liste non triée, la recherche dichotomique reste logarithmique.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Pire cas pour un million de valeurs`, prompt: r`Pour une liste triée de $n=2^{20}$ éléments, quel est le nombre maximal de comparaisons effectuées par la recherche dichotomique dans le pire des cas ?`, type: "numeric", answer: { type: "numeric", value: 21 }, difficulty: 6 },
   ],
   "2nde-python-p10-s3": [
     { title: r`Signe du reste en Python`, prompt: r`En Python, pour des entiers $a$ et $b$ avec $b>0$, quelle propriété le reste $a\%b$ vérifie-t-il ?`, type: "qcm", options: [r`Le reste a toujours le signe de $a$.`, r`Le reste vérifie $0\le a\%b<b$.`, r`Le reste est toujours négatif.`, r`Le reste est toujours nul.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Division entière de moins sept par deux`, prompt: r`En Python, pour $a=-7$ et $b=2$, quelle valeur renvoie l'expression [[a // b]] ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 1 },
     { title: r`Reste de moins sept modulo deux`, prompt: r`En Python, pour $a=-7$ et $b=2$, le reste $a\%b$ est-il égal à $1$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Propriétés de la division Python`, prompt: r`Parmi les propositions suivantes sur la division entière de Python, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $b>0$, on a $0\le a\%b<b$.`, r`Avec $q=a//b$ et $r=a\%b$, on a $a=bq+r$.`, r`Le reste $a\%b$ est nul ou de même signe que $b$.`, r`L'opérateur [[//]] tronque toujours le quotient vers zéro.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Reste de moins sept modulo deux`, prompt: r`En Python, pour $a=-7$ et $b=2$, quelle valeur renvoie l'expression [[a % b]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Reste de moins sept modulo deux`, prompt: r`En Python, pour $a=-7$ et $b=2$, quelle valeur renvoie l'expression [[a % b]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
     { title: r`Division de sept par moins deux`, prompt: r`En Python, pour $a=7$ et $b=-2$, quelle valeur renvoie l'expression [[a // b]] ?`, type: "qcm", options: [r`$-3$`, r`$3$`, r`$-4$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Reste de sept modulo moins deux`, prompt: r`En Python, pour $a=7$ et $b=-2$, quelle valeur renvoie l'expression [[a % b]] ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 2 },
     { title: r`Influence du signe du diviseur`, prompt: r`En Python, pour des entiers $a$ et $b$ non nuls, le reste $a\%b$ dépend-il du signe de $b$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Calculs avec deux entiers négatifs`, prompt: r`Pour $a=-7$ et $b=-2$, parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$a//b=3$.`, r`$a\%b=-1$.`, r`$a=b(a//b)+(a\%b)$.`, r`$a\%b=1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Division de deux entiers négatifs`, prompt: r`En Python, pour $a=-7$ et $b=-2$, quelle valeur renvoie l'expression [[a // b]] ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Calculs avec deux entiers négatifs`, prompt: r`Pour $a=-7$ et $b=-2$, parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$a//b=3$.`, r`$a\%b=-1$.`, r`$a=b(a//b)+(a\%b)$.`, r`$a\%b=1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Division de deux entiers négatifs`, prompt: r`En Python, pour $a=-7$ et $b=-2$, quelle valeur renvoie l'expression [[a // b]] ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
     { title: r`Division entière de moins dix-sept par cinq`, prompt: r`En Python, pour $a=-17$ et $b=5$, quelle valeur renvoie l'expression [[a // b]] ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 3 },
     { title: r`Reste de moins dix-sept modulo cinq`, prompt: r`En Python, pour $a=-17$ et $b=5$, quelle valeur renvoie l'expression [[a % b]] ?`, type: "qcm", options: [r`$-2$`, r`$3$`, r`$2$`, r`$-3$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Vérification de la relation fondamentale`, prompt: r`En Python, pour $a=-17$ et $b=5$, a-t-on $a=b(a//b)+(a\%b)$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Division entière et reste`, prompt: r`Parmi les propositions suivantes sur la division entière de Python, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $b>0$, le quotient [[a // b]] est la partie entière inférieure de $a/b$.`, r`Pour $b>0$, le reste [[a % b]] vérifie $0\le a\%b<b$.`, r`Pour $a=-17$ et $b=5$, on a $a//b=-4$ et $a\%b=3$.`, r`La division entière Python tronque toujours le quotient vers zéro.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Division entière de moins cent vingt-trois par dix`, prompt: r`En Python, pour $a=-123$ et $b=10$, quelle valeur renvoie l'expression [[a // b]] ?`, type: "numeric", answer: { type: "numeric", value: -13 }, difficulty: 3 },
+    { title: r`Vérification de la relation fondamentale`, prompt: r`En Python, pour $a=-17$ et $b=5$, a-t-on $a=b(a//b)+(a\%b)$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Division entière et reste`, prompt: r`Parmi les propositions suivantes sur la division entière de Python, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $b>0$, le quotient [[a // b]] est la partie entière inférieure de $a/b$.`, r`Pour $b>0$, le reste [[a % b]] vérifie $0\le a\%b<b$.`, r`Pour $a=-17$ et $b=5$, on a $a//b=-4$ et $a\%b=3$.`, r`La division entière Python tronque toujours le quotient vers zéro.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Division entière de moins cent vingt-trois par dix`, prompt: r`En Python, pour $a=-123$ et $b=10$, quelle valeur renvoie l'expression [[a // b]] ?`, type: "numeric", answer: { type: "numeric", value: -13 }, difficulty: 4 },
     { title: r`Quotient et reste pour un diviseur négatif`, prompt: r`En Python, pour $a=23$ et $b=-7$, que valent respectivement $a//b$ et $a\%b$ ?`, type: "qcm", options: [r`$-3$ et $2$`, r`$-4$ et $5$`, r`$3$ et $2$`, r`$-4$ et $-5$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
-    { title: r`Comptage de restes égaux à trois`, prompt: r`Combien d'entiers $k$ vérifient $0\le k\le 100$ et $k\%5=3$ ?`, type: "qcm", options: [r`$18$`, r`$19$`, r`$20$`, r`$21$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
-    { title: r`Quotient de moins vingt-trois par sept`, prompt: r`En Python, pour $a=-23$ et $b=7$, le quotient $a//b$ vaut-il $-3$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Reste et congruence modulo sept`, prompt: r`Pour $a=-23$ et $b=7$, parmi les propositions suivantes sur la division entière de Python, lesquelles sont vraies ?`, type: "multi", options: [r`$a//b=-4$.`, r`$a\%b=5$.`, r`Pour $b>0$, $a\%b$ est l'unique entier de $[0,b-1]$ congru à $a$ modulo $b$.`, r`$a\%b$ est négatif.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Combinaison du quotient et du reste`, prompt: r`On pose $q=-37//8$ et $r=-37\%8$ en Python. Quelle est la valeur de $q^2-r^2$ ?`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 4 },
+    { title: r`Comptage de restes égaux à trois`, prompt: r`Combien d'entiers $k$ vérifient $0\le k\le 100$ et $k\%5=3$ ?`, type: "qcm", options: [r`$18$`, r`$19$`, r`$20$`, r`$21$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Quotient de moins vingt-trois par sept`, prompt: r`En Python, pour $a=-23$ et $b=7$, le quotient $a//b$ vaut-il $-3$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Reste et congruence modulo sept`, prompt: r`Pour $a=-23$ et $b=7$, parmi les propositions suivantes sur la division entière de Python, lesquelles sont vraies ?`, type: "multi", options: [r`$a//b=-4$.`, r`$a\%b=5$.`, r`Pour $b>0$, $a\%b$ est l'unique entier de $[0,b-1]$ congru à $a$ modulo $b$.`, r`$a\%b$ est négatif.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Combinaison du quotient et du reste`, prompt: r`On pose $q=-37//8$ et $r=-37\%8$ en Python. Quelle est la valeur de $q^2-r^2$ ?`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 6 },
   ],
   "2nde-python-p10-s4": [
     { title: r`Pourquoi zéro virgule un plus zéro virgule deux diffère de zéro virgule trois`, prompt: r`En Python, pourquoi l'expression [[0.1 + 0.2]] n'est-elle pas exactement égale à $0{,}3$ ?`, type: "qcm", options: [r`Parce que $0{,}1$ et $0{,}2$ n'ont pas d'écriture binaire finie et sont arrondis.`, r`Parce que Python utilise des fractions exactes.`, r`Parce que le nombre $0{,}3$ n'existe pas en informatique.`, r`Parce que l'addition est interdite entre deux flottants.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Troncature d'un flottant négatif`, prompt: r`En Python, pour $x=-3{,}9$, quelle valeur renvoie l'expression [[int(x)]] ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 1 },
     { title: r`Comparaison directe de flottants calculés`, prompt: r`Pour deux flottants calculés $a$ et $b$, peut-on tester l'égalité $a==b$ avec l'opérateur [[==]] sans précaution ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
     { title: r`Bonnes pratiques avec les flottants`, prompt: r`Parmi les propositions suivantes, lesquelles sont de bonnes pratiques pour limiter les erreurs de flottants ?`, type: "multi", options: [r`Comparer deux flottants calculés avec une tolérance du type $|a-b|<10^{-9}$.`, r`Travailler en centimes entiers pour des calculs d'argent.`, r`Utiliser [[round(x, 2)]] pour arrondir un affichage à deux décimales.`, r`Tester systématiquement l'égalité exacte avec [[==]] entre flottants calculés.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Arrondi d'affichage à deux décimales`, prompt: r`En Python, pour $x=3{,}14159$, quelle valeur renvoie l'expression [[round(x, 2)]] ?`, type: "numeric", answer: { type: "numeric", value: 3.14 }, difficulty: 1 },
+    { title: r`Arrondi d'affichage à deux décimales`, prompt: r`En Python, pour $x=3{,}14159$, quelle valeur renvoie l'expression [[round(x, 2)]] ?`, type: "numeric", answer: { type: "numeric", value: 3.14 }, difficulty: 2 },
     { title: r`Arrondi de deux virgule cinq`, prompt: r`En Python, quelle valeur renvoie l'expression [[round(2.5)]] ?`, type: "qcm", options: [r`$3$`, r`$2{,}6$`, r`$2$`, r`Une erreur, car $2{,}5$ n'a pas d'arrondi entier.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Troncature d'un flottant positif`, prompt: r`En Python, pour $x=7{,}99$, quelle valeur renvoie l'expression [[int(x)]] ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 2 },
     { title: r`Égalité exacte entre zéro virgule un et zéro virgule deux`, prompt: r`En Python, l'expression [[0.1 + 0.2]] est-elle exactement égale à $0{,}3$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
-    { title: r`Différence entre int et round`, prompt: r`Parmi les propositions suivantes sur les fonctions [[int]] et [[round]] de Python, lesquelles sont vraies ?`, type: "multi", options: [r`[[int(-3.9)]] vaut $-3$.`, r`[[int(-3.1)]] vaut $-3$.`, r`[[round(3.5)]] vaut $4$.`, r`[[int(-3.9)]] vaut $-4$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Arrondi bancaire de moins deux virgule cinq`, prompt: r`En Python, pour $x=-2{,}5$, quelle valeur renvoie l'expression [[round(x)]] ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 2 },
+    { title: r`Différence entre int et round`, prompt: r`Parmi les propositions suivantes sur les fonctions [[int]] et [[round]] de Python, lesquelles sont vraies ?`, type: "multi", options: [r`[[int(-3.9)]] vaut $-3$.`, r`[[int(-3.1)]] vaut $-3$.`, r`[[round(3.5)]] vaut $4$.`, r`[[int(-3.9)]] vaut $-4$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Arrondi bancaire de moins deux virgule cinq`, prompt: r`En Python, pour $x=-2{,}5$, quelle valeur renvoie l'expression [[round(x)]] ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 3 },
     { title: r`Combinaison de int et de round`, prompt: r`En Python, pour $x=-3{,}9$ et $y=3{,}5$, quelle est la valeur de l'expression [[int(x) + round(y)]] ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
     { title: r`Calcul monétaire exact`, prompt: r`Pour éviter les erreurs d'arrondi dans un calcul de prix, quelle méthode est la plus adaptée en Python ?`, type: "qcm", options: [r`Utiliser des flottants et comparer les résultats avec [[==]].`, r`Travailler en centimes avec des entiers, puis diviser par $100$ à l'affichage.`, r`Arrondir chaque résultat avec [[int]].`, r`Multiplier par $10$ après chaque calcul pour rendre les flottants plus précis.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Comparaison de int et de round pour un négatif`, prompt: r`En Python, pour $x=-3{,}9$, les expressions [[int(x)]] et [[round(x)]] donnent-elles le même entier ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
-    { title: r`Propriétés des flottants Python`, prompt: r`Parmi les propositions suivantes sur les flottants de Python, lesquelles sont vraies ?`, type: "multi", options: [r`Un flottant Python est codé sur $64$ bits selon la norme IEEE 754.`, r`Il offre environ $15$ à $17$ chiffres décimaux significatifs.`, r`La différence $0{,}1+0{,}2-0{,}3$ n'est pas nulle en calcul flottant.`, r`Tout nombre décimal possède une représentation binaire finie exacte.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Total en centimes de trois articles`, prompt: r`Un article coûte $19{,}99$ € et on en achète $3$ exemplaires. En travaillant en centimes avec des entiers, quel est le montant total en centimes ?`, type: "numeric", answer: { type: "numeric", value: 5997 }, difficulty: 3 },
+    { title: r`Comparaison de int et de round pour un négatif`, prompt: r`En Python, pour $x=-3{,}9$, les expressions [[int(x)]] et [[round(x)]] donnent-elles le même entier ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
+    { title: r`Propriétés des flottants Python`, prompt: r`Parmi les propositions suivantes sur les flottants de Python, lesquelles sont vraies ?`, type: "multi", options: [r`Un flottant Python est codé sur $64$ bits selon la norme IEEE 754.`, r`Il offre environ $15$ à $17$ chiffres décimaux significatifs.`, r`La différence $0{,}1+0{,}2-0{,}3$ n'est pas nulle en calcul flottant.`, r`Tout nombre décimal possède une représentation binaire finie exacte.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Total en centimes de trois articles`, prompt: r`Un article coûte $19{,}99$ € et on en achète $3$ exemplaires. En travaillant en centimes avec des entiers, quel est le montant total en centimes ?`, type: "numeric", answer: { type: "numeric", value: 5997 }, difficulty: 4 },
     { title: r`Affichage de zéro virgule un plus zéro virgule deux`, prompt: r`Quelle valeur affiche l'instruction [[print(0.1 + 0.2)]] en Python ?`, type: "qcm", options: [r`0.3`, r`0.30000000000000004`, r`0.3000000000000000`, r`Une erreur de syntaxe.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Test d'égalité approchée`, prompt: r`On veut tester si deux flottants calculés $a$ et $b$ sont égaux à $10^{-9}$ près. Quelle condition Python est correcte ?`, type: "qcm", options: [r`[[abs(a - b) < 1e-9]]`, r`[[a - b < 1e-9]]`, r`[[abs(a - b) > 1e-9]]`, r`[[a == b]]`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Arrondi de deux virgule six cent soixante-quinze`, prompt: r`En Python, l'expression [[round(2.675, 2)]] vaut-elle exactement $2{,}68$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Pièges de la représentation binaire`, prompt: r`Parmi les propositions suivantes sur les flottants de Python, lesquelles sont vraies ?`, type: "multi", options: [r`[[round(2.675, 2)]] renvoie $2{,}67$.`, r`Pour comparer deux flottants calculés, on peut utiliser [[abs(a - b) < 1e-9]].`, r`Pour des calculs d'argent exacts, on peut convertir les euros en centimes entiers.`, r`La représentation binaire d'un flottant Python est toujours exacte pour les nombres décimaux.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Conversion en centimes du résultat arrondi`, prompt: r`En Python, pour $x=2{,}675$, l'expression [[round(x, 2)]] renvoie un nombre de euros. Combien de centimes ce nombre représente-t-il ?`, type: "numeric", answer: { type: "numeric", value: 267 }, difficulty: 4 },
+    { title: r`Test d'égalité approchée`, prompt: r`On veut tester si deux flottants calculés $a$ et $b$ sont égaux à $10^{-9}$ près. Quelle condition Python est correcte ?`, type: "qcm", options: [r`[[abs(a - b) < 1e-9]]`, r`[[a - b < 1e-9]]`, r`[[abs(a - b) > 1e-9]]`, r`[[a == b]]`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Arrondi de deux virgule six cent soixante-quinze`, prompt: r`En Python, l'expression [[round(2.675, 2)]] vaut-elle exactement $2{,}68$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Pièges de la représentation binaire`, prompt: r`Parmi les propositions suivantes sur les flottants de Python, lesquelles sont vraies ?`, type: "multi", options: [r`[[round(2.675, 2)]] renvoie $2{,}67$.`, r`Pour comparer deux flottants calculés, on peut utiliser [[abs(a - b) < 1e-9]].`, r`Pour des calculs d'argent exacts, on peut convertir les euros en centimes entiers.`, r`La représentation binaire d'un flottant Python est toujours exacte pour les nombres décimaux.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Conversion en centimes du résultat arrondi`, prompt: r`En Python, pour $x=2{,}675$, l'expression [[round(x, 2)]] renvoie un nombre de euros. Combien de centimes ce nombre représente-t-il ?`, type: "numeric", answer: { type: "numeric", value: 267 }, difficulty: 6 },
   ],
   "2nde-python-p10-s5": [
     { title: r`Limite des diviseurs à tester`, prompt: r`Pour tester si un entier $n\ge 2$ est premier, jusqu'où suffit-il de chercher un diviseur $d$ ?`, type: "qcm", options: [r`Jusqu'à $n$.`, r`Jusqu'à $\sqrt n$.`, r`Jusqu'à $n/2$.`, r`Jusqu'à $2$.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -4062,7 +4062,7 @@ def est_premier_rapide(n):
 [/code]`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
     { title: r`Existence d'un petit diviseur`, prompt: r`Un entier composé $n\ge 4$ possède-t-il toujours un diviseur $d$ tel que $2\le d\le\sqrt n$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Justification du test optimisé`, prompt: r`Parmi les propositions suivantes, lesquelles justifient le test de primalité optimisé ?`, type: "multi", options: [r`Si $n=ab$ avec $2\le a\le b$, alors $a\le\sqrt n$.`, r`Il suffit de tester les diviseurs $d$ tels que $d^2\le n$.`, r`La condition $d^2\le n$ évite de calculer une racine flottante.`, r`Il faut tester tous les entiers jusqu'à $n$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Divisions testées pour vingt-trois`, prompt: r`Pour $n=23$, combien de valeurs de $d$ sont testées par le test optimisé, dont la condition d'arrêt est $d^2\le n$, en partant de $d=2$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Divisions testées pour vingt-trois`, prompt: r`Pour $n=23$, combien de valeurs de $d$ sont testées par le test optimisé, dont la condition d'arrêt est $d^2\le n$, en partant de $d=2$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
     { title: r`Nombre de divisions pour quatre-vingt-dix-sept`, prompt: r`Pour $n=97$, combien de valeurs de $d$ sont testées par le test optimisé, dont la condition d'arrêt est $d^2\le n$, en partant de $d=2$ ?`, type: "qcm", options: [r`$7$`, r`$8$`, r`$9$`, r`$97$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
     { title: r`Nombre de premiers inférieurs ou égaux à trente`, prompt: r`Pour $n=30$, combien de nombres premiers la fonction [[crible(n)]] ci-dessous renvoie-t-elle ?
 [code]
@@ -4077,17 +4077,17 @@ def crible(n):
     return [i for i in range(2, n + 1) if premier[i]]
 [/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
     { title: r`Départ du marquage au carré`, prompt: r`Dans le crible d'Ératosthène, lorsque $p$ est premier, élimine-t-on les multiples de $p$ à partir de $p^2$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Pourquoi commencer à p au carré`, prompt: r`Parmi les propositions suivantes sur le crible d'Ératosthène, lesquelles sont vraies ?`, type: "multi", options: [r`Les multiples $2p,3p,\ldots,(p-1)p$ ont déjà été éliminés par un facteur plus petit que $p$.`, r`Tout multiple de $p$ inférieur à $p^2$ a un facteur premier plus petit que $p$.`, r`On peut donc commencer le marquage au multiple $p^2$.`, r`Il faut commencer à $2p$ pour que le crible soit correct.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Nombre de premiers inférieurs ou égaux à cinquante`, prompt: r`Pour $n=50$, combien de nombres premiers la fonction [[crible(n)]] renvoie-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 2 },
+    { title: r`Pourquoi commencer à p au carré`, prompt: r`Parmi les propositions suivantes sur le crible d'Ératosthène, lesquelles sont vraies ?`, type: "multi", options: [r`Les multiples $2p,3p,\ldots,(p-1)p$ ont déjà été éliminés par un facteur plus petit que $p$.`, r`Tout multiple de $p$ inférieur à $p^2$ a un facteur premier plus petit que $p$.`, r`On peut donc commencer le marquage au multiple $p^2$.`, r`Il faut commencer à $2p$ pour que le crible soit correct.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Nombre de premiers inférieurs ou égaux à cinquante`, prompt: r`Pour $n=50$, combien de nombres premiers la fonction [[crible(n)]] renvoie-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 3 },
     { title: r`Plus grand nombre premier inférieur ou égal à cent`, prompt: r`Quel est le plus grand nombre premier inférieur ou égal à $100$ ?`, type: "numeric", answer: { type: "numeric", value: 97 }, difficulty: 3 },
     { title: r`Nombre de composés éliminés jusqu'à trente`, prompt: r`Parmi les entiers $2,3,\ldots,30$, combien sont des nombres composés ?`, type: "qcm", options: [r`$10$`, r`$18$`, r`$19$`, r`$20$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
-    { title: r`Primalité de neuf cent quatre-vingt-dix-sept`, prompt: r`Le nombre $997$ est-il premier ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Correction du crible`, prompt: r`Parmi les propositions suivantes sur le crible d'Ératosthène, lesquelles sont vraies ?`, type: "multi", options: [r`Dans [[crible(n)]], les cases [[premier[0]]] et [[premier[1]]] sont initialisées à [[False]].`, r`La condition $n\ge2$ est nécessaire pour que le crible ait un sens.`, r`Un nombre composé $k\le n$ est éliminé par un facteur premier $p\le\sqrt k$.`, r`Le crible ne peut trouver que les nombres premiers inférieurs à $n/2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Nombres premiers entre cent et cent dix`, prompt: r`Combien de nombres premiers $p$ vérifient $100\le p\le 110$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
+    { title: r`Primalité de neuf cent quatre-vingt-dix-sept`, prompt: r`Le nombre $997$ est-il premier ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Correction du crible`, prompt: r`Parmi les propositions suivantes sur le crible d'Ératosthène, lesquelles sont vraies ?`, type: "multi", options: [r`Dans [[crible(n)]], les cases [[premier[0]]] et [[premier[1]]] sont initialisées à [[False]].`, r`La condition $n\ge2$ est nécessaire pour que le crible ait un sens.`, r`Un nombre composé $k\le n$ est éliminé par un facteur premier $p\le\sqrt k$.`, r`Le crible ne peut trouver que les nombres premiers inférieurs à $n/2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Nombres premiers entre cent et cent dix`, prompt: r`Combien de nombres premiers $p$ vérifient $100\le p\le 110$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
     { title: r`Dernier nombre éliminé en premier par sept`, prompt: r`Dans le crible d'Ératosthène jusqu'à $n=100$, quel est le plus grand nombre composé qui est éliminé pour la première fois lors du passage $p=7$ ?`, type: "qcm", options: [r`$91$`, r`$98$`, r`$77$`, r`$49$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Plus grand diviseur à tester pour un million trois`, prompt: r`Pour tester la primalité de $n=1\,000\,003$ avec la condition $d^2\le n$, quel est le plus grand entier $d$ qu'il est possible de tester ?`, type: "qcm", options: [r`$999$`, r`$1\,001$`, r`$500\,000$`, r`$1\,000$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
-    { title: r`Nombre de Mersenne deux mille quarante-sept`, prompt: r`Le nombre $2^{11}-1=2047$ est-il premier ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Synthèse sur les nombres premiers`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $n=100$, le crible renvoie $25$ nombres premiers.`, r`Le nombre $2^{11}-1=2047$ est composé.`, r`Pour tester la primalité de $997$, il suffit de tester les diviseurs $d$ tels que $d^2\le997$.`, r`Tout entier impair est premier.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Plus grand diviseur à tester pour un million trois`, prompt: r`Pour tester la primalité de $n=1\,000\,003$ avec la condition $d^2\le n$, quel est le plus grand entier $d$ qu'il est possible de tester ?`, type: "qcm", options: [r`$999$`, r`$1\,001$`, r`$500\,000$`, r`$1\,000$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Nombre de Mersenne deux mille quarante-sept`, prompt: r`Le nombre $2^{11}-1=2047$ est-il premier ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Synthèse sur les nombres premiers`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $n=100$, le crible renvoie $25$ nombres premiers.`, r`Le nombre $2^{11}-1=2047$ est composé.`, r`Pour tester la primalité de $997$, il suffit de tester les diviseurs $d$ tels que $d^2\le997$.`, r`Tout entier impair est premier.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Plus petit premier demandant dix divisions`, prompt: r`Quel est le plus petit nombre premier $n$ pour lequel le test optimisé ci-dessous effectue exactement $10$ divisions (valeurs de $d$ testées) sans trouver de diviseur ?
 [code]
 def est_premier_rapide(n):
@@ -4099,7 +4099,7 @@ def est_premier_rapide(n):
             return False
         d = d + 1
     return True
-[/code]`, type: "numeric", answer: { type: "numeric", value: 127 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 127 }, difficulty: 6 },
   ],
   "2nde-python-p10-s6": [
     { title: r`Construction des carrés de un à cinq`, prompt: r`Que vaut la liste [[carres]] après l'exécution du programme ci-dessous ?
@@ -4115,7 +4115,7 @@ L = [x * x for x in range(1, 5)]
     { title: r`Longueur des nombres pairs jusqu'à dix-neuf`, prompt: r`Combien d'éléments contient la liste ci-dessous, où $x$ parcourt les entiers de $0$ à $19$ ?
 [code]
 L = [x for x in range(20) if x % 2 == 0]
-[/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
     { title: r`Multiples de trois inférieurs à dix`, prompt: r`Que vaut la liste construite ci-dessous ?
 [code]
 L = [x for x in range(10) if x % 3 == 0]
@@ -4129,11 +4129,11 @@ L = [x + 1 for x in range(4)]
 def puissance(x, n=2):
     return x ** n
 [/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Règles des paramètres par défaut`, prompt: r`Parmi les propositions suivantes sur les paramètres par défaut en Python, lesquelles sont vraies ?`, type: "multi", options: [r`Un paramètre avec valeur par défaut peut être omis à l'appel.`, r`Les paramètres avec valeur par défaut se placent après ceux sans valeur par défaut.`, r`L'appel [[puissance(2, 10)]] écrase la valeur par défaut et donne $1024$.`, r`Un paramètre sans valeur par défaut peut être placé après un paramètre avec valeur par défaut.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Règles des paramètres par défaut`, prompt: r`Parmi les propositions suivantes sur les paramètres par défaut en Python, lesquelles sont vraies ?`, type: "multi", options: [r`Un paramètre avec valeur par défaut peut être omis à l'appel.`, r`Les paramètres avec valeur par défaut se placent après ceux sans valeur par défaut.`, r`L'appel [[puissance(2, 10)]] écrase la valeur par défaut et donne $1024$.`, r`Un paramètre sans valeur par défaut peut être placé après un paramètre avec valeur par défaut.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Comptage des multiples de trois`, prompt: r`Combien d'éléments contient la liste ci-dessous, où $x$ parcourt les entiers de $1$ à $20$ ?
 [code]
 L = [x for x in range(1, 21) if x % 3 == 0]
-[/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 3 },
     { title: r`Somme des carrés impairs`, prompt: r`Pour $x$ parcourant les entiers de $1$ à $6$, quelle est la somme des éléments de la liste ci-dessous ?
 [code]
 L = [x * x for x in range(1, 7) if x % 2 == 1]
@@ -4147,15 +4147,15 @@ def f(x, n=3):
 [code]
 def puissance(x, n=2):
     return x ** n
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Effet d'une clause if`, prompt: r`Parmi les propositions suivantes sur les listes en compréhension, lesquelles sont vraies ?`, type: "multi", options: [r`La liste [[[x + 1 for x in range(3)]]] vaut $[1,2,3]$.`, r`La liste [[[x for x in range(6) if x % 2 == 1]]] vaut $[1,3,5]$.`, r`La condition [[if]] est testée pour chaque élément de l'itérable.`, r`Une liste en compréhension ne peut pas transformer les éléments.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Effet d'une clause if`, prompt: r`Parmi les propositions suivantes sur les listes en compréhension, lesquelles sont vraies ?`, type: "multi", options: [r`La liste [[[x + 1 for x in range(3)]]] vaut $[1,2,3]$.`, r`La liste [[[x for x in range(6) if x % 2 == 1]]] vaut $[1,3,5]$.`, r`La condition [[if]] est testée pour chaque élément de l'itérable.`, r`Une liste en compréhension ne peut pas transformer les éléments.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Compréhension avec un paramètre par défaut`, prompt: r`On considère la fonction ci-dessous avec la valeur par défaut $k=10$. Quelle est la somme des éléments de la liste [[L]] ?
 [code]
 def ajoute(x, k=10):
     return x + k
 
 L = [ajoute(x) for x in range(1, 4)]
-[/code]`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 3 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 4 },
     { title: r`Plusieurs paramètres avec valeurs par défaut`, prompt: r`On considère la fonction ci-dessous. Quelle est la valeur de l'expression [[f(5, 4) + f(5, c=1)]] ?
 [code]
 def f(a, b=2, c=3):
@@ -4167,86 +4167,86 @@ def g(x, n=2):
     return x ** n
 
 L = [g(x) for x in range(1, 4)]
-[/code]`, type: "qcm", options: [r`$[1,4,9]$`, r`$[1,2,3]$`, r`$[1,8,27]$`, r`$[2,4,6]$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+[/code]`, type: "qcm", options: [r`$[1,4,9]$`, r`$[1,2,3]$`, r`$[1,8,27]$`, r`$[2,4,6]$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
     { title: r`Compréhension et valeur par défaut`, prompt: r`Pour la fonction ci-dessous, la liste [[[f(x) for x in range(3)]]] vaut-elle $[2,3,4]$ ?
 [code]
 def f(x, n=2):
     return x + n
-[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Synthèse compréhension et paramètres`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La liste [[[x + 1 for x in range(4)]]] vaut $[1,2,3,4]$.`, r`Pour [[def f(x, k=3): return x + k]], l'appel [[f(2)]] vaut $5$.`, r`Pour cette même fonction, l'appel [[f(2, 10)]] vaut $12$.`, r`Une fonction ne peut pas avoir deux paramètres dont l'un a une valeur par défaut.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+[/code]`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Synthèse compréhension et paramètres`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La liste [[[x + 1 for x in range(4)]]] vaut $[1,2,3,4]$.`, r`Pour [[def f(x, k=3): return x + k]], l'appel [[f(2)]] vaut $5$.`, r`Pour cette même fonction, l'appel [[f(2, 10)]] vaut $12$.`, r`Une fonction ne peut pas avoir deux paramètres dont l'un a une valeur par défaut.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Somme filtrée avec transformation`, prompt: r`On considère la fonction ci-dessous avec $k=2$. Quelle est la somme des éléments de la liste [[L]] ?
 [code]
 def f(x, k=2):
     return x * k + 1
 
 L = [f(x) for x in range(1, 6) if x % 2 == 0]
-[/code]`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 4 },
+[/code]`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 6 },
   ],
   "2nde-python-p10-s7": [
     { title: r`Nature d'un générateur pseudo-aléatoire`, prompt: r`Que signifie le caractère « pseudo-aléatoire » du générateur [[random]] de Python ?`, type: "qcm", options: [r`Il produit des nombres véritablement aléatoires sans aucune graine.`, r`Il repose sur un algorithme déterministe et une graine.`, r`Il utilise obligatoirement une connexion Internet.`, r`Il ne peut jamais être reproduit, même avec la même graine.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Erreur typique pour dix mille tirages`, prompt: r`Une expérience est simulée $n=10\,000$ fois. Son erreur typique est de l'ordre de $1/\sqrt n$. Quelle est cette erreur en écriture décimale ?`, type: "numeric", answer: { type: "numeric", value: 0.01 }, difficulty: 1 },
     { title: r`Reproductibilité avec une graine fixée`, prompt: r`Pour une graine $s$ fixée, deux programmes utilisant le même générateur pseudo-aléatoire produisent-ils la même suite de nombres ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
     { title: r`Propriétés d'une simulation`, prompt: r`Parmi les propositions suivantes sur la simulation et les générateurs pseudo-aléatoires, lesquelles sont vraies ?`, type: "multi", options: [r`Le générateur [[random]] est déterministe à graine fixée.`, r`La loi des grands nombres justifie d'estimer une probabilité par une fréquence simulée.`, r`L'erreur typique d'une simulation de $n$ tirages est d'ordre $1/\sqrt n$.`, r`Une simulation remplace toujours une démonstration mathématique.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Erreur typique pour cent tirages`, prompt: r`Pour $n=100$ tirages, quel est l'ordre de grandeur $1/\sqrt n$ de l'erreur typique d'une fréquence simulée ?`, type: "numeric", answer: { type: "numeric", value: 0.1 }, difficulty: 1 },
+    { title: r`Erreur typique pour cent tirages`, prompt: r`Pour $n=100$ tirages, quel est l'ordre de grandeur $1/\sqrt n$ de l'erreur typique d'une fréquence simulée ?`, type: "numeric", answer: { type: "numeric", value: 0.1 }, difficulty: 2 },
     { title: r`Gagner un chiffre décimal`, prompt: r`Pour diviser par $10$ l'erreur typique d'une simulation, par quel facteur faut-il multiplier le nombre de tirages $n$ ?`, type: "qcm", options: [r`$10$`, r`$1\,000$`, r`$5$`, r`$100$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
     { title: r`Passage de dix mille à un million de tirages`, prompt: r`On passe de $n=10\,000$ à $n=1\,000\,000$ tirages. L'erreur typique d'une fréquence simulée est divisée par quel facteur ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
     { title: r`Erreur typique pour un million de tirages`, prompt: r`Avec $n=1\,000\,000$ tirages, l'erreur typique d'une fréquence simulée est-elle de l'ordre de $0{,}001$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Convergence de la méthode de Monte-Carlo`, prompt: r`Parmi les propositions suivantes sur la méthode de Monte-Carlo appliquée au calcul de $\pi$, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $n=10^6$, l'erreur typique sur $\pi$ est de l'ordre de $0{,}002$.`, r`Pour diviser cette erreur par $10$, il faut multiplier $n$ par $100$.`, r`La méthode de Monte-Carlo converge lentement.`, r`Pour $n=10^6$, l'erreur typique sur $\pi$ est de l'ordre de $10^{-6}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Erreur typique pour quatre cents tirages`, prompt: r`Pour $n=400$ tirages, quelle est la valeur exacte de $1/\sqrt n$ ?`, type: "numeric", answer: { type: "numeric", value: 0.05 }, difficulty: 2 },
+    { title: r`Convergence de la méthode de Monte-Carlo`, prompt: r`Parmi les propositions suivantes sur la méthode de Monte-Carlo appliquée au calcul de $\pi$, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $n=10^6$, l'erreur typique sur $\pi$ est de l'ordre de $0{,}002$.`, r`Pour diviser cette erreur par $10$, il faut multiplier $n$ par $100$.`, r`La méthode de Monte-Carlo converge lentement.`, r`Pour $n=10^6$, l'erreur typique sur $\pi$ est de l'ordre de $10^{-6}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Erreur typique pour quatre cents tirages`, prompt: r`Pour $n=400$ tirages, quelle est la valeur exacte de $1/\sqrt n$ ?`, type: "numeric", answer: { type: "numeric", value: 0.05 }, difficulty: 3 },
     { title: r`Gagner deux chiffres décimaux`, prompt: r`Pour diviser par $100$ l'erreur typique d'une simulation, par quel facteur faut-il multiplier le nombre de tirages $n$ ?`, type: "numeric", answer: { type: "numeric", value: 10000 }, difficulty: 3 },
     { title: r`Erreur de Monte-Carlo pour cent millions de tirages`, prompt: r`Pour $n=10^8$ tirages, quel est l'ordre de grandeur de l'erreur typique de la méthode de Monte-Carlo sur $\pi$ ?`, type: "qcm", options: [r`$0{,}0002$`, r`$0{,}02$`, r`$0{,}002$`, r`$0{,}00002$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
-    { title: r`Ordre de grandeur pour cent millions de tirages`, prompt: r`Avec $n=10^8$ tirages, l'erreur typique de la méthode de Monte-Carlo pour $\pi$ est-elle de l'ordre de $0{,}0002$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
-    { title: r`Simulation et démonstration`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La loi des grands nombres permet d'estimer une probabilité par une fréquence observée.`, r`Une simulation peut aider à conjecturer un résultat ou à vérifier un ordre de grandeur.`, r`Une simulation ne constitue pas une démonstration valable pour tous les cas.`, r`La suite produite par un générateur pseudo-aléatoire est indépendante de la graine choisie.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Erreur typique pour deux mille cinq cents tirages`, prompt: r`Pour $n=2\,500$ tirages, quelle est la valeur exacte de $1/\sqrt n$ ?`, type: "numeric", answer: { type: "numeric", value: 0.02 }, difficulty: 3 },
+    { title: r`Ordre de grandeur pour cent millions de tirages`, prompt: r`Avec $n=10^8$ tirages, l'erreur typique de la méthode de Monte-Carlo pour $\pi$ est-elle de l'ordre de $0{,}0002$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`Simulation et démonstration`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La loi des grands nombres permet d'estimer une probabilité par une fréquence observée.`, r`Une simulation peut aider à conjecturer un résultat ou à vérifier un ordre de grandeur.`, r`Une simulation ne constitue pas une démonstration valable pour tous les cas.`, r`La suite produite par un générateur pseudo-aléatoire est indépendante de la graine choisie.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Erreur typique pour deux mille cinq cents tirages`, prompt: r`Pour $n=2\,500$ tirages, quelle est la valeur exacte de $1/\sqrt n$ ?`, type: "numeric", answer: { type: "numeric", value: 0.02 }, difficulty: 4 },
     { title: r`Taille nécessaire pour une erreur de millième`, prompt: r`On veut estimer une probabilité avec une erreur typique d'environ $0{,}001$. Quelle taille $n$ de simulation faut-il environ ?`, type: "qcm", options: [r`$10^3$`, r`$10^4$`, r`$10^6$`, r`$10^{12}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
-    { title: r`Diviser l'erreur typique par cinq`, prompt: r`Une simulation de $n=10^6$ tirages donne une erreur typique $\varepsilon$. Combien de tirages faut-il pour obtenir une erreur typique $\varepsilon/5$ ?`, type: "qcm", options: [r`$5\times10^6$`, r`$2{,}5\times10^7$`, r`$10^8$`, r`$10^7$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Seuil d'erreur pour vingt-cinq millions de tirages`, prompt: r`Pour une simulation de $n=2{,}5\times10^7$ tirages, l'erreur typique d'une fréquence est-elle inférieure à $0{,}0003$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Synthèse sur les simulations`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour passer d'une erreur typique de $0{,}01$ à $0{,}001$, il faut multiplier $n$ par $100$.`, r`Pour une erreur typique de $0{,}0002$, il faut environ $n=2{,}5\times10^7$ tirages.`, r`La méthode de Monte-Carlo pour $\pi$ donne une valeur exacte dès que $n$ est assez grand.`, r`Avec une graine fixée, relancer le programme reproduit la même suite pseudo-aléatoire.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
-    { title: r`Nombre de tirages pour une erreur de deux millièmes`, prompt: r`Une simulation de $n=10\,000$ tirages donne une erreur typique de $0{,}01$. Combien de tirages faut-il pour obtenir une erreur typique de $0{,}002$ ?`, type: "numeric", answer: { type: "numeric", value: 250000 }, difficulty: 4 },
+    { title: r`Diviser l'erreur typique par cinq`, prompt: r`Une simulation de $n=10^6$ tirages donne une erreur typique $\varepsilon$. Combien de tirages faut-il pour obtenir une erreur typique $\varepsilon/5$ ?`, type: "qcm", options: [r`$5\times10^6$`, r`$2{,}5\times10^7$`, r`$10^8$`, r`$10^7$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Seuil d'erreur pour vingt-cinq millions de tirages`, prompt: r`Pour une simulation de $n=2{,}5\times10^7$ tirages, l'erreur typique d'une fréquence est-elle inférieure à $0{,}0003$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Synthèse sur les simulations`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour passer d'une erreur typique de $0{,}01$ à $0{,}001$, il faut multiplier $n$ par $100$.`, r`Pour une erreur typique de $0{,}0002$, il faut environ $n=2{,}5\times10^7$ tirages.`, r`La méthode de Monte-Carlo pour $\pi$ donne une valeur exacte dès que $n$ est assez grand.`, r`Avec une graine fixée, relancer le programme reproduit la même suite pseudo-aléatoire.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Nombre de tirages pour une erreur de deux millièmes`, prompt: r`Une simulation de $n=10\,000$ tirages donne une erreur typique de $0{,}01$. Combien de tirages faut-il pour obtenir une erreur typique de $0{,}002$ ?`, type: "numeric", answer: { type: "numeric", value: 250000 }, difficulty: 6 },
   ],
   "2nde-python-p11-s0": [
     { title: r`Type du quotient $17/2$ en Python`, prompt: r`En Python, l'expression [code]17 / 2[/code] produit une valeur de type :`, type: "qcm", options: [r`int`, r`float`, r`str`, r`bool`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Valeur de la division entière $13 // 4$`, prompt: r`On considère les entiers $13$ et $4$. Que vaut l'expression Python [code]13 // 4[/code] ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
     { title: r`Reste de la division de $29$ par $6$`, prompt: r`On considère les entiers $29$ et $6$. Que vaut l'expression Python [code]29 % 6[/code] ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
     { title: r`Type de la valeur [code]"42"[/code]`, prompt: r`On considère l'entier $42$ écrit entre guillemets. Quel est le type en Python de la valeur [code]"42"[/code] ? Répondre par int, float, bool ou str.`, type: "short", answer: { type: "short", accepted: ["str"] }, difficulty: 1 },
-    { title: r`Opérateurs de division et reste`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`En Python, [code]7 / 2[/code] vaut $3{,}5$.`, r`En Python, [code]7 // 2[/code] vaut $3$.`, r`En Python, [code]7 % 2[/code] vaut $1$.`, r`En Python, [code]7 / 2[/code] vaut le nombre entier $3$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
+    { title: r`Opérateurs de division et reste`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`En Python, [code]7 / 2[/code] vaut $3{,}5$.`, r`En Python, [code]7 // 2[/code] vaut $3$.`, r`En Python, [code]7 % 2[/code] vaut $1$.`, r`En Python, [code]7 / 2[/code] vaut le nombre entier $3$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
     { title: r`Convertir la chaîne [code]"3.5"[/code] en flottant`, prompt: r`Quelle expression Python convertit la chaîne [code]"3.5"[/code] en nombre décimal ?`, type: "qcm", options: [r`[code]int("3.5")[/code]`, r`[code]str("3.5")[/code]`, r`[code]float("3.5")[/code]`, r`[code]bool("3.5")[/code]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Calcul après [code]x = int("42")[/code]`, prompt: r`On exécute l'instruction [code]x = int("42")[/code]. Que vaut $x + 8$ ?`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 2 },
     { title: r`Double de [code]float("3.5")[/code]`, prompt: r`On considère le nombre décimal $3{,}5$. Que vaut l'expression Python [code]float("3.5") * 2[/code] ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 2 },
-    { title: r`Type de la valeur [code]True[/code]`, prompt: r`On considère le résultat du test $3 > 2$, noté [code]True[/code] en Python. Quel est son type ? Répondre par int, float, bool ou str.`, type: "short", answer: { type: "short", accepted: ["bool"] }, difficulty: 2 },
-    { title: r`Conversions entre types`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]int("42")[/code] vaut l'entier $42$.`, r`[code]str(17)[/code] vaut la chaîne "17".`, r`[code]float("3.5")[/code] vaut le flottant $3{,}5$.`, r`[code]int("3.5")[/code] vaut le flottant $3{,}5$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Type de la valeur [code]True[/code]`, prompt: r`On considère le résultat du test $3 > 2$, noté [code]True[/code] en Python. Quel est son type ? Répondre par int, float, bool ou str.`, type: "short", answer: { type: "short", accepted: ["bool"] }, difficulty: 3 },
+    { title: r`Conversions entre types`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]int("42")[/code] vaut l'entier $42$.`, r`[code]str(17)[/code] vaut la chaîne "17".`, r`[code]float("3.5")[/code] vaut le flottant $3{,}5$.`, r`[code]int("3.5")[/code] vaut le flottant $3{,}5$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
     { title: r`Expression mêlant reste, puissance et division entière`, prompt: r`On considère les entiers $17$ et $5$. Que vaut l'expression Python [code](17 % 5) ** 2 + 17 // 5[/code] ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
     { title: r`Tester l'égalité de deux flottants`, prompt: r`Pour tester si deux flottants $a$ et $b$ sont égaux à une tolérance près, on écrit en Python :`, type: "qcm", options: [r`[code]a == b[/code]`, r`[code]a = b[/code]`, r`[code]abs(a - b) > 1e-9[/code]`, r`[code]abs(a - b) < 1e-9[/code]`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Enchaînement de deux affectations`, prompt: r`On affecte $x=5$, puis on exécute [code]x += 3[/code] et [code]x = x * 2[/code]. Que vaut $x$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 3 },
-    { title: r`Puissance $2^5$ en Python`, prompt: r`On considère la puissance $2^5$. Que vaut l'expression Python [code]2 ** 5[/code] ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["32"] }, difficulty: 3 },
-    { title: r`Tests d'égalité sur les opérateurs`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]7 / 2 == 3.5[/code] est évalué à [code]True[/code].`, r`[code]7 // 2 == 3[/code] est évalué à [code]True[/code].`, r`[code]7 % 2 == 1[/code] est évalué à [code]True[/code].`, r`En Python, [code]=[/code] teste l'égalité et [code]==[/code] affecte une valeur.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Enchaînement de deux affectations`, prompt: r`On affecte $x=5$, puis on exécute [code]x += 3[/code] et [code]x = x * 2[/code]. Que vaut $x$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 4 },
+    { title: r`Puissance $2^5$ en Python`, prompt: r`On considère la puissance $2^5$. Que vaut l'expression Python [code]2 ** 5[/code] ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["32"] }, difficulty: 4 },
+    { title: r`Tests d'égalité sur les opérateurs`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]7 / 2 == 3.5[/code] est évalué à [code]True[/code].`, r`[code]7 // 2 == 3[/code] est évalué à [code]True[/code].`, r`[code]7 % 2 == 1[/code] est évalué à [code]True[/code].`, r`En Python, [code]=[/code] teste l'égalité et [code]==[/code] affecte une valeur.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Expression avec reste, puissance et quotient`, prompt: r`On considère les entiers $20$ et $6$. Que vaut l'expression Python [code](20 % 6) ** 3 - 20 // 6[/code] ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
-    { title: r`Équivalence de [code]x += 1[/code]`, prompt: r`En Python, l'instruction [code]x += 1[/code] est équivalente à :`, type: "qcm", options: [r`[code]x = x + 1[/code]`, r`[code]x == x + 1[/code]`, r`[code]x = 1[/code]`, r`[code]x + 1 = x[/code]`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
-    { title: r`Somme de [code]int("19")[/code] et [code]float("2.5")[/code]`, prompt: r`On considère les nombres $19$ et $2{,}5$. Que vaut l'expression Python [code]int("19") + float("2.5")[/code] ?`, type: "numeric", answer: { type: "numeric", value: 21.5 }, difficulty: 4 },
-    { title: r`Type de la valeur [code]17[/code]`, prompt: r`On considère l'entier $17$. Quel est le type en Python de la valeur [code]17[/code] ? Répondre par int, float, bool ou str.`, type: "short", answer: { type: "short", accepted: ["int"] }, difficulty: 4 },
-    { title: r`Bilan des opérateurs sur le nombre $10$`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`En Python, [code]10 / 4[/code] vaut le flottant $2{,}5$.`, r`En Python, [code]10 // 4[/code] vaut l'entier $2$.`, r`En Python, [code]10 % 4[/code] vaut l'entier $2$.`, r`En Python, [code]10 ** 2[/code] vaut $20$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Équivalence de [code]x += 1[/code]`, prompt: r`En Python, l'instruction [code]x += 1[/code] est équivalente à :`, type: "qcm", options: [r`[code]x = x + 1[/code]`, r`[code]x == x + 1[/code]`, r`[code]x = 1[/code]`, r`[code]x + 1 = x[/code]`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Somme de [code]int("19")[/code] et [code]float("2.5")[/code]`, prompt: r`On considère les nombres $19$ et $2{,}5$. Que vaut l'expression Python [code]int("19") + float("2.5")[/code] ?`, type: "numeric", answer: { type: "numeric", value: 21.5 }, difficulty: 5 },
+    { title: r`Type de la valeur [code]17[/code]`, prompt: r`On considère l'entier $17$. Quel est le type en Python de la valeur [code]17[/code] ? Répondre par int, float, bool ou str.`, type: "short", answer: { type: "short", accepted: ["int"] }, difficulty: 6 },
+    { title: r`Bilan des opérateurs sur le nombre $10$`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`En Python, [code]10 / 4[/code] vaut le flottant $2{,}5$.`, r`En Python, [code]10 // 4[/code] vaut l'entier $2$.`, r`En Python, [code]10 % 4[/code] vaut l'entier $2$.`, r`En Python, [code]10 ** 2[/code] vaut $20$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
   "2nde-python-p11-s1": [
     { title: r`Type de la valeur renvoyée par [code]input[/code]`, prompt: r`On exécute l'instruction [code]x = input("Entrez un nombre : ")[/code] et l'utilisateur saisit $12$. Quel est le type de la valeur contenue dans [code]x[/code] ?`, type: "qcm", options: [r`str (une chaîne de caractères)`, r`int (un entier)`, r`float (un flottant)`, r`bool (un booléen)`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Calcul après lecture d'un entier au clavier`, prompt: r`Un programme contient [code]x = int(input("Nombre : "))[/code], puis [code]print(x + 5)[/code]. L'utilisateur saisit $37$. Quelle valeur est affichée ?`, type: "numeric", answer: { type: "numeric", value: 42 }, difficulty: 1 },
     { title: r`Double d'un flottant lu au clavier`, prompt: r`Un programme contient [code]x = float(input("Nombre : "))[/code], puis [code]print(2 * x)[/code]. L'utilisateur saisit $2{,}5$. Quelle est la valeur numérique affichée ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
     { title: r`Nature de la valeur lue par [code]input[/code]`, prompt: r`On exécute [code]x = input("Votre nombre : ")[/code] et l'utilisateur saisit $7$. Quel est le type de [code]x[/code] ? Répondre par int, float, bool ou str.`, type: "short", answer: { type: "short", accepted: ["str"] }, difficulty: 1 },
-    { title: r`Rôle de [code]input[/code] et des conversions`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]input[/code] renvoie toujours une chaîne de caractères.`, r`[code]int(input("..."))[/code] permet d'obtenir un entier.`, r`Lorsque l'utilisateur saisit 12, [code]input[/code] renvoie l'entier 12.`, r`[code]float(input("..."))[/code] permet d'obtenir un flottant.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
+    { title: r`Rôle de [code]input[/code] et des conversions`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]input[/code] renvoie toujours une chaîne de caractères.`, r`[code]int(input("..."))[/code] permet d'obtenir un entier.`, r`Lorsque l'utilisateur saisit 12, [code]input[/code] renvoie l'entier 12.`, r`[code]float(input("..."))[/code] permet d'obtenir un flottant.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
     { title: r`Effet de [code]float(input(...))[/code] sur la saisie $4$`, prompt: r`Un programme contient [code]x = float(input("Nombre : "))[/code]. L'utilisateur saisit $4$. Que peut-on dire de [code]x[/code] ?`, type: "qcm", options: [r`[code]x[/code] est l'entier $4$.`, r`[code]x[/code] est la chaîne "4".`, r`[code]x[/code] est le flottant $4{,}0$.`, r`Le programme signale une erreur de conversion.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Somme de deux entiers lus au clavier`, prompt: r`On exécute [code]a = int(input("a : "))[/code] puis [code]b = int(input("b : "))[/code], et l'utilisateur saisit successivement $8$ et $3$. Que vaut [code]a + b[/code] ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 2 },
     { title: r`Longueur de la ligne affichée par [code]print(12, 7)[/code]`, prompt: r`On considère les entiers $12$ et $7$. On exécute [code]print(12, 7)[/code]. Combien de caractères visibles, sans compter le retour à la ligne final, comporte la sortie ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
-    { title: r`Valeur affichée par une f-string Calcul`, prompt: r`On considère le produit $5 \times 3$. Quelle valeur est affichée par l'instruction [code]print(f"{5 * 3}")[/code] ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["15"] }, difficulty: 2 },
-    { title: r`Fonctionnement de [code]print(a, b)[/code]`, prompt: r`Quelles affirmations sont vraies à propos de [code]print(a, b)[/code] ?`, type: "multi", options: [r`[code]print(a, b)[/code] affiche les valeurs de a et b séparées par une espace.`, r`[code]print(a, b)[/code] se termine par un retour à la ligne.`, r`[code]print(a, b)[/code] affiche les valeurs de a et b séparées par une virgule.`, r`[code]print(a, b)[/code] affiche les deux valeurs sur la même ligne.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Valeur affichée par une f-string Calcul`, prompt: r`On considère le produit $5 \times 3$. Quelle valeur est affichée par l'instruction [code]print(f"{5 * 3}")[/code] ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["15"] }, difficulty: 3 },
+    { title: r`Fonctionnement de [code]print(a, b)[/code]`, prompt: r`Quelles affirmations sont vraies à propos de [code]print(a, b)[/code] ?`, type: "multi", options: [r`[code]print(a, b)[/code] affiche les valeurs de a et b séparées par une espace.`, r`[code]print(a, b)[/code] se termine par un retour à la ligne.`, r`[code]print(a, b)[/code] affiche les valeurs de a et b séparées par une virgule.`, r`[code]print(a, b)[/code] affiche les deux valeurs sur la même ligne.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Écrire correctement une f-string`, prompt: r`La variable [code]x[/code] vaut $12$. Quelle instruction affiche exactement [code]Résultat : 12[/code] ?`, type: "qcm", options: [r`[code]print("Résultat : x")[/code]`, r`[code]print("Résultat : " + x)[/code]`, r`[code]print(f"Résultat : x")[/code]`, r`[code]print(f"Résultat : {x}")[/code]`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
     { title: r`Carré affiché par une f-string`, prompt: r`On exécute [code]n = int(input("n : "))[/code], l'utilisateur saisit $9$, puis [code]print(f"{n} au carré vaut {n ** 2}")[/code]. Quel nombre est affiché après le mot « vaut » ?`, type: "numeric", answer: { type: "numeric", value: 81 }, difficulty: 3 },
-    { title: r`Somme calculée dans une f-string`, prompt: r`Un programme lit deux entiers $a$ et $b$, puis exécute [code]print(f"{a} + {b} = {a + b}")[/code]. L'utilisateur saisit $14$ puis $8$. Quel nombre est affiché après le signe « = » ?`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 3 },
-    { title: r`Type obtenu avec [code]float(input(...))[/code]`, prompt: r`On exécute [code]x = float(input("Nombre : "))[/code] et l'utilisateur saisit $3$. Quel est le type de [code]x[/code] ? Répondre par int, float, bool ou str.`, type: "short", answer: { type: "short", accepted: ["float"] }, difficulty: 3 },
-    { title: r`Propriétés des f-strings`, prompt: r`Quelles affirmations sont vraies à propos des f-strings ?`, type: "multi", options: [r`[code]print(f"{x}")[/code] insère la valeur de x dans la chaîne affichée.`, r`Dans une f-string, [code]{2 + 3}[/code] est remplacé par 5 à l'affichage.`, r`[code]print(f"x")[/code] affiche la valeur de la variable x.`, r`[code]print(f"Somme : {a + b}")[/code] peut afficher la somme de deux variables.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Somme calculée dans une f-string`, prompt: r`Un programme lit deux entiers $a$ et $b$, puis exécute [code]print(f"{a} + {b} = {a + b}")[/code]. L'utilisateur saisit $14$ puis $8$. Quel nombre est affiché après le signe « = » ?`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 4 },
+    { title: r`Type obtenu avec [code]float(input(...))[/code]`, prompt: r`On exécute [code]x = float(input("Nombre : "))[/code] et l'utilisateur saisit $3$. Quel est le type de [code]x[/code] ? Répondre par int, float, bool ou str.`, type: "short", answer: { type: "short", accepted: ["float"] }, difficulty: 4 },
+    { title: r`Propriétés des f-strings`, prompt: r`Quelles affirmations sont vraies à propos des f-strings ?`, type: "multi", options: [r`[code]print(f"{x}")[/code] insère la valeur de x dans la chaîne affichée.`, r`Dans une f-string, [code]{2 + 3}[/code] est remplacé par 5 à l'affichage.`, r`[code]print(f"x")[/code] affiche la valeur de la variable x.`, r`[code]print(f"Somme : {a + b}")[/code] peut afficher la somme de deux variables.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Concaténation après une lecture sans conversion`, prompt: r`On exécute [code]age = input("Âge : ")[/code], l'utilisateur saisit $15$, puis [code]print(age + "3")[/code]. Que fait ce programme ?`, type: "qcm", options: [r`Il affiche 18.`, r`Il affiche 153.`, r`Il affiche 15 3.`, r`Il affiche une erreur.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
-    { title: r`Différence entre concaténation et addition de chaînes`, prompt: r`On exécute [code]x = input("x : ")[/code], puis [code]y = input("y : ")[/code], et l'utilisateur saisit $12$ puis $3$. Que vaut l'expression [code]int(x + y) - int(x) - int(y)[/code] ?`, type: "numeric", answer: { type: "numeric", value: 108 }, difficulty: 4 },
-    { title: r`Somme des résultats affichés par une f-string`, prompt: r`Un programme lit un entier $n$, puis exécute [code]print(f"{n} au carré : {n ** 2}, au cube : {n ** 3}")[/code]. L'utilisateur saisit $4$. Quelle est la somme des deux nombres affichés dans cette ligne ?`, type: "numeric", answer: { type: "numeric", value: 80 }, difficulty: 4 },
-    { title: r`Nombre de retours à la ligne produits par [code]print[/code]`, prompt: r`On considère les entiers $9$ et $4$. Combien de retours à la ligne au total l'exécution de l'instruction [code]print(9, 4)[/code] produit-elle ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 4 },
-    { title: r`Bilan des entrées et des sorties`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]x = int(input("..."))[/code] lit d'abord une chaîne, puis la convertit en entier.`, r`[code]print(2, 3)[/code] affiche [code]2 3[/code] sur une seule ligne.`, r`[code]print(f"{2 + 3}")[/code] affiche [code]5[/code].`, r`[code]print("2" + "3")[/code] affiche [code]5[/code].`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Différence entre concaténation et addition de chaînes`, prompt: r`On exécute [code]x = input("x : ")[/code], puis [code]y = input("y : ")[/code], et l'utilisateur saisit $12$ puis $3$. Que vaut l'expression [code]int(x + y) - int(x) - int(y)[/code] ?`, type: "numeric", answer: { type: "numeric", value: 108 }, difficulty: 5 },
+    { title: r`Somme des résultats affichés par une f-string`, prompt: r`Un programme lit un entier $n$, puis exécute [code]print(f"{n} au carré : {n ** 2}, au cube : {n ** 3}")[/code]. L'utilisateur saisit $4$. Quelle est la somme des deux nombres affichés dans cette ligne ?`, type: "numeric", answer: { type: "numeric", value: 80 }, difficulty: 5 },
+    { title: r`Nombre de retours à la ligne produits par [code]print[/code]`, prompt: r`On considère les entiers $9$ et $4$. Combien de retours à la ligne au total l'exécution de l'instruction [code]print(9, 4)[/code] produit-elle ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 6 },
+    { title: r`Bilan des entrées et des sorties`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]x = int(input("..."))[/code] lit d'abord une chaîne, puis la convertit en entier.`, r`[code]print(2, 3)[/code] affiche [code]2 3[/code] sur une seule ligne.`, r`[code]print(f"{2 + 3}")[/code] affiche [code]5[/code].`, r`[code]print("2" + "3")[/code] affiche [code]5[/code].`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
   "2nde-python-p11-s2": [
     { title: r`Traduire l'appartenance à un intervalle`, prompt: r`Quelle expression Python est vraie exactement lorsque le réel $x$ appartient à l'intervalle $[0\,;\,1]$ ?`, type: "qcm", options: [r`[code]0 <= x and x <= 1[/code]`, r`[code]0 <= x or x <= 1[/code]`, r`[code]x == 0 or x == 1[/code]`, r`[code]x >= 0 or x <= 1[/code]`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
@@ -4256,7 +4256,7 @@ else:
     y = x - 3[/code]. Que vaut $y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 1 },
     { title: r`Évaluer [code]not (3 > 5)[/code]`, prompt: r`On considère les nombres $3$ et $5$. Que vaut l'expression Python [code]not (3 > 5)[/code] ? Répondre par True ou False.`, type: "short", answer: { type: "short", accepted: ["True"] }, difficulty: 1 },
     { title: r`Comparaisons et combinaisons booléennes`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]7 != 7[/code] vaut [code]False[/code].`, r`[code]4 <= 4[/code] vaut [code]True[/code].`, r`[code]not (2 > 3)[/code] vaut [code]True[/code].`, r`[code]5 < 3 and 2 < 1[/code] vaut [code]True[/code].`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Opérateur de différence en Python`, prompt: r`Quelle expression Python teste si la variable $x$ est différente de $4$ ?`, type: "qcm", options: [r`[code]x =! 4[/code]`, r`[code]x <> 4[/code]`, r`[code]x != 4[/code]`, r`[code]not x = 4[/code]`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Opérateur de différence en Python`, prompt: r`Quelle expression Python teste si la variable $x$ est différente de $4$ ?`, type: "qcm", options: [r`[code]x =! 4[/code]`, r`[code]x <> 4[/code]`, r`[code]x != 4[/code]`, r`[code]not x = 4[/code]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Piège de [code]x == 3 or 4[/code]`, prompt: r`On exécute [code]x = 5[/code], puis [code]if x == 3 or 4:
     y = 10
 else:
@@ -4266,7 +4266,7 @@ else:
 else:
     y = x + 1[/code]. Que vaut $y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 2 },
     { title: r`Évaluer une comparaison en chaîne`, prompt: r`On considère les nombres $3$, $5$ et $4$. Que vaut l'expression Python [code]3 < 5 < 4[/code] ? Répondre par True ou False.`, type: "short", answer: { type: "short", accepted: ["False"] }, difficulty: 2 },
-    { title: r`Valeurs de vérité de [code]and[/code], [code]or[/code] et [code]not[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]True or False[/code] vaut [code]True[/code].`, r`[code]True and False[/code] vaut [code]False[/code].`, r`[code]not False[/code] vaut [code]False[/code].`, r`[code]False or False[/code] vaut [code]False[/code].`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Valeurs de vérité de [code]and[/code], [code]or[/code] et [code]not[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]True or False[/code] vaut [code]True[/code].`, r`[code]True and False[/code] vaut [code]False[/code].`, r`[code]not False[/code] vaut [code]False[/code].`, r`[code]False or False[/code] vaut [code]False[/code].`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Premier bloc vrai dans une chaîne [code]elif[/code]`, prompt: r`On exécute [code]x = 7[/code], puis [code]if x > 10:
     y = 1
 elif x > 5:
@@ -4274,7 +4274,7 @@ elif x > 5:
 elif x > 3:
     y = 3
 else:
-    y = 4[/code]. Que vaut $y$ à la fin ?`, type: "qcm", options: [r`[code]y[/code] vaut $1$.`, r`[code]y[/code] vaut $2$.`, r`[code]y[/code] vaut $3$.`, r`[code]y[/code] vaut $4$.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    y = 4[/code]. Que vaut $y$ à la fin ?`, type: "qcm", options: [r`[code]y[/code] vaut $1$.`, r`[code]y[/code] vaut $2$.`, r`[code]y[/code] vaut $3$.`, r`[code]y[/code] vaut $4$.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
     { title: r`Deux tests successifs avec [code]and[/code]`, prompt: r`On exécute [code]x = 5[/code], puis le programme suivant :
 [code]if x < 0 or x > 10:
     y = x + 100
@@ -4293,9 +4293,9 @@ elif a * 2 <= b:
     y = b - a
 else:
     y = a * b[/code]
-Que vaut $y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
-    { title: r`Négation d'une condition avec [code]or[/code]`, prompt: r`On considère le nombre $3$ et l'affectation [code]x = 3[/code]. Que vaut l'expression Python [code]not (x == 3 or x == 4)[/code] ? Répondre par True ou False.`, type: "short", answer: { type: "short", accepted: ["False"] }, difficulty: 3 },
-    { title: r`Fonctionnement d'une chaîne [code]if[/code] / [code]elif[/code] / [code]else[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Dans une chaîne [code]if[/code] / [code]elif[/code] / [code]else[/code], un seul bloc est exécuté.`, r`Le premier bloc dont la condition est vraie est exécuté.`, r`Si deux conditions [code]elif[/code] sont vraies, les deux blocs correspondants sont exécutés.`, r`Si aucune condition n'est vraie et que la chaîne possède un [code]else[/code], le bloc [code]else[/code] est exécuté.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+Que vaut $y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Négation d'une condition avec [code]or[/code]`, prompt: r`On considère le nombre $3$ et l'affectation [code]x = 3[/code]. Que vaut l'expression Python [code]not (x == 3 or x == 4)[/code] ? Répondre par True ou False.`, type: "short", answer: { type: "short", accepted: ["False"] }, difficulty: 4 },
+    { title: r`Fonctionnement d'une chaîne [code]if[/code] / [code]elif[/code] / [code]else[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Dans une chaîne [code]if[/code] / [code]elif[/code] / [code]else[/code], un seul bloc est exécuté.`, r`Le premier bloc dont la condition est vraie est exécuté.`, r`Si deux conditions [code]elif[/code] sont vraies, les deux blocs correspondants sont exécutés.`, r`Si aucune condition n'est vraie et que la chaîne possède un [code]else[/code], le bloc [code]else[/code] est exécuté.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Programme à trois conditions`, prompt: r`On pose $a = 4$ et $b = 9$. On exécute :
 [code]if a > 5 or b < 5:
     y = 1
@@ -4306,9 +4306,9 @@ elif a < b and b - a >= 5:
 else:
     y = 4[/code]
 Que vaut $y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
-    { title: r`Comptage d'entiers vérifiant une condition`, prompt: r`Combien d'entiers $x$ tels que $1 \le x \le 20$ vérifient la condition [code]x > 4 and x < 15 and not (x == 10)[/code] ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 4 },
-    { title: r`Comparaison en chaîne sur trois nombres`, prompt: r`On considère les nombres $5$, $8$ et $6$. Que vaut l'expression Python [code]5 < 8 > 6[/code] ? Répondre par True ou False.`, type: "short", answer: { type: "short", accepted: ["True"] }, difficulty: 4 },
-    { title: r`Bilan des pièges de conditions`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]0 <= x <= 1[/code] équivaut à [code]0 <= x and x <= 1[/code].`, r`[code]x == 3 or 4[/code] est toujours vrai, car l'entier 4 est considéré comme vrai par Python.`, r`Pour tester si $x$ appartient à un intervalle, il faut utiliser [code]or[/code].`, r`[code]x == 3 or x == 4[/code] est vrai lorsque $x$ vaut $3$ ou lorsque $x$ vaut $4$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Comptage d'entiers vérifiant une condition`, prompt: r`Combien d'entiers $x$ tels que $1 \le x \le 20$ vérifient la condition [code]x > 4 and x < 15 and not (x == 10)[/code] ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 5 },
+    { title: r`Comparaison en chaîne sur trois nombres`, prompt: r`On considère les nombres $5$, $8$ et $6$. Que vaut l'expression Python [code]5 < 8 > 6[/code] ? Répondre par True ou False.`, type: "short", answer: { type: "short", accepted: ["True"] }, difficulty: 5 },
+    { title: r`Bilan des pièges de conditions`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]0 <= x <= 1[/code] équivaut à [code]0 <= x and x <= 1[/code].`, r`[code]x == 3 or 4[/code] est toujours vrai, car l'entier 4 est considéré comme vrai par Python.`, r`Pour tester si $x$ appartient à un intervalle, il faut utiliser [code]or[/code].`, r`[code]x == 3 or x == 4[/code] est vrai lorsque $x$ vaut $3$ ou lorsque $x$ vaut $4$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
     { title: r`Tests imbriqués avec [code]not[/code], [code]and[/code] et [code]or[/code]`, prompt: r`On pose $a = 6$ et $b = 14$. On exécute :
 [code]if not (a > b) and (b - a == 8):
     if a % 2 == 0 or b % 2 == 1:
@@ -4317,14 +4317,14 @@ Que vaut $y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 3 
         y = a * b
 else:
     y = -1[/code]
-Que vaut $y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 4 },
+Que vaut $y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 6 },
   ],
   "2nde-python-p11-s3": [
     { title: r`Nombre de tours de [code]range(5)[/code]`, prompt: r`On considère l'entier $5$. Combien de tours effectue la boucle [code]for i in range(5):[/code] ?`, type: "qcm", options: [r`4 tours`, r`5 tours`, r`6 tours`, r`une infinité de tours`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Dernière valeur de [code]i[/code] dans [code]range(6)[/code]`, prompt: r`On considère la boucle [code]for i in range(6):[/code]. Quelle est la dernière valeur prise par la variable $i$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
     { title: r`Nombre de valeurs de [code]range(3, 8)[/code]`, prompt: r`On considère les entiers $3$ et $8$. Combien de valeurs différentes la boucle [code]for i in range(3, 8):[/code] fait-elle prendre à $i$ ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["5"] }, difficulty: 1 },
     { title: r`Valeurs prises par [code]range(4)[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]for i in range(4):[/code] fait prendre à i les valeurs 0, 1, 2 et 3.`, r`[code]range(4)[/code] contient exactement 4 entiers.`, r`[code]for i in range(4):[/code] fait prendre à i la valeur 4 lors du dernier tour.`, r`[code]for i in range(4):[/code] effectue 4 tours.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
-    { title: r`Obtenir successivement $1$, $2$, $3$ et $4$`, prompt: r`Quelle boucle affiche successivement $1$, $2$, $3$ et $4$ ?`, type: "qcm", options: [r`[code]for i in range(4): print(i)[/code]`, r`[code]for i in range(1, 4): print(i)[/code]`, r`[code]for i in range(1, 5): print(i)[/code]`, r`[code]for i in range(0, 5, 2): print(i)[/code]`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Obtenir successivement $1$, $2$, $3$ et $4$`, prompt: r`Quelle boucle affiche successivement $1$, $2$, $3$ et $4$ ?`, type: "qcm", options: [r`[code]for i in range(4): print(i)[/code]`, r`[code]for i in range(1, 4): print(i)[/code]`, r`[code]for i in range(1, 5): print(i)[/code]`, r`[code]for i in range(0, 5, 2): print(i)[/code]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Accumulateur sommant $1, 2, 3, 4$`, prompt: r`On exécute le programme suivant :
 [code]s = 0
 for i in range(1, 5):
@@ -4336,8 +4336,8 @@ for i in range(5, 0, -1):
     s = s + i[/code]
 Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 2 },
     { title: r`Nombre de tours avec un pas de $3$`, prompt: r`On exécute la boucle [code]for i in range(1, 10, 3):[/code], dont le pas vaut $3$. Combien de tours effectue-t-elle ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 2 },
-    { title: r`Règles d'utilisation d'un accumulateur`, prompt: r`Quelles affirmations sont vraies à propos d'un accumulateur ?`, type: "multi", options: [r`On initialise l'accumulateur avant la boucle.`, r`On met à jour l'accumulateur dans la boucle.`, r`On utilise l'accumulateur après la boucle.`, r`Il n'est pas nécessaire d'initialiser l'accumulateur avant la boucle.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Tours effectués par [code]while False[/code]`, prompt: r`Combien de tours effectue la boucle [code]while False:[/code] ?`, type: "qcm", options: [r`0 tour`, r`1 tour`, r`2 tours`, r`une infinité de tours`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Règles d'utilisation d'un accumulateur`, prompt: r`Quelles affirmations sont vraies à propos d'un accumulateur ?`, type: "multi", options: [r`On initialise l'accumulateur avant la boucle.`, r`On met à jour l'accumulateur dans la boucle.`, r`On utilise l'accumulateur après la boucle.`, r`Il n'est pas nécessaire d'initialiser l'accumulateur avant la boucle.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Tours effectués par [code]while False[/code]`, prompt: r`Combien de tours effectue la boucle [code]while False:[/code] ?`, type: "qcm", options: [r`0 tour`, r`1 tour`, r`2 tours`, r`une infinité de tours`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Trace d'une boucle [code]while[/code] avec compteur`, prompt: r`On pose $n = 12$ et $c = 0$, puis on exécute :
 [code]while n > 3:
     n = n - 3
@@ -4349,9 +4349,9 @@ Que vaut $c$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 3 
     r = a % b
     a = b
     b = r[/code]
-Que vaut $a$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 3 },
-    { title: r`Identifier le variant de l'algorithme d'Euclide`, prompt: r`Dans l'algorithme d'Euclide, pour deux entiers $a$ et $b$, quel entier joue le rôle du variant, c'est-à-dire de l'entier positif strictement décroissant à chaque tour ? Répondre par a ou par b.`, type: "short", answer: { type: "short", accepted: ["b"] }, difficulty: 3 },
-    { title: r`Propriétés de la boucle [code]while[/code]`, prompt: r`Quelles affirmations sont vraies à propos de la boucle [code]while[/code] ?`, type: "multi", options: [r`Le test d'une boucle while est évalué avant chaque tour.`, r`Une boucle while peut effectuer 0 tour.`, r`Une boucle while s'arrête toujours d'elle-même.`, r`Un variant entier positif strictement décroissant à chaque tour garantit la terminaison.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+Que vaut $a$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
+    { title: r`Identifier le variant de l'algorithme d'Euclide`, prompt: r`Dans l'algorithme d'Euclide, pour deux entiers $a$ et $b$, quel entier joue le rôle du variant, c'est-à-dire de l'entier positif strictement décroissant à chaque tour ? Répondre par a ou par b.`, type: "short", answer: { type: "short", accepted: ["b"] }, difficulty: 4 },
+    { title: r`Propriétés de la boucle [code]while[/code]`, prompt: r`Quelles affirmations sont vraies à propos de la boucle [code]while[/code] ?`, type: "multi", options: [r`Le test d'une boucle while est évalué avant chaque tour.`, r`Une boucle while peut effectuer 0 tour.`, r`Une boucle while s'arrête toujours d'elle-même.`, r`Un variant entier positif strictement décroissant à chaque tour garantit la terminaison.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
     { title: r`Valeur finale après des divisions par $2$`, prompt: r`On pose $n = 20$, puis on exécute :
 [code]while n > 5:
     n = n // 2[/code]
@@ -4362,18 +4362,18 @@ for i in range(1, 10):
     if i == 5:
         break
     s = s + i[/code]
-Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 4 },
+Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 5 },
     { title: r`Nombre de divisions par $2$ avant d'atteindre $1$`, prompt: r`On pose $n = 50$ et on exécute :
 [code]while n > 1:
     n = n // 2[/code]
-Combien de tours la boucle effectue-t-elle ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["5"] }, difficulty: 4 },
-    { title: r`Bilan sur [code]range[/code] et [code]while[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]range(5, 0, -1)[/code] donne les valeurs 5, 4, 3, 2, 1.`, r`[code]range(1, n + 1)[/code] donne les valeurs 1, 2, ..., n.`, r`[code]range(a, b, p)[/code] avance toujours de 1 en 1.`, r`Une boucle while dont la condition est fausse dès le départ effectue 0 tour.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+Combien de tours la boucle effectue-t-elle ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["5"] }, difficulty: 5 },
+    { title: r`Bilan sur [code]range[/code] et [code]while[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]range(5, 0, -1)[/code] donne les valeurs 5, 4, 3, 2, 1.`, r`[code]range(1, n + 1)[/code] donne les valeurs 1, 2, ..., n.`, r`[code]range(a, b, p)[/code] avance toujours de 1 en 1.`, r`Une boucle while dont la condition est fausse dès le départ effectue 0 tour.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
     { title: r`Accumulateur dans une boucle [code]while[/code]`, prompt: r`On pose $i = 10$ et $s = 0$, puis on exécute :
 [code]while i > 0:
     if i % 2 == 0:
         s = s + i
     i = i - 3[/code]
-Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 4 },
+Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 6 },
   ],
   "2nde-python-p11-s4": [
     { title: r`Mot-clé de définition d'une fonction`, prompt: r`Quel mot-clé Python permet de définir une fonction, par exemple la fonction $f(x)=x+4$ ?`, type: "qcm", options: [r`[code]func[/code]`, r`[code]def[/code]`, r`[code]function[/code]`, r`[code]define[/code]`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -4381,7 +4381,7 @@ Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 14
     return x + 4[/code]. Que vaut $f(3)$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 1 },
     { title: r`Valeur renvoyée sans [code]return[/code]`, prompt: r`On considère une fonction qui se contente d'afficher le carré $x^2$ d'un nombre $x$ avec [code]print[/code], sans instruction [code]return[/code]. Quelle valeur renvoie-t-elle ?`, type: "short", answer: { type: "short", accepted: ["None"] }, difficulty: 1 },
     { title: r`Rôle de [code]def[/code], [code]return[/code] et [code]print[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le mot-clé [code]def[/code] permet de définir une fonction.`, r`L'instruction [code]return[/code] renvoie une valeur à l'appelant.`, r`L'instruction [code]print[/code] renvoie à l'appelant la valeur affichée.`, r`Une fonction sans instruction [code]return[/code] renvoie [code]None[/code].`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
-    { title: r`Appel correct d'une fonction à deux paramètres`, prompt: r`On a défini une fonction [code]f[/code] qui attend deux paramètres. Quel appel lui transmet correctement les valeurs $2$ et $5$ ?`, type: "qcm", options: [r`[code]f(2, 5)[/code]`, r`[code]f 2, 5[/code]`, r`[code]f[2, 5][/code]`, r`[code]def f(2, 5)[/code]`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Appel correct d'une fonction à deux paramètres`, prompt: r`On a défini une fonction [code]f[/code] qui attend deux paramètres. Quel appel lui transmet correctement les valeurs $2$ et $5$ ?`, type: "qcm", options: [r`[code]f(2, 5)[/code]`, r`[code]f 2, 5[/code]`, r`[code]f[2, 5][/code]`, r`[code]def f(2, 5)[/code]`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
     { title: r`Ordre des arguments dans un appel`, prompt: r`On considère la fonction [code]def g(a, b):
     return a * 10 + b[/code]. Que vaut $g(4, 7)$ ?`, type: "numeric", answer: { type: "numeric", value: 47 }, difficulty: 2 },
     { title: r`Affichage produit par une fonction avec [code]print[/code]`, prompt: r`On considère la fonction [code]def f(x):
@@ -4391,8 +4391,8 @@ Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 14
     x = 3
 f()[/code]
 Après l'appel, que vaut la variable globale $x$ ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["10"] }, difficulty: 2 },
-    { title: r`Différence entre [code]return[/code] et [code]print[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'instruction [code]return[/code] renvoie une valeur à l'appelant.`, r`L'instruction [code]print[/code] affiche une valeur sans la renvoyer à l'appelant.`, r`Une fonction qui contient [code]print(x)[/code] mais pas [code]return[/code] renvoie la valeur imprimée.`, r`Sans instruction [code]return[/code], une fonction renvoie [code]None[/code].`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
-    { title: r`Portée d'une variable affectée dans une fonction`, prompt: r`Que peut-on dire d'une variable affectée à l'intérieur d'une fonction Python ?`, type: "qcm", options: [r`Elle modifie toujours une variable globale de même nom.`, r`Elle est globale et reste accessible après l'appel.`, r`Elle est locale à la fonction et ne modifie pas une variable globale de même nom.`, r`Elle est interdite en Python.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Différence entre [code]return[/code] et [code]print[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'instruction [code]return[/code] renvoie une valeur à l'appelant.`, r`L'instruction [code]print[/code] affiche une valeur sans la renvoyer à l'appelant.`, r`Une fonction qui contient [code]print(x)[/code] mais pas [code]return[/code] renvoie la valeur imprimée.`, r`Sans instruction [code]return[/code], une fonction renvoie [code]None[/code].`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Portée d'une variable affectée dans une fonction`, prompt: r`Que peut-on dire d'une variable affectée à l'intérieur d'une fonction Python ?`, type: "qcm", options: [r`Elle modifie toujours une variable globale de même nom.`, r`Elle est globale et reste accessible après l'appel.`, r`Elle est locale à la fonction et ne modifie pas une variable globale de même nom.`, r`Elle est interdite en Python.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
     { title: r`Composition de deux fonctions`, prompt: r`On considère les fonctions [code]def f(x):
     return 2 * x + 1[/code] et [code]def g(x):
     return x * x[/code]. Que vaut $g(f(3))$ ?`, type: "numeric", answer: { type: "numeric", value: 49 }, difficulty: 3 },
@@ -4403,9 +4403,9 @@ Après l'appel, que vaut la variable globale $x$ ? Répondre par un nombre.`, ty
     return x
 x = 5
 y = f(x)[/code]
-Que vaut $y - x$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
-    { title: r`Appel d'une fonction avant sa définition`, prompt: r`Si l'on appelle $f(2)$ avant la ligne [code]def f(x): return x + 1[/code] qui définit la fonction, Python trouve-t-il la fonction ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
-    { title: r`Propriétés des fonctions et de leurs paramètres`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Une fonction doit être définie avant d'être appelée.`, r`Lors d'un appel, les arguments sont affectés aux paramètres dans l'ordre.`, r`Les paramètres d'une fonction sont des variables locales.`, r`Une fonction peut modifier une variable globale de même nom que son paramètre.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+Que vaut $y - x$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Appel d'une fonction avant sa définition`, prompt: r`Si l'on appelle $f(2)$ avant la ligne [code]def f(x): return x + 1[/code] qui définit la fonction, Python trouve-t-il la fonction ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
+    { title: r`Propriétés des fonctions et de leurs paramètres`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Une fonction doit être définie avant d'être appelée.`, r`Lors d'un appel, les arguments sont affectés aux paramètres dans l'ordre.`, r`Les paramètres d'une fonction sont des variables locales.`, r`Une fonction peut modifier une variable globale de même nom que son paramètre.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Deux appels d'une fonction avec un test`, prompt: r`On considère la fonction [code]def mystere(a, b):
     if a > b:
         return a - b
@@ -4417,10 +4417,10 @@ Que vaut $y - x$ à la fin ?`, type: "numeric", answer: { type: "numeric", value
     return x * 2
 x = 3
 y = calcul(x)[/code]
-Que vaut $x + y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 4 },
+Que vaut $x + y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 5 },
     { title: r`Cas limite d'une division par zéro`, prompt: r`On considère la fonction [code]def inverse(x):
-    return 10 // x[/code]. L'appel $inverse(0)$ se déroule-t-il sans erreur ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
-    { title: r`Bilan sur [code]return[/code], [code]print[/code] et la portée`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'instruction [code]return x[/code] renvoie la valeur de x à l'appelant.`, r`Une fonction sans instruction [code]return[/code] renvoie [code]None[/code].`, r`L'instruction [code]print(x)[/code] permet à l'appelant de récupérer la valeur de x dans une variable.`, r`Les paramètres et les variables définis dans une fonction sont locaux.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    return 10 // x[/code]. L'appel $inverse(0)$ se déroule-t-il sans erreur ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Bilan sur [code]return[/code], [code]print[/code] et la portée`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'instruction [code]return x[/code] renvoie la valeur de x à l'appelant.`, r`Une fonction sans instruction [code]return[/code] renvoie [code]None[/code].`, r`L'instruction [code]print(x)[/code] permet à l'appelant de récupérer la valeur de x dans une variable.`, r`Les paramètres et les variables définis dans une fonction sont locaux.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
     { title: r`Appel d'une fonction à deux paramètres et portée`, prompt: r`On exécute :
 [code]def h(a, b):
     a = a + b
@@ -4428,14 +4428,14 @@ Que vaut $x + y$ à la fin ?`, type: "numeric", answer: { type: "numeric", value
 x = 2
 y = 5
 z = h(x, y)[/code]
-Que vaut $x + y + z$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 42 }, difficulty: 4 },
+Que vaut $x + y + z$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 42 }, difficulty: 6 },
   ],
   "2nde-python-p11-s5": [
     { title: r`Valeur de [code]L[-1][/code]`, prompt: r`On considère la liste $L=[4, 9, 2, 7]$. Que vaut [code]L[-1][/code] ?`, type: "qcm", options: [r`$4$`, r`$7$`, r`$9$`, r`une erreur IndexError`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Longueur d'une liste de cinq éléments`, prompt: r`On considère la liste $L=[5, 1, 8, 3, 6]$. Que vaut [code]len(L)[/code] ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
     { title: r`Longueur de la liste vide`, prompt: r`On considère la liste vide $L=[]$. Quelle est sa longueur ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 1 },
     { title: r`Création, longueur et indices d'une liste`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]L = [12, 8, 17, 14][/code] crée une liste de 4 éléments.`, r`[code]len(L)[/code] renvoie le nombre d'éléments de la liste L.`, r`Dans une liste de longueur 4, le dernier indice valide est 4.`, r`[code][][/code] désigne la liste vide.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
-    { title: r`Accéder à l'élément d'indice $2$`, prompt: r`On considère la liste $L=[12, 8, 17, 14]$. Quelle expression vaut $17$ ?`, type: "qcm", options: [r`[code]L[0][/code]`, r`[code]L[1][/code]`, r`[code]L[2][/code]`, r`[code]L[3][/code]`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Accéder à l'élément d'indice $2$`, prompt: r`On considère la liste $L=[12, 8, 17, 14]$. Quelle expression vaut $17$ ?`, type: "qcm", options: [r`[code]L[0][/code]`, r`[code]L[1][/code]`, r`[code]L[2][/code]`, r`[code]L[3][/code]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Somme d'une tranche [code]L[1:4][/code]`, prompt: r`On considère la liste $L=[6, 2, 9, 4, 7]$. Que vaut [code]sum(L[1:4])[/code] ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 2 },
     { title: r`Somme après deux ajouts avec [code]append[/code]`, prompt: r`On considère la liste $L=[3, 5]$ et on exécute le programme suivant :
 [code]L = [3, 5]
@@ -4443,8 +4443,8 @@ L.append(8)
 L.append(1)[/code]
 Que vaut [code]sum(L)[/code] à la fin ?`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 2 },
     { title: r`Valeur retirée par [code]pop[/code]`, prompt: r`On considère la liste $L=[4, 7, 2]$. Quelle valeur est retirée et renvoyée par l'instruction [code]L.pop()[/code] ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 2 },
-    { title: r`Propriétés des tranches`, prompt: r`Quelles affirmations sont vraies à propos des tranches d'une liste Python ?`, type: "multi", options: [r`[code]L[1:3][/code] contient les éléments d'indices 1 et 2.`, r`[code]L[a:b][/code] inclut l'élément d'indice b.`, r`[code]L[:][/code] crée une copie de la liste L.`, r`[code]L[0:2][/code] contient les deux premiers éléments.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
-    { title: r`Supprimer la première occurrence d'une valeur`, prompt: r`On veut supprimer la première occurrence d'une valeur $v$ dans une liste $L$. Quelle instruction utiliser ?`, type: "qcm", options: [r`[code]L.remove(v)[/code]`, r`[code]L.pop(v)[/code]`, r`[code]del L[/code]`, r`[code]L.append(v)[/code]`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Propriétés des tranches`, prompt: r`Quelles affirmations sont vraies à propos des tranches d'une liste Python ?`, type: "multi", options: [r`[code]L[1:3][/code] contient les éléments d'indices 1 et 2.`, r`[code]L[a:b][/code] inclut l'élément d'indice b.`, r`[code]L[:][/code] crée une copie de la liste L.`, r`[code]L[0:2][/code] contient les deux premiers éléments.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Supprimer la première occurrence d'une valeur`, prompt: r`On veut supprimer la première occurrence d'une valeur $v$ dans une liste $L$. Quelle instruction utiliser ?`, type: "qcm", options: [r`[code]L.remove(v)[/code]`, r`[code]L.pop(v)[/code]`, r`[code]del L[/code]`, r`[code]L.append(v)[/code]`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Effet d'un alias sur la longueur`, prompt: r`On considère la liste $L=[2, 5, 8]$ et on exécute le programme suivant :
 [code]L = [2, 5, 8]
 b = L
@@ -4455,9 +4455,9 @@ Que vaut [code]len(L)[/code] à la fin ?`, type: "numeric", answer: { type: "num
 [code]L = [1, 4, 6]
 for x in L:
     x = x * 2[/code]
-Que vaut [code]sum(L)[/code] à la fin ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 3 },
-    { title: r`Indice hors limites`, prompt: r`On considère la liste $L=[3, 8, 5]$. Que se passe-t-il lorsqu'on évalue [code]L[3][/code] ? Répondre par IndexError, ValueError, None ou 0.`, type: "short", answer: { type: "short", accepted: ["IndexError"] }, difficulty: 3 },
-    { title: r`Effet de [code]append[/code], [code]pop[/code], [code]del[/code] et [code]remove[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]L.append(v)[/code] ajoute v à la fin de la liste L.`, r`[code]L.pop()[/code] retire et renvoie le dernier élément de la liste L.`, r`[code]del L[i][/code] supprime l'élément d'indice i de la liste L.`, r`[code]L.remove(v)[/code] supprime toutes les occurrences de v dans la liste L.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+Que vaut [code]sum(L)[/code] à la fin ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 4 },
+    { title: r`Indice hors limites`, prompt: r`On considère la liste $L=[3, 8, 5]$. Que se passe-t-il lorsqu'on évalue [code]L[3][/code] ? Répondre par IndexError, ValueError, None ou 0.`, type: "short", answer: { type: "short", accepted: ["IndexError"] }, difficulty: 4 },
+    { title: r`Effet de [code]append[/code], [code]pop[/code], [code]del[/code] et [code]remove[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]L.append(v)[/code] ajoute v à la fin de la liste L.`, r`[code]L.pop()[/code] retire et renvoie le dernier élément de la liste L.`, r`[code]del L[i][/code] supprime l'élément d'indice i de la liste L.`, r`[code]L.remove(v)[/code] supprime toutes les occurrences de v dans la liste L.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`[code]sorted[/code], [code]max[/code] et [code]min[/code]`, prompt: r`On exécute le programme suivant :
 [code]L = [7, 2, 9, 4]
 M = sorted(L)[/code]
@@ -4466,33 +4466,33 @@ Que vaut $L[0] + \max(M) - \min(M)$ ?`, type: "numeric", answer: { type: "numeri
 [code]L = [5, 1, 4]
 L.sort()
 L.append(0)[/code]
-Que vaut [code]sum(L)[/code] à la fin ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 4 },
-    { title: r`Test d'appartenance avec [code]in[/code]`, prompt: r`On considère la liste $L=[3, 8, 5]$. Que vaut l'expression [code]7 in L[/code] ? Répondre par True ou False.`, type: "short", answer: { type: "short", accepted: ["False"] }, difficulty: 4 },
-    { title: r`Bilan sur [code]sum[/code], [code]min[/code], [code]sorted[/code] et [code]sort[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]sum([])[/code] vaut 0.`, r`[code]min([])[/code] renvoie 0.`, r`[code]sorted(L)[/code] modifie la liste L elle-même.`, r`[code]L.sort()[/code] modifie la liste L en place.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 4 },
+Que vaut [code]sum(L)[/code] à la fin ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 5 },
+    { title: r`Test d'appartenance avec [code]in[/code]`, prompt: r`On considère la liste $L=[3, 8, 5]$. Que vaut l'expression [code]7 in L[/code] ? Répondre par True ou False.`, type: "short", answer: { type: "short", accepted: ["False"] }, difficulty: 5 },
+    { title: r`Bilan sur [code]sum[/code], [code]min[/code], [code]sorted[/code] et [code]sort[/code]`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`[code]sum([])[/code] vaut 0.`, r`[code]min([])[/code] renvoie 0.`, r`[code]sorted(L)[/code] modifie la liste L elle-même.`, r`[code]L.sort()[/code] modifie la liste L en place.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 6 },
     { title: r`Parcours par les indices et appartenance`, prompt: r`On exécute le programme suivant :
 [code]L = [4, 9, 2, 7, 5]
 s = 0
 for i in range(len(L)):
     if L[i] in [2, 7, 9]:
         s = s + L[i][/code]
-Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 4 },
+Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 6 },
   ],
   "2nde-python-p11-s6": [
     { title: r`Initialisation de l'accumulateur d'une somme`, prompt: r`Pour calculer la somme des éléments d'une liste $L$ avec un accumulateur $s$, quelle initialisation faut-il écrire avant la boucle ?`, type: "qcm", options: [r`[code]s = 1[/code]`, r`[code]s = 0[/code]`, r`[code]s = len(L)[/code]`, r`[code]s = L[0][/code]`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Somme des éléments de $[3, 7, 4, 6]$`, prompt: r`On considère la liste $L=[3, 7, 4, 6]$. En appliquant l'algorithme de la somme, que vaut la somme des éléments de $L$ ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 1 },
     { title: r`Précondition pour le maximum`, prompt: r`Pour calculer le maximum d'une liste $L$ en initialisant $m = L[0]$, la liste $L$ doit-elle être vide ou non vide ? Répondre par « vide » ou « non vide ».`, type: "short", answer: { type: "short", accepted: ["non vide"] }, difficulty: 1 },
     { title: r`Algorithme de la somme d'une liste`, prompt: r`Quelles affirmations sont vraies à propos de l'algorithme de la somme d'une liste ?`, type: "multi", options: [r`On initialise l'accumulateur [code]s[/code] à 0 avant la boucle.`, r`On ajoute chaque élément [code]x[/code] à [code]s[/code] dans la boucle.`, r`On utilise la valeur de [code]s[/code] après la boucle.`, r`La somme des éléments d'une liste vide n'est pas définie.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
-    { title: r`Complexité de l'algorithme de la somme`, prompt: r`Quelle est la complexité de l'algorithme de la somme d'une liste de $n$ éléments ?`, type: "qcm", options: [r`$O(1)$`, r`$O(\log_2 n)$`, r`$O(n)$`, r`$O(n^2)$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Complexité de l'algorithme de la somme`, prompt: r`Quelle est la complexité de l'algorithme de la somme d'une liste de $n$ éléments ?`, type: "qcm", options: [r`$O(1)$`, r`$O(\log_2 n)$`, r`$O(n)$`, r`$O(n^2)$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Maximum de la liste $[5, 2, 9, 4, 7]$`, prompt: r`On considère la liste $L=[5, 2, 9, 4, 7]$. En appliquant l'algorithme du maximum, que vaut le maximum de $L$ ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 2 },
     { title: r`Moyenne de la liste $[4, 8, 6, 10]$`, prompt: r`On considère la liste $L=[4, 8, 6, 10]$. En appliquant l'algorithme de la moyenne, que vaut la moyenne des éléments de $L$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 2 },
     { title: r`Valeur renvoyée par une recherche linéaire infructueuse`, prompt: r`La recherche linéaire de la valeur $7$ dans la liste $L=[5, 8, 3]$ renvoie quelle valeur ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["-1"] }, difficulty: 2 },
-    { title: r`Propriétés de la recherche linéaire`, prompt: r`Quelles affirmations sont vraies à propos de la recherche linéaire d'une valeur dans une liste ?`, type: "multi", options: [r`Elle parcourt la liste élément par élément.`, r`Elle renvoie l'indice de la première occurrence trouvée.`, r`Si la valeur est absente, elle renvoie -1 après la boucle.`, r`Elle nécessite que la liste soit triée.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Condition de divisibilité`, prompt: r`Pour tester si un entier $a$ est divisible par un entier $b$, quelle condition écrit-on en Python, avec $b \ne 0$ ?`, type: "qcm", options: [r`[code]a % b == 0[/code]`, r`[code]a // b == 0[/code]`, r`[code]a % b == 1[/code]`, r`[code]a / b == 0[/code]`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Propriétés de la recherche linéaire`, prompt: r`Quelles affirmations sont vraies à propos de la recherche linéaire d'une valeur dans une liste ?`, type: "multi", options: [r`Elle parcourt la liste élément par élément.`, r`Elle renvoie l'indice de la première occurrence trouvée.`, r`Si la valeur est absente, elle renvoie -1 après la boucle.`, r`Elle nécessite que la liste soit triée.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Condition de divisibilité`, prompt: r`Pour tester si un entier $a$ est divisible par un entier $b$, quelle condition écrit-on en Python, avec $b \ne 0$ ?`, type: "qcm", options: [r`[code]a % b == 0[/code]`, r`[code]a // b == 0[/code]`, r`[code]a % b == 1[/code]`, r`[code]a / b == 0[/code]`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Comptage des éléments pairs`, prompt: r`On applique l'algorithme de comptage à la liste $L=[12, 7, 15, 8, 20, 9]$ en comptant les éléments pairs. Que vaut le compteur $c$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
     { title: r`Borne du test de primalité`, prompt: r`Pour tester si un entier $n \ge 2$ est premier, on cherche un diviseur de $n$ compris entre $2$ et :`, type: "qcm", options: [r`$n - 1$`, r`$n/2$`, r`$n^2$`, r`$\sqrt{n}$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Plus petit diviseur de $49$`, prompt: r`On teste la primalité de l'entier $n=49$ en essayant les diviseurs à partir de $2$. Quel est le plus petit diviseur de $49$ trouvé ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
-    { title: r`Test de primalité pour $n=1$`, prompt: r`On applique le test de primalité à l'entier $n=1$. Le test conclut-il « premier » ou « pas premier » ?`, type: "short", answer: { type: "short", accepted: ["pas premier"] }, difficulty: 3 },
-    { title: r`Propriétés de la recherche dichotomique`, prompt: r`Quelles affirmations sont vraies à propos de la recherche dichotomique ?`, type: "multi", options: [r`Elle nécessite une liste triée.`, r`Elle compare la valeur cherchée à l'élément du milieu de l'intervalle.`, r`Elle a une complexité en $O(\log_2 n)$.`, r`Elle parcourt tous les éléments un par un.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Plus petit diviseur de $49$`, prompt: r`On teste la primalité de l'entier $n=49$ en essayant les diviseurs à partir de $2$. Quel est le plus petit diviseur de $49$ trouvé ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 4 },
+    { title: r`Test de primalité pour $n=1$`, prompt: r`On applique le test de primalité à l'entier $n=1$. Le test conclut-il « premier » ou « pas premier » ?`, type: "short", answer: { type: "short", accepted: ["pas premier"] }, difficulty: 4 },
+    { title: r`Propriétés de la recherche dichotomique`, prompt: r`Quelles affirmations sont vraies à propos de la recherche dichotomique ?`, type: "multi", options: [r`Elle nécessite une liste triée.`, r`Elle compare la valeur cherchée à l'élément du milieu de l'intervalle.`, r`Elle a une complexité en $O(\log_2 n)$.`, r`Elle parcourt tous les éléments un par un.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Nombre de comparaisons en dichotomie`, prompt: r`On considère la liste triée $L=[2, 5, 8, 11, 14, 17, 20, 23]$ et on cherche $x=17$ avec le programme suivant :
 [code]debut = 0
 fin = 7
@@ -4505,32 +4505,32 @@ while debut <= fin:
     else:
         fin = milieu - 1[/code]
 Combien de fois la comparaison [code]L[milieu] == x[/code] est-elle évaluée avant de trouver $17$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
-    { title: r`Somme des éléments supérieurs à la moyenne`, prompt: r`On considère la liste $L=[4, 8, 6, 10, 12]$. On calcule la moyenne des éléments de $L$, puis on additionne les éléments strictement supérieurs à cette moyenne. Que vaut cette somme ?`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 4 },
-    { title: r`Valeur interdite pour le diviseur`, prompt: r`Dans le test de divisibilité [code]a % b == 0[/code], quelle valeur de $b$ rend le calcul de [code]a % b[/code] impossible ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 4 },
-    { title: r`Préconditions des algorithmes types`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour calculer le maximum avec [code]m = L[0][/code], la liste L doit être non vide.`, r`Pour calculer la moyenne d'une liste L, la liste L doit être non vide.`, r`Pour calculer [code]a % b[/code], il faut [code]b != 0[/code].`, r`Le test de primalité renvoie [code]True[/code] pour [code]n = 1[/code].`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Nombre de diviseurs testés pour $n=97$`, prompt: r`Pour tester la primalité de l'entier $n=97$, on essaie tous les diviseurs entiers compris entre $2$ et $\sqrt{97}$. Combien de diviseurs potentiels teste-t-on au maximum ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
+    { title: r`Somme des éléments supérieurs à la moyenne`, prompt: r`On considère la liste $L=[4, 8, 6, 10, 12]$. On calcule la moyenne des éléments de $L$, puis on additionne les éléments strictement supérieurs à cette moyenne. Que vaut cette somme ?`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 5 },
+    { title: r`Valeur interdite pour le diviseur`, prompt: r`Dans le test de divisibilité [code]a % b == 0[/code], quelle valeur de $b$ rend le calcul de [code]a % b[/code] impossible ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 5 },
+    { title: r`Préconditions des algorithmes types`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour calculer le maximum avec [code]m = L[0][/code], la liste L doit être non vide.`, r`Pour calculer la moyenne d'une liste L, la liste L doit être non vide.`, r`Pour calculer [code]a % b[/code], il faut [code]b != 0[/code].`, r`Le test de primalité renvoie [code]True[/code] pour [code]n = 1[/code].`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Nombre de diviseurs testés pour $n=97$`, prompt: r`Pour tester la primalité de l'entier $n=97$, on essaie tous les diviseurs entiers compris entre $2$ et $\sqrt{97}$. Combien de diviseurs potentiels teste-t-on au maximum ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 6 },
   ],
   "2nde-python-p11-s7": [
     { title: r`Valeurs possibles de [code]random.randint(1, 6)[/code]`, prompt: r`Que peut renvoyer l'appel [code]random.randint(1, 6)[/code] ?`, type: "qcm", options: [r`un entier compris entre 0 et 5`, r`un entier compris entre 1 et 6, bornes incluses`, r`un entier compris entre 1 et 5, bornes incluses`, r`un flottant compris entre 1 et 6`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Nombre de résultats de [code]randint(3, 8)[/code]`, prompt: r`On considère les entiers $3$ et $8$. Combien de valeurs différentes l'appel [code]random.randint(3, 8)[/code] peut-il renvoyer ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 1 },
     { title: r`Type renvoyé par [code]random.random()[/code]`, prompt: r`L'appel [code]random.random()[/code] renvoie un nombre de l'intervalle $[0\,;\,1[$. Quel est son type : [code]int[/code] ou [code]float[/code] ? Répondre par int ou float.`, type: "short", answer: { type: "short", accepted: ["float"] }, difficulty: 1 },
     { title: r`Propriétés de [code]random.randint(1, 5)[/code]`, prompt: r`Quelles affirmations sont vraies à propos de [code]random.randint(1, 5)[/code] ?`, type: "multi", options: [r`[code]random.randint(1, 5)[/code] peut renvoyer 1, 2, 3, 4 ou 5.`, r`[code]random.randint(1, 5)[/code] peut renvoyer 5.`, r`[code]random.randint(1, 5)[/code] peut renvoyer 0.`, r`[code]random.randint(1, 5)[/code] renvoie toujours un entier.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
-    { title: r`Importer le module [code]random[/code]`, prompt: r`Quelle instruction permet d'importer le module [code]random[/code] pour simuler $100$ lancers ?`, type: "qcm", options: [r`[code]random.import()[/code]`, r`[code]from random import()[/code]`, r`[code]import random[/code]`, r`[code]include random[/code]`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Importer le module [code]random[/code]`, prompt: r`Quelle instruction permet d'importer le module [code]random[/code] pour simuler $100$ lancers ?`, type: "qcm", options: [r`[code]random.import()[/code]`, r`[code]from random import()[/code]`, r`[code]import random[/code]`, r`[code]include random[/code]`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
     { title: r`Résultats possibles de [code]random.choice[/code]`, prompt: r`On exécute [code]random.choice(["rouge", "vert", "bleu", "jaune"])[/code]. Cette liste contient $4$ éléments. Combien de résultats différents cet appel peut-il renvoyer ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
     { title: r`Fréquence observée sur $20$ lancers`, prompt: r`On simule $20$ lancers d'une pièce et on obtient $7$ fois « pile ». Quelle est la fréquence observée de « pile » ?`, type: "numeric", answer: { type: "numeric", value: 0.35 }, difficulty: 2 },
     { title: r`Reproductibilité avec [code]random.seed(7)[/code]`, prompt: r`Dans un programme, on exécute [code]random.seed(7)[/code] avant une simulation répétée $100$ fois. Si l'on relance le même programme depuis le début, obtient-on le même résultat ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Fonctions du module [code]random[/code]`, prompt: r`Quelles affirmations sont vraies à propos du module [code]random[/code] ?`, type: "multi", options: [r`[code]random.randint(a, b)[/code] renvoie un entier compris entre a et b, bornes incluses.`, r`[code]random.random()[/code] renvoie un flottant de l'intervalle [0, 1[.`, r`[code]random.choice(L)[/code] renvoie un élément de la liste L choisi au hasard.`, r`[code]random.seed(k)[/code] rend la simulation non reproductible.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
-    { title: r`Ce que permet une simulation`, prompt: r`Une simulation permet de :`, type: "qcm", options: [r`estimer une probabilité, sans la démontrer`, r`démontrer rigoureusement une probabilité`, r`calculer une probabilité exacte sans utiliser le hasard`, r`rendre le résultat identique à chaque exécution sans graine`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Fonctions du module [code]random[/code]`, prompt: r`Quelles affirmations sont vraies à propos du module [code]random[/code] ?`, type: "multi", options: [r`[code]random.randint(a, b)[/code] renvoie un entier compris entre a et b, bornes incluses.`, r`[code]random.random()[/code] renvoie un flottant de l'intervalle [0, 1[.`, r`[code]random.choice(L)[/code] renvoie un élément de la liste L choisi au hasard.`, r`[code]random.seed(k)[/code] rend la simulation non reproductible.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Ce que permet une simulation`, prompt: r`Une simulation permet de :`, type: "qcm", options: [r`estimer une probabilité, sans la démontrer`, r`démontrer rigoureusement une probabilité`, r`calculer une probabilité exacte sans utiliser le hasard`, r`rendre le résultat identique à chaque exécution sans graine`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Écart typique pour $p=0{,}5$ et $n=100$`, prompt: r`On répète $n=100$ fois une expérience dont la probabilité de succès vaut $p=0{,}5$. Quel est l'écart typique $\sqrt{\frac{p(1-p)}{n}}$ entre la fréquence observée et $p$ ?`, type: "numeric", answer: { type: "numeric", value: 0.05 }, difficulty: 3 },
     { title: r`Comportement de la fréquence quand $n$ augmente`, prompt: r`Lorsque le nombre $n$ de répétitions augmente, la fréquence $F_n$ d'un événement de probabilité $p$ :`, type: "qcm", options: [r`s'éloigne de $p$`, r`devient exactement égale à $p$ dès que $n$ vaut $10$`, r`est toujours nulle`, r`tend vers $p$ en probabilité`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Probabilité d'un multiple de $3$ avec [code]randint(1, 8)[/code]`, prompt: r`On choisit au hasard un entier entre $1$ et $8$ inclus avec [code]random.randint(1, 8)[/code]. Quelle est la probabilité d'obtenir un multiple de $3$ ?`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 3 },
-    { title: r`Résultat sans graine fixée`, prompt: r`Sans graine fixée, deux exécutions successives du même programme qui simule $50$ lancers donnent-elles toujours le même résultat ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
-    { title: r`Fréquence, loi des grands nombres et simulation`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La fréquence observée se calcule par [code]compteur / n[/code].`, r`Quand n augmente, la fréquence F_n tend vers p en probabilité.`, r`L'écart typique entre F_n et p est donné par $\sqrt{\frac{p(1-p)}{n}}$.`, r`Une simulation démontre rigoureusement la valeur de p.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Probabilité d'un multiple de $3$ avec [code]randint(1, 8)[/code]`, prompt: r`On choisit au hasard un entier entre $1$ et $8$ inclus avec [code]random.randint(1, 8)[/code]. Quelle est la probabilité d'obtenir un multiple de $3$ ?`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 4 },
+    { title: r`Résultat sans graine fixée`, prompt: r`Sans graine fixée, deux exécutions successives du même programme qui simule $50$ lancers donnent-elles toujours le même résultat ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
+    { title: r`Fréquence, loi des grands nombres et simulation`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La fréquence observée se calcule par [code]compteur / n[/code].`, r`Quand n augmente, la fréquence F_n tend vers p en probabilité.`, r`L'écart typique entre F_n et p est donné par $\sqrt{\frac{p(1-p)}{n}}$.`, r`Une simulation démontre rigoureusement la valeur de p.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Nombre minimal de répétitions pour un écart typique donné`, prompt: r`Pour une expérience de probabilité $p=0{,}5$, on veut que l'écart typique $\sqrt{\frac{p(1-p)}{n}}$ soit inférieur ou égal à $0{,}05$. Quel est le nombre minimal $n$ de répétitions ?`, type: "numeric", answer: { type: "numeric", value: 100 }, difficulty: 4 },
-    { title: r`Écart entre fréquence observée et probabilité`, prompt: r`On simule $250$ fois un événement de probabilité $p=0{,}4$ et on observe $90$ succès. Quel est l'écart positif entre la fréquence observée et $p$ ?`, type: "numeric", answer: { type: "numeric", value: 0.04 }, difficulty: 4 },
-    { title: r`Fonction donnant un flottant dans $[0\,;\,1[$`, prompt: r`Quelle fonction du module [code]random[/code] renvoie un flottant choisi dans l'intervalle $[0\,;\,1[$ ? Répondre par son nom complet, par exemple module.fonction.`, type: "short", answer: { type: "short", accepted: ["random.random()"] }, difficulty: 4 },
-    { title: r`Bilan sur la simulation et la graine`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sans graine fixée, le résultat d'une simulation change à chaque exécution.`, r`[code]random.seed(k)[/code] rend la simulation reproductible.`, r`Une simulation estime une probabilité mais ne la démontre pas.`, r`La loi des grands nombres garantit que F_n = p exactement pour tout n.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Écart typique pour [code]randint(1, 5)[/code]`, prompt: r`On simule $400$ fois l'expérience [code]random.randint(1, 5)[/code] et on étudie la fréquence d'apparition du nombre $5$. Quel est l'écart typique entre cette fréquence et la probabilité théorique $p=\frac{1}{5}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.02 }, difficulty: 4 },
+    { title: r`Écart entre fréquence observée et probabilité`, prompt: r`On simule $250$ fois un événement de probabilité $p=0{,}4$ et on observe $90$ succès. Quel est l'écart positif entre la fréquence observée et $p$ ?`, type: "numeric", answer: { type: "numeric", value: 0.04 }, difficulty: 5 },
+    { title: r`Fonction donnant un flottant dans $[0\,;\,1[$`, prompt: r`Quelle fonction du module [code]random[/code] renvoie un flottant choisi dans l'intervalle $[0\,;\,1[$ ? Répondre par son nom complet, par exemple module.fonction.`, type: "short", answer: { type: "short", accepted: ["random.random()"] }, difficulty: 5 },
+    { title: r`Bilan sur la simulation et la graine`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sans graine fixée, le résultat d'une simulation change à chaque exécution.`, r`[code]random.seed(k)[/code] rend la simulation reproductible.`, r`Une simulation estime une probabilité mais ne la démontre pas.`, r`La loi des grands nombres garantit que F_n = p exactement pour tout n.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Écart typique pour [code]randint(1, 5)[/code]`, prompt: r`On simule $400$ fois l'expérience [code]random.randint(1, 5)[/code] et on étudie la fréquence d'apparition du nombre $5$. Quel est l'écart typique entre cette fréquence et la probabilité théorique $p=\frac{1}{5}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.02 }, difficulty: 6 },
   ],
   "2nde-python-p11-s8": [
     { title: r`Complexité d'une boucle simple`, prompt: r`Quelle est la complexité d'un algorithme qui parcourt une liste de $n$ éléments à l'aide d'une seule boucle ?`, type: "qcm", options: [r`$O(1)$`, r`$O(\log_2 n)$`, r`$O(n)$`, r`$O(n^2)$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
@@ -4539,7 +4539,7 @@ for i in range(10):
     s = s + i[/code]. Combien de fois l'instruction [code]s = s + i[/code] est-elle exécutée ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
     { title: r`Tours d'une boucle [code]range(100)[/code]`, prompt: r`On considère l'entier $100$. Combien de fois le corps de la boucle [code]for i in range(100):[/code] est-il exécuté ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["100"] }, difficulty: 1 },
     { title: r`Propriétés de la complexité linéaire`, prompt: r`Quelles affirmations sont vraies à propos de la complexité en $O(n)$ ?`, type: "multi", options: [r`Un algorithme qui parcourt une liste de n éléments avec une seule boucle est en O(n).`, r`Le nombre d'opérations d'un algorithme en O(n) est proportionnel à n.`, r`Une boucle simple sur n éléments est en O(n^2).`, r`Pour n = 100, un algorithme en O(n) effectue un nombre d'opérations de l'ordre de 100.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
-    { title: r`Complexité de deux boucles imbriquées`, prompt: r`Quelle est la complexité d'un algorithme formé de deux boucles imbriquées effectuant chacune $n$ tours ?`, type: "qcm", options: [r`$O(1)$ (temps constant)`, r`$O(n)$ (temps linéaire)`, r`$O(\log_2 n)$ (temps logarithmique)`, r`$O(n^2)$ (temps quadratique)`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Complexité de deux boucles imbriquées`, prompt: r`Quelle est la complexité d'un algorithme formé de deux boucles imbriquées effectuant chacune $n$ tours ?`, type: "qcm", options: [r`$O(1)$ (temps constant)`, r`$O(n)$ (temps linéaire)`, r`$O(\log_2 n)$ (temps logarithmique)`, r`$O(n^2)$ (temps quadratique)`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
     { title: r`Comptage des tours de boucles imbriquées`, prompt: r`On considère les entiers $5$ et $7$ et le programme suivant :
 [code]c = 0
 for i in range(5):
@@ -4554,8 +4554,8 @@ Combien de tours la boucle effectue-t-elle ?`, type: "numeric", answer: { type: 
 [code]while k < 100:
     k = k * 2[/code]
 Combien de tours la boucle effectue-t-elle ? Répondre par un nombre.`, type: "short", answer: { type: "short", accepted: ["7"] }, difficulty: 2 },
-    { title: r`Reconnaître $O(n^2)$ et $O(\log_2 n)$`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Deux boucles imbriquées de n tours chacune donnent une complexité en O(n^2).`, r`Diviser un intervalle par 2 à chaque étape donne une complexité en $O(\log_2 n)$.`, r`La recherche dichotomique a une complexité en O(n).`, r`[code]while k < n: k = k * 2[/code] effectue de l'ordre de $\log_2 n$ tours.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
-    { title: r`Situations de complexité logarithmique`, prompt: r`Quelles affirmations sont vraies à propos de la complexité logarithmique ?`, type: "multi", options: [r`[code]while k < n: k = k * 2[/code] a une complexité en $O(\log_2 n)$.`, r`La recherche dichotomique sur une liste triée est en $O(\log_2 n)$.`, r`[code]for i in range(n):[/code] a une complexité en $O(\log_2 n)$.`, r`Diviser un intervalle de recherche par 2 à chaque étape donne une complexité logarithmique.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Reconnaître $O(n^2)$ et $O(\log_2 n)$`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Deux boucles imbriquées de n tours chacune donnent une complexité en O(n^2).`, r`Diviser un intervalle par 2 à chaque étape donne une complexité en $O(\log_2 n)$.`, r`La recherche dichotomique a une complexité en O(n).`, r`[code]while k < n: k = k * 2[/code] effectue de l'ordre de $\log_2 n$ tours.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Situations de complexité logarithmique`, prompt: r`Quelles affirmations sont vraies à propos de la complexité logarithmique ?`, type: "multi", options: [r`[code]while k < n: k = k * 2[/code] a une complexité en $O(\log_2 n)$.`, r`La recherche dichotomique sur une liste triée est en $O(\log_2 n)$.`, r`[code]for i in range(n):[/code] a une complexité en $O(\log_2 n)$.`, r`Diviser un intervalle de recherche par 2 à chaque étape donne une complexité logarithmique.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
     { title: r`Total des tours de deux boucles successives`, prompt: r`Un algorithme effectue une boucle de $n = 30$ tours, puis une seconde boucle de $n = 30$ tours l'une après l'autre. Combien de tours ces deux boucles effectuent-elles au total ?`, type: "numeric", answer: { type: "numeric", value: 60 }, difficulty: 3 },
     { title: r`Définition d'un invariant de boucle`, prompt: r`Qu'est-ce qu'un invariant de boucle ?`, type: "qcm", options: [r`Une propriété vraie avant la boucle et conservée à chaque tour.`, r`Une variable qui ne change jamais de valeur dans la boucle.`, r`Une condition qui arrête la boucle.`, r`Une propriété vraie seulement après la boucle.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
     { title: r`Boucles imbriquées avec une borne dépendant de $i$`, prompt: r`On considère la variable $c$ et le programme suivant :
@@ -4563,9 +4563,9 @@ Combien de tours la boucle effectue-t-elle ? Répondre par un nombre.`, type: "s
 for i in range(6):
     for j in range(i):
         c = c + 1[/code]
-Que vaut $c$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 3 },
-    { title: r`Utilité d'un invariant à la sortie de la boucle`, prompt: r`Pour un algorithme qui calcule la somme de $n$ éléments, un invariant de boucle conservé à chaque tour permet, à la sortie, de justifier quoi ? Répondre par un mot : la correction, la complexité ou la terminaison.`, type: "short", answer: { type: "short", accepted: ["la correction"] }, difficulty: 3 },
-    { title: r`Identifier une complexité quadratique`, prompt: r`Parmi ces situations, laquelle correspond à une complexité en $O(n^2)$ ?`, type: "qcm", options: [r`Un parcours d'une liste de n éléments avec une seule boucle.`, r`Deux boucles imbriquées de n tours chacune.`, r`Une recherche dichotomique sur une liste triée de n éléments.`, r`Une suite de divisions par 2 répétées à partir de n.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+Que vaut $c$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 4 },
+    { title: r`Utilité d'un invariant à la sortie de la boucle`, prompt: r`Pour un algorithme qui calcule la somme de $n$ éléments, un invariant de boucle conservé à chaque tour permet, à la sortie, de justifier quoi ? Répondre par un mot : la correction, la complexité ou la terminaison.`, type: "short", answer: { type: "short", accepted: ["la correction"] }, difficulty: 4 },
+    { title: r`Identifier une complexité quadratique`, prompt: r`Parmi ces situations, laquelle correspond à une complexité en $O(n^2)$ ?`, type: "qcm", options: [r`Un parcours d'une liste de n éléments avec une seule boucle.`, r`Deux boucles imbriquées de n tours chacune.`, r`Une recherche dichotomique sur une liste triée de n éléments.`, r`Une suite de divisions par 2 répétées à partir de n.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
     { title: r`Valeur finale d'une boucle qui double`, prompt: r`On exécute le programme suivant :
 [code]k = 1
 while k < 1000:
@@ -4578,15 +4578,15 @@ for i in range(8):
         c = c + 1
 for i in range(8):
     c = c + 1[/code]
-Que vaut $c$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 72 }, difficulty: 4 },
-    { title: r`Boucles successives ou imbriquées`, prompt: r`Deux boucles de $n$ tours l'une après l'autre ou deux boucles imbriquées de $n$ tours : laquelle donne une complexité en $O(n^2)$ ? Répondre par « imbriquées » ou « successives ».`, type: "short", answer: { type: "short", accepted: ["imbriquées"] }, difficulty: 4 },
-    { title: r`Bilan sur les complexités et l'invariant`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Une boucle simple sur n éléments est en O(n).`, r`Deux boucles imbriquées de n tours sont en O(n^2).`, r`Une boucle qui double k à chaque tour jusqu'à dépasser n est en O(log2 n).`, r`Un invariant de boucle est une propriété qui doit être fausse avant la boucle.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+Que vaut $c$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 72 }, difficulty: 5 },
+    { title: r`Boucles successives ou imbriquées`, prompt: r`Deux boucles de $n$ tours l'une après l'autre ou deux boucles imbriquées de $n$ tours : laquelle donne une complexité en $O(n^2)$ ? Répondre par « imbriquées » ou « successives ».`, type: "short", answer: { type: "short", accepted: ["imbriquées"] }, difficulty: 5 },
+    { title: r`Bilan sur les complexités et l'invariant`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Une boucle simple sur n éléments est en O(n).`, r`Deux boucles imbriquées de n tours sont en O(n^2).`, r`Une boucle qui double k à chaque tour jusqu'à dépasser n est en O(log2 n).`, r`Un invariant de boucle est une propriété qui doit être fausse avant la boucle.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Accumulateur dans des boucles imbriquées dépendantes`, prompt: r`On exécute le programme suivant :
 [code]s = 0
 for i in range(1, 5):
     for j in range(i):
         s = s + i[/code]
-Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 30 }, difficulty: 4 },
+Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 30 }, difficulty: 6 },
   ],
 };
 

@@ -426,7 +426,7 @@ function SubpartDetail({
                         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                           <h4 className="font-display text-[17px] font-semibold leading-snug text-ink">{ex.title}</h4>
                           {mastered ? <Badge tone="good">Maîtrisé</Badge> : failed ? <Badge tone="bad">À revoir</Badge> : null}
-                          {ex.difficulty === 4 ? <Badge tone="plum">Type LLG / Henry-IV</Badge> : null}
+                          {ex.difficulty === 6 ? <Badge tone="plum">Synthèse type bac</Badge> : null}
                         </div>
                         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-muted">
                           <span>{EXERCISE_TYPE_LABEL[ex.type]}</span>
