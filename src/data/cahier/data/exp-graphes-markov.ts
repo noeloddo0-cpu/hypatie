@@ -667,26 +667,26 @@ Que vaut le coefficient $(M^3)_{1,2}$ ?`, type: "numeric", answer: { type: "nume
     { title: r`Distribution initiale et Chapman-Kolmogorov`, prompt: r`Soit une chaîne de Markov de matrice de transition $A = \begin{pmatrix} 0{,}8 & 0{,}2 \\ 0{,}5 & 0{,}5 \end{pmatrix}$ et de distribution initiale $P_0 = \begin{pmatrix} \frac{1}{2} & \frac{1}{2} \end{pmatrix}$. En calculant $A^2$ par Chapman-Kolmogorov, déterminer $\mathbb{P}(X_2=2)$.`, type: "qcm", options: [r`$0{,}260$`, r`$0{,}350$`, r`$0{,}305$`, r`$0{,}610$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
   ],
   "exp-graphes-markov-p5-s5": [
-    { title: r`Calculer $p_{1,1}$ avec deux lignes identiques`, prompt: r`Soit la chaîne de Markov de matrice de transition $A = \begin{pmatrix} 0{,}35 & 0{,}65 \\ 0{,}35 & 0{,}65 \end{pmatrix}$ et de distribution initiale $P_0 = \begin{pmatrix} 0{,}9 & 0{,}1 \end{pmatrix}$. Calculer $p_{1,1} = \mathbb{P}(X_1 = 1)$.`, type: "numeric", answer: { type: "numeric", value: 0.35 }, difficulty: 1 },
-    { title: r`Condition pour que $P_1$ ne dépende pas de $P_0$`, prompt: r`On considère une chaîne de Markov homogène d'espace d'états fini et de matrice de transition $A$. À quelle condition la distribution $P_1$ est-elle égale à une distribution $v$ fixée, quelle que soit la distribution initiale $P_0$ ?`, type: "qcm", options: [r`lorsque $A$ est une matrice symétrique`, r`lorsque toutes les lignes de $A$ sont égales à la même distribution $v$`, r`lorsque $P_0 = v$`, r`lorsque toutes les colonnes de $A$ sont égales à la distribution $v$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
-    { title: r`Tirage sans remise : deuxième boule sachant la première rouge`, prompt: r`Une urne contient $4$ boules rouges et $1$ boule bleue, indiscernables au toucher. On tire deux boules successivement sans remise. Pour $n \in \{1,2\}$, $X_n$ désigne la couleur de la $n$-ième boule tirée ($R$ ou $B$). Calculer $\mathbb{P}(X_2 = R \mid X_1 = R)$.`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 1 },
-    { title: r`Propriétés d'une matrice dont toutes les lignes sont égales`, prompt: r`Soit $A$ la matrice de transition d'une chaîne de Markov homogène dont toutes les lignes sont égales à une même distribution $v$. Cocher les affirmations vraies.`, type: "multi", options: [r`Pour toute distribution initiale $P_0$, on a $P_1 = v$.`, r`Pour tout entier $n \ge 1$, on a $P_n = v$.`, r`Il faut attendre plusieurs étapes avant que la distribution devienne égale à $v$.`, r`Pour tout $n \in \mathbb{N}$, $P_{n+1} = P_nA = (p_{n,1} + \cdots + p_{n,r})\,v$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
-    { title: r`Tirages sans remise et propriété de Markov`, prompt: r`Soit $(X_n)_{n \ge 1}$ la suite des couleurs des boules tirées successivement sans remise dans une urne contenant des boules rouges et bleues. Le processus $(X_n)$ est-il une chaîne de Markov homogène ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
-    { title: r`Météo indépendante d'un jour sur l'autre : probabilité à l'étape 2`, prompt: r`Dans une région, la météo d'un jour donné est indépendante de celle des jours précédents : il fait beau avec la probabilité $0{,}2$, nuageux avec la probabilité $0{,}5$ et pluvieux avec la probabilité $0{,}3$. Aujourd'hui (étape $0$), il fait beau. Quelle est la probabilité qu'il pleuve après-demain (étape $2$) ?`, type: "numeric", answer: { type: "numeric", value: 0.3 }, difficulty: 2 },
-    { title: r`Urne sans remise : trois boules rouges de suite`, prompt: r`Une urne contient $5$ boules rouges et $3$ boules bleues. On tire trois boules successivement sans remise ; $X_n$ est la couleur de la $n$-ième boule. Calculer la probabilité $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R)$ que la troisième boule soit rouge sachant que les deux premières étaient rouges.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 2 },
-    { title: r`Matrice de transition de tirages indépendants`, prompt: r`À chaque étape, une machine produit un voyant rouge avec la probabilité $0{,}3$ et vert avec la probabilité $0{,}7$, indépendamment de toutes les étapes précédentes. Les lignes et les colonnes de la matrice de transition sont rangées dans l'ordre rouge, vert. Quelle matrice $A$ modélise cette situation ?`, type: "qcm", options: [r`$\begin{pmatrix} 0{,}3 & 0{,}7 \\ 0{,}3 & 0{,}7 \end{pmatrix}$`, r`$\begin{pmatrix} 0{,}3 & 0{,}7 \\ 0{,}7 & 0{,}3 \end{pmatrix}$`, r`$\begin{pmatrix} 0{,}7 & 0{,}3 \\ 0{,}7 & 0{,}3 \end{pmatrix}$`, r`$\begin{pmatrix} 0{,}3 & 0{,}3 \\ 0{,}7 & 0{,}7 \end{pmatrix}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
-    { title: r`Comparaison des probabilités conditionnelles dans une urne`, prompt: r`Une urne contient $6$ boules rouges et $4$ boules bleues. On tire trois boules successivement sans remise et $X_n$ désigne la couleur de la $n$-ième boule tirée. Cocher les affirmations vraies.`, type: "multi", options: [r`$\mathbb{P}(X_2 = R \mid X_1 = R) = \dfrac{5}{9}$`, r`$\mathbb{P}(X_2 = R \mid X_1 = B) = \dfrac{2}{3}$`, r`$\mathbb{P}(X_2 = R \mid X_1 = R) = \mathbb{P}(X_2 = R \mid X_1 = B)$`, r`$\mathbb{P}(X_2 = R \mid X_1 = R) = \dfrac{3}{5}$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
-    { title: r`Stabilité de la distribution $v$ dès la première étape`, prompt: r`Soit $A$ une matrice de transition dont toutes les lignes sont égales à une même distribution $v$, et $P_0$ une distribution initiale quelconque. La distribution $P_n$ est-elle égale à $v$ pour tout entier $n \ge 1$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
-    { title: r`Origine de la rupture de la propriété de Markov`, prompt: r`Pourquoi les tirages sans remise dans une urne contenant des boules rouges et bleues ne forment-ils pas une chaîne de Markov homogène ?`, type: "qcm", options: [r`Parce que les tirages successifs sont indépendants les uns des autres.`, r`Parce que la matrice de transition n'est pas stochastique.`, r`Parce que l'espace des états est infini.`, r`Parce que la probabilité que la boule suivante soit rouge dépend du nombre de boules rouges déjà tirées, et non de la seule couleur de la boule précédente.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
-    { title: r`Probabilité que la troisième boule soit rouge sachant la deuxième rouge`, prompt: r`Une urne contient $5$ boules rouges et $4$ boules bleues. On tire trois boules successivement sans remise et $X_n$ désigne la couleur de la $n$-ième boule. Calculer $\mathbb{P}(X_3 = R \mid X_2 = R)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 3 },
-    { title: r`Affirmations vraies sur des tirages sans remise`, prompt: r`Une urne contient $5$ boules rouges et $4$ boules bleues. On tire trois boules successivement sans remise et $X_n$ désigne la couleur de la $n$-ième boule. Cocher les affirmations vraies.`, type: "multi", options: [r`$\mathbb{P}(X_2 = R \mid X_1 = R) = \dfrac{1}{2}$`, r`$\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \dfrac{3}{7}$`, r`$\mathbb{P}(X_2 = R \mid X_1 = R) = \mathbb{P}(X_2 = R \mid X_1 = B)$`, r`$\mathbb{P}(X_2 = R \mid X_1 = B) = \dfrac{4}{9}$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
-    { title: r`Calcul de $p_{2,3}$ avec trois lignes identiques`, prompt: r`Soit la chaîne de Markov de matrice de transition $A = \begin{pmatrix} 0{,}1 & 0{,}2 & 0{,}7 \\ 0{,}1 & 0{,}2 & 0{,}7 \\ 0{,}1 & 0{,}2 & 0{,}7 \end{pmatrix}$ et de distribution initiale $P_0 = \begin{pmatrix} 0{,}5 & 0{,}3 & 0{,}2 \end{pmatrix}$. Que vaut $p_{2,3} = \mathbb{P}(X_2 = 3)$ ?`, type: "qcm", options: [r`$0{,}2$`, r`$0{,}07$`, r`$0{,}7$`, r`$0{,}49$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
-    { title: r`Probabilité conditionnelle dans une urne à $n$ boules rouges`, prompt: r`Une urne contient $n$ boules rouges et $3$ boules bleues, où $n$ est un entier tel que $n \ge 1$. On tire deux boules successivement sans remise et $X_k$ désigne la couleur de la $k$-ième boule. Exprimer $\mathbb{P}(X_2 = R \mid X_1 = B)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n/(n+2)", variable: "n" }, difficulty: 3 },
-    { title: r`Symétrie des positions dans un tirage sans remise`, prompt: r`Une urne contient $7$ boules rouges et $2$ boules bleues. On tire trois boules successivement sans remise et $X_n$ désigne la couleur de la $n$-ième boule. Calculer $\mathbb{P}(X_1 = R \mid X_3 = R)$.`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 4 },
-    { title: r`Repérer l'erreur sur une probabilité conditionnelle`, prompt: r`Une urne contient $6$ boules rouges et $4$ boules bleues. On tire trois boules successivement sans remise. Un élève affirme : « Sachant que les deux premières boules tirées sont rouges, la probabilité que la troisième boule soit rouge vaut toujours $\frac{6}{10}$. » Quelle est l'erreur commise ?`, type: "qcm", options: [r`Aucune erreur : les tirages sans remise sont indépendants, donc la probabilité reste $\dfrac{6}{10}$.`, r`Il devrait trouver $\dfrac{6}{8}$, car il reste $8$ boules dans l'urne.`, r`Il oublie que la première boule est remise dans l'urne avant le troisième tirage.`, r`Il oublie que deux boules rouges ont déjà été retirées : il reste $4$ boules rouges sur $8$ boules, soit $\dfrac{1}{2}$.`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
-    { title: r`Synthèse sur les deux cas particuliers`, prompt: r`Cocher les affirmations vraies concernant les chaînes de Markov et les deux cas particuliers étudiés (tirages indépendants et tirages sans remise).`, type: "multi", options: [r`Si toutes les lignes de $A$ sont égales à $v$, alors $P_{n+1} = v$ pour tout entier $n \in \mathbb{N}$.`, r`Dans les tirages sans remise, on a toujours $\mathbb{P}(X_3 = R \mid X_2 = R) = \mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R)$.`, r`Dans les tirages sans remise, la probabilité que $X_{n+1}$ soit rouge dépend du nombre de boules rouges déjà tirées.`, r`Une chaîne de Markov homogène est entièrement déterminée par sa distribution initiale $P_0$ et sa matrice de transition $A$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
-    { title: r`Écart des probabilités conditionnelles en fonction de $n$`, prompt: r`Une urne contient $n$ boules rouges et $3$ boules bleues, où $n$ est un entier tel que $n \ge 1$. On tire deux boules successivement sans remise. Exprimer la différence $\mathbb{P}(X_2 = R \mid X_1 = R) - \mathbb{P}(X_2 = R \mid X_1 = B)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "-1/(n+2)", variable: "n" }, difficulty: 4 },
-    { title: r`Lequel des deux cas donne une chaîne de Markov homogène ?`, prompt: r`Parmi les deux cas particuliers étudiés (tirages indépendants et tirages sans remise dans une urne), lequel conduit, pour la suite $(X_n)$ des états observés, à une chaîne de Markov homogène ? Répondre par indépendants ou sans remise.`, type: "short", answer: { type: "short", accepted: ["independants", "independant", "tirages independants", "les tirages independants"] }, difficulty: 4 },
+    { title: r`Lignes égales : valeur de $P_{n+1}$`, prompt: r`Soit $(X_n)$ une chaîne de Markov homogène dont la matrice de transition $A$ a toutes ses lignes égales à une même distribution $v$. Pour toute distribution $P_n$ de $X_n$, que vaut $P_{n+1} = P_nA$ ?`, type: "qcm", options: [r`$P_{n+1} = P_n$`, r`$P_{n+1} = v$`, r`$P_{n+1} = \frac{1}{r}v$`, r`$P_{n+1} = v$ uniquement si $P_n = v$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Distribution après une étape avec lignes égales`, prompt: r`Soit une chaîne de Markov de matrice de transition $A = \begin{pmatrix} 0{,}25 & 0{,}75 \\ 0{,}25 & 0{,}75 \end{pmatrix}$ et de distribution initiale $P_0 = \begin{pmatrix} 0{,}6 & 0{,}4 \end{pmatrix}$. Calculer $\mathbb{P}(X_1 = 1)$.`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 1 },
+    { title: r`Reconnaître les matrices à lignes égales`, prompt: r`Parmi les matrices suivantes, cocher celles pour lesquelles la distribution de $X_1$ est la même quelle que soit la distribution initiale $P_0$.`, type: "multi", options: [r`$A_1 = \begin{pmatrix} 0{,}4 & 0{,}6 \\ 0{,}4 & 0{,}6 \end{pmatrix}$`, r`$A_2 = \begin{pmatrix} 0{,}4 & 0{,}6 \\ 0{,}6 & 0{,}4 \end{pmatrix}$`, r`$A_3 = \begin{pmatrix} \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \\ \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \\ \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$`, r`$A_4 = \begin{pmatrix} 0{,}5 & 0{,}5 \\ 0{,}2 & 0{,}8 \end{pmatrix}$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 1 },
+    { title: r`Nature des variables lorsque les lignes sont égales`, prompt: r`Lorsque toutes les lignes de la matrice de transition $A$ sont égales à une même distribution $v$, les variables $X_1, X_2, \ldots$ sont ... entre elles (et de même loi $v$). Compléter par un adjectif.`, type: "short", answer: { type: "short", accepted: ["indépendantes"] }, difficulty: 1 },
+    { title: r`Trois états et lignes égales`, prompt: r`Soit une chaîne de Markov dont la matrice de transition a ses trois lignes égales à $\begin{pmatrix} 0{,}5 & 0{,}25 & 0{,}25 \end{pmatrix}$, et de distribution initiale $P_0 = \begin{pmatrix} 0{,}1 & 0{,}3 & 0{,}6 \end{pmatrix}$. Calculer $\mathbb{P}(X_3 = 1)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
+    { title: r`Deux étapes de calcul avant de conclure`, prompt: r`Soit une chaîne de Markov de matrice de transition $A = \begin{pmatrix} 0{,}3 & 0{,}7 \\ 0{,}3 & 0{,}7 \end{pmatrix}$ et de distribution initiale $P_0 = \begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}$. En calculant $P_1$ puis $P_2$, déterminer $\mathbb{P}(X_2 = 1)$.`, type: "numeric", answer: { type: "numeric", value: 0.3 }, difficulty: 2 },
+    { title: r`Propriétés d'une matrice dont les lignes sont égales`, prompt: r`Soit $A$ la matrice de transition d'une chaîne de Markov homogène, dont toutes les lignes sont égales à une même distribution $v$. Cocher les affirmations vraies.`, type: "multi", options: [r`$A^2 = A$.`, r`Pour toute distribution initiale $P_0$, $P_1 = v$.`, r`Pour tout $n \ge 2$, $P_n$ dépend encore de $P_0$.`, r`Pour tout $n \ge 1$, $P_n = v$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Urne sans remise : chaîne de Markov ou non ?`, prompt: r`On tire sans remise des boules d'une urne contenant des boules rouges et des boules bleues, et $X_n$ désigne la couleur de la $n$-ième boule tirée. Ce processus $(X_n)$ est-il une chaîne de Markov homogène sur l'espace des états $\{R, B\}$ ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
+    { title: r`Urne sans remise : après deux rouges`, prompt: r`Une urne contient $4$ boules rouges et $2$ boules bleues. On tire sans remise trois boules et on note $X_1, X_2, X_3$ leurs couleurs. Calculer $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 2 },
+    { title: r`Expression de $\mathbb{P}(X_2 = 1)$ en fonction de $p$`, prompt: r`Soit $p \in [0,1]$ et $A = \begin{pmatrix} p & 1-p \\ p & 1-p \end{pmatrix}$ la matrice de transition d'une chaîne de Markov à deux états, de distribution initiale $P_0 = \begin{pmatrix} \frac{1}{4} & \frac{3}{4} \end{pmatrix}$. Donner l'expression de $\mathbb{P}(X_2 = 1)$ en fonction de $p$.`, type: "expression", answer: { type: "expression", expected: "p", variable: "p" }, difficulty: 2 },
+    { title: r`Pourquoi les tirages sans remise ne sont pas markoviens`, prompt: r`Pourquoi le processus « couleur de la $n$-ième boule tirée sans remise dans une urne » n'est-il pas une chaîne de Markov homogène sur les états $\{R, B\}$ ?`, type: "qcm", options: [r`Parce que les boules rouges et bleues ne sont pas équiprobables à chaque tirage.`, r`Parce que la matrice de transition n'est pas stochastique.`, r`Parce que la probabilité que la boule suivante soit rouge dépend du nombre de boules rouges déjà tirées, et pas seulement de la couleur de la dernière boule.`, r`Parce que le nombre d'états de l'urne augmente à chaque tirage.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Urne avec remise : tirage conditionné`, prompt: r`Une urne contient $6$ boules rouges et $4$ boules bleues. On tire une boule, on note sa couleur, puis on la remet dans l'urne avant le tirage suivant. Calculer $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = B)$.`, type: "numeric", answer: { type: "numeric", value: 0.6 }, difficulty: 3 },
+    { title: r`Reconnaître les processus markoviens homogènes`, prompt: r`Cocher les processus qui sont des chaînes de Markov homogènes.`, type: "multi", options: [r`Tirer des boules avec remise dans une urne et noter la couleur de chaque tirage.`, r`Tirer des boules sans remise dans une urne et noter la couleur de chaque tirage.`, r`Répéter des tirages indépendants de même loi et noter le résultat de chaque tirage.`, r`Un processus dont la loi de transition change à chaque étape.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Urne sans remise : après bleu puis rouge`, prompt: r`Une urne contient $6$ boules rouges et $4$ boules bleues. On tire sans remise trois boules et on note $X_1, X_2, X_3$ leurs couleurs. Calculer $\mathbb{P}(X_3 = R \mid X_1 = B,\ X_2 = R)$.`, type: "numeric", answer: { type: "numeric", value: 0.625 }, difficulty: 3 },
+    { title: r`Expression de $\mathbb{P}(X_3 = 2)$ pour trois états`, prompt: r`Soit $p \in \left[0, \frac{1}{2}\right]$ et $A = \begin{pmatrix} p & 1-2p & p \\ p & 1-2p & p \\ p & 1-2p & p \end{pmatrix}$ la matrice de transition d'une chaîne de Markov à trois états. Donner l'expression de $\mathbb{P}(X_3 = 2)$ en fonction de $p$.`, type: "expression", answer: { type: "expression", expected: "1-2*p", variable: "p" }, difficulty: 3 },
+    { title: r`Urne sans remise : probabilité d'une suite de couleurs`, prompt: r`Une urne contient $3$ boules rouges et $2$ boules bleues. On tire trois boules sans remise et on note $X_1, X_2, X_3$ leurs couleurs. Calculer la probabilité $\mathbb{P}(X_1 = R,\ X_2 = B,\ X_3 = R)$.`, type: "numeric", answer: { type: "numeric", value: 0.2 }, difficulty: 4 },
+    { title: r`Indépendance des variables lorsque les lignes sont égales`, prompt: r`Soit $(X_n)$ une chaîne de Markov homogène dont la matrice de transition $A$ a toutes ses lignes égales à une même distribution $v$, et soit $X_0$ de loi quelconque. Que peut-on dire des variables $X_1, X_2, \ldots$ ?`, type: "qcm", options: [r`Elles forment une suite de variables indépendantes de même loi $v$, et indépendantes de $X_0$.`, r`Elles sont indépendantes de $X_0$ mais pas indépendantes entre elles.`, r`Elles ne sont pas indépendantes puisque $P_n = v$ pour tout $n \ge 1$.`, r`Elles sont deux à deux indépendantes mais pas mutuellement indépendantes.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Mémoire et propriété de Markov`, prompt: r`Soit $(X_n)$ la suite des couleurs obtenues en tirant des boules sans remise dans une urne contenant des boules rouges et bleues. Cocher les affirmations vraies.`, type: "multi", options: [r`$\mathbb{P}(X_{n+1}=R \mid X_0=i_0, \ldots, X_n=R)$ dépend du nombre total de boules rouges déjà tirées, pas seulement de $X_n=R$.`, r`Il existe un état $R$ et deux histoires différentes aboutissant à $X_n=R$ qui donnent des probabilités différentes pour $X_{n+1}=R$.`, r`Le processus vérifie la propriété de Markov, car la composition de l'urne à l'étape $n$ est aléatoire.`, r`Si l'on remet chaque boule tirée dans l'urne, les tirages deviennent indépendants et le processus est une chaîne de Markov homogène.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Expression d'une conditionnelle dans une urne sans remise`, prompt: r`Une urne contient $4$ boules rouges et $n$ boules bleues, où $n$ est un entier strictement positif. On tire deux boules sans remise et on note $X_1, X_2$ leurs couleurs. Donner l'expression de $\mathbb{P}(X_2 = R \mid X_1 = R)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3/(n+3)", variable: "n" }, difficulty: 4 },
+    { title: r`Ce qui détermine entièrement une chaîne de Markov`, prompt: r`Pour déterminer toutes les distributions $P_n$ d'une chaîne de Markov homogène, il suffit de connaître :`, type: "qcm", options: [r`sa seule matrice de transition $A$, car elle contient toute l'information`, r`sa distribution initiale $P_0$ et l'étape $n$ à laquelle on se trouve`, r`la suite complète des distributions $P_0, P_1, \ldots$ pour tout $n$`, r`sa distribution initiale $P_0$ et sa matrice de transition $A$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
   ],
   "exp-graphes-markov-p6-s0": [
     { title: r`Paramètre $\pi$ pour une matrice à deux états`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}0{,}8&0{,}2\\ 0{,}3&0{,}7\end{pmatrix}$, écrite sous la forme $\begin{pmatrix}1-a&a\\ b&1-b\end{pmatrix}$. Calculer $\pi=\dfrac{b}{a+b}$.`, type: "numeric", answer: { type: "numeric", value: 0.6 }, difficulty: 1 },
@@ -7624,245 +7624,230 @@ $0{,}260$ est $(A^2)_{12}$, $0{,}350$ est $(A^2)_{22}$ : ce sont des coefficient
 > **Conclusion.** La bonne réponse est la proposition C : « $0{,}305$ ».`,
   ],
   "exp-graphes-markov-p5-s5": [
+    r`**Étape 1 — Développer le produit $P_nA$.**
+Si toutes les lignes de $A$ sont égales à la distribution $v = (v_1\,;\,\ldots\,;\,v_r)$, alors $a_{ij} = v_j$ pour tous $i,j$. Le coefficient d'indice $j$ de la matrice ligne $P_nA$ vaut donc
+$$(P_nA)_j = \sum_{i=1}^{r} p_{n,i}\,a_{ij} = \sum_{i=1}^{r} p_{n,i}\,v_j = \left(\sum_{i=1}^{r} p_{n,i}\right) v_j = v_j,$$
+car $P_n$ est une distribution, donc $\sum_i p_{n,i} = 1$.
+
+**Étape 2 — Conclure pour $P_{n+1}$.**
+On obtient $P_{n+1} = P_nA = v$, et ceci pour n'importe quelle distribution $P_n$ de départ : la distribution « oublie » $P_n$ en une seule étape.
+
+**Étape 3 — Éliminer les distracteurs.**
+La proposition A n'est vraie que si $P_n$ est déjà égale à $v$. La proposition C divise par le nombre d'états $r$, ce qui n'a pas de sens ici : la somme des coefficients de $P_n$ vaut $1$, pas $r$. La proposition D est fausse : le calcul ci-dessus montre que $P_{n+1} = v$ même lorsque $P_n \neq v$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $P_{n+1} = v$ ».`,
+    r`**Étape 1 — Calculer $P_1 = P_0A$.**
+$$P_1 = \begin{pmatrix} 0{,}6 & 0{,}4 \end{pmatrix}\begin{pmatrix} 0{,}25 & 0{,}75 \\ 0{,}25 & 0{,}75 \end{pmatrix} = \begin{pmatrix} 0{,}6 \times 0{,}25 + 0{,}4 \times 0{,}25 & 0{,}6 \times 0{,}75 + 0{,}4 \times 0{,}75 \end{pmatrix}.$$
+Comme $0{,}6 + 0{,}4 = 1$, on obtient $P_1 = \begin{pmatrix} 0{,}25 & 0{,}75 \end{pmatrix}$.
+
+**Étape 2 — Lire la probabilité demandée.**
+La première composante de $P_1$ est $\mathbb{P}(X_1 = 1) = 0{,}25$.
+
+**Étape 3 — Vérifier avec la propriété des lignes égales.**
+Les deux lignes de $A$ sont égales à $v = (0{,}25\,;\,0{,}75)$. Pour toute distribution $P_0 = (p_{0,1}\,;\,p_{0,2})$, on a $P_1 = (p_{0,1}+p_{0,2})\,v = v$. On retrouve bien $(0{,}25\,;\,0{,}75)$, et $0{,}25 + 0{,}75 = 1$.
+
+> **Conclusion.** On obtient $\mathbb{P}(X_1 = 1) = \boxed{0{,}25}$.`,
+    r`**Étape 1 — Établir le critère.**
+La distribution de $X_1$ est $P_1 = P_0A$. Pour que $P_1$ ne dépende pas de $P_0$, il faut et il suffit que toutes les lignes de $A$ soient égales à une même distribution $v$ : alors $P_1 = P_0A = \left(\sum_i p_{0,i}\right)v = v$ pour toute distribution $P_0$.
+
+**Étape 2 — Vérifier $A_1$ et $A_3$.**
+$A_1$ a ses deux lignes égales à $(0{,}4\,;\,0{,}6)$ : pour toute $P_0$, $P_1 = (0{,}4\,;\,0{,}6)$. $A_3$ a ses trois lignes égales à $\left(\frac{1}{3}\,;\,\frac{1}{3}\,;\,\frac{1}{3}\right)$ : pour toute $P_0$, $P_1 = \left(\frac{1}{3}\,;\,\frac{1}{3}\,;\,\frac{1}{3}\right)$. Ces deux matrices conviennent.
+
+**Étape 3 — Éliminer $A_2$ et $A_4$.**
+Pour $A_2$, avec $P_0 = (1\,;\,0)$ on obtient $P_1 = (0{,}4\,;\,0{,}6)$, tandis qu'avec $P_0 = (0\,;\,1)$ on obtient $P_1 = (0{,}6\,;\,0{,}4)$ : $P_1$ dépend de $P_0$. Pour $A_4$, $P_0 = (1\,;\,0)$ donne $P_1 = (0{,}5\,;\,0{,}5)$ et $P_0 = (0\,;\,1)$ donne $P_1 = (0{,}2\,;\,0{,}8)$ : $P_1$ dépend encore de $P_0$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $A_1 = \begin{pmatrix} 0{,}4 & 0{,}6 \\ 0{,}4 & 0{,}6 \end{pmatrix}$ » et la proposition C : « $A_3 = \begin{pmatrix} \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \\ \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \\ \frac{1}{3} & \frac{1}{3} & \frac{1}{3} \end{pmatrix}$ ».`,
+    r`**Étape 1 — Loi de $X_1$ sachant $X_0$.**
+Si toutes les lignes de $A$ valent $v$, alors pour tout état $i$ et tout état $j$, $\mathbb{P}(X_1 = j \mid X_0 = i) = a_{ij} = v_j$. La loi conditionnelle de $X_1$ sachant $X_0 = i$ est donc $v$, indépendamment de $i$ : $X_1$ suit la loi $v$ et est indépendante de $X_0$.
+
+**Étape 2 — Généraliser aux étapes suivantes.**
+Le même raisonnement donne $P_n = v$ pour tout $n \ge 1$. De plus, pour tous états $i_0, \ldots, i_n$,
+$$\mathbb{P}(X_{n+1} = j \mid X_0 = i_0, \ldots, X_n = i_n) = a_{i_n j} = v_j,$$
+donc la loi conditionnelle de $X_{n+1}$ sachant tout le passé vaut encore $v$. En multipliant, la loi jointe vérifie $\mathbb{P}(X_1 = i_1, \ldots, X_n = i_n) = v_{i_1} \cdots v_{i_n}$.
+
+**Étape 3 — Conclure.**
+Les variables $X_1, X_2, \ldots$ sont indépendantes entre elles, de même loi $v$, et indépendantes de $X_0$. On parle de tirages indépendants.
+
+> **Conclusion.** Les variables $X_1, X_2, \ldots$ sont indépendantes entre elles : la réponse est « indépendantes ».`,
     r`**Étape 1 — Identifier la distribution commune des lignes.**
-Les deux lignes de $A$ sont égales à $v = \begin{pmatrix} 0{,}35 & 0{,}65 \end{pmatrix}$. D'après le cours, si toutes les lignes de $A$ valent $v$, alors pour toute distribution $P_n$ on a $P_{n+1} = P_nA = (p_{n,1} + p_{n,2})\,v = v$, car la somme des coefficients d'une distribution vaut $1$.
+Les trois lignes de $A$ sont égales à $v = (0{,}5\,;\,0{,}25\,;\,0{,}25)$. On vérifie que $0{,}5 + 0{,}25 + 0{,}25 = 1$.
 
-**Étape 2 — Calculer $P_1$ explicitement.**
-$$P_1 = P_0A = \begin{pmatrix} 0{,}9 \times 0{,}35 + 0{,}1 \times 0{,}35 & 0{,}9 \times 0{,}65 + 0{,}1 \times 0{,}65 \end{pmatrix} = \begin{pmatrix} 0{,}35 & 0{,}65 \end{pmatrix}.$$
-En effet, $0{,}9 \times 0{,}35 + 0{,}1 \times 0{,}35 = (0{,}9 + 0{,}1) \times 0{,}35 = 0{,}35$.
+**Étape 2 — Appliquer le cours sur les lignes égales.**
+Pour toute distribution $P_n$, le coefficient $j$ de $P_nA$ vaut $\sum_i p_{n,i}a_{ij} = \left(\sum_i p_{n,i}\right)v_j = v_j$. Donc $P_{n+1} = v$. En particulier $P_1 = P_2 = P_3 = v = (0{,}5\,;\,0{,}25\,;\,0{,}25)$, et cela quelle que soit la distribution initiale $P_0$ choisie.
 
-**Étape 3 — Vérifier la cohérence.**
-La somme $0{,}35 + 0{,}65 = 1$ : $P_1$ est bien une distribution. On lit $p_{1,1} = 0{,}35$, valeur indépendante de la distribution initiale $P_0$.
+**Étape 3 — Lire la réponse et vérifier.**
+$\mathbb{P}(X_3 = 1)$ est la première composante de $P_3$, soit $0{,}5$. La distribution initiale $P_0 = (0{,}1\,;\,0{,}3\,;\,0{,}6)$ n'influence pas le résultat ; la valeur $0{,}5$ ne dépend pas de l'étape $n$.
 
-> **Conclusion.** On obtient $p_{1,1} = \boxed{0{,}35}$.`,
-    r`**Étape 1 — Écrire la distribution à l'étape $1$.**
-On sait que $P_1 = P_0A$. Pour tout état $j$, le coefficient $p_{1,j}$ est donc
-$$p_{1,j} = \sum_{i=1}^{r} p_{0,i}\,a_{ij}.$$
+> **Conclusion.** On obtient $\mathbb{P}(X_3 = 1) = \boxed{0{,}5}$.`,
+    r`**Étape 1 — Calculer $P_1 = P_0A$.**
+$$P_1 = \begin{pmatrix} 0{,}8 & 0{,}2 \end{pmatrix}\begin{pmatrix} 0{,}3 & 0{,}7 \\ 0{,}3 & 0{,}7 \end{pmatrix} = \begin{pmatrix} (0{,}8+0{,}2) \times 0{,}3 & (0{,}8+0{,}2) \times 0{,}7 \end{pmatrix} = \begin{pmatrix} 0{,}3 & 0{,}7 \end{pmatrix}.$$
 
-**Étape 2 — Imposer l'égalité des lignes.**
-Si toutes les lignes de $A$ sont égales à la même distribution $v$, alors $a_{ij} = v_j$ pour tous $i$ et $j$. Ainsi
-$$p_{1,j} = \sum_{i=1}^{r} p_{0,i}\,v_j = v_j \sum_{i=1}^{r} p_{0,i} = v_j,$$
-car $\sum_{i=1}^{r} p_{0,i} = 1$. Donc $P_1 = v$ quelle que soit $P_0$ : c'est la proposition B.
+**Étape 2 — Calculer $P_2 = P_1A$.**
+$$P_2 = \begin{pmatrix} 0{,}3 & 0{,}7 \end{pmatrix}\begin{pmatrix} 0{,}3 & 0{,}7 \\ 0{,}3 & 0{,}7 \end{pmatrix} = \begin{pmatrix} (0{,}3+0{,}7) \times 0{,}3 & (0{,}3+0{,}7) \times 0{,}7 \end{pmatrix} = \begin{pmatrix} 0{,}3 & 0{,}7 \end{pmatrix}.$$
 
-**Étape 3 — Éliminer les autres propositions.**
-La proposition A est fausse : une matrice symétrique n'a pas forcément ses lignes égales, par exemple $A = \begin{pmatrix} 0{,}6 & 0{,}4 \\ 0{,}4 & 0{,}6 \end{pmatrix}$ donne $P_1$ dépendant de $P_0$. La proposition C est fausse : si $P_0 = v$, on obtient $P_1 = vA$, qui n'est égal à $v$ que si $v$ est une distribution stationnaire. La proposition D est fausse : avec des colonnes toutes égales à $v$, on obtient $(P_0A)_j = \sum_i p_{0,i}v_i$, même valeur pour tous les $j$, et non $v_j$.
+**Étape 3 — Lire la réponse et vérifier.**
+La première composante de $P_2$ vaut $\mathbb{P}(X_2 = 1) = 0{,}3$. Ce résultat est cohérent avec le cas des lignes égales : les deux lignes de $A$ valent $v = (0{,}3\,;\,0{,}7)$, donc $P_1 = v$ puis $P_2 = v$, indépendamment de $P_0$.
 
-> **Conclusion.** La bonne réponse est la proposition B : « lorsque toutes les lignes de $A$ sont égales à la même distribution $v$ ».`,
-    r`**Étape 1 — Tenir compte du premier tirage.**
-L'urne contient initialement $4$ boules rouges et $1$ boule bleue, soit $5$ boules. On conditionne par l'événement $X_1 = R$ : la boule rouge tirée en premier n'est pas remise. Il reste donc $3$ boules rouges et $1$ boule bleue, soit $4$ boules au total.
+> **Conclusion.** On obtient $\mathbb{P}(X_2 = 1) = \boxed{0{,}3}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Notons $v = (v_1\,;\,\ldots\,;\,v_r)$ la distribution commune des lignes de $A$, donc $a_{ij} = v_j$. Alors $(A^2)_{ij} = \sum_k a_{ik}a_{kj} = \sum_k v_k v_j = v_j \sum_k v_k = v_j = a_{ij}$ : on a bien $A^2 = A$, la proposition A est vraie. De plus, pour toute distribution $P_0$, $P_1 = P_0A = \left(\sum_i p_{0,i}\right)v = v$ : la proposition B est vraie.
 
-**Étape 2 — Calculer la probabilité demandée.**
-Parmi les $4$ boules restantes, $3$ sont rouges et sont équiprobables d'être tirées en second. Donc
-$$\mathbb{P}(X_2 = R \mid X_1 = R) = \frac{3}{4} = 0{,}75.$$
-
-**Étape 3 — Vérifier le caractère à mémoire du processus.**
-Si la première boule tirée avait été bleue, il resterait $4$ boules rouges sur $4$, donc $\mathbb{P}(X_2 = R \mid X_1 = B) = 1$. Cette valeur diffère de $0{,}75$ : la probabilité du tirage suivant dépend du passé, ce qui montre déjà que ce processus n'est pas une chaîne de Markov homogène.
-
-> **Conclusion.** On obtient $\mathbb{P}(X_2 = R \mid X_1 = R) = \boxed{0{,}75}$.`,
-    r`**Étape 1 — Établir la formule générale.**
-Pour toute distribution $P_n$ et tout état $j$,
-$$(P_nA)_j = \sum_{i=1}^{r} p_{n,i}\,a_{ij}.$$
-Comme toutes les lignes de $A$ valent $v$, on a $a_{ij} = v_j$ pour tout $i$, d'où
-$$(P_nA)_j = \sum_{i=1}^{r} p_{n,i}\,v_j = v_j \sum_{i=1}^{r} p_{n,i} = v_j,$$
-car $P_n$ est une distribution. Ainsi $P_{n+1} = (p_{n,1} + \cdots + p_{n,r})\,v = v$ pour tout $n \in \mathbb{N}$ : les propositions A (cas $n = 0$) et D sont vraies.
-
-**Étape 2 — Montrer que $P_n = v$ pour tout $n \ge 1$.**
-On vient d'obtenir $P_1 = v$. Si $P_n = v$ pour un entier $n \ge 1$, la même formule donne $P_{n+1} = v$. Par récurrence, $P_n = v$ pour tout $n \ge 1$ : la proposition B est vraie.
+**Étape 2 — Vérifier la proposition D.**
+On vient de voir que $P_1 = v$. Si $P_n = v$, alors $P_{n+1} = vA = v$ puisque chaque ligne de $A$ vaut $v$. Par récurrence, $P_n = v$ pour tout $n \ge 1$ : la proposition D est vraie.
 
 **Étape 3 — Éliminer la proposition C.**
-La distribution devient égale à $v$ dès la première étape, sans attendre plusieurs étapes : la proposition C est fausse.
+La proposition C est fausse : dès $n = 1$, $P_n = v$ ne dépend plus de $P_0$. a fortiori pour $n \ge 2$. La distribution initiale est oubliée en une seule étape.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour toute distribution initiale $P_0$, on a $P_1 = v$. », la proposition B : « Pour tout entier $n \ge 1$, on a $P_n = v$. » et la proposition D : « Pour tout $n \in \mathbb{N}$, $P_{n+1} = P_nA = (p_{n,1} + \cdots + p_{n,r})\,v$. ».`,
-    r`**Étape 1 — Rappeler la propriété de Markov.**
-Dans une chaîne de Markov homogène, la probabilité de l'état suivant ne doit dépendre que de l'état présent $X_n$, et non du nombre de tirages déjà effectués ni des états antérieurs : $\mathbb{P}(X_{n+1} = j \mid X_0, \ldots, X_n = i) = a_{ij}$.
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $A^2 = A$. », la proposition B : « Pour toute distribution initiale $P_0$, $P_1 = v$. » et la proposition D : « Pour tout $n \ge 1$, $P_n = v$. ».`,
+    r`**Étape 1 — Mettre en évidence la mémoire du tirage.**
+Prenons une urne contenant $4$ boules rouges et $2$ boules bleues, et tirons sans remise. Comparons deux histoires qui aboutissent toutes deux à $X_2 = R$ :
+- si $X_1 = R$ et $X_2 = R$, il reste $2$ rouges et $2$ bleues, donc $\mathbb{P}(X_3 = R \mid X_1 = R, X_2 = R) = \frac{2}{4} = 0{,}5$ ;
+- si $X_1 = B$ et $X_2 = R$, il reste $3$ rouges et $1$ bleue, donc $\mathbb{P}(X_3 = R \mid X_1 = B, X_2 = R) = \frac{3}{4} = 0{,}75$.
 
-**Étape 2 — Mettre en évidence un contre-exemple.**
-Prenons une urne contenant $4$ boules rouges et $1$ boule bleue. Sachant seulement $X_2 = R$, la boule de la position $2$ est rouge et retirée : il reste $3$ boules rouges et $1$ bleue pour les positions $1$ et $3$, qui sont symétriques, donc $\mathbb{P}(X_3 = R \mid X_2 = R) = \frac{3}{4}$. En revanche, sachant $X_1 = B$ et $X_2 = R$, la boule bleue et une boule rouge ont déjà été retirées : il reste $3$ boules rouges sur $3$, donc $\mathbb{P}(X_3 = R \mid X_1 = B,\ X_2 = R) = 1$. Pour un même état présent $X_2 = R$, la probabilité de l'état suivant change selon le passé : le processus n'est pas markovien.
+**Étape 2 — Interpréter.**
+Les deux probabilités conditionnelles sont différentes alors que l'état présent $X_2 = R$ est le même : la probabilité que $X_3$ soit rouge dépend du nombre de boules rouges déjà tirées, c'est-à-dire de tout le passé, et pas seulement de la couleur $X_2$.
 
 **Étape 3 — Conclure.**
-Un tel processus n'est donc pas une chaîne de Markov homogène : la réponse est « non ».
+La propriété de Markov n'est pas vérifiée : ce processus n'est pas une chaîne de Markov homogène sur $\{R, B\}$.
 
-> **Conclusion.** Un processus de tirages sans remise n'est pas une chaîne de Markov homogène : la réponse est « non ».`,
-    r`**Étape 1 — Modéliser la situation.**
-Les trois états sont « beau » (B), « nuageux » (N) et « pluvieux » (P). Comme la météo d'un jour est indépendante des jours précédents, la probabilité de l'état suivant ne dépend pas de l'état présent : les trois lignes de la matrice de transition sont toutes égales à
-$$v = \begin{pmatrix} 0{,}2 & 0{,}5 & 0{,}3 \end{pmatrix}.$$
-La distribution initiale est $P_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$ puisque aujourd'hui il fait beau.
-
-**Étape 2 — Calculer $P_1$ puis $P_2$.**
-Comme les lignes de la matrice valent toutes $v$ et que $P_0$ est une distribution, $P_1 = P_0A = v = \begin{pmatrix} 0{,}2 & 0{,}5 & 0{,}3 \end{pmatrix}$. De même, $P_2 = P_1A = v = \begin{pmatrix} 0{,}2 & 0{,}5 & 0{,}3 \end{pmatrix}$ : dès la première étape la distribution vaut $v$ et elle y reste.
-
-**Étape 3 — Lire la probabilité demandée.**
-La troisième composante de $P_2$ vaut $0{,}3$. On vérifie que $0{,}2 + 0{,}5 + 0{,}3 = 1$.
-
-> **Conclusion.** La probabilité qu'il pleuve après-demain est $\boxed{0{,}3}$.`,
-    r`**Étape 1 — Dénombrer les boules restantes.**
-L'urne contient initialement $5$ boules rouges et $3$ boules bleues, soit $8$ boules. On conditionne par les événements $X_1 = R$ et $X_2 = R$ : deux boules rouges ont été retirées successivement et ne sont pas remises.
+> **Conclusion.** Le processus n'est pas une chaîne de Markov homogène : la réponse est « non ».`,
+    r`**Étape 1 — État de l'urne après deux boules rouges.**
+L'urne contient au départ $4$ rouges et $2$ bleues, soit $6$ boules. Après $X_1 = R$, il reste $3$ rouges et $2$ bleues. Après $X_2 = R$, il reste $2$ rouges et $2$ bleues, soit $4$ boules.
 
 **Étape 2 — Calculer la probabilité conditionnelle.**
-Il reste donc $5 - 2 = 3$ boules rouges et $3$ boules bleues, soit $6$ boules au total. La troisième boule est tirée uniformément parmi ces $6$ boules restantes, d'où
-$$\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \frac{3}{6} = 0{,}5.$$
+Sachant $X_1 = R$ et $X_2 = R$, la troisième boule est tirée parmi les $4$ boules restantes, dont $2$ rouges :
+$$\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \frac{2}{4} = 0{,}5.$$
 
-**Étape 3 — Comparer avec le tirage précédent.**
-Après un seul tirage rouge, il restait $4$ rouges sur $7$ boules, donc $\mathbb{P}(X_2 = R \mid X_1 = R) = \frac{4}{7}$. Cette valeur est différente de $\frac{1}{2} = \frac{3}{6}$ : la probabilité du tirage suivant dépend du nombre de boules rouges déjà retirées, ce qui confirme le caractère à mémoire du processus.
+**Étape 3 — Comparer avec une autre histoire.**
+Si l'on savait seulement $X_2 = R$ sans connaître $X_1$, la réponse ne serait pas déterminée : avec l'histoire $X_1 = B$ puis $X_2 = R$, il resterait $3$ rouges et $1$ bleue et la probabilité vaudrait $\frac{3}{4}$. Cette dépendance au passé confirme que les tirages sans remise ne forment pas une chaîne de Markov.
 
 > **Conclusion.** On obtient $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \boxed{0{,}5}$.`,
-    r`**Étape 1 — Traduire l'indépendance en probabilités conditionnelles.**
-Notons $R$ l'état « voyant rouge » et $V$ l'état « voyant vert ». Dire que chaque étape est indépendante des précédentes signifie que, pour tout état présent $i \in \{R, V\}$,
-$$\mathbb{P}(X_{n+1} = R \mid X_n = i) = 0{,}3 \qquad\text{et}\qquad \mathbb{P}(X_{n+1} = V \mid X_n = i) = 0{,}7.$$
-Les deux lignes de $A$ sont donc égales à $v = \begin{pmatrix} 0{,}3 & 0{,}7 \end{pmatrix}$ : c'est la proposition A.
+    r`**Étape 1 — Calculer $P_1$.**
+Les deux lignes de $A$ sont égales à $v = (p\,;\,1-p)$. Pour $P_0 = \begin{pmatrix} \frac{1}{4} & \frac{3}{4} \end{pmatrix}$, on a $\frac{1}{4} + \frac{3}{4} = 1$, donc
+$$P_1 = P_0A = \left(\frac{1}{4} + \frac{3}{4}\right)v = v = \begin{pmatrix} p & 1-p \end{pmatrix}.$$
 
-**Étape 2 — Vérifier la matrice.**
-On a bien
-$$A = \begin{pmatrix} 0{,}3 & 0{,}7 \\ 0{,}3 & 0{,}7 \end{pmatrix},$$
-chaque ligne somme à $1$ et, pour toute distribution $P_0$, on obtient $P_1 = v$.
+**Étape 2 — Calculer $P_2$.**
+Comme $P_1 = v$ et que chaque ligne de $A$ vaut $v$, on obtient
+$$P_2 = P_1A = vA = (p + 1-p)\,v = v = \begin{pmatrix} p & 1-p \end{pmatrix}.$$
 
-**Étape 3 — Éliminer les distracteurs.**
-La proposition B a des lignes différentes : partir de l'état rouge ne donne pas les mêmes probabilités que partir de l'état vert, donc les étapes ne sont pas indépendantes. La proposition C a des lignes égales à $(0{,}7\,;\,0{,}3)$, ce qui échange le rouge et le vert : elle annonce une probabilité $0{,}7$ d'obtenir rouge. La proposition D a ses colonnes qui somment à $1$, mais ses lignes somment à $0{,}6$ et $1{,}4$ : ce n'est pas une matrice stochastique, c'est une confusion entre lignes et colonnes.
+**Étape 3 — Lire la réponse et vérifier.**
+La première composante de $P_2$ vaut $\mathbb{P}(X_2 = 1) = p$. On contrôle que $\mathbb{P}(X_2 = 1) + \mathbb{P}(X_2 = 2) = p + (1-p) = 1$, et que le résultat ne dépend pas de $P_0$.
 
-> **Conclusion.** La bonne réponse est la proposition A : « $\begin{pmatrix} 0{,}3 & 0{,}7 \\ 0{,}3 & 0{,}7 \end{pmatrix}$ ».`,
-    r`**Étape 1 — Vérifier la proposition A.**
-Sachant $X_1 = R$, la boule rouge tirée n'est pas remise : il reste $5$ boules rouges et $4$ boules bleues, soit $9$ boules. Donc
-$$\mathbb{P}(X_2 = R \mid X_1 = R) = \frac{5}{9}.$$
-La proposition A est vraie.
+> **Conclusion.** L'expression demandée est $\boxed{p}$.`,
+    r`**Étape 1 — Ce qu'exige la propriété de Markov.**
+Pour une chaîne de Markov homogène, la loi du prochain état ne dépend que de l'état présent :
+$$\mathbb{P}(X_{n+1} = j \mid X_0 = i_0, \ldots, X_{n-1} = i_{n-1}, X_n = i) = a_{ij}.$$
+Ici $a_{ij}$ doit être un nombre fixé à l'avance, qui ne dépend ni de $n$ ni du passé.
 
-**Étape 2 — Vérifier la proposition B.**
-Sachant $X_1 = B$, la boule bleue tirée n'est pas remise : il reste $6$ boules rouges et $3$ boules bleues, soit $9$ boules. Donc
-$$\mathbb{P}(X_2 = R \mid X_1 = B) = \frac{6}{9} = \frac{2}{3}.$$
-La proposition B est vraie.
-
-**Étape 3 — Éliminer les propositions C et D.**
-On a $\frac{5}{9} \neq \frac{2}{3} = \frac{6}{9}$, donc les deux probabilités conditionnelles ne sont pas égales : la proposition C est fausse. La valeur $\frac{3}{5} = \frac{6}{10}$ est la proportion initiale de boules rouges dans l'urne, c'est-à-dire $\mathbb{P}(X_1 = R)$, et non la probabilité conditionnelle après avoir retiré une boule rouge : la proposition D est fausse.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $\mathbb{P}(X_2 = R \mid X_1 = R) = \dfrac{5}{9}$ » et la proposition B : « $\mathbb{P}(X_2 = R \mid X_1 = B) = \dfrac{2}{3}$ ».`,
-    r`**Étape 1 — Calculer $P_1$ pour une distribution quelconque.**
-Soit $P_n = \begin{pmatrix} p_{n,1} & \cdots & p_{n,r} \end{pmatrix}$ une distribution. Pour tout état $j$,
-$$(P_nA)_j = \sum_{i=1}^{r} p_{n,i}\,a_{ij} = \sum_{i=1}^{r} p_{n,i}\,v_j = v_j \sum_{i=1}^{r} p_{n,i} = v_j,$$
-puisque toutes les lignes de $A$ valent $v$ et que $\sum_i p_{n,i} = 1$. Ainsi $P_{n+1} = v$ pour tout $n \in \mathbb{N}$.
-
-**Étape 2 — En déduire la suite des distributions.**
-En prenant $n = 0$, on obtient $P_1 = v$, quelle que soit la distribution initiale $P_0$. Puis, en prenant $n = 1$, on obtient $P_2 = v$, et ainsi de suite : par récurrence, $P_n = v$ pour tout entier $n \ge 1$.
-
-**Étape 3 — Illustrer et conclure.**
-Par exemple, avec $v = \begin{pmatrix} 0{,}4 & 0{,}6 \end{pmatrix}$ et $P_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$, on obtient $P_1 = \begin{pmatrix} 0{,}4 & 0{,}6 \end{pmatrix} = v$. La distribution $P_0$ n'a pas besoin de valoir $v$ : c'est dès la première étape que la distribution devient $v$ et y reste. La réponse est « oui ».
-
-> **Conclusion.** La distribution $P_n$ est égale à $v$ pour tout $n \ge 1$ : la réponse est « oui ».`,
-    r`**Étape 1 — Rappeler ce qu'exige la propriété de Markov.**
-Pour une chaîne de Markov homogène, la probabilité de passer d'un état $i$ à un état $j$ en une étape est un nombre $a_{ij}$ qui ne dépend ni de l'étape $n$, ni des états occupés avant l'étape $n$. En particulier, la probabilité que la boule suivante soit rouge ne doit dépendre que de l'état présent.
-
-**Étape 2 — Montrer que le passé intervient.**
-Dans une urne contenant $5$ boules rouges et $4$ boules bleues, on a $\mathbb{P}(X_2 = R \mid X_1 = R) = \frac{4}{8} = \frac{1}{2}$. En revanche, sachant $X_1 = R$ et $X_2 = R$, deux boules rouges ont été retirées et il reste $3$ rouges sur $7$ boules, donc $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \frac{3}{7}$. Pour un même état présent égal à $R$, la probabilité de l'état suivant vaut $\frac{1}{2}$ ou $\frac{3}{7}$ selon le passé : elle dépend du nombre de boules rouges déjà tirées, ce qui est exactement la proposition D.
+**Étape 2 — Ce qui se passe dans une urne sans remise.**
+Sans remise, la composition de l'urne change à chaque tirage : la probabilité de tirer une boule rouge au tirage $n+1$ dépend du nombre de boules rouges déjà tirées, donc de toute l'histoire. Par exemple, avec $4$ rouges et $2$ bleues, $\mathbb{P}(X_3 = R \mid X_1 = R, X_2 = R) = \frac{2}{4} = 0{,}5$, tandis que $\mathbb{P}(X_3 = R \mid X_1 = B, X_2 = R) = \frac{3}{4} = 0{,}75$ : à état présent $X_2 = R$ identique, les probabilités diffèrent.
 
 **Étape 3 — Éliminer les distracteurs.**
-La proposition A est fausse : justement, les tirages sans remise ne sont pas indépendants, puisque retirer une boule modifie la composition de l'urne. La proposition B est fausse : les probabilités conditionnelles portent sur les boules restantes et leur somme vaut $1$, la matrice est bien stochastique. La proposition C est fausse : l'espace des états est fini, il se réduit à deux états, $R$ et $B$.
+A est faux : ce n'est pas l'équiprobabilité qui est en cause, mais la mémoire du tirage. B est faux : le problème n'est pas qu'une matrice de transition serait mal normalisée, mais qu'aucun $a_{ij}$ indépendant du passé ne peut être défini. D est faux : le nombre de boules diminue et l'espace des états $\{R, B\}$ reste le même. Seule C donne la bonne raison.
 
-> **Conclusion.** La bonne réponse est la proposition D : « Parce que la probabilité que la boule suivante soit rouge dépend du nombre de boules rouges déjà tirées, et non de la seule couleur de la boule précédente. ».`,
-    r`**Étape 1 — Exploiter la symétrie des boules restantes.**
-Conditionnellement à l'événement $X_2 = R$, la boule rouge tirée en position $2$ est retirée de l'urne. Les $8$ boules restantes sont alors $4$ boules rouges et $4$ boules bleues, et elles occupent les positions $1$ et $3$ de façon symétrique : chacune des $8$ boules restantes a la même probabilité d'être en position $3$. Donc
-$$\mathbb{P}(X_3 = R \mid X_2 = R) = \frac{4}{8} = \frac{1}{2} = 0{,}5.$$
-
-**Étape 2 — Vérifier par la formule des probabilités totales.**
-On a $\mathbb{P}(X_2 = R) = \frac{5}{9}$. De plus,
-$$\mathbb{P}(X_1 = R,\ X_2 = R,\ X_3 = R) = \frac{5}{9} \times \frac{4}{8} \times \frac{3}{7} = \frac{60}{504} = \frac{5}{42},$$
-$$\mathbb{P}(X_1 = B,\ X_2 = R,\ X_3 = R) = \frac{4}{9} \times \frac{5}{8} \times \frac{4}{7} = \frac{80}{504} = \frac{10}{63}.$$
-En additionnant, $\frac{5}{42} + \frac{10}{63} = \frac{15}{126} + \frac{20}{126} = \frac{35}{126} = \frac{5}{18}$. Ainsi
-$$\mathbb{P}(X_3 = R \mid X_2 = R) = \frac{5/18}{5/9} = \frac{5}{18} \times \frac{9}{5} = \frac{1}{2}.$$
-
-**Étape 3 — Interpréter.**
-On retrouve bien $0{,}5$. Ce résultat est cohérent avec l'échangeabilité des positions dans un tirage sans remise, mais il ne signifie pas que le processus est markovien : conditionner aussi par $X_1$ change la valeur, comme le montre $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \frac{3}{7}$.
-
-> **Conclusion.** On obtient $\mathbb{P}(X_3 = R \mid X_2 = R) = \boxed{0{,}5}$.`,
-    r`**Étape 1 — Vérifier la proposition A.**
-Sachant $X_1 = R$, il reste $4$ boules rouges et $4$ boules bleues, soit $8$ boules. Donc $\mathbb{P}(X_2 = R \mid X_1 = R) = \frac{4}{8} = \frac{1}{2}$ : la proposition A est vraie.
-
-**Étape 2 — Vérifier la proposition B.**
-Sachant $X_1 = R$ et $X_2 = R$, deux boules rouges ont été retirées : il reste $3$ boules rouges et $4$ boules bleues, soit $7$ boules. Donc $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \frac{3}{7}$ : la proposition B est vraie.
-
-**Étape 3 — Éliminer les propositions C et D.**
-Sachant $X_1 = B$, il reste $5$ boules rouges et $3$ boules bleues, soit $8$ boules, donc $\mathbb{P}(X_2 = R \mid X_1 = B) = \frac{5}{8}$. Comme $\frac{1}{2} \neq \frac{5}{8}$, la proposition C est fausse. De plus $\frac{4}{9}$ n'est pas égal à $\frac{5}{8}$ : la proposition D est fausse. Cette différence entre $\frac{1}{2}$ et $\frac{5}{8}$ illustre le fait que la couleur suivante dépend de la couleur précédente et, plus précisément, du nombre de boules rouges déjà tirées.
-
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $\mathbb{P}(X_2 = R \mid X_1 = R) = \dfrac{1}{2}$ » et la proposition B : « $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \dfrac{3}{7}$ ».`,
-    r`**Étape 1 — Reconnaître trois lignes identiques.**
-Les trois lignes de $A$ sont égales à $v = \begin{pmatrix} 0{,}1 & 0{,}2 & 0{,}7 \end{pmatrix}$. Comme $0{,}1 + 0{,}2 + 0{,}7 = 1$, $v$ est bien une distribution. Pour toute distribution $P_n$, on a donc $P_{n+1} = P_nA = (p_{n,1} + p_{n,2} + p_{n,3})\,v = v$.
-
-**Étape 2 — Calculer $P_1$ puis lire $p_{2,3}$.**
-En développant le produit avec $P_0 = \begin{pmatrix} 0{,}5 & 0{,}3 & 0{,}2 \end{pmatrix}$ :
-$$P_1 = P_0A = \begin{pmatrix} (0{,}5 + 0{,}3 + 0{,}2) \times 0{,}1 & (0{,}5 + 0{,}3 + 0{,}2) \times 0{,}2 & (0{,}5 + 0{,}3 + 0{,}2) \times 0{,}7 \end{pmatrix} = \begin{pmatrix} 0{,}1 & 0{,}2 & 0{,}7 \end{pmatrix}.$$
-Ainsi $P_1 = v$, puis $P_2 = P_1A = v = \begin{pmatrix} 0{,}1 & 0{,}2 & 0{,}7 \end{pmatrix}$, d'où $p_{2,3} = 0{,}7$ : c'est la proposition C.
-
-**Étape 3 — Éliminer les distracteurs.**
-La proposition A, $0{,}2$, est la valeur initiale $p_{0,3}$. La proposition D, $0{,}49$, est le carré $0{,}7^2$ : elle traite $P_2$ comme si on élevait les coefficients au carré. La proposition B, $0{,}07$, est le produit $0{,}1 \times 0{,}7$, qui ne correspond qu'à une partie du calcul et oublie la somme sur les états.
-
-> **Conclusion.** La bonne réponse est la proposition C : « $0{,}7$ ».`,
-    r`**Étape 1 — Conditionner par le premier tirage.**
-L'urne contient $n$ boules rouges et $3$ boules bleues, soit $n + 3$ boules. On se place sachant $X_1 = B$ : une boule bleue a été tirée et n'est pas remise. Il reste donc $n$ boules rouges et $3 - 1 = 2$ boules bleues, soit $n + 2$ boules au total.
+> **Conclusion.** La bonne réponse est la proposition C : « Parce que la probabilité que la boule suivante soit rouge dépend du nombre de boules rouges déjà tirées, et pas seulement de la couleur de la dernière boule. ».`,
+    r`**Étape 1 — Avec remise, la composition de l'urne est constante.**
+L'urne contient toujours $6$ boules rouges et $4$ boules bleues, soit $10$ boules, avant chaque tirage. La probabilité de tirer une boule rouge vaut donc $\frac{6}{10} = 0{,}6$ à chaque tirage, et les tirages successifs sont indépendants.
 
 **Étape 2 — Calculer la probabilité conditionnelle.**
-La deuxième boule est tirée uniformément parmi ces $n + 2$ boules restantes, dont $n$ sont rouges. Ainsi
-$$\mathbb{P}(X_2 = R \mid X_1 = B) = \frac{n}{n + 2}.$$
+Comme $X_3$ est indépendante des tirages précédents,
+$$\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = B) = \mathbb{P}(X_3 = R) = \frac{6}{10} = 0{,}6.$$
 
-**Étape 3 — Vérifier sur deux valeurs de $n$.**
-Pour $n = 2$, l'urne contient $2$ rouges et $3$ bleues ; après un tirage bleu, il reste $2$ rouges et $2$ bleues, soit $2$ rouges sur $4$ boules : probabilité $\frac{1}{2}$, et la formule donne $\frac{2}{2 + 2} = \frac{1}{2}$. Pour $n = 1$, elle donne $\frac{1}{3}$ : après un tirage bleu, il reste $1$ rouge sur $3$ boules. Les deux résultats sont compris entre $0$ et $1$, comme attendu.
+**Étape 3 — Interpréter avec la matrice de transition.**
+La matrice de transition est $A = \begin{pmatrix} 0{,}6 & 0{,}4 \\ 0{,}6 & 0{,}4 \end{pmatrix}$ : ses deux lignes sont égales à $v = (0{,}6\,;\,0{,}4)$. On est dans le cas des tirages indépendants : $P_n = v$ pour tout $n \ge 1$, et la connaissance de $X_1$ et $X_2$ n'apporte aucune information sur $X_3$.
 
-> **Conclusion.** L'expression demandée est $\boxed{n/(n+2)}$.`,
-    r`**Étape 1 — Se placer dans l'événement conditionnant.**
-L'urne contient $7$ boules rouges et $2$ boules bleues, soit $9$ boules. On se place sachant $X_3 = R$ : la troisième boule tirée est rouge et elle a été retirée de l'urne. Les $8$ autres boules, à savoir $6$ boules rouges et $2$ boules bleues, occupent les positions $1$ et $2$.
+> **Conclusion.** On obtient $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = B) = \boxed{0{,}6}$.`,
+    r`**Étape 1 — Vérifier les processus avec remise ou indépendants.**
+Avec remise, la composition de l'urne reste identique à chaque tirage : la probabilité de chaque couleur est constante, et la loi du tirage suivant ne dépend que de l'état présent (en fait elle ne dépend même pas du passé). C'est une chaîne de Markov homogène : A est vraie. De même, pour une suite de tirages indépendants de même loi, $\mathbb{P}(X_{n+1} = j \mid X_0, \ldots, X_n)$ ne dépend ni du passé ni de $n$, donc la propriété de Markov et l'homogénéité sont vérifiées : C est vraie.
 
-**Étape 2 — Utiliser la symétrie des positions $1$ et $2$.**
-Conditionnellement à $X_3 = R$, les deux boules placées en positions $1$ et $2$ forment un tirage sans remise de deux boules parmi les $8$ boules restantes, et les positions $1$ et $2$ jouent un rôle symétrique. La boule en position $1$ est donc rouge avec la probabilité
-$$\mathbb{P}(X_1 = R \mid X_3 = R) = \frac{6}{8} = \frac{3}{4} = 0{,}75.$$
+**Étape 2 — Éliminer le cas sans remise.**
+Sans remise, la probabilité de tirer une rouge au tirage suivant dépend du nombre de boules rouges déjà sorties. Avec $4$ rouges et $2$ bleues par exemple, $\mathbb{P}(X_3 = R \mid X_1 = R, X_2 = R) = \frac{1}{2}$ alors que $\mathbb{P}(X_3 = R \mid X_1 = B, X_2 = R) = \frac{3}{4}$ : la propriété de Markov échoue. B est fausse.
 
-**Étape 3 — Vérifier par un calcul direct.**
-Chaque position a pour loi marginale la composition initiale, donc $\mathbb{P}(X_1 = R) = \mathbb{P}(X_3 = R) = \frac{7}{9}$. Sachant $X_1 = R$, il reste $6$ rouges et $2$ bleues parmi $8$ boules, donc $\mathbb{P}(X_3 = R \mid X_1 = R) = \frac{6}{8} = \frac{3}{4}$. Ainsi
-$$\mathbb{P}(X_1 = R \mid X_3 = R) = \frac{\mathbb{P}(X_1 = R \cap X_3 = R)}{\mathbb{P}(X_3 = R)} = \frac{\frac{7}{9} \times \frac{3}{4}}{\frac{7}{9}} = \frac{3}{4}.$$
-On remarque que $0{,}75 \neq \frac{7}{9} \approx 0{,}778$ : les tirages sans remise ne sont pas indépendants, ce qui est cohérent avec le caractère à mémoire du processus.
+**Étape 3 — Éliminer le dernier cas.**
+Si la loi de transition change à chaque étape, la chaîne n'est pas homogène : D est fausse.
 
-> **Conclusion.** On obtient $\mathbb{P}(X_1 = R \mid X_3 = R) = \boxed{0{,}75}$.`,
-    r`**Étape 1 — Faire le point sur le contenu de l'urne.**
-Initialement, l'urne contient $6$ boules rouges et $4$ boules bleues, soit $10$ boules. L'élève raisonne comme si la composition restait inchangée après chaque tirage. Or les tirages se font sans remise : deux boules rouges ont déjà été retirées.
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Tirer des boules avec remise dans une urne et noter la couleur de chaque tirage. » et la proposition C : « Répéter des tirages indépendants de même loi et noter le résultat de chaque tirage. ».`,
+    r`**Étape 1 — État de l'urne après un bleu puis un rouge.**
+L'urne contient au départ $6$ rouges et $4$ bleues, soit $10$ boules. Après $X_1 = B$, il reste $6$ rouges et $3$ bleues, soit $9$ boules. Après $X_2 = R$, il reste $5$ rouges et $3$ bleues, soit $8$ boules.
 
-**Étape 2 — Calculer la bonne probabilité.**
-Après le retrait de deux boules rouges, il reste $6 - 2 = 4$ boules rouges et $4$ boules bleues, soit $8$ boules. La troisième boule est tirée parmi ces $8$ boules, donc
-$$\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \frac{4}{8} = \frac{1}{2}.$$
-La valeur $\frac{6}{10}$ n'est que la probabilité initiale $\mathbb{P}(X_1 = R)$ ; c'est la proposition D qui décrit correctement l'erreur.
+**Étape 2 — Calculer la probabilité conditionnelle.**
+Sachant $X_1 = B$ et $X_2 = R$, la troisième boule est tirée parmi les $8$ boules restantes, dont $5$ rouges :
+$$\mathbb{P}(X_3 = R \mid X_1 = B,\ X_2 = R) = \frac{5}{8} = 0{,}625.$$
 
-**Étape 3 — Éliminer les autres propositions.**
-La proposition A est fausse : les tirages sans remise ne sont pas indépendants, puisqu'un tirage modifie la composition de l'urne, et $\frac{6}{10}$ ne tient pas compte des boules retirées. La proposition B est fausse : $8$ boules restent bien dans l'urne, mais il ne reste que $4$ boules rouges et non $6$. La proposition C est fausse : dans ce modèle, aucune boule n'est remise dans l'urne ; l'élève fait au contraire comme si la boule rouge était remise, ce qui expliquerait qu'il conserve la proportion $\frac{6}{10}$.
+**Étape 3 — Vérifier que le passé compte.**
+Si l'on ne conditionnait que par $X_2 = R$, sans connaître $X_1$, l'état de l'urne ne serait pas déterminé : après un seul rouge retiré, il resterait $5$ rouges et $4$ bleues, d'où une probabilité $\frac{5}{9} \approx 0{,}556$, différente de $0{,}625$. Le résultat dépend bien de l'ordre exact des tirages précédents.
 
-> **Conclusion.** La bonne réponse est la proposition D : « Il oublie que deux boules rouges ont déjà été retirées : il reste $4$ boules rouges sur $8$ boules, soit $\dfrac{1}{2}$. ».`,
-    r`**Étape 1 — Vérifier les propositions A et C.**
-Si toutes les lignes de $A$ sont égales à $v$, alors pour toute distribution $P_n$, $(P_nA)_j = \sum_i p_{n,i}\,v_j = v_j$ car $\sum_i p_{n,i} = 1$. Donc $P_{n+1} = v$ pour tout $n \in \mathbb{N}$ : la proposition A est vraie. Dans les tirages sans remise, le nombre de boules rouges restantes est le nombre initial diminué du nombre de boules rouges déjà tirées ; or ce dernier n'est pas déterminé par la seule couleur $X_n$, donc la probabilité que $X_{n+1}$ soit rouge dépend de tout le passé : la proposition C est vraie.
+> **Conclusion.** On obtient $\mathbb{P}(X_3 = R \mid X_1 = B,\ X_2 = R) = \boxed{0{,}625}$.`,
+    r`**Étape 1 — Identifier la distribution commune des lignes.**
+Les trois lignes de $A$ sont égales à $v = (p\,;\,1-2p\,;\,p)$. On vérifie que $p + (1-2p) + p = 1$, donc $v$ est bien une distribution de probabilité pour $p \in \left[0, \frac{1}{2}\right]$.
 
-**Étape 2 — Éliminer la proposition B.**
-Prenons une urne contenant $5$ boules rouges et $4$ boules bleues. D'après l'exercice sur les probabilités conditionnelles, $\mathbb{P}(X_3 = R \mid X_2 = R) = \frac{1}{2}$ (il reste $4$ rouges sur $8$ boules). En revanche, sachant $X_1 = R$ et $X_2 = R$, il ne reste que $3$ boules rouges sur $7$ boules, donc $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \frac{3}{7}$. Comme $\frac{1}{2} \neq \frac{3}{7}$, la proposition B est fausse : c'est précisément la rupture de la propriété de Markov.
+**Étape 2 — Appliquer le résultat sur les lignes égales.**
+Pour toute distribution $P_n = (p_{n,1}\,;\,p_{n,2}\,;\,p_{n,3})$, le coefficient $j$ de $P_nA$ vaut $\sum_{i=1}^{3} p_{n,i}a_{ij} = \left(\sum_{i=1}^{3} p_{n,i}\right)v_j = v_j$. Donc $P_{n+1} = v$ pour tout $n \ge 1$, en particulier $P_3 = v$.
+
+**Étape 3 — Lire la réponse et vérifier.**
+La deuxième composante de $P_3$ est $\mathbb{P}(X_3 = 2) = 1-2p$. Contrôle pour $p=0$ : $v = (0\,;\,1\,;\,0)$ et $\mathbb{P}(X_3 = 2) = 1 = 1 - 0$. Pour $p = \frac{1}{2}$ : $v = \left(\frac{1}{2}\,;\,0\,;\,\frac{1}{2}\right)$ et $\mathbb{P}(X_3 = 2) = 0 = 1 - 1$. La formule est cohérente.
+
+> **Conclusion.** L'expression demandée est $\boxed{1-2p}$.`,
+    r`**Étape 1 — Probabilité du premier tirage.**
+L'urne contient $3$ boules rouges et $2$ boules bleues, soit $5$ boules. Donc
+$$\mathbb{P}(X_1 = R) = \frac{3}{5}.$$
+
+**Étape 2 — Probabilités conditionnelles des tirages suivants.**
+Sachant $X_1 = R$, il reste $2$ rouges et $2$ bleues, soit $4$ boules : $\mathbb{P}(X_2 = B \mid X_1 = R) = \frac{2}{4} = \frac{1}{2}$.
+Sachant $X_1 = R$ et $X_2 = B$, il reste $2$ rouges et $1$ bleue, soit $3$ boules : $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = B) = \frac{2}{3}$.
+
+**Étape 3 — Multiplier et vérifier.**
+Par la formule des probabilités composées :
+$$\mathbb{P}(X_1 = R,\ X_2 = B,\ X_3 = R) = \frac{3}{5} \times \frac{1}{2} \times \frac{2}{3} = \frac{1}{5} = 0{,}2.$$
+Vérification par comptage : il y a $5 \times 4 \times 3 = 60$ tirages ordonnés équiprobables, et $3 \times 2 \times 2 = 12$ donnent la suite $R, B, R$, soit $\frac{12}{60} = 0{,}2$.
+
+> **Conclusion.** On obtient $\mathbb{P}(X_1 = R,\ X_2 = B,\ X_3 = R) = \boxed{0{,}2}$.`,
+    r`**Étape 1 — Loi conditionnelle à chaque étape.**
+Comme toutes les lignes de $A$ valent $v$, on a $a_{ij} = v_j$ pour tous $i,j$. Ainsi, pour tous états $i_0, \ldots, i_n$ et tout $j$,
+$$\mathbb{P}(X_{n+1} = j \mid X_0 = i_0, \ldots, X_n = i_n) = a_{i_n j} = v_j.$$
+La loi de $X_{n+1}$ sachant toute l'histoire vaut $v$, quel que soit le passé.
+
+**Étape 2 — En déduire l'indépendance mutuelle.**
+En multipliant ces conditionnelles, pour tous $i_1, \ldots, i_n$ :
+$$\mathbb{P}(X_1 = i_1, \ldots, X_n = i_n) = \sum_{i_0} \mathbb{P}(X_0 = i_0)\,v_{i_1} \cdots v_{i_n} = v_{i_1} \cdots v_{i_n}.$$
+La loi jointe est le produit des lois $v$ : les variables $X_1, \ldots, X_n$ sont mutuellement indépendantes, de même loi $v$, et le calcul montre qu'elles sont aussi indépendantes de $X_0$.
+
+**Étape 3 — Éliminer les distracteurs.**
+B est faux : le calcul précédent prouve l'indépendance entre les $X_n$. C est faux : le fait que chaque $X_n$ suive la même loi $v$ n'empêche nullement l'indépendance, c'est justement la situation des tirages indépendants. D est faux : l'indépendance obtenue est mutuelle, pas seulement deux à deux. Seule A est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Elles forment une suite de variables indépendantes de même loi $v$, et indépendantes de $X_0$. ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Sans remise, si à l'étape $n$ il reste $r'$ boules rouges sur $N'$ boules, alors la probabilité que $X_{n+1} = R$ vaut $\frac{r'}{N'}$. Les nombres $r'$ et $N'$ dépendent du nombre de boules rouges et bleues déjà tirées, donc de toute l'histoire, et pas seulement de l'état présent $X_n = R$. La proposition A est vraie. Deux histoires différentes aboutissant au même $X_n = R$ peuvent avoir retiré des nombres de rouges différents : avec $4$ rouges et $2$ bleues, $\mathbb{P}(X_3 = R \mid X_1 = R, X_2 = R) = \frac{1}{2}$ alors que $\mathbb{P}(X_3 = R \mid X_1 = B, X_2 = R) = \frac{3}{4}$. La proposition B est vraie.
+
+**Étape 2 — Éliminer la proposition C.**
+La propriété de Markov porte sur l'état $X_n$, c'est-à-dire ici la couleur de la boule tirée. La composition de l'urne n'est pas l'état du processus ; le fait qu'elle soit aléatoire ne rend pas la loi de $X_{n+1}$ indépendante du passé. Pour retrouver une chaîne de Markov, il faudrait enrichir l'état (par exemple par le nombre de boules rouges restantes), ce qui change l'espace des états. La proposition C est fausse.
 
 **Étape 3 — Vérifier la proposition D.**
-C'est le bilan du cours : une chaîne de Markov homogène est entièrement déterminée par sa distribution initiale $P_0$ (matrice ligne) et sa matrice de transition $A$, et toutes les distributions se déduisent par $P_n = P_0A^n$. La proposition D est vraie.
+Avec remise, l'urne retrouve sa composition initiale après chaque tirage : la couleur du tirage $n+1$ est indépendante de tout le passé et sa loi, $\left(\frac{r}{r+b}\,;\,\frac{b}{r+b}\right)$, ne dépend pas de $n$. C'est une chaîne de Markov homogène dont la matrice de transition a ses lignes égales à cette distribution. La proposition D est vraie.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Si toutes les lignes de $A$ sont égales à $v$, alors $P_{n+1} = v$ pour tout entier $n \in \mathbb{N}$. », la proposition C : « Dans les tirages sans remise, la probabilité que $X_{n+1}$ soit rouge dépend du nombre de boules rouges déjà tirées. » et la proposition D : « Une chaîne de Markov homogène est entièrement déterminée par sa distribution initiale $P_0$ et sa matrice de transition $A$. ».`,
-    r`**Étape 1 — Calculer $\mathbb{P}(X_2 = R \mid X_1 = R)$.**
-L'urne contient $n$ boules rouges et $3$ boules bleues, soit $n + 3$ boules. Sachant $X_1 = R$, une boule rouge a été retirée : il reste $n - 1$ boules rouges et $3$ boules bleues, soit $n + 2$ boules. Donc
-$$\mathbb{P}(X_2 = R \mid X_1 = R) = \frac{n - 1}{n + 2}.$$
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\mathbb{P}(X_{n+1}=R \mid X_0=i_0, \ldots, X_n=R)$ dépend du nombre total de boules rouges déjà tirées, pas seulement de $X_n=R$. », la proposition B : « Il existe un état $R$ et deux histoires différentes aboutissant à $X_n=R$ qui donnent des probabilités différentes pour $X_{n+1}=R$. » et la proposition D : « Si l'on remet chaque boule tirée dans l'urne, les tirages deviennent indépendants et le processus est une chaîne de Markov homogène. ».`,
+    r`**Étape 1 — Probabilité que le premier tirage soit rouge.**
+L'urne contient $4$ boules rouges et $n$ boules bleues, soit $n+4$ boules. Donc
+$$\mathbb{P}(X_1 = R) = \frac{4}{n+4}.$$
 
-**Étape 2 — Calculer $\mathbb{P}(X_2 = R \mid X_1 = B)$.**
-Sachant $X_1 = B$, une boule bleue a été retirée : il reste $n$ boules rouges et $2$ boules bleues, soit $n + 2$ boules. Donc
-$$\mathbb{P}(X_2 = R \mid X_1 = B) = \frac{n}{n + 2}.$$
+**Étape 2 — Probabilité conditionnelle du deuxième tirage.**
+Sachant $X_1 = R$, la première boule tirée est rouge et n'est pas remise : il reste $3$ boules rouges et $n$ boules bleues, soit $n+3$ boules. Ainsi
+$$\mathbb{P}(X_2 = R \mid X_1 = R) = \frac{3}{n+3}.$$
 
-**Étape 3 — Faire la différence et interpréter.**
-Les deux fractions ont le même dénominateur $n + 2$, d'où
-$$\mathbb{P}(X_2 = R \mid X_1 = R) - \mathbb{P}(X_2 = R \mid X_1 = B) = \frac{(n - 1) - n}{n + 2} = \frac{-1}{n + 2}.$$
-Pour tout $n \ge 1$, cette différence est strictement négative : les deux probabilités conditionnelles ne sont jamais égales. La probabilité que la deuxième boule soit rouge dépend donc de la couleur de la première boule, et plus généralement du nombre de boules rouges déjà tirées : le processus n'est pas une chaîne de Markov homogène. Vérification pour $n = 2$ : $\frac{1}{4} - \frac{2}{4} = -\frac{1}{4}$, ce qui correspond à $\frac{-1}{2 + 2}$.
+**Étape 3 — Vérifier sur deux valeurs de $n$.**
+Pour $n = 1$ : l'urne contient $4$ rouges et $1$ bleue ; après un tirage rouge, il reste $3$ rouges sur $4$ boules, d'où $\frac{3}{4}$, et la formule donne $\frac{3}{1+3} = \frac{3}{4}$. Pour $n = 5$ : après un rouge, il reste $3$ rouges sur $8$ boules, d'où $\frac{3}{8}$, et la formule donne $\frac{3}{5+3} = \frac{3}{8}$. La formule est cohérente.
 
-> **Conclusion.** L'expression demandée est $\boxed{-1/(n+2)}$.`,
-    r`**Étape 1 — Analyser les tirages indépendants.**
-Dans le cas de tirages indépendants, toutes les lignes de la matrice de transition $A$ sont égales à une même distribution $v$. Pour tous états $i$ et $j$, $\mathbb{P}(X_{n+1} = j \mid X_n = i) = v_j$ : cette probabilité ne dépend ni de l'état présent $i$, ni de l'étape $n$. La propriété de Markov est donc vérifiée (le futur ne dépend même pas du présent) et la chaîne est homogène. De plus, la distribution devient $v$ dès la première étape.
+> **Conclusion.** L'expression demandée est $\boxed{3/(n+3)}$.`,
+    r`**Étape 1 — Rôle de la distribution initiale et de la matrice de transition.**
+D'après le théorème de la distribution à l'étape $n$, pour tout $n \in \mathbb{N}$, $P_n = P_0A^n$. Toutes les distributions $P_n$ se calculent donc à partir de deux données : la distribution initiale $P_0 = \mathbb{P}(X_0 = \cdot)$ (matrice ligne) et la matrice de transition $A = (a_{ij})$ (matrice stochastique, lignes de somme $1$).
 
-**Étape 2 — Analyser les tirages sans remise.**
-Dans le cas de tirages sans remise, la probabilité que la boule suivante soit rouge dépend du nombre de boules rouges déjà tirées, et non de la seule couleur $X_n$ de la dernière boule. Par exemple, avec $5$ boules rouges et $4$ boules bleues, $\mathbb{P}(X_2 = R \mid X_1 = R) = \frac{4}{8} = \frac{1}{2}$, tandis que $\mathbb{P}(X_3 = R \mid X_1 = R,\ X_2 = R) = \frac{3}{7}$ : pour un même état présent $R$, la valeur change selon le passé. Ce processus n'est donc pas une chaîne de Markov homogène.
+**Étape 2 — Vérifier que ces deux données suffisent.**
+Connaissant $P_0$ et $A$, on calcule $P_1 = P_0A$, puis $P_2 = P_1A = P_0A^2$, et ainsi de suite par récurrence. Le cours résume ce point : une chaîne de Markov homogène se résume à la donnée de $P_0$ et de $A$.
 
-**Étape 3 — Conclure.**
-Le seul des deux cas qui conduit à une chaîne de Markov homogène est celui des tirages indépendants.
+**Étape 3 — Éliminer les distracteurs.**
+A est faux : la matrice $A$ seule ne dit pas dans quel état la chaîne démarre ; avec $A = \begin{pmatrix} 0{,}5 & 0{,}5 \\ 0{,}2 & 0{,}8 \end{pmatrix}$, $P_0 = (1\,;\,0)$ donne $P_1 = (0{,}5\,;\,0{,}5)$ alors que $P_0 = (0\,;\,1)$ donne $P_1 = (0{,}2\,;\,0{,}8)$. B est faux : l'étape $n$ n'est pas une donnée à connaître, c'est l'indice de la distribution que l'on veut calculer. C est faux : la suite complète des $P_n$ est précisément ce que l'on cherche à déterminer, pas une donnée minimale. Seule D est correcte.
 
-> **Conclusion.** Le cas qui conduit à une chaîne de Markov homogène est celui des tirages « indépendants ».`,
+> **Conclusion.** La bonne réponse est la proposition D : « sa distribution initiale $P_0$ et sa matrice de transition $A$ ».`,
   ],
   "exp-graphes-markov-p6-s0": [
     r`**Étape 1 — Lire les paramètres sur la matrice.**

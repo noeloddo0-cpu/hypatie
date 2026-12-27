@@ -797,26 +797,26 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Coefficient de la puissance cinquième`, prompt: r`Soit $A = \begin{pmatrix} 5 & -4 \\ 2 & -1 \end{pmatrix}$. En diagonalisant $A$, donner le coefficient situé en ligne 1, colonne 2 de la matrice $A^5$.`, type: "numeric", answer: { type: "numeric", value: -484 }, difficulty: 4 },
   ],
   "exp-matrices-p10-s4": [
-    { title: r`Reconnaître une matrice stochastique`, prompt: r`Laquelle des matrices suivantes est une matrice stochastique (coefficients positifs ou nuls et somme des coefficients de chaque ligne égale à $1$) ?`, type: "qcm", options: [r`$\begin{pmatrix} 0.2 & 0.8 \\ 0.5 & 0.6 \end{pmatrix}$`, r`$\begin{pmatrix} 0.2 & 0.5 \\ 0.8 & 0.5 \end{pmatrix}$`, r`$\begin{pmatrix} 0.2 & 0.8 \\ 0.5 & 0.5 \end{pmatrix}$`, r`$\begin{pmatrix} 0.3 & 0.8 \\ 0.5 & 0.5 \end{pmatrix}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
-    { title: r`Un pas d'évolution`, prompt: r`On pose $A=\begin{pmatrix} 1/2 & 1/2 \\ 1/4 & 3/4 \end{pmatrix}$ et $P=\begin{pmatrix} 1/2 & 1/2 \end{pmatrix}$. Que vaut le coefficient $(1\,;\,1)$ de la matrice $PA$ ?`, type: "numeric", answer: { type: "numeric", value: 0.375 }, difficulty: 1 },
-    { title: r`Somme des coefficients d'une ligne`, prompt: r`Vrai ou faux : pour une matrice stochastique $A=(a_{ij})$ d'ordre $r$, on a $\sum_{j=1}^{r} a_{ij}=1$ pour tout entier $i$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
-    { title: r`État stable d'une matrice symétrique`, prompt: r`On pose $A=\begin{pmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{pmatrix}$. Soit $P=\begin{pmatrix} p & 1-p \end{pmatrix}$ l'état stable de $A$, c'est-à-dire la distribution vérifiant $PA=P$. Que vaut $p$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
-    { title: r`Nature du produit d'une distribution par une matrice stochastique`, prompt: r`Soit $A$ une matrice stochastique et $P$ une distribution de probabilité (matrice ligne de somme $1$). Que peut-on dire de $PA$ ?`, type: "qcm", options: [r`c'est une distribution de probabilité.`, r`sa somme des coefficients vaut $2$.`, r`c'est nécessairement l'état stable de $A$.`, r`c'est une matrice colonne de somme $1$.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
-    { title: r`Deux pas d'évolution`, prompt: r`On pose $A=\begin{pmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{pmatrix}$ et $P_0=\begin{pmatrix} 1 & 0 \end{pmatrix}$. On définit $P_1=P_0A$ puis $P_2=P_1A$. Que vaut le coefficient $(1\,;\,1)$ de $P_2$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5555555555555556 }, difficulty: 2 },
-    { title: r`État stable d'une matrice non symétrique`, prompt: r`On pose $A=\begin{pmatrix} 3/4 & 1/4 \\ 1/2 & 1/2 \end{pmatrix}$. Quelle est la distribution $P=\begin{pmatrix} p & 1-p \end{pmatrix}$ telle que $PA=P$ ?`, type: "qcm", options: [r`$\left(\dfrac{1}{3}\ \ \dfrac{2}{3}\right)$`, r`$\left(\dfrac{1}{2}\ \ \dfrac{1}{2}\right)$`, r`$\left(\dfrac{3}{4}\ \ \dfrac{1}{4}\right)$`, r`$\left(\dfrac{2}{3}\ \ \dfrac{1}{3}\right)$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
-    { title: r`État stable et résolution d'équation`, prompt: r`On pose $A=\begin{pmatrix} 1/3 & 2/3 \\ 1/2 & 1/2 \end{pmatrix}$. Soit $P=\begin{pmatrix} p & 1-p \end{pmatrix}$ l'état stable de $A$, vérifiant $PA=P$. Que vaut $p$ ?`, type: "numeric", answer: { type: "numeric", value: 0.42857142857142855 }, difficulty: 2 },
-    { title: r`Repérer les matrices stochastiques`, prompt: r`Lesquelles des matrices suivantes sont stochastiques ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`$\begin{pmatrix} 1/2 & 1/2 \\ 0 & 1 \end{pmatrix}$`, r`$\begin{pmatrix} 1/2 & 1/2 \\ 1/2 & -1/2 \end{pmatrix}$`, r`$\begin{pmatrix} 0.1 & 0.9 \\ 0.6 & 0.4 \end{pmatrix}$`, r`$\begin{pmatrix} 1/2 & 1/2 \\ 1/2 & 1/2 \end{pmatrix}$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
-    { title: r`Itérer une matrice de transition`, prompt: r`On pose $A=\begin{pmatrix} 3/4 & 1/4 \\ 1/2 & 1/2 \end{pmatrix}$ et $P_0=\begin{pmatrix} 1 & 0 \end{pmatrix}$. On définit $P_{n+1}=P_nA$. Que vaut le coefficient $(1\,;\,1)$ de $P_2$ ?`, type: "numeric", answer: { type: "numeric", value: 0.6875 }, difficulty: 2 },
-    { title: r`Un état stable à calculer`, prompt: r`On pose $A=\begin{pmatrix} 1/2 & 1/2 \\ 1/3 & 2/3 \end{pmatrix}$. Soit $P=\begin{pmatrix} p & 1-p \end{pmatrix}$ l'état stable de $A$. Que vaut $p$ ?`, type: "numeric", answer: { type: "numeric", value: 0.4 }, difficulty: 3 },
-    { title: r`Formule explicite de la suite des distributions`, prompt: r`On pose $A=\begin{pmatrix} 3/4 & 1/4 \\ 1/2 & 1/2 \end{pmatrix}$ et $P_n=\begin{pmatrix} p_n & 1-p_n \end{pmatrix}$ avec $p_0=0$ et $P_{n+1}=P_nA$. Quelle égalité est vraie pour tout entier $n\geq 0$ ?`, type: "qcm", options: [r`$p_n-\dfrac{2}{3}=\dfrac{2}{3}\left(\dfrac{1}{4}\right)^n$`, r`$p_n-\dfrac{2}{3}=-\dfrac{2}{3}\left(\dfrac{1}{4}\right)^n$`, r`$p_n-\dfrac{2}{3}=\left(\dfrac{1}{4}\right)^n$`, r`$p_n-\dfrac{2}{3}=-\dfrac{2}{3}\left(\dfrac{1}{2}\right)^n$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
-    { title: r`Seuil de convergence`, prompt: r`On pose $A=\begin{pmatrix} 3/4 & 1/4 \\ 1/2 & 1/2 \end{pmatrix}$ et $P_n=\begin{pmatrix} p_n & 1-p_n \end{pmatrix}$ avec $p_0=0$ et $P_{n+1}=P_nA$. On admet que $p_n=\dfrac{2}{3}-\dfrac{2}{3}\left(\dfrac{1}{4}\right)^n$. Quel est le plus petit entier $n$ tel que $\lvert p_n-\dfrac{2}{3}\rvert<10^{-3}$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
-    { title: r`Propriétés d'une matrice de transition symétrique`, prompt: r`On pose $A=\begin{pmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{pmatrix}$. Lesquelles des affirmations suivantes sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`$A$ est une matrice stochastique.`, r`$\left(\dfrac{1}{2}\ \ \dfrac{1}{2}\right)$ est l'état stable de $A$.`, r`Les valeurs propres de $A$ sont $1$ et $\dfrac{1}{3}$.`, r`Si $P_0=\begin{pmatrix} 1 & 0 \end{pmatrix}$, alors $P_1=\left(\dfrac{1}{3}\ \ \dfrac{2}{3}\right)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
-    { title: r`Troisième itération`, prompt: r`On pose $A=\begin{pmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{pmatrix}$ et $P_0=\begin{pmatrix} 1 & 0 \end{pmatrix}$. On définit $P_{n+1}=P_nA$. Que vaut le coefficient $(1\,;\,1)$ de $P_3$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5185185185185185 }, difficulty: 3 },
-    { title: r`Changement de convention`, prompt: r`Dans la convention où la matrice de transition est $B=A^{\mathsf{T}}$ (colonnes de somme $1$) et où les distributions sont des matrices colonnes $P$, quelle relation vérifie un état stable $P$ ?`, type: "qcm", options: [r`$AP=P$`, r`$PA=P$`, r`$BP=B$`, r`$BP=P$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
-    { title: r`État stable d'une matrice générale $2\times 2$`, prompt: r`On pose $A=\begin{pmatrix} a & 1-a \\ b & 1-b \end{pmatrix}$ avec $a=\dfrac{1}{4}$ et $b=\dfrac{2}{3}$. Soit $P=\begin{pmatrix} p & 1-p \end{pmatrix}$ l'état stable de $A$. Que vaut $p$ ?`, type: "numeric", answer: { type: "numeric", value: 0.47058823529411764 }, difficulty: 4 },
-    { title: r`Convergence vers l'état stable`, prompt: r`Soit $A$ une matrice stochastique $2\times 2$ dont tous les coefficients sont strictement positifs, et $P$ son état stable. Vrai ou faux : pour toute distribution initiale $P_0$, la suite $(P_0A^n)$ converge vers $P$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
-    { title: r`Vitesse de convergence`, prompt: r`On pose $A=\begin{pmatrix} 3/4 & 1/4 \\ 1/2 & 1/2 \end{pmatrix}$, $P_n=\begin{pmatrix} p_n & 1-p_n \end{pmatrix}$ avec $P_{n+1}=P_nA$. Lesquelles des affirmations suivantes sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`Les valeurs propres de $A$ sont $1$ et $\dfrac{1}{4}$.`, r`Pour tout entier $n\geq 0$, $p_n-\dfrac{2}{3}=\left(\dfrac{1}{4}\right)^n\left(p_0-\dfrac{2}{3}\right)$.`, r`Pour toute distribution initiale $P_0$, la suite $(P_n)$ converge vers $\left(\dfrac{2}{3}\ \ \dfrac{1}{3}\right)$.`, r`La convergence est gouvernée par la valeur propre $\dfrac{1}{2}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
-    { title: r`Seuil de convergence d'une matrice symétrique`, prompt: r`On pose $A=\begin{pmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{pmatrix}$ et $P_n=\begin{pmatrix} p_n & 1-p_n \end{pmatrix}$ avec $p_0=0$ et $P_{n+1}=P_nA$. On admet que $p_n=\dfrac{1}{2}-\dfrac{1}{2}\left(\dfrac{1}{3}\right)^n$. Quel est le plus petit entier $n$ tel que $\lvert p_n-\dfrac{1}{2}\rvert<10^{-3}$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
+    { title: r`Reconnaître une matrice stochastique`, prompt: r`Soit $A = \begin{pmatrix} 1/3 & 2/3 \\ 1/4 & 3/4 \end{pmatrix}$. La matrice $A$ est-elle stochastique ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
+    { title: r`Distribution obtenue après une étape`, prompt: r`Soit $A = \begin{pmatrix} 2/3 & 1/3 \\ 1/2 & 1/2 \end{pmatrix}$ et $P = \begin{pmatrix} 3/4 & 1/4 \end{pmatrix}$. Donner le coefficient situé en première position de la matrice ligne $PA$.`, type: "numeric", answer: { type: "numeric", value: 0.625 }, difficulty: 1 },
+    { title: r`Vérifier un état stable`, prompt: r`Soit $A = \begin{pmatrix} 3/4 & 1/4 \\ 1/2 & 1/2 \end{pmatrix}$. Parmi les matrices lignes suivantes, laquelle est un état stable de $A$, c'est-à-dire vérifie $PA = P$ ?`, type: "qcm", options: [r`$\begin{pmatrix} 1/2 & 1/2 \end{pmatrix}$`, r`$\begin{pmatrix} 1/3 & 2/3 \end{pmatrix}$`, r`$\begin{pmatrix} 3/4 & 1/4 \end{pmatrix}$`, r`$\begin{pmatrix} 2/3 & 1/3 \end{pmatrix}$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Paramètre pour rendre une matrice stochastique`, prompt: r`Soit $A = \begin{pmatrix} 1/2 & 1/4 & 1/4 \\ 1/3 & 1/3 & 1/3 \\ x & 1/2 & 1/4 \end{pmatrix}$. Pour quelle valeur de $x$ la matrice $A$ est-elle stochastique ?`, type: "qcm", options: [r`$\frac{1}{4}$`, r`$\frac{1}{2}$`, r`$\frac{3}{4}$`, r`$\frac{1}{3}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Deuxième coefficient après une transition`, prompt: r`Soit $A = \begin{pmatrix} 1/2 & 1/2 \\ 1/3 & 2/3 \end{pmatrix}$ et $P = \begin{pmatrix} 2/5 & 3/5 \end{pmatrix}$. Donner le coefficient situé en deuxième position de la matrice ligne $PA$.`, type: "numeric", answer: { type: "numeric", value: 0.6 }, difficulty: 1 },
+    { title: r`État stable d'une chaîne à deux états`, prompt: r`Soit $A = \begin{pmatrix} 4/5 & 1/5 \\ 3/10 & 7/10 \end{pmatrix}$. Donner la deuxième coordonnée de l'état stable $P = \begin{pmatrix} x & 1-x \end{pmatrix}$ de $A$, c'est-à-dire tel que $PA = P$.`, type: "numeric", answer: { type: "numeric", value: 0.4 }, difficulty: 2 },
+    { title: r`Effet d'une transition sur une distribution`, prompt: r`Soit $A$ une matrice stochastique et $P$ une matrice ligne dont les coefficients sont positifs ou nuls et de somme $1$. Que peut-on dire de $PA$ ?`, type: "qcm", options: [r`$PA$ est une matrice colonne dont les coefficients sont positifs ou nuls et de somme $1$.`, r`$PA$ est une matrice ligne à coefficients positifs ou nuls et de somme $1$.`, r`$PA$ n'est pas toujours définie.`, r`$PA = P$ pour toute matrice stochastique $A$.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Propriétés des matrices stochastiques`, prompt: r`Cocher les affirmations vraies.`, type: "multi", options: [r`Si $A$ et $B$ sont stochastiques, alors $AB$ est stochastique.`, r`Si $A$ est stochastique, tous ses coefficients sont dans $[0\,;\,1]$.`, r`Toute matrice stochastique possède un unique état stable.`, r`Si $PA = P$, alors $PA^n = P$ pour tout $n \ge 1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Un état stable pour une matrice de permutation`, prompt: r`Soit $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ et $P = \begin{pmatrix} 1/2 & 1/2 \end{pmatrix}$. La matrice ligne $P$ vérifie-t-elle $PA = P$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
+    { title: r`Limite d'une distribution`, prompt: r`Soit $A = \begin{pmatrix} 1/2 & 1/2 \\ 1/4 & 3/4 \end{pmatrix}$ et $P_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$. On pose $P_n = P_0 A^n$ et on note $x_n$ la première coordonnée de $P_n$. Donner la limite de $x_n$ quand $n \to +\infty$.`, type: "expression", answer: { type: "expression", expected: "1/3" }, difficulty: 2 },
+    { title: r`Facteur de convergence`, prompt: r`Soit $A = \begin{pmatrix} 5/8 & 3/8 \\ 1/4 & 3/4 \end{pmatrix}$ et $P_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$. On pose $P_n = P_0 A^n$ et on note $P_* = \begin{pmatrix} 2/5 & 3/5 \end{pmatrix}$ son état stable. Il existe un réel $\lambda$ tel que, pour tout $n \ge 0$, la première coordonnée $x_n$ de $P_n$ vérifie $x_{n+1} - \frac{2}{5} = \lambda\left(x_n - \frac{2}{5}\right)$. Donner la valeur de $\lambda$.`, type: "numeric", answer: { type: "numeric", value: 0.375 }, difficulty: 3 },
+    { title: r`Valeur propre seconde d'une matrice stochastique`, prompt: r`Soit $A = \begin{pmatrix} 1/2 & 1/2 \\ 1/3 & 2/3 \end{pmatrix}$. Lequel des réels suivants est l'autre valeur propre de $A$, différente de $1$ ?`, type: "qcm", options: [r`$\frac{5}{6}$`, r`$\frac{1}{2}$`, r`$\frac{1}{6}$`, r`$\frac{1}{3}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Convergence vers l'état stable`, prompt: r`Soit $A$ une matrice stochastique $2 \times 2$ et $P_0$ une matrice ligne de probabilité. Cocher les affirmations vraies.`, type: "multi", options: [r`Si tous les coefficients de $A$ sont strictement positifs, alors la suite $P_0 A^n$ converge vers l'état stable de $A$.`, r`Si $P$ est un état stable de $A$, alors $PA^n = P$ pour tout $n \ge 1$.`, r`Pour toute matrice stochastique $A$, la suite $P_0 A^n$ converge.`, r`Si tous les coefficients de $A$ sont strictement positifs, alors l'état stable de $A$ est unique.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Distribution après deux étapes`, prompt: r`Soit $A = \begin{pmatrix} 3/4 & 1/4 \\ 1/3 & 2/3 \end{pmatrix}$ et $P_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$. On pose $P_n = P_0 A^n$. Donner la première coordonnée de $P_2$.`, type: "numeric", answer: { type: "numeric", value: 0.6458333333333334 }, difficulty: 3 },
+    { title: r`État stable d'une chaîne à trois états`, prompt: r`Soit $A = \begin{pmatrix} 1/2 & 1/2 & 0 \\ 1/4 & 1/2 & 1/4 \\ 0 & 1/3 & 2/3 \end{pmatrix}$. Donner la deuxième coordonnée de l'état stable $P = \begin{pmatrix} x & y & z \end{pmatrix}$ de $A$.`, type: "numeric", answer: { type: "numeric", value: 0.4444444444444444 }, difficulty: 3 },
+    { title: r`Rang d'une approximation de l'état stable`, prompt: r`Soit $A = \begin{pmatrix} 1/3 & 2/3 \\ 1/4 & 3/4 \end{pmatrix}$ et $P_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$. On pose $P_n = P_0 A^n$ et on note $x_n$ la première coordonnée de $P_n$. Déterminer le plus petit entier $n \ge 0$ tel que $\left|x_n - \frac{3}{11}\right| < 10^{-4}$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Écart à l'état stable`, prompt: r`Soit $A = \begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$ une matrice stochastique avec $a,b \in ]0\,;\,1[$, et $P_*$ son état stable. Pour une matrice ligne de probabilité $P_0$, on pose $P_n = P_0 A^n$. À quoi est égal $P_n - P_*$ ?`, type: "qcm", options: [r`$(1-a-b)^n (P_0 - P_*)$`, r`$(a+b-1)^n (P_0 - P_*)$`, r`$(1-a-b)(P_0 - P_*)$`, r`$(a+b)^n (P_0 - P_*)$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Valeurs propres d'une matrice stochastique`, prompt: r`Cocher les affirmations vraies.`, type: "multi", options: [r`Les valeurs propres d'une matrice stochastique sont toutes de module inférieur ou égal à $1$.`, r`La valeur propre $1$ est toujours valeur propre d'une matrice stochastique.`, r`Une matrice stochastique est toujours inversible.`, r`Si $A$ est stochastique et $\lambda \neq 1$ est valeur propre de $A$, alors $|\lambda| < 1$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Marche aléatoire symétrique sur trois états`, prompt: r`Soit $A = \begin{pmatrix} 1/2 & 1/4 & 1/4 \\ 1/4 & 1/2 & 1/4 \\ 1/4 & 1/4 & 1/2 \end{pmatrix}$ et $P_0 = \begin{pmatrix} 1 & 0 & 0 \end{pmatrix}$. On pose $P_n = P_0 A^n$. Donner la première coordonnée de $P_3$.`, type: "numeric", answer: { type: "numeric", value: 0.34375 }, difficulty: 4 },
+    { title: r`Vitesse fine de convergence`, prompt: r`Soit $A = \begin{pmatrix} 3/5 & 2/5 \\ 1/2 & 1/2 \end{pmatrix}$ et $P_0 = \begin{pmatrix} 0 & 1 \end{pmatrix}$. On pose $P_n = P_0 A^n$ et on note $x_n$ la première coordonnée de $P_n$. Calculer $\lim\limits_{n \to +\infty} 10^n\left(\frac{5}{9} - x_n\right)$.`, type: "numeric", answer: { type: "numeric", value: 0.5555555555555556 }, difficulty: 4 },
   ],
   "exp-matrices-p11-s0": [
     { title: r`Taille de la matrice produit`, prompt: r`Soient $A\in\mathcal{M}_{3,2}(\mathbb{R})$ et $B\in\mathcal{M}_{2,4}(\mathbb{R})$. À quel ensemble appartient la matrice $AB$ ?`, type: "qcm", options: [r`$\mathcal{M}_{2,3}(\mathbb{R})$`, r`$\mathcal{M}_{3,4}(\mathbb{R})$`, r`$\mathcal{M}_{4,3}(\mathbb{R})$`, r`$\mathcal{M}_{2,2}(\mathbb{R})$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -9022,217 +9022,256 @@ Pour $n = 5$, $3^5 = 243$, donc le coefficient en ligne 1, colonne 2 vaut $2 - 2
 > **Conclusion.** Le coefficient demandé est $\boxed{-484}$.`,
   ],
   "exp-matrices-p10-s4": [
-    r`**Étape 1 — Relire la définition.**
-Une matrice $A=(a_{ij})$ est stochastique si tous ses coefficients sont positifs ou nuls et si la somme des coefficients de chacune de ses lignes vaut $1$ : $\sum_j a_{ij}=1$ pour tout $i$.
+    r`**Étape 1 — Vérifier les coefficients.**
+Les quatre coefficients de $A$ sont positifs ou nuls : $\frac{1}{3}$, $\frac{2}{3}$, $\frac{1}{4}$ et $\frac{3}{4}$.
 
-**Étape 2 — Tester chaque matrice.**
-Pour C, la première ligne donne $0{,}2+0{,}8=1$ et la deuxième $0{,}5+0{,}5=1$, tous les coefficients étant positifs : C convient. Pour A, la deuxième ligne donne $0{,}5+0{,}6=1{,}1\neq 1$. Pour B, la première ligne donne $0{,}2+0{,}5=0{,}7\neq 1$ (ce sont les colonnes qui somment à $1$). Pour D, la première ligne donne $0{,}3+0{,}8=1{,}1\neq 1$.
+**Étape 2 — Vérifier les sommes des lignes.**
+La première ligne a pour somme $\frac{1}{3} + \frac{2}{3} = 1$. La deuxième ligne a pour somme $\frac{1}{4} + \frac{3}{4} = 1$. Chaque ligne est donc de somme $1$.
 
 **Étape 3 — Conclure.**
-Seule la matrice C vérifie les deux conditions.
+La définition d'une matrice stochastique est satisfaite. Attention, les colonnes ne sont pas de somme $1$ (elles valent $\frac{7}{12}$ et $\frac{17}{12}$), mais ce n'est pas ce que demande la définition.
 
-> **Conclusion.** La bonne réponse est la proposition C : « $\begin{pmatrix} 0.2 & 0.8 \\ 0.5 & 0.5 \end{pmatrix}$ ».`,
+> **Conclusion.** La réponse est « oui » : la matrice $A$ est stochastique.`,
     r`**Étape 1 — Écrire le produit.**
-On a $PA=\begin{pmatrix} 1/2 & 1/2 \end{pmatrix}\begin{pmatrix} 1/2 & 1/2 \\ 1/4 & 3/4 \end{pmatrix}$. Le coefficient $(1\,;\,1)$ est la ligne de $P$ multipliée par la première colonne de $A$.
+Pour une matrice ligne $P = \begin{pmatrix} p_1 & p_2 \end{pmatrix}$ et une matrice $A = (a_{ij})$, le premier coefficient de $PA$ est
+$$(PA)_1 = p_1 a_{11} + p_2 a_{21}.$$
 
 **Étape 2 — Calculer.**
-$$(PA)_{11}=\frac12\times\frac12+\frac12\times\frac14=\frac14+\frac18=\frac{3}{8}=0{,}375.$$
+Ici $p_1 = \frac{3}{4}$, $p_2 = \frac{1}{4}$, $a_{11} = \frac{2}{3}$ et $a_{21} = \frac{1}{2}$, donc
+$$(PA)_1 = \frac{3}{4} \times \frac{2}{3} + \frac{1}{4} \times \frac{1}{2} = \frac{1}{2} + \frac{1}{8} = \frac{5}{8} = 0{,}625.$$
 
-**Étape 3 — Contrôler la distribution obtenue.**
-Le deuxième coefficient vaut $\frac12\times\frac12+\frac12\times\frac34=\frac14+\frac38=\frac58$, et $\frac38+\frac58=1$ : $PA$ est bien une distribution. Le coefficient demandé est $0{,}375$.
+**Étape 3 — Contrôler.**
+Le second coefficient vaut $\frac{3}{4} \times \frac{1}{3} + \frac{1}{4} \times \frac{1}{2} = \frac{1}{4} + \frac{1}{8} = \frac{3}{8}$, et $\frac{5}{8} + \frac{3}{8} = 1$ : on obtient bien une matrice ligne de probabilité.
 
-> **Conclusion.** Le coefficient $(1\,;\,1)$ de $PA$ vaut $\boxed{0.375}$.`,
-    r`**Étape 1 — Relire la définition.**
-Par définition, une matrice $A=(a_{ij})$ d'ordre $r$ est stochastique lorsque $a_{ij}\geq 0$ pour tous $i,j$ et $\sum_{j=1}^{r} a_{ij}=1$ pour tout $i$.
-
-**Étape 2 — Interpréter.**
-Chaque ligne de $A$ est donc une distribution de probabilité sur l'ensemble $\{1,\dots,r\}$ : ses coefficients sont positifs et leur somme vaut $1$. La condition sur les lignes est exactement celle de l'énoncé. Par exemple, pour $A=\begin{pmatrix} 1/2 & 1/2 \\ 1/3 & 2/3 \end{pmatrix}$, la première ligne somme à $1$ et la deuxième aussi.
-
-**Étape 3 — Conclure.**
-La condition $\sum_j a_{ij}=1$ pour tout $i$ est précisément la seconde condition de la définition : l'affirmation est vraie.
-
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Calculer le premier coefficient de $PA$.**
-Avec $P=\begin{pmatrix} p & 1-p \end{pmatrix}$ et $A=\begin{pmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{pmatrix}$,
-$$(PA)_1=\frac23p+\frac13(1-p)=\frac{p}{3}+\frac13.$$
-
-**Étape 2 — Imposer $PA=P$ sur le premier coefficient.**
-On résout $\frac{p}{3}+\frac13=p$, soit $\frac13=\frac{2p}{3}$, d'où $p=\frac12$. La distribution stable est donc $P=\begin{pmatrix} 1/2 & 1/2 \end{pmatrix}$.
-
-**Étape 3 — Vérifier.**
-$\begin{pmatrix} 1/2 & 1/2 \end{pmatrix}A=\begin{pmatrix} 1/3+1/6 & 1/6+1/3 \end{pmatrix}=\begin{pmatrix} 1/2 & 1/2 \end{pmatrix}$. Le coefficient demandé est $p=0{,}5$.
-
-> **Conclusion.** On obtient $p=\boxed{0.5}$.`,
-    r`**Étape 1 — Montrer que $PA$ est une distribution.**
-Notons $P=(p_1\ \cdots\ p_r)$ avec $p_i\geq 0$ et $\sum_i p_i=1$, et $A=(a_{ij})$ stochastique. Alors $(PA)_j=\sum_i p_i a_{ij}\geq 0$. De plus,
-$$\sum_j (PA)_j=\sum_i p_i\left(\sum_j a_{ij}\right)=\sum_i p_i=1.$$
-Donc $PA$ est une distribution de probabilité : A est vraie.
-
-**Étape 2 — Écarter B et D.**
-D'après ce qui précède la somme des coefficients vaut $1$, pas $2$ : B est fausse. $P$ et $A$ sont des matrices lignes ou carrées, $PA$ est une matrice ligne et non une matrice colonne : D est fausse.
-
-**Étape 3 — Écarter C.**
-$PA$ n'est pas nécessairement égale à $P$ : c'est précisément la définition d'un état stable, qui n'est pas vérifiée par une distribution $P$ quelconque. C est fausse.
-
-> **Conclusion.** La bonne réponse est la proposition A : « c'est une distribution de probabilité. ».`,
-    r`**Étape 1 — Calculer $P_1$.**
-$P_1=P_0A=\begin{pmatrix} 1 & 0 \end{pmatrix}\begin{pmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{pmatrix}=\begin{pmatrix} 2/3 & 1/3 \end{pmatrix}$.
-
-**Étape 2 — Calculer $P_2$.**
-$$P_2=P_1A=\begin{pmatrix} \frac23 & \frac13 \end{pmatrix}\begin{pmatrix} \frac23 & \frac13 \\ \frac13 & \frac23 \end{pmatrix}=\begin{pmatrix} \frac49+\frac19 & \frac29+\frac29 \end{pmatrix}=\begin{pmatrix} \frac59 & \frac49 \end{pmatrix}.$$
-
-**Étape 3 — Conclure.**
-Le coefficient $(1\,;\,1)$ de $P_2$ vaut $\frac59$. On vérifie que la somme des coefficients vaut $1$ et que la suite se rapproche de l'état stable $\begin{pmatrix} 1/2 & 1/2 \end{pmatrix}$.
-
-> **Conclusion.** Le coefficient $(1\,;\,1)$ de $P_2$ vaut $\boxed{\frac{5}{9}}$.`,
-    r`**Étape 1 — Écrire la condition $PA=P$.**
-Pour $P=\begin{pmatrix} p & 1-p \end{pmatrix}$ et $A=\begin{pmatrix} 3/4 & 1/4 \\ 1/2 & 1/2 \end{pmatrix}$,
-$$(PA)_1=\frac34p+\frac12(1-p)=\frac{p}{4}+\frac12.$$
+> **Conclusion.** Le coefficient demandé est $\boxed{\frac{5}{8}}$.`,
+    r`**Étape 1 — Poser l'état stable.**
+On cherche $P = \begin{pmatrix} x & 1-x \end{pmatrix}$ tel que $PA = P$. Le premier coefficient de $PA$ vaut
+$$x \times \frac{3}{4} + (1-x) \times \frac{1}{2} = \frac{x}{4} + \frac{1}{2}.$$
+La condition $PA = P$ donne donc $\frac{x}{4} + \frac{1}{2} = x$.
 
 **Étape 2 — Résoudre.**
-La condition $PA=P$ donne sur le premier coefficient $\frac{p}{4}+\frac12=p$, soit $\frac12=\frac{3p}{4}$, d'où $p=\frac23$ et $1-p=\frac13$.
+On obtient $\frac{3x}{4} = \frac{1}{2}$, soit $x = \frac{2}{3}$. Ainsi
+$$P = \begin{pmatrix} \frac{2}{3} & \frac{1}{3} \end{pmatrix},$$
+ce qui correspond à la proposition D.
 
-**Étape 3 — Vérifier et écarter les autres propositions.**
-$\begin{pmatrix} 2/3 & 1/3 \end{pmatrix}A=\begin{pmatrix} 1/2+1/6 & 1/6+1/6 \end{pmatrix}=\begin{pmatrix} 2/3 & 1/3 \end{pmatrix}$. A et B ne vérifient pas $PA=P$ ; C est la première ligne de $A$, qui n'est pas stable. La bonne réponse est D.
+**Étape 3 — Vérifier et éliminer les autres propositions.**
+Le calcul direct donne $\begin{pmatrix} 2/3 & 1/3 \end{pmatrix}A = \begin{pmatrix} 1/2 + 1/6 & 1/6 + 1/6 \end{pmatrix} = \begin{pmatrix} 2/3 & 1/3 \end{pmatrix}$. La proposition A donne $\frac{5}{8} \neq \frac{1}{2}$, la proposition B donne $\frac{5}{12} \neq \frac{1}{3}$ et la proposition C donne $\frac{11}{16} \neq \frac{3}{4}$.
 
-> **Conclusion.** La bonne réponse est la proposition D : « $\left(\dfrac{2}{3}\ \ \dfrac{1}{3}\right)$ ».`,
-    r`**Étape 1 — Écrire le premier coefficient de $PA$.**
-Pour $P=\begin{pmatrix} p & 1-p \end{pmatrix}$ et $A=\begin{pmatrix} 1/3 & 2/3 \\ 1/2 & 1/2 \end{pmatrix}$,
-$$(PA)_1=\frac{p}{3}+\frac12(1-p)=\frac12-\frac{p}{6}.$$
+> **Conclusion.** La bonne réponse est la proposition D : « $\begin{pmatrix} 2/3 & 1/3 \end{pmatrix}$ ».`,
+    r`**Étape 1 — Écrire la condition sur la troisième ligne.**
+Pour que $A$ soit stochastique, chaque ligne doit être de somme $1$. La troisième ligne donne
+$$x + \frac{1}{2} + \frac{1}{4} = 1, \qquad \text{soit} \qquad x + \frac{3}{4} = 1, \qquad \text{d'où} \qquad x = \frac{1}{4}.$$
+C'est la proposition A.
 
-**Étape 2 — Résoudre $PA=P$.**
-On impose $\frac12-\frac{p}{6}=p$, soit $\frac12=\frac{7p}{6}$, d'où $p=\frac{3}{7}$ et $1-p=\frac{4}{7}$.
+**Étape 2 — Vérifier les autres lignes.**
+La première ligne a pour somme $\frac{1}{2} + \frac{1}{4} + \frac{1}{4} = 1$ et la deuxième $\frac{1}{3} + \frac{1}{3} + \frac{1}{3} = 1$. Tous les coefficients sont positifs ou nuls, donc $A$ est bien stochastique pour $x = \frac{1}{4}$.
 
-**Étape 3 — Vérifier.**
-$\begin{pmatrix} 3/7 & 4/7 \end{pmatrix}A=\begin{pmatrix} \frac17+\frac27 & \frac27+\frac27 \end{pmatrix}=\begin{pmatrix} \frac37 & \frac47 \end{pmatrix}$. L'état stable est bien $\begin{pmatrix} 3/7 & 4/7 \end{pmatrix}$.
+**Étape 3 — Éliminer les distracteurs.**
+Avec $x = \frac{1}{2}$, la troisième ligne aurait pour somme $\frac{5}{4}$ ; avec $x = \frac{3}{4}$, elle vaudrait $\frac{3}{2}$ ; avec $x = \frac{1}{3}$, elle vaudrait $\frac{13}{12}$. Seule la valeur $\frac{1}{4}$ convient.
 
-> **Conclusion.** On obtient $p=\boxed{\frac{3}{7}}$.`,
-    r`**Étape 1 — Tester A et C.**
-A : la première ligne donne $1/2+1/2=1$, la deuxième $0+1=1$, tous les coefficients sont positifs ou nuls : A est stochastique. C : $0{,}1+0{,}9=1$ et $0{,}6+0{,}4=1$, coefficients positifs : C est stochastique.
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac{1}{4}$ ».`,
+    r`**Étape 1 — Repérer le coefficient à calculer.**
+Le deuxième coefficient de $PA$ vaut
+$$(PA)_2 = p_1 a_{12} + p_2 a_{22}.$$
+Ici $p_1 = \frac{2}{5}$, $p_2 = \frac{3}{5}$, $a_{12} = \frac{1}{2}$ et $a_{22} = \frac{2}{3}$.
 
-**Étape 2 — Tester B.**
-B : la première ligne somme à $1$, mais la deuxième vaut $1/2-1/2=0\neq 1$, et elle contient un coefficient négatif $-1/2$. B n'est pas stochastique.
+**Étape 2 — Calculer.**
+$$(PA)_2 = \frac{2}{5} \times \frac{1}{2} + \frac{3}{5} \times \frac{2}{3} = \frac{1}{5} + \frac{2}{5} = \frac{3}{5} = 0{,}6.$$
 
-**Étape 3 — Tester D.**
-D : chaque ligne somme à $1/2+1/2=1$ et les coefficients sont positifs ou nuls : D est stochastique.
+**Étape 3 — Contrôler le résultat.**
+Le premier coefficient vaut $\frac{2}{5} \times \frac{1}{2} + \frac{3}{5} \times \frac{1}{3} = \frac{1}{5} + \frac{1}{5} = \frac{2}{5}$, et la somme des deux coefficients est bien $\frac{2}{5} + \frac{3}{5} = 1$.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $\begin{pmatrix} 1/2 & 1/2 \\ 0 & 1 \end{pmatrix}$ », la proposition C : « $\begin{pmatrix} 0.1 & 0.9 \\ 0.6 & 0.4 \end{pmatrix}$ » et la proposition D : « $\begin{pmatrix} 1/2 & 1/2 \\ 1/2 & 1/2 \end{pmatrix}$ ».`,
-    r`**Étape 1 — Calculer $P_1$.**
-$P_1=P_0A=\begin{pmatrix} 1 & 0 \end{pmatrix}\begin{pmatrix} 3/4 & 1/4 \\ 1/2 & 1/2 \end{pmatrix}=\begin{pmatrix} 3/4 & 1/4 \end{pmatrix}$.
-
-**Étape 2 — Calculer $P_2$.**
-Le coefficient $(1\,;\,1)$ de $P_2=P_1A$ est
-$$(P_2)_1=\frac34\times\frac34+\frac14\times\frac12=\frac{9}{16}+\frac18=\frac{9}{16}+\frac{2}{16}=\frac{11}{16}.$$
-
-**Étape 3 — Conclure.**
-On obtient $\frac{11}{16}=0{,}6875$, qui est plus proche de l'état stable $p=\frac23$ que $p_1=\frac34$, conformément à la convergence attendue.
-
-> **Conclusion.** Le coefficient $(1\,;\,1)$ de $P_2$ vaut $\boxed{0.6875}$.`,
-    r`**Étape 1 — Écrire la condition de stabilité.**
-Pour $P=\begin{pmatrix} p & 1-p \end{pmatrix}$ et $A=\begin{pmatrix} 1/2 & 1/2 \\ 1/3 & 2/3 \end{pmatrix}$,
-$$(PA)_1=\frac12p+\frac13(1-p)=\frac{p}{6}+\frac13.$$
+> **Conclusion.** Le coefficient demandé est $\boxed{\frac{3}{5}}$.`,
+    r`**Étape 1 — Écrire l'équation de l'état stable.**
+Posons $P = \begin{pmatrix} x & 1-x \end{pmatrix}$. Le premier coefficient de $PA$ vaut
+$$x \times \frac{4}{5} + (1-x) \times \frac{3}{10} = \frac{x}{2} + \frac{3}{10}.$$
+La condition $PA = P$ donne $\frac{x}{2} + \frac{3}{10} = x$.
 
 **Étape 2 — Résoudre.**
-On impose $\frac{p}{6}+\frac13=p$, soit $\frac13=\frac{5p}{6}$, donc $p=\frac{2}{5}=0{,}4$ et $1-p=\frac35$.
+On obtient $\frac{x}{2} = \frac{3}{10}$, donc $x = \frac{3}{5}$. La deuxième coordonnée de l'état stable est donc $1 - x = \frac{2}{5} = 0{,}4$.
 
 **Étape 3 — Vérifier.**
-$\begin{pmatrix} 2/5 & 3/5 \end{pmatrix}A=\begin{pmatrix} \frac15+\frac15 & \frac15+\frac25 \end{pmatrix}=\begin{pmatrix} \frac25 & \frac35 \end{pmatrix}$. L'état stable est bien $\begin{pmatrix} 2/5 & 3/5 \end{pmatrix}$.
+On contrôle que $\begin{pmatrix} 3/5 & 2/5 \end{pmatrix}A$ a pour premier coefficient $\frac{3}{5} \times \frac{4}{5} + \frac{2}{5} \times \frac{3}{10} = \frac{12}{25} + \frac{3}{25} = \frac{3}{5}$ et pour second coefficient $\frac{3}{5} \times \frac{1}{5} + \frac{2}{5} \times \frac{7}{10} = \frac{3}{25} + \frac{7}{25} = \frac{2}{5}$. L'état stable est bien $\begin{pmatrix} 3/5 & 2/5 \end{pmatrix}$.
 
-> **Conclusion.** On obtient $p=\boxed{0.4}$.`,
-    r`**Étape 1 — Établir la relation de récurrence.**
-Comme $P_{n+1}=P_nA$, le premier coefficient vérifie
-$$p_{n+1}=\frac34p_n+\frac12(1-p_n)=\frac14p_n+\frac12.$$
+> **Conclusion.** La deuxième coordonnée de l'état stable est $\boxed{\frac{2}{5}}$.`,
+    r`**Étape 1 — Vérifier que le produit est défini.**
+Si $A$ est une matrice carrée d'ordre $n$ et $P$ une matrice ligne $1 \times n$, le produit $PA$ est une matrice ligne $1 \times n$ : il est toujours défini.
 
-**Étape 2 — Retrancher l'état stable.**
-L'état stable est $p=\frac23$, car $\frac14p+\frac12=p$ donne $p=\frac23$. Alors
-$$p_{n+1}-\frac23=\frac14p_n+\frac12-\frac23=\frac14\left(p_n-\frac23\right).$$
-La suite $(p_n-\frac23)$ est donc géométrique de raison $\frac14$, d'où $p_n-\frac23=\left(\frac14\right)^n\left(p_0-\frac23\right)$.
+**Étape 2 — Montrer que $PA$ est une matrice de probabilité.**
+Pour tout $j$, $(PA)_j = \sum_{i=1}^{n} p_i a_{ij}$. Chaque terme est positif ou nul, car $p_i \ge 0$ et $a_{ij} \ge 0$, donc $(PA)_j \ge 0$. De plus,
+$$\sum_{j=1}^{n} (PA)_j = \sum_{i=1}^{n} p_i \left(\sum_{j=1}^{n} a_{ij}\right) = \sum_{i=1}^{n} p_i \times 1 = 1.$$
+Ainsi $PA$ est une matrice ligne à coefficients positifs ou nuls de somme $1$ : c'est la proposition B.
 
-**Étape 3 — Utiliser $p_0=0$ et conclure.**
-Comme $p_0=0$, on a $p_0-\frac23=-\frac23$, donc $p_n-\frac23=-\frac23\left(\frac14\right)^n$. C'est la proposition B ; A a le mauvais signe, C oublie le facteur $-\frac23$ et D utilise la mauvaise raison $\frac12$.
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse : $PA$ a le type ligne et non colonne. C est fausse : le produit est toujours défini. D est fausse : avec $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ et $P = \begin{pmatrix} 1 & 0 \end{pmatrix}$, on obtient $PA = \begin{pmatrix} 0 & 1 \end{pmatrix} \neq P$.
 
-> **Conclusion.** La bonne réponse est la proposition B : « $p_n-\dfrac{2}{3}=-\dfrac{2}{3}\left(\dfrac{1}{4}\right)^n$ ».`,
-    r`**Étape 1 — Traduire l'inégalité.**
-On a $p_n-\frac23=-\frac23\left(\frac14\right)^n$, donc $\lvert p_n-\frac23\rvert=\frac23\left(\frac14\right)^n$. On cherche le plus petit $n$ tel que $\frac23\left(\frac14\right)^n<10^{-3}$, soit $\left(\frac14\right)^n<1{,}5\times10^{-3}$.
+> **Conclusion.** La bonne réponse est la proposition B : « $PA$ est une matrice ligne à coefficients positifs ou nuls et de somme $1$. ».`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Soient $A$ et $B$ stochastiques. Alors $(AB)_{ij} = \sum_k a_{ik} b_{kj} \ge 0$, et la somme de la ligne $i$ de $AB$ vaut
+$$\sum_j (AB)_{ij} = \sum_k a_{ik} \left(\sum_j b_{kj}\right) = \sum_k a_{ik} = 1.$$
+Donc $AB$ est stochastique : A est vraie.
 
-**Étape 2 — Tester les valeurs de $n$.**
-Pour $n=4$ : $\frac23\times\frac{1}{256}=\frac{2}{768}\approx 2{,}6\times10^{-3}>10^{-3}$. Pour $n=5$ : $\frac23\times\frac{1}{1024}=\frac{2}{3072}\approx 6{,}5\times10^{-4}<10^{-3}$.
+**Étape 2 — Vérifier B et D.**
+B : les coefficients de $A$ sont positifs ou nuls et leur somme sur chaque ligne vaut $1$, donc chacun est inférieur ou égal à $1$. D : si $PA = P$, alors $PA^2 = (PA)A = PA = P$, et une récurrence donne $PA^k = P$ pour tout $k \ge 1$. B et D sont vraies.
 
-**Étape 3 — Conclure.**
-La condition est vérifiée pour $n=5$ mais pas pour $n=4$ : le plus petit entier convenable est $n=5$.
+**Étape 3 — Réfuter C.**
+La matrice identité $I_2$ est stochastique, mais tout $P = \begin{pmatrix} x & 1-x \end{pmatrix}$ vérifie $P I_2 = P$ : l'état stable n'est pas unique. De même, la matrice $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ admet une infinité d'états stables. C est fausse.
 
-> **Conclusion.** Le plus petit entier cherché est $\boxed{5}$.`,
-    r`**Étape 1 — Vérifier A et B.**
-Les lignes de $A=\begin{pmatrix} 2/3 & 1/3 \\ 1/3 & 2/3 \end{pmatrix}$ somment à $1$ et ses coefficients sont positifs : A est stochastique. Pour $P=\begin{pmatrix} 1/2 & 1/2 \end{pmatrix}$, $PA=\begin{pmatrix} \frac13+\frac16 & \frac16+\frac13 \end{pmatrix}=\begin{pmatrix} 1/2 & 1/2 \end{pmatrix}$ : B est vraie.
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $A$ et $B$ sont stochastiques, alors $AB$ est stochastique. », la proposition B : « Si $A$ est stochastique, tous ses coefficients sont dans $[0\,;\,1]$. » et la proposition D : « Si $PA = P$, alors $PA^n = P$ pour tout $n \ge 1$. ».`,
+    r`**Étape 1 — Calculer $PA$.**
+On a
+$$PA = \begin{pmatrix} \frac{1}{2} & \frac{1}{2} \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} \frac{1}{2} \times 0 + \frac{1}{2} \times 1 & \frac{1}{2} \times 1 + \frac{1}{2} \times 0 \end{pmatrix} = \begin{pmatrix} \frac{1}{2} & \frac{1}{2} \end{pmatrix}.$$
 
-**Étape 2 — Vérifier C.**
-$\operatorname{tr}A=\frac43$ et $\det A=\frac49-\frac19=\frac13$. Les valeurs propres $\lambda_1,\lambda_2$ vérifient $\lambda_1+\lambda_2=\frac43$ et $\lambda_1\lambda_2=\frac13$ : ce sont $1$ et $\frac13$. C est vraie.
+**Étape 2 — Comparer à $P$.**
+On obtient $PA = P$. La matrice ligne $P$ est donc bien stable par $A$.
 
-**Étape 3 — Écarter D.**
-Avec $P_0=\begin{pmatrix} 1 & 0 \end{pmatrix}$, on obtient $P_1=\begin{pmatrix} 2/3 & 1/3 \end{pmatrix}$, et non $\begin{pmatrix} 1/3 & 2/3 \end{pmatrix}$ : D est fausse.
+**Étape 3 — Interpréter.**
+La matrice $A$ échange les deux états à chaque étape. La distribution uniforme $\begin{pmatrix} 1/2 & 1/2 \end{pmatrix}$ reste inchangée par cet échange : c'est un état stable. Il n'est pas unique ici, puisque tout $\begin{pmatrix} x & 1-x \end{pmatrix}$ est stable par $A$.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « $A$ est une matrice stochastique. », la proposition B : « $\left(\dfrac{1}{2}\ \ \dfrac{1}{2}\right)$ est l'état stable de $A$. » et la proposition C : « Les valeurs propres de $A$ sont $1$ et $\dfrac{1}{3}$. ».`,
-    r`**Étape 1 — Calculer $P_1$ et $P_2$.**
-$P_1=\begin{pmatrix} 2/3 & 1/3 \end{pmatrix}$. Puis $P_2=\begin{pmatrix} \frac23 & \frac13 \end{pmatrix}A=\begin{pmatrix} \frac49+\frac19 & \frac29+\frac29 \end{pmatrix}=\begin{pmatrix} 5/9 & 4/9 \end{pmatrix}$.
+> **Conclusion.** La réponse est « oui » : on a $PA = P$.`,
+    r`**Étape 1 — Identifier l'état stable.**
+Pour $A = \begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$ avec $a = \frac{1}{2}$ et $b = \frac{1}{4}$, l'état stable est
+$$P_* = \begin{pmatrix} \frac{b}{a+b} & \frac{a}{a+b} \end{pmatrix} = \begin{pmatrix} \frac{1/4}{3/4} & \frac{1/2}{3/4} \end{pmatrix} = \begin{pmatrix} \frac{1}{3} & \frac{2}{3} \end{pmatrix}.$$
+La seconde valeur propre est $\lambda = 1 - a - b = \frac{1}{4}$.
 
-**Étape 2 — Calculer $P_3$.**
-$$P_3=P_2A=\begin{pmatrix} \frac59 & \frac49 \end{pmatrix}\begin{pmatrix} \frac23 & \frac13 \\ \frac13 & \frac23 \end{pmatrix}=\begin{pmatrix} \frac{10}{27}+\frac{4}{27} & \frac{5}{27}+\frac{8}{27} \end{pmatrix}=\begin{pmatrix} \frac{14}{27} & \frac{13}{27} \end{pmatrix}.$$
+**Étape 2 — Exprimer l'écart.**
+La première coordonnée vérifie $x_{n+1} = \frac{1}{4}x_n + \frac{1}{4}$, d'où $x_{n+1} - \frac{1}{3} = \frac{1}{4}\left(x_n - \frac{1}{3}\right)$. Comme $x_0 = 1$,
+$$x_n - \frac{1}{3} = \left(\frac{1}{4}\right)^n\left(1 - \frac{1}{3}\right) = \frac{2}{3}\left(\frac{1}{4}\right)^n.$$
 
-**Étape 3 — Conclure.**
-Le coefficient $(1\,;\,1)$ de $P_3$ vaut $\frac{14}{27}$. On peut le retrouver par la formule $p_n=\frac12+\frac12\left(\frac13\right)^n$, qui pour $n=3$ donne $\frac12+\frac{1}{54}=\frac{14}{27}$.
+**Étape 3 — Passer à la limite.**
+Comme $0 < \frac{1}{4} < 1$, on a $\left(\frac{1}{4}\right)^n \to 0$ quand $n \to +\infty$, donc $x_n \to \frac{1}{3}$. Contrôle : $x_0 = 1$, $x_1 = \frac{1}{2}$, $x_2 = \frac{3}{8}$, et la suite se rapproche bien de $\frac{1}{3}$.
 
-> **Conclusion.** Le coefficient $(1\,;\,1)$ de $P_3$ vaut $\boxed{\frac{14}{27}}$.`,
-    r`**Étape 1 — Passer en colonnes.**
-Dans cette convention, $B=A^{\mathsf{T}}$ a ses colonnes de somme $1$ et l'évolution s'écrit $P_{n+1}=BP_n$ avec des matrices colonnes $P_n$.
+> **Conclusion.** La limite demandée est $\boxed{\frac{1}{3}}$, c'est-à-dire $1/3$.`,
+    r`**Étape 1 — Écrire la récurrence de la première coordonnée.**
+Posons $P_n = \begin{pmatrix} x_n & 1-x_n \end{pmatrix}$. Alors
+$$x_{n+1} = \frac{5}{8}x_n + \frac{1}{4}(1-x_n) = \frac{3}{8}x_n + \frac{1}{4}.$$
 
-**Étape 2 — Écrire la condition de stabilité.**
-Un état stable est une distribution $P$ telle que $P_{n+1}=P_n$ pour tout $n$, c'est-à-dire $BP=P$.
+**Étape 2 — Identifier l'état stable et le facteur $\lambda$.**
+Le point fixe $x_*$ vérifie $x_* = \frac{3}{8}x_* + \frac{1}{4}$, donc $\frac{5}{8}x_* = \frac{1}{4}$ et $x_* = \frac{2}{5}$. On en déduit
+$$x_{n+1} - \frac{2}{5} = \frac{3}{8}\left(x_n - \frac{2}{5}\right).$$
+Ainsi $\lambda = \frac{3}{8} = 0{,}375$. On peut aussi remarquer que la seconde valeur propre de $A$ est $\lambda = \operatorname{tr}(A) - 1 = \frac{5}{8} + \frac{3}{4} - 1 = \frac{3}{8}$.
 
-**Étape 3 — Écarter les autres propositions.**
-A et B utilisent la matrice $A$ sans transposée avec des colonnes, ce qui mélange les conventions ; C est une égalité entre matrices de tailles différentes ($B$ est carrée, $P$ est une colonne). La bonne réponse est D.
+**Étape 3 — Vérifier.**
+Pour $n = 0$, $x_0 = 1$ et $x_1 = \frac{5}{8}$. D'une part $x_1 - \frac{2}{5} = \frac{25}{40} - \frac{16}{40} = \frac{9}{40}$ ; d'autre part $\frac{3}{8}\left(1 - \frac{2}{5}\right) = \frac{3}{8} \times \frac{3}{5} = \frac{9}{40}$.
 
-> **Conclusion.** La bonne réponse est la proposition D : « $BP=P$ ».`,
-    r`**Étape 1 — Écrire la condition de stabilité.**
-Pour $P=\begin{pmatrix} p & 1-p \end{pmatrix}$ et $A=\begin{pmatrix} a & 1-a \\ b & 1-b \end{pmatrix}$,
-$$(PA)_1=ap+b(1-p)=b+(a-b)p.$$
+> **Conclusion.** Le facteur de convergence vaut $\boxed{\frac{3}{8}}$.`,
+    r`**Étape 1 — Calculer trace et déterminant.**
+Pour $A = \begin{pmatrix} 1/2 & 1/2 \\ 1/3 & 2/3 \end{pmatrix}$, on a
+$$\operatorname{tr}(A) = \frac{1}{2} + \frac{2}{3} = \frac{7}{6}, \qquad \det A = \frac{1}{2} \times \frac{2}{3} - \frac{1}{2} \times \frac{1}{3} = \frac{1}{3} - \frac{1}{6} = \frac{1}{6}.$$
 
-**Étape 2 — Résoudre en général.**
-La condition $PA=P$ donne $b+(a-b)p=p$, soit $b=(1-a+b)p$ et $p=\frac{b}{1-a+b}$.
+**Étape 2 — Écrire le polynôme caractéristique.**
+Les valeurs propres vérifient $\lambda^2 - \frac{7}{6}\lambda + \frac{1}{6} = 0$. Le réel $1$ est racine, donc l'autre racine $\lambda_2$ vérifie $1 \times \lambda_2 = \frac{1}{6}$ (produit des racines). Ainsi $\lambda_2 = \frac{1}{6}$ : c'est la proposition C.
 
-**Étape 3 — Appliquer avec $a=\frac14$ et $b=\frac23$.**
-Le dénominateur vaut $1-\frac14+\frac23=\frac34+\frac23=\frac{9}{12}+\frac{8}{12}=\frac{17}{12}$. Ainsi $p=\frac{2/3}{17/12}=\frac23\times\frac{12}{17}=\frac{8}{17}$. On vérifie que $p$ est bien compris entre $0$ et $1$.
+**Étape 3 — Contrôler et éliminer.**
+On a $(\lambda - 1)\left(\lambda - \frac{1}{6}\right) = \lambda^2 - \frac{7}{6}\lambda + \frac{1}{6}$, ce qui confirme les deux valeurs propres. Les propositions A ($\frac{5}{6}$), B ($\frac{1}{2}$) et D ($\frac{1}{3}$) ne sont pas racines du polynôme.
 
-> **Conclusion.** On obtient $p=\boxed{\frac{8}{17}}$.`,
-    r`**Étape 1 — Paramétrer une matrice stochastique $2\times 2$.**
-Toute matrice stochastique $2\times 2$ s'écrit $A=\begin{pmatrix} a & 1-a \\ b & 1-b \end{pmatrix}$ avec $0\leq a,b\leq 1$. Ses valeurs propres sont $1$ et $a-b$, car $\operatorname{tr}A=1+a-b$ et $\det A=a-b$.
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{1}{6}$ ».`,
+    r`**Étape 1 — Vérifier A et D.**
+Écrivons $A = \begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$ avec $a,b \in ]0\,;\,1[$. Son état stable est $P_* = \begin{pmatrix} \frac{b}{a+b} & \frac{a}{a+b} \end{pmatrix}$ et sa seconde valeur propre est $\lambda = 1-a-b$. Comme $0 < a+b < 2$, on a $-1 < \lambda < 1$. Un écart $E = P_0 - P_*$ a des coefficients de somme nulle, et le calcul donne $EA = \lambda E$, donc $P_n - P_* = \lambda^n(P_0 - P_*)$ tend vers $0$. La suite converge vers $P_*$, qui est unique : A et D sont vraies.
 
-**Étape 2 — Résoudre $PA=P$.**
-Pour $P=\begin{pmatrix} p & 1-p \end{pmatrix}$, on a $p_{n+1}=ap_n+b(1-p_n)=(a-b)p_n+b$. L'état stable vérifie $p=b+(a-b)p$, soit $p=\frac{b}{1-a+b}$ ; il est unique. Comme tous les coefficients de $A$ sont strictement positifs, $0<a<1$ et $0<b<1$.
+**Étape 2 — Vérifier B.**
+Si $PA = P$, alors $PA^2 = (PA)A = PA = P$, et une récurrence immédiate donne $PA^n = P$ pour tout $n \ge 1$. B est vraie.
 
-**Étape 3 — Établir la convergence.**
-En retranchant l'état stable : $p_{n+1}-p=(a-b)(p_n-p)$, donc $p_n-p=(a-b)^n(p_0-p)$. Or $a-b<1$ et $a-b>-1$ puisque $a<1$ et $b>0$ d'une part, $a>0$ et $b<1$ d'autre part. Ainsi $\lvert a-b\rvert<1$, donc $(a-b)^n\to 0$ et $P_n\to P$ pour toute distribution initiale.
+**Étape 3 — Réfuter C.**
+Pour $A = I_2$ et $P_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$, on a $P_n = P_0$ pour tout $n$ : la suite ne converge pas vers un état stable unique. De même, avec $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, la suite alterne entre $\begin{pmatrix} 1 & 0 \end{pmatrix}$ et $\begin{pmatrix} 0 & 1 \end{pmatrix}$ et ne converge pas. C est fausse.
 
-> **Conclusion.** La réponse est « vrai ».`,
-    r`**Étape 1 — Calculer les valeurs propres et la récurrence.**
-Pour $A=\begin{pmatrix} 3/4 & 1/4 \\ 1/2 & 1/2 \end{pmatrix}$, $\operatorname{tr}A=\frac54$ et $\det A=\frac38-\frac18=\frac14$, donc les valeurs propres sont $1$ et $\frac14$ : A est vraie. De plus $p_{n+1}=\frac34p_n+\frac12(1-p_n)=\frac14p_n+\frac12$.
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si tous les coefficients de $A$ sont strictement positifs, alors la suite $P_0 A^n$ converge vers l'état stable de $A$. », la proposition B : « Si $P$ est un état stable de $A$, alors $PA^n = P$ pour tout $n \ge 1$. » et la proposition D : « Si tous les coefficients de $A$ sont strictement positifs, alors l'état stable de $A$ est unique. ».`,
+    r`**Étape 1 — Calculer $P_1$.**
+On a $P_0 = \begin{pmatrix} 1 & 0 \end{pmatrix}$, donc $P_1$ est la première ligne de $A$ :
+$$P_1 = \begin{pmatrix} \frac{3}{4} & \frac{1}{4} \end{pmatrix}.$$
 
-**Étape 2 — Établir la formule explicite.**
-L'état stable vérifie $\frac14p+\frac12=p$, donc $p=\frac23$. Alors $p_{n+1}-\frac23=\frac14\left(p_n-\frac23\right)$, d'où $p_n-\frac23=\left(\frac14\right)^n\left(p_0-\frac23\right)$ : B est vraie.
+**Étape 2 — Calculer la première coordonnée de $P_2$.**
+$$(P_2)_1 = \frac{3}{4} \times \frac{3}{4} + \frac{1}{4} \times \frac{1}{3} = \frac{9}{16} + \frac{1}{12} = \frac{27}{48} + \frac{4}{48} = \frac{31}{48}.$$
+La seconde coordonnée vaut $\frac{3}{4} \times \frac{1}{4} + \frac{1}{4} \times \frac{2}{3} = \frac{3}{16} + \frac{1}{6} = \frac{9}{48} + \frac{8}{48} = \frac{17}{48}$, et $\frac{31}{48} + \frac{17}{48} = 1$.
 
-**Étape 3 — Conclure sur C et D.**
-Comme $0<\frac14<1$, on a $\left(\frac14\right)^n\to 0$, donc $P_n\to\begin{pmatrix} 2/3 & 1/3 \end{pmatrix}$ pour toute distribution initiale $P_0$ : C est vraie. La convergence est gouvernée par la valeur propre $\frac14$ et non $\frac12$ : D est fausse.
+**Étape 3 — Contrôler par la formule d'écart.**
+L'état stable est $P_* = \begin{pmatrix} \frac{4}{7} & \frac{3}{7} \end{pmatrix}$ et $\lambda = 1 - \frac{1}{4} - \frac{1}{3} = \frac{5}{12}$. Alors $(P_2)_1 = \frac{4}{7} + \left(\frac{5}{12}\right)^2\left(1 - \frac{4}{7}\right) = \frac{4}{7} + \frac{25}{144} \times \frac{3}{7} = \frac{4}{7} + \frac{25}{336} = \frac{192 + 25}{336} = \frac{217}{336} = \frac{31}{48}$.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Les valeurs propres de $A$ sont $1$ et $\dfrac{1}{4}$. », la proposition B : « Pour tout entier $n\geq 0$, $p_n-\dfrac{2}{3}=\left(\dfrac{1}{4}\right)^n\left(p_0-\dfrac{2}{3}\right)$. » et la proposition C : « Pour toute distribution initiale $P_0$, la suite $(P_n)$ converge vers $\left(\dfrac{2}{3}\ \ \dfrac{1}{3}\right)$. ».`,
-    r`**Étape 1 — Traduire l'inégalité.**
-On a $\lvert p_n-\frac12\rvert=\frac12\left(\frac13\right)^n=\frac{1}{2\times 3^n}$. On cherche le plus petit $n$ tel que $\frac{1}{2\times 3^n}<10^{-3}$, soit $3^n>500$.
+> **Conclusion.** La première coordonnée de $P_2$ est $\boxed{\frac{31}{48}}$.`,
+    r`**Étape 1 — Écrire les équations de stationnarité.**
+Soit $P = \begin{pmatrix} x & y & z \end{pmatrix}$ avec $x+y+z=1$. La condition $PA = P$ donne, pour la première colonne,
+$$\frac{1}{2}x + \frac{1}{4}y = x, \qquad \text{d'où} \qquad y = 2x.$$
+Pour la troisième colonne,
+$$\frac{1}{4}y + \frac{2}{3}z = z, \qquad \text{d'où} \qquad z = \frac{3}{4}y = \frac{3}{2}x.$$
 
-**Étape 2 — Tester les puissances de $3$.**
-$3^5=243$ donne $\frac{1}{486}\approx 2{,}1\times10^{-3}>10^{-3}$ : $n=5$ ne convient pas. $3^6=729$ donne $\frac{1}{1458}\approx 6{,}9\times10^{-4}<10^{-3}$ : $n=6$ convient.
+**Étape 2 — Utiliser la somme des coefficients.**
+On a $x + y + z = x + 2x + \frac{3}{2}x = \frac{9}{2}x = 1$, donc $x = \frac{2}{9}$, $y = \frac{4}{9}$ et $z = \frac{1}{3}$.
 
-**Étape 3 — Conclure.**
-La condition est vraie pour $n=6$ et fausse pour $n=5$ : le plus petit entier est $n=6$. La décroissance est rapide car la valeur propre d'équilibre vaut $\frac13$.
+**Étape 3 — Vérifier la colonne restante.**
+La deuxième colonne donne $\frac{1}{2}x + \frac{1}{2}y + \frac{1}{3}z = \frac{1}{9} + \frac{2}{9} + \frac{1}{9} = \frac{4}{9} = y$. L'état stable est donc $P = \begin{pmatrix} \frac{2}{9} & \frac{4}{9} & \frac{1}{3} \end{pmatrix}$, dont la deuxième coordonnée vaut $\frac{4}{9}$.
 
-> **Conclusion.** Le plus petit entier cherché est $\boxed{6}$.`,
+> **Conclusion.** La deuxième coordonnée de l'état stable est $\boxed{\frac{4}{9}}$.`,
+    r`**Étape 1 — Trouver l'état stable et la valeur propre seconde.**
+La matrice $A$ a la forme $\begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$ avec $a = \frac{2}{3}$ et $b = \frac{1}{4}$. La première coordonnée de l'état stable vaut
+$$x_* = \frac{b}{a+b} = \frac{1/4}{2/3 + 1/4} = \frac{1/4}{11/12} = \frac{3}{11},$$
+et la seconde valeur propre est $\lambda = 1 - a - b = 1 - \frac{2}{3} - \frac{1}{4} = \frac{1}{12}$.
+
+**Étape 2 — Exprimer l'écart.**
+La récurrence est $x_{n+1} = \frac{1}{3}x_n + \frac{1}{4}(1-x_n) = \frac{1}{12}x_n + \frac{1}{4}$, de point fixe $\frac{3}{11}$. Ainsi
+$$x_n - \frac{3}{11} = \left(\frac{1}{12}\right)^n\left(1 - \frac{3}{11}\right) = \frac{8}{11}\left(\frac{1}{12}\right)^n.$$
+
+**Étape 3 — Chercher le plus petit entier $n$.**
+Il faut $\frac{8}{11}\left(\frac{1}{12}\right)^n < 10^{-4}$. Pour $n = 3$, on obtient $\frac{8}{11 \times 1728} = \frac{1}{2376} \approx 4{,}21 \times 10^{-4} > 10^{-4}$. Pour $n = 4$, on obtient $\frac{8}{11 \times 20736} = \frac{1}{28512} \approx 3{,}51 \times 10^{-5} < 10^{-4}$. La suite des écarts étant décroissante, le plus petit entier convenable est $n = 4$.
+
+> **Conclusion.** Le plus petit entier demandé est $\boxed{4}$.`,
+    r`**Étape 1 — Écrire l'état stable.**
+Pour $A = \begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$, l'état stable est
+$$P_* = \begin{pmatrix} \frac{b}{a+b} & \frac{a}{a+b} \end{pmatrix}.$$
+
+**Étape 2 — Action de $A$ sur un écart de somme nulle.**
+Posons $E = P_0 - P_*$. Comme $P_0$ et $P_*$ sont de somme $1$, $E$ est de la forme $\begin{pmatrix} t & -t \end{pmatrix}$. Alors
+$$EA = \begin{pmatrix} t(1-a) - tb & ta - t(1-b) \end{pmatrix} = \begin{pmatrix} t(1-a-b) & -t(1-a-b) \end{pmatrix} = (1-a-b)E.$$
+
+**Étape 3 — Itérer.**
+Comme $P_*A = P_*$, on a $P_n - P_* = P_0A^n - P_*A^n = (P_0 - P_*)A^n$. La relation $EA = (1-a-b)E$ donne, par récurrence,
+$$(P_0 - P_*)A^n = (1-a-b)^n(P_0 - P_*).$$
+Donc $P_n - P_* = (1-a-b)^n(P_0 - P_*)$, ce qui est la proposition A. La proposition B utilise $a+b-1 = -(1-a-b)$ et donne le mauvais signe lorsque $n$ est impair ; C omet l'exposant $n$ ; D utilise $a+b$ au lieu de $1-a-b$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $(1-a-b)^n (P_0 - P_*)$ ».`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Soit $\lambda$ une valeur propre de $A$ et $V$ un vecteur colonne non nul tel que $AV = \lambda V$. Choisissons un indice $i$ tel que $|v_i|$ soit maximal. Alors
+$$|\lambda|\,|v_i| = \left|\sum_j a_{ij}v_j\right| \le \sum_j a_{ij}|v_j| \le \sum_j a_{ij}|v_i| = |v_i|,$$
+donc $|\lambda| \le 1$. A est vraie.
+
+**Étape 2 — Vérifier la proposition B.**
+Soit $U$ le vecteur colonne dont tous les coefficients valent $1$. Pour chaque ligne $i$, $(AU)_i = \sum_j a_{ij} = 1 = U_i$, donc $AU = U$ : le réel $1$ est toujours valeur propre de $A$. B est vraie.
+
+**Étape 3 — Réfuter C et D.**
+C est fausse : la matrice $A = \begin{pmatrix} 1/2 & 1/2 \\ 1/2 & 1/2 \end{pmatrix}$ est stochastique et $\det A = 0$, donc elle n'est pas inversible. D est fausse : la matrice $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ est stochastique, ses valeurs propres sont $1$ et $-1$, et pour $\lambda = -1 \neq 1$ on a $|\lambda| = 1$, et non $|\lambda| < 1$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Les valeurs propres d'une matrice stochastique sont toutes de module inférieur ou égal à $1$. » et la proposition B : « La valeur propre $1$ est toujours valeur propre d'une matrice stochastique. ».`,
+    r`**Étape 1 — Décomposer la matrice.**
+Notons $J$ la matrice $3 \times 3$ dont tous les coefficients valent $1$. On a $J^2 = 3J$ et
+$$A = \frac{1}{4}J + \frac{1}{4}I_3.$$
+Sur la droite vectorielle engendrée par $\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$, $J$ agit par $3$, donc $A$ agit par $\frac{3+1}{4} = 1$. Sur le plan des vecteurs de somme nulle, $J$ agit par $0$, donc $A$ agit par $\frac{1}{4}$.
+
+**Étape 2 — Décomposer $P_0$.**
+On écrit
+$$\begin{pmatrix} 1 & 0 & 0 \end{pmatrix} = \frac{1}{3}\begin{pmatrix} 1 & 1 & 1 \end{pmatrix} + \begin{pmatrix} \frac{2}{3} & -\frac{1}{3} & -\frac{1}{3} \end{pmatrix}.$$
+Le second vecteur est de somme nulle, donc est multiplié par $\frac{1}{4}$ à chaque application de $A$. Ainsi
+$$P_n = \frac{1}{3}\begin{pmatrix} 1 & 1 & 1 \end{pmatrix} + \left(\frac{1}{4}\right)^n\begin{pmatrix} \frac{2}{3} & -\frac{1}{3} & -\frac{1}{3} \end{pmatrix}.$$
+
+**Étape 3 — Calculer la première coordonnée pour $n = 3$.**
+Elle vaut
+$$\frac{1}{3} + \frac{2}{3}\left(\frac{1}{4}\right)^3 = \frac{1}{3} + \frac{2}{3} \times \frac{1}{64} = \frac{1}{3} + \frac{1}{96} = \frac{32}{96} + \frac{1}{96} = \frac{33}{96} = \frac{11}{32}.$$
+
+> **Conclusion.** La première coordonnée de $P_3$ est $\boxed{\frac{11}{32}}$.`,
+    r`**Étape 1 — Identifier l'état stable et la valeur propre seconde.**
+La matrice $A$ a la forme $\begin{pmatrix} 1-a & a \\ b & 1-b \end{pmatrix}$ avec $a = \frac{2}{5}$ et $b = \frac{1}{2}$. La première coordonnée de l'état stable vaut
+$$x_* = \frac{b}{a+b} = \frac{1/2}{2/5 + 1/2} = \frac{1/2}{9/10} = \frac{5}{9}.$$
+La seconde valeur propre est $\lambda = 1 - a - b = 1 - \frac{2}{5} - \frac{1}{2} = \frac{1}{10}$.
+
+**Étape 2 — Écrire la récurrence.**
+Pour $P_n = \begin{pmatrix} x_n & 1-x_n \end{pmatrix}$,
+$$x_{n+1} = \frac{3}{5}x_n + \frac{1}{2}(1-x_n) = \frac{1}{10}x_n + \frac{1}{2}.$$
+Le point fixe vérifie $x_* = \frac{1}{10}x_* + \frac{1}{2}$, donc $\frac{9}{10}x_* = \frac{1}{2}$ et $x_* = \frac{5}{9}$. On en déduit $x_{n+1} - \frac{5}{9} = \frac{1}{10}\left(x_n - \frac{5}{9}\right)$.
+
+**Étape 3 — Calculer la limite.**
+Comme $x_0 = 0$,
+$$x_n - \frac{5}{9} = \left(\frac{1}{10}\right)^n\left(0 - \frac{5}{9}\right) = -\frac{5}{9} \times 10^{-n}.$$
+Ainsi $10^n\left(\frac{5}{9} - x_n\right) = \frac{5}{9}$ pour tout $n$, et la limite vaut $\frac{5}{9}$.
+
+> **Conclusion.** La limite demandée est $\boxed{\frac{5}{9}}$.`,
   ],
   "exp-matrices-p11-s0": [
     r`**Étape 1 — Rappeler la règle des dimensions.**
