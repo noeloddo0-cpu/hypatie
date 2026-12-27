@@ -92,6 +92,204 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Valeurs d'un paramètre pour une tangente`, prompt: r`Dans un repère orthonormé, le cercle $\mathcal{C}$ a pour équation $(x-2)^2+(y-1)^2=4$ et la droite $d_m$ a pour équation $x+y-m=0$, où $m$ est un réel. Pour quelles valeurs de $m$ la droite $d_m$ est-elle tangente à $\mathcal{C}$ ?`, type: "qcm", options: [r`$m=3+2\sqrt{2}$ uniquement`, r`$m=3+\sqrt{2}$ uniquement`, r`$m=3+2\sqrt{2}$ ou $m=3-2\sqrt{2}$`, r`$m=3$ ou $m=-3$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
     { title: r`Synthèse sur les positions relatives`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ d'équation $x^2+y^2-2x+4y-20=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`la droite $d_1$ d'équation $3x+4y+5=0$ est tangente à $\mathcal{C}$`, r`la droite $d_2$ d'équation $4x-3y-1=0$ coupe $\mathcal{C}$ en deux points`, r`la droite $d_3$ d'équation $y=3$ est tangente à $\mathcal{C}$`, r`la droite $d_4$ d'équation $x+y-8=0$ ne coupe pas $\mathcal{C}$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 6 },
   ],
+  "1re-geometrie-reperee-p1-s0": [
+    { title: r`Vecteur normal et produit scalaire nul`, prompt: r`Dans un repère orthonormé, une droite $d$ admet pour vecteur directeur $\vec{u}\binom{2}{5}$. Quel vecteur est un vecteur normal à $d$ ?`, type: "qcm", options: [r`$\binom{-5}{2}$`, r`$\binom{5}{2}$`, r`$\binom{2}{5}$`, r`$\binom{2}{-5}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Déterminer une coordonnée d'un vecteur normal`, prompt: r`Dans un repère orthonormé, une droite $d$ a pour vecteur directeur $\vec{u}\binom{3}{-4}$. Le vecteur $\vec{n}\binom{k}{6}$ est normal à $d$. Déterminer $k$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 1 },
+    { title: r`Reconnaître un vecteur normal à partir de deux points`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,2)$ et $B(4\,;\,5)$. Le vecteur $\vec{n}\binom{1}{-1}$ est-il un vecteur normal à la droite $(AB)$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
+    { title: r`Plusieurs vecteurs normaux à une même droite`, prompt: r`Dans un repère orthonormé, une droite $d$ a pour vecteur directeur $\vec{u}\binom{2}{-3}$. Parmi les vecteurs suivants, lesquels sont des vecteurs normaux à $d$ ?`, type: "multi", options: [r`$\binom{3}{2}$`, r`$\binom{-3}{-2}$`, r`$\binom{4}{-6}$`, r`$\binom{-6}{-4}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
+    { title: r`Vecteur normal à la droite passant par deux points`, prompt: r`Dans un repère orthonormé, on considère les points $A(-1\,;\,3)$ et $B(2\,;\,-1)$. Quel vecteur est normal à la droite $(AB)$ ?`, type: "qcm", options: [r`$\binom{3}{4}$`, r`$\binom{-4}{3}$`, r`$\binom{4}{3}$`, r`$\binom{3}{-4}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Vecteur directeur connaissant un vecteur normal`, prompt: r`Dans un repère orthonormé, une droite $d$ admet $\vec{n}\binom{2}{-3}$ comme vecteur normal. Le vecteur $\vec{u}\binom{k}{4}$ est un vecteur directeur de $d$. Déterminer $k$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+    { title: r`Multiples d'un vecteur normal`, prompt: r`Vrai ou faux : si $\vec{n}$ est un vecteur normal à une droite $d$, alors $-5\vec{n}$ est aussi un vecteur normal à $d$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Propriétés des vecteurs normaux`, prompt: r`Dans un repère orthonormé, une droite $d$ a pour vecteur directeur $\vec{u}\binom{-1}{4}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le vecteur $\binom{-4}{-1}$ est normal à $d$.`, r`Le vecteur $\binom{8}{2}$ n'est pas normal à $d$.`, r`Le vecteur $\binom{4}{1}$ est normal à $d$.`, r`La direction normale à $d$ est unique.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Normale à une droite définie par deux points`, prompt: r`Dans un repère orthonormé, on considère les points $A(2\,;\,-1)$ et $B(-1\,;\,2)$. Quel vecteur est normal à la droite $(AB)$ ?`, type: "qcm", options: [r`$\binom{1}{-1}$`, r`$\binom{1}{1}$`, r`$\binom{-1}{1}$`, r`$\binom{3}{1}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Vecteur normal à la médiatrice d'un segment`, prompt: r`Dans un repère orthonormé, on considère les points $A(0\,;\,1)$ et $B(2\,;\,5)$. La médiatrice de $[AB]$ admet pour vecteur normal $\vec{n}\binom{k}{6}$. Déterminer $k$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Vecteur normal dépendant d'un paramètre`, prompt: r`Soit $x$ un réel. Dans un repère orthonormé, une droite $d$ a pour vecteur directeur $\vec{u}\binom{2}{x}$. Un vecteur normal à $d$ a pour ordonnée $4$. Exprimer son abscisse en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "-2*x", variable: "x" }, difficulty: 3 },
+    { title: r`Deux droites de même vecteur normal`, prompt: r`Vrai ou faux : dans un repère orthonormé, deux droites distinctes $d$ et $d'$ qui admettent un même vecteur normal $\vec{n}\neq\vec{0}$ sont parallèles. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
+    { title: r`Normale à un côté d'un quadrilatère`, prompt: r`Dans un repère orthonormé, on considère les points $A(-1\,;\,1)$, $B(2\,;\,3)$, $C(4\,;\,0)$ et $D(1\,;\,-2)$. Quel vecteur est normal à la droite $(BC)$ ?`, type: "qcm", options: [r`$\binom{2}{-3}$`, r`$\binom{3}{-2}$`, r`$\binom{-2}{3}$`, r`$\binom{3}{2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Normales, perpendiculaires et parallèles`, prompt: r`Dans un repère orthonormé, une droite $d$ a pour vecteur directeur $\vec{u}\binom{3}{-1}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le vecteur $\binom{1}{3}$ est normal à $d$.`, r`Le vecteur $\binom{-6}{-2}$ est normal à $d$.`, r`Le vecteur $\binom{2}{6}$ est normal à $d$.`, r`Toute droite perpendiculaire à $d$ admet $\binom{1}{3}$ comme vecteur directeur.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Paramètre réel pour qu'un vecteur soit normal`, prompt: r`Dans un repère orthonormé, $m$ est un réel. Une droite $d$ a pour vecteur directeur $\vec{u}\binom{m+1}{2}$ et le vecteur $\vec{n}\binom{3}{m}$ est normal à $d$. Déterminer $m$.`, type: "numeric", answer: { type: "numeric", value: -0.6 }, difficulty: 4 },
+    { title: r`Abscisse d'un vecteur normal à une droite variable`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,2)$ et $B(4\,;\,x)$, où $x$ est un réel. Un vecteur normal à la droite $(AB)$ a pour ordonnée $3$. Exprimer son abscisse en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2-x", variable: "x" }, difficulty: 4 },
+    { title: r`Normale, hauteur et médiatrice`, prompt: r`Dans un repère orthonormé, on considère les points $A(-2\,;\,1)$, $B(1\,;\,4)$ et $C(3\,;\,0)$. Soit $d$ la droite passant par $B$ et de vecteur normal $\overrightarrow{AC}$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$d$ est la médiatrice de $[AC]$.`, r`$d$ est la hauteur issue de $B$ dans le triangle $ABC$.`, r`$d$ est parallèle à $(AC)$.`, r`$d$ est perpendiculaire à $(AB)$.`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Colinéarité et vecteur normal`, prompt: r`Vrai ou faux : si $\vec{n}$ est un vecteur normal à une droite $d$, alors tout vecteur colinéaire à $\vec{n}$ est un vecteur normal à $d$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 5 },
+    { title: r`Triangle rectangle et vecteur normal`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,-2)$, $B(4\,;\,0)$ et $C(0\,;\,y)$, où $y$ est un réel. Le triangle $ABC$ est rectangle en $A$. Déterminer $y$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 6 },
+    { title: r`Perpendicularité et ordonnée d'un point variable`, prompt: r`Dans un repère orthonormé, $d$ est une droite de vecteur directeur $\vec{u}\binom{1}{x}$, où $x$ est un réel non nul. Les points $A(2\,;\,3)$ et $B(5\,;\,y)$ sont tels que la droite $(AB)$ soit perpendiculaire à $d$. Exprimer $y$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "3-3/x", variable: "x" }, difficulty: 6 },
+  ],
+  "1re-geometrie-reperee-p1-s1": [
+    { title: r`Appartenance d'un point à une droite`, prompt: r`Dans un repère du plan, la droite $d$ a pour équation cartésienne $3x - 2y + 1 = 0$. Le point $A(1\,;\,2)$ appartient-il à $d$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
+    { title: r`Vecteur normal d'une droite donnée par son équation`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour équation cartésienne $5x - 2y + 7 = 0$. Quel vecteur est un vecteur normal à $d$ ?`, type: "qcm", options: [r`$\vec{n}\binom{-2}{5}$`, r`$\vec{n}\binom{2}{5}$`, r`$\vec{n}\binom{5}{-2}$`, r`$\vec{n}\binom{5}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Déterminer le coefficient constant d'une équation`, prompt: r`La droite $d$ passe par le point $A(3\,;\,-1)$ et admet le vecteur $\vec{n}\binom{2}{1}$ pour vecteur normal. Son équation cartésienne s'écrit $2x + y + c = 0$. Quelle est la valeur de $c$ ?`, type: "numeric", answer: { type: "numeric", value: -5 }, difficulty: 1 },
+    { title: r`Équation cartésienne d'une droite définie par un point et un vecteur normal`, prompt: r`Dans un repère orthonormé, la droite $d$ passe par le point $A(1\,;\,4)$ et admet le vecteur $\vec{n}\binom{1}{2}$ pour vecteur normal. Quelle est une équation cartésienne de $d$ ?`, type: "qcm", options: [r`$x + 2y - 9 = 0$`, r`$x + 2y + 9 = 0$`, r`$2x + y - 6 = 0$`, r`$x + 2y - 7 = 0$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Paramètre pour qu'un point appartienne à une droite`, prompt: r`On considère la droite $d$ d'équation cartésienne $2x - 3y + 5 = 0$. Le point $A(2\,;\,a)$ appartient à $d$. Quelle est la valeur de $a$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Lire un vecteur normal, un vecteur directeur et tester une équivalence`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour équation cartésienne $3x - 4y + 2 = 0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\vec{n}\binom{3}{-4}$ est un vecteur normal à $d$.`, r`$\vec{u}\binom{4}{3}$ est un vecteur directeur de $d$.`, r`Le point $A(2\,;\,1)$ appartient à $d$.`, r`$6x - 8y + 4 = 0$ est une équation cartésienne de $d$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Exprimer l'ordonnée y en fonction de x`, prompt: r`Dans un repère orthonormé, la droite $d$ passe par le point $A(1\,;\,-2)$ et admet le vecteur $\vec{u}\binom{1}{3}$ pour vecteur directeur. Exprimer l'ordonnée $y$ d'un point $M(x\,;\,y)$ de $d$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "3*x-5", variable: "x" }, difficulty: 2 },
+    { title: r`Reconnaître deux droites parallèles`, prompt: r`Dans un repère du plan, on considère les droites $d$ et $d'$ d'équations respectives $2x + 3y - 6 = 0$ et $4x + 6y + 1 = 0$. Les droites $d$ et $d'$ sont-elles parallèles ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
+    { title: r`Abscisse du point d'intersection de deux droites`, prompt: r`Dans un repère du plan, on considère les droites $d : 3x - 2y + 4 = 0$ et $d' : x + y - 3 = 0$. Les droites $d$ et $d'$ se coupent au point $I$. Quelle est l'abscisse de $I$ ?`, type: "numeric", answer: { type: "numeric", value: 0.4 }, difficulty: 3 },
+    { title: r`Vecteur normal à la droite passant par deux points`, prompt: r`Dans un repère orthonormé, on considère les points $A(-1\,;\,2)$ et $B(3\,;\,5)$. Quel vecteur est un vecteur normal à la droite $(AB)$ ?`, type: "qcm", options: [r`$\vec{n}\binom{4}{3}$`, r`$\vec{n}\binom{3}{4}$`, r`$\vec{n}\binom{-4}{3}$`, r`$\vec{n}\binom{-3}{4}$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Vecteurs normaux et équations dans une configuration de trois points`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,2)$, $B(4\,;\,3)$ et $C(3\,;\,5)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La droite $(AB)$ admet le vecteur $\vec{n}\binom{-1}{3}$ pour vecteur normal.`, r`La droite $(AC)$ a pour équation cartésienne $3x - 2y + 1 = 0$.`, r`La droite $(BC)$ admet le vecteur $\vec{n}\binom{-2}{-1}$ pour vecteur normal.`, r`Le triangle $ABC$ est rectangle en $A$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Ordonnée de l'intersection d'une médiatrice avec l'axe des ordonnées`, prompt: r`Dans un repère orthonormé, on considère les points $A(-2\,;\,1)$ et $B(4\,;\,3)$. La médiatrice du segment $[AB]$ coupe l'axe des ordonnées au point $P$. Quelle est l'ordonnée de $P$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Paramètre pour qu'un vecteur soit directeur d'une droite`, prompt: r`Soit $m$ un réel. On considère la droite $d_m$ d'équation cartésienne $(m-1)x + (2m+1)y + 3 = 0$. Pour quelle valeur de $m$ le vecteur $\vec{v}\binom{3}{-1}$ est-il un vecteur directeur de $d_m$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Position relative de trois droites`, prompt: r`Dans un repère orthonormé, on considère les droites $d_1 : 2x + 3y - 1 = 0$, $d_2 : 6x + 9y + 2 = 0$ et $d_3 : 3x - 2y + 4 = 0$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Les trois droites sont parallèles.`, r`Les droites $d_1$ et $d_2$ sont parallèles, et $d_3$ est perpendiculaire à $d_1$.`, r`Les droites $d_1$ et $d_2$ sont sécantes, et $d_3$ est perpendiculaire à $d_1$.`, r`Les trois droites sont concourantes.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Quand une équation paramétrique définit-elle une droite ?`, prompt: r`Soit $m$ un réel. L'équation $(m-1)x + (m^2-1)y + 3 = 0$ définit une droite pour :`, type: "qcm", options: [r`tout réel $m$`, r`tout réel $m$ différent de $-1$`, r`tout réel $m$ différent de $1$`, r`$m = 1$ seulement`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Analyser une droite et une droite parallèle`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour équation cartésienne $2x + 3y - 6 = 0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le point $A(-3\,;\,4)$ appartient à $d$.`, r`La droite $d$ est parallèle à la droite d'équation $4x + 6y - 1 = 0$.`, r`La droite $d$ coupe l'axe des abscisses au point $E(-3\,;\,0)$.`, r`Le vecteur $\vec{u}\binom{2}{3}$ est un vecteur directeur de $d$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Coordonnées de l'orthocentre d'un triangle`, prompt: r`Dans un repère orthonormé, on considère le triangle $ABC$ avec $A(-1\,;\,2)$, $B(3\,;\,5)$ et $C(5\,;\,-1)$. Quelles sont les coordonnées de l'orthocentre $H$ du triangle $ABC$ ?`, type: "qcm", options: [r`$H(2\,;\,3)$`, r`$H\left(\dfrac{7}{3}\,;\,2\right)$`, r`$H\left(\dfrac{5}{2}\,;\,\dfrac{3}{2}\right)$`, r`$H(-2\,;\,-3)$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Famille de droites passant par un point fixe et perpendicularité`, prompt: r`Pour tout réel $m$, on considère la droite $d_m$ d'équation cartésienne $(m-1)x + (m+2)y - 5m - 1 = 0$. Après avoir montré que toutes les droites $d_m$ passent par un point fixe $F$, déterminer la valeur de $m$ pour laquelle $d_m$ est perpendiculaire à la droite $\Delta$ d'équation $3x + y - 5 = 0$.`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 5 },
+    { title: r`Projeté orthogonal d'un point sur une droite`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour équation $4x - 3y + 7 = 0$ et $A$ est le point de coordonnées $(5\,;\,2)$. Soit $H$ le projeté orthogonal de $A$ sur $d$, c'est-à-dire l'intersection de $d$ avec la droite $\Delta$ perpendiculaire à $d$ passant par $A$. Déterminer les coordonnées de $H$ et vérifier que $H$ appartient à $d$. Quelle est l'abscisse de $H$ ?`, type: "numeric", answer: { type: "numeric", value: 1.64 }, difficulty: 6 },
+    { title: r`Symétrique d'un point par rapport à une droite`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour équation $2x + y - 3 = 0$ et $A$ est le point de coordonnées $(4\,;\,1)$. Soit $H$ le projeté orthogonal de $A$ sur $d$. Le point $A'$ est le symétrique de $A$ par rapport à $H$, c'est-à-dire que $H$ est le milieu du segment $[AA']$. Quelle est l'abscisse de $A'$ ?`, type: "numeric", answer: { type: "numeric", value: -0.8 }, difficulty: 6 },
+  ],
+  "1re-geometrie-reperee-p1-s2": [
+    { title: r`Équation réduite d'une droite donnée en forme cartésienne`, prompt: r`La droite $(d)$ du plan muni d'un repère orthonormé a pour équation cartésienne $3x-4y+7=0$. Quelle est son équation réduite ?`, type: "qcm", options: [r`$y=-\dfrac{3}{4}x+\dfrac{7}{4}$`, r`$y=\dfrac{3}{4}x+\dfrac{7}{4}$`, r`$y=\dfrac{3}{4}x-\dfrac{7}{4}$`, r`$y=\dfrac{4}{3}x+\dfrac{7}{4}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Coefficient directeur d'une droite donnée en forme cartésienne`, prompt: r`La droite $(d)$ a pour équation cartésienne $5x+2y-3=0$. Quel est le coefficient directeur (la pente) de la droite $(d)$ ?`, type: "numeric", answer: { type: "numeric", value: -2.5 }, difficulty: 1 },
+    { title: r`Vecteur normal à une droite sans terme en y`, prompt: r`Dans un repère orthonormé, la droite $(d)$ a pour équation $3x-6=0$. Parmi les vecteurs suivants, lequel est un vecteur normal à la droite $(d)$ ?`, type: "qcm", options: [r`$\binom{0}{1}$`, r`$\binom{3}{-6}$`, r`$\binom{1}{0}$`, r`$\binom{1}{3}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Pente d'une droite d'équation 4x+7=0`, prompt: r`Vrai ou faux : la droite d'équation $4x+7=0$ possède un coefficient directeur (une pente). Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Passer d'une équation réduite à une équation cartésienne`, prompt: r`La droite $(d)$ a pour équation réduite $y=-\dfrac{2}{5}x+3$. Son équation cartésienne s'écrit $2x+5y+c=0$. Quelle est la valeur de $c$ ?`, type: "numeric", answer: { type: "numeric", value: -15 }, difficulty: 2 },
+    { title: r`Vecteur normal d'une droite donnée par son équation réduite`, prompt: r`Dans un repère orthonormé, la droite $(d)$ a pour équation réduite $y=3x+5$. Parmi les vecteurs suivants, lequel est un vecteur normal à $(d)$ ?`, type: "qcm", options: [r`$\binom{1}{3}$`, r`$\binom{1}{-3}$`, r`$\binom{3}{1}$`, r`$\binom{3}{-1}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Équation réduite d'une droite à partir de son équation cartésienne`, prompt: r`La droite $(d)$ a pour équation cartésienne $6x-3y+9=0$. Donner l'expression de $y$ en fonction de $x$ pour obtenir l'équation réduite $y=mx+p$ de $(d)$.`, type: "expression", answer: { type: "expression", expected: "2*x+3", variable: "x" }, difficulty: 2 },
+    { title: r`Vecteurs et points d'une droite d'équation y=-2x+5`, prompt: r`Dans un repère orthonormé, on considère la droite $(d)$ d'équation $y=-2x+5$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Une équation cartésienne de $(d)$ est $2x+y-5=0$.`, r`Le vecteur $\vec{u}\binom{1}{-2}$ est un vecteur directeur de $(d)$.`, r`Le vecteur $\vec{n}\binom{1}{-2}$ est un vecteur normal à $(d)$.`, r`Le point $A(1\,;\,3)$ appartient à $(d)$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Équation cartésienne d'une droite définie par un point et un vecteur normal`, prompt: r`Dans un repère orthonormé, la droite $(d)$ passe par le point $A(2\,;\,3)$ et admet pour vecteur normal $\vec{n}\binom{4}{-1}$. Son équation cartésienne s'écrit $4x-y+c=0$. Quelle est la valeur de $c$ ?`, type: "numeric", answer: { type: "numeric", value: -5 }, difficulty: 3 },
+    { title: r`Équation réduite d'une droite définie par un point et un vecteur normal`, prompt: r`Dans un repère orthonormé, la droite $(d)$ passe par le point $A(-1\,;\,2)$ et admet pour vecteur normal $\vec{n}\binom{3}{5}$. Donner l'expression de $y$ en fonction de $x$ dans l'équation réduite $y=mx+p$ de $(d)$.`, type: "expression", answer: { type: "expression", expected: "-3/5*x+7/5", variable: "x" }, difficulty: 3 },
+    { title: r`Vecteur normal associé à un vecteur directeur`, prompt: r`Dans un repère orthonormé, la droite $(d)$ admet pour vecteur directeur $\vec{u}\binom{-2}{5}$. Parmi les vecteurs suivants, lequel est un vecteur normal à $(d)$ ?`, type: "qcm", options: [r`$\binom{2}{5}$`, r`$\binom{5}{2}$`, r`$\binom{-2}{5}$`, r`$\binom{2}{-5}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Droites parallèles à une droite donnée par son équation cartésienne`, prompt: r`Dans un repère orthonormé, on considère la droite $(d)$ d'équation $2x-3y+1=0$. Parmi les droites suivantes, lesquelles sont parallèles à $(d)$ ?`, type: "multi", options: [r`$\Delta_1 : y=\dfrac{2}{3}x-4$`, r`$\Delta_2 : 4x-6y+5=0$`, r`$\Delta_3 : 3x-2y+7=0$`, r`$\Delta_4 : x=\dfrac{2}{3}$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Équation d'une hauteur dans un triangle`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,2)$, $B(4\,;\,1)$ et $C(3\,;\,4)$. La hauteur issue de $A$ dans le triangle $ABC$ a pour équation $x-3y+c=0$. Quelle est la valeur de $c$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Droite verticale dépendant d'un paramètre`, prompt: r`Soit $m$ un réel. On considère la droite $(d_m)$ d'équation $(m-1)x+(m+4)y+2=0$. Pour quelle valeur de $m$ la droite $(d_m)$ est-elle une droite verticale ?`, type: "qcm", options: [r`$m=-4$`, r`$m=1$`, r`$m=4$`, r`$m=0$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Équation réduite de la droite passant par deux points`, prompt: r`Dans un repère orthonormé, on considère les points $A(2\,;\,5)$ et $B(6\,;\,3)$. Donner l'expression de $y$ en fonction de $x$ dans l'équation réduite $y=mx+p$ de la droite $(AB)$.`, type: "expression", answer: { type: "expression", expected: "-1/2*x+6", variable: "x" }, difficulty: 4 },
+    { title: r`Analyser une droite donnée par son équation cartésienne`, prompt: r`Dans un repère orthonormé, on considère la droite $(d)$ d'équation $3x-2y+6=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La droite $(d)$ passe par le point $A(-2\,;\,0)$.`, r`L'équation réduite de $(d)$ est $y=\dfrac{3}{2}x+3$.`, r`Le vecteur $\vec{n}\binom{3}{-2}$ est un vecteur normal à $(d)$.`, r`La droite $(d)$ est parallèle à la droite d'équation $y=-\dfrac{2}{3}x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Distance d'un point à une droite par projection orthogonale`, prompt: r`Dans un repère orthonormé, on considère la droite $(d)$ d'équation $3x+4y-10=0$ et le point $A(-2\,;\,5)$. Soit $H$ le projeté orthogonal de $A$ sur $(d)$. Quelle est la longueur $AH$ ?`, type: "numeric", answer: { type: "numeric", value: 0.8 }, difficulty: 5 },
+    { title: r`Famille de droites parallèle à une droite donnée`, prompt: r`Pour tout réel $m$, on considère la droite $(d_m)$ d'équation $(m+1)x+(2-m)y-3=0$. Pour quelle valeur de $m$ la droite $(d_m)$ est-elle parallèle à la droite $(D)$ d'équation $y=2x$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 5 },
+    { title: r`Équation de la médiatrice d'un segment`, prompt: r`Dans un repère orthonormé, on considère les points $A(-1\,;\,2)$ et $B(3\,;\,4)$. La médiatrice du segment $[AB]$ est la droite $(d)$. Laquelle des équations suivantes est une équation cartésienne de $(d)$ ?`, type: "qcm", options: [r`$x-2y+5=0$`, r`$x+2y-7=0$`, r`$2x+y-10=0$`, r`$2x+y-5=0$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Étude croisée de deux droites`, prompt: r`Dans un repère orthonormé, on considère la droite $(d)$ d'équation $2x+3y-6=0$ et la droite $(d')$ d'équation $y=\dfrac{2}{3}x+1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\vec{u}\binom{-3}{2}$ est un vecteur directeur de $(d)$.`, r`Les droites $(d)$ et $(d')$ sont parallèles.`, r`La droite $(d)$ coupe l'axe des ordonnées au point $B(0\,;\,2)$.`, r`Les droites $(d)$ et $(d')$ se coupent au point $E\left(\dfrac{3}{4}\,;\,\dfrac{3}{2}\right)$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+  ],
+  "1re-geometrie-reperee-p2-s0": [
+    { title: r`Caractériser le projeté orthogonal`, prompt: r`Soit $d$ une droite du plan, $\vec{u}$ un vecteur directeur de $d$ et $M$ un point quelconque. Le projeté orthogonal $H$ de $M$ sur $d$ est l'unique point vérifiant :`, type: "qcm", options: [r`$H \in d$ et $\overrightarrow{MH} \cdot \vec{u} = 0$`, r`$H \in d$ et $\overrightarrow{MH} = \vec{u}$`, r`$H \in d$ et $\overrightarrow{MH} \cdot \vec{u} = 1$`, r`$\overrightarrow{MH} \cdot \vec{u} = 0$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Un point situé sur la droite`, prompt: r`Soit $d$ la droite d'équation $2x - y - 1 = 0$ et $M$ le point de coordonnées $(2\,;\,3)$. On note $H$ le projeté orthogonal de $M$ sur $d$. Quelle est l'ordonnée de $H$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Projeté de l'origine sur une droite affine`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $y = x + 2$. Quelle est l'abscisse du projeté orthogonal de l'origine $O(0\,;\,0)$ sur $d$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`Mot manquant de la définition`, prompt: r`Compléter la définition par un seul mot : le projeté orthogonal $H$ de $M$ sur une droite $d$ est l'unique point de $d$ tel que la droite $(MH)$ soit ... à $d$.`, type: "short", answer: { type: "short", accepted: ["perpendiculaire"] }, difficulty: 1 },
+    { title: r`Projection sur une droite donnée par une équation cartésienne`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $3x + 4y - 12 = 0$ et le point $M(7\,;\,4)$. Le point $H$ est le projeté orthogonal de $M$ sur $d$. Quelle est l'abscisse de $H$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Projeté orthogonal sur la droite x + y = 1`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $x + y - 1 = 0$ et le point $M(3\,;\,0)$. Le projeté orthogonal $H$ de $M$ sur $d$ a pour coordonnées :`, type: "qcm", options: [r`$(1\,;\,0)$`, r`$(4\,;\,1)$`, r`$(2\,;\,-1)$`, r`$(2\,;\,1)$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Reconnaître le projeté orthogonal d'un point`, prompt: r`Dans un repère orthonormé, on donne la droite $d$ d'équation $2x - y + 3 = 0$, le point $M(0\,;\,-2)$ et le point $H(-2\,;\,-1)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$H$ est le projeté orthogonal de $M$ sur $d$.`, r`$\overrightarrow{MH}$ a pour coordonnées $\binom{-2}{1}$.`, r`La droite $(MH)$ est parallèle à $d$.`, r`$\overrightarrow{MH}\cdot\vec{u}=0$ où $\vec{u}\binom{1}{2}$ dirige $d$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Projeté d'un point d'une demi-droite perpendiculaire`, prompt: r`Soit $d$ une droite, $M$ un point du plan et $H$ son projeté orthogonal sur $d$. Soit $M'$ un point de la demi-droite $[HM)$ distinct de $H$. Vrai ou faux : le projeté orthogonal de $M'$ sur $d$ est encore $H$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Projection sur une droite donnée paramétriquement`, prompt: r`Dans un repère orthonormé, la droite $d$ est définie par la représentation paramétrique $x = t$, $y = 1 + 2t$, où $t \in \mathbb{R}$. Soit $M(-2\,;\,7)$ et $H$ son projeté orthogonal sur $d$. Quelle est l'ordonnée de $H$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Projection sur une droite paramétrée`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour représentation paramétrique $x = 2 + t$, $y = 1 - t$, avec $t \in \mathbb{R}$. Le projeté orthogonal du point $M(5\,;\,2)$ sur $d$ est :`, type: "qcm", options: [r`$(1\,;\,2)$`, r`$(3\,;\,0)$`, r`$(0\,;\,3)$`, r`$(4\,;\,-1)$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Abscisse du projeté d'un point de l'axe des abscisses`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $y = 2x + 1$. Pour un réel $x$, on note $M$ le point de coordonnées $(x\,;\,0)$ et $H$ le projeté orthogonal de $M$ sur $d$. Exprimer l'abscisse de $H$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(x-2)/5", variable: "x" }, difficulty: 3 },
+    { title: r`Longueur de la hauteur issue de M dans un triangle`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,2)$, $B(4\,;\,6)$ et $M(0\,;\,9)$. Le point $H$ est le projeté orthogonal de $M$ sur la droite $(AB)$. Quelle est la longueur $MH$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Retrouver le paramètre connaissant le projeté`, prompt: r`Dans un repère orthonormé, $p$ est un réel et $d$ est la droite d'équation $y = -x + p$. Le projeté orthogonal du point $M(3\,;\,4)$ sur $d$ a pour abscisse $1$. Quelle est la valeur de $p$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Deux points ayant le même projeté orthogonal`, prompt: r`Soit $d$ une droite du plan et $\vec{u}$ un vecteur directeur de $d$. Deux points distincts $M$ et $M'$ ont le même projeté orthogonal $H$ sur $d$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\overrightarrow{MH}\cdot\vec{u}=0$ et $\overrightarrow{M'H}\cdot\vec{u}=0$.`, r`La droite $(MM')$ est perpendiculaire à $d$.`, r`$M$ et $M'$ sont sur la perpendiculaire à $d$ passant par $H$.`, r`$H$ est le milieu du segment $[MM']$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Repérer la vraie projection parmi quatre points`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $3x - 4y + 5 = 0$ et le point $M(4\,;\,-2)$. Le projeté orthogonal de $M$ sur $d$ est :`, type: "qcm", options: [r`$(7\,;\,-6)$`, r`$(-2\,;\,6)$`, r`$(-3\,;\,-1)$`, r`$(1\,;\,2)$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Longueur MH arrondie au centième`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $x + 2y - 3 = 0$ et le point $M(4\,;\,1)$. Le point $H$ est le projeté orthogonal de $M$ sur $d$. Calculer la longueur $MH$ et donner sa valeur arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 1.34, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Deux droites possibles pour un projeté donné`, prompt: r`Soit $m$ un réel non nul et $d_m$ la droite d'équation $y = mx$. Le projeté orthogonal du point $M(3\,;\,1)$ sur $d_m$ a pour abscisse $1$. Quelle est la somme des valeurs possibles de $m$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 5 },
+    { title: r`Abscisse du projeté sur une droite passant par l'origine`, prompt: r`Soit $m$ un réel. On considère la droite $d_m$ d'équation $y = mx$ et le point $M(1\,;\,2)$. Le point $H_m$ est le projeté orthogonal de $M$ sur $d_m$. Exprimer l'abscisse de $H_m$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "(2*m+1)/(m^2+1)", variable: "m" }, difficulty: 5 },
+    { title: r`Synthèse : projection, longueur et colinéarité`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $y = 2x + 3$ et le point $M(11\,;\,0)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le projeté orthogonal de $M$ sur $d$ est $H(1\,;\,5)$.`, r`La longueur $MH$ vaut $5\sqrt{5}$.`, r`Le point $K(3\,;\,9)$ est le projeté orthogonal de $M$ sur $d$.`, r`$\overrightarrow{MH}$ est colinéaire au vecteur normal $\vec{n}\binom{2}{-1}$ de $d$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Aire d'un triangle par projection orthogonale`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,3)$, $B(5\,;\,-1)$ et $C(2\,;\,1)$. Le point $H$ est le projeté orthogonal de $C$ sur la droite $(AB)$. Calculer l'aire du triangle $ABC$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
+  ],
+  "1re-geometrie-reperee-p2-s1": [
+    { title: r`Projeté orthogonal par la normale`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 3x-y+2=0$ et le point $M(1\,;\,0)$. Le projeté orthogonal $H$ de $M$ sur $d$ a pour coordonnées :`, type: "qcm", options: [r`$\left(\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$`, r`$\left(-\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$`, r`$\left(-\dfrac{1}{2}\,;\,-\dfrac{1}{2}\right)$`, r`$\left(\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Abscisse du projeté sur une droite`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x+3y-5=0$ et le point $M(4\,;\,0)$. Soit $H$ le projeté orthogonal de $M$ sur $d$. En écrivant $H=M+t\vec{n}$ avec $\vec{n}\binom{1}{3}$ un vecteur normal à $d$, calculer l'abscisse de $H$.`, type: "numeric", answer: { type: "numeric", value: 4.1 }, difficulty: 1 },
+    { title: r`Valeur du réel t pour l'origine`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 4x-3y+1=0$ et l'origine $O(0\,;\,0)$. Le projeté orthogonal $H$ de $O$ sur $d$ s'écrit $H=O+t\vec{n}$, où $\vec{n}\binom{4}{-3}$ est un vecteur normal à $d$. Donner la valeur exacte de $t$.`, type: "numeric", answer: { type: "numeric", value: -0.04 }, difficulty: 1 },
+    { title: r`Reconnaître les éléments du calcul par la normale`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x-2y+4=0$ et le point $M(3\,;\,1)$. Soit $H$ le projeté orthogonal de $M$ sur $d$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le vecteur $\vec{n}\binom{1}{-2}$ est normal à $d$.`, r`Le réel $t$ tel que $H=M+t\vec{n}$ vaut $1$.`, r`Le projeté orthogonal de $M$ sur $d$ est $H(2\,;\,3)$.`, r`Le vecteur $\overrightarrow{MH}$ a pour coordonnées $\binom{-1}{2}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 1 },
+    { title: r`Équation de la perpendiculaire à une droite`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 3x+y-2=0$ et le point $M(1\,;\,4)$. Quelle est l'équation cartésienne de la droite $\Delta$ perpendiculaire à $d$ passant par $M$ ?`, type: "qcm", options: [r`$3x+y-7=0$`, r`$x-3y+5=0$`, r`$x+3y-13=0$`, r`$x-3y+11=0$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Ordonnée du projeté orthogonal`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x+2y-5=0$ et le point $M(6\,;\,1)$. Soit $H$ le projeté orthogonal de $M$ sur $d$. Calculer l'ordonnée de $H$.`, type: "numeric", answer: { type: "numeric", value: -0.2 }, difficulty: 2 },
+    { title: r`Abscisse du projeté d'un point variable`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 2x+y-4=0$. Pour un réel $x$, on note $M(x\,;\,0)$ le point de l'axe des abscisses d'abscisse $x$, et $H$ le projeté orthogonal de $M$ sur $d$. Donner l'expression de l'abscisse de $H$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(x+8)/5", variable: "x" }, difficulty: 2 },
+    { title: r`Dénominateur de la formule de t`, prompt: r`Soit $d\colon ax+by+c=0$ une droite du plan, avec $(a\,;\,b)\neq(0\,;\,0)$, et $M(x_0\,;\,y_0)$ un point. Le réel $t$ tel que le projeté orthogonal $H$ de $M$ sur $d$ s'écrive $H=M+t\vec{n}$ vaut $t=-\dfrac{ax_0+by_0+c}{a^2+b^2}$. Vrai ou faux : pour toute droite $d$ et tout point $M$, le dénominateur $a^2+b^2$ de cette formule est strictement positif. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai", "vraie"] }, difficulty: 2 },
+    { title: r`Projeté sur une droite donnée en forme réduite`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation réduite $y=2x+1$ et le point $M(5\,;\,0)$. Soit $H$ le projeté orthogonal de $M$ sur $d$. En écrivant $H=M+t\binom{-2}{1}$, calculer l'ordonnée de $H$.`, type: "numeric", answer: { type: "numeric", value: 2.2 }, difficulty: 3 },
+    { title: r`Coordonnées du projeté orthogonal`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x+y-1=0$ et le point $M(4\,;\,2)$. Le projeté orthogonal $H$ de $M$ sur $d$ a pour coordonnées :`, type: "qcm", options: [r`$\left(\dfrac{13}{2}\,;\,\dfrac{9}{2}\right)$`, r`$\left(\dfrac{3}{2}\,;\,\dfrac{1}{2}\right)$`, r`$\left(\dfrac{3}{2}\,;\,-\dfrac{1}{2}\right)$`, r`$(1\,;\,-1)$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Propriétés de la droite et de son projeté`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 2x-3y+6=0$ et l'origine $O(0\,;\,0)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\vec{n}\binom{2}{-3}$ est un vecteur normal à $d$.`, r`Le point $A(0\,;\,2)$ appartient à $d$.`, r`Le projeté orthogonal de $O$ sur $d$ est $H\left(\dfrac{12}{13}\,;\,\dfrac{18}{13}\right)$.`, r`La droite perpendiculaire à $d$ passant par $O$ a pour équation $3x+2y=0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Longueur du segment joignant un point à son projeté`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 3x-4y+10=0$ et le point $M(2\,;\,3)$. Soit $H$ le projeté orthogonal de $M$ sur $d$. Déterminer $H$ à l'aide de la normale, puis calculer la longueur $MH$.`, type: "numeric", answer: { type: "numeric", value: 0.8 }, difficulty: 3 },
+    { title: r`Carré de la distance au projeté`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x+2y-3=0$ et le point $M(5\,;\,1)$. Soit $H$ le projeté orthogonal de $M$ sur $d$. Quelle est la valeur de $MH^2$ ?`, type: "qcm", options: [r`$\dfrac{4}{5}$`, r`$\dfrac{16}{25}$`, r`$\dfrac{16}{5}$`, r`$\dfrac{8}{5}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Ordonnée du projeté d'un point de l'axe des abscisses`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x-2y+3=0$. Pour un réel $x$, on note $M(x\,;\,0)$ et $H$ le projeté orthogonal de $M$ sur $d$. Donner l'expression de l'ordonnée de $H$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2*(x+3)/5", variable: "x" }, difficulty: 4 },
+    { title: r`Lecture des résultats avec une équation réduite`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation réduite $y=-2x+3$ et le point $M(1\,;\,5)$. Soit $H$ le projeté orthogonal de $M$ sur $d$ et $\Delta$ la droite perpendiculaire à $d$ passant par $M$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Un vecteur normal à $d$ est $\vec{n}\binom{2}{1}$.`, r`$H$ a pour coordonnées $\left(-\dfrac{3}{5}\,;\,\dfrac{21}{5}\right)$.`, r`La droite $\Delta$ a pour équation $x-2y+9=0$.`, r`Le réel $t$ tel que $H=M+t\vec{n}$ vaut $\dfrac{4}{5}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Existence d'un projeté imposé`, prompt: r`Pour tout réel $m$, on considère la droite $d_m\colon (m-1)x+2y-3=0$ et le point $H(1\,;\,1)$. Existe-t-il un réel $m$ tel que $H$ soit le projeté orthogonal de l'origine $O(0\,;\,0)$ sur $d_m$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
+    { title: r`Projeté d'un point de la droite y = x`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x+y-4=0$. Pour tout réel $x$, on pose $M(x\,;\,x)$ et on note $H$ le projeté orthogonal de $M$ sur $d$. Donner l'expression de l'ordonnée de $H$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2", variable: "x" }, difficulty: 5 },
+    { title: r`Distance à la médiatrice d'un segment`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,0)$ et $B(5\,;\,2)$, et $d$ la médiatrice du segment $[AB]$. Soit $H$ le projeté orthogonal de l'origine $O(0\,;\,0)$ sur $d$. Quelle est la valeur de $OH^2$ ?`, type: "qcm", options: [r`$\dfrac{49}{5}$`, r`$\dfrac{49}{25}$`, r`$\dfrac{7}{5}$`, r`$\dfrac{21}{5}$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Un point mobile et un projeté fixe`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 2x+y-6=0$ et le point $H(2\,;\,2)$. Pour tout réel $m$, on pose $M_m(m\,;\,2m)$. Existe-t-il un réel $m$ tel que $H$ soit le projeté orthogonal de $M_m$ sur $d$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 6 },
+    { title: r`Symétrique d'un point par rapport à une droite`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x-y+2=0$ et le point $A(3\,;\,1)$. On note $H$ le projeté orthogonal de $A$ sur $d$, puis $A'$ le symétrique de $A$ par rapport à la droite $d$, c'est-à-dire que $H$ est le milieu de $[AA']$. Calculer l'ordonnée de $A'$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 6 },
+  ],
+  "1re-geometrie-reperee-p2-s2": [
+    { title: r`Distance d'un point à sa droite`, prompt: r`Dans un repère orthonormé, le point $H(1\,;\,2)$ est le projeté orthogonal du point $M(4\,;\,6)$ sur une droite $d$. Quelle est la distance du point $M$ à la droite $d$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Nature du triangle formé avec un point de la droite`, prompt: r`Soit $H$ le projeté orthogonal d'un point $M$ sur une droite $d$, et $K$ un point de $d$ distinct de $H$. Le triangle $MHK$ est :`, type: "qcm", options: [r`rectangle en $M$`, r`rectangle en $H$`, r`rectangle en $K$`, r`isocèle en $H$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Projeté orthogonal d'un point de la droite`, prompt: r`Soit $d$ la droite d'équation $2x-3y+6=0$ et $M$ le point de coordonnées $(-3\,;\,0)$. Quel est le projeté orthogonal de $M$ sur la droite $d$ ?`, type: "short", answer: { type: "short", accepted: ["M", "le point M", "M lui-même"] }, difficulty: 1 },
+    { title: r`Longueur MK par le théorème de Pythagore`, prompt: r`Soit $H$ le projeté orthogonal d'un point $M$ sur une droite $d$, et $K$ un point de $d$ distinct de $H$. On donne $MH=6$ et $HK=8$. Quelle est la longueur $MK$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
+    { title: r`Calcul du projeté puis de la distance au carré`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x+y-1=0$ et le point $M(3\,;\,2)$. Déterminer la valeur exacte de $MH^2$, où $H$ est le projeté orthogonal de $M$ sur $d$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 2 },
+    { title: r`Coordonnées du projeté orthogonal d'un point`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 2x-y+3=0$ et le point $M(4\,;\,1)$. Le projeté orthogonal $H$ de $M$ sur $d$ a pour coordonnées :`, type: "qcm", options: [r`$(0\,;\,3)$`, r`$(2\,;\,7)$`, r`$(4\,;\,1)$`, r`$(8\,;\,-1)$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Propriétés du projeté et du triangle rectangle`, prompt: r`Soit $H$ le projeté orthogonal d'un point $M$ sur une droite $d$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout point $K$ de $d$, $MK^2=MH^2+HK^2$.`, r`Pour tout point $K$ de $d$, $MK\geq MH$, avec égalité seulement si $K=H$.`, r`Il existe un point $K\neq H$ de $d$ tel que $MK=MH$.`, r`Le vecteur $\overrightarrow{MH}$ est le projeté orthogonal de $M$ sur $d$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Distance d'un point à une droite donnée par son équation`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 3x+4y-10=0$ et le point $M(1\,;\,2)$. Quelle est la distance du point $M$ à la droite $d$ ?`, type: "numeric", answer: { type: "numeric", value: 0.2 }, difficulty: 2 },
+    { title: r`Projeté sur une droite définie par deux points`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,0)$, $B(3\,;\,2)$ et $M(4\,;\,1)$. Soit $H$ le projeté orthogonal de $M$ sur la droite $(AB)$. Quelle est la valeur exacte de $MH^2$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Distance minimale à une droite et valeur exacte`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 2x-3y+6=0$ et le point $M(2\,;\,-1)$. La distance du point $M$ à la droite $d$ est égale à :`, type: "qcm", options: [r`$13$`, r`$2\sqrt{13}$`, r`$\sqrt{13}$`, r`$\sqrt{26}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Analyser une configuration avec un projeté orthogonal`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x+y-4=0$ et le point $M(5\,;\,1)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout point $K$ de $d$, $MK\geq\sqrt{2}$.`, r`Le point $H(4\,;\,0)$ est l'unique point $K$ de $d$ tel que $MK=\sqrt{2}$.`, r`Le point $K(3\,;\,1)$ appartient à $d$ et vérifie $MK=\sqrt{2}$.`, r`La distance de $M$ à $d$ est égale à $2$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Distance au carré exprimée en fonction de l'abscisse`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $y=x$ et le point $M(2\,;\,0)$. Un point $K$ de $d$ a pour coordonnées $(x\,;\,x)$ avec $x\in\mathbb{R}$. Exprimer $MK^2$ en fonction de $x$, sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "2*x^2-4*x+4", variable: "x" }, difficulty: 3 },
+    { title: r`Distance maximale à une famille de droites`, prompt: r`Pour tout réel $m$, on considère la droite $d_m$ d'équation $x+my+3=0$ et le point $A(1\,;\,0)$. La distance du point $A$ à la droite $d_m$ est maximale lorsque $m$ est égal à :`, type: "qcm", options: [r`$-1$`, r`$0$`, r`$1$`, r`$3$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Distance maximale parmi les droites passant par un point`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,2)$ et $M(6\,;\,14)$. Parmi toutes les droites passant par $A$, quelle est la plus grande valeur possible de la distance du point $M$ à cette droite ?`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 4 },
+    { title: r`Formule de la distance d'un point à une droite`, prompt: r`Dans un repère orthonormé, soit $d$ la droite d'équation $ax+by+c=0$ avec $(a\,;\,b)\neq(0\,;\,0)$, et $M(x_0\,;\,y_0)$ un point du plan. On note $H$ le projeté orthogonal de $M$ sur $d$. Quelle expression donne la distance $MH$ ?`, type: "qcm", options: [r`$\dfrac{\lvert ax_0+by_0+c\rvert}{a+b}$`, r`$\dfrac{\lvert ax_0+by_0\rvert}{\sqrt{a^2+b^2}}$`, r`$\dfrac{ax_0+by_0+c}{\sqrt{a^2+b^2}}$`, r`$\dfrac{\lvert ax_0+by_0+c\rvert}{\sqrt{a^2+b^2}}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Distance de l'origine à la droite (AB)`, prompt: r`Dans un repère orthonormé, on considère les points $A(0\,;\,8)$ et $B(6\,;\,0)$. Quelle est la distance du point $O(0\,;\,0)$ à la droite $(AB)$ ?`, type: "numeric", answer: { type: "numeric", value: 4.8 }, difficulty: 4 },
+    { title: r`Distance maximale à une famille de droites concourantes`, prompt: r`Pour tout réel $m$, on considère la droite $d_m$ d'équation $(m+1)x-my+m=0$ et le point $M(6\,;\,9)$. Quelle est la valeur maximale de la distance du point $M$ à la droite $d_m$ lorsque $m$ décrit $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 5 },
+    { title: r`Points de l'axe des abscisses à distance donnée`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x+y-3=0$. Le point $P$ appartient à l'axe des abscisses et sa distance à la droite $d$ est égale à $3\sqrt{2}$. Quelle est la plus grande abscisse possible pour le point $P$ ?`, type: "qcm", options: [r`$-3$`, r`$3$`, r`$9$`, r`$15$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Triangle rectangle, hauteur et distance minimale`, prompt: r`Soit $ABC$ un triangle rectangle en $A$ tel que $AB=3$ et $AC=4$. Soit $H$ le projeté orthogonal de $A$ sur la droite $(BC)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$BC=5$`, r`$AH=2.4$`, r`$BH=3.2$`, r`Pour tout point $K$ de $(BC)$, $AK\geq 2.4$, avec égalité si et seulement si $K=H$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Étude complète d'une distance minimale et d'un cercle`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon x+2y-5=0$ et le point $A(2\,;\,4)$. 1. Déterminer les coordonnées du projeté orthogonal $H$ de $A$ sur $d$, puis la distance de $A$ à $d$. 2. Soit $M$ un point de $d$. Justifier que $AM^2=AH^2+HM^2$. 3. Déterminer les coordonnées des deux points $M_1$ et $M_2$ de $d$ tels que $AM_1=AM_2=5$. En déduire la valeur exacte de $M_1M_2^2$.`, type: "numeric", answer: { type: "numeric", value: 80 }, difficulty: 6 },
+  ],
+  "1re-geometrie-reperee-p3-s0": [
+    { title: r`Distance de $A(2\,;\,5)$ à la droite $3x+4y-1=0$`, prompt: r`Dans un repère orthonormé, on considère le point $A(2\,;\,5)$ et la droite $d\colon 3x+4y-1=0$. Quelle est la distance de $A$ à $d$ ?`, type: "qcm", options: [r`$1$`, r`$25$`, r`$5$`, r`$\dfrac{25}{\sqrt{7}}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Distance de $C(4\,;\,-1)$ à la droite $4x+3y-5=0$`, prompt: r`Calculer la distance du point $C(4\,;\,-1)$ à la droite $d\colon 4x+3y-5=0$.`, type: "numeric", answer: { type: "numeric", value: 1.6 }, difficulty: 1 },
+    { title: r`Reconnaître un point de la droite`, prompt: r`Le point $M(-4\,;\,-1)$ appartient-il à la droite $d\colon 2x-5y+3=0$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
+    { title: r`Distance avec une équation réduite`, prompt: r`Calculer la distance du point $M(2\,;\,-3)$ à la droite $d\colon y=\dfrac{3}{4}x+1$.`, type: "numeric", answer: { type: "numeric", value: 4.4 }, difficulty: 1 },
+    { title: r`Distance à une droite définie par un point et un vecteur directeur`, prompt: r`Soit $d$ la droite passant par $B(1\,;\,0)$ et de vecteur directeur $\vec{u}(4\,;\,3)$. Calculer la distance du point $A(2\,;\,3)$ à la droite $d$.`, type: "numeric", answer: { type: "numeric", value: 1.8 }, difficulty: 2 },
+    { title: r`Distance de $M(-1\,;\,4)$ à la droite $3x-4y+7=0$`, prompt: r`Dans un repère orthonormé, on considère le point $M(-1\,;\,4)$ et la droite $d\colon 3x-4y+7=0$. Quelle est la distance de $M$ à $d$ ?`, type: "qcm", options: [r`$-\dfrac{12}{5}$`, r`$\dfrac{12}{5}$`, r`$\dfrac{12}{25}$`, r`$\dfrac{19}{5}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Distance d'un point à la droite passant par deux points`, prompt: r`Dans un repère orthonormé, on donne $A(0\,;\,1)$, $B(3\,;\,5)$ et $C(2\,;\,-1)$. Calculer la distance du point $C$ à la droite $(AB)$.`, type: "numeric", answer: { type: "numeric", value: 2.8 }, difficulty: 2 },
+    { title: r`Formule, signe et vecteur normal`, prompt: r`Soit $d\colon ax+by+c=0$ une droite et $M(x_0\,;\,y_0)$ un point. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$d(M,d)=\dfrac{\lvert ax_0+by_0+c\rvert}{\sqrt{a^2+b^2}}$`, r`Multiplier $a$, $b$ et $c$ par $-1$ change la distance $d(M,d)$.`, r`Le dénominateur $\sqrt{a^2+b^2}$ est la norme du vecteur normal $\vec{n}(a\,;\,b)$.`, r`Si $M$ appartient à $d$, alors $d(M,d)=0$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Aire d'un triangle par la distance à une base`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,2)$, $B(5\,;\,-1)$ et $C(-2\,;\,3)$. Calculer l'aire du triangle $ABC$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 3 },
+    { title: r`Distance entre deux droites parallèles`, prompt: r`Les droites $d_1\colon 3x-4y+2=0$ et $d_2\colon 3x-4y-8=0$ sont parallèles. Quelle est la distance entre $d_1$ et $d_2$ ?`, type: "qcm", options: [r`$\dfrac{2}{5}$`, r`$\dfrac{8}{5}$`, r`$10$`, r`$2$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Points de l'axe des abscisses à distance $2$ d'une droite`, prompt: r`Soit $d\colon 4x+3y-6=0$. L'ensemble des réels $a$ tels que la distance du point $M(a\,;\,0)$ à la droite $d$ soit égale à $2$ est :`, type: "qcm", options: [r`$\{-1\,;\,4\}$`, r`$\{4\}$`, r`$\{-4\,;\,1\}$`, r`$\left\{-\dfrac{1}{4}\,;\,4\right\}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Projeté orthogonal et paramètre $t$`, prompt: r`Soit $M(4\,;\,1)$ et $d\colon 2x-y+3=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le projeté orthogonal de $M$ sur $d$ est le point $H(0\,;\,3)$.`, r`En écrivant $H=M+t\vec{n}$ avec $\vec{n}(2\,;\,-1)$, on obtient $t=-2$.`, r`$d(M,d)=10$.`, r`$d(M,d)=2\sqrt{5}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Carré de la distance à une droite passant par un point fixe`, prompt: r`Soit $m$ un réel et $d_m$ la droite d'équation $mx+y-m=0$. Exprimer le carré de la distance du point $A(1\,;\,3)$ à la droite $d_m$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "9/(m^2+1)", variable: "m" }, difficulty: 4 },
+    { title: r`Paramètre rendant la distance maximale`, prompt: r`Soit $a$ un réel et $d_a$ la droite d'équation $ax+3y-5=0$. Pour quelle valeur de $a$ la distance du point $A(1\,;\,2)$ à la droite $d_a$ est-elle maximale ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 4 },
+    { title: r`Signe du numérateur et position du point`, prompt: r`Soit $d\colon 3x-4y+7=0$. Le point $A$ a pour distance $2$ à la droite $d$. Que peut-on dire du réel $3x_A-4y_A+7$ ?`, type: "qcm", options: [r`$10$ ou $-10$`, r`$10$ uniquement`, r`$2$ ou $-2$`, r`$-10$ uniquement`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Point d'abscisse $2$ équidistant de deux droites`, prompt: r`On considère $d_1\colon 3x+4y-8=0$ et $d_2\colon 4x-3y-3=0$. Déterminer la plus grande ordonnée $y$ telle que le point $M(2\,;\,y)$ vérifie $d(M,d_1)=d(M,d_2)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Distance maximale de l'origine à une famille de droites`, prompt: r`Pour tout réel $m$, on considère la droite $d_m\colon mx+y-2m-1=0$. Pour quelle valeur de $m$ la distance du point $O(0\,;\,0)$ à la droite $d_m$ est-elle maximale ? Donner ce nombre.`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 5 },
+    { title: r`Orthocentre d'un triangle et distance à un côté`, prompt: r`Dans un repère orthonormé, on considère les points $A(0\,;\,4)$, $B(-3\,;\,0)$ et $C(3\,;\,0)$. Déterminer les coordonnées de l'orthocentre $H$ du triangle $ABC$, puis calculer la distance du point $H$ à la droite $(AB)$.`, type: "numeric", answer: { type: "numeric", value: 1.05 }, difficulty: 5 },
+    { title: r`Points de l'axe des abscisses proches d'une droite`, prompt: r`Soit $d\colon 3x-4y+10=0$ et $A(2\,;\,1)$. 1. Calculer la distance de $A$ à $d$. 2. Pour $M(x\,;\,0)$, exprimer $d(M,d)$ en fonction de $x$. 3. Résoudre l'inéquation $d(M,d)\le 2$. 4. En déduire le nombre de points de l'axe des abscisses à coordonnées entières dont la distance à $d$ est inférieure ou égale à $2$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 6 },
+    { title: r`Tangentes à un cercle parmi une famille de droites`, prompt: r`Soit $m$ un réel, $d_m$ la droite d'équation $4x+3y+m=0$ et $\mathcal{C}$ le cercle de centre $\Omega(1\,;\,-2)$ et de rayon $2$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La distance de $\Omega$ à $d_m$ vaut $\dfrac{\lvert m-2\rvert}{5}$.`, r`La droite $d_0$ est tangente au cercle $\mathcal{C}$.`, r`La droite $d_m$ est tangente à $\mathcal{C}$ si et seulement si $m=12$ ou $m=-8$.`, r`Pour $m=-8$, la droite $d_m$ est extérieure au cercle $\mathcal{C}$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
+  ],
+  "1re-geometrie-reperee-p3-s2": [
+    { title: r`Distance d'un point à une droite`, prompt: r`Dans un repère orthonormé, on considère le point $A(4\,;\,1)$ et la droite $d$ d'équation $3x+4y-2=0$. Calculer la distance du point $A$ à la droite $d$.`, type: "numeric", answer: { type: "numeric", value: 2.8 }, difficulty: 1 },
+    { title: r`Distance entre deux droites parallèles`, prompt: r`Dans un repère orthonormé, on considère les droites $d$ d'équation $3x+4y-7=0$ et $d'$ d'équation $6x+8y+1=0$. Quelle est la distance entre les droites $d$ et $d'$ ?`, type: "qcm", options: [r`$0{,}75$`, r`$1{,}6$`, r`$3$`, r`$1{,}5$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Largeur d'une bande`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $x=2$. L'ensemble des points $M$ tels que $d(M,d)\le 5$ est une bande fermée délimitée par deux droites parallèles. Quelle est la largeur de cette bande ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
+    { title: r`Point d'un demi-plan ouvert`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $2x-3y+1=0$. Parmi les points suivants, lequel appartient au demi-plan ouvert défini par l'inégalité $2x-3y+1>0$ ?`, type: "qcm", options: [r`$A(0\,;\,0)$`, r`$B(1\,;\,1)$`, r`$C(0\,;\,1)$`, r`$D(-1\,;\,0)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Distance à une droite donnée sous forme réduite`, prompt: r`Dans un repère orthonormé, on considère le point $A(1\,;\,2)$ et la droite $d$ d'équation $y=\dfrac{3}{4}x-1$. Calculer la distance du point $A$ à la droite $d$.`, type: "numeric", answer: { type: "numeric", value: 1.8 }, difficulty: 2 },
+    { title: r`Majorer une distance avec l'inégalité`, prompt: r`Soit $d$ une droite du plan. Deux points $M$ et $N$ vérifient $MN=4$ et $d(M,d)=1$. On sait que $\lvert d(N,d)-d(M,d)\rvert\le MN$. Quelle est la plus grande valeur possible de $d(N,d)$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 2 },
+    { title: r`Appartenance à une bande fermée`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $5x-12y+2=0$. Le point $A(1\,;\,3)$ appartient-il à la bande fermée formée des points $M$ tels que $d(M,d)\le 1$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
+    { title: r`Largeur d'une bande fermée`, prompt: r`Vrai ou faux : dans un repère orthonormé, pour une droite $d$ et $r=4$, l'ensemble des points $M$ tels que $d(M,d)\le 4$ est une bande fermée de largeur $4$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Frontière d'une bande`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+4y-5=0$ et la bande fermée $B$ formée des points $M$ tels que $d(M,d)\le 2$. Parmi les droites suivantes, laquelle est la frontière de $B$ située du côté des points où $3x+4y-5>0$ ?`, type: "qcm", options: [r`$3x+4y+5=0$`, r`$3x+4y-7=0$`, r`$3x+4y-15=0$`, r`$3x+4y+15=0$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Famille de droites passant par un point fixe`, prompt: r`Pour tout réel $m$, on considère la droite $d_m$ d'équation $x+my-3=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Toutes les droites $d_m$ passent par $A(3\,;\,0)$.`, r`$d(O,d_m)=\dfrac{3}{\sqrt{1+m^2}}$`, r`La distance de $O$ à $d_m$ peut être égale à $4$.`, r`La distance de $O$ à $d_m$ est minimale pour $m=0$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Droite équidistante de deux parallèles`, prompt: r`Dans un repère orthonormé, on considère les droites parallèles $d_1$ d'équation $x+y-1=0$ et $d_2$ d'équation $x+y-5=0$. L'ensemble des points $M$ tels que $d(M,d_1)=d(M,d_2)$ est une droite. Laquelle des équations suivantes est la sienne ?`, type: "qcm", options: [r`$x+y-3=0$`, r`$x+y+3=0$`, r`$x+y-6=0$`, r`$x+y-2=0$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Aire d'un triangle par la distance à une droite`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,1)$, $B(5\,;\,4)$ et $C(2\,;\,5)$. Calculer l'aire du triangle $ABC$.`, type: "numeric", answer: { type: "numeric", value: 6.5 }, difficulty: 3 },
+    { title: r`Distance de l'origine à une famille de droites`, prompt: r`Pour tout réel $m$, on considère la droite $d_m$ d'équation $(m+1)x-y+3=0$. 1) Justifier que toutes les droites $d_m$ passent par le point $A(0\,;\,3)$. 2) Exprimer la distance de l'origine $O$ à la droite $d_m$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "3/sqrt((m+1)^2+1)", variable: "m" }, difficulty: 4 },
+    { title: r`Points d'abscisse entière dans une bande`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+4y-5=0$. Pour tout réel $m$, on note $A_m$ le point de coordonnées $(m\,;\,2)$. Combien existe-t-il d'entiers relatifs $m$ tels que $A_m$ appartienne à la bande formée des points $M$ vérifiant $d(M,d)\le 1$ ?`, type: "qcm", options: [r`$1$`, r`$2$`, r`$3$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Écart entre deux parallèles paramétrées`, prompt: r`Dans un repère orthonormé, on considère les droites $d$ d'équation $2x-y+1=0$ et $d_c$ d'équation $2x-y+c=0$, où $c$ est un réel. Déterminer la plus petite valeur de $c$ pour laquelle la distance entre $d$ et $d_c$ est égale à $\sqrt{5}$.`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 4 },
+    { title: r`Abscisse d'une intersection avec une frontière`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+4y-10=0$, le point $A(2\,;\,1)$ et la bande $B$ formée des points $M$ tels que $d(M,d)\le 2$. La perpendiculaire à $d$ passant par $A$ coupe les deux frontières de $B$ en deux points $P$ et $Q$. Quelle est l'abscisse du point $P$ situé du côté des abscisses supérieures à $2$ ?`, type: "numeric", answer: { type: "numeric", value: 3.2 }, difficulty: 4 },
+    { title: r`Maximum de la distance à une famille de droites`, prompt: r`Pour tout réel $m$, on considère la droite $d_m$ d'équation $(m+2)x-(m+1)y-1=0$. Pour quelle valeur de $m$ la distance de l'origine $O$ à la droite $d_m$ est-elle maximale ?`, type: "numeric", answer: { type: "numeric", value: -1.5 }, difficulty: 5 },
+    { title: r`Disque contenu dans une bande`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+4y-5=0$ et le disque de centre $A(3\,;\,0)$ et de rayon $2$, c'est-à-dire l'ensemble des points $M$ tels que $AM\le 2$. Quelle est la plus petite valeur de $r$ telle que la bande formée des points $M$ vérifiant $d(M,d)\le r$ contienne tout ce disque ?`, type: "qcm", options: [r`$2$`, r`$\dfrac{14}{5}$`, r`$\dfrac{24}{5}$`, r`$3$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Distance d'un point au bord d'une bande`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+4y-12=0$ et la bande fermée $B$ formée des points $M$ tels que $d(M,d)\le 2$. 1) Déterminer les équations des deux droites frontières de $B$. 2) Justifier que le point $A(4\,;\,1)$ appartient à $B$. 3) Calculer la distance du point $A$ au bord de la bande $B$, c'est-à-dire la plus petite des distances de $A$ aux deux frontières.`, type: "numeric", answer: { type: "numeric", value: 1.2 }, difficulty: 6 },
+    { title: r`Synthèse : distance, bande et demi-plan`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $4x-3y+5=0$, le point $A(1\,;\,-1)$ et l'origine $O(0\,;\,0)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$d(A,d)=\dfrac{12}{5}$`, r`$O$ appartient au demi-plan ouvert $4x-3y+5>0$.`, r`$A$ appartient à la bande $d(M,d)\le 2$.`, r`La frontière de la bande $d(M,d)\le 2$ du côté où $4x-3y+5>0$ est $4x-3y+17=0$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
+  ],
+  "1re-geometrie-reperee-p4-s0": [
+    { title: r`Définition de la médiatrice`, prompt: r`Soient $A$ et $B$ deux points distincts du plan. L'ensemble des points $M$ tels que $MA=MB$ est :`, type: "qcm", options: [r`la droite $(AB)$`, r`le cercle de diamètre $[AB]$`, r`la médiatrice du segment $[AB]$`, r`la parallèle à $(AB)$ passant par le milieu de $[AB]$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Équation réduite d'une médiatrice`, prompt: r`Dans un repère orthonormé, on considère $A(1\,;\,1)$ et $B(5\,;\,3)$. La médiatrice de $[AB]$ a pour équation $y=ax+b$. Donner l'expression $ax+b$.`, type: "expression", answer: { type: "expression", expected: "-2*x+8", variable: "x" }, difficulty: 1 },
+    { title: r`Ordonnée d'un point équidistant`, prompt: r`Dans un repère orthonormé, on donne $A(-2\,;\,1)$ et $B(4\,;\,3)$. Le point $M(3\,;\,y)$ appartient à la médiatrice de $[AB]$. Quelle est la valeur de $y$ ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 1 },
+    { title: r`Médiatrice d'un segment vertical`, prompt: r`Dans un repère orthonormé, on considère $A(0\,;\,-1)$ et $B(0\,;\,5)$. La médiatrice de $[AB]$ est la droite d'équation $y=c$. Donner cette équation (par exemple sous la forme y=3).`, type: "short", answer: { type: "short", accepted: ["y=2"] }, difficulty: 1 },
+    { title: r`Vecteur porté par le segment`, prompt: r`Dans un repère orthonormé, la droite d'équation $2x-3y+5=0$ est la médiatrice d'un segment $[AB]$. Quel vecteur peut être le vecteur $\overrightarrow{AB}$ ?`, type: "qcm", options: [r`$\binom{2}{-3}$`, r`$\binom{3}{2}$`, r`$\binom{-3}{2}$`, r`$\binom{2}{3}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Valeur du paramètre c dans une équation`, prompt: r`Dans un repère orthonormé, on considère $A(-1\,;\,4)$ et $B(3\,;\,2)$. La médiatrice de $[AB]$ a pour équation $2x-y+c=0$. Quelle est la valeur du réel $c$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Propriétés de la médiatrice`, prompt: r`Soient $A$ et $B$ deux points distincts du plan. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La médiatrice de $[AB]$ est perpendiculaire à la droite $(AB)$.`, r`Tout point de la médiatrice de $[AB]$ est à égale distance de $A$ et de $B$.`, r`Un vecteur normal à la médiatrice de $[AB]$ est colinéaire à $\overrightarrow{AB}$.`, r`La médiatrice de $[AB]$ passe par le point $A$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Paramètre pour un point donné`, prompt: r`Dans un repère orthonormé, on donne $A(1\,;\,-2)$ et $B(5\,;\,4)$. Le point $M(m\,;\,5)$ appartient à la médiatrice de $[AB]$. Quelle est la valeur de $m$ ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 2 },
+    { title: r`Point équidistant de trois sommets`, prompt: r`Dans un repère orthonormé, on considère les points $A(0\,;\,0)$, $B(4\,;\,0)$ et $C(0\,;\,3)$. Le point $M$, équidistant de $A$, $B$ et $C$, a pour coordonnées :`, type: "qcm", options: [r`$(2\,;\,3)$`, r`$(1{,}5\,;\,2)$`, r`$(2\,;\,0)$`, r`$(2\,;\,1{,}5)$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Intersection avec l'axe des abscisses`, prompt: r`Dans un repère orthonormé, on considère $A(1\,;\,3)$ et $B(5\,;\,1)$. La médiatrice de $[AB]$ coupe l'axe des abscisses au point $M$. Quelle est l'abscisse de $M$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Équation réduite par le milieu et la pente`, prompt: r`Dans un repère orthonormé, on donne $A(2\,;\,-1)$ et $B(6\,;\,3)$. La médiatrice de $[AB]$ a pour équation $y=ax+b$. Donner l'expression $ax+b$.`, type: "expression", answer: { type: "expression", expected: "-x+5" }, difficulty: 3 },
+    { title: r`Points appartenant à une médiatrice`, prompt: r`Dans un repère orthonormé, on considère $A(-1\,;\,2)$ et $B(3\,;\,4)$. Parmi les points suivants, lesquels appartiennent à la médiatrice de $[AB]$ ?`, type: "multi", options: [r`$M_1(2\,;\,2)$`, r`$M_2(1\,;\,3)$`, r`$M_3(0\,;\,5)$`, r`$M_4(3\,;\,-1)$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 3 },
+    { title: r`Point équidistant sur l'axe des ordonnées`, prompt: r`Dans un repère orthonormé, on donne $A(-2\,;\,3)$ et $B(4\,;\,1)$. Le point de l'axe des ordonnées équidistant de $A$ et de $B$ a pour ordonnée :`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 4 },
+    { title: r`Centre du cercle circonscrit à un triangle`, prompt: r`Dans un repère orthonormé, on considère $A(0\,;\,0)$, $B(6\,;\,0)$ et $C(2\,;\,4)$. Soit $M$ l'unique point équidistant de $A$, $B$ et $C$. Quelle est l'ordonnée de $M$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Médiatrice à coefficients fractionnaires`, prompt: r`Dans un repère orthonormé, on donne $A(-3\,;\,2)$ et $B(1\,;\,-4)$. La médiatrice de $[AB]$ a pour équation $y=ax+b$. Donner l'expression $ax+b$.`, type: "expression", answer: { type: "expression", expected: "2*x/3-1/3" }, difficulty: 4 },
+    { title: r`Aire d'un triangle formé par la médiatrice`, prompt: r`Dans un repère orthonormé, on considère $A(-1\,;\,3)$ et $B(7\,;\,-3)$. La médiatrice de $[AB]$ coupe l'axe des abscisses en $Q$ et l'axe des ordonnées en $P$. Quelle est l'aire du triangle $OPQ$, où $O$ est l'origine du repère ?`, type: "qcm", options: [r`$3$`, r`$6$`, r`$4{,}5$`, r`$12$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Analyse d'une configuration complète`, prompt: r`Dans un repère orthonormé, on considère $A(-1\,;\,2)$ et $B(3\,;\,-2)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`L'équation réduite de la médiatrice de $[AB]$ est $y=x-1$.`, r`Le point $M(4\,;\,3)$ appartient à la médiatrice de $[AB]$.`, r`Le milieu de $[AB]$, de coordonnées $(1\,;\,0)$, appartient à la médiatrice de $[AB]$.`, r`La médiatrice de $[AB]$ est la droite d'équation $y=-x+1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Recherche d'un paramètre`, prompt: r`Dans un repère orthonormé, on considère $A(m\,;\,3)$ et $B(5\,;\,m)$, où $m$ est un réel. Le point $M(1\,;\,2)$ appartient à la médiatrice de $[AB]$. Quelle est la valeur de $m$ ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 5 },
+    { title: r`Cercle circonscrit et médiatrices`, prompt: r`Dans un repère orthonormé, on considère les points $A(-2\,;\,1)$, $B(4\,;\,3)$ et $C(2\,;\,-3)$. Le centre du cercle circonscrit au triangle $ABC$ est le point :`, type: "qcm", options: [r`$(1\,;\,2)$`, r`$(2\,;\,1)$`, r`$(1{,}5\,;\,0{,}5)$`, r`$(1{,}5\,;\,-0{,}5)$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Intersection de deux médiatrices`, prompt: r`Dans un repère orthonormé, on considère $A(-2\,;\,1)$, $B(4\,;\,3)$ et $C(1\,;\,7)$. Soit $\Omega$ le point d'intersection des médiatrices de $[AB]$ et de $[AC]$. Le point $\Omega$ appartient-il à la médiatrice de $[BC]$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 6 },
+  ],
 };
 
 export const solutions: Record<string, string[]> = {
@@ -985,5 +1183,1814 @@ $$\frac{|1+(-2)-8|}{\sqrt{1^2+1^2}}=\frac{|-9|}{\sqrt{2}}=\frac{9\sqrt{2}}{2}.$$
 Or $\left(\dfrac{9\sqrt{2}}{2}\right)^2=\dfrac{81}{2}=40{,}5>25$, donc cette distance est supérieure à $5$ : la droite $d_4$ ne coupe pas $\mathcal{C}$, la proposition D est vraie. Les affirmations vraies sont B, C et D.
 
 > **Conclusion.** Les bonnes réponses sont la proposition B : « la droite $d_2$ d'équation $4x-3y-1=0$ coupe $\mathcal{C}$ en deux points », la proposition C : « la droite $d_3$ d'équation $y=3$ est tangente à $\mathcal{C}$ » et la proposition D : « la droite $d_4$ d'équation $x+y-8=0$ ne coupe pas $\mathcal{C}$ ».`,
+  ],
+  "1re-geometrie-reperee-p1-s0": [
+    r`**Étape 1 — Appliquer la caractérisation du vecteur normal.**
+Un vecteur non nul $\vec{n}$ est normal à $d$ si, et seulement si, $\vec{n}\cdot\vec{u}=0$, où $\vec{u}\binom{2}{5}$ dirige $d$.
+
+**Étape 2 — Tester les quatre propositions.**
+A : $\binom{-5}{2}\cdot\binom{2}{5}=-5\times2+2\times5=0$.
+B : $5\times2+2\times5=20\neq0$.
+C : $2\times2+5\times5=29\neq0$.
+D : $2\times2+(-5)\times5=-21\neq0$.
+
+**Étape 3 — Conclure.**
+Seul le vecteur $\binom{-5}{2}$ est non nul et orthogonal à $\vec{u}$ : c'est un vecteur normal à $d$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\binom{-5}{2}$ ».`,
+    r`**Étape 1 — Traduire la condition de normalité.**
+$\vec{n}\binom{k}{6}$ est normal à $d$, de vecteur directeur $\vec{u}\binom{3}{-4}$, si et seulement si $\vec{n}\cdot\vec{u}=0$.
+
+**Étape 2 — Calculer le produit scalaire.**
+$$\vec{n}\cdot\vec{u}=k\times3+6\times(-4)=3k-24.$$
+La condition d'orthogonalité devient $3k-24=0$.
+
+**Étape 3 — Résoudre et vérifier.**
+On obtient $3k=24$, donc $k=8$. Vérification : $8\times3+6\times(-4)=24-24=0$ et le vecteur $\vec{n}\binom{8}{6}$ est bien non nul.
+
+> **Conclusion.** La valeur cherchée est $\boxed{8}$.`,
+    r`**Étape 1 — Déterminer un vecteur directeur de $(AB)$.**
+$$\overrightarrow{AB}\binom{x_B-x_A}{y_B-y_A}=\binom{4-1}{5-2}=\binom{3}{3}.$$
+Ce vecteur non nul dirige la droite $(AB)$.
+
+**Étape 2 — Calculer le produit scalaire avec $\vec{n}$.**
+$$\vec{n}\cdot\overrightarrow{AB}=1\times3+(-1)\times3=3-3=0.$$
+Le vecteur $\vec{n}\binom{1}{-1}$ est non nul et orthogonal à un vecteur directeur de $(AB)$.
+
+**Étape 3 — Conclure.**
+Il est donc orthogonal à tous les vecteurs directeurs de $(AB)$ : c'est un vecteur normal à la droite $(AB)$.
+
+> **Conclusion.** La réponse est « oui ».`,
+    r`**Étape 1 — Rappeler le critère.**
+Un vecteur $\vec{n}\binom{x}{y}$ non nul est normal à $d$, de vecteur directeur $\vec{u}\binom{2}{-3}$, si et seulement si $\vec{n}\cdot\vec{u}=2x-3y=0$.
+
+**Étape 2 — Tester chaque vecteur.**
+A : $2\times3-3\times2=6-6=0$, normal.
+B : $2\times(-3)-3\times(-2)=-6+6=0$, normal.
+C : $2\times4-3\times(-6)=8+18=26\neq0$, pas normal (c'est un multiple de $\vec{u}$).
+D : $2\times(-6)-3\times(-4)=-12+12=0$, normal.
+
+**Étape 3 — Conclure.**
+Les vecteurs des propositions A, B et D sont les seuls à être orthogonaux à $\vec{u}$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\binom{3}{2}$ », la proposition B : « $\binom{-3}{-2}$ » et la proposition D : « $\binom{-6}{-4}$ ».`,
+    r`**Étape 1 — Calculer un vecteur directeur de $(AB)$.**
+$$\overrightarrow{AB}\binom{2-(-1)}{-1-3}=\binom{3}{-4}.$$
+
+**Étape 2 — Construire un vecteur normal.**
+Pour $\vec{u}\binom{\alpha}{\beta}=\binom{3}{-4}$, le vecteur $\binom{-\beta}{\alpha}=\binom{4}{3}$ est normal, car $4\times3+3\times(-4)=12-12=0$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A : $\binom{3}{4}\cdot\binom{3}{-4}=9-16=-7\neq0$. B : $\binom{-4}{3}\cdot\binom{3}{-4}=-12-12=-24\neq0$. D : $\binom{3}{-4}$ est colinéaire à $\vec{u}$, donc directeur et non normal ($9+16=25\neq0$). Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\binom{4}{3}$ ».`,
+    r`**Étape 1 — Utiliser l'orthogonalité.**
+$\vec{u}\binom{k}{4}$ est un vecteur directeur de $d$ et $\vec{n}\binom{2}{-3}$ est un vecteur normal à $d$ : tout vecteur directeur de $d$ est donc orthogonal à $\vec{n}$.
+
+**Étape 2 — Calculer le produit scalaire.**
+$$\vec{u}\cdot\vec{n}=k\times2+4\times(-3)=2k-12.$$
+La condition $\vec{u}\cdot\vec{n}=0$ donne $2k-12=0$.
+
+**Étape 3 — Résoudre et vérifier.**
+Ainsi $2k=12$, soit $k=6$. Vérification : $\binom{6}{4}\cdot\binom{2}{-3}=12-12=0$, et $\vec{u}\binom{6}{4}$ est bien non nul.
+
+> **Conclusion.** La valeur cherchée est $\boxed{6}$.`,
+    r`**Étape 1 — Rappeler la définition.**
+Dire que $\vec{n}$ est un vecteur normal à $d$ signifie que $\vec{n}$ est non nul et orthogonal à un vecteur directeur $\vec{u}$ de $d$.
+
+**Étape 2 — Étudier le vecteur $-5\vec{n}$.**
+Comme $\vec{n}\neq\vec{0}$ et $-5\neq0$, le vecteur $-5\vec{n}$ est non nul. De plus,
+$$(-5\vec{n})\cdot\vec{u}=-5(\vec{n}\cdot\vec{u})=-5\times0=0.$$
+Il est donc orthogonal à $\vec{u}$.
+
+**Étape 3 — Conclure.**
+$-5\vec{n}$ est un multiple non nul de $\vec{n}$ : il est orthogonal à tous les vecteurs directeurs de $d$, donc normal à $d$.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Construire un vecteur normal de référence.**
+Pour $\vec{u}\binom{-1}{4}$, le vecteur $\vec{v}\binom{-4}{-1}$ vérifie $\vec{v}\cdot\vec{u}=4-4=0$ : il est normal à $d$.
+
+**Étape 2 — Tester A, B et C.**
+A est vraie par ce calcul. B : $\binom{8}{2}\cdot\binom{-1}{4}=-8+8=0$, donc $\binom{8}{2}$ est normal : B est fausse. C : $\binom{4}{1}\cdot\binom{-1}{4}=0$, donc C est vraie.
+
+**Étape 3 — La direction normale.**
+Tous les vecteurs normaux à $d$ sont les multiples non nuls de $\vec{v}$ : la direction normale est unique, donc D est vraie.
+
+> **Conclusion.** Bonnes réponses : proposition A : « Le vecteur $\binom{-4}{-1}$ est normal à $d$. », proposition C : « Le vecteur $\binom{4}{1}$ est normal à $d$. » et proposition D : « La direction normale à $d$ est unique. ».`,
+    r`**Étape 1 — Calculer $\overrightarrow{AB}$.**
+$$\overrightarrow{AB}\binom{-1-2}{2-(-1)}=\binom{-3}{3}.$$
+
+**Étape 2 — Chercher un vecteur normal.**
+Un vecteur $\vec{n}\binom{x}{y}$ est normal à $(AB)$ si et seulement si $-3x+3y=0$, soit $y=x$. Les vecteurs normaux sont donc les multiples non nuls de $\binom{1}{1}$.
+
+**Étape 3 — Tester les propositions.**
+A : $-3\times1+3\times(-1)=-6\neq0$. B : $-3\times1+3\times1=0$, convient. C : $-3\times(-1)+3\times1=6\neq0$. D : $-3\times3+3\times1=-6\neq0$. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\binom{1}{1}$ ».`,
+    r`**Étape 1 — Identifier un vecteur normal à la médiatrice.**
+La médiatrice de $[AB]$ est perpendiculaire à $(AB)$. Donc $\overrightarrow{AB}\binom{2-0}{5-1}=\binom{2}{4}$ est un vecteur normal à cette médiatrice.
+
+**Étape 2 — Utiliser l'unicité de la direction normale.**
+Les vecteurs normaux à la médiatrice sont les multiples non nuls de $\binom{2}{4}$, donc de $\binom{1}{2}$. Ainsi $\binom{k}{6}=\lambda\binom{1}{2}$ pour un certain $\lambda\neq0$.
+
+**Étape 3 — Résoudre et vérifier.**
+La deuxième coordonnée donne $2\lambda=6$, soit $\lambda=3$, puis $k=3\times1=3$. Vérification : $\binom{3}{6}=3\binom{1}{2}$ est bien normal à la médiatrice.
+
+> **Conclusion.** On obtient $\boxed{3}$.`,
+    r`**Étape 1 — Traduire la condition de normalité.**
+Notons $\vec{n}\binom{a}{4}$ le vecteur normal cherché. Il est normal à $d$, de vecteur directeur $\vec{u}\binom{2}{x}$, si et seulement si $\vec{n}\cdot\vec{u}=0$.
+
+**Étape 2 — Écrire l'équation.**
+$$\vec{n}\cdot\vec{u}=a\times2+4\times x=2a+4x.$$
+La condition devient $2a+4x=0$.
+
+**Étape 3 — Résoudre et vérifier.**
+On obtient $2a=-4x$, donc $a=-2x$. Vérification : $\binom{-2x}{4}\cdot\binom{2}{x}=-4x+4x=0$ pour tout réel $x$.
+
+> **Conclusion.** L'abscisse cherchée est $\boxed{-2*x}$.`,
+    r`**Étape 1 — Traduire l'hypothèse.**
+Soit $\vec{n}$ un vecteur normal commun à deux droites distinctes $d$ et $d'$. Alors $\vec{n}\neq\vec{0}$ et $\vec{n}$ est orthogonal à tout vecteur directeur de $d$ comme de $d'$.
+
+**Étape 2 — Utiliser l'unicité de la direction normale.**
+Les vecteurs normaux à $d$ sont les multiples non nuls d'un vecteur $\vec{v}$ fixé. Comme $\vec{n}$ est aussi normal à $d'$, la direction normale de $d'$ est la même que celle de $d$.
+
+**Étape 3 — Conclure sur les droites.**
+Deux droites ayant la même direction normale sont toutes deux perpendiculaires à cette direction : elles ont donc la même direction et sont parallèles.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer un vecteur directeur de $(BC)$.**
+$$\overrightarrow{BC}\binom{4-2}{0-3}=\binom{2}{-3}.$$
+
+**Étape 2 — Tester l'orthogonalité de chaque vecteur.**
+A : $\binom{2}{-3}\cdot\binom{2}{-3}=4+9=13\neq0$ (c'est $\overrightarrow{BC}$, directeur).
+B : $\binom{3}{-2}\cdot\binom{2}{-3}=6+6=12\neq0$.
+C : $\binom{-2}{3}\cdot\binom{2}{-3}=-4-9=-13\neq0$.
+D : $\binom{3}{2}\cdot\binom{2}{-3}=6-6=0$.
+
+**Étape 3 — Conclure.**
+Seul le vecteur $\binom{3}{2}$ est non nul et orthogonal à $\overrightarrow{BC}$ : c'est un vecteur normal à $(BC)$. On remarque que $\binom{3}{2}=\overrightarrow{AB}$, donc $(AB)\perp(BC)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\binom{3}{2}$ ».`,
+    r`**Étape 1 — Un vecteur normal de référence.**
+Pour $\vec{u}\binom{3}{-1}$, $\binom{1}{3}$ vérifie $3-3=0$ : il est normal à $d$.
+
+**Étape 2 — Tester A, B et C.**
+A est vraie par ce calcul. B : $\binom{-6}{-2}\cdot\binom{3}{-1}=-16\neq0$, donc B est fausse. C : $\binom{2}{6}=2\binom{1}{3}$ est un multiple non nul de $\binom{1}{3}$, donc normal : C est vraie.
+
+**Étape 3 — Examiner D.**
+Une droite perpendiculaire à $d$ a un vecteur directeur orthogonal à $\vec{u}$, donc normal à $d$ : c'est un multiple non nul de $\binom{1}{3}$, qui dirige donc cette droite. D est vraie.
+
+> **Conclusion.** Bonnes réponses : proposition A : « Le vecteur $\binom{1}{3}$ est normal à $d$. », proposition C : « Le vecteur $\binom{2}{6}$ est normal à $d$. » et proposition D : « Toute droite perpendiculaire à $d$ admet $\binom{1}{3}$ comme vecteur directeur. ».`,
+    r`**Étape 1 — Écrire la condition d'orthogonalité.**
+$\vec{n}\binom{3}{m}$ est normal à $d$, de vecteur directeur $\vec{u}\binom{m+1}{2}$, si et seulement si $\vec{n}\cdot\vec{u}=0$.
+
+**Étape 2 — Calculer le produit scalaire.**
+$$\vec{n}\cdot\vec{u}=3(m+1)+2m=3m+3+2m=5m+3.$$
+La condition devient $5m+3=0$.
+
+**Étape 3 — Résoudre et vérifier.**
+On trouve $5m=-3$, donc $m=-\dfrac{3}{5}=-0.6$. Pour cette valeur, $\vec{u}\binom{0.4}{2}$ et $\vec{n}\binom{3}{-0.6}$ sont non nuls et $3\times0.4+2\times(-0.6)=1.2-1.2=0$. La solution convient.
+
+> **Conclusion.** La valeur cherchée est $\boxed{-0.6}$.`,
+    r`**Étape 1 — Exprimer un vecteur directeur de $(AB)$.**
+$$\overrightarrow{AB}\binom{4-1}{x-2}=\binom{3}{x-2}.$$
+Ce vecteur est non nul, car son abscisse vaut $3$.
+
+**Étape 2 — Écrire la condition de normalité.**
+Soit $\vec{n}\binom{a}{3}$ le vecteur normal dont on cherche l'abscisse $a$. On doit avoir $\vec{n}\cdot\overrightarrow{AB}=0$, soit
+$$3a+3(x-2)=0.$$
+
+**Étape 3 — Résoudre et vérifier.**
+En divisant par $3$ : $a+x-2=0$, donc $a=2-x$. Vérification : $3(2-x)+3(x-2)=6-3x+3x-6=0$ pour tout réel $x$.
+
+> **Conclusion.** L'abscisse cherchée est $\boxed{2-x}$.`,
+    r`**Étape 1 — Interpréter le vecteur normal.**
+On a $\overrightarrow{AC}\binom{3-(-2)}{0-1}=\binom{5}{-1}$. Comme $d$ passe par $B$ et que $\overrightarrow{AC}$ est normal à $d$, on a $d\perp(AC)$ et $B\in d$.
+
+**Étape 2 — Reconnaître la hauteur issue de $B$.**
+La hauteur issue de $B$ dans le triangle $ABC$ est la droite passant par $B$ et perpendiculaire à $(AC)$ : c'est donc $d$, et la proposition B est vraie.
+
+**Étape 3 — Éliminer les autres propositions.**
+A : $BA^2=3^2+3^2=18$ et $BC^2=2^2+(-4)^2=20$ : $B$ n'est pas équidistant de $A$ et $C$, donc $d$ n'est pas la médiatrice de $[AC]$. C : $d\perp(AC)$, donc $d$ n'est pas parallèle à $(AC)$. D : $\overrightarrow{AB}\binom{3}{3}$ et $\binom{1}{5}$ dirige $d$ ; $3\times1+3\times5=18\neq0$, donc $d\perp(AB)$ est faux.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $d$ est la hauteur issue de $B$ dans le triangle $ABC$. ».`,
+    r`**Étape 1 — Rappeler ce qu'est un vecteur normal.**
+Un vecteur normal à $d$ est un vecteur non nul orthogonal à un vecteur directeur de $d$. La condition « non nul » fait partie de la définition.
+
+**Étape 2 — Chercher un contre-exemple.**
+Soit $\vec{n}$ un vecteur normal à $d$. Le vecteur nul $\vec{0}$ vérifie $\vec{0}=0\times\vec{n}$ : il est donc colinéaire à $\vec{n}$. Pourtant $\vec{0}$ n'est pas un vecteur normal à $d$, car il est exclu par la définition.
+
+**Étape 3 — Conclure.**
+L'affirmation « tout vecteur colinéaire à $\vec{n}$ est normal à $d$ » est donc fausse : seuls les multiples non nuls de $\vec{n}$ le sont.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Traduire « rectangle en $A$ ».**
+Le triangle $ABC$ est rectangle en $A$ si et seulement si les droites $(AB)$ et $(AC)$ sont perpendiculaires, c'est-à-dire $\overrightarrow{AB}\cdot\overrightarrow{AC}=0$.
+
+**Étape 2 — Calculer les coordonnées des vecteurs.**
+$$\overrightarrow{AB}\binom{4-1}{0-(-2)}=\binom{3}{2},\qquad \overrightarrow{AC}\binom{0-1}{y-(-2)}=\binom{-1}{y+2}.$$
+
+**Étape 3 — Résoudre l'équation.**
+$$3\times(-1)+2(y+2)=0 \iff -3+2y+4=0 \iff 2y+1=0,$$
+donc $y=-\dfrac{1}{2}=-0.5$. Vérification : $\binom{3}{2}\cdot\binom{-1}{1.5}=-3+3=0$ : $\overrightarrow{AB}$ est normal à $(AC)$ et le triangle est bien rectangle en $A$.
+
+> **Conclusion.** On obtient $\boxed{-0.5}$.`,
+    r`**Étape 1 — Traduire la perpendicularité.**
+La droite $(AB)$ est perpendiculaire à $d$, de vecteur directeur $\vec{u}\binom{1}{x}$, si et seulement si $\overrightarrow{AB}$ est un vecteur normal à $d$, donc $\overrightarrow{AB}\cdot\vec{u}=0$.
+
+**Étape 2 — Calculer le produit scalaire.**
+$$\overrightarrow{AB}\binom{5-2}{y-3}=\binom{3}{y-3},\qquad \overrightarrow{AB}\cdot\vec{u}=3\times1+(y-3)x=3+x(y-3).$$
+La condition est donc $3+x(y-3)=0$.
+
+**Étape 3 — Isoler $y$ et vérifier.**
+Comme $x\neq0$ : $x(y-3)=-3$, puis $y-3=-\dfrac{3}{x}$, donc $y=3-\dfrac{3}{x}$. Vérification pour $x=2$ : $y=3-1.5=1.5$ et $3+2\times(1.5-3)=3-3=0$.
+
+> **Conclusion.** On obtient $\boxed{3-3/x}$.`,
+  ],
+  "1re-geometrie-reperee-p1-s1": [
+    r`**Étape 1 — Remplacer $x$ et $y$ par les coordonnées de $A$.**
+On calcule $3x_A - 2y_A + 1 = 3 \times 1 - 2 \times 2 + 1 = 3 - 4 + 1 = 0$.
+
+**Étape 2 — Interpréter.**
+Un point appartient à $d$ si et seulement si ses coordonnées vérifient l'équation de $d$. Ici l'égalité obtenue est vraie.
+
+**Étape 3 — Répondre.**
+Comme $3x_A - 2y_A + 1 = 0$, le point $A$ est bien sur la droite $d$.
+
+> **Conclusion.** La réponse est « oui » : le point $A(1\,;\,2)$ appartient à la droite $d$.`,
+    r`**Étape 1 — Lire le vecteur normal dans l'équation.**
+Une droite d'équation $ax+by+c=0$, avec $(a\,;\,b)\neq(0\,;\,0)$, admet $\vec{n}\binom{a}{b}$ pour vecteur normal. Ici $a=5$ et $b=-2$, donc $\vec{n}\binom{5}{-2}$ est normal à $d$.
+
+**Étape 2 — Écarter les autres propositions.**
+B donne $\binom{2}{5}$, vecteur directeur, et A donne $\binom{-2}{5}$, qui n'est pas normal. Pour D, $\binom{5}{2}\cdot\binom{2}{5}=10+10=20\neq 0$ : ce n'est pas un vecteur normal.
+
+**Étape 3 — Vérifier.**
+$\binom{5}{-2}\cdot\binom{2}{5}=5\times 2+(-2)\times 5=0$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\vec{n}\binom{5}{-2}$ ».`,
+    r`**Étape 1 — Traduire l'appartenance de $A$ à $d$.**
+Le point $A(3\,;\,-1)$ appartient à $d$, donc ses coordonnées vérifient l'équation :
+$$2\times 3 + (-1) + c = 0 \iff 6 - 1 + c = 0.$$
+
+**Étape 2 — Résoudre puis vérifier.**
+On obtient $c = -5$, donc $d : 2x + y - 5 = 0$. La formule du cours donne aussi $c = -ax_A - by_A = -2\times 3 - 1\times(-1) = -6 + 1 = -5$. Les deux méthodes concordent.
+
+> **Conclusion.** La valeur cherchée est $c = \boxed{-5}$.`,
+    r`**Étape 1 — Appliquer la condition d'orthogonalité.**
+Un point $M(x\,;\,y)$ appartient à $d$ si et seulement si $\vec{n}\cdot\overrightarrow{AM}=0$, soit $1(x-1)+2(y-4)=0$.
+
+**Étape 2 — Développer et réduire.**
+$$(x-1)+2(y-4)=x-1+2y-8=x+2y-9.$$ Donc $d : x+2y-9=0$. On vérifie avec $A(1\,;\,4)$ : $1+2\times 4-9=0$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B donne $1+8+9=18\neq 0$ pour $A$ ; C a pour vecteur normal $\binom{2}{1}$ et non $\binom{1}{2}$ ; D donne $1+8-7=2\neq 0$ pour $A$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x + 2y - 9 = 0$ ».`,
+    r`**Étape 1 — Écrire la condition d'appartenance.**
+Le point $A(2\,;\,a)$ appartient à $d$ si et seulement si $2x_A - 3y_A + 5 = 0$, c'est-à-dire $2\times 2 - 3a + 5 = 0$.
+
+**Étape 2 — Résoudre l'équation.**
+On a $4 - 3a + 5 = 0$, soit $9 - 3a = 0$, donc $3a = 9$ et $a = 3$.
+
+**Étape 3 — Vérifier.**
+Pour $a = 3$, le point $A(2\,;\,3)$ donne $2\times 2 - 3\times 3 + 5 = 4 - 9 + 5 = 0$ : il appartient bien à $d$.
+
+> **Conclusion.** La valeur cherchée est $a = \boxed{3}$.`,
+    r`**Étape 1 — Lire vecteurs normal et directeur.**
+Pour $3x-4y+2=0$, on a $a=3$ et $b=-4$ : $\vec{n}\binom{3}{-4}$ est normal (A vraie) et $\vec{u}\binom{-b}{a}=\binom{4}{3}$ est directeur (B vraie).
+
+**Étape 2 — Tester le point $A(2\,;\,1)$.**
+$3\times 2 - 4\times 1 + 2 = 6 - 4 + 2 = 4 \neq 0$, donc $A \notin d$ : C est fausse.
+
+**Étape 3 — Reconnaître une équation équivalente.**
+En multipliant $3x-4y+2=0$ par $2$, on obtient $6x-8y+4=0$, qui définit la même droite : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont les propositions A : « $\vec{n}\binom{3}{-4}$ est un vecteur normal à $d$. », B : « $\vec{u}\binom{4}{3}$ est un vecteur directeur de $d$. » et D : « $6x - 8y + 4 = 0$ est une équation cartésienne de $d$. ».`,
+    r`**Étape 1 — Trouver un vecteur normal.**
+Le vecteur $\vec{u}\binom{1}{3}$ est directeur de $d$. Un vecteur normal $\vec{n}\binom{a}{b}$ vérifie $a+3b=0$ ; on choisit $\vec{n}\binom{3}{-1}$ car $3\times 1+(-1)\times 3=0$.
+
+**Étape 2 — Écrire une équation cartésienne.**
+$M(x\,;\,y)\in d \iff 3(x-1)-(y+2)=0 \iff 3x-3-y-2=0 \iff 3x-y-5=0$.
+
+**Étape 3 — Isoler $y$.**
+De $3x-y-5=0$ on tire $y=3x-5$. Vérification : pour $x=1$, on retrouve $y=-2$, l'ordonnée de $A$.
+
+> **Conclusion.** L'ordonnée est donnée par $y = \boxed{3x-5}$.`,
+    r`**Étape 1 — Identifier les vecteurs normaux.**
+Pour $d : 2x+3y-6=0$, un vecteur normal est $\vec{n}\binom{2}{3}$. Pour $d' : 4x+6y+1=0$, un vecteur normal est $\vec{n}'\binom{4}{6}$.
+
+**Étape 2 — Comparer les vecteurs normaux.**
+On remarque $\vec{n}' = 2\vec{n}$ : les vecteurs normaux sont colinéaires, donc les droites $d$ et $d'$ sont parallèles.
+
+**Étape 3 — Vérifier qu'elles ne sont pas confondues.**
+En multipliant l'équation de $d$ par $2$, on obtient $4x+6y-12=0$, différent de $4x+6y+1=0$ : $d$ et $d'$ sont strictement parallèles.
+
+> **Conclusion.** La réponse est « oui » : les droites $d$ et $d'$ sont parallèles.`,
+    r`**Étape 1 — Exprimer $y$ en fonction de $x$ dans $d'$.**
+L'équation $x+y-3=0$ donne $y = 3 - x$.
+
+**Étape 2 — Substituer dans l'équation de $d$.**
+$$3x - 2(3-x) + 4 = 0 \iff 3x - 6 + 2x + 4 = 0 \iff 5x - 2 = 0 \iff x = \frac{2}{5} = 0.4.$$
+
+**Étape 3 — Vérifier.**
+L'ordonnée est $y = 3 - 0.4 = 2.6$. On contrôle : $3\times 0.4 - 2\times 2.6 + 4 = 1.2 - 5.2 + 4 = 0$ et $0.4 + 2.6 - 3 = 0$. Le point $I(0.4\,;\,2.6)$ est bien l'intersection.
+
+> **Conclusion.** L'abscisse du point d'intersection est $\boxed{0.4}$.`,
+    r`**Étape 1 — Calculer un vecteur directeur de $(AB)$.**
+$\overrightarrow{AB}\binom{x_B-x_A}{y_B-y_A} = \binom{3-(-1)}{5-2} = \binom{4}{3}$ est un vecteur directeur de la droite $(AB)$.
+
+**Étape 2 — Construire un vecteur normal.**
+Un vecteur $\vec{n}\binom{a}{b}$ est normal à $(AB)$ si $4a + 3b = 0$. Pour $\binom{-3}{4}$ : $4\times(-3) + 3\times 4 = -12 + 12 = 0$. La proposition D convient.
+
+**Étape 3 — Éliminer les autres.**
+A donne $4\times 4 + 3\times 3 = 25\neq 0$ ; B donne $12+12=24\neq 0$ ; C donne $-16+12=-4\neq 0$. Aucune de ces propositions n'est un vecteur normal.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\vec{n}\binom{-3}{4}$ ».`,
+    r`**Étape 1 — Tester la proposition A.**
+$\overrightarrow{AB}\binom{3}{1}$ et $\vec{n}\binom{-1}{3}$ : $(-1)\times 3+3\times 1=0$, donc $\vec{n}$ est normal à $(AB)$ : A est vraie.
+
+**Étape 2 — Tester B et C.**
+$\overrightarrow{AC}\binom{2}{3}$ : $(AC)$ a pour normal $\binom{3}{-2}$, d'où $3(x-1)-2(y-2)=0$, soit $3x-2y+1=0$ : B est vraie. $\overrightarrow{BC}\binom{-1}{2}$ et $\binom{-2}{-1}$ : $(-2)\times(-1)+(-1)\times 2=0$ : C est vraie.
+
+**Étape 3 — Tester D.**
+$\overrightarrow{AB}\cdot\overrightarrow{AC}=3\times 2+1\times 3=9\neq 0$, donc $(AB)$ et $(AC)$ ne sont pas perpendiculaires : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La droite $(AB)$ admet le vecteur $\vec{n}\binom{-1}{3}$ pour vecteur normal. », la proposition B : « La droite $(AC)$ a pour équation cartésienne $3x - 2y + 1 = 0$. » et la proposition C : « La droite $(BC)$ admet le vecteur $\vec{n}\binom{-2}{-1}$ pour vecteur normal. ».`,
+    r`**Étape 1 — Calculer le milieu et un vecteur normal.**
+Le milieu de $[AB]$ est $I\left(\dfrac{-2+4}{2}\,;\,\dfrac{1+3}{2}\right)=I(1\,;\,2)$. De plus $\overrightarrow{AB}\binom{6}{2}$, donc $\vec{n}\binom{3}{1}$ est un vecteur normal à la médiatrice.
+
+**Étape 2 — Équation de la médiatrice.**
+Elle passe par $I(1\,;\,2)$ et admet $\vec{n}\binom{3}{1}$ pour vecteur normal :
+$$3(x-1)+1(y-2)=0 \iff 3x+y-5=0.$$
+
+**Étape 3 — Intersection avec l'axe des ordonnées.**
+L'axe des ordonnées a pour équation $x=0$. En remplaçant : $3\times 0+y-5=0$, donc $y=5$ et $P(0\,;\,5)$.
+
+> **Conclusion.** L'ordonnée du point $P$ est $\boxed{5}$.`,
+    r`**Étape 1 — Traduire la condition « $\vec{v}$ directeur ».**
+La droite $d_m$ a pour vecteur normal $\vec{n}\binom{m-1}{2m+1}$. Le vecteur $\vec{v}\binom{3}{-1}$ est directeur de $d_m$ si et seulement si $\vec{n}\cdot\vec{v}=0$.
+
+**Étape 2 — Résoudre.**
+$$3(m-1)+(-1)(2m+1)=0 \iff 3m-3-2m-1=0 \iff m-4=0 \iff m=4.$$
+
+**Étape 3 — Vérifier.**
+Pour $m=4$, $d_4 : 3x+9y+3=0$, soit $x+3y+1=0$. Un vecteur directeur est $\binom{-3}{1}=-\binom{3}{-1}$, colinéaire à $\vec{v}$ : $d_4$ admet bien $\vec{v}$ pour vecteur directeur.
+
+> **Conclusion.** La valeur cherchée est $m=\boxed{4}$.`,
+    r`**Étape 1 — Comparer $d_1$ et $d_2$.**
+$\vec{n_1}\binom{2}{3}$ et $\vec{n_2}\binom{6}{9}=3\vec{n_1}$ : les vecteurs normaux sont colinéaires, donc $d_1$ et $d_2$ sont parallèles. De plus $3\times(2x+3y-1)=6x+9y-3\neq 6x+9y+2$ : elles sont strictement parallèles, donc non concourantes.
+
+**Étape 2 — Étudier $d_3$.**
+$\vec{n_3}\binom{3}{-2}$. Or $\vec{n_1}\cdot\vec{n_3}=2\times 3+3\times(-2)=6-6=0$ : les vecteurs normaux sont orthogonaux, donc $d_3\perp d_1$ (et aussi $d_3\perp d_2$).
+
+**Étape 3 — Conclure.**
+A est faux car $d_3$ n'est pas parallèle à $d_1$ ; C est faux car $d_1$ et $d_2$ ne sont pas sécantes ; D est faux car les trois droites ne passent pas par un même point. Seule B est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Les droites $d_1$ et $d_2$ sont parallèles, et $d_3$ est perpendiculaire à $d_1$. ».`,
+    r`**Étape 1 — Rappeler la condition.**
+L'équation $ax+by+c=0$ définit une droite si et seulement si $(a\,;\,b)\neq(0\,;\,0)$. Ici $a=m-1$ et $b=m^2-1=(m-1)(m+1)$.
+
+**Étape 2 — Chercher les valeurs interdites.**
+$a=0$ donne $m=1$, et alors $b=1^2-1=0$ aussi. Pour $m=1$, l'équation devient $0x+0y+3=0$, soit $3=0$ : impossible, ce n'est pas une droite. Pour $m\neq 1$, on a $a\neq 0$, donc l'équation définit bien une droite.
+
+**Étape 3 — Vérifier le cas $m=-1$.**
+Pour $m=-1$, on obtient $-2x+3=0$, soit $x=\dfrac{3}{2}$ : c'est une droite verticale, donc $-1$ est autorisé.
+
+> **Conclusion.** La bonne réponse est la proposition C : « tout réel $m$ différent de $1$ ».`,
+    r`**Étape 1 — Tester le point $A(-3\,;\,4)$.**
+$2\times(-3)+3\times 4-6=-6+12-6=0$, donc $A\in d$ : A est vraie.
+
+**Étape 2 — Comparer avec $4x+6y-1=0$.**
+$d$ a pour normal $\binom{2}{3}$ et $d' : 4x+6y-1=0$ a pour normal $\binom{4}{6}=2\binom{2}{3}$ : les normaux sont colinéaires, donc $d\parallel d'$ : B est vraie. D'ailleurs $d$ donne $4x+6y-12=0$, différent de $d'$ : elles ne sont pas confondues.
+
+**Étape 3 — Réfuter C et D.**
+Sur l'axe des abscisses, $y=0$ donne $2x-6=0$, soit $x=3$ : le point d'intersection est $E(3\,;\,0)$ et non $E(-3\,;\,0)$ : C est fausse. Enfin $\binom{2}{3}$ est un vecteur normal et non un vecteur directeur : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le point $A(-3\,;\,4)$ appartient à $d$. » et la proposition B : « La droite $d$ est parallèle à la droite d'équation $4x + 6y - 1 = 0$. ».`,
+    r`**Étape 1 — Altitude issue de $C$.**
+$\overrightarrow{AB}\binom{4}{3}$ est normal à cette altitude, qui passe par $C(5\,;\,-1)$ :
+$$4(x-5)+3(y+1)=0 \iff 4x+3y-17=0.$$
+
+**Étape 2 — Altitude issue de $B$.**
+$\overrightarrow{AC}\binom{6}{-3}$ : on prend le vecteur normal $\binom{2}{-1}$. En passant par $B(3\,;\,5)$ :
+$$2(x-3)-(y-5)=0 \iff 2x-y-1=0.$$
+
+**Étape 3 — Résoudre le système.**
+$y=2x-1$, donc $4x+3(2x-1)-17=0$, soit $10x-20=0$ : $x=2$ et $y=3$. Ainsi $H(2\,;\,3)$. Les autres propositions donnent le centre de gravité $\left(\dfrac{7}{3}\,;\,2\right)$, le centre du cercle circonscrit $\left(\dfrac{5}{2}\,;\,\dfrac{3}{2}\right)$ ou une erreur de signe.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $H(2\,;\,3)$ ».`,
+    r`**Étape 1 — Faire apparaître un point fixe.**
+$$(m-1)x+(m+2)y-5m-1 = m(x+y-5)+(-x+2y-1)=0.$$
+Cette égalité est vraie pour tout $m$ si et seulement si $x+y-5=0$ et $-x+2y-1=0$.
+
+**Étape 2 — Résoudre le système.**
+En additionnant : $3y-6=0$, donc $y=2$, puis $x=5-y=3$. Toutes les droites $d_m$ passent par $F(3\,;\,2)$.
+
+**Étape 3 — Condition de perpendicularité.**
+$d_m$ a pour normal $\binom{m-1}{m+2}$ et $\Delta$ a pour normal $\binom{3}{1}$. Les droites sont perpendiculaires si et seulement si ces normaux sont orthogonaux :
+$$3(m-1)+(m+2)=0 \iff 4m-1=0 \iff m=\dfrac{1}{4}=0.25.$$
+
+> **Conclusion.** La valeur cherchée est $m=\boxed{0.25}$.`,
+    r`**Étape 1 — Équation de $\Delta$.**
+$d$ a pour normal $\vec{n}\binom{4}{-3}$ et pour directeur $\binom{3}{4}$, qui est normal à $\Delta$. Celle-ci passe par $A(5\,;\,2)$ :
+$$3(x-5)+4(y-2)=0 \iff 3x+4y-23=0.$$
+
+**Étape 2 — Coordonnées de $H$.**
+$H$ vérifie $4x-3y+7=0$ et $3x+4y-23=0$. En multipliant la première par $4$ et la seconde par $3$ puis en additionnant : $16x-12y+28=0$ et $9x+12y-69=0$ donnent $25x-41=0$, donc $x=\dfrac{41}{25}=1.64$. Alors $4y=23-3\times\dfrac{41}{25}=\dfrac{452}{25}$, d'où $y=\dfrac{113}{25}=4.52$.
+
+**Étape 3 — Vérifier.**
+$4\times\dfrac{41}{25}-3\times\dfrac{113}{25}+7=\dfrac{164-339+175}{25}=0$, donc $H(1.64\,;\,4.52)\in d$.
+
+> **Conclusion.** L'abscisse du projeté orthogonal $H$ est $\boxed{1.64}$.`,
+    r`**Étape 1 — Équation de $\Delta$.**
+$d : 2x+y-3=0$ a pour normal $\binom{2}{1}$ et pour directeur $\binom{-1}{2}$. La droite $\Delta\perp d$ passant par $A(4\,;\,1)$ admet donc $\binom{-1}{2}$ pour normal :
+$$-(x-4)+2(y-1)=0 \iff -x+2y+2=0 \iff x-2y-2=0.$$
+
+**Étape 2 — Coordonnées de $H$.**
+$H$ est l'intersection de $d$ et $\Delta$. De $2x+y-3=0$ on tire $y=3-2x$. Alors $x-2(3-2x)-2=0$, soit $5x-8=0$, d'où $x_H=\dfrac{8}{5}=1.6$ et $y_H=3-2\times 1.6=-0.2$. Ainsi $H(1.6\,;\,-0.2)$.
+
+**Étape 3 — Symétrique $A'$.**
+$H$ est le milieu de $[AA']$, donc $x_H=\dfrac{x_A+x_{A'}}{2}$ et $x_{A'}=2x_H-x_A=2\times 1.6-4=-0.8$. On obtient $A'(-0.8\,;\,-1.4)$.
+
+> **Conclusion.** L'abscisse de $A'$ est $\boxed{-0.8}$.`,
+  ],
+  "1re-geometrie-reperee-p1-s2": [
+    r`**Étape 1 — Isoler $y$.** Comme $b=-4\neq 0$, on divise par $-4$ :
+$$3x-4y+7=0 \iff -4y=-3x-7 \iff y=\dfrac{3}{4}x+\dfrac{7}{4}.$$
+
+**Étape 2 — Lire la pente et l'ordonnée à l'origine.** On a $m=-\dfrac{a}{b}=-\dfrac{3}{-4}=\dfrac{3}{4}$ et $p=-\dfrac{c}{b}=\dfrac{7}{4}$. Pour $x=0$, on obtient $y=\dfrac{7}{4}$.
+
+**Étape 3 — Écarter les distracteurs.** A donne $m=-\dfrac{3}{4}$ (erreur de signe) ; C donne $p=-\dfrac{7}{4}$ (erreur de signe) ; D donne $m=\dfrac{4}{3}$ en inversant $a$ et $b$.
+
+> **Conclusion.** La bonne réponse est la proposition B : $y=\dfrac{3}{4}x+\dfrac{7}{4}$.`,
+    r`**Étape 1 — Écrire l'équation réduite.** Comme $b=2\neq 0$, on isole $y$ :
+$$5x+2y-3=0 \iff 2y=-5x+3 \iff y=-\dfrac{5}{2}x+\dfrac{3}{2}.$$
+
+**Étape 2 — Identifier la pente.** Le coefficient directeur est $m=-\dfrac{a}{b}=-\dfrac{5}{2}=-2.5$ : c'est le nombre qui multiplie $x$ dans l'équation réduite.
+
+**Étape 3 — Vérifier.** Pour $x=1$, l'équation réduite donne $y=-2.5+1.5=-1$ et l'équation cartésienne donne $5\times 1+2\times(-1)-3=0$, ce qui confirme la pente.
+
+> **Conclusion.** Le coefficient directeur de la droite est $\boxed{-2.5}$.`,
+    r`**Étape 1 — Reconnaître une droite verticale.** Ici $b=0$ et $a=3\neq 0$ : l'équation $3x-6=0$ équivaut à $x=2$, qui est une droite verticale. Un vecteur directeur est donc $\binom{0}{1}$.
+
+**Étape 2 — Déterminer un vecteur normal.** La droite étant verticale, un vecteur normal est horizontal : $\vec{n}\binom{1}{0}$. En effet, pour $ax+by+c=0$, le vecteur $(a\,;\,b)=(3\,;\,0)$ est normal, et il est colinéaire à $(1\,;\,0)$.
+
+**Étape 3 — Éliminer les distracteurs.** A est le vecteur directeur $\binom{0}{1}$ ; B confond $b$ et $c$ ; D n'est pas normal car son produit scalaire avec $\binom{0}{1}$ vaut $3\neq 0$.
+
+> **Conclusion.** La bonne réponse est la proposition C : $\binom{1}{0}$.`,
+    r`**Étape 1 — Identifier le cas $b=0$.** Dans l'équation $4x+7=0$, on a $b=0$ et $a=4\neq 0$. Elle équivaut à $x=-\dfrac{7}{4}$ : c'est une droite verticale.
+
+**Étape 2 — Conclure sur la pente.** Une droite verticale a pour vecteur directeur $\binom{0}{1}$ et pour vecteur normal $\binom{1}{0}$. Elle ne peut pas s'écrire sous la forme $y=mx+p$, donc elle n'a pas de coefficient directeur.
+
+**Étape 3 — Vérifier.** Tous les points de la droite ont la même abscisse $-\dfrac{7}{4}$ et des ordonnées quelconques : le quotient $\dfrac{\Delta y}{\Delta x}$ n'est jamais défini.
+
+> **Conclusion.** La réponse est « faux » : une droite verticale n'a pas de pente.`,
+    r`**Étape 1 — Chasser le dénominateur.** L'équation réduite est $y=-\dfrac{2}{5}x+3$. On multiplie ses deux membres par $5$ :
+$$5y=-2x+15.$$
+
+**Étape 2 — Regrouper dans un même membre.** On ajoute $2x-15$ de chaque côté :
+$$2x+5y-15=0.$$
+En comparant avec $2x+5y+c=0$, on lit $c=-15$.
+
+**Étape 3 — Vérifier.** Pour $x=0$, l'équation réduite donne $y=3$ et $2\times 0+5\times 3-15=0$. Pour $x=5$, elle donne $y=-2+3=1$ et $2\times 5+5\times 1-15=0$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{-15}$.`,
+    r`**Étape 1 — Utiliser l'équation réduite.** Pour $y=mx+p$, un vecteur directeur est $\binom{1}{m}$ et un vecteur normal est $\binom{m}{-1}$. Ici $m=3$, donc $\binom{1}{3}$ dirige $(d)$ et $\binom{3}{-1}$ est normal à $(d)$.
+
+**Étape 2 — Retrouver avec l'équation cartésienne.** $y=3x+5$ équivaut à $3x-y+5=0$, de la forme $ax+by+c=0$ avec $a=3$ et $b=-1$ : le vecteur normal est bien $\binom{3}{-1}$.
+
+**Étape 3 — Contrôler et éliminer.** On vérifie $\binom{3}{-1}\cdot\binom{1}{3}=3-3=0$. A est le vecteur directeur ; B inverse les coordonnées ; C a oublié le signe moins.
+
+> **Conclusion.** La bonne réponse est la proposition D : $\binom{3}{-1}$.`,
+    r`**Étape 1 — Isoler le terme en $y$.** On a $b=-3\neq 0$ :
+$$6x-3y+9=0 \iff -3y=-6x-9.$$
+
+**Étape 2 — Diviser par $-3$.** En divisant chaque terme par $-3$ :
+$$y=\dfrac{-6x-9}{-3}=2x+3.$$
+On lit $m=-\dfrac{a}{b}=-\dfrac{6}{-3}=2$ et $p=-\dfrac{c}{b}=-\dfrac{9}{-3}=3$.
+
+**Étape 3 — Vérifier.** Pour $x=0$, $y=3$ et $6\times 0-3\times 3+9=0$. Pour $x=1$, $y=5$ et $6-15+9=0$. Les points obtenus appartiennent bien à $(d)$.
+
+> **Conclusion.** L'équation réduite est $\boxed{y=2*x+3}$.`,
+    r`**Étape 1 — Traduire l'équation réduite.** $y=-2x+5$ équivaut à $2x+y-5=0$ : A est vraie. La pente est $m=-2$, donc $\binom{1}{-2}$ est un vecteur directeur : B est vraie.
+
+**Étape 2 — Reconnaître le vecteur normal.** Avec $y=mx+p$, un vecteur normal est $\binom{m}{-1}=\binom{-2}{-1}$. Le vecteur $\binom{1}{-2}$ est un vecteur directeur, pas un vecteur normal : C est fausse.
+
+**Étape 3 — Tester le point $A$.** En remplaçant $x$ par $1$ : $-2\times 1+5=3$, donc $A(1\,;\,3)$ appartient à $(d)$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $2x+y-5=0$ », la proposition B : « Le vecteur $\vec{u}\binom{1}{-2}$ est un vecteur directeur de $(d)$. » et la proposition D : « Le point $A(1\,;\,3)$ appartient à $(d)$. ».`,
+    r`**Étape 1 — Écrire la relation d'orthogonalité.** Un point $M(x\,;\,y)$ appartient à $(d)$ si et seulement si $\vec{n}\cdot\overrightarrow{AM}=0$, c'est-à-dire $4(x-2)-1(y-3)=0$.
+
+**Étape 2 — Développer.** On obtient $4x-8-y+3=0$, soit $4x-y-5=0$. En comparant avec $4x-y+c=0$, on trouve $c=-5$.
+
+**Étape 3 — Contrôler avec $A$.** En remplaçant par les coordonnées de $A(2\,;\,3)$ : $4\times 2-3-5=8-3-5=0$. L'égalité est vérifiée.
+
+> **Conclusion.** La valeur cherchée est $\boxed{-5}$.`,
+    r`**Étape 1 — Écrire l'équation cartésienne.** Un point $M(x\,;\,y)$ appartient à $(d)$ si et seulement si $3(x+1)+5(y-2)=0$, car $\vec{n}\binom{3}{5}$ est normal à $(d)$.
+
+**Étape 2 — Développer.** On obtient $3x+3+5y-10=0$, soit $3x+5y-7=0$.
+
+**Étape 3 — Isoler $y$.** Comme $5\neq 0$ : $5y=-3x+7$, donc $y=-\dfrac{3}{5}x+\dfrac{7}{5}$. La pente est $-\dfrac{3}{5}$ et l'ordonnée à l'origine vaut $\dfrac{7}{5}$.
+
+**Étape 4 — Vérifier avec $A$.** Pour $x=-1$ : $-\dfrac{3}{5}\times(-1)+\dfrac{7}{5}=\dfrac{10}{5}=2$, ce qui est bien l'ordonnée de $A(-1\,;\,2)$.
+
+> **Conclusion.** L'équation réduite est $\boxed{y=-3/5*x+7/5}$.`,
+    r`**Étape 1 — Utiliser la méthode du cours.** Pour obtenir un vecteur normal à partir d'un vecteur directeur $\binom{\alpha}{\beta}$, on échange les coordonnées et on change l'un des signes : $\binom{-\beta}{\alpha}$ ou $\binom{\beta}{-\alpha}$.
+
+**Étape 2 — Appliquer avec $\alpha=-2$ et $\beta=5$.** On obtient $\binom{-5}{-2}$ ou $\binom{5}{2}$. La proposition B convient donc.
+
+**Étape 3 — Vérifier et éliminer.** $\binom{5}{2}\cdot\binom{-2}{5}=-10+10=0$ : B est bien normal. A donne $21\neq 0$ et D donne $-29\neq 0$ ; C est le vecteur directeur lui-même, de produit scalaire $29\neq 0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : $\binom{5}{2}$.`,
+    r`**Étape 1 — Équation réduite de $(d)$.** $2x-3y+1=0$ donne $3y=2x+1$, soit $y=\dfrac{2}{3}x+\dfrac{1}{3}$ : la pente est $\dfrac{2}{3}$.
+
+**Étape 2 — Tester chaque droite.** $\Delta_1$ a pour pente $\dfrac{2}{3}$ : elle est parallèle. $\Delta_2$ donne $6y=4x+5$, soit $y=\dfrac{2}{3}x+\dfrac{5}{6}$ : parallèle aussi. $\Delta_3$ a pour pente $\dfrac{3}{2}$, différente de $\dfrac{2}{3}$. $\Delta_4$ est verticale, donc pas parallèle à une droite de pente $\dfrac{2}{3}$.
+
+**Étape 3 — Contrôler par les vecteurs normaux.** $(d)$ a pour normal $\binom{2}{-3}$ et $\Delta_2$ a pour normal $\binom{4}{-6}=2\binom{2}{-3}$, colinéaire : les droites sont bien parallèles.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\Delta_1 : y=\dfrac{2}{3}x-4$ » et la proposition B : « $\Delta_2 : 4x-6y+5=0$ ».`,
+    r`**Étape 1 — Vecteur directeur de $(BC)$.** On a $\overrightarrow{BC}(3-4\,;\,4-1)=(-1\,;\,3)$.
+
+**Étape 2 — Vecteur normal de la hauteur.** La hauteur issue de $A$ est perpendiculaire à $(BC)$ : un vecteur directeur de $(BC)$ est donc un vecteur normal de cette hauteur. On peut prendre $\vec{n}\binom{1}{-3}$, colinéaire à $(-1\,;\,3)$.
+
+**Étape 3 — Écrire l'équation.** La hauteur passe par $A(1\,;\,2)$ : $1(x-1)-3(y-2)=0$, soit $x-1-3y+6=0$, donc $x-3y+5=0$. Ainsi $c=5$.
+
+**Étape 4 — Vérifier.** En $A$ : $1-3\times 2+5=0$. Le vecteur $\binom{3}{1}$ dirige la hauteur et $\binom{3}{1}\cdot\binom{-1}{3}=-3+3=0$ : elle est bien perpendiculaire à $(BC)$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{5}$.`,
+    r`**Étape 1 — Condition pour une droite verticale.** Dans $ax+by+c=0$, si $b=0$ et $a\neq 0$, l'équation devient $x=-\dfrac{c}{a}$ : la droite est verticale. Ici $a=m-1$ et $b=m+4$.
+
+**Étape 2 — Résoudre $b=0$.** $m+4=0$ donne $m=-4$. Vérifions $a$ : pour $m=-4$, $a=-4-1=-5\neq 0$. L'équation est $-5x+2=0$, soit $x=\dfrac{2}{5}$ : droite verticale.
+
+**Étape 3 — Éliminer les autres valeurs.** $m=1$ annule $a$ et donne $5y+2=0$, droite horizontale ; $m=4$ donne $3x+8y+2=0$ ; $m=0$ donne $-x+4y+2=0$ : ces deux droites ne sont pas verticales.
+
+> **Conclusion.** La bonne réponse est la proposition A : $m=-4$.`,
+    r`**Étape 1 — Pente de $(AB)$.** Le vecteur $\overrightarrow{AB}(6-2\,;\,3-5)=(4\,;\,-2)$ dirige $(AB)$, donc la pente vaut $m=\dfrac{-2}{4}=-\dfrac{1}{2}$.
+
+**Étape 2 — Calculer l'ordonnée à l'origine.** Comme $A(2\,;\,5)$ appartient à $(AB)$ : $5=-\dfrac{1}{2}\times 2+p$, soit $5=-1+p$, d'où $p=6$. Ainsi $y=-\dfrac{1}{2}x+6$.
+
+**Étape 3 — Vérifier avec $B$.** Pour $x=6$ : $-\dfrac{1}{2}\times 6+6=-3+6=3$, ce qui est l'ordonnée de $B$. Autre méthode : un vecteur normal étant $\binom{1}{2}$, on obtient $(x-2)+2(y-5)=0$, soit $x+2y-12=0$, donc $y=-\dfrac{1}{2}x+6$.
+
+> **Conclusion.** L'équation réduite est $\boxed{y=-1/2*x+6}$.`,
+    r`**Étape 1 — Tester le point $A$.** $3\times(-2)-2\times 0+6=-6+6=0$, donc $A(-2\,;\,0)$ appartient à $(d)$ : A est vraie.
+
+**Étape 2 — Obtenir l'équation réduite.** $3x-2y+6=0$ équivaut à $2y=3x+6$, soit $y=\dfrac{3}{2}x+3$ : B est vraie. La pente est $\dfrac{3}{2}$.
+
+**Étape 3 — Lire un vecteur normal.** Pour $ax+by+c=0$, le vecteur $\binom{a}{b}=\binom{3}{-2}$ est normal : C est vraie.
+
+**Étape 4 — Étudier la droite $D$.** $D$ a pour pente $-\dfrac{2}{3}$, différente de $\dfrac{3}{2}$. De plus $\dfrac{3}{2}\times\left(-\dfrac{2}{3}\right)=-1$ : $(d)$ et $D$ sont perpendiculaires, pas parallèles. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La droite $(d)$ passe par le point $A(-2\,;\,0)$. », la proposition B : « L'équation réduite de $(d)$ est $y=\dfrac{3}{2}x+3$. » et la proposition C : « Le vecteur $\vec{n}\binom{3}{-2}$ est un vecteur normal à $(d)$. ».`,
+    r`**Étape 1 — Direction de la perpendiculaire.** La droite $(d)$ a pour vecteur normal $\vec{n}\binom{3}{4}$. La droite $(AH)$ est perpendiculaire à $(d)$, donc $\vec{n}$ est un vecteur directeur de $(AH)$.
+
+**Étape 2 — Paramétrer $(AH)$.** Un point de $(AH)$ s'écrit $H=A+t\vec{n}=(-2+3t\,;\,5+4t)$. Comme $H\in(d)$ :
+$$3(-2+3t)+4(5+4t)-10=0 \iff 25t+4=0 \iff t=-\dfrac{4}{25}.$$
+
+**Étape 3 — Calculer $AH$.** On a $\overrightarrow{AH}=-\dfrac{4}{25}\binom{3}{4}=\left(-\dfrac{12}{25}\,;\,-\dfrac{16}{25}\right)$, donc $AH=\sqrt{\dfrac{144+256}{625}}=\sqrt{\dfrac{400}{625}}=\dfrac{20}{25}=\dfrac{4}{5}=0.8$.
+
+**Étape 4 — Contrôler.** La distance de $A$ à $(d)$ vaut $\dfrac{\lvert 3(-2)+4\times 5-10\rvert}{\sqrt{3^2+4^2}}=\dfrac{4}{5}$.
+
+> **Conclusion.** La longueur $AH$ est $\boxed{0.8}$.`,
+    r`**Étape 1 — Équation réduite de $(d_m)$.** Si $m\neq 2$, alors $(2-m)y=-(m+1)x+3$, donc la pente de $(d_m)$ est $m'=\dfrac{-(m+1)}{2-m}$.
+
+**Étape 2 — Imposer le parallélisme.** La droite $(D)$ a pour pente $2$. Deux droites de pentes $2$ et $m'$ sont parallèles si et seulement si $m'=2$ :
+$$\dfrac{-(m+1)}{2-m}=2 \iff -m-1=4-2m \iff m=5.$$
+La valeur $m=5$ est bien différente de $2$, donc ce cas est valable.
+
+**Étape 3 — Vérifier et traiter $m=2$.** Pour $m=2$, $(d_2)$ a pour équation $3x-3=0$, soit $x=1$ : droite verticale, pas parallèle à $(D)$. Pour $m=5$, $(d_5)$ a pour équation $6x-3y-3=0$, soit $y=2x-1$, bien parallèle à $(D)$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{5}$.`,
+    r`**Étape 1 — Milieu de $[AB]$.** $I\left(\dfrac{-1+3}{2}\,;\,\dfrac{2+4}{2}\right)=(1\,;\,3)$. La médiatrice passe par $I$.
+
+**Étape 2 — Vecteur normal.** $\overrightarrow{AB}(3-(-1)\,;\,4-2)=(4\,;\,2)$, colinéaire à $\binom{2}{1}$. La médiatrice étant perpendiculaire à $[AB]$, ce vecteur est normal à $(d)$.
+
+**Étape 3 — Équation.** $2(x-1)+1(y-3)=0$ donne $2x+y-5=0$, ce qui correspond à D.
+
+**Étape 4 — Éliminer les autres.** C passe par $B$ mais pas par $I$. A et B passent par $I$ mais leurs normaux $\binom{1}{-2}$ et $\binom{1}{2}$ ne sont pas colinéaires à $\overrightarrow{AB}$.
+
+> **Conclusion.** La bonne réponse est la proposition D : $2x+y-5=0$.`,
+    r`**Étape 1 — Vecteur directeur et pente de $(d)$.** Pour $2x+3y-6=0$, un vecteur normal est $\binom{2}{3}$ et un vecteur directeur est $\binom{-3}{2}$ : A est vraie. La pente de $(d)$ vaut $-\dfrac{2}{3}$.
+
+**Étape 2 — Parallélisme.** $(d')$ a pour pente $\dfrac{2}{3}$. Comme $-\dfrac{2}{3}\neq\dfrac{2}{3}$, les droites ne sont pas parallèles : B est fausse.
+
+**Étape 3 — Intersection avec l'axe des ordonnées.** En $x=0$, $3y-6=0$ donne $y=2$ : $B(0\,;\,2)$ appartient à $(d)$ : C est vraie.
+
+**Étape 4 — Point d'intersection.** $-\dfrac{2}{3}x+2=\dfrac{2}{3}x+1$ donne $\dfrac{4}{3}x=1$, soit $x=\dfrac{3}{4}$, puis $y=\dfrac{2}{3}\times\dfrac{3}{4}+1=\dfrac{1}{2}+1=\dfrac{3}{2}$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\vec{u}\binom{-3}{2}$ est un vecteur directeur de $(d)$. », la proposition C : « La droite $(d)$ coupe l'axe des ordonnées au point $B(0\,;\,2)$. » et la proposition D : « Les droites $(d)$ et $(d')$ se coupent au point $E\left(\dfrac{3}{4}\,;\,\dfrac{3}{2}\right)$. ».`,
+  ],
+  "1re-geometrie-reperee-p2-s0": [
+    r`**Étape 1 — Appliquer la caractérisation du cours.**
+$H$ est le projeté orthogonal de $M$ sur $d$ si et seulement si $H \in d$ et $\overrightarrow{MH} \cdot \vec{u} = 0$, où $\vec{u}$ dirige $d$ : c'est la proposition A.
+
+**Étape 2 — Écarter les distracteurs.**
+B donnerait $\overrightarrow{MH} = \vec{u}$, donc $(MH)$ parallèle à $d$ : faux. C remplace $0$ par $1$ : faux. D omet $H \in d$ : toute la perpendiculaire à $d$ passant par $M$ vérifie $\overrightarrow{MH} \cdot \vec{u} = 0$, d'où une infinité de points.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $H \in d$ et $\overrightarrow{MH} \cdot \vec{u} = 0$ ».`,
+    r`**Étape 1 — Tester si $M$ appartient à $d$.**
+On remplace $x$ par $2$ et $y$ par $3$ dans $2x - y - 1$ :
+$$2 \times 2 - 3 - 1 = 4 - 3 - 1 = 0.$$
+Donc $M \in d$.
+
+**Étape 2 — Utiliser le cas particulier du cours.**
+Si $M \in d$, son projeté orthogonal sur $d$ est $M$ lui-même : $H = M(2\,;\,3)$, d'ordonnée $3$.
+
+**Étape 3 — Vérifier.**
+On a $H \in d$ et $\overrightarrow{MH} = \vec{0}$, orthogonal à tout vecteur directeur de $d$.
+
+> **Conclusion.** L'ordonnée de $H$ est $\boxed{3}$.`,
+    r`**Étape 1 — Écrire $d$ et un vecteur normal.**
+L'équation $y = x + 2$ devient $x - y + 2 = 0$. Un vecteur normal de $d$ est $\vec{n}\binom{1}{-1}$.
+
+**Étape 2 — Paramétrer la perpendiculaire passant par $O$.**
+Ses points s'écrivent $O + t\vec{n} = (t\,;\,-t)$, avec $t \in \mathbb{R}$.
+
+**Étape 3 — Imposer l'appartenance à $d$.**
+Un tel point est sur $d$ si et seulement si
+$$t - (-t) + 2 = 0 \iff 2t = -2 \iff t = -1.$$
+On obtient $H(-1\,;\,1)$ : $H \in d$ et $\overrightarrow{OH}\binom{-1}{1}$ est colinéaire à $\vec{n}$, donc $(OH) \perp d$.
+
+> **Conclusion.** L'abscisse du projeté orthogonal est $\boxed{-1}$.`,
+    r`**Étape 1 — Relire la définition.**
+Le projeté orthogonal $H$ de $M$ sur $d$ est l'unique point de $d$ tel que la droite $(MH)$ soit perpendiculaire à $d$.
+
+**Étape 2 — Traduire avec le produit scalaire.**
+Si $\vec{u}$ est un vecteur directeur de $d$, cette perpendicularité équivaut à $\overrightarrow{MH} \cdot \vec{u} = 0$. Le mot attendu est donc « perpendiculaire ».
+
+**Étape 3 — Cas particulier.**
+Lorsque $M \in d$, le point $H$ vérifie $H = M$ : c'est cohérent avec l'unicité du projeté orthogonal.
+
+> **Conclusion.** Le mot manquant est « perpendiculaire ».`,
+    r`**Étape 1 — Lire un vecteur normal.**
+Pour $d\colon 3x + 4y - 12 = 0$, un vecteur normal est $\vec{n}\binom{3}{4}$. Les points de la perpendiculaire à $d$ passant par $M(7\,;\,4)$ sont les points $M + t\vec{n}$, avec $t \in \mathbb{R}$.
+
+**Étape 2 — Imposer l'appartenance à $d$.**
+On remplace dans l'équation de $d$ :
+$$3(7 + 3t) + 4(4 + 4t) - 12 = 0 \iff 25 + 25t = 0 \iff t = -1.$$
+Ainsi $H(7 - 3\,;\,4 - 4) = H(4\,;\,0)$.
+
+**Étape 3 — Vérifier.**
+$3 \times 4 + 4 \times 0 - 12 = 0$, donc $H \in d$, et $\overrightarrow{MH}\binom{-3}{-4} = -\vec{n}$ est normal à $d$.
+
+> **Conclusion.** L'abscisse du projeté orthogonal $H$ est $\boxed{4}$.`,
+    r`**Étape 1 — Déterminer le projeté orthogonal.**
+Un vecteur normal de $d\colon x + y - 1 = 0$ est $\vec{n}\binom{1}{1}$. Le projeté orthogonal de $M(3\,;\,0)$ est le point $H = M + t\vec{n}$ tel que $H \in d$ :
+$$(3 + t) + t - 1 = 0 \iff 2t = -2 \iff t = -1.$$
+Donc $H(2\,;\,-1)$ : c'est la proposition C.
+
+**Étape 2 — Éliminer les autres propositions.**
+A $(1\,;\,0)$ appartient à $d$ mais $\overrightarrow{MA}\binom{-2}{0}$ n'est pas orthogonal à $\vec{n}$. B $(4\,;\,1)$ et D $(2\,;\,1)$ n'appartiennent pas à $d$ : $4 + 1 - 1 = 4 \neq 0$ et $2 + 1 - 1 = 2 \neq 0$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(2\,;\,-1)$ ».`,
+    r`**Étape 1 — Calculer le projeté orthogonal de $M$.**
+$d\colon 2x - y + 3 = 0$ a pour vecteur normal $\vec{n}\binom{2}{-1}$. Le point $H = M + t\vec{n} = (2t\,;\,-2 - t)$ est sur $d$ si $2(2t) - (-2 - t) + 3 = 0$, soit $5t + 5 = 0$, d'où $t = -1$ et $H(-2\,;\,-1)$ : A est vraie.
+
+**Étape 2 — Tester B, C et D.**
+$\overrightarrow{MH}\binom{-2}{1}$ : B est vraie. Ce vecteur est colinéaire à $\vec{n}$, donc $(MH) \perp d$ : C est fausse. Enfin $\overrightarrow{MH} \cdot \vec{u} = -2 + 2 = 0$ avec $\vec{u}\binom{1}{2}$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $H$ est le projeté orthogonal de $M$ sur $d$. », la proposition B : « $\overrightarrow{MH}$ a pour coordonnées $\binom{-2}{1}$. » et la proposition D : « $\overrightarrow{MH}\cdot\vec{u}=0$ où $\vec{u}\binom{1}{2}$ dirige $d$. »`,
+    r`**Étape 1 — Situer $M'$ par rapport à $H$ et $d$.**
+Comme $M'$ appartient à la demi-droite $[HM)$ et $M' \neq H$, les points $H$, $M$ et $M'$ sont alignés. La droite $(M'H)$ est donc confondue avec la droite $(MH)$.
+
+**Étape 2 — Utiliser la perpendicularité.**
+Par définition du projeté orthogonal, $(MH) \perp d$. Ainsi $(M'H) \perp d$. De plus, $H$ appartient à $d$.
+
+**Étape 3 — Conclure par unicité.**
+Le point $H$ vérifie les deux conditions caractérisant le projeté orthogonal de $M'$ sur $d$ : $H \in d$ et $(M'H) \perp d$. Par unicité, $H$ est aussi le projeté orthogonal de $M'$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Lire un point et un vecteur directeur.**
+Pour $t = 0$, la droite passe par $A(0\,;\,1)$ ; pour $t = 1$, elle passe par $(1\,;\,3)$. Un vecteur directeur est donc $\vec{u}\binom{1}{2}$. Un point de $d$ s'écrit $H(t\,;\,1 + 2t)$.
+
+**Étape 2 — Écrire l'orthogonalité.**
+On a $\overrightarrow{MH}\binom{t - (-2)}{1 + 2t - 7} = \binom{t + 2}{2t - 6}$. La condition $\overrightarrow{MH} \cdot \vec{u} = 0$ donne
+$$(t + 2) \times 1 + (2t - 6) \times 2 = 0 \iff 5t - 10 = 0 \iff t = 2.$$
+
+**Étape 3 — Obtenir $H$ et vérifier.**
+Pour $t = 2$, $H(2\,;\,5)$, d'ordonnée $5$. On vérifie : $\overrightarrow{MH}\binom{4}{-2}$ et $4 \times 1 + (-2) \times 2 = 0$.
+
+> **Conclusion.** L'ordonnée du projeté orthogonal $H$ est $\boxed{5}$.`,
+    r`**Étape 1 — Traduire la représentation paramétrique.**
+Un point de $d$ s'écrit $H(2 + t\,;\,1 - t)$ et un vecteur directeur est $\vec{u}\binom{1}{-1}$.
+
+**Étape 2 — Résoudre l'équation d'orthogonalité.**
+On a $\overrightarrow{MH}\binom{2 + t - 5}{1 - t - 2} = \binom{t - 3}{-1 - t}$, donc
+$$\overrightarrow{MH} \cdot \vec{u} = (t - 3) \times 1 + (-1 - t) \times (-1) = 2t - 2 = 0,$$
+d'où $t = 1$ et $H(3\,;\,0)$ : proposition B.
+
+**Étape 3 — Éliminer les autres propositions.**
+A $(1\,;\,2)$, C $(0\,;\,3)$ et D $(4\,;\,-1)$ appartiennent aussi à $d$ (pour $t = -1$, $-2$ et $2$), mais $\overrightarrow{MH} \cdot \vec{u}$ y vaut respectivement $-4$, $-6$ et $2$, jamais $0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(3\,;\,0)$ ».`,
+    r`**Étape 1 — Prendre un vecteur normal à $d$.**
+La droite $d\colon y = 2x + 1$ s'écrit $2x - y + 1 = 0$, de vecteur normal $\vec{n}\binom{2}{-1}$. Le point $M$ a pour coordonnées $(x\,;\,0)$.
+
+**Étape 2 — Paramétrer la perpendiculaire.**
+Le projeté $H$ est le point $H = M + t\vec{n} = (x + 2t\,;\,-t)$ qui appartient à $d$ :
+$$2(x + 2t) - (-t) + 1 = 0 \iff 2x + 5t + 1 = 0 \iff t = -\frac{2x+1}{5}.$$
+
+**Étape 3 — Calculer l'abscisse de $H$.**
+$$x_H = x + 2t = x - \frac{2(2x+1)}{5} = \frac{5x - 4x - 2}{5} = \frac{x-2}{5}.$$
+Pour $x = 1$, on obtient $-\frac{1}{5}$, ce qui correspond à $H(-\frac{1}{5}\,;\,\frac{3}{5})$.
+
+> **Conclusion.** L'abscisse de $H$ est $\boxed{\left(x-2\right)/5}$.`,
+    r`**Étape 1 — Constater que $B$ joue le rôle de $H$.**
+On a $\overrightarrow{AB}\binom{4-1}{6-2} = \binom{3}{4}$. D'autre part, $\overrightarrow{BM}\binom{0-4}{9-6} = \binom{-4}{3}$.
+
+**Étape 2 — Vérifier la condition d'orthogonalité.**
+$$\overrightarrow{BM} \cdot \overrightarrow{AB} = (-4) \times 3 + 3 \times 4 = -12 + 12 = 0.$$
+Donc $(BM) \perp (AB)$. Comme $B$ appartient à la droite $(AB)$, le point $B$ vérifie $B \in (AB)$ et $(MB) \perp (AB)$ : c'est le projeté orthogonal de $M$ sur $(AB)$, soit $H = B$.
+
+**Étape 3 — Calculer $MH$.**
+$MH = BM = \sqrt{(-4)^2 + 3^2} = \sqrt{25} = 5$.
+
+> **Conclusion.** La longueur $MH$ vaut $\boxed{5}$.`,
+    r`**Étape 1 — Exprimer $H$ à l'aide de son abscisse.**
+Comme $H \in d$ et que son abscisse vaut $1$, on a $H(1\,;\,-1 + p)$.
+
+**Étape 2 — Écrire la condition d'orthogonalité.**
+Un vecteur directeur de $d\colon y = -x + p$ est $\vec{u}\binom{1}{-1}$. De plus,
+$$\overrightarrow{MH}\binom{1 - 3}{-1 + p - 4} = \binom{-2}{p - 5}.$$
+La condition $\overrightarrow{MH} \cdot \vec{u} = 0$ donne
+$$(-2) \times 1 + (p - 5) \times (-1) = 0 \iff -2 - p + 5 = 0 \iff p = 3.$$
+
+**Étape 3 — Vérifier.**
+Alors $d\colon y = -x + 3$ et $H(1\,;\,2)$. On a bien $H \in d$, et $\overrightarrow{MH}\binom{-2}{-2} = -2\binom{1}{1}$ est colinéaire au vecteur normal $\binom{1}{1}$.
+
+> **Conclusion.** La valeur du paramètre est $\boxed{3}$.`,
+    r`**Étape 1 — Exploiter la définition pour $M$ et $M'$.**
+Comme $H$ est le projeté orthogonal de $M$ sur $d$, on a $H \in d$ et $(MH) \perp d$, donc $\overrightarrow{MH} \cdot \vec{u} = 0$. De même, $H$ est le projeté orthogonal de $M'$, donc $\overrightarrow{M'H} \cdot \vec{u} = 0$ : A est vraie.
+
+**Étape 2 — Utiliser l'unicité de la perpendiculaire.**
+Par $H \in d$, il passe une unique droite perpendiculaire à $d$. Les points $M$ et $M'$ appartiennent tous deux à cette droite : C est vraie. Comme $M \neq M'$, la droite $(MM')$ est cette perpendiculaire : B est vraie.
+
+**Étape 3 — Réfuter D.**
+$M$ et $M'$ peuvent être situés du même côté de $H$ sur cette perpendiculaire : $H$ n'est alors pas le milieu de $[MM']$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\overrightarrow{MH}\cdot\vec{u}=0$ et $\overrightarrow{M'H}\cdot\vec{u}=0$. », la proposition B : « La droite $(MM')$ est perpendiculaire à $d$. » et la proposition C : « $M$ et $M'$ sont sur la perpendiculaire à $d$ passant par $H$. »`,
+    r`**Étape 1 — Calculer le projeté orthogonal de $M$.**
+Ici $\vec{n}\binom{3}{-4}$ est normal à $d$ et $3^2 + (-4)^2 = 25$. En $M(4\,;\,-2)$, $3 \times 4 - 4 \times (-2) + 5 = 25$, donc $H = M - \frac{25}{25}\vec{n} = (4 - 3\,;\,-2 + 4) = (1\,;\,2)$.
+
+**Étape 2 — Vérifier et éliminer les distracteurs.**
+$H \in d$ car $3 - 8 + 5 = 0$, et $\overrightarrow{MH}\binom{-3}{4} = -\vec{n}$ est normal à $d$ : D est la bonne réponse. A $(7\,;\,-6)$ et B $(-2\,;\,6)$ ne sont pas sur $d$ ($50 \neq 0$ et $-25 \neq 0$). C $(-3\,;\,-1)$ est sur $d$, mais $\overrightarrow{MC}\binom{-7}{1}$ n'est pas colinéaire à $\vec{n}$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(1\,;\,2)$ ».`,
+    r`**Étape 1 — Calculer le projeté orthogonal $H$.**
+Pour $d\colon x + 2y - 3 = 0$, un vecteur normal est $\vec{n}\binom{1}{2}$ et $1^2 + 2^2 = 5$. En $M(4\,;\,1)$, on a $4 + 2 \times 1 - 3 = 3$, donc
+$$H = M - \frac{3}{5}\vec{n} = \left(4 - \frac{3}{5}\,;\,1 - \frac{6}{5}\right) = \left(\frac{17}{5}\,;\,-\frac{1}{5}\right).$$
+
+**Étape 2 — Calculer la longueur $MH$.**
+$$\overrightarrow{MH}\binom{\frac{17}{5} - 4}{-\frac{1}{5} - 1} = \binom{-\frac{3}{5}}{-\frac{6}{5}}, \qquad MH = \frac{3}{5}\sqrt{1^2 + 2^2} = \frac{3\sqrt{5}}{5}.$$
+
+**Étape 3 — Arrondir.**
+$MH = \frac{3}{\sqrt{5}} \approx 1{,}3416$, donc $MH \approx 1{,}34$ au centième.
+
+> **Conclusion.** La longueur $MH$, arrondie au centième, vaut $\boxed{1.34}$.`,
+    r`**Étape 1 — Traduire l'hypothèse sur $H$.**
+Si $H$ est le projeté orthogonal de $M(3\,;\,1)$ sur $d_m\colon y = mx$ et si son abscisse vaut $1$, alors $H \in d_m$ impose $H(1\,;\,m)$.
+
+**Étape 2 — Écrire la condition d'orthogonalité.**
+Un vecteur directeur de $d_m$ est $\vec{u}\binom{1}{m}$. On a
+$$\overrightarrow{MH}\binom{1 - 3}{m - 1} = \binom{-2}{m - 1}.$$
+La condition $\overrightarrow{MH} \cdot \vec{u} = 0$ donne
+$$-2 \times 1 + (m - 1) \times m = 0 \iff m^2 - m - 2 = 0.$$
+
+**Étape 3 — Résoudre et sommer.**
+Le discriminant vaut $\Delta = 1 + 8 = 9$, d'où $m = \frac{1 - 3}{2} = -1$ ou $m = \frac{1 + 3}{2} = 2$. Ces deux valeurs non nulles conviennent : la somme vaut $-1 + 2 = 1$.
+
+> **Conclusion.** La somme des valeurs possibles de $m$ est $\boxed{1}$.`,
+    r`**Étape 1 — Écrire $d_m$ et son vecteur normal.**
+$d_m\colon y = mx$ équivaut à $mx - y = 0$. Un vecteur normal est $\vec{n}\binom{m}{-1}$ et $m^2 + (-1)^2 = m^2 + 1 > 0$.
+
+**Étape 2 — Projeter $M(1\,;\,2)$ sur $d_m$.**
+Le projeté est $H_m = M + t\vec{n}$ avec $H_m \in d_m$ :
+$$m(1 + tm) - (2 - t) = 0 \iff m + t(m^2 + 1) - 2 = 0 \iff t = \frac{2 - m}{m^2 + 1}.$$
+
+**Étape 3 — Calculer l'abscisse de $H_m$.**
+$$x_{H_m} = 1 + tm = 1 + \frac{m(2 - m)}{m^2 + 1} = \frac{m^2 + 1 + 2m - m^2}{m^2 + 1} = \frac{2m + 1}{m^2 + 1}.$$
+Pour $m = 1$, on retrouve $\frac{3}{2}$, abscisse du milieu de $M$ et de son symétrique par rapport à la droite $y = x$.
+
+> **Conclusion.** L'abscisse de $H_m$ est $\boxed{\left(2m+1\right)/\left(m^2+1\right)}$.`,
+    r`**Étape 1 — Calculer le projeté orthogonal de $M$.**
+$d\colon 2x - y + 3 = 0$ a pour vecteur normal $\vec{n}\binom{2}{-1}$. En $M(11\,;\,0)$, $2 \times 11 - 0 + 3 = 25$ et $2^2 + (-1)^2 = 5$, donc $H = M - 5\vec{n} = (11 - 10\,;\,0 + 5) = (1\,;\,5)$ : A est vraie.
+
+**Étape 2 — Calculer $MH$ et $\overrightarrow{MH}$.**
+$\overrightarrow{MH}\binom{-10}{5} = -5\vec{n}$ est colinéaire à $\vec{n}$ : D est vraie, et $MH = \sqrt{(-10)^2 + 5^2} = \sqrt{125} = 5\sqrt{5}$ : B est vraie.
+
+**Étape 3 — Tester le point $K$.**
+$K(3\,;\,9) \in d$ car $9 = 2 \times 3 + 3$, mais $\overrightarrow{MK}\binom{-8}{9}$ donne $\overrightarrow{MK} \cdot \vec{u} = -8 + 18 = 10 \neq 0$ avec $\vec{u}\binom{1}{2}$ directeur : C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le projeté orthogonal de $M$ sur $d$ est $H(1\,;\,5)$. », la proposition B : « La longueur $MH$ vaut $5\sqrt{5}$. » et la proposition D : « $\overrightarrow{MH}$ est colinéaire au vecteur normal $\vec{n}\binom{2}{-1}$ de $d$. »`,
+    r`**Étape 1 — Trouver une équation de $(AB)$.**
+$\overrightarrow{AB}\binom{4}{-4}$, donc $\vec{n}\binom{1}{1}$ est normal à $(AB)$. Comme $A(1\,;\,3)$ vérifie $1 + 3 - 4 = 0$, on a $(AB)\colon x + y - 4 = 0$ (le vecteur $\binom{1}{-1}$ dirige $(AB)$).
+
+**Étape 2 — Calculer le projeté orthogonal $H$ de $C$.**
+En $C(2\,;\,1)$, $x + y - 4 = 2 + 1 - 4 = -1$ et $1^2 + 1^2 = 2$, donc $H = C - \frac{-1}{2}\vec{n} = \left(\frac{5}{2}\,;\,\frac{3}{2}\right)$.
+
+**Étape 3 — Calculer la hauteur $CH$ puis l'aire.**
+$\overrightarrow{CH}\binom{\frac{1}{2}}{\frac{1}{2}}$, donc $CH = \sqrt{\frac{1}{4} + \frac{1}{4}} = \frac{\sqrt{2}}{2}$. De plus $AB = \sqrt{4^2 + (-4)^2} = 4\sqrt{2}$. L'aire vaut
+$$\mathcal{A} = \frac{AB \times CH}{2} = \frac{4\sqrt{2} \times \frac{\sqrt{2}}{2}}{2} = 2.$$
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{2}$.`,
+  ],
+  "1re-geometrie-reperee-p2-s1": [
+    r`**Étape 1 — Calculer $t$.**
+Pour $d\colon 3x-y+2=0$, on lit $\vec{n}\binom{3}{-1}$, donc $a^2+b^2=9+1=10$. En $M(1\,;\,0)$ : $ax_0+by_0+c=3\times 1-0+2=5$, d'où
+$$t=-\dfrac{5}{10}=-\dfrac{1}{2}.$$
+
+**Étape 2 — Calculer les coordonnées de $H$.**
+$H=M+t\vec{n}$ donne $x_H=1-\dfrac{3}{2}=-\dfrac{1}{2}$ et $y_H=0+\dfrac{1}{2}=\dfrac{1}{2}$.
+
+**Étape 3 — Vérifier et éliminer les autres propositions.**
+$3\times\left(-\dfrac{1}{2}\right)-\dfrac{1}{2}+2=0$, donc $H\in d$. A et D correspondent à $t=+\dfrac{1}{2}$ (erreur de signe), C à $y_H=-\dfrac{1}{2}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\left(-\dfrac{1}{2}\,;\,\dfrac{1}{2}\right)$ ».`,
+    r`**Étape 1 — Calculer $t$.**
+Ici $a=1$, $b=3$, $c=-5$ et $M(4\,;\,0)$. Donc $a^2+b^2=1+9=10$ et $ax_0+by_0+c=4+0-5=-1$, d'où
+$$t=-\dfrac{-1}{10}=\dfrac{1}{10}=0{,}1.$$
+
+**Étape 2 — En déduire l'abscisse de $H$.**
+Comme $H=M+t\vec{n}$ avec $\vec{n}\binom{1}{3}$ : $x_H=4+0{,}1\times 1=4{,}1$ (et $y_H=0+0{,}1\times 3=0{,}3$).
+
+**Étape 3 — Vérifier.**
+$4{,}1+3\times 0{,}3-5=4{,}1+0{,}9-5=0$, donc $H(4{,}1\,;\,0{,}3)$ appartient bien à $d$.
+
+> **Conclusion.** L'abscisse du projeté orthogonal est $\boxed{4.1}$.`,
+    r`**Étape 1 — Repérer les coefficients.**
+Pour $d\colon 4x-3y+1=0$ et $M(0\,;\,0)$, on a $a=4$, $b=-3$, $c=1$ et $x_0=y_0=0$. Donc $a^2+b^2=16+9=25$ et $ax_0+by_0+c=0+0+1=1$.
+
+**Étape 2 — Appliquer la formule de $t$.**
+$$t=-\dfrac{ax_0+by_0+c}{a^2+b^2}=-\dfrac{1}{25}=-0{,}04.$$
+
+**Étape 3 — Vérifier.**
+Le projeté est $H=O+t\vec{n}=(-0{,}16\,;\,0{,}12)$. Or $4\times(-0{,}16)-3\times 0{,}12+1=-0{,}64-0{,}36+1=0$, donc $H\in d$.
+
+> **Conclusion.** La valeur exacte est $\boxed{-0.04}$.`,
+    r`**Étape 1 — Calculer $t$ et $H$.**
+Pour $d\colon x-2y+4=0$, $\vec{n}\binom{1}{-2}$ et $a^2+b^2=1+4=5$. En $M(3\,;\,1)$ : $ax_0+by_0+c=3-2+4=5$, donc $t=-\dfrac{5}{5}=-1$ : la proposition B est fausse. Alors $H(3-1\,;\,1+2)=(2\,;\,3)$.
+
+**Étape 2 — Vérifier.**
+$2-2\times 3+4=0$, donc $H\in d$, et $\overrightarrow{MH}\binom{2-3}{3-1}=\binom{-1}{2}=-1\times\vec{n}$ : $\overrightarrow{MH}$ est colinéaire au vecteur normal. Les propositions A, C et D sont vraies.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le vecteur $\vec{n}\binom{1}{-2}$ est normal à $d$. », la proposition C : « Le projeté orthogonal de $M$ sur $d$ est $H(2\,;\,3)$. » et la proposition D : « Le vecteur $\overrightarrow{MH}$ a pour coordonnées $\binom{-1}{2}$. ».`,
+    r`**Étape 1 — Trouver un vecteur directeur de $\Delta$.**
+La droite $d\colon 3x+y-2=0$ a pour vecteur normal $\vec{n}\binom{3}{1}$. La droite $\Delta$ perpendiculaire à $d$ admet donc $\vec{n}$ comme vecteur directeur ; un vecteur normal à $\Delta$ est $\binom{1}{-3}$.
+
+**Étape 2 — Écrire l'équation de $\Delta$.**
+$\Delta$ passe par $M(1\,;\,4)$ : $1(x-1)-3(y-4)=0$, soit $x-3y+11=0$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est la parallèle à $d$ passant par $M$ ; B ne passe pas par $M$ ($1-12+5=-6$) ; C passe par $M$ mais son vecteur directeur $\binom{3}{-1}$ vérifie $3\times 3+1\times(-1)=8\neq 0$, donc n'est pas normal à $d$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x-3y+11=0$ ».`,
+    r`**Étape 1 — Calculer $t$.**
+Pour $d\colon x+2y-5=0$, $\vec{n}\binom{1}{2}$ et $a^2+b^2=1+4=5$. En $M(6\,;\,1)$ : $ax_0+by_0+c=6+2-5=3$, donc
+$$t=-\dfrac{3}{5}=-0{,}6.$$
+
+**Étape 2 — Calculer l'ordonnée de $H$.**
+$y_H=y_0+t\,b=1-0{,}6\times 2=1-1{,}2=-0{,}2$.
+
+**Étape 3 — Vérifier.**
+L'abscisse vaut $x_H=6-0{,}6=5{,}4$. Alors $5{,}4+2\times(-0{,}2)-5=5{,}4-0{,}4-5=0$ : $H(5{,}4\,;\,-0{,}2)$ est bien sur $d$.
+
+> **Conclusion.** L'ordonnée du projeté orthogonal est $\boxed{-0.2}$.`,
+    r`**Étape 1 — Calculer $t$ en fonction de $x$.**
+Pour $d\colon 2x+y-4=0$, $\vec{n}\binom{2}{1}$ et $a^2+b^2=5$. En $M(x\,;\,0)$ : $ax_0+by_0+c=2x-4$. Donc
+$$t=-\dfrac{2x-4}{5}=\dfrac{4-2x}{5}.$$
+
+**Étape 2 — Calculer l'abscisse de $H$.**
+$x_H=x_0+t\,a=x+2\times\dfrac{4-2x}{5}=\dfrac{5x+8-4x}{5}=\dfrac{x+8}{5}$.
+
+**Étape 3 — Contrôler sur un cas.**
+Si $x=2$, $M(2\,;\,0)$ vérifie $2\times 2+0-4=0$, donc $M\in d$ et $H=M$ : or $\dfrac{2+8}{5}=2$. Cohérent.
+
+> **Conclusion.** L'abscisse de $H$ est $\boxed{\dfrac{x+8}{5}}$, soit (x+8)/5.`,
+    r`**Étape 1 — Rappeler la formule.**
+Pour $d\colon ax+by+c=0$ et $M(x_0\,;\,y_0)$, le réel $t$ tel que $H=M+t\vec{n}$ vaut $t=-\dfrac{ax_0+by_0+c}{a^2+b^2}$.
+
+**Étape 2 — Étudier le dénominateur.**
+Comme $\vec{n}\binom{a}{b}$ est un vecteur normal, $(a\,;\,b)\neq(0\,;\,0)$ : l'un au moins des réels $a$ et $b$ est non nul. Un carré étant positif ou nul, $a^2+b^2$ est la somme d'un carré non nul et d'un carré positif ou nul, donc $a^2+b^2>0$.
+
+**Étape 3 — Conclure.**
+Le dénominateur n'est jamais nul : le quotient est toujours défini et $t$ existe pour toute droite $d$ et tout point $M$.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Paramétrer le projeté.**
+La droite $d\colon y=2x+1$ a pour vecteur directeur $\binom{1}{2}$, donc sa perpendiculaire a pour vecteur directeur $\binom{-2}{1}$. Ainsi $H=M+t\binom{-2}{1}=(5-2t\,;\,t)$.
+
+**Étape 2 — Imposer $H\in d$.**
+$H$ appartient à $d$ si et seulement si $t=2(5-2t)+1$, soit $t=11-4t$, d'où $5t=11$ et $t=\dfrac{11}{5}=2{,}2$.
+
+**Étape 3 — Vérifier.**
+$x_H=5-\dfrac{22}{5}=\dfrac{3}{5}$. On a bien $2\times\dfrac{3}{5}+1=\dfrac{6}{5}+\dfrac{5}{5}=\dfrac{11}{5}=y_H$.
+
+> **Conclusion.** L'ordonnée du projeté orthogonal est $\boxed{2.2}$.`,
+    r`**Étape 1 — Lire un vecteur normal.**
+Pour $d\colon x+y-1=0$, $\vec{n}\binom{1}{1}$ et $a^2+b^2=2$. En $M(4\,;\,2)$ : $ax_0+by_0+c=4+2-1=5$, donc $t=-\dfrac{5}{2}$.
+
+**Étape 2 — Calculer $H$.**
+$x_H=4-\dfrac{5}{2}=\dfrac{3}{2}$ et $y_H=2-\dfrac{5}{2}=-\dfrac{1}{2}$.
+
+**Étape 3 — Vérifier et éliminer les autres propositions.**
+$\dfrac{3}{2}-\dfrac{1}{2}-1=0$, donc $H\in d$. A correspond à $t=+\dfrac{5}{2}$ (erreur de signe), B à $y_H=+\dfrac{1}{2}$, D à l'oubli de $c$ (avec $t=-3$ on obtient $(1\,;\,-1)$).
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\left(\dfrac{3}{2}\,;\,-\dfrac{1}{2}\right)$ ».`,
+    r`**Étape 1 — Lire un vecteur normal.**
+Pour $d\colon 2x-3y+6=0$, $\vec{n}\binom{2}{-3}$ est normal à $d$ : A est vraie. En $A(0\,;\,2)$ : $2\times 0-3\times 2+6=0$, donc $A\in d$ : B est vraie.
+
+**Étape 2 — Projeter l'origine.**
+En $O(0\,;\,0)$ : $ax_0+by_0+c=6$ et $a^2+b^2=4+9=13$, donc $t=-\dfrac{6}{13}$. Ainsi $H\left(-\dfrac{12}{13}\,;\,\dfrac{18}{13}\right)$ : C est fausse (signe de l'abscisse).
+
+**Étape 3 — Droite perpendiculaire.**
+$\Delta$ a pour vecteur directeur $\vec{n}\binom{2}{-3}$, donc pour vecteur normal $\binom{3}{2}$ (car $3\times 2+2\times(-3)=0$) : $3x+2y=0$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\vec{n}\binom{2}{-3}$ est un vecteur normal à $d$. », la proposition B : « Le point $A(0\,;\,2)$ appartient à $d$. » et la proposition D : « La droite perpendiculaire à $d$ passant par $O$ a pour équation $3x+2y=0$. ».`,
+    r`**Étape 1 — Calculer $t$ et $H$.**
+Ici $a=3$, $b=-4$, $c=10$, donc $a^2+b^2=9+16=25$ et $ax_0+by_0+c=6-12+10=4$. Ainsi $t=-\dfrac{4}{25}$. Alors
+$$x_H=2-\dfrac{12}{25}=\dfrac{38}{25},\qquad y_H=3+\dfrac{16}{25}=\dfrac{91}{25}.$$
+
+**Étape 2 — Calculer $MH$.**
+$\overrightarrow{MH}\binom{-12/25}{16/25}$, donc $MH^2=\dfrac{144+256}{625}=\dfrac{400}{625}=\dfrac{16}{25}$ et $MH=\dfrac{4}{5}$.
+
+**Étape 3 — Vérifier.**
+$3\times\dfrac{38}{25}-4\times\dfrac{91}{25}+10=\dfrac{114-364+250}{25}=0$. De plus $MH=\lvert t\rvert\times\lVert\vec{n}\rVert=\dfrac{4}{25}\times 5=\dfrac{4}{5}$.
+
+> **Conclusion.** La longueur $MH$ est $\boxed{0.8}$.`,
+    r`**Étape 1 — Calculer $t$.**
+Pour $d\colon x+2y-3=0$, $\vec{n}\binom{1}{2}$ et $a^2+b^2=1+4=5$. En $M(5\,;\,1)$ : $ax_0+by_0+c=5+2-3=4$, donc $t=-\dfrac{4}{5}$.
+
+**Étape 2 — Calculer $H$ puis $MH^2$.**
+$x_H=5-\dfrac{4}{5}=\dfrac{21}{5}$ et $y_H=1-\dfrac{8}{5}=-\dfrac{3}{5}$. Donc $\overrightarrow{MH}\binom{-4/5}{-8/5}$ et
+$$MH^2=\dfrac{16}{25}+\dfrac{64}{25}=\dfrac{80}{25}=\dfrac{16}{5}.$$
+
+**Étape 3 — Éliminer les distracteurs.**
+$\dfrac{4}{5}$ est $\lvert t\rvert$, $\dfrac{16}{25}$ est $t^2$, $\dfrac{8}{5}$ vaut $2\lvert t\rvert$ : aucune n'est $MH^2$. Contrôle : $MH^2=\lvert t\rvert^2\lVert\vec{n}\rVert^2=\dfrac{16}{25}\times 5=\dfrac{16}{5}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{16}{5}$ ».`,
+    r`**Étape 1 — Calculer $t$.**
+Pour $d\colon x-2y+3=0$, $\vec{n}\binom{1}{-2}$ et $a^2+b^2=1+4=5$. En $M(x\,;\,0)$ : $ax_0+by_0+c=x+3$, donc
+$$t=-\dfrac{x+3}{5}.$$
+
+**Étape 2 — Calculer l'ordonnée de $H$.**
+$y_H=y_0+t\,b=0+(-2)\times\left(-\dfrac{x+3}{5}\right)=\dfrac{2(x+3)}{5}$.
+
+**Étape 3 — Contrôler.**
+Pour $x=1$, $t=-\dfrac{4}{5}$ et $H\left(\dfrac{1}{5}\,;\,\dfrac{8}{5}\right)$ : $\dfrac{8}{5}=\dfrac{2(1+3)}{5}$ et $\dfrac{1}{5}-2\times\dfrac{8}{5}+3=\dfrac{1-16+15}{5}=0$.
+
+> **Conclusion.** L'ordonnée du projeté est $\boxed{\dfrac{2(x+3)}{5}}$, soit 2(x+3)/5.`,
+    r`**Étape 1 — Écrire $d$ sous forme générale.**
+$y=-2x+3$ équivaut à $2x+y-3=0$ : un vecteur normal est $\vec{n}\binom{2}{1}$, donc A est vraie. En $M(1\,;\,5)$ : $2+5-3=4$ et $a^2+b^2=5$, donc $t=-\dfrac{4}{5}$ : D est fausse (c'est $-\dfrac{4}{5}$ et non $\dfrac{4}{5}$).
+
+**Étape 2 — Calculer $H$.**
+$x_H=1-\dfrac{8}{5}=-\dfrac{3}{5}$ et $y_H=5-\dfrac{4}{5}=\dfrac{21}{5}$ : B est vraie.
+
+**Étape 3 — Équation de $\Delta$.**
+$\Delta$ a pour vecteur directeur $\vec{n}$, donc pour vecteur normal $\binom{1}{-2}$ : $(x-1)-2(y-5)=0$, soit $x-2y+9=0$. C est vraie ; d'ailleurs $-\dfrac{3}{5}-\dfrac{42}{5}+9=0$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Un vecteur normal à $d$ est $\vec{n}\binom{2}{1}$. », la proposition B : « $H$ a pour coordonnées $\left(-\dfrac{3}{5}\,;\,\dfrac{21}{5}\right)$. » et la proposition C : « La droite $\Delta$ a pour équation $x-2y+9=0$. ».`,
+    r`**Étape 1 — Utiliser la condition $H\in d_m$.**
+Si $H(1\,;\,1)$ est le projeté orthogonal de $O$ sur $d_m$, alors $H\in d_m$ : $(m-1)\times 1+2\times 1-3=0$, soit $m-2=0$, donc $m=2$. C'est la seule valeur possible.
+
+**Étape 2 — Calculer le projeté pour $m=2$.**
+Pour $m=2$, $d_2\colon x+2y-3=0$, $\vec{n}\binom{1}{2}$, $a^2+b^2=5$ et, en $O(0\,;\,0)$, $ax_0+by_0+c=-3$. Donc $t=-\dfrac{-3}{5}=\dfrac{3}{5}$.
+
+**Étape 3 — Comparer.**
+Le projeté de $O$ sur $d_2$ est $\left(\dfrac{3}{5}\,;\,\dfrac{6}{5}\right)\neq(1\,;\,1)$. La valeur $m=2$ ne convient donc pas, et aucune autre valeur n'est possible.
+
+> **Conclusion.** La réponse est « non » : aucun réel $m$ ne convient.`,
+    r`**Étape 1 — Calculer $t$ en fonction de $x$.**
+Pour $d\colon x+y-4=0$, $\vec{n}\binom{1}{1}$ et $a^2+b^2=2$. En $M(x\,;\,x)$ : $ax_0+by_0+c=x+x-4=2x-4$, donc
+$$t=-\dfrac{2x-4}{2}=2-x.$$
+
+**Étape 2 — Calculer les coordonnées de $H$.**
+$x_H=x+t\times 1=x+(2-x)=2$ et $y_H=x+t\times 1=x+(2-x)=2$. Ainsi $H(2\,;\,2)$ pour tout réel $x$ : le projeté ne dépend pas de $x$.
+
+**Étape 3 — Vérifier.**
+$2+2-4=0$, donc $H\in d$, et $\overrightarrow{MH}\binom{2-x}{2-x}=(2-x)\vec{n}$ est colinéaire à $\vec{n}$. L'ordonnée de $H$ est donc constante.
+
+> **Conclusion.** L'ordonnée de $H$ est $\boxed{2}$, indépendante de $x$.`,
+    r`**Étape 1 — Équation de la médiatrice.**
+Le milieu de $[AB]$ est $I(3\,;\,1)$ et $\overrightarrow{AB}\binom{4}{2}$, donc $\binom{2}{1}$ est normal à la médiatrice $d$ : $2(x-3)+(y-1)=0$, soit $2x+y-7=0$.
+
+**Étape 2 — Projeter $O$ sur $d$.**
+$\vec{n}\binom{2}{1}$, $a^2+b^2=5$, et en $O(0\,;\,0)$ : $ax_0+by_0+c=-7$. Donc $t=-\dfrac{-7}{5}=\dfrac{7}{5}$ et $H\left(\dfrac{14}{5}\,;\,\dfrac{7}{5}\right)$.
+
+**Étape 3 — Calculer $OH^2$ et éliminer.**
+$OH^2=\dfrac{196+49}{25}=\dfrac{245}{25}=\dfrac{49}{5}$. B vaut $t^2$, C vaut $\lvert t\rvert$, D vaut $x_H+y_H$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{49}{5}$ ».`,
+    r`**Étape 1 — Vérifier que $H\in d$.**
+$2\times 2+2-6=0$, donc $H(2\,;\,2)\in d$ : $H$ peut être le projeté d'un point $M$ à condition que $\overrightarrow{MH}$ soit colinéaire à $\vec{n}\binom{2}{1}$.
+
+**Étape 2 — Résoudre la condition de colinéarité.**
+$\overrightarrow{M_{m}H}\binom{2-m}{2-2m}$. Le déterminant vaut $(2-m)\times 1-(2-2m)\times 2=2-m-4+4m=3m-2$, qui s'annule pour $m=\dfrac{2}{3}$.
+
+**Étape 3 — Vérifier pour $m=\dfrac{2}{3}$.**
+$M\left(\dfrac{2}{3}\,;\,\dfrac{4}{3}\right)$, $ax_0+by_0+c=\dfrac{4}{3}+\dfrac{4}{3}-6=-\dfrac{10}{3}$, donc $t=\dfrac{10/3}{5}=\dfrac{2}{3}$ et $M+t\vec{n}=\left(\dfrac{2}{3}+\dfrac{4}{3}\,;\,\dfrac{4}{3}+\dfrac{2}{3}\right)=(2\,;\,2)=H$.
+
+> **Conclusion.** La réponse est « oui » : pour $m=\dfrac{2}{3}$, le projeté de $M_m$ sur $d$ est $H(2\,;\,2)$.`,
+    r`**Étape 1 — Calculer $t$ et $H$.**
+Pour $d\colon x-y+2=0$, $\vec{n}\binom{1}{-1}$ et $a^2+b^2=2$. En $A(3\,;\,1)$ : $ax_0+by_0+c=3-1+2=4$, donc $t=-\dfrac{4}{2}=-2$. Ainsi $H(3-2\,;\,1+2)=(1\,;\,3)$.
+
+**Étape 2 — Vérifier que $H$ est le projeté de $A$.**
+$1-3+2=0$, donc $H\in d$, et $\overrightarrow{AH}\binom{-2}{2}=-2\vec{n}$ est colinéaire à $\vec{n}$.
+
+**Étape 3 — Trouver le symétrique $A'$.**
+$H$ est le milieu de $[AA']$, donc $A'=2H-A=(2-3\,;\,6-1)=(-1\,;\,5)$. Son ordonnée est $5$.
+
+> **Conclusion.** L'ordonnée du symétrique $A'$ de $A$ par rapport à $d$ est $\boxed{5}$.`,
+  ],
+  "1re-geometrie-reperee-p2-s2": [
+    r`**Étape 1 — Identifier la distance cherchée.**
+Le point $H$ est le projeté orthogonal de $M$ sur $d$ : la distance du point $M$ à la droite $d$ est donc la longueur $MH$.
+
+**Étape 2 — Calculer $MH$.**
+Dans le repère orthonormé,
+$$MH=\sqrt{(4-1)^2+(6-2)^2}=\sqrt{9+16}=\sqrt{25}=5.$$
+
+**Étape 3 — Justifier que c'est le minimum.**
+Pour tout point $K$ de $d$, le triangle $MHK$ est rectangle en $H$ lorsque $K\neq H$, donc $MK^2=MH^2+HK^2\geq MH^2$, soit $MK\geq 5$, avec égalité seulement en $K=H$.
+
+> **Conclusion.** La distance du point $M$ à la droite $d$ est $\boxed{5}$.`,
+    r`**Étape 1 — Utiliser la définition du projeté orthogonal.**
+Par définition, $(MH)$ est perpendiculaire à $d$. Comme $K$ appartient à $d$, la droite $(HK)$ est confondue avec $d$, donc $(MH)\perp(HK)$.
+
+**Étape 2 — Conclure sur la nature du triangle.**
+Le triangle $MHK$ est donc rectangle en $H$, et non en $M$ ou en $K$. Rien ne garantit que $MH=HK$ : il n'est pas isocèle en $H$ en général.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et C placent l'angle droit au mauvais sommet ; D affirme une égalité de longueurs non garantie.
+
+> **Conclusion.** La bonne réponse est la proposition B : « rectangle en $H$ ».`,
+    r`**Étape 1 — Vérifier que $M$ appartient à $d$.**
+On a $2\times(-3)-3\times 0+6=-6+6=0$, donc le point $M(-3\,;\,0)$ appartient bien à la droite $d$.
+
+**Étape 2 — Déterminer le projeté orthogonal.**
+Lorsque $M\in d$, le triangle $MHK$ est rectangle en $H$ pour tout $K\in d$ avec $K\neq H$, et $MK^2=MH^2+HK^2\geq MH^2$. Le minimum de $MK$ vaut alors $0$ et n'est atteint que pour $K=M$ : le projeté orthogonal de $M$ sur $d$ est $M$ lui-même.
+
+> **Conclusion.** Le projeté orthogonal de $M$ sur $d$ est le point $M$ : la réponse est « M ».`,
+    r`**Étape 1 — Reconnaître un triangle rectangle.**
+$H$ est le projeté orthogonal de $M$ sur $d$, donc $(MH)\perp d$. Comme $K$ est sur $d$ et $K\neq H$, le triangle $MHK$ est rectangle en $H$.
+
+**Étape 2 — Appliquer le théorème de Pythagore.**
+Dans le triangle rectangle $MHK$ :
+$$MK^2=MH^2+HK^2=6^2+8^2=36+64=100.$$
+
+**Étape 3 — Conclure.**
+Comme $MK$ est une longueur positive, $MK=\sqrt{100}=10$. On vérifie au passage que $MK>MH$ : le point $K$ n'est pas le point de $d$ le plus proche de $M$.
+
+> **Conclusion.** La longueur est $MK=\boxed{10}$.`,
+    r`**Étape 1 — Écrire que $H$ appartient à la normale.**
+La droite $d\colon x+y-1=0$ a pour vecteur normal $\vec{n}(1\,;\,1)$. Le vecteur $\overrightarrow{MH}$ est colinéaire à $\vec{n}$, donc $H=M+t\vec{n}=(3+t\,;\,2+t)$ pour un réel $t$.
+
+**Étape 2 — Déterminer $t$ avec $H\in d$.**
+En remplaçant dans l'équation de $d$ :
+$$(3+t)+(2+t)-1=0 \iff 4+2t=0 \iff t=-2.$$
+Ainsi $H(1\,;\,0)$, et on vérifie $1+0-1=0$.
+
+**Étape 3 — Calculer $MH^2$.**
+$$MH^2=(3-1)^2+(2-0)^2=4+4=8.$$
+On a donc $MH=\sqrt{8}=2\sqrt{2}$.
+
+> **Conclusion.** On obtient $MH^2=\boxed{8}$.`,
+    r`**Étape 1 — Traduire l'appartenance de $H$ à la normale.**
+La droite $d\colon 2x-y+3=0$ admet le vecteur normal $\vec{n}(2\,;\,-1)$. On écrit $H=M+t\vec{n}=(4+2t\,;\,1-t)$, avec $t\in\mathbb{R}$.
+
+**Étape 2 — Imposer $H\in d$.**
+$$2(4+2t)-(1-t)+3=0 \iff 8+4t-1+t+3=0 \iff 5t=-10 \iff t=-2.$$
+D'où $H=(4-4\,;\,1+2)=(0\,;\,3)$. On vérifie : $2\times 0-3+3=0$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B $(2\,;\,7)$ est sur $d$ mais $(MB)$ n'est pas perpendiculaire à $d$. C est le point $M$ lui-même, qui n'appartient pas à $d$. D correspond à l'erreur de signe $t=2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $(0\,;\,3)$ ».`,
+    r`**Étape 1 — Relation de Pythagore.**
+Pour $K=H$, l'égalité est triviale. Pour $K\neq H$, le triangle $MHK$ est rectangle en $H$, donc $MK^2=MH^2+HK^2$ : A est vraie.
+
+**Étape 2 — Minimum.**
+Comme $HK^2\geq 0$, on a $MK^2\geq MH^2$, donc $MK\geq MH$, avec égalité si et seulement si $HK=0$, soit $K=H$ : B est vraie et C est fausse.
+
+**Étape 3 — Écarter D.**
+Le projeté de $M$ sur $d$ est le point $H$, non le vecteur $\overrightarrow{MH}$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout point $K$ de $d$, $MK^2=MH^2+HK^2$. » et la proposition B : « Pour tout point $K$ de $d$, $MK\geq MH$, avec égalité seulement si $K=H$. »`,
+    r`**Étape 1 — Utiliser le vecteur normal.**
+La droite $d\colon 3x+4y-10=0$ a pour vecteur normal $\vec{n}(3\,;\,4)$. On écrit $H=M+t\vec{n}=(1+3t\,;\,2+4t)$.
+
+**Étape 2 — Trouver $t$ puis $H$.**
+En reportant dans l'équation de $d$ :
+$$3(1+3t)+4(2+4t)-10=0 \iff 1+25t=0 \iff t=-\dfrac{1}{25}.$$
+
+**Étape 3 — Calculer la distance.**
+Comme $\overrightarrow{MH}=t\vec{n}$ et $\lVert\vec{n}\rVert=5$,
+$$MH=|t|\times 5=\dfrac{1}{25}\times 5=\dfrac{1}{5}=0.2.$$
+C'est la distance minimale de $M$ à la droite $d$.
+
+> **Conclusion.** La distance du point $M$ à la droite $d$ est $\boxed{0.2}$.`,
+    r`**Étape 1 — Déterminer une équation de $(AB)$.**
+Le vecteur $\overrightarrow{AB}(2\,;\,2)$ dirige la droite $(AB)$, donc un vecteur normal est $\vec{n}(1\,;\,-1)$. La droite passe par $A(1\,;\,0)$ : son équation est $x-y-1=0$. On vérifie que $B(3\,;\,2)$ y est.
+
+**Étape 2 — Calculer le projeté $H$.**
+On pose $H=M+t\vec{n}=(4+t\,;\,1-t)$. Alors
+$$(4+t)-(1-t)-1=0 \iff 2+2t=0 \iff t=-1.$$
+Ainsi $H(3\,;\,2)$, qui n'est autre que le point $B$.
+
+**Étape 3 — Calculer $MH^2$.**
+$$MH^2=(4-3)^2+(1-2)^2=1+1=2.$$
+
+> **Conclusion.** On obtient $MH^2=\boxed{2}$.`,
+    r`**Étape 1 — Construire le projeté orthogonal.**
+La droite $d\colon 2x-3y+6=0$ a pour vecteur normal $\vec{n}(2\,;\,-3)$. On pose $H=M+t\vec{n}=(2+2t\,;\,-1-3t)$.
+
+**Étape 2 — Imposer $H\in d$.**
+$$2(2+2t)-3(-1-3t)+6=0 \iff 4+4t+3+9t+6=0 \iff 13+13t=0,$$
+donc $t=-1$ et $H=(0\,;\,2)$. On vérifie : $2\times 0-3\times 2+6=0$.
+
+**Étape 3 — Calculer $MH$ et éliminer.**
+$MH=\sqrt{(2-0)^2+(-1-2)^2}=\sqrt{4+9}=\sqrt{13}$. A donne $MH^2$, B oublie la racine carrée, D est une autre racine sans rapport.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\sqrt{13}$ ».`,
+    r`**Étape 1 — Projeté de $M$ sur $d$.**
+La droite $d\colon x+y-4=0$ a pour vecteur normal $\vec{n}(1\,;\,1)$. On pose $H=M+t\vec{n}=(5+t\,;\,1+t)$ ; $H\in d$ donne $2+2t=0$, donc $t=-1$, $H(4\,;\,0)$ et $MH=\sqrt{2}$.
+
+**Étape 2 — Tester les affirmations.**
+Pour tout $K\in d$, $MK^2=MH^2+HK^2\geq 2$, avec égalité seulement en $K=H$ : A et B sont vraies. Or $K(3\,;\,1)$ est sur $d$ car $3+1-4=0$, mais $MK=2\neq\sqrt{2}$ : C est fausse. La distance vaut $\sqrt{2}$, non $2$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout point $K$ de $d$, $MK\geq\sqrt{2}$. » et la proposition B : « Le point $H(4\,;\,0)$ est l'unique point $K$ de $d$ tel que $MK=\sqrt{2}$. »`,
+    r`**Étape 1 — Écrire la distance au carré.**
+Pour $K(x\,;\,x)$ et $M(2\,;\,0)$, la formule de la distance dans un repère orthonormé donne
+$$MK^2=(x-2)^2+(x-0)^2.$$
+
+**Étape 2 — Développer et réduire.**
+$$MK^2=(x^2-4x+4)+x^2=2x^2-4x+4.$$
+On peut aussi écrire $MK^2=2(x-1)^2+2$.
+
+**Étape 3 — Interpréter le minimum.**
+Comme $2(x-1)^2\geq 0$, on a $MK^2\geq 2$, avec égalité pour $x=1$. Le point de $d$ le plus proche de $M$ est donc $H(1\,;\,1)$, et la distance minimale vaut $MH=\sqrt{2}$.
+
+> **Conclusion.** L'expression cherchée est $\boxed{2x^2-4x+4}$.`,
+    r`**Étape 1 — Exprimer la distance.**
+La droite $d_m\colon x+my+3=0$ a pour vecteur normal $\vec{n}(1\,;\,m)$. Le projeté de $A(1\,;\,0)$ s'écrit $H=A+t\vec{n}$ avec
+$$t=-\dfrac{1\times 1+m\times 0+3}{1^2+m^2}=-\dfrac{4}{1+m^2}.$$
+Ainsi $AH=|t|\sqrt{1+m^2}=\dfrac{4}{\sqrt{1+m^2}}$.
+
+**Étape 2 — Maximiser.**
+Comme $1+m^2\geq 1$, on a $\sqrt{1+m^2}\geq 1$, donc $AH\leq 4$, avec égalité si et seulement si $m=0$.
+
+**Étape 3 — Éliminer les autres valeurs.**
+Pour $m=\pm 1$, $AH=2\sqrt{2}$ ; pour $m=3$, $AH=\dfrac{4}{\sqrt{10}}$. Seul $m=0$ donne le maximum $4$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0$ ».`,
+    r`**Étape 1 — Encadrer la distance par $AM$.**
+Soit $\Delta$ une droite passant par $A$ et $H$ le projeté orthogonal de $M$ sur $\Delta$. Le triangle $MHA$ est rectangle en $H$ (ou $H=A$), donc
+$$AM^2=MH^2+HA^2\geq MH^2,$$
+soit $MH\leq AM$.
+
+**Étape 2 — Calculer $AM$.**
+$$AM=\sqrt{(6-1)^2+(14-2)^2}=\sqrt{25+144}=\sqrt{169}=13.$$
+La distance de $M$ à $\Delta$ vaut donc au plus $13$.
+
+**Étape 3 — Vérifier que le maximum est atteint.**
+Pour la droite $\Delta$ passant par $A$ et perpendiculaire à $(AM)$, le projeté de $M$ est $A$ : la distance vaut exactement $13$.
+
+> **Conclusion.** La plus grande distance possible vaut $\boxed{13}$.`,
+    r`**Étape 1 — Écrire le projeté orthogonal.**
+La droite $d$ a pour vecteur normal $\vec{n}(a\,;\,b)$. On écrit $H=M+t\vec{n}$, et $H\in d$ donne
+$$a(x_0+ta)+b(y_0+tb)+c=0,$$
+d'où $t=-\dfrac{ax_0+by_0+c}{a^2+b^2}$.
+
+**Étape 2 — Calculer $MH$.**
+Comme $\overrightarrow{MH}=t\vec{n}$ et $\lVert\vec{n}\rVert=\sqrt{a^2+b^2}$,
+$$MH=|t|\sqrt{a^2+b^2}=\dfrac{\lvert ax_0+by_0+c\rvert}{\sqrt{a^2+b^2}}.$$
+
+**Étape 3 — Éliminer les distracteurs.**
+A divise par $a+b$ ; B oublie le terme $c$ ; C omet la valeur absolue, ce qui peut donner un résultat négatif.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{\lvert ax_0+by_0+c\rvert}{\sqrt{a^2+b^2}}$ ».`,
+    r`**Étape 1 — Trouver une équation de $(AB)$.**
+Comme $4\times 0+3\times 8-24=0$ et $4\times 6+3\times 0-24=0$, la droite $(AB)$ admet pour équation $4x+3y-24=0$. Un vecteur normal est $\vec{n}(4\,;\,3)$.
+
+**Étape 2 — Calculer le projeté $H$ de $O$.**
+On pose $H=O+t\vec{n}=(4t\,;\,3t)$. Alors $4(4t)+3(3t)-24=0$, soit $25t=24$ et $t=\dfrac{24}{25}$.
+
+**Étape 3 — Calculer la distance.**
+$$OH=|t|\sqrt{4^2+3^2}=\dfrac{24}{25}\times 5=\dfrac{24}{5}=4.8.$$
+C'est le minimum des distances de $O$ aux points de $(AB)$.
+
+> **Conclusion.** La distance du point $O$ à la droite $(AB)$ est $\boxed{4.8}$.`,
+    r`**Étape 1 — Repérer un point commun.**
+Pour $x=0$ et $y=1$, on obtient $0$ : toutes les droites $d_m$ passent par le point fixe $A(0\,;\,1)$.
+
+**Étape 2 — Majorer par $AM$.**
+Le projeté $H$ de $M$ sur $d_m$ et $A$ appartiennent à $d_m$, donc $MH^2+HA^2=MA^2$ (triangle rectangle en $H$, ou $H=A$). D'où $MH\leq MA=\sqrt{6^2+8^2}=10$.
+
+**Étape 3 — Atteindre le maximum.**
+L'égalité $MH=10$ a lieu quand $H=A$, donc $d_m\perp(AM)$. Le vecteur normal $(m+1\,;\,-m)$ doit être colinéaire à $\overrightarrow{AM}(6\,;\,8)$, donc à $(3\,;\,4)$ : $4(m+1)=-3m$, soit $m=-\dfrac{4}{7}$. Le maximum $10$ est atteint.
+
+> **Conclusion.** La distance maximale vaut $\boxed{10}$.`,
+    r`**Étape 1 — Exprimer la distance de $P$ à $d$.**
+On écrit $P(a\,;\,0)$. La droite $d\colon x+y-3=0$ a pour vecteur normal $\vec{n}(1\,;\,1)$ de norme $\sqrt{2}$, d'où
+$$\mathrm{dist}(P\,;\,d)=\dfrac{\lvert a-3\rvert}{\sqrt{2}}.$$
+
+**Étape 2 — Résoudre l'équation.**
+On veut $\dfrac{\lvert a-3\rvert}{\sqrt{2}}=3\sqrt{2}$, soit $\lvert a-3\rvert=6$. Donc $a-3=6$ ou $a-3=-6$, c'est-à-dire $a=9$ ou $a=-3$.
+
+**Étape 3 — Choisir la plus grande abscisse.**
+Les points possibles sont $P_1(9\,;\,0)$ et $P_2(-3\,;\,0)$ : la plus grande abscisse est $9$. Les distracteurs viennent de l'autre solution ou d'erreurs de calcul.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $9$ ».`,
+    r`**Étape 1 — Calculer $BC$, $AH$ et $BH$.**
+Le triangle $ABC$ est rectangle en $A$, donc $BC^2=9+16=25$ et $BC=5$ : A est vraie. L'aire vaut $\dfrac{AB\times AC}{2}=6=\dfrac{BC\times AH}{2}$, d'où $AH=2.4$ : B est vraie. Dans $ABH$, rectangle en $H$ : $BH^2=AB^2-AH^2=9-5.76=3.24$, donc $BH=1.8$ et non $3.2$ : C est fausse.
+
+**Étape 2 — Justifier D.**
+Comme $H$ est le projeté orthogonal de $A$ sur $(BC)$, pour tout point $K$ de $(BC)$, $AK^2=AH^2+HK^2\geq AH^2$, avec égalité si et seulement si $K=H$. Donc $AK\geq 2.4$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $BC=5$ », la proposition B : « $AH=2.4$ » et la proposition D : « Pour tout point $K$ de $(BC)$, $AK\geq 2.4$, avec égalité si et seulement si $K=H$. »`,
+    r`**Étape 1 — Projeté de $A$ sur $d$ et distance.**
+La droite $d\colon x+2y-5=0$ a pour vecteur normal $\vec{n}(1\,;\,2)$. On pose $H=A+t\vec{n}=(2+t\,;\,4+2t)$. Alors $(2+t)+2(4+2t)-5=0$, soit $t=-1$. Donc $H(1\,;\,2)$ et la distance de $A$ à $d$ est $AH=\sqrt{1^2+2^2}=\sqrt{5}$.
+
+**Étape 2 — Relation de Pythagore.**
+Pour tout point $M$ de $d$, le triangle $AHM$ est rectangle en $H$ (ou $M=H$), donc $AM^2=AH^2+HM^2=5+HM^2$.
+
+**Étape 3 — Points à distance $5$ de $A$.**
+$AM=5$ donne $HM^2=25-5=20$, soit $HM=2\sqrt{5}$. Comme $\vec{u}(2\,;\,-1)$ dirige $d$ et $\lVert\vec{u}\rVert=\sqrt{5}$, on a $M=H\pm 2\vec{u}$ : $M_1(5\,;\,0)$ et $M_2(-3\,;\,4)$, d'où $M_1M_2^2=8^2+4^2=80$.
+
+> **Conclusion.** On obtient $M_1M_2^2=\boxed{80}$.`,
+  ],
+  "1re-geometrie-reperee-p3-s0": [
+    r`**Étape 1 — Identifier $a$, $b$, $c$ et le point.**
+Pour $d\colon 3x+4y-1=0$, on a $a=3$, $b=4$, $c=-1$, et $A(2\,;\,5)$.
+**Étape 2 — Appliquer la formule du cours.**
+$$d(A,d)=\dfrac{\lvert 3\times 2+4\times 5-1\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert 6+20-1\rvert}{5}=\dfrac{25}{5}=5.$$
+**Étape 3 — Éliminer les distracteurs.**
+A vient de l'oubli de la racine carrée ($25\div 25=1$) ; B oublie le dénominateur ; D utilise $\sqrt{3+4}=\sqrt{7}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $5$ ».`,
+    r`**Étape 1 — Repérer les coefficients.**
+La droite $d\colon 4x+3y-5=0$ donne $a=4$, $b=3$, $c=-5$, et $C(4\,;\,-1)$.
+**Étape 2 — Calculer le numérateur.**
+$$4\times 4+3\times(-1)-5=16-3-5=8.$$
+**Étape 3 — Calculer le dénominateur puis la distance.**
+$$\sqrt{a^2+b^2}=\sqrt{16+9}=\sqrt{25}=5,\qquad d(C,d)=\dfrac{\lvert 8\rvert}{5}=1{,}6.$$
+Le numérateur vaut $8>0$ : la valeur absolue ne change rien ici, et la distance est bien positive.
+
+> **Conclusion.** La distance du point $C$ à la droite $d$ est $\boxed{1.6}$.`,
+    r`**Étape 1 — Tester l'appartenance de $M$ à $d$.**
+On remplace $x$ par $-4$ et $y$ par $-1$ dans $2x-5y+3$ :
+$$2\times(-4)-5\times(-1)+3=-8+5+3=0.$$
+**Étape 2 — Utiliser le cas particulier du cours.**
+Comme $2x_M-5y_M+3=0$, le point $M$ appartient à la droite $d$. Or si $M\in d$, alors $d(M,d)=0$.
+**Étape 3 — Répondre à la question posée.**
+Le point $M(-4\,;\,-1)$ est bien situé sur $d$. Sa distance à $d$ vaut $0$ : le projeté orthogonal de $M$ sur $d$ est $M$ lui-même.
+
+> **Conclusion.** Oui, le point $M(-4\,;\,-1)$ appartient à la droite $d$ : la réponse est « oui ».`,
+    r`**Étape 1 — Écrire $d$ sous forme cartésienne.**
+De $y=\dfrac{3}{4}x+1$, on tire $\dfrac{3}{4}x-y+1=0$, soit $m=\dfrac{3}{4}$ et $p=1$.
+**Étape 2 — Appliquer la formule de l'équation réduite.**
+$$d(M,d)=\dfrac{\left\lvert \dfrac{3}{4}\times 2-(-3)+1\right\rvert}{\sqrt{\left(\dfrac{3}{4}\right)^2+1}}=\dfrac{\lvert 1{,}5+3+1\rvert}{\sqrt{\dfrac{25}{16}}}=\dfrac{5{,}5}{1{,}25}=4{,}4.$$
+
+> **Conclusion.** La distance du point $M$ à la droite $d$ est $\boxed{4.4}$.`,
+    r`**Étape 1 — Trouver une équation cartésienne de $d$.**
+Le vecteur $\vec{u}(4\,;\,3)$ dirige $d$, donc $\vec{n}(3\,;\,-4)$ est un vecteur normal : $d\colon 3x-4y+c=0$. Comme $B(1\,;\,0)\in d$, $3-0+c=0$, d'où $c=-3$ et $d\colon 3x-4y-3=0$.
+**Étape 2 — Calculer la distance de $A(2\,;\,3)$ à $d$.**
+$$d(A,d)=\dfrac{\lvert 3\times 2-4\times 3-3\rvert}{\sqrt{3^2+(-4)^2}}=\dfrac{\lvert -9\rvert}{5}=\dfrac{9}{5}=1{,}8.$$
+
+> **Conclusion.** La distance du point $A$ à la droite $d$ est $\boxed{1.8}$.`,
+    r`**Étape 1 — Appliquer la formule.**
+Pour $d\colon 3x-4y+7=0$ et $M(-1\,;\,4)$ :
+$$d(M,d)=\dfrac{\lvert 3\times(-1)-4\times 4+7\rvert}{\sqrt{3^2+(-4)^2}}=\dfrac{\lvert -3-16+7\rvert}{5}=\dfrac{\lvert -12\rvert}{5}=\dfrac{12}{5}.$$
+**Étape 2 — Éliminer les distracteurs.**
+A est négatif, or une distance est toujours positive ou nulle ; C utilise $a^2+b^2=25$ au dénominateur ; D oublie le terme constant $+7$ puisqu'on lit $\lvert -3-16\rvert=19$.
+**Étape 3 — Reconnaître la proposition.**
+La valeur $\dfrac{12}{5}=2{,}4$ correspond à la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{12}{5}$ ».`,
+    r`**Étape 1 — Déterminer une équation de $(AB)$.**
+$A(0\,;\,1)$ et $B(3\,;\,5)$ donnent $\overrightarrow{AB}(3\,;\,4)$, donc $\vec{n}(4\,;\,-3)$ est normal à $(AB)$ : $4x-3y+c=0$. Avec $A(0\,;\,1)$, $-3+c=0$, d'où $c=3$ et $(AB)\colon 4x-3y+3=0$.
+**Étape 2 — Calculer la distance de $C(2\,;\,-1)$ à $(AB)$.**
+$$d(C,(AB))=\dfrac{\lvert 4\times 2-3\times(-1)+3\rvert}{\sqrt{4^2+(-3)^2}}=\dfrac{\lvert 8+3+3\rvert}{5}=\dfrac{14}{5}=2{,}8.$$
+
+> **Conclusion.** La distance du point $C$ à la droite $(AB)$ est $\boxed{2.8}$.`,
+    r`**Étape 1 — Valider A et C.**
+La formule du cours est $d(M,d)=\dfrac{\lvert ax_0+by_0+c\rvert}{\sqrt{a^2+b^2}}$, où $\sqrt{a^2+b^2}=\lVert\vec{n}\rVert$ est la norme du vecteur normal $\vec{n}(a\,;\,b)$ : A et C sont vraies.
+**Étape 2 — Réfuter B.**
+En multipliant $a$, $b$, $c$ par $-1$, le numérateur devient $\lvert -ax_0-by_0-c\rvert=\lvert ax_0+by_0+c\rvert$ et le dénominateur est inchangé : la distance ne change pas. B est fausse.
+**Étape 3 — Valider D.**
+Si $M\in d$, alors $ax_0+by_0+c=0$, donc $d(M,d)=0$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $d(M,d)=\dfrac{\lvert ax_0+by_0+c\rvert}{\sqrt{a^2+b^2}}$ », la proposition C : « Le dénominateur $\sqrt{a^2+b^2}$ est la norme du vecteur normal $\vec{n}(a\,;\,b)$. » et la proposition D : « Si $M$ appartient à $d$, alors $d(M,d)=0$. ».`,
+    r`**Étape 1 — Calculer la longueur de la base $[AB]$.**
+$$AB=\sqrt{(5-1)^2+(-1-2)^2}=\sqrt{16+9}=5.$$
+**Étape 2 — Trouver une équation de $(AB)$.**
+$\overrightarrow{AB}(4\,;\,-3)$, donc $\vec{n}(3\,;\,4)$ est normal à $(AB)$ : $3x+4y+c=0$. Avec $A(1\,;\,2)$, $3+8+c=0$, d'où $c=-11$.
+**Étape 3 — Calculer la hauteur issue de $C$, puis l'aire.**
+$$d(C,(AB))=\dfrac{\lvert 3\times(-2)+4\times 3-11\rvert}{5}=\dfrac{\lvert -5\rvert}{5}=1,\qquad \mathcal{A}=\dfrac{5\times 1}{2}=2{,}5.$$
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{2.5}$.`,
+    r`**Étape 1 — Reconnaître deux droites parallèles.**
+Les droites $d_1\colon 3x-4y+2=0$ et $d_2\colon 3x-4y-8=0$ ont le même vecteur normal $\vec{n}(3\,;\,-4)$ : elles sont parallèles.
+**Étape 2 — Choisir un point de $d_1$ et calculer sa distance à $d_2$.**
+Le point $M(0\,;\,0{,}5)$ vérifie $-4\times 0{,}5+2=0$, donc $M\in d_1$. Alors
+$$d(d_1,d_2)=d(M,d_2)=\dfrac{\lvert 3\times 0-4\times 0{,}5-8\rvert}{5}=\dfrac{10}{5}=2.$$
+**Étape 3 — Éliminer les distracteurs.**
+A et B sont les distances de l'origine $O$ à $d_1$ et à $d_2$ ; C oublie le dénominateur $5$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $2$ ».`,
+    r`**Étape 1 — Traduire la condition par une équation.**
+Pour $M(a\,;\,0)$ et $d\colon 4x+3y-6=0$ :
+$$d(M,d)=\dfrac{\lvert 4a-6\rvert}{\sqrt{4^2+3^2}}=\dfrac{\lvert 4a-6\rvert}{5}.$$
+La condition $d(M,d)=2$ équivaut donc à $\lvert 4a-6\rvert=10$.
+**Étape 2 — Résoudre les deux cas.**
+$4a-6=10$ donne $a=4$ ; $4a-6=-10$ donne $4a=-4$, soit $a=-1$. L'ensemble des solutions est $\{-1\,;\,4\}$.
+**Étape 3 — Éliminer les distracteurs.**
+B oublie le cas négatif ; C et D proviennent d'erreurs de signe ou de division.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\{-1\,;\,4\}$ ».`,
+    r`**Étape 1 — Calculer $t$ et les coordonnées de $H$.**
+Ici $2\times 4-1+3=10$ et $a^2+b^2=4+1=5$, donc $t=-\dfrac{10}{5}=-2$. Avec $\vec{n}(2\,;\,-1)$ :
+$$H=M+t\vec{n}=(4\,;\,1)-2(2\,;\,-1)=(0\,;\,3).$$
+On vérifie que $H\in d$ : $2\times 0-3+3=0$.
+**Étape 2 — Calculer la distance.**
+$d(M,d)=\dfrac{\lvert 10\rvert}{\sqrt{5}}=2\sqrt{5}$, et $MH=\lvert t\rvert\lVert\vec{n}\rVert=2\sqrt{5}$.
+**Étape 3 — Conclure.**
+C est fausse car $2\sqrt{5}\neq 10$ ; A, B et D sont vraies.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le projeté orthogonal de $M$ sur $d$ est le point $H(0\,;\,3)$. », la proposition B : « En écrivant $H=M+t\vec{n}$ avec $\vec{n}(2\,;\,-1)$, on obtient $t=-2$. » et la proposition D : « $d(M,d)=2\sqrt{5}$. ».`,
+    r`**Étape 1 — Appliquer la formule avec le paramètre $m$.**
+Pour $d_m\colon mx+y-m=0$ et $A(1\,;\,3)$ :
+$$d(A,d_m)=\dfrac{\lvert m\times 1+3-m\rvert}{\sqrt{m^2+1}}=\dfrac{\lvert 3\rvert}{\sqrt{m^2+1}}.$$
+**Étape 2 — Remarquer la simplification.**
+Les termes en $m$ s'annulent : toutes les droites $d_m$ passent par le point de coordonnées $(1\,;\,0)$, et la distance ne dépend plus que du dénominateur.
+**Étape 3 — Élever au carré.**
+$$d(A,d_m)^2=\dfrac{3^2}{m^2+1}=\dfrac{9}{m^2+1}.$$
+
+> **Conclusion.** Le carré de la distance est $\boxed{9/(m^2+1)}$.`,
+    r`**Étape 1 — Exprimer la distance en fonction de $a$.**
+Pour $A(1\,;\,2)$ et $d_a\colon ax+3y-5=0$ :
+$$d(A,d_a)=\dfrac{\lvert a+6-5\rvert}{\sqrt{a^2+9}}=\dfrac{\lvert a+1\rvert}{\sqrt{a^2+9}}.$$
+**Étape 2 — Interpréter géométriquement.**
+Toutes les droites $d_a$ passent par le point fixe $P\left(0\,;\dfrac{5}{3}\right)$, car $a\times 0+3\times\dfrac{5}{3}-5=0$. La distance de $A$ à une droite passant par $P$ est au plus $AP$, avec égalité quand la droite est perpendiculaire à $(AP)$ en $P$.
+**Étape 3 — Identifier cette droite.**
+Un vecteur normal à $d_a$ est $\vec{n}(a\,;\,3)$. Il est colinéaire à $\overrightarrow{AP}\left(-1\,;\,-\dfrac{1}{3}\right)$, donc à $(3\,;\,1)$, lorsque $a=9$.
+
+> **Conclusion.** La distance est maximale pour $a=\boxed{9}$.`,
+    r`**Étape 1 — Isoler le numérateur.**
+Pour $d\colon 3x-4y+7=0$, $\sqrt{a^2+b^2}=\sqrt{9+16}=5$. La condition $d(A,d)=2$ s'écrit
+$$\dfrac{\lvert 3x_A-4y_A+7\rvert}{5}=2,\quad\text{soit}\quad \lvert 3x_A-4y_A+7\rvert=10.$$
+**Étape 2 — Interpréter la valeur absolue.**
+L'égalité $\lvert X\rvert=10$ équivaut à $X=10$ ou $X=-10$ : le signe de $3x_A-4y_A+7$ dépend du côté de $d$ où se trouve $A$, et le cours rappelle que ce signe n'intervient pas dans la distance.
+**Étape 3 — Éliminer les distracteurs.**
+B et D n'envisagent qu'un seul signe ; C oublie de multiplier par $5$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $10$ ou $-10$ ».`,
+    r`**Étape 1 — Écrire les deux distances.**
+Pour $M(2\,;\,y)$ :
+$$d(M,d_1)=\dfrac{\lvert 3\times 2+4y-8\rvert}{5}=\dfrac{\lvert 4y-2\rvert}{5},\qquad d(M,d_2)=\dfrac{\lvert 4\times 2-3y-3\rvert}{5}=\dfrac{\lvert 5-3y\rvert}{5}.$$
+**Étape 2 — Résoudre $\lvert 4y-2\rvert=\lvert 5-3y\rvert$.**
+Soit $4y-2=5-3y$, d'où $7y=7$ et $y=1$ ; soit $4y-2=3y-5$, d'où $y=-3$.
+**Étape 3 — Vérifier et choisir la plus grande ordonnée.**
+Pour $y=1$, les deux numérateurs valent $2$ ; pour $y=-3$, ils valent $-14$ et $14$. La plus grande ordonnée est donc $1$.
+
+> **Conclusion.** La plus grande ordonnée possible est $\boxed{1}$.`,
+    r`**Étape 1 — Exprimer la distance de $O$ à $d_m$.**
+Pour $O(0\,;\,0)$ et $d_m\colon mx+y-2m-1=0$ :
+$$d(O,d_m)=\dfrac{\lvert -2m-1\rvert}{\sqrt{m^2+1}}=\dfrac{\lvert 2m+1\rvert}{\sqrt{m^2+1}}.$$
+**Étape 2 — Remarquer un point fixe.**
+$mx+y-2m-1=m(x-2)+(y-1)$, donc $d_m$ passe par $P(2\,;\,1)$ pour tout réel $m$. La distance de $O$ à une droite passant par $P$ est au plus $OP=\sqrt{5}$, avec égalité lorsque $d_m\perp(OP)$ en $P$.
+**Étape 3 — Trouver $m$.**
+Le vecteur normal $(m\,;\,1)$ doit alors être colinéaire à $\overrightarrow{OP}(2\,;\,1)$, ce qui donne $m=2$. On vérifie : $d(O,d_2)=\dfrac{5}{\sqrt{5}}=\sqrt{5}$.
+
+> **Conclusion.** La distance est maximale pour $m=2$, donc la réponse est « 2 ».`,
+    r`**Étape 1 — Déterminer deux hauteurs du triangle $ABC$.**
+$(BC)$ est l'axe des abscisses, donc la hauteur issue de $A(0\,;\,4)$ est la droite $x=0$. Le vecteur $\overrightarrow{AC}(3\,;\,-4)$ est normal à la hauteur issue de $B(-3\,;\,0)$ : $3x-4y+c=0$ avec $-9+c=0$, d'où $3x-4y+9=0$.
+**Étape 2 — Calculer les coordonnées de l'orthocentre $H$.**
+Avec $x=0$ : $-4y+9=0$, donc $y=\dfrac{9}{4}$ et $H\left(0\,;\,\dfrac{9}{4}\right)$.
+**Étape 3 — Calculer la distance de $H$ à $(AB)$.**
+$(AB)\colon 4x-3y+12=0$ (vérifié en $A$ et en $B$). Alors
+$$d(H,(AB))=\dfrac{\left\lvert 0-3\times\dfrac{9}{4}+12\right\rvert}{5}=\dfrac{\dfrac{21}{4}}{5}=\dfrac{21}{20}=1{,}05.$$
+
+> **Conclusion.** La distance de l'orthocentre $H$ à la droite $(AB)$ est $\boxed{1.05}$.`,
+    r`**Étape 1 — Calculer la distance de $A$ à $d$.**
+$$d(A,d)=\dfrac{\lvert 3\times 2-4\times 1+10\rvert}{5}=\dfrac{12}{5}=2{,}4.$$
+**Étape 2 — Exprimer $d(M,d)$ pour $M(x\,;\,0)$.**
+$$d(M,d)=\dfrac{\lvert 3x-4\times 0+10\rvert}{5}=\dfrac{\lvert 3x+10\rvert}{5}.$$
+**Étape 3 — Résoudre l'inéquation $d(M,d)\le 2$.**
+$$\lvert 3x+10\rvert\le 10\iff -10\le 3x+10\le 10\iff -20\le 3x\le 0\iff -\dfrac{20}{3}\le x\le 0.$$
+**Étape 4 — Compter les abscisses entières.**
+Or $-7<-\dfrac{20}{3}<-6$, donc les entiers $x$ convenant sont $-6,-5,\ldots,0$, soit $7$ valeurs.
+
+> **Conclusion.** Il existe $\boxed{7}$ points $M$ de l'axe des abscisses à coordonnées entières dont la distance à $d$ est inférieure ou égale à $2$.`,
+    r`**Étape 1 — Exprimer la distance de $\Omega$ à $d_m$.**
+Avec $\Omega(1\,;\,-2)$ et $d_m\colon 4x+3y+m=0$ :
+$$d(\Omega,d_m)=\dfrac{\lvert 4\times 1+3\times(-2)+m\rvert}{\sqrt{4^2+3^2}}=\dfrac{\lvert m-2\rvert}{5}.$$
+A est vraie.
+**Étape 2 — Étudier $d_0$.**
+$d(\Omega,d_0)=\dfrac{2}{5}<2$ : la droite coupe le cercle, elle n'est pas tangente. B est fausse.
+**Étape 3 — Chercher les valeurs de $m$ donnant une tangente.**
+$d(\Omega,d_m)=2\iff\lvert m-2\rvert=10\iff m=12$ ou $m=-8$. C est vraie. Pour $m=-8$, la droite est tangente, donc pas extérieure : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La distance de $\Omega$ à $d_m$ vaut $\dfrac{\lvert m-2\rvert}{5}$. » et la proposition C : « La droite $d_m$ est tangente à $\mathcal{C}$ si et seulement si $m=12$ ou $m=-8$. ».`,
+  ],
+  "1re-geometrie-reperee-p3-s2": [
+    r`**Étape 1 — Identifier les coefficients.**
+La droite $d$ a pour équation $3x+4y-2=0$, donc $a=3$, $b=4$ et $c=-2$.
+
+**Étape 2 — Appliquer la formule de la distance.**
+$$d(A,d)=\dfrac{\lvert 3\times 4+4\times 1-2\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert 12+4-2\rvert}{\sqrt{25}}=\dfrac{14}{5}=2{,}8.$$
+
+**Étape 3 — Vérifier.**
+Le numérateur vaut bien $14$ et $\sqrt{25}=5$, donc le quotient est $2{,}8$.
+
+> **Conclusion.** La distance du point $A$ à la droite $d$ est $\boxed{2.8}$.`,
+    r`**Étape 1 — Ramener les deux équations aux mêmes coefficients.**
+On divise $d'$ par $2$ : $3x+4y+\dfrac{1}{2}=0$. Les coefficients $(a\,;\,b)=(3\,;\,4)$ sont communs, avec $c=-7$ et $c'=\dfrac{1}{2}$.
+
+**Étape 2 — Appliquer la formule des droites parallèles.**
+$$d(d,d')=\dfrac{\lvert -7-\dfrac{1}{2}\rvert}{\sqrt{3^2+4^2}}=\dfrac{\dfrac{15}{2}}{5}=\dfrac{15}{10}=1{,}5.$$
+
+**Étape 3 — Éliminer les autres options.**
+A prend $\sqrt{6^2+8^2}=10$ : $\dfrac{7{,}5}{10}=0{,}75$. B oublie de diviser $c'=1$ par $2$ : $\dfrac{8}{5}=1{,}6$. C est le double du résultat.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $1{,}5$ ».`,
+    r`**Étape 1 — Exprimer la distance à $d$.**
+Pour tout point $M(x\,;\,y)$, la distance à la droite verticale $d$ d'équation $x=2$ vaut $d(M,d)=\lvert x-2\rvert$.
+
+**Étape 2 — Traduire l'inégalité.**
+$$d(M,d)\le 5 \iff \lvert x-2\rvert\le 5 \iff -5\le x-2\le 5 \iff -3\le x\le 7.$$
+La bande est donc comprise entre les droites parallèles $x=-3$ et $x=7$.
+
+**Étape 3 — Calculer la largeur.**
+La largeur vaut $7-(-3)=10$. On retrouve bien la largeur $2r=2\times 5=10$ d'une bande définie par $d(M,d)\le r$.
+
+> **Conclusion.** La largeur de la bande est $\boxed{10}$.`,
+    r`**Étape 1 — Traduire la condition.**
+Un point $M(x\,;\,y)$ appartient au demi-plan ouvert $2x-3y+1>0$ si et seulement si l'expression $2x-3y+1$ est strictement positive en ce point.
+
+**Étape 2 — Tester les quatre points.**
+Pour $A(0\,;\,0)$ : $2\times 0-3\times 0+1=1>0$, donc $A$ convient. Pour $B(1\,;\,1)$ : $2-3+1=0$, donc $B$ est sur la droite $d$. Pour $C(0\,;\,1)$ : $0-3+1=-2<0$. Pour $D(-1\,;\,0)$ : $-2-0+1=-1<0$.
+
+**Étape 3 — Conclure.**
+Seul le point $A$ donne une valeur strictement positive : $B$, $C$ et $D$ n'appartiennent pas au demi-plan ouvert demandé.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $A(0\,;\,0)$ ».`,
+    r`**Étape 1 — Mettre l'équation sous la forme $ax+by+c=0$.**
+De $y=\dfrac{3}{4}x-1$, on tire $4y=3x-4$, puis $3x-4y-4=0$. Ainsi $a=3$, $b=-4$ et $c=-4$.
+
+**Étape 2 — Calculer la distance.**
+$$d(A,d)=\dfrac{\lvert 3\times 1-4\times 2-4\rvert}{\sqrt{3^2+(-4)^2}}=\dfrac{\lvert 3-8-4\rvert}{\sqrt{25}}=\dfrac{\lvert -9\rvert}{5}=\dfrac{9}{5}=1{,}8.$$
+
+**Étape 3 — Vérifier.**
+Le numérateur vaut $-9$, sa valeur absolue est $9$, et $\sqrt{9+16}=5$. Le quotient $\dfrac{9}{5}$ vaut bien $1{,}8$.
+
+> **Conclusion.** La distance du point $A$ à la droite $d$ est $\boxed{1.8}$.`,
+    r`**Étape 1 — Écrire l'inégalité du cours.**
+Pour tous points $M$, $N$ et toute droite $d$, on a $\lvert d(N,d)-d(M,d)\rvert\le MN$. Avec $d(M,d)=1$ et $MN=4$, cela donne $\lvert d(N,d)-1\rvert\le 4$.
+
+**Étape 2 — Encadrer $d(N,d)$.**
+L'inégalité s'écrit $-4\le d(N,d)-1\le 4$, donc $-3\le d(N,d)\le 5$. Une distance étant positive, on a en fait $0\le d(N,d)\le 5$.
+
+**Étape 3 — Vérifier que $5$ est atteint.**
+Si $N$ se trouve sur la perpendiculaire à $d$ passant par $M$, du côté opposé à $d$, alors $d(N,d)=NM+d(M,d)=4+1=5$.
+
+> **Conclusion.** La plus grande valeur possible de $d(N,d)$ est $\boxed{5}$.`,
+    r`**Étape 1 — Calculer la distance de $A$ à $d$.**
+Ici $a=5$, $b=-12$ et $c=2$, donc $\sqrt{a^2+b^2}=\sqrt{25+144}=\sqrt{169}=13$ et
+$$d(A,d)=\dfrac{\lvert 5\times 1-12\times 3+2\rvert}{13}=\dfrac{\lvert 5-36+2\rvert}{13}=\dfrac{29}{13}\approx 2{,}23.$$
+
+**Étape 2 — Comparer à $1$.**
+On a $\dfrac{29}{13}>1$, car $29>13$. Le point $A$ n'appartient donc pas à la bande formée des points $M$ tels que $d(M,d)\le 1$.
+
+> **Conclusion.** La réponse est « non » : le point $A$ n'appartient pas à cette bande.`,
+    r`**Étape 1 — Rappeler la caractérisation de la bande.**
+Pour $r>0$, l'ensemble des points $M$ tels que $d(M,d)\le r$ est la bande fermée délimitée par les deux parallèles à $d$ situées à distance $r$ de $d$, de part et d'autre.
+
+**Étape 2 — Calculer la largeur.**
+La distance entre ces deux parallèles vaut $r+r=2r$. Ici $r=4$, donc la largeur de la bande est $2\times 4=8$ et non $4$.
+
+**Étape 3 — Interpréter l'erreur.**
+Le nombre $4$ est seulement la distance de $d$ à chacune des deux frontières : l'affirmation oublie la seconde parallèle, située de l'autre côté de $d$.
+
+> **Conclusion.** La réponse est « faux » : la bande a une largeur de $8$.`,
+    r`**Étape 1 — Traduire l'appartenance à la bande.**
+Pour $M(x\,;\,y)$ : $d(M,d)\le 2 \iff \lvert 3x+4y-5\rvert\le 10$.
+
+**Étape 2 — Trouver les deux frontières.**
+Cela équivaut à $-10\le 3x+4y-5\le 10$, soit $-5\le 3x+4y\le 15$. Les frontières sont les droites $3x+4y+5=0$ et $3x+4y-15=0$.
+
+**Étape 3 — Choisir le bon côté et éliminer les autres.**
+Sur $3x+4y-15=0$, on a $3x+4y-5=10>0$ : c'est la frontière cherchée (C). La droite $3x+4y+5=0$ (A) donne $3x+4y-5=-10<0$. Les droites B et D ne sont pas à distance $2$ de $d$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $3x+4y-15=0$ ».`,
+    r`**Étape 1 — Tester la proposition A.**
+Pour $A(3\,;\,0)$ : $3+m\times 0-3=0$ pour tout $m$, donc $A\in d_m$ pour tout $m$ : A est vraie.
+
+**Étape 2 — Calculer la distance.**
+$$d(O,d_m)=\dfrac{\lvert 0+m\times 0-3\rvert}{\sqrt{1^2+m^2}}=\dfrac{3}{\sqrt{1+m^2}}.$$
+B est vraie. Comme $1+m^2\ge 1$, on a $d(O,d_m)\le 3<4$ : C est fausse.
+
+**Étape 3 — Étudier le minimum.**
+La distance est maximale, et non minimale, pour $m=0$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Toutes les droites $d_m$ passent par $A(3\,;\,0)$. » et la proposition B : « $d(O,d_m)=\dfrac{3}{\sqrt{1+m^2}}$ ».`,
+    r`**Étape 1 — Condition d'équidistance.**
+Pour $M(x\,;\,y)$ : $d(M,d_1)=\dfrac{\lvert x+y-1\rvert}{\sqrt{2}}$ et $d(M,d_2)=\dfrac{\lvert x+y-5\rvert}{\sqrt{2}}$.
+
+**Étape 2 — Résoudre l'équation.**
+Cela équivaut à $\lvert x+y-1\rvert=\lvert x+y-5\rvert$. Deux nombres de même valeur absolue sont égaux ou opposés ; or $x+y-1=x+y-5$ est impossible, donc $x+y-1=-(x+y-5)$, soit $2x+2y=6$ et $x+y-3=0$.
+
+**Étape 3 — Vérifier et éliminer les autres.**
+Or $A(1\,;\,2)$ vérifie $d(A,d_1)=d(A,d_2)=\sqrt{2}$ : il est sur la droite cherchée, contrairement aux droites B, C et D.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x+y-3=0$ ».`,
+    r`**Étape 1 — Calculer la longueur $AB$.**
+$AB=\sqrt{(5-1)^2+(4-1)^2}=\sqrt{16+9}=\sqrt{25}=5$.
+
+**Étape 2 — Équation de la droite $(AB)$.**
+Le vecteur $\overrightarrow{AB}(4\,;\,3)$ dirige $(AB)$, donc un vecteur normal est $(3\,;\,-4)$ : $(AB)$ a pour équation $3(x-1)-4(y-1)=0$, soit $3x-4y+1=0$.
+
+**Étape 3 — Calculer la hauteur issue de $C$.**
+$$d(C,(AB))=\dfrac{\lvert 3\times 2-4\times 5+1\rvert}{\sqrt{3^2+(-4)^2}}=\dfrac{\lvert 6-20+1\rvert}{5}=\dfrac{13}{5}=2{,}6.$$
+
+**Étape 4 — Calculer l'aire.**
+$$\mathcal{A}=\dfrac{AB\times d(C,(AB))}{2}=\dfrac{5\times 2{,}6}{2}=6{,}5.$$
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{6.5}$.`,
+    r`**Étape 1 — Montrer que $A(0\,;\,3)$ appartient à toutes les droites $d_m$.**
+En remplaçant $x$ par $0$ et $y$ par $3$ : $(m+1)\times 0-3+3=0$ pour tout réel $m$. Donc $A\in d_m$ pour tout $m$.
+
+**Étape 2 — Appliquer la formule de la distance.**
+Pour $O(0\,;\,0)$ et $d_m : (m+1)x-y+3=0$, on a $a=m+1$, $b=-1$, $c=3$, donc
+$$d(O,d_m)=\dfrac{\lvert 0-0+3\rvert}{\sqrt{(m+1)^2+(-1)^2}}=\dfrac{3}{\sqrt{(m+1)^2+1}}.$$
+
+**Étape 3 — Contrôler le résultat.**
+Le dénominateur est supérieur ou égal à $1$ : la distance est bien définie et $d(O,d_m)\le 3$, cohérent avec $OA=3$.
+
+> **Conclusion.** Pour tout réel $m$, $d(O,d_m)=\boxed{3/\sqrt{(m+1)^2+1}}$.`,
+    r`**Étape 1 — Calculer la distance de $A_m$ à $d$.**
+$$d(A_m,d)=\dfrac{\lvert 3m+4\times 2-5\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert 3m+3\rvert}{5}.$$
+
+**Étape 2 — Résoudre l'inégalité.**
+$d(A_m,d)\le 1 \iff \lvert 3m+3\rvert\le 5 \iff -5\le 3m+3\le 5 \iff -8\le 3m\le 2 \iff -\dfrac{8}{3}\le m\le\dfrac{2}{3}$.
+
+**Étape 3 — Compter les entiers relatifs.**
+Comme $-\dfrac{8}{3}\approx -2{,}67$ et $\dfrac{2}{3}\approx 0{,}67$, les entiers $m$ solutions sont $-2$, $-1$ et $0$, soit $3$ entiers. Pour $m=-3$ ou $m=1$, on obtient $d(A_m,d)=\dfrac{6}{5}>1$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $3$ ».`,
+    r`**Étape 1 — Appliquer la formule des droites parallèles.**
+Les deux droites ont déjà les mêmes coefficients $a=2$ et $b=-1$. Avec $c=1$ pour $d$ et $c$ pour $d_c$ :
+$$d(d,d_c)=\dfrac{\lvert c-1\rvert}{\sqrt{2^2+(-1)^2}}=\dfrac{\lvert c-1\rvert}{\sqrt{5}}.$$
+
+**Étape 2 — Résoudre l'équation.**
+On veut $\dfrac{\lvert c-1\rvert}{\sqrt{5}}=\sqrt{5}$, soit $\lvert c-1\rvert=5$. Donc $c=6$ ou $c=-4$.
+
+**Étape 3 — Choisir la plus petite valeur et vérifier.**
+La plus petite solution est $-4$ ; pour $c=-4$, $d(d,d_{-4})=\dfrac{\lvert -5\rvert}{\sqrt{5}}=\dfrac{5}{\sqrt{5}}=\sqrt{5}$.
+
+> **Conclusion.** La plus petite valeur cherchée est $\boxed{-4}$.`,
+    r`**Étape 1 — Déterminer les frontières de la bande.**
+$d(M,d)\le 2 \iff \lvert 3x+4y-10\rvert\le 10 \iff 0\le 3x+4y\le 20$. Les frontières sont $\Delta_1 : 3x+4y=0$ et $\Delta_2 : 3x+4y-20=0$.
+
+**Étape 2 — Équation de la perpendiculaire à $d$ passant par $A$.**
+Un vecteur normal à $d$ est $(3\,;\,4)$, donc $\Delta$ a pour vecteur normal $(4\,;\,-3)$ : $4(x-2)-3(y-1)=0$, soit $4x-3y-5=0$.
+
+**Étape 3 — Intersecter avec la bonne frontière.**
+Le point d'abscisse supérieure à $2$ est sur $\Delta_2$. Le système $3x+4y=20$ et $4x-3y=5$ donne $25x=80$, donc $x=3{,}2$ (et $y=2{,}6$).
+
+> **Conclusion.** L'abscisse du point $P$ est $\boxed{3.2}$.`,
+    r`**Étape 1 — Exprimer la distance de $O$ à $d_m$.**
+Avec $a=m+2$, $b=-(m+1)$ et $c=-1$ :
+$$d(O,d_m)=\dfrac{\lvert -1\rvert}{\sqrt{(m+2)^2+(m+1)^2}}=\dfrac{1}{\sqrt{(m+2)^2+(m+1)^2}}.$$
+
+**Étape 2 — Étudier le dénominateur.**
+$$(m+2)^2+(m+1)^2=2m^2+6m+5=2\left(m+\dfrac{3}{2}\right)^2+\dfrac{1}{2}.$$
+Ce dénominateur est minimal pour $m=-\dfrac{3}{2}$.
+
+**Étape 3 — Conclure et vérifier.**
+La distance est donc maximale pour $m=-\dfrac{3}{2}$ ; elle vaut alors $\sqrt{2}$. Pour cette valeur, $d_m : x+y-2=0$ passe par $A(1\,;\,1)$ et est perpendiculaire à $(OA)$.
+
+> **Conclusion.** La distance est maximale pour $m=\boxed{-1.5}$.`,
+    r`**Étape 1 — Calculer la distance de $A$ à $d$.**
+$$d(A,d)=\dfrac{\lvert 3\times 3+4\times 0-5\rvert}{5}=\dfrac{4}{5}=0{,}8.$$
+
+**Étape 2 — Majorer $d(M,d)$ dans le disque.**
+Pour tout point $M$ tel que $AM\le 2$, l'inégalité du cours donne $d(M,d)\le d(A,d)+AM\le 0{,}8+2=2{,}8=\dfrac{14}{5}$.
+
+**Étape 3 — La borne est atteinte.**
+Le point $M(4{,}2\,;\,1{,}6)$ vérifie $AM=2$ et $d(M,d)=\dfrac{\lvert 12{,}6+6{,}4-5\rvert}{5}=\dfrac{14}{5}$ : la borne est atteinte, donc $r=\dfrac{14}{5}$ (proposition B). A oublie $d(A,d)$, C et D surestiment.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{14}{5}$ ».`,
+    r`**Étape 1 — Frontières de $B$.**
+$d(M,d)\le 2 \iff \lvert 3x+4y-12\rvert\le 10 \iff 2\le 3x+4y\le 22$. Les frontières sont $\Delta_1 : 3x+4y-2=0$ et $\Delta_2 : 3x+4y-22=0$.
+
+**Étape 2 — Le point $A$ appartient à $B$.**
+$d(A,d)=\dfrac{\lvert 12+4-12\rvert}{5}=0{,}8\le 2$, donc $A(4\,;\,1)\in B$.
+
+**Étape 3 — Distances aux deux frontières.**
+$d(A,\Delta_1)=\dfrac{\lvert 12+4-2\rvert}{5}=\dfrac{14}{5}=2{,}8$ et $d(A,\Delta_2)=\dfrac{\lvert 12+4-22\rvert}{5}=\dfrac{6}{5}=1{,}2$. La plus petite des deux, $1{,}2$, est la distance de $A$ au bord de la bande.
+
+> **Conclusion.** La distance du point $A$ au bord de la bande est $\boxed{1.2}$.`,
+    r`**Étape 1 — Tester A et C.**
+$$d(A,d)=\dfrac{\lvert 4+3+5\rvert}{\sqrt{4^2+(-3)^2}}=\dfrac{12}{5}=2{,}4.$$
+A est vraie ; comme $2{,}4>2$, C est fausse.
+
+**Étape 2 — Étudier le demi-plan.**
+En $O(0\,;\,0)$ : $4x-3y+5=5>0$, donc $O$ est dans le demi-plan ouvert $4x-3y+5>0$ : B est vraie.
+
+**Étape 3 — Tester D.**
+$d(M,d)\le 2 \iff \lvert 4x-3y+5\rvert\le 10$. Du côté où $4x-3y+5>0$, la frontière est $4x-3y+5=10$, soit $4x-3y-5=0$, et non $4x-3y+17=0$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $d(A,d)=\dfrac{12}{5}$ » et la proposition B : « $O$ appartient au demi-plan ouvert $4x-3y+5>0$. ».`,
+  ],
+  "1re-geometrie-reperee-p4-s0": [
+    r`**Étape 1 — Rappeler la définition.**
+Un point $M$ vérifie $MA=MB$ si et seulement s'il est à égale distance de $A$ et de $B$. L'ensemble cherché est donc la médiatrice du segment $[AB]$, c'est-à-dire la droite perpendiculaire à $(AB)$ passant par le milieu de $[AB]$.
+**Étape 2 — Éliminer les autres propositions.**
+A : les points de $(AB)$ ne sont pas équidistants de $A$ et de $B$. B : le cercle de diamètre $[AB]$ contient $A$, or $AA=0 \neq AB$. D : cette parallèle ne passe pas par le milieu de $[AB]$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « la médiatrice du segment $[AB]$ ».`,
+    r`**Étape 1 — Écrire l'égalité $MA^2=MB^2$.**
+Pour $M(x\,;\,y)$, $MA=MB$ équivaut à
+$$(x-1)^2+(y-1)^2=(x-5)^2+(y-3)^2.$$
+**Étape 2 — Développer et réduire.**
+Les termes $x^2$ et $y^2$ disparaissent :
+$$-2x+1-2y+1=-10x+25-6y+9,$$
+soit $8x+4y-32=0$, ou encore $2x+y-8=0$.
+**Étape 3 — Isoler $y$ et vérifier.**
+On obtient $y=-2x+8$. Le milieu de $[AB]$ est $I(3\,;\,2)$ et $-2\times3+8=2$ : la droite passe par $I$. Son vecteur normal $(2\,;\,1)$ est colinéaire à $\overrightarrow{AB}(4\,;\,2)$.
+
+> **Conclusion.** L'équation réduite est $y=\boxed{-2x+8}$.`,
+    r`**Étape 1 — Écrire l'équation de la médiatrice.**
+On a $\overrightarrow{AB}(6\,;\,2)$. L'équation est
+$$2\times6\,x+2\times2\,y+(-2)^2+1^2-4^2-3^2=0,$$
+soit $12x+4y-20=0$, ou encore $3x+y-5=0$.
+**Étape 2 — Remplacer par les coordonnées de $M$.**
+Le point $M(3\,;\,y)$ vérifie $3\times3+y-5=0$, donc $y=-4$.
+**Étape 3 — Vérifier.**
+$MA^2=(3+2)^2+(-4-1)^2=25+25=50$ et $MB^2=(3-4)^2+(-4-3)^2=1+49=50$. Ainsi $MA=MB$.
+
+> **Conclusion.** On obtient $\boxed{-4}$.`,
+    r`**Étape 1 — Placer le milieu.**
+$A(0\,;\,-1)$ et $B(0\,;\,5)$ ont la même abscisse : la droite $(AB)$ est verticale. Le milieu de $[AB]$ est
+$$I\left(\frac{0+0}{2}\,;\,\frac{-1+5}{2}\right)=(0\,;\,2).$$
+**Étape 2 — Utiliser la perpendicularité.**
+La médiatrice est perpendiculaire à la droite verticale $(AB)$, donc elle est horizontale et passe par $I$ : son équation est $y=2$.
+**Étape 3 — Vérifier par le calcul.**
+Pour $M(x\,;\,y)$, $MA^2=MB^2$ donne $x^2+(y+1)^2=x^2+(y-5)^2$, soit $2y+1=-10y+25$, d'où $12y=24$ et $y=2$.
+
+> **Conclusion.** L'équation de la médiatrice est $\boxed{y=2}$ ; la réponse attendue est « y=2 ».`,
+    r`**Étape 1 — Identifier un vecteur normal.**
+Une droite $ax+by+c=0$ a pour vecteur normal $\vec{n}(a\,;\,b)$ : ici $\vec{n}(2\,;\,-3)$ est normal à la médiatrice.
+**Étape 2 — Faire le lien avec $\overrightarrow{AB}$.**
+La médiatrice est perpendiculaire à $(AB)$, donc $\overrightarrow{AB}$ est aussi normal à la médiatrice : il est colinéaire à $(2\,;\,-3)$.
+**Étape 3 — Éliminer les autres vecteurs.**
+$(3\,;\,2)$ et $(-3\,;\,2)$ ne sont pas colinéaires à $(2\,;\,-3)$. $(2\,;\,3)$ non plus, car $2\times3-(-3)\times2=12 \neq 0$. Seul $\binom{2}{-3}$ convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\binom{2}{-3}$ ».`,
+    r`**Étape 1 — Calculer le milieu de $[AB]$.**
+$I\left(\dfrac{-1+3}{2}\,;\,\dfrac{4+2}{2}\right)=(1\,;\,3)$.
+**Étape 2 — Déterminer $c$.**
+La médiatrice passe par $I$, donc ses coordonnées vérifient l'équation :
+$$2\times1-3+c=0 \iff c=1.$$
+L'équation est donc $2x-y+1=0$.
+**Étape 3 — Vérifier la perpendicularité.**
+Le vecteur normal $(2\,;\,-1)$ et $\overrightarrow{AB}(4\,;\,-2)$ sont colinéaires, car $\overrightarrow{AB}=2\,(2\,;\,-1)$. La droite est bien perpendiculaire à $(AB)$ et passe par $I$.
+
+> **Conclusion.** On obtient $\boxed{1}$.`,
+    r`**Étape 1 — Vérifier A et B.**
+Par définition, la médiatrice de $[AB]$ est perpendiculaire à $(AB)$ et passe par le milieu de $[AB]$ : A est vraie. C'est aussi l'ensemble des points $M$ tels que $MA=MB$ : B est vraie.
+**Étape 2 — Vérifier C.**
+Une droite perpendiculaire à $(AB)$ a pour vecteur normal un vecteur directeur de $(AB)$, donc $\overrightarrow{AB}$ : C est vraie.
+**Étape 3 — Réfuter D.**
+Pour $M=A$, $MA=0$ et $MB=AB>0$ car $A \neq B$ : $A$ n'est pas équidistant de $A$ et $B$, donc D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La médiatrice de $[AB]$ est perpendiculaire à la droite $(AB)$. », la proposition B : « Tout point de la médiatrice de $[AB]$ est à égale distance de $A$ et de $B$. » et la proposition C : « Un vecteur normal à la médiatrice de $[AB]$ est colinéaire à $\overrightarrow{AB}$. ».`,
+    r`**Étape 1 — Équation de la médiatrice.**
+Avec $A(1\,;\,-2)$ et $B(5\,;\,4)$, on a $\overrightarrow{AB}(4\,;\,6)$ et
+$$2\times4\,x+2\times6\,y+1^2+(-2)^2-5^2-4^2=0,$$
+soit $8x+12y-36=0$, c'est-à-dire $2x+3y-9=0$.
+**Étape 2 — Injecter les coordonnées de $M$.**
+$M(m\,;\,5)$ est sur la médiatrice si et seulement si $2m+3\times5-9=0$, soit $2m+6=0$, d'où $m=-3$.
+**Étape 3 — Vérification.**
+Pour $M(-3\,;\,5)$ : $MA^2=(-4)^2+7^2=65$ et $MB^2=(-8)^2+1^2=65$. Donc $MA=MB$.
+
+> **Conclusion.** On obtient $\boxed{-3}$.`,
+    r`**Étape 1 — Traduire la condition.**
+$M$ équidistant de $A$, $B$, $C$ est sur les médiatrices du triangle. Or $ABC$ est rectangle en $A$ car $AB^2+AC^2=16+9=25=BC^2$.
+**Étape 2 — Utiliser le milieu de l'hypoténuse.**
+Dans un triangle rectangle, le milieu de l'hypoténuse est équidistant des trois sommets. Ici le milieu de $[BC]$ est
+$$M\left(\frac{4+0}{2}\,;\,\frac{0+3}{2}\right)=(2\,;\,1{,}5).$$
+**Étape 3 — Vérifier et éliminer.**
+$MA^2=MB^2=MC^2=6{,}25$. Les autres points échouent : par exemple $(2\,;\,0)$ donne $MA=2$ mais $MC=3$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(2\,;\,1{,}5)$ ».`,
+    r`**Étape 1 — Équation de la médiatrice.**
+Ici $\overrightarrow{AB}(4\,;\,-2)$ et
+$$2\times4\,x+2\times(-2)\,y+1^2+3^2-5^2-1^2=0,$$
+soit $8x-4y-16=0$, ou encore $2x-y-4=0$.
+**Étape 2 — Intersection avec l'axe des abscisses.**
+Un point de cet axe a une ordonnée nulle. En posant $y=0$ : $2x-4=0$, donc $x=2$. Le point est $M(2\,;\,0)$.
+**Étape 3 — Vérifier.**
+$MA^2=(2-1)^2+(0-3)^2=1+9=10$ et $MB^2=(2-5)^2+(0-1)^2=9+1=10$. Ainsi $MA=MB$.
+
+> **Conclusion.** L'abscisse de $M$ est $\boxed{2}$.`,
+    r`**Étape 1 — Utiliser le milieu.**
+Le milieu de $[AB]$ est $I\left(\dfrac{2+6}{2}\,;\,\dfrac{-1+3}{2}\right)=(4\,;\,1)$. La médiatrice passe par $I$.
+**Étape 2 — Trouver le coefficient directeur.**
+$\overrightarrow{AB}(4\,;\,4)$ dirige $(AB)$, de coefficient directeur $1$. La médiatrice lui est perpendiculaire : $a\times1=-1$, donc $a=-1$, et son équation est $y=-x+b$.
+**Étape 3 — Déterminer $b$ et vérifier.**
+En remplaçant par $I(4\,;\,1)$ : $1=-4+b$, donc $b=5$. En développant $MA^2=MB^2$, on retrouve bien $x+y-5=0$.
+
+> **Conclusion.** L'expression demandée est $\boxed{-x+5}$.`,
+    r`**Étape 1 — Équation de la médiatrice.**
+Avec $A(-1\,;\,2)$ et $B(3\,;\,4)$, on a $\overrightarrow{AB}(4\,;\,2)$ et
+$$2\times4\,x+2\times2\,y+(-1)^2+2^2-3^2-4^2=0,$$
+soit $8x+4y-20=0$, c'est-à-dire $2x+y-5=0$.
+**Étape 2 — Tester chaque point.**
+$M_1(2\,;\,2)$ : $4+2-5=1\neq0$, donc $M_1$ n'y est pas. $M_2(1\,;\,3)$ : $2+3-5=0$. $M_3(0\,;\,5)$ : $0+5-5=0$. $M_4(3\,;\,-1)$ : $6-1-5=0$.
+**Étape 3 — Conclure.**
+Les points $M_2$, $M_3$ et $M_4$ vérifient l'équation : ils appartiennent à la médiatrice.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $M_2(1\,;\,3)$ », la proposition C : « $M_3(0\,;\,5)$ » et la proposition D : « $M_4(3\,;\,-1)$ ».`,
+    r`**Étape 1 — Poser le point cherché.**
+Un point de l'axe des ordonnées a pour coordonnées $M(0\,;\,y)$. La condition $MA=MB$ équivaut à $MA^2=MB^2$.
+**Étape 2 — Écrire et résoudre l'équation.**
+$$(0+2)^2+(y-3)^2=(0-4)^2+(y-1)^2.$$
+En développant : $4+y^2-6y+9=16+y^2-2y+1$, soit $-6y+13=-2y+17$, donc $-4y=4$ et $y=-1$.
+**Étape 3 — Vérifier.**
+Pour $M(0\,;\,-1)$ : $MA^2=4+(-4)^2=20$ et $MB^2=16+(-2)^2=20$. Donc $M$ est bien équidistant de $A$ et de $B$.
+
+> **Conclusion.** L'ordonnée cherchée est $\boxed{-1}$.`,
+    r`**Étape 1 — Traduire l'équidistance.**
+$M$ équidistant de $A$, $B$ et $C$ est l'intersection des médiatrices du triangle $ABC$. $A$ et $B$ ont la même ordonnée : la médiatrice de $[AB]$ est la droite verticale $x=3$.
+**Étape 2 — Équation de la médiatrice de $[AC]$.**
+Le milieu de $[AC]$ est $(1\,;\,2)$ et $\overrightarrow{AC}(2\,;\,4)$. L'équation est
+$$4x+8y+0^2+0^2-2^2-4^2=0,$$
+soit $x+2y-5=0$.
+**Étape 3 — Résoudre.**
+Avec $x=3$ : $3+2y-5=0$, donc $y=1$. Ainsi $M(3\,;\,1)$.
+**Étape 4 — Vérifier.**
+$MA^2=9+1=10$, $MB^2=9+1=10$, $MC^2=1+9=10$. Donc $MA=MB=MC$.
+
+> **Conclusion.** L'ordonnée de $M$ est $\boxed{1}$.`,
+    r`**Étape 1 — Écrire $MA^2=MB^2$.**
+Pour $M(x\,;\,y)$, l'égalité $MA=MB$ équivaut à
+$$(x+3)^2+(y-2)^2=(x-1)^2+(y+4)^2.$$
+**Étape 2 — Développer et réduire.**
+En développant : $x^2+6x+9+y^2-4y+4=x^2-2x+1+y^2+8y+16$, soit
+$$8x-12y-4=0,$$
+puis en divisant par $4$ : $2x-3y-1=0$.
+**Étape 3 — Isoler $y$ et vérifier.**
+On obtient $3y=2x-1$, donc $y=\dfrac{2x}{3}-\dfrac{1}{3}$. Le milieu $I(-1\,;\,-1)$ vérifie $2(-1)-3(-1)-1=0$.
+
+> **Conclusion.** L'équation réduite est $\boxed{y=\dfrac{2x}{3}-\dfrac{1}{3}}$, soit $y=2x/3-1/3$.`,
+    r`**Étape 1 — Équation de la médiatrice.**
+Le milieu de $[AB]$ est $I(3\,;\,0)$ et $\overrightarrow{AB}(8\,;\,-6)$. L'équation est
+$$16x-12y+(-1)^2+3^2-7^2-(-3)^2=0,$$
+soit $16x-12y-48=0$, ou encore $4x-3y-12=0$.
+**Étape 2 — Trouver $P$ et $Q$.**
+Pour $x=0$ : $-3y=12$, donc $P(0\,;\,-4)$. Pour $y=0$ : $4x=12$, donc $Q(3\,;\,0)$.
+**Étape 3 — Calculer l'aire.**
+Le triangle $OPQ$ est rectangle en $O$ avec $OP=4$ et $OQ=3$, donc son aire vaut $\dfrac{4\times3}{2}=6$. Les valeurs $3$, $4{,}5$ et $12$ sont exclues.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $6$ ».`,
+    r`**Étape 1 — Équation de la médiatrice.**
+$\overrightarrow{AB}(4\,;\,-4)$ et le milieu est $I(1\,;\,0)$. L'équation $MA^2=MB^2$ donne $8x-8y+(1+4)-(9+4)=0$, soit $x-y-1=0$, c'est-à-dire $y=x-1$ : A est vraie.
+**Étape 2 — Tester le point $M$ et le milieu.**
+Pour $M(4\,;\,3)$ : $4-3-1=0$, donc $M$ est sur la médiatrice : B est vraie. Le milieu $I(1\,;\,0)$ vérifie $1-0-1=0$ : C est vraie.
+**Étape 3 — Réfuter D.**
+La droite $y=-x+1$ passe par $A(-1\,;\,2)$ et $B(3\,;\,-2)$ : c'est la droite $(AB)$, pas la médiatrice. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « L'équation réduite de la médiatrice de $[AB]$ est $y=x-1$. », la proposition B : « Le point $M(4\,;\,3)$ appartient à la médiatrice de $[AB]$. » et la proposition C : « Le milieu de $[AB]$, de coordonnées $(1\,;\,0)$, appartient à la médiatrice de $[AB]$. ».`,
+    r`**Étape 1 — Traduire la condition.**
+$M(1\,;\,2)$ appartient à la médiatrice de $[AB]$ si et seulement si $MA=MB$, c'est-à-dire $MA^2=MB^2$.
+**Étape 2 — Calculer les deux carrés.**
+$$MA^2=(1-m)^2+(2-3)^2=m^2-2m+2,$$
+$$MB^2=(1-5)^2+(2-m)^2=16+m^2-4m+4=m^2-4m+20.$$
+**Étape 3 — Résoudre.**
+L'égalité donne $m^2-2m+2=m^2-4m+20$, soit $2m=18$, donc $m=9$.
+**Étape 4 — Vérifier.**
+Pour $m=9$, $A(9\,;\,3)$ et $B(5\,;\,9)$ : $MA^2=8^2+1^2=65$ et $MB^2=4^2+7^2=65$, avec $A \neq B$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{9}$.`,
+    r`**Étape 1 — Rappeler la propriété.**
+Le centre du cercle circonscrit est le point d'intersection des médiatrices du triangle : il est équidistant des trois sommets.
+**Étape 2 — Médiatrice de $[AB]$.**
+Le milieu de $[AB]$ est $(1\,;\,2)$. L'équation $MA^2=MB^2$ donne $12x+4y+(-2)^2+1^2-4^2-3^2=0$, soit $12x+4y-20=0$, donc $3x+y-5=0$ et $y=-3x+5$.
+**Étape 3 — Médiatrice de $[AC]$.**
+Le milieu de $[AC]$ est $(0\,;\,-1)$ et $\overrightarrow{AC}(4\,;\,-4)$ : $8x-8y+(4+1)-(4+9)=0$, soit $x-y-1=0$, donc $y=x-1$.
+**Étape 4 — Intersection et vérification.**
+$-3x+5=x-1$ donne $x=1{,}5$ puis $y=0{,}5$. Pour $\Omega(1{,}5\,;\,0{,}5)$ : $\Omega A^2=12{,}25+0{,}25=12{,}5$, $\Omega B^2=6{,}25+6{,}25=12{,}5$ et $\Omega C^2=0{,}25+12{,}25=12{,}5$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(1{,}5\,;\,0{,}5)$ ».`,
+    r`**Étape 1 — Médiatrice de $[AB]$.**
+Avec $A(-2\,;\,1)$ et $B(4\,;\,3)$, le milieu est $(1\,;\,2)$ et $\overrightarrow{AB}(6\,;\,2)$. L'équation est $12x+4y+4+1-16-9=0$, soit $12x+4y-20=0$, ou encore $3x+y-5=0$.
+**Étape 2 — Médiatrice de $[AC]$.**
+Le milieu de $[AC]$ est $(-0{,}5\,;\,4)$ et $\overrightarrow{AC}(3\,;\,6)$. L'équation est $6x+12y+5-50=0$, soit $6x+12y-45=0$, ou $2x+4y-15=0$.
+**Étape 3 — Intersection.**
+De $3x+y-5=0$ on tire $y=5-3x$. Alors $2x+4(5-3x)-15=0$, donc $-10x+5=0$, d'où $x=0{,}5$ puis $y=3{,}5$. Ainsi $\Omega(0{,}5\,;\,3{,}5)$.
+**Étape 4 — Vérification.**
+$\Omega B^2=3{,}5^2+0{,}5^2=12{,}5$ et $\Omega C^2=0{,}5^2+3{,}5^2=12{,}5$, donc $\Omega B=\Omega C$ : $\Omega$ est sur la médiatrice de $[BC]$.
+
+> **Conclusion.** La réponse est « oui » : le point $\Omega$ appartient à la médiatrice de $[BC]$.`,
   ],
 };

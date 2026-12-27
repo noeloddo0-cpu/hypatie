@@ -114,6 +114,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Dérivée en zéro d'une expression mêlant f(x)f(-x)`, prompt: r`Soit $f$ une fonction dérivable sur $\mathbb{R}$ telle que $f' = f$ et $f(0) = 1$. On pose $g(x) = f(x)f(-x) + (x-2)f(x)$. Quelle est la valeur de $g'(0)$ ?`, type: "qcm", options: [r`$-1$`, r`$0$`, r`$1$`, r`$-2$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
     { title: r`Étude d'une fonction et recherche d'un maximum`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x) = \dfrac{x+1}{\exp(x)}$. 1. Montrer que $g(x) = (x+1)\mathrm{e}^{-x}$. 2. Calculer $g'(x)$ et en déduire le sens de variation de $g$ sur $\mathbb{R}$. 3. En déduire la valeur du maximum de $g$ sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
   ],
+  "1re-exponentielle-nombre-e-s1": [
+    { title: r`Reconnaître la relation fonctionnelle`, prompt: r`Pour tous réels $a$ et $b$, le nombre $\mathrm{e}^{a+b}$ est égal à :`, type: "qcm", options: [r`$\mathrm{e}^{a}\,\mathrm{e}^{b}$`, r`$\mathrm{e}^{a}+\mathrm{e}^{b}$`, r`$\mathrm{e}^{a}\,\mathrm{e}^{-b}$`, r`$(\mathrm{e}^{a})^{b}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Valeur approchée de $\mathrm{e}^{4}$ par la relation fonctionnelle`, prompt: r`On donne $\mathrm{e}^{2}\approx 7{,}3892$. En utilisant la relation fonctionnelle de l'exponentielle, calculer une valeur approchée de $\mathrm{e}^{4}$ arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 54.6, tolerance: 0.005 }, difficulty: 1 },
+    { title: r`Produit de deux exponentielles d'exposants opposés`, prompt: r`Pour tout réel $x$, simplifier le produit $\mathrm{e}^{x}\,\mathrm{e}^{-x}$. Quelle valeur numérique obtient-on ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Quotient de deux exponentielles`, prompt: r`Pour tous réels $x$ et $y$, le quotient $\dfrac{\mathrm{e}^{x}}{\mathrm{e}^{y}}$ est égal à :`, type: "qcm", options: [r`$\mathrm{e}^{y-x}$`, r`$\mathrm{e}^{xy}$`, r`$\mathrm{e}^{x-y}$`, r`$\mathrm{e}^{x/y}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Simplifier un produit de deux exponentielles`, prompt: r`Pour tout réel $x$, simplifier l'expression $A=\mathrm{e}^{2x+1}\times \mathrm{e}^{-x+3}$. Donner le résultat sous la forme $\exp(u(x))$.`, type: "expression", answer: { type: "expression", expected: "e^(x+4)", variable: "x" }, difficulty: 2 },
+    { title: r`Passer de $\mathrm{e}^{0{,}1}$ à $\mathrm{e}^{0{,}3}$`, prompt: r`On donne $\mathrm{e}^{0{,}1}\approx 1{,}1052$. En utilisant la relation fonctionnelle, calculer une valeur approchée de $\mathrm{e}^{0{,}3}$ arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 1.35, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Conséquences de la relation fonctionnelle`, prompt: r`Pour tous réels $x$ et $y$, parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\exp(x-y)=\dfrac{\exp(x)}{\exp(y)}$`, r`$\exp(-x)=-\exp(x)$`, r`$\exp(x)\neq 0$`, r`$\exp(x-y)=\exp(x)-\exp(y)$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Calculer $\mathrm{e}^{-3}$ à partir de $\mathrm{e}^{3}$`, prompt: r`On sait que $\mathrm{e}^{3}\approx 20{,}0855$. En utilisant la relation fonctionnelle, à quoi est environ égal $\mathrm{e}^{-3}$, arrondi au millième ?`, type: "qcm", options: [r`$-20{,}086$`, r`$0{,}050$`, r`$20{,}086$`, r`$0{,}135$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Justifier la positivité de l'exponentielle`, prompt: r`Pour tout réel $x$, on écrit $\exp(x)=\exp\left(\dfrac{x}{2}+\dfrac{x}{2}\right)$. Par quelle opération obtient-on alors $\exp(x)$ à partir de $\exp\left(\dfrac{x}{2}\right)$, ce qui prouve que $\exp(x)>0$ ? Répondre par « carré », « inverse » ou « opposé ».`, type: "short", answer: { type: "short", accepted: ["carre"] }, difficulty: 3 },
+    { title: r`Puissance quatrième et exposant négatif`, prompt: r`Pour tout réel $x$, simplifier $\left(\mathrm{e}^{x}\right)^{4}\times \mathrm{e}^{-3x}$ et donner le résultat sous la forme $\exp(u(x))$.`, type: "expression", answer: { type: "expression", expected: "e^x", variable: "x" }, difficulty: 3 },
+    { title: r`Produit des puissances de e de 1 à 10`, prompt: r`On considère le produit $P=\mathrm{e}^{1}\times \mathrm{e}^{2}\times \mathrm{e}^{3}\times \cdots \times \mathrm{e}^{10}$. En appliquant la relation fonctionnelle, $P$ s'écrit $\mathrm{e}^{N}$ pour un entier $N$. Quelle est la valeur de $N$ ?`, type: "numeric", answer: { type: "numeric", value: 55 }, difficulty: 3 },
+    { title: r`Puissance négative d'une exponentielle`, prompt: r`Pour tout réel $x$ et tout entier naturel $n$, le nombre $\exp(-nx)$ est égal à :`, type: "qcm", options: [r`$-\left(\exp(x)\right)^{n}$`, r`$\dfrac{1}{n\,\exp(x)}$`, r`$\left(\exp(x)\right)^{n}$`, r`$\dfrac{1}{\left(\exp(x)\right)^{n}}$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Étudier la fonction auxiliaire de la démonstration`, prompt: r`On pose $g(x)=f(x)f(a-x)$, où $f(x)=\mathrm{e}^{x}$ et $a$ est un réel fixé. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$g'(x)=2f(x)f'(a-x)$`, r`$g$ est constante sur $\mathbb{R}$`, r`$g(a)=f(a)^{2}$`, r`$g(0)=f(a)$`], answer: { type: "multi", correct: [1, 3] }, difficulty: 4 },
+    { title: r`Simplifier un quotient d'exponentielles en x`, prompt: r`Pour tout réel $x$, simplifier l'expression $B=\dfrac{\mathrm{e}^{3x+2}\,\mathrm{e}^{-x+1}}{\mathrm{e}^{2x-3}}$ et donner le résultat sous la forme $\exp(c)$, où $c$ est un réel à déterminer.`, type: "expression", answer: { type: "expression", expected: "e^6", variable: "x" }, difficulty: 4 },
+    { title: r`Suite définie par $u_{n+1}=\mathrm{e}^{-3}u_n^{2}$`, prompt: r`On définit une suite $(u_n)$ par $u_0=\mathrm{e}^{2}$ et, pour tout entier naturel $n$, $u_{n+1}=\mathrm{e}^{-3}\,u_n^{2}$. On admet que $u_n=\mathrm{e}^{a_n}$ pour tout entier naturel $n$. 1. Montrer que $a_{n+1}=2a_n-3$. 2. On pose $b_n=a_n-3$ : montrer que $(b_n)$ est géométrique et en déduire $a_n$ en fonction de $n$. 3. Calculer $a_{10}$.`, type: "numeric", answer: { type: "numeric", value: -1021 }, difficulty: 4 },
+    { title: r`Simplifier un quotient avec une différence au numérateur`, prompt: r`Pour tout réel $x$, le nombre $\dfrac{\mathrm{e}^{2x+1}-\mathrm{e}^{x+1}}{\mathrm{e}^{x}}$ est égal à :`, type: "qcm", options: [r`$\mathrm{e}^{x+1}-\mathrm{e}$`, r`$\mathrm{e}^{x+1}-1$`, r`$\mathrm{e}^{x}$`, r`$\mathrm{e}^{2x+1}-\mathrm{e}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Synthèse sur les conséquences de $f'=f$ et $f(0)=1$`, prompt: r`Soit $f$ une fonction dérivable sur $\mathbb{R}$ telle que $f'=f$ et $f(0)=1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $x$, $f(x)f(-x)=1$`, r`La fonction $f$ ne s'annule jamais sur $\mathbb{R}$`, r`Pour tout réel $x$, $f(x)>0$`, r`Pour tout réel $x$, $f(2x)=2f(x)$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Expression indépendante de $x$`, prompt: r`Pour tout réel $x$, on pose $A(x)=\left(\dfrac{\mathrm{e}^{2x+3}}{\mathrm{e}^{x-1}}\right)^{2}\times \mathrm{e}^{-2x}\times \mathrm{e}^{-5}$. Montrer que $A(x)$ ne dépend pas de $x$, puis donner sa valeur arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 20.09, tolerance: 0.005 }, difficulty: 5 },
+    { title: r`Croissance d'une population bactérienne`, prompt: r`Le nombre de bactéries d'une culture, à l'instant $t$ en heures, est modélisé par $N(t)=N_0\,\mathrm{e}^{kt}$, où $N_0>0$ et $k$ sont des constantes réelles. On observe qu'au bout de $5$ heures la population a doublé : $N(5)=2N(0)$. 1. Montrer que $\mathrm{e}^{5k}=2$. 2. Pour tout entier naturel $n$, exprimer $N(5n)$ en fonction de $N_0$. 3. Par quel facteur le nombre de bactéries est-il multiplié au bout de $20$ heures ?`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 6 },
+    { title: r`Synthèse : deux expressions constantes`, prompt: r`Pour tout réel $x$, on pose $A(x)=\dfrac{\mathrm{e}^{x+2}-\mathrm{e}^{x}}{\mathrm{e}^{x}}$ et $B(x)=\left(\mathrm{e}^{x}+\mathrm{e}^{-x}\right)^{2}-\left(\mathrm{e}^{x}-\mathrm{e}^{-x}\right)^{2}$. 1. Montrer que $A(x)$ est indépendant de $x$ et donner sa valeur exacte. 2. Montrer que $B(x)=4$ pour tout réel $x$. 3. En déduire l'expression développée et réduite de $A(x)\times B(x)$.`, type: "expression", answer: { type: "expression", expected: "4*e^2-4", variable: "x" }, difficulty: 6 },
+  ],
   "1re-exponentielle-nombre-e-s2": [
     { title: r`Produit de deux exponentielles`, prompt: r`Simplifier l'expression $A=\mathrm{e}^{3x+2}\,\mathrm{e}^{-x+1}$ pour tout réel $x$.`, type: "qcm", options: [r`$\mathrm{e}^{4x+3}$`, r`$\mathrm{e}^{2x+3}$`, r`$\mathrm{e}^{2x+1}$`, r`$\mathrm{e}^{2x-1}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Produit de trois puissances de e`, prompt: r`Calculer la valeur exacte de $\mathrm{e}^{2}\times\mathrm{e}^{-5}\times\mathrm{e}^{3}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
@@ -1894,6 +1916,232 @@ Comme $\mathrm{e}^{-x} > 0$ pour tout réel $x$, $g'(x)$ a le signe de $-x$ : $g
 Le maximum est atteint en $x = 0$ et vaut $g(0) = \dfrac{1}{\exp(0)} = 1$.
 
 > **Conclusion.** Le maximum de $g$ sur $\mathbb{R}$ est $\boxed{1}$.`,
+  ],
+  "1re-exponentielle-nombre-e-s1": [
+    r`**Étape 1 — Appliquer la relation fonctionnelle.**
+Pour tous réels $x$ et $y$, $\exp(x+y)=\exp(x)\,\exp(y)$, soit $\mathrm{e}^{x+y}=\mathrm{e}^{x}\,\mathrm{e}^{y}$. Avec $x=a$ et $y=b$, on obtient $\mathrm{e}^{a+b}=\mathrm{e}^{a}\,\mathrm{e}^{b}$ : la proposition A est exacte.
+
+**Étape 2 — Éliminer les distracteurs.**
+B additionne les exponentielles : pour $a=b=1$, $\mathrm{e}^{2}\approx 7{,}39$ contre $2\mathrm{e}\approx 5{,}44$. C donnerait $\mathrm{e}^{a-b}$. D confond avec la puissance d'une puissance : $(\mathrm{e}^{a})^{b}=\mathrm{e}^{ab}$ et non $\mathrm{e}^{a+b}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\mathrm{e}^{a}\,\mathrm{e}^{b}$ ».`,
+    r`**Étape 1 — Décomposer l'exposant.**
+Comme $4=2+2$, la relation fonctionnelle donne
+$$\mathrm{e}^{4}=\mathrm{e}^{2+2}=\mathrm{e}^{2}\times\mathrm{e}^{2}=\left(\mathrm{e}^{2}\right)^{2}.$$
+
+**Étape 2 — Calculer la valeur approchée.**
+On remplace $\mathrm{e}^{2}$ par $7{,}3892$ :
+$$\left(7{,}3892\right)^{2}\approx 54{,}6003.$$
+L'arrondi au centième est donc $54{,}60$.
+
+**Étape 3 — Vérifier la cohérence.**
+La valeur exacte est $\mathrm{e}^{4}\approx 54{,}5982$, qui s'arrondit bien à $54{,}60$.
+
+> **Conclusion.** Une valeur approchée de $\mathrm{e}^{4}$ au centième est $\boxed{54{,}60}$.`,
+    r`**Étape 1 — Regrouper les deux exponentielles.**
+La relation fonctionnelle transforme un produit en somme d'exposants :
+$$\mathrm{e}^{x}\,\mathrm{e}^{-x}=\mathrm{e}^{x+(-x)}=\mathrm{e}^{0}.$$
+
+**Étape 2 — Calculer $\mathrm{e}^{0}$.**
+On sait que $f(0)=1$ : en effet $f(0)=f(0+0)=f(0)^{2}$ et $f(0)\neq 0$, donc $f(0)=1$. Ainsi $\mathrm{e}^{0}=1$.
+
+**Étape 3 — Conclure.**
+On obtient $\mathrm{e}^{x}\,\mathrm{e}^{-x}=1$, ce qui redonne la conséquence $f(-x)=\dfrac{1}{f(x)}$.
+
+> **Conclusion.** Pour tout réel $x$, $\mathrm{e}^{x}\,\mathrm{e}^{-x}=1$ : la réponse est « 1 ».`,
+    r`**Étape 1 — Isoler le quotient.**
+Pour tous réels $x$ et $y$, écrivons $x=(x-y)+y$. Alors
+$$\mathrm{e}^{x}=\mathrm{e}^{(x-y)+y}=\mathrm{e}^{x-y}\,\mathrm{e}^{y}.$$
+Comme $\mathrm{e}^{y}\neq 0$, on divise par $\mathrm{e}^{y}$ : $\dfrac{\mathrm{e}^{x}}{\mathrm{e}^{y}}=\mathrm{e}^{x-y}$.
+
+**Étape 2 — Éliminer les distracteurs.**
+A donne $\mathrm{e}^{y-x}$, l'inverse du bon résultat. B vient de $(\mathrm{e}^{x})^{y}=\mathrm{e}^{xy}$, règle de puissance étrangère à un quotient. D remplace la différence des exposants par leur quotient : pour $x=3$ et $y=1$, $\mathrm{e}^{2}\approx 7{,}39$ alors que $\mathrm{e}^{3}\approx 20{,}09$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\mathrm{e}^{x-y}$ ».`,
+    r`**Étape 1 — Additionner les exposants.**
+Pour tous réels $u$ et $v$, $\mathrm{e}^{u}\,\mathrm{e}^{v}=\mathrm{e}^{u+v}$. Avec $u=2x+1$ et $v=-x+3$ :
+$$A=\mathrm{e}^{(2x+1)+(-x+3)}.$$
+
+**Étape 2 — Réduire l'exposant.**
+$(2x+1)+(-x+3)=2x+1-x+3=x+4$. Donc $A=\mathrm{e}^{x+4}=\exp(x+4)$.
+
+**Étape 3 — Vérifier.**
+Pour $x=0$ : $A=\mathrm{e}^{1}\times\mathrm{e}^{3}=\mathrm{e}^{4}=\exp(0+4)$. Pour $x=1$ : les exposants donnent $3+2=5$, soit $\mathrm{e}^{5}=\exp(5)$.
+
+> **Conclusion.** Pour tout réel $x$, $A=\mathrm{e}^{(x+4)}$, soit $\boxed{\mathrm{e}^{(x+4)}}$.`,
+    r`**Étape 1 — Décomposer l'exposant $0{,}3$.**
+On a $0{,}3=0{,}1+0{,}1+0{,}1$. La relation fonctionnelle donne
+$$\mathrm{e}^{0{,}3}=\mathrm{e}^{0{,}1}\times\mathrm{e}^{0{,}1}\times\mathrm{e}^{0{,}1}=\left(\mathrm{e}^{0{,}1}\right)^{3}.$$
+
+**Étape 2 — Calculer.**
+On remplace $\mathrm{e}^{0{,}1}$ par $1{,}1052$ :
+$$\left(1{,}1052\right)^{3}\approx 1{,}34997.$$
+L'arrondi au centième est $1{,}35$.
+
+**Étape 3 — Vérifier.**
+La valeur exacte est $\mathrm{e}^{0{,}3}\approx 1{,}3499$, qui s'arrondit bien à $1{,}35$.
+
+> **Conclusion.** Une valeur approchée de $\mathrm{e}^{0{,}3}$ au centième est $\boxed{1{,}35}$.`,
+    r`**Étape 1 — Démontrer l'affirmation A.**
+Écrivons $x=(x-y)+y$. Alors $\exp(x)=\exp(x-y)\,\exp(y)$. Comme $\exp(y)\neq 0$, on divise : $\exp(x-y)=\dfrac{\exp(x)}{\exp(y)}$. A est vraie.
+
+**Étape 2 — Étudier B et C.**
+D'une part $\exp(x)\,\exp(-x)=\exp(0)=1$, donc $\exp(-x)=\dfrac{1}{\exp(x)}$ et non $-\exp(x)$ : B est fausse. D'autre part, si $\exp(x)=0$, alors $1=\exp(x)\,\exp(-x)=0$, contradiction : $\exp(x)\neq 0$, C est vraie.
+
+**Étape 3 — Réfuter D.**
+Un quotient d'exponentielles donne une différence d'exposants, pas une différence de valeurs. Pour $x=y=1$ : $\exp(0)=1$ alors que $\exp(1)-\exp(1)=0$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\exp(x-y)=\dfrac{\exp(x)}{\exp(y)}$ » et la proposition C : « $\exp(x)\neq 0$ ».`,
+    r`**Étape 1 — Utiliser l'inverse.**
+Pour tout réel $x$, $\exp(-x)=\dfrac{1}{\exp(x)}$. Avec $x=3$ :
+$$\mathrm{e}^{-3}=\frac{1}{\mathrm{e}^{3}}.$$
+
+**Étape 2 — Calculer.**
+On remplace $\mathrm{e}^{3}$ par $20{,}0855$ :
+$$\mathrm{e}^{-3}\approx\frac{1}{20{,}0855}\approx 0{,}049787.$$
+Arrondi au millième, cela donne $0{,}050$.
+
+**Étape 3 — Éliminer les distracteurs.**
+A est l'opposé de $\mathrm{e}^{3}$, alors que $\mathrm{e}^{-3}>0$. C est $\mathrm{e}^{3}$ lui-même. D vaut environ $0{,}135$, ce qui est $\mathrm{e}^{-2}$ et non $\mathrm{e}^{-3}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0{,}050$ ».`,
+    r`**Étape 1 — Transformons la somme en produit.**
+On écrit $x=\dfrac{x}{2}+\dfrac{x}{2}$. La relation fonctionnelle donne
+$$\exp(x)=\exp\left(\frac{x}{2}+\frac{x}{2}\right)=\exp\left(\frac{x}{2}\right)\times\exp\left(\frac{x}{2}\right)=\left(\exp\left(\frac{x}{2}\right)\right)^{2}.$$
+
+**Étape 2 — Étudier le signe.**
+Le nombre $\exp\left(\frac{x}{2}\right)$ n'est jamais nul. Son carré est donc strictement positif : $\exp(x)>0$ pour tout réel $x$.
+
+**Étape 3 — Identifier l'opération.**
+On passe de $\exp\left(\frac{x}{2}\right)$ à $\exp(x)$ en élevant au carré.
+
+> **Conclusion.** L'opération utilisée est l'élévation au carré : la réponse est « carré ».`,
+    r`**Étape 1 — Utiliser $\exp(nx)=\left(\exp(x)\right)^{n}$.**
+Pour tout entier naturel $n$ et tout réel $x$, $\exp(nx)=\left(\exp(x)\right)^{n}$. Avec $n=4$ :
+$$\left(\mathrm{e}^{x}\right)^{4}=\mathrm{e}^{4x}.$$
+
+**Étape 2 — Multiplier par $\mathrm{e}^{-3x}$.**
+La relation fonctionnelle donne
+$$\left(\mathrm{e}^{x}\right)^{4}\times\mathrm{e}^{-3x}=\mathrm{e}^{4x}\,\mathrm{e}^{-3x}=\mathrm{e}^{4x+(-3x)}=\mathrm{e}^{x}.$$
+
+**Étape 3 — Vérifier.**
+Pour $x=1$ : $\left(\mathrm{e}^{1}\right)^{4}\times\mathrm{e}^{-3}=\mathrm{e}^{4-3}=\mathrm{e}=\exp(1)$.
+
+> **Conclusion.** Pour tout réel $x$, $\left(\mathrm{e}^{x}\right)^{4}\times\mathrm{e}^{-3x}=\mathrm{e}^{x}$, soit $\boxed{\mathrm{e}^{x}}$.`,
+    r`**Étape 1 — Regrouper le produit.**
+La relation fonctionnelle, appliquée de proche en proche, transforme un produit d'exponentielles en une seule exponentielle dont l'exposant est la somme :
+$$P=\mathrm{e}^{1}\times\mathrm{e}^{2}\times\cdots\times\mathrm{e}^{10}=\mathrm{e}^{1+2+\cdots+10}.$$
+
+**Étape 2 — Calculer la somme.**
+En associant les termes extrêmes : $(1+10)+(2+9)+\cdots+(5+6)=5\times 11=55$.
+
+**Étape 3 — Conclure.**
+Ainsi $P=\mathrm{e}^{55}$, donc $N=55$.
+
+> **Conclusion.** L'entier $N$ vaut $\boxed{55}$.`,
+    r`**Étape 1 — Appliquer la relation fonctionnelle.**
+Pour tout entier naturel $n$ et tout réel $x$, $\exp(nx)=\left(\exp(x)\right)^{n}$. En remplaçant $x$ par $-x$ :
+$$\exp(-nx)=\left(\exp(-x)\right)^{n}=\left(\frac{1}{\exp(x)}\right)^{n}=\frac{1}{\left(\exp(x)\right)^{n}}.$$
+La proposition D est exacte.
+
+**Étape 2 — Éliminer les distracteurs.**
+A est strictement négatif, impossible ici. C donne l'inverse du résultat : pour $x=1$ et $n=2$, $\exp(-2)\approx 0{,}135$ alors que $\left(\exp(1)\right)^{2}\approx 7{,}389$. B divise par $n$ : pour $x=1$ et $n=2$, $\frac{1}{2\mathrm{e}}\approx 0{,}184\neq\exp(-2)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{1}{\left(\exp(x)\right)^{n}}$ ».`,
+    r`**Étape 1 — Dériver $g$.**
+$g$ est dérivable et $f'=f$. Pour tout réel $x$ :
+$$g'(x)=f'(x)f(a-x)+f(x)\times\left(-f'(a-x)\right)=f(x)f(a-x)-f(x)f(a-x)=0.$$
+L'affirmation A est fausse : le second terme est soustrait. Donc $g$ est constante sur $\mathbb{R}$ : B est vraie.
+
+**Étape 2 — Calculer $g(0)$ et $g(a)$.**
+$g(0)=f(0)f(a)=1\times f(a)=f(a)$ car $f(0)=1$ : D est vraie. De même $g(a)=f(a)f(0)=f(a)$ et non $f(a)^{2}$ : C est fausse, car pour $a=1$, $\mathrm{e}\neq\mathrm{e}^{2}$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $g$ est constante sur $\mathbb{R}$ » et la proposition D : « $g(0)=f(a)$ ».`,
+    r`**Étape 1 — Simplifier le numérateur.**
+La relation fonctionnelle donne
+$$\mathrm{e}^{3x+2}\,\mathrm{e}^{-x+1}=\mathrm{e}^{(3x+2)+(-x+1)}=\mathrm{e}^{2x+3}.$$
+
+**Étape 2 — Diviser par le dénominateur.**
+Pour tous réels $u$ et $v$, $\dfrac{\mathrm{e}^{u}}{\mathrm{e}^{v}}=\mathrm{e}^{u-v}$. Ainsi
+$$B=\frac{\mathrm{e}^{2x+3}}{\mathrm{e}^{2x-3}}=\mathrm{e}^{(2x+3)-(2x-3)}=\mathrm{e}^{2x+3-2x+3}=\mathrm{e}^{6}.$$
+
+**Étape 3 — Vérifier.**
+Pour $x=0$ : $B=\dfrac{\mathrm{e}^{2}\,\mathrm{e}^{1}}{\mathrm{e}^{-3}}=\mathrm{e}^{3}\,\mathrm{e}^{3}=\mathrm{e}^{6}$.
+
+> **Conclusion.** Pour tout réel $x$, $B=\mathrm{e}^{6}$, c'est-à-dire $\boxed{\mathrm{e}^{6}}$.`,
+    r`**Étape 1 — Relier $a_{n+1}$ à $a_n$.**
+On a $u_n=\mathrm{e}^{a_n}$, donc $u_n^{2}=\left(\mathrm{e}^{a_n}\right)^{2}=\mathrm{e}^{2a_n}$ et
+$$u_{n+1}=\mathrm{e}^{-3}\,u_n^{2}=\mathrm{e}^{-3}\,\mathrm{e}^{2a_n}=\mathrm{e}^{2a_n-3}.$$
+Ainsi $a_{n+1}=2a_n-3$.
+
+**Étape 2 — Utiliser la suite auxiliaire $b_n=a_n-3$.**
+$b_{n+1}=a_{n+1}-3=2a_n-6=2(a_n-3)=2b_n$ : $(b_n)$ est géométrique de raison $2$ et $b_0=2-3=-1$. Donc $b_n=-2^{n}$ et $a_n=3-2^{n}$.
+
+**Étape 3 — Calculer $a_{10}$.**
+$a_{10}=3-2^{10}=3-1024=-1021$.
+
+> **Conclusion.** On obtient $a_{10}=\boxed{-1021}$.`,
+    r`**Étape 1 — Simplifier chaque terme du quotient.**
+Pour tout réel $x$ :
+$$\frac{\mathrm{e}^{2x+1}}{\mathrm{e}^{x}}=\mathrm{e}^{(2x+1)-x}=\mathrm{e}^{x+1} \qquad\text{et}\qquad \frac{\mathrm{e}^{x+1}}{\mathrm{e}^{x}}=\mathrm{e}^{(x+1)-x}=\mathrm{e}.$$
+
+**Étape 2 — Soustraire.**
+Le quotient vaut donc $\mathrm{e}^{x+1}-\mathrm{e}$ : proposition A.
+
+**Étape 3 — Éliminer les distracteurs.**
+B oublie que $\dfrac{\mathrm{e}^{x+1}}{\mathrm{e}^{x}}=\mathrm{e}$ et non $1$. C est faux : pour $x=0$, le quotient vaut $\dfrac{\mathrm{e}-\mathrm{e}}{1}=0\neq\mathrm{e}^{0}$. D n'a pas divisé $\mathrm{e}^{2x+1}$ par $\mathrm{e}^{x}$. Vérification pour $x=0$ : $\mathrm{e}^{1}-\mathrm{e}=0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\mathrm{e}^{x+1}-\mathrm{e}$ ».`,
+    r`**Étape 1 — Étudier $g(x)=f(x)f(-x)$.**
+$g$ est dérivable et $f'=f$, donc
+$$g'(x)=f'(x)f(-x)+f(x)\times\left(-f'(-x)\right)=f(x)f(-x)-f(x)f(-x)=0.$$
+$g$ est constante, égale à $g(0)=f(0)^{2}=1$ : pour tout réel $x$, $f(x)f(-x)=1$. A est vraie.
+
+**Étape 2 — Nullité et signe de $f$.**
+Si $f(x)=0$, alors $f(x)f(-x)=0\neq 1$, impossible : $f$ ne s'annule jamais, B est vraie. De plus $f(x)=f\left(\frac{x}{2}+\frac{x}{2}\right)=f\left(\frac{x}{2}\right)^{2}>0$ car $f\left(\frac{x}{2}\right)\neq 0$ : C est vraie.
+
+**Étape 3 — Réfuter D.**
+$f(2x)=f(x+x)=f(x)^{2}$ et non $2f(x)$ : pour $x=1$, $\mathrm{e}^{2}\approx 7{,}39\neq 2\mathrm{e}\approx 5{,}44$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout réel $x$, $f(x)f(-x)=1$ », la proposition B : « La fonction $f$ ne s'annule jamais sur $\mathbb{R}$ » et la proposition C : « Pour tout réel $x$, $f(x)>0$ ».`,
+    r`**Étape 1 — Simplifier le quotient.**
+$$\frac{\mathrm{e}^{2x+3}}{\mathrm{e}^{x-1}}=\mathrm{e}^{(2x+3)-(x-1)}=\mathrm{e}^{2x+3-x+1}=\mathrm{e}^{x+4}.$$
+
+**Étape 2 — Élever au carré.**
+$$\left(\mathrm{e}^{x+4}\right)^{2}=\mathrm{e}^{x+4}\,\mathrm{e}^{x+4}=\mathrm{e}^{(x+4)+(x+4)}=\mathrm{e}^{2x+8}.$$
+
+**Étape 3 — Multiplier par les deux derniers facteurs.**
+$$A(x)=\mathrm{e}^{2x+8}\times\mathrm{e}^{-2x}\times\mathrm{e}^{-5}=\mathrm{e}^{2x+8-2x-5}=\mathrm{e}^{3}.$$
+La variable $x$ a disparu : $A(x)$ est constant.
+
+**Étape 4 — Valeur approchée.**
+$\mathrm{e}^{3}\approx 20{,}0855$, donc $A(x)\approx 20{,}09$ au centième.
+
+> **Conclusion.** Pour tout réel $x$, $A(x)=\mathrm{e}^{3}\approx\boxed{20{,}09}$.`,
+    r`**Étape 1 — Traduire l'observation.**
+$N(0)=N_0\,\mathrm{e}^{0}=N_0$ et $N(5)=N_0\,\mathrm{e}^{5k}$. L'égalité $N(5)=2N(0)$ donne $N_0\,\mathrm{e}^{5k}=2N_0$, donc $\mathrm{e}^{5k}=2$ car $N_0>0$.
+
+**Étape 2 — Exprimer $N(5n)$.**
+Pour tout entier naturel $n$ :
+$$N(5n)=N_0\,\mathrm{e}^{k(5n)}=N_0\,\mathrm{e}^{n(5k)}=N_0\left(\mathrm{e}^{5k}\right)^{n}=N_0\times 2^{n},$$
+en utilisant $\exp(nx)=\left(\exp(x)\right)^{n}$ avec $x=5k$.
+
+**Étape 3 — Appliquer à $20$ heures.**
+$20=5\times 4$, donc $N(20)=N_0\times 2^{4}=16N_0$. La population est multipliée par $16$.
+
+> **Conclusion.** Au bout de $20$ heures, le nombre de bactéries est multiplié par $\boxed{16}$.`,
+    r`**Étape 1 — Simplifier $A(x)$.**
+La relation fonctionnelle donne $\mathrm{e}^{x+2}=\mathrm{e}^{x}\,\mathrm{e}^{2}$. Donc
+$$A(x)=\frac{\mathrm{e}^{x}\,\mathrm{e}^{2}-\mathrm{e}^{x}}{\mathrm{e}^{x}}=\frac{\mathrm{e}^{x}\left(\mathrm{e}^{2}-1\right)}{\mathrm{e}^{x}}=\mathrm{e}^{2}-1,$$
+car $\mathrm{e}^{x}\neq 0$. Ainsi $A$ est constant.
+
+**Étape 2 — Simplifier $B(x)$.**
+$\left(\mathrm{e}^{x}+\mathrm{e}^{-x}\right)^{2}=\mathrm{e}^{2x}+2\,\mathrm{e}^{x}\mathrm{e}^{-x}+\mathrm{e}^{-2x}=\mathrm{e}^{2x}+2+\mathrm{e}^{-2x}$, car $\mathrm{e}^{x}\mathrm{e}^{-x}=1$. De même $\left(\mathrm{e}^{x}-\mathrm{e}^{-x}\right)^{2}=\mathrm{e}^{2x}-2+\mathrm{e}^{-2x}$. Par différence, $B(x)=4$.
+
+**Étape 3 — Calculer le produit.**
+$A(x)\times B(x)=4\left(\mathrm{e}^{2}-1\right)=4\mathrm{e}^{2}-4$.
+
+> **Conclusion.** Pour tout réel $x$, $A(x)B(x)=4\mathrm{e}^{2}-4$, soit $\boxed{4\mathrm{e}^{2}-4}$.`,
   ],
   "1re-exponentielle-nombre-e-s2": [
     r`**Étape 1 — Appliquer la règle du produit.**
