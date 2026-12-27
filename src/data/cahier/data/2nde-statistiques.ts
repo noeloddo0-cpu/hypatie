@@ -708,6 +708,177 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Position, dispersion et dilatation`, prompt: r`Lesquelles de ces affirmations sont vraies pour une transformation $y=ax+b$ avec $a \ne 0$ ?`, type: "multi", options: [r`Ajouter $b$ translate la série sans modifier l'étendue, l'écart interquartile, la variance ni l'écart type.`, r`Multiplier par $a$ multiplie l'étendue et l'écart interquartile par $\lvert a\rvert$.`, r`Multiplier par $a$ multiplie la variance par $a^2$ et l'écart type par $\lvert a\rvert$.`, r`Si $\lvert a\rvert<1$, la série est dilatée.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Retrouver la variance avant contraction`, prompt: r`Après la transformation $y=-0{,}4x+15$, l'écart type d'une série est $2{,}8$. Quelle était la variance initiale $V_x$ ?`, type: "numeric", answer: { type: "numeric", value: 49 }, difficulty: 6 },
   ],
+  "2nde-statistiques-croisement-s1": [
+    { title: r`Part des femmes parmi les cadres`, prompt: r`Dans une entreprise de $150$ salariés, il y a $60$ cadres : parmi eux, $36$ sont des femmes et $24$ sont des hommes. Les $90$ autres salariés sont non-cadres. Quelle est la part des femmes parmi les cadres, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 60 }, difficulty: 1 },
+    { title: r`Part des juniors parmi les joueurs de tennis`, prompt: r`Un club de $120$ adhérents compte $50$ juniors et $70$ adultes. Les juniors sont $30$ à jouer au tennis et $20$ au judo ; les adultes sont $45$ à jouer au tennis et $25$ au judo. Parmi les adhérents qui jouent au tennis, quelle proportion sont des juniors ?`, type: "qcm", options: [r`$25\,\%$`, r`$40\,\%$`, r`$60\,\%$`, r`$64\,\%$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Dénominateur d'un profil en colonne`, prompt: r`Vrai ou faux : dans un tableau croisé dont l'effectif total est $200$, pour calculer le profil en colonne d'une modalité de la seconde variable, on divise chaque effectif de cette colonne par $200$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Troisième fréquence d'un profil en ligne`, prompt: r`Le profil en ligne d'une modalité d'une variable à trois modalités donne deux fréquences : $0{,}35$ et $0{,}42$. Quelle est la fréquence de la troisième modalité ?`, type: "numeric", answer: { type: "numeric", value: 0.23 }, difficulty: 1 },
+    { title: r`Part des externes parmi les habitués du CDI`, prompt: r`Un lycée compte $250$ élèves de Seconde : $100$ externes et $150$ demi-pensionnaires. Parmi les externes, $20$ ne vont jamais au CDI, $55$ y vont parfois et $25$ souvent. Parmi les demi-pensionnaires, $30$ n'y vont jamais, $75$ y vont parfois et $45$ souvent. Parmi les élèves qui vont souvent au CDI, quelle proportion sont des externes ? Donner le pourcentage arrondi à l'unité.`, type: "numeric", answer: { type: "numeric", value: 36, tolerance: 0.5 }, difficulty: 2 },
+    { title: r`Interpréter une part conditionnelle en entreprise`, prompt: r`Une entreprise de $300$ salariés emploie $180$ femmes et $120$ hommes. Parmi les femmes, $54$ occupent un poste de direction ; parmi les hommes, $48$ occupent un poste de direction. Quelle affirmation est exacte ?`, type: "qcm", options: [r`Parmi les postes de direction, $30\,\%$ sont occupés par des femmes.`, r`Parmi les salariés qui ne sont pas en direction, $40\,\%$ sont des hommes.`, r`Parmi les hommes, $40\,\%$ occupent un poste de direction, contre $30\,\%$ des femmes.`, r`Il y a plus de femmes que d'hommes en direction, donc les femmes sont proportionnellement plus représentées parmi les cadres.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Propriétés des profils d'un tableau croisé`, prompt: r`Parmi les affirmations suivantes sur les profils d'un tableau croisé d'effectifs, lesquelles sont vraies ?`, type: "multi", options: [r`La somme des fréquences d'un profil en ligne vaut toujours $1$, soit $100\,\%$.`, r`Dans un profil en colonne, le dénominateur de chaque quotient est l'effectif total du tableau.`, r`Deux modalités ayant des profils en ligne identiques ont nécessairement le même effectif.`, r`Comparer les profils en ligne des modalités d'une variable permet d'étudier le lien avec la seconde variable.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 2 },
+    { title: r`Part des appartements parmi les foyers qui trient`, prompt: r`Une commune interroge $240$ foyers sur le tri des déchets. Elle compte $150$ foyers en maison, dont $90$ trient leurs déchets, et $90$ foyers en appartement, dont $45$ trient leurs déchets. Parmi les foyers qui trient leurs déchets, quelle proportion habite en appartement ? Donner le pourcentage arrondi à l'unité.`, type: "numeric", answer: { type: "numeric", value: 33, tolerance: 0.5 }, difficulty: 2 },
+    { title: r`Profil en colonne après calculs d'effectifs`, prompt: r`Une médiathèque interroge $300$ abonnés répartis en $180$ jeunes (moins de $30$ ans) et $120$ adultes. Parmi les jeunes, $45\,\%$ préfèrent le format papier ; parmi les adultes, $75\,\%$ préfèrent le format numérique. Parmi les abonnés qui préfèrent le format papier, quelle proportion sont des jeunes ? Donner le pourcentage arrondi à l'unité.`, type: "numeric", answer: { type: "numeric", value: 73, tolerance: 0.5 }, difficulty: 3 },
+    { title: r`Comparer les profils d'un ciné-club`, prompt: r`Un ciné-club compte $200$ adhérents : $110$ filles et $90$ garçons. Pour l'abonnement annuel, $66$ filles et $54$ garçons ont souscrit. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Parmi les filles, $60\,\%$ ont pris l'abonnement annuel.`, r`Parmi les adhérents qui ont pris l'abonnement annuel, $60\,\%$ sont des filles.`, r`Le profil en ligne des filles et celui des garçons sont identiques : $60\,\%$ d'abonnés et $40\,\%$ de non-abonnés.`, r`Ces profils en ligne identiques suggèrent qu'il n'y a pas de lien apparent entre le sexe et la prise de l'abonnement dans ce club.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Part des garçons parmi les musiciens`, prompt: r`Dans une école de musique de $500$ élèves, il y a $200$ garçons et $300$ filles. $30\,\%$ des garçons et $25\,\%$ des filles jouent d'un instrument. Parmi les élèves qui jouent d'un instrument, quelle proportion sont des garçons ?`, type: "qcm", options: [r`$30\,\%$`, r`$40\,\%$`, r`$55{,}6\,\%$`, r`$44{,}4\,\%$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Proportion de filles parmi les compétiteurs`, prompt: r`Un club de natation compte $x$ filles et $70$ garçons, avec $x \ge 1$. $40\,\%$ des filles et $20\,\%$ des garçons participent à une compétition. Exprimer, en fonction de $x$, la proportion de filles parmi les nageurs qui participent à une compétition.`, type: "expression", answer: { type: "expression", expected: "x/(x+35)", variable: "x" }, difficulty: 3 },
+    { title: r`Retrouver l'effectif total à partir de trois profils`, prompt: r`Lors d'une enquête, $60\,\%$ des femmes interrogées et $50\,\%$ des hommes interrogés sont favorables à un projet. Parmi les personnes favorables, $40\,\%$ sont des hommes, et l'on sait que $84$ femmes sont favorables au projet. Combien de personnes ont été interrogées au total ?`, type: "numeric", answer: { type: "numeric", value: 252 }, difficulty: 4 },
+    { title: r`Taux d'admission global contre taux par section`, prompt: r`Un lycée présente ses candidats à un concours dans deux sections. Section X : $40$ filles candidates, dont $20$ admises, et $60$ garçons candidats, dont $42$ admis. Section Y : $140$ filles candidates, dont $126$ admises, et $10$ garçons candidats, dont $10$ admis. En réunissant les candidats des deux sections, quel groupe a le taux d'admission (proportion d'admis parmi les candidats du groupe) le plus élevé, et quel est ce taux ?`, type: "qcm", options: [r`Les filles, avec un taux d'admission d'environ $81{,}1\,\%$.`, r`Les garçons, avec environ $74{,}3\,\%$ d'admis.`, r`Les garçons, car ils réussissent mieux dans chacune des deux sections.`, r`Les deux groupes à égalité, avec environ $79{,}2\,\%$ d'admis.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Retrouver l'effectif d'une université`, prompt: r`Dans une université, $40\,\%$ des étudiants sont inscrits en Master. Parmi les étudiants de Master, $60\,\%$ sont des filles. Parmi toutes les étudiantes de l'université, $50\,\%$ sont inscrites en Master. L'université compte $240$ étudiantes en Master. Combien d'étudiants compte l'université au total ?`, type: "numeric", answer: { type: "numeric", value: 1000 }, difficulty: 4 },
+    { title: r`Quel groupe est majoritaire parmi les musiciens ?`, prompt: r`Dans un lycée, $60\,\%$ des élèves sont des filles. $40\,\%$ des filles et $60\,\%$ des garçons jouent d'un instrument de musique. Sans connaître l'effectif total du lycée, déterminer lequel des deux groupes est le plus nombreux parmi les élèves qui jouent d'un instrument. Répondre par « filles », « garçons » ou « égalité ».`, type: "short", answer: { type: "short", accepted: ["égalité"] }, difficulty: 4 },
+    { title: r`Effectif à ajouter pour équilibrer un profil en colonne`, prompt: r`Un lycée compte $400$ élèves : $240$ filles et $160$ garçons. $35\,\%$ des filles et $25\,\%$ des garçons sont inscrits à l'association sportive. Combien de garçons supplémentaires faudrait-il inscrire à l'association (les filles inscrites restant les mêmes) pour que, parmi les élèves inscrits, la proportion de garçons soit égale à $50\,\%$ ?`, type: "numeric", answer: { type: "numeric", value: 44 }, difficulty: 5 },
+    { title: r`Analyser les profils d'une salle de sport`, prompt: r`Une salle de sport compte $250$ abonnés : $150$ femmes et $100$ hommes. Activités pratiquées : chez les femmes, $60$ font du fitness, $30$ de la musculation et $60$ de la natation ; chez les hommes, $25$ font du fitness, $45$ de la musculation et $30$ de la natation. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Parmi les abonnés qui font de la musculation, $40\,\%$ sont des femmes.`, r`Le profil en ligne des femmes est $(0{,}4\,;\,0{,}2\,;\,0{,}4)$ et celui des hommes est $(0{,}25\,;\,0{,}45\,;\,0{,}3)$ : ces deux profils sont différents.`, r`Parmi les femmes, $25\,\%$ pratiquent le fitness.`, r`Les femmes sont majoritaires parmi les pratiquants du fitness et de la natation, mais pas parmi ceux de la musculation.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Synthèse : sections et pratique artistique`, prompt: r`Un lycée compte $1\,200$ élèves : $75\,\%$ sont en section générale et les autres en section technologique. Parmi les élèves de section générale, $28\,\%$ pratiquent une activité artistique ; parmi ceux de section technologique, $45\,\%$ en pratiquent une. 1. Calculer l'effectif d'élèves de chaque section. 2. Calculer l'effectif d'élèves pratiquant une activité artistique dans chaque section, puis le total. 3. Parmi les élèves qui pratiquent une activité artistique, quelle proportion sont en section générale ? Donner le pourcentage arrondi à l'unité.`, type: "numeric", answer: { type: "numeric", value: 65, tolerance: 0.5 }, difficulty: 6 },
+    { title: r`Synthèse : télétravail sur trois sites`, prompt: r`Une entreprise de $2\,500$ salariés comprend trois sites : le site Nord ($1\,200$ salariés), le site Sud ($800$ salariés) et le site Est ($500$ salariés). Le télétravail est pratiqué par $35\,\%$ des salariés du site Nord, $50\,\%$ de ceux du site Sud et $60\,\%$ de ceux du site Est. Quelle affirmation est exacte ?`, type: "qcm", options: [r`Dans l'entreprise, $48{,}3\,\%$ des salariés pratiquent le télétravail.`, r`Parmi les salariés qui pratiquent le télétravail, ceux du site Nord sont majoritaires.`, r`Parmi les salariés qui pratiquent le télétravail, la part de ceux du site Est est d'environ $26{,}8\,\%$.`, r`Le télétravail est plus répandu sur le site Nord que sur le site Est.`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+  ],
+  "2nde-statistiques-croisement-s2": [
+    { title: r`Effectif des élèves qui ne font pas de sport`, prompt: r`Un lycée compte $200$ élèves. On a relevé la pratique régulière d'un sport selon le sexe dans le tableau croisé ci-dessous.
+$$\begin{array}{l|c|c|c}
+ & \text{Sportif} & \text{Non sportif} & \text{Total} \\
+\hline
+\text{Filles} & 52 & 48 & 100 \\
+\text{Garçons} & 68 & 32 & 100 \\
+\hline
+\text{Total} & 120 & 80 & 200
+\end{array}$$
+Combien d'élèves de ce lycée ne pratiquent pas régulièrement de sport ?`, type: "numeric", answer: { type: "numeric", value: 80 }, difficulty: 1 },
+    { title: r`Choisir le bon effectif de référence`, prompt: r`On veut calculer la fréquence des filles sportives parmi les filles, c'est-à-dire le quotient $\dfrac{\text{nombre de filles sportives}}{\text{effectif de la population de référence}}$. Par quel effectif doit-on diviser le nombre de filles sportives ? Répondre par un seul mot parmi : « total », « filles » ou « sportifs ».`, type: "short", answer: { type: "short", accepted: ["filles", "les filles"] }, difficulty: 1 },
+    { title: r`Fréquence des enfants parmi les pianistes`, prompt: r`Une école de musique compte $150$ adhérents. On a relevé l'instrument pratiqué et l'âge de chacun.
+$$\begin{array}{l|c|c|c}
+ & \text{Piano} & \text{Guitare} & \text{Total} \\
+\hline
+\text{Enfants} & 30 & 24 & 54 \\
+\text{Adolescents} & 18 & 42 & 60 \\
+\text{Adultes} & 12 & 24 & 36 \\
+\hline
+\text{Total} & 60 & 90 & 150
+\end{array}$$
+Parmi les adhérents qui jouent du piano, quelle est la fréquence des enfants ?`, type: "qcm", options: [r`$20\,\%$`, r`$30\,\%$`, r`$50\,\%$`, r`$55{,}6\,\%$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Pourcentage de comédie chez les 25 ans ou plus`, prompt: r`Lors d'une enquête auprès de $250$ spectateurs, on a croisé leur âge et leur genre de film préféré.
+$$\begin{array}{l|c|c|c}
+ & \text{Action} & \text{Comédie} & \text{Total} \\
+\hline
+\text{Moins de 25 ans} & 45 & 35 & 80 \\
+\text{25 ans ou plus} & 51 & 119 & 170 \\
+\hline
+\text{Total} & 96 & 154 & 250
+\end{array}$$
+Parmi les spectateurs de $25$ ans ou plus, quel pourcentage préfère la comédie ?`, type: "numeric", answer: { type: "numeric", value: 70 }, difficulty: 1 },
+    { title: r`Fréquence en ligne ou fréquence en colonne`, prompt: r`Dans un lycée de $200$ élèves, $100$ sont des filles ; parmi elles, $52$ pratiquent un sport régulièrement. Au total, $120$ élèves du lycée pratiquent un sport régulièrement. Vrai ou faux : la fréquence des sportives parmi les filles est égale à la fréquence des filles parmi les sportifs. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Fréquence des adolescents parmi les guitaristes`, prompt: r`On reprend l'école de musique de $150$ adhérents.
+$$\begin{array}{l|c|c|c}
+ & \text{Piano} & \text{Guitare} & \text{Total} \\
+\hline
+\text{Enfants} & 30 & 24 & 54 \\
+\text{Adolescents} & 18 & 42 & 60 \\
+\text{Adultes} & 12 & 24 & 36 \\
+\hline
+\text{Total} & 60 & 90 & 150
+\end{array}$$
+Parmi les adhérents qui jouent de la guitare, quelle est la fréquence des adolescents, arrondie au dixième de pour cent ?`, type: "qcm", options: [r`$46{,}7\,\%$`, r`$28\,\%$`, r`$42\,\%$`, r`$70\,\%$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Analyser quatre affirmations sur une bibliothèque`, prompt: r`Dans une bibliothèque de $120$ lecteurs, on a croisé le statut (abonné ou non) et le genre préféré.
+$$\begin{array}{l|c|c|c}
+ & \text{Roman} & \text{Bande dessinée} & \text{Total} \\
+\hline
+\text{Abonnés} & 42 & 18 & 60 \\
+\text{Non abonnés} & 30 & 30 & 60 \\
+\hline
+\text{Total} & 72 & 48 & 120
+\end{array}$$
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Parmi les abonnés, $70\,\%$ préfèrent les romans.`, r`Parmi les lecteurs qui préfèrent les romans, $70\,\%$ sont abonnés.`, r`Dans l'ensemble des lecteurs, $60\,\%$ préfèrent les romans.`, r`Parmi les non-abonnés, la moitié préfèrent la bande dessinée.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Pourcentage de cadres parmi les télétravailleurs`, prompt: r`Dans une entreprise de $80$ salariés, on a croisé la catégorie professionnelle et le mode de travail.
+$$\begin{array}{l|c|c|c}
+ & \text{Télétravail} & \text{Présentiel} & \text{Total} \\
+\hline
+\text{Cadres} & 24 & 16 & 40 \\
+\text{Non-cadres} & 8 & 32 & 40 \\
+\hline
+\text{Total} & 32 & 48 & 80
+\end{array}$$
+Parmi les salariés qui travaillent en télétravail, quel pourcentage sont des cadres ?`, type: "numeric", answer: { type: "numeric", value: 75 }, difficulty: 2 },
+    { title: r`Repérer la seule affirmation vraie`, prompt: r`Dans un groupe de $60$ élèves de $2^{nde}$, on a relevé la langue vivante 2 étudiée selon le sexe.
+$$\begin{array}{l|c|c|c}
+ & \text{Allemand} & \text{Espagnol} & \text{Total} \\
+\hline
+\text{Filles} & 16 & 24 & 40 \\
+\text{Garçons} & 9 & 11 & 20 \\
+\hline
+\text{Total} & 25 & 35 & 60
+\end{array}$$
+Parmi les affirmations suivantes, laquelle est vraie ?`, type: "qcm", options: [r`Parmi les garçons, $45\,\%$ étudient l'espagnol.`, r`Dans l'ensemble, $40\,\%$ des élèves étudient l'allemand.`, r`Parmi les élèves qui étudient l'allemand, $64\,\%$ sont des garçons.`, r`Parmi les filles, $40\,\%$ étudient l'allemand.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Comparer fréquences en ligne, en colonne et globales`, prompt: r`On reprend le lycée de $200$ élèves.
+$$\begin{array}{l|c|c|c}
+ & \text{Sportif} & \text{Non sportif} & \text{Total} \\
+\hline
+\text{Filles} & 52 & 48 & 100 \\
+\text{Garçons} & 68 & 32 & 100 \\
+\hline
+\text{Total} & 120 & 80 & 200
+\end{array}$$
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Parmi les sportifs, environ $56{,}7\,\%$ sont des garçons.`, r`Parmi les garçons, $68\,\%$ pratiquent un sport régulièrement.`, r`Parmi les élèves qui ne pratiquent pas de sport, $60\,\%$ sont des filles.`, r`Dans tout le lycée, $52\,\%$ des élèves sont des sportives.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Pourcentage de moins de 25 ans parmi les amateurs d'action`, prompt: r`On reprend l'enquête auprès de $250$ spectateurs.
+$$\begin{array}{l|c|c|c}
+ & \text{Action} & \text{Comédie} & \text{Total} \\
+\hline
+\text{Moins de 25 ans} & 45 & 35 & 80 \\
+\text{25 ans ou plus} & 51 & 119 & 170 \\
+\hline
+\text{Total} & 96 & 154 & 250
+\end{array}$$
+Parmi les spectateurs qui préfèrent les films d'action, quel pourcentage a moins de $25$ ans ? Donner le résultat arrondi au dixième.`, type: "numeric", answer: { type: "numeric", value: 46.9, tolerance: 0.05 }, difficulty: 3 },
+    { title: r`Repérer l'erreur de dénominateur`, prompt: r`Dans un club de tennis de $250$ adhérents, $150$ sont des femmes et $120$ pratiquent le tennis de compétition, dont $90$ femmes. Léo affirme : « parmi les joueurs de compétition, $36\,\%$ sont des femmes ». Quelle erreur Léo a-t-il commise ?`, type: "qcm", options: [r`Il a inversé le numérateur et le dénominateur en écrivant $\frac{250}{90}$.`, r`Il a divisé par l'effectif total du club au lieu de celui des joueurs de tennis.`, r`Il a calculé la fréquence des joueurs de tennis parmi les adhérents du club.`, r`Il a confondu l'effectif des femmes du club avec celui des femmes qui jouent au tennis.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Retrouver un effectif à partir de trois pourcentages`, prompt: r`Lors d'une enquête auprès de $200$ personnes, $45\,\%$ sont des hommes. Parmi les femmes, $60\,\%$ préfèrent le thé. Globalement, $55\,\%$ des personnes interrogées préfèrent le thé. Combien d'hommes préfèrent le thé ?`, type: "numeric", answer: { type: "numeric", value: 44 }, difficulty: 4 },
+    { title: r`Pourcentage global à partir de deux pourcentages conditionnels`, prompt: r`Dans un lycée, $40\,\%$ des élèves sont des garçons. $30\,\%$ des filles et $45\,\%$ des garçons jouent aux échecs. Quel est le pourcentage d'élèves de ce lycée qui jouent aux échecs ?`, type: "qcm", options: [r`$35\,\%$`, r`$37{,}5\,\%$`, r`$36\,\%$`, r`$75\,\%$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Analyser des affirmations sur la natation`, prompt: r`Dans une association sportive de $250$ adhérents, il y a $150$ femmes et $100$ hommes. $90$ femmes et $75$ hommes pratiquent la natation. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Parmi les adhérents qui pratiquent la natation, $60\,\%$ sont des femmes.`, r`Parmi les femmes, $60\,\%$ pratiquent la natation.`, r`Parmi les hommes, $75\,\%$ pratiquent la natation.`, r`Dans l'ensemble de l'association, $66\,\%$ des adhérents pratiquent la natation.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
+    { title: r`Compléter un tableau pour calculer un pourcentage`, prompt: r`Dans une classe de $30$ élèves, il y a $18$ filles. $15$ élèves suivent l'anglais renforcé, dont $9$ filles. Quel pourcentage des élèves qui ne suivent pas l'anglais renforcé sont des garçons ?`, type: "numeric", answer: { type: "numeric", value: 40 }, difficulty: 4 },
+    { title: r`Retrouver l'effectif des filles avec un taux global`, prompt: r`Dans une classe de $40$ élèves, $25\,\%$ des filles et $50\,\%$ des garçons font du théâtre. On sait que $14$ élèves de la classe font du théâtre. Combien y a-t-il de filles dans cette classe ?`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 5 },
+    { title: r`Proportion de femmes parmi les bureaux individuels`, prompt: r`Dans une entreprise de $300$ salariés, il y a $180$ hommes et $120$ femmes. $25\,\%$ des hommes et $40\,\%$ des femmes disposent d'un bureau individuel. Parmi les salariés qui disposent d'un bureau individuel, quelle est la proportion de femmes, arrondie au dixième ?`, type: "qcm", options: [r`$48{,}4\,\%$`, r`$51{,}6\,\%$`, r`$32{,}5\,\%$`, r`$40\,\%$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Pourcentage de filles parmi les élèves de seconde`, prompt: r`Un lycée compte $500$ élèves : $54\,\%$ sont des filles. Les deux tiers des filles et trois cinquièmes des garçons sont inscrits en classe de $2^{nde}$ ; les autres élèves sont en classe de $1^{re}$ ou de Terminale. Parmi les élèves inscrits en classe de $2^{nde}$, quel pourcentage sont des filles ? Donner le résultat arrondi au dixième.`, type: "numeric", answer: { type: "numeric", value: 56.6, tolerance: 0.05 }, difficulty: 6 },
+    { title: r`Synthèse sur la cantine d'un lycée`, prompt: r`Dans un lycée de $800$ élèves, $55\,\%$ sont des filles. $30\,\%$ des filles et $25\,\%$ des garçons mangent à la cantine. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Parmi les élèves qui mangent à la cantine, environ $59{,}5\,\%$ sont des filles.`, r`Dans tout le lycée, $27{,}75\,\%$ des élèves mangent à la cantine.`, r`Parmi les élèves qui ne mangent pas à la cantine, les garçons sont plus nombreux que les filles.`, r`Parmi les filles, $30\,\%$ mangent à la cantine.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "2nde-statistiques-croisement-s3": [
+    { title: r`Pourcentage de filles pratiquant un sport`, prompt: r`Dans un club, on interroge $80$ garçons et $150$ filles. $50$ garçons et $90$ filles pratiquent un sport. Quel pourcentage des filles pratiquent un sport ?`, type: "numeric", answer: { type: "numeric", value: 60 }, difficulty: 1 },
+    { title: r`Définition de l'indépendance apparente`, prompt: r`Deux variables qualitatives semblent indépendantes lorsque :`, type: "qcm", options: [r`Les profils en ligne sont identiques (ou très proches).`, r`Les effectifs totaux des deux lignes sont égaux.`, r`L'écart entre les profils en ligne dépasse $10$ points de pourcentage.`, r`Chaque case du tableau contient le même nombre d'individus.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Profils identiques et indépendance apparente`, prompt: r`On constate que $60\,\%$ des garçons et $60\,\%$ des filles pratiquent un sport. Vrai ou faux : les profils en ligne étant identiques, les deux variables semblent indépendantes. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Écart entre deux profils en points de pourcentage`, prompt: r`Chez les garçons, $64\,\%$ pratiquent un sport ; chez les filles, $56\,\%$ en pratiquent un. Quel est l'écart entre ces deux profils en ligne, en points de pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 1 },
+    { title: r`Randonnée : calculer l'écart entre deux profils`, prompt: r`Dans une association, $120$ hommes et $80$ femmes sont inscrits. $72$ hommes et $44$ femmes pratiquent la randonnée. Quel est l'écart entre les profils en ligne, en points de pourcentage ?`, type: "qcm", options: [r`$28$`, r`$16$`, r`$5$`, r`$2{,}5$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Musiciens : écart entre filles et garçons`, prompt: r`Dans un lycée, $160$ filles et $140$ garçons sont inscrits en Seconde. $88$ filles et $63$ garçons jouent d'un instrument. Quel est l'écart entre le pourcentage de musiciens chez les filles et chez les garçons, en points de pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
+    { title: r`Lien, indépendance et causalité : vraies affirmations`, prompt: r`Parmi les affirmations suivantes sur le lien entre deux variables qualitatives, lesquelles sont vraies ?`, type: "multi", options: [r`Un écart important entre les profils en ligne suggère un lien entre les deux variables.`, r`Si les profils en ligne sont identiques, les deux variables semblent indépendantes.`, r`Un lien observé dans un tableau croisé prouve que la première variable cause la seconde.`, r`Comparer les profils en ligne revient à comparer les effectifs bruts de chaque ligne.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Profils identiques dans une entreprise : oui ou non`, prompt: r`Dans une entreprise de $250$ salariés, il y a $150$ femmes. $90$ femmes et $40$ hommes occupent un poste de direction. Les profils en ligne sont-ils identiques ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
+    { title: r`Retrouver le profil des filles connaissant le global`, prompt: r`Dans un club de $200$ licenciés, il y a $120$ garçons et $80$ filles. Globalement, $56\,\%$ des licenciés pratiquent la natation et, chez les garçons, $60\,\%$ en pratiquent. Quel pourcentage des filles pratiquent la natation ?`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 3 },
+    { title: r`Interpréter un écart de deux points de pourcentage`, prompt: r`Dans un tableau croisé, $68\,\%$ des garçons et $66\,\%$ des filles déclarent lire au moins un livre par mois. Que peut-on conclure ?`, type: "qcm", options: [r`Les deux variables sont indépendantes, c'est démontré.`, r`Il existe un lien fort entre le sexe et la lecture.`, r`Les garçons lisent nécessairement plus que les filles.`, r`Les profils en ligne sont très proches : le lien est très faible, voire inexistant.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Association sportive : profil des filles par le global`, prompt: r`Dans une école de $300$ élèves, $40\,\%$ sont des garçons. Globalement, $46\,\%$ des élèves font partie de l'association sportive et, chez les garçons, $55\,\%$ en font partie. Quel pourcentage des filles font partie de l'association sportive ?`, type: "numeric", answer: { type: "numeric", value: 40 }, difficulty: 3 },
+    { title: r`Quel effectif pour rendre les profils identiques ?`, prompt: r`Dans un lycée de $250$ élèves, il y a $150$ garçons et $100$ filles. Globalement, $64\,\%$ des élèves pratiquent un sport collectif. Pour que les profils en ligne soient identiques, combien de filles doivent pratiquer un sport collectif ?`, type: "numeric", answer: { type: "numeric", value: 64 }, difficulty: 3 },
+    { title: r`Petit-déjeuner et mention au bac : que conclure ?`, prompt: r`Une étude portant sur $2\,000$ lycéens montre que $78\,\%$ des élèves qui prennent un petit-déjeuner chaque matin obtiennent une mention au baccalauréat, contre $62\,\%$ de ceux qui n'en prennent jamais. Quelle conclusion est rigoureusement valable ?`, type: "qcm", options: [r`Prendre un petit-déjeuner chaque matin garantit l'obtention d'une mention au baccalauréat.`, r`Le petit-déjeuner est la cause directe de la réussite au baccalauréat.`, r`Dans la population étudiée, les deux variables sont liées, sans que cela prouve un lien de cause à effet.`, r`On peut affirmer que les deux variables sont indépendantes dans cette population.`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Sport en club : analyser quatre affirmations`, prompt: r`Dans un lycée de $400$ élèves, il y a $220$ filles et $180$ garçons. $65\,\%$ des filles et $50\,\%$ des garçons pratiquent un sport en club. Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'écart entre les profils en ligne est de $15$ points de pourcentage.`, r`Dans ce lycée, $143$ filles pratiquent un sport en club.`, r`Les profils en ligne sont nettement différents.`, r`Cette étude prouve que le fait d'être une fille cause la pratique d'un sport en club.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Exprimer un pourcentage de sportives en fonction de x`, prompt: r`Dans une classe, $x$ filles pratiquent un sport et $15$ filles n'en pratiquent aucun. Exprimer, en fonction de $x$, le pourcentage de sportives parmi les filles de cette classe.`, type: "expression", answer: { type: "expression", expected: "100*x/(x+15)", variable: "x" }, difficulty: 4 },
+    { title: r`Retrouver l'effectif des filles à profils identiques`, prompt: r`Dans une association, il y a $120$ garçons, dont $75$ pratiquent la course à pied. Chez les filles, $50$ pratiquent la course à pied et les profils en ligne sont identiques. Combien y a-t-il de filles dans l'association ?`, type: "numeric", answer: { type: "numeric", value: 80 }, difficulty: 4 },
+    { title: r`Pourcentage global de sportifs dans un lycée`, prompt: r`Un lycée compte $400$ élèves : $45\,\%$ sont des garçons. $70\,\%$ des garçons et $55\,\%$ des filles pratiquent un sport. Quel pourcentage de l'ensemble des élèves pratiquent un sport ?`, type: "numeric", answer: { type: "numeric", value: 61.75 }, difficulty: 5 },
+    { title: r`Synthèse sur l'association sportive en Seconde et Première`, prompt: r`Un lycée de $600$ élèves étudie le lien entre le niveau de classe et l'inscription à l'association sportive. En Seconde, il y a $350$ élèves dont $140$ inscrits à l'association ; en Première, il y a $250$ élèves dont $115$ inscrits. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Globalement, $42{,}5\,\%$ des élèves sont inscrits à l'association sportive.`, r`En Seconde, $46\,\%$ des élèves sont inscrits à l'association sportive.`, r`L'écart entre les profils en ligne est de $6$ points de pourcentage.`, r`Les profils en ligne sont différents : il y a un lien, sans que cela prouve une relation de cause à effet.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 5 },
+    { title: r`Anglais à l'université : pourcentage global d'étudiants`, prompt: r`Dans une université, $60\,\%$ des étudiants sont des femmes. $30\,\%$ des femmes et $50\,\%$ des hommes étudient l'anglais. Quelle affirmation est exacte ?`, type: "qcm", options: [r`$40\,\%$ des étudiants étudient l'anglais.`, r`Globalement, $38\,\%$ des étudiants étudient l'anglais.`, r`Les hommes sont proportionnellement moins nombreux que les femmes à étudier l'anglais.`, r`Les profils en ligne sont identiques.`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Part des moins de 30 ans parmi les utilisateurs du vélo`, prompt: r`Dans une agglomération, on interroge $2\,000$ actifs sur l'usage du vélo pour les trajets domicile-travail. Les moins de $30$ ans représentent $60\,\%$ des actifs ; $50\,\%$ d'entre eux utilisent le vélo, contre $25\,\%$ des $30$ ans ou plus. Parmi les actifs qui utilisent le vélo, quel pourcentage a moins de $30$ ans ?`, type: "numeric", answer: { type: "numeric", value: 75 }, difficulty: 6 },
+  ],
+  "2nde-statistiques-comparaison-s1": [
+    { title: r`Écart entre deux fréquences de participation`, prompt: r`Dans un club, $45\,\%$ des adhérents du groupe A participent au tournoi, contre $52\,\%$ dans le groupe B. Quel est l'écart entre la fréquence du groupe B et celle du groupe A, exprimé en points de pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 1 },
+    { title: r`Écart de vote entre deux quartiers`, prompt: r`Dans une ville, $38\,\%$ des habitants du quartier Nord votent pour la liste X, contre $31\,\%$ dans le quartier Sud. L'écart entre la fréquence du quartier Nord et celle du quartier Sud, exprimé en points de pourcentage, est :`, type: "qcm", options: [r`$-7$ points de pourcentage`, r`$7$ points de pourcentage`, r`$22{,}6$ points de pourcentage`, r`$69$ points de pourcentage`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Reconnaître une sous-population surreprésentée`, prompt: r`Dans un lycée, $48\,\%$ des élèves sont des garçons. Le club de robotique compte $62\,\%$ de garçons. Ce club est donc ... pour la modalité « garçon » par rapport à l'ensemble du lycée. Compléter par « surreprésenté » ou « sous-représenté ».`, type: "short", answer: { type: "short", accepted: ["surreprésenté", "surrepresente"] }, difficulty: 1 },
+    { title: r`Comparer un groupe au profil global d'un club`, prompt: r`Un club nautique réunit deux groupes : le groupe A compte $160$ membres dont $25\,\%$ pratiquent la voile, et le groupe B compte $240$ membres dont $40\,\%$ pratiquent la voile. Le groupe B est-il surreprésenté dans la modalité « voile » par rapport à l'ensemble du club ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
+    { title: r`Écart de pratique du jeu en ligne selon l'âge`, prompt: r`Le club d'échecs compte $120$ jeunes dont $54$ jouent en ligne, et $80$ adultes dont $52$ jouent en ligne. Quel est l'écart entre la fréquence des joueurs en ligne chez les adultes et celle chez les jeunes, en points de pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 2 },
+    { title: r`Points de pourcentage et baisse relative`, prompt: r`Un taux de chômage passe de $25\,\%$ à $22\,\%$. Quelle phrase est correcte ?`, type: "qcm", options: [r`Le taux a baissé de $3$ points de pourcentage, soit une baisse relative de $12\,\%$.`, r`Le taux a baissé de $3\,\%$, ce qui correspond à $12$ points de pourcentage.`, r`Le taux a baissé de $12$ points de pourcentage, soit une baisse relative de $3\,\%$.`, r`Le taux a augmenté de $3$ points de pourcentage.`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Covoiturage dans deux sites d'une entreprise`, prompt: r`Deux sites d'une entreprise comparent la pratique du covoiturage de leurs salariés. Le site A compte $200$ salariés : $80$ covoiturent tous les jours, $90$ occasionnellement et $30$ jamais. Le site B compte $100$ salariés : $50$ covoiturent tous les jours, $35$ occasionnellement et $15$ jamais. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La part des salariés qui covoiturent tous les jours est plus élevée au site B qu'au site A.`, r`L'écart des fréquences de covoiturage occasionnel, calculé site B moins site A, vaut $-10$ points de pourcentage.`, r`Au site A, la part des covoitureurs occasionnels est inférieure à celle des covoitureurs quotidiens.`, r`Les deux sites ont la même fréquence de salariés qui ne covoiturent jamais.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Musiciens : garçons contre ensemble du lycée`, prompt: r`Dans un lycée de $500$ élèves, il y a $300$ filles et $200$ garçons. $30\,\%$ des filles et $45\,\%$ des garçons jouent d'un instrument de musique. De combien de points de pourcentage la fréquence des musiciens chez les garçons dépasse-t-elle la fréquence des musiciens dans l'ensemble du lycée ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 2 },
+    { title: r`Documentaires dans deux bibliothèques`, prompt: r`La bibliothèque A a prêté $500$ ouvrages : $150$ romans, $200$ bandes dessinées et le reste des documentaires. La bibliothèque B a prêté $300$ ouvrages : $30\,\%$ de romans, $35\,\%$ de bandes dessinées et le reste de documentaires. Quel est l'écart entre la fréquence des documentaires de la bibliothèque B et celle de la bibliothèque A (B moins A), en points de pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Boursiers en Licence et en Master`, prompt: r`Dans une université de $1\,000$ étudiants, $600$ sont inscrits en Licence et $400$ en Master. $30\,\%$ des étudiants de Licence et $45\,\%$ des étudiants de Master sont boursiers. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La sous-population des étudiants de Licence est sous-représentée dans la modalité « boursier » par rapport à l'ensemble des étudiants.`, r`Les étudiants de Master sont surreprésentés dans la modalité « boursier ».`, r`La fréquence des boursiers dans l'ensemble des étudiants est de $37{,}5\,\%$.`, r`L'écart entre la fréquence des boursiers en Master et celle de l'ensemble des étudiants vaut $9$ points de pourcentage.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Effectifs ou fréquences : comparer sans se tromper`, prompt: r`Le groupe A compte $400$ personnes dont $80$ pratiquent la natation ; le groupe B compte $150$ personnes dont $60$ pratiquent la natation. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Le groupe A compte plus de nageurs que le groupe B et sa fréquence de nageurs est plus élevée.`, r`Le groupe B compte plus de nageurs que le groupe A, mais sa fréquence de nageurs est plus faible que celle du groupe A.`, r`Le groupe A a plus de nageurs que le groupe B, mais la fréquence est plus forte dans le groupe B.`, r`Les deux groupes ont la même fréquence de nageurs, car l'écart des effectifs est compensé.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Demi-pensionnaires dans trois classes`, prompt: r`Trois classes de 2nde comptent respectivement $30$, $25$ et $20$ élèves. En 2nde 1, $40\,\%$ des élèves sont demi-pensionnaires ; en 2nde 2, ils sont $12$ ; en 2nde 3, $60\,\%$. Quelle est la fréquence des demi-pensionnaires dans l'ensemble des trois classes ?`, type: "qcm", options: [r`$36\,\%$`, r`$49{,}3\,\%$`, r`$50\,\%$`, r`$48\,\%$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Télétravail sur trois sites : profil global`, prompt: r`Une entreprise de $500$ salariés répartis en trois sites étudie la pratique du télétravail : régulier, occasionnel ou jamais. Le site Nord ($200$ salariés) compte $40$ télétravailleurs réguliers, $100$ occasionnels et $60$ jamais. Le site Sud ($200$ salariés) en compte $60$, $90$ et $50$. Le site Est ($100$ salariés) en compte $10$, $40$ et $50$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le site Nord est surreprésenté dans la modalité « occasionnel » par rapport à l'ensemble de l'entreprise.`, r`Le site Sud est surreprésenté dans les trois modalités par rapport à l'ensemble de l'entreprise.`, r`Le site Est est surreprésenté uniquement dans la modalité « jamais ».`, r`L'écart entre la fréquence du télétravail régulier au site Sud et celle du site Est vaut $20$ points de pourcentage.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Retrouver l'effectif d'un bureau de vote`, prompt: r`Lors d'une élection, le bureau A compte $240$ votants et $35\,\%$ d'entre eux ont voté pour la liste X. Le bureau B compte un nombre inconnu de votants, dont $50\,\%$ ont voté pour la liste X. Sur l'ensemble des deux bureaux, $40\,\%$ des votants ont voté pour la liste X. Combien de votants compte le bureau B ?`, type: "numeric", answer: { type: "numeric", value: 120 }, difficulty: 4 },
+    { title: r`Compétiteurs dans une association sportive`, prompt: r`Une association sportive compte $600$ licenciés : $270$ filles et $330$ garçons. $30\,\%$ des filles et $20\,\%$ des garçons jouent en compétition. Quelle affirmation est vraie ?`, type: "qcm", options: [r`La fréquence des compétiteurs dans l'ensemble de l'association est de $25\,\%$, car il suffit de calculer la moyenne $(30+20)/2=25$.`, r`Les filles sont surreprésentées pour la compétition par rapport à l'ensemble de l'association.`, r`Les garçons sont surreprésentés pour la compétition par rapport à l'ensemble de l'association.`, r`L'écart entre la fréquence de compétiteurs chez les filles et celle de l'ensemble de l'association vaut $10$ points de pourcentage.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Quelle modalité progresse entre deux cinémas ?`, prompt: r`Deux salles de cinéma comparent la répartition de leurs spectateurs selon trois genres : comédie, action, autre. La salle A a accueilli $400$ spectateurs : $25\,\%$ pour des comédies, $35\,\%$ pour des films d'action et le reste pour d'autres films. La salle B a vendu $105$ billets pour des films « autre », ce qui représente $35\,\%$ de ses ventes ; un cinquième de ses ventes concerne des comédies et le reste des films d'action. Pour laquelle des trois modalités la fréquence de la salle B dépasse-t-elle strictement celle de la salle A ?`, type: "short", answer: { type: "short", accepted: ["action", "l'action", "films d'action", "les films d'action"] }, difficulty: 4 },
+    { title: r`Écarts sur trois langues : la somme est nulle`, prompt: r`Deux lycées comparent la répartition de leurs élèves selon trois langues vivantes : anglais, espagnol et allemand. L'écart des fréquences (lycée B moins lycée A) vaut $+6$ points de pourcentage pour l'anglais et $+11$ points pour l'espagnol. Quel est l'écart des fréquences pour l'allemand (lycée B moins lycée A), en points de pourcentage ?`, type: "numeric", answer: { type: "numeric", value: -17 }, difficulty: 5 },
+    { title: r`Retrouver la part des filles dans une association`, prompt: r`Dans une association, $40\,\%$ des filles et $60\,\%$ des garçons jouent au tennis. Globalement, $52\,\%$ des membres de l'association jouent au tennis. Quel pourcentage des membres de l'association sont des filles ?`, type: "numeric", answer: { type: "numeric", value: 40 }, difficulty: 5 },
+    { title: r`Deux lycées et trois spécialités : synthèse`, prompt: r`Deux lycées comparent la répartition de leurs élèves de 2nde selon trois spécialités : Maths, SES et Autre. Le lycée A compte $240$ élèves : $84$ ont choisi Maths, $96$ SES et $60$ Autre. Le lycée B compte $160$ élèves : $48$ ont choisi Maths, $64$ SES et $48$ Autre. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le lycée A est surreprésenté dans la modalité « Maths » par rapport à l'ensemble des deux lycées.`, r`L'écart entre les fréquences de la modalité « Autre » du lycée B et du lycée A (lycée B moins lycée A) vaut $5$ points de pourcentage.`, r`La fréquence globale de la modalité « Autre » est de $27{,}5\,\%$, moyenne des fréquences des deux lycées.`, r`Le lycée B est sous-représenté dans la modalité « Maths » par rapport à l'ensemble des deux lycées.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Faire progresser la marche jusqu'à 50 pour cent`, prompt: r`Dans une commune de $2\,500$ habitants, $60\,\%$ ont moins de $40$ ans et les autres ont $40$ ans ou plus. $35\,\%$ des habitants de moins de $40$ ans et $55\,\%$ de ceux de $40$ ans ou plus pratiquent la marche. Combien d'habitants de moins de $40$ ans supplémentaires faut-il faire pratiquer la marche, parmi ceux qui ne pratiquent pas encore, pour que la fréquence des marcheurs dans l'ensemble de la commune atteigne $50\,\%$ ?`, type: "numeric", answer: { type: "numeric", value: 175 }, difficulty: 6 },
+  ],
   "2nde-statistiques-p9-s0": [
     { title: r`Effectif et fréquence en pourcentage`, prompt: r`Dans une classe de $25$ élèves, $8$ pratiquent le théâtre. La fréquence des élèves pratiquant le théâtre, en pourcentage, est :`, type: "qcm", options: [r`$8\,\%$`, r`$25\,\%$`, r`$32\,\%$`, r`$200\,\%$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Coefficient multiplicateur d'une hausse de $20\,\%$`, prompt: r`Une hausse de $20\,\%$ correspond à un coefficient multiplicateur égal à :`, type: "qcm", options: [r`$0{,}2$`, r`$1{,}2$`, r`$1{,}02$`, r`$0{,}8$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -8226,6 +8397,972 @@ $$V_x=\sigma_x^2=7^2=49.$$
 On vérifie : $\sigma_y=0{,}4 \times 7=2{,}8$. Le résultat est cohérent.
 
 > **Conclusion.** La variance initiale était $\boxed{49}$.`,
+  ],
+  "2nde-statistiques-croisement-s1": [
+    r`**Étape 1 — Identifier la sous-population étudiée.**
+On s'intéresse aux femmes parmi les cadres : la population de référence est donc l'ensemble des cadres, soit $60$ salariés, et non les $150$ salariés de l'entreprise.
+
+**Étape 2 — Calculer la part demandée.**
+La part cherchée est la fréquence conditionnelle
+$$\frac{36}{60} = 0{,}6 = 60\,\%.$$
+
+**Étape 3 — Vérifier et interpréter.**
+On a bien $60\,\% + 40\,\% = 100\,\%$, car $24/60 = 0{,}4$. Le quotient $36/150 = 24\,\%$ donnerait la part des femmes cadres parmi tout le personnel : ce n'est pas la question posée.
+
+> **Conclusion.** La part des femmes parmi les cadres est $\boxed{60}$ %.`,
+    r`**Étape 1 — Calculer l'effectif de la sous-population.**
+On étudie les juniors parmi les joueurs de tennis : le dénominateur est l'effectif total des joueurs de tennis, soit $30 + 45 = 75$.
+
+**Étape 2 — Calculer la proportion.**
+$$\frac{\text{nombre de juniors au tennis}}{\text{nombre total de joueurs de tennis}} = \frac{30}{75} = 0{,}4 = 40\,\%.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($25\,\%$) correspond à $30/120$, quotient par l'effectif total du club. C ($60\,\%$) correspond à $30/50$, part du tennis chez les juniors (profil en ligne, mauvais dénominateur). D ($64\,\%$) correspond à $45/70 \approx 64{,}3\,\%$, part du tennis chez les adultes. Seule B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $40\,\%$ ».`,
+    r`**Étape 1 — Rappeler la définition d'un profil en colonne.**
+Le profil en colonne d'une modalité de la seconde variable donne la répartition des effectifs de cette colonne selon les modalités de la première variable. On divise donc chaque effectif de la colonne par l'effectif total de cette colonne, c'est-à-dire par l'effectif de la modalité considérée.
+
+**Étape 2 — Justifier par un exemple.**
+Imaginons une colonne dont l'effectif total vaut $80$, réparti en $48$ et $32$. Le profil en colonne est $(48/80\,;\,32/80) = (0{,}6\,;\,0{,}4)$, de somme $1$. Diviser par l'effectif total du tableau, par exemple $200$, donnerait $48/200 = 0{,}24$ et $32/200 = 0{,}16$, dont la somme vaut $0{,}4$ et non $1$ : ce n'est plus un profil.
+
+**Étape 3 — Conclure.**
+Le dénominateur d'un profil est toujours l'effectif de la sous-population considérée, jamais l'effectif total du tableau. L'affirmation est donc fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Rappeler la propriété d'un profil en ligne.**
+Un profil en ligne est la répartition des effectifs d'une ligne selon les modalités de la seconde variable, exprimée en fréquences. La somme de toutes les fréquences d'un profil vaut toujours $1$, soit $100\,\%$.
+
+**Étape 2 — Calculer la fréquence manquante.**
+Soit $f$ la fréquence de la troisième modalité. On a
+$$0{,}35 + 0{,}42 + f = 1, \qquad\text{donc}\qquad f = 1 - 0{,}35 - 0{,}42 = 0{,}23.$$
+
+**Étape 3 — Vérifier.**
+On contrôle que $0{,}35 + 0{,}42 + 0{,}23 = 1{,}00$. En pourcentage, la répartition est $35\,\%$, $42\,\%$ et $23\,\%$, dont la somme vaut bien $100\,\%$.
+
+> **Conclusion.** La fréquence de la troisième modalité est $\boxed{0{,}23}$.`,
+    r`**Étape 1 — Construire l'effectif de la colonne « souvent ».**
+La sous-population est l'ensemble des élèves qui vont souvent au CDI. Son effectif est $25 + 45 = 70$, et non $250$.
+
+**Étape 2 — Calculer la proportion demandée.**
+Parmi ces $70$ élèves, $25$ sont externes, donc la part cherchée vaut
+$$\frac{25}{70} = \frac{5}{14} \approx 0{,}3571 = 35{,}71\,\%.$$
+
+**Étape 3 — Arrondir et vérifier.**
+À l'unité, $35{,}71\,\%$ s'arrondit à $36\,\%$. On vérifie que les demi-pensionnaires représentent $45/70 \approx 64{,}3\,\%$, et $36 + 64 = 100$.
+
+> **Conclusion.** La proportion cherchée, arrondie à l'unité, est $\boxed{36}$ %.`,
+    r`**Étape 1 — Calculer les profils en ligne.**
+Chez les femmes : $54/180 = 0{,}3 = 30\,\%$ occupent un poste de direction. Chez les hommes : $48/120 = 0{,}4 = 40\,\%$. La proposition C est donc vraie.
+
+**Étape 2 — Éliminer A et D.**
+Au total, $54 + 48 = 102$ salariés sont en direction. La part des femmes parmi eux vaut $54/102 \approx 52{,}9\,\%$, et non $30\,\%$ : A est fausse. D confond effectifs et proportions : s'il y a bien $54 > 48$ femmes en direction, la proportion de femmes en direction ($30\,\%$) reste inférieure à celle des hommes ($40\,\%$).
+
+**Étape 3 — Éliminer B.**
+Les salariés hors direction sont $300 - 102 = 198$ ; parmi eux, $120 - 48 = 72$ sont des hommes, soit $72/198 \approx 36{,}4\,\%$, et non $40\,\%$. B est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Parmi les hommes, $40\,\%$ occupent un poste de direction, contre $30\,\%$ des femmes. ».`,
+    r`**Étape 1 — Analyser A.**
+Un profil en ligne est la répartition des effectifs d'une ligne selon les modalités de la seconde variable, exprimée en fréquences ou en pourcentages. La somme de ces fréquences vaut $1$, soit $100\,\%$ : A est vraie.
+
+**Étape 2 — Analyser B et C.**
+Dans un profil en colonne, chaque effectif de la colonne est divisé par l'effectif total de cette colonne, et non par l'effectif total du tableau : B est fausse. Deux profils en ligne identiques signifient seulement que les deux modalités ont la même répartition en pourcentages selon la seconde variable ; leurs effectifs peuvent être très différents, par exemple $30\,\%$ de $50$ et $30\,\%$ de $200$ : C est fausse.
+
+**Étape 3 — Analyser D.**
+C'est la démarche du cours : pour étudier le lien entre deux variables qualitatives, on compare les répartitions conditionnelles, donc les profils en ligne : D est vraie.
+
+> **Conclusion.** Les réponses correctes sont la proposition A : « La somme des fréquences d'un profil en ligne vaut toujours $1$, soit $100\,\%$. » et la proposition D : « Comparer les profils en ligne des modalités d'une variable permet d'étudier le lien avec la seconde variable. ».`,
+    r`**Étape 1 — Calculer l'effectif de la colonne « trie ».**
+Les foyers qui trient leurs déchets sont au nombre de $90 + 45 = 135$. C'est l'effectif de la sous-population de référence.
+
+**Étape 2 — Calculer la part des appartements.**
+Parmi ces $135$ foyers, $45$ habitent en appartement, donc
+$$\frac{45}{135} = \frac{1}{3} \approx 0{,}3333 = 33{,}33\,\%.$$
+
+**Étape 3 — Arrondir et vérifier.**
+À l'unité, $33{,}33\,\%$ s'arrondit à $33\,\%$. Les maisons représentent $90/135 = 2/3 \approx 66{,}7\,\%$ ; on retrouve bien $100\,\%$ au total. Le quotient $45/90 = 50\,\%$ aurait été la part des appartements qui trient (profil en ligne), ce n'est pas la question.
+
+> **Conclusion.** La proportion cherchée, arrondie à l'unité, est $\boxed{33}$ %.`,
+    r`**Étape 1 — Calculer les effectifs de la colonne « papier ».**
+Chez les jeunes : $180 \times 0{,}45 = 81$ préfèrent le papier. Chez les adultes, $75\,\%$ préfèrent le numérique, donc $25\,\%$ préfèrent le papier : $120 \times 0{,}25 = 30$. Au total, $81 + 30 = 111$ abonnés préfèrent le papier.
+
+**Étape 2 — Calculer la part des jeunes.**
+Parmi ces $111$ abonnés, $81$ sont des jeunes :
+$$\frac{81}{111} = \frac{27}{37} \approx 0{,}7297 = 72{,}97\,\%.$$
+
+**Étape 3 — Arrondir et vérifier.**
+À l'unité, cela donne $73\,\%$. Les adultes représentent $30/111 \approx 27{,}03\,\%$ ; la somme $72{,}97 + 27{,}03 = 100$ confirme le calcul.
+
+> **Conclusion.** La proportion cherchée, arrondie à l'unité, est $\boxed{73}$ %.`,
+    r`**Étape 1 — Calculer les profils en ligne.**
+Chez les filles : $66/110 = 0{,}6 = 60\,\%$ d'abonnées et $44/110 = 40\,\%$ de non-abonnées. Chez les garçons : $54/90 = 0{,}6 = 60\,\%$ d'abonnés et $36/90 = 40\,\%$ de non-abonnés. A et C sont vraies.
+
+**Étape 2 — Réfuter B.**
+L'effectif total des abonnés est $66 + 54 = 120$. La part des filles parmi eux vaut $66/120 = 0{,}55 = 55\,\%$, et non $60\,\%$ : B est fausse.
+
+**Étape 3 — Interpréter D.**
+Les deux profils en ligne sont identiques : la répartition abonnement et non-abonnement ne dépend pas du sexe dans cet échantillon. Cela suggère l'absence de lien apparent entre les deux variables : D est vraie.
+
+> **Conclusion.** Les réponses correctes sont la proposition A : « Parmi les filles, $60\,\%$ ont pris l'abonnement annuel. », la proposition C : « Le profil en ligne des filles et celui des garçons sont identiques : $60\,\%$ d'abonnés et $40\,\%$ de non-abonnés. » et la proposition D : « Ces profils en ligne identiques suggèrent qu'il n'y a pas de lien apparent entre le sexe et la prise de l'abonnement dans ce club. ».`,
+    r`**Étape 1 — Calculer les effectifs de musiciens.**
+$30\,\%$ des $200$ garçons jouent d'un instrument : $200 \times 0{,}30 = 60$. $25\,\%$ des $300$ filles jouent d'un instrument : $300 \times 0{,}25 = 75$. La sous-population des musiciens compte donc $60 + 75 = 135$ élèves.
+
+**Étape 2 — Calculer la part des garçons.**
+Parmi ces $135$ musiciens, $60$ sont des garçons :
+$$\frac{60}{135} = \frac{4}{9} \approx 0{,}4444 = 44{,}4\,\%.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($30\,\%$) est la part des musiciens chez les garçons (profil en ligne). B ($40\,\%$) est la part des garçons dans l'école ($200/500$). C ($55{,}6\,\%$) est la part des filles parmi les musiciens ($75/135$). La proposition D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $44{,}4\,\%$ ».`,
+    r`**Étape 1 — Exprimer l'effectif des filles compétitrices.**
+$40\,\%$ des $x$ filles participent à une compétition, soit $0{,}4x$ filles. Chez les garçons, $20\,\%$ de $70$ participent, soit $70 \times 0{,}2 = 14$ garçons.
+
+**Étape 2 — Calculer l'effectif total des compétiteurs.**
+Les nageurs qui participent à une compétition sont au nombre de $0{,}4x + 14$. C'est le dénominateur du profil en colonne « participe à une compétition ».
+
+**Étape 3 — Simplifier la proportion.**
+La proportion de filles parmi les compétiteurs vaut
+$$\frac{0{,}4x}{0{,}4x + 14} = \frac{4x}{4x + 140} = \frac{x}{x + 35}.$$
+On a multiplié numérateur et dénominateur par $10$, puis divisé par $4$. Vérification pour $x = 70$ : il y a $28$ filles compétitrices sur $28 + 14 = 42$ compétiteurs, soit $28/42 = 2/3$, et $70/(70+35) = 70/105 = 2/3$.
+
+> **Conclusion.** La proportion cherchée est $\boxed{x/(x+35)}$.`,
+    r`**Étape 1 — Retrouver l'effectif des femmes.**
+$84$ femmes favorables représentent $60\,\%$ des femmes interrogées. L'effectif des femmes est donc
+$$\frac{84}{0{,}6} = 140.$$
+
+**Étape 2 — Retrouver l'effectif des hommes.**
+Parmi les personnes favorables, $40\,\%$ sont des hommes et donc $60\,\%$ sont des femmes. Les $84$ femmes favorables représentent ces $60\,\%$ : l'effectif total des personnes favorables vaut $84/0{,}6 = 140$, dont $140 - 84 = 56$ hommes favorables. Comme $50\,\%$ des hommes sont favorables, l'effectif des hommes est $56/0{,}5 = 112$.
+
+**Étape 3 — Additionner et vérifier.**
+Le nombre total de personnes interrogées est $140 + 112 = 252$. Vérification : $84/140 = 60\,\%$, $56/112 = 50\,\%$ et $56/140 = 40\,\%$ : toutes les données sont respectées.
+
+> **Conclusion.** Le nombre total de personnes interrogées est $\boxed{252}$.`,
+    r`**Étape 1 — Calculer les taux par section.**
+Section X : filles $20/40 = 50\,\%$, garçons $42/60 = 70\,\%$. Section Y : filles $126/140 = 90\,\%$, garçons $10/10 = 100\,\%$. Dans chaque section, les garçons ont effectivement un meilleur taux : l'argument de la proposition C est vrai, mais il ne permet pas de conclure pour l'ensemble.
+
+**Étape 2 — Calculer les taux globaux.**
+En réunissant les sections, les filles sont $40 + 140 = 180$ et $20 + 126 = 146$ sont admises, soit $146/180 \approx 0{,}8111 = 81{,}1\,\%$. Les garçons sont $60 + 10 = 70$ et $42 + 10 = 52$ sont admis, soit $52/70 \approx 0{,}7429 = 74{,}3\,\%$.
+
+**Étape 3 — Interpréter et éliminer les distracteurs.**
+Les filles ont le taux global le plus élevé ($81{,}1\,\% > 74{,}3\,\%$), car elles sont très majoritaires dans la section Y où le taux d'admission est élevé. La proposition A est correcte. B donne le taux des garçons, D confond avec le taux global toutes sections confondues ($198/250 = 79{,}2\,\%$), et C tire une conclusion fausse d'une observation exacte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Les filles, avec un taux d'admission d'environ $81{,}1\,\%$. ».`,
+    r`**Étape 1 — Retrouver l'effectif total des étudiantes.**
+Les $240$ étudiantes en Master représentent $50\,\%$ des étudiantes de l'université. Il y a donc
+$$\frac{240}{0{,}5} = 480$$
+étudiantes au total.
+
+**Étape 2 — Retrouver l'effectif des étudiants en Master.**
+Ces mêmes $240$ étudiantes en Master représentent $60\,\%$ des étudiants de Master. L'effectif de Master vaut donc
+$$\frac{240}{0{,}6} = 400.$$
+
+**Étape 3 — Retrouver l'effectif total.**
+Les étudiants de Master représentent $40\,\%$ de l'université, donc l'effectif total est $400/0{,}4 = 1000$. Vérification : $240/400 = 60\,\%$ et $240/480 = 50\,\%$. Les trois données sont cohérentes.
+
+> **Conclusion.** L'université compte au total $\boxed{1000}$ étudiants.`,
+    r`**Étape 1 — Traduire les données en proportions de l'effectif total.**
+Soit $N$ l'effectif total du lycée. Les filles sont $0{,}6N$ et $40\,\%$ d'entre elles jouent d'un instrument, soit $0{,}4 \times 0{,}6N = 0{,}24N$ musiciennes. Les garçons sont $0{,}4N$ et $60\,\%$ d'entre eux jouent d'un instrument, soit $0{,}6 \times 0{,}4N = 0{,}24N$ musiciens.
+
+**Étape 2 — Comparer les effectifs.**
+Les deux groupes comptent exactement le même nombre de musiciens : $0{,}24N$ chacun. Pour $N = 100$, il y a $60$ filles dont $24$ musiciennes et $40$ garçons dont $24$ musiciens.
+
+**Étape 3 — Interpréter en termes de profils.**
+Parmi les musiciens, la part des filles vaut $0{,}24N/(0{,}48N) = 0{,}5 = 50\,\%$, et celle des garçons aussi : le profil en colonne « joue d'un instrument » est équilibré, même si les taux sont différents dans chaque groupe ($40\,\%$ contre $60\,\%$). Il y a donc égalité.
+
+> **Conclusion.** Les deux groupes sont à égalité : la réponse est « égalité ».`,
+    r`**Étape 1 — Calculer les effectifs inscrits actuels.**
+Filles inscrites : $240 \times 0{,}35 = 84$. Garçons inscrits : $160 \times 0{,}25 = 40$. L'association compte donc $84 + 40 = 124$ inscrits.
+
+**Étape 2 — Traduire la condition sur le profil en colonne.**
+Pour que les garçons représentent $50\,\%$ des inscrits, il faut et il suffit que leur nombre soit égal à celui des filles, c'est-à-dire à $84$, puisque les filles inscrites ne changent pas.
+
+**Étape 3 — Calculer l'effectif à ajouter et vérifier.**
+Il faut donc inscrire $84 - 40 = 44$ garçons supplémentaires. Vérification : $84 + 84 = 168$ inscrits et $84/168 = 0{,}5 = 50\,\%$. De plus, $44 \le 160 - 40 = 120$ garçons non inscrits, c'est donc réalisable.
+
+> **Conclusion.** Il faut inscrire $\boxed{44}$ garçons supplémentaires.`,
+    r`**Étape 1 — Calculer les profils en ligne.**
+Chez les femmes (effectif $150$) : fitness $60/150 = 0{,}4$, musculation $30/150 = 0{,}2$, natation $60/150 = 0{,}4$. Chez les hommes (effectif $100$) : fitness $25/100 = 0{,}25$, musculation $45/100 = 0{,}45$, natation $30/100 = 0{,}3$. Chaque profil a une somme égale à $1$ et les deux profils diffèrent : B est vraie. La part des femmes qui font du fitness est $40\,\%$ et non $25\,\%$ : C est fausse.
+
+**Étape 2 — Calculer le profil en colonne de la musculation.**
+L'effectif de la colonne musculation est $30 + 45 = 75$. La part des femmes y vaut $30/75 = 0{,}4 = 40\,\%$ : A est vraie.
+
+**Étape 3 — Vérifier la majorité dans chaque colonne.**
+Fitness : $60$ femmes contre $25$ hommes ; natation : $60$ femmes contre $30$ hommes ; musculation : $30$ femmes contre $45$ hommes. Les femmes sont donc majoritaires au fitness et à la natation, mais pas à la musculation : D est vraie.
+
+> **Conclusion.** Les réponses correctes sont la proposition A : « Parmi les abonnés qui font de la musculation, $40\,\%$ sont des femmes. », la proposition B : « Le profil en ligne des femmes est $(0{,}4\,;\,0{,}2\,;\,0{,}4)$ et celui des hommes est $(0{,}25\,;\,0{,}45\,;\,0{,}3)$ : ces deux profils sont différents. » et la proposition D : « Les femmes sont majoritaires parmi les pratiquants du fitness et de la natation, mais pas parmi ceux de la musculation. ».`,
+    r`**Étape 1 — Calculer les effectifs des deux sections.**
+La section générale compte $1\,200 \times 0{,}75 = 900$ élèves ; la section technologique en compte $1\,200 - 900 = 300$, soit $25\,\%$ de l'effectif total.
+
+**Étape 2 — Calculer les effectifs pratiquant une activité artistique.**
+En section générale : $900 \times 0{,}28 = 252$ élèves. En section technologique : $300 \times 0{,}45 = 135$ élèves. Au total, $252 + 135 = 387$ élèves pratiquent une activité artistique.
+
+**Étape 3 — Calculer le profil en colonne « pratique artistique ».**
+La sous-population de référence est celle des $387$ élèves qui pratiquent une activité artistique. La part des élèves de section générale parmi eux vaut
+$$\frac{252}{387} = \frac{28}{43} \approx 0{,}6512 = 65{,}12\,\%.$$
+
+**Étape 4 — Arrondir et vérifier.**
+À l'unité, $65{,}12\,\%$ s'arrondit à $65\,\%$. Les élèves de technologique représentent $135/387 = 15/43 \approx 34{,}88\,\%$, et $65{,}12 + 34{,}88 = 100$. Remarquons que $45\,\% > 28\,\%$ : la pratique artistique est proportionnellement plus répandue en technologique, même si les élèves de générale sont majoritaires parmi les pratiquants.
+
+> **Conclusion.** La proportion cherchée, arrondie à l'unité, est $\boxed{65}$ %.`,
+    r`**Étape 1 — Calculer l'effectif de télétravailleurs par site.**
+Nord : $1\,200 \times 0{,}35 = 420$. Sud : $800 \times 0{,}50 = 400$. Est : $500 \times 0{,}60 = 300$. Au total, $420 + 400 + 300 = 1\,120$ salariés pratiquent le télétravail.
+
+**Étape 2 — Calculer le profil en colonne « télétravail ».**
+La part de chaque site parmi les télétravailleurs s'obtient en divisant par $1\,120$ : Nord $420/1\,120 = 37{,}5\,\%$ ; Sud $400/1\,120 \approx 35{,}7\,\%$ ; Est $300/1\,120 \approx 26{,}8\,\%$. La proposition C est vraie.
+
+**Étape 3 — Éliminer A, B et D.**
+A est fausse : globalement, $1\,120/2\,500 = 44{,}8\,\%$ des salariés pratiquent le télétravail ; $48{,}3\,\%$ est la moyenne des trois taux, qui ne tient pas compte des effectifs des sites. B est fausse : le site Nord est le plus représenté parmi les télétravailleurs ($37{,}5\,\%$), mais $37{,}5\,\% < 50\,\%$, il n'est donc pas majoritaire. D est fausse : $35\,\% < 60\,\%$, le télétravail est plus répandu à l'Est qu'au Nord.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Parmi les salariés qui pratiquent le télétravail, la part de ceux du site Est est d'environ $26{,}8\,\%$. ».`,
+  ],
+  "2nde-statistiques-croisement-s2": [
+    r`**Étape 1 — Repérer la population et la variable.**
+Le tableau croisé porte sur les $200$ élèves du lycée. La colonne « Non sportif » donne, pour chaque sexe, l'effectif des élèves qui ne pratiquent pas régulièrement de sport : $48$ filles et $32$ garçons.
+
+**Étape 2 — Additionner les effectifs de la colonne.**
+$$48 + 32 = 80.$$
+On peut vérifier par différence avec l'effectif total des sportifs :
+$$200 - 120 = 80.$$
+
+**Étape 3 — Conclure dans le contexte.**
+Les deux calculs donnent le même résultat : $80$ élèves du lycée ne pratiquent pas régulièrement de sport.
+
+> **Conclusion.** L'effectif cherché est $\boxed{80}$.`,
+    r`**Étape 1 — Identifier la sous-population de référence.**
+L'expression « parmi les filles » signifie que l'on se restreint à la sous-population formée par toutes les filles. L'effectif total de référence est donc l'effectif total des filles, et non celui de tout le lycée ni celui des sportifs.
+
+**Étape 2 — Écrire le quotient.**
+$$\text{fréquence}=\frac{\text{nombre de filles sportives}}{\text{effectif total des filles}}.$$
+Le numérateur compte les filles sportives, le dénominateur compte toutes les filles : on divise donc par l'effectif des filles.
+
+**Étape 3 — Éviter la confusion.**
+Diviser par l'effectif total donnerait la fréquence des filles sportives dans tout le lycée ; diviser par l'effectif des sportifs donnerait la fréquence des filles parmi les sportifs. Ces deux quotients répondent à d'autres questions.
+
+> **Conclusion.** La réponse est « filles » : on divise par l'effectif total des filles.`,
+    r`**Étape 1 — Trouver l'effectif de référence.**
+La question commence par « parmi les adhérents qui jouent du piano » : la population de référence est donc l'ensemble des pianistes. La colonne « Piano » du tableau donne l'effectif total $30 + 18 + 12 = 60$ pianistes.
+
+**Étape 2 — Lire l'effectif des enfants pianistes.**
+À l'intersection de la ligne « Enfants » et de la colonne « Piano », on lit $30$ enfants qui jouent du piano.
+
+**Étape 3 — Calculer la fréquence.**
+$$\frac{30}{60} = 0{,}5 = 50\,\%.$$
+Parmi les pianistes, $50\,\%$ sont des enfants.
+
+**Étape 4 — Éliminer les autres propositions.**
+A propose $20\,\%$, obtenu en divisant par l'effectif total du club : $\frac{30}{150} = 20\,\%$, ce qui donne la fréquence dans tout le club. B confond l'effectif $30$ avec un pourcentage. D propose $55{,}6\,\% \approx \frac{30}{54}$, qui est la fréquence des pianistes parmi les enfants et non l'inverse. La seule proposition correcte est C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $50\,\%$ ».`,
+    r`**Étape 1 — Identifier la population de référence.**
+« Parmi les spectateurs de $25$ ans ou plus » : on se restreint à la ligne « 25 ans ou plus ». Son effectif total est $170$ (on vérifie : $51 + 119 = 170$).
+
+**Étape 2 — Lire l'effectif des amateurs de comédie.**
+Dans cette ligne, la case « Comédie » contient $119$ spectateurs.
+
+**Étape 3 — Calculer le quotient.**
+$$\frac{119}{170} = 0{,}7 = 70\,\%.$$
+On vérifie que $170 \times 0{,}7 = 119$.
+
+> **Conclusion.** Parmi les spectateurs de $25$ ans ou plus, $70\,\%$ préfèrent la comédie : $\boxed{70}$.`,
+    r`**Étape 1 — Calculer la fréquence des sportives parmi les filles.**
+La population de référence est l'ensemble des filles, soit $100$ élèves :
+$$\frac{52}{100} = 0{,}52 = 52\,\%.$$
+
+**Étape 2 — Calculer la fréquence des filles parmi les sportifs.**
+La population de référence est maintenant l'ensemble des sportifs, soit $120$ élèves : il y a toujours $52$ filles sportives au numérateur, mais le dénominateur change :
+$$\frac{52}{120} = \frac{13}{30} \approx 0{,}433 \approx 43{,}3\,\%.$$
+
+**Étape 3 — Comparer.**
+$52\,\% \neq 43{,}3\,\%$ : les deux quotients ont le même numérateur mais pas le même dénominateur. Les deux fréquences ne sont pas égales, l'affirmation est donc fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Identifier la population de référence.**
+« Parmi les adhérents qui jouent de la guitare » : on se place sur la colonne « Guitare », dont l'effectif total est $24 + 42 + 24 = 90$.
+
+**Étape 2 — Lire l'effectif des adolescents guitaristes.**
+À l'intersection de la ligne « Adolescents » et de la colonne « Guitare », on lit $42$.
+
+**Étape 3 — Calculer la fréquence.**
+$$\frac{42}{90} = \frac{7}{15} \approx 0{,}4667 = 46{,}7\,\%.$$
+Parmi les guitaristes, environ $46{,}7\,\%$ sont des adolescents : la proposition A est correcte.
+
+**Étape 4 — Éliminer les autres propositions.**
+B ($28\,\%$) correspond à $\frac{42}{150}$, la fréquence dans tout le club. C ($42\,\%$) confond l'effectif $42$ avec une fréquence. D ($70\,\%$) correspond à $\frac{42}{60}$, la fréquence des guitaristes parmi les adolescents : c'est la confusion ligne/colonne.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $46{,}7\,\%$ ».`,
+    r`**Étape 1 — Vérifier l'affirmation A.**
+La population de référence est la ligne « Abonnés », d'effectif $60$. Les abonnés qui préfèrent les romans sont $42$, donc
+$$\frac{42}{60} = 0{,}7 = 70\,\%.$$
+A est vraie.
+
+**Étape 2 — Vérifier l'affirmation B.**
+Ici la référence est la colonne « Roman », d'effectif $72$. La fréquence des abonnés parmi ces lecteurs vaut $\frac{42}{72} \approx 58{,}3\,\%$ et non $70\,\%$. B est fausse : c'est la fréquence en ligne qui a été confondue avec la fréquence en colonne.
+
+**Étape 3 — Vérifier C et D.**
+Pour C, la référence est l'effectif total $120$ : $\frac{72}{120} = 0{,}6 = 60\,\%$. C est vraie.
+Pour D, la référence est la ligne « Non abonnés », d'effectif $60$, et la case « Bande dessinée » contient $30$ : $\frac{30}{60} = 50\,\%$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Parmi les abonnés, $70\,\%$ préfèrent les romans. », la proposition C : « Dans l'ensemble des lecteurs, $60\,\%$ préfèrent les romans. » et la proposition D : « Parmi les non-abonnés, la moitié préfèrent la bande dessinée. ».`,
+    r`**Étape 1 — Identifier la population de référence.**
+« Parmi les salariés qui travaillent en télétravail » : la référence est la colonne « Télétravail », d'effectif total $24 + 8 = 32$.
+
+**Étape 2 — Lire l'effectif des cadres en télétravail.**
+À l'intersection de la ligne « Cadres » et de la colonne « Télétravail », on lit $24$.
+
+**Étape 3 — Calculer le pourcentage.**
+$$\frac{24}{32} = 0{,}75 = 75\,\%.$$
+On vérifie que $32 \times 0{,}75 = 24$.
+
+> **Conclusion.** Parmi les télétravailleurs, $75\,\%$ sont des cadres : $\boxed{75}$.`,
+    r`**Étape 1 — Étudier les affirmations A et B.**
+- A : parmi les garçons, $\frac{11}{20} = 0{,}55 = 55\,\%$ étudient l'espagnol (et $45\,\%$ l'allemand). A est fausse.
+- B : dans l'ensemble, $\frac{25}{60} \approx 41{,}7\,\%$ étudient l'allemand. B est fausse.
+
+**Étape 2 — Étudier les affirmations C et D.**
+- C : parmi les élèves qui étudient l'allemand, $\frac{9}{25} = 0{,}36 = 36\,\%$ sont des garçons ; ce sont donc $64\,\%$ de filles. C est fausse : c'est la proportion de filles qui vaut $64\,\%$.
+- D : parmi les filles, $\frac{16}{40} = 0{,}4 = 40\,\%$ étudient l'allemand. D est vraie.
+
+**Étape 3 — Conclure.**
+La seule affirmation vraie est D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Parmi les filles, $40\,\%$ étudient l'allemand. ».`,
+    r`**Étape 1 — Vérifier A et B.**
+- A : la référence est la colonne « Sportif », d'effectif $120$. La proportion de garçons parmi les sportifs vaut $\frac{68}{120} \approx 0{,}567 = 56{,}7\,\%$. A est vraie.
+- B : la référence est la ligne « Garçons », d'effectif $100$. On a $\frac{68}{100} = 68\,\%$. B est vraie.
+
+**Étape 2 — Vérifier C.**
+La référence est la colonne « Non sportif », d'effectif $48 + 32 = 80$. La part des filles y est $\frac{48}{80} = 0{,}6 = 60\,\%$. C est vraie.
+
+**Étape 3 — Réfuter D.**
+Dans tout le lycée, la fréquence des sportives est $\frac{52}{200} = 0{,}26 = 26\,\%$. Le nombre $52$ est un effectif, pas un pourcentage : $52\,\%$ représenterait $104$ élèves. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Parmi les sportifs, environ $56{,}7\,\%$ sont des garçons. », la proposition B : « Parmi les garçons, $68\,\%$ pratiquent un sport régulièrement. » et la proposition C : « Parmi les élèves qui ne pratiquent pas de sport, $60\,\%$ sont des filles. ».`,
+    r`**Étape 1 — Identifier la population de référence.**
+« Parmi les spectateurs qui préfèrent les films d'action » : on se place sur la colonne « Action ». Son effectif total est $45 + 51 = 96$.
+
+**Étape 2 — Lire l'effectif des moins de 25 ans.**
+Dans cette colonne, la case « Moins de 25 ans » contient $45$.
+
+**Étape 3 — Calculer et arrondir.**
+$$\frac{45}{96} = 0{,}46875 = 46{,}875\,\%.$$
+Le chiffre qui suit la virgule des dixièmes est un $7$, donc l'arrondi au dixième est $46{,}9\,\%$. On vérifie que $96 \times 0{,}46875 = 45$.
+
+> **Conclusion.** Environ $46{,}9\,\%$ des amateurs d'action ont moins de $25$ ans : $\boxed{46{,}9}$.`,
+    r`**Étape 1 — Analyser le nombre donné par Léo.**
+Léo annonce $36\,\%$. Or $\frac{90}{250} = 0{,}36 = 36\,\%$ : il a divisé l'effectif des femmes qui jouent en compétition ($90$) par l'effectif total du club ($250$).
+
+**Étape 2 — Calculer la fréquence demandée.**
+La question « parmi les joueurs de compétition » impose comme référence l'effectif total des joueurs de compétition, soit $120$. La bonne fréquence est
+$$\frac{90}{120} = 0{,}75 = 75\,\%.$$
+
+**Étape 3 — Identifier l'erreur et éliminer les autres propositions.**
+Léo a donc divisé par l'effectif total du club au lieu de celui des joueurs de tennis : la proposition B est correcte. A donnerait $\frac{250}{90} \approx 2{,}78$, absurde pour une fréquence. C calculerait $\frac{120}{250} = 48\,\%$, différent de $36\,\%$. D utiliserait $150$ au numérateur, soit $\frac{150}{250} = 60\,\%$, et non $36\,\%$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Il a divisé par l'effectif total du club au lieu de celui des joueurs de tennis. ».`,
+    r`**Étape 1 — Calculer l'effectif des hommes et des femmes.**
+Sur $200$ personnes, $45\,\%$ sont des hommes :
+$$200 \times 0{,}45 = 90.$$
+Il y a donc $200 - 90 = 110$ femmes.
+
+**Étape 2 — Calculer l'effectif des femmes qui préfèrent le thé.**
+Parmi les $110$ femmes, $60\,\%$ préfèrent le thé :
+$$110 \times 0{,}60 = 66.$$
+
+**Étape 3 — Utiliser le pourcentage global.**
+Globalement, $55\,\%$ des $200$ personnes interrogées préfèrent le thé, soit
+$$200 \times 0{,}55 = 110 \text{ personnes}.$$
+Parmi elles, $66$ sont des femmes, donc
+$$110 - 66 = 44$$
+hommes préfèrent le thé.
+
+**Étape 4 — Vérifier.**
+$44 + 66 = 110$ et $\frac{110}{200} = 55\,\%$ : le compte est bon.
+
+> **Conclusion.** $\boxed{44}$ hommes préfèrent le thé.`,
+    r`**Étape 1 — Traduire les données en proportions.**
+Si $40\,\%$ des élèves sont des garçons, alors $60\,\%$ sont des filles. Pour prendre un pourcentage d'une proportion, on multiplie ce pourcentage par la proportion.
+
+**Étape 2 — Calculer la part des filles qui jouent aux échecs.**
+$$60\,\% \times 30\,\% = 0{,}60 \times 0{,}30 = 0{,}18 = 18\,\%.$$
+
+**Étape 3 — Calculer la part des garçons qui jouent aux échecs.**
+$$40\,\% \times 45\,\% = 0{,}40 \times 0{,}45 = 0{,}18 = 18\,\%.$$
+
+**Étape 4 — Additionner et éliminer les autres propositions.**
+La part totale des joueurs d'échecs est $18\,\% + 18\,\% = 36\,\%$, ce qui correspond à la proposition C. B ($37{,}5\,\%$) est la moyenne simple de $30\,\%$ et $45\,\%$, qui ne tient pas compte du poids respectif des filles et des garçons ; D ($75\,\%$) est la somme des deux pourcentages ; A ($35\,\%$) est une valeur arbitraire.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $36\,\%$ ».`,
+    r`**Étape 1 — Construire les effectifs utiles.**
+Femmes : $150$, dont $90$ nageuses. Hommes : $100$, dont $75$ nageurs. Total des nageurs : $90 + 75 = 165$.
+
+**Étape 2 — Vérifier B et C.**
+- B : parmi les femmes, $\frac{90}{150} = 0{,}6 = 60\,\%$. B est vraie.
+- C : parmi les hommes, $\frac{75}{100} = 0{,}75 = 75\,\%$. C est vraie.
+
+**Étape 3 — Vérifier D puis réfuter A.**
+- D : dans l'ensemble de l'association, $\frac{165}{250} = 0{,}66 = 66\,\%$. D est vraie.
+- A : parmi les nageurs, la part des femmes est $\frac{90}{165} \approx 54{,}5\,\%$ et non $60\,\%$. A est fausse : $60\,\%$ est la part des nageuses parmi les femmes, pas parmi les nageurs.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Parmi les femmes, $60\,\%$ pratiquent la natation. », la proposition C : « Parmi les hommes, $75\,\%$ pratiquent la natation. » et la proposition D : « Dans l'ensemble de l'association, $66\,\%$ des adhérents pratiquent la natation. ».`,
+    r`**Étape 1 — Compléter le tableau des effectifs.**
+La classe compte $30$ élèves dont $18$ filles, donc $30 - 18 = 12$ garçons. L'anglais renforcé regroupe $15$ élèves, dont $9$ filles, donc $15 - 9 = 6$ garçons.
+
+**Étape 2 — Trouver les élèves qui ne suivent pas l'anglais renforcé.**
+Ils sont $30 - 15 = 15$. Parmi eux, les garçons sont $12 - 6 = 6$ (et les filles $18 - 9 = 9$, ce qui redonne $6 + 9 = 15$).
+
+**Étape 3 — Calculer le pourcentage demandé.**
+La population de référence est l'ensemble des élèves qui ne suivent pas l'anglais renforcé, soit $15$ élèves :
+$$\frac{6}{15} = 0{,}4 = 40\,\%.$$
+
+> **Conclusion.** $40\,\%$ des élèves qui ne suivent pas l'anglais renforcé sont des garçons : $\boxed{40}$.`,
+    r`**Étape 1 — Choisir l'inconnue.**
+Soit $x$ le nombre de filles de la classe. Il y a alors $40 - x$ garçons.
+
+**Étape 2 — Traduire l'énoncé par une équation.**
+$25\,\%$ des filles font du théâtre, soit $0{,}25x$ élèves ; $50\,\%$ des garçons en font, soit $0{,}5(40 - x)$. Au total, $14$ élèves font du théâtre :
+$$0{,}25x + 0{,}5(40 - x) = 14.$$
+
+**Étape 3 — Résoudre l'équation.**
+$$0{,}25x + 20 - 0{,}5x = 14 \iff -0{,}25x = -6 \iff x = 24.$$
+
+**Étape 4 — Vérifier.**
+Avec $24$ filles et $16$ garçons : $24 \times 0{,}25 = 6$ filles et $16 \times 0{,}5 = 8$ garçons font du théâtre, soit $6 + 8 = 14$ élèves. Le compte est bon.
+
+> **Conclusion.** La classe compte $\boxed{24}$ filles.`,
+    r`**Étape 1 — Calculer l'effectif des hommes et des femmes.**
+L'entreprise compte $180$ hommes et $120$ femmes (on vérifie $180 + 120 = 300$).
+
+**Étape 2 — Calculer les effectifs en bureau individuel.**
+Chez les hommes : $180 \times 0{,}25 = 45$. Chez les femmes : $120 \times 0{,}40 = 48$. Au total, $45 + 48 = 93$ salariés disposent d'un bureau individuel.
+
+**Étape 3 — Calculer la proportion de femmes.**
+La référence est l'ensemble des salariés en bureau individuel, soit $93$ :
+$$\frac{48}{93} \approx 0{,}5161 \approx 51{,}6\,\%.$$
+
+**Étape 4 — Éliminer les autres propositions.**
+A ($48{,}4\,\%$) est la proportion d'hommes $\frac{45}{93}$ : c'est la proposition inverse. C ($32{,}5\,\%$) est la moyenne simple de $25\,\%$ et $40\,\%$, sans tenir compte des effectifs. D ($40\,\%$) est la proportion de femmes en bureau individuel parmi les femmes, pas parmi les salariés en bureau individuel. La bonne réponse est B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $51{,}6\,\%$ ».`,
+    r`**Étape 1 — Calculer l'effectif des filles et des garçons.**
+$54\,\%$ des $500$ élèves sont des filles :
+$$500 \times 0{,}54 = 270.$$
+Il y a donc $500 - 270 = 230$ garçons.
+
+**Étape 2 — Calculer les effectifs en $2^{nde}$.**
+Deux tiers des filles sont en $2^{nde}$ : $270 \times \frac{2}{3} = 180$. Trois cinquièmes des garçons sont en $2^{nde}$ : $230 \times \frac{3}{5} = 138$. L'effectif total de $2^{nde}$ est donc $180 + 138 = 318$.
+
+**Étape 3 — Calculer le pourcentage de filles parmi les élèves de $2^{nde}$.**
+La population de référence est l'ensemble des $318$ élèves de $2^{nde}$ :
+$$\frac{180}{318} \approx 0{,}56604 \approx 56{,}6\,\%.$$
+
+**Étape 4 — Vérifier.**
+$318 \times 0{,}566 \approx 179{,}99$ : on retrouve bien $180$ filles. Attention, $\frac{270}{500} = 54\,\%$ est la part des filles dans tout le lycée, pas dans le seul niveau $2^{nde}$.
+
+> **Conclusion.** Parmi les élèves de $2^{nde}$, environ $56{,}6\,\%$ sont des filles : $\boxed{56{,}6}$.`,
+    r`**Étape 1 — Construire les effectifs.**
+Filles : $800 \times 0{,}55 = 440$ ; garçons : $800 - 440 = 360$.
+À la cantine : $440 \times 0{,}30 = 132$ filles et $360 \times 0{,}25 = 90$ garçons, soit $132 + 90 = 222$ élèves.
+
+**Étape 2 — Vérifier A, B et D.**
+- A : parmi les élèves de la cantine, $\frac{132}{222} \approx 0{,}5946 \approx 59{,}5\,\%$ sont des filles. A est vraie.
+- B : dans tout le lycée, $\frac{222}{800} = 0{,}2775 = 27{,}75\,\%$. B est vraie.
+- D : l'énoncé indique directement que $30\,\%$ des filles mangent à la cantine. D est vraie.
+
+**Étape 3 — Réfuter C.**
+Les élèves qui ne mangent pas à la cantine sont $800 - 222 = 578$ : $440 - 132 = 308$ filles et $360 - 90 = 270$ garçons. Comme $270 < 308$, les garçons y sont moins nombreux que les filles. C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Parmi les élèves qui mangent à la cantine, environ $59{,}5\,\%$ sont des filles. », la proposition B : « Dans tout le lycée, $27{,}75\,\%$ des élèves mangent à la cantine. » et la proposition D : « Parmi les filles, $30\,\%$ mangent à la cantine. ».`,
+  ],
+  "2nde-statistiques-croisement-s3": [
+    r`**Étape 1 — Calculer l'effectif total des filles.**
+Le club compte $150$ filles, dont $90$ pratiquent un sport et $60$ n'en pratiquent pas : $90+60=150$.
+
+**Étape 2 — Calculer le profil en ligne des filles.**
+On divise l'effectif des sportives par l'effectif total des filles :
+$$\frac{90}{150}=\frac{3}{5}=0{,}6=60\,\%.$$
+Parmi les filles, $60\,\%$ pratiquent un sport.
+
+**Étape 3 — Vérifier.**
+$60\,\%$ de $150$ vaut $0{,}6\times150=90$, ce qui correspond bien à l'effectif donné dans l'énoncé.
+
+> **Conclusion.** Le pourcentage de filles pratiquant un sport est $\boxed{60}$.`,
+    r`**Étape 1 — Rappeler la définition du lien.**
+Deux variables qualitatives présentent un lien lorsque les profils en ligne sont nettement différents d'une modalité à l'autre. À l'inverse, si les profils en ligne sont identiques, la répartition de la seconde variable est la même dans chaque catégorie.
+
+**Étape 2 — Identifier la bonne proposition.**
+Des profils en ligne identiques (ou très proches) signifient que la seconde variable se répartit de la même façon quelle que soit la modalité de la première : les deux variables semblent indépendantes. La proposition A est donc correcte.
+
+**Étape 3 — Éliminer les distracteurs.**
+B confond effectifs et profils : deux lignes de même effectif peuvent avoir des répartitions très différentes. C décrit l'inverse de l'indépendance : un écart supérieur à $10$ points traduit un lien marqué. D est une condition beaucoup trop forte, jamais exigée pour l'indépendance.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Les profils en ligne sont identiques (ou très proches). ».`,
+    r`**Étape 1 — Calculer les deux profils en ligne.**
+Chez les garçons, le profil en ligne est $60\,\%$ de sportifs. Chez les filles, il est également de $60\,\%$.
+
+**Étape 2 — Comparer les profils.**
+Les deux profils en ligne sont identiques : la répartition « sportif ou non sportif » est la même dans les deux catégories. La pratique sportive ne dépend donc pas de la catégorie considérée dans ce tableau.
+
+**Étape 3 — Interpréter.**
+Lorsque les profils en ligne sont identiques, les deux variables semblent indépendantes : c'est exactement la situation décrite. L'affirmation est donc vraie. Attention toutefois : cette absence de lien n'est ici qu'une description de la population observée.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Identifier les deux profils en ligne.**
+Chez les garçons, la part de sportifs est de $64\,\%$ ; chez les filles, elle est de $56\,\%$. Ces deux pourcentages sont les profils en ligne de la variable « sport » dans chaque catégorie.
+
+**Étape 2 — Calculer l'écart en points de pourcentage.**
+On soustrait les deux pourcentages :
+$$64-56=8.$$
+L'écart vaut donc $8$ points de pourcentage. On parle de points de pourcentage car on compare deux pourcentages calculés sur des populations différentes.
+
+**Étape 3 — Interpréter.**
+L'écart de $8$ points montre que les garçons sont proportionnellement un peu plus nombreux à pratiquer un sport, mais la différence reste modérée. Cet écart ne permet pas de conclure à une relation de cause à effet.
+
+> **Conclusion.** L'écart entre les deux profils est de $\boxed{8}$ points de pourcentage.`,
+    r`**Étape 1 — Calculer le profil en ligne des hommes.**
+$72$ hommes sur $120$ pratiquent la randonnée :
+$$\frac{72}{120}=0{,}6=60\,\%.$$
+
+**Étape 2 — Calculer le profil en ligne des femmes.**
+$44$ femmes sur $80$ pratiquent la randonnée :
+$$\frac{44}{80}=0{,}55=55\,\%.$$
+
+**Étape 3 — Calculer l'écart et choisir.**
+L'écart est de $60-55=5$ points de pourcentage, ce qui correspond à la proposition C. Les autres valeurs viennent d'erreurs : $28=72-44$ est la différence des effectifs, $16=60-44$ mélange un pourcentage et un effectif, et $2{,}5$ est la moitié de l'écart.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $5$ ».`,
+    r`**Étape 1 — Profil en ligne des filles.**
+Sur $160$ filles, $88$ jouent d'un instrument :
+$$\frac{88}{160}=0{,}55=55\,\%.$$
+
+**Étape 2 — Profil en ligne des garçons.**
+Sur $140$ garçons, $63$ jouent d'un instrument :
+$$\frac{63}{140}=0{,}45=45\,\%.$$
+
+**Étape 3 — Calculer l'écart.**
+On compare les deux pourcentages :
+$$55-45=10.$$
+L'écart entre les profils en ligne est donc de $10$ points de pourcentage. Les filles sont proportionnellement plus nombreuses à jouer d'un instrument, et cet écart de $10$ points traduit un lien qui n'est pas négligeable dans cette population.
+
+> **Conclusion.** L'écart entre les profils est de $\boxed{10}$ points de pourcentage.`,
+    r`**Étape 1 — Rappeler ce qu'est un lien.**
+Il y a un lien entre deux variables qualitatives lorsque les profils en ligne sont nettement différents d'une modalité à l'autre. Un écart important entre les profils, par exemple $20$ points de pourcentage, est donc un indice de lien : A est vraie.
+
+**Étape 2 — Reconnaître l'indépendance apparente.**
+Si les profils en ligne sont identiques, la répartition de la seconde variable est la même dans chaque catégorie : les deux variables semblent indépendantes. B est vraie.
+
+**Étape 3 — Écarter C et D.**
+Une comparaison descriptive ne prouve jamais une relation de cause à effet : C est fausse. Enfin, comparer les profils en ligne consiste à comparer des pourcentages calculés dans chaque ligne, et non les effectifs bruts, qui dépendent de la taille des lignes : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Un écart important entre les profils en ligne suggère un lien entre les deux variables. » et la proposition B : « Si les profils en ligne sont identiques, les deux variables semblent indépendantes. ».`,
+    r`**Étape 1 — Calculer le profil en ligne des femmes.**
+Sur $150$ femmes, $90$ occupent un poste de direction :
+$$\frac{90}{150}=0{,}6=60\,\%.$$
+
+**Étape 2 — Calculer le profil en ligne des hommes.**
+L'entreprise compte $250$ salariés, dont $150$ femmes, donc $250-150=100$ hommes. Parmi eux, $40$ occupent un poste de direction :
+$$\frac{40}{100}=0{,}4=40\,\%.$$
+
+**Étape 3 — Comparer les deux profils.**
+Les profils en ligne valent $60\,\%$ chez les femmes et $40\,\%$ chez les hommes : ils sont nettement différents, avec un écart de $20$ points de pourcentage. Les profils ne sont donc pas identiques.
+
+> **Conclusion.** Les profils en ligne ne sont pas identiques : la réponse est « non ».`,
+    r`**Étape 1 — Calculer l'effectif total des pratiquants.**
+$56\,\%$ des $200$ licenciés pratiquent la natation :
+$$200\times\frac{56}{100}=112.$$
+Il y a donc $112$ nageurs dans le club.
+
+**Étape 2 — Calculer l'effectif chez les garçons.**
+$60\,\%$ des $120$ garçons pratiquent la natation :
+$$120\times0{,}6=72.$$
+
+**Étape 3 — En déduire le profil des filles.**
+Il reste $112-72=40$ nageuses parmi les $200-120=80$ filles. Le profil en ligne des filles est donc
+$$\frac{40}{80}=0{,}5=50\,\%.$$
+Vérification : $60\,\%$ chez les garçons et $50\,\%$ chez les filles donnent bien $72+40=112$ nageurs, soit $56\,\%$ de $200$.
+
+> **Conclusion.** Le pourcentage de filles pratiquant la natation vaut $\boxed{50}$.`,
+    r`**Étape 1 — Calculer l'écart entre les profils.**
+Chez les garçons, $68\,\%$ lisent au moins un livre par mois ; chez les filles, $66\,\%$. L'écart vaut
+$$68-66=2$$
+points de pourcentage seulement.
+
+**Étape 2 — Interpréter cet écart.**
+Les profils en ligne sont très proches : la pratique de la lecture est presque la même dans les deux catégories. Un écart de $2$ points ne traduit pas de lien marqué ; on peut considérer que le lien est très faible, voire inexistant dans cette population.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est trop affirmative : une observation descriptive ne démontre jamais l'indépendance. B est fausse puisque l'écart est faible. C est fausse : une différence de pourcentages ne permet pas de conclure que les garçons lisent nécessairement plus. La proposition D est la seule correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Les profils en ligne sont très proches : le lien est très faible, voire inexistant. ».`,
+    r`**Étape 1 — Répartir les élèves par sexe.**
+$40\,\%$ des $300$ élèves sont des garçons :
+$$300\times0{,}4=120.$$
+Il y a donc $120$ garçons et $300-120=180$ filles.
+
+**Étape 2 — Calculer l'effectif total à l'association sportive.**
+$46\,\%$ des $300$ élèves en font partie :
+$$300\times0{,}46=138.$$
+
+**Étape 3 — Calculer le profil des filles.**
+Chez les garçons, $55\,\%$ des $120$ élèves en font partie : $120\times0{,}55=66$. Il y a donc $138-66=72$ filles de l'association sportive, soit
+$$\frac{72}{180}=0{,}4=40\,\%.$$
+Vérification : $66+72=138$ et $138/300=46\,\%$.
+
+> **Conclusion.** Le pourcentage de filles faisant partie de l'association sportive est $\boxed{40}$.`,
+    r`**Étape 1 — Comprendre la condition « profils identiques ».**
+Les profils en ligne sont identiques lorsque la part de sportifs est la même chez les garçons et chez les filles. Cette part commune est alors forcément égale à la part globale de $64\,\%$, car le pourcentage global est la moyenne pondérée des deux profils par les effectifs.
+
+**Étape 2 — Calculer l'effectif chez les filles.**
+Chez les filles, il faut donc que $64\,\%$ des $100$ filles pratiquent un sport collectif :
+$$100\times0{,}64=64.$$
+
+**Étape 3 — Vérifier la cohérence.**
+Chez les garçons, cela correspond à $150\times0{,}64=96$ sportifs. Au total, $96+64=160$ sportifs sur $250$ élèves, soit $160/250=0{,}64=64\,\%$ : tout est cohérent.
+
+> **Conclusion.** Pour que les profils en ligne soient identiques, il faut que $\boxed{64}$ filles pratiquent un sport collectif.`,
+    r`**Étape 1 — Mesurer le lien dans la population étudiée.**
+Chez les élèves qui prennent un petit-déjeuner, $78\,\%$ obtiennent une mention ; chez ceux qui n'en prennent jamais, $62\,\%$. L'écart est de $78-62=16$ points de pourcentage : les profils en ligne sont nettement différents, donc les deux variables sont liées dans cette population.
+
+**Étape 2 — Distinguer lien et causalité.**
+Cette comparaison est purement descriptive : elle montre une association, pas une relation de cause à effet. Un autre facteur, par exemple le milieu social ou les habitudes de travail, peut expliquer à la fois le petit-déjeuner et la réussite. A et B sont donc trop affirmatives.
+
+**Étape 3 — Éliminer D.**
+L'écart de $16$ points montre justement que les variables ne semblent pas indépendantes dans cette population : D est fausse. Seule C est rigoureusement valable.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Dans la population étudiée, les deux variables sont liées, sans que cela prouve un lien de cause à effet. ».`,
+    r`**Étape 1 — Calculer les profils en ligne.**
+Chez les filles, le profil est donné : $65\,\%$ pratiquent un sport en club. Chez les garçons, il vaut $50\,\%$. Les profils sont donc nettement différents : C est vraie, et il y a bien un lien entre le sexe et la pratique sportive.
+
+**Étape 2 — Calculer l'écart.**
+$$65-50=15.$$
+L'écart entre les profils en ligne vaut $15$ points de pourcentage : A est vraie.
+
+**Étape 3 — Calculer l'effectif chez les filles.**
+$65\,\%$ des $220$ filles pratiquent un sport en club :
+$$220\times0{,}65=143.$$
+B est vraie.
+
+**Étape 4 — Écarter la causalité.**
+Cette étude décrit seulement la population observée : elle ne prouve pas que le fait d'être une fille cause la pratique sportive. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « L'écart entre les profils en ligne est de $15$ points de pourcentage. », la proposition B : « Dans ce lycée, $143$ filles pratiquent un sport en club. » et la proposition C : « Les profils en ligne sont nettement différents. ».`,
+    r`**Étape 1 — Calculer l'effectif total des filles.**
+La classe contient $x$ filles sportives et $15$ filles non sportives, soit
+$$x+15$$
+filles au total.
+
+**Étape 2 — Écrire le profil en ligne.**
+Le pourcentage de sportives parmi les filles est le rapport de l'effectif des sportives sur l'effectif total des filles, multiplié par $100$ :
+$$\frac{x}{x+15}\times100=\frac{100x}{x+15}.$$
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=45$, la classe compte $45+15=60$ filles et $45$ sportives, soit $45/60=0{,}75=75\,\%$. La formule donne $100\times45/60=75$ : elle est cohérente.
+
+> **Conclusion.** Le pourcentage de sportives parmi les filles est $\boxed{\dfrac{100x}{x+15}}$, soit $100x/(x+15)$.`,
+    r`**Étape 1 — Calculer le profil en ligne des garçons.**
+$75$ garçons sur $120$ pratiquent la course à pied :
+$$\frac{75}{120}=\frac{5}{8}=0{,}625=62{,}5\,\%.$$
+
+**Étape 2 — Traduire « profils identiques ».**
+Si les profils en ligne sont identiques, le pourcentage de coureurs chez les filles est le même que chez les garçons, soit $62{,}5\,\%$.
+
+**Étape 3 — Retrouver l'effectif des filles.**
+On sait que $62{,}5\,\%$ de l'effectif des filles représentent $50$ personnes. Si $n$ désigne le nombre de filles, alors $0{,}625\,n=50$, donc
+$$n=\frac{50}{0{,}625}=80.$$
+Vérification : $50/80=0{,}625=62{,}5\,\%$, comme chez les garçons.
+
+> **Conclusion.** L'association compte $\boxed{80}$ filles.`,
+    r`**Étape 1 — Répartir les élèves.**
+$45\,\%$ des $400$ élèves sont des garçons :
+$$400\times0{,}45=180.$$
+Il y a donc $180$ garçons et $400-180=220$ filles.
+
+**Étape 2 — Calculer les effectifs de sportifs.**
+Chez les garçons : $180\times0{,}70=126$. Chez les filles : $220\times0{,}55=121$. Au total, $126+121=247$ élèves pratiquent un sport.
+
+**Étape 3 — Calculer le pourcentage global.**
+$$\frac{247}{400}=0{,}6175=61{,}75\,\%.$$
+On vérifie que ce pourcentage global, $61{,}75\,\%$, est bien compris entre les deux profils $70\,\%$ et $55\,\%$ : c'est normal, c'est une moyenne pondérée par les effectifs.
+
+> **Conclusion.** Le pourcentage d'élèves pratiquant un sport est $\boxed{61{,}75}$.`,
+    r`**Étape 1 — Calculer les profils en ligne.**
+En Seconde : $140$ inscrits sur $350$, soit $140/350=0{,}4=40\,\%$. En Première : $115$ inscrits sur $250$, soit $115/250=0{,}46=46\,\%$. B est donc fausse : $46\,\%$ est le profil de Première, pas celui de Seconde.
+
+**Étape 2 — Calculer l'écart et interpréter.**
+$$46-40=6.$$
+L'écart entre les profils en ligne est de $6$ points de pourcentage : C est vraie. Les profils sont différents, donc il y a un lien entre le niveau et l'inscription, sans preuve de causalité : D est vraie.
+
+**Étape 3 — Calculer le pourcentage global.**
+Au total, $140+115=255$ élèves sur $600$ sont inscrits :
+$$\frac{255}{600}=0{,}425=42{,}5\,\%.$$
+A est vraie. Les affirmations A, C et D sont donc correctes.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Globalement, $42{,}5\,\%$ des élèves sont inscrits à l'association sportive. », la proposition C : « L'écart entre les profils en ligne est de $6$ points de pourcentage. » et la proposition D : « Les profils en ligne sont différents : il y a un lien, sans que cela prouve une relation de cause à effet. ».`,
+    r`**Étape 1 — Choisir un effectif de référence.**
+Prenons $1\,000$ étudiants : $60\,\%$ sont des femmes, soit $600$ femmes et $400$ hommes.
+
+**Étape 2 — Calculer les effectifs qui étudient l'anglais.**
+Chez les femmes : $30\,\%$ de $600$, soit $180$. Chez les hommes : $50\,\%$ de $400$, soit $200$. Au total, $180+200=380$ étudiants étudient l'anglais sur $1\,000$.
+
+**Étape 3 — Calculer le pourcentage global et éliminer.**
+Le pourcentage global vaut $380/1\,000=38\,\%$ : B est exacte et A est fausse (on ne fait pas la moyenne $40\,\%$ des deux pourcentages sans tenir compte des effectifs). C est fausse car $50\,\%>30\,\%$ : les hommes sont proportionnellement plus nombreux à étudier l'anglais. D est fausse car les profils $30\,\%$ et $50\,\%$ sont différents.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Globalement, $38\,\%$ des étudiants étudient l'anglais. ».`,
+    r`**Étape 1 — Calculer les effectifs par classe d'âge.**
+Les moins de $30$ ans représentent $60\,\%$ des $2\,000$ actifs :
+$$2\,000\times0{,}60=1\,200.$$
+Les $30$ ans ou plus sont donc $2\,000-1\,200=800$ actifs.
+
+**Étape 2 — Calculer les effectifs d'utilisateurs du vélo.**
+Chez les moins de $30$ ans : $50\,\%$ de $1\,200$, soit $600$ utilisateurs. Chez les $30$ ans ou plus : $25\,\%$ de $800$, soit $200$ utilisateurs. Au total, $600+200=800$ actifs utilisent le vélo.
+
+**Étape 3 — Calculer le pourcentage demandé.**
+Parmi les $800$ utilisateurs du vélo, $600$ ont moins de $30$ ans :
+$$\frac{600}{800}=0{,}75=75\,\%.$$
+Remarque : ce n'est pas le profil en ligne $50\,\%$ des moins de $30$ ans, mais la part des moins de $30$ ans parmi les utilisateurs du vélo.
+
+> **Conclusion.** Parmi les actifs qui utilisent le vélo, $\boxed{75}$ % ont moins de $30$ ans.`,
+  ],
+  "2nde-statistiques-comparaison-s1": [
+    r`**Étape 1 — Repérer les deux fréquences.**
+La fréquence de participation au tournoi vaut $p_1 = 45\,\%$ dans le groupe A et $p_2 = 52\,\%$ dans le groupe B.
+
+**Étape 2 — Calculer l'écart en points de pourcentage.**
+L'écart du groupe B par rapport au groupe A est
+$$p_2 - p_1 = 52 - 45 = 7.$$
+Un écart entre deux fréquences s'exprime en points de pourcentage : le groupe B dépasse le groupe A de $7$ points de pourcentage.
+
+**Étape 3 — Vérifier.**
+$45 + 7 = 52$ : en ajoutant $7$ points à la fréquence du groupe A, on retrouve bien celle du groupe B.
+
+> **Conclusion.** L'écart entre la fréquence du groupe B et celle du groupe A est de $\boxed{7}$ points de pourcentage.`,
+    r`**Étape 1 — Identifier les fréquences à comparer.**
+La fréquence de vote pour la liste X est de $38\,\%$ dans le quartier Nord et de $31\,\%$ dans le quartier Sud. L'écart demandé est la différence « Nord moins Sud », exprimée en points de pourcentage.
+
+**Étape 2 — Effectuer le calcul.**
+$$38 - 31 = 7.$$
+La fréquence du quartier Nord dépasse celle du quartier Sud de $7$ points de pourcentage : la proposition B est correcte.
+
+**Étape 3 — Éliminer les autres propositions.**
+A donne le signe opposé (Sud moins Nord). C correspond à l'augmentation relative $(38 - 31)/31 \approx 22{,}6\,\%$, qui n'est pas un écart en points de pourcentage. D additionne les deux fréquences au lieu de les soustraire.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $7$ points de pourcentage ».`,
+    r`**Étape 1 — Comparer la fréquence du club à celle de l'ensemble.**
+Dans le club de robotique, la fréquence des garçons est de $62\,\%$. Dans l'ensemble du lycée, la fréquence des garçons est de $48\,\%$.
+
+**Étape 2 — Interpréter l'écart.**
+On calcule l'écart en points de pourcentage :
+$$62 - 48 = 14.$$
+La fréquence dans le club dépasse donc de $14$ points celle de l'ensemble du lycée. Par définition, une sous-population est surreprésentée dans une modalité lorsque sa fréquence pour cette modalité dépasse celle de la population réunie.
+
+**Étape 3 — Conclure.**
+Comme $62\,\% > 48\,\%$, le club de robotique est surreprésenté pour la modalité « garçon ».
+
+> **Conclusion.** Le club de robotique est « surreprésenté » pour la modalité « garçon ».`,
+    r`**Étape 1 — Calculer l'effectif de pratiquants dans chaque groupe.**
+Groupe A : $160 \times \dfrac{25}{100} = 40$ pratiquants. Groupe B : $240 \times \dfrac{40}{100} = 96$ pratiquants.
+
+**Étape 2 — Calculer la fréquence dans l'ensemble du club.**
+Le club réunit $160 + 240 = 400$ membres, dont $40 + 96 = 136$ pratiquants de la voile. La fréquence globale vaut
+$$\dfrac{136}{400} = 0{,}34 = 34\,\%.$$
+
+**Étape 3 — Comparer le groupe B au profil global.**
+Dans le groupe B, la fréquence est de $40\,\%$, ce qui dépasse les $34\,\%$ de l'ensemble du club, avec un écart de $40 - 34 = 6$ points de pourcentage. Le groupe B est donc surreprésenté dans la modalité « voile ».
+
+> **Conclusion.** Le groupe B est surreprésenté dans la modalité « voile » par rapport à l'ensemble du club : la réponse est « oui ».`,
+    r`**Étape 1 — Calculer la fréquence chez les jeunes.**
+$$\dfrac{54}{120} = 0{,}45 = 45\,\%.$$
+
+**Étape 2 — Calculer la fréquence chez les adultes.**
+$$\dfrac{52}{80} = 0{,}65 = 65\,\%.$$
+
+**Étape 3 — Calculer l'écart en points de pourcentage.**
+L'écart entre la fréquence des adultes et celle des jeunes vaut
+$$65 - 45 = 20.$$
+Les adultes dépassent donc les jeunes de $20$ points de pourcentage pour la pratique du jeu en ligne.
+
+**Étape 4 — Vérifier.**
+$120 \times 0{,}45 = 54$ et $80 \times 0{,}65 = 52$ : les deux fréquences sont exactes, et $65 - 45 = 20$.
+
+> **Conclusion.** L'écart entre la fréquence chez les adultes et celle chez les jeunes est de $\boxed{20}$ points de pourcentage.`,
+    r`**Étape 1 — Calculer la baisse en points de pourcentage.**
+Le taux passe de $25\,\%$ à $22\,\%$, donc la différence vaut
+$$22 - 25 = -3.$$
+Le taux a baissé de $3$ points de pourcentage.
+
+**Étape 2 — Calculer la baisse relative.**
+Par rapport à la valeur de départ $25\,\%$, la baisse relative est
+$$\dfrac{25 - 22}{25} = \dfrac{3}{25} = 0{,}12 = 12\,\%.$$
+La proposition A est donc exacte : baisse de $3$ points de pourcentage, soit une baisse relative de $12\,\%$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B et C échangent les nombres $3$ et $12$ en confondant points de pourcentage et pourcentage relatif. D se trompe de signe : le taux a baissé et n'a pas augmenté.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Le taux a baissé de $3$ points de pourcentage, soit une baisse relative de $12\,\%$. ».`,
+    r`**Étape 1 — Calculer les fréquences du site A.**
+Pour le site A ($200$ salariés) : tous les jours $\dfrac{80}{200} = 40\,\%$, occasionnellement $\dfrac{90}{200} = 45\,\%$, jamais $\dfrac{30}{200} = 15\,\%$.
+
+**Étape 2 — Calculer les fréquences du site B.**
+Pour le site B ($100$ salariés) : tous les jours $\dfrac{50}{100} = 50\,\%$, occasionnellement $\dfrac{35}{100} = 35\,\%$, jamais $\dfrac{15}{100} = 15\,\%$.
+
+**Étape 3 — Examiner chaque affirmation.**
+A : $50\,\% > 40\,\%$, donc A est vraie. B : $35 - 45 = -10$ points de pourcentage, donc B est vraie. C : au site A, $45\,\% > 40\,\%$, la part des occasionnels est supérieure à celle des quotidiens, donc C est fausse. D : les deux sites ont bien $15\,\%$ de salariés qui ne covoiturent jamais, donc D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La part des salariés qui covoiturent tous les jours est plus élevée au site B qu'au site A. », la proposition B : « L'écart des fréquences de covoiturage occasionnel, calculé site B moins site A, vaut $-10$ points de pourcentage. » et la proposition D : « Les deux sites ont la même fréquence de salariés qui ne covoiturent jamais. ».`,
+    r`**Étape 1 — Calculer l'effectif de musiciens dans chaque groupe.**
+Filles : $300 \times \dfrac{30}{100} = 90$. Garçons : $200 \times \dfrac{45}{100} = 90$.
+
+**Étape 2 — Calculer la fréquence dans l'ensemble du lycée.**
+Le lycée compte $300 + 200 = 500$ élèves et $90 + 90 = 180$ musiciens, soit une fréquence globale de
+$$\dfrac{180}{500} = 0{,}36 = 36\,\%.$$
+
+**Étape 3 — Calculer l'écart demandé.**
+La fréquence chez les garçons est de $45\,\%$, celle de l'ensemble est de $36\,\%$, donc
+$$45 - 36 = 9.$$
+Les garçons dépassent donc le profil global de $9$ points de pourcentage.
+
+> **Conclusion.** La fréquence des musiciens chez les garçons dépasse celle de l'ensemble du lycée de $\boxed{9}$ points de pourcentage.`,
+    r`**Étape 1 — Calculer les fréquences de la bibliothèque A.**
+Romans : $\dfrac{150}{500} = 30\,\%$. Bandes dessinées : $\dfrac{200}{500} = 40\,\%$. Documentaires : $500 - 150 - 200 = 150$, soit $\dfrac{150}{500} = 30\,\%$. On vérifie $30 + 40 + 30 = 100$.
+
+**Étape 2 — Calculer la fréquence des documentaires de la bibliothèque B.**
+Les romans et les bandes dessinées représentent $30 + 35 = 65\,\%$ des prêts de B. Les documentaires représentent donc
+$$100 - 65 = 35\,\%.$$
+
+**Étape 3 — Calculer l'écart B moins A.**
+$$35 - 30 = 5.$$
+La bibliothèque B prête proportionnellement $5$ points de pourcentage de documentaires de plus que la bibliothèque A.
+
+> **Conclusion.** L'écart entre la fréquence des documentaires de la bibliothèque B et celle de la bibliothèque A est de $\boxed{5}$ points de pourcentage.`,
+    r`**Étape 1 — Calculer les effectifs de boursiers.**
+En Licence : $600 \times 0{,}30 = 180$ boursiers. En Master : $400 \times 0{,}45 = 180$ boursiers.
+
+**Étape 2 — Calculer la fréquence globale.**
+L'université compte $1\,000$ étudiants, dont $180 + 180 = 360$ boursiers :
+$$p = \dfrac{360}{1\,000} = 36\,\%.$$
+
+**Étape 3 — Comparer chaque sous-population au profil global.**
+Licence : $30\,\% < 36\,\%$, la sous-population Licence est sous-représentée dans la modalité « boursier » : A est vraie. Master : $45\,\% > 36\,\%$, les Master sont surreprésentés : B est vraie. L'écart Master moins ensemble vaut $45 - 36 = 9$ points : D est vraie. C est fausse, car $37{,}5\,\%$ est la moyenne non pondérée de $30\,\%$ et $45\,\%$ et non la fréquence globale.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La sous-population des étudiants de Licence est sous-représentée dans la modalité « boursier » par rapport à l'ensemble des étudiants. », la proposition B : « Les étudiants de Master sont surreprésentés dans la modalité « boursier ». » et la proposition D : « L'écart entre la fréquence des boursiers en Master et celle de l'ensemble des étudiants vaut $9$ points de pourcentage. ».`,
+    r`**Étape 1 — Calculer les fréquences de nageurs.**
+Groupe A : $\dfrac{80}{400} = 0{,}20 = 20\,\%$. Groupe B : $\dfrac{60}{150} = 0{,}40 = 40\,\%$.
+
+**Étape 2 — Comparer effectifs et fréquences.**
+En valeur absolue, le groupe A compte plus de nageurs ($80 > 60$). En fréquence, c'est le groupe B qui est le plus élevé ($40\,\% > 20\,\%$), car son effectif total est plus petit. Comparer deux distributions se fait donc avec des fréquences et non avec des effectifs.
+
+**Étape 3 — Choisir la proposition.**
+C énonce exactement cela : le groupe A compte plus de nageurs, mais la fréquence du groupe B est plus forte. A et D sont fausses, et B inverse les effectifs.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Le groupe A a plus de nageurs que le groupe B, mais la fréquence est plus forte dans le groupe B. ».`,
+    r`**Étape 1 — Calculer le nombre de demi-pensionnaires par classe.**
+2nde 1 : $30 \times 0{,}40 = 12$. 2nde 2 : $12$. 2nde 3 : $20 \times 0{,}60 = 12$.
+
+**Étape 2 — Calculer la fréquence globale.**
+Il y a $12 + 12 + 12 = 36$ demi-pensionnaires sur $30 + 25 + 20 = 75$ élèves, soit
+$$\dfrac{36}{75} = 0{,}48 = 48\,\%.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($36\,\%$) confond l'effectif $36$ avec une fréquence. B ($49{,}3\,\%$) est la moyenne non pondérée $(40 + 48 + 60)/3$ des trois pourcentages. C ($50\,\%$) est la moyenne $(40 + 60)/2$ qui oublie la 2nde 2. La bonne réponse est donc D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $48\,\%$ ».`,
+    r`**Étape 1 — Calculer les fréquences des trois sites.**
+Nord : $20\,\%$, $50\,\%$, $30\,\%$. Sud : $30\,\%$, $45\,\%$, $25\,\%$. Est : $10\,\%$, $40\,\%$, $50\,\%$ (dans l'ordre régulier, occasionnel, jamais).
+
+**Étape 2 — Calculer le profil global de l'entreprise.**
+Effectifs totaux : régulier $40 + 60 + 10 = 110$ ; occasionnel $100 + 90 + 40 = 230$ ; jamais $60 + 50 + 50 = 160$. Sur $500$ salariés, cela donne $22\,\%$, $46\,\%$ et $32\,\%$.
+
+**Étape 3 — Tester chaque affirmation.**
+A : Nord occasionnel $50\,\% > 46\,\%$, vraie. B : pour occasionnel, Sud $45\,\% < 46\,\%$, donc le Sud n'est pas surreprésenté partout, fausse. C : Est ne dépasse le global que pour « jamais » ($50\,\% > 32\,\%$), vraie. D : $30 - 10 = 20$ points, vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le site Nord est surreprésenté dans la modalité « occasionnel » par rapport à l'ensemble de l'entreprise. », la proposition C : « Le site Est est surreprésenté uniquement dans la modalité « jamais ». » et la proposition D : « L'écart entre la fréquence du télétravail régulier au site Sud et celle du site Est vaut $20$ points de pourcentage. ».`,
+    r`**Étape 1 — Calculer les voix de la liste X dans le bureau A.**
+$$240 \times \dfrac{35}{100} = 84.$$
+
+**Étape 2 — Traduire la fréquence globale par une équation.**
+Soit $x$ le nombre de votants du bureau B. La liste X y obtient $0{,}5x$ voix. Dans l'ensemble :
+$$\dfrac{84 + 0{,}5x}{240 + x} = 0{,}40.$$
+
+**Étape 3 — Résoudre l'équation.**
+$$84 + 0{,}5x = 0{,}40(240 + x) = 96 + 0{,}4x,$$
+donc $0{,}1x = 12$ et $x = 120$.
+
+**Étape 4 — Vérifier.**
+Bureau B : $60$ voix pour X sur $120$. Ensemble : $84 + 60 = 144$ voix sur $240 + 120 = 360$, et $144/360 = 0{,}40$. Le compte est bon.
+
+> **Conclusion.** Le bureau B compte $\boxed{120}$ votants.`,
+    r`**Étape 1 — Calculer les effectifs de compétiteurs.**
+Filles : $270 \times 0{,}30 = 81$. Garçons : $330 \times 0{,}20 = 66$.
+
+**Étape 2 — Calculer la fréquence globale.**
+$$p = \dfrac{81 + 66}{600} = \dfrac{147}{600} = 0{,}245 = 24{,}5\,\%.$$
+
+**Étape 3 — Comparer chaque sous-population au profil global.**
+Filles : $30\,\% > 24{,}5\,\%$, elles sont surreprésentées pour la compétition : B est vraie. Garçons : $20\,\% < 24{,}5\,\%$, ils sont sous-représentés : C est fausse. L'écart chez les filles vaut $30 - 24{,}5 = 5{,}5$ points, pas $10$ : D est fausse. A est fausse, car $25\,\%$ est la moyenne non pondérée $(30 + 20)/2$, qui ignore que les filles et les garçons ne sont pas en nombre égal.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Les filles sont surreprésentées pour la compétition par rapport à l'ensemble de l'association. ».`,
+    r`**Étape 1 — Calculer les fréquences de la salle A.**
+Comédie : $25\,\%$. Action : $35\,\%$. Autre : $100 - 25 - 35 = 40\,\%$.
+
+**Étape 2 — Calculer les fréquences de la salle B.**
+Les $105$ billets « autre » représentent $35\,\%$ des ventes, donc le total vaut $105 \div 0{,}35 = 300$ billets. Comédie : un cinquième de $300$, soit $60$ billets, donc $20\,\%$. Action : $300 - 105 - 60 = 135$ billets, soit $135/300 = 45\,\%$. On vérifie $20 + 45 + 35 = 100$.
+
+**Étape 3 — Comparer les deux profils modalité par modalité.**
+Comédie : $20 - 25 = -5$ points. Action : $45 - 35 = +10$ points. Autre : $35 - 40 = -5$ points. Seule la modalité « action » a un écart positif pour la salle B.
+
+> **Conclusion.** La seule modalité pour laquelle la salle B dépasse la salle A est « action » : la réponse est « action ».`,
+    r`**Étape 1 — Exploiter la somme des fréquences.**
+Pour chaque lycée, les fréquences des trois langues (anglais, espagnol, allemand) s'additionnent à $100\,\%$.
+
+**Étape 2 — Établir la propriété des écarts.**
+Notons $a_A, e_A, g_A$ les fréquences du lycée A et $a_B, e_B, g_B$ celles du lycée B. Alors $a_A + e_A + g_A = 100$ et $a_B + e_B + g_B = 100$. En soustrayant membre à membre :
+$$(a_B - a_A) + (e_B - e_A) + (g_B - g_A) = 100 - 100 = 0.$$
+La somme des écarts (lycée B moins lycée A) sur les trois modalités est donc nulle.
+
+**Étape 3 — Calculer l'écart pour l'allemand.**
+$$6 + 11 + (g_B - g_A) = 0,$$
+donc $g_B - g_A = -17$. L'écart pour l'allemand est de $-17$ points de pourcentage : l'allemand est moins fréquent au lycée B qu'au lycée A.
+
+**Étape 4 — Contrôler par un exemple.**
+Si le lycée A a pour fréquences $40\,\%$, $25\,\%$ et $35\,\%$, le lycée B a $46\,\%$, $36\,\%$ et $18\,\%$ : la somme vaut bien $100\,\%$ et l'écart pour l'allemand est $18 - 35 = -17$.
+
+> **Conclusion.** L'écart des fréquences pour l'allemand (lycée B moins lycée A) est de $\boxed{-17}$ points de pourcentage.`,
+    r`**Étape 1 — Traduire l'énoncé par une équation.**
+Soit $f$ la proportion de filles dans l'association, et $1 - f$ celle des garçons. La fréquence globale des joueurs de tennis est la moyenne pondérée des deux fréquences :
+$$0{,}40f + 0{,}60(1 - f) = 0{,}52.$$
+
+**Étape 2 — Résoudre l'équation.**
+$$0{,}40f + 0{,}60 - 0{,}60f = 0{,}52,$$
+soit $0{,}60 - 0{,}20f = 0{,}52$, donc $0{,}20f = 0{,}08$ et $f = 0{,}40 = 40\,\%$.
+
+**Étape 3 — Vérifier.**
+Avec $40$ filles et $60$ garçons : $40 \times 0{,}40 = 16$ joueuses et $60 \times 0{,}60 = 36$ joueurs, soit $52$ joueurs sur $100$, c'est-à-dire $52\,\%$. Le résultat est cohérent.
+
+> **Conclusion.** Les filles représentent $\boxed{40}\,\%$ des membres de l'association.`,
+    r`**Étape 1 — Calculer les fréquences des deux lycées.**
+Lycée A : maths $84/240 = 35\,\%$, SES $96/240 = 40\,\%$, autre $60/240 = 25\,\%$. Lycée B : maths $48/160 = 30\,\%$, SES $64/160 = 40\,\%$, autre $48/160 = 30\,\%$.
+
+**Étape 2 — Calculer le profil global.**
+Maths : $(84 + 48)/400 = 132/400 = 33\,\%$. SES : $(96 + 64)/400 = 160/400 = 40\,\%$. Autre : $(60 + 48)/400 = 108/400 = 27\,\%$.
+
+**Étape 3 — Examiner chaque affirmation.**
+A : $35\,\% > 33\,\%$, le lycée A est surreprésenté en maths, vraie. B : $30 - 25 = 5$ points, vraie. C : la fréquence globale de « autre » est $27\,\%$, pas $27{,}5\,\%$ (moyenne non pondérée), fausse. D : $30\,\% < 33\,\%$, le lycée B est sous-représenté en maths, vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le lycée A est surreprésenté dans la modalité « Maths » par rapport à l'ensemble des deux lycées. », la proposition B : « L'écart entre les fréquences de la modalité « Autre » du lycée B et du lycée A (lycée B moins lycée A) vaut $5$ points de pourcentage. » et la proposition D : « Le lycée B est sous-représenté dans la modalité « Maths » par rapport à l'ensemble des deux lycées. ».`,
+    r`**Étape 1 — Calculer les effectifs des deux classes d'âge.**
+Moins de $40$ ans : $2\,500 \times 0{,}60 = 1\,500$. $40$ ans ou plus : $2\,500 - 1\,500 = 1\,000$.
+
+**Étape 2 — Calculer le nombre de marcheurs.**
+Moins de $40$ ans : $1\,500 \times 0{,}35 = 525$. $40$ ans ou plus : $1\,000 \times 0{,}55 = 550$. Total : $525 + 550 = 1\,075$, soit $1\,075/2\,500 = 43\,\%$.
+
+**Étape 3 — Déterminer l'objectif.**
+Pour que la fréquence globale atteigne $50\,\%$ sans changer la population totale, il faut $2\,500 \times 0{,}50 = 1\,250$ marcheurs.
+
+**Étape 4 — Calculer le nombre de marcheurs supplémentaires.**
+$$1\,250 - 1\,075 = 175.$$
+Il reste $1\,500 - 525 = 975$ habitants de moins de $40$ ans qui ne pratiquent pas la marche : le nombre $175$ est donc réalisable.
+
+> **Conclusion.** Il faut faire pratiquer la marche à $\boxed{175}$ habitants de moins de $40$ ans supplémentaires.`,
   ],
   "2nde-statistiques-p9-s0": [
     r`**Étape 1 — Calculer la fréquence.**

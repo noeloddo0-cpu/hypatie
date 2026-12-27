@@ -224,6 +224,160 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Indice final après une hausse et une baisse`, prompt: r`Un prix augmente de $20\,\%$, puis baisse de $20\,\%$. Son indice initial est $100$. Quel est son indice final ?`, type: "numeric", answer: { type: "numeric", value: 96 }, difficulty: 6 },
     { title: r`Synthèse sur l'évolution d'un indice`, prompt: r`Un article avait pour indice $120$ en 2020 et pour indice $150$ en 2022, avec une base $100$ en 2018. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Entre 2020 et 2022, le prix a augmenté de $25\,\%$.`, r`L'indice a augmenté de $30$ points.`, r`Entre 2020 et 2022, le taux d'évolution vaut $0.25$.`, r`Entre 2020 et 2022, le prix a augmenté de $30\,\%$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
+  "2nde-pourcentages-p2-s0": [
+    { title: r`Coefficient global de trois évolutions successives`, prompt: r`Un article augmente de $25\,\%$, puis diminue de $20\,\%$, puis augmente de $10\,\%$. Quel est le coefficient multiplicateur global ?`, type: "numeric", answer: { type: "numeric", value: 1.1 }, difficulty: 1 },
+    { title: r`Taux global de deux hausses successives`, prompt: r`Un prix augmente de $20\,\%$, puis augmente encore de $10\,\%$. Quel est le taux d'évolution global ?`, type: "qcm", options: [r`$30\,\%$`, r`$32\,\%$`, r`$132\,\%$`, r`$22\,\%$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Hausse et baisse symétriques : retour au prix initial ?`, prompt: r`Vrai ou faux : appliquer une hausse de $20\,\%$ puis une baisse de $20\,\%$ à un prix revient à lui rendre sa valeur initiale. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Prix final après une hausse de 15 pour cent et une baisse de 25 pour cent`, prompt: r`Un article coûte $400$ €. Son prix augmente de $15\,\%$, puis diminue de $25\,\%$. Quel est son prix final, en euros ?`, type: "numeric", answer: { type: "numeric", value: 345 }, difficulty: 1 },
+    { title: r`Propriétés du coefficient multiplicateur global`, prompt: r`Parmi les affirmations suivantes sur des évolutions successives d'une grandeur $V_0>0$, lesquelles sont vraies ?`, type: "multi", options: [r`Le coefficient multiplicateur global est le produit des coefficients multiplicateurs de chaque évolution.`, r`Le taux d'évolution global est la somme des taux d'évolution successifs.`, r`Modifier l'ordre des évolutions successives change le coefficient multiplicateur global.`, r`Le coefficient multiplicateur global dépend uniquement de la valeur initiale et de la valeur finale.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 2 },
+    { title: r`Coefficient global de trois hausses identiques`, prompt: r`Un prix augmente de $10\,\%$ chaque année pendant $3$ années de suite. Par quel coefficient multiplicateur global est-il multiplié ?`, type: "numeric", answer: { type: "numeric", value: 1.331 }, difficulty: 2 },
+    { title: r`Taux global de trois évolutions alternées`, prompt: r`Un prix augmente de $10\,\%$, diminue de $10\,\%$, puis augmente de $10\,\%$. Quel est le taux d'évolution global ?`, type: "qcm", options: [r`$+10\,\%$`, r`$-1\,\%$`, r`$+8{,}9\,\%$`, r`$+33{,}1\,\%$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Coefficient global en fonction du taux x`, prompt: r`Un prix augmente d'abord de $x\,\%$ (où $x$ est un nombre réel), puis augmente de $50\,\%$. Exprimer le coefficient multiplicateur global en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "1.5+0.015*x", variable: "x" }, difficulty: 2 },
+    { title: r`Développement du produit de deux coefficients`, prompt: r`Un prix augmente de $20\,\%$, puis de $15\,\%$. Lequel des nombres suivants est égal au coefficient multiplicateur global ?`, type: "qcm", options: [r`$1+0{,}20+0{,}15+0{,}20\times0{,}15$`, r`$1+0{,}20+0{,}15$`, r`$0{,}20\times0{,}15$`, r`$1{,}20\times0{,}15$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Retrouver le prix initial à partir du prix final`, prompt: r`Après une hausse de $20\,\%$ puis une baisse de $10\,\%$, un article coûte $270$ €. Quel était son prix initial, en euros ?`, type: "numeric", answer: { type: "numeric", value: 250 }, difficulty: 3 },
+    { title: r`Quel taux de baisse compense une hausse de 60 pour cent ?`, prompt: r`Un prix augmente de $60\,\%$. Quel taux de baisse, en pourcentage, faut-il appliquer ensuite pour revenir exactement au prix initial ?`, type: "short", answer: { type: "short", accepted: ["37,5"] }, difficulty: 3 },
+    { title: r`Taux global de quatre hausses annuelles de 5 pour cent`, prompt: r`Le prix d'un article augmente de $5\,\%$ chaque année pendant $4$ ans. Quel est le taux d'évolution global, en pourcentage ? Arrondir au centième.`, type: "numeric", answer: { type: "numeric", value: 21.55, tolerance: 0.005 }, difficulty: 3 },
+    { title: r`Bilan de trois évolutions sur un article de 200 euros`, prompt: r`Un article coûte $200$ €. Son prix augmente de $20\,\%$, puis diminue de $25\,\%$, puis augmente de $10\,\%$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le coefficient multiplicateur global vaut $0{,}99$.`, r`Le prix final est de $198$ €.`, r`La hausse globale est de $5\,\%$.`, r`Le prix final est supérieur au prix initial.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Une baisse égale en euros à la hausse précédente`, prompt: r`Un article coûte $100$ €. Son prix augmente de $10\,\%$, ce qui représente une hausse de $10$ €. Le vendeur veut ensuite appliquer une baisse qui vaille exactement $10$ € sur le nouveau prix. Quel taux de baisse, en pourcentage, doit-il appliquer ? Arrondir au centième.`, type: "numeric", answer: { type: "numeric", value: 9.09, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Évolution globale de trois variations de 20 pour cent`, prompt: r`Un prix augmente de $20\,\%$, puis diminue de $20\,\%$, puis augmente de $20\,\%$. Quelle est l'évolution globale ?`, type: "qcm", options: [r`$+20\,\%$`, r`$-4\,\%$`, r`$+16\,\%$`, r`$+15{,}2\,\%$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Retrouver la troisième évolution connaissant la hausse globale`, prompt: r`Un article subit trois évolutions successives. Son prix augmente d'abord de $20\,\%$, puis diminue de $25\,\%$. Après une troisième évolution, son prix final dépasse son prix initial de $8\,\%$. Quel est le taux d'évolution de la troisième évolution, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 4 },
+    { title: r`Deux évolutions de taux opposés t et moins t`, prompt: r`Soit $t$ un réel tel que $0<t<1$. Une grandeur subit une hausse de taux $t$, puis une baisse de $t$ (c'est-à-dire une évolution de taux $-t$). Quel est le taux d'évolution global ?`, type: "qcm", options: [r`$0$`, r`$t^2$`, r`$-t^2$`, r`$-2t$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Taux global d'une hausse et d'une baisse de même taux x`, prompt: r`Un prix augmente de $x\,\%$ (où $x$ est un nombre réel), puis diminue de $x\,\%$. Exprimer le taux d'évolution global en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "-0.0001*x^2", variable: "x" }, difficulty: 5 },
+    { title: r`Comparaison de deux placements à intérêts composés sur deux ans`, prompt: r`Un capital est placé à intérêts composés sur deux ans. Le placement A rapporte $3\,\%$ la première année puis $5\,\%$ la seconde. Le placement B rapporte $4\,\%$ chaque année. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le coefficient multiplicateur global du placement A vaut $1{,}0815$.`, r`Le coefficient multiplicateur global du placement B vaut $1{,}0816$.`, r`Les deux placements donnent exactement le même capital final.`, r`Le placement B est légèrement plus avantageux que le placement A.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Baisse unique ramenant un prix augmenté de 20 pour cent puis de 25 pour cent`, prompt: r`Un article augmente de $20\,\%$, puis une seconde fois de $25\,\%$. Quel taux de baisse unique, en pourcentage, ramènerait son prix à sa valeur initiale ? Arrondir au centième.`, type: "numeric", answer: { type: "numeric", value: 33.33, tolerance: 0.005 }, difficulty: 6 },
+  ],
+  "2nde-pourcentages-p2-s1": [
+    { title: r`Taux annuel moyen d'une population en hausse`, prompt: r`Une ville comptait $2\,500$ habitants en 2020 et $3\,600$ habitants en 2022. Quel est le taux d'évolution annuel moyen de sa population entre 2020 et 2022 ?`, type: "qcm", options: [r`$44\,\%$`, r`$22\,\%$`, r`$20\,\%$`, r`$10\,\%$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Taux annuel moyen d'un chiffre d'affaires sur trois ans`, prompt: r`Le chiffre d'affaires d'une entreprise est passé de $125\,000$ € à $216\,000$ € en trois ans. Quel est le taux d'évolution annuel moyen, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 1 },
+    { title: r`Taux moyen et moitié du taux global`, prompt: r`Un prix passe de $100$ € à $121$ € en deux ans. Le taux d'évolution annuel moyen est-il supérieur, inférieur ou égal à la moitié du taux d'évolution global ? Répondre par « supérieur », « inférieur » ou « égal ».`, type: "short", answer: { type: "short", accepted: ["inferieur"] }, difficulty: 1 },
+    { title: r`Taux annuel moyen de la valeur d'un véhicule`, prompt: r`Un véhicule acheté $20\,000$ € ne vaut plus que $16\,200$ € deux ans plus tard. Quel est le taux d'évolution annuel moyen de sa valeur, en pourcentage ?`, type: "qcm", options: [r`$-10\,\%$`, r`$-19\,\%$`, r`$-9{,}5\,\%$`, r`$-5\,\%$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Définition du coefficient multiplicateur moyen`, prompt: r`Soit une grandeur passant d'une valeur $V_0>0$ à une valeur $V_n>0$ en $n$ étapes ($n \ge 1$). On note $t_{\text{moyen}}$ le taux d'évolution moyen par étape. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$(CM_{\text{moyen}})^n = \dfrac{V_n}{V_0}$`, r`$t_{\text{moyen}} = \left(\dfrac{V_n}{V_0}\right)^{1/n}$`, r`Pour $n=2$, $CM_{\text{moyen}} = \sqrt{\dfrac{V_2}{V_0}}$`, r`Si $V_n < V_0$, alors $CM_{\text{moyen}} < 1$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Valeur d'une action après trois hausses moyennes`, prompt: r`Une action valait $50$ € le 1er janvier 2020. Sa valeur a augmenté en moyenne de $20\,\%$ par an pendant trois ans. Quelle est sa valeur au bout de ces trois ans, en euros ?`, type: "numeric", answer: { type: "numeric", value: 86.4 }, difficulty: 2 },
+    { title: r`Taux moyen de deux hausses différentes`, prompt: r`Un prix augmente de $15\,\%$ la première année, puis de $25\,\%$ la deuxième année. Quel est le taux d'évolution annuel moyen sur ces deux années, arrondi au dixième de pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 19.9, tolerance: 0.05 }, difficulty: 2 },
+    { title: r`Coefficient multiplicateur moyen en fonction du taux global`, prompt: r`Une grandeur a augmenté de $x\,\%$ en deux ans (avec $x>-100$). Exprimer son coefficient multiplicateur moyen annuel en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "sqrt(1+x/100)", variable: "x" }, difficulty: 2 },
+    { title: r`Taux moyen de trois évolutions contrastées`, prompt: r`Un prix augmente de $20\,\%$, puis baisse de $10\,\%$, puis augmente de $60\,\%$. Quel est le taux d'évolution moyen par étape, en pourcentage ?`, type: "qcm", options: [r`$23{,}3\,\%$`, r`$24{,}3\,\%$`, r`$20\,\%$`, r`$72{,}8\,\%$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Hausses de 20 pour cent puis 5 pour cent : comparaison`, prompt: r`Un article augmente de $20\,\%$ la première année, puis de $5\,\%$ la deuxième année. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le coefficient multiplicateur global vaut $1{,}26$`, r`Le taux d'évolution moyen annuel est exactement égal à $12{,}5\,\%$`, r`Le taux d'évolution moyen annuel est strictement inférieur à $12{,}5\,\%$`, r`Le taux d'évolution global vaut $26\,\%$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Retrouver l'effectif de départ avec le taux moyen`, prompt: r`Après trois années de hausse moyenne de $10\,\%$ par an, une entreprise compte $1\,331$ salariés. Combien de salariés comptait-elle trois ans plus tôt ?`, type: "numeric", answer: { type: "numeric", value: 1000 }, difficulty: 3 },
+    { title: r`Lien entre taux moyen et taux successifs`, prompt: r`Deux évolutions successives ont pour taux $a$ et $b$ (en décimal, avec $a>-1$ et $b>-1$). On note $t$ le taux d'évolution moyen par étape. Quelle égalité est toujours vraie ?`, type: "qcm", options: [r`$t = \dfrac{a+b}{2}$`, r`$t > \dfrac{a+b}{2}$`, r`$1+t = \dfrac{(1+a)+(1+b)}{2}$`, r`$(1+t)^2 = (1+a)(1+b)$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Hausse et baisse symétriques de 20 pour cent`, prompt: r`Un prix augmente de $20\,\%$ la première année, puis baisse de $20\,\%$ la deuxième année. Quel est le taux d'évolution annuel moyen sur ces deux années, arrondi au centième de pourcentage ?`, type: "numeric", answer: { type: "numeric", value: -2.02, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Comparer deux placements sur deux ans`, prompt: r`Un placement A a rapporté $21\,\%$ en deux ans. Un placement B a rapporté $10\,\%$ la première année, puis $11\,\%$ la deuxième année. Quel placement a le meilleur taux d'évolution annuel moyen, et quelle est la valeur de ce taux ?`, type: "qcm", options: [r`Le placement A, avec un taux moyen de $10\,\%$`, r`Le placement B, avec un taux moyen d'environ $10{,}50\,\%$`, r`Le placement A, avec un taux moyen d'environ $10{,}5\,\%$`, r`Les deux placements, avec le même taux moyen de $10{,}5\,\%$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Nombre d'années pour doubler à 10 pour cent par an`, prompt: r`Un prix augmente en moyenne de $10\,\%$ par an. Au bout de combien d'années est-il multiplié par plus de $2$ pour la première fois ?`, type: "qcm", options: [r`$7$`, r`$8$`, r`$9$`, r`$10$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Coefficient moyen avec une hausse inconnue et 50 pour cent`, prompt: r`Une grandeur augmente de $x\,\%$ la première année, puis subit une hausse de $50\,\%$ la deuxième année (avec $x>-100$). Exprimer son coefficient multiplicateur moyen annuel en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "sqrt((1+x/100)*1.5)", variable: "x" }, difficulty: 4 },
+    { title: r`Retrouver la seconde évolution connaissant la moyenne`, prompt: r`Un prix augmente de $50\,\%$ la première année. Sur les deux années, le taux d'évolution annuel moyen est de $20\,\%$. Quel a été le taux d'évolution du prix la deuxième année, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 5 },
+    { title: r`Taux moyen nécessaire pour doubler en trois ans`, prompt: r`Une entreprise souhaite multiplier son chiffre d'affaires par $2$ en trois ans. Quel taux d'évolution annuel moyen, arrondi au dixième de pourcentage, doit-elle atteindre ?`, type: "numeric", answer: { type: "numeric", value: 26, tolerance: 0.05 }, difficulty: 5 },
+    { title: r`Synthèse : chiffre d'affaires d'une entreprise sur trois ans`, prompt: r`Le chiffre d'affaires d'une entreprise était de $200\,000$ € en 2020. Il a augmenté de $20\,\%$ en 2021, puis de $50\,\%$ en 2022, puis a diminué de $4\,\%$ en 2023. Quel est le taux d'évolution annuel moyen entre 2020 et 2023, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 6 },
+    { title: r`Synthèse : deux magasins, même chiffre d'affaires`, prompt: r`Deux magasins A et B avaient le même chiffre d'affaires en 2021. Entre 2021 et 2023, le chiffre d'affaires de A a augmenté de $21\,\%$, tandis que celui de B a augmenté de $10\,\%$ en 2022 puis de $10\,\%$ en 2023. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le taux d'évolution annuel moyen de A est de $10\,\%$`, r`Le taux d'évolution annuel moyen de B est de $10\,\%$`, r`Le magasin A a le plus fort taux d'évolution annuel moyen, car $21>10$`, r`Le taux d'évolution global de B entre 2021 et 2023 est de $21\,\%$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "2nde-pourcentages-p2-s2": [
+    { title: r`Définition d'évolutions équivalentes`, prompt: r`Deux successions d'évolutions sont dites équivalentes lorsque :`, type: "qcm", options: [r`elles comportent le même nombre d'évolutions.`, r`la somme de leurs taux d'évolution est la même.`, r`elles ont le même coefficient multiplicateur global.`, r`elles ont le même taux d'évolution à chaque étape.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Taux manquant après une hausse de 25 pour cent`, prompt: r`Un prix augmente d'abord de $25\,\%$, puis subit une seconde évolution de taux $t_2$. Globalement, il a augmenté de $50\,\%$. Quel est le taux $t_2$, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 1 },
+    { title: r`Évolution unique équivalente à une hausse puis une baisse`, prompt: r`Une hausse de $50\,\%$ suivie d'une baisse de $20\,\%$ équivaut à :`, type: "qcm", options: [r`une hausse de $30\,\%$`, r`une baisse de $20\,\%$`, r`une évolution nulle`, r`une hausse de $20\,\%$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Taux annuel moyen d'une hausse de 21 pour cent en deux ans`, prompt: r`Le prix d'un article a augmenté de $21\,\%$ en deux ans. Quel est le taux d'évolution annuel moyen, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
+    { title: r`Taux manquant après une baisse de 25 pour cent`, prompt: r`Un article baisse d'abord de $25\,\%$, puis subit une seconde évolution de taux $t_2$. Globalement, son prix a augmenté de $20\,\%$. Quel est le taux $t_2$, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 60 }, difficulty: 2 },
+    { title: r`Taux annuel moyen et division du taux global`, prompt: r`Un article a augmenté de $69\,\%$ en deux ans. Un vendeur affirme que son taux d'augmentation annuel moyen est donc de $34{,}5\,\%$. Vrai ou faux ? Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Deux hausses de 12 pour cent face à une hausse unique de 24 pour cent`, prompt: r`Un prix subit deux hausses successives de $12\,\%$. De combien de points de pourcentage le taux d'évolution global dépasse-t-il celui d'une hausse unique de $24\,\%$ ?`, type: "numeric", answer: { type: "numeric", value: 1.44 }, difficulty: 2 },
+    { title: r`Successions équivalentes à une hausse unique de 44 pour cent`, prompt: r`Parmi les successions d'évolutions suivantes, lesquelles sont équivalentes à une hausse unique de $44\,\%$ ?`, type: "multi", options: [r`une hausse de $20\,\%$ suivie d'une hausse de $20\,\%$`, r`une hausse de $10\,\%$ suivie d'une hausse de $30\,\%$`, r`une baisse de $20\,\%$ suivie d'une hausse de $80\,\%$`, r`deux hausses successives de $22\,\%$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Taux manquant dans une chaîne de trois évolutions`, prompt: r`Un prix augmente de $20\,\%$, puis baisse de $10\,\%$, puis subit une troisième évolution de taux $t_3$. Globalement, sur les trois étapes, il a augmenté de $62\,\%$. Quel est le taux $t_3$, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 3 },
+    { title: r`Taux manquant après une forte hausse`, prompt: r`Un article augmente de $60\,\%$, puis subit une seconde évolution. Globalement, son prix a diminué de $20\,\%$. La seconde évolution est :`, type: "qcm", options: [r`une baisse de $80\,\%$`, r`une baisse de $50\,\%$`, r`une hausse de $12{,}5\,\%$`, r`une hausse de $50\,\%$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Une baisse globale de 100 pour cent est-elle possible ?`, prompt: r`Un article augmente de $20\,\%$, puis subit une seconde évolution. Globalement, sa valeur aurait diminué de $100\,\%$ (elle serait devenue nulle). Est-ce possible ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
+    { title: r`Taux global de deux hausses successives de taux x`, prompt: r`Un prix subit deux hausses successives de taux $x$, où $x$ est un nombre décimal strictement positif (par exemple $x = 0{,}15$ pour une hausse de $15\,\%$). Exprimer le taux d'évolution global $t$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2*x+x^2", variable: "x" }, difficulty: 3 },
+    { title: r`Coefficient global d'une hausse et d'une baisse du même taux x`, prompt: r`Un prix augmente de $x\,\%$, puis diminue de $x\,\%$, où $x$ est un nombre réel. Exprimer le coefficient multiplicateur global en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "1-x^2/10000", variable: "x" }, difficulty: 4 },
+    { title: r`Taux annuel inconnu après trois années d'évolution`, prompt: r`Le prix d'un article augmente de $20\,\%$ la première année, puis de $t\,\%$ chacune des deux années suivantes, avec le même taux $t$. Au bout de trois ans, le prix a globalement augmenté de $102{,}8\,\%$. Quel est le taux annuel $t$, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 30 }, difficulty: 4 },
+    { title: r`Trouver le taux d'une hausse suivie d'une baisse équivalente`, prompt: r`Un article subit une hausse de $x\,\%$ suivie d'une baisse de $x\,\%$, où $x > 0$. Globalement, son prix a baissé de $25\,\%$. Quelle est la valeur de $x$ ?`, type: "qcm", options: [r`$50$`, r`$25$`, r`$10$`, r`$5$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Trois affirmations sur des évolutions enchaînées`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Deux hausses successives de $10\,\%$ équivalent à une hausse unique de $21\,\%$.`, r`Une baisse de $50\,\%$ suivie d'une hausse de $100\,\%$ redonne le prix initial.`, r`Une hausse de $30\,\%$ suivie d'une baisse de $30\,\%$ donne une baisse globale de $9\,\%$.`, r`Après une hausse de $50\,\%$, une baisse de $50\,\%$ suffit à revenir au prix initial.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Coefficient d'une baisse qui annule une hausse de x pour cent`, prompt: r`Un prix augmente de $x\,\%$, où $x > 0$. On note $k$ le coefficient multiplicateur de la baisse qui permet de revenir exactement au prix initial. Exprimer $k$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "100/(100+x)", variable: "x" }, difficulty: 5 },
+    { title: r`Vrai ou faux sur les évolutions et le taux moyen`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si un prix augmente de $20\,\%$ puis baisse de $20\,\%$, il revient à son prix initial.`, r`Si un prix augmente de $25\,\%$ puis baisse de $20\,\%$, il revient à son prix initial.`, r`Si un prix augmente de $36\,\%$ en deux ans, son taux d'augmentation annuel moyen est de $18\,\%$.`, r`Si un prix augmente de $44\,\%$ en deux ans, son taux d'augmentation annuel moyen est de $20\,\%$.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 5 },
+    { title: r`Taux manquant sur un trimestre d'évolutions`, prompt: r`En janvier, le prix d'un article augmente de $20\,\%$. En février, il diminue de $10\,\%$. En mars, il augmente de $x\,\%$. Sur l'ensemble du trimestre, le prix a globalement augmenté de $51{,}2\,\%$. Quel est le taux $x$, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 40 }, difficulty: 6 },
+    { title: r`Taux annuel moyen sur trois années contrastées`, prompt: r`Le prix d'une matière première augmente de $50\,\%$ la première année, baisse de $4\,\%$ la deuxième année, puis augmente de $20\,\%$ la troisième année. Quel est le taux d'évolution annuel moyen sur ces trois années ?`, type: "qcm", options: [r`$24{,}27\,\%$`, r`$20\,\%$`, r`$72{,}8\,\%$`, r`$22\,\%$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+  ],
+  "2nde-pourcentages-p3-s0": [
+    { title: r`Taux de participation : écart en points de pourcentage`, prompt: r`Lors d'une élection, le taux de participation est passé de $54\,\%$ à $61\,\%$. De combien de points de pourcentage ce taux a-t-il augmenté ?`, type: "qcm", options: [r`$7$ points de pourcentage`, r`$12{,}96$ points de pourcentage`, r`$0{,}07$ point de pourcentage`, r`$7\,\%$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Évolution relative d'un taux de réussite`, prompt: r`Le taux de réussite à un examen est passé de $64\,\%$ à $72\,\%$. Quel est le taux d'évolution relatif de ce taux de réussite, exprimé en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 12.5 }, difficulty: 1 },
+    { title: r`Vrai ou faux : 10 points contre 10 pour cent en relatif`, prompt: r`Vrai ou faux : lorsqu'une proportion passe de $40\,\%$ à $50\,\%$, elle augmente de $10\,\%$ en relatif. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Taux de chômage : points de pourcentage ou pour cent ?`, prompt: r`Le taux de chômage d'un pays est passé de $9\,\%$ à $7{,}2\,\%$. Parmi les affirmations suivantes, laquelle est correcte ?`, type: "qcm", options: [r`Il a baissé de $20$ points de pourcentage, soit une baisse relative de $1{,}8\,\%$.`, r`Il a baissé de $1{,}8$ point de pourcentage, soit une baisse relative de $1{,}8\,\%$.`, r`Il a baissé de $1{,}8$ point de pourcentage, soit une baisse relative de $20\,\%$.`, r`Il a baissé de $1{,}8\,\%$, ce qui correspond à une baisse relative de $20$ points de pourcentage.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`De 18 pour cent à 45 pour cent : hausse relative`, prompt: r`En 2015, $18\,\%$ des élèves d'un lycée pratiquaient un sport en club. En 2020, cette proportion était de $45\,\%$. Quel est le taux d'évolution relatif de cette proportion, exprimé en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 150 }, difficulty: 2 },
+    { title: r`Un titre de journal trompeur sur les énergies renouvelables`, prompt: r`La part des énergies renouvelables dans la production d'électricité d'un pays est passée de $20\,\%$ à $17\,\%$. Un journal titre : « Les énergies renouvelables ont baissé de $3\,\%$ ». Quelle affirmation rectifie correctement ce titre ?`, type: "qcm", options: [r`La baisse est de $15$ points de pourcentage, ce qui correspond à une baisse relative de $3\,\%$.`, r`La baisse est de $3$ points de pourcentage, ce qui correspond à une baisse relative de $3\,\%$.`, r`Le titre est exact : la part des énergies renouvelables dans la production d'électricité a bien baissé de $3\,\%$ en relatif.`, r`La baisse est de $3$ points de pourcentage, ce qui correspond à une baisse relative de $15\,\%$.`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Analyser une hausse de 25 pour cent à 30 pour cent`, prompt: r`Dans un club, la proportion de filles est passée de $25\,\%$ à $30\,\%$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La proportion de filles a augmenté de $5$ points de pourcentage.`, r`La proportion de filles a augmenté de $5\,\%$ en relatif.`, r`Le taux d'évolution relatif de la proportion vaut $0{,}2$.`, r`La proportion de filles a augmenté de $20\,\%$ en relatif.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Retrouver la hausse relative à partir d'une hausse en points`, prompt: r`L'an dernier, le taux de réussite d'un lycée était de $75\,\%$. Cette année, il a augmenté de $6$ points de pourcentage. Quel est le taux d'évolution relatif de ce taux de réussite, exprimé en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 2 },
+    { title: r`Reconnaître des nombres qui peuvent être des proportions`, prompt: r`Une proportion est un nombre sans unité compris entre $0$ et $1$ (soit entre $0\,\%$ et $100\,\%$). Parmi les nombres suivants, lesquels peuvent être une proportion ?`, type: "multi", options: [r`$0{,}72$`, r`$1{,}15$`, r`$\dfrac{3}{4}$`, r`$105\,\%$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Abstention : deux évolutions successives d'une proportion`, prompt: r`Au premier tour d'une élection, le taux d'abstention était de $40\,\%$. Au second tour, il a augmenté de $6$ points de pourcentage. Pour le scrutin suivant, les instituts prévoient que ce taux d'abstention du second tour baissera de $25\,\%$ en relatif. Quel taux d'abstention est prévu pour ce scrutin suivant, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 34.5 }, difficulty: 3 },
+    { title: r`Même écart de 2 points, deux évolutions relatives différentes`, prompt: r`Lors de deux relevés successifs, la part du budget d'un ménage consacrée aux loisirs passe de $10\,\%$ à $8\,\%$, puis de $8\,\%$ à $10\,\%$. Parmi les affirmations suivantes, laquelle est correcte ?`, type: "qcm", options: [r`La baisse relative vaut $25\,\%$ et la hausse relative vaut $20\,\%$.`, r`La baisse relative vaut $20\,\%$ et la hausse relative vaut $25\,\%$.`, r`La baisse et la hausse relatives valent toutes deux $20\,\%$.`, r`La baisse et la hausse relatives valent toutes deux $25\,\%$.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Retrouver l'ancien taux à partir d'une hausse en points`, prompt: r`Cette année, le taux de réussite d'un collège est de $55\,\%$. Il a augmenté de $10$ points de pourcentage par rapport à l'an dernier. Quel est le taux d'évolution relatif de ce taux de réussite entre l'an dernier et cette année, en pourcentage ? Arrondir au centième.`, type: "numeric", answer: { type: "numeric", value: 22.22, tolerance: 0.005 }, difficulty: 3 },
+    { title: r`Taux d'évolution relatif d'une proportion passant de x pour cent à 60 pour cent`, prompt: r`Un taux de réussite passe de $x\,\%$ à $60\,\%$, où $x$ est un nombre réel tel que $0 < x < 60$. Exprimer le taux d'évolution relatif $t=\dfrac{p_2-p_1}{p_1}$ de cette proportion en fonction de $x$ (donner la valeur décimale de $t$, et non le pourcentage).`, type: "expression", answer: { type: "expression", expected: "(60-x)/x", variable: "x" }, difficulty: 4 },
+    { title: r`Pauvreté : baisse puis hausse relatives de 10 pour cent`, prompt: r`Dans un pays, la proportion de la population vivant sous le seuil de pauvreté était de $8\,\%$ en 2020. Entre 2020 et 2021, elle a baissé de $10\,\%$ en relatif. Entre 2021 et 2022, elle a augmenté de $10\,\%$ en relatif. De combien de points de pourcentage cette proportion a-t-elle baissé entre 2020 et 2022 ?`, type: "numeric", answer: { type: "numeric", value: 0.08 }, difficulty: 4 },
+    { title: r`Comparer deux lycées : même écart en points, évolutions relatives différentes`, prompt: r`Le taux de réussite au baccalauréat d'un lycée A est passé de $60\,\%$ à $69\,\%$ ; celui d'un lycée B est passé de $75\,\%$ à $84\,\%$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Les deux taux ont augmenté de $9$ points de pourcentage.`, r`Les deux taux ont augmenté de $9\,\%$ en relatif.`, r`La hausse relative du lycée A est de $15\,\%$.`, r`La hausse relative du lycée B est de $12\,\%$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Retrouver la proportion initiale grâce à la hausse relative`, prompt: r`Dans une entreprise, la proportion de salariés en télétravail a augmenté de $6$ points de pourcentage entre 2019 et 2022. Cette hausse correspond à une augmentation relative de $25\,\%$ de la proportion. Quelle était la proportion de salariés en télétravail en 2019, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 4 },
+    { title: r`Hausse en points puis baisse relative : retour à la proportion initiale`, prompt: r`Une proportion $p$, exprimée en pourcentage, augmente de $10$ points de pourcentage, puis diminue de $10\,\%$ en relatif. Après ces deux évolutions, elle retrouve exactement sa valeur initiale $p$. Quelle est cette proportion initiale $p$, en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 90 }, difficulty: 5 },
+    { title: r`Après une baisse relative de 20 pour cent, quelle hausse pour revenir ?`, prompt: r`Une proportion a baissé de $20\,\%$ en relatif. De quel pourcentage relatif doit-elle augmenter pour retrouver exactement sa valeur initiale ?`, type: "qcm", options: [r`$20\,\%$`, r`$16{,}7\,\%$`, r`$25\,\%$`, r`$40\,\%$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Synthèse : la part des ventes en ligne d'un commerçant`, prompt: r`La part des ventes réalisées en ligne par un commerçant est passée de $2{,}5\,\%$ à $3{,}2\,\%$ entre 2020 et 2023. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La part a augmenté de $0{,}7$ point de pourcentage.`, r`La part a augmenté de $0{,}7\,\%$ en relatif.`, r`Le taux d'évolution relatif de cette part est de $28\,\%$.`, r`Si la part augmentait encore de $0{,}7$ point l'année suivante, elle augmenterait de nouveau de $28\,\%$ en relatif.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
+    { title: r`Synthèse : chômage, hausse en points puis deux baisses relatives`, prompt: r`Le taux de chômage d'un pays était de $8\,\%$ au début de l'année 2020. En 2020, il a augmenté de $2$ points de pourcentage. En 2021, il a baissé de $10\,\%$ en relatif, puis en 2022 il a encore baissé de $10\,\%$ en relatif. De combien de points de pourcentage le taux de chômage a-t-il augmenté entre le début 2020 et la fin 2022 ?`, type: "numeric", answer: { type: "numeric", value: 0.1 }, difficulty: 6 },
+  ],
+  "2nde-pourcentages-p3-s1": [
+    { title: r`Comparer deux hausses en valeur absolue et en pourcentage`, prompt: r`L'article A coûte $80$ € et son prix augmente de $16$ €. L'article B coûte $500$ € et son prix augmente de $45$ €. Quelle affirmation est exacte ?`, type: "qcm", options: [r`B augmente le plus en valeur absolue et en pourcentage.`, r`A augmente le plus en valeur absolue, mais B le plus en pourcentage.`, r`B augmente le plus en valeur absolue, mais A le plus en pourcentage.`, r`A augmente le plus en valeur absolue et en pourcentage.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Taux d'évolution d'un abonnement`, prompt: r`Un abonnement coûte $150$ € par an. Son prix augmente de $18$ €. Quel est son taux d'évolution, exprimé en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 1 },
+    { title: r`Lire deux coefficients multiplicateurs globaux`, prompt: r`Deux évolutions portant sur la même grandeur de départ ont pour coefficients multiplicateurs globaux $CM_1 = 1{,}15$ et $CM_2 = 0{,}92$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`La première est une hausse globale et la seconde une baisse globale.`, r`Les deux évolutions sont des hausses globales.`, r`La première est une baisse globale et la seconde une hausse globale.`, r`Les deux évolutions sont des baisses globales.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Comparer deux coefficients globaux sur un même prix`, prompt: r`Deux magasins partent du même prix initial. Le premier applique un coefficient multiplicateur global de $1{,}18$, le second un coefficient global de $1{,}21$. Quel magasin obtient le prix final le plus élevé ? Répondre par « premier » ou par « second ».`, type: "short", answer: { type: "short", accepted: ["second", "le second"] }, difficulty: 1 },
+    { title: r`Deux hausses de 10 pour cent contre une hausse de 21 pour cent`, prompt: r`La population de la commune A augmente de $10\,\%$ puis encore de $10\,\%$. Celle de la commune B augmente une seule fois de $21\,\%$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`La population de A a davantage augmenté que celle de B.`, r`Les deux populations ont augmenté dans exactement la même proportion.`, r`La population de B a davantage augmenté que celle de A.`, r`On ne peut pas comparer les deux évolutions.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Taux global d'une population après deux hausses`, prompt: r`La population d'un village augmente de $8\,\%$ en 2024, puis de $15\,\%$ en 2025. Quel est le taux d'évolution global de cette population sur les deux années, exprimé en pourcentage ?`, type: "numeric", answer: { type: "numeric", value: 24.2 }, difficulty: 2 },
+    { title: r`Comparer deux stratégies de hausse`, prompt: r`Un même prix de départ subit soit l'évolution 1 (une hausse de $15\,\%$ suivie d'une hausse de $10\,\%$), soit l'évolution 2 (une hausse unique de $25\,\%$). Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`L'évolution 1 a pour coefficient multiplicateur global $1{,}265$.`, r`L'évolution 2 a pour coefficient multiplicateur global $1{,}25$.`, r`L'évolution 2 conduit au prix final le plus élevé.`, r`L'évolution 1 conduit au prix final le plus élevé.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Variation absolue et taux d'évolution`, prompt: r`Deux articles subissent une hausse : $+30$ € pour le premier, $+45$ € pour le second. Vrai ou faux : le premier article a nécessairement un taux d'évolution plus petit que le second. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Choisir la meilleure des trois offres`, prompt: r`Trois offres d'augmentation sont proposées sur un même prix de départ : l'offre A applique $+30\,\%$ puis $-10\,\%$, l'offre B applique deux hausses successives de $12\,\%$, l'offre C applique $+25\,\%$ puis $-2\,\%$. Quel est le taux d'évolution global, en pourcentage, de l'offre la plus avantageuse ?`, type: "numeric", answer: { type: "numeric", value: 25.44 }, difficulty: 3 },
+    { title: r`Deux entreprises, deux trajectoires`, prompt: r`En 2023, l'entreprise A réalise un chiffre d'affaires de $200\,000$ €. En 2024, il augmente de $20\,\%$, puis en 2025 il diminue de $10\,\%$. L'entreprise B a réalisé $150\,000$ € en 2023 et son chiffre d'affaires augmente de $8\,\%$ entre 2023 et 2025. Quelle affirmation est vraie ?`, type: "qcm", options: [r`L'entreprise B a connu la plus forte progression relative entre 2023 et 2025.`, r`L'entreprise A a connu la plus forte progression relative entre 2023 et 2025.`, r`On ne peut pas comparer les progressions relatives car les chiffres d'affaires de départ sont différents.`, r`Les deux entreprises ont connu la même progression relative, soit $8\,\%$.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Méthodes pour comparer deux évolutions`, prompt: r`À propos de la comparaison de deux évolutions, parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`On peut comparer les variations absolues lorsqu'elles sont exprimées dans la même unité.`, r`On peut comparer les taux d'évolution, qui sont des nombres sans unité.`, r`Pour comparer deux successions d'évolutions, on peut comparer les coefficients multiplicateurs globaux.`, r`Une variation absolue plus grande que celle d'une autre évolution donne toujours un taux d'évolution plus grand.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Retrouver les prix initiaux avant de comparer`, prompt: r`Un article A augmente de $18$ €, ce qui représente une hausse de $12\,\%$. Un article B augmente de $21$ €, ce qui représente une hausse de $7\,\%$. Quel est le prix initial, en euros, de l'article le plus cher ?`, type: "numeric", answer: { type: "numeric", value: 300 }, difficulty: 3 },
+    { title: r`Égaler deux évolutions globales`, prompt: r`Un prix subit une hausse de $25\,\%$, puis une baisse de $t\,\%$. Un autre prix, de même valeur initiale, subit une hausse unique de $10\,\%$. Quelle valeur de $t$, en pourcentage, rend les deux prix finaux égaux ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 4 },
+    { title: r`Comparer trois placements sur deux ans`, prompt: r`Trois placements proposent sur deux ans les évolutions suivantes : le placement A rapporte $8\,\%$ la première année puis $8\,\%$ la seconde ; le placement B rapporte $15\,\%$ puis $1\,\%$ ; le placement C rapporte $10\,\%$ puis $6\,\%$. Quel est le taux d'évolution global, en pourcentage, du placement le plus rentable ?`, type: "numeric", answer: { type: "numeric", value: 16.64 }, difficulty: 4 },
+    { title: r`Comparer deux actionnaires`, prompt: r`Deux actionnaires ont acheté le même jour une action au même prix. M. Martin revend la sienne après une hausse de $30\,\%$ puis une baisse de $15\,\%$. Mme Petit revend la sienne après une baisse de $10\,\%$ puis une hausse de $20\,\%$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Mme Petit obtient le meilleur résultat.`, r`M. Martin obtient le meilleur résultat, avec une hausse globale de $10{,}5\,\%$.`, r`Les deux actionnaires obtiennent le même résultat.`, r`M. Martin obtient le meilleur résultat, avec une hausse globale de $15\,\%$.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Comparer deux placements de 2 000 euros`, prompt: r`Deux frères ont placé chacun $2\,000$ €. L'aîné a obtenu une hausse de $18\,\%$ puis une baisse de $6\,\%$ ; le cadet a obtenu deux hausses successives de $6\,\%$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le coefficient multiplicateur global de l'aîné vaut $1{,}1092$.`, r`Le cadet obtient la plus grande somme finale.`, r`Les deux frères obtiennent exactement la même somme finale.`, r`L'écart entre les deux sommes finales est de $28{,}80$ €.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Dépasser une hausse unique de 20 pour cent`, prompt: r`Un premier placement est rémunéré à $5\,\%$ par an : chaque année, le capital est multiplié par $1{,}05$. Un second placement propose une hausse unique de $20\,\%$ au bout de la même période. Au bout de combien d'années complètes le premier placement dépasse-t-il pour la première fois le second ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Coefficient global d'une hausse et d'une baisse de x pour cent`, prompt: r`Un prix subit une hausse de $x\,\%$ suivie d'une baisse de $x\,\%$, où $x$ est un nombre réel strictement positif. Exprimer le coefficient multiplicateur global $CM(x)$ de cette double évolution en fonction de $x$, sous forme développée.`, type: "expression", answer: { type: "expression", expected: "1-x^2/10000" }, difficulty: 5 },
+    { title: r`Chiffres d'affaires de deux entreprises`, prompt: r`En 2023, l'entreprise A a réalisé un chiffre d'affaires de $250\,000$ €. En 2024, il a augmenté de $12\,\%$, puis en 2025 il a diminué de $5\,\%$. L'entreprise B a réalisé $280\,000$ € en 2023 ; son chiffre d'affaires a augmenté de $4\,\%$ en 2024 et encore de $4\,\%$ en 2025. 1. Calculer le chiffre d'affaires de chaque entreprise en 2025. 2. Comparer les taux d'évolution globaux des deux entreprises entre 2023 et 2025. 3. Quel est l'écart, en euros, entre les chiffres d'affaires des deux entreprises en 2025 ?`, type: "numeric", answer: { type: "numeric", value: 36848 }, difficulty: 6 },
+    { title: r`Deux formules de remise dans un magasin`, prompt: r`Un magasin vend un ordinateur portable $800$ €. Il propose deux formules : la formule A applique une remise de $15\,\%$, puis une remise de $5\,\%$ sur le prix déjà réduit ; la formule B applique une remise unique de $20\,\%$. 1. Calculer le prix payé avec chaque formule. 2. Quelle formule est la plus avantageuse pour l'acheteur ? 3. Quelle remise unique, en pourcentage, aurait donné exactement le même prix final que la formule A ?`, type: "numeric", answer: { type: "numeric", value: 19.25 }, difficulty: 6 },
+  ],
+  "2nde-pourcentages-p3-s2": [
+    { title: r`Calculer un indice base 100`, prompt: r`En 2019, une ville comptait $25\,000$ habitants. En 2023, elle en compte $27\,500$. En prenant 2019 comme année de référence, quel est l'indice de la population en 2023 ?`, type: "numeric", answer: { type: "numeric", value: 110 }, difficulty: 1 },
+    { title: r`Interpréter un indice base 100`, prompt: r`L'indice base 100 en 2015 d'un prix vaut $118$ en 2023. Quelle affirmation est exacte ?`, type: "qcm", options: [r`Le prix a augmenté de $18\,\%$ entre 2015 et 2023.`, r`Le prix a été multiplié par $118$ entre 2015 et 2023.`, r`Le prix a augmenté de $118\,\%$ entre 2015 et 2023.`, r`Le prix a baissé de $18\,\%$ entre 2015 et 2023.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Taux d'évolution entre deux indices`, prompt: r`Entre 2020 et 2023, l'indice d'un prix (base 100 en 2018) est passé de $140$ à $119$. Quel est le taux d'évolution du prix entre 2020 et 2023, exprimé en pourcentage ? (On donnera un nombre négatif pour une baisse.)`, type: "numeric", answer: { type: "numeric", value: -15 }, difficulty: 1 },
+    { title: r`Passer d'un indice au coefficient multiplicateur`, prompt: r`L'indice base 100 en 2016 d'un prix vaut $135$ en 2024. Par quel nombre faut-il multiplier le prix de 2016 pour obtenir celui de 2024 ?`, type: "qcm", options: [r`$0{,}35$`, r`$1{,}35$`, r`$1{,}135$`, r`$135$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Retrouver un chiffre d'affaires à partir de l'indice`, prompt: r`En 2019, le chiffre d'affaires d'une entreprise était de $48\,000$ € (indice 100 cette année-là). En 2022, l'indice base 100 en 2019 de son chiffre d'affaires vaut $115$. Quel est son chiffre d'affaires en 2022, en euros ?`, type: "numeric", answer: { type: "numeric", value: 55200 }, difficulty: 2 },
+    { title: r`Retrouver un prix de référence grâce à l'indice`, prompt: r`En 2023, un article coûte $65$ €. L'indice base 100 en 2020 de son prix vaut $130$ en 2023. Quel était le prix de l'article en 2020 ?`, type: "qcm", options: [r`$45$`, r`$84{,}5$`, r`$52$`, r`$50$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Indice après une hausse de 10 pour cent`, prompt: r`En 2021, l'indice base 100 en 2019 d'une grandeur vaut $130$. Entre 2021 et 2023, la grandeur augmente de $10\,\%$. Quel est son indice en 2023 (base 100 en 2019) ?`, type: "qcm", options: [r`$140$`, r`$118{,}2$`, r`$143$`, r`$157{,}3$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Analyser une chaîne de trois indices`, prompt: r`L'indice base 100 en 2017 d'une grandeur vaut $100$ en 2017, $150$ en 2018 et $120$ en 2019. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Entre 2018 et 2019, la grandeur a baissé de $30\,\%$.`, r`Entre 2018 et 2019, la grandeur a baissé de $20\,\%$.`, r`Entre 2017 et 2018, la grandeur a augmenté de $50\,\%$.`, r`Entre 2017 et 2019, la grandeur a augmenté de $20\,\%$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 2 },
+    { title: r`Composer deux indices de bases différentes`, prompt: r`Dans la base 100 en 2018, l'indice d'une grandeur vaut $120$ en 2019. Dans la base 100 en 2019, cette même grandeur a pour indice $115$ en 2021. Quel est le taux d'évolution global de la grandeur entre 2018 et 2021 ?`, type: "qcm", options: [r`$+35\,\%$`, r`$+15\,\%$`, r`$138\,\%$`, r`$+38\,\%$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Exprimer un taux global en fonction d'un taux`, prompt: r`L'indice base 100 en 2019 d'une grandeur vaut $125$ en 2021. Entre 2021 et 2023, la grandeur évolue d'un taux $x$ (en décimal : $x=0{,}1$ correspond à une hausse de $10\,\%$). Exprimer, en fonction de $x$, le taux d'évolution global (en décimal) de la grandeur entre 2019 et 2023.`, type: "expression", answer: { type: "expression", expected: "0.25+1.25*x", variable: "x" }, difficulty: 3 },
+    { title: r`Comparer deux entreprises aux bases différentes`, prompt: r`Le chiffre d'affaires de l'entreprise A a pour indice base 100 en 2018 : $120$ en 2020 et $132$ en 2022. Celui de l'entreprise B a pour indice base 100 en 2020 : $100$ en 2020 et $110$ en 2022. Entre 2020 et 2022 :`, type: "qcm", options: [r`A a progressé plus vite que B.`, r`B a progressé plus vite que A.`, r`A et B ont progressé au même rythme, de $10\,\%$ chacune.`, r`On ne peut pas comparer leurs évolutions, car leurs indices n'ont pas la même base.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Comparer deux évolutions en points de pourcentage`, prompt: r`L'indice base 100 en 2019 des prix de l'alimentation vaut $122$ en 2023. Pour les transports, l'indice base 100 en 2019 vaut $110$ en 2020, et l'indice base 100 en 2020 vaut $104$ en 2023. De combien de points de pourcentage le taux d'évolution des prix de l'alimentation entre 2019 et 2023 dépasse-t-il celui des transports entre 2019 et 2023 ?`, type: "numeric", answer: { type: "numeric", value: 7.6 }, difficulty: 3 },
+    { title: r`Taux annuel constant et indice global`, prompt: r`L'indice base 100 en 2018 d'une grandeur vaut $121$ en 2020. Entre 2018 et 2020, la grandeur a augmenté du même pourcentage chaque année. Quel est ce pourcentage annuel ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 4 },
+    { title: r`Hausse de 25 pour cent puis retour au niveau initial`, prompt: r`L'indice base 100 en 2019 d'une grandeur vaut $100$ en 2019, $125$ en 2020, puis $100$ en 2021. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Entre 2020 et 2021, la grandeur a baissé de $20\,\%$.`, r`Entre 2020 et 2021, la grandeur a baissé de $25\,\%$.`, r`Pour retrouver son niveau de 2020, la grandeur devrait ensuite augmenter de $25\,\%$.`, r`La hausse de 2019 à 2020 et la baisse de 2020 à 2021 ont des taux opposés.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Changement de base d'un indice`, prompt: r`Dans la base 100 en 2019, l'indice d'une grandeur vaut $140$ en 2023. Dans la base 100 en 2021, l'indice de cette même grandeur vaut $112$ en 2023. Quel est l'indice de la grandeur en 2021 dans la base 100 en 2019 ?`, type: "numeric", answer: { type: "numeric", value: 125 }, difficulty: 4 },
+    { title: r`Indice du chiffre d'affaires par salarié`, prompt: r`En 2018, une entreprise réalisait un chiffre d'affaires de $300\,000$ € avec $100$ salariés. En 2021, son chiffre d'affaires atteint $360\,000$ € avec $80$ salariés. Quel est l'indice base 100 en 2018 du chiffre d'affaires par salarié en 2021 ?`, type: "numeric", answer: { type: "numeric", value: 150 }, difficulty: 4 },
+    { title: r`Même taux de hausse puis de baisse`, prompt: r`Une grandeur subit une hausse de $x\,\%$ une première année, puis une baisse de $x\,\%$ l'année suivante, avec $x>0$. Son indice base 100 avant la première année vaut $100$ ; après les deux années, il vaut $96$. Quelle est la valeur de $x$ ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 5 },
+    { title: r`Deux hausses successives de taux t et 2t`, prompt: r`Une grandeur subit deux hausses annuelles successives : la première année de $t\,\%$, la seconde de $2t\,\%$, avec $t>0$. Son indice base 100 avant la première hausse vaut $100$ ; après les deux hausses, il vaut $132$. Quelle est la valeur de $t$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 5 },
+    { title: r`Synthèse sur les indices du train et du bus`, prompt: r`L'indice base 100 en 2019 du prix d'un billet de train vaut $100$ en 2019, $120$ en 2021 et $126$ en 2023. L'indice base 100 en 2021 du prix d'un billet de bus vaut $100$ en 2021 et $105$ en 2023. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Entre 2021 et 2023, le prix du billet de train a augmenté de $5\,\%$.`, r`Entre 2019 et 2023, le prix du billet de train a augmenté de $26\,\%$.`, r`Entre 2021 et 2023, le billet de train a augmenté plus vite que le billet de bus.`, r`On ne peut pas connaître l'évolution du prix du billet de bus entre 2019 et 2023.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Synthèse sur la recette par adhérent`, prompt: r`L'indice base 100 en 2019 de la recette d'une association vaut $125$ en 2021 et $130$ en 2023. L'indice base 100 en 2021 de son nombre d'adhérents vaut $100$ en 2021 et $104$ en 2023. Entre 2021 et 2023, la recette par adhérent a-t-elle augmenté ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 6 },
+  ],
+  "2nde-pourcentages-p3-s3": [
+    { title: r`Retrouver le prix de départ après une remise`, prompt: r`Après une remise de $20\,\%$, un article est affiché à $144$ €. Quel était son prix de départ, en euros ?`, type: "numeric", answer: { type: "numeric", value: 180 }, difficulty: 1 },
+    { title: r`Calculer un prix TTC`, prompt: r`Un article coûte $150$ € hors taxes. La TVA est de $20\,\%$. Quel est son prix TTC, en euros ?`, type: "qcm", options: [r`$180$ €`, r`$170$ €`, r`$120$ €`, r`$300$ €`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Prix initial après une remise de 30 pour cent`, prompt: r`Un article coûte $56$ € après une remise de $30\,\%$. Quel était son prix initial, en euros ?`, type: "numeric", answer: { type: "numeric", value: 80 }, difficulty: 1 },
+    { title: r`Effet d'une remise de 30 pour cent`, prompt: r`Vrai ou faux : une remise de $30\,\%$ sur un prix de $80$ € donne un prix final de $50$ €. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Prix TTC avec une TVA de 20 pour cent`, prompt: r`Un article est vendu $250$ € hors taxes, avec une TVA de $20\,\%$. Quel est son prix TTC, en euros ?`, type: "qcm", options: [r`$270$ €`, r`$300$ €`, r`$320$ €`, r`$305$ €`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Retrouver le prix avant remise`, prompt: r`Un commerçant affiche $126$ € après avoir accordé une remise de $30\,\%$. Quel était le prix de départ, en euros ?`, type: "numeric", answer: { type: "numeric", value: 180 }, difficulty: 2 },
+    { title: r`Retrouver le prix hors taxes`, prompt: r`Un article coûte $180$ € TTC. La TVA est de $20\,\%$. Quel est son prix hors taxes, en euros ?`, type: "numeric", answer: { type: "numeric", value: 150 }, difficulty: 2 },
+    { title: r`Remise et TVA`, prompt: r`Parmi les affirmations suivantes concernant les remises et les hausses en pourcentage, lesquelles sont vraies ?`, type: "multi", options: [r`Une remise de $20\,\%$ suivie d'une hausse de $20\,\%$ ramène au prix initial.`, r`Appliquer une remise de $20\,\%$ puis une TVA de $20\,\%$ revient à multiplier le prix par $0{,}96$.`, r`Une hausse de $20\,\%$ suivie d'une baisse de $20\,\%$ donne le même prix final qu'une baisse de $20\,\%$ suivie d'une hausse de $20\,\%$.`, r`Augmenter un prix de $20\,\%$ puis le baisser de $20\,\%$ redonne le prix de départ.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 2 },
+    { title: r`Prix hors taxes à partir du prix TTC`, prompt: r`Un article coûte $246$ € TTC, avec une TVA de $20\,\%$. Quel est son prix hors taxes, en euros ?`, type: "qcm", options: [r`$196{,}80$ €`, r`$200$ €`, r`$205$ €`, r`$225$ €`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Pourcentage de remise`, prompt: r`Le prix d'un article passe de $80$ € à $60$ €. Quel est le pourcentage de remise ?`, type: "numeric", answer: { type: "numeric", value: 25 }, difficulty: 3 },
+    { title: r`Hausse de 20 pour cent puis baisse de 20 pour cent`, prompt: r`Un commerçant augmente d'abord un prix de $20\,\%$, puis applique une remise de $20\,\%$ sur le nouveau prix. Par rapport au prix initial, le prix final est :`, type: "qcm", options: [r`inchangé`, r`inférieur de $20\,\%$`, r`supérieur de $4\,\%$`, r`inférieur de $4\,\%$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Deux remises successives`, prompt: r`Un article subit une remise de $10\,\%$, puis une remise de $20\,\%$ sur le prix déjà remisé. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La remise globale est de $28\,\%$.`, r`La remise globale est de $30\,\%$.`, r`Le prix final est $0{,}72$ fois le prix initial.`, r`Les deux remises donnent la même réduction qu'une remise unique de $28\,\%$ sur le prix initial.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Remise sur le prix HT puis TVA`, prompt: r`Un article coûte $120$ € hors taxes. Le commerçant applique une remise de $15\,\%$ sur le prix hors taxes, puis ajoute une TVA de $20\,\%$ sur le prix remisé. Quel est le prix TTC, en euros ?`, type: "numeric", answer: { type: "numeric", value: 122.4 }, difficulty: 4 },
+    { title: r`Prix initial avant une hausse`, prompt: r`Un article est affiché $90$ € après une hausse de $20\,\%$. Quel était son prix initial, en euros ?`, type: "qcm", options: [r`$70$ €`, r`$72$ €`, r`$75$ €`, r`$108$ €`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Montant de la TVA après remise`, prompt: r`Un article coûte $200$ € TTC avec une TVA de $20\,\%$. Le commerçant accorde une remise de $10\,\%$ sur le prix TTC. Quel est le montant de la TVA, en euros, sur le prix remisé ?`, type: "qcm", options: [r`$24$ €`, r`$30$ €`, r`$36$ €`, r`$40$ €`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Prix TTC en fonction du prix HT`, prompt: r`Un article coûte $x$ € hors taxes. Le commerçant applique une remise de $20\,\%$ sur le prix hors taxes, puis ajoute une TVA de $20\,\%$ sur le prix remisé. Exprimer le prix TTC en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "0.96*x", variable: "x" }, difficulty: 4 },
+    { title: r`Prix initial après deux remises`, prompt: r`Un article subit une remise de $15\,\%$, puis une remise supplémentaire de $10\,\%$ sur le prix déjà remisé. Il coûte maintenant $153$ €. Quel était son prix initial, en euros ?`, type: "numeric", answer: { type: "numeric", value: 200 }, difficulty: 5 },
+    { title: r`Pourcentage de remise pour atteindre un prix cible`, prompt: r`Le prix TTC d'un article est $186$ €. Le commerçant souhaite que le prix TTC après remise soit $155$ €. Quel pourcentage de remise sur le prix TTC doit-il appliquer ? Arrondir au dixième.`, type: "numeric", answer: { type: "numeric", value: 16.7, tolerance: 0.05 }, difficulty: 5 },
+    { title: r`Hausse et baisse de TVA`, prompt: r`Un article coûte $500$ € hors taxes. Son prix hors taxes augmente de $10\,\%$, puis le taux de TVA applicable passe de $20\,\%$ à $10\,\%$ et s'applique au nouveau prix hors taxes. Quel est le prix TTC final, en euros ?`, type: "numeric", answer: { type: "numeric", value: 605 }, difficulty: 6 },
+    { title: r`Synthèse : trois évolutions d'un cours`, prompt: r`Une action valait $80$ €. Elle baisse de $25\,\%$ lundi, puis augmente de $20\,\%$ mardi, puis baisse de $10\,\%$ mercredi. Quel est son cours final, en euros ?`, type: "numeric", answer: { type: "numeric", value: 64.8 }, difficulty: 6 },
+  ],
   "2nde-statistiques-p11-s1": [
     { title: r`Calculer $15\,\%$ d'une quantité`, prompt: r`Pour calculer $15\,\%$ d'une quantité $A$, on calcule :`, type: "qcm", options: [r`$A \times \frac{100}{15}$`, r`$A + \frac{15}{100}$`, r`$A \times \frac{15}{100}$`, r`$A \div \frac{15}{100}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`$20\,\%$ de $240$`, prompt: r`Calculer $20\,\%$ de $240$.`, type: "numeric", answer: { type: "numeric", value: 48 }, difficulty: 1 },
@@ -2223,6 +2377,1751 @@ L'indice est passé de $120$ à $150$, soit une augmentation de $150-120=30$ poi
 La hausse entre 2020 et 2022 est de $25\,\%$ et non de $30\,\%$. En effet, $30\,\%$ de $120$ vaudrait $36$ et donnerait un indice $156$, et non $150$. D est fausse. Les affirmations vraies sont A, B et C.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Entre 2020 et 2022, le prix a augmenté de $25\,\%$. », la proposition B : « L'indice a augmenté de $30$ points. » et la proposition C : « Entre 2020 et 2022, le taux d'évolution vaut $0.25$. ».`,
+  ],
+  "2nde-pourcentages-p2-s0": [
+    r`**Étape 1 — Associer à chaque évolution son coefficient multiplicateur.**
+Une hausse de $25\,\%$ donne $CM_1=1+0{,}25=1{,}25$ ; une baisse de $20\,\%$ donne $CM_2=1-0{,}20=0{,}80$ ; une hausse de $10\,\%$ donne $CM_3=1+0{,}10=1{,}10$.
+
+**Étape 2 — Multiplier les coefficients.**
+Le coefficient multiplicateur global est le produit des trois coefficients :
+$$CM_{\text{global}}=1{,}25\times0{,}80\times1{,}10=1\times1{,}10=1{,}1.$$
+
+**Étape 3 — Interpréter et vérifier.**
+Le taux d'évolution global vaut $1{,}1-1=0{,}1$, soit une hausse globale de $10\,\%$. Vérification sur un prix de $100$ € : $100\times1{,}25=125$, puis $125\times0{,}80=100$, puis $100\times1{,}10=110$. On obtient bien le coefficient $1{,}1$.
+
+> **Conclusion.** Le coefficient multiplicateur global est $\boxed{1.1}$.`,
+    r`**Étape 1 — Traduire les deux hausses en coefficients.**
+Une hausse de $20\,\%$ correspond à $CM_1=1{,}20$ et une hausse de $10\,\%$ à $CM_2=1{,}10$.
+
+**Étape 2 — Calculer le coefficient global puis le taux global.**
+$$CM_{\text{global}}=1{,}20\times1{,}10=1{,}32.$$
+Le taux d'évolution global est $t_{\text{global}}=1{,}32-1=0{,}32$, soit $32\,\%$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($30\,\%$) additionne les deux taux, ce qui est interdit. C ($132\,\%$) confond le coefficient multiplicateur $1{,}32$ avec un pourcentage. D ($22\,\%$) correspond à un produit erroné $1{,}20\times1{,}10=1{,}22$ au lieu de $1{,}32$. La bonne réponse est donc la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $32\,\%$ ».`,
+    r`**Étape 1 — Traduire les évolutions en coefficients.**
+La hausse de $20\,\%$ donne $CM_1=1+0{,}20=1{,}20$ et la baisse de $20\,\%$ donne $CM_2=1-0{,}20=0{,}80$.
+
+**Étape 2 — Calculer le coefficient global.**
+$$CM_{\text{global}}=1{,}20\times0{,}80=0{,}96.$$
+Le taux d'évolution global est $0{,}96-1=-0{,}04$, soit une baisse globale de $4\,\%$.
+
+**Étape 3 — Conclure sur l'affirmation.**
+Un prix de $100$ € devient $120$ € après la hausse, puis $120\times0{,}80=96$ € après la baisse : il ne retrouve pas sa valeur initiale. Les taux ne s'additionnent pas, car la baisse de $20\,\%$ s'applique au prix déjà augmenté.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Déterminer le coefficient multiplicateur global.**
+La hausse de $15\,\%$ donne $CM_1=1{,}15$ et la baisse de $25\,\%$ donne $CM_2=1-0{,}25=0{,}75$. Ainsi
+$$CM_{\text{global}}=1{,}15\times0{,}75=0{,}8625.$$
+
+**Étape 2 — Calculer le prix final.**
+Le prix initial est $400$ €, donc le prix final vaut
+$$V_f=400\times0{,}8625=345.$$
+
+**Étape 3 — Vérifier étape par étape.**
+$400\times1{,}15=460$ €, puis $460\times0{,}75=345$ €. Les deux méthodes donnent le même résultat : le prix final est bien $345$ €.
+
+> **Conclusion.** Le prix final est $\boxed{345}$ €.`,
+    r`**Étape 1 — Rappeler la règle de composition.**
+Pour des évolutions successives de coefficients $CM_1,\ldots,CM_n$, on a $CM_{\text{global}}=CM_1\times\cdots\times CM_n$, $V_n=V_0\times CM_{\text{global}}$ et $t_{\text{global}}=CM_{\text{global}}-1$.
+
+**Étape 2 — Analyser la proposition A et la proposition D.**
+A est vraie : le coefficient global est le produit des coefficients de chaque évolution. D est vraie aussi : $CM_{\text{global}}$ est le nombre par lequel on multiplie $V_0$ pour obtenir $V_n$, donc il ne dépend que de $V_0$ et de $V_n$.
+
+**Étape 3 — Réfuter B et C.**
+B est fausse : les taux ne s'additionnent jamais. Par exemple, deux hausses de $10\,\%$ donnent $1{,}10\times1{,}10=1{,}21$, soit $21\,\%$ et non $20\,\%$. C est fausse : la multiplication est commutative, donc permuter deux évolutions ne change pas le produit des coefficients, ni le coefficient global.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le coefficient multiplicateur global est le produit des coefficients multiplicateurs de chaque évolution. » et la proposition D : « Le coefficient multiplicateur global dépend uniquement de la valeur initiale et de la valeur finale. ».`,
+    r`**Étape 1 — Identifier une répétition d'évolutions identiques.**
+Chaque hausse de $10\,\%$ correspond au coefficient $CM=1+0{,}10=1{,}10$. Il y a $n=3$ évolutions identiques successives.
+
+**Étape 2 — Appliquer la formule de la puissance.**
+Le coefficient global est
+$$CM_{\text{global}}=CM^3=1{,}10^3.$$
+Or $1{,}10^2=1{,}21$ et $1{,}10^3=1{,}21\times1{,}10=1{,}331$.
+
+**Étape 3 — Interpréter.**
+Le taux d'évolution global est $1{,}331-1=0{,}331$, soit une hausse globale de $33{,}1\,\%$, et non de $30\,\%$.
+
+> **Conclusion.** Le coefficient multiplicateur global est $\boxed{1.331}$.`,
+    r`**Étape 1 — Écrire les trois coefficients.**
+La hausse de $10\,\%$ donne $CM_1=1{,}10$, la baisse de $10\,\%$ donne $CM_2=0{,}90$ et la dernière hausse donne $CM_3=1{,}10$.
+
+**Étape 2 — Calculer le coefficient global et le taux global.**
+$$CM_{\text{global}}=1{,}10\times0{,}90\times1{,}10=0{,}99\times1{,}10=1{,}089.$$
+Le taux d'évolution global est $1{,}089-1=0{,}089$, soit $+8{,}9\,\%$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($+10\,\%$) additionne les taux $10-10+10$. B ($-1\,\%$) oublie la dernière hausse : $1{,}10\times0{,}90=0{,}99$, soit $-1\,\%$. D ($+33{,}1\,\%$) correspond à trois hausses de $10\,\%$ ($1{,}10^3=1{,}331$). Seule la proposition C est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $+8{,}9\,\%$ ».`,
+    r`**Étape 1 — Traduire chaque évolution en coefficient.**
+Une hausse de $x\,\%$ correspond au coefficient $CM_1=1+\dfrac{x}{100}$. Une hausse de $50\,\%$ correspond à $CM_2=1+0{,}50=1{,}50$.
+
+**Étape 2 — Multiplier les deux coefficients.**
+Le coefficient multiplicateur global vaut
+$$CM_{\text{global}}=\left(1+\frac{x}{100}\right)\times1{,}5=1{,}5+\frac{1{,}5x}{100}=1{,}5+0{,}015x.$$
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=20$, le coefficient vaut $1{,}2\times1{,}5=1{,}8$ ; la formule donne $1{,}5+0{,}015\times20=1{,}5+0{,}3=1{,}8$. Les deux résultats coïncident.
+
+> **Conclusion.** Le coefficient multiplicateur global est $\boxed{1.5+0.015x}$.`,
+    r`**Étape 1 — Utiliser le développement du produit.**
+Pour deux taux $t_1$ et $t_2$, on a $CM_{\text{global}}=(1+t_1)(1+t_2)=1+t_1+t_2+t_1t_2$. Ici $t_1=0{,}20$ et $t_2=0{,}15$.
+
+**Étape 2 — Calculer le coefficient global.**
+$$CM_{\text{global}}=1+0{,}20+0{,}15+0{,}20\times0{,}15=1+0{,}20+0{,}15+0{,}03=1{,}38.$$
+On vérifie directement : $1{,}20\times1{,}15=1{,}38$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B oublie le terme croisé $t_1t_2$ et donne $1{,}35$, ce qui correspondrait à une hausse de $35\,\%$ au lieu de $38\,\%$. C ne garde que le terme croisé $0{,}03$. D multiplie $1{,}20$ par $0{,}15$ au lieu de $1{,}15$. La proposition A est la seule correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $1+0{,}20+0{,}15+0{,}20\times0{,}15$ ».`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+La hausse de $20\,\%$ donne $CM_1=1{,}20$ et la baisse de $10\,\%$ donne $CM_2=0{,}90$. Donc
+$$CM_{\text{global}}=1{,}20\times0{,}90=1{,}08.$$
+
+**Étape 2 — Isoler le prix initial.**
+Si $V_0$ est le prix initial, alors $V_f=V_0\times1{,}08=270$, donc
+$$V_0=\frac{270}{1{,}08}=250.$$
+
+**Étape 3 — Vérifier.**
+À partir de $250$ € : $250\times1{,}20=300$ €, puis $300\times0{,}90=270$ €. Le prix initial était bien $250$ €.
+
+> **Conclusion.** Le prix initial était $\boxed{250}$ €.`,
+    r`**Étape 1 — Traduire la hausse par un coefficient.**
+Une hausse de $60\,\%$ correspond à $CM_1=1+0{,}60=1{,}60$. Notons $CM_2$ le coefficient de la baisse cherchée.
+
+**Étape 2 — Écrire la condition de retour au prix initial.**
+Pour retrouver la valeur de départ, le coefficient global doit valoir $1$ :
+$$1{,}60\times CM_2=1 \quad\text{donc}\quad CM_2=\frac{1}{1{,}60}=0{,}625.$$
+
+**Étape 3 — En déduire le taux de baisse.**
+Le taux associé est $t_2=CM_2-1=0{,}625-1=-0{,}375$, soit une baisse de $37{,}5\,\%$. Vérification sur $100$ € : $100\times1{,}6=160$, puis $160\times0{,}625=100$. La baisse n'est donc pas de $60\,\%$, car elle porte sur le prix déjà augmenté.
+
+> **Conclusion.** La réponse est « 37,5 » : la baisse à appliquer est de $37{,}5\,\%$.`,
+    r`**Étape 1 — Reconnaître des évolutions identiques.**
+Chaque hausse annuelle de $5\,\%$ correspond au coefficient $CM=1+0{,}05=1{,}05$. Il y a $n=4$ évolutions identiques successives.
+
+**Étape 2 — Calculer le coefficient global.**
+$$CM_{\text{global}}=CM^4=1{,}05^4.$$
+On calcule par étapes : $1{,}05^2=1{,}1025$, puis
+$$1{,}05^4=1{,}1025^2=1{,}21550625.$$
+
+**Étape 3 — En déduire le taux global arrondi.**
+$t_{\text{global}}=1{,}21550625-1=0{,}21550625$, soit $21{,}550625\,\%$. Arrondi au centième, cela donne $21{,}55\,\%$. Attention : $4\times5=20$, donc une hausse de $20\,\%$ serait une erreur, car les taux ne s'additionnent pas.
+
+> **Conclusion.** Le taux d'évolution global est $\boxed{21.55}$ $\%$.`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+Les trois évolutions ont pour coefficients $1{,}20$, $0{,}75$ (baisse de $25\,\%$) et $1{,}10$. Donc
+$$CM_{\text{global}}=1{,}20\times0{,}75\times1{,}10=0{,}90\times1{,}10=0{,}99.$$
+La proposition A est vraie.
+
+**Étape 2 — Calculer le prix final.**
+Le prix initial est $200$ €, donc le prix final vaut $200\times0{,}99=198$ €. La proposition B est vraie.
+
+**Étape 3 — Analyser les deux dernières propositions.**
+Le taux global est $0{,}99-1=-0{,}01$, soit une baisse de $1\,\%$ : le prix final est inférieur au prix initial, donc D est fausse. La valeur $5\,\%$ de C vient de l'addition $20-25+10$, or les taux ne s'additionnent pas : C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le coefficient multiplicateur global vaut $0{,}99$. » et la proposition B : « Le prix final est de $198$ €. ».`,
+    r`**Étape 1 — Calculer le nouveau prix.**
+Après la hausse de $10\,\%$, le prix passe de $100$ € à $100\times1{,}10=110$ €. La hausse vaut bien $10$ €.
+
+**Étape 2 — Calculer le taux de baisse sur le nouveau prix.**
+Pour que la baisse vaille exactement $10$ €, elle doit représenter la fraction $\dfrac{10}{110}$ du prix de $110$ € :
+$$t=\frac{10}{110}=\frac{1}{11}\approx0{,}090909,$$
+soit environ $9{,}0909\,\%$.
+
+**Étape 3 — Arrondir et vérifier.**
+Arrondi au centième, le taux de baisse est $9{,}09\,\%$. Vérification : $110\times0{,}0909\approx9{,}999$, soit bien $10$ € à l'arrondi près. Le piège serait de répondre $10\,\%$, car $10\,\%$ de $110$ € vaut $11$ €.
+
+> **Conclusion.** Le taux de baisse à appliquer est $\boxed{9.09}$ $\%$.`,
+    r`**Étape 1 — Écrire les coefficients des trois évolutions.**
+Une hausse de $20\,\%$ donne $1{,}20$, une baisse de $20\,\%$ donne $0{,}80$, et la dernière hausse donne $1{,}20$.
+
+**Étape 2 — Calculer le coefficient global.**
+$$CM_{\text{global}}=1{,}20\times0{,}80\times1{,}20=0{,}96\times1{,}20=1{,}152.$$
+Le taux d'évolution global vaut $1{,}152-1=0{,}152$, soit $+15{,}2\,\%$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($+20\,\%$) additionne les taux $20-20+20$. B ($-4\,\%$) oublie la troisième évolution : $1{,}20\times0{,}80=0{,}96$, soit $-4\,\%$. C ($+16\,\%$) additionne par erreur $0{,}96$ et $0{,}20$ au lieu de multiplier. La seule réponse exacte est la proposition D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $+15{,}2\,\%$ ».`,
+    r`**Étape 1 — Calculer le coefficient des deux premières évolutions.**
+La hausse de $20\,\%$ donne $CM_1=1{,}20$ et la baisse de $25\,\%$ donne $CM_2=0{,}75$. Leur produit vaut
+$$CM_1\times CM_2=1{,}20\times0{,}75=0{,}9.$$
+
+**Étape 2 — Traduire la hausse globale et isoler la troisième évolution.**
+Le prix final dépasse le prix initial de $8\,\%$, donc $CM_{\text{global}}=1+0{,}08=1{,}08$. Si $c$ est le coefficient de la troisième évolution, alors
+$$0{,}9\times c=1{,}08 \quad\text{d'où}\quad c=\frac{1{,}08}{0{,}9}=1{,}2.$$
+
+**Étape 3 — En déduire le taux et vérifier.**
+Le taux de la troisième évolution est $c-1=1{,}2-1=0{,}2$, soit une hausse de $20\,\%$. Vérification sur $100$ € : $100\times1{,}20=120$, puis $120\times0{,}75=90$, puis $90\times1{,}20=108$, ce qui correspond bien à une hausse globale de $8\,\%$.
+
+> **Conclusion.** Le taux de la troisième évolution est $\boxed{20}$ $\%$.`,
+    r`**Étape 1 — Écrire les coefficients des deux évolutions.**
+Une hausse de taux $t$ correspond au coefficient $1+t$ ; une baisse de taux $t$, c'est-à-dire une évolution de taux $-t$, correspond au coefficient $1-t$.
+
+**Étape 2 — Développer le coefficient global.**
+$$CM_{\text{global}}=(1+t)(1-t)=1-t^2.$$
+Le taux d'évolution global est donc
+$$t_{\text{global}}=CM_{\text{global}}-1=(1-t^2)-1=-t^2.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($0$) revient à additionner les taux $t+(-t)=0$, ce qui est faux. B ($t^2$) est l'opposé du bon résultat : comme $1-t^2<1$, l'évolution globale est une baisse. D ($-2t$) surestime la baisse : pour $0<t<1$, on a $t^2<2t$, donc la baisse réelle $-t^2$ est moins forte que $-2t$. La proposition C est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $-t^2$ ».`,
+    r`**Étape 1 — Traduire les deux évolutions en coefficients.**
+Une hausse de $x\,\%$ correspond au coefficient $1+\dfrac{x}{100}$ et une baisse de $x\,\%$ au coefficient $1-\dfrac{x}{100}$.
+
+**Étape 2 — Calculer le coefficient global.**
+En utilisant l'identité remarquable $(a+b)(a-b)=a^2-b^2$ :
+$$CM_{\text{global}}=\left(1+\frac{x}{100}\right)\left(1-\frac{x}{100}\right)=1-\frac{x^2}{10000}=1-0{,}0001x^2.$$
+
+**Étape 3 — En déduire le taux global et vérifier.**
+Le taux d'évolution global vaut
+$$t_{\text{global}}=CM_{\text{global}}-1=-0{,}0001x^2.$$
+Pour $x=10$, on trouve $-0{,}0001\times100=-0{,}01$, soit une baisse de $1\,\%$ : c'est cohérent avec $1{,}1\times0{,}9=0{,}99$. Pour $x\neq0$, le taux global est toujours strictement négatif : la baisse l'emporte toujours sur la hausse.
+
+> **Conclusion.** Le taux d'évolution global est $\boxed{-0.0001x^2}$.`,
+    r`**Étape 1 — Calculer le coefficient global du placement A.**
+Le placement A rapporte $3\,\%$ puis $5\,\%$, donc
+$$CM_A=1{,}03\times1{,}05=1{,}0815.$$
+La proposition A est vraie (le taux global de A est $8{,}15\,\%$).
+
+**Étape 2 — Calculer le coefficient global du placement B.**
+Le placement B rapporte $4\,\%$ chaque année pendant deux ans, donc
+$$CM_B=1{,}04^2=1{,}0816.$$
+La proposition B est vraie (le taux global de B est $8{,}16\,\%$).
+
+**Étape 3 — Comparer les deux placements.**
+Comme $1{,}0816>1{,}0815$, le placement B rapporte légèrement plus que le placement A : D est vraie et C est fausse. Pour un capital de $1000$ €, B donne $1081{,}60$ € et A donne $1081{,}50$ €, soit $0{,}10$ € d'écart.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le coefficient multiplicateur global du placement A vaut $1{,}0815$. », la proposition B : « Le coefficient multiplicateur global du placement B vaut $1{,}0816$. » et la proposition D : « Le placement B est légèrement plus avantageux que le placement A. ».`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+La hausse de $20\,\%$ donne $CM_1=1{,}20$ et celle de $25\,\%$ donne $CM_2=1{,}25$. Ainsi
+$$CM_{\text{global}}=1{,}20\times1{,}25=1{,}5.$$
+
+**Étape 2 — Déterminer le coefficient de la baisse unique.**
+Pour ramener le prix à sa valeur initiale, il faut un coefficient $c$ tel que $1{,}5\times c=1$, donc
+$$c=\frac{1}{1{,}5}=\frac{2}{3}.$$
+
+**Étape 3 — En déduire le taux de baisse et arrondir.**
+Le taux de baisse est $1-\dfrac{2}{3}=\dfrac{1}{3}\approx0{,}333333$, soit environ $33{,}3333\,\%$. Arrondi au centième, cela donne $33{,}33\,\%$. Vérification sur $100$ € : $100\times1{,}2=120$, puis $120\times1{,}25=150$, et $150\times\left(1-\dfrac{1}{3}\right)=150\times\dfrac{2}{3}=100$.
+
+> **Conclusion.** Le taux de baisse unique est $\boxed{33.33}$ $\%$.`,
+  ],
+  "2nde-pourcentages-p2-s1": [
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+Entre 2020 et 2022, la population passe de $V_0=2\,500$ à $V_2=3\,600$. Le coefficient multiplicateur global vaut
+$$CM_{\text{global}}=\frac{V_2}{V_0}=\frac{3\,600}{2\,500}=1{,}44.$$
+
+**Étape 2 — Prendre la racine carrée.**
+L'évolution se fait en $n=2$ étapes, donc
+$$CM_{\text{moyen}}=\sqrt{CM_{\text{global}}}=\sqrt{1{,}44}=1{,}2.$$
+Le taux d'évolution annuel moyen est alors $t_{\text{moyen}}=1{,}2-1=0{,}2=20\,\%$.
+
+**Étape 3 — Éliminer les autres propositions et vérifier.**
+$44\,\%$ est le taux global (A) ; $22\,\%$ est la moitié de ce taux global (B) ; $10\,\%$ donnerait seulement $1{,}1^2=1{,}21$ (D). Vérification : $2\,500\times1{,}2^2=2\,500\times1{,}44=3\,600$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $20\,\%$ ».`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+Le chiffre d'affaires passe de $125\,000$ € à $216\,000$ € en trois ans, donc
+$$CM_{\text{global}}=\frac{216\,000}{125\,000}=1{,}728.$$
+
+**Étape 2 — Prendre la racine cubique.**
+L'évolution se fait en $n=3$ étapes :
+$$CM_{\text{moyen}}=\sqrt[3]{1{,}728}=1{,}2 \quad\text{car}\quad 1{,}2^3=1{,}728.$$
+Ainsi $t_{\text{moyen}}=1{,}2-1=0{,}2=20\,\%$.
+
+**Étape 3 — Vérifier.**
+$125\,000\times1{,}2^3=125\,000\times1{,}728=216\,000$. Le taux d'évolution annuel moyen est donc bien $20\,\%$.
+
+> **Conclusion.** Le taux d'évolution annuel moyen est $\boxed{20}$ %.`,
+    r`**Étape 1 — Calculer le taux d'évolution global.**
+Le prix passe de $100$ € à $121$ € en deux ans. Le coefficient multiplicateur global vaut $\frac{121}{100}=1{,}21$, donc le taux global est $21\,\%$. La moitié de ce taux vaut $10{,}5\,\%$.
+
+**Étape 2 — Calculer le taux d'évolution annuel moyen.**
+En $n=2$ étapes, $CM_{\text{moyen}}=\sqrt{1{,}21}=1{,}1$, donc $t_{\text{moyen}}=1{,}1-1=0{,}1=10\,\%$.
+
+**Étape 3 — Comparer.**
+On a $10\,\%<10{,}5\,\%$. Le taux moyen n'est pas la moitié du taux global : il faut prendre la racine carrée du coefficient multiplicateur, et non diviser le taux global par $2$.
+
+> **Conclusion.** Le taux d'évolution annuel moyen est « inférieur » à la moitié du taux d'évolution global.`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+La valeur passe de $20\,000$ € à $16\,200$ € en deux ans :
+$$CM_{\text{global}}=\frac{16\,200}{20\,000}=0{,}81.$$
+Le taux global est $0{,}81-1=-0{,}19=-19\,\%$.
+
+**Étape 2 — Prendre la racine carrée.**
+Comme $n=2$, $CM_{\text{moyen}}=\sqrt{0{,}81}=0{,}9$. Le coefficient est positif et inférieur à $1$, donc la valeur baisse en moyenne :
+$$t_{\text{moyen}}=0{,}9-1=-0{,}1=-10\,\%.$$
+
+**Étape 3 — Éliminer les autres propositions et vérifier.**
+$-19\,\%$ est le taux global (B) ; $-9{,}5\,\%$ est la moitié du taux global (C) ; $-5\,\%$ donnerait $0{,}95^2=0{,}9025$ (D). Vérification : $20\,000\times0{,}9^2=20\,000\times0{,}81=16\,200$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-10\,\%$ ».`,
+    r`**Étape 1 — Rappeler la définition du coefficient multiplicateur moyen.**
+Le coefficient multiplicateur moyen est l'unique nombre positif $CM_{\text{moyen}}$ tel que
+$$(CM_{\text{moyen}})^n=\frac{V_n}{V_0}=CM_{\text{global}}.$$
+La proposition A est donc vraie.
+
+**Étape 2 — Exprimer le taux moyen.**
+On en déduit $CM_{\text{moyen}}=\left(\frac{V_n}{V_0}\right)^{1/n}$, puis
+$$t_{\text{moyen}}=CM_{\text{moyen}}-1=\left(\frac{V_n}{V_0}\right)^{1/n}-1.$$
+La proposition B a oublié le $-1$ : elle est fausse.
+
+**Étape 3 — Examiner le cas $n=2$ et la baisse globale.**
+Pour $n=2$, $CM_{\text{moyen}}=\sqrt{\frac{V_2}{V_0}}$ : la proposition C est vraie. Si $V_n<V_0$, alors $CM_{\text{global}}<1$, donc sa racine $n$-ième est aussi inférieure à $1$ : la proposition D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(CM_{\text{moyen}})^n = \dfrac{V_n}{V_0}$ », la proposition C : « Pour $n=2$, $CM_{\text{moyen}} = \sqrt{\dfrac{V_2}{V_0}}$ » et la proposition D : « Si $V_n < V_0$, alors $CM_{\text{moyen}} < 1$ ».`,
+    r`**Étape 1 — Traduire le taux moyen en coefficient multiplicateur.**
+Un taux annuel moyen de $20\,\%$ correspond à un coefficient multiplicateur moyen de $1+0{,}20=1{,}20$ par an.
+
+**Étape 2 — Répéter ce coefficient pendant trois ans.**
+Sur trois ans, la valeur est multipliée par
+$$(CM_{\text{moyen}})^3=1{,}2^3=1{,}728.$$
+La valeur finale est donc
+$$V_3=50\times1{,}728=86{,}4.$$
+
+**Étape 3 — Interpréter.**
+Le taux moyen est le taux constant qui, répété trois fois, donne la même valeur finale que les trois évolutions réelles. L'action vaut donc $86{,}40$ € au bout de trois ans.
+
+> **Conclusion.** La valeur de l'action au bout de trois ans est $\boxed{86.4}$ €.`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+Une hausse de $15\,\%$ donne $CM_1=1{,}15$ et une hausse de $25\,\%$ donne $CM_2=1{,}25$. Comme les évolutions se composent par multiplication :
+$$CM_{\text{global}}=1{,}15\times1{,}25=1{,}4375.$$
+
+**Étape 2 — Prendre la racine carrée.**
+En $n=2$ étapes,
+$$CM_{\text{moyen}}=\sqrt{1{,}4375}\approx1{,}19896,$$
+donc $t_{\text{moyen}}\approx0{,}19896=19{,}896\,\%$.
+
+**Étape 3 — Arrondir et vérifier.**
+Au dixième de pourcentage, $t_{\text{moyen}}\approx19{,}9\,\%$. Vérification : $1{,}199^2\approx1{,}4376$. Attention, la moyenne arithmétique $\frac{15+25}{2}=20\,\%$ n'est pas le taux moyen.
+
+> **Conclusion.** Le taux d'évolution annuel moyen est $\boxed{19.9}$ %.`,
+    r`**Étape 1 — Exprimer le coefficient multiplicateur global.**
+Une hausse globale de $x\,\%$ en deux ans correspond au coefficient multiplicateur
+$$CM_{\text{global}}=1+\frac{x}{100}.$$
+
+**Étape 2 — Prendre la racine carrée.**
+L'évolution se fait en $n=2$ étapes, donc le coefficient multiplicateur moyen annuel est
+$$CM_{\text{moyen}}=\sqrt{CM_{\text{global}}}=\sqrt{1+\frac{x}{100}}.$$
+La condition $x>-100$ garantit $1+\frac{x}{100}>0$, donc la racine est bien définie.
+
+**Étape 3 — Vérification sur un exemple.**
+Pour $x=44$, on obtient $\sqrt{1+0{,}44}=\sqrt{1{,}44}=1{,}2$ : un taux moyen de $20\,\%$ par an, ce qui correspond bien à $+44\,\%$ en deux ans.
+
+> **Conclusion.** Le coefficient multiplicateur moyen annuel est $\boxed{\sqrt{1+x/100}}$.`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+On traduit chaque évolution par un coefficient : $1+0{,}20=1{,}2$ pour la hausse de $20\,\%$, $1-0{,}10=0{,}9$ pour la baisse de $10\,\%$ et $1+0{,}60=1{,}6$ pour la hausse de $60\,\%$. Ainsi
+$$CM_{\text{global}}=1{,}2\times0{,}9\times1{,}6=1{,}728.$$
+
+**Étape 2 — Prendre la racine cubique.**
+Il y a $n=3$ étapes, donc
+$$CM_{\text{moyen}}=\sqrt[3]{1{,}728}=1{,}2 \quad\text{car}\quad 1{,}2^3=1{,}728.$$
+Le taux moyen par étape vaut $t_{\text{moyen}}=1{,}2-1=0{,}2=20\,\%$.
+
+**Étape 3 — Éliminer les autres propositions.**
+$23{,}3\,\%$ est la moyenne arithmétique des taux $\frac{20-10+60}{3}$ (A) ; $24{,}3\,\%$ vient de $\frac{72{,}8}{3}$ (B) ; $72{,}8\,\%$ est le taux global (D). Aucune de ces valeurs n'est le taux moyen.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $20\,\%$ ».`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+Une hausse de $20\,\%$ donne $CM_1=1{,}2$ et une hausse de $5\,\%$ donne $CM_2=1{,}05$. Donc
+$$CM_{\text{global}}=1{,}2\times1{,}05=1{,}26,$$
+soit un taux d'évolution global de $26\,\%$. Les propositions A et D sont vraies.
+
+**Étape 2 — Calculer le taux d'évolution moyen.**
+En $n=2$ étapes, $CM_{\text{moyen}}=\sqrt{1{,}26}\approx1{,}1225$, d'où $t_{\text{moyen}}\approx12{,}25\,\%$.
+
+**Étape 3 — Comparer à $12{,}5\,\%$ et conclure.**
+$12{,}5\,\%$ est la moyenne arithmétique $\frac{20+5}{2}$ : la proposition B est fausse. On peut vérifier sans calculatrice que $1{,}125^2=1{,}265625>1{,}26$, donc $\sqrt{1{,}26}<1{,}125$, soit $t_{\text{moyen}}<12{,}5\,\%$ : la proposition C est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le coefficient multiplicateur global vaut $1{,}26$ », la proposition C : « Le taux d'évolution moyen annuel est strictement inférieur à $12{,}5\,\%$ » et la proposition D : « Le taux d'évolution global vaut $26\,\%$ ».`,
+    r`**Étape 1 — Traduire la hausse moyenne.**
+Une hausse moyenne de $10\,\%$ par an correspond à un coefficient multiplicateur moyen de $CM_{\text{moyen}}=1+0{,}10=1{,}1$. Sur trois ans, la population est donc multipliée par
+$$(CM_{\text{moyen}})^3=1{,}1^3=1{,}331.$$
+
+**Étape 2 — Retrouver l'effectif initial.**
+On note $V_0$ l'effectif trois ans plus tôt. On a $V_0\times1{,}331=1\,331$, donc
+$$V_0=\frac{1\,331}{1{,}331}=1\,000.$$
+
+**Étape 3 — Vérifier.**
+$1\,000\times1{,}1^3=1\,000\times1{,}331=1\,331$. L'entreprise comptait bien $1\,000$ salariés trois ans plus tôt.
+
+> **Conclusion.** L'entreprise comptait $\boxed{1000}$ salariés trois ans plus tôt.`,
+    r`**Étape 1 — Écrire le coefficient multiplicateur global.**
+Les deux évolutions successives ont pour coefficients $1+a$ et $1+b$. Le coefficient global vaut donc
+$$CM_{\text{global}}=(1+a)(1+b).$$
+
+**Étape 2 — Utiliser la définition du taux moyen.**
+Le taux moyen $t$ vérifie $(1+t)^2=CM_{\text{global}}$, c'est-à-dire $(1+t)^2=(1+a)(1+b)$ : la proposition D est vraie.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et B confondent taux moyen et moyenne arithmétique : avec $a=0{,}2$ et $b=0{,}4$, la moyenne vaut $30\,\%$ alors que $t=\sqrt{1{,}2\times1{,}4}-1=\sqrt{1{,}68}-1\approx29{,}6\,\%$, donc $t<30\,\%$. C utilise la moyenne des coefficients au lieu de leur produit. Enfin, si $a=b$, alors $t=a$, ce qui contredit B.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(1+t)^2 = (1+a)(1+b)$ ».`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+Une hausse de $20\,\%$ donne $CM_1=1{,}2$ et une baisse de $20\,\%$ donne $CM_2=0{,}8$. Ainsi
+$$CM_{\text{global}}=1{,}2\times0{,}8=0{,}96.$$
+Le prix a donc globalement baissé de $4\,\%$.
+
+**Étape 2 — Prendre la racine carrée.**
+Sur $n=2$ étapes,
+$$CM_{\text{moyen}}=\sqrt{0{,}96}\approx0{,}979796,$$
+donc $t_{\text{moyen}}\approx0{,}979796-1=-0{,}020204=-2{,}0204\,\%$.
+
+**Étape 3 — Arrondir et interpréter.**
+Au centième de pourcentage, $t_{\text{moyen}}\approx-2{,}02\,\%$. Le taux moyen est négatif : une hausse et une baisse du même taux ne se compensent pas, car la baisse s'applique à une valeur déjà augmentée.
+
+> **Conclusion.** Le taux d'évolution annuel moyen est $\boxed{-2.02}$ %.`,
+    r`**Étape 1 — Calculer le taux moyen du placement A.**
+En deux ans, le placement A est multiplié par $1{,}21$. Donc
+$$CM_{\text{moyen},A}=\sqrt{1{,}21}=1{,}1,$$
+soit un taux annuel moyen de $10\,\%$.
+
+**Étape 2 — Calculer le taux moyen du placement B.**
+Le placement B est multiplié par $1{,}10\times1{,}11=1{,}221$. Donc
+$$CM_{\text{moyen},B}=\sqrt{1{,}221}\approx1{,}10499,$$
+soit un taux annuel moyen d'environ $10{,}50\,\%$.
+
+**Étape 3 — Comparer et éliminer les autres propositions.**
+Comme $10{,}50\,\%>10\,\%$, le placement B a le meilleur taux moyen. A est fausse (mauvais placement), C attribue le taux de B à A, D additionne les taux ($10+11=21$) au lieu de multiplier les coefficients, ce qui est faux puisque $1{,}1\times1{,}11=1{,}221\neq1{,}21$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Le placement B, avec un taux moyen d'environ $10{,}50\,\%$ ».`,
+    r`**Étape 1 — Traduire la hausse moyenne.**
+Une hausse moyenne de $10\,\%$ par an correspond à $CM_{\text{moyen}}=1{,}1$. Après $n$ années, le prix est multiplié par $1{,}1^n$. On cherche le plus petit entier $n$ tel que $1{,}1^n>2$.
+
+**Étape 2 — Calculer les puissances successives.**
+On a $1{,}1^2=1{,}21$, puis $1{,}1^4=1{,}21^2=1{,}4641$, puis
+$$1{,}1^8=1{,}4641^2\approx2{,}1436>2.$$
+De plus $1{,}1^7=\frac{1{,}1^8}{1{,}1}\approx1{,}9487<2$.
+
+**Étape 3 — Conclure et éliminer les autres propositions.**
+Après $7$ ans le prix n'a pas encore doublé (A), après $8$ ans il a dépassé le double (B) : c'est la première fois. Les valeurs $9$ et $10$ (C et D) sont trop grandes.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $8$ ».`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+La première année, la grandeur est multipliée par $1+\frac{x}{100}$ ; la deuxième année, par $1+0{,}50=1{,}5$. Donc
+$$CM_{\text{global}}=\left(1+\frac{x}{100}\right)\times1{,}5.$$
+
+**Étape 2 — Prendre la racine carrée.**
+Sur $n=2$ étapes,
+$$CM_{\text{moyen}}=\sqrt{CM_{\text{global}}}=\sqrt{\left(1+\frac{x}{100}\right)\times1{,}5}.$$
+La condition $x>-100$ assure que $1+\frac{x}{100}>0$, donc que l'expression sous la racine est bien positive.
+
+**Étape 3 — Vérification sur un exemple.**
+Pour $x=0$, $CM_{\text{moyen}}=\sqrt{1{,}5}\approx1{,}225$, soit un taux moyen d'environ $22{,}5\,\%$ : deux hausses de $22{,}5\,\%$ environ équivalent à $0\,\%$ puis $50\,\%$.
+
+> **Conclusion.** Le coefficient multiplicateur moyen annuel est $\boxed{\sqrt{(1+x/100)\times 1.5}}$.`,
+    r`**Étape 1 — Traduire le taux moyen.**
+Un taux d'évolution annuel moyen de $20\,\%$ signifie que $CM_{\text{moyen}}=1{,}2$. Sur deux ans, le coefficient multiplicateur global vaut donc
+$$CM_{\text{global}}=(CM_{\text{moyen}})^2=1{,}2^2=1{,}44.$$
+Attention : cela correspond à un taux global de $44\,\%$, et non de $20\,\%$.
+
+**Étape 2 — Isoler la deuxième évolution.**
+La première année donne $CM_1=1+0{,}50=1{,}5$. Comme $CM_1\times CM_2=CM_{\text{global}}$,
+$$CM_2=\frac{1{,}44}{1{,}5}=0{,}96.$$
+Ainsi $t_2=0{,}96-1=-0{,}04=-4\,\%$.
+
+**Étape 3 — Vérifier.**
+$1{,}5\times0{,}96=1{,}44=1{,}2^2$. Le prix a bien augmenté de $50\,\%$ puis baissé de $4\,\%$.
+
+> **Conclusion.** Le taux d'évolution du prix la deuxième année a été de $\boxed{-4}$ %.`,
+    r`**Étape 1 — Traduire l'objectif.**
+Doubler le chiffre d'affaires signifie le multiplier par $2$ en $n=3$ ans. Le coefficient multiplicateur moyen annuel vérifie donc
+$$(CM_{\text{moyen}})^3=2.$$
+
+**Étape 2 — Prendre la racine cubique.**
+On obtient
+$$CM_{\text{moyen}}=\sqrt[3]{2}=2^{1/3}\approx1{,}259921.$$
+Le taux d'évolution annuel moyen vaut alors
+$$t_{\text{moyen}}\approx1{,}259921-1=0{,}259921\approx25{,}992\,\%.$$
+
+**Étape 3 — Arrondir et vérifier.**
+Au dixième de pourcentage, $t_{\text{moyen}}\approx26{,}0\,\%$. Vérification : $1{,}26^3=2{,}000376\approx2$. Une hausse de $33{,}3\,\%$ par an (soit $100\,\%$ divisé par $3$) serait excessive.
+
+> **Conclusion.** Le taux d'évolution annuel moyen à atteindre est d'environ $\boxed{26.0}$ %.`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+Les trois évolutions successives donnent
+$$CM_{\text{global}}=1{,}2\times1{,}5\times0{,}96=1{,}728.$$
+On vérifie le chiffre d'affaires de 2023 : $200\,000\times1{,}728=345\,600$ €, soit une hausse globale de $72{,}8\,\%$.
+
+**Étape 2 — Prendre la racine cubique.**
+Entre 2020 et 2023, il y a $n=3$ étapes :
+$$CM_{\text{moyen}}=\sqrt[3]{1{,}728}=1{,}2 \quad\text{car}\quad 1{,}2^3=1{,}728.$$
+
+**Étape 3 — En déduire le taux moyen et vérifier.**
+$t_{\text{moyen}}=1{,}2-1=0{,}2=20\,\%$. Vérification : $200\,000\times1{,}2^3=200\,000\times1{,}728=345\,600$. Attention, le taux global $72{,}8\,\%$ divisé par $3$ donne environ $24{,}3\,\%$, qui n'est pas le taux moyen.
+
+> **Conclusion.** Le taux d'évolution annuel moyen entre 2020 et 2023 est $\boxed{20}$ %.`,
+    r`**Étape 1 — Étudier le magasin A.**
+Le magasin A a globalement augmenté de $21\,\%$ en deux ans, donc $CM_{\text{global},A}=1{,}21$ et
+$$CM_{\text{moyen},A}=\sqrt{1{,}21}=1{,}1,$$
+soit un taux annuel moyen de $10\,\%$. La proposition A est vraie.
+
+**Étape 2 — Étudier le magasin B.**
+Le magasin B a été multiplié par $1{,}1\times1{,}1=1{,}21$, soit une hausse globale de $21\,\%$ : la proposition D est vraie. Son coefficient moyen vaut $\sqrt{1{,}21}=1{,}1$, donc son taux annuel moyen est aussi $10\,\%$ : la proposition B est vraie.
+
+**Étape 3 — Éliminer la proposition C.**
+Les deux magasins ont le même taux annuel moyen ($10\,\%$) et le même taux global ($21\,\%$). Comparer $21$ à $10$ n'a pas de sens ici : $21\,\%$ est un taux global sur deux ans, $10\,\%$ un taux annuel moyen.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le taux d'évolution annuel moyen de A est de $10\,\%$ », la proposition B : « Le taux d'évolution annuel moyen de B est de $10\,\%$ » et la proposition D : « Le taux d'évolution global de B entre 2021 et 2023 est de $21\,\%$ ».`,
+  ],
+  "2nde-pourcentages-p2-s2": [
+    r`**Étape 1 — Rappeler la définition.**
+Deux successions d'évolutions sont équivalentes lorsqu'elles ont le même coefficient multiplicateur global : appliquées à une même valeur de départ, elles conduisent à la même valeur finale. On compose les évolutions uniquement en multipliant leurs coefficients multiplicateurs, sans additionner les taux.
+
+**Étape 2 — Éliminer les autres propositions.**
+A est faux : le nombre d'étapes n'intervient pas dans l'équivalence. B est faux : les taux ne s'additionnent pas. Par exemple, une hausse de $20\,\%$ suivie d'une hausse de $10\,\%$ donne $1{,}2 \times 1{,}1 = 1{,}32$, soit $+32\,\%$ et non $20 + 10 = 30\,\%$. D est faux : deux successions équivalentes ne coïncident pas nécessairement étape par étape, seul le produit des coefficients compte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « elles ont le même coefficient multiplicateur global. »`,
+    r`**Étape 1 — Traduire les évolutions en coefficients.**
+La première hausse de $25\,\%$ donne $CM_1 = 1 + \dfrac{25}{100} = 1{,}25$. La hausse globale de $50\,\%$ donne $CM_{\text{global}} = 1 + \dfrac{50}{100} = 1{,}50$.
+
+**Étape 2 — Isoler le coefficient inconnu.**
+Les évolutions se composent par multiplication : $1{,}25 \times (1 + t_2) = 1{,}50$. Donc
+$$1 + t_2 = \frac{1{,}50}{1{,}25} = 1{,}2.$$
+
+**Étape 3 — En déduire le taux et vérifier.**
+On obtient $t_2 = 1{,}2 - 1 = 0{,}2$, soit $20\,\%$. Vérification : $1{,}25 \times 1{,}2 = 1{,}5$, ce qui correspond bien à une hausse globale de $50\,\%$. De plus $1 + t_2 = 1{,}2 > 0$ : le taux est acceptable.
+
+> **Conclusion.** Le taux de la seconde évolution est $\boxed{20}$ %.`,
+    r`**Étape 1 — Écrire les coefficients multiplicateurs.**
+Une hausse de $50\,\%$ correspond à $CM_1 = 1 + 0{,}50 = 1{,}50$. Une baisse de $20\,\%$ correspond à $CM_2 = 1 - 0{,}20 = 0{,}80$.
+
+**Étape 2 — Calculer le coefficient global.**
+$$CM_{\text{global}} = CM_1 \times CM_2 = 1{,}50 \times 0{,}80 = 1{,}20.$$
+Le taux d'évolution global vaut donc $t = 1{,}20 - 1 = 0{,}20$, soit une hausse de $20\,\%$.
+
+**Étape 3 — Éliminer les distracteurs.**
+La proposition A vient de l'addition $50 - 20 = 30$, qui est fausse car les taux ne s'additionnent pas. Les propositions B et C sont exclues puisque le coefficient global $1{,}20$ est supérieur à $1$ : le prix augmente globalement. Seule la hausse de $20\,\%$ est équivalente.
+
+> **Conclusion.** La bonne réponse est la proposition D : « une hausse de $20\,\%$ ».`,
+    r`**Étape 1 — Coefficient global.**
+Une hausse globale de $21\,\%$ correspond à $CM_{\text{global}} = 1 + \dfrac{21}{100} = 1{,}21$.
+
+**Étape 2 — Passer au coefficient annuel moyen.**
+Sur deux années, le coefficient annuel moyen $CM_{\text{moyen}}$ vérifie $CM_{\text{moyen}}^2 = 1{,}21$, donc
+$$CM_{\text{moyen}} = \sqrt{1{,}21} = 1{,}1,$$
+car un coefficient multiplicateur est toujours strictement positif et $1{,}1^2 = 1{,}21$.
+
+**Étape 3 — En déduire le taux moyen.**
+Le taux annuel moyen vaut $t_{\text{moyen}} = 1{,}1 - 1 = 0{,}1$, soit $10\,\%$ par an. On vérifie que $1{,}1 \times 1{,}1 = 1{,}21$. Il ne faut pas diviser le taux global par $2$ : $10{,}5\,\%$ par an donnerait $1{,}105^2 = 1{,}221025$, soit environ $22{,}1\,\%$ et non $21\,\%$.
+
+> **Conclusion.** Le taux d'évolution annuel moyen est $\boxed{10}$ %.`,
+    r`**Étape 1 — Coefficients connus.**
+La baisse de $25\,\%$ donne $CM_1 = 1 - 0{,}25 = 0{,}75$. La hausse globale de $20\,\%$ donne $CM_{\text{global}} = 1{,}20$.
+
+**Étape 2 — Résoudre l'équation des coefficients.**
+On a $0{,}75 \times (1 + t_2) = 1{,}20$, donc
+$$1 + t_2 = \frac{1{,}20}{0{,}75} = 1{,}6.$$
+
+**Étape 3 — Conclure et vérifier.**
+Ainsi $t_2 = 1{,}6 - 1 = 0{,}6$, soit une hausse de $60\,\%$. Vérification : $0{,}75 \times 1{,}6 = 1{,}20$. On a bien $1 + t_2 = 1{,}6 > 0$, donc le taux est acceptable. Attention, une simple hausse de $25\,\%$ ne compenserait pas la baisse ($0{,}75 \times 1{,}25 = 0{,}9375$) : la seconde évolution doit aussi produire la hausse globale de $20\,\%$.
+
+> **Conclusion.** Le taux de la seconde évolution est $\boxed{60}$ %.`,
+    r`**Étape 1 — Coefficient global.**
+Une hausse de $69\,\%$ en deux ans correspond à $CM_{\text{global}} = 1 + 0{,}69 = 1{,}69$.
+
+**Étape 2 — Calculer le coefficient annuel moyen.**
+Si le prix était multiplié chaque année par le même coefficient $CM_{\text{moyen}}$, alors $CM_{\text{moyen}}^2 = 1{,}69$. Comme un coefficient est strictement positif et que $1{,}3^2 = 1{,}69$, on a $CM_{\text{moyen}} = \sqrt{1{,}69} = 1{,}3$.
+
+**Étape 3 — En déduire le taux et conclure.**
+Le taux annuel moyen vaut $1{,}3 - 1 = 0{,}3$, soit $30\,\%$ par an, et non $34{,}5\,\%$. La méthode du vendeur revient à diviser le taux global par $2$ : or $1{,}345^2 = 1{,}809025 \neq 1{,}69$. L'affirmation est donc fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Coefficient global des deux hausses.**
+Chaque hausse de $12\,\%$ correspond au coefficient $1 + 0{,}12 = 1{,}12$. Pour deux hausses successives,
+$$CM_{\text{global}} = 1{,}12 \times 1{,}12 = 1{,}12^2 = 1{,}2544.$$
+
+**Étape 2 — Taux global.**
+Le taux d'évolution global vaut $t_{\text{global}} = 1{,}2544 - 1 = 0{,}2544$, soit une hausse de $25{,}44\,\%$.
+
+**Étape 3 — Calculer le dépassement.**
+Une hausse unique de $24\,\%$ donne un taux de $24\,\%$. L'écart vaut $25{,}44 - 24 = 1{,}44$ point de pourcentage. On retrouve le cours : pour $x > 0$, $(1+x)^2 = 1 + 2x + x^2 > 1 + 2x$. Ici $x = 0{,}12$, donc $x^2 = 0{,}0144$, soit $1{,}44$ point de pourcentage.
+
+> **Conclusion.** Le taux global dépasse la hausse unique de $24\,\%$ de $\boxed{1{,}44}$ point de pourcentage.`,
+    r`**Étape 1 — Coefficient de référence.**
+Une hausse unique de $44\,\%$ correspond au coefficient multiplicateur $CM = 1 + 0{,}44 = 1{,}44$. Une succession est équivalente si et seulement si son coefficient global vaut $1{,}44$.
+
+**Étape 2 — Calculer chaque coefficient global.**
+A : $1{,}20 \times 1{,}20 = 1{,}44$, donc A est équivalente.
+B : $1{,}10 \times 1{,}30 = 1{,}43 \neq 1{,}44$, donc B ne convient pas.
+C : $0{,}80 \times 1{,}80 = 1{,}44$, donc C est équivalente.
+D : $1{,}22 \times 1{,}22 = 1{,}4884 \neq 1{,}44$, donc D ne convient pas.
+
+**Étape 3 — Conclure.**
+Les seules successions équivalentes à une hausse de $44\,\%$ sont A et C. On remarque que $22 + 22 = 44$ ne suffit pas : les taux ne s'additionnent pas.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « une hausse de $20\,\%$ suivie d'une hausse de $20\,\%$ » et la proposition C : « une baisse de $20\,\%$ suivie d'une hausse de $80\,\%$ ».`,
+    r`**Étape 1 — Coefficient des deux premières évolutions.**
+La hausse de $20\,\%$ donne $1{,}20$ et la baisse de $10\,\%$ donne $0{,}90$. Leur produit vaut
+$$1{,}20 \times 0{,}90 = 1{,}08.$$
+
+**Étape 2 — Coefficient global visé.**
+La hausse globale de $62\,\%$ correspond à $CM_{\text{global}} = 1 + 0{,}62 = 1{,}62$.
+
+**Étape 3 — Isoler le coefficient inconnu.**
+On a $1{,}08 \times (1 + t_3) = 1{,}62$, donc
+$$1 + t_3 = \frac{1{,}62}{1{,}08} = 1{,}5.$$
+
+**Étape 4 — En déduire le taux et vérifier.**
+Ainsi $t_3 = 1{,}5 - 1 = 0{,}5$, soit une hausse de $50\,\%$. Vérification : $1{,}20 \times 0{,}90 \times 1{,}5 = 1{,}08 \times 1{,}5 = 1{,}62$, c'est-à-dire $+62\,\%$. On a bien $1 + t_3 = 1{,}5 > 0$.
+
+> **Conclusion.** Le taux de la troisième évolution est $\boxed{50}$ %.`,
+    r`**Étape 1 — Coefficients connus.**
+La hausse de $60\,\%$ donne $CM_1 = 1{,}60$. La baisse globale de $20\,\%$ donne $CM_{\text{global}} = 1 - 0{,}20 = 0{,}80$.
+
+**Étape 2 — Calculer le coefficient de la seconde évolution.**
+$$1 + t_2 = \frac{CM_{\text{global}}}{CM_1} = \frac{0{,}80}{1{,}60} = 0{,}5.$$
+Donc $t_2 = 0{,}5 - 1 = -0{,}5$, soit une baisse de $50\,\%$. Le coefficient $0{,}5$ est strictement positif : le taux est acceptable.
+
+**Étape 3 — Éliminer les distracteurs et vérifier.**
+A additionne les taux ($-20 - 60 = -80$) ; C utilise par erreur $1{,}80 / 1{,}60 = 1{,}125$, en confondant baisse et hausse globales ; D oublie le signe de la baisse. Vérification : $1{,}60 \times 0{,}5 = 0{,}80$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « une baisse de $50\,\%$ ».`,
+    r`**Étape 1 — Traduire l'hypothèse en coefficients.**
+La hausse de $20\,\%$ correspond à $CM_1 = 1 + 0{,}20 = 1{,}20$. Une baisse globale de $100\,\%$ correspondrait à $CM_{\text{global}} = 1 - 1 = 0$.
+
+**Étape 2 — Résoudre l'équation des coefficients.**
+On devrait avoir $1{,}20 \times (1 + t_2) = 0$, soit
+$$1 + t_2 = \frac{0}{1{,}20} = 0, \qquad \text{donc} \qquad t_2 = -1,$$
+c'est-à-dire une baisse de $100\,\%$ lors de la seconde évolution.
+
+**Étape 3 — Vérifier la condition de validité.**
+Un coefficient multiplicateur est toujours strictement positif : une baisse de $100\,\%$ donnerait un coefficient nul, ce qui n'est pas un taux d'évolution acceptable. La condition $1 + t_2 > 0$ n'est pas respectée.
+
+> **Conclusion.** Une telle évolution est impossible : la réponse est « non ».`,
+    r`**Étape 1 — Coefficient d'une hausse de taux x.**
+Le taux $x$ est ici un nombre décimal : une hausse de taux $x$ multiplie le prix par $1 + x$.
+
+**Étape 2 — Composer les deux hausses.**
+Après deux hausses successives de taux $x$, le coefficient multiplicateur global vaut $(1 + x)^2$. Le taux d'évolution global est donc
+$$t = (1 + x)^2 - 1.$$
+
+**Étape 3 — Développer et comparer.**
+On développe : $(1 + x)^2 = 1 + 2x + x^2$, donc $t = 1 + 2x + x^2 - 1 = 2x + x^2$. Comme $x > 0$, on a $x^2 > 0$, donc $2x + x^2 > 2x$ : deux hausses de $x$ dépassent toujours une hausse unique de $2x$. Exemple avec $x = 0{,}15$ : $t = 0{,}30 + 0{,}0225 = 0{,}3225$, soit $32{,}25\,\%$, au-delà de $30\,\%$.
+
+> **Conclusion.** Le taux d'évolution global s'écrit $\boxed{2x+x^2}$.`,
+    r`**Étape 1 — Traduire chaque évolution.**
+Une hausse de $x\,\%$ donne le coefficient $1 + \dfrac{x}{100}$ ; une baisse de $x\,\%$ donne le coefficient $1 - \dfrac{x}{100}$.
+
+**Étape 2 — Multiplier les coefficients.**
+Le coefficient global est
+$$CM_{\text{global}} = \left(1 + \frac{x}{100}\right)\left(1 - \frac{x}{100}\right).$$
+C'est une identité remarquable $(a+b)(a-b) = a^2 - b^2$ avec $a = 1$ et $b = \dfrac{x}{100}$.
+
+**Étape 3 — Développer et interpréter.**
+On obtient $CM_{\text{global}} = 1 - \dfrac{x^2}{10000}$. Comme $x^2 \ge 0$, ce coefficient est inférieur ou égal à $1$ : une hausse et une baisse du même taux ne se compensent jamais exactement, sauf pour $x = 0$. Par exemple, pour $x = 10$ : $1 - \dfrac{100}{10000} = 0{,}99$, soit une baisse globale de $1\,\%$.
+
+> **Conclusion.** Le coefficient multiplicateur global vaut $\boxed{1-x^2/10000}$.`,
+    r`**Étape 1 — Coefficient global.**
+Une hausse globale de $102{,}8\,\%$ correspond à $CM_{\text{global}} = 1 + 1{,}028 = 2{,}028$.
+
+**Étape 2 — Isoler les deux années identiques.**
+La première année donne le coefficient $1 + 0{,}20 = 1{,}20$. Les deux années suivantes donnent chacune le coefficient $1 + \dfrac{t}{100}$, donc
+$$\left(1 + \frac{t}{100}\right)^2 = \frac{2{,}028}{1{,}20} = 1{,}69.$$
+
+**Étape 3 — Prendre la racine carrée.**
+Comme $1{,}3^2 = 1{,}69$ et qu'un coefficient est strictement positif, $1 + \dfrac{t}{100} = \sqrt{1{,}69} = 1{,}3$. Donc $\dfrac{t}{100} = 0{,}3$, d'où $t = 30$.
+
+**Étape 4 — Vérifier.**
+$1{,}20 \times 1{,}3 \times 1{,}3 = 1{,}20 \times 1{,}69 = 2{,}028$, soit une hausse de $102{,}8\,\%$. Le taux cherché est bien $30\,\%$.
+
+> **Conclusion.** Le taux annuel $t$ est $\boxed{30}$ %.`,
+    r`**Étape 1 — Exprimer le coefficient global.**
+Une hausse de $x\,\%$ donne $1 + \dfrac{x}{100}$ et une baisse de $x\,\%$ donne $1 - \dfrac{x}{100}$. Le coefficient global vaut donc
+$$\left(1 + \frac{x}{100}\right)\left(1 - \frac{x}{100}\right) = 1 - \frac{x^2}{10000}.$$
+
+**Étape 2 — Traduire la baisse globale de 25 %.**
+La baisse globale de $25\,\%$ correspond au coefficient $1 - 0{,}25 = 0{,}75$. On obtient donc
+$$1 - \frac{x^2}{10000} = 0{,}75, \qquad \text{soit} \qquad \frac{x^2}{10000} = 0{,}25, \qquad x^2 = 2500.$$
+
+**Étape 3 — Résoudre et vérifier.**
+Comme $x > 0$, $x = \sqrt{2500} = 50$. Vérification : $1{,}50 \times 0{,}50 = 0{,}75$, soit une baisse globale de $25\,\%$. Avec $x = 25$, on aurait $1 - 625/10000 = 0{,}9375$ seulement.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $50$ ».`,
+    r`**Étape 1 — Vérifier A.**
+Deux hausses de $10\,\%$ donnent $1{,}10 \times 1{,}10 = 1{,}21$, soit un taux global de $1{,}21 - 1 = 0{,}21$, donc $21\,\%$. A est vraie.
+
+**Étape 2 — Vérifier B.**
+Une baisse de $50\,\%$ donne le coefficient $0{,}50$ et une hausse de $100\,\%$ donne le coefficient $2$. Le coefficient global vaut $0{,}50 \times 2 = 1$ : le prix revient à sa valeur initiale. B est vraie.
+
+**Étape 3 — Vérifier C.**
+$1{,}30 \times 0{,}70 = 0{,}91$, soit une baisse globale de $1 - 0{,}91 = 0{,}09$, donc $9\,\%$. C est vraie.
+
+**Étape 4 — Vérifier D.**
+$1{,}50 \times 0{,}50 = 0{,}75$ : le prix a baissé de $25\,\%$ et ne revient pas au prix initial. Il faudrait une hausse de coefficient $\dfrac{1}{0{,}75} = \dfrac{4}{3}$, soit environ $33{,}3\,\%$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Deux hausses successives de $10\,\%$ équivalent à une hausse unique de $21\,\%$. », la proposition B : « Une baisse de $50\,\%$ suivie d'une hausse de $100\,\%$ redonne le prix initial. » et la proposition C : « Une hausse de $30\,\%$ suivie d'une baisse de $30\,\%$ donne une baisse globale de $9\,\%$. ».`,
+    r`**Étape 1 — Coefficient de la hausse.**
+La hausse de $x\,\%$ multiplie le prix par $1 + \dfrac{x}{100}$.
+
+**Étape 2 — Écrire la condition de retour au prix initial.**
+Après la hausse puis la baisse de coefficient $k$, le prix est multiplié par $\left(1 + \dfrac{x}{100}\right) \times k$. Pour retrouver exactement le prix initial, ce produit doit valoir $1$ :
+$$\left(1 + \frac{x}{100}\right) \times k = 1.$$
+
+**Étape 3 — Isoler k et simplifier.**
+On a $k = \dfrac{1}{1 + \frac{x}{100}}$. En multipliant numérateur et dénominateur par $100$, on obtient $k = \dfrac{100}{100 + x}$. Comme $x > 0$, $0 < k < 1$ : c'est bien une baisse. Exemple avec $x = 25$ : $k = \dfrac{100}{125} = 0{,}8$, soit une baisse de $20\,\%$, et $1{,}25 \times 0{,}8 = 1$.
+
+> **Conclusion.** Le coefficient de la baisse est $\boxed{100/(100+x)}$.`,
+    r`**Étape 1 — Tester A et B.**
+Pour A : $1{,}20 \times 0{,}80 = 0{,}96$, le prix a globalement baissé de $4\,\%$ : A est fausse. Pour B : $1{,}25 \times 0{,}80 = 1$, le prix revient exactement à son prix initial : B est vraie.
+
+**Étape 2 — Tester C.**
+Une hausse de $36\,\%$ en deux ans donne $CM_{\text{global}} = 1{,}36$. Le coefficient annuel moyen est $\sqrt{1{,}36} \approx 1{,}166$, soit un taux d'environ $16{,}6\,\%$ et non $18\,\%$. En effet, $1{,}18^2 = 1{,}3924 \neq 1{,}36$. C est fausse.
+
+**Étape 3 — Tester D.**
+Une hausse de $44\,\%$ en deux ans donne $CM_{\text{moyen}} = \sqrt{1{,}44} = 1{,}2$, donc un taux annuel moyen de $20\,\%$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Si un prix augmente de $25\,\%$ puis baisse de $20\,\%$, il revient à son prix initial. » et la proposition D : « Si un prix augmente de $44\,\%$ en deux ans, son taux d'augmentation annuel moyen est de $20\,\%$. ».`,
+    r`**Étape 1 — Coefficient des deux premiers mois.**
+Janvier : $1 + 0{,}20 = 1{,}20$. Février : $1 - 0{,}10 = 0{,}90$. Leur produit vaut $1{,}20 \times 0{,}90 = 1{,}08$.
+
+**Étape 2 — Coefficient global du trimestre.**
+La hausse globale de $51{,}2\,\%$ correspond à $CM_{\text{global}} = 1 + 0{,}512 = 1{,}512$.
+
+**Étape 3 — Isoler mars.**
+On a $1{,}08 \times \left(1 + \dfrac{x}{100}\right) = 1{,}512$, donc
+$$1 + \frac{x}{100} = \frac{1{,}512}{1{,}08} = 1{,}4.$$
+
+**Étape 4 — Conclure et vérifier.**
+Ainsi $\dfrac{x}{100} = 0{,}4$, donc $x = 40$. Vérification : $1{,}20 \times 0{,}90 \times 1{,}40 = 1{,}08 \times 1{,}40 = 1{,}512$, soit $+51{,}2\,\%$. Le taux de mars est bien de $40\,\%$.
+
+> **Conclusion.** Le taux $x$ est $\boxed{40}$ %.`,
+    r`**Étape 1 — Coefficients annuels.**
+Première année : $1 + 0{,}50 = 1{,}50$. Deuxième année : $1 - 0{,}04 = 0{,}96$. Troisième année : $1 + 0{,}20 = 1{,}20$.
+
+**Étape 2 — Coefficient global sur trois ans.**
+$$CM_{\text{global}} = 1{,}50 \times 0{,}96 \times 1{,}20 = 1{,}44 \times 1{,}20 = 1{,}728.$$
+Le taux global est donc $72{,}8\,\%$.
+
+**Étape 3 — Calculer le coefficient annuel moyen.**
+Le coefficient annuel moyen vérifie $CM_{\text{moyen}}^3 = 1{,}728$. Or $1{,}2^3 = 1{,}44 \times 1{,}2 = 1{,}728$, donc $CM_{\text{moyen}} = 1{,}2$. Le taux annuel moyen vaut $1{,}2 - 1 = 0{,}2$, soit $20\,\%$.
+
+**Étape 4 — Éliminer les distracteurs.**
+A divise le taux global par $3$ ($72{,}8 \div 3 \approx 24{,}27\,\%$) et D fait la moyenne arithmétique des trois taux ($(50 - 4 + 20)/3 = 22\,\%$) : ces méthodes sont fausses. C confond taux global et taux moyen.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $20\,\%$ ».`,
+  ],
+  "2nde-pourcentages-p3-s0": [
+    r`**Étape 1 — Identifier les deux proportions.**
+Le taux de participation passe de $p_1 = 54\,\%$ à $p_2 = 61\,\%$. La variation en points de pourcentage est la différence $\Delta p = p_2 - p_1$.
+
+**Étape 2 — Calculer l'écart.**
+$$\Delta p = 61 - 54 = 7.$$
+Le taux de participation a donc augmenté de $7$ points de pourcentage.
+
+**Étape 3 — Écarter les distracteurs.**
+$12{,}96$ est l'évolution relative $\frac{7}{54} \approx 0{,}1296$, exprimée en pourcentage mais présentée à tort en points de pourcentage. $0{,}07$ est le quotient $\frac{7}{100}$. Enfin, $7\,\%$ confond points de pourcentage et pour cent relatif : l'évolution relative vaut environ $12{,}96\,\%$, pas $7\,\%$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $7$ points de pourcentage ».`,
+    r`**Étape 1 — Calculer l'écart en points de pourcentage.**
+$$\Delta p = 72 - 64 = 8.$$
+Le taux de réussite a augmenté de $8$ points de pourcentage.
+
+**Étape 2 — Appliquer la formule de l'évolution relative.**
+Pour une proportion qui passe de $p_1$ à $p_2$, le taux d'évolution relatif est $t = \frac{p_2-p_1}{p_1}$. Ici, la référence est la valeur de départ $64\,\%$ :
+$$t = \frac{72-64}{64} = \frac{8}{64} = 0{,}125.$$
+
+**Étape 3 — Exprimer en pourcentage et vérifier.**
+On multiplie par $100$ : $t = 12{,}5\,\%$. On vérifie que $64 \times (1 + 0{,}125) = 64 \times 1{,}125 = 72$.
+
+> **Conclusion.** Le taux d'évolution relatif est $\boxed{12.5}$ %.`,
+    r`**Étape 1 — Calculer l'écart en points de pourcentage.**
+$$50 - 40 = 10.$$
+La proportion augmente donc de $10$ points de pourcentage.
+
+**Étape 2 — Calculer l'évolution relative.**
+La référence est la proportion initiale $40\,\%$ :
+$$t = \frac{50-40}{40} = \frac{10}{40} = 0{,}25 = 25\,\%.$$
+La hausse relative est de $25\,\%$, et non de $10\,\%$.
+
+**Étape 3 — Interpréter l'erreur.**
+L'affirmation remplace les points de pourcentage par des pour cent relatifs : $+10$ points de pourcentage ne signifie pas $+10\,\%$ en relatif, car les deux nombres ne se rapportent pas à la même référence.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Calculer la baisse en points de pourcentage.**
+$$\Delta p = 7{,}2 - 9 = -1{,}8.$$
+Le taux de chômage a baissé de $1{,}8$ point de pourcentage : cette variation s'exprime en points.
+
+**Étape 2 — Calculer la baisse relative.**
+$$t = \frac{7{,}2-9}{9} = \frac{-1{,}8}{9} = -0{,}2 = -20\,\%.$$
+La baisse relative est donc de $20\,\%$ : la proposition C est correcte.
+
+**Étape 3 — Écarter les autres propositions.**
+A inverse les deux nombres ($20$ et $1{,}8$) ; B et D oublient de diviser par la valeur initiale $9$ et confondent points de pourcentage et pour cent relatif.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Il a baissé de $1{,}8$ point de pourcentage, soit une baisse relative de $20\,\%$. ».`,
+    r`**Étape 1 — Calculer l'écart en points de pourcentage.**
+$$\Delta p = 45 - 18 = 27.$$
+La proportion a augmenté de $27$ points de pourcentage entre 2015 et 2020.
+
+**Étape 2 — Diviser par la valeur initiale.**
+Le taux d'évolution relatif se rapporte à la proportion de départ $18\,\%$ :
+$$t = \frac{45-18}{18} = \frac{27}{18} = 1{,}5.$$
+
+**Étape 3 — Exprimer en pourcentage et vérifier.**
+$t = 1{,}5$ correspond à $1{,}5 \times 100 = 150\,\%$. On vérifie que $18 \times (1 + 1{,}5) = 18 \times 2{,}5 = 45$. La proportion a été multipliée par $2{,}5$, soit une hausse relative de $150\,\%$.
+
+> **Conclusion.** Le taux d'évolution relatif est $\boxed{150}$ %.`,
+    r`**Étape 1 — Calculer la baisse en points de pourcentage.**
+$$\Delta p = 17 - 20 = -3.$$
+La part a baissé de $3$ points de pourcentage. Le journaliste a donc lu cette variation en points comme un pourcentage.
+
+**Étape 2 — Calculer la baisse relative.**
+$$t = \frac{17-20}{20} = \frac{-3}{20} = -0{,}15 = -15\,\%.$$
+La baisse relative est de $15\,\%$ : la proposition D est correcte.
+
+**Étape 3 — Écarter les autres propositions.**
+A inverse les rôles de $3$ et $15$ ; B et C confondent $3$ points de pourcentage avec $3\,\%$ en relatif.
+
+> **Conclusion.** La bonne réponse est la proposition D : « La baisse est de $3$ points de pourcentage, ce qui correspond à une baisse relative de $15\,\%$. ».`,
+    r`**Étape 1 — Calculer la variation en points.**
+$$30 - 25 = 5.$$
+La proportion a augmenté de $5$ points de pourcentage : A est vraie.
+
+**Étape 2 — Calculer le taux d'évolution relatif.**
+$$t = \frac{30-25}{25} = \frac{5}{25} = 0{,}2.$$
+Le taux relatif vaut $0{,}2$, soit $20\,\%$ : C et D sont vraies.
+
+**Étape 3 — Réfuter B.**
+L'augmentation relative est de $20\,\%$ et non de $5\,\%$ : B confond points de pourcentage et pour cent relatif, elle est fausse. Les affirmations vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La proportion de filles a augmenté de $5$ points de pourcentage. », la proposition C : « Le taux d'évolution relatif de la proportion vaut $0{,}2$. » et la proposition D : « La proportion de filles a augmenté de $20\,\%$ en relatif. ».`,
+    r`**Étape 1 — Calculer le nouveau taux de réussite.**
+Une hausse de $6$ points de pourcentage donne
+$$p_2 = 75 + 6 = 81,$$
+soit un taux de réussite de $81\,\%$ cette année.
+
+**Étape 2 — Calculer l'évolution relative.**
+La référence est le taux initial $75\,\%$ :
+$$t = \frac{81-75}{75} = \frac{6}{75} = 0{,}08.$$
+
+**Étape 3 — Exprimer en pourcentage.**
+$t = 0{,}08 = 8\,\%$. Attention : la hausse est de $6$ points de pourcentage, mais de $8\,\%$ en relatif ; les deux nombres ne mesurent pas la même chose.
+
+> **Conclusion.** Le taux d'évolution relatif est $\boxed{8}$ %.`,
+    r`**Étape 1 — Rappeler la définition d'une proportion.**
+Une proportion est un nombre sans unité compris entre $0$ et $1$, ou de façon équivalente un pourcentage compris entre $0\,\%$ et $100\,\%$. Un pourcentage supérieur à $100\,\%$ correspond donc à un nombre supérieur à $1$.
+
+**Étape 2 — Tester chaque nombre.**
+$0{,}72$ est compris entre $0$ et $1$ : c'est une proportion possible (A). $1{,}15$ est supérieur à $1$ : ce n'est pas une proportion (B). $\frac{3}{4} = 0{,}75$ est compris entre $0$ et $1$ : c'est une proportion possible (C). $105\,\% = 1{,}05$ est supérieur à $1$ : ce n'est pas une proportion (D).
+
+**Étape 3 — Conclure.**
+Seuls $0{,}72$ et $\frac{3}{4}$ peuvent être des proportions. Les nombres $1{,}15$ et $105\,\%$ peuvent être des taux d'évolution, mais pas des proportions.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $0{,}72$ » et la proposition C : « $\dfrac{3}{4}$ ».`,
+    r`**Étape 1 — Calculer le taux d'abstention du second tour.**
+Une hausse de $6$ points de pourcentage donne
+$$40 + 6 = 46,$$
+soit un taux d'abstention de $46\,\%$ au second tour.
+
+**Étape 2 — Appliquer la baisse relative de $25\,\%$.**
+Une baisse de $25\,\%$ en relatif correspond au coefficient multiplicateur $1 - 0{,}25 = 0{,}75$. Le taux prévu vaut
+$$46 \times 0{,}75 = 34{,}5,$$
+soit $34{,}5\,\%$.
+
+**Étape 3 — Vérifier et interpréter.**
+La baisse relative est calculée à partir du taux du second tour : $46 - 34{,}5 = 11{,}5$ points, et $\frac{11{,}5}{46} = 0{,}25 = 25\,\%$. Le taux prévu est bien $34{,}5\,\%$.
+
+> **Conclusion.** Le taux d'abstention prévu est $\boxed{34.5}$ %.`,
+    r`**Étape 1 — Calculer la baisse relative.**
+De $10\,\%$ à $8\,\%$, l'écart est de $-2$ points et la référence est $10\,\%$ :
+$$t_{\text{baisse}} = \frac{8-10}{10} = -0{,}2 = -20\,\%.$$
+
+**Étape 2 — Calculer la hausse relative.**
+De $8\,\%$ à $10\,\%$, l'écart est de $+2$ points mais la référence devient $8\,\%$ :
+$$t_{\text{hausse}} = \frac{10-8}{8} = 0{,}25 = 25\,\%.$$
+
+**Étape 3 — Comparer et choisir.**
+Les deux variations valent $2$ points de pourcentage, mais les évolutions relatives diffèrent car la valeur de référence n'est pas la même : $-20\,\%$ puis $+25\,\%$. La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « La baisse relative vaut $20\,\%$ et la hausse relative vaut $25\,\%$. ».`,
+    r`**Étape 1 — Retrouver le taux de l'an dernier.**
+Le taux a augmenté de $10$ points pour atteindre $55\,\%$, donc il valait
+$$55 - 10 = 45\,\%,$$
+soit $p_1 = 45\,\%$.
+
+**Étape 2 — Calculer le taux d'évolution relatif.**
+$$t = \frac{55-45}{45} = \frac{10}{45} = \frac{2}{9} \approx 0{,}2222.$$
+
+**Étape 3 — Exprimer en pourcentage et arrondir.**
+$t \approx 22{,}222\,\%$. Arrondi au centième, le taux d'évolution relatif est $22{,}22\,\%$. On vérifie que $45 \times 1{,}2222 \approx 55$.
+
+> **Conclusion.** Le taux d'évolution relatif, arrondi au centième, est $\boxed{22.22}$ %.`,
+    r`**Étape 1 — Identifier $p_1$ et $p_2$.**
+La proportion initiale est $p_1 = x\,\%$ et la proportion finale est $p_2 = 60\,\%$. Les pour cent se simplifient dans le quotient : on peut travailler avec les nombres $x$ et $60$.
+
+**Étape 2 — Appliquer la formule du taux d'évolution relatif.**
+$$t = \frac{p_2-p_1}{p_1} = \frac{60-x}{x}.$$
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x = 40$, la formule donne $\frac{60-40}{40} = \frac{20}{40} = 0{,}5$, soit une hausse relative de $50\,\%$ : en passant de $40\,\%$ à $60\,\%$, on gagne $20$ points, et $\frac{20}{40} = 0{,}5$. La formule est cohérente. On peut aussi écrire $t = \frac{60}{x} - 1$.
+
+> **Conclusion.** Le taux d'évolution relatif est $\boxed{(60-x)/x}$.`,
+    r`**Étape 1 — Calculer la proportion en 2021.**
+Une baisse de $10\,\%$ en relatif correspond à un coefficient multiplicateur de $1 - 0{,}10 = 0{,}90$ :
+$$8 \times 0{,}90 = 7{,}2.$$
+En 2021, la proportion vaut $7{,}2\,\%$.
+
+**Étape 2 — Calculer la proportion en 2022.**
+Une hausse de $10\,\%$ en relatif correspond à un coefficient de $1 + 0{,}10 = 1{,}10$ :
+$$7{,}2 \times 1{,}10 = 7{,}92.$$
+En 2022, la proportion vaut $7{,}92\,\%$.
+
+**Étape 3 — Calculer la baisse en points de pourcentage.**
+$$8 - 7{,}92 = 0{,}08.$$
+La proportion n'est pas revenue à $8\,\%$ : elle a baissé de $0{,}08$ point de pourcentage entre 2020 et 2022, ce qui correspond à une baisse relative de $\frac{0{,}08}{8} = 1\,\%$.
+
+> **Conclusion.** La proportion a baissé de $\boxed{0.08}$ point de pourcentage entre 2020 et 2022.`,
+    r`**Étape 1 — Calculer les écarts en points.**
+Lycée A : $69 - 60 = 9$ points. Lycée B : $84 - 75 = 9$ points. Les deux taux ont donc augmenté de $9$ points de pourcentage : A est vraie.
+
+**Étape 2 — Calculer les évolutions relatives.**
+Lycée A : $\frac{69-60}{60} = \frac{9}{60} = 0{,}15 = 15\,\%$. Lycée B : $\frac{84-75}{75} = \frac{9}{75} = 0{,}12 = 12\,\%$. C et D sont vraies.
+
+**Étape 3 — Réfuter B.**
+Les deux hausses relatives valent $15\,\%$ et $12\,\%$, et non $9\,\%$ : B confond points de pourcentage et pour cent relatif. Les affirmations vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Les deux taux ont augmenté de $9$ points de pourcentage. », la proposition C : « La hausse relative du lycée A est de $15\,\%$. » et la proposition D : « La hausse relative du lycée B est de $12\,\%$. ».`,
+    r`**Étape 1 — Traduire l'énoncé en équation.**
+Notons $p$ la proportion en 2019, exprimée en pourcentage. La hausse de $6$ points donne une proportion finale $p + 6$. L'augmentation relative de $25\,\%$ signifie que l'écart de $6$ points représente $25\,\%$ de la proportion initiale :
+$$0{,}25 \times p = 6.$$
+
+**Étape 2 — Résoudre l'équation.**
+$$p = \frac{6}{0{,}25} = 6 \times 4 = 24.$$
+La proportion initiale était donc de $24\,\%$.
+
+**Étape 3 — Vérifier.**
+En 2019 : $24\,\%$. En 2022 : $24 + 6 = 30\,\%$. La hausse relative vaut $\frac{30-24}{24} = \frac{6}{24} = 0{,}25 = 25\,\%$, ce qui correspond bien à l'énoncé.
+
+> **Conclusion.** La proportion de salariés en télétravail en 2019 était de $\boxed{24}$ %.`,
+    r`**Étape 1 — Exprimer la proportion après la hausse en points.**
+La proportion initiale est $p\,\%$ (avec $0 \le p \le 90$ pour que $p+10 \le 100$). Après une hausse de $10$ points de pourcentage, elle vaut $(p + 10)\,\%$.
+
+**Étape 2 — Appliquer la baisse relative de $10\,\%$.**
+Une baisse de $10\,\%$ en relatif revient à multiplier par $1 - 0{,}10 = 0{,}90$. La proportion finale est donc
+$$0{,}90 \times (p + 10) \quad\text{(en pourcentage)}.$$
+
+**Étape 3 — Traduire le retour à la valeur initiale.**
+La proportion finale est égale à $p$, donc
+$$0{,}90(p + 10) = p \iff 0{,}90p + 9 = p \iff 9 = 0{,}10p \iff p = 90.$$
+
+**Étape 4 — Vérifier.**
+Pour $p = 90$ : $90\,\%$ augmente de $10$ points et devient $100\,\%$, puis baisse de $10\,\%$ en relatif : $100 \times 0{,}90 = 90\,\%$. On retrouve bien la proportion initiale.
+
+> **Conclusion.** La proportion initiale est $p = \boxed{90}$ %.`,
+    r`**Étape 1 — Modéliser la baisse par un coefficient multiplicateur.**
+Baisser de $20\,\%$ en relatif revient à multiplier la proportion par
+$$1 - 0{,}20 = 0{,}80.$$
+Si la proportion initiale vaut $p$, la proportion après baisse vaut $0{,}80\,p$.
+
+**Étape 2 — Chercher le coefficient de la hausse inverse.**
+Pour retrouver $p$ à partir de $0{,}80\,p$, il faut multiplier par le coefficient $CM$ tel que $0{,}80 \times CM = 1$, soit
+$$CM = \frac{1}{0{,}80} = 1{,}25.$$
+
+**Étape 3 — En déduire le pourcentage relatif.**
+Le taux d'évolution cherché est $CM - 1 = 0{,}25$, soit une hausse de $25\,\%$. On vérifie que $0{,}80 \times 1{,}25 = 1$. La proposition C est correcte ; $20\,\%$ viendrait d'une fausse symétrie « baisse de 20, hausse de 20 ».
+
+> **Conclusion.** La bonne réponse est la proposition C : « $25\,\%$ ».`,
+    r`**Étape 1 — Calculer la variation en points de pourcentage.**
+$$3{,}2 - 2{,}5 = 0{,}7.$$
+La part a augmenté de $0{,}7$ point de pourcentage : A est vraie.
+
+**Étape 2 — Calculer le taux d'évolution relatif entre 2020 et 2023.**
+$$t = \frac{3{,}2-2{,}5}{2{,}5} = \frac{0{,}7}{2{,}5} = 0{,}28 = 28\,\%.$$
+C est vraie ; B confond $0{,}7$ point avec $0{,}7\,\%$ relatif et est fausse.
+
+**Étape 3 — Tester l'annonce sur l'année suivante.**
+Si la part augmente encore de $0{,}7$ point, elle passe de $3{,}2\,\%$ à $3{,}9\,\%$. La nouvelle hausse relative vaut alors $\frac{0{,}7}{3{,}2} = 0{,}21875 = 21{,}875\,\%$, et non $28\,\%$, car la référence est désormais $3{,}2\,\%$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La part a augmenté de $0{,}7$ point de pourcentage. » et la proposition C : « Le taux d'évolution relatif de cette part est de $28\,\%$. ».`,
+    r`**Étape 1 — Calculer le taux de chômage fin 2020.**
+Une hausse de $2$ points de pourcentage donne
+$$8 + 2 = 10,$$
+soit un taux de chômage de $10\,\%$ fin 2020.
+
+**Étape 2 — Appliquer les deux baisses relatives.**
+Une baisse de $10\,\%$ en relatif correspond à un coefficient multiplicateur de $1 - 0{,}10 = 0{,}90$. Fin 2021 : $10 \times 0{,}90 = 9\,\%$. Fin 2022 : $9 \times 0{,}90 = 8{,}1\,\%$.
+
+**Étape 3 — Calculer l'écart en points entre le début 2020 et la fin 2022.**
+$$8{,}1 - 8 = 0{,}1.$$
+Le taux de chômage a donc augmenté de $0{,}1$ point de pourcentage sur la période (soit une hausse relative de $\frac{0{,}1}{8} = 1{,}25\,\%$). Les deux baisses de $10\,\%$ ne compensent pas la hausse de $2$ points, car elles s'appliquent à des valeurs de référence différentes.
+
+> **Conclusion.** Le taux de chômage a augmenté de $\boxed{0.1}$ point de pourcentage entre le début 2020 et la fin 2022.`,
+  ],
+  "2nde-pourcentages-p3-s1": [
+    r`**Étape 1 — Comparer les variations absolues.**
+L'article A augmente de $16$ € et l'article B de $45$ €. Comme $45 > 16$, c'est l'article B qui augmente le plus en valeur absolue.
+
+**Étape 2 — Calculer les taux d'évolution.**
+Pour chaque article, on divise la variation absolue par le prix de départ :
+$$t_A = \frac{16}{80} = 0{,}2 = 20\,\%, \qquad t_B = \frac{45}{500} = 0{,}09 = 9\,\%.$$
+Comme $20\,\% > 9\,\%$, c'est l'article A qui augmente le plus en pourcentage.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et D affirment que B augmente le plus en pourcentage : c'est faux. B inverse les deux conclusions : c'est faux aussi. Seule C est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « B augmente le plus en valeur absolue, mais A le plus en pourcentage. »`,
+    r`**Étape 1 — Identifier la variation absolue et la valeur de départ.**
+L'abonnement coûtait $150$ € et augmente de $18$ €. La variation absolue vaut donc $+18$ € pour une valeur de départ de $150$ €.
+
+**Étape 2 — Appliquer la formule du taux d'évolution.**
+Le taux d'évolution est la variation absolue divisée par la valeur de départ :
+$$t = \frac{V_1 - V_0}{V_0} = \frac{18}{150} = 0{,}12.$$
+
+**Étape 3 — Convertir en pourcentage et vérifier.**
+Multiplier par $100$ donne $t = 12\,\%$. On vérifie que $150 \times 1{,}12 = 168 = 150 + 18$.
+
+> **Conclusion.** Le taux d'évolution de l'abonnement est $\boxed{12}$ %.`,
+    r`**Étape 1 — Rappeler le critère de lecture.**
+Un coefficient multiplicateur global $CM$ se compare à $1$ : si $CM > 1$, la grandeur augmente globalement ; si $CM < 1$, elle diminue ; si $CM = 1$, elle revient à sa valeur initiale.
+
+**Étape 2 — Interpréter chaque coefficient.**
+Pour la première évolution, $CM_1 = 1{,}15 > 1$ : c'est une hausse globale de $15\,\%$. Pour la seconde, $CM_2 = 0{,}92 < 1$ : c'est une baisse globale de $8\,\%$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B et D sont fausses puisque les deux évolutions ne vont pas dans le même sens. C inverse les rôles : la hausse est la première, pas la seconde. Seule A est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « La première est une hausse globale et la seconde une baisse globale. »`,
+    r`**Étape 1 — Rappeler la règle de comparaison.**
+Pour deux évolutions portant sur la même grandeur de départ, la plus forte est celle dont le coefficient multiplicateur global est le plus grand.
+
+**Étape 2 — Comparer les coefficients.**
+On a $CM_1 = 1{,}18$ pour le premier magasin et $CM_2 = 1{,}21$ pour le second. Comme $1{,}21 > 1{,}18$, le second magasin applique la multiplication la plus forte.
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour un prix initial de $100$ €, le premier magasin affiche $100 \times 1{,}18 = 118$ € et le second $100 \times 1{,}21 = 121$ €. Le second obtient bien le prix final le plus élevé.
+
+> **Conclusion.** Le magasin qui obtient le prix final le plus élevé est le second.`,
+    r`**Étape 1 — Calculer le coefficient global de la commune A.**
+Deux hausses successives de $10\,\%$ correspondent à
+$$CM_A = 1{,}10 \times 1{,}10 = 1{,}21.$$
+La population de A a donc augmenté de $21\,\%$.
+
+**Étape 2 — Calculer le coefficient global de la commune B.**
+Une hausse unique de $21\,\%$ correspond à $CM_B = 1 + 0{,}21 = 1{,}21$.
+
+**Étape 3 — Comparer et éliminer les autres propositions.**
+Comme $CM_A = CM_B = 1{,}21$, les deux populations ont augmenté dans la même proportion. A et C sont fausses car aucune n'a davantage augmenté que l'autre ; D est fausse car les coefficients permettent justement la comparaison.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Les deux populations ont augmenté dans exactement la même proportion. »`,
+    r`**Étape 1 — Traduire chaque évolution par un coefficient.**
+La hausse de $8\,\%$ donne $CM_1 = 1 + 0{,}08 = 1{,}08$ et celle de $15\,\%$ donne $CM_2 = 1 + 0{,}15 = 1{,}15$.
+
+**Étape 2 — Calculer le coefficient multiplicateur global.**
+On multiplie les coefficients successifs :
+$$CM_{\text{global}} = 1{,}08 \times 1{,}15 = 1{,}242.$$
+
+**Étape 3 — Passer au taux d'évolution global.**
+Le taux global est $t = CM_{\text{global}} - 1 = 1{,}242 - 1 = 0{,}242$, soit $24{,}2\,\%$. On vérifie que $100 \times 1{,}08 \times 1{,}15 = 124{,}2$.
+
+> **Conclusion.** Le taux d'évolution global de la population est $\boxed{24{,}2}$ %.`,
+    r`**Étape 1 — Coefficient global de l'évolution 1.**
+Chaque hausse est une multiplication : $15\,\%$ donne $1{,}15$ et $10\,\%$ donne $1{,}10$, donc
+$$CM_1 = 1{,}15 \times 1{,}10 = 1{,}265.$$
+L'affirmation A est vraie.
+
+**Étape 2 — Coefficient global de l'évolution 2.**
+Une hausse unique de $25\,\%$ donne $CM_2 = 1 + 0{,}25 = 1{,}25$. L'affirmation B est vraie.
+
+**Étape 3 — Comparer les prix finaux.**
+Comme $1{,}265 > 1{,}25$, le prix obtenu par l'évolution 1 est plus élevé que celui obtenu par l'évolution 2. Donc D est vraie et C est fausse. Les affirmations vraies sont A, B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « L'évolution 1 a pour coefficient multiplicateur global $1{,}265$. », la proposition B : « L'évolution 2 a pour coefficient multiplicateur global $1{,}25$. » et la proposition D : « L'évolution 1 conduit au prix final le plus élevé. ».`,
+    r`**Étape 1 — Comprendre ce que mesure une variation absolue.**
+Une variation absolue de $+30$ € ou de $+45$ € est une différence de prix. Elle ne tient pas compte du prix de départ de l'article.
+
+**Étape 2 — Donner un contre-exemple.**
+Imaginons que le premier article coûte $100$ € : son taux d'évolution est $\frac{30}{100} = 30\,\%$. Si le second article coûte $900$ €, son taux est $\frac{45}{900} = 5\,\%$. Le premier a alors un taux bien plus grand que le second, malgré une hausse en euros plus petite.
+
+**Étape 3 — Conclure.**
+Comme le taux d'évolution dépend aussi de la valeur de départ, on ne peut pas conclure à partir des seules variations absolues. L'affirmation est donc fausse.
+
+> **Conclusion.** Il faut répondre « faux » : une variation absolue plus petite ne donne pas nécessairement un taux d'évolution plus petit.`,
+    r`**Étape 1 — Calculer le coefficient global de chaque offre.**
+Offre A : $1{,}30 \times 0{,}90 = 1{,}17$, soit une hausse de $17\,\%$.
+Offre B : $1{,}12 \times 1{,}12 = 1{,}2544$, soit une hausse de $25{,}44\,\%$.
+Offre C : $1{,}25 \times 0{,}98 = 1{,}225$, soit une hausse de $22{,}5\,\%$.
+
+**Étape 2 — Comparer les coefficients globaux.**
+On a $1{,}2544 > 1{,}225 > 1{,}17$. L'offre la plus avantageuse est donc l'offre B.
+
+**Étape 3 — Donner le taux global de la meilleure offre.**
+Pour l'offre B, le taux d'évolution global vaut $1{,}2544 - 1 = 0{,}2544$, soit $25{,}44\,\%$.
+
+> **Conclusion.** Le taux d'évolution global de l'offre la plus avantageuse est $\boxed{25{,}44}$ %.`,
+    r`**Étape 1 — Calculer le coefficient global de l'entreprise A.**
+L'entreprise A subit une hausse de $20\,\%$ puis une baisse de $10\,\%$ :
+$$CM_A = 1{,}20 \times 0{,}90 = 1{,}08.$$
+Son chiffre d'affaires a donc augmenté de $8\,\%$ entre 2023 et 2025.
+
+**Étape 2 — Calculer le coefficient global de l'entreprise B.**
+L'entreprise B augmente de $8\,\%$ : $CM_B = 1 + 0{,}08 = 1{,}08$. Les deux entreprises ont donc la même progression relative, soit $8\,\%$.
+
+**Étape 3 — Éliminer les autres propositions et vérifier.**
+A et B sont fausses puisque les taux sont égaux. C est fausse : les taux d'évolution sont sans unité et se comparent directement, même si les valeurs de départ diffèrent. En valeurs absolues, A passe de $200\,000$ € à $216\,000$ € et B de $150\,000$ € à $162\,000$ €, ce qui confirme D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Les deux entreprises ont connu la même progression relative, soit $8\,\%$. »`,
+    r`**Étape 1 — Comparer des variations absolues.**
+Deux variations absolues peuvent être comparées directement si elles sont exprimées dans la même unité, par exemple en euros. L'affirmation A est vraie.
+
+**Étape 2 — Comparer des taux d'évolution.**
+Un taux d'évolution est le quotient de la variation absolue par la valeur de départ : c'est un nombre sans unité, qui peut se comparer directement. L'affirmation B est vraie.
+
+**Étape 3 — Comparer des successions d'évolutions.**
+Pour deux suites d'évolutions, on compare les coefficients multiplicateurs globaux $CM = 1 + t$ : le plus grand correspond à la plus forte évolution globale. C est vraie. En revanche, une variation absolue plus grande ne donne pas toujours un taux plus grand, car tout dépend de la valeur de départ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « On peut comparer les variations absolues lorsqu'elles sont exprimées dans la même unité. », la proposition B : « On peut comparer les taux d'évolution, qui sont des nombres sans unité. » et la proposition C : « Pour comparer deux successions d'évolutions, on peut comparer les coefficients multiplicateurs globaux. ».`,
+    r`**Étape 1 — Retrouver le prix initial de l'article A.**
+Une hausse de $18$ € représente $12\,\%$ du prix initial $P_A$, donc
+$$P_A = \frac{18}{0{,}12} = 150.$$
+L'article A coûtait $150$ €.
+
+**Étape 2 — Retrouver le prix initial de l'article B.**
+De même, $21$ € représentent $7\,\%$ du prix initial $P_B$ :
+$$P_B = \frac{21}{0{,}07} = 300.$$
+L'article B coûtait $300$ €.
+
+**Étape 3 — Comparer et vérifier.**
+Comme $300 > 150$, l'article le plus cher avant la hausse est l'article B, et son prix initial est $300$ €. On vérifie : $150 \times 0{,}12 = 18$ et $300 \times 0{,}07 = 21$.
+
+> **Conclusion.** Le prix initial de l'article le plus cher est $\boxed{300}$ €.`,
+    r`**Étape 1 — Traduire la première succession.**
+Une hausse de $25\,\%$ correspond à $1{,}25$. Si la baisse est de $t\,\%$, son coefficient est $1 - \frac{t}{100}$. Le coefficient global est donc
+$$CM_1 = 1{,}25\left(1 - \frac{t}{100}\right).$$
+
+**Étape 2 — Traduire la seconde évolution.**
+Une hausse unique de $10\,\%$ correspond à $CM_2 = 1 + 0{,}10 = 1{,}10$.
+
+**Étape 3 — Résoudre l'équation.**
+Pour que les deux prix finaux soient égaux, on impose $CM_1 = CM_2$ :
+$$1{,}25\left(1 - \frac{t}{100}\right) = 1{,}10 \iff 1 - \frac{t}{100} = \frac{1{,}10}{1{,}25} = 0{,}88.$$
+Donc $\frac{t}{100} = 0{,}12$, soit $t = 12$.
+
+**Étape 4 — Vérifier.**
+$1{,}25 \times 0{,}88 = 1{,}10$ : les deux évolutions globales sont bien identiques.
+
+> **Conclusion.** La valeur cherchée est $\boxed{12}$ %.`,
+    r`**Étape 1 — Coefficient global du placement A.**
+$$CM_A = 1{,}08 \times 1{,}08 = 1{,}1664,$$
+soit un taux global de $16{,}64\,\%$.
+
+**Étape 2 — Coefficients globaux des placements B et C.**
+$$CM_B = 1{,}15 \times 1{,}01 = 1{,}1615, \qquad CM_C = 1{,}10 \times 1{,}06 = 1{,}166.$$
+Soit $16{,}15\,\%$ pour B et $16{,}6\,\%$ pour C.
+
+**Étape 3 — Comparer les placements.**
+On a $1{,}1664 > 1{,}166 > 1{,}1615$. Le placement le plus rentable est donc A, avec un taux d'évolution global de $16{,}64\,\%$. Attention, C est très proche de A : il faut calculer les trois coefficients pour trancher.
+
+> **Conclusion.** Le taux d'évolution global du placement le plus rentable est $\boxed{16{,}64}$ %.`,
+    r`**Étape 1 — Calculer le coefficient global de M. Martin.**
+M. Martin subit une hausse de $30\,\%$ puis une baisse de $15\,\%$ :
+$$CM_M = 1{,}30 \times 0{,}85 = 1{,}105.$$
+Son action a progressé de $10{,}5\,\%$.
+
+**Étape 2 — Calculer le coefficient global de Mme Petit.**
+Mme Petit subit une baisse de $10\,\%$ puis une hausse de $20\,\%$ :
+$$CM_P = 0{,}90 \times 1{,}20 = 1{,}08.$$
+Son action a progressé de $8\,\%$.
+
+**Étape 3 — Comparer et éliminer les autres propositions.**
+Comme $1{,}105 > 1{,}08$, M. Martin obtient le meilleur résultat, avec une hausse globale de $10{,}5\,\%$ et non $15\,\%$. A et C sont donc fausses, D aussi (le taux global n'est pas $15\,\%$). Seule B est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « M. Martin obtient le meilleur résultat, avec une hausse globale de $10{,}5\,\%$. »`,
+    r`**Étape 1 — Coefficient global de l'aîné.**
+L'aîné subit une hausse de $18\,\%$ puis une baisse de $6\,\%$ :
+$$CM_1 = 1{,}18 \times 0{,}94 = 1{,}1092.$$
+L'affirmation A est vraie.
+
+**Étape 2 — Coefficient global du cadet.**
+Le cadet subit deux hausses successives de $6\,\%$ :
+$$CM_2 = 1{,}06 \times 1{,}06 = 1{,}1236.$$
+
+**Étape 3 — Comparer les sommes finales.**
+Comme $1{,}1236 > 1{,}1092$, le cadet obtient la plus grande somme finale : B est vraie et C est fausse. Pour $2\,000$ € placés, l'aîné obtient $2\,000 \times 1{,}1092 = 2\,218{,}40$ € et le cadet $2\,000 \times 1{,}1236 = 2\,247{,}20$ €. L'écart vaut $2\,247{,}20 - 2\,218{,}40 = 28{,}80$ € : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le coefficient multiplicateur global de l'aîné vaut $1{,}1092$. », la proposition B : « Le cadet obtient la plus grande somme finale. » et la proposition D : « L'écart entre les deux sommes finales est de $28{,}80$ €. ».`,
+    r`**Étape 1 — Traduire les deux placements.**
+Le placement à $5\,\%$ par an est multiplié par $1{,}05$ chaque année : au bout de $n$ années, son coefficient est $1{,}05^n$. Le placement à hausse unique de $20\,\%$ a pour coefficient $1{,}20$.
+
+**Étape 2 — Calculer les puissances successives de $1{,}05$.**
+$$1{,}05^2 = 1{,}1025, \qquad 1{,}05^3 = 1{,}157625, \qquad 1{,}05^4 = 1{,}21550625.$$
+On observe que $1{,}05^3 < 1{,}20$ mais que $1{,}05^4 > 1{,}20$ : au bout de $3$ ans, le premier placement reste en dessous du second.
+
+**Étape 3 — Conclure.**
+Le placement à $5\,\%$ par an dépasse donc pour la première fois la hausse unique de $20\,\%$ au bout de $4$ années.
+
+> **Conclusion.** Le premier placement dépasse le second pour la première fois au bout de $\boxed{4}$ années.`,
+    r`**Étape 1 — Traduire la hausse.**
+Une hausse de $x\,\%$ correspond au coefficient multiplicateur $1 + \frac{x}{100}$.
+
+**Étape 2 — Traduire la baisse.**
+Une baisse de $x\,\%$ correspond au coefficient multiplicateur $1 - \frac{x}{100}$.
+
+**Étape 3 — Multiplier et développer.**
+Le coefficient global est le produit des deux coefficients :
+$$CM(x) = \left(1 + \frac{x}{100}\right)\left(1 - \frac{x}{100}\right) = 1 - \left(\frac{x}{100}\right)^2 = 1 - \frac{x^2}{10\,000}.$$
+On reconnaît l'identité $(a+b)(a-b) = a^2 - b^2$ avec $a = 1$ et $b = \frac{x}{100}$.
+
+**Étape 4 — Interpréter.**
+Pour tout $x > 0$, on a $CM(x) < 1$ : une hausse et une baisse du même pourcentage ne se compensent pas, elles donnent toujours une baisse globale.
+
+> **Conclusion.** Le coefficient multiplicateur global est $\boxed{1-\dfrac{x^2}{10\,000}}$, soit $CM(x)=1-x^2/10000$.`,
+    r`**Étape 1 — Chiffre d'affaires de l'entreprise A en 2025.**
+Entre 2023 et 2025, le chiffre d'affaires de A est multiplié par
+$$CM_A = 1{,}12 \times 0{,}95 = 1{,}064.$$
+Son taux d'évolution global est donc de $+6{,}4\,\%$, et son chiffre d'affaires en 2025 vaut
+$$250\,000 \times 1{,}064 = 266\,000.$$
+
+**Étape 2 — Chiffre d'affaires de l'entreprise B en 2025.**
+Deux hausses de $4\,\%$ donnent
+$$CM_B = 1{,}04 \times 1{,}04 = 1{,}0816.$$
+Le taux global de B est $+8{,}16\,\%$ et son chiffre d'affaires en 2025 vaut
+$$280\,000 \times 1{,}0816 = 302\,848.$$
+
+**Étape 3 — Comparer les taux globaux.**
+Comme $1{,}0816 > 1{,}064$, soit $8{,}16\,\% > 6{,}4\,\%$, c'est l'entreprise B qui a connu la plus forte progression relative entre 2023 et 2025.
+
+**Étape 4 — Calculer l'écart en euros.**
+$$302\,848 - 266\,000 = 36\,848.$$
+
+> **Conclusion.** L'écart entre les chiffres d'affaires des deux entreprises en 2025 est de $\boxed{36848}$ €.`,
+    r`**Étape 1 — Prix payé avec la formule A.**
+La formule A enchaîne deux remises de $15\,\%$ et $5\,\%$, de coefficients respectifs $0{,}85$ et $0{,}95$ :
+$$CM_A = 0{,}85 \times 0{,}95 = 0{,}8075, \qquad 800 \times 0{,}8075 = 646.$$
+Avec la formule A, l'ordinateur coûte $646$ €.
+
+**Étape 2 — Prix payé avec la formule B.**
+La remise unique de $20\,\%$ correspond à $CM_B = 0{,}80$ :
+$$800 \times 0{,}80 = 640.$$
+L'ordinateur coûte $640$ € avec la formule B.
+
+**Étape 3 — Comparer les formules.**
+Comme $640 < 646$, ou de façon équivalente $0{,}80 < 0{,}8075$, la formule B est la plus avantageuse pour l'acheteur.
+
+**Étape 4 — Remise unique équivalente à la formule A.**
+Le coefficient $0{,}8075$ correspond à une remise unique $t$ telle que $1 - t = 0{,}8075$, donc $t = 0{,}1925 = 19{,}25\,\%$. On vérifie : $800 \times (1 - 0{,}1925) = 646$.
+
+> **Conclusion.** La remise unique donnant le même prix final que la formule A est de $\boxed{19{,}25}$ %.`,
+  ],
+  "2nde-pourcentages-p3-s2": [
+    r`**Étape 1 — Identifier la valeur de référence et la valeur étudiée.**
+La valeur de référence est celle de 2019 : $V_{\text{réf}} = 25\,000$. La valeur étudiée est celle de 2023 : $V = 27\,500$. L'indice se calcule par
+$$I = 100 \times \frac{V}{V_{\text{réf}}}.$$
+
+**Étape 2 — Effectuer le calcul.**
+On a $\dfrac{27\,500}{25\,000} = 1{,}1$, donc
+$$I = 100 \times 1{,}1 = 110.$$
+
+**Étape 3 — Interpréter.**
+L'indice vaut $110$, ce qui signifie que la population de 2023 représente $110\,\%$ de celle de 2019, soit une hausse de $10\,\%$.
+
+> **Conclusion.** L'indice de la population en 2023 est $\boxed{110}$.`,
+    r`**Étape 1 — Traduire l'indice en coefficient multiplicateur.**
+L'année de référence 2015 a pour indice $100$. Entre 2015 et 2023, le coefficient multiplicateur est
+$$CM = \frac{I_{2023}}{I_{2015}} = \frac{118}{100} = 1{,}18.$$
+
+**Étape 2 — En déduire le taux d'évolution.**
+Le taux d'évolution vaut $t = 1{,}18 - 1 = 0{,}18$, soit une hausse de $18\,\%$. La proposition A est donc vraie.
+
+**Étape 3 — Éliminer les autres propositions.**
+B est fausse : la grandeur est multipliée par $1{,}18$, et non par $118$. C est fausse : l'indice $118$ correspond à $+18\,\%$, pas à $+118\,\%$. D est fausse : comme $118 > 100$, il s'agit d'une hausse et non d'une baisse.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Le prix a augmenté de $18\,\%$ entre 2015 et 2023. »`,
+    r`**Étape 1 — Appliquer la formule du taux d'évolution.**
+Entre 2020 et 2023, le coefficient multiplicateur est le rapport des indices :
+$$CM = \frac{I_{2023}}{I_{2020}} = \frac{119}{140}.$$
+
+**Étape 2 — Calculer le coefficient puis le taux.**
+On a $119 \div 140 = 0{,}85$, donc $CM = 0{,}85$, et
+$$t = CM - 1 = 0{,}85 - 1 = -0{,}15.$$
+
+**Étape 3 — Exprimer en pourcentage et vérifier.**
+Le taux vaut $-0{,}15 \times 100 = -15\,\%$, soit une baisse de $15\,\%$. On vérifie que $140 \times 0{,}85 = 119$. Attention au piège : $119 - 140 = -21$ donnerait une baisse de $21$ points d'indice, et non de $21\,\%$.
+
+> **Conclusion.** Le taux d'évolution entre 2020 et 2023 est $\boxed{-15}$ %.`,
+    r`**Étape 1 — Relier indice et coefficient multiplicateur.**
+Pour une base 100 en 2016, l'indice en 2024 vaut
+$$I_{2024} = 100 \times \frac{V_{2024}}{V_{2016}}.$$
+Comme $I_{2024} = 135$, on a $100 \times \dfrac{V_{2024}}{V_{2016}} = 135$.
+
+**Étape 2 — Isoler le coefficient multiplicateur.**
+On en déduit
+$$\frac{V_{2024}}{V_{2016}} = \frac{135}{100} = 1{,}35.$$
+Le prix de 2024 s'obtient donc en multipliant celui de 2016 par $1{,}35$.
+
+**Étape 3 — Écarter les distracteurs.**
+A donne $0{,}35$, qui est seulement la hausse et non le coefficient. C donne $1{,}135$ : l'indice $135$ ne se lit pas comme $1{,}135$. D donne $135$ : c'est la valeur de l'indice, pas le coefficient multiplicateur.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1{,}35$ ».`,
+    r`**Étape 1 — Traduire l'indice en coefficient multiplicateur.**
+L'indice base 100 en 2019 vaut $115$ en 2022, donc
+$$CM = \frac{I_{2022}}{I_{2019}} = \frac{115}{100} = 1{,}15.$$
+Le chiffre d'affaires a donc été multiplié par $1{,}15$ entre 2019 et 2022.
+
+**Étape 2 — Calculer le chiffre d'affaires de 2022.**
+Le chiffre d'affaires de 2019 est $V_{2019} = 48\,000$ €, donc
+$$V_{2022} = 48\,000 \times 1{,}15 = 55\,200.$$
+
+**Étape 3 — Vérifier.**
+On contrôle l'indice : $100 \times \dfrac{55\,200}{48\,000} = 100 \times 1{,}15 = 115$. Le résultat est cohérent.
+
+> **Conclusion.** Le chiffre d'affaires en 2022 est $\boxed{55200}$ €.`,
+    r`**Étape 1 — Écrire la relation entre indice et valeurs.**
+L'indice base 100 en 2020 est défini par
+$$I_{2023} = 100 \times \frac{V_{2023}}{V_{2020}}.$$
+On sait que $I_{2023} = 130$ et que $V_{2023} = 65$ €.
+
+**Étape 2 — Résoudre pour trouver le prix de 2020.**
+On a $100 \times \dfrac{65}{V_{2020}} = 130$, soit $\dfrac{65}{V_{2020}} = 1{,}3$, d'où
+$$V_{2020} = \frac{65}{1{,}3} = 50.$$
+Le prix en 2020 était donc de $50$ €.
+
+**Étape 3 — Vérifier et éliminer les distracteurs.**
+$50 \times 1{,}3 = 65$ : le résultat est cohérent. B donne $84{,}5 = 65 \times 1{,}3$, on a multiplié au lieu de diviser. C donne $52 = 65 \times 0{,}8$, ce qui correspond à une baisse. A correspond à $65 - 20$, soustraction qui ne traduit pas la relation entre indice et valeur.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $50$ ».`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur de la hausse.**
+Une hausse de $10\,\%$ correspond au coefficient multiplicateur
+$$CM = 1 + \frac{10}{100} = 1{,}10.$$
+
+**Étape 2 — Appliquer cette hausse à l'indice de 2021.**
+En 2021, l'indice vaut $130$. Une hausse de $10\,\%$ de la grandeur multiplie aussi son indice par $1{,}10$ :
+$$I_{2023} = 130 \times 1{,}10 = 143.$$
+
+**Étape 3 — Écarter les distracteurs.**
+A ($140$) additionne $10$ points d'indice au lieu de multiplier par $1{,}10$. B ($118{,}2$) divise par $1{,}10$ au lieu de multiplier. D ($157{,}3$) applique deux hausses de $10\,\%$ ($130 \times 1{,}21$). Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $143$ ».`,
+    r`**Étape 1 — Étudier la période 2018–2019.**
+Entre 2018 et 2019, le coefficient multiplicateur vaut
+$$CM = \frac{I_{2019}}{I_{2018}} = \frac{120}{150} = 0{,}80.$$
+Le taux est $0{,}80 - 1 = -0{,}20$, soit une baisse de $20\,\%$ : B est vraie, A est fausse (on ne soustrait pas les indices).
+
+**Étape 2 — Étudier la période 2017–2018.**
+$CM = \dfrac{150}{100} = 1{,}5$, donc $t = 0{,}5$, soit une hausse de $50\,\%$ : C est vraie.
+
+**Étape 3 — Étudier la période 2017–2019.**
+$CM = \dfrac{120}{100} = 1{,}2$, donc $t = 0{,}2$, soit une hausse de $20\,\%$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Entre 2018 et 2019, la grandeur a baissé de $20\,\%$. », la proposition C : « Entre 2017 et 2018, la grandeur a augmenté de $50\,\%$. » et la proposition D : « Entre 2017 et 2019, la grandeur a augmenté de $20\,\%$. »`,
+    r`**Étape 1 — Traduire chaque indice en coefficient multiplicateur.**
+De 2018 à 2019, l'indice base 100 en 2018 passe de $100$ à $120$ :
+$$CM_1 = \frac{120}{100} = 1{,}20.$$
+De 2019 à 2021, l'indice base 100 en 2019 passe de $100$ à $115$ :
+$$CM_2 = \frac{115}{100} = 1{,}15.$$
+
+**Étape 2 — Composer les deux évolutions.**
+Les indices se composent par multiplication des rapports :
+$$CM_{\text{global}} = CM_1 \times CM_2 = 1{,}20 \times 1{,}15 = 1{,}38.$$
+Le taux global est $t = 1{,}38 - 1 = 0{,}38$, soit $+38\,\%$.
+
+**Étape 3 — Écarter les distracteurs.**
+A ($+35\,\%$) additionne les taux. B ($+15\,\%$) oublie la première période. C ($138\,\%$) confond le coefficient $1{,}38$ avec un pourcentage. D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $+38\,\%$ ».`,
+    r`**Étape 1 — Traduire la période 2019–2021.**
+L'indice base 100 en 2019 vaut $125$ en 2021, donc
+$$CM_{2019 \to 2021} = \frac{125}{100} = 1{,}25.$$
+La grandeur a donc été multipliée par $1{,}25$ entre 2019 et 2021.
+
+**Étape 2 — Traduire la période 2021–2023.**
+Un taux d'évolution $x$ en décimal correspond au coefficient multiplicateur $1 + x$. Entre 2021 et 2023, la grandeur est donc multipliée par $1 + x$.
+
+**Étape 3 — Composer et convertir en taux.**
+Le coefficient multiplicateur global entre 2019 et 2023 vaut
+$$CM_{\text{global}} = 1{,}25 \times (1 + x) = 1{,}25 + 1{,}25x.$$
+Le taux d'évolution global est donc
+$$t = CM_{\text{global}} - 1 = 0{,}25 + 1{,}25x.$$
+
+**Étape 4 — Vérifier sur un exemple.**
+Pour $x = 0$, la grandeur ne change pas après 2021 : $t = 0{,}25$, soit $+25\,\%$, ce qui correspond bien à l'indice $125$.
+
+> **Conclusion.** Le taux d'évolution global entre 2019 et 2023 est $\boxed{0.25+1.25x}$.`,
+    r`**Étape 1 — Calculer l'évolution de l'entreprise A.**
+Pour A, les deux indices sont dans la même base (base 100 en 2018) :
+$$CM_A = \frac{I_{2022}}{I_{2020}} = \frac{132}{120} = 1{,}10.$$
+A a donc progressé de $10\,\%$ entre 2020 et 2022.
+
+**Étape 2 — Calculer l'évolution de l'entreprise B.**
+Pour B, la base est 2020 :
+$$CM_B = \frac{110}{100} = 1{,}10.$$
+B a donc aussi progressé de $10\,\%$ entre 2020 et 2022.
+
+**Étape 3 — Comparer et conclure.**
+Les deux entreprises ont connu la même évolution relative : $+10\,\%$. Le fait que les indices n'aient pas la même base n'empêche pas de calculer chaque taux avec le rapport de deux indices d'une même série. C est correcte ; A, B et D sont fausses.
+
+> **Conclusion.** La bonne réponse est la proposition C : « A et B ont progressé au même rythme, de $10\,\%$ chacune. »`,
+    r`**Étape 1 — Calculer l'évolution des prix de l'alimentation.**
+L'indice base 100 en 2019 de l'alimentation vaut $122$ en 2023, donc son coefficient multiplicateur entre 2019 et 2023 est
+$$CM_A = \frac{122}{100} = 1{,}22,$$
+soit un taux d'évolution de $+22\,\%$.
+
+**Étape 2 — Calculer l'évolution des prix des transports.**
+De 2019 à 2020, l'indice passe de $100$ à $110$ : $CM_1 = 1{,}10$. De 2020 à 2023, l'indice base 100 en 2020 passe de $100$ à $104$ : $CM_2 = 1{,}04$. Ainsi
+$$CM_T = 1{,}10 \times 1{,}04 = 1{,}144,$$
+soit un taux d'évolution de $+14{,}4\,\%$ entre 2019 et 2023.
+
+**Étape 3 — Comparer les deux taux.**
+La différence est $22 - 14{,}4 = 7{,}6$ points de pourcentage.
+
+> **Conclusion.** Le taux d'évolution de l'alimentation dépasse celui des transports de $\boxed{7{,}6}$ points de pourcentage.`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur global.**
+L'indice passe de $100$ en 2018 à $121$ en 2020, donc
+$$CM_{\text{global}} = \frac{121}{100} = 1{,}21.$$
+La grandeur a donc été multipliée par $1{,}21$ en deux ans.
+
+**Étape 2 — Utiliser l'égalité des deux taux annuels.**
+Si le taux annuel est $t$, chaque année multiplie la grandeur par $1 + t$. Après deux années :
+$$(1 + t)^2 = 1{,}21.$$
+Comme $1 + t > 0$, on obtient
+$$1 + t = \sqrt{1{,}21} = 1{,}1.$$
+
+**Étape 3 — En déduire le pourcentage annuel.**
+Ainsi $t = 1{,}1 - 1 = 0{,}1$, soit $10\,\%$. Vérification : $100 \times 1{,}1 = 110$, puis $110 \times 1{,}1 = 121$.
+
+> **Conclusion.** Le pourcentage annuel d'augmentation est $\boxed{10}$ %.`,
+    r`**Étape 1 — Analyser la baisse de 2020 à 2021.**
+Entre 2020 et 2021, l'indice passe de $125$ à $100$ :
+$$CM = \frac{100}{125} = 0{,}80.$$
+Le taux est $0{,}80 - 1 = -0{,}20$, soit une baisse de $20\,\%$. A est vraie, B est fausse (une baisse de $25\,\%$ donnerait $125 \times 0{,}75 = 93{,}75$).
+
+**Étape 2 — Analyser le retour au niveau de 2020.**
+Pour passer de l'indice $100$ à l'indice $125$, il faut multiplier par $1{,}25$, soit une hausse de $25\,\%$ : C est vraie.
+
+**Étape 3 — Comparer les deux taux.**
+La hausse de 2019 à 2020 vaut $+25\,\%$ et la baisse de 2020 à 2021 vaut $-20\,\%$. Ces taux ne sont pas opposés. Pourtant, $1{,}25 \times 0{,}80 = 1$ : la baisse de $20\,\%$ compense exactement la hausse de $25\,\%$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Entre 2020 et 2021, la grandeur a baissé de $20\,\%$. » et la proposition C : « Pour retrouver son niveau de 2020, la grandeur devrait ensuite augmenter de $25\,\%$. ».`,
+    r`**Étape 1 — Traduire les deux indices en rapports de valeurs.**
+Dans la base 100 en 2019 :
+$$100 \times \frac{V_{2023}}{V_{2019}} = 140, \quad\text{donc}\quad \frac{V_{2023}}{V_{2019}} = 1{,}40.$$
+Dans la base 100 en 2021 :
+$$100 \times \frac{V_{2023}}{V_{2021}} = 112, \quad\text{donc}\quad \frac{V_{2023}}{V_{2021}} = 1{,}12.$$
+
+**Étape 2 — Calculer le rapport entre 2019 et 2021.**
+On divise les deux rapports :
+$$\frac{V_{2021}}{V_{2019}} = \frac{V_{2023}/V_{2019}}{V_{2023}/V_{2021}} = \frac{1{,}40}{1{,}12} = 1{,}25.$$
+
+**Étape 3 — Revenir à l'indice demandé.**
+L'indice de 2021 dans la base 100 en 2019 vaut
+$$I_{2021} = 100 \times \frac{V_{2021}}{V_{2019}} = 100 \times 1{,}25 = 125.$$
+Vérification : $1{,}25 \times 1{,}12 = 1{,}40$.
+
+> **Conclusion.** L'indice de la grandeur en 2021 dans la base 100 en 2019 est $\boxed{125}$.`,
+    r`**Étape 1 — Calculer le chiffre d'affaires par salarié en 2018.**
+En 2018, l'entreprise réalise $300\,000$ € avec $100$ salariés, soit
+$$\frac{300\,000}{100} = 3\,000 \text{ euros par salarié}.$$
+
+**Étape 2 — Calculer le chiffre d'affaires par salarié en 2021.**
+En 2021, elle réalise $360\,000$ € avec $80$ salariés, soit
+$$\frac{360\,000}{80} = 4\,500 \text{ euros par salarié}.$$
+
+**Étape 3 — Calculer l'indice base 100 en 2018.**
+$$I_{2021} = 100 \times \frac{4\,500}{3\,000} = 100 \times 1{,}5 = 150.$$
+On peut vérifier autrement : le chiffre d'affaires a pour indice $120$ et l'effectif a pour indice $80$, donc le rapport a pour indice $100 \times \dfrac{120}{80} = 150$.
+
+> **Conclusion.** L'indice base 100 en 2018 du chiffre d'affaires par salarié en 2021 est $\boxed{150}$.`,
+    r`**Étape 1 — Traduire les deux évolutions en coefficients multiplicateurs.**
+Une hausse de $x\,\%$ correspond au coefficient $1 + \dfrac{x}{100}$ et une baisse de $x\,\%$ au coefficient $1 - \dfrac{x}{100}$. L'indice passe de $100$ à $96$, donc le coefficient multiplicateur global vaut
+$$CM = \frac{96}{100} = 0{,}96.$$
+
+**Étape 2 — Écrire l'équation.**
+On a donc
+$$\left(1 + \frac{x}{100}\right)\left(1 - \frac{x}{100}\right) = 0{,}96.$$
+En utilisant $(a+b)(a-b) = a^2 - b^2$ :
+$$1 - \frac{x^2}{10\,000} = 0{,}96, \quad\text{soit}\quad \frac{x^2}{10\,000} = 0{,}04.$$
+
+**Étape 3 — Résoudre.**
+Ainsi $x^2 = 0{,}04 \times 10\,000 = 400$. Comme $x > 0$, on obtient $x = \sqrt{400} = 20$.
+
+**Étape 4 — Vérifier.**
+$100 \times 1{,}2 = 120$, puis $120 \times 0{,}8 = 96$ : l'indice final est bien $96$.
+
+> **Conclusion.** La valeur de $x$ est $\boxed{20}$.`,
+    r`**Étape 1 — Traduire l'énoncé en équation.**
+La première année, la grandeur est multipliée par $1 + \dfrac{t}{100}$ ; la seconde, par $1 + \dfrac{2t}{100}$. L'indice passant de $100$ à $132$, le coefficient global vaut $1{,}32$ :
+$$\left(1 + \frac{t}{100}\right)\left(1 + \frac{2t}{100}\right) = 1{,}32.$$
+
+**Étape 2 — Développer et poser une inconnue auxiliaire.**
+Posons $u = \dfrac{t}{100}$. L'équation devient
+$$(1 + u)(1 + 2u) = 1{,}32 \iff 1 + 3u + 2u^2 = 1{,}32 \iff 2u^2 + 3u - 0{,}32 = 0.$$
+
+**Étape 3 — Résoudre l'équation du second degré.**
+Le discriminant vaut
+$$\Delta = 3^2 - 4 \times 2 \times (-0{,}32) = 9 + 2{,}56 = 11{,}56.$$
+Comme $\sqrt{11{,}56} = 3{,}4$, les solutions sont
+$$u_1 = \frac{-3 + 3{,}4}{4} = 0{,}1 \qquad\text{et}\qquad u_2 = \frac{-3 - 3{,}4}{4} = -1{,}6.$$
+On rejette $u_2$ car $t$ doit être positif, donc $u = 0{,}1$ et $t = 100u = 10$.
+
+**Étape 4 — Vérifier.**
+Une hausse de $10\,\%$ suivie d'une hausse de $20\,\%$ donne $1{,}10 \times 1{,}20 = 1{,}32$, soit un indice $132$. Le résultat convient.
+
+> **Conclusion.** La valeur de $t$ est $\boxed{10}$.`,
+    r`**Étape 1 — Étudier le billet de train entre 2021 et 2023.**
+$$CM_{\text{train}} = \frac{I_{2023}}{I_{2021}} = \frac{126}{120} = 1{,}05.$$
+Le prix du billet de train a donc augmenté de $5\,\%$ : A est vraie.
+
+**Étape 2 — Étudier le billet de train entre 2019 et 2023.**
+$$CM = \frac{126}{100} = 1{,}26,$$
+soit une hausse de $26\,\%$ : B est vraie.
+
+**Étape 3 — Comparer avec le billet de bus entre 2021 et 2023.**
+Pour le bus, $CM = \dfrac{105}{100} = 1{,}05$, soit $+5\,\%$. Train et bus augmentent donc au même rythme : C est fausse.
+
+**Étape 4 — Étudier la période 2019–2023 pour le bus.**
+L'indice du bus est en base 100 en 2021 : il ne donne aucune information sur les prix avant 2021. On ne peut donc pas connaître l'évolution du billet de bus entre 2019 et 2023 : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Entre 2021 et 2023, le prix du billet de train a augmenté de $5\,\%$. », la proposition B : « Entre 2019 et 2023, le prix du billet de train a augmenté de $26\,\%$. » et la proposition D : « On ne peut pas connaître l'évolution du prix du billet de bus entre 2019 et 2023. »`,
+    r`**Étape 1 — Calculer l'évolution de la recette entre 2021 et 2023.**
+Les deux indices de la recette sont dans la base 100 en 2019 :
+$$CM_{\text{recette}} = \frac{130}{125} = 1{,}04.$$
+La recette a donc augmenté de $4\,\%$ entre 2021 et 2023.
+
+**Étape 2 — Calculer l'évolution du nombre d'adhérents.**
+Les deux indices du nombre d'adhérents sont dans la base 100 en 2021 :
+$$CM_{\text{adhérents}} = \frac{104}{100} = 1{,}04.$$
+Le nombre d'adhérents a donc augmenté de $4\,\%$ entre 2021 et 2023.
+
+**Étape 3 — En déduire l'évolution de la recette par adhérent.**
+La recette par adhérent est le quotient de la recette par le nombre d'adhérents. Son coefficient multiplicateur entre 2021 et 2023 vaut
+$$\frac{1{,}04}{1{,}04} = 1.$$
+La recette par adhérent est donc restée inchangée : elle n'a pas augmenté.
+
+> **Conclusion.** La recette par adhérent n'a pas augmenté : la réponse est « non ».`,
+  ],
+  "2nde-pourcentages-p3-s3": [
+    r`**Étape 1 — Identifier la valeur de référence.**
+Le prix de départ $P$ est la valeur de référence. Une remise de $20\,\%$ se traduit par le coefficient multiplicateur $1 - 0{,}20 = 0{,}80$.
+
+**Étape 2 — Écrire la relation.**
+Le prix affiché vérifie $P \times 0{,}80 = 144$, donc
+$$P = \frac{144}{0{,}80} = 180.$$
+
+**Étape 3 — Vérifier.**
+$180 \times 0{,}80 = 144$ €. Une remise de $20\,\%$ sur $180$ € donne bien $36$ € de remise et un prix de $144$ €.
+
+> **Conclusion.** Le prix de départ était $\boxed{180}$ €.`,
+    r`**Étape 1 — Traduire la TVA en coefficient.**
+Ajouter une TVA de $20\,\%$ revient à multiplier le prix hors taxes par $1 + 0{,}20 = 1{,}20$.
+
+**Étape 2 — Calculer le prix TTC.**
+$$150 \times 1{,}20 = 180.$$
+Le prix TTC est donc $180$ €.
+
+**Étape 3 — Écarter les distracteurs.**
+$170$ € correspond à une addition $150 + 20$ ; $120$ € à l'application du taux sur le prix lui-même ; $300$ € correspondrait au double. Le montant de la TVA est $180 - 150 = 30$ €.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $180$ € ».`,
+    r`**Étape 1 — Poser la relation.**
+Soit $P$ le prix initial. Une remise de $30\,\%$ correspond au coefficient $1 - 0{,}30 = 0{,}70$. Le prix final vérifie
+$$P \times 0{,}70 = 56.$$
+
+**Étape 2 — Résoudre.**
+$$P = \frac{56}{0{,}70} = \frac{560}{7} = 80.$$
+
+**Étape 3 — Vérifier.**
+$80 \times 0{,}70 = 56$ €. La remise était de $24$ €, soit bien $30\,\%$ de $80$ €. On vérifie aussi l'ordre de grandeur : le prix initial doit être supérieur au prix remisé, ce qui est le cas.
+
+> **Conclusion.** Le prix initial était $\boxed{80}$ €.`,
+    r`**Étape 1 — Calculer le coefficient.**
+Une remise de $30\,\%$ correspond à $1 - 0{,}30 = 0{,}70$.
+
+**Étape 2 — Calculer le prix final.**
+$$80 \times 0{,}70 = 56.$$
+Le prix final est $56$ €, et non $50$ € (qui correspondrait à une remise de $30$ € en valeur absolue).
+
+**Étape 3 — Conclure.**
+L'affirmation est donc fausse : il faut bien passer par un coefficient multiplicateur et non soustraire $30$ au prix.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Traduire la TVA.**
+La TVA de $20\,\%$ correspond au coefficient multiplicateur $1{,}20$.
+
+**Étape 2 — Calculer le prix TTC.**
+$$250 \times 1{,}20 = 300.$$
+Le montant de la TVA est $300 - 250 = 50$ €, soit $20\,\%$ de $250$ €.
+
+**Étape 3 — Écarter les distracteurs.**
+$270$ € (addition $250 + 20$), $320$ € et $305$ € ne correspondent pas au calcul. Le prix TTC est bien $300$ €.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $300$ € ».`,
+    r`**Étape 1 — Traduire la remise.**
+Une remise de $30\,\%$ donne le coefficient $1 - 0{,}30 = 0{,}70$.
+
+**Étape 2 — Retrouver le prix de départ.**
+Si $P$ est le prix de départ, alors $P \times 0{,}70 = 126$, donc
+$$P = \frac{126}{0{,}70} = 180.$$
+
+**Étape 3 — Vérifier.**
+$180 \times 0{,}70 = 126$ €. La remise vaut $54$ €, soit $30\,\%$ de $180$ €. Le prix de départ est logiquement supérieur au prix affiché après remise.
+
+> **Conclusion.** Le prix de départ était $\boxed{180}$ €.`,
+    r`**Étape 1 — Identifier le coefficient de TVA.**
+Le prix TTC s'obtient en multipliant le prix hors taxes par $1{,}20$.
+
+**Étape 2 — Retrouver le prix hors taxes.**
+Si $HT$ est le prix hors taxes, alors $HT \times 1{,}20 = 180$, donc
+$$HT = \frac{180}{1{,}20} = 150.$$
+
+**Étape 3 — Vérifier.**
+$150 \times 1{,}20 = 180$ €. La TVA représente $30$ €, soit $20\,\%$ de $150$ €.
+
+> **Conclusion.** Le prix hors taxes est $\boxed{150}$ €.`,
+    r`**Étape 1 — Analyser B et C.**
+Une remise de $20\,\%$ puis une TVA de $20\,\%$ donnent $0{,}80 \times 1{,}20 = 0{,}96$ : B est vraie. L'ordre des multiplications n'importe pas : $0{,}80 \times 1{,}20 = 1{,}20 \times 0{,}80 = 0{,}96$, donc une hausse puis une baisse de $20\,\%$ donnent le même prix final qu'une baisse puis une hausse : C est vraie.
+
+**Étape 2 — Réfuter A et D.**
+A et D affirment qu'une hausse et une baisse de $20\,\%$ se compensent. Or $1{,}20 \times 0{,}80 = 0{,}96 \neq 1$ : le prix final est $0{,}96$ fois le prix initial, soit une baisse de $4\,\%$. A et D sont fausses.
+
+**Étape 3 — Conclure.**
+Seules B et C sont vraies.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Appliquer une remise de $20\,\%$ puis une TVA de $20\,\%$ revient à multiplier le prix par $0{,}96$. » et la proposition C : « Une hausse de $20\,\%$ suivie d'une baisse de $20\,\%$ donne le même prix final qu'une baisse de $20\,\%$ suivie d'une hausse de $20\,\%$. ».`,
+    r`**Étape 1 — Traduire la TVA.**
+Le prix TTC est le prix hors taxes multiplié par $1{,}20$.
+
+**Étape 2 — Diviser par le coefficient.**
+Si $HT$ désigne le prix hors taxes,
+$$HT = \frac{246}{1{,}20} = 205.$$
+
+**Étape 3 — Vérifier et écarter.**
+$205 \times 1{,}20 = 246$ €. $196{,}80$ € correspondrait à $246 \times 0{,}80$ (confusion entre remise et TVA), $200$ € et $225$ € ne vérifient pas la relation.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $205$ € ».`,
+    r`**Étape 1 — Calculer la variation absolue.**
+La baisse est de $80 - 60 = 20$ €.
+
+**Étape 2 — Rapporter à la valeur de référence.**
+La valeur de référence est le prix initial $80$ €. Le taux de remise est
+$$t = \frac{20}{80} = 0{,}25.$$
+
+**Étape 3 — Convertir en pourcentage.**
+$t = 0{,}25$ correspond à une remise de $25\,\%$. Vérification : $80 \times 0{,}75 = 60$ €.
+
+> **Conclusion.** Le pourcentage de remise est $\boxed{25}$ %.`,
+    r`**Étape 1 — Composer les deux évolutions.**
+La hausse de $20\,\%$ donne le coefficient $1{,}20$. La baisse de $20\,\%$ appliquée ensuite donne le coefficient $0{,}80$. Le coefficient global vaut
+$$1{,}20 \times 0{,}80 = 0{,}96.$$
+
+**Étape 2 — Interpréter.**
+$t_{\text{global}} = 0{,}96 - 1 = -0{,}04$ : le prix final est inférieur de $4\,\%$ au prix initial.
+
+**Étape 3 — Écarter les distracteurs.**
+Le prix n'est pas inchangé car les taux ne s'additionnent pas ; la baisse de $20\,\%$ ou la hausse de $4\,\%$ ne correspondent pas au calcul. La bonne réponse est « inférieur de $4\,\%$ ».
+
+> **Conclusion.** La bonne réponse est la proposition D : « inférieur de $4\,\%$ ».`,
+    r`**Étape 1 — Calculer le coefficient global.**
+Première remise de $10\,\%$ : coefficient $0{,}90$. Seconde remise de $20\,\%$ : coefficient $0{,}80$. Donc
+$$CM_{\text{global}} = 0{,}90 \times 0{,}80 = 0{,}72.$$
+La proposition C est vraie.
+
+**Étape 2 — En déduire la remise globale.**
+$t_{\text{global}} = 0{,}72 - 1 = -0{,}28$, soit une remise globale de $28\,\%$ : A est vraie, B est fausse.
+
+**Étape 3 — Vérifier D.**
+Une remise unique de $28\,\%$ sur le prix initial donne $0{,}72$ fois le prix initial, exactement comme les deux remises successives : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La remise globale est de $28\,\%$. », la proposition C : « Le prix final est $0{,}72$ fois le prix initial. » et la proposition D : « Les deux remises donnent la même réduction qu'une remise unique de $28\,\%$ sur le prix initial. ».`,
+    r`**Étape 1 — Appliquer la remise sur le prix HT.**
+La remise de $15\,\%$ correspond au coefficient $0{,}85$. Le prix hors taxes remisé vaut
+$$120 \times 0{,}85 = 102.$$
+
+**Étape 2 — Ajouter la TVA.**
+La TVA de $20\,\%$ s'applique au prix remisé : coefficient $1{,}20$. Le prix TTC vaut
+$$102 \times 1{,}20 = 122{,}4.$$
+
+**Étape 3 — Vérifier l'ordre des opérations.**
+On peut aussi écrire $120 \times 0{,}85 \times 1{,}20 = 120 \times 1{,}02 = 122{,}4$ : le prix TTC a globalement augmenté de $2\,\%$ par rapport au prix HT initial.
+
+> **Conclusion.** Le prix TTC est $\boxed{122.4}$ €.`,
+    r`**Étape 1 — Traduire la hausse.**
+Une hausse de $20\,\%$ correspond au coefficient $1{,}20$. Si $P$ est le prix initial, alors
+$$P \times 1{,}20 = 90.$$
+
+**Étape 2 — Diviser par le coefficient.**
+$$P = \frac{90}{1{,}20} = 75.$$
+
+**Étape 3 — Vérifier et écarter.**
+$75 \times 1{,}20 = 90$ €. $70$ € ou $72$ € ne donnent pas $90$ après hausse ; $108$ € correspondrait à une multiplication par $1{,}20$ au lieu d'une division.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $75$ € ».`,
+    r`**Étape 1 — Calculer le prix TTC remisé.**
+Une remise de $10\,\%$ sur $200$ € TTC donne un prix TTC remisé de
+$$200 \times 0{,}90 = 180.$$
+
+**Étape 2 — Retrouver le prix HT remisé.**
+La TVA est de $20\,\%$, donc le prix HT remisé vérifie $HT \times 1{,}20 = 180$, d'où
+$$HT = \frac{180}{1{,}20} = 150.$$
+
+**Étape 3 — Calculer la TVA.**
+La TVA vaut $180 - 150 = 30$ €. On vérifie que $20\,\%$ de $150$ € font bien $30$ €.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $30$ € ».`,
+    r`**Étape 1 — Traduire la remise.**
+Une remise de $20\,\%$ sur le prix hors taxes correspond au coefficient $0{,}80$. Le prix hors taxes remisé est donc $0{,}80x$.
+
+**Étape 2 — Appliquer la TVA.**
+La TVA de $20\,\%$ multiplie ce prix par $1{,}20$. Le prix TTC vaut
+$$0{,}80x \times 1{,}20 = 0{,}96x.$$
+
+**Étape 3 — Interpréter.**
+Le prix TTC final est $0{,}96$ fois le prix hors taxes initial : il a globalement baissé de $4\,\%$. La remise et la TVA ne se compensent pas.
+
+> **Conclusion.** Le prix TTC est $\boxed{0.96x}$.`,
+    r`**Étape 1 — Calculer le coefficient global.**
+Première remise de $15\,\%$ : coefficient $0{,}85$. Deuxième remise de $10\,\%$ : coefficient $0{,}90$. Donc
+$$CM_{\text{global}} = 0{,}85 \times 0{,}90 = 0{,}765.$$
+
+**Étape 2 — Retrouver le prix initial.**
+Si $P$ est le prix initial, alors $P \times 0{,}765 = 153$, donc
+$$P = \frac{153}{0{,}765} = 200.$$
+
+**Étape 3 — Vérifier.**
+$200 \times 0{,}85 = 170$, puis $170 \times 0{,}90 = 153$. Le prix initial était bien $200$ €.
+
+> **Conclusion.** Le prix initial était $\boxed{200}$ €.`,
+    r`**Étape 1 — Calculer la remise en euros.**
+Pour passer de $186$ € à $155$ €, la remise est de
+$$186 - 155 = 31.$$
+
+**Étape 2 — Rapport à la valeur de référence.**
+La remise est un pourcentage du prix TTC initial $186$ € :
+$$t = \frac{31}{186} = \frac{1}{6} \approx 0{,}166667.$$
+
+**Étape 3 — Convertir et arrondir.**
+$t \approx 16{,}6667\,\%$, soit $16{,}7\,\%$ arrondi au dixième. Vérification : $186 \times (1 - 0{,}167) \approx 155$ €.
+
+> **Conclusion.** Le pourcentage de remise est d'environ $\boxed{16.7}$ %.`,
+    r`**Étape 1 — Calculer le nouveau prix hors taxes.**
+La hausse de $10\,\%$ donne le coefficient $1{,}10$ :
+$$500 \times 1{,}10 = 550.$$
+
+**Étape 2 — Appliquer le nouveau taux de TVA.**
+Le taux passe à $10\,\%$, donc le coefficient de TVA est $1{,}10$. Le prix TTC final vaut
+$$550 \times 1{,}10 = 605.$$
+
+**Étape 3 — Vérifier.**
+Globalement, le prix TTC a été multiplié par $1{,}10 \times 1{,}10 = 1{,}21$ : $500 \times 1{,}21 = 605$ €. Attention à ne pas appliquer l'ancienne TVA de $20\,\%$.
+
+> **Conclusion.** Le prix TTC final est $\boxed{605}$ €.`,
+    r`**Étape 1 — Traduire chaque évolution.**
+Baisse de $25\,\%$ : $0{,}75$. Hausse de $20\,\%$ : $1{,}20$. Baisse de $10\,\%$ : $0{,}90$.
+
+**Étape 2 — Calculer le coefficient global.**
+$$CM_{\text{global}} = 0{,}75 \times 1{,}20 \times 0{,}90 = 0{,}90 \times 0{,}90 = 0{,}81.$$
+
+**Étape 3 — Calculer le cours final.**
+$$80 \times 0{,}81 = 64{,}8.$$
+Étape par étape : $80 \times 0{,}75 = 60$, puis $60 \times 1{,}20 = 72$, puis $72 \times 0{,}90 = 64{,}8$. Le cours final est bien $64{,}8$ €.
+
+> **Conclusion.** Le cours final est $\boxed{64.8}$ €.`,
   ],
   "2nde-statistiques-p11-s1": [
     r`**Étape 1 — Rappeler la définition d'un pourcentage.**

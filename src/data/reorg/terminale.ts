@@ -1,6 +1,7 @@
 import type { TargetChapterSpec } from "./types";
-import { cut, mix, nouvelle, o, provisoire as prov } from "./types";
+import { cut, mix, nouvelle, o } from "./types";
 import { tout } from "./sources";
+import { nouvellesSections } from "./nouvelles";
 
 /**
  * Catalogue de la Terminale — spécialité mathématiques (programme 2027, BO
@@ -54,13 +55,7 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       o("tle-suites-limites-p7"),
       o("tle-suites-limites-p8"),
       o("tle-suites-limites-p9"),
-      nouvelle(
-        "tle-suites-limites-methodes",
-        prov(
-          "Méthodes : calculer une limite de suite",
-          "lever une forme indéterminée, factoriser par le terme dominant, utiliser l'expression conjuguée, les théorèmes de comparaison, les gendarmes et la convergence monotone",
-        ),
-      ),
+      nouvelle("tle-suites-limites-methodes", nouvellesSections["tle-suites-limites-methodes"]),
       cut(
         "tle-suites-limites-p10",
         "tle-suites-limites-approf",
@@ -101,27 +96,9 @@ export const terminaleSpecs: TargetChapterSpec[] = [
     parts: [
       o("1re-suites-p7", { title: "Raisonnement par récurrence" }),
       o("tle-suites-limites-p2", { title: "Rédiger une démonstration par récurrence" }),
-      nouvelle(
-        "tle-recurrence-inegalites",
-        prov(
-          "Récurrence et inégalités",
-          "démontrer une inégalité, une majoration, une minoration ou la monotonie d'une suite par récurrence ; suites bornées et récurrence",
-        ),
-      ),
-      nouvelle(
-        "tle-recurrence-divisibilite",
-        prov(
-          "Récurrence, divisibilité et sommes",
-          "démontrer une propriété de divisibilité et une formule de somme par récurrence ; exemples avec sommes de termes et puissances",
-        ),
-      ),
-      nouvelle(
-        "tle-recurrence-methodes",
-        prov(
-          "Méthodes et pièges de la récurrence",
-          "rédiger l'initialisation, l'hérédité et la conclusion ; récurrence simple, récurrence à partir d'un rang, erreurs fréquentes",
-        ),
-      ),
+      nouvelle("tle-recurrence-inegalites", nouvellesSections["tle-recurrence-inegalites"]),
+      nouvelle("tle-recurrence-divisibilite", nouvellesSections["tle-recurrence-divisibilite"]),
+      nouvelle("tle-recurrence-methodes", nouvellesSections["tle-recurrence-methodes"]),
       mix("tle-recurrence-approf", "Approfondissement — récurrence et croissances comparées", "approfondissement", [
         { old: "1re-suites-p10", take: [2] },
         { old: "tle-suites-limites-p10", take: [10] },
@@ -161,13 +138,7 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       o("tle-continuite-p4"),
       o("tle-continuite-p5"),
       o("tle-continuite-p9"),
-      nouvelle(
-        "tle-limites-fonctions-methodes",
-        prov(
-          "Méthodes : calculer et comparer des limites de fonctions",
-          "lever une indétermination en l'infini ou en un point, utiliser l'expression conjuguée, les croissances comparées, les gendarmes et la composée",
-        ),
-      ),
+      nouvelle("tle-limites-fonctions-methodes", nouvellesSections["tle-limites-fonctions-methodes"]),
       cut("tle-continuite-p10", "tle-limites-fonctions-approf", "Approfondissement — limites de fonctions", "approfondissement", [
         0, 1, 2, 3, 4,
       ]),
@@ -202,20 +173,8 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       o("tle-continuite-p6"),
       o("tle-continuite-p7"),
       o("tle-continuite-p8"),
-      nouvelle(
-        "tle-continuite-methodes",
-        prov(
-          "Méthodes : continuité, TVI et encadrement d'une solution",
-          "montrer la continuité, appliquer le TVI, prouver l'unicité par stricte monotonie, encadrer une racine à la précision demandée",
-        ),
-      ),
-      nouvelle(
-        "tle-continuite-newton",
-        prov(
-          "Algorithme de Newton et méthode de la sécante",
-          "construction géométrique de la méthode de Newton, formule d'itération, méthode de la sécante, comparaison avec la dichotomie et critères d'arrêt",
-        ),
-      ),
+      nouvelle("tle-continuite-methodes", nouvellesSections["tle-continuite-methodes"]),
+      nouvelle("tle-continuite-newton", nouvellesSections["tle-continuite-newton"]),
       cut(
         "tle-continuite-p10",
         "tle-continuite-approf",
@@ -259,13 +218,7 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       o("tle-derivation-convexite-p6"),
       o("tle-derivation-convexite-p8"),
       o("tle-derivation-convexite-p9"),
-      nouvelle(
-        "tle-derivation-convexite-methodes",
-        prov(
-          "Méthodes : dériver une composée et étudier la convexité",
-          "reconnaître $v \\circ u$, calculer la dérivée seconde, dresser le tableau de convexité, déterminer un point d'inflexion et démontrer une inégalité",
-        ),
-      ),
+      nouvelle("tle-derivation-convexite-methodes", nouvellesSections["tle-derivation-convexite-methodes"]),
       mix(
         "tle-derivation-convexite-approf",
         "Approfondissement — dérivation, convexité et inégalités classiques",
@@ -304,13 +257,7 @@ export const terminaleSpecs: TargetChapterSpec[] = [
     exercisePools: ["tle-logarithme", "tle-exponentielle"],
     parts: [
       o("tle-logarithme-p0"),
-      nouvelle(
-        "tle-logarithme-reciproques",
-        prov(
-          "Fonctions réciproques : de l'exponentielle au logarithme",
-          "définition d'une fonction réciproque, symétrie des courbes par rapport à la droite $y = x$, existence pour une fonction continue strictement monotone, logarithme comme réciproque de l'exponentielle",
-        ),
-      ),
+      nouvelle("tle-logarithme-reciproques", nouvellesSections["tle-logarithme-reciproques"]),
       o("tle-logarithme-p1"),
       o("tle-logarithme-p2"),
       o("tle-logarithme-p3"),
@@ -335,13 +282,7 @@ export const terminaleSpecs: TargetChapterSpec[] = [
         "cours",
         [1],
       ),
-      nouvelle(
-        "tle-logarithme-methodes",
-        prov(
-          "Méthodes : manipuler ln et exp, étudier et résoudre",
-          "simplifier une expression, résoudre une équation ou une inéquation avec ln ou exp, calculer une limite avec les croissances comparées, étudier une fonction",
-        ),
-      ),
+      nouvelle("tle-logarithme-methodes", nouvellesSections["tle-logarithme-methodes"]),
       mix("tle-logarithme-approf", "Approfondissement — logarithme et exponentielle", "approfondissement", [
         { old: "tle-logarithme-p10" },
         { old: "tle-exponentielle-p10", take: [1] },
@@ -374,23 +315,11 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       "Déterminer un nombre dérivé et une tangente à une courbe trigonométrique",
     ],
     parts: [
-      nouvelle(
-        "tle-trigonometrie-fonctions",
-        prov(
-          "Fonctions sinus et cosinus : dérivées, variations et courbes",
-          "dérivées de $\\sin$ et $\\cos$, dérivées de $\\sin(ax+b)$ et $\\cos(ax+b)$, variations sur $[-\\pi\\,;\\,\\pi]$, représentation graphique",
-        ),
-      ),
+      nouvelle("tle-trigonometrie-fonctions", nouvellesSections["tle-trigonometrie-fonctions"]),
       o("1re-trigonometrie-p7"),
       o("tle-derivation-convexite-p7"),
       o("1re-trigonometrie-p4"),
-      nouvelle(
-        "tle-trigonometrie-inequations",
-        prov(
-          "Inéquations trigonométriques : $\\cos x \\le a$ sur $[-\\pi\\,;\\,\\pi]$",
-          "résolution d'inéquations $\\cos x \\le a$, $\\cos x \\ge a$ et $\\sin x \\le a$ sur un intervalle donné, lecture sur le cercle trigonométrique et sur la courbe",
-        ),
-      ),
+      nouvelle("tle-trigonometrie-inequations", nouvellesSections["tle-trigonometrie-inequations"]),
       o("1re-trigonometrie-p5", { legacy: true }),
       o("1re-trigonometrie-p6", {
         kind: "approfondissement",
@@ -430,28 +359,10 @@ export const terminaleSpecs: TargetChapterSpec[] = [
     ],
     parts: [
       o("tle-integration-p1"),
-      nouvelle(
-        "tle-primitives-reference",
-        prov(
-          "Primitives de référence",
-          "primitives de $x^n$ pour $n \\in \\mathbb{Z}$, de $\\frac{1}{\\sqrt{x}}$, de $\\mathrm{e}^x$, de $\\sin x$ et de $\\cos x$ ; tableau des primitives usuelles",
-        ),
-      ),
+      nouvelle("tle-primitives-reference", nouvellesSections["tle-primitives-reference"]),
       o("tle-integration-p5"),
-      nouvelle(
-        "tle-primitives-composees",
-        prov(
-          "Primitive de $v'(u)\\,u'$ : la forme générale",
-          "reconnaître $v'(u) \\times u'$ et obtenir une primitive $v(u)$ ; exemples avec puissances, racine carrée, exponentielle, sinus et cosinus",
-        ),
-      ),
-      nouvelle(
-        "tle-primitives-methodes",
-        prov(
-          "Méthodes : reconnaître une forme et vérifier une primitive",
-          "vérifier en dérivant, choisir la forme adaptée, déterminer la primitive vérifiant une condition initiale, erreurs fréquentes",
-        ),
-      ),
+      nouvelle("tle-primitives-composees", nouvellesSections["tle-primitives-composees"]),
+      nouvelle("tle-primitives-methodes", nouvellesSections["tle-primitives-methodes"]),
       cut("tle-integration-p11", "tle-primitives-formulaire", "Formulaire — primitives", "formulaire", [0, 1]),
     ],
   },
@@ -476,61 +387,17 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       "Modéliser une évolution par une équation différentielle et interpréter les paramètres",
     ],
     parts: [
-      nouvelle(
-        "tle-equations-differentielles-ay",
-        prov(
-          "Équation différentielle $y' = ay$",
-          "solutions $x \\mapsto C\\mathrm{e}^{ax}$, condition initiale, unicité, interprétation de la constante $C$",
-        ),
-      ),
-      nouvelle(
-        "tle-equations-differentielles-ayb",
-        prov(
-          "Équations différentielles $y' = ay + b$ et $y' = ay + f$",
-          "solution particulière constante pour $y' = ay + b$, principe de superposition, résolution de $y' = ay + f$ avec une solution particulière donnée",
-        ),
-      ),
-      nouvelle(
-        "tle-equations-differentielles-euler",
-        prov(
-          "Méthode d'Euler",
-          "construction approchée d'une solution par pas successifs, formule d'itération, algorithme, interprétation graphique et influence du pas",
-        ),
-      ),
-      nouvelle(
-        "tle-equations-differentielles-modelisation",
-        prov(
-          "Modélisation par une équation différentielle",
-          "croissance et décroissance exponentielle, refroidissement de Newton, évolution d'une population, problèmes de seuil et de doublement",
-        ),
-      ),
-      nouvelle(
-        "tle-equations-differentielles-methodes",
-        prov(
-          "Méthodes : résoudre et vérifier une équation différentielle",
-          "vérifier une solution, déterminer la constante avec la condition initiale, changement de fonction inconnue, rédaction",
-        ),
-      ),
+      nouvelle("tle-equations-differentielles-ay", nouvellesSections["tle-equations-differentielles-ay"]),
+      nouvelle("tle-equations-differentielles-ayb", nouvellesSections["tle-equations-differentielles-ayb"]),
+      nouvelle("tle-equations-differentielles-euler", nouvellesSections["tle-equations-differentielles-euler"]),
+      nouvelle("tle-equations-differentielles-modelisation", nouvellesSections["tle-equations-differentielles-modelisation"]),
+      nouvelle("tle-equations-differentielles-methodes", nouvellesSections["tle-equations-differentielles-methodes"]),
       mix("tle-equations-differentielles-approf", "Approfondissement — équations différentielles (ouverture)", "approfondissement", [
         { old: "tle-exponentielle-p7", take: [1] },
         { old: "tle-exponentielle-p10", take: [4] },
       ]),
-      nouvelle(
-        "tle-equations-differentielles-logistique",
-        prov(
-          "Modèle logistique et équations non linéaires",
-          "équation $y' = ay\\left(1 - \\frac{y}{K}\\right)$, solution logistique, équilibres, modélisation d'une population",
-          "approfondissement",
-        ),
-      ),
-      nouvelle(
-        "tle-equations-differentielles-formulaire",
-        prov(
-          "Formulaire — équations différentielles",
-          "solutions générales de $y' = ay$ et $y' = ay + b$, méthode d'Euler, modèle logistique",
-          "formulaire",
-        ),
-      ),
+      nouvelle("tle-equations-differentielles-logistique", nouvellesSections["tle-equations-differentielles-logistique"]),
+      nouvelle("tle-equations-differentielles-formulaire", nouvellesSections["tle-equations-differentielles-formulaire"]),
     ],
   },
 
@@ -566,13 +433,7 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       o("tle-integration-p7"),
       o("tle-integration-p8"),
       o("tle-integration-p9"),
-      nouvelle(
-        "tle-integration-methodes",
-        prov(
-          "Méthodes : calculer une intégrale, une aire et une valeur moyenne",
-          "choisir une primitive, utiliser la linéarité et Chasles, calculer l'aire entre deux courbes, encadrer une intégrale, intégrer par parties",
-        ),
-      ),
+      nouvelle("tle-integration-methodes", nouvellesSections["tle-integration-methodes"]),
       o("tle-integration-p10"),
       cut("tle-integration-p11", "tle-integration-formulaire", "Formulaire — calcul intégral", "formulaire", [
         2, 3, 4, 5, 6,
@@ -604,20 +465,8 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       o("tle-probabilites-p0"),
       o("tle-probabilites-p1"),
       o("tle-probabilites-p2"),
-      nouvelle(
-        "tle-combinatoire-methodes",
-        prov(
-          "Méthodes : choisir le bon modèle de dénombrement",
-          "ordre ou non, répétition ou non ; arbres, principes additif et multiplicatif, combinaisons et compléments",
-        ),
-      ),
-      nouvelle(
-        "tle-combinatoire-pieges",
-        prov(
-          "Erreurs fréquentes et pièges — dénombrement",
-          "confondre listes, arrangements et combinaisons ; oublier le $k!$ ; compter deux fois ; mal traiter « au moins » et « au plus »",
-        ),
-      ),
+      nouvelle("tle-combinatoire-methodes", nouvellesSections["tle-combinatoire-methodes"]),
+      nouvelle("tle-combinatoire-pieges", nouvellesSections["tle-combinatoire-pieges"]),
       mix("tle-combinatoire-approf", "Approfondissement — dénombrement et coefficients binomiaux", "approfondissement", [
         { old: "tle-probabilites-p10", take: [0, 1, 2, 3, 4, 5, 6, 7] },
         { old: "1re-variables-aleatoires-p10", take: [0, 1, 2] },
@@ -689,24 +538,11 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       o("tle-probabilites-p4"),
       o("tle-probabilites-p5"),
       o("tle-probabilites-p6"),
-      nouvelle(
-        "tle-binomiale-methodes",
-        prov(
-          "Méthodes : reconnaître une loi binomiale et calculer ses probabilités",
-          "justifier les hypothèses d'un schéma de Bernoulli, calculer $P(X = k)$, $P(X \\le k)$ et $P(X \\ge a)$, exploiter l'espérance et la variance",
-        ),
-      ),
+      nouvelle("tle-binomiale-methodes", nouvellesSections["tle-binomiale-methodes"]),
       mix("tle-binomiale-approf", "Approfondissement — loi binomiale : récurrence et mode", "approfondissement", [
         { old: "tle-probabilites-p10", take: [8, 9] },
       ]),
-      nouvelle(
-        "tle-binomiale-approf-problemes",
-        prov(
-          "Approfondissement — démonstrations et problèmes sur la loi binomiale",
-          "démonstration de la formule de la loi binomiale, de l'espérance et de la variance ; inégalités, seuils et problèmes de synthèse",
-          "approfondissement",
-        ),
-      ),
+      nouvelle("tle-binomiale-approf-problemes", nouvellesSections["tle-binomiale-approf-problemes"]),
       mix("tle-binomiale-formulaire", "Formulaire — schéma de Bernoulli et loi binomiale", "formulaire", [
         { old: "tle-probabilites-p11", take: [3] },
         { old: "1re-variables-aleatoires-p11", take: [3, 4] },
@@ -741,54 +577,16 @@ export const terminaleSpecs: TargetChapterSpec[] = [
         "cours",
         [5, 6, 7, 8, 9],
       ),
-      nouvelle(
-        "tle-sommes-va-somme",
-        prov(
-          "Somme de deux variables aléatoires",
-          "variable aléatoire $X + Y$, espérance d'une somme $E(X + Y) = E(X) + E(Y)$, linéarité, cas d'un échantillon",
-        ),
-      ),
-      nouvelle(
-        "tle-sommes-va-variance",
-        prov(
-          "Variance d'une somme de variables indépendantes",
-          "$V(aX + b) = a^2 V(X)$, additivité de la variance pour des variables indépendantes, écart type de la somme, application à la loi binomiale",
-        ),
-      ),
-      nouvelle(
-        "tle-sommes-va-echantillon",
-        prov(
-          "Échantillon, somme $S_n$ et moyenne $M_n$",
-          "échantillon de variables indépendantes de même loi, $S_n = X_1 + \\cdots + X_n$, $M_n = S_n / n$, espérance et variance de $S_n$ et $M_n$",
-        ),
-      ),
-      nouvelle(
-        "tle-sommes-va-methodes",
-        prov(
-          "Méthodes : décomposer une variable aléatoire en somme",
-          "reconnaître une somme de variables de Bernoulli, appliquer la linéarité et l'additivité de la variance, rédiger et interpréter",
-        ),
-      ),
+      nouvelle("tle-sommes-va-somme", nouvellesSections["tle-sommes-va-somme"]),
+      nouvelle("tle-sommes-va-variance", nouvellesSections["tle-sommes-va-variance"]),
+      nouvelle("tle-sommes-va-echantillon", nouvellesSections["tle-sommes-va-echantillon"]),
+      nouvelle("tle-sommes-va-methodes", nouvellesSections["tle-sommes-va-methodes"]),
       mix("tle-sommes-va-approf", "Approfondissement — linéarité et variance d'une somme", "approfondissement", [
         { old: "1re-variables-aleatoires-p10", take: [3, 4, 5] },
       ]),
-      nouvelle(
-        "tle-sommes-va-independance",
-        prov(
-          "Approfondissement — indépendance, $E(XY)$ et covariance",
-          "espérance du produit $E(XY) = E(X)E(Y)$ pour des variables indépendantes, covariance, contre-exemples",
-          "approfondissement",
-        ),
-      ),
+      nouvelle("tle-sommes-va-independance", nouvellesSections["tle-sommes-va-independance"]),
       cut("tle-probabilites-p11", "tle-sommes-va-formulaire", "Formulaire — probabilités et variables aléatoires", "formulaire", [2]),
-      nouvelle(
-        "tle-sommes-va-formulaire-sommes",
-        prov(
-          "Formulaire — sommes de variables aléatoires et échantillon",
-          "linéarité, variance d'une somme, $S_n$, $M_n$, espérance et variance de la loi binomiale",
-          "formulaire",
-        ),
-      ),
+      nouvelle("tle-sommes-va-formulaire-sommes", nouvellesSections["tle-sommes-va-formulaire-sommes"]),
     ],
   },
 
@@ -816,13 +614,7 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       cut("1re-variables-aleatoires-p10", "tle-concentration-markov", "Inégalités de Markov et de Bienaymé–Tchebychev", "cours", [
         6, 7, 8,
       ]),
-      nouvelle(
-        "tle-concentration-moyenne",
-        prov(
-          "Moyenne d'un échantillon et inégalité de concentration",
-          "échantillon de taille $n$, $M_n = \\frac{1}{n}\\sum_{i=1}^{n} X_i$, $E(M_n) = \\mu$, $V(M_n) = \\frac{\\sigma^2}{n}$, inégalité de concentration $P(|M_n - \\mu| \\ge \\delta) \\le \\frac{\\sigma^2}{n\\delta^2}$",
-        ),
-      ),
+      nouvelle("tle-concentration-moyenne", nouvellesSections["tle-concentration-moyenne"]),
       cut("tle-probabilites-p7", "tle-concentration-lgn", "Loi des grands nombres (version faible)", "cours", [0, 1]),
       o("tle-probabilites-p9"),
       o("tle-probabilites-p8", {
@@ -832,14 +624,7 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       mix("tle-concentration-approf", "Approfondissement — concentration, échantillonnage et simulations", "approfondissement", [
         { old: "tle-probabilites-p10", take: [10, 11, 12, 13, 14, 15, 21, 22, 23, 24, 25, 26] },
       ]),
-      nouvelle(
-        "tle-concentration-marche",
-        prov(
-          "Marche aléatoire et concentration",
-          "marche aléatoire simple, déplacement $S_n$, position moyenne, inégalité de concentration et loi des grands nombres",
-          "approfondissement",
-        ),
-      ),
+      nouvelle("tle-concentration-marche", nouvellesSections["tle-concentration-marche"]),
       mix("tle-concentration-formulaire", "Formulaire — concentration, inégalités et ouvertures", "formulaire", [
         { old: "tle-probabilites-p11", take: [6] },
         { old: "1re-variables-aleatoires-p11", take: [6] },
@@ -892,77 +677,16 @@ export const terminaleSpecs: TargetChapterSpec[] = [
       "Simuler une expérience aléatoire et estimer une probabilité ou une espérance",
     ],
     parts: [
-      nouvelle(
-        "tle-logique-propositions",
-        prov(
-          "Propositions, connecteurs et quantificateurs",
-          "propositions, connecteurs « et », « ou », négation, quantificateurs « pour tout » et « il existe », négation d'une proposition quantifiée",
-        ),
-      ),
-      nouvelle(
-        "tle-logique-implication",
-        prov(
-          "Implication, réciproque, contraposée et équivalence",
-          "implication, contraposée, réciproque, équivalence logique, condition nécessaire et condition suffisante, contre-exemple",
-        ),
-      ),
-      nouvelle(
-        "tle-logique-methodes",
-        prov(
-          "Méthodes de démonstration",
-          "démonstration directe, par contraposée, par l'absurde, par disjonction de cas ; structure et rédaction d'une démonstration",
-        ),
-      ),
-      nouvelle(
-        "tle-logique-pieges",
-        prov(
-          "Erreurs fréquentes et pièges — logique et rédaction",
-          "quantificateurs oubliés, confusion entre implication et réciproque, généralisation abusive à partir d'un exemple, rédaction incomplète",
-        ),
-      ),
-      nouvelle(
-        "tle-algo-python",
-        prov(
-          "Algorithmique en Python : variables, conditions, boucles et fonctions",
-          "rappel des bases : types, affectation, instruction conditionnelle, boucles bornées et non bornées, fonctions et portée des variables",
-        ),
-      ),
-      nouvelle(
-        "tle-algo-listes",
-        prov(
-          "Listes en Python : parcours, indices et algorithmes",
-          "création et parcours d'une liste, compréhension, recherche d'un extremum, tri par sélection, complexité d'un algorithme",
-        ),
-      ),
-      nouvelle(
-        "tle-algo-methodes-numeriques",
-        prov(
-          "Méthodes numériques : dichotomie, Newton et sécante",
-          "algorithmes de recherche de zéro d'une fonction continue : dichotomie, méthode de Newton, méthode de la sécante, précision et critères d'arrêt",
-        ),
-      ),
-      nouvelle(
-        "tle-algo-euler-rectangles",
-        prov(
-          "Méthodes numériques : Euler, rectangles et Monte-Carlo",
-          "résolution approchée d'une équation différentielle par la méthode d'Euler, calcul approché d'une intégrale par la méthode des rectangles, estimation d'une espérance par la méthode de Monte-Carlo",
-        ),
-      ),
-      nouvelle(
-        "tle-algo-modelisation",
-        prov(
-          "Modélisation et simulation d'un phénomène aléatoire",
-          "modéliser une expérience aléatoire, simuler un échantillon, estimer une probabilité ou une espérance, comparer modèle et expérience",
-        ),
-      ),
-      nouvelle(
-        "tle-algo-formulaire",
-        prov(
-          "Formulaire — logique, algorithmique et méthodes numériques",
-          "règles de logique, structures Python, listes, algorithmes numériques et simulation",
-          "formulaire",
-        ),
-      ),
+      nouvelle("tle-logique-propositions", nouvellesSections["tle-logique-propositions"]),
+      nouvelle("tle-logique-implication", nouvellesSections["tle-logique-implication"]),
+      nouvelle("tle-logique-methodes", nouvellesSections["tle-logique-methodes"]),
+      nouvelle("tle-logique-pieges", nouvellesSections["tle-logique-pieges"]),
+      nouvelle("tle-algo-python", nouvellesSections["tle-algo-python"]),
+      nouvelle("tle-algo-listes", nouvellesSections["tle-algo-listes"]),
+      nouvelle("tle-algo-methodes-numeriques", nouvellesSections["tle-algo-methodes-numeriques"]),
+      nouvelle("tle-algo-euler-rectangles", nouvellesSections["tle-algo-euler-rectangles"]),
+      nouvelle("tle-algo-modelisation", nouvellesSections["tle-algo-modelisation"]),
+      nouvelle("tle-algo-formulaire", nouvellesSections["tle-algo-formulaire"]),
     ],
   },
 ];

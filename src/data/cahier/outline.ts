@@ -187,7 +187,9 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Automatismes : calculer vite et juste",
         kind: "cours",
         subparts: [
-          { id: "2nde-reels-automatismes-s0", title: "Automatismes : calculer vite et juste" },
+          { id: "2nde-reels-automatismes-s0", title: "Calcul mental et ordres de grandeur" },
+          { id: "2nde-reels-automatismes-s1", title: "Fractions, puissances et signes" },
+          { id: "2nde-reels-automatismes-s2", title: "Contrôler un résultat" },
         ],
       },
       {
@@ -712,19 +714,24 @@ export const cahierOutline: CahierOutlineChapter[] = [
       {
         index: 2,
         id: "2nde-pourcentages-p2",
-        title: "Évolutions enchaînées, évolution réciproque et taux global",
+        title: "Taux d'évolution moyen et évolutions équivalentes",
         kind: "cours",
         subparts: [
-          { id: "2nde-pourcentages-p2-s0", title: "Évolutions enchaînées, évolution réciproque et taux global" },
+          { id: "2nde-pourcentages-p2-s0", title: "Évolution globale sur plusieurs étapes" },
+          { id: "2nde-pourcentages-p2-s1", title: "Taux d'évolution moyen" },
+          { id: "2nde-pourcentages-p2-s2", title: "Évolutions équivalentes et taux manquant" },
         ],
       },
       {
         index: 3,
         id: "2nde-pourcentages-p3",
-        title: "Points de pourcentage, indices et problèmes économiques",
+        title: "Points de pourcentage, comparaison d'évolutions et problèmes économiques",
         kind: "cours",
         subparts: [
-          { id: "2nde-pourcentages-p3-s0", title: "Points de pourcentage, indices et problèmes économiques" },
+          { id: "2nde-pourcentages-p3-s0", title: "Points de pourcentage et évolution relative" },
+          { id: "2nde-pourcentages-p3-s1", title: "Comparer deux évolutions" },
+          { id: "2nde-pourcentages-p3-s2", title: "Indices base 100 et évolutions" },
+          { id: "2nde-pourcentages-p3-s3", title: "Problèmes économiques et de synthèse" },
         ],
       },
       {
@@ -1395,7 +1402,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Deux variables qualitatives : tableaux croisés et profils",
         kind: "cours",
         subparts: [
-          { id: "2nde-statistiques-croisement-s0", title: "Deux variables qualitatives : tableaux croisés et profils" },
+          { id: "2nde-statistiques-croisement-s0", title: "Tableau croisé d'effectifs" },
+          { id: "2nde-statistiques-croisement-s1", title: "Profils en ligne et en colonne" },
+          { id: "2nde-statistiques-croisement-s2", title: "Lire et interpréter un tableau croisé" },
+          { id: "2nde-statistiques-croisement-s3", title: "Lien entre les deux variables" },
         ],
       },
       {
@@ -1404,7 +1414,9 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Comparer deux sous-populations et interpréter",
         kind: "cours",
         subparts: [
-          { id: "2nde-statistiques-comparaison-s0", title: "Comparer deux sous-populations et interpréter" },
+          { id: "2nde-statistiques-comparaison-s0", title: "Comparer deux sous-populations" },
+          { id: "2nde-statistiques-comparaison-s1", title: "Écart entre deux distributions" },
+          { id: "2nde-statistiques-comparaison-s2", title: "Rédiger une conclusion" },
         ],
       },
       {
@@ -1456,7 +1468,11 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Formulaire — croisement de deux variables qualitatives",
         kind: "formulaire",
         subparts: [
-          { id: "2nde-statistiques-formulaire-croisement-s0", title: "Formulaire — croisement de deux variables qualitatives" },
+          { id: "2nde-statistiques-formulaire-croisement-s0", title: "Tableau croisé et effectifs marginaux" },
+          { id: "2nde-statistiques-formulaire-croisement-s1", title: "Profils et fréquences conditionnelles" },
+          { id: "2nde-statistiques-formulaire-croisement-s2", title: "Comparer deux sous-populations et interpréter" },
+          { id: "2nde-statistiques-formulaire-croisement-s3", title: "Lien entre deux variables" },
+          { id: "2nde-statistiques-formulaire-croisement-s4", title: "Formulations types et rédaction" },
         ],
       },
     ],
@@ -1996,7 +2012,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Conjecturer la limite d'une suite",
         kind: "cours",
         subparts: [
-          { id: "1re-suites-limites-intuitives-s0", title: "Conjecturer la limite d'une suite" },
+          { id: "1re-suites-limites-intuitives-s0", title: "Comportement des termes quand $n$ tend vers $+\\infty$" },
+          { id: "1re-suites-limites-intuitives-s1", title: "Suites géométriques $q^n$ selon la valeur de $q$" },
+          { id: "1re-suites-limites-intuitives-s2", title: "Suites tendant vers $+\\infty$ ou $-\\infty$ et suites sans limite" },
+          { id: "1re-suites-limites-intuitives-s3", title: "Conjecturer une limite à partir d'une table ou d'un graphique" },
         ],
       },
       {
@@ -2232,7 +2251,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Dérivabilité en 0 : le cas de la fonction valeur absolue",
         kind: "cours",
         subparts: [
-          { id: "1re-derivation-derivabilite-s0", title: "Dérivabilité en 0 : le cas de la fonction valeur absolue" },
+          { id: "1re-derivation-derivabilite-s0", title: "Taux de variation de la fonction valeur absolue en 0" },
+          { id: "1re-derivation-derivabilite-s1", title: "Dérivée à droite et dérivée à gauche" },
+          { id: "1re-derivation-derivabilite-s2", title: "Interprétation graphique de la non-dérivabilité" },
+          { id: "1re-derivation-derivabilite-s3", title: "Étudier la dérivabilité en un point avec des valeurs absolues" },
         ],
       },
       {
@@ -2446,7 +2468,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Fonctions impaires et symétries : exploiter le domaine d'étude",
         kind: "cours",
         subparts: [
-          { id: "1re-etude-fonctions-symetries-s0", title: "Fonctions impaires et symétries : exploiter le domaine d'étude" },
+          { id: "1re-etude-fonctions-symetries-s0", title: "Fonctions paires et fonctions impaires" },
+          { id: "1re-etude-fonctions-symetries-s1", title: "Centre de symétrie et axe de symétrie d'une courbe" },
+          { id: "1re-etude-fonctions-symetries-s2", title: "Fonctions paires et impaires usuelles" },
+          { id: "1re-etude-fonctions-symetries-s3", title: "Réduire le domaine d'étude grâce à la parité" },
         ],
       },
       {
@@ -2529,7 +2554,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Le nombre e et la notation $\\mathrm{e}^x$",
         kind: "cours",
         subparts: [
-          { id: "1re-exponentielle-nombre-e-s0", title: "Le nombre e et la notation $\\mathrm{e}^x$" },
+          { id: "1re-exponentielle-nombre-e-s0", title: "La fonction exponentielle et le nombre e" },
+          { id: "1re-exponentielle-nombre-e-s1", title: "La relation fonctionnelle de l'exponentielle" },
+          { id: "1re-exponentielle-nombre-e-s2", title: "La notation $\\mathrm{e}^x$ et les règles de calcul" },
+          { id: "1re-exponentielle-nombre-e-s3", title: "Strictement croissante, équations et inéquations" },
         ],
       },
       {
@@ -2548,7 +2576,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Dérivée de $t \\mapsto \\mathrm{e}^{at}$ et variations",
         kind: "cours",
         subparts: [
-          { id: "1re-exponentielle-derivee-ax-s0", title: "Dérivée de $t \\mapsto \\mathrm{e}^{at}$ et variations" },
+          { id: "1re-exponentielle-derivee-ax-s0", title: "Dérivée de $x \\mapsto \\mathrm{e}^{ax}$" },
+          { id: "1re-exponentielle-derivee-ax-s1", title: "Sens de variation et tangente" },
+          { id: "1re-exponentielle-derivee-ax-s2", title: "Étude comparée avec $a>0$ et $a<0$" },
+          { id: "1re-exponentielle-derivee-ax-s3", title: "Dérivée d'une combinaison d'exponentielles" },
         ],
       },
       {
@@ -2586,7 +2617,11 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Croissance et décroissance exponentielles : modélisation",
         kind: "cours",
         subparts: [
-          { id: "1re-exponentielle-modelisation-s0", title: "Croissance et décroissance exponentielles : modélisation" },
+          { id: "1re-exponentielle-modelisation-s0", title: "Le modèle exponentiel $t \\mapsto C\\mathrm{e}^{kt}$" },
+          { id: "1re-exponentielle-modelisation-s1", title: "Croissance exponentielle et intérêts composés" },
+          { id: "1re-exponentielle-modelisation-s2", title: "Décroissance exponentielle, demi-vie et dilution" },
+          { id: "1re-exponentielle-modelisation-s3", title: "Choisir un modèle à partir de données" },
+          { id: "1re-exponentielle-modelisation-s4", title: "Croissances comparées" },
         ],
       },
       {
@@ -2682,7 +2717,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Longueur d'arc et périmètre d'un secteur",
         kind: "cours",
         subparts: [
-          { id: "1re-trigonometrie-longueur-arc-s0", title: "Longueur d'arc et périmètre d'un secteur" },
+          { id: "1re-trigonometrie-longueur-arc-s0", title: "Mesure d'un angle en radians" },
+          { id: "1re-trigonometrie-longueur-arc-s1", title: "Longueur d'un arc de cercle" },
+          { id: "1re-trigonometrie-longueur-arc-s2", title: "Périmètre et aire d'un secteur angulaire" },
+          { id: "1re-trigonometrie-longueur-arc-s3", title: "Le cercle trigonométrique et l'enroulement de la droite réelle" },
         ],
       },
       {
@@ -2691,7 +2729,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Cosinus et sinus dans un triangle rectangle",
         kind: "cours",
         subparts: [
-          { id: "1re-trigonometrie-triangle-rectangle-s0", title: "Cosinus et sinus dans un triangle rectangle" },
+          { id: "1re-trigonometrie-triangle-rectangle-s0", title: "Cosinus, sinus et tangente dans un triangle rectangle" },
+          { id: "1re-trigonometrie-triangle-rectangle-s1", title: "Lien avec le cercle trigonométrique et valeurs remarquables" },
+          { id: "1re-trigonometrie-triangle-rectangle-s2", title: "Calculer des longueurs et des angles" },
+          { id: "1re-trigonometrie-triangle-rectangle-s3", title: "Angles d'élévation et de dépression" },
         ],
       },
       {
@@ -2880,7 +2921,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Vecteur normal et équation cartésienne d'une droite",
         kind: "cours",
         subparts: [
-          { id: "1re-geometrie-reperee-p1-s0", title: "Vecteur normal et équation cartésienne d'une droite" },
+          { id: "1re-geometrie-reperee-p1-s0", title: "Vecteur normal à une droite" },
+          { id: "1re-geometrie-reperee-p1-s1", title: "Équation cartésienne et vecteur normal" },
+          { id: "1re-geometrie-reperee-p1-s2", title: "Lien avec l'équation réduite" },
+          { id: "1re-geometrie-reperee-p1-s3", title: "Parallélisme et orthogonalité" },
         ],
       },
       {
@@ -2889,7 +2933,9 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Projeté orthogonal d'un point sur une droite",
         kind: "cours",
         subparts: [
-          { id: "1re-geometrie-reperee-p2-s0", title: "Projeté orthogonal d'un point sur une droite" },
+          { id: "1re-geometrie-reperee-p2-s0", title: "Projeté orthogonal sur une droite" },
+          { id: "1re-geometrie-reperee-p2-s1", title: "Calcul par la normale" },
+          { id: "1re-geometrie-reperee-p2-s2", title: "Interprétation géométrique et distance minimale" },
         ],
       },
       {
@@ -2898,7 +2944,9 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Distance d'un point à une droite et applications",
         kind: "cours",
         subparts: [
-          { id: "1re-geometrie-reperee-p3-s0", title: "Distance d'un point à une droite et applications" },
+          { id: "1re-geometrie-reperee-p3-s0", title: "Définition et formule" },
+          { id: "1re-geometrie-reperee-p3-s1", title: "Configurations classiques et aire d'un triangle" },
+          { id: "1re-geometrie-reperee-p3-s2", title: "Inégalités, bandes et demi-plans" },
         ],
       },
       {
@@ -2907,7 +2955,11 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Ensembles de points et problèmes de synthèse",
         kind: "cours",
         subparts: [
-          { id: "1re-geometrie-reperee-p4-s0", title: "Ensembles de points et problèmes de synthèse" },
+          { id: "1re-geometrie-reperee-p4-s0", title: "Équidistance et médiatrice" },
+          { id: "1re-geometrie-reperee-p4-s1", title: "Équation de cercle et reconnaissance" },
+          { id: "1re-geometrie-reperee-p4-s2", title: "Parabole et ensemble défini par une équidistance" },
+          { id: "1re-geometrie-reperee-p4-s3", title: "Intersections d'un cercle ou d'une parabole avec une droite" },
+          { id: "1re-geometrie-reperee-p4-s4", title: "Problèmes de synthèse" },
         ],
       },
       {
@@ -2916,7 +2968,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Approfondissement — configurations repérées",
         kind: "approfondissement",
         subparts: [
-          { id: "1re-geometrie-reperee-p5-s0", title: "Approfondissement — configurations repérées" },
+          { id: "1re-geometrie-reperee-p5-s0", title: "Points équidistants de l'axe des abscisses et d'un point donné" },
+          { id: "1re-geometrie-reperee-p5-s1", title: "Intersection d'une parabole avec une droite parallèle à un axe" },
+          { id: "1re-geometrie-reperee-p5-s2", title: "Optimisation de distances" },
+          { id: "1re-geometrie-reperee-p5-s3", title: "Du problème géométrique à la fonction" },
         ],
       },
       {
@@ -2925,7 +2980,11 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Formulaire — géométrie repérée",
         kind: "formulaire",
         subparts: [
-          { id: "1re-geometrie-reperee-p6-s0", title: "Formulaire — géométrie repérée" },
+          { id: "1re-geometrie-reperee-p6-s0", title: "Vecteurs normaux et équations de droites" },
+          { id: "1re-geometrie-reperee-p6-s1", title: "Positions relatives de deux droites" },
+          { id: "1re-geometrie-reperee-p6-s2", title: "Projeté orthogonal d'un point sur une droite" },
+          { id: "1re-geometrie-reperee-p6-s3", title: "Distance d'un point à une droite" },
+          { id: "1re-geometrie-reperee-p6-s4", title: "Cercles et ensembles de points" },
         ],
       },
     ],
@@ -3130,7 +3189,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Linéarité de l'espérance",
         kind: "cours",
         subparts: [
-          { id: "1re-variables-aleatoires-linearite-s0", title: "Linéarité de l'espérance" },
+          { id: "1re-variables-aleatoires-linearite-s0", title: "Espérance d'une variable aléatoire finie" },
+          { id: "1re-variables-aleatoires-linearite-s1", title: "Linéarité de l'espérance" },
+          { id: "1re-variables-aleatoires-linearite-s2", title: "Combinaisons linéaires de variables aléatoires" },
+          { id: "1re-variables-aleatoires-linearite-s3", title: "Somme de variables aléatoires et indicateurs" },
         ],
       },
       {
@@ -3139,7 +3201,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Jeux équitables et espérance d'un gain",
         kind: "cours",
         subparts: [
-          { id: "1re-variables-aleatoires-jeux-s0", title: "Jeux équitables et espérance d'un gain" },
+          { id: "1re-variables-aleatoires-jeux-s0", title: "Gain algébrique d'un jeu de hasard" },
+          { id: "1re-variables-aleatoires-jeux-s1", title: "Jeu équitable et mise juste" },
+          { id: "1re-variables-aleatoires-jeux-s2", title: "Comparer deux stratégies" },
+          { id: "1re-variables-aleatoires-jeux-s3", title: "Décider face au hasard" },
         ],
       },
       {
@@ -3157,7 +3222,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Approfondissement — espérance, variance et fonction $x \\mapsto E((X-x)^2)$",
         kind: "approfondissement",
         subparts: [
-          { id: "1re-variables-aleatoires-approf-s0", title: "Approfondissement — espérance, variance et fonction $x \\mapsto E((X-x)^2)$" },
+          { id: "1re-variables-aleatoires-approf-s0", title: "La fonction $x \\mapsto E((X-x)^2)$" },
+          { id: "1re-variables-aleatoires-approf-s1", title: "L'espérance, minimiseur de l'écart quadratique" },
+          { id: "1re-variables-aleatoires-approf-s2", title: "Variance d'une somme de variables indépendantes" },
+          { id: "1re-variables-aleatoires-approf-s3", title: "Répéter des expériences indépendantes" },
         ],
       },
       {
@@ -3184,7 +3252,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Propositions, connecteurs et quantificateurs",
         kind: "cours",
         subparts: [
-          { id: "1re-logique-p0-s0", title: "Propositions, connecteurs et quantificateurs" },
+          { id: "1re-logique-p0-s0", title: "Propositions et connecteurs logiques" },
+          { id: "1re-logique-p0-s1", title: "Tables de vérité et lois logiques" },
+          { id: "1re-logique-p0-s2", title: "Quantificateurs universel et existentiel" },
+          { id: "1re-logique-p0-s3", title: "Négation d'une proposition quantifiée" },
         ],
       },
       {
@@ -3193,7 +3264,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Implication, réciproque, contraposée et équivalence",
         kind: "cours",
         subparts: [
-          { id: "1re-logique-p1-s0", title: "Implication, réciproque, contraposée et équivalence" },
+          { id: "1re-logique-p1-s0", title: "Implication et conditions de vérité" },
+          { id: "1re-logique-p1-s1", title: "Condition nécessaire et condition suffisante" },
+          { id: "1re-logique-p1-s2", title: "Réciproque, contraposée et équivalence logique" },
+          { id: "1re-logique-p1-s3", title: "Contre-exemple et réfutation" },
         ],
       },
       {
@@ -3202,7 +3276,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Statut des lettres et des égalités",
         kind: "cours",
         subparts: [
-          { id: "1re-logique-p2-s0", title: "Statut des lettres et des égalités" },
+          { id: "1re-logique-p2-s0", title: "Lettres, variables, inconnues et paramètres" },
+          { id: "1re-logique-p2-s1", title: "Équations, paramètres et discussion" },
+          { id: "1re-logique-p2-s2", title: "Quantifications implicites d'une proposition conditionnelle" },
+          { id: "1re-logique-p2-s3", title: "Égalités de fonctions et domaine de validité" },
         ],
       },
       {
@@ -3211,7 +3288,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes de démonstration",
         kind: "cours",
         subparts: [
-          { id: "1re-logique-p3-s0", title: "Méthodes de démonstration" },
+          { id: "1re-logique-p3-s0", title: "Structure et rédaction d'une démonstration" },
+          { id: "1re-logique-p3-s1", title: "Raisonnement direct et équivalences" },
+          { id: "1re-logique-p3-s2", title: "Contraposée et raisonnement par l'absurde" },
+          { id: "1re-logique-p3-s3", title: "Disjonction de cas et partage de la situation" },
         ],
       },
       {
@@ -3220,7 +3300,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Erreurs fréquentes et pièges",
         kind: "cours",
         subparts: [
-          { id: "1re-logique-p4-s0", title: "Erreurs fréquentes et pièges" },
+          { id: "1re-logique-p4-s0", title: "Confondre une implication et sa réciproque" },
+          { id: "1re-logique-p4-s1", title: "Nier une proposition quantifiée ou composée" },
+          { id: "1re-logique-p4-s2", title: "Employer un exemple ou un contre-exemple à bon escient" },
+          { id: "1re-logique-p4-s3", title: "Calculs, équivalences et rédaction fautive" },
         ],
       },
       {
@@ -3229,7 +3312,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Formulaire — logique et démonstration",
         kind: "formulaire",
         subparts: [
-          { id: "1re-logique-formulaire-s0", title: "Formulaire — logique et démonstration" },
+          { id: "1re-logique-formulaire-s0", title: "Connecteurs élémentaires et négations" },
+          { id: "1re-logique-formulaire-s1", title: "Quantificateurs et propositions quantifiées" },
+          { id: "1re-logique-formulaire-s2", title: "Implication, contraposée et équivalence" },
+          { id: "1re-logique-formulaire-s3", title: "Lettres, égalités et méthodes de démonstration" },
         ],
       },
     ],
@@ -3245,7 +3331,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Listes en Python : création, indices et parcours",
         kind: "cours",
         subparts: [
-          { id: "1re-python-p0-s0", title: "Listes en Python : création, indices et parcours" },
+          { id: "1re-python-p0-s0", title: "Listes en extension et indice" },
+          { id: "1re-python-p0-s1", title: "Indices négatifs et validité d'un accès" },
+          { id: "1re-python-p0-s2", title: "Ajout et suppression d'éléments" },
+          { id: "1re-python-p0-s3", title: "Parcours par indice et parcours par élément" },
         ],
       },
       {
@@ -3254,7 +3343,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Listes en compréhension et méthodes usuelles",
         kind: "cours",
         subparts: [
-          { id: "1re-python-p1-s0", title: "Listes en compréhension et méthodes usuelles" },
+          { id: "1re-python-p1-s0", title: "Tranches et concaténation" },
+          { id: "1re-python-p1-s1", title: "Listes en compréhension" },
+          { id: "1re-python-p1-s2", title: "Compréhension avec condition" },
+          { id: "1re-python-p1-s3", title: "Méthodes usuelles et fonctions d'agrégation" },
         ],
       },
       {
@@ -3263,7 +3355,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Programmation modulaire : fonctions et portée des variables",
         kind: "cours",
         subparts: [
-          { id: "1re-python-p2-s0", title: "Programmation modulaire : fonctions et portée des variables" },
+          { id: "1re-python-p2-s0", title: "Définir et appeler une fonction" },
+          { id: "1re-python-p2-s1", title: "Paramètres et valeur de retour" },
+          { id: "1re-python-p2-s2", title: "Variables locales et variables globales" },
+          { id: "1re-python-p2-s3", title: "Décomposition d'un problème en fonctions" },
         ],
       },
       {
@@ -3272,7 +3367,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Algorithmes sur les suites : seuils, sommes et factorielle",
         kind: "cours",
         subparts: [
-          { id: "1re-python-p3-s0", title: "Algorithmes sur les suites : seuils, sommes et factorielle" },
+          { id: "1re-python-p3-s0", title: "Calcul de termes et somme de termes" },
+          { id: "1re-python-p3-s1", title: "Recherche d'un seuil" },
+          { id: "1re-python-p3-s2", title: "Factorielle et accumulation de produits" },
+          { id: "1re-python-p3-s3", title: "Suites de Fibonacci et de Syracuse" },
         ],
       },
       {
@@ -3281,7 +3379,11 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Algorithmes sur les listes : construire, parcourir, chercher",
         kind: "cours",
         subparts: [
-          { id: "1re-python-p4-s0", title: "Algorithmes sur les listes : construire, parcourir, chercher" },
+          { id: "1re-python-p4-s0", title: "Construire la liste des termes d'une suite" },
+          { id: "1re-python-p4-s1", title: "Coefficients directeurs des sécantes" },
+          { id: "1re-python-p4-s2", title: "Recherche d'un maximum ou d'un minimum" },
+          { id: "1re-python-p4-s3", title: "Recherche d'une racine par dichotomie" },
+          { id: "1re-python-p4-s4", title: "Méthode de Newton" },
         ],
       },
       {
@@ -3290,7 +3392,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Simulation, échantillonnage et estimation",
         kind: "cours",
         subparts: [
-          { id: "1re-python-p5-s0", title: "Simulation, échantillonnage et estimation" },
+          { id: "1re-python-p5-s0", title: "Simuler une variable aléatoire" },
+          { id: "1re-python-p5-s1", title: "Moyenne d'un échantillon et estimation d'une espérance" },
+          { id: "1re-python-p5-s2", title: "Méthode de Monte-Carlo" },
+          { id: "1re-python-p5-s3", title: "Construction de l'exponentielle par la méthode d'Euler" },
         ],
       },
       {
@@ -3299,7 +3404,11 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Erreurs fréquentes et pièges",
         kind: "cours",
         subparts: [
-          { id: "1re-python-p6-s0", title: "Erreurs fréquentes et pièges" },
+          { id: "1re-python-p6-s0", title: "Indices hors limites et bornes de range" },
+          { id: "1re-python-p6-s1", title: "Parcours par indice contre parcours par valeur" },
+          { id: "1re-python-p6-s2", title: "Copie de liste et références partagées" },
+          { id: "1re-python-p6-s3", title: "Division entière et modulo" },
+          { id: "1re-python-p6-s4", title: "Boucles infinies et terminaison" },
         ],
       },
       {
@@ -3308,7 +3417,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Formulaire — algorithmique en Python",
         kind: "formulaire",
         subparts: [
-          { id: "1re-python-formulaire-s0", title: "Formulaire — algorithmique en Python" },
+          { id: "1re-python-formulaire-s0", title: "Listes, indices et méthodes usuelles" },
+          { id: "1re-python-formulaire-s1", title: "Compréhension, boucles et fonctions" },
+          { id: "1re-python-formulaire-s2", title: "Algorithmes types sur les suites et les listes" },
+          { id: "1re-python-formulaire-s3", title: "Simulation, échantillonnage et méthode d'Euler" },
         ],
       },
     ],
@@ -3425,7 +3537,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : calculer une limite de suite",
         kind: "cours",
         subparts: [
-          { id: "tle-suites-limites-methodes-s0", title: "Méthodes : calculer une limite de suite" },
+          { id: "tle-suites-limites-methodes-s0", title: "Lever une indétermination par factorisation" },
+          { id: "tle-suites-limites-methodes-s1", title: "Expression conjuguée" },
+          { id: "tle-suites-limites-methodes-s2", title: "Théorèmes de comparaison et gendarmes" },
+          { id: "tle-suites-limites-methodes-s3", title: "Convergence monotone et suites récurrentes" },
         ],
       },
       {
@@ -3497,7 +3612,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Récurrence et inégalités",
         kind: "cours",
         subparts: [
-          { id: "tle-recurrence-inegalites-s0", title: "Récurrence et inégalités" },
+          { id: "tle-recurrence-inegalites-s0", title: "Le mécanisme de l'hérédité pour les inégalités" },
+          { id: "tle-recurrence-inegalites-s1", title: "Inégalité de Bernoulli" },
+          { id: "tle-recurrence-inegalites-s2", title: "Bornes et intervalles stables" },
+          { id: "tle-recurrence-inegalites-s3", title: "Monotonie d'une suite par récurrence" },
         ],
       },
       {
@@ -3506,7 +3624,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Récurrence, divisibilité et sommes",
         kind: "cours",
         subparts: [
-          { id: "tle-recurrence-divisibilite-s0", title: "Récurrence, divisibilité et sommes" },
+          { id: "tle-recurrence-divisibilite-s0", title: "Récurrence et divisibilité" },
+          { id: "tle-recurrence-divisibilite-s1", title: "Puissances et combinaisons linéaires" },
+          { id: "tle-recurrence-divisibilite-s2", title: "Sommes de termes et récurrence" },
+          { id: "tle-recurrence-divisibilite-s3", title: "Sommes géométriques et sommes télescopiques" },
         ],
       },
       {
@@ -3515,7 +3636,9 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes et pièges de la récurrence",
         kind: "cours",
         subparts: [
-          { id: "tle-recurrence-methodes-s0", title: "Méthodes et pièges de la récurrence" },
+          { id: "tle-recurrence-methodes-s0", title: "Le principe de récurrence" },
+          { id: "tle-recurrence-methodes-s1", title: "Rédiger l'initialisation et l'hérédité" },
+          { id: "tle-recurrence-methodes-s2", title: "Récurrence à partir d'un rang" },
         ],
       },
       {
@@ -3630,7 +3753,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : calculer et comparer des limites de fonctions",
         kind: "cours",
         subparts: [
-          { id: "tle-limites-fonctions-methodes-s0", title: "Méthodes : calculer et comparer des limites de fonctions" },
+          { id: "tle-limites-fonctions-methodes-s0", title: "Lever une indétermination en l'infini" },
+          { id: "tle-limites-fonctions-methodes-s1", title: "Lever une indétermination en un point" },
+          { id: "tle-limites-fonctions-methodes-s2", title: "Croissances comparées et composition" },
+          { id: "tle-limites-fonctions-methodes-s3", title: "Théorèmes de comparaison, gendarmes et asymptotes" },
         ],
       },
       {
@@ -3711,7 +3837,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : continuité, TVI et encadrement d'une solution",
         kind: "cours",
         subparts: [
-          { id: "tle-continuite-methodes-s0", title: "Méthodes : continuité, TVI et encadrement d'une solution" },
+          { id: "tle-continuite-methodes-s0", title: "Justifier la continuité d'une fonction" },
+          { id: "tle-continuite-methodes-s1", title: "Le théorème des valeurs intermédiaires et ses conditions" },
+          { id: "tle-continuite-methodes-s2", title: "Unicité par stricte monotonie" },
+          { id: "tle-continuite-methodes-s3", title: "Encadrer une racine par dichotomie" },
         ],
       },
       {
@@ -3720,7 +3849,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Algorithme de Newton et méthode de la sécante",
         kind: "cours",
         subparts: [
-          { id: "tle-continuite-newton-s0", title: "Algorithme de Newton et méthode de la sécante" },
+          { id: "tle-continuite-newton-s0", title: "Construction géométrique de la méthode de Newton" },
+          { id: "tle-continuite-newton-s1", title: "Formule d'itération et convergence quadratique" },
+          { id: "tle-continuite-newton-s2", title: "Méthode de la sécante" },
+          { id: "tle-continuite-newton-s3", title: "Comparaison avec la dichotomie et critères d'arrêt" },
         ],
       },
       {
@@ -3870,7 +4002,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : dériver une composée et étudier la convexité",
         kind: "cours",
         subparts: [
-          { id: "tle-derivation-convexite-methodes-s0", title: "Méthodes : dériver une composée et étudier la convexité" },
+          { id: "tle-derivation-convexite-methodes-s0", title: "Reconnaître et dériver une composée $v \\circ u$" },
+          { id: "tle-derivation-convexite-methodes-s1", title: "Calculer la dérivée seconde" },
+          { id: "tle-derivation-convexite-methodes-s2", title: "Dresser le tableau de convexité" },
+          { id: "tle-derivation-convexite-methodes-s3", title: "Point d'inflexion et inégalités de convexité" },
         ],
       },
       {
@@ -3926,7 +4061,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Fonctions réciproques : de l'exponentielle au logarithme",
         kind: "cours",
         subparts: [
-          { id: "tle-logarithme-reciproques-s0", title: "Fonctions réciproques : de l'exponentielle au logarithme" },
+          { id: "tle-logarithme-reciproques-s0", title: "Fonction réciproque et symétrie des courbes" },
+          { id: "tle-logarithme-reciproques-s1", title: "Existence d'une réciproque pour une fonction continue strictement monotone" },
+          { id: "tle-logarithme-reciproques-s2", title: "Le logarithme népérien comme réciproque de l'exponentielle" },
+          { id: "tle-logarithme-reciproques-s3", title: "Algèbre du logarithme déduite de la réciprocité" },
         ],
       },
       {
@@ -4076,7 +4214,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : manipuler ln et exp, étudier et résoudre",
         kind: "cours",
         subparts: [
-          { id: "tle-logarithme-methodes-s0", title: "Méthodes : manipuler ln et exp, étudier et résoudre" },
+          { id: "tle-logarithme-methodes-s0", title: "Simplifier et transformer une expression avec ln et exp" },
+          { id: "tle-logarithme-methodes-s1", title: "Résoudre une équation ou une inéquation avec ln ou exp" },
+          { id: "tle-logarithme-methodes-s2", title: "Lever une indétermination avec les croissances comparées" },
+          { id: "tle-logarithme-methodes-s3", title: "Étudier une fonction contenant un logarithme ou une exponentielle" },
         ],
       },
       {
@@ -4124,7 +4265,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Fonctions sinus et cosinus : dérivées, variations et courbes",
         kind: "cours",
         subparts: [
-          { id: "tle-trigonometrie-fonctions-s0", title: "Fonctions sinus et cosinus : dérivées, variations et courbes" },
+          { id: "tle-trigonometrie-fonctions-s0", title: "Parité, périodicité et courbes de sinus et cosinus" },
+          { id: "tle-trigonometrie-fonctions-s1", title: "Dérivées de sinus et cosinus et fonctions composées" },
+          { id: "tle-trigonometrie-fonctions-s2", title: "Variations de sinus et cosinus sur $[-\\pi\\,;\\,\\pi]$" },
+          { id: "tle-trigonometrie-fonctions-s3", title: "Étudier et représenter une fonction de la forme $x \\mapsto A\\sin(\\omega x+\\varphi)$" },
         ],
       },
       {
@@ -4169,7 +4313,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Inéquations trigonométriques : $\\cos x \\le a$ sur $[-\\pi\\,;\\,\\pi]$",
         kind: "cours",
         subparts: [
-          { id: "tle-trigonometrie-inequations-s0", title: "Inéquations trigonométriques : $\\cos x \\le a$ sur $[-\\pi\\,;\\,\\pi]$" },
+          { id: "tle-trigonometrie-inequations-s0", title: "Lire $\\cos x$ et $\\sin x$ sur le cercle et sur les courbes" },
+          { id: "tle-trigonometrie-inequations-s1", title: "Résoudre $\\cos x \\le a$ et $\\cos x \\ge a$ sur $[-\\pi\\,;\\,\\pi]$" },
+          { id: "tle-trigonometrie-inequations-s2", title: "Résoudre $\\sin x \\le a$ et $\\sin x \\ge a$ sur $[-\\pi\\,;\\,\\pi]$" },
+          { id: "tle-trigonometrie-inequations-s3", title: "Se ramener aux inéquations de référence sur un intervalle donné" },
         ],
       },
       {
@@ -4247,7 +4394,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Primitives de référence",
         kind: "cours",
         subparts: [
-          { id: "tle-primitives-reference-s0", title: "Primitives de référence" },
+          { id: "tle-primitives-reference-s0", title: "Primitive et famille des primitives" },
+          { id: "tle-primitives-reference-s1", title: "Primitives des puissances de $x$ et de l'inverse" },
+          { id: "tle-primitives-reference-s2", title: "Primitives de l'exponentielle, du sinus et du cosinus" },
+          { id: "tle-primitives-reference-s3", title: "Tableau des primitives usuelles" },
         ],
       },
       {
@@ -4270,7 +4420,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Primitive de $v'(u)\\,u'$ : la forme générale",
         kind: "cours",
         subparts: [
-          { id: "tle-primitives-composees-s0", title: "Primitive de $v'(u)\\,u'$ : la forme générale" },
+          { id: "tle-primitives-composees-s0", title: "Forme composée $v'(u)\\,u'$" },
+          { id: "tle-primitives-composees-s1", title: "Puissances, logarithme et racine carrée" },
+          { id: "tle-primitives-composees-s2", title: "Exponentielle, sinus et cosinus composés" },
+          { id: "tle-primitives-composees-s3", title: "Reconnaître une forme composée et ajuster les constantes" },
         ],
       },
       {
@@ -4279,7 +4432,9 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : reconnaître une forme et vérifier une primitive",
         kind: "cours",
         subparts: [
-          { id: "tle-primitives-methodes-s0", title: "Méthodes : reconnaître une forme et vérifier une primitive" },
+          { id: "tle-primitives-methodes-s0", title: "Vérifier une primitive en dérivant" },
+          { id: "tle-primitives-methodes-s1", title: "Choisir la forme adaptée" },
+          { id: "tle-primitives-methodes-s2", title: "Déterminer la primitive vérifiant une condition initiale" },
         ],
       },
       {
@@ -4305,7 +4460,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Équation différentielle $y' = ay$",
         kind: "cours",
         subparts: [
-          { id: "tle-equations-differentielles-ay-s0", title: "Équation différentielle $y' = ay$" },
+          { id: "tle-equations-differentielles-ay-s0", title: "Notion d'équation différentielle" },
+          { id: "tle-equations-differentielles-ay-s1", title: "Résolution de l'équation $y' = ay$" },
+          { id: "tle-equations-differentielles-ay-s2", title: "Condition initiale et unicité" },
+          { id: "tle-equations-differentielles-ay-s3", title: "Interprétation de la constante $C$ et du coefficient $a$" },
         ],
       },
       {
@@ -4314,7 +4472,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Équations différentielles $y' = ay + b$ et $y' = ay + f$",
         kind: "cours",
         subparts: [
-          { id: "tle-equations-differentielles-ayb-s0", title: "Équations différentielles $y' = ay + b$ et $y' = ay + f$" },
+          { id: "tle-equations-differentielles-ayb-s0", title: "Solution particulière constante de $y' = ay + b$" },
+          { id: "tle-equations-differentielles-ayb-s1", title: "Résolution générale de $y' = ay + b$" },
+          { id: "tle-equations-differentielles-ayb-s2", title: "Principe de superposition" },
+          { id: "tle-equations-differentielles-ayb-s3", title: "Résolution de $y' = ay + f$ avec une solution particulière donnée" },
         ],
       },
       {
@@ -4323,7 +4484,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthode d'Euler",
         kind: "cours",
         subparts: [
-          { id: "tle-equations-differentielles-euler-s0", title: "Méthode d'Euler" },
+          { id: "tle-equations-differentielles-euler-s0", title: "Principe de la méthode d'Euler" },
+          { id: "tle-equations-differentielles-euler-s1", title: "Formule d'itération et algorithme" },
+          { id: "tle-equations-differentielles-euler-s2", title: "Interprétation graphique" },
+          { id: "tle-equations-differentielles-euler-s3", title: "Influence du pas et erreur de la méthode" },
         ],
       },
       {
@@ -4332,7 +4496,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Modélisation par une équation différentielle",
         kind: "cours",
         subparts: [
-          { id: "tle-equations-differentielles-modelisation-s0", title: "Modélisation par une équation différentielle" },
+          { id: "tle-equations-differentielles-modelisation-s0", title: "Démarche de modélisation et croissance exponentielle" },
+          { id: "tle-equations-differentielles-modelisation-s1", title: "Décroissance exponentielle et demi-vie" },
+          { id: "tle-equations-differentielles-modelisation-s2", title: "Refroidissement de Newton" },
+          { id: "tle-equations-differentielles-modelisation-s3", title: "Évolution d'une population et problèmes de seuil et de doublement" },
         ],
       },
       {
@@ -4341,7 +4508,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : résoudre et vérifier une équation différentielle",
         kind: "cours",
         subparts: [
-          { id: "tle-equations-differentielles-methodes-s0", title: "Méthodes : résoudre et vérifier une équation différentielle" },
+          { id: "tle-equations-differentielles-methodes-s0", title: "Vérifier qu'une fonction est solution" },
+          { id: "tle-equations-differentielles-methodes-s1", title: "Déterminer la constante avec la condition initiale" },
+          { id: "tle-equations-differentielles-methodes-s2", title: "Changement de fonction inconnue" },
+          { id: "tle-equations-differentielles-methodes-s3", title: "Rédaction type et contrôle du résultat" },
         ],
       },
       {
@@ -4360,7 +4530,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Modèle logistique et équations non linéaires",
         kind: "approfondissement",
         subparts: [
-          { id: "tle-equations-differentielles-logistique-s0", title: "Modèle logistique et équations non linéaires" },
+          { id: "tle-equations-differentielles-logistique-s0", title: "Limites du modèle exponentiel et équation logistique" },
+          { id: "tle-equations-differentielles-logistique-s1", title: "Équilibres et stabilité" },
+          { id: "tle-equations-differentielles-logistique-s2", title: "Résolution de l'équation logistique" },
+          { id: "tle-equations-differentielles-logistique-s3", title: "Courbe logistique, point d'inflexion et modélisation" },
         ],
       },
       {
@@ -4369,7 +4542,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Formulaire — équations différentielles",
         kind: "formulaire",
         subparts: [
-          { id: "tle-equations-differentielles-formulaire-s0", title: "Formulaire — équations différentielles" },
+          { id: "tle-equations-differentielles-formulaire-s0", title: "Équations $y' = ay$ et $y' = ay + b$" },
+          { id: "tle-equations-differentielles-formulaire-s1", title: "Équation $y' = ay + f$ et superposition" },
+          { id: "tle-equations-differentielles-formulaire-s2", title: "Méthode d'Euler" },
+          { id: "tle-equations-differentielles-formulaire-s3", title: "Modèles exponentiels, refroidissement et modèle logistique" },
         ],
       },
     ],
@@ -4469,7 +4645,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : calculer une intégrale, une aire et une valeur moyenne",
         kind: "cours",
         subparts: [
-          { id: "tle-integration-methodes-s0", title: "Méthodes : calculer une intégrale, une aire et une valeur moyenne" },
+          { id: "tle-integration-methodes-s0", title: "Calculer une intégrale, linéarité et relation de Chasles" },
+          { id: "tle-integration-methodes-s1", title: "Aire entre deux courbes et valeur moyenne" },
+          { id: "tle-integration-methodes-s2", title: "Encadrer une intégrale" },
+          { id: "tle-integration-methodes-s3", title: "Intégrer par parties" },
         ],
       },
       {
@@ -4552,7 +4731,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : choisir le bon modèle de dénombrement",
         kind: "cours",
         subparts: [
-          { id: "tle-combinatoire-methodes-s0", title: "Méthodes : choisir le bon modèle de dénombrement" },
+          { id: "tle-combinatoire-methodes-s0", title: "Quatre modèles de choix" },
+          { id: "tle-combinatoire-methodes-s1", title: "Arbres et principes additif et multiplicatif" },
+          { id: "tle-combinatoire-methodes-s2", title: "Combinaisons, complément et changement de point de vue" },
+          { id: "tle-combinatoire-methodes-s3", title: "Construire un dénombrement en quatre questions" },
         ],
       },
       {
@@ -4561,7 +4743,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Erreurs fréquentes et pièges — dénombrement",
         kind: "cours",
         subparts: [
-          { id: "tle-combinatoire-pieges-s0", title: "Erreurs fréquentes et pièges — dénombrement" },
+          { id: "tle-combinatoire-pieges-s0", title: "Listes, arrangements et combinaisons — trois compteurs différents" },
+          { id: "tle-combinatoire-pieges-s1", title: "Oublier le $k!$ ou compter les ordres qui n'existent pas" },
+          { id: "tle-combinatoire-pieges-s2", title: "Compter deux fois et partager en cas disjoints" },
+          { id: "tle-combinatoire-pieges-s3", title: "Traduire « au moins », « au plus » et les bornes" },
         ],
       },
       {
@@ -4876,7 +5061,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : reconnaître une loi binomiale et calculer ses probabilités",
         kind: "cours",
         subparts: [
-          { id: "tle-binomiale-methodes-s0", title: "Méthodes : reconnaître une loi binomiale et calculer ses probabilités" },
+          { id: "tle-binomiale-methodes-s0", title: "Reconnaître et justifier un schéma de Bernoulli" },
+          { id: "tle-binomiale-methodes-s1", title: "Calculer $P(X = k)$, $P(X \\le k)$ et $P(X \\ge a)$" },
+          { id: "tle-binomiale-methodes-s2", title: "Exploiter l'espérance et la variance" },
+          { id: "tle-binomiale-methodes-s3", title: "Mener une résolution complète" },
         ],
       },
       {
@@ -4895,7 +5083,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Approfondissement — démonstrations et problèmes sur la loi binomiale",
         kind: "approfondissement",
         subparts: [
-          { id: "tle-binomiale-approf-problemes-s0", title: "Approfondissement — démonstrations et problèmes sur la loi binomiale" },
+          { id: "tle-binomiale-approf-problemes-s0", title: "D'où vient la formule de la loi binomiale" },
+          { id: "tle-binomiale-approf-problemes-s1", title: "Espérance et variance — deux démonstrations" },
+          { id: "tle-binomiale-approf-problemes-s2", title: "Seuils et majorations de probabilités" },
+          { id: "tle-binomiale-approf-problemes-s3", title: "Problème de synthèse — un contrôle qualité" },
         ],
       },
       {
@@ -4936,6 +5127,9 @@ export const cahierOutline: CahierOutlineChapter[] = [
         kind: "cours",
         subparts: [
           { id: "tle-sommes-va-somme-s0", title: "Somme de deux variables aléatoires" },
+          { id: "tle-sommes-va-somme-s1", title: "Linéarité de l'espérance" },
+          { id: "tle-sommes-va-somme-s2", title: "Extension et cas de l'échantillon" },
+          { id: "tle-sommes-va-somme-s3", title: "Somme de variables de Bernoulli" },
         ],
       },
       {
@@ -4944,7 +5138,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Variance d'une somme de variables indépendantes",
         kind: "cours",
         subparts: [
-          { id: "tle-sommes-va-variance-s0", title: "Variance d'une somme de variables indépendantes" },
+          { id: "tle-sommes-va-variance-s0", title: "Variance d'une transformation affine" },
+          { id: "tle-sommes-va-variance-s1", title: "Additivité de la variance pour des variables indépendantes" },
+          { id: "tle-sommes-va-variance-s2", title: "Variance d'une somme de variables indépendantes" },
+          { id: "tle-sommes-va-variance-s3", title: "Variance de la loi binomiale" },
         ],
       },
       {
@@ -4953,7 +5150,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Échantillon, somme $S_n$ et moyenne $M_n$",
         kind: "cours",
         subparts: [
-          { id: "tle-sommes-va-echantillon-s0", title: "Échantillon, somme $S_n$ et moyenne $M_n$" },
+          { id: "tle-sommes-va-echantillon-s0", title: "Échantillon aléatoire de taille $n$" },
+          { id: "tle-sommes-va-echantillon-s1", title: "Somme $S_n$ d'un échantillon" },
+          { id: "tle-sommes-va-echantillon-s2", title: "Moyenne $M_n$ d'un échantillon" },
+          { id: "tle-sommes-va-echantillon-s3", title: "Fréquence empirique et interprétation" },
         ],
       },
       {
@@ -4962,7 +5162,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : décomposer une variable aléatoire en somme",
         kind: "cours",
         subparts: [
-          { id: "tle-sommes-va-methodes-s0", title: "Méthodes : décomposer une variable aléatoire en somme" },
+          { id: "tle-sommes-va-methodes-s0", title: "Repérer une somme de variables de Bernoulli" },
+          { id: "tle-sommes-va-methodes-s1", title: "Exploiter la linéarité de l'espérance" },
+          { id: "tle-sommes-va-methodes-s2", title: "Exploiter l'additivité de la variance" },
+          { id: "tle-sommes-va-methodes-s3", title: "Rédiger et interpréter une réponse" },
         ],
       },
       {
@@ -4982,7 +5185,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Approfondissement — indépendance, $E(XY)$ et covariance",
         kind: "approfondissement",
         subparts: [
-          { id: "tle-sommes-va-independance-s0", title: "Approfondissement — indépendance, $E(XY)$ et covariance" },
+          { id: "tle-sommes-va-independance-s0", title: "Indépendance et espérance d'un produit" },
+          { id: "tle-sommes-va-independance-s1", title: "Covariance et variance d'une somme" },
+          { id: "tle-sommes-va-independance-s2", title: "Coefficient de corrélation linéaire et tirages sans remise" },
+          { id: "tle-sommes-va-independance-s3", title: "Contre-exemples et limites" },
         ],
       },
       {
@@ -5000,7 +5206,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Formulaire — sommes de variables aléatoires et échantillon",
         kind: "formulaire",
         subparts: [
-          { id: "tle-sommes-va-formulaire-sommes-s0", title: "Formulaire — sommes de variables aléatoires et échantillon" },
+          { id: "tle-sommes-va-formulaire-sommes-s0", title: "Linéarité de l'espérance" },
+          { id: "tle-sommes-va-formulaire-sommes-s1", title: "Variance et écart type d'une somme" },
+          { id: "tle-sommes-va-formulaire-sommes-s2", title: "Échantillon, somme $S_n$ et moyenne $M_n$" },
+          { id: "tle-sommes-va-formulaire-sommes-s3", title: "Loi binomiale et sommes de Bernoulli" },
         ],
       },
     ],
@@ -5027,7 +5236,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Moyenne d'un échantillon et inégalité de concentration",
         kind: "cours",
         subparts: [
-          { id: "tle-concentration-moyenne-s0", title: "Moyenne d'un échantillon et inégalité de concentration" },
+          { id: "tle-concentration-moyenne-s0", title: "Échantillon et moyenne empirique" },
+          { id: "tle-concentration-moyenne-s1", title: "Inégalité de concentration" },
+          { id: "tle-concentration-moyenne-s2", title: "Loi faible des grands nombres et portée de la majoration" },
+          { id: "tle-concentration-moyenne-s3", title: "Choisir la taille de l'échantillon" },
         ],
       },
       {
@@ -5090,7 +5302,9 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Marche aléatoire et concentration",
         kind: "approfondissement",
         subparts: [
-          { id: "tle-concentration-marche-s0", title: "Marche aléatoire et concentration" },
+          { id: "tle-concentration-marche-s0", title: "Marche aléatoire simple et déplacement $S_n$" },
+          { id: "tle-concentration-marche-s1", title: "Position moyenne et concentration" },
+          { id: "tle-concentration-marche-s2", title: "Loi faible des grands nombres et lecture probabiliste" },
         ],
       },
       {
@@ -5152,7 +5366,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Propositions, connecteurs et quantificateurs",
         kind: "cours",
         subparts: [
-          { id: "tle-logique-propositions-s0", title: "Propositions, connecteurs et quantificateurs" },
+          { id: "tle-logique-propositions-s0", title: "Propositions et connecteurs logiques" },
+          { id: "tle-logique-propositions-s1", title: "Négation et lois de De Morgan" },
+          { id: "tle-logique-propositions-s2", title: "Quantificateurs « pour tout » et « il existe »" },
+          { id: "tle-logique-propositions-s3", title: "Négation d'une proposition quantifiée" },
         ],
       },
       {
@@ -5161,7 +5378,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Implication, réciproque, contraposée et équivalence",
         kind: "cours",
         subparts: [
-          { id: "tle-logique-implication-s0", title: "Implication, réciproque, contraposée et équivalence" },
+          { id: "tle-logique-implication-s0", title: "Implication et condition suffisante" },
+          { id: "tle-logique-implication-s1", title: "Réciproque et contraposée d'une implication" },
+          { id: "tle-logique-implication-s2", title: "Équivalence logique et conditions nécessaires et suffisantes" },
+          { id: "tle-logique-implication-s3", title: "Contre-exemple et réfutation" },
         ],
       },
       {
@@ -5170,7 +5390,11 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes de démonstration",
         kind: "cours",
         subparts: [
-          { id: "tle-logique-methodes-s0", title: "Méthodes de démonstration" },
+          { id: "tle-logique-methodes-s0", title: "Structure d'une démonstration directe" },
+          { id: "tle-logique-methodes-s1", title: "Raisonnement par contraposée" },
+          { id: "tle-logique-methodes-s2", title: "Raisonnement par l'absurde" },
+          { id: "tle-logique-methodes-s3", title: "Raisonnement par disjonction de cas" },
+          { id: "tle-logique-methodes-s4", title: "Choisir sa méthode et rédiger" },
         ],
       },
       {
@@ -5179,7 +5403,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Erreurs fréquentes et pièges — logique et rédaction",
         kind: "cours",
         subparts: [
-          { id: "tle-logique-pieges-s0", title: "Erreurs fréquentes et pièges — logique et rédaction" },
+          { id: "tle-logique-pieges-s0", title: "Quantificateurs oubliés ou mal placés" },
+          { id: "tle-logique-pieges-s1", title: "Confusion entre implication, réciproque et contraposée" },
+          { id: "tle-logique-pieges-s2", title: "Généralisation abusive à partir d'un exemple" },
+          { id: "tle-logique-pieges-s3", title: "Rédaction incomplète et hypothèses oubliées" },
         ],
       },
       {
@@ -5188,7 +5415,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Algorithmique en Python : variables, conditions, boucles et fonctions",
         kind: "cours",
         subparts: [
-          { id: "tle-algo-python-s0", title: "Algorithmique en Python : variables, conditions, boucles et fonctions" },
+          { id: "tle-algo-python-s0", title: "Variables, types et affectation" },
+          { id: "tle-algo-python-s1", title: "Instruction conditionnelle et expressions booléennes" },
+          { id: "tle-algo-python-s2", title: "Boucles bornées et boucles non bornées" },
+          { id: "tle-algo-python-s3", title: "Fonctions, paramètres et portée des variables" },
         ],
       },
       {
@@ -5197,7 +5427,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Listes en Python : parcours, indices et algorithmes",
         kind: "cours",
         subparts: [
-          { id: "tle-algo-listes-s0", title: "Listes en Python : parcours, indices et algorithmes" },
+          { id: "tle-algo-listes-s0", title: "Création, indices et parcours d'une liste" },
+          { id: "tle-algo-listes-s1", title: "Recherche d'un élément et extremum" },
+          { id: "tle-algo-listes-s2", title: "Listes en compréhension" },
+          { id: "tle-algo-listes-s3", title: "Tri par sélection et complexité d'un algorithme" },
         ],
       },
       {
@@ -5206,7 +5439,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes numériques : dichotomie, Newton et sécante",
         kind: "cours",
         subparts: [
-          { id: "tle-algo-methodes-numeriques-s0", title: "Méthodes numériques : dichotomie, Newton et sécante" },
+          { id: "tle-algo-methodes-numeriques-s0", title: "Recherche d'un zéro et méthode de dichotomie" },
+          { id: "tle-algo-methodes-numeriques-s1", title: "Méthode de Newton" },
+          { id: "tle-algo-methodes-numeriques-s2", title: "Méthode de la sécante" },
+          { id: "tle-algo-methodes-numeriques-s3", title: "Précision, critères d'arrêt et comparaison des méthodes" },
         ],
       },
       {
@@ -5215,7 +5451,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes numériques : Euler, rectangles et Monte-Carlo",
         kind: "cours",
         subparts: [
-          { id: "tle-algo-euler-rectangles-s0", title: "Méthodes numériques : Euler, rectangles et Monte-Carlo" },
+          { id: "tle-algo-euler-rectangles-s0", title: "Équation différentielle et méthode d'Euler" },
+          { id: "tle-algo-euler-rectangles-s1", title: "Méthode des rectangles" },
+          { id: "tle-algo-euler-rectangles-s2", title: "Méthode de Monte-Carlo pour une espérance" },
+          { id: "tle-algo-euler-rectangles-s3", title: "Comparaison des méthodes et choix des paramètres" },
         ],
       },
       {
@@ -5224,7 +5463,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Modélisation et simulation d'un phénomène aléatoire",
         kind: "cours",
         subparts: [
-          { id: "tle-algo-modelisation-s0", title: "Modélisation et simulation d'un phénomène aléatoire" },
+          { id: "tle-algo-modelisation-s0", title: "Modéliser une expérience aléatoire" },
+          { id: "tle-algo-modelisation-s1", title: "Simuler un échantillon" },
+          { id: "tle-algo-modelisation-s2", title: "Estimer une probabilité ou une espérance" },
+          { id: "tle-algo-modelisation-s3", title: "Comparer modèle et expérience" },
         ],
       },
       {
@@ -5233,7 +5475,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Formulaire — logique, algorithmique et méthodes numériques",
         kind: "formulaire",
         subparts: [
-          { id: "tle-algo-formulaire-s0", title: "Formulaire — logique, algorithmique et méthodes numériques" },
+          { id: "tle-algo-formulaire-s0", title: "Règles de logique et de rédaction" },
+          { id: "tle-algo-formulaire-s1", title: "Structures de Python" },
+          { id: "tle-algo-formulaire-s2", title: "Listes, tris et complexité" },
+          { id: "tle-algo-formulaire-s3", title: "Méthodes numériques et simulation" },
         ],
       },
     ],
@@ -5332,7 +5577,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : calculer, conjuguer et résoudre dans $\\mathbb{C}$",
         kind: "cours",
         subparts: [
-          { id: "exp-complexes-algebrique-methodes-s0", title: "Méthodes : calculer, conjuguer et résoudre dans $\\mathbb{C}$" },
+          { id: "exp-complexes-algebrique-methodes-s0", title: "Mettre sous forme algébrique" },
+          { id: "exp-complexes-algebrique-methodes-s1", title: "Rendre un dénominateur réel" },
+          { id: "exp-complexes-algebrique-methodes-s2", title: "Module et identité $z\\overline{z} = \\lvert z\\rvert^2$" },
+          { id: "exp-complexes-algebrique-methodes-s3", title: "Résoudre une équation mêlant $z$ et $\\overline{z}$" },
         ],
       },
       {
@@ -5448,7 +5696,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : traduire une configuration par les complexes",
         kind: "cours",
         subparts: [
-          { id: "exp-complexes-geometrie-methodes-s0", title: "Méthodes : traduire une configuration par les complexes" },
+          { id: "exp-complexes-geometrie-methodes-s0", title: "Choisir entre module et argument" },
+          { id: "exp-complexes-geometrie-methodes-s1", title: "Alignement, orthogonalité et cocyclicité" },
+          { id: "exp-complexes-geometrie-methodes-s2", title: "Caractériser les triangles remarquables" },
+          { id: "exp-complexes-geometrie-methodes-s3", title: "Identifier une transformation et un ensemble de points" },
         ],
       },
       {
@@ -5545,7 +5796,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : module, argument, exponentielle imaginaire et racines $n$-ièmes",
         kind: "cours",
         subparts: [
-          { id: "exp-complexes-trigonometrie-methodes-s0", title: "Méthodes : module, argument, exponentielle imaginaire et racines $n$-ièmes" },
+          { id: "exp-complexes-trigonometrie-methodes-s0", title: "Déterminer le module et un argument" },
+          { id: "exp-complexes-trigonometrie-methodes-s1", title: "Passer en forme exponentielle et calculer" },
+          { id: "exp-complexes-trigonometrie-methodes-s2", title: "Linéariser et factoriser avec les formules d'Euler" },
+          { id: "exp-complexes-trigonometrie-methodes-s3", title: "Résoudre $z^n = z_0$ et placer les racines" },
         ],
       },
       {
@@ -5624,7 +5878,9 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : résoudre et factoriser dans $\\mathbb{C}$",
         kind: "cours",
         subparts: [
-          { id: "exp-equations-polynomes-methodes-s0", title: "Méthodes : résoudre et factoriser dans $\\mathbb{C}$" },
+          { id: "exp-equations-polynomes-methodes-s0", title: "Calculer $\\Delta$ et résoudre dans $\\mathbb{C}$" },
+          { id: "exp-equations-polynomes-methodes-s1", title: "Résoudre $z^2 = \\alpha$" },
+          { id: "exp-equations-polynomes-methodes-s2", title: "Factoriser un trinôme et traiter un degré supérieur" },
         ],
       },
       {
@@ -5817,7 +6073,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : PGCD, Bézout, Gauss et équations diophantiennes",
         kind: "cours",
         subparts: [
-          { id: "exp-arithmetique-bezout-methodes-s0", title: "Méthodes : PGCD, Bézout, Gauss et équations diophantiennes" },
+          { id: "exp-arithmetique-bezout-methodes-s0", title: "Algorithme d'Euclide et calcul du PGCD" },
+          { id: "exp-arithmetique-bezout-methodes-s1", title: "Remontée de l'algorithme d'Euclide et relation de Bézout" },
+          { id: "exp-arithmetique-bezout-methodes-s2", title: "Résoudre l'équation diophantienne $ax + by = c$" },
+          { id: "exp-arithmetique-bezout-methodes-s3", title: "Solutions dans $\\mathbb{N}$ et rédaction d'une résolution" },
         ],
       },
       {
@@ -5946,7 +6205,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : calculer modulo $n$ et résoudre $ax \\equiv b \\pmod n$",
         kind: "cours",
         subparts: [
-          { id: "exp-arithmetique-congruences-methodes-s0", title: "Méthodes : calculer modulo $n$ et résoudre $ax \\equiv b \\pmod n$" },
+          { id: "exp-arithmetique-congruences-methodes-s0", title: "Calculer modulo $n$ et réduire un exposant par périodicité" },
+          { id: "exp-arithmetique-congruences-methodes-s1", title: "Résoudre $ax \\equiv b \\pmod n$ avec un inverse" },
+          { id: "exp-arithmetique-congruences-methodes-s2", title: "Disjonction de cas et tableaux de restes" },
+          { id: "exp-arithmetique-congruences-methodes-s3", title: "Traiter un système de congruences" },
         ],
       },
       {
@@ -6091,7 +6353,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : calculer, inverser, diagonaliser et modéliser par une matrice",
         kind: "cours",
         subparts: [
-          { id: "exp-matrices-methodes-s0", title: "Méthodes : calculer, inverser, diagonaliser et modéliser par une matrice" },
+          { id: "exp-matrices-methodes-s0", title: "Mener un calcul matriciel sans erreur" },
+          { id: "exp-matrices-methodes-s1", title: "Calculer les puissances d'une matrice" },
+          { id: "exp-matrices-methodes-s2", title: "Inverser une matrice $2 \\times 2$ et résoudre un système" },
+          { id: "exp-matrices-methodes-s3", title: "Étudier une suite définie par $U_{n+1} = A U_n$" },
         ],
       },
       {
@@ -6196,7 +6461,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : modéliser par un graphe et dénombrer des chemins",
         kind: "cours",
         subparts: [
-          { id: "exp-graphes-methodes-s0", title: "Méthodes : modéliser par un graphe et dénombrer des chemins" },
+          { id: "exp-graphes-methodes-s0", title: "Modéliser une situation par un graphe" },
+          { id: "exp-graphes-methodes-s1", title: "Construire et lire une matrice d'adjacence" },
+          { id: "exp-graphes-methodes-s2", title: "Dénombrer les chemins avec les puissances de la matrice" },
+          { id: "exp-graphes-methodes-s3", title: "Exploiter la connexité et les graphes pondérés" },
         ],
       },
       {
@@ -6307,7 +6575,10 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Méthodes : matrice de transition, état après $n$ étapes et état stable",
         kind: "cours",
         subparts: [
-          { id: "exp-markov-methodes-s0", title: "Méthodes : matrice de transition, état après $n$ étapes et état stable" },
+          { id: "exp-markov-methodes-s0", title: "Écrire la matrice de transition d'une chaîne de Markov" },
+          { id: "exp-markov-methodes-s1", title: "Calculer l'état probabiliste après $n$ étapes" },
+          { id: "exp-markov-methodes-s2", title: "Déterminer l'état stable en résolvant $PA = P$" },
+          { id: "exp-markov-methodes-s3", title: "Justifier et interpréter la convergence vers l'état stable" },
         ],
       },
       {

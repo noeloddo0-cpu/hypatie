@@ -1,6 +1,7 @@
 import type { TargetChapterSpec } from "./types";
-import { cut, nouvelle, o, provisoire as prov } from "./types";
+import { cut, nouvelle, o } from "./types";
 import { tout } from "./sources";
+import { nouvellesSections } from "./nouvelles";
 
 /**
  * Catalogue de la Seconde (programme 2026, BO MENE2602914A) : 9 chapitres.
@@ -47,13 +48,7 @@ export const secondeSpecs: TargetChapterSpec[] = [
       o("2nde-calcul-p7"),
       o("2nde-reels-p6"),
       o("2nde-reels-p7"),
-      nouvelle(
-        "2nde-reels-automatismes",
-        prov(
-          "Automatismes : calculer vite et juste",
-          "réflexes de calcul mental, ordres de grandeur et contrôle d'un résultat",
-        ),
-      ),
+      nouvelle("2nde-reels-automatismes", nouvellesSections["2nde-reels-automatismes"]),
       o("2nde-reels-p8"),
       o("2nde-reels-p9"),
       cut("2nde-calcul-p10", "2nde-reels-approf-nombres", "Approfondissement — nombres et calculs", "approfondissement", [
@@ -162,20 +157,8 @@ export const secondeSpecs: TargetChapterSpec[] = [
         "cours",
         [0, 1, 2, 3, 4],
       ),
-      nouvelle(
-        "2nde-pourcentages-p2",
-        prov(
-          "Évolutions enchaînées, évolution réciproque et taux global",
-          "évolutions successives, coefficient multiplicateur global, évolution réciproque et taux d'évolution moyen",
-        ),
-      ),
-      nouvelle(
-        "2nde-pourcentages-p3",
-        prov(
-          "Points de pourcentage, indices et problèmes économiques",
-          "interpréter un taux d'évolution, comparer deux évolutions, indices base 100 et problèmes de synthèse",
-        ),
-      ),
+      nouvelle("2nde-pourcentages-p2", nouvellesSections["2nde-pourcentages-p2"]),
+      nouvelle("2nde-pourcentages-p3", nouvellesSections["2nde-pourcentages-p3"]),
       cut("2nde-statistiques-p11", "2nde-pourcentages-p4", "Formulaire — pourcentages et évolutions", "formulaire", [
         1, 3,
       ]),
@@ -303,33 +286,14 @@ export const secondeSpecs: TargetChapterSpec[] = [
       o("2nde-statistiques-p6"),
       o("2nde-statistiques-p7"),
       o("2nde-statistiques-p8"),
-      nouvelle(
-        "2nde-statistiques-croisement",
-        prov(
-          "Deux variables qualitatives : tableaux croisés et profils",
-          "tableau de contingence, effectifs marginaux, profils en ligne et en colonne",
-        ),
-      ),
-      nouvelle(
-        "2nde-statistiques-comparaison",
-        prov(
-          "Comparer deux sous-populations et interpréter",
-          "comparaison de profils, écart entre deux distributions et rédaction d'une conclusion",
-        ),
-      ),
+      nouvelle("2nde-statistiques-croisement", nouvellesSections["2nde-statistiques-croisement"]),
+      nouvelle("2nde-statistiques-comparaison", nouvellesSections["2nde-statistiques-comparaison"]),
       o("2nde-statistiques-p9"),
       o("2nde-statistiques-p10"),
       cut("2nde-statistiques-p11", "2nde-statistiques-formulaire", "Formulaire — statistiques", "formulaire", [
         0, 2, 4, 5, 6, 7, 8,
       ]),
-      nouvelle(
-        "2nde-statistiques-formulaire-croisement",
-        prov(
-          "Formulaire — croisement de deux variables qualitatives",
-          "effectifs marginaux, profils, lecture d'un tableau croisé",
-          "formulaire",
-        ),
-      ),
+      nouvelle("2nde-statistiques-formulaire-croisement", nouvellesSections["2nde-statistiques-formulaire-croisement"]),
     ],
   },
 

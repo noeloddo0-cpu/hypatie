@@ -1214,6 +1214,72 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Plus petite valeur d'un quotient de sommes`, prompt: r`Si $3 \le x \le 7$ et $1 \le y \le 4$, quelle est la plus petite valeur possible de $\dfrac{x-1}{y+1}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.4 }, difficulty: 6 },
     { title: r`Une borne supérieure de quotient est-elle correcte`, prompt: r`Si $1 \le x \le 4$ et $2 \le y \le 3$, la plus grande valeur possible de $\dfrac{x}{y}$ est-elle $2$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 6 },
   ],
+  "2nde-reels-automatismes-s0": [
+    { title: r`Ordre de grandeur d'un produit`, prompt: r`Sans calculatrice, quel est l'ordre de grandeur du produit $6{,}1 \times 39{,}8$ ?`, type: "qcm", options: [r`$24$`, r`$240$`, r`$2\,400$`, r`$24\,000$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Un pour cent d'un nombre`, prompt: r`Calculer $1\,\%$ de $4\,700$.`, type: "numeric", answer: { type: "numeric", value: 47 }, difficulty: 1 },
+    { title: r`Multiplier par 0,5`, prompt: r`Calculer $37 \times 0{,}5$.`, type: "numeric", answer: { type: "numeric", value: 18.5 }, difficulty: 1 },
+    { title: r`Multiplier par 0,25 et diviser par 4`, prompt: r`Vrai ou faux : multiplier un nombre par $0{,}25$ revient à le diviser par $4$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Calculer 15 pour cent de 180`, prompt: r`Calculer $15\,\%$ de $180$ en décomposant $15\,\% = 10\,\% + 5\,\%$.`, type: "numeric", answer: { type: "numeric", value: 27 }, difficulty: 2 },
+    { title: r`Multiplier par 11`, prompt: r`Calculer $68 \times 11$ en utilisant l'astuce de la multiplication par $11$.`, type: "numeric", answer: { type: "numeric", value: 748 }, difficulty: 2 },
+    { title: r`Produit de deux nombres proches de 60`, prompt: r`En remarquant que $61 = 60 + 1$ et $59 = 60 - 1$, calculer $61 \times 59$.`, type: "qcm", options: [r`$3\,599$`, r`$3\,600$`, r`$3\,579$`, r`$3\,699$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Reconnaître les égalités de calcul mental vraies`, prompt: r`Parmi les égalités suivantes, lesquelles sont correctes ?`, type: "multi", options: [r`$32 \times 11 = 342$`, r`$25\,\%$ de $120 = 30$`, r`$0{,}25 \times 80 = 20$`, r`$50\,\%$ de $74 = 37$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 2 },
+    { title: r`Ordre de grandeur et placement de la virgule`, prompt: r`Sans effectuer le calcul exact, estimer l'ordre de grandeur de $3{,}1 \times 0{,}098$, puis choisir la valeur exacte du produit parmi les propositions.`, type: "qcm", options: [r`$30{,}38$`, r`$3{,}038$`, r`$0{,}3038$`, r`$0{,}03038$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Prix après une augmentation de 15 pour cent`, prompt: r`Un article coûte $180$ €. Son prix augmente de $15\,\%$. Quel est son nouveau prix, en euros ?`, type: "numeric", answer: { type: "numeric", value: 207 }, difficulty: 3 },
+    { title: r`Enchaîner multiplication par 0,25 et division par 0,5`, prompt: r`Calculer $(48 \times 0{,}25 + 6) \div 0{,}5$.`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 3 },
+    { title: r`Produit de 98 par 102`, prompt: r`Calculer $98 \times 102$ en utilisant une identité remarquable.`, type: "numeric", answer: { type: "numeric", value: 9996 }, difficulty: 3 },
+    { title: r`Produit astucieux de 1,02 par 0,98`, prompt: r`Calculer sans calculatrice $1{,}02 \times 0{,}98$.`, type: "numeric", answer: { type: "numeric", value: 0.9996 }, difficulty: 4 },
+    { title: r`Prix après une baisse de 25 pour cent puis une hausse de 10 pour cent`, prompt: r`Un ordinateur coûte $480$ €. Son prix diminue de $25\,\%$, puis le nouveau prix augmente de $10\,\%$. Quel est le prix final ?`, type: "qcm", options: [r`$360$ €`, r`$384$ €`, r`$408$ €`, r`$396$ €`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Identités remarquables : quelles égalités sont vraies`, prompt: r`Parmi les égalités suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$71 \times 69 = 4\,899$`, r`$105^2 = 11\,025$`, r`$(100-1)^2 = 10\,000 - 200 - 1 = 9\,799$`, r`$0{,}25 \times 36 = 8$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Développer le carré de 10x plus 3`, prompt: r`Développer et réduire l'expression $(10x + 3)^2$.`, type: "expression", answer: { type: "expression", expected: "100*x^2+60*x+9", variable: "x" }, difficulty: 4 },
+    { title: r`Différence de deux carrés en fonction de x`, prompt: r`Développer et réduire l'expression $(x+1)^2 - (x-1)^2$.`, type: "expression", answer: { type: "expression", expected: "4*x", variable: "x" }, difficulty: 5 },
+    { title: r`Calculer 103 au carré moins 97 au carré`, prompt: r`Sans calculatrice, calculer $103^2 - 97^2$.`, type: "numeric", answer: { type: "numeric", value: 1200 }, difficulty: 5 },
+    { title: r`Prix de vente, remise et pourcentage global`, prompt: r`Un commerçant achète un article $240$ €. Il applique une hausse de $25\,\%$ pour fixer le prix de vente, puis accorde au client une remise de $10\,\%$ sur ce prix de vente. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le prix de vente est $300$ €.`, r`Le client paie $270$ €.`, r`La hausse globale par rapport au prix d'achat est de $12{,}5\,\%$.`, r`La remise accordée représente $30\,\%$ du prix de vente.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Retrouver un prix initial après une réduction de 25 pour cent`, prompt: r`Après une réduction de $25\,\%$, un article coûte $63$ €. Quel était son prix initial ?`, type: "qcm", options: [r`$78{,}75$ €`, r`$84$ €`, r`$88$ €`, r`$252$ €`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+  ],
+  "2nde-reels-automatismes-s1": [
+    { title: r`Additionner deux fractions`, prompt: r`Calculer $\dfrac{2}{3} + \dfrac{5}{4}$ et donner le résultat sous forme de fraction irréductible.`, type: "qcm", options: [r`$\dfrac{7}{7}$`, r`$\dfrac{23}{12}$`, r`$\dfrac{7}{12}$`, r`$\dfrac{10}{12}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Multiplier des fractions en simplifiant`, prompt: r`Calculer $\dfrac{21}{20} \times \dfrac{16}{35}$ et donner le résultat sous forme de fraction irréductible ou d'écriture décimale exacte.`, type: "numeric", answer: { type: "numeric", value: 0.48 }, difficulty: 1 },
+    { title: r`Diviser par une fraction`, prompt: r`Calculer $\dfrac{5}{6} \div \dfrac{10}{9}$ et donner le résultat sous forme de fraction irréductible ou d'écriture décimale exacte.`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 1 },
+    { title: r`Distinguer $-3^2$ et $(-3)^2$`, prompt: r`Que vaut l'expression $-3^{2} + (-3)^{2}$ ?`, type: "qcm", options: [r`$0$`, r`$18$`, r`$-18$`, r`$9$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Règles des puissances : reconnaître les égalités vraies`, prompt: r`Soit $a$ un réel non nul et $n$ un entier naturel non nul. Parmi les égalités suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$a^{3} \times a^{-5} = a^{-2}$`, r`$\dfrac{a^{4}}{a^{-2}} = a^{2}$`, r`$(a^{2})^{-3} = a^{-6}$`, r`$a^{-n} = -a^{n}$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Réduire un quotient de puissances de 2`, prompt: r`Écrire le nombre $\dfrac{2^{-3} \times 2^{5}}{2^{4}}$ sous la forme d'une puissance de $2$.`, type: "expression", answer: { type: "expression", expected: "2^-2" }, difficulty: 2 },
+    { title: r`Calculer avec des puissances de nombres négatifs`, prompt: r`Que vaut l'expression $(-2)^{4} - 2^{4} + (-2)^{3}$ ?`, type: "qcm", options: [r`$8$`, r`$0$`, r`$-24$`, r`$-8$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Racines carrées : égalités vraies ou fausses`, prompt: r`Parmi les égalités suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\sqrt{4 + 9} = \sqrt{4} + \sqrt{9}$`, r`$\sqrt{(-5)^{2}} = 5$`, r`$\sqrt{2} + \sqrt{8} = \sqrt{10}$`, r`$\sqrt{12} \times \sqrt{3} = 6$`], answer: { type: "multi", correct: [1, 3] }, difficulty: 2 },
+    { title: r`Carré d'une fraction négative et produit`, prompt: r`Calculer $A = \left(-\dfrac{2}{3}\right)^{2} \times \dfrac{27}{8}$ et donner le résultat sous forme de fraction irréductible ou d'écriture décimale exacte.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 3 },
+    { title: r`Signe d'un produit de puissances de $-7$`, prompt: r`Sans calculatrice, déterminer le signe du nombre $(-7)^{2025} \times (-7)^{-2026}$. Répondre par « positif » ou par « négatif ».`, type: "short", answer: { type: "short", accepted: ["negatif", "negative"] }, difficulty: 3 },
+    { title: r`Puissance d'un produit et quotient de puissances`, prompt: r`Que vaut l'expression $\dfrac{(3 \times 4)^{-2} \times 12^{5}}{12^{2}}$ ?`, type: "qcm", options: [r`$1$`, r`$144$`, r`$12$`, r`$\dfrac{1}{12}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Comparer une fraction complexe à un tiers`, prompt: r`Vrai ou faux : le nombre $B = \dfrac{\frac{3}{4} - \frac{1}{2}}{\frac{2}{3} + \frac{1}{6}}$ est strictement supérieur à $\frac{1}{3}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 3 },
+    { title: r`Simplifier une expression avec des puissances de $x$`, prompt: r`Pour tout réel $x$ non nul, simplifier $A(x) = \dfrac{(2x^{3})^{-2} \times 4x^{5}}{x^{-4}}$ et donner le résultat sous la forme $x^{n}$.`, type: "expression", answer: { type: "expression", expected: "x^3" }, difficulty: 4 },
+    { title: r`Calcul mêlant exposant négatif et produit de fractions`, prompt: r`Calculer $E = \left(\dfrac{1}{2}\right)^{-3} - \left(\dfrac{2}{3}\right)^{2} \times \dfrac{9}{4}$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 4 },
+    { title: r`Comparer quatre puissances de $-2$`, prompt: r`Parmi les nombres $(-2)^{4}$, $(-2)^{5}$, $-2^{4}$ et $(-2)^{-4}$, lequel est le plus petit ?`, type: "qcm", options: [r`$(-2)^{4}$`, r`$(-2)^{5}$`, r`$-2^{4}$`, r`$(-2)^{-4}$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Racine d'un carré et racine d'un produit`, prompt: r`Que vaut l'expression $\sqrt{(-9)^{2}} - \sqrt{2^{4} \times 3^{2}}$ ?`, type: "qcm", options: [r`$-3$`, r`$3$`, r`$-21$`, r`$21$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Astuce : reconnaître un carré sous une puissance`, prompt: r`Calculer $G = \dfrac{\left(\frac{2}{3}\right)^{-3} \times \left(\frac{4}{9}\right)^{2}}{\left(\frac{2}{3}\right)^{3}}$ et donner le résultat sous forme de fraction irréductible ou d'écriture décimale exacte.`, type: "numeric", answer: { type: "numeric", value: 2.25 }, difficulty: 5 },
+    { title: r`Simplifier une somme de racines de carrés`, prompt: r`Pour tout réel $x \ge 3$, simplifier l'expression $F(x) = \sqrt{(3 - x)^{2}} + \sqrt{(2 - x)^{2}}$.`, type: "expression", answer: { type: "expression", expected: "2*x-5" }, difficulty: 5 },
+    { title: r`Synthèse : carré, inverse et racine carrée`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le carré de tout réel est positif ou nul.`, r`Pour tout réel $x$, on a $-x^{2} = (-x)^{2}$.`, r`Pour $a$ et $b$ réels non nuls, $\left(\dfrac{a}{b}\right)^{-1} = \dfrac{b}{a}$.`, r`Pour tous réels $a \ge 0$ et $b \ge 0$, $\sqrt{a^{2}b} = a\sqrt{b}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+    { title: r`Calcul synthèse : carrés, cubes et exposant négatif`, prompt: r`Calculer $H = \dfrac{(-3)^{2} - (-2)^{3}}{\left(\frac{1}{2}\right)^{-2}}$.`, type: "numeric", answer: { type: "numeric", value: 4.25 }, difficulty: 6 },
+  ],
+  "2nde-reels-automatismes-s2": [
+    { title: r`Chiffre des unités d'un produit`, prompt: r`Sans effectuer la multiplication complète, quel est le chiffre des unités du produit $24 \times 37$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 1 },
+    { title: r`Repérer un nombre négatif parmi quatre`, prompt: r`Parmi les nombres suivants, lequel est négatif ?`, type: "qcm", options: [r`$(-6)^2$`, r`$-6^2$`, r`$(-3)^4$`, r`$(-1)^8$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Divisibilité par 9 et somme des chiffres`, prompt: r`Le nombre $4\,527$ est-il divisible par $9$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
+    { title: r`Contrôler une solution par substitution`, prompt: r`On propose $x = 6$ comme solution de l'équation $4x + 9 = 33$. En remplaçant $x$ par $6$, quelle valeur obtient-on pour le membre de gauche $4x + 9$ ?`, type: "numeric", answer: { type: "numeric", value: 33 }, difficulty: 1 },
+    { title: r`Calculer 103 fois 97 avec une identité remarquable`, prompt: r`Sans calculatrice, calculer $103 \times 97$ en choisissant la forme de calcul la plus économique.`, type: "numeric", answer: { type: "numeric", value: 9991 }, difficulty: 2 },
+    { title: r`Somme de deux racines carrées`, prompt: r`Que vaut $\sqrt{9} + \sqrt{16}$ ?`, type: "qcm", options: [r`$7$`, r`$5$`, r`$12$`, r`$25$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Développer le carré d'une différence`, prompt: r`Développer et réduire l'expression $(2x - 5)^2$.`, type: "expression", answer: { type: "expression", expected: "4*x^2-20*x+25", variable: "x" }, difficulty: 2 },
+    { title: r`Additionner deux fractions sans dénominateur commun`, prompt: r`Calculer $\dfrac{3}{4} + \dfrac{5}{6}$ et donner le résultat sous forme de fraction irréductible.`, type: "numeric", answer: { type: "numeric", value: 1.5833333333333333 }, difficulty: 2 },
+    { title: r`Repérer les calculs corrects`, prompt: r`Parmi les quatre affirmations suivantes, lesquelles sont correctes ?`, type: "multi", options: [r`$2^3 = 8$`, r`$(-3)^2 = -9$`, r`$\sqrt{25} + \sqrt{144} = 17$`, r`$\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{2}{5}$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Déceler une erreur de division par 0,8`, prompt: r`Un élève doit calculer $120 \div 0{,}8$ et annonce $96$. Parmi les explications suivantes, laquelle est correcte ?`, type: "qcm", options: [r`Le résultat est correct, car diviser par $0{,}8$ revient à multiplier par $0{,}8$.`, r`Le résultat est faux, car diviser par un nombre plus petit que $1$ donne un résultat plus petit que $120$.`, r`Le résultat est faux, car diviser par un nombre plus petit que $1$ donne un résultat plus grand que $120$.`, r`Le résultat est faux, car le quotient de deux nombres positifs est négatif.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Développer et réduire une différence d'expressions`, prompt: r`Développer et réduire $A = (3x + 2)(3x - 2) - (x - 1)^2$.`, type: "expression", answer: { type: "expression", expected: "8*x^2+2*x-5", variable: "x" }, difficulty: 3 },
+    { title: r`Respecter les priorités opératoires`, prompt: r`Calculer $A = \dfrac{(-3)^2 - 4 \times (-2)}{2^3 - 3}$.`, type: "numeric", answer: { type: "numeric", value: 3.4 }, difficulty: 3 },
+    { title: r`Reconnaître un carré parfait déguisé`, prompt: r`Sans calculatrice, calculer $N = 999^2 + 2 \times 999 + 1$.`, type: "numeric", answer: { type: "numeric", value: 1000000 }, difficulty: 4 },
+    { title: r`Analyser des fractions et une multiplication par 0,8`, prompt: r`Parmi les quatre affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\dfrac{2}{3} + \dfrac{3}{4} = \dfrac{17}{12}$`, r`$\dfrac{2}{3} + \dfrac{3}{4}$ est compris entre $1$ et $2$.`, r`$0{,}8 \times 150$ est supérieur à $150$.`, r`$150 \div 0{,}8 = 120$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Évaluer une expression en surveillant les signes`, prompt: r`Quelle est la valeur de l'expression $-x^2 + 3x + 1$ lorsque $x = -2$ ?`, type: "qcm", options: [r`$11$`, r`$3$`, r`$-1$`, r`$-9$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Analyser un quotient mêlant puissances et signes`, prompt: r`On pose $A = \dfrac{(-3)^2 + 7}{-2^4}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$(-3)^2 = 9$ et $-2^4 = -16$.`, r`$A = -1$.`, r`$A = 1$, car le quotient de deux nombres négatifs est positif.`, r`$2^4 = 8$, donc $A = -2$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Exploiter une différence de carrés avec de grands nombres`, prompt: r`Sans calculatrice, calculer $2027^2 - 2025 \times 2029$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Développer la différence de deux carrés`, prompt: r`Développer et réduire $F = (x + 4)^2 - (x - 4)^2$.`, type: "expression", answer: { type: "expression", expected: "16*x", variable: "x" }, difficulty: 5 },
+    { title: r`Contrôler puis corriger la solution d'une équation`, prompt: r`Pour résoudre l'équation $5x - 7 = 3x + 11$, un élève a trouvé $x = 2$. 1. Contrôler cette valeur par substitution. 2. Résoudre l'équation et vérifier la nouvelle solution. Quelle est la véritable solution ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 6 },
+    { title: r`Chiffre des unités, divisibilité par 9 et calcul de 45 fois 17`, prompt: r`On pose $N = 45 \times 17$. 1. Déterminer le chiffre des unités de $N$ sans effectuer la multiplication. 2. Le nombre $N$ est-il divisible par $9$ ? Justifier. 3. Calculer $N$ et donner sa valeur.`, type: "numeric", answer: { type: "numeric", value: 765 }, difficulty: 6 },
+  ],
   "2nde-reels-p8-s0": [
     { title: r`Multiplier une inégalité par un nombre négatif`, prompt: r`On sait que $2 \le 5$. En multipliant les deux membres par $-3$, quelle inégalité obtient-on ?`, type: "qcm", options: [r`$-6 \le -15$`, r`$-6 \ge -15$`, r`$6 \ge 15$`, r`$-6 = -15$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Piège de la racine carrée d'un carré`, prompt: r`L'égalité $\sqrt{(-3)^2} = -3$ est-elle vraie ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non", "faux"] }, difficulty: 1 },
@@ -14875,6 +14941,725 @@ On sait que $0 < 1 \le x \le 4$ et que $\dfrac{1}{y}$ est positif. Les quatre pr
 La valeur $2$ est atteinte pour $x = 4$ et $y = 2$, qui vérifient bien $1 \le x \le 4$ et $2 \le y \le 3$. La plus grande valeur possible de $\dfrac{x}{y}$ est donc bien $2$. La réponse est « oui ».
 
 > **Conclusion.** La réponse est « oui » : la plus grande valeur possible de $\dfrac{x}{y}$ est bien $2$.`,
+  ],
+  "2nde-reels-automatismes-s0": [
+    r`**Étape 1 — Remplacer chaque facteur par un nombre proche.**
+$6{,}1$ est proche de $6$ et $39{,}8$ est proche de $40$. On remplace donc le produit par un calcul de tête simple :
+$$6{,}1 \times 39{,}8 \approx 6 \times 40 = 240.$$
+
+**Étape 2 — Écarter les autres propositions.**
+$24$ correspondrait à $6 \times 4 = 24$ : c'est une erreur de puissance de $10$, donc de virgule. $2\,400$ est dix fois trop grand et $24\,000$ cent fois trop grand. Le calcul exact donne $6{,}1 \times 39{,}8 = 242{,}78$, bien proche de $240$.
+
+**Étape 3 — Conclure.**
+L'ordre de grandeur du produit est donc $240$, ce qui correspond à la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $240$ ».`,
+    r`**Étape 1 — Traduire « $1\,\%$ » par une fraction.**
+Prendre $1\,\%$ d'une quantité, c'est en prendre le centième, c'est-à-dire diviser cette quantité par $100$.
+
+**Étape 2 — Effectuer la division.**
+$$4\,700 \times \frac{1}{100} = \frac{4\,700}{100} = 47.$$
+
+**Étape 3 — Vérifier.**
+$47 \times 100 = 4\,700$, donc $47$ est bien le centième de $4\,700$. L'ordre de grandeur est cohérent : $1\,\%$ de $4\,700$ doit être un nombre bien plus petit que $4\,700$.
+
+> **Conclusion.** $1\,\%$ de $4\,700$ est égal à $\boxed{47}$.`,
+    r`**Étape 1 — Reconnaître la règle de calcul.**
+Multiplier par $0{,}5$ revient à diviser par $2$, car $0{,}5 = \frac{1}{2}$.
+
+**Étape 2 — Calculer la moitié de 37.**
+$$37 \times 0{,}5 = \frac{37}{2} = 18{,}5.$$
+
+**Étape 3 — Vérifier.**
+$18{,}5 \times 2 = 37$, donc $18{,}5$ est bien la moitié de $37$. L'ordre de grandeur confirme le résultat : la moitié de $37$ est proche de la moitié de $40$, soit $20$.
+
+> **Conclusion.** $37 \times 0{,}5 = \boxed{18.5}$.`,
+    r`**Étape 1 — Écrire $0{,}25$ sous forme de fraction.**
+On a $0{,}25 = \frac{25}{100} = \frac{1}{4}$.
+
+**Étape 2 — Interpréter la multiplication.**
+Multiplier un nombre $N$ par $0{,}25$ revient donc à calculer
+$$N \times 0{,}25 = N \times \frac{1}{4} = \frac{N}{4},$$
+c'est-à-dire à diviser $N$ par $4$.
+
+**Étape 3 — Tester sur un exemple.**
+Pour $N = 36$ : $36 \times 0{,}25 = 9$ et $36 \div 4 = 9$. Les deux calculs donnent le même résultat. L'affirmation est donc vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Calculer $10\,\%$ de $180$.**
+Prendre $10\,\%$ d'une quantité, c'est en prendre le dixième, donc diviser par $10$ :
+$$10\,\% \text{ de } 180 = \frac{180}{10} = 18.$$
+
+**Étape 2 — Calculer $5\,\%$ de $180$.**
+$5\,\%$ est la moitié de $10\,\%$, donc
+$$5\,\% \text{ de } 180 = \frac{18}{2} = 9.$$
+
+**Étape 3 — Additionner les deux résultats.**
+$$15\,\% \text{ de } 180 = 18 + 9 = 27.$$
+On vérifie avec un ordre de grandeur : $15\,\%$ de $180$ est proche de $15\,\%$ de $200$, soit $30$ ; le résultat $27$ est bien cohérent.
+
+> **Conclusion.** $15\,\%$ de $180$ est égal à $\boxed{27}$.`,
+    r`**Étape 1 — Décomposer la multiplication par 11.**
+Multiplier par $11$, c'est multiplier par $10$ puis ajouter le nombre lui-même :
+$$68 \times 11 = 68 \times 10 + 68.$$
+
+**Étape 2 — Effectuer les deux calculs.**
+$$68 \times 10 = 680, \qquad 680 + 68 = 748.$$
+
+**Étape 3 — Vérifier.**
+Un ordre de grandeur donne $70 \times 10 = 700$ : $748$ est du même ordre de grandeur. On peut aussi contrôler le chiffre des unités : $11 \times 8$ se termine par $8$, comme $748$.
+
+> **Conclusion.** $68 \times 11 = \boxed{748}$.`,
+    r`**Étape 1 — Utiliser l'identité $(a-b)(a+b) = a^2 - b^2$.**
+Avec $a = 60$ et $b = 1$ :
+$$61 \times 59 = (60 + 1)(60 - 1) = 60^2 - 1^2.$$
+
+**Étape 2 — Calculer.**
+$60^2 = 3\,600$, donc
+$$61 \times 59 = 3\,600 - 1 = 3\,599.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+$3\,600$ est la valeur de $60^2$ : on a oublié de retrancher $1$. $3\,579$ et $3\,699$ ne correspondent à aucun calcul cohérent. Un ordre de grandeur donne $60 \times 60 = 3\,600$, donc le résultat doit être très légèrement inférieur à $3\,600$, ce qui confirme $3\,599$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $3\,599$ ».`,
+    r`**Étape 1 — Vérifier A.**
+$32 \times 11 = 32 \times 10 + 32 = 320 + 32 = 352 \neq 342$. L'égalité A est fausse.
+
+**Étape 2 — Vérifier B et C.**
+$25\,\%$ de $120$ est le quart de $120$ : $120 \div 4 = 30$. B est vraie. De même, multiplier par $0{,}25$ revient à diviser par $4$ : $80 \div 4 = 20$. C est vraie.
+
+**Étape 3 — Vérifier D.**
+$50\,\%$ de $74$ est la moitié de $74$ : $74 \div 2 = 37$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $25\,\%$ de $120 = 30$ », la proposition C : « $0{,}25 \times 80 = 20$ » et la proposition D : « $50\,\%$ de $74 = 37$ ».`,
+    r`**Étape 1 — Estimer l'ordre de grandeur.**
+$3{,}1$ est proche de $3$ et $0{,}098$ est proche de $0{,}1$. Donc
+$$3{,}1 \times 0{,}098 \approx 3 \times 0{,}1 = 0{,}3.$$
+Le résultat doit être un nombre voisin de $0{,}3$, donc inférieur à $1$.
+
+**Étape 2 — Écarter les propositions incohérentes.**
+$30{,}38$ et $3{,}038$ sont bien trop grands : ils correspondent à une virgule mal placée. $0{,}03038$ est dix fois trop petit.
+
+**Étape 3 — Contrôler la valeur restante.**
+$31 \times 98 = 31 \times 100 - 31 \times 2 = 3\,100 - 62 = 3\,038$, et le produit comporte $1 + 3 = 4$ chiffres après la virgule, d'où $0{,}3038$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $0{,}3038$ ».`,
+    r`**Étape 1 — Calculer le montant de l'augmentation.**
+$15\,\%$ de $180$ se calcule en décomposant : $10\,\%$ de $180$ vaut $18$, et $5\,\%$ vaut la moitié, soit $9$. Donc
+$$15\,\% \text{ de } 180 = 18 + 9 = 27.$$
+L'augmentation est de $27$ €.
+
+**Étape 2 — Ajouter l'augmentation au prix initial.**
+$$180 + 27 = 207.$$
+Le nouveau prix est donc de $207$ €.
+
+**Étape 3 — Vérifier.**
+On peut aussi multiplier directement par $1{,}15$ : $180 \times 1{,}15 = 180 + 27 = 207$. L'ordre de grandeur donne $15\,\%$ de $200$, soit $30$, et $200 + 30 = 230$, proche de $207$.
+
+> **Conclusion.** Le nouveau prix est $\boxed{207}$ €.`,
+    r`**Étape 1 — Calculer $48 \times 0{,}25$.**
+Multiplier par $0{,}25$ revient à diviser par $4$ :
+$$48 \times 0{,}25 = \frac{48}{4} = 12.$$
+
+**Étape 2 — Calculer la somme entre parenthèses.**
+$$48 \times 0{,}25 + 6 = 12 + 6 = 18.$$
+
+**Étape 3 — Diviser par $0{,}5$.**
+Diviser par $0{,}5$ revient à multiplier par $2$ :
+$$18 \div 0{,}5 = 18 \times 2 = 36.$$
+
+**Étape 4 — Vérifier.**
+$36 \times 0{,}5 = 18$ et $18 - 6 = 12 = 48 \div 4$. Les calculs sont cohérents.
+
+> **Conclusion.** $(48 \times 0{,}25 + 6) \div 0{,}5 = \boxed{36}$.`,
+    r`**Étape 1 — Reconnaître $(a-b)(a+b)$.**
+On écrit $98 = 100 - 2$ et $102 = 100 + 2$. Donc
+$$98 \times 102 = (100 - 2)(100 + 2) = 100^2 - 2^2.$$
+
+**Étape 2 — Calculer.**
+$100^2 = 10\,000$ et $2^2 = 4$, donc
+$$98 \times 102 = 10\,000 - 4 = 9\,996.$$
+
+**Étape 3 — Vérifier par développement.**
+$(100-2)(100+2) = 10\,000 + 200 - 200 - 4 = 9\,996$. Un ordre de grandeur donne $100 \times 100 = 10\,000$ : le résultat doit être juste en dessous, ce qui est bien le cas.
+
+> **Conclusion.** $98 \times 102 = \boxed{9996}$.`,
+    r`**Étape 1 — Faire apparaître $a^2 - b^2$.**
+On remarque que $1{,}02 = 1 + 0{,}02$ et $0{,}98 = 1 - 0{,}02$. Donc
+$$1{,}02 \times 0{,}98 = (1 + 0{,}02)(1 - 0{,}02) = 1^2 - 0{,}02^2.$$
+
+**Étape 2 — Calculer $0{,}02^2$.**
+$0{,}02^2 = 2^2 \times 0{,}01^2 = 4 \times 0{,}0001 = 0{,}0004$.
+
+**Étape 3 — Conclure et vérifier.**
+$$1{,}02 \times 0{,}98 = 1 - 0{,}0004 = 0{,}9996.$$
+Un ordre de grandeur donne $1 \times 1 = 1$ : le résultat doit être très légèrement inférieur à $1$, ce que confirme bien $0{,}9996$.
+
+> **Conclusion.** $1{,}02 \times 0{,}98 = \boxed{0{,}9996}$.`,
+    r`**Étape 1 — Calculer le prix après la baisse de $25\,\%$.**
+Baisser de $25\,\%$ revient à prendre les trois quarts du prix :
+$$480 \times 0{,}75 = 360.$$
+Le prix devient $360$ €. La proposition A correspond à ce prix intermédiaire, pas au prix final.
+
+**Étape 2 — Calculer le prix après la hausse de $10\,\%$.**
+$10\,\%$ de $360$ vaut $36$, donc
+$$360 + 36 = 396.$$
+Le prix final est $396$ € : la proposition D est correcte.
+
+**Étape 3 — Expliquer les autres erreurs.**
+B ($384$ €) correspond à $480 \times 0{,}8$, comme si les deux variations se cumulaient en $-20\,\%$. C ($408$ €) correspond à $360 + 48$, en prenant $10\,\%$ du prix initial au lieu de $10\,\%$ de $360$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $396$ € ».`,
+    r`**Étape 1 — Vérifier A.**
+$71 \times 69 = (70+1)(70-1) = 70^2 - 1^2 = 4\,900 - 1 = 4\,899$. A est vraie.
+
+**Étape 2 — Vérifier B.**
+$$105^2 = (100+5)^2 = 100^2 + 2 \times 100 \times 5 + 5^2 = 10\,000 + 1\,000 + 25 = 11\,025.$$
+B est vraie.
+
+**Étape 3 — Infirmer C et D.**
+$(100-1)^2 = 10\,000 - 200 + 1 = 9\,801$ : le signe du dernier terme est faux, donc C est fausse. Enfin $0{,}25 \times 36 = 36 \div 4 = 9 \neq 8$, donc D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $71 \times 69 = 4\,899$ » et la proposition B : « $105^2 = 11\,025$ ».`,
+    r`**Étape 1 — Identifier l'identité à utiliser.**
+On utilise $(a+b)^2 = a^2 + 2ab + b^2$ avec $a = 10x$ et $b = 3$.
+
+**Étape 2 — Calculer chaque terme.**
+$a^2 = (10x)^2 = 100x^2$ ; $2ab = 2 \times 10x \times 3 = 60x$ ; $b^2 = 3^2 = 9$.
+
+**Étape 3 — Additionner et vérifier.**
+$$(10x + 3)^2 = 100x^2 + 60x + 9.$$
+Pour vérifier, on teste $x = 0$ : $(10 \times 0 + 3)^2 = 9$ et $100 \times 0^2 + 60 \times 0 + 9 = 9$. Pour $x = 1$ : $13^2 = 169$ et $100 + 60 + 9 = 169$. L'expression est correcte.
+
+> **Conclusion.** $(10x + 3)^2 = \boxed{100x^2 + 60x + 9}$.`,
+    r`**Étape 1 — Développer le premier carré.**
+$$(x+1)^2 = x^2 + 2x + 1.$$
+
+**Étape 2 — Développer le second carré.**
+$$(x-1)^2 = x^2 - 2x + 1.$$
+
+**Étape 3 — Soustraire et réduire.**
+$$(x+1)^2 - (x-1)^2 = (x^2 + 2x + 1) - (x^2 - 2x + 1).$$
+En retirant les parenthèses précédées d'un signe moins, on change tous les signes :
+$$= x^2 + 2x + 1 - x^2 + 2x - 1 = 4x.$$
+
+**Étape 4 — Vérifier par une autre méthode.**
+On peut aussi factoriser avec $A^2 - B^2$ :
+$$(x+1)^2 - (x-1)^2 = \bigl((x+1)+(x-1)\bigr)\bigl((x+1)-(x-1)\bigr) = (2x)(2) = 4x.$$
+Pour $x = 3$ : $4^2 - 2^2 = 16 - 4 = 12 = 4 \times 3$.
+
+> **Conclusion.** $(x+1)^2 - (x-1)^2 = \boxed{4x}$.`,
+    r`**Étape 1 — Reconnaître $a^2 - b^2$.**
+On utilise l'identité $a^2 - b^2 = (a-b)(a+b)$ avec $a = 103$ et $b = 97$.
+
+**Étape 2 — Calculer les deux facteurs.**
+$$a - b = 103 - 97 = 6, \qquad a + b = 103 + 97 = 200.$$
+
+**Étape 3 — Multiplier et vérifier.**
+$$103^2 - 97^2 = 6 \times 200 = 1\,200.$$
+Contrôle direct : $103^2 = 10\,609$ et $97^2 = 9\,409$, donc la différence vaut $10\,609 - 9\,409 = 1\,200$. Un ordre de grandeur donne $10\,000 - 9\,000 = 1\,000$, ce qui est cohérent.
+
+> **Conclusion.** $103^2 - 97^2 = \boxed{1200}$.`,
+    r`**Étape 1 — Calculer le prix de vente avant remise.**
+La hausse de $25\,\%$ revient à ajouter le quart du prix :
+$$240 \times 1{,}25 = 240 + 60 = 300.$$
+Le prix de vente est $300$ € : A est vraie.
+
+**Étape 2 — Calculer le prix payé après la remise.**
+La remise de $10\,\%$ s'applique sur $300$ € et vaut $30$ €. Donc
+$$300 - 30 = 270.$$
+Le client paie $270$ € : B est vraie. La remise représente $10\,\%$ du prix de vente et non $30\,\%$ : D est fausse.
+
+**Étape 3 — Calculer le pourcentage global.**
+Le prix passe de $240$ € à $270$ €, soit une hausse de $30$ €. Or $240 \times 0{,}125 = 30$, donc la hausse est de $12{,}5\,\%$ du prix d'achat. C est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le prix de vente est $300$ €. », la proposition B : « Le client paie $270$ €. » et la proposition C : « La hausse globale par rapport au prix d'achat est de $12{,}5\,\%$. ».`,
+    r`**Étape 1 — Traduire la réduction.**
+Réduire de $25\,\%$ revient à multiplier le prix initial $P$ par $0{,}75$. On a donc
+$$P \times 0{,}75 = 63.$$
+
+**Étape 2 — Retrouver le prix initial.**
+$$P = \frac{63}{0{,}75} = 63 \div \frac{3}{4} = 63 \times \frac{4}{3} = 21 \times 4 = 84.$$
+Le prix initial était donc $84$ €. La proposition B est correcte.
+
+**Étape 3 — Éliminer les autres propositions et vérifier.**
+A ($78{,}75$ €) correspond à $63 \times 1{,}25$ : c'est l'erreur classique qui consiste à ajouter $25\,\%$ au prix réduit. C ($88$ €) ne convient pas. D ($252$ €) correspond à $63 \times 4$, une confusion avec la division par $0{,}25$. Vérification : $84 \times 0{,}75 = 63$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $84$ € ».`,
+  ],
+  "2nde-reels-automatismes-s1": [
+    r`**Étape 1 — Mettre les fractions au même dénominateur.**
+Les dénominateurs sont $3$ et $4$ ; leur plus petit commun multiple est $12$. On écrit
+$$\frac{2}{3} = \frac{2 \times 4}{3 \times 4} = \frac{8}{12} \qquad\text{et}\qquad \frac{5}{4} = \frac{5 \times 3}{4 \times 3} = \frac{15}{12}.$$
+
+**Étape 2 — Additionner les numérateurs.**
+Une fois les dénominateurs égaux, on additionne les numérateurs et on garde le dénominateur :
+$$\frac{2}{3} + \frac{5}{4} = \frac{8}{12} + \frac{15}{12} = \frac{8 + 15}{12} = \frac{23}{12}.$$
+Comme $23$ est premier et ne divise pas $12$, la fraction $\frac{23}{12}$ est irréductible.
+
+**Étape 3 — Écarter les distracteurs.**
+A additionne numérateurs et dénominateurs : $\frac{2+5}{3+4} = \frac{7}{7} = 1$. C additionne les numérateurs sans convertir : $\frac{2+5}{12}$. D multiplie les fractions au lieu de les additionner : $\frac{2 \times 5}{3 \times 4} = \frac{10}{12}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{23}{12}$ ».`,
+    r`**Étape 1 — Décomposer numérateurs et dénominateurs.**
+On a $21 = 3 \times 7$, $35 = 5 \times 7$, $16 = 4 \times 4$ et $20 = 4 \times 5$. Donc
+$$\frac{21}{20} \times \frac{16}{35} = \frac{3 \times 7 \times 4 \times 4}{4 \times 5 \times 5 \times 7}.$$
+
+**Étape 2 — Simplifier avant de multiplier.**
+On divise le numérateur et le dénominateur par $7$, puis par $4$ :
+$$\frac{3 \times 7 \times 4 \times 4}{4 \times 5 \times 5 \times 7} = \frac{3 \times 4}{5 \times 5} = \frac{12}{25}.$$
+
+**Étape 3 — Donner l'écriture décimale.**
+$\frac{12}{25} = \frac{48}{100} = 0.48$. En effet $21 \times 16 = 336$ et $20 \times 35 = 700$, et $336 \div 700 = 0.48$.
+
+> **Conclusion.** Le produit vaut $\boxed{0.48}$.`,
+    r`**Étape 1 — Remplacer la division par une multiplication.**
+Diviser par une fraction revient à multiplier par son inverse. L'inverse de $\frac{10}{9}$ est $\frac{9}{10}$, donc
+$$\frac{5}{6} \div \frac{10}{9} = \frac{5}{6} \times \frac{9}{10}.$$
+
+**Étape 2 — Simplifier puis multiplier.**
+On simplifie $5$ avec $10$ (il reste $2$ au dénominateur) et $9$ avec $6$ (il reste $3$ au dénominateur) :
+$$\frac{5}{6} \times \frac{9}{10} = \frac{3}{2 \times 2} = \frac{3}{4}.$$
+
+**Étape 3 — Vérifier par le produit en croix.**
+$\frac{3}{4} \times \frac{10}{9} = \frac{30}{36} = \frac{5}{6}$ : on retrouve bien le dividende. Et $\frac{3}{4} = 0.75$.
+
+> **Conclusion.** Le quotient vaut $\boxed{0.75}$.`,
+    r`**Étape 1 — Calculer chacun des deux termes.**
+Dans $-3^{2}$, le carré porte seulement sur $3$, donc $-3^{2} = -(3 \times 3) = -9$. En revanche, dans $(-3)^{2}$, le carré porte sur le nombre négatif tout entier : $(-3)^{2} = (-3) \times (-3) = 9$.
+
+**Étape 2 — Additionner.**
+$$-3^{2} + (-3)^{2} = -9 + 9 = 0.$$
+
+**Étape 3 — Écarter les distracteurs.**
+B correspond à l'erreur $-3^{2} = 9$ : on obtient alors $9 + 9 = 18$. C correspond à l'erreur $(-3)^{2} = -9$ : on obtient $-9 - 9 = -18$. D oublie le premier terme ou confond l'expression avec $(-3)^{2}$ seul.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0$ ».`,
+    r`**Étape 1 — Vérifier A.**
+Pour multiplier deux puissances d'une même base, on additionne les exposants :
+$$a^{3} \times a^{-5} = a^{3 + (-5)} = a^{-2}.$$
+A est vraie.
+
+**Étape 2 — Vérifier B et C.**
+Pour diviser deux puissances d'une même base, on soustrait les exposants :
+$$\frac{a^{4}}{a^{-2}} = a^{4 - (-2)} = a^{6} \neq a^{2}.$$
+B est fausse. Pour une puissance de puissance, on multiplie les exposants : $(a^{2})^{-3} = a^{2 \times (-3)} = a^{-6}$. C est vraie.
+
+**Étape 3 — Vérifier D.**
+Un exposant négatif désigne l'inverse de la puissance : $a^{-n} = \frac{1}{a^{n}}$, et non l'opposé. Par exemple, pour $a = 2$ et $n = 1$, $2^{-1} = 0.5 \neq -2$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $a^{3} \times a^{-5} = a^{-2}$ » et la proposition C : « $(a^{2})^{-3} = a^{-6}$ ».`,
+    r`**Étape 1 — Réduire le numérateur.**
+Pour multiplier deux puissances de $2$, on additionne les exposants :
+$$2^{-3} \times 2^{5} = 2^{-3 + 5} = 2^{2}.$$
+
+**Étape 2 — Diviser par $2^{4}$.**
+Pour diviser deux puissances de $2$, on soustrait les exposants :
+$$\frac{2^{-3} \times 2^{5}}{2^{4}} = \frac{2^{2}}{2^{4}} = 2^{2 - 4} = 2^{-2}.$$
+
+**Étape 3 — Vérifier par le calcul direct.**
+$2^{-3} = \frac{1}{8}$, $2^{5} = 32$ et $2^{4} = 16$, donc
+$$\frac{\frac{1}{8} \times 32}{16} = \frac{4}{16} = \frac{1}{4} = 2^{-2}.$$
+
+> **Conclusion.** La réponse est $2^{(-2)}$, c'est-à-dire $\boxed{2^{-2}}$ en écriture fractionnaire $2^{-2} = \frac{1}{4}$.`,
+    r`**Étape 1 — Calculer chaque puissance.**
+Un nombre négatif élevé à une puissance paire donne un résultat positif, et à une puissance impaire un résultat négatif :
+$$(-2)^{4} = 16, \qquad 2^{4} = 16, \qquad (-2)^{3} = -8.$$
+
+**Étape 2 — Effectuer le calcul.**
+$$(-2)^{4} - 2^{4} + (-2)^{3} = 16 - 16 + (-8) = -8.$$
+
+**Étape 3 — Écarter les distracteurs.**
+A est obtenu en remplaçant $(-2)^{3}$ par $+8$ : $16 - 16 + 8 = 8$. B est obtenu en oubliant le terme $(-2)^{3}$. C est obtenu en prenant $(-2)^{4} = -16$ et $(-2)^{3} = 8$, ce qui donne $-16 - 16 + 8 = -24$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-8$ ».`,
+    r`**Étape 1 — Tester A.**
+$\sqrt{4 + 9} = \sqrt{13}$ alors que $\sqrt{4} + \sqrt{9} = 2 + 3 = 5$. Comme $13 \neq 25$, $\sqrt{13} \neq 5$ : en général $\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}$. A est fausse.
+
+**Étape 2 — Tester B et D.**
+Pour tout réel $a$, $\sqrt{a^{2}} = \lvert a \rvert$. Ici $\sqrt{(-5)^{2}} = \sqrt{25} = 5 = \lvert -5 \rvert$. B est vraie. Pour $a, b \ge 0$, $\sqrt{a} \times \sqrt{b} = \sqrt{ab}$, donc $\sqrt{12} \times \sqrt{3} = \sqrt{36} = 6$. D est vraie.
+
+**Étape 3 — Tester C.**
+$\sqrt{2} + \sqrt{8} = \sqrt{2} + 2\sqrt{2} = 3\sqrt{2} \approx 4.24$, alors que $\sqrt{10} \approx 3.16$. Les deux nombres sont différents. C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $\sqrt{(-5)^{2}} = 5$ » et la proposition D : « $\sqrt{12} \times \sqrt{3} = 6$ ».`,
+    r`**Étape 1 — Calculer le carré.**
+Le carré d'un nombre négatif est positif :
+$$\left(-\frac{2}{3}\right)^{2} = \left(-\frac{2}{3}\right) \times \left(-\frac{2}{3}\right) = \frac{4}{9}.$$
+
+**Étape 2 — Multiplier par $\frac{27}{8}$ en simplifiant.**
+$$A = \frac{4}{9} \times \frac{27}{8} = \frac{4 \times 27}{9 \times 8}.$$
+On simplifie $27$ avec $9$ ($27 = 3 \times 9$) et $8$ avec $4$ ($8 = 2 \times 4$) :
+$$A = \frac{3}{2}.$$
+
+**Étape 3 — Donner l'écriture décimale.**
+$\frac{3}{2} = 1.5$. En calculant directement : $\frac{4 \times 27}{9 \times 8} = \frac{108}{72} = 1.5$.
+
+> **Conclusion.** Le nombre $A$ vaut $\boxed{1.5}$.`,
+    r`**Étape 1 — Regrouper les puissances de même base.**
+Pour multiplier deux puissances d'une même base, on additionne les exposants :
+$$(-7)^{2025} \times (-7)^{-2026} = (-7)^{2025 + (-2026)} = (-7)^{-1} = \frac{1}{-7} = -\frac{1}{7}.$$
+
+**Étape 2 — Raisonner aussi sur les signes.**
+$2025$ est impair, donc $(-7)^{2025}$ est négatif. $-2026$ est pair, donc $(-7)^{-2026} = \frac{1}{(-7)^{2026}}$ est l'inverse d'un nombre positif, donc positif. Le produit d'un nombre négatif par un nombre positif est négatif.
+
+**Étape 3 — Conclure.**
+Les deux raisonnements donnent le même résultat : le nombre $-\frac{1}{7}$ est strictement négatif.
+
+> **Conclusion.** Le signe de ce nombre est « négatif ».`,
+    r`**Étape 1 — Reconnaître le produit $3 \times 4$.**
+On a $3 \times 4 = 12$. La règle $(ab)^{n} = a^{n}b^{n}$ se lit aussi dans l'autre sens : $(3 \times 4)^{-2} = 12^{-2}$. Donc
+$$\frac{(3 \times 4)^{-2} \times 12^{5}}{12^{2}} = \frac{12^{-2} \times 12^{5}}{12^{2}}.$$
+
+**Étape 2 — Réduire les exposants.**
+Au numérateur, $12^{-2} \times 12^{5} = 12^{-2 + 5} = 12^{3}$. Puis
+$$\frac{12^{3}}{12^{2}} = 12^{3 - 2} = 12^{1} = 12.$$
+
+**Étape 3 — Écarter les distracteurs.**
+A correspondrait à un exposant final nul, par exemple $12^{-2} \times 12^{2}$. B est le carré de $12$ : il vient d'une erreur de somme d'exposants, $-2 + 5 - 2$ étant remplacé à tort par $2$ au lieu de $1$. D est l'inverse de $12$, obtenu en changeant le signe de l'exposant final.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $12$ ».`,
+    r`**Étape 1 — Calculer le numérateur.**
+On met $\frac{3}{4}$ et $\frac{1}{2}$ au dénominateur commun $4$ :
+$$\frac{3}{4} - \frac{1}{2} = \frac{3}{4} - \frac{2}{4} = \frac{1}{4}.$$
+
+**Étape 2 — Calculer le dénominateur.**
+On met $\frac{2}{3}$ et $\frac{1}{6}$ au dénominateur commun $6$ :
+$$\frac{2}{3} + \frac{1}{6} = \frac{4}{6} + \frac{1}{6} = \frac{5}{6}.$$
+
+**Étape 3 — Diviser par l'inverse et comparer.**
+$$B = \frac{\frac{1}{4}}{\frac{5}{6}} = \frac{1}{4} \times \frac{6}{5} = \frac{6}{20} = \frac{3}{10}.$$
+Comparons $\frac{3}{10}$ et $\frac{1}{3}$ au dénominateur commun $30$ : $\frac{3}{10} = \frac{9}{30}$ et $\frac{1}{3} = \frac{10}{30}$. Comme $9 < 10$, on a $\frac{3}{10} < \frac{1}{3}$ : l'affirmation est fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Développer $(2x^{3})^{-2}$.**
+Pour $a$ et $b$ non nuls, $(ab)^{n} = a^{n}b^{n}$ et $(a^{m})^{n} = a^{mn}$. Donc
+$$(2x^{3})^{-2} = 2^{-2} \times (x^{3})^{-2} = \frac{1}{4} \times x^{-6}.$$
+
+**Étape 2 — Simplifier le numérateur.**
+$$\frac{1}{4}x^{-6} \times 4x^{5} = \left(\frac{1}{4} \times 4\right) \times x^{-6 + 5} = x^{-1}.$$
+
+**Étape 3 — Diviser par $x^{-4}$.**
+$$\frac{x^{-1}}{x^{-4}} = x^{-1 - (-4)} = x^{-1 + 4} = x^{3}.$$
+
+**Étape 4 — Vérifier.**
+Pour $x = 2$ : $(2 \times 8)^{-2} \times 4 \times 32 = 16^{-2} \times 128 = \frac{128}{256} = 0.5$, puis $0.5 \div 2^{-4} = 0.5 \times 16 = 8 = 2^{3}$. Le résultat coïncide.
+
+> **Conclusion.** Pour tout réel $x$ non nul, $A(x) = \boxed{x^{3}}$.`,
+    r`**Étape 1 — Calculer $\left(\frac{1}{2}\right)^{-3}$.**
+Un exposant négatif échange numérateur et dénominateur :
+$$\left(\frac{1}{2}\right)^{-3} = \left(\frac{2}{1}\right)^{3} = 2^{3} = 8.$$
+
+**Étape 2 — Calculer le produit.**
+$$\left(\frac{2}{3}\right)^{2} \times \frac{9}{4} = \frac{4}{9} \times \frac{9}{4} = \frac{36}{36} = 1.$$
+Les fractions $\frac{4}{9}$ et $\frac{9}{4}$ sont inverses l'une de l'autre : leur produit vaut $1$.
+
+**Étape 3 — Soustraire et vérifier.**
+$$E = 8 - 1 = 7.$$
+Autre rédaction : $\left(\frac{1}{2}\right)^{-3} = \frac{1}{\left(\frac{1}{2}\right)^{3}} = \frac{1}{\frac{1}{8}} = 8$, ce qui confirme le premier calcul.
+
+> **Conclusion.** La valeur de $E$ est $\boxed{7}$.`,
+    r`**Étape 1 — Calculer chaque nombre.**
+$$(-2)^{4} = 16, \qquad (-2)^{5} = -32, \qquad -2^{4} = -16, \qquad (-2)^{-4} = \frac{1}{(-2)^{4}} = \frac{1}{16}.$$
+
+**Étape 2 — Ordonner les quatre valeurs.**
+Les deux nombres négatifs sont $-32$ et $-16$, avec $-32 < -16$. Les deux nombres positifs sont $\frac{1}{16}$ et $16$, qui sont tous deux supérieurs aux nombres négatifs. Donc
+$$-32 < -16 < \frac{1}{16} < 16.$$
+
+**Étape 3 — Identifier le plus petit.**
+Le plus petit est $-32$, c'est-à-dire $(-2)^{5}$. Le piège $-2^{4} = -16$ vient de ce que le carré ne porte que sur $2$ ; et $(-2)^{4} = 16$ est positif car l'exposant est pair.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(-2)^{5}$ ».`,
+    r`**Étape 1 — Simplifier $\sqrt{(-9)^{2}}$.**
+Pour tout réel $a$, $\sqrt{a^{2}} = \lvert a \rvert$. Donc
+$$\sqrt{(-9)^{2}} = \lvert -9 \rvert = 9,$$
+et non $-9$ : une racine carrée est toujours positive ou nulle.
+
+**Étape 2 — Simplifier $\sqrt{2^{4} \times 3^{2}}$.**
+Les nombres $2^{4}$ et $3^{2}$ sont positifs, donc $\sqrt{2^{4} \times 3^{2}} = \sqrt{2^{4}} \times \sqrt{3^{2}} = 2^{2} \times 3 = 4 \times 3 = 12$.
+
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$$\sqrt{(-9)^{2}} - \sqrt{2^{4} \times 3^{2}} = 9 - 12 = -3.$$
+B est obtenu en prenant $\sqrt{(-9)^{2}} = -9$ (on obtient alors $-9 + 12 = 3$). C est obtenu avec $\sqrt{(-9)^{2}} = -9$ dans la soustraction : $-9 - 12 = -21$. D vient de l'erreur $9 + 12 = 21$, en remplaçant la différence par une somme.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-3$ ».`,
+    r`**Étape 1 — Écrire tous les facteurs avec la base $\frac{2}{3}$.**
+On remarque que $\frac{4}{9} = \left(\frac{2}{3}\right)^{2}$. Donc, par la règle $(a^{m})^{n} = a^{mn}$ :
+$$\left(\frac{4}{9}\right)^{2} = \left(\left(\frac{2}{3}\right)^{2}\right)^{2} = \left(\frac{2}{3}\right)^{4}.$$
+
+**Étape 2 — Regrouper les exposants.**
+$$G = \frac{\left(\frac{2}{3}\right)^{-3} \times \left(\frac{2}{3}\right)^{4}}{\left(\frac{2}{3}\right)^{3}} = \left(\frac{2}{3}\right)^{-3 + 4 - 3} = \left(\frac{2}{3}\right)^{-2}.$$
+
+**Étape 3 — Calculer et vérifier.**
+$$\left(\frac{2}{3}\right)^{-2} = \left(\frac{3}{2}\right)^{2} = \frac{9}{4} = 2.25.$$
+Vérification directe : $\left(\frac{2}{3}\right)^{-3} = \frac{27}{8}$, $\left(\frac{4}{9}\right)^{2} = \frac{16}{81}$, leur produit vaut $\frac{2}{3}$, et $\frac{2}{3} \div \frac{8}{27} = \frac{2}{3} \times \frac{27}{8} = \frac{9}{4}$.
+
+> **Conclusion.** Le nombre $G$ vaut $\boxed{2.25}$.`,
+    r`**Étape 1 — Utiliser $\sqrt{a^{2}} = \lvert a \rvert$.**
+Pour tout réel $a$, $\sqrt{a^{2}} = \lvert a \rvert$. Donc
+$$F(x) = \lvert 3 - x \rvert + \lvert 2 - x \rvert.$$
+
+**Étape 2 — Retirer les valeurs absolues grâce à l'hypothèse $x \ge 3$.**
+Si $x \ge 3$, alors $3 - x \le 0$, donc $\lvert 3 - x \rvert = -(3 - x) = x - 3$. De plus $x \ge 3 > 2$, donc $2 - x < 0$ et $\lvert 2 - x \rvert = -(2 - x) = x - 2$.
+
+**Étape 3 — Additionner et vérifier.**
+$$F(x) = (x - 3) + (x - 2) = 2x - 5.$$
+Testons pour $x = 4$ : $\sqrt{(3 - 4)^{2}} + \sqrt{(2 - 4)^{2}} = \sqrt{1} + \sqrt{4} = 1 + 2 = 3$, et $2 \times 4 - 5 = 3$. Le résultat est confirmé.
+
+> **Conclusion.** Pour tout réel $x \ge 3$, on a $F(x) = \boxed{2x - 5}$.`,
+    r`**Étape 1 — Analyser A et B.**
+Le carré d'un réel est toujours positif ou nul : $x^{2} \ge 0$ pour tout réel $x$. A est vraie. En revanche, $-x^{2}$ est négatif ou nul alors que $(-x)^{2} = x^{2}$ est positif ou nul ; pour $x = 1$, $-1 \neq 1$. B est fausse.
+
+**Étape 2 — Analyser C.**
+Pour $a$ et $b$ non nuls, $a^{-1} = \frac{1}{a}$ et diviser par une fraction revient à multiplier par son inverse :
+$$\left(\frac{a}{b}\right)^{-1} = \frac{1}{\frac{a}{b}} = \frac{b}{a}.$$
+C est vraie.
+
+**Étape 3 — Analyser D.**
+Pour $a \ge 0$ et $b \ge 0$, on utilise $\sqrt{uv} = \sqrt{u}\sqrt{v}$ puis $\sqrt{a^{2}} = \lvert a \rvert = a$ :
+$$\sqrt{a^{2}b} = \sqrt{a^{2}} \times \sqrt{b} = a\sqrt{b}.$$
+D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le carré de tout réel est positif ou nul. », la proposition C : « Pour $a$ et $b$ réels non nuls, $\left(\dfrac{a}{b}\right)^{-1} = \dfrac{b}{a}$. » et la proposition D : « Pour tous réels $a \ge 0$ et $b \ge 0$, $\sqrt{a^{2}b} = a\sqrt{b}$. ».`,
+    r`**Étape 1 — Calculer le numérateur avec soin.**
+$(-3)^{2} = 9$ car l'exposant est pair, et $(-2)^{3} = -8$ car l'exposant est impair. Donc
+$$(-3)^{2} - (-2)^{3} = 9 - (-8) = 9 + 8 = 17.$$
+
+**Étape 2 — Calculer le dénominateur.**
+Un exposant négatif donne l'inverse de la puissance :
+$$\left(\frac{1}{2}\right)^{-2} = \frac{1}{\left(\frac{1}{2}\right)^{2}} = \frac{1}{\frac{1}{4}} = 4.$$
+
+**Étape 3 — Diviser et vérifier.**
+$$H = \frac{17}{4} = 4.25.$$
+Vérification : $4.25 \times 4 = 17$. Une erreur de signe sur $(-2)^{3}$ donnerait $9 - 8 = 1$ au numérateur, soit $\frac{1}{4} = 0.25$.
+
+> **Conclusion.** Le nombre $H$ vaut $\boxed{4.25}$.`,
+  ],
+  "2nde-reels-automatismes-s2": [
+    r`**Étape 1 — Regarder seulement les chiffres des unités.**
+Le chiffre des unités d'un produit ne dépend que des chiffres des unités des facteurs. Ici, $4 \times 7 = 28$, et $28$ se termine par $8$. Le produit $24 \times 37$ doit donc se terminer par $8$.
+
+**Étape 2 — Calculer pour vérifier.**
+On décompose pour calculer de tête :
+$$24 \times 37 = 24 \times 40 - 24 \times 3 = 960 - 72 = 888.$$
+Le résultat $888$ se termine bien par $8$.
+
+**Étape 3 — Contrôler par ordre de grandeur.**
+$24$ est proche de $25$ et $37$ est proche de $40$, donc le produit est proche de $25 \times 40 = 1000$. Le nombre $888$ est cohérent avec cette estimation.
+
+> **Conclusion.** Le chiffre des unités de $24 \times 37$ est $\boxed{8}$.`,
+    r`**Étape 1 — Distinguer les deux écritures.**
+Dans $(-6)^2$, le signe moins est à l'intérieur des parenthèses : on élève $(-6)$ au carré, donc $(-6)^2 = (-6) \times (-6) = 36$, un nombre positif.
+Dans $-6^2$, le signe moins est à l'extérieur : la puissance s'applique d'abord à $6$, donc $-6^2 = -(6^2) = -36$, un nombre négatif.
+
+**Étape 2 — Examiner les autres propositions.**
+$(-3)^4 = 81 > 0$, car une puissance paire d'un nombre négatif est positive. De même, $(-1)^8 = 1 > 0$.
+
+**Étape 3 — Conclure.**
+Seul $-6^2$ est négatif. La bonne réponse est la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-6^2$ ».`,
+    r`**Étape 1 — Énoncer le critère de divisibilité par 9.**
+Un entier est divisible par $9$ si et seulement si la somme de ses chiffres est divisible par $9$.
+
+**Étape 2 — Calculer la somme des chiffres.**
+Pour $4\,527$, la somme des chiffres vaut
+$$4 + 5 + 2 + 7 = 18.$$
+Or $18 = 9 \times 2$, donc la somme des chiffres est divisible par $9$.
+
+**Étape 3 — Vérifier par une division.**
+On peut confirmer le résultat : $4\,527 = 9 \times 503$, car $9 \times 500 = 4\,500$ et $9 \times 3 = 27$.
+
+> **Conclusion.** La réponse est « oui » : $4\,527$ est divisible par $9$.`,
+    r`**Étape 1 — Remplacer $x$ par $6$ dans le membre de gauche.**
+Pour $x = 6$,
+$$4x + 9 = 4 \times 6 + 9 = 24 + 9 = 33.$$
+
+**Étape 2 — Comparer avec le membre de droite.**
+Le membre de droite de l'équation est $33$. La valeur trouvée est égale au membre de droite, donc l'égalité $4x + 9 = 33$ est vraie pour $x = 6$.
+
+**Étape 3 — Conclure.**
+La substitution confirme que $6$ est bien solution de l'équation : on retrouve $33$ des deux côtés.
+
+> **Conclusion.** En remplaçant $x$ par $6$, le membre de gauche vaut $\boxed{33}$, égal au membre de droite : $x = 6$ est bien solution.`,
+    r`**Étape 1 — Estimer l'ordre de grandeur.**
+$103$ est proche de $100$ et $97$ est proche de $100$, donc le produit doit être voisin de $100 \times 100 = 10\,000$.
+
+**Étape 2 — Utiliser une identité remarquable.**
+On écrit $103 = 100 + 3$ et $97 = 100 - 3$. Ainsi
+$$103 \times 97 = (100 + 3)(100 - 3) = 100^2 - 3^2 = 10\,000 - 9 = 9\,991.$$
+
+**Étape 3 — Contrôler le résultat.**
+Le nombre $9\,991$ est proche de $10\,000$, ce qui confirme l'ordre de grandeur. De plus, $103$ et $97$ sont impairs, donc leur produit est impair, et $9\,991$ l'est bien. Le chiffre des unités $3 \times 7 = 21$ donne $1$, ce que l'on retrouve à la fin de $9\,991$.
+
+> **Conclusion.** On obtient $103 \times 97 = \boxed{9991}$.`,
+    r`**Étape 1 — Calculer chaque racine séparément.**
+On a $\sqrt{9} = 3$ et $\sqrt{16} = 4$, donc
+$$\sqrt{9} + \sqrt{16} = 3 + 4 = 7.$$
+
+**Étape 2 — Expliquer les erreurs des autres propositions.**
+La valeur $5$ correspond à $\sqrt{9 + 16} = \sqrt{25}$ : c'est l'erreur classique qui consiste à croire que $\sqrt{a} + \sqrt{b} = \sqrt{a + b}$. La valeur $12$ vient de $3 \times 4$, on a multiplié au lieu d'additionner. La valeur $25$ vient de $9 + 16$, on a additionné les nombres situés sous les racines.
+
+**Étape 3 — Vérifier.**
+La racine carrée de $9$ est le nombre positif dont le carré vaut $9$ : $3^2 = 9$. De même, $4^2 = 16$. Donc $3 + 4 = 7$ est le seul résultat correct.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $7$ ».`,
+    r`**Étape 1 — Reconnaître l'identité remarquable.**
+Pour tous réels $a$ et $b$, $(a - b)^2 = a^2 - 2ab + b^2$. Ici $a = 2x$ et $b = 5$.
+
+**Étape 2 — Développer et réduire.**
+$$(2x - 5)^2 = (2x)^2 - 2 \times 2x \times 5 + 5^2 = 4x^2 - 20x + 25.$$
+On n'oublie pas le signe moins du double produit.
+
+**Étape 3 — Contrôler par deux valeurs de $x$.**
+Pour $x = 0$ : $(2 \times 0 - 5)^2 = 25$ et $4 \times 0 - 20 \times 0 + 25 = 25$. Pour $x = 1$ : $(2 - 5)^2 = 9$ et $4 - 20 + 25 = 9$. Les deux formes donnent les mêmes valeurs.
+
+> **Conclusion.** L'expression développée et réduite est $\boxed{4x^2-20x+25}$.`,
+    r`**Étape 1 — Chercher un dénominateur commun.**
+On ne peut pas additionner deux fractions en additionnant leurs numérateurs et leurs dénominateurs. Le plus petit dénominateur commun de $4$ et $6$ est $12$. On écrit $\dfrac{3}{4} = \dfrac{9}{12}$ et $\dfrac{5}{6} = \dfrac{10}{12}$.
+
+**Étape 2 — Additionner.**
+$$\dfrac{3}{4} + \dfrac{5}{6} = \dfrac{9}{12} + \dfrac{10}{12} = \dfrac{19}{12}.$$
+Le nombre $19$ est premier, donc la fraction est irréductible.
+
+**Étape 3 — Contrôler par ordre de grandeur.**
+$\dfrac{3}{4} = 0{,}75$ et $\dfrac{5}{6}$ est proche de $0{,}83$, la somme doit donc être proche de $1{,}58$. Or $\dfrac{19}{12}$ vaut environ $1{,}583$, c'est cohérent.
+
+> **Conclusion.** La somme vaut $\boxed{\dfrac{19}{12}}$.`,
+    r`**Étape 1 — Contrôler chaque égalité séparément.**
+Pour A : $2^3 = 2 \times 2 \times 2 = 8$ et non $2 \times 3$, donc A est vraie.
+Pour B : $(-3)^2 = (-3) \times (-3) = 9$ et non $-9$, donc B est fausse.
+Pour C : $\sqrt{25} = 5$ et $\sqrt{144} = 12$, donc la somme vaut $5 + 12 = 17$ : C est vraie.
+Pour D : il faut un dénominateur commun, $6$ : $\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{3}{6} + \dfrac{2}{6} = \dfrac{5}{6}$, qui est différent de $\dfrac{2}{5}$. D est fausse.
+
+**Étape 2 — Conclure.**
+Les seules affirmations correctes sont A et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $2^3 = 8$ » et la proposition C : « $\sqrt{25} + \sqrt{144} = 17$ ».`,
+    r`**Étape 1 — Analyser l'erreur de l'élève.**
+Le nombre $96$ est le produit $120 \times 0{,}8$ : l'élève a multiplié au lieu de diviser. Or $0{,}8 < 1$, donc $120 \times 0{,}8$ est plus petit que $120$, ce qui explique sa réponse.
+
+**Étape 2 — Rappeler la règle de la division.**
+Diviser par un nombre positif plus petit que $1$ revient à multiplier par son inverse, qui est plus grand que $1$. Le quotient $120 \div 0{,}8$ doit donc être supérieur à $120$. La proposition C est correcte.
+
+**Étape 3 — Calculer et éliminer les autres propositions.**
+$120 \div 0{,}8 = 120 \times \dfrac{5}{4} = 150$. La proposition A est fausse car multiplier par $0{,}8$ ne donne pas le quotient ; B est fausse car le quotient dépasse $120$ ; D est fausse car un quotient de deux nombres positifs est positif.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Le résultat est faux, car diviser par un nombre plus petit que $1$ donne un résultat plus grand que $120$. »`,
+    r`**Étape 1 — Développer le produit.**
+$(3x + 2)(3x - 2)$ est de la forme $(a + b)(a - b) = a^2 - b^2$ avec $a = 3x$ et $b = 2$ :
+$$(3x + 2)(3x - 2) = (3x)^2 - 2^2 = 9x^2 - 4.$$
+
+**Étape 2 — Développer le carré en gardant les parenthèses.**
+$(x - 1)^2 = x^2 - 2x + 1$. Comme ce carré est précédé d'un signe moins, on le place entre parenthèses :
+$$A = 9x^2 - 4 - (x^2 - 2x + 1) = 9x^2 - 4 - x^2 + 2x - 1 = 8x^2 + 2x - 5.$$
+
+**Étape 3 — Contrôler par deux valeurs de $x$.**
+Pour $x = 0$ : $A = 2 \times (-2) - (-1)^2 = -4 - 1 = -5$ et $8 \times 0 + 2 \times 0 - 5 = -5$. Pour $x = 1$ : $A = 5 \times 1 - 0^2 = 5$ et $8 + 2 - 5 = 5$. Les deux formes coïncident.
+
+> **Conclusion.** Après développement et réduction, $A = \boxed{8x^2+2x-5}$.`,
+    r`**Étape 1 — Calculer le numérateur en respectant les priorités.**
+On commence par la puissance : $(-3)^2 = 9$. Puis la multiplication : $4 \times (-2) = -8$, donc soustraire ce produit revient à ajouter $8$ :
+$$(-3)^2 - 4 \times (-2) = 9 - (-8) = 9 + 8 = 17.$$
+
+**Étape 2 — Calculer le dénominateur.**
+La puissance $2^3 = 8$ se calcule avant la soustraction : $2^3 - 3 = 8 - 3 = 5$.
+
+**Étape 3 — Diviser et contrôler.**
+$$A = \dfrac{17}{5} = 3{,}4.$$
+Le numérateur et le dénominateur sont positifs, donc $A$ est positif. Un ordre de grandeur donne $\dfrac{17}{5}$, proche de $\dfrac{15}{5} = 3$ avec un peu plus, ce qui est cohérent avec $3{,}4$.
+
+> **Conclusion.** On obtient $A = \boxed{3{,}4}$.`,
+    r`**Étape 1 — Estimer l'ordre de grandeur.**
+$999$ est proche de $1000$, donc $999^2$ est proche de $1\,000\,000$. Les deux autres termes sont petits devant ce carré : le résultat doit être voisin de $1\,000\,000$.
+
+**Étape 2 — Reconnaître l'identité remarquable.**
+En posant $a = 999$ et $b = 1$, on reconnaît $a^2 + 2ab + b^2 = (a + b)^2$ :
+$$N = 999^2 + 2 \times 999 \times 1 + 1^2 = (999 + 1)^2 = 1000^2 = 1\,000\,000.$$
+
+**Étape 3 — Contrôler par un autre calcul.**
+On développe directement : $999^2 = (1000 - 1)^2 = 1\,000\,000 - 2000 + 1 = 998\,001$. Puis $2 \times 999 = 1998$, donc $N = 998\,001 + 1998 + 1 = 1\,000\,000$. Le résultat est confirmé.
+
+> **Conclusion.** On obtient $N = \boxed{1000000}$.`,
+    r`**Étape 1 — Additionner les fractions.**
+Avec le dénominateur commun $12$ : $\dfrac{2}{3} = \dfrac{8}{12}$ et $\dfrac{3}{4} = \dfrac{9}{12}$, donc
+$$\dfrac{2}{3} + \dfrac{3}{4} = \dfrac{8 + 9}{12} = \dfrac{17}{12}.$$
+La proposition A est vraie.
+
+**Étape 2 — Encadrer la somme.**
+Comme $17 = 12 + 5$, on a $\dfrac{17}{12} = 1 + \dfrac{5}{12}$, compris entre $1$ et $2$. La proposition B est vraie.
+
+**Étape 3 — Contrôler les deux dernières propositions.**
+Multiplier par $0{,}8 < 1$ diminue : $0{,}8 \times 150 = 120$, qui est inférieur à $150$. C est fausse. Diviser par $0{,}8$ augmente : $150 \div 0{,}8 = 150 \times \dfrac{5}{4} = 187{,}5$, différent de $120$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\dfrac{2}{3} + \dfrac{3}{4} = \dfrac{17}{12}$ » et la proposition B : « $\dfrac{2}{3} + \dfrac{3}{4}$ est compris entre $1$ et $2$. »`,
+    r`**Étape 1 — Calculer le terme en $x^2$ sans confondre les écritures.**
+Dans $-x^2$, la puissance s'applique à $x$ avant le signe moins. Pour $x = -2$ : $x^2 = (-2)^2 = 4$, donc $-x^2 = -4$. On ne doit pas écrire $(-x)^2 = 4$.
+
+**Étape 2 — Calculer le terme en $x$ puis additionner.**
+$3x = 3 \times (-2) = -6$. Ainsi
+$$-x^2 + 3x + 1 = -4 + (-6) + 1 = -9.$$
+
+**Étape 3 — Retrouver les erreurs des autres propositions.**
+$11$ vient de $4 + 6 + 1$, en confondant $-x^2$ avec $(-x)^2$ et en se trompant sur le signe de $3x$. $3$ vient de $-4 + 6 + 1$, avec un signe faux sur $3x$. $-1$ vient de $4 - 6 + 1$, en prenant $(-x)^2$ au lieu de $-x^2$. Seule la valeur $-9$ est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-9$ ».`,
+    r`**Étape 1 — Calculer le numérateur.**
+$(-3)^2 = 9$ car le signe moins est dans les parenthèses. Donc $(-3)^2 + 7 = 9 + 7 = 16$. La première partie de l'affirmation A est vraie.
+
+**Étape 2 — Calculer le dénominateur.**
+Dans $-2^4$, la puissance s'applique à $2$ avant le signe moins : $2^4 = 16$, donc $-2^4 = -16$. La seconde partie de A est vraie. La proposition D est fausse car $2^4 = 2 \times 2 \times 2 \times 2 = 16$ et non $8$.
+
+**Étape 3 — Calculer $A$ et conclure.**
+$$A = \dfrac{16}{-16} = -1.$$
+B est vraie. C est fausse : le numérateur $16$ est positif et le dénominateur $-16$ est négatif, leur quotient est donc négatif.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(-3)^2 = 9$ et $-2^4 = -16$. » et la proposition B : « $A = -1$. »`,
+    r`**Étape 1 — Faire apparaître le nombre central.**
+Les nombres $2025$ et $2029$ encadrent $2027$ : on écrit $2025 = 2027 - 2$ et $2029 = 2027 + 2$.
+
+**Étape 2 — Utiliser l'identité $(a - b)(a + b) = a^2 - b^2$.**
+$$2025 \times 2029 = (2027 - 2)(2027 + 2) = 2027^2 - 2^2 = 2027^2 - 4.$$
+
+**Étape 3 — Soustraire et contrôler.**
+$$2027^2 - 2025 \times 2029 = 2027^2 - (2027^2 - 4) = 4.$$
+Le résultat est un tout petit nombre positif : c'est normal, car $2025 \times 2029$ est très légèrement inférieur à $2027^2$. On peut vérifier avec un modèle plus petit : $5^2 - 3 \times 7 = 25 - 21 = 4$, ce qui confirme la formule.
+
+> **Conclusion.** On obtient $2027^2 - 2025 \times 2029 = \boxed{4}$.`,
+    r`**Étape 1 — Développer chaque carré.**
+On utilise $(a + b)^2 = a^2 + 2ab + b^2$ et $(a - b)^2 = a^2 - 2ab + b^2$ :
+$$(x + 4)^2 = x^2 + 8x + 16 \qquad\text{et}\qquad (x - 4)^2 = x^2 - 8x + 16.$$
+
+**Étape 2 — Soustraire en gardant les parenthèses.**
+$$F = (x^2 + 8x + 16) - (x^2 - 8x + 16) = x^2 + 8x + 16 - x^2 + 8x - 16 = 16x.$$
+Les termes $x^2$ et $16$ s'annulent.
+
+**Étape 3 — Contrôler par des valeurs.**
+Pour $x = 0$ : $4^2 - (-4)^2 = 16 - 16 = 0 = 16 \times 0$. Pour $x = 2$ : $6^2 - (-2)^2 = 36 - 4 = 32 = 16 \times 2$. Pour $x = -1$ : $3^2 - (-5)^2 = 9 - 25 = -16 = 16 \times (-1)$. Le résultat $16x$ est confirmé.
+
+> **Conclusion.** Après développement et réduction, $F = \boxed{16x}$.`,
+    r`**Étape 1 — Contrôler la valeur proposée.**
+Pour $x = 2$, le membre de gauche vaut $5 \times 2 - 7 = 3$ et le membre de droite vaut $3 \times 2 + 11 = 17$. Comme $3 \neq 17$, la valeur $2$ n'est pas solution : il faut corriger.
+
+**Étape 2 — Résoudre l'équation.**
+On regroupe les termes en $x$ à gauche et les nombres à droite :
+$$5x - 3x = 11 + 7, \qquad\text{donc}\qquad 2x = 18, \qquad\text{d'où}\qquad x = 9.$$
+
+**Étape 3 — Vérifier la solution.**
+Pour $x = 9$ : le membre de gauche vaut $5 \times 9 - 7 = 45 - 7 = 38$ et le membre de droite vaut $3 \times 9 + 11 = 27 + 11 = 38$. Les deux membres sont égaux, donc $x = 9$ est bien la solution.
+
+> **Conclusion.** La véritable solution de l'équation est $\boxed{9}$.`,
+    r`**Étape 1 — Déterminer le chiffre des unités.**
+Le chiffre des unités de $N$ est le chiffre des unités de $5 \times 7 = 35$, c'est donc $5$.
+
+**Étape 2 — Étudier la divisibilité par $9$.**
+$45 = 9 \times 5$ est divisible par $9$. Le produit de $45$ par $17$ est donc lui aussi divisible par $9$. On peut le vérifier une fois $N$ calculé, avec la somme des chiffres.
+
+**Étape 3 — Calculer $N$ et contrôler.**
+$$N = 45 \times 17 = 45 \times 10 + 45 \times 7 = 450 + 315 = 765.$$
+Contrôles : $765$ se termine bien par $5$ ; la somme de ses chiffres vaut $7 + 6 + 5 = 18$, divisible par $9$, donc $765$ est divisible par $9$. Enfin, un ordre de grandeur donne $45 \times 17$ proche de $50 \times 17 = 850$, et $765$ est cohérent avec cette estimation.
+
+> **Conclusion.** Le nombre $N = 45 \times 17$ vaut $\boxed{765}$.`,
   ],
   "2nde-reels-p8-s0": [
     r`**Étape 1 — Calculer les produits.**

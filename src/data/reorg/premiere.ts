@@ -1,6 +1,7 @@
 import type { TargetChapterSpec } from "./types";
-import { cut, nouvelle, o, provisoire as prov } from "./types";
+import { cut, nouvelle, o } from "./types";
 import { tout } from "./sources";
+import { nouvellesSections } from "./nouvelles";
 
 /**
  * Catalogue de la Première — spécialité mathématiques (programme 2026, BO
@@ -48,13 +49,7 @@ export const premiereSpecs: TargetChapterSpec[] = [
       o("1re-suites-p4"),
       o("1re-suites-p5"),
       o("1re-suites-p6"),
-      nouvelle(
-        "1re-suites-limites-intuitives",
-        prov(
-          "Conjecturer la limite d'une suite",
-          "comportement des termes à l'infini, convergence intuitive, suites géométriques $q^n$ selon la position de $q$, suites tendant vers $+\\infty$ et suites sans limite",
-        ),
-      ),
+      nouvelle("1re-suites-limites-intuitives", nouvellesSections["1re-suites-limites-intuitives"]),
       o("1re-suites-p8"),
       o("1re-suites-p9"),
       cut("1re-suites-p10", "1re-suites-approf", "Approfondissement — suites arithmético-géométriques et convergence", "approfondissement", [
@@ -113,13 +108,7 @@ export const premiereSpecs: TargetChapterSpec[] = [
       o("1re-derivation-p0"),
       o("1re-derivation-p1"),
       o("1re-derivation-p2"),
-      nouvelle(
-        "1re-derivation-derivabilite",
-        prov(
-          "Dérivabilité en 0 : le cas de la fonction valeur absolue",
-          "étude du taux de variation de $x \\mapsto |x|$ en $0$, dérivée à gauche et dérivée à droite, interprétation graphique de la non-dérivabilité",
-        ),
-      ),
+      nouvelle("1re-derivation-derivabilite", nouvellesSections["1re-derivation-derivabilite"]),
       o("1re-derivation-p3"),
       o("1re-derivation-p4"),
       o("1re-derivation-p5"),
@@ -164,13 +153,7 @@ export const premiereSpecs: TargetChapterSpec[] = [
       o("1re-etude-fonctions-p7"),
       o("1re-etude-fonctions-p8"),
       o("2nde-variations-p7"),
-      nouvelle(
-        "1re-etude-fonctions-symetries",
-        prov(
-          "Fonctions impaires et symétries : exploiter le domaine d'étude",
-          "fonctions impaires, centre de symétrie, fonctions paires et impaires usuelles, réduction du domaine d'étude et exemples d'étude sur un demi-domaine",
-        ),
-      ),
+      nouvelle("1re-etude-fonctions-symetries", nouvellesSections["1re-etude-fonctions-symetries"]),
       o("1re-etude-fonctions-p9"),
       o("1re-etude-fonctions-p10"),
       o("1re-etude-fonctions-p11"),
@@ -201,23 +184,11 @@ export const premiereSpecs: TargetChapterSpec[] = [
       o("tle-exponentielle-p0"),
       o("tle-exponentielle-p1"),
       o("tle-exponentielle-p2"),
-      nouvelle(
-        "1re-exponentielle-nombre-e",
-        prov(
-          "Le nombre e et la notation $\\mathrm{e}^x$",
-          "définition du nombre e comme $\\mathrm{e} = \\exp(1)$, valeur approchée, notation $\\mathrm{e}^x$, propriétés $\\mathrm{e}^{x+y} = \\mathrm{e}^x \\mathrm{e}^y$ et $\\mathrm{e}^{-x} = \\frac{1}{\\mathrm{e}^x}$",
-        ),
-      ),
+      nouvelle("1re-exponentielle-nombre-e", nouvellesSections["1re-exponentielle-nombre-e"]),
       cut("tle-exponentielle-p3", "1re-exponentielle-etude", "Étude de la fonction exponentielle : dérivée, variations et courbe", "cours", [
         0, 3,
       ]),
-      nouvelle(
-        "1re-exponentielle-derivee-ax",
-        prov(
-          "Dérivée de $t \\mapsto \\mathrm{e}^{at}$ et variations",
-          "dérivée de $x \\mapsto \\mathrm{e}^{ax}$ pour $a$ réel, application au sens de variation, exemples avec $a > 0$ et $a < 0$",
-        ),
-      ),
+      nouvelle("1re-exponentielle-derivee-ax", nouvellesSections["1re-exponentielle-derivee-ax"]),
       o("tle-exponentielle-p6"),
       cut(
         "tle-exponentielle-p7",
@@ -227,13 +198,7 @@ export const premiereSpecs: TargetChapterSpec[] = [
         [0, 2],
       ),
       cut("tle-exponentielle-p8", "1re-exponentielle-signe", "Signe de $\\mathrm{e}^x - a$ et résolution d'inéquations", "cours", [0]),
-      nouvelle(
-        "1re-exponentielle-modelisation",
-        prov(
-          "Croissance et décroissance exponentielles : modélisation",
-          "représentation des fonctions $t \\mapsto \\mathrm{e}^{kt}$ et $t \\mapsto \\mathrm{e}^{-kt}$ pour $k > 0$, intérêts composés, décroissance radioactive, dilution, choix du modèle",
-        ),
-      ),
+      nouvelle("1re-exponentielle-modelisation", nouvellesSections["1re-exponentielle-modelisation"]),
       o("tle-exponentielle-p9"),
       cut("tle-exponentielle-p10", "1re-exponentielle-approf", "Approfondissement — nombre e et fonction exponentielle", "approfondissement", [
         0, 3, 5, 6,
@@ -270,20 +235,8 @@ export const premiereSpecs: TargetChapterSpec[] = [
       o("1re-trigonometrie-p1"),
       o("1re-trigonometrie-p2"),
       o("1re-trigonometrie-p3"),
-      nouvelle(
-        "1re-trigonometrie-longueur-arc",
-        prov(
-          "Longueur d'arc et périmètre d'un secteur",
-          "longueur d'arc $L = r\\theta$ pour un angle en radians, périmètre d'un secteur angulaire, applications au cercle trigonométrique de rayon 1",
-        ),
-      ),
-      nouvelle(
-        "1re-trigonometrie-triangle-rectangle",
-        prov(
-          "Cosinus et sinus dans un triangle rectangle",
-          "lien avec le sinus et le cosinus dans un triangle rectangle, calcul de longueurs et d'angles, applications concrètes",
-        ),
-      ),
+      nouvelle("1re-trigonometrie-longueur-arc", nouvellesSections["1re-trigonometrie-longueur-arc"]),
+      nouvelle("1re-trigonometrie-triangle-rectangle", nouvellesSections["1re-trigonometrie-triangle-rectangle"]),
       o("1re-trigonometrie-p8"),
       cut("1re-trigonometrie-p9", "1re-trigonometrie-approf", "Approfondissement — radians, dérivabilité et inégalités trigonométriques", "approfondissement", [
         0, 1,
@@ -352,50 +305,12 @@ export const premiereSpecs: TargetChapterSpec[] = [
     ],
     parts: [
       cut("1re-produit-scalaire-p7", "1re-geometrie-reperee-p0", "Vecteur normal, équations de droites et cercles", "cours", [0, 1, 2, 3]),
-      nouvelle(
-        "1re-geometrie-reperee-p1",
-        prov(
-          "Vecteur normal et équation cartésienne d'une droite",
-          "déterminer une équation cartésienne connaissant un point et un vecteur normal, reconnaître un vecteur normal, droites parallèles et perpendiculaires, lien avec l'équation réduite",
-        ),
-      ),
-      nouvelle(
-        "1re-geometrie-reperee-p2",
-        prov(
-          "Projeté orthogonal d'un point sur une droite",
-          "définition et caractérisation par l'orthogonalité, détermination des coordonnées du projeté orthogonal, interprétation géométrique",
-        ),
-      ),
-      nouvelle(
-        "1re-geometrie-reperee-p3",
-        prov(
-          "Distance d'un point à une droite et applications",
-          "formule $\\dfrac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$, démonstration par le projeté orthogonal, applications aux configurations et aux inégalités",
-        ),
-      ),
-      nouvelle(
-        "1re-geometrie-reperee-p4",
-        prov(
-          "Ensembles de points et problèmes de synthèse",
-          "lieux géométriques définis par une distance ou une équidistance (médiatrice, cercle, parabole), intersection d'un cercle ou d'une parabole avec une droite, synthèse",
-        ),
-      ),
-      nouvelle(
-        "1re-geometrie-reperee-p5",
-        prov(
-          "Approfondissement — configurations repérées",
-          "points équidistants de l'axe des abscisses et d'un point donné, intersection d'une parabole et d'une droite parallèle à un axe, optimisation de distances",
-          "approfondissement",
-        ),
-      ),
-      nouvelle(
-        "1re-geometrie-reperee-p6",
-        prov(
-          "Formulaire — géométrie repérée",
-          "vecteur normal, équations cartésiennes, projeté orthogonal, distance d'un point à une droite, équations de cercles",
-          "formulaire",
-        ),
-      ),
+      nouvelle("1re-geometrie-reperee-p1", nouvellesSections["1re-geometrie-reperee-p1"]),
+      nouvelle("1re-geometrie-reperee-p2", nouvellesSections["1re-geometrie-reperee-p2"]),
+      nouvelle("1re-geometrie-reperee-p3", nouvellesSections["1re-geometrie-reperee-p3"]),
+      nouvelle("1re-geometrie-reperee-p4", nouvellesSections["1re-geometrie-reperee-p4"]),
+      nouvelle("1re-geometrie-reperee-p5", nouvellesSections["1re-geometrie-reperee-p5"]),
+      nouvelle("1re-geometrie-reperee-p6", nouvellesSections["1re-geometrie-reperee-p6"]),
     ],
   },
 
@@ -449,29 +364,10 @@ export const premiereSpecs: TargetChapterSpec[] = [
       o("1re-variables-aleatoires-p1"),
       o("1re-variables-aleatoires-p2"),
       o("1re-variables-aleatoires-p3"),
-      nouvelle(
-        "1re-variables-aleatoires-linearite",
-        prov(
-          "Linéarité de l'espérance",
-          "espérance d'une somme $E(X+Y) = E(X) + E(Y)$, transformation affine $E(aX+b) = aE(X)+b$, exemples et application aux sommes de variables aléatoires",
-        ),
-      ),
-      nouvelle(
-        "1re-variables-aleatoires-jeux",
-        prov(
-          "Jeux équitables et espérance d'un gain",
-          "gain algébrique, jeu équitable, mise et espérance, comparaison de deux stratégies, décisions face au hasard",
-        ),
-      ),
+      nouvelle("1re-variables-aleatoires-linearite", nouvellesSections["1re-variables-aleatoires-linearite"]),
+      nouvelle("1re-variables-aleatoires-jeux", nouvellesSections["1re-variables-aleatoires-jeux"]),
       o("1re-variables-aleatoires-p9"),
-      nouvelle(
-        "1re-variables-aleatoires-approf",
-        prov(
-          "Approfondissement — espérance, variance et fonction $x \\mapsto E((X-x)^2)$",
-          "étude de la fonction du second degré $x \\mapsto E((X-x)^2)$ et lecture de l'espérance et de la variance ; ouverture sur la variance d'une somme de variables indépendantes",
-          "approfondissement",
-        ),
-      ),
+      nouvelle("1re-variables-aleatoires-approf", nouvellesSections["1re-variables-aleatoires-approf"]),
       cut("1re-variables-aleatoires-p11", "1re-variables-aleatoires-formulaire", "Formulaire — variables aléatoires", "formulaire", [
         0, 1, 2,
       ]),
@@ -499,49 +395,12 @@ export const premiereSpecs: TargetChapterSpec[] = [
       "Rédiger une démonstration rigoureuse et réfuter une proposition par un contre-exemple",
     ],
     parts: [
-      nouvelle(
-        "1re-logique-p0",
-        prov(
-          "Propositions, connecteurs et quantificateurs",
-          "propositions, connecteurs « et », « ou », négation, quantificateurs « pour tout » et « il existe », négation d'une proposition quantifiée",
-        ),
-      ),
-      nouvelle(
-        "1re-logique-p1",
-        prov(
-          "Implication, réciproque, contraposée et équivalence",
-          "implication, réciproque, contraposée, équivalence logique, condition nécessaire et condition suffisante, contre-exemple",
-        ),
-      ),
-      nouvelle(
-        "1re-logique-p2",
-        prov(
-          "Statut des lettres et des égalités",
-          "identité, équation, variable, inconnue, paramètre, quantifications implicites dans une proposition conditionnelle",
-        ),
-      ),
-      nouvelle(
-        "1re-logique-p3",
-        prov(
-          "Méthodes de démonstration",
-          "démonstration directe, par contraposée, par l'absurde, par disjonction de cas ; structure et rédaction d'une démonstration",
-        ),
-      ),
-      nouvelle(
-        "1re-logique-p4",
-        prov(
-          "Erreurs fréquentes et pièges",
-          "confusions entre implication et réciproque, négation d'une proposition quantifiée, emploi abusif d'un exemple ou d'un contre-exemple",
-        ),
-      ),
-      nouvelle(
-        "1re-logique-formulaire",
-        prov(
-          "Formulaire — logique et démonstration",
-          "connecteurs, quantificateurs et négations, implication et contraposée, conditions, méthodes de démonstration",
-          "formulaire",
-        ),
-      ),
+      nouvelle("1re-logique-p0", nouvellesSections["1re-logique-p0"]),
+      nouvelle("1re-logique-p1", nouvellesSections["1re-logique-p1"]),
+      nouvelle("1re-logique-p2", nouvellesSections["1re-logique-p2"]),
+      nouvelle("1re-logique-p3", nouvellesSections["1re-logique-p3"]),
+      nouvelle("1re-logique-p4", nouvellesSections["1re-logique-p4"]),
+      nouvelle("1re-logique-formulaire", nouvellesSections["1re-logique-formulaire"]),
     ],
   },
 
@@ -566,63 +425,14 @@ export const premiereSpecs: TargetChapterSpec[] = [
       "Simuler un échantillon et estimer une espérance",
     ],
     parts: [
-      nouvelle(
-        "1re-python-p0",
-        prov(
-          "Listes en Python : création, indices et parcours",
-          "listes en extension, indices et indices négatifs, ajout et suppression d'éléments, parcours par indice et par élément, itération sur les éléments",
-        ),
-      ),
-      nouvelle(
-        "1re-python-p1",
-        prov(
-          "Listes en compréhension et méthodes usuelles",
-          "listes définies en compréhension avec condition, tranches, concaténation, méthodes append, pop, insert, len, sum, min, max",
-        ),
-      ),
-      nouvelle(
-        "1re-python-p2",
-        prov(
-          "Programmation modulaire : fonctions et portée des variables",
-          "définition de fonctions, paramètres, valeur de retour, variables locales et globales, décomposition d'un problème en fonctions",
-        ),
-      ),
-      nouvelle(
-        "1re-python-p3",
-        prov(
-          "Algorithmes sur les suites : seuils, sommes et factorielle",
-          "calcul de termes, somme de termes, recherche d'un seuil, factorielle, suite de Syracuse et suite de Fibonacci",
-        ),
-      ),
-      nouvelle(
-        "1re-python-p4",
-        prov(
-          "Algorithmes sur les listes : construire, parcourir, chercher",
-          "construire la liste des termes d'une suite, liste des coefficients directeurs des sécantes, recherche d'un maximum ou d'un minimum, algorithme de Newton",
-        ),
-      ),
-      nouvelle(
-        "1re-python-p5",
-        prov(
-          "Simulation, échantillonnage et estimation",
-          "simuler une variable aléatoire, moyenne d'un échantillon de taille $n$, estimation d'une espérance, méthode de Monte-Carlo, construction de l'exponentielle par la méthode d'Euler",
-        ),
-      ),
-      nouvelle(
-        "1re-python-p6",
-        prov(
-          "Erreurs fréquentes et pièges",
-          "indices hors limites, confusion entre parcours par indice et par valeur, copie de liste, division entière et modulo, boucles infinies",
-        ),
-      ),
-      nouvelle(
-        "1re-python-formulaire",
-        prov(
-          "Formulaire — algorithmique en Python",
-          "listes, compréhension, fonctions, boucles, méthodes usuelles, algorithmes types et simulation",
-          "formulaire",
-        ),
-      ),
+      nouvelle("1re-python-p0", nouvellesSections["1re-python-p0"]),
+      nouvelle("1re-python-p1", nouvellesSections["1re-python-p1"]),
+      nouvelle("1re-python-p2", nouvellesSections["1re-python-p2"]),
+      nouvelle("1re-python-p3", nouvellesSections["1re-python-p3"]),
+      nouvelle("1re-python-p4", nouvellesSections["1re-python-p4"]),
+      nouvelle("1re-python-p5", nouvellesSections["1re-python-p5"]),
+      nouvelle("1re-python-p6", nouvellesSections["1re-python-p6"]),
+      nouvelle("1re-python-formulaire", nouvellesSections["1re-python-formulaire"]),
     ],
   },
 ];

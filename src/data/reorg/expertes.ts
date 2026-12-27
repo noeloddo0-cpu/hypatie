@@ -1,5 +1,6 @@
 import type { TargetChapterSpec } from "./types";
-import { cut, mix, nouvelle, o, provisoire as prov } from "./types";
+import { cut, mix, nouvelle, o } from "./types";
+import { nouvellesSections } from "./nouvelles";
 
 /**
  * Catalogue de la Terminale — Maths expertes (programme 2019, toujours en
@@ -46,13 +47,7 @@ export const expertesSpecs: TargetChapterSpec[] = [
       o("exp-complexes-algebrique-p4"),
       o("exp-complexes-algebrique-p5"),
       o("exp-complexes-algebrique-p9"),
-      nouvelle(
-        "exp-complexes-algebrique-methodes",
-        prov(
-          "Méthodes : calculer, conjuguer et résoudre dans $\\mathbb{C}$",
-          "mettre sous forme algébrique, rendre un dénominateur réel, utiliser $z\\overline{z} = |z|^2$, résoudre une équation mêlant $z$ et $\\overline{z}$ en posant $z = x + iy$",
-        ),
-      ),
+      nouvelle("exp-complexes-algebrique-methodes", nouvellesSections["exp-complexes-algebrique-methodes"]),
       cut(
         "exp-complexes-algebrique-p10",
         "exp-complexes-algebrique-approf",
@@ -98,13 +93,7 @@ export const expertesSpecs: TargetChapterSpec[] = [
       o("exp-complexes-geometrie-p7"),
       o("exp-complexes-geometrie-p8"),
       o("exp-complexes-geometrie-p9"),
-      nouvelle(
-        "exp-complexes-geometrie-methodes",
-        prov(
-          "Méthodes : traduire une configuration par les complexes",
-          "choisir entre module et argument, caractériser un alignement, une orthogonalité ou un triangle, identifier une transformation et un ensemble de points",
-        ),
-      ),
+      nouvelle("exp-complexes-geometrie-methodes", nouvellesSections["exp-complexes-geometrie-methodes"]),
       cut(
         "exp-complexes-geometrie-p10",
         "exp-complexes-geometrie-approf",
@@ -148,13 +137,7 @@ export const expertesSpecs: TargetChapterSpec[] = [
       o("exp-complexes-geometrie-p2"),
       o("exp-complexes-geometrie-p3"),
       o("exp-complexes-geometrie-p4"),
-      nouvelle(
-        "exp-complexes-trigonometrie-methodes",
-        prov(
-          "Méthodes : module, argument, exponentielle imaginaire et racines $n$-ièmes",
-          "déterminer un argument, passer en forme exponentielle, linéariser avec Euler, résoudre $z^n = z_0$ et placer les racines sur le cercle unité",
-        ),
-      ),
+      nouvelle("exp-complexes-trigonometrie-methodes", nouvellesSections["exp-complexes-trigonometrie-methodes"]),
       mix(
         "exp-complexes-trigonometrie-approf",
         "Approfondissement — sommes trigonométriques, polygones réguliers et ouvertures",
@@ -199,13 +182,7 @@ export const expertesSpecs: TargetChapterSpec[] = [
       o("exp-complexes-algebrique-p6"),
       o("exp-complexes-algebrique-p7"),
       o("exp-complexes-algebrique-p8"),
-      nouvelle(
-        "exp-equations-polynomes-methodes",
-        prov(
-          "Méthodes : résoudre et factoriser dans $\\mathbb{C}$",
-          "calculer $\\Delta$, résoudre $z^2 = \\alpha$ par la méthode algébrique ou avec $\\Delta$, factoriser un trinôme, traiter une équation de degré supérieur",
-        ),
-      ),
+      nouvelle("exp-equations-polynomes-methodes", nouvellesSections["exp-equations-polynomes-methodes"]),
       cut(
         "exp-complexes-algebrique-p10",
         "exp-equations-polynomes-approf",
@@ -260,13 +237,7 @@ export const expertesSpecs: TargetChapterSpec[] = [
       o("exp-arithmetique-bezout-p7"),
       o("exp-arithmetique-bezout-p8"),
       o("exp-arithmetique-bezout-p9"),
-      nouvelle(
-        "exp-arithmetique-bezout-methodes",
-        prov(
-          "Méthodes : PGCD, Bézout, Gauss et équations diophantiennes",
-          "dérouler l'algorithme d'Euclide, remonter pour obtenir une relation de Bézout, résoudre $ax + by = c$ et déterminer les solutions dans $\\mathbb{N}$",
-        ),
-      ),
+      nouvelle("exp-arithmetique-bezout-methodes", nouvellesSections["exp-arithmetique-bezout-methodes"]),
       o("exp-arithmetique-bezout-p10"),
       o("exp-arithmetique-bezout-p11"),
     ],
@@ -302,13 +273,7 @@ export const expertesSpecs: TargetChapterSpec[] = [
       o("exp-arithmetique-congruences-p7"),
       o("exp-arithmetique-congruences-p8"),
       o("exp-arithmetique-congruences-p9"),
-      nouvelle(
-        "exp-arithmetique-congruences-methodes",
-        prov(
-          "Méthodes : calculer modulo $n$ et résoudre $ax \\equiv b \\pmod n$",
-          "réduire un exposant par périodicité, résoudre une congruence linéaire avec un inverse ou par disjonction de cas, traiter un système de congruences",
-        ),
-      ),
+      nouvelle("exp-arithmetique-congruences-methodes", nouvellesSections["exp-arithmetique-congruences-methodes"]),
       o("exp-arithmetique-congruences-p10"),
       o("exp-arithmetique-congruences-p11"),
     ],
@@ -346,13 +311,7 @@ export const expertesSpecs: TargetChapterSpec[] = [
       o("exp-matrices-p6"),
       o("exp-matrices-p8"),
       o("exp-matrices-p9"),
-      nouvelle(
-        "exp-matrices-methodes",
-        prov(
-          "Méthodes : calculer, inverser, diagonaliser et modéliser par une matrice",
-          "mener un calcul matriciel sans erreur, calculer $A^n$ par récurrence ou par binôme, inverser une matrice $2 \\times 2$, résoudre un système et étudier $U_{n+1} = A U_n$",
-        ),
-      ),
+      nouvelle("exp-matrices-methodes", nouvellesSections["exp-matrices-methodes"]),
       cut(
         "exp-matrices-p10",
         "exp-matrices-approf",
@@ -397,13 +356,7 @@ export const expertesSpecs: TargetChapterSpec[] = [
       o("exp-graphes-markov-p2"),
       o("exp-graphes-markov-p3"),
       o("exp-matrices-p7"),
-      nouvelle(
-        "exp-graphes-methodes",
-        prov(
-          "Méthodes : modéliser par un graphe et dénombrer des chemins",
-          "lire et construire une matrice d'adjacence, calculer $M^k$ et interpréter ses coefficients, exploiter la somme des degrés et la connexité",
-        ),
-      ),
+      nouvelle("exp-graphes-methodes", nouvellesSections["exp-graphes-methodes"]),
       cut(
         "exp-graphes-markov-p10",
         "exp-graphes-approf",
@@ -451,13 +404,7 @@ export const expertesSpecs: TargetChapterSpec[] = [
       o("exp-graphes-markov-p7"),
       o("exp-graphes-markov-p8"),
       o("exp-graphes-markov-p9"),
-      nouvelle(
-        "exp-markov-methodes",
-        prov(
-          "Méthodes : matrice de transition, état après $n$ étapes et état stable",
-          "écrire la matrice de transition, calculer $P_n$ par récurrence ou en diagonalisant, résoudre $PA = P$ et interpréter l'état stable",
-        ),
-      ),
+      nouvelle("exp-markov-methodes", nouvellesSections["exp-markov-methodes"]),
       mix(
         "exp-markov-approf",
         "Approfondissement — convergence rigoureuse et matrices doublement stochastiques",
