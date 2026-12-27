@@ -5,6 +5,7 @@ import { terminaleChapters } from "./terminale";
 import { expertesChapters } from "./expertes";
 import { buildExams } from "./exams";
 import { applyDetailedSolutions } from "./corriges";
+import { cahierExerciseMap, asRunnerExercise } from "./cahier";
 
 export const levels: Level[] = [
   {
@@ -71,6 +72,14 @@ for (const level of levels) {
       exerciseChapter[ex.id] = chapter;
     }
   }
+}
+
+// Les exercices du cahier par sous-partie rejoignent le dictionnaire du runner
+// (correction, révisions espacées, statistiques) sans modifier les chapitres.
+for (const ex of Object.values(cahierExerciseMap)) {
+  exerciseMap[ex.id] = asRunnerExercise(ex);
+  const chapter = chapterMap[ex.chapterId];
+  if (chapter) exerciseChapter[ex.id] = chapter;
 }
 
 export const allExercises: Exercise[] = Object.values(exerciseMap);

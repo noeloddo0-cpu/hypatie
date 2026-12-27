@@ -12,6 +12,7 @@ import {
   GraduationCap,
   Lightbulb,
   ListChecks,
+  NotebookPen,
   Play,
   PlayCircle,
   RotateCcw,
@@ -36,12 +37,15 @@ import {
   TAB_TRIGGER_CLASS,
 } from "../components/ui";
 import { InlineMath, MathText } from "../components/MathText";
+import { CahierPanel } from "../components/CahierPanel";
+import { cahierChapterStats, cahierExerciseMap } from "../data/cahier";
 import { cn } from "../lib/utils";
 
 const TABS: { value: ChapterTab; label: string; icon: typeof BookOpenText }[] = [
   { value: "cours", label: "Cours", icon: BookOpenText },
   { value: "methodes", label: "Méthodes", icon: Lightbulb },
   { value: "exercices", label: "Exercices", icon: ListChecks },
+  { value: "cahier", label: "Cahier", icon: NotebookPen },
   { value: "ds", label: "DS du chapitre", icon: Timer },
 ];
 
@@ -58,6 +62,10 @@ export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; in
   }, [initialTab, chapterId]);
 
   const stats = useMemo(() => (chapter ? chapterStats(chapter, progress) : null), [chapter, progress]);
+  const cahierStats = useMemo(
+    () => (chapter ? cahierChapterStats(chapter.id, progress) : null),
+    [chapter, progress],
+  );
 
   if (!chapter || !stats) {
     return (
@@ -148,7 +156,11 @@ export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; in
           <span>
             <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-muted">Révisions dues</span>
             <span className="mt-0.5 block font-display text-[18px] font-semibold leading-none text-ink">
-              {reviews.filter((r) => chapter.exercises.some((e) => e.id === r.exerciseId) && new Date(r.dueAt).getTime() <= Date.now()).length}
+              {reviews.filter(
+                (r) =>
+                  (chapter.exercises.some((e) => e.id === r.exerciseId) || cahierExerciseMap[r.exerciseId]?.chapterId === chapter.id) &&
+                  new Date(r.dueAt).getTime() <= Date.now(),
+              ).length}
             </span>
           </span>
         </div>
@@ -166,6 +178,11 @@ export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; in
                 {t.value === "exercices" ? (
                   <span className="rounded-full bg-ink/8 px-1.5 py-0.5 font-mono text-[10px] font-bold text-ink-2">
                     {chapter.exercises.length}
+                  </span>
+                ) : null}
+                {t.value === "cahier" && cahierStats ? (
+                  <span className="rounded-full bg-ink/8 px-1.5 py-0.5 font-mono text-[10px] font-bold text-ink-2">
+                    {cahierStats.availableSubparts}/{cahierStats.subparts}
                   </span>
                 ) : null}
               </TabsPrimitive.Trigger>
@@ -412,6 +429,11 @@ export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; in
               );
             })}
           </ul>
+        </TabsPrimitive.Content>
+
+        {/* ------------------------------- Cahier ------------------------------ */}
+        <TabsPrimitive.Content value="cahier" className="mt-6 outline-none">
+          <CahierPanel chapterId={chapter.id} />
         </TabsPrimitive.Content>
 
         {/* -------------------------------- DS -------------------------------- */}

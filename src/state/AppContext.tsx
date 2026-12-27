@@ -21,7 +21,7 @@ import type {
 import { progressMap, type ExerciseProgress } from "../lib/stats";
 import type { LevelId } from "../data/types";
 
-export type ChapterTab = "cours" | "methodes" | "exercices" | "ds";
+export type ChapterTab = "cours" | "methodes" | "exercices" | "cahier" | "ds";
 
 export type Route =
   | { name: "today" }

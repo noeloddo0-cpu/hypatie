@@ -17,7 +17,7 @@ import { LogoMark, Wordmark } from "./Logo";
 import { IconButton, ProgressBar } from "./ui";
 import { useApp, type Route } from "../state/AppContext";
 import { dueReviews } from "../lib/stats";
-import { levels } from "../data";
+import { allExercises } from "../data";
 
 interface NavItem {
   key: string;
@@ -86,16 +86,12 @@ export function Sidebar() {
 
   const dueCount = useMemo(() => dueReviews(reviews).length, [reviews]);
 
+  // Le total inclut les exercices du parcours et ceux du cahier disponibles,
+  // de sorte que le compteur corresponde à celui de la tuile « Aujourd'hui ».
   const totals = useMemo(() => {
-    let total = 0;
     let mastered = 0;
-    for (const level of levels) {
-      for (const chapter of level.chapters) {
-        total += chapter.exercises.length;
-        for (const ex of chapter.exercises) if (progress.get(ex.id)?.mastered) mastered += 1;
-      }
-    }
-    return { total, mastered };
+    for (const ex of allExercises) if (progress.get(ex.id)?.mastered) mastered += 1;
+    return { total: allExercises.length, mastered };
   }, [progress]);
 
   const initial = (profile?.name ?? "?").trim().charAt(0).toUpperCase();
