@@ -290,6 +290,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Bénéfice moyen d'une loterie`, prompt: r`Une association vend des tickets de loterie au prix de $5$ € l'unité. Pour chaque ticket acheté, le lot reçu est : $500$ € avec la probabilité $\frac{1}{400}$, $50$ € avec la probabilité $\frac{8}{400}$, $10$ € avec la probabilité $\frac{20}{400}$, et $0$ € avec la probabilité restante. On note $L$ le lot reçu par un joueur. Quel est le bénéfice moyen de l'association par ticket vendu (prix du ticket moins lot versé) ?`, type: "numeric", answer: { type: "numeric", value: 2.25 }, difficulty: 6 },
     { title: r`Dé truqué à probabilités proportionnelles au numéro`, prompt: r`Un dé cubique truqué est numéroté de $1$ à $6$. Pour tout entier $k$ compris entre $1$ et $6$, la probabilité d'obtenir la face $k$ est $P(X=k)=\dfrac{k}{21}$, où $X$ désigne le numéro obtenu. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La somme des probabilités des six faces vaut bien $1$.`, r`$E(X)=\dfrac{13}{3}$.`, r`$E(X)=3{,}5$.`, r`L'espérance de $X$ est strictement supérieure à celle d'un dé équilibré.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
   ],
+  "1re-variables-aleatoires-linearite-s1": [
+    { title: r`Appliquer la formule de linéarité`, prompt: r`Soit $X$ une variable aléatoire telle que $E(X) = 5$. Quelle est la valeur de $E(2X + 3)$ ?`, type: "qcm", options: [r`$10$`, r`$13$`, r`$16$`, r`$8$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Espérance d'une transformation affine d'un dé`, prompt: r`On lance un dé équilibré à six faces et on note $X$ le numéro obtenu. Calculer $E(4X - 3)$.`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 1 },
+    { title: r`Linéarité et indépendance`, prompt: r`Vrai ou faux : pour toutes variables aléatoires $X$ et $Y$ définies sur un même univers fini, on a $E(X + Y) = E(X) + E(Y)$, que $X$ et $Y$ soient indépendantes ou non. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Expression de l'espérance d'une transformation affine`, prompt: r`Soit $X$ une variable aléatoire dont l'espérance est égale à un réel $m$. Exprimer $E(4X - 6)$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "4*m-6", variable: "m" }, difficulty: 1 },
+    { title: r`Combinaison linéaire de deux espérances`, prompt: r`Soit $X$ et $Y$ deux variables aléatoires définies sur le même univers fini, telles que $E(X) = 2$ et $E(Y) = -3$. Quelle est la valeur de $E(3X - 2Y + 4)$ ?`, type: "qcm", options: [r`$12$`, r`$4$`, r`$8$`, r`$16$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Enchaîner deux transformations affines`, prompt: r`On lance un dé équilibré à six faces et on note $X$ le numéro obtenu. On pose $Y = 2X + 1$, puis $Z = 3Y - X$. Calculer $E(Z)$.`, type: "numeric", answer: { type: "numeric", value: 20.5 }, difficulty: 2 },
+    { title: r`Reconnaître les égalités toujours vraies`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies pour toutes variables aléatoires $X$ et $Y$ définies sur un même univers fini ?`, type: "multi", options: [r`$E(X + Y) = E(X) + E(Y)$`, r`$E(XY) = E(X)\,E(Y)$`, r`Si $X$ et $Y$ ne sont pas indépendantes, alors $E(X+Y) \neq E(X)+E(Y)$.`, r`$E(3X - 1) = 3E(X) - 1$`], answer: { type: "multi", correct: [0, 3] }, difficulty: 2 },
+    { title: r`Espérance d'un nouveau gain à la loterie`, prompt: r`À une loterie, le gain $G$ en euros a pour espérance $E(G) = 4$. L'organisateur décide de remplacer chaque gain $G$ par le gain $3G - 4$. Quelle est l'espérance du nouveau gain ?`, type: "qcm", options: [r`$12$`, r`$16$`, r`$8$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Retrouver l'espérance à partir d'une transformée`, prompt: r`Soit $X$ une variable aléatoire telle que $E(2X + 5) = 13$. Quelle est la valeur de $E(X)$ ?`, type: "qcm", options: [r`$4$`, r`$6.5$`, r`$9$`, r`$31$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Deux variables de même espérance inconnue`, prompt: r`Soit $X$ et $Y$ deux variables aléatoires de même espérance $m$. On sait que $E(X + 2Y - 3) = 12$. Calculer $m$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`L'étape clé de la démonstration de la linéarité`, prompt: r`Dans la démonstration de l'égalité $E(X + Y) = E(X) + E(Y)$, on note $x_1, \dots, x_r$ les valeurs de $X$, $y_1, \dots, y_s$ celles de $Y$ et $p_{ij} = P(X = x_i \text{ et } Y = y_j)$. Laquelle des égalités suivantes est vraie ?`, type: "qcm", options: [r`$\sum_{j=1}^{s} p_{ij} = P(Y = y_j)$`, r`$\sum_{i=1}^{r} p_{ij} = P(X = x_i)$`, r`$\sum_{j=1}^{s} p_{ij} = P(X = x_i)$`, r`$\sum_{i=1}^{r} p_{ij} = P(X = x_i \text{ et } Y = y_j)$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Espérance d'une chaîne de transformations affines`, prompt: r`Soit $X$ une variable aléatoire dont l'espérance est égale à un réel $m$. On pose $Y = 3X + 2$, puis $Z = 4Y - X + 1$. Exprimer $E(Z)$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "11*m+9", variable: "m" }, difficulty: 3 },
+    { title: r`Espérance de la moyenne de huit variables`, prompt: r`On considère huit variables aléatoires $X_1, \dots, X_8$ définies sur un même univers fini, toutes d'espérance $4.5$ (elles ne sont pas nécessairement indépendantes). On pose $M = \frac{X_1 + \dots + X_8}{8}$ puis $T = 3M - 2$. Calculer $E(T)$.`, type: "numeric", answer: { type: "numeric", value: 11.5 }, difficulty: 4 },
+    { title: r`Affirmations sur deux variables d'espérances connues`, prompt: r`Soit $X$ et $Y$ deux variables aléatoires définies sur le même univers fini, telles que $E(X) = 3$ et $E(Y) = -2$. Parmi les affirmations suivantes, lesquelles sont nécessairement vraies ?`, type: "multi", options: [r`$E(X + Y) = 1$`, r`$E(2X - Y) = 8$`, r`$E(3 - X) = 0$`, r`$E(XY) = -6$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Tirage sans remise dans une urne`, prompt: r`Une urne contient trois boules rouges et deux boules vertes, indiscernables au toucher. On tire successivement deux boules sans remise. On note $X$ la variable égale à $1$ si la première boule tirée est rouge et $0$ sinon, et $Y$ la variable égale à $1$ si la seconde boule tirée est rouge et $0$ sinon. Calculer $E(X + Y)$.`, type: "numeric", answer: { type: "numeric", value: 1.2 }, difficulty: 4 },
+    { title: r`Score espéré à un questionnaire`, prompt: r`Un questionnaire comporte $20$ questions. Chaque bonne réponse rapporte $3$ points et chaque mauvaise réponse en retire $1$. On note $N$ le nombre de bonnes réponses d'un candidat et $S$ son score total. On pose $m = E(N)$. Exprimer $E(S)$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "4*m-20", variable: "m" }, difficulty: 4 },
+    { title: r`Système d'équations sur les espérances`, prompt: r`Soit $X$ et $Y$ deux variables aléatoires définies sur le même univers fini, telles que $E(X + Y) = 7$ et $E(2X - Y) = 2$. Parmi les affirmations suivantes, lesquelles sont nécessairement vraies ?`, type: "multi", options: [r`$E(X) = 3$`, r`$E(Y) = 4$`, r`$E(3X + 2Y) = 17$`, r`$E(XY) = 12$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Nombre minimal de dés pour un gain moyen cible`, prompt: r`Un joueur lance $n$ dés équilibrés à six faces et note $S_n$ la somme des résultats. Il reçoit $S_n$ euros et paie $3$ euros par dé lancé ; son gain est donc $G_n = S_n - 3n$. Quel est le plus petit nombre entier $n$ tel que $E(G_n) > 14$ ?`, type: "numeric", answer: { type: "numeric", value: 29 }, difficulty: 5 },
+    { title: r`Choisir entre deux formules de jeu télévisé`, prompt: r`Un jeu télévisé propose deux formules à un candidat. Formule A : il répond à $10$ questions, chaque bonne réponse rapporte $20$ euros et chaque mauvaise réponse coûte $5$ euros ; le nombre $N$ de bonnes réponses a pour espérance $E(N) = 7$. Formule B : il lance un dé équilibré à six faces et gagne $15D - 20$ euros, où $D$ est le résultat du dé. Calculer la différence $E(G_A) - E(G_B)$ entre les espérances de gain des deux formules.`, type: "numeric", answer: { type: "numeric", value: 92.5 }, difficulty: 6 },
+    { title: r`Nombre moyen de rois dans un tirage de cinq cartes`, prompt: r`On tire simultanément cinq cartes d'un jeu de $32$ cartes contenant quatre rois. On note $X$ le nombre de rois obtenus. Pour $k$ allant de $1$ à $5$, on note $X_k$ la variable égale à $1$ si la $k$-ième carte tirée est un roi et à $0$ sinon, de sorte que $X = X_1 + \dots + X_5$. Calculer $E(X)$.`, type: "numeric", answer: { type: "numeric", value: 0.625 }, difficulty: 6 },
+  ],
   "1re-variables-aleatoires-linearite-s2": [
     { title: r`Espérance de $3X+5$`, prompt: r`Soit $X$ une variable aléatoire telle que $E(X)=2$. Que vaut $E(3X+5)$ ?`, type: "qcm", options: [r`$6$`, r`$11$`, r`$7$`, r`$21$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Espérance de $2X-3Y$`, prompt: r`On sait que $E(X)=4$ et $E(Y)=-1$. Calculer $E(2X-3Y)$.`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 1 },
@@ -356,6 +378,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Analyse d'un jeu avec deux dés et perte prévisible`, prompt: r`Un joueur mise $5$ € puis lance deux dés cubiques équilibrés. Il reçoit $20$ € si la somme vaut $2$ ou $12$, $10$ € si la somme vaut $3$ ou $11$, et rien sinon. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le jeu est favorable au joueur.`, r`L'espérance du gain brut vaut $E(B) = \frac{20}{9}$ €.`, r`Sur $90$ parties, le joueur peut espérer une perte totale d'environ $250$ €.`, r`L'espérance du gain algébrique vaut $E(G) = -\frac{5}{9}$ €.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 6 },
     { title: r`Nature d'un jeu où l'on gagne dans plus d'un cas sur deux`, prompt: r`Une roue comporte $9$ secteurs équiprobables : $2$ secteurs rapportent $12$ €, $3$ secteurs rapportent $5$ € et les $4$ autres ne rapportent rien. Un joueur paie une mise de $5$ €. Ce jeu est-il favorable au joueur, défavorable au joueur ou équitable ? Répondre par un seul mot.`, type: "short", answer: { type: "short", accepted: ["défavorable"] }, difficulty: 6 },
   ],
+  "1re-variables-aleatoires-jeux-s1": [
+    { title: r`Mise juste d'une tombola`, prompt: r`Une association organise une tombola. Elle vend $50$ billets et un seul billet est gagnant : il rapporte un lot de $120$ €. Quel est le prix du billet qui rend le jeu équitable pour l'acheteur ?`, type: "numeric", answer: { type: "numeric", value: 2.4 }, difficulty: 1 },
+    { title: r`Caractériser un jeu équitable`, prompt: r`Un jeu consiste à payer une mise $m$ euros et à recevoir un gain brut aléatoire $B$. Parmi les propositions suivantes, laquelle caractérise un jeu équitable ?`, type: "qcm", options: [r`$E(B)=0$`, r`$m=0$`, r`$E(G)=0$`, r`$P(\text{gain})=\frac{1}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Gain algébrique avec un dé`, prompt: r`Pour jouer, un joueur paie une mise de $6$ € puis lance un dé équilibré à six faces. Si le résultat est $5$ ou $6$, il reçoit un gain brut de $15$ € ; sinon, il ne reçoit rien. Calculer l'espérance de son gain algébrique $E(G)$, en euros.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`Un jeu équitable se gagne-t-il une fois sur deux ?`, prompt: r`Vrai ou faux : un jeu est équitable si et seulement si la probabilité que le joueur gagne vaut $\frac{1}{2}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Espérance du gain algébrique avec un jeu de 32 cartes`, prompt: r`On tire une carte au hasard dans un jeu de $32$ cartes, qui contient $4$ as. Pour jouer, un joueur paie une mise de $4$ €. Il reçoit un gain brut de $40$ € si la carte tirée est un as, et rien sinon. Calculer l'espérance de son gain algébrique $E(G)$, en euros.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Reconnaître les jeux équitables`, prompt: r`Pour chacun des jeux suivants, le joueur paie la mise indiquée et reçoit le gain brut indiqué avec la probabilité donnée, sinon rien. Parmi ces jeux, lesquels sont équitables ?`, type: "multi", options: [r`Mise de $4$ €, gain brut de $20$ € avec la probabilité $\frac{1}{5}$`, r`Mise de $6$ €, gain brut de $24$ € avec la probabilité $\frac{1}{3}$`, r`Mise de $2{,}50$ €, gain brut de $10$ € avec la probabilité $\frac{1}{4}$`, r`Mise de $3$ €, gain brut de $9$ € avec la probabilité $\frac{1}{4}$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Mise juste d'un jeu à trois gains`, prompt: r`Un jeu consiste à lancer un dé équilibré à six faces. Le joueur reçoit un gain brut de $12$ € si le $6$ sort, de $3$ € si le résultat est $3$, $4$ ou $5$, et rien si le résultat est $1$ ou $2$. Quelle est la mise juste de ce jeu, en euros ?`, type: "numeric", answer: { type: "numeric", value: 3.5 }, difficulty: 2 },
+    { title: r`Espérance du gain algébrique en fonction de la mise`, prompt: r`Pour jouer à un jeu, un joueur paie une mise de $m$ euros, avec $m>0$. Il reçoit un gain brut de $50$ € avec la probabilité $\frac{1}{10}$, de $10$ € avec la probabilité $\frac{3}{10}$, et rien sinon. Exprimer l'espérance de son gain algébrique $E(G)$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "8-m", variable: "m" }, difficulty: 2 },
+    { title: r`Comparer deux mises sur une roue de loterie`, prompt: r`Une roue comporte $40$ secteurs identiques numérotés de $1$ à $40$. Un joueur mise $5$ € sur un numéro précis : si ce numéro sort, il reçoit un gain brut de $180$ € ; sinon, il ne reçoit rien. Il peut aussi miser $5$ € sur une couleur qui regroupe $18$ secteurs : si la couleur sort, il reçoit un gain brut de $10$ €. Montrer que ces deux façons de miser ont la même espérance de gain algébrique, puis donner cette valeur en euros.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 3 },
+    { title: r`Marge moyenne d'une loterie`, prompt: r`Une loterie vend des tickets au prix de $5$ €. Chaque ticket permet de gagner un gain brut de $400$ € avec la probabilité $\frac{1}{400}$, de $40$ € avec la probabilité $\frac{10}{400}$, et rien sinon. L'organisateur prévoit de vendre $1\,500$ tickets. Quel bénéfice moyen espéré peut-il réaliser, en euros ?`, type: "numeric", answer: { type: "numeric", value: 4500 }, difficulty: 3 },
+    { title: r`Un jeu très dissymétrique peut-il être équitable ?`, prompt: r`Un jeu consiste à payer une mise $m$ euros puis à tirer une boule au hasard dans une urne contenant $500$ boules identiques : une seule boule est gagnante et rapporte un gain brut de $500$ €, les autres ne rapportent rien. Quelle affirmation est exacte ?`, type: "qcm", options: [r`Le jeu est équitable pour $m=500$ €, car le gain brut vaut $500$ €`, r`Le jeu n'est jamais équitable, car la probabilité de gagner est trop faible`, r`Le jeu est équitable pour $m=\frac{1}{500}$ €, car c'est la probabilité de gagner`, r`Le jeu est équitable pour $m=1$ €, malgré $499$ pertes sur $500$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Le jeu de la somme égale à 7 est-il équitable ?`, prompt: r`Un joueur paie une mise de $4$ € puis lance deux dés équilibrés à six faces. Si la somme des deux dés vaut $7$, il reçoit un gain brut de $24$ € ; sinon, il ne reçoit rien. Ce jeu est-il équitable ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
+    { title: r`Modifier le premier lot pour rendre une loterie équitable`, prompt: r`Une loterie vend $500$ tickets au prix de $3$ € l'unité. Elle prévoit un premier lot de $400$ € et cinq seconds lots de $40$ € chacun, les autres tickets étant perdants. L'organisateur veut que la loterie devienne équitable pour les acheteurs, sans changer le prix du ticket ni les cinq seconds lots. Quelle valeur, en euros, doit-il donner au premier lot ?`, type: "numeric", answer: { type: "numeric", value: 1300 }, difficulty: 4 },
+    { title: r`Gain algébrique avec un roi de cœur`, prompt: r`Un joueur paie $10$ € pour participer à un jeu. On tire une carte au hasard dans un jeu de $52$ cartes. Le joueur reçoit un gain brut de $104$ € s'il tire le roi de cœur, de $16$ € s'il tire un autre cœur, de $40$ € s'il tire un autre roi, et rien sinon. Calculer l'espérance de son gain algébrique $E(G)$, en euros.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 4 },
+    { title: r`Deux projets de loterie : laquelle est équitable ?`, prompt: r`Une loterie vend $200$ tickets à $2$ € et propose un lot unique de $300$ €. L'organisateur étudie deux projets : le projet A consiste à porter le lot à $400$ € et le prix du ticket à $2{,}50$ € ; le projet B consiste à garder le lot à $300$ € et à baisser le prix du ticket à $1{,}50$ €. Quelle affirmation est exacte ?`, type: "qcm", options: [r`Les deux projets rendent la loterie équitable`, r`Le projet B rend la loterie équitable, tandis que le projet A reste défavorable au joueur`, r`Le projet A rend la loterie équitable, tandis que le projet B reste défavorable au joueur`, r`Aucun des deux projets ne rend la loterie équitable`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Espérance du gain algébrique avec remboursement de la mise`, prompt: r`Un joueur paie une mise de $m$ euros, avec $m>0$, puis lance un dé équilibré à six faces. S'il obtient un $6$, il récupère sa mise et reçoit en plus $30$ € ; s'il obtient un $5$, il récupère sa mise et reçoit en plus $6$ € ; sinon, il perd sa mise. Le gain brut est la somme totale reçue par le joueur. Exprimer l'espérance de son gain algébrique $E(G)$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "6-2*m/3", variable: "m" }, difficulty: 4 },
+    { title: r`Analyser une loterie à deux niveaux de lots`, prompt: r`Une loterie vend $200$ tickets au prix de $2$ € l'unité. Un ticket sur $200$ rapporte un gain brut de $150$ €, cinq tickets sur $200$ rapportent chacun un gain brut de $10$ €, et les autres tickets ne rapportent rien. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`L'espérance du gain brut par ticket est $1$ €`, r`Le jeu est équitable pour l'acheteur`, r`L'espérance du gain algébrique du joueur est $-1$ €`, r`Pour $1\,000$ tickets vendus, l'organisateur peut espérer un bénéfice moyen de $1\,000$ €`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 5 },
+    { title: r`Modifier le gros lot d'une roue pour rendre le jeu équitable`, prompt: r`Un organisateur vend des tickets à $8$ €. Chaque ticket permet de faire tourner une roue composée de $20$ secteurs identiques, donc équiprobables : $10$ secteurs rapportent un gain brut de $2$ €, $5$ secteurs un gain brut de $6$ €, $4$ secteurs un gain brut de $10$ € et $1$ secteur un gain brut de $50$ €. Pour rendre le jeu équitable sans changer le prix du ticket, l'organisateur modifie uniquement le gain brut du secteur le plus rare. Quelle doit être sa nouvelle valeur ?`, type: "qcm", options: [r`$70$ €`, r`$50$ €`, r`$80$ €`, r`$100$ €`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Quelles modifications rendent le jeu de cartes équitable ?`, prompt: r`Un jeu consiste à payer une mise de $5$ € puis à tirer une carte au hasard dans un jeu de $32$ cartes. Le joueur reçoit un gain brut de $40$ € si la carte est un as, de $10$ € si la carte est un roi, et rien sinon. On envisage les modifications suivantes, prises une par une. Parmi les propositions suivantes, lesquelles rendent le jeu équitable ?`, type: "multi", options: [r`Mise portée à $6{,}25$ €, gains bruts inchangés`, r`Gain brut des rois supprimé, mise maintenue à $5$ €`, r`Gain brut d'un as réduit à $30$ €, les autres gains et la mise restant inchangés`, r`Gain brut d'un as réduit à $20$ €, les autres gains et la mise restant inchangés`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Bénéfice moyen d'une loterie avec tirage de deux boules`, prompt: r`Une urne contient $3$ boules rouges et $2$ boules blanches, indiscernables au toucher. On tire simultanément deux boules au hasard. Un joueur paie une mise de $10$ € : il reçoit un gain brut de $20$ € si les deux boules sont rouges, de $5$ € si les deux boules sont de couleurs différentes, et rien si les deux boules sont blanches. L'organisateur prévoit de vendre $80$ tickets à $10$ €. Quel bénéfice moyen espéré peut-il réaliser, en euros ?`, type: "numeric", answer: { type: "numeric", value: 80 }, difficulty: 6 },
+  ],
   "1re-variables-aleatoires-jeux-s2": [
     { title: r`Comparer deux paris par l'espérance de gain`, prompt: r`Un joueur hésite entre deux stratégies, toutes deux avec une mise de $4$ €. La stratégie A lui rapporte $10$ € brut avec la probabilité $\frac{1}{2}$, et rien sinon. La stratégie B lui rapporte $25$ € brut avec la probabilité $\frac{1}{8}$, et rien sinon. Quelle stratégie a la plus grande espérance de gain, et quelle est la valeur de cette espérance ?`, type: "qcm", options: [r`La stratégie B, avec une espérance de gain de $3{,}125$ €.`, r`La stratégie A, avec une espérance de gain de $1$ €.`, r`La stratégie A, avec une espérance de gain de $5$ €.`, r`La stratégie B, avec une espérance de gain de $0{,}875$ €.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Espérance de gain d'une loterie à trois lots`, prompt: r`Un billet de loterie coûte $3$ €. Il donne droit à un gain brut de $20$ € avec la probabilité $\frac{1}{20}$, de $5$ € avec la probabilité $\frac{1}{4}$, et à aucun gain sinon. On note $G$ le gain algébrique du joueur. Calculer l'espérance $E(G)$.`, type: "numeric", answer: { type: "numeric", value: -0.75 }, difficulty: 1 },
@@ -421,6 +465,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Calcul exact puis arrondi`, prompt: r`On répète $10$ fois une épreuve à deux issues de probabilité de succès $p=0.05$, de façon indépendante. Soit $X$ le nombre de succès. Quelle est la valeur de $P(X=1)$, arrondie à $10^{-3}$ près ?`, type: "numeric", answer: { type: "numeric", value: 0.315 }, difficulty: 5 },
     { title: r`Écart type après transformation`, prompt: r`Une variable aléatoire $X$ a pour écart type $\sigma(X)=3$. Quelle est la valeur de $\sigma(2X-5)$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 6 },
     { title: r`Vérification finale d'une loi`, prompt: r`Une variable aléatoire $X$ prend les valeurs $0$, $1$ et $2$ avec $P(X=0)=0.25$, $P(X=1)=0.5$ et $P(X=2)=0.25$. Quelle est la valeur de $V(X)$ ?`, type: "short", answer: { type: "short", accepted: ["0.5", "1/2"] }, difficulty: 6 },
+  ],
+  "1re-variables-aleatoires-approf-s0": [
+    { title: r`Minimum de l'écart quadratique moyen`, prompt: r`Un dé équilibré à quatre faces est numéroté $1$, $2$, $3$, $4$. On note $X$ le numéro obtenu et on pose, pour tout réel $x$, $f(x) = E\bigl((X-x)^2\bigr)$. Quelle est la valeur minimale de $f$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 1.25 }, difficulty: 1 },
+    { title: r`Sommet de la parabole représentant $f$`, prompt: r`Pour une variable aléatoire $X$, on a obtenu $f(x) = E\bigl((X-x)^2\bigr) = (x+2)^2 + 7$ pour tout réel $x$. Quelles sont les coordonnées du sommet de la parabole représentant $f$ ?`, type: "qcm", options: [r`$(2\,;\,7)$`, r`$(-2\,;\,-7)$`, r`$(-2\,;\,7)$`, r`$(7\,;\,-2)$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Expression développée de la fonction $f$`, prompt: r`Soit $X$ une variable aléatoire finie telle que $E(X) = 4$ et $E(X^2) = 20$. Donner l'expression développée et réduite de $f(x) = E\bigl((X-x)^2\bigr)$.`, type: "expression", answer: { type: "expression", expected: "x^2-8*x+20", variable: "x" }, difficulty: 1 },
+    { title: r`Minimum de $f$ et écart type`, prompt: r`Soit $X$ une variable aléatoire finie d'écart type $\sigma(X) = 5$. On pose $f(x) = E\bigl((X-x)^2\bigr)$. Que vaut le minimum de $f$ sur $\mathbb{R}$ ?`, type: "short", answer: { type: "short", accepted: ["25"] }, difficulty: 1 },
+    { title: r`Calculer $f(3)$ pour une loi simple`, prompt: r`Une variable aléatoire $X$ prend les valeurs $0$, $1$ et $2$ avec les probabilités respectives $\dfrac{1}{4}$, $\dfrac{1}{2}$ et $\dfrac{1}{4}$. On pose $f(x) = E\bigl((X-x)^2\bigr)$. Calculer $f(3)$.`, type: "numeric", answer: { type: "numeric", value: 4.5 }, difficulty: 2 },
+    { title: r`Minimum de $f$ pour une loi à quatre valeurs`, prompt: r`Une variable aléatoire $X$ prend les valeurs $-1$, $0$, $1$, $2$ avec les probabilités respectives $0{,}1$, $0{,}3$, $0{,}4$, $0{,}2$. On pose $f(x) = E\bigl((X-x)^2\bigr)$. Quelle est la valeur minimale de $f$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$0{,}81$`, r`$0{,}9$`, r`$1{,}3$`, r`$0{,}49$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Forme canonique de $f$ avec espérance et variance`, prompt: r`Soit $X$ une variable aléatoire finie telle que $E(X) = -1$ et $V(X) = 4$. Donner l'expression de $f(x) = E\bigl((X-x)^2\bigr)$ sous la forme $(x-a)^2 + b$, où $a$ et $b$ sont des réels à préciser.`, type: "expression", answer: { type: "expression", expected: "(x+1)^2+4", variable: "x" }, difficulty: 2 },
+    { title: r`Analyser la fonction $f$ d'une loi uniforme`, prompt: r`Une variable aléatoire $X$ prend de façon équiprobable les valeurs $-2$, $0$, $2$ et $4$. On pose $f(x) = E\bigl((X-x)^2\bigr)$ pour tout réel $x$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f(x) = (x-1)^2+5$ pour tout réel $x$`, r`Le minimum de $f$ sur $\mathbb{R}$ vaut $6$`, r`$f(0) = 6$`, r`$f(x) = (x+1)^2+5$ pour tout réel $x$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Résoudre l'équation $f(x) = 6$`, prompt: r`Une variable aléatoire $X$ prend les valeurs $1$, $3$, $5$ avec les probabilités respectives $0{,}25$, $0{,}5$, $0{,}25$. On pose $f(x) = E\bigl((X-x)^2\bigr)$. Résoudre l'équation $f(x) = 6$ et donner la plus grande solution.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Définition de l'écart quadratique moyen`, prompt: r`Soit $X$ une variable aléatoire finie d'espérance $\mu$ et de variance $V(X)$, et $f(x) = E\bigl((X-x)^2\bigr)$. Pour tout réel $x$, l'écart quadratique moyen entre $X$ et le réel $x$ est égal à :`, type: "qcm", options: [r`$\lvert x-\mu \rvert+\sqrt{V(X)}$`, r`$(x-\mu)^2+V(X)$`, r`$\sqrt{(x-\mu)^2+V(X)}$`, r`$\sqrt{(x-\mu)^2}+V(X)$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Forme canonique d'un trinôme donné`, prompt: r`On considère une variable aléatoire finie $X$ telle que $f(x) = E\bigl((X-x)^2\bigr) = x^2 - 10x + 29$ pour tout réel $x$. Donner l'expression de $f(x)$ sous la forme $(x-a)^2 + b$, où $a$ et $b$ sont des réels.`, type: "expression", answer: { type: "expression", expected: "(x-5)^2+4", variable: "x" }, difficulty: 3 },
+    { title: r`Loi proportionnelle aux valeurs et minimum de $f$`, prompt: r`Une variable aléatoire $X$ prend les valeurs $1$, $2$, $3$, $4$ avec des probabilités respectivement proportionnelles à $1$, $3$, $3$, $1$. On pose $f(x) = E\bigl((X-x)^2\bigr)$. Quelle est la valeur minimale de $f$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 3 },
+    { title: r`Comparer deux paraboles de même axe`, prompt: r`Deux variables aléatoires finies $X$ et $Y$ vérifient $E(X) = E(Y) = 3$, $V(X) = 2$ et $V(Y) = 5$. On pose $f_X(x) = E\bigl((X-x)^2\bigr)$ et $f_Y(x) = E\bigl((Y-x)^2\bigr)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f_X(x) = (x-3)^2+2$ et $f_Y(x) = (x-3)^2+5$ pour tout réel $x$`, r`Pour tout réel $x$, $f_Y(x)-f_X(x)=3$`, r`Les paraboles représentant $f_X$ et $f_Y$ ont le même sommet`, r`Il existe un réel $x$ tel que $f_X(x)=f_Y(x)$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Somme des écarts quadratiques en $x$ et en $-x$`, prompt: r`Soit $X$ une variable aléatoire finie telle que $E(X) = 2$ et $V(X) = 3$. Pour tout réel $x$, on pose $g(x) = E\bigl((X-x)^2\bigr) + E\bigl((X+x)^2\bigr)$. Donner l'expression développée et réduite de $g(x)$.`, type: "expression", answer: { type: "expression", expected: "2*x^2+14", variable: "x" }, difficulty: 4 },
+    { title: r`Résoudre $f(x) \le 2V(X)$`, prompt: r`Soit $X$ une variable aléatoire finie d'espérance $\mu$ et de variance $V(X) > 0$, et $f(x) = E\bigl((X-x)^2\bigr)$. L'ensemble des réels $x$ tels que $f(x) \le 2V(X)$ est :`, type: "qcm", options: [r`$[\mu-V(X)\,;\,\mu+V(X)]$`, r`$[\mu-\sigma(X)\,;\,\mu+\sigma(X)]$`, r`$[\mu-2\sigma(X)\,;\,\mu+2\sigma(X)]$`, r`$\bigl[\mu-\dfrac{1}{2}\sigma(X)\,;\,\mu+\dfrac{1}{2}\sigma(X)\bigr]$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Dé à $n$ faces : minimum entier de $f$`, prompt: r`Un dé équilibré possède $n$ faces numérotées $1$, $2$, $\ldots$, $n$, où $n \ge 2$ est un entier. On note $X$ le numéro obtenu et $f(x) = E\bigl((X-x)^2\bigr)$. Déterminer la plus petite valeur de $n$ telle que le minimum de $f$ sur $\mathbb{R}$ soit un entier.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Variance maximale d'une loi à deux valeurs`, prompt: r`Soit $p \in [0\,;\,1]$. Une variable aléatoire $X$ prend la valeur $1$ avec la probabilité $p$ et la valeur $4$ avec la probabilité $1-p$. On note $m(p)$ le minimum sur $\mathbb{R}$ de $f(x) = E\bigl((X-x)^2\bigr)$. Quelle est la valeur maximale de $m(p)$ ? Donner la valeur exacte.`, type: "short", answer: { type: "short", accepted: ["9/4", "2,25"] }, difficulty: 5 },
+    { title: r`Affirmations sur $f$ pour une loi inconnue`, prompt: r`Soit $X$ une variable aléatoire finie telle que $E(X) = 2$ et $V(X) = 5$. On pose $f(x) = E\bigl((X-x)^2\bigr)$ pour tout réel $x$ et on note $\sigma(X)$ l'écart type de $X$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f(x) = x^2-4x+9$ pour tout réel $x$`, r`$f(0) = E(X^2) = 9$`, r`$\sqrt{f(2)} = \sigma(X)$`, r`Le minimum de $f$ est atteint en $x = 2$ et vaut $9$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Affirmation toujours vraie sur la fonction $f$`, prompt: r`Soit $X$ une variable aléatoire finie d'espérance $\mu$ et de variance $V(X)$, et $f(x) = E\bigl((X-x)^2\bigr)$ pour tout réel $x$. Parmi les affirmations suivantes, laquelle est vraie pour toute variable aléatoire finie $X$ ?`, type: "qcm", options: [r`Le minimum de $f$ sur $\mathbb{R}$ est égal à $E(X^2)$`, r`$f$ est décroissante sur $\mathbb{R}$`, r`Pour tout réel $x$, $\sqrt{f(x)} = \sigma(X)+\lvert x-\mu \rvert$`, r`Pour tout réel $x$, $f(x) \ge V(X)$, avec égalité si et seulement si $x = E(X)$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Retrouver $X$ à partir de valeurs de $f$`, prompt: r`Soit $X$ une variable aléatoire finie et $f(x) = E\bigl((X-x)^2\bigr)$ pour tout réel $x$. On sait que $f(2) = 10$ et $f(6) = 10$. 1. Justifier que $E(X) = 4$. 2. Déterminer $V(X)$ et l'expression développée de $f(x)$. 3. Résoudre l'équation $f(x) = 22$ et donner la solution différente de $0$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 6 },
+  ],
+  "1re-variables-aleatoires-approf-s1": [
+    { title: r`Lire espérance et variance sur une parabole`, prompt: r`Soit $X$ une variable aléatoire telle que, pour tout réel $x$, $E((X-x)^2) = (x-3)^2 + 5$. Que valent $E(X)$ et $V(X)$ ?`, type: "qcm", options: [r`$E(X)=3$ et $V(X)=5$`, r`$E(X)=-3$ et $V(X)=5$`, r`$E(X)=5$ et $V(X)=3$`, r`$E(X)=3$ et $V(X)=14$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Minimum de l'écart quadratique pour une loi à trois valeurs`, prompt: r`Une variable aléatoire $X$ prend les valeurs $1$, $4$ et $6$ avec les probabilités respectives $0{,}2$, $0{,}5$ et $0{,}3$. Quel est le minimum de la fonction $f(x)=E((X-x)^2)$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Vrai ou faux sur l'écart quadratique en 5`, prompt: r`Soit $X$ une variable aléatoire de variance $4$ et d'espérance $3$. Vrai ou faux : $E((X-5)^2)=8$ ? Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Propriétés de la fonction écart quadratique`, prompt: r`Soit $X$ une variable aléatoire admettant une espérance et une variance, et $f(x)=E((X-x)^2)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f(x)=V(X)+(x-E(X))^2$ pour tout réel $x$`, r`Le minimum de $f$ vaut $E(X)$`, r`$f$ atteint son minimum en $x=E(X)$`, r`$E((X-E(X))^2)=V(X)$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 1 },
+    { title: r`Minimum d'une fonction écart quadratique développée`, prompt: r`Soit $X$ une variable aléatoire telle que, pour tout réel $x$, $E((X-x)^2) = x^2 - 8x + 20$. Quel est le minimum de cette fonction et en quelle valeur de $x$ est-il atteint ?`, type: "qcm", options: [r`Le minimum vaut $20$, atteint en $x=0$.`, r`Le minimum vaut $16$, atteint en $x=4$.`, r`Le minimum vaut $4$, atteint en $x=-4$.`, r`Le minimum vaut $4$, atteint en $x=4$.`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Valeur minimale de l'écart quadratique moyen d'une série`, prompt: r`On considère la série statistique $(1\,;\,2\,;\,4\,;\,7\,;\,11)$. Pour tout réel $t$, on pose $g(t)=\dfrac{1}{5}\sum_{i=1}^{5}(x_i-t)^2$, où $x_1,\ldots,x_5$ désignent les cinq valeurs de la série. Quelle est la valeur minimale de $g(t)$ ?`, type: "numeric", answer: { type: "numeric", value: 13.2 }, difficulty: 2 },
+    { title: r`Écart quadratique d'une loi uniforme sur quatre entiers impairs`, prompt: r`On tire au hasard, de façon équiprobable, un nombre dans l'ensemble $\{1\,;\,3\,;\,5\,;\,7\}$. Soit $X$ le nombre obtenu. Donner l'expression développée et réduite de $f(x)=E((X-x)^2)$.`, type: "expression", answer: { type: "expression", expected: "x^2-8*x+21", variable: "x" }, difficulty: 2 },
+    { title: r`Minimum de l'écart quadratique après transformation affine`, prompt: r`Soit $X$ une variable aléatoire d'espérance $4$ et de variance $9$. On pose $Y=3-2X$. Quel est le minimum de la fonction $x \mapsto E((Y-x)^2)$ ?`, type: "qcm", options: [r`$18$`, r`$36$`, r`$9$`, r`$-5$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Retrouver la variance de X à partir de celle de Y`, prompt: r`Soit $X$ une variable aléatoire et $Y=2X-1$. On sait que $E(Y)=3$ et que $E((Y-7)^2)=20$. Quelle est la variance de $X$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Fonction écart quadratique d'une transformée affine`, prompt: r`Soit $X$ une variable aléatoire d'espérance $2$ et de variance $5$. On pose $Y=-2X+3$. Donner l'expression développée et réduite de $f_Y(x)=E((Y-x)^2)$.`, type: "expression", answer: { type: "expression", expected: "x^2+2*x+21", variable: "x" }, difficulty: 3 },
+    { title: r`Comparer deux variances à partir des fonctions écarts quadratiques`, prompt: r`Deux variables aléatoires $X$ et $Y$ ont pour fonctions écarts quadratiques respectives $f_X(x)=x^2-6x+11$ et $f_Y(x)=x^2-10x+30$. Sans déterminer leurs lois, indiquer laquelle des deux variables possède la plus grande variance. Répondre par $X$ ou par $Y$.`, type: "short", answer: { type: "short", accepted: ["Y", "la variable Y", "variable Y"] }, difficulty: 3 },
+    { title: r`Propriétés de la parabole d'une transformée affine`, prompt: r`Soit $X$ une variable aléatoire d'espérance $\mu$ et de variance $V$, et soit $Y=aX+b$ avec $a\neq 0$. On note $f_X(x)=E((X-x)^2)$ et $f_Y(x)=E((Y-x)^2)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le sommet de la parabole de $f_Y$ a pour coordonnées $(a\mu+b\,;\,a^2V)$.`, r`Pour tout réel $x$, $f_Y(x)=a^2\,f_X\Bigl(\dfrac{x-b}{a}\Bigr)$.`, r`Pour tout réel $x$, $f_Y(x)=a\,f_X\Bigl(\dfrac{x-b}{a}\Bigr)$.`, r`Si $a<0$, alors $V(Y)<0$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Retrouver le minimum à partir de deux valeurs de l'écart quadratique`, prompt: r`Soit $X$ une variable aléatoire admettant une variance. On sait que $E((X-1)^2)=10$ et que $E((X-4)^2)=7$. Quelle est la valeur minimale de la fonction $x \mapsto E((X-x)^2)$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
+    { title: r`Variance maximale d'une variable à deux valeurs`, prompt: r`Soit $p\in\,]0\,;\,1[$. Une variable aléatoire $X$ prend la valeur $10$ avec la probabilité $p$ et la valeur $0$ avec la probabilité $1-p$. Quelle est la valeur maximale de la variance de $X$ lorsque $p$ varie dans $]0\,;\,1[$ ?`, type: "qcm", options: [r`$100$`, r`$50$`, r`$25$`, r`$10$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Nouvelle variance après ajout d'une valeur à une série`, prompt: r`Une série statistique comporte $5$ valeurs. Sa moyenne vaut $10$ et sa variance vaut $6$. On ajoute à cette série une sixième valeur égale à $16$. Quelle est la variance de la nouvelle série de $6$ valeurs ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 4 },
+    { title: r`Retrouver la loi d'une variable à deux valeurs`, prompt: r`Une variable aléatoire $X$ ne prend que les valeurs $0$ et $10$. On sait que $E((X-1)^2)=25$ et que $E((X-4)^2)=22$. Quelle est la probabilité $P(X=10)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.3 }, difficulty: 4 },
+    { title: r`Minimiser le maximum de deux écarts quadratiques`, prompt: r`Deux variables aléatoires $X$ et $Y$ ont pour fonctions écarts quadratiques $f_X(x)=(x-1)^2+4$ et $f_Y(x)=(x-5)^2+4$. Pour chaque réel $x$, on pose $M(x)=\max\bigl(f_X(x)\,;\,f_Y(x)\bigr)$. Quelle est la valeur minimale de $M(x)$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 5 },
+    { title: r`Minimiser la somme de deux écarts quadratiques sous contrainte`, prompt: r`Soit $X$ une variable aléatoire d'espérance $4$ et de variance $9$, et $f(x)=E((X-x)^2)$. Pour tous réels $a$ et $b$ tels que $a+b=10$, on pose $S(a,b)=f(a)+f(b)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$S(a,b)=18+(a-4)^2+(b-4)^2$.`, r`Le minimum de $S$ sous la contrainte $a+b=10$ vaut $18$.`, r`Ce minimum est atteint pour $a=b=5$.`, r`Ce minimum vaut $20$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 5 },
+    { title: r`Deux formules d'un jeu : écarts quadratiques minimaux comparés`, prompt: r`Un jeu propose deux formules. Avec la formule A, le gain $X$, en euros, suit la loi : $P(X=0)=0{,}3$, $P(X=4)=0{,}5$, $P(X=10)=0{,}2$. Avec la formule B, le gain est $Y=2X-5$. Pour une variable $Z$, on note $f_Z(x)=E((Z-x)^2)$. 1. Calculer $E(X)$ et $V(X)$, puis donner l'expression développée réduite de $f_X(x)$. 2. Déterminer $E(Y)$ et $V(Y)$, puis donner l'expression développée réduite de $f_Y(x)$. 3. De combien le minimum de $f_Y$ dépasse-t-il le minimum de $f_X$ ?`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 6 },
+    { title: r`Du relevé en degrés Celsius à l'écart quadratique en degrés Fahrenheit`, prompt: r`Un relevé donne les températures, en degrés Celsius, $11$, $13$, $17$, $19$. Pour une série de $N$ valeurs, on pose $g(t)=\dfrac{1}{N}\sum_{i=1}^{N}(x_i-t)^2$. 1. Calculer la moyenne $\bar{x}$ et la variance $V$ de cette série, puis l'expression de $g(t)$. 2. Chaque température est convertie en degrés Fahrenheit : $y_i=1{,}8\,x_i+32$. Soit $Y$ la variable aléatoire uniforme sur les valeurs $y_i$ et $f_Y(x)=E((Y-x)^2)$. Exprimer $f_Y(x)$ en fonction de $g$, puis donner l'expression développée et réduite de $f_Y(x)$.`, type: "expression", answer: { type: "expression", expected: "x^2-118*x+3513.4", variable: "x" }, difficulty: 6 },
+  ],
+  "1re-variables-aleatoires-approf-s2": [
+    { title: r`Variance d'une somme de variables indépendantes`, prompt: r`Soient $X$ et $Y$ deux variables aléatoires indépendantes telles que $V(X) = 4$ et $V(Y) = 9$. Que vaut $V(X+Y)$ ?`, type: "qcm", options: [r`$5$`, r`$13$`, r`$25$`, r`$36$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Somme de deux indicateurs indépendants`, prompt: r`Soient $X$ et $Y$ deux variables aléatoires indépendantes, $X$ suivant la loi de Bernoulli de paramètre $0{,}3$ et $Y$ la loi de Bernoulli de paramètre $0{,}5$. Calculer $V(X+Y)$.`, type: "numeric", answer: { type: "numeric", value: 0.46 }, difficulty: 1 },
+    { title: r`Indépendance nécessaire pour additionner les variances`, prompt: r`Vrai ou faux : pour toutes variables aléatoires $X$ et $Y$, on a $V(X+Y) = V(X) + V(Y)$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Espérance d'un produit de variables indépendantes`, prompt: r`Soient $X$ et $Y$ deux variables aléatoires indépendantes telles que $E(X) = 2{,}5$ et $E(Y) = 4$. Que vaut $E(XY)$ ?`, type: "qcm", options: [r`$6{,}5$`, r`$6{,}25$`, r`$10$`, r`$1{,}6$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Écart type d'une somme de deux variables indépendantes`, prompt: r`Soient $X$ et $Y$ deux variables aléatoires indépendantes telles que $\sigma(X) = 2$ et $\sigma(Y) = 3$. Que vaut $\sigma(X+Y)$ ?`, type: "qcm", options: [r`$5$`, r`$\sqrt{5}$`, r`$13$`, r`$\sqrt{13}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Variance de la somme de trois erreurs indépendantes`, prompt: r`Un relevé topographique cumule trois erreurs $X$, $Y$ et $Z$ supposées indépendantes, de variances respectives $V(X) = 2$, $V(Y) = 3$ et $V(Z) = 5$. Quelle est la variance $V(S)$ de l'erreur totale $S = X + Y + Z$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
+    { title: r`Linéarité de l'espérance et additivité de la variance`, prompt: r`Parmi les quatre affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$E(X+Y) = E(X)+E(Y)$ pour tous $X$ et $Y$`, r`$V(X+Y) = V(X)+V(Y)$ pour tous $X$ et $Y$`, r`$E(XY) = E(X)E(Y)$ si $X$ et $Y$ sont indépendantes`, r`$V(X-Y) = V(X)-V(Y)$ si $X$ et $Y$ sont indépendantes`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Nombre de faces obtenues avec une pièce truquée`, prompt: r`On lance quatre fois de suite une pièce truquée pour laquelle la probabilité d'obtenir « face » est $0{,}3$. Les lancers sont indépendants. On note $X$ le nombre de « face » obtenus à l'issue des quatre lancers. Calculer $V(X)$.`, type: "numeric", answer: { type: "numeric", value: 0.84 }, difficulty: 2 },
+    { title: r`Variance d'une différence de variables indépendantes`, prompt: r`Soient $X$ et $Y$ deux variables aléatoires indépendantes telles que $V(X) = 8$ et $V(Y) = 3$. Que vaut $V(X-Y)$ ?`, type: "qcm", options: [r`$11$`, r`$5$`, r`$\sqrt{11}$`, r`$(\sqrt{8}-\sqrt{3})^2$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Loi conjointe et indépendance de deux indicateurs`, prompt: r`Deux variables aléatoires $X$ et $Y$, à valeurs dans $\{0\,;\,1\}$, ont la loi conjointe suivante : $P(X=0 \text{ et } Y=0) = 0{,}45$, $P(X=0 \text{ et } Y=1) = 0{,}15$, $P(X=1 \text{ et } Y=0) = 0{,}30$ et $P(X=1 \text{ et } Y=1) = 0{,}10$. Montrer que $X$ et $Y$ sont indépendantes, puis calculer $V(X+Y)$.`, type: "numeric", answer: { type: "numeric", value: 0.4275, tolerance: 0.00005 }, difficulty: 3 },
+    { title: r`Boules rouges tirées avec remise`, prompt: r`Une urne contient cinq boules rouges et trois boules blanches, indiscernables au toucher. On effectue quatre tirages successifs avec remise et on note $X$ le nombre de boules rouges obtenues. Calculer $V(X)$.`, type: "numeric", answer: { type: "numeric", value: 0.9375, tolerance: 0.00005 }, difficulty: 3 },
+    { title: r`Variance d'une combinaison linéaire avec paramètre`, prompt: r`Soient $X$ et $Y$ deux variables aléatoires indépendantes telles que $V(X) = 4t^2$ et $V(Y) = t^2$, où $t$ est un réel. Exprimer $V(2X - Y)$ en fonction de $t$.`, type: "expression", answer: { type: "expression", expected: "17*t^2", variable: "t" }, difficulty: 3 },
+    { title: r`Loi conjointe sans indépendance : variance de la somme`, prompt: r`Deux variables aléatoires $X$ et $Y$, à valeurs dans $\{0\,;\,1\}$, ont la loi conjointe suivante : $P(X=0 \text{ et } Y=0) = 0{,}1$, $P(X=0 \text{ et } Y=1) = 0{,}2$, $P(X=1 \text{ et } Y=0) = 0{,}3$ et $P(X=1 \text{ et } Y=1) = 0{,}4$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$X$ et $Y$ sont indépendantes.`, r`$V(X+Y) = 0{,}41$.`, r`$V(X) + V(Y) = 0{,}45$.`, r`$E(XY) = 0{,}42$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
+    { title: r`Écart entre $E(X^2)$ et le carré de $E(X)$ pour un dé à quatre faces`, prompt: r`On lance un dé équilibré à quatre faces numérotées $1$, $2$, $3$, $4$ et on note $X$ le numéro obtenu. Calculer $E(X^2)$ et $(E(X))^2$, puis donner la valeur de l'écart $E(X^2) - (E(X))^2$.`, type: "numeric", answer: { type: "numeric", value: 1.25 }, difficulty: 4 },
+    { title: r`Gain total sur dix manches indépendantes`, prompt: r`À chaque manche d'un jeu, un joueur gagne $1$ € avec la probabilité $\frac{2}{3}$ et perd $2$ € avec la probabilité $\frac{1}{3}$. Il joue $10$ manches indépendantes et note $G$ son gain total, somme de ses gains algébriques. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$E(G) = 0$`, r`$V(G) = 20$`, r`$V(G) = 2$`, r`$\sigma(G) = 2\sqrt{5}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Variance de la fréquence observée sur cent prélèvements`, prompt: r`Dans une population, un caractère est présent avec la probabilité $p = 0{,}25$. On prélève $100$ individus au hasard, de façon indépendante, et on note $S$ le nombre d'individus présentant ce caractère, puis $F = \frac{S}{100}$ la fréquence observée. Quelle est la variance de $F$ ?`, type: "qcm", options: [r`$18{,}75$`, r`$0{,}1875$`, r`$0{,}001875$`, r`$0{,}043301\ldots$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Variance de la somme de deux lois uniformes sur les entiers de 1 à n`, prompt: r`Soit $n$ un entier tel que $n \ge 2$. Deux variables aléatoires $X$ et $Y$, indépendantes, suivent chacune la loi uniforme sur $\{1\,;\,2\,;\,\dots\,;\,n\}$ : chaque entier de cet ensemble a la probabilité $\frac{1}{n}$. Exprimer $V(X+Y)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "(n^2-1)/6", variable: "n" }, difficulty: 5 },
+    { title: r`Variance du produit de deux variables indépendantes`, prompt: r`Soient $X$ et $Y$ deux variables aléatoires indépendantes telles que $E(X) = 1$, $V(X) = 2$, $E(Y) = 2$ et $V(Y) = 3$. Calculer $V(XY)$.`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 5 },
+    { title: r`Variance du score à un QCM de trois questions`, prompt: r`Un candidat répond au hasard à un QCM de trois questions indépendantes. Pour chaque question, une seule des quatre propositions est correcte. Chaque bonne réponse rapporte $3$ points et chaque mauvaise réponse enlève $1$ point. On note $S$ le score final du candidat. Calculer $V(S)$.`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 6 },
+    { title: r`Variance du total des pourboires de vingt livraisons`, prompt: r`Un livreur effectue $20$ livraisons indépendantes. Pour chaque livraison, le pourboire reçu, en euros, est une variable aléatoire prenant les valeurs $0$, $2$ et $5$ avec les probabilités respectives $0{,}5$, $0{,}3$ et $0{,}2$. On note $T$ le montant total des pourboires. Calculer $V(T)$.`, type: "numeric", answer: { type: "numeric", value: 72.8 }, difficulty: 6 },
+  ],
+  "1re-variables-aleatoires-approf-s3": [
+    { title: r`Espérance de la somme de 50 lancers de dé`, prompt: r`On lance $50$ fois de suite un dé équilibré et on note $S$ la somme des $50$ résultats obtenus. Quelle est l'espérance $E(S)$ ?`, type: "qcm", options: [r`$350$`, r`$87{,}5$`, r`$175$`, r`$3{,}5$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Variance du nombre de Pile sur 80 lancers`, prompt: r`On lance $80$ fois une pièce de monnaie équilibrée. On note $N$ le nombre de fois où la pièce tombe sur Pile. Quelle est la variance $V(N)$ ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 1 },
+    { title: r`Écart type de la somme : vrai ou faux`, prompt: r`Vrai ou faux : lorsqu'on répète $n$ fois une même expérience de façon indépendante, l'écart type de la somme $S_n$ est égal à $n$ fois l'écart type d'une seule répétition. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Dispersion relative de la somme de n expériences`, prompt: r`On répète $n$ fois, de façon indépendante, une expérience dont la variable associée a pour espérance $\mu > 0$ et pour écart type $\sigma$. La dispersion relative de la somme $S_n$, définie par $\dfrac{\sigma(S_n)}{E(S_n)}$, est égale à :`, type: "qcm", options: [r`$\dfrac{\sigma}{\mu}$`, r`$\dfrac{\sqrt{n}\,\sigma}{\mu}$`, r`$\dfrac{n\sigma}{\mu}$`, r`$\dfrac{\sigma}{\mu\sqrt{n}}$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Écart type de la somme de 60 lancers de dé`, prompt: r`On lance $60$ fois un dé équilibré et on note $S$ la somme des résultats. Calculer l'écart type $\sigma(S)$, arrondi au centième.`, type: "numeric", answer: { type: "numeric", value: 13.23, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Propriétés de la somme de n variables indépendantes`, prompt: r`Soient $X_1, \dots, X_n$ des variables aléatoires indépendantes, de même loi, d'espérance $\mu > 0$ et de variance $V$. On pose $S_n = X_1 + \dots + X_n$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$E(S_n)$ croît linéairement avec $n$`, r`$\sigma(S_n)$ croît proportionnellement à $n$`, r`Si $\mu > 0$, la dispersion relative $\dfrac{\sigma(S_n)}{E(S_n)}$ tend vers $0$ quand $n$ tend vers l'infini`, r`$V(S_n) = n^2 V$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Écart type du coût d'un contrat d'assurance`, prompt: r`Une compagnie d'assurance couvre des contrats indépendants. Pour chaque contrat, le coût est de $500$ € avec la probabilité $0{,}02$, et nul sinon. Quelle est l'écart type $\sigma$ du coût d'un contrat, en euros ?`, type: "numeric", answer: { type: "numeric", value: 70 }, difficulty: 2 },
+    { title: r`Minimum de la fonction x ↦ E((X − x)²)`, prompt: r`Soit $X$ une variable aléatoire d'espérance $3$ et d'écart type $2$. On pose $f(x) = E\bigl((X - x)^2\bigr)$ pour tout réel $x$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Le minimum de $f$ est $2$, atteint en $x = 3$`, r`Le minimum de $f$ est $4$, atteint en $x = 3$`, r`Le minimum de $f$ est $4$, atteint en $x = 2$`, r`Le minimum de $f$ est $0$, atteint en $x = 3$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Écart type du nombre de six sur 1800 lancers`, prompt: r`On lance $1800$ fois un dé équilibré. On note $N$ le nombre de fois où l'on obtient un $6$. Calculer l'écart type $\sigma(N)$, arrondi au centième.`, type: "numeric", answer: { type: "numeric", value: 15.81, tolerance: 0.005 }, difficulty: 3 },
+    { title: r`Écart type de S_n exprimé en fonction de n`, prompt: r`Une expérience aléatoire donne le résultat $X$ suivant : $X = 3$ avec la probabilité $\dfrac{1}{3}$, et $X = 0$ avec la probabilité $\dfrac{2}{3}$. On répète cette expérience $n$ fois de façon indépendante ($n \ge 1$) et on note $S_n = X_1 + \dots + X_n$ la somme des résultats. Donner l'expression de $\sigma(S_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "sqrt(2*n)", variable: "n" }, difficulty: 3 },
+    { title: r`Majoration de Bienaymé-Tchebychev pour 100 dés`, prompt: r`On lance $100$ fois un dé équilibré et on note $S$ la somme des résultats. En utilisant l'inégalité de Bienaymé-Tchebychev, majorer la probabilité $P\bigl(\lvert S - 350 \rvert \ge 30\bigr)$. Donner ce majorant arrondi au millième.`, type: "numeric", answer: { type: "numeric", value: 0.324, tolerance: 0.0005 }, difficulty: 3 },
+    { title: r`Variance d'une somme : indépendance et pièges`, prompt: r`Parmi les affirmations suivantes sur des variables aléatoires $X$ et $Y$, lesquelles sont vraies ?`, type: "multi", options: [r`Pour toutes variables $X$ et $Y$, $V(X+Y)=V(X)+V(Y)$`, r`Si $X$ et $Y$ sont indépendantes, $V(X+Y)=V(X)+V(Y)$`, r`La variance d'une variable aléatoire est toujours positive ou nulle`, r`Si $X$ et $Y$ sont indépendantes, $\sigma(X+Y)=\sigma(X)+\sigma(Y)$`], answer: { type: "multi", correct: [1, 2] }, difficulty: 3 },
+    { title: r`Variance du gain total sur 100 parties`, prompt: r`Un joueur mise $2$ € puis lance un dé équilibré. S'il obtient un $6$, il reçoit $12$ € ; sinon, il ne reçoit rien. On note $X$ son gain net (recette moins mise) pour une partie, puis $S$ son gain total après $100$ parties indépendantes. Calculer la variance $V(S)$.`, type: "numeric", answer: { type: "numeric", value: 2000 }, difficulty: 4 },
+    { title: r`Expression développée de x ↦ E((X − x)²)`, prompt: r`Soit $X$ la variable aléatoire égale à $200$ avec la probabilité $0{,}02$, et à $0$ sinon. Pour tout réel $x$, on pose $f(x) = E\bigl((X - x)^2\bigr)$. Donner l'expression développée et réduite de $f(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^2-8*x+800", variable: "x" }, difficulty: 4 },
+    { title: r`Nombre de contrats pour une dispersion relative de 5 %`, prompt: r`Une compagnie d'assurance couvre $n$ contrats indépendants et de même loi. Pour chaque contrat, le coût est de $400$ € avec la probabilité $0{,}05$, et nul sinon. Soit $S_n$ le coût total. Déterminer le plus petit entier $n$ tel que la dispersion relative $\dfrac{\sigma(S_n)}{E(S_n)}$ soit inférieure ou égale à $0{,}05$.`, type: "numeric", answer: { type: "numeric", value: 7600 }, difficulty: 4 },
+    { title: r`Comparer deux formules de jeu sur 100 parties`, prompt: r`Un jeu propose deux formules, répétées $100$ fois de façon indépendante. Formule A : un gain certain de $2$ € par partie. Formule B : un gain de $10$ € avec la probabilité $0{,}2$, et $0$ € sinon. On note $S_A$ et $S_B$ les gains totaux. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$\sigma(S_B) = 40$ et $E(S_B) = 200$`, r`$E(S_A) > E(S_B)$`, r`$\sigma(S_A) = \sigma(S_B)$`, r`$\sigma(S_B) = 400$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Seuil de Bienaymé-Tchebychev pour n lancers de dé`, prompt: r`On lance $n$ fois un dé équilibré et on note $S_n$ la somme des résultats. Déterminer le plus petit entier $n$ tel que l'inégalité de Bienaymé-Tchebychev permette d'affirmer que $P\bigl(\lvert S_n - 3{,}5n \rvert \ge 0{,}5n\bigr) \le 0{,}05$.`, type: "numeric", answer: { type: "numeric", value: 234 }, difficulty: 5 },
+    { title: r`Nombre minimal de parties pour concentrer le gain total`, prompt: r`On lance un dé équilibré. Le joueur reçoit $12$ € s'il obtient $6$, $3$ € s'il obtient $4$ ou $5$, et rien sinon. Il répète $n$ parties indépendantes et note $S_n$ son gain total. Déterminer le plus petit entier $n$ tel que la dispersion relative $\dfrac{\sigma(S_n)}{E(S_n)}$ soit inférieure ou égale à $0{,}05$.`, type: "numeric", answer: { type: "numeric", value: 800 }, difficulty: 5 },
+    { title: r`Tirages avec remise : espérance, variance et dispersion`, prompt: r`Une urne contient $2$ boules rouges et $3$ boules bleues. On tire une boule au hasard, on note sa couleur, puis on la remet dans l'urne. On répète l'opération $150$ fois et on note $N$ le nombre de boules rouges obtenues. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$E(N) = 60$`, r`$V(N) = 36$`, r`$\sigma(N) = 150\sqrt{0{,}24}$`, r`La dispersion relative de $N$ vaut $0{,}1$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Dispersion relative d'un portefeuille de 10 000 contrats`, prompt: r`Une compagnie d'assurance couvre $10\,000$ contrats indépendants et de même loi. Pour chaque contrat, le coût est de $800$ € avec la probabilité $0{,}02$, et nul sinon. Soit $S$ le coût total. Calculer la dispersion relative $\dfrac{\sigma(S)}{E(S)}$, exprimée en pourcentage.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 6 },
   ],
   "1re-variables-aleatoires-p11-s0": [
     { title: r`Retrouver une probabilité manquante`, prompt: r`La loi d'une variable aléatoire $X$ donne $P(X=1)=0{,}2$, $P(X=3)=0{,}5$ et $P(X=5)=p$. Que vaut $100p$ ?`, type: "numeric", answer: { type: "numeric", value: 30 }, difficulty: 1 },
@@ -3175,6 +3307,272 @@ Pour un dé équilibré, $E(X)=\frac{1+2+3+4+5+6}{6}=3{,}5$. Or $\frac{13}{3}\ap
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « La somme des probabilités des six faces vaut bien $1$. », la proposition B : « $E(X)=\dfrac{13}{3}$. » et la proposition D : « L'espérance de $X$ est strictement supérieure à celle d'un dé équilibré. ».`,
   ],
+  "1re-variables-aleatoires-linearite-s1": [
+    r`**Étape 1 — Identifier la transformation affine.**
+On cherche l'espérance de $2X + 3$, qui est de la forme $aX + b$ avec $a = 2$ et $b = 3$. La linéarité de l'espérance donne
+$$E(2X + 3) = 2\,E(X) + 3.$$
+
+**Étape 2 — Remplacer $E(X)$ par sa valeur.**
+Comme $E(X) = 5$,
+$$E(2X + 3) = 2 \times 5 + 3 = 10 + 3 = 13.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($10$) oublie la constante $+3$ ; C ($16$) calcule $2 \times (5 + 3)$, en multipliant aussi la constante ; D ($8$) additionne simplement $5 + 3$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $13$ ».`,
+    r`**Étape 1 — Calculer l'espérance du dé.**
+Le dé est équilibré : chaque face a pour probabilité $\frac{1}{6}$. Ainsi
+$$E(X) = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = \frac{21}{6} = \frac{7}{2}.$$
+
+**Étape 2 — Appliquer la linéarité.**
+Pour tous réels $a$ et $b$, $E(aX + b) = a\,E(X) + b$. Avec $a = 4$ et $b = -3$ :
+$$E(4X - 3) = 4 \times \frac{7}{2} - 3 = 14 - 3 = 11.$$
+
+**Étape 3 — Contrôler la cohérence.**
+$X$ est compris entre $1$ et $6$, donc $4X - 3$ est compris entre $1$ et $21$. La valeur $11$ appartient bien à cet intervalle.
+
+> **Conclusion.** On a $E(4X - 3) = \boxed{11}$.`,
+    r`**Étape 1 — Rappeler le théorème de linéarité.**
+Pour deux variables aléatoires $X$ et $Y$ définies sur le même univers fini, qu'elles soient indépendantes ou non,
+$$E(X + Y) = E(X) + E(Y).$$
+
+**Étape 2 — Comprendre pourquoi l'indépendance est inutile.**
+Dans la démonstration, on regroupe les issues selon les valeurs de $X$ puis de $Y$ : $P(X = x_i) = \sum_{j} p_{ij}$ et $P(Y = y_j) = \sum_{i} p_{ij}$. La double somme se sépare en $E(X) + E(Y)$ sans jamais utiliser $p_{ij} = P(X = x_i)\,P(Y = y_j)$.
+
+**Étape 3 — Conclure.**
+L'égalité vaut donc pour toutes variables $X$ et $Y$ : l'affirmation est vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Reconnaître une transformation affine.**
+La variable $4X - 6$ s'écrit $aX + b$ avec $a = 4$ et $b = -6$. La linéarité de l'espérance s'applique pour tous réels $a$ et $b$ :
+$$E(4X - 6) = 4\,E(X) - 6.$$
+
+**Étape 2 — Remplacer $E(X)$ par $m$.**
+Par hypothèse, $E(X) = m$. En remplaçant dans l'égalité précédente :
+$$E(4X - 6) = 4m - 6.$$
+
+**Étape 3 — Vérifier sur un exemple.**
+Si $m = 10$, alors $E(4X - 6) = 4 \times 10 - 6 = 34$, ce que donne aussi la formule $4m - 6$.
+
+> **Conclusion.** On a $E(4X - 6) = \boxed{4m - 6}$.`,
+    r`**Étape 1 — Décomposer la combinaison linéaire.**
+On utilise $E(aX + bY + c) = a\,E(X) + b\,E(Y) + c$, qui découle de $E(U + V) = E(U) + E(V)$ et $E(aU) = a\,E(U)$. Ici $a = 3$, $b = -2$ et $c = 4$ :
+$$E(3X - 2Y + 4) = 3\,E(X) - 2\,E(Y) + 4.$$
+
+**Étape 2 — Remplacer par les valeurs données.**
+Avec $E(X) = 2$ et $E(Y) = -3$ :
+$$3 \times 2 - 2 \times (-3) + 4 = 6 + 6 + 4 = 16.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($12$) oublie la constante $+4$ ; B ($4$) se trompe de signe sur $-2E(Y)$ en écrivant $6 - 6 + 4$ ; C ($8$) retranche $4$ au lieu de l'ajouter.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $16$ ».`,
+    r`**Étape 1 — Calculer $E(X)$.**
+Le dé est équilibré, donc
+$$E(X) = \frac{1 + 2 + 3 + 4 + 5 + 6}{6} = \frac{7}{2} = 3.5.$$
+
+**Étape 2 — Calculer $E(Y)$ par linéarité.**
+Comme $Y = 2X + 1$,
+$$E(Y) = 2\,E(X) + 1 = 2 \times 3.5 + 1 = 8.$$
+
+**Étape 3 — Calculer $E(Z)$ par linéarité.**
+Comme $Z = 3Y - X$,
+$$E(Z) = 3\,E(Y) - E(X) = 3 \times 8 - 3.5 = 24 - 3.5 = 20.5.$$
+
+**Étape 4 — Vérifier.**
+En remplaçant directement $Y = 2X + 1$, on obtient $Z = 3(2X + 1) - X = 5X + 3$, donc $E(Z) = 5 \times 3.5 + 3 = 20.5$. Les deux méthodes concordent.
+
+> **Conclusion.** On obtient $E(Z) = \boxed{20.5}$.`,
+    r`**Étape 1 — Valider A et D.**
+L'égalité $E(X + Y) = E(X) + E(Y)$ est la linéarité de l'espérance, vraie sur un même univers fini : A est vraie. Et $E(3X - 1) = 3\,E(X) - 1$ est le cas $a = 3$, $b = -1$ de $E(aX + b) = a\,E(X) + b$ : D est vraie.
+
+**Étape 2 — Réfuter B.**
+La linéarité régit les sommes et le produit par une constante, pas le produit de deux variables : en général $E(XY) \neq E(X)\,E(Y)$. B est fausse.
+
+**Étape 3 — Réfuter C.**
+L'indépendance n'est jamais nécessaire pour écrire $E(X + Y) = E(X) + E(Y)$ : C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $E(X + Y) = E(X) + E(Y)$ » et la proposition D : « $E(3X - 1) = 3E(X) - 1$ ».`,
+    r`**Étape 1 — Traduire le nouveau gain.**
+Le nouveau gain est $G' = 3G - 4$, transformation affine de $G$ avec $a = 3$ et $b = -4$. Par linéarité,
+$$E(G') = E(3G - 4) = 3\,E(G) - 4.$$
+
+**Étape 2 — Calculer l'espérance.**
+Comme $E(G) = 4$,
+$$E(G') = 3 \times 4 - 4 = 12 - 4 = 8.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($12$) oublie de retrancher $4$ ; B ($16$) ajoute $4$ au lieu de le retrancher ; D ($4$) suppose à tort que l'espérance est inchangée.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $8$ ».`,
+    r`**Étape 1 — Écrire l'équation vérifiée par $E(X)$.**
+Par linéarité, $E(2X + 5) = 2\,E(X) + 5$. L'énoncé donne donc
+$$2\,E(X) + 5 = 13.$$
+
+**Étape 2 — Résoudre l'équation.**
+On retranche $5$ aux deux membres : $2\,E(X) = 8$. Puis on divise par $2$ :
+$$E(X) = \frac{8}{2} = 4.$$
+
+**Étape 3 — Vérifier et éliminer les distracteurs.**
+On contrôle : $2 \times 4 + 5 = 13$. B ($6.5$) divise $13$ par $2$ sans retrancher $5$ ; C ($9$) ajoute $5$ au lieu de le retrancher ; D ($31$) calcule $2 \times 13 + 5$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $4$ ».`,
+    r`**Étape 1 — Développer l'espérance par linéarité.**
+On applique $E(aX + bY + c) = a\,E(X) + b\,E(Y) + c$ avec $E(X) = E(Y) = m$ :
+$$E(X + 2Y - 3) = E(X) + 2\,E(Y) - 3 = m + 2m - 3 = 3m - 3.$$
+
+**Étape 2 — Résoudre l'équation.**
+L'énoncé donne $E(X + 2Y - 3) = 12$, donc
+$$3m - 3 = 12 \iff 3m = 15 \iff m = 5.$$
+
+**Étape 3 — Vérifier.**
+Si $m = 5$, alors $E(X) = E(Y) = 5$ et $E(X + 2Y - 3) = 5 + 2 \times 5 - 3 = 12$, ce qui correspond bien à l'énoncé.
+
+> **Conclusion.** On obtient $m = \boxed{5}$.`,
+    r`**Étape 1 — Interpréter $p_{ij}$.**
+$p_{ij} = P(X = x_i \text{ et } Y = y_j)$. Pour $x_i$ fixé, les événements « $X = x_i$ et $Y = y_j$ », pour $j$ de $1$ à $s$, sont incompatibles et leur réunion est l'événement « $X = x_i$ ».
+
+**Étape 2 — Sommer sur le bon indice.**
+En additionnant sur $j$ :
+$$\sum_{j=1}^{s} p_{ij} = P(X = x_i).$$
+C'est cette égalité qui permet de séparer la double somme en $E(X) + E(Y)$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A garde l'indice $j$ à droite ; B somme sur $i$ en gardant $x_i$ ; D confond $P(X = x_i)$ et $p_{ij}$. Seule C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\sum_{j=1}^{s} p_{ij} = P(X = x_i)$ ».`,
+    r`**Étape 1 — Exprimer $E(Y)$ en fonction de $m$.**
+Comme $Y = 3X + 2$ et $E(X) = m$ :
+$$E(Y) = 3\,E(X) + 2 = 3m + 2.$$
+
+**Étape 2 — Exprimer $E(Z)$ par linéarité.**
+La variable $Z = 4Y - X + 1$ est une combinaison linéaire de $Y$, de $X$ et d'une constante, donc
+$$E(Z) = 4\,E(Y) - E(X) + 1.$$
+
+**Étape 3 — Remplacer et réduire.**
+$$E(Z) = 4(3m + 2) - m + 1 = 12m + 8 - m + 1 = 11m + 9.$$
+
+**Étape 4 — Vérifier.**
+Pour $m = 0$ : $E(Y) = 2$ et $E(Z) = 4 \times 2 - 0 + 1 = 9$, ce que donne aussi $11 \times 0 + 9 = 9$.
+
+> **Conclusion.** On obtient $E(Z) = \boxed{11m + 9}$.`,
+    r`**Étape 1 — Calculer l'espérance de la somme.**
+Par linéarité, l'espérance d'une somme est la somme des espérances, même si les variables ne sont pas indépendantes :
+$$E(X_1 + \dots + X_8) = E(X_1) + \dots + E(X_8) = 8 \times 4.5 = 36.$$
+
+**Étape 2 — Calculer $E(M)$.**
+Comme $M = \frac{1}{8}(X_1 + \dots + X_8)$,
+$$E(M) = \frac{1}{8}\,E(X_1 + \dots + X_8) = \frac{36}{8} = 4.5.$$
+
+**Étape 3 — Calculer $E(T)$.**
+Enfin $T = 3M - 2$, donc
+$$E(T) = 3\,E(M) - 2 = 3 \times 4.5 - 2 = 13.5 - 2 = 11.5.$$
+
+**Étape 4 — Interpréter.**
+La moyenne de huit variables de même espérance $4.5$ a encore pour espérance $4.5$.
+
+> **Conclusion.** On obtient $E(T) = \boxed{11.5}$.`,
+    r`**Étape 1 — Utiliser la linéarité pour A, B et C.**
+Avec $E(X) = 3$ et $E(Y) = -2$ :
+$E(X + Y) = 3 + (-2) = 1$, donc A est vraie.
+$E(2X - Y) = 2 \times 3 - (-2) = 6 + 2 = 8$, donc B est vraie.
+$E(3 - X) = 3 - E(X) = 3 - 3 = 0$, donc C est vraie.
+
+**Étape 2 — Réfuter D.**
+La linéarité ne s'applique qu'aux combinaisons linéaires : elle ne donne pas $E(XY)$ à partir de $E(X)$ et $E(Y)$. D n'est donc pas nécessairement vraie.
+
+**Étape 3 — Conclure.**
+Les affirmations nécessairement vraies sont donc A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $E(X + Y) = 1$ », la proposition B : « $E(2X - Y) = 8$ » et la proposition C : « $E(3 - X) = 0$ ».`,
+    r`**Étape 1 — Calculer $E(X)$.**
+$X$ vaut $1$ avec la probabilité $\frac{3}{5}$ (première boule rouge) et $0$ sinon. Donc
+$$E(X) = 1 \times \frac{3}{5} + 0 \times \frac{2}{5} = \frac{3}{5}.$$
+
+**Étape 2 — Calculer $E(Y)$.**
+La seconde boule est rouge si l'on tire deux rouges, ou une verte puis une rouge.
+$$P(Y = 1) = \frac{3}{5} \times \frac{2}{4} + \frac{2}{5} \times \frac{3}{4} = \frac{3}{10} + \frac{3}{10} = \frac{3}{5}.$$
+Ainsi $E(Y) = \frac{3}{5}$.
+
+**Étape 3 — Additionner les espérances.**
+Par linéarité (même sans indépendance) :
+$$E(X + Y) = E(X) + E(Y) = \frac{3}{5} + \frac{3}{5} = \frac{6}{5} = 1.2.$$
+
+> **Conclusion.** On obtient $E(X + Y) = \boxed{1.2}$.`,
+    r`**Étape 1 — Exprimer le score $S$ en fonction de $N$.**
+Le candidat a $N$ bonnes réponses et $20 - N$ mauvaises réponses. Son score vaut donc
+$$S = 3N - (20 - N) = 3N - 20 + N = 4N - 20.$$
+
+**Étape 2 — Appliquer la linéarité.**
+Par linéarité de l'espérance,
+$$E(S) = E(4N - 20) = 4\,E(N) - 20.$$
+
+**Étape 3 — Remplacer $E(N)$ par $m$.**
+Comme $E(N) = m$, on obtient
+$$E(S) = 4m - 20.$$
+
+**Étape 4 — Contrôle.**
+Si le candidat répondait correctement à $15$ questions en moyenne, son score moyen serait $4 \times 15 - 20 = 40$, ce qui est cohérent.
+
+> **Conclusion.** On obtient $E(S) = \boxed{4m - 20}$.`,
+    r`**Étape 1 — Traduire les données en équations.**
+Notons $u = E(X)$ et $v = E(Y)$. La linéarité donne
+$$u + v = 7 \qquad \text{et} \qquad 2u - v = 2.$$
+
+**Étape 2 — Résoudre le système.**
+En additionnant les deux équations : $3u = 9$, donc $u = 3$. Puis $v = 7 - u = 4$. Ainsi $E(X) = 3$ et $E(Y) = 4$ : A et B sont vraies.
+
+**Étape 3 — Calculer $E(3X + 2Y)$ et examiner D.**
+$E(3X + 2Y) = 3 \times 3 + 2 \times 4 = 9 + 8 = 17$ : C est vraie. En revanche, $E(XY)$ ne se calcule pas par linéarité : D n'est pas nécessairement vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $E(X) = 3$ », la proposition B : « $E(Y) = 4$ » et la proposition C : « $E(3X + 2Y) = 17$ ».`,
+    r`**Étape 1 — Calculer $E(S_n)$.**
+Notons $X_i$ le résultat du $i$-ième dé. Chaque $X_i$ a pour espérance $\frac{7}{2}$. Par linéarité,
+$$E(S_n) = E(X_1 + \dots + X_n) = n \times \frac{7}{2}.$$
+
+**Étape 2 — Calculer $E(G_n)$.**
+Comme $G_n = S_n - 3n$,
+$$E(G_n) = E(S_n) - 3n = \frac{7}{2}n - 3n = \frac{n}{2}.$$
+
+**Étape 3 — Résoudre l'inégalité.**
+On cherche le plus petit entier $n$ tel que
+$$\frac{n}{2} > 14 \iff n > 28.$$
+Le plus petit entier strictement supérieur à $28$ est $29$.
+
+**Étape 4 — Vérifier.**
+Pour $n = 28$, $E(G_{28}) = 14$, ce qui ne dépasse pas $14$. Pour $n = 29$, $E(G_{29}) = 14.5 > 14$.
+
+> **Conclusion.** Le nombre minimal de dés est $\boxed{29}$.`,
+    r`**Étape 1 — Exprimer le gain de la formule A.**
+Avec $N$ bonnes réponses et $10 - N$ mauvaises réponses :
+$$G_A = 20N - 5(10 - N) = 20N - 50 + 5N = 25N - 50.$$
+
+**Étape 2 — Calculer $E(G_A)$.**
+Comme $E(N) = 7$,
+$$E(G_A) = 25 \times 7 - 50 = 175 - 50 = 125.$$
+
+**Étape 3 — Calculer $E(G_B)$.**
+Le dé équilibré vérifie $E(D) = \frac{7}{2} = 3.5$, donc
+$$E(G_B) = 15 \times 3.5 - 20 = 52.5 - 20 = 32.5.$$
+
+**Étape 4 — Calculer la différence.**
+$$E(G_A) - E(G_B) = 125 - 32.5 = 92.5.$$
+La formule A est nettement plus avantageuse en moyenne.
+
+> **Conclusion.** La différence des espérances vaut $\boxed{92.5}$.`,
+    r`**Étape 1 — Calculer $E(X_k)$.**
+Les cinq emplacements du tirage sont symétriques : la $k$-ième carte tirée est un roi avec la probabilité $\frac{4}{32} = \frac{1}{8}$. Ainsi
+$$E(X_k) = 1 \times \frac{1}{8} + 0 \times \frac{7}{8} = \frac{1}{8}.$$
+
+**Étape 2 — Utiliser la linéarité.**
+Comme $X = X_1 + \dots + X_5$,
+$$E(X) = E(X_1) + \dots + E(X_5) = 5 \times \frac{1}{8} = \frac{5}{8}.$$
+
+**Étape 3 — Interpréter.**
+Les variables $X_k$ ne sont pas indépendantes (tirer un roi modifie les probabilités suivantes), mais la linéarité s'applique quand même. En décimal, $\frac{5}{8} = 0.625$.
+
+> **Conclusion.** Le nombre moyen de rois est $E(X) = \boxed{0.625}$.`,
+  ],
   "1re-variables-aleatoires-linearite-s2": [
     r`**Étape 1 — Appliquer la linéarité de l'espérance.**
 Pour tous réels $a$ et $b$, $E(aX+b)=a\,E(X)+b$. Ici $a=3$ et $b=5$, donc
@@ -3933,6 +4331,249 @@ On a $E(G) < 0$ : sur un grand nombre de parties, le joueur perd en moyenne $\fr
 
 > **Conclusion.** Le jeu est « défavorable » au joueur.`,
   ],
+  "1re-variables-aleatoires-jeux-s1": [
+    r`**Étape 1 — Identifier le gain brut et sa probabilité.**
+Le gain brut $B$ vaut $120$ € avec la probabilité $\frac{1}{50}$, et $0$ € sinon.
+
+**Étape 2 — Calculer l'espérance du gain brut.**
+$$E(B) = 120 \times \frac{1}{50} + 0 \times \frac{49}{50} = \frac{120}{50} = 2{,}4.$$
+
+**Étape 3 — En déduire la mise juste.**
+Le jeu est équitable lorsque $E(G)=0$. Comme $E(G)=E(B)-m$, cela équivaut à $m=E(B)$. Le prix du billet doit donc être de $2{,}40$ €.
+
+> **Conclusion.** Le prix du billet qui rend le jeu équitable est $\boxed{2{,}4}$ €.`,
+    r`**Étape 1 — Rappeler la définition d'un jeu équitable.**
+Le gain algébrique vaut $G = B - m$, où $B$ est le gain brut et $m$ la mise. Un jeu est équitable lorsque l'espérance du gain algébrique est nulle : $E(G)=0$.
+
+**Étape 2 — Écarter la confusion avec le gain brut.**
+Comme $E(G)=E(B)-m$, la condition $E(G)=0$ équivaut à $m=E(B)$ : la mise doit être égale à l'espérance du gain brut, qui n'est pas forcément nulle. La proposition A est donc fausse.
+
+**Étape 3 — Éliminer les autres distracteurs.**
+B confond jeu équitable et jeu gratuit ; D caractérise un jeu où l'on gagne une fois sur deux, ce qui n'a aucun rapport avec la compensation des gains et des pertes en moyenne.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $E(G)=0$ ».`,
+    r`**Étape 1 — Déterminer la loi du gain brut.**
+Le gain brut $B$ vaut $15$ € avec la probabilité $\frac{2}{6}=\frac{1}{3}$ (résultats $5$ ou $6$), et $0$ € avec la probabilité $\frac{4}{6}=\frac{2}{3}$.
+
+**Étape 2 — Calculer l'espérance du gain brut.**
+$$E(B) = 15 \times \frac{1}{3} + 0 \times \frac{2}{3} = 5.$$
+
+**Étape 3 — Retrancher la mise.**
+La mise est $m=6$, donc
+$$E(G) = E(B) - m = 5 - 6 = -1.$$
+Le jeu est défavorable au joueur : il perd en moyenne $1$ € par partie.
+
+> **Conclusion.** L'espérance du gain algébrique est $\boxed{-1}$ €.`,
+    r`**Étape 1 — Rappeler ce qu'est un jeu équitable.**
+Un jeu est équitable lorsque $E(G)=0$, c'est-à-dire lorsque $E(B)=m$ : la mise est égale à l'espérance du gain brut. Cela ne dit rien de la probabilité de gagner.
+
+**Étape 2 — Donner un contre-exemple.**
+On mise $1$ € et on gagne $1000$ € avec la probabilité $\frac{1}{1000}$, sinon rien. Alors $E(B)=1000 \times \frac{1}{1000}=1$, donc $E(G)=1-1=0$ : le jeu est équitable, pourtant la probabilité de gagner vaut $\frac{1}{1000}$ et non $\frac{1}{2}$.
+
+**Étape 3 — Conclure.**
+Sur un grand nombre de parties, les gains et les pertes se compensent seulement en moyenne ; un jeu équitable n'est pas un jeu où l'on gagne une fois sur deux.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Calculer la probabilité de gagner.**
+Le jeu contient $4$ as sur $32$ cartes, donc la probabilité de tirer un as est $\frac{4}{32}=\frac{1}{8}$.
+
+**Étape 2 — Calculer l'espérance du gain brut.**
+$$E(B) = 40 \times \frac{1}{8} + 0 \times \frac{7}{8} = 5.$$
+
+**Étape 3 — En déduire l'espérance du gain algébrique.**
+Avec une mise $m=4$ €,
+$$E(G) = E(B) - m = 5 - 4 = 1.$$
+Le jeu est favorable au joueur : il gagne en moyenne $1$ € par partie.
+
+> **Conclusion.** L'espérance du gain algébrique est $\boxed{1}$ €.`,
+    r`**Étape 1 — Rappeler le critère d'équité.**
+Un jeu est équitable lorsque $E(G)=0$, c'est-à-dire $E(B)=m$. Ici, $E(B)$ est le gain brut multiplié par sa probabilité.
+
+**Étape 2 — Calculer l'espérance du gain brut pour chaque jeu.**
+A : $E(B)=20 \times \frac{1}{5}=4$, égal à la mise de $4$ € : le jeu est équitable.
+B : $E(B)=24 \times \frac{1}{3}=8 \neq 6$ : le jeu est favorable au joueur, donc pas équitable.
+C : $E(B)=10 \times \frac{1}{4}=2{,}50$, égal à la mise : le jeu est équitable.
+D : $E(B)=9 \times \frac{1}{4}=2{,}25 \neq 3$ : le jeu n'est pas équitable.
+
+**Étape 3 — Conclure.**
+Seuls les jeux des propositions A et C vérifient $E(B)=m$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Mise de $4$ €, gain brut de $20$ € avec la probabilité $\frac{1}{5}$ » et la proposition C : « Mise de $2{,}50$ €, gain brut de $10$ € avec la probabilité $\frac{1}{4}$ ».`,
+    r`**Étape 1 — Écrire la loi de probabilité du gain brut.**
+Le gain brut $B$ vaut $12$ € avec la probabilité $\frac{1}{6}$, $3$ € avec la probabilité $\frac{3}{6}=\frac{1}{2}$, et $0$ € avec la probabilité $\frac{2}{6}=\frac{1}{3}$. La somme des probabilités vaut bien $1$.
+
+**Étape 2 — Calculer l'espérance du gain brut.**
+$$E(B) = 12 \times \frac{1}{6} + 3 \times \frac{1}{2} + 0 \times \frac{1}{3} = 2 + 1{,}5 = 3{,}5.$$
+
+**Étape 3 — Déterminer la mise juste.**
+La mise juste est la valeur de $m$ telle que $E(G)=E(B)-m=0$, donc $m=E(B)=3{,}50$ €.
+
+> **Conclusion.** La mise juste de ce jeu est $\boxed{3{,}5}$ €.`,
+    r`**Étape 1 — Calculer l'espérance du gain brut.**
+$$E(B) = 50 \times \frac{1}{10} + 10 \times \frac{3}{10} + 0 \times \frac{6}{10} = 5 + 3 = 8.$$
+L'espérance du gain brut ne dépend pas de la mise $m$ : seule la répartition aléatoire des gains compte.
+
+**Étape 2 — Utiliser la relation $E(G)=E(B)-m$.**
+Comme $G=B-m$, on obtient
+$$E(G) = E(B) - m = 8 - m.$$
+
+**Étape 3 — Vérifier.**
+Pour $m=8$, $E(G)=0$ : le jeu est équitable. Pour $m=5$, $E(G)=3>0$ : le jeu est favorable au joueur.
+
+> **Conclusion.** L'espérance du gain algébrique est $E(G) = \boxed{8-m}$.`,
+    r`**Étape 1 — Calculer l'espérance du gain brut pour la mise sur un numéro.**
+Un seul secteur sur $40$ est gagnant :
+$$E(B_1) = 180 \times \frac{1}{40} = \frac{180}{40} = 4{,}5.$$
+Avec une mise de $5$ €, $E(G_1) = 4{,}5 - 5 = -0{,}5$.
+
+**Étape 2 — Calculer l'espérance du gain brut pour la mise sur une couleur.**
+La couleur regroupe $18$ secteurs sur $40$ :
+$$E(B_2) = 10 \times \frac{18}{40} = \frac{180}{40} = 4{,}5.$$
+Avec la même mise de $5$ €, $E(G_2) = 4{,}5 - 5 = -0{,}5$.
+
+**Étape 3 — Conclure.**
+Les deux gains bruts ont la même espérance, donc les deux gains algébriques aussi : le gros gain rare et le petit gain fréquent se compensent dans l'espérance.
+
+> **Conclusion.** L'espérance commune du gain algébrique est $\boxed{-0{,}5}$ €.`,
+    r`**Étape 1 — Calculer l'espérance du gain brut d'un ticket.**
+$$E(B) = 400 \times \frac{1}{400} + 40 \times \frac{10}{400} + 0 = 1 + 1 = 2.$$
+Un ticket rapporte en moyenne $2$ € de lots.
+
+**Étape 2 — En déduire la marge moyenne par ticket.**
+Le joueur paie $5$ € et reçoit en moyenne $2$ € : $E(G)=2-5=-3$ €. L'organisateur encaisse donc en moyenne $5-2=3$ € de marge par ticket.
+
+**Étape 3 — Calculer pour $1\,500$ tickets.**
+La recette est de $1\,500 \times 5 = 7\,500$ € et les lots distribués valent en moyenne $1\,500 \times 2 = 3\,000$ €. La marge moyenne vaut donc $3 \times 1\,500 = 4\,500$ €.
+
+> **Conclusion.** Le bénéfice moyen espéré de l'organisateur est $\boxed{4500}$ €.`,
+    r`**Étape 1 — Calculer l'espérance du gain brut.**
+La boule gagnante sort avec la probabilité $\frac{1}{500}$, donc
+$$E(B) = 500 \times \frac{1}{500} = 1.$$
+Le gain brut moyen est de $1$ € par partie, même si le joueur ne reçoit rien dans $499$ cas sur $500$.
+
+**Étape 2 — Déterminer la mise juste.**
+Le jeu est équitable lorsque $E(G)=E(B)-m=0$, c'est-à-dire $m=E(B)=1$ €. La proposition D est donc exacte.
+
+**Étape 3 — Réfuter les autres propositions.**
+A confond le gain brut maximal avec la mise juste. B est fausse : l'équité dépend de l'espérance, pas de la fréquence des gains. C confond la mise avec la probabilité de gagner.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Le jeu est équitable pour $m=1$ €, malgré $499$ pertes sur $500$ ».`,
+    r`**Étape 1 — Compter les issues favorables.**
+Il y a $6 \times 6 = 36$ issues équiprobables. La somme vaut $7$ pour les couples $(1;6)$, $(2;5)$, $(3;4)$, $(4;3)$, $(5;2)$ et $(6;1)$, soit $6$ issues. La probabilité de gagner est donc $\frac{6}{36}=\frac{1}{6}$.
+
+**Étape 2 — Calculer l'espérance du gain brut.**
+$$E(B) = 24 \times \frac{1}{6} + 0 \times \frac{5}{6} = 4.$$
+
+**Étape 3 — Comparer la mise et l'espérance du gain brut.**
+La mise est $m=4$ € et $E(B)=4$ €, donc $E(G)=E(B)-m=4-4=0$. Le jeu est équitable.
+
+> **Conclusion.** Le jeu est équitable : la réponse est « oui ».`,
+    r`**Étape 1 — Exprimer l'espérance du gain brut en fonction du premier lot.**
+Notons $x$ la valeur du premier lot. Il est gagné par $1$ ticket sur $500$ et chaque second lot par $1$ ticket sur $500$ (il y a $5$ seconds lots). Ainsi
+$$E(B) = \frac{x}{500} + 40 \times \frac{5}{500} = \frac{x + 200}{500}.$$
+
+**Étape 2 — Écrire la condition d'équité.**
+Le jeu est équitable si et seulement si $E(B)=m$, avec $m=3$ :
+$$\frac{x + 200}{500} = 3 \iff x + 200 = 1500 \iff x = 1300.$$
+
+**Étape 3 — Vérifier.**
+Pour $x=1300$, $E(B)=\frac{1300+200}{500}=\frac{1500}{500}=3=m$, donc $E(G)=0$. Avec l'ancien lot de $400$ €, on avait $E(B)=1{,}2$, donc $E(G)=-1{,}8$ € : la loterie était très défavorable aux acheteurs.
+
+> **Conclusion.** Le premier lot doit avoir une valeur de $\boxed{1300}$ €.`,
+    r`**Étape 1 — Décomposer les issues sans oublier le roi de cœur.**
+Le roi de cœur est à la fois un cœur et un roi : il forme une catégorie à part. Dans un jeu de $52$ cartes :
+- roi de cœur : $1$ carte, gain brut $104$ € ;
+- autres cœurs : $12$ cartes, gain brut $16$ € ;
+- autres rois : $3$ cartes, gain brut $40$ € ;
+- autres cartes : $36$ cartes, gain brut $0$ €.
+
+**Étape 2 — Calculer l'espérance du gain brut.**
+$$E(B) = 104 \times \frac{1}{52} + 16 \times \frac{12}{52} + 40 \times \frac{3}{52} = 2 + \frac{192}{52} + \frac{120}{52} = 2 + 6 = 8.$$
+
+**Étape 3 — Retrancher la mise.**
+$$E(G) = E(B) - m = 8 - 10 = -2.$$
+
+> **Conclusion.** L'espérance du gain algébrique est $\boxed{-2}$ €.`,
+    r`**Étape 1 — Calculer l'espérance du gain brut dans chaque projet.**
+Projet A : $E(B) = \frac{400}{200} = 2$ € pour une mise de $2{,}50$ €, donc $E(G)=2-2{,}50=-0{,}50$ € : le jeu reste défavorable au joueur.
+Projet B : $E(B) = \frac{300}{200} = 1{,}50$ € pour une mise de $1{,}50$ €, donc $E(G)=1{,}50-1{,}50=0$ : le jeu est équitable.
+
+**Étape 2 — Comparer à la condition d'équité.**
+Un jeu est équitable lorsque $m=E(B)$. Seul le projet B vérifie cette égalité ; dans le projet A, la mise dépasse l'espérance du gain brut.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et D sont fausses puisque le projet B est équitable et que le projet A ne l'est pas ; C inverse les deux projets.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Le projet B rend la loterie équitable, tandis que le projet A reste défavorable au joueur ».`,
+    r`**Étape 1 — Exprimer le gain brut selon le résultat du dé.**
+Si le dé montre $6$, le joueur reçoit $m+30$ € ; s'il montre $5$, il reçoit $m+6$ € ; pour les quatre autres résultats, il ne reçoit rien. Chaque résultat a pour probabilité $\frac{1}{6}$.
+
+**Étape 2 — Calculer l'espérance du gain brut.**
+$$E(B) = \frac{m+30}{6} + \frac{m+6}{6} + 4 \times \frac{0}{6} = \frac{2m+36}{6} = \frac{m}{3} + 6.$$
+
+**Étape 3 — Retrancher la mise pour obtenir le gain algébrique.**
+$$E(G) = E(B) - m = \frac{m}{3} + 6 - m = 6 - \frac{2m}{3}.$$
+
+**Étape 4 — Vérifier.**
+Pour $m=9$, $E(G)=6-6=0$ : le jeu est équitable. Pour $m=6$, $E(G)=6-4=2>0$ : le jeu est favorable au joueur.
+
+> **Conclusion.** L'espérance du gain algébrique est $E(G) = \boxed{6-2m/3}$.`,
+    r`**Étape 1 — Calculer l'espérance du gain brut.**
+$$E(B) = 150 \times \frac{1}{200} + 10 \times \frac{5}{200} + 0 = 0{,}75 + 0{,}25 = 1.$$
+L'affirmation A est vraie.
+
+**Étape 2 — Calculer l'espérance du gain algébrique.**
+Avec $m=2$ €, $E(G) = E(B) - m = 1 - 2 = -1$. Le jeu n'est donc pas équitable : B est fausse et C est vraie.
+
+**Étape 3 — Calculer le bénéfice moyen de l'organisateur.**
+Par ticket, l'organisateur encaisse $2$ € et distribue $1$ € de lots en moyenne, soit une marge moyenne de $1$ €. Pour $1\,000$ tickets : $1\,000 \times 1 = 1\,000$ €. L'affirmation D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « L'espérance du gain brut par ticket est $1$ € », la proposition C : « L'espérance du gain algébrique du joueur est $-1$ € » et la proposition D : « Pour $1\,000$ tickets vendus, l'organisateur peut espérer un bénéfice moyen de $1\,000$ € ».`,
+    r`**Étape 1 — Calculer l'espérance du gain brut actuelle.**
+Chaque secteur a pour probabilité $\frac{1}{20}$. Donc
+$$E(B) = \frac{10 \times 2 + 5 \times 6 + 4 \times 10 + 1 \times 50}{20} = \frac{20 + 30 + 40 + 50}{20} = \frac{140}{20} = 7.$$
+Avec une mise de $8$ €, $E(G)=7-8=-1$ : le jeu est défavorable au joueur.
+
+**Étape 2 — Écrire la condition d'équité.**
+Notons $x$ le nouveau gain brut du secteur le plus rare. Les autres secteurs sont inchangés, donc
+$$E(B) = \frac{20 + 30 + 40 + x}{20} = \frac{90 + x}{20}.$$
+Le jeu est équitable si et seulement si $E(B)=8$, soit $\frac{90+x}{20}=8$.
+
+**Étape 3 — Résoudre et vérifier.**
+$90 + x = 160$, donc $x = 70$. Vérification : $\frac{90+70}{20}=\frac{160}{20}=8$. La bonne réponse est la proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $70$ € ».`,
+    r`**Étape 1 — Calculer l'espérance du gain brut du jeu initial.**
+Il y a $4$ as et $4$ rois sur $32$ cartes, donc
+$$E(B) = 40 \times \frac{4}{32} + 10 \times \frac{4}{32} = 5 + 1{,}25 = 6{,}25.$$
+Le jeu initial est favorable au joueur, car $E(G)=6{,}25-5=1{,}25>0$.
+
+**Étape 2 — Tester chaque modification.**
+A : avec $m=6{,}25$ et $E(B)=6{,}25$, on a $E(G)=0$ : le jeu est équitable.
+B : $E(B)=40 \times \frac{4}{32}=5=m$ : le jeu est équitable.
+C : $E(B)=30 \times \frac{4}{32}+10 \times \frac{4}{32}=3{,}75+1{,}25=5=m$ : le jeu est équitable.
+D : $E(B)=20 \times \frac{4}{32}+10 \times \frac{4}{32}=2{,}5+1{,}25=3{,}75 \neq 5$ : le jeu n'est pas équitable.
+
+**Étape 3 — Conclure.**
+Les propositions A, B et C rendent le jeu équitable.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Mise portée à $6{,}25$ €, gains bruts inchangés », la proposition B : « Gain brut des rois supprimé, mise maintenue à $5$ € » et la proposition C : « Gain brut d'un as réduit à $30$ €, les autres gains et la mise restant inchangés ».`,
+    r`**Étape 1 — Déterminer la loi de probabilité du gain brut.**
+Il y a $5$ boules, donc $\binom{5}{2}=10$ paires possibles, toutes équiprobables.
+- deux boules rouges : $\binom{3}{2}=3$ paires, gain brut $20$ € ;
+- deux boules de couleurs différentes : $3 \times 2 = 6$ paires, gain brut $5$ € ;
+- deux boules blanches : $\binom{2}{2}=1$ paire, gain brut $0$ €.
+On vérifie que $3+6+1=10$.
+
+**Étape 2 — Calculer l'espérance du gain brut puis celle du gain algébrique.**
+$$E(B) = 20 \times \frac{3}{10} + 5 \times \frac{6}{10} + 0 \times \frac{1}{10} = 6 + 3 = 9.$$
+Ainsi $E(G) = E(B) - 10 = 9 - 10 = -1$ € : le jeu est défavorable au joueur.
+
+**Étape 3 — Calculer le bénéfice moyen de l'organisateur.**
+Par ticket, l'organisateur encaisse $10$ € et verse en moyenne $9$ € de lots, soit une marge moyenne de $1$ €. Pour $80$ tickets vendus, le bénéfice moyen espéré vaut $80 \times 1 = 80$ €.
+
+> **Conclusion.** Le bénéfice moyen espéré de l'organisateur est $\boxed{80}$ €.`,
+  ],
   "1re-variables-aleatoires-jeux-s2": [
     r`**Étape 1 — Espérance de gain de la stratégie A.**
 Le gain brut $B_A$ vaut $10$ avec la probabilité $\frac{1}{2}$ et $0$ sinon, donc $E(B_A) = 10 \times \frac{1}{2} = 5$. La mise est de $4$ €, d'où
@@ -4648,6 +5289,920 @@ On a $E(X)=0\times0.25+1\times0.5+2\times0.25=1$ et $E(X^2)=0^2\times0.25+1^2\ti
 On obtient $V(X)=E(X^2)-(E(X))^2=1.5-1^2=0.5$. La variance est positive, ce qui est cohérent ; l'écart type vaut $\sigma(X)=\sqrt{0.5}\approx0.707$.
 
 > **Conclusion.** La valeur est « 0.5 » (soit $\frac12$).`,
+  ],
+  "1re-variables-aleatoires-approf-s0": [
+    r`**Étape 1 — Calculer l'espérance.**
+Le dé est équilibré : chaque face a pour probabilité $\dfrac{1}{4}$. Donc
+$$\mu = E(X) = \frac{1+2+3+4}{4} = \frac{10}{4} = 2{,}5.$$
+
+**Étape 2 — Calculer la variance.**
+On a $E(X^2) = \dfrac{1^2+2^2+3^2+4^2}{4} = \dfrac{30}{4} = 7{,}5$, donc par la formule de König-Huygens,
+$$V(X) = E(X^2) - \mu^2 = 7{,}5 - 6{,}25 = 1{,}25.$$
+
+**Étape 3 — Lire le minimum sur la forme canonique.**
+Pour tout réel $x$, $f(x) = (x-\mu)^2 + V(X) = (x-2{,}5)^2 + 1{,}25$. Comme $(x-2{,}5)^2 \ge 0$, le minimum de $f$ sur $\mathbb{R}$ vaut $V(X) = 1{,}25$, atteint en $x = E(X) = 2{,}5$.
+
+> **Conclusion.** Le minimum de $f$ sur $\mathbb{R}$ vaut $\boxed{1{,}25}$.`,
+    r`**Étape 1 — Reconnaître la forme canonique.**
+La fonction $f(x) = (x+2)^2 + 7$ est de la forme $(x-\mu)^2 + V$ avec $\mu = -2$ et $V = 7$. Le coefficient de $x^2$ vaut $1 > 0$ : la parabole est tournée vers le haut.
+
+**Étape 2 — Lire les coordonnées du sommet.**
+Le sommet de la parabole $y = (x-\mu)^2 + V$ est $(\mu\,;\,V)$, ici $(-2\,;\,7)$. En effet $(x+2)^2 \ge 0$, donc $f(x) \ge 7$, avec égalité en $x = -2$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A donne $(2\,;\,7)$, qui correspondrait à $(x-2)^2+7$. B prend l'ordonnée $-7$, impossible car $f(x) \ge 7$. D inverse abscisse et ordonnée.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(-2\,;\,7)$ ».`,
+    r`**Étape 1 — Développer le carré.**
+Pour tout réel $x$, on a $(X-x)^2 = X^2 - 2xX + x^2$.
+
+**Étape 2 — Utiliser la linéarité de l'espérance.**
+L'espérance est linéaire et, pour $x$ fixé, $x^2$ est une constante. Ainsi
+$$f(x) = E(X^2) - 2x\,E(X) + x^2 = x^2 - 2x \times 4 + 20 = x^2 - 8x + 20.$$
+
+**Étape 3 — Vérifier avec la forme canonique.**
+On sait que $f(x) = (x-\mu)^2 + V(X)$ avec $\mu = 4$ et $V(X) = E(X^2) - \mu^2 = 20 - 16 = 4$. Or $(x-4)^2 + 4 = x^2 - 8x + 16 + 4 = x^2 - 8x + 20$ : les deux expressions coïncident.
+
+> **Conclusion.** L'expression développée et réduite est $\boxed{x^2-8x+20}$.`,
+    r`**Étape 1 — Relier le minimum de $f$ à la variance.**
+Pour tout réel $x$, $f(x) = (x-\mu)^2 + V(X)$, où $\mu = E(X)$. Comme $(x-\mu)^2 \ge 0$ et s'annule en $x = \mu$, le minimum de $f$ sur $\mathbb{R}$ est exactement $V(X)$, atteint en $x = E(X)$.
+
+**Étape 2 — Utiliser la définition de l'écart type.**
+L'écart type est la racine carrée de la variance : $\sigma(X) = \sqrt{V(X)}$, donc $V(X) = \sigma(X)^2$.
+
+**Étape 3 — Calculer.**
+Avec $\sigma(X) = 5$, on obtient $V(X) = 5^2 = 25$. Le minimum de $f$ vaut donc $25$. Remarque : l'écart quadratique moyen minimal vaut $\sqrt{25} = 5 = \sigma(X)$.
+
+> **Conclusion.** Le minimum de $f$ sur $\mathbb{R}$ est « 25 ».`,
+    r`**Étape 1 — Calculer l'espérance et la variance de $X$.**
+On a $\mu = 0 \times \dfrac{1}{4} + 1 \times \dfrac{1}{2} + 2 \times \dfrac{1}{4} = 1$ et
+$$E(X^2) = 0^2 \times \frac{1}{4} + 1^2 \times \frac{1}{2} + 2^2 \times \frac{1}{4} = \frac{1}{2} + 1 = \frac{3}{2}.$$
+Donc $V(X) = \dfrac{3}{2} - 1^2 = \dfrac{1}{2}$.
+
+**Étape 2 — Écrire $f(x)$.**
+$$f(x) = (x-\mu)^2 + V(X) = (x-1)^2 + \frac{1}{2}.$$
+
+**Étape 3 — Calculer $f(3)$ et vérifier.**
+On obtient $f(3) = (3-1)^2 + \dfrac{1}{2} = 4 + 0{,}5 = 4{,}5$. Directement : $E((X-3)^2) = \dfrac{1}{4} \times 9 + \dfrac{1}{2} \times 4 + \dfrac{1}{4} \times 1 = 2{,}25 + 2 + 0{,}25 = 4{,}5$.
+
+> **Conclusion.** On a $f(3) = \boxed{4{,}5}$.`,
+    r`**Étape 1 — Calculer l'espérance de $X$.**
+$$\mu = -1 \times 0{,}1 + 0 \times 0{,}3 + 1 \times 0{,}4 + 2 \times 0{,}2 = -0{,}1 + 0{,}4 + 0{,}4 = 0{,}7.$$
+
+**Étape 2 — Calculer $E(X^2)$ puis la variance.**
+$$E(X^2) = 1 \times 0{,}1 + 0 \times 0{,}3 + 1 \times 0{,}4 + 4 \times 0{,}2 = 0{,}1 + 0{,}4 + 0{,}8 = 1{,}3.$$
+König-Huygens donne $V(X) = E(X^2) - \mu^2 = 1{,}3 - 0{,}49 = 0{,}81$.
+
+**Étape 3 — Conclure et éliminer les distracteurs.**
+Le minimum de $f(x) = (x-\mu)^2 + V(X)$ est $V(X) = 0{,}81$. B ($0{,}9$) est l'écart type $\sqrt{0{,}81}$ ; C ($1{,}3$) vaut $E(X^2) = f(0)$ ; D ($0{,}49$) vaut $\mu^2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0{,}81$ ».`,
+    r`**Étape 1 — Écrire la forme canonique de $f$.**
+Pour tout réel $x$, $f(x) = E\bigl((X-x)^2\bigr) = (x-\mu)^2 + V(X)$. Ici $\mu = E(X) = -1$ et $V(X) = 4$.
+
+**Étape 2 — Remplacer $\mu$ et $V(X)$.**
+$$f(x) = \bigl(x-(-1)\bigr)^2 + 4 = (x+1)^2 + 4.$$
+
+**Étape 3 — Vérifier en développant.**
+$(x+1)^2 + 4 = x^2 + 2x + 1 + 4 = x^2 + 2x + 5$. On retrouve $f(x) = x^2 - 2\mu x + E(X^2)$ avec $-2\mu = 2$ et $E(X^2) = V(X) + \mu^2 = 4 + 1 = 5$. Attention au signe : comme $\mu = -1$, on a $x - \mu = x + 1$.
+
+> **Conclusion.** La forme canonique de $f$ est $\boxed{(x+1)^2+4}$.`,
+    r`**Étape 1 — Calculer $\mu$ et $E(X^2)$.**
+Chaque valeur a pour probabilité $\dfrac{1}{4}$.
+$$\mu = \frac{-2+0+2+4}{4} = 1, \qquad E(X^2) = \frac{4+0+4+16}{4} = 6.$$
+
+**Étape 2 — En déduire $f(x)$.**
+$V(X) = E(X^2) - \mu^2 = 6 - 1 = 5$, donc $f(x) = (x-1)^2 + 5$ : A est vraie et D est fausse (elle correspondrait à $\mu = -1$). Le minimum de $f$ est $V(X) = 5$ et non $6$ : B est fausse.
+
+**Étape 3 — Vérifier C.**
+$f(0) = E(X^2) = (0-1)^2 + 5 = 6$ : C est vraie. Les affirmations vraies sont A et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f(x) = (x-1)^2+5$ pour tout réel $x$ » et la proposition C : « $f(0) = 6$ ».`,
+    r`**Étape 1 — Calculer l'espérance de $X$.**
+$$\mu = 1 \times 0{,}25 + 3 \times 0{,}5 + 5 \times 0{,}25 = 0{,}25 + 1{,}5 + 1{,}25 = 3.$$
+
+**Étape 2 — Calculer la variance.**
+$$E(X^2) = 1 \times 0{,}25 + 9 \times 0{,}5 + 25 \times 0{,}25 = 0{,}25 + 4{,}5 + 6{,}25 = 11.$$
+Donc $V(X) = 11 - 3^2 = 2$ et $f(x) = (x-3)^2 + 2$.
+
+**Étape 3 — Résoudre $f(x) = 6$.**
+$$(x-3)^2 + 2 = 6 \iff (x-3)^2 = 4 \iff x-3 = -2 \ \text{ou}\ x-3 = 2 \iff x = 1 \ \text{ou}\ x = 5.$$
+Les solutions sont $1$ et $5$ ; la plus grande est $5$. Vérification : $f(5) = (5-3)^2 + 2 = 4 + 2 = 6$.
+
+> **Conclusion.** La plus grande solution de l'équation $f(x) = 6$ est $\boxed{5}$.`,
+    r`**Étape 1 — Écrire $f(x)$.**
+Pour tout réel $x$, $f(x) = E\bigl((X-x)^2\bigr) = (x-\mu)^2 + V(X)$.
+
+**Étape 2 — Prendre la racine carrée.**
+Par définition, l'écart quadratique moyen entre $X$ et le réel $x$ est $\sqrt{f(x)}$, soit $\sqrt{(x-\mu)^2 + V(X)}$ : la proposition C est la bonne.
+
+**Étape 3 — Éliminer les autres propositions.**
+B est $f(x)$ lui-même : la racine carrée a été oubliée. A et D séparent la racine carrée en deux termes, ce qui est faux en général. Avec $\mu = 0$, $V(X) = 9$ et $x = 4$ : $\sqrt{f(4)} = \sqrt{16+9} = 5$, alors que A donne $4+3 = 7$ et D donne $4+9 = 13$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\sqrt{(x-\mu)^2+V(X)}$ ».`,
+    r`**Étape 1 — Identifier $\mu$ et $V(X)$ dans le trinôme.**
+Toute fonction $x \mapsto E((X-x)^2)$ s'écrit $f(x) = x^2 - 2\mu x + E(X^2)$. En comparant avec $f(x) = x^2 - 10x + 29$, on lit $-2\mu = -10$, donc $\mu = 5$, et $E(X^2) = 29$.
+
+**Étape 2 — Calculer la variance.**
+$V(X) = E(X^2) - \mu^2 = 29 - 25 = 4$.
+
+**Étape 3 — Écrire la forme canonique.**
+$$f(x) = (x-\mu)^2 + V(X) = (x-5)^2 + 4.$$
+Vérification en développant : $(x-5)^2 + 4 = x^2 - 10x + 25 + 4 = x^2 - 10x + 29$. Le sommet de la parabole est $(5\,;\,4)$ et le minimum de $f$ vaut $4$, atteint en $x = 5$.
+
+> **Conclusion.** La forme canonique est $\boxed{(x-5)^2+4}$.`,
+    r`**Étape 1 — Déterminer $p$.**
+La somme des probabilités vaut $1$ : $p + 3p + 3p + p = 8p = 1$, donc $p = \dfrac{1}{8}$.
+
+**Étape 2 — Calculer $\mu$ puis $E(X^2)$.**
+$$\mu = 1 \times \frac{1}{8} + 2 \times \frac{3}{8} + 3 \times \frac{3}{8} + 4 \times \frac{1}{8} = \frac{1+6+9+4}{8} = \frac{20}{8} = 2{,}5.$$
+$$E(X^2) = \frac{1^2 + 3 \times 2^2 + 3 \times 3^2 + 4^2}{8} = \frac{1+12+27+16}{8} = \frac{56}{8} = 7.$$
+
+**Étape 3 — Calculer le minimum de $f$.**
+Le minimum de $f(x) = (x-\mu)^2 + V(X)$ est $V(X) = E(X^2) - \mu^2 = 7 - 2{,}5^2 = 7 - 6{,}25 = 0{,}75$.
+
+> **Conclusion.** La valeur minimale de $f$ est $\boxed{0{,}75}$.`,
+    r`**Étape 1 — Écrire les deux fonctions.**
+Pour tout réel $x$, $f_X(x) = (x-3)^2 + 2$ et $f_Y(x) = (x-3)^2 + 5$. La proposition A est vraie.
+
+**Étape 2 — Étudier la différence.**
+$$f_Y(x) - f_X(x) = (x-3)^2 + 5 - \bigl((x-3)^2 + 2\bigr) = 3.$$
+La différence est constante : B est vraie.
+
+**Étape 3 — Analyser les sommets et l'intersection.**
+Les sommets sont $(3\,;\,2)$ pour $f_X$ et $(3\,;\,5)$ pour $f_Y$ : C est fausse. Enfin $f_X(x) = f_Y(x)$ donnerait $2 = 5$, impossible : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f_X(x) = (x-3)^2+2$ et $f_Y(x) = (x-3)^2+5$ pour tout réel $x$ » et la proposition B : « Pour tout réel $x$, $f_Y(x)-f_X(x)=3$ ».`,
+    r`**Étape 1 — Exprimer $E\bigl((X-x)^2\bigr)$.**
+Avec $\mu = 2$ et $V(X) = 3$, on a $E(X^2) = V(X) + \mu^2 = 3 + 4 = 7$, donc
+$$E\bigl((X-x)^2\bigr) = (x-2)^2 + 3 = x^2 - 4x + 7.$$
+
+**Étape 2 — Exprimer $E\bigl((X+x)^2\bigr)$.**
+Pour tout réel $x$, $(X+x)^2 = X^2 + 2xX + x^2$, donc par linéarité
+$$E\bigl((X+x)^2\bigr) = E(X^2) + 2x\,E(X) + x^2 = 7 + 4x + x^2.$$
+
+**Étape 3 — Additionner.**
+$$g(x) = (x^2 - 4x + 7) + (x^2 + 4x + 7) = 2x^2 + 14.$$
+Les termes en $x$ se compensent. Vérification directe : $(X-x)^2 + (X+x)^2 = 2X^2 + 2x^2$, d'espérance $2E(X^2) + 2x^2 = 14 + 2x^2$.
+
+> **Conclusion.** Pour tout réel $x$, $g(x) = \boxed{2x^2+14}$.`,
+    r`**Étape 1 — Utiliser la forme canonique.**
+Pour tout réel $x$, $f(x) = (x-\mu)^2 + V(X)$, donc
+$$f(x) \le 2V(X) \iff (x-\mu)^2 + V(X) \le 2V(X) \iff (x-\mu)^2 \le V(X).$$
+
+**Étape 2 — Résoudre avec l'écart type.**
+Comme $V(X) > 0$, $(x-\mu)^2 \le V(X)$ équivaut à $\lvert x-\mu \rvert \le \sqrt{V(X)} = \sigma(X)$, soit $\mu-\sigma(X) \le x \le \mu+\sigma(X)$.
+
+**Étape 3 — Conclure et éliminer les distracteurs.**
+L'ensemble des solutions est $[\mu-\sigma(X)\,;\,\mu+\sigma(X)]$ : B. A utilise la variance, C double l'écart type, D le divise par deux.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $[\mu-\sigma(X)\,;\,\mu+\sigma(X)]$ ».`,
+    r`**Étape 1 — Calculer $\mu$ et $E(X^2)$.**
+Avec $\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$ et $\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$, on obtient $\mu = \frac{n+1}{2}$ et $E(X^2) = \frac{(n+1)(2n+1)}{6}$.
+
+**Étape 2 — Calculer le minimum de $f$.**
+$$V(X) = \frac{(n+1)(2n+1)}{6} - \frac{(n+1)^2}{4} = \frac{n^2-1}{12}.$$
+Le minimum de $f$ est donc $V(X) = \frac{n^2-1}{12}$.
+
+**Étape 3 — Trouver le plus petit $n$ convenable.**
+Pour $n = 2$, $3$, $4$, ce minimum vaut $\frac{1}{4}$, $\frac{2}{3}$, $\frac{5}{4}$ : aucun n'est entier. Pour $n = 5$, il vaut $\frac{24}{12} = 2$. Le plus petit $n$ est donc $5$.
+
+> **Conclusion.** La plus petite valeur de $n$ est $\boxed{5}$ (minimum égal à $2$).`,
+    r`**Étape 1 — Calculer $\mu$ et $E(X^2)$ en fonction de $p$.**
+$$\mu = 1 \times p + 4 \times (1-p) = 4 - 3p, \qquad E(X^2) = 1^2 \times p + 4^2 \times (1-p) = 16 - 15p.$$
+
+**Étape 2 — Exprimer $m(p) = V(X)$.**
+$$m(p) = E(X^2) - \mu^2 = 16 - 15p - (4-3p)^2 = 16 - 15p - 16 + 24p - 9p^2 = 9p - 9p^2.$$
+
+**Étape 3 — Maximiser le trinôme.**
+On complète le carré : $9p - 9p^2 = -9(p^2 - p) = -9\Bigl[\Bigl(p-\dfrac{1}{2}\Bigr)^2 - \dfrac{1}{4}\Bigr] = \dfrac{9}{4} - 9\Bigl(p-\dfrac{1}{2}\Bigr)^2$. Comme $9\Bigl(p-\dfrac{1}{2}\Bigr)^2 \ge 0$, on a $m(p) \le \dfrac{9}{4}$, avec égalité pour $p = \dfrac{1}{2}$.
+
+> **Conclusion.** La valeur maximale de $m(p)$ est « 9/4 » (soit $2{,}25$).`,
+    r`**Étape 1 — Écrire $f(x)$.**
+On a $E(X^2) = V(X) + E(X)^2 = 5 + 4 = 9$, donc pour tout réel $x$ :
+$$f(x) = (x-2)^2 + 5 = x^2 - 4x + 4 + 5 = x^2 - 4x + 9.$$
+La proposition A est vraie.
+
+**Étape 2 — Vérifier B et C.**
+$f(0) = 9 = E(X^2)$ : B est vraie. Et $f(2) = 5 = V(X)$, donc $\sqrt{f(2)} = \sqrt{V(X)} = \sigma(X)$ : C est vraie.
+
+**Étape 3 — Réfuter D.**
+Pour tout réel $x$, $f(x) \ge V(X) = 5$, avec égalité en $x = 2$. Le minimum vaut donc $5$ et non $9$ : D est fausse ($9 = f(0) = E(X^2)$).
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f(x) = x^2-4x+9$ pour tout réel $x$ », la proposition B : « $f(0) = E(X^2) = 9$ » et la proposition C : « $\sqrt{f(2)} = \sigma(X)$ ».`,
+    r`**Étape 1 — Utiliser la forme canonique.**
+Pour tout réel $x$, $f(x) = (x-\mu)^2 + V(X) \ge V(X)$, avec égalité si et seulement si $x = \mu = E(X)$ : la proposition D est vraie.
+
+**Étape 2 — Réfuter A et B.**
+Le minimum de $f$ est $V(X) = E(X^2)-\mu^2$, pas $E(X^2)$ en général : A est fausse. $f$ décroît sur $]-\infty\,;\,\mu]$ puis croît sur $[\mu\,;\,+\infty[$ : B est fausse.
+
+**Étape 3 — Réfuter C.**
+C est faux : pour $\mu = 0$, $V(X) = 9$ et $x = 4$, $\sqrt{(x-\mu)^2+V(X)} = \sqrt{25} = 5$ alors que $\sigma(X)+\lvert x-\mu \rvert = 3+4 = 7$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Pour tout réel $x$, $f(x) \ge V(X)$, avec égalité si et seulement si $x = E(X)$ ».`,
+    r`**Étape 1 — Utiliser la forme canonique pour trouver $\mu$.**
+Pour tout réel $x$, $f(x) = (x-\mu)^2 + V(X)$. L'égalité $f(2) = f(6)$ donne $(2-\mu)^2 = (6-\mu)^2$. Le cas $2-\mu = 6-\mu$ est impossible ; donc $2-\mu = -(6-\mu)$, soit $2\mu = 8$ et $\mu = 4$. Ainsi $E(X) = 4$.
+
+**Étape 2 — Déterminer $V(X)$.**
+$f(2) = (2-4)^2 + V(X) = 4 + V(X) = 10$, donc $V(X) = 6$ et $f(x) = (x-4)^2 + 6 = x^2 - 8x + 22$.
+
+**Étape 3 — Résoudre $f(x) = 22$.**
+$$(x-4)^2 + 6 = 22 \iff (x-4)^2 = 16 \iff x-4 = -4 \ \text{ou}\ x-4 = 4 \iff x = 0 \ \text{ou}\ x = 8.$$
+La solution différente de $0$ est donc $8$.
+
+> **Conclusion.** L'autre solution de l'équation $f(x) = 22$ est $\boxed{8}$.`,
+  ],
+  "1re-variables-aleatoires-approf-s1": [
+    r`**Étape 1 — Reconnaître la forme $V(X)+(x-E(X))^2$.**
+Pour toute variable aléatoire d'espérance $\mu$ et de variance $V$, on a $E((X-x)^2)=V+(x-\mu)^2$. En identifiant avec $(x-3)^2+5$, on lit $\mu=3$ et $V=5$.
+
+**Étape 2 — Éliminer les autres propositions.**
+Dans $(x-\mu)^2$, $\mu$ est la valeur qui annule le carré : $x-3=0$ donne $x=3$, donc $E(X)=3$ et non $-3$ (B) ni $5$ (C). La variance est la constante ajoutée, soit $5$ ; la valeur $14$ (D) est $f(0)=E(X^2)=V+E(X)^2=5+9$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $E(X)=3$ et $V(X)=5$ ».`,
+    r`**Étape 1 — Calculer l'espérance.**
+$E(X)=0{,}2\times 1+0{,}5\times 4+0{,}3\times 6=0{,}2+2+1{,}8=4$.
+
+**Étape 2 — Calculer la variance.**
+$E(X^2)=0{,}2\times 1+0{,}5\times 16+0{,}3\times 36=0{,}2+8+10{,}8=19$, donc
+$$V(X)=E(X^2)-E(X)^2=19-16=3.$$
+
+**Étape 3 — Conclure.**
+La fonction $f(x)=E((X-x)^2)$ est minimale en $x=E(X)$ et son minimum vaut $V(X)$. Ce minimum est donc $3$, atteint pour $x=4$.
+
+> **Conclusion.** Le minimum de $f$ est $\boxed{3}$.`,
+    r`**Étape 1 — Utiliser la formule de l'écart quadratique.**
+Pour toute variable aléatoire $X$ et tout réel $x$, on a $E((X-x)^2)=V(X)+(x-E(X))^2$. Ici $x=5$, $E(X)=3$ et $V(X)=4$, donc $x-E(X)=5-3=2$.
+
+**Étape 2 — Calculer.**
+$$E((X-5)^2)=4+(5-3)^2=4+2^2=4+4=8.$$
+L'égalité annoncée est donc exacte. L'erreur fréquente serait d'ajouter $5^2=25$ ou d'oublier le carré de l'écart $x-E(X)$.
+
+> **Conclusion.** La réponse est « vrai » : on a bien $E((X-5)^2)=8$.`,
+    r`**Étape 1 — Développer l'écart quadratique.**
+En posant $\mu=E(X)$, on a $E((X-x)^2)=E(X^2)-2x\mu+x^2=(x-\mu)^2+E(X^2)-\mu^2=V(X)+(x-E(X))^2$. A est vraie, et D aussi (cas $x=E(X)$).
+
+**Étape 2 — Identifier le minimum.**
+Cette écriture est la forme canonique d'une parabole de sommet $(\mu\,;\,V(X))$ : le minimum est atteint en $x=E(X)$ et vaut $V(X)$. C est vraie ; B est fausse car elle confond la valeur minimale $V(X)$ avec l'abscisse du sommet.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f(x)=V(X)+(x-E(X))^2$ pour tout réel $x$ », la proposition C : « $f$ atteint son minimum en $x=E(X)$ » et la proposition D : « $E((X-E(X))^2)=V(X)$ ».`,
+    r`**Étape 1 — Mettre le trinôme sous forme canonique.**
+$x^2-8x$ est le début du développement de $(x-4)^2=x^2-8x+16$. Donc
+$$x^2-8x+20=(x-4)^2-16+20=(x-4)^2+4.$$
+
+**Étape 2 — Identifier le sommet.**
+On lit $E(X)=4$ et $V(X)=4$ : le minimum vaut $V(X)=4$ et il est atteint en $x=E(X)=4$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A donne $f(0)=20$, valeur en $x=0$ et non minimum ; B retranche $4$ au lieu de $16$ ; C se trompe de signe sur l'abscisse du sommet.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Le minimum vaut $4$, atteint en $x=4$. ».`,
+    r`**Étape 1 — Calculer la moyenne de la série.**
+$\bar{x}=\dfrac{1+2+4+7+11}{5}=\dfrac{25}{5}=5$.
+
+**Étape 2 — Calculer la variance.**
+On somme les carrés des écarts à la moyenne :
+$$(1-5)^2+(2-5)^2+(4-5)^2+(7-5)^2+(11-5)^2=16+9+1+4+36=66.$$
+Donc $V=\dfrac{66}{5}=13{,}2$.
+
+**Étape 3 — Conclure.**
+On a $g(t)=(t-\bar{x})^2+V$, donc $g$ atteint son minimum en $t=\bar{x}=5$, et ce minimum vaut $V=13{,}2$.
+
+> **Conclusion.** La valeur minimale de $g(t)$ est $\boxed{13.2}$.`,
+    r`**Étape 1 — Calculer l'espérance et la variance de $X$.**
+Chaque valeur a pour probabilité $\frac{1}{4}$, donc $E(X)=\frac{1+3+5+7}{4}=4$ et
+$$E(X^2)=\frac{1^2+3^2+5^2+7^2}{4}=\frac{84}{4}=21.$$
+Ainsi $V(X)=E(X^2)-E(X)^2=21-16=5$.
+
+**Étape 2 — Écrire puis développer $f(x)$.**
+$f(x)=V(X)+(x-E(X))^2=(x-4)^2+5=x^2-8x+16+5=x^2-8x+21$.
+
+**Étape 3 — Vérifier.**
+$f(4)=16-32+21=5=V(X)$ : le minimum est bien la variance, atteint en $x=4=E(X)$.
+
+> **Conclusion.** L'expression développée réduite est $\boxed{x^2-8x+21}$.`,
+    r`**Étape 1 — Calculer l'espérance de $Y$.**
+$E(Y)=3-2E(X)=3-2\times 4=-5$.
+
+**Étape 2 — Calculer la variance de $Y$.**
+Pour $Y=aX+b$, on a $V(Y)=a^2V(X)$. Ici $a=-2$ et $b=3$, donc $V(Y)=(-2)^2\times 9=4\times 9=36$.
+
+**Étape 3 — Conclure et éliminer les distracteurs.**
+Le minimum de $x \mapsto E((Y-x)^2)$ vaut $V(Y)=36$, atteint en $x=E(Y)=-5$. Le nombre $-5$ (D) est l'abscisse du minimum, pas sa valeur ; $18$ (A) oublie le carré de $a$ et $9$ (C) est la variance de $X$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $36$ ».`,
+    r`**Étape 1 — Relier $E((Y-7)^2)$ à la variance de $Y$.**
+Pour tout réel $x$, $E((Y-x)^2)=V(Y)+(x-E(Y))^2$. Avec $x=7$ et $E(Y)=3$ :
+$$20=V(Y)+(7-3)^2=V(Y)+16,$$
+donc $V(Y)=4$.
+
+**Étape 2 — Passer de $Y$ à $X$.**
+Comme $Y=2X-1$, on a $V(Y)=2^2V(X)=4V(X)$. Ainsi $V(X)=\frac{V(Y)}{4}=1$.
+
+**Étape 3 — Vérifier.**
+Alors $E(X)=\frac{3+1}{2}=2$ et $E((Y-7)^2)=4E((X-4)^2)=4\bigl(1+(4-2)^2\bigr)=4\times 5=20$, ce qui correspond bien à l'énoncé.
+
+> **Conclusion.** La variance de $X$ est $\boxed{1}$.`,
+    r`**Étape 1 — Calculer l'espérance et la variance de $Y$.**
+$E(Y)=-2\times 2+3=-1$ et, comme $Y=aX+b$ avec $a=-2$,
+$$V(Y)=a^2V(X)=(-2)^2\times 5=20.$$
+
+**Étape 2 — Écrire $f_Y(x)$.**
+$f_Y(x)=V(Y)+(x-E(Y))^2=(x-(-1))^2+20=(x+1)^2+20$.
+
+**Étape 3 — Développer et vérifier.**
+$(x+1)^2+20=x^2+2x+1+20=x^2+2x+21$. Le coefficient de $x$ est $-2E(Y)=2$ et $f_Y(-1)=20=V(Y)$, ce qui est cohérent.
+
+> **Conclusion.** L'expression développée réduite est $\boxed{x^2+2x+21}$.`,
+    r`**Étape 1 — Écrire $f_X$ sous forme canonique.**
+$x^2-6x$ est le début de $(x-3)^2=x^2-6x+9$, donc $f_X(x)=(x-3)^2+11-9=(x-3)^2+2$. Ainsi $E(X)=3$ et $V(X)=2$.
+
+**Étape 2 — Écrire $f_Y$ sous forme canonique.**
+$x^2-10x$ est le début de $(x-5)^2=x^2-10x+25$, donc $f_Y(x)=(x-5)^2+30-25=(x-5)^2+5$. Ainsi $E(Y)=5$ et $V(Y)=5$.
+
+**Étape 3 — Comparer.**
+La variance se lit comme la hauteur du sommet : $V(Y)=5>V(X)=2$. La parabole de $Y$ a son sommet plus haut, donc $Y$ a la plus grande variance.
+
+> **Conclusion.** La réponse est « Y » : c'est la variable $Y$ qui possède la plus grande variance.`,
+    r`**Étape 1 — Utiliser $Y-x=a\bigl(X-\frac{x-b}{a}\bigr)$.**
+En élevant au carré et en sortant la constante $a^2$ de l'espérance :
+$$f_Y(x)=E\Bigl(a^2\Bigl(X-\frac{x-b}{a}\Bigr)^2\Bigr)=a^2f_X\Bigl(\frac{x-b}{a}\Bigr).$$
+B est vraie ; C oublie le carré de $a$.
+
+**Étape 2 — Identifier le sommet.**
+Le sommet de $f_Y$ est $(E(Y)\,;\,V(Y))=(a\mu+b\,;\,a^2V)$ : A est vraie. Enfin $a^2V\ge 0$ même si $a<0$, donc $V(Y)$ n'est jamais négative : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le sommet de la parabole de $f_Y$ a pour coordonnées $(a\mu+b\,;\,a^2V)$. » et la proposition B : « Pour tout réel $x$, $f_Y(x)=a^2\,f_X\Bigl(\dfrac{x-b}{a}\Bigr)$. ».`,
+    r`**Étape 1 — Écrire les deux renseignements.**
+Posons $\mu=E(X)$ et $V=V(X)$. Alors
+$$V+(1-\mu)^2=10 \qquad\text{et}\qquad V+(4-\mu)^2=7.$$
+
+**Étape 2 — Éliminer $V$ pour trouver $\mu$.**
+En soustrayant : $(1-\mu)^2-(4-\mu)^2=3$. Or
+$$(1-\mu)^2-(4-\mu)^2=(1-2\mu+\mu^2)-(16-8\mu+\mu^2)=6\mu-15.$$
+Ainsi $6\mu-15=3$, donc $\mu=3$.
+
+**Étape 3 — Calculer $V$ puis le minimum.**
+$V=10-(1-3)^2=10-4=6$. Vérification : $6+(4-3)^2=7$. Le minimum de $x\mapsto E((X-x)^2)$ est $V=6$, atteint en $x=3$.
+
+> **Conclusion.** La valeur minimale de la fonction est $\boxed{6}$.`,
+    r`**Étape 1 — Calculer espérance et variance en fonction de $p$.**
+$E(X)=10p$ et $E(X^2)=10^2p+0^2(1-p)=100p$. Donc
+$$V(X)=E(X^2)-E(X)^2=100p-100p^2=100p(1-p).$$
+
+**Étape 2 — Majorer $V(X)$.**
+$p(1-p)=p-p^2=\frac{1}{4}-\bigl(p-\frac{1}{2}\bigr)^2\le\frac{1}{4}$, donc $V(X)=25-100\bigl(p-\frac{1}{2}\bigr)^2\le 25$, avec égalité pour $p=\frac{1}{2}$.
+
+**Étape 3 — Écarter les distracteurs.**
+$100$ est le maximum de $E(X^2)$ (en $p=1$) et $50$ la valeur de $E(X^2)$ en $p=\frac{1}{2}$ ; $10$ est le maximum de $E(X)$, pas de $V(X)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $25$ ».`,
+    r`**Étape 1 — Retrouver la somme des carrés des valeurs initiales.**
+Pour la série de départ, $\frac{1}{5}\sum x_i=10$ et $\frac{1}{5}\sum x_i^2-10^2=6$, donc $\sum x_i=50$ et $\sum x_i^2=5\times(100+6)=530$.
+
+**Étape 2 — Calculer la moyenne de la nouvelle série.**
+En ajoutant $16$ : $\sum x_i=50+16=66$, donc la nouvelle moyenne vaut $\frac{66}{6}=11$.
+
+**Étape 3 — Calculer la nouvelle variance.**
+$\sum x_i^2=530+16^2=786$, donc
+$$V'=\frac{786}{6}-11^2=131-121=10.$$
+L'ajout d'une valeur éloignée de la moyenne augmente bien la variance ($10>6$).
+
+> **Conclusion.** La variance de la nouvelle série est $\boxed{10}$.`,
+    r`**Étape 1 — Trouver l'espérance $\mu$ de $X$.**
+Posons $V=V(X)$. Alors $V+(1-\mu)^2=25$ et $V+(4-\mu)^2=22$. En soustrayant :
+$$(4-\mu)^2-(1-\mu)^2=-3 \iff (16-8\mu)-(1-2\mu)=-3 \iff 15-6\mu=-3,$$
+d'où $\mu=3$.
+
+**Étape 2 — Trouver la variance.**
+$V=25-(1-3)^2=21$.
+
+**Étape 3 — En déduire la loi.**
+Comme $X$ vaut $10$ avec la probabilité $p$ et $0$ sinon, $E(X)=10p=3$, donc $p=0{,}3$. Vérification : $E(X^2)=100\times 0{,}3=30$ et $30-3^2=21=V$.
+
+> **Conclusion.** La probabilité $P(X=10)$ est $\boxed{0.3}$.`,
+    r`**Étape 1 — Comparer $f_X(x)$ et $f_Y(x)$.**
+$$f_X(x)-f_Y(x)=(x-1)^2-(x-5)^2=(x^2-2x+1)-(x^2-10x+25)=8x-24.$$
+Ainsi $f_X(x)\ge f_Y(x)$ si et seulement si $x\ge 3$.
+
+**Étape 2 — Expliciter $M$ et étudier ses variations.**
+Pour $x\le 3$, $M(x)=f_Y(x)=(x-5)^2+4$, qui décroît sur $]-\infty\,;\,3]$. Pour $x\ge 3$, $M(x)=f_X(x)=(x-1)^2+4$, qui croît sur $[3\,;\,+\infty[$.
+
+**Étape 3 — Conclure.**
+$M$ atteint donc son minimum en $x=3$, avec $M(3)=f_X(3)=f_Y(3)=2^2+4=8$.
+
+> **Conclusion.** La valeur minimale de $M(x)$ sur $\mathbb{R}$ est $\boxed{8}$.`,
+    r`**Étape 1 — Réécrire $S(a,b)$.**
+Comme $f(x)=V(X)+(x-E(X))^2=9+(x-4)^2$, on a $S(a,b)=18+(a-4)^2+(b-4)^2$ : A est vraie.
+
+**Étape 2 — Tenir compte de la contrainte.**
+Avec $b=10-a$ :
+$$S=18+(a-4)^2+(6-a)^2=18+2a^2-20a+52=2(a-5)^2+20.$$
+
+**Étape 3 — Conclure.**
+Le minimum vaut $20$, atteint pour $a=5$ puis $b=5$ : C et D sont vraies. B est fausse : $18$ correspondrait à $a=b=4$, qui ne vérifie pas $a+b=10$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $S(a,b)=18+(a-4)^2+(b-4)^2$. », la proposition C : « Ce minimum est atteint pour $a=b=5$. » et la proposition D : « Ce minimum vaut $20$. ».`,
+    r`**Étape 1 — Loi de $X$.**
+$E(X)=0{,}3\times 0+0{,}5\times 4+0{,}2\times 10=4$ et $E(X^2)=0{,}5\times 16+0{,}2\times 100=28$, donc $V(X)=28-16=12$. Ainsi $f_X(x)=(x-4)^2+12=x^2-8x+28$, de minimum $12$ atteint en $x=4$.
+
+**Étape 2 — Loi de $Y=2X-5$.**
+$E(Y)=2\times 4-5=3$ et $V(Y)=2^2\times 12=48$. Donc $f_Y(x)=(x-3)^2+48=x^2-6x+57$, de minimum $48$ atteint en $x=3$.
+
+**Étape 3 — Comparer.**
+$48-12=36$ : la formule B multiplie l'écart quadratique minimal par $4$, soit une hausse de $36$.
+
+> **Conclusion.** Le minimum de $f_Y$ dépasse celui de $f_X$ de $\boxed{36}$.`,
+    r`**Étape 1 — Statistiques en degrés Celsius.**
+$\bar{x}=\frac{11+13+17+19}{4}=15$ et
+$$V=\frac{(-4)^2+(-2)^2+2^2+4^2}{4}=\frac{40}{4}=10.$$
+La propriété du cours donne $g(t)=(t-\bar{x})^2+V=(t-15)^2+10$, de minimum $10$ en $t=15$.
+
+**Étape 2 — Appliquer la transformation affine.**
+La variable $X$ uniforme sur les $x_i$ vérifie $f_X=g$. Pour $Y=aX+b$ avec $a=1{,}8$ et $b=32$, on a $f_Y(x)=a^2f_X\bigl(\frac{x-b}{a}\bigr)=3{,}24\,g\bigl(\frac{x-32}{1{,}8}\bigr)$.
+
+**Étape 3 — Développer.**
+$E(Y)=1{,}8\times 15+32=59$ et $V(Y)=1{,}8^2\times 10=32{,}4$, donc $f_Y(x)=(x-59)^2+32{,}4=x^2-118x+3513{,}4$.
+
+> **Conclusion.** L'expression développée et réduite est $\boxed{x^2-118x+3513.4}$.`,
+  ],
+  "1re-variables-aleatoires-approf-s2": [
+    r`**Étape 1 — Identifier la règle applicable.**
+Les variables $X$ et $Y$ sont indépendantes : la variance de leur somme est la somme des variances.
+
+**Étape 2 — Calculer.**
+$$V(X+Y) = V(X) + V(Y) = 4 + 9 = 13.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+$5$ est la somme des écarts types $\sigma(X) + \sigma(Y) = 2 + 3$ : on n'additionne jamais les écarts types. $25 = (2+3)^2$ et $36 = 4 \times 9$ ne correspondent à aucune règle. Enfin $13 > 0$, ce qui est cohérent pour une variance.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $13$ ».`,
+    r`**Étape 1 — Variance de chaque terme.**
+Pour une variable de Bernoulli de paramètre $p$, l'espérance vaut $p$ et la variance $p(1-p)$. Donc $V(X) = 0{,}3 \times 0{,}7 = 0{,}21$ et $V(Y) = 0{,}5 \times 0{,}5 = 0{,}25$.
+
+**Étape 2 — Additionner les variances.**
+Comme $X$ et $Y$ sont indépendantes,
+$$V(X+Y) = V(X) + V(Y) = 0{,}21 + 0{,}25 = 0{,}46.$$
+
+**Étape 3 — Contrôler.**
+La variance est positive. De plus $X+Y$ prend ses valeurs dans $\{0\,;\,1\,;\,2\}$ et son espérance vaut $0{,}3 + 0{,}5 = 0{,}8$, bien comprise entre $0$ et $2$.
+
+> **Conclusion.** La variance de la somme vaut $\boxed{0{,}46}$.`,
+    r`**Étape 1 — Rappeler le théorème.**
+La formule $V(X+Y) = V(X) + V(Y)$ est vraie lorsque $X$ et $Y$ sont indépendantes. L'énoncé l'affirme pour toutes variables aléatoires, sans hypothèse : elle est fausse en général.
+
+**Étape 2 — Construire un contre-exemple.**
+Prenons $Y = X$, avec $X$ de variance non nulle. Alors $X+Y = 2X$ et, par la règle $V(aX) = a^2 V(X)$,
+$$V(X+Y) = V(2X) = 4V(X),$$
+alors que $V(X) + V(Y) = 2V(X)$. Les deux quantités diffèrent dès que $V(X) > 0$.
+
+**Étape 3 — Conclure.**
+Sans indépendance, la variance de la somme n'est pas la somme des variances : l'affirmation est donc fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Reconnaître l'hypothèse clé.**
+Les variables $X$ et $Y$ sont indépendantes : on peut donc utiliser la formule $E(XY) = E(X) \times E(Y)$.
+
+**Étape 2 — Calculer.**
+$$E(XY) = 2{,}5 \times 4 = 10.$$
+
+**Étape 3 — Écarter les distracteurs.**
+$6{,}5$ est la somme $E(X) + E(Y)$ : c'est $E(X+Y)$ qui vaut $6{,}5$, pas $E(XY)$. $6{,}25$ est le carré $(E(X))^2$ et $1{,}6$ est le quotient $4 \div 2{,}5$. Sans indépendance, la formule $E(XY) = E(X)E(Y)$ tomberait en défaut.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $10$ ».`,
+    r`**Étape 1 — Passer aux variances.**
+Par définition, $\sigma(X) = \sqrt{V(X)}$, donc $V(X) = 2^2 = 4$ et $V(Y) = 3^2 = 9$.
+
+**Étape 2 — Additionner les variances.**
+Comme $X$ et $Y$ sont indépendantes,
+$$V(X+Y) = V(X) + V(Y) = 4 + 9 = 13.$$
+
+**Étape 3 — Prendre la racine carrée en dernier.**
+On obtient $\sigma(X+Y) = \sqrt{V(X+Y)} = \sqrt{13}$. Les autres propositions sont fausses : $5 = 2+3$ est la somme des écarts types, $13$ est la variance et non l'écart type, et $\sqrt{5}$ est la racine de la somme des écarts types.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\sqrt{13}$ ».`,
+    r`**Étape 1 — Vérifier l'hypothèse.**
+Les trois erreurs sont indépendantes : la variance de leur somme est la somme des variances, propriété qui s'étend à $n$ variables indépendantes.
+
+**Étape 2 — Additionner les variances.**
+$$V(S) = V(X) + V(Y) + V(Z) = 2 + 3 + 5 = 10.$$
+
+**Étape 3 — Contrôler le résultat.**
+La variance obtenue est positive. On n'écrit pas $\sigma(S) = \sqrt{2} + \sqrt{3} + \sqrt{5}$ : les écarts types ne s'additionnent pas. L'écart type vaut $\sigma(S) = \sqrt{10} \approx 3{,}16$ et se calcule en dernier.
+
+> **Conclusion.** La variance de l'erreur totale vaut $\boxed{10}$.`,
+    r`**Étape 1 — Linéarité de l'espérance.**
+L'égalité $E(X+Y) = E(X)+E(Y)$ vaut sans aucune hypothèse : la proposition A est vraie.
+
+**Étape 2 — Variance de la somme.**
+$V(X+Y) = V(X)+V(Y)$ exige l'indépendance : avec $Y = X$ et $V(X) > 0$, $V(2X) = 4V(X) \neq 2V(X)$. La proposition B est fausse.
+
+**Étape 3 — Produit et différence.**
+L'indépendance donne $E(XY) = E(X)E(Y)$ : la proposition C est vraie. Et $V(X-Y) = V(X+(-Y)) = V(X)+V(Y)$ car $V(-Y) = V(Y)$ : la proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $E(X+Y) = E(X)+E(Y)$ pour tous $X$ et $Y$ » et la proposition C : « $E(XY) = E(X)E(Y)$ si $X$ et $Y$ sont indépendantes ».`,
+    r`**Étape 1 — Décomposer $X$ en indicateurs.**
+Pour $k$ allant de $1$ à $4$, notons $X_k$ la variable qui vaut $1$ si le $k$-ième lancer donne « face » et $0$ sinon. Alors $X = X_1 + X_2 + X_3 + X_4$.
+
+**Étape 2 — Variance de chaque indicateur.**
+Chaque $X_k$ suit une loi de Bernoulli de paramètre $0{,}3$, donc $V(X_k) = 0{,}3 \times 0{,}7 = 0{,}21$.
+
+**Étape 3 — Additionner.**
+Les lancers sont indépendants, donc les variables $X_k$ aussi :
+$$V(X) = 4 \times 0{,}21 = 0{,}84.$$
+On vérifie que $E(X) = 4 \times 0{,}3 = 1{,}2$, bien compris entre $0$ et $4$.
+
+> **Conclusion.** La variance du nombre de « face » vaut $\boxed{0{,}84}$.`,
+    r`**Étape 1 — Se ramener à une somme.**
+On écrit $X - Y = X + (-Y)$. La variable $-Y$ a la même variance que $Y$, car $V(-Y) = (-1)^2 V(Y) = V(Y) = 3$.
+
+**Étape 2 — Appliquer le théorème.**
+Les variables $X$ et $-Y$ sont indépendantes, donc
+$$V(X-Y) = V(X) + V(-Y) = 8 + 3 = 11.$$
+
+**Étape 3 — Écarter les distracteurs.**
+$5$ soustrait les variances à tort, $\sqrt{11}$ est l'écart type et non la variance, et $(\sqrt{8}-\sqrt{3})^2$ soustrait les écarts types avant de mettre au carré. La variance d'une différence s'obtient en ajoutant les variances.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $11$ ».`,
+    r`**Étape 1 — Lois marginales.**
+$P(X=1) = 0{,}30 + 0{,}10 = 0{,}40$ et $P(X=0) = 0{,}60$. De même $P(Y=1) = 0{,}15 + 0{,}10 = 0{,}25$ et $P(Y=0) = 0{,}75$.
+
+**Étape 2 — Vérifier l'indépendance.**
+Pour les quatre couples, $P(X=x)P(Y=y)$ redonne la probabilité conjointe : $0{,}60 \times 0{,}75 = 0{,}45$, $0{,}60 \times 0{,}25 = 0{,}15$, $0{,}40 \times 0{,}75 = 0{,}30$ et $0{,}40 \times 0{,}25 = 0{,}10$. Donc $X$ et $Y$ sont indépendantes.
+
+**Étape 3 — Calculer les variances.**
+$V(X) = 0{,}40 \times 0{,}60 = 0{,}24$ et $V(Y) = 0{,}25 \times 0{,}75 = 0{,}1875$. Ainsi
+$$V(X+Y) = 0{,}24 + 0{,}1875 = 0{,}4275.$$
+
+> **Conclusion.** La variance de la somme vaut $\boxed{0{,}4275}$.`,
+    r`**Étape 1 — Justifier l'indépendance.**
+À chaque tirage avec remise, l'urne garde la même composition : la probabilité de tirer une boule rouge est $p = \frac{5}{8}$ et les tirages sont indépendants.
+
+**Étape 2 — Écrire $X$ comme somme d'indicateurs.**
+Notons $X_k$ la variable valant $1$ si le $k$-ième tirage donne une boule rouge, $0$ sinon. Les $X_k$ sont indépendantes, de Bernoulli de paramètre $\frac{5}{8}$, et $X = X_1 + X_2 + X_3 + X_4$.
+
+**Étape 3 — Calculer la variance.**
+Pour chaque indicateur, $V(X_k) = \frac{5}{8} \times \frac{3}{8} = \frac{15}{64}$, donc
+$$V(X) = 4 \times \frac{15}{64} = \frac{15}{16} = 0{,}9375.$$
+
+> **Conclusion.** La variance de $X$ vaut $\boxed{0{,}9375}$.`,
+    r`**Étape 1 — Variance d'un multiple.**
+Pour tout réel $a$, $V(aX) = a^2 V(X)$. Donc $V(2X) = 2^2 V(X) = 4 \times 4t^2 = 16t^2$, et $V(-Y) = (-1)^2 V(Y) = V(Y) = t^2$.
+
+**Étape 2 — Additionner les variances.**
+Les variables $2X$ et $-Y$ sont indépendantes, car $X$ et $Y$ le sont. Ainsi
+$$V(2X - Y) = V(2X) + V(-Y) = 16t^2 + t^2 = 17t^2.$$
+
+**Étape 3 — Contrôler.**
+Le résultat est positif pour tout réel $t$, comme toute variance. L'erreur fréquente $V(2X-Y) = 2V(X) - V(Y)$ est fausse : le coefficient $2$ est élevé au carré et la variance de $-Y$ s'ajoute à celle de $2X$.
+
+> **Conclusion.** On obtient $V(2X-Y) = \boxed{17t^2}$.`,
+    r`**Étape 1 — Marges et variances.**
+$P(X=1) = 0{,}7$ et $P(Y=1) = 0{,}6$, donc $V(X) = 0{,}7 \times 0{,}3 = 0{,}21$, $V(Y) = 0{,}6 \times 0{,}4 = 0{,}24$ et $V(X) + V(Y) = 0{,}45$ : C est vraie.
+
+**Étape 2 — Indépendance et produit.**
+$P(X=1)P(Y=1) = 0{,}42 \neq 0{,}4 = P(X=1 \text{ et } Y=1)$ : A est fausse. De plus $E(XY) = P(X=1 \text{ et } Y=1) = 0{,}4$ : D est fausse.
+
+**Étape 3 — Variance de la somme.**
+$X+Y$ vaut $0$, $1$, $2$ de probabilités $0{,}1$, $0{,}5$, $0{,}4$, donc $E(X+Y) = 1{,}3$, $E((X+Y)^2) = 2{,}1$ et $V(X+Y) = 0{,}41$ : B est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $V(X+Y) = 0{,}41$. » et la proposition C : « $V(X) + V(Y) = 0{,}45$. ».`,
+    r`**Étape 1 — Espérances.**
+Chaque face a pour probabilité $\frac{1}{4}$, donc
+$$E(X) = \frac{1+2+3+4}{4} = 2{,}5, \qquad E(X^2) = \frac{1+4+9+16}{4} = 7{,}5.$$
+
+**Étape 2 — Calculer l'écart.**
+$$E(X^2) - (E(X))^2 = 7{,}5 - 2{,}5^2 = 7{,}5 - 6{,}25 = 1{,}25.$$
+
+**Étape 3 — Interpréter.**
+Cet écart est exactement $V(X)$. Il est non nul, donc $E(X \times X) \neq E(X) \times E(X)$ : lorsque les deux facteurs ne sont pas indépendants, la formule $E(XY) = E(X)E(Y)$ tombe en défaut.
+
+> **Conclusion.** L'écart vaut $\boxed{1{,}25}$.`,
+    r`**Étape 1 — Étudier une manche.**
+Soit $X_k$ le gain de la $k$-ième manche. $E(X_k) = 1 \times \frac{2}{3} - 2 \times \frac{1}{3} = 0$ et $E(X_k^2) = 1 \times \frac{2}{3} + 4 \times \frac{1}{3} = 2$, donc $V(X_k) = 2 - 0^2 = 2$.
+
+**Étape 2 — Passer au total.**
+$G = X_1 + \dots + X_{10}$ avec des variables indépendantes : $E(G) = 10 \times 0 = 0$ et $V(G) = 10 \times 2 = 20$. Les propositions A et B sont vraies, C est fausse.
+
+**Étape 3 — Calculer l'écart type.**
+$\sigma(G) = \sqrt{20} = 2\sqrt{5}$ : la proposition D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $E(G) = 0$ », la proposition B : « $V(G) = 20$ » et la proposition D : « $\sigma(G) = 2\sqrt{5}$ ».`,
+    r`**Étape 1 — Variance de $S$.**
+Notons $X_k$ l'indicateur valant $1$ si le $k$-ième individu présente le caractère. Les $X_k$ sont indépendants et $V(X_k) = 0{,}25 \times 0{,}75 = 0{,}1875$, donc $V(S) = 100 \times 0{,}1875 = 18{,}75$.
+
+**Étape 2 — Passer à la fréquence.**
+$F = \frac{1}{100} S$, donc
+$$V(F) = \left(\frac{1}{100}\right)^2 V(S) = \frac{18{,}75}{10\,000} = 0{,}001875.$$
+
+**Étape 3 — Écarter les distracteurs.**
+$18{,}75$ est $V(S)$, $0{,}1875$ est $V(S)$ divisée par $100$ et non par $100^2$, et $0{,}043301\ldots$ est $\sigma(F) = \sqrt{0{,}001875}$, pas $V(F)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $0{,}001875$ ».`,
+    r`**Étape 1 — Espérances.**
+La loi uniforme sur $\{1, \dots, n\}$ donne $E(X) = \frac{1}{n} \times \frac{n(n+1)}{2} = \frac{n+1}{2}$ et $E(X^2) = \frac{1}{n} \times \frac{n(n+1)(2n+1)}{6} = \frac{(n+1)(2n+1)}{6}$.
+
+**Étape 2 — Variance d'une variable.**
+$$V(X) = \frac{(n+1)(2n+1)}{6} - \frac{(n+1)^2}{4} = \frac{(n+1)\bigl(2(2n+1) - 3(n+1)\bigr)}{12} = \frac{n^2-1}{12}.$$
+
+**Étape 3 — Somme de deux variables indépendantes.**
+$Y$ a la même loi que $X$ et $X, Y$ sont indépendantes, donc $V(X+Y) = 2V(X) = \frac{n^2-1}{6}$. Pour $n = 6$, on retrouve $\frac{35}{6}$, variance de la somme de deux dés.
+
+> **Conclusion.** On obtient $V(X+Y) = \boxed{(n^2-1)/6}$.`,
+    r`**Étape 1 — Retrouver $E(X^2)$ et $E(Y^2)$.**
+De $V(X) = E(X^2) - (E(X))^2$, on tire $E(X^2) = 2 + 1^2 = 3$. De même, $E(Y^2) = 3 + 2^2 = 7$.
+
+**Étape 2 — Utiliser l'indépendance.**
+Comme $X$ et $Y$ sont indépendantes, $X^2$ et $Y^2$ le sont aussi, donc $E(X^2Y^2) = E(X^2)E(Y^2) = 3 \times 7 = 21$. Par ailleurs $E(XY) = E(X)E(Y) = 1 \times 2 = 2$.
+
+**Étape 3 — Appliquer König-Huygens à $XY$.**
+$$V(XY) = E\bigl((XY)^2\bigr) - (E(XY))^2 = E(X^2Y^2) - 2^2 = 21 - 4 = 17.$$
+
+> **Conclusion.** La variance du produit vaut $\boxed{17}$.`,
+    r`**Étape 1 — Nombre de bonnes réponses.**
+Notons $X$ le nombre de bonnes réponses et $X_k$ l'indicateur valant $1$ si la $k$-ième réponse est juste. Les $X_k$ sont indépendants, de loi de Bernoulli de paramètre $\frac{1}{4}$, donc $V(X_k) = \frac{1}{4} \times \frac{3}{4} = \frac{3}{16}$ et $V(X) = 3 \times \frac{3}{16} = \frac{9}{16}$.
+
+**Étape 2 — Exprimer le score.**
+Avec $X$ bonnes réponses et $3 - X$ mauvaises, $S = 3X - (3 - X) = 4X - 3$. On vérifie $E(S) = 4 \times \frac{3}{4} - 3 = 0$.
+
+**Étape 3 — Variance du score.**
+$V(S) = V(4X - 3) = 4^2 V(X) = 16 \times \frac{9}{16} = 9$.
+
+> **Conclusion.** La variance du score final vaut $\boxed{9}$.`,
+    r`**Étape 1 — Espérance d'une livraison.**
+Soit $X$ le pourboire d'une livraison. $E(X) = 0 \times 0{,}5 + 2 \times 0{,}3 + 5 \times 0{,}2 = 0{,}6 + 1 = 1{,}6$.
+
+**Étape 2 — Variance d'une livraison.**
+$E(X^2) = 0^2 \times 0{,}5 + 4 \times 0{,}3 + 25 \times 0{,}2 = 1{,}2 + 5 = 6{,}2$, donc $V(X) = 6{,}2 - 1{,}6^2 = 6{,}2 - 2{,}56 = 3{,}64$.
+
+**Étape 3 — Variance du total.**
+Les $20$ livraisons sont indépendantes, donc $V(T) = 20 \times 3{,}64 = 72{,}8$. On contrôle que $E(T) = 20 \times 1{,}6 = 32$.
+
+> **Conclusion.** La variance du total des pourboires vaut $\boxed{72{,}8}$.`,
+  ],
+  "1re-variables-aleatoires-approf-s3": [
+    r`**Étape 1 — Identifier la loi d'un lancer.**
+Pour un dé équilibré, chaque face a pour probabilité $\dfrac{1}{6}$. L'espérance d'un lancer est donc
+$$\mu = \frac{1+2+3+4+5+6}{6} = \frac{21}{6} = \frac{7}{2} = 3{,}5.$$
+
+**Étape 2 — Appliquer la formule de la somme.**
+La somme $S$ de $50$ lancers indépendants vérifie $E(S) = 50\,\mu$, soit
+$$E(S) = 50 \times \frac{7}{2} = 25 \times 7 = 175.$$
+
+**Étape 3 — Écarter les distracteurs.**
+A donne $50 \times 7 = 350$ (moyenne non divisée par $2$) ; B donne la moitié de $175$ ; D est l'espérance d'un seul lancer. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $175$ ».`,
+    r`**Étape 1 — Étudier un lancer.**
+Pour chaque lancer, notons $X_i$ la variable qui vaut $1$ si la pièce tombe sur Pile et $0$ sinon. Comme la pièce est équilibrée, $P(X_i = 1) = \dfrac{1}{2}$, donc
+$$E(X_i) = \frac{1}{2}, \qquad V(X_i) = \frac{1}{2}\left(1 - \frac{1}{2}\right) = \frac{1}{4}.$$
+On peut aussi écrire $V(X_i) = E(X_i^2) - E(X_i)^2 = \dfrac{1}{2} - \dfrac{1}{4} = \dfrac{1}{4}$.
+
+**Étape 2 — Sommer les $80$ lancers indépendants.**
+Le nombre $N$ de Pile est la somme $X_1 + \dots + X_{80}$. Les variables sont indépendantes et de même loi, donc
+$$V(N) = 80 \times V(X_1) = 80 \times \frac{1}{4} = 20.$$
+
+> **Conclusion.** La variance du nombre de Pile est $\boxed{20}$.`,
+    r`**Étape 1 — Énoncer la règle correcte.**
+Si $X_1, \dots, X_n$ sont indépendantes et de même loi, d'écart type $\sigma$, alors la somme $S_n = X_1 + \dots + X_n$ a pour variance $V(S_n) = nV$ et pour écart type
+$$\sigma(S_n) = \sqrt{n}\,\sigma.$$
+
+**Étape 2 — Comparer avec l'affirmation.**
+L'affirmation propose $\sigma(S_n) = n\sigma$, c'est-à-dire $n$ fois l'écart type d'une seule répétition. C'est faux : c'est la variance qui est multipliée par $n$, et l'écart type ne l'est que par $\sqrt{n}$. Par exemple, pour $n = 100$ et $\sigma = 2$, on obtient $\sigma(S_{100}) = 10 \times 2 = 20$ et non $200$.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Calculer la dispersion relative.**
+Pour $n$ répétitions indépendantes de même loi, d'espérance $\mu > 0$ et d'écart type $\sigma$ :
+$$E(S_n) = n\mu \qquad\text{et}\qquad \sigma(S_n) = \sqrt{n}\,\sigma.$$
+
+**Étape 2 — Former le quotient.**
+$$\frac{\sigma(S_n)}{E(S_n)} = \frac{\sqrt{n}\,\sigma}{n\mu} = \frac{\sigma}{\mu\sqrt{n}}.$$
+On simplifie en utilisant $\dfrac{\sqrt{n}}{n} = \dfrac{1}{\sqrt{n}}$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est la dispersion relative d'une seule expérience ; B et C sont inversées ou multipliées par $\sqrt{n}$ ou $n$ au lieu de diviser. Quand $n$ grandit, $\dfrac{\sigma}{\mu\sqrt{n}}$ tend vers $0$ : le total se concentre autour de $n\mu$. La proposition D est la bonne.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{\sigma}{\mu\sqrt{n}}$ ».`,
+    r`**Étape 1 — Variance d'un lancer de dé.**
+Un dé équilibré donne chaque face avec la probabilité $\dfrac{1}{6}$. On a $E(X_1) = \dfrac{7}{2}$ et
+$$E(X_1^2) = \frac{1^2+2^2+3^2+4^2+5^2+6^2}{6} = \frac{91}{6},$$
+donc $V(X_1) = \dfrac{91}{6} - \left(\dfrac{7}{2}\right)^2 = \dfrac{91}{6} - \dfrac{49}{4} = \dfrac{182 - 147}{12} = \dfrac{35}{12}$.
+
+**Étape 2 — Variance et écart type de la somme.**
+Pour $60$ lancers indépendants :
+$$V(S) = 60 \times \frac{35}{12} = 5 \times 35 = 175, \qquad \sigma(S) = \sqrt{175} \approx 13{,}2288.$$
+
+**Étape 3 — Arrondir.**
+Au centième, $\sigma(S) \approx 13{,}23$. On vérifie que $13{,}23^2 = 175{,}0329$, proche de $175$.
+
+> **Conclusion.** L'écart type de la somme est $\boxed{13.23}$ (soit environ $13{,}23$).`,
+    r`**Étape 1 — Rappeler les formules pour une somme de $n$ variables.**
+Si $X_1, \dots, X_n$ sont indépendantes et de même loi, d'espérance $\mu$ et de variance $V$ :
+$$E(S_n) = n\mu, \qquad V(S_n) = nV, \qquad \sigma(S_n) = \sqrt{n}\,\sigma.$$
+
+**Étape 2 — Examiner chaque proposition.**
+A est vraie : $E(S_n) = n\mu$ est bien linéaire en $n$. B est fausse : $\sigma(S_n) = \sqrt{n}\,\sigma$ croît en $\sqrt{n}$, pas proportionnellement à $n$. C est vraie : si $\mu > 0$,
+$$\frac{\sigma(S_n)}{E(S_n)} = \frac{\sqrt{n}\,\sigma}{n\mu} = \frac{\sigma}{\mu\sqrt{n}},$$
+qui tend vers $0$ quand $n$ tend vers $+\infty$. D est fausse : $V(S_n) = nV$ et non $n^2 V$.
+
+**Étape 3 — Conclure.**
+Seules A et C sont vraies.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $E(S_n)$ croît linéairement avec $n$ » et la proposition C : « Si $\mu > 0$, la dispersion relative $\dfrac{\sigma(S_n)}{E(S_n)}$ tend vers $0$ quand $n$ tend vers l'infini ».`,
+    r`**Étape 1 — Modéliser le coût d'un contrat.**
+Soit $X$ le coût aléatoire d'un contrat : $X = 500$ avec la probabilité $0{,}02$, et $X = 0$ avec la probabilité $0{,}98$. Son espérance vaut
+$$\mu = 500 \times 0{,}02 = 10.$$
+
+**Étape 2 — Calculer la variance.**
+On utilise $V(X) = E(X^2) - E(X)^2$. Or $E(X^2) = 500^2 \times 0{,}02 = 250\,000 \times 0{,}02 = 5\,000$. Donc
+$$V(X) = 5\,000 - 10^2 = 4\,900.$$
+On peut aussi écrire $V(X) = 500^2 \times 0{,}02 \times 0{,}98 = 4\,900$.
+
+**Étape 3 — Prendre la racine carrée.**
+L'écart type est $\sigma(X) = \sqrt{4\,900} = 70$ (en euros), car $70^2 = 4\,900$.
+
+> **Conclusion.** L'écart type du coût par contrat est $\boxed{70}$ (en euros).`,
+    r`**Étape 1 — Utiliser la formule du cours.**
+Pour tout réel $x$, on développe le carré :
+$$f(x) = E\bigl((X - x)^2\bigr) = E(X^2) - 2x\,E(X) + x^2.$$
+Or $V(X) = E(X^2) - E(X)^2$, donc $E(X^2) = V(X) + E(X)^2$.
+
+**Étape 2 — Reconnaître un carré.**
+En remplaçant, $f(x) = x^2 - 2x\,E(X) + E(X)^2 + V(X) = \bigl(x - E(X)\bigr)^2 + V(X)$.
+Ici $E(X) = 3$ et $\sigma(X) = 2$, donc $V(X) = 2^2 = 4$ et
+$$f(x) = (x - 3)^2 + 4.$$
+
+**Étape 3 — Lire le minimum et écarter les distracteurs.**
+Le minimum de $f$ vaut $4$, atteint en $x = 3 = E(X)$. A confond minimum et écart type ; C place le minimum en $x = \sigma$ ; D oublie la variance.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Le minimum de $f$ est $4$, atteint en $x = 3$ ».`,
+    r`**Étape 1 — Variable indicatrice d'un six.**
+Pour chaque lancer $i$, posons $X_i = 1$ si le dé montre un $6$, et $X_i = 0$ sinon. Alors $P(X_i = 1) = \dfrac{1}{6}$ et $P(X_i = 0) = \dfrac{5}{6}$. Donc
+$$E(X_i) = \frac{1}{6}, \qquad V(X_i) = \frac{1}{6} \times \frac{5}{6} = \frac{5}{36}.$$
+
+**Étape 2 — Somme de $1800$ indicatrices indépendantes.**
+Le nombre $N$ de six obtenus est $X_1 + \dots + X_{1800}$. Ainsi
+$$E(N) = 1800 \times \frac{1}{6} = 300, \qquad V(N) = 1800 \times \frac{5}{36} = 50 \times 5 = 250.$$
+
+**Étape 3 — Écart type et arrondi.**
+$$\sigma(N) = \sqrt{250} = 5\sqrt{10} \approx 15{,}8114.$$
+Au centième, $\sigma(N) \approx 15{,}81$.
+
+> **Conclusion.** L'écart type du nombre de six est $\boxed{15.81}$ (soit environ $15{,}81$).`,
+    r`**Étape 1 — Espérance et variance d'une répétition.**
+Soit $X$ la variable qui vaut $3$ avec la probabilité $\dfrac{1}{3}$ et $0$ avec la probabilité $\dfrac{2}{3}$. Alors
+$$E(X) = 3 \times \frac{1}{3} + 0 \times \frac{2}{3} = 1.$$
+De plus $E(X^2) = 3^2 \times \dfrac{1}{3} = 3$, donc
+$$V(X) = E(X^2) - E(X)^2 = 3 - 1^2 = 2.$$
+
+**Étape 2 — Variance de la somme.**
+Les $n$ répétitions sont indépendantes et de même loi, donc
+$$V(S_n) = n\,V(X) = 2n.$$
+
+**Étape 3 — Écart type.**
+Comme un écart type est positif,
+$$\sigma(S_n) = \sqrt{V(S_n)} = \sqrt{2n}.$$
+Pour $n = 8$, on obtient bien $\sqrt{16} = 4$.
+
+> **Conclusion.** L'écart type de la somme vaut $\boxed{\sqrt{2n}}$ pour tout entier $n \ge 1$.`,
+    r`**Étape 1 — Espérance et variance de $S$.**
+Pour un dé équilibré, $\mu = \dfrac{7}{2}$ et $V = \dfrac{35}{12}$. Pour $100$ lancers indépendants :
+$$E(S) = 100 \times \frac{7}{2} = 350, \qquad V(S) = 100 \times \frac{35}{12} = \frac{875}{3}.$$
+
+**Étape 2 — Appliquer l'inégalité de Bienaymé-Tchebychev.**
+Pour tout réel $a > 0$,
+$$P\bigl(\lvert S - E(S) \rvert \ge a\bigr) \le \frac{V(S)}{a^2}.$$
+Avec $a = 30$ :
+$$P\bigl(\lvert S - 350 \rvert \ge 30\bigr) \le \frac{875/3}{30^2} = \frac{875}{2\,700} = \frac{35}{108} \approx 0{,}3241.$$
+
+**Étape 3 — Arrondir.**
+Le majorant vaut $\dfrac{35}{108} \approx 0{,}324$. Attention, $a^2 = 900$ et non $30$ : diviser par $a$ au lieu de $a^2$ est l'erreur classique.
+
+> **Conclusion.** Le majorant donné par l'inégalité est $\boxed{0.324}$ (arrondi au millième).`,
+    r`**Étape 1 — Rappeler les règles sur la variance.**
+Pour toutes variables aléatoires $X$ et $Y$, $V(X) = E\bigl((X - E(X))^2\bigr) \ge 0$, car une espérance de quantités positives ou nulles est positive ou nulle. De plus, si $X$ et $Y$ sont indépendantes, alors $V(X + Y) = V(X) + V(Y)$.
+
+**Étape 2 — Trier les propositions.**
+A est fausse : sans hypothèse d'indépendance, la formule $V(X + Y) = V(X) + V(Y)$ peut échouer. B est vraie : c'est exactement le cours, l'indépendance est l'hypothèse indispensable. C est vraie : $V(X) \ge 0$ toujours. D est fausse : les écarts types ne s'additionnent pas ; avec l'indépendance, $\sigma(X + Y) = \sqrt{\sigma(X)^2 + \sigma(Y)^2}$, et non $\sigma(X) + \sigma(Y)$.
+
+**Étape 3 — Conclure.**
+Seules B et C sont vraies.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Si $X$ et $Y$ sont indépendantes, $V(X+Y)=V(X)+V(Y)$ » et la proposition C : « La variance d'une variable aléatoire est toujours positive ou nulle ».`,
+    r`**Étape 1 — Loi du gain net d'une partie.**
+Le joueur mise $2$ €. S'il obtient un $6$, il reçoit $12$ € : son gain net est $12 - 2 = 10$ €. Sinon, il perd sa mise : son gain net est $-2$ €. Ainsi $X$ prend les valeurs $10$ et $-2$ avec les probabilités $\dfrac{1}{6}$ et $\dfrac{5}{6}$.
+
+**Étape 2 — Espérance et variance du gain net.**
+$$E(X) = 10 \times \frac{1}{6} - 2 \times \frac{5}{6} = \frac{10 - 10}{6} = 0.$$
+Le jeu est équitable. Ensuite $E(X^2) = 10^2 \times \dfrac{1}{6} + (-2)^2 \times \dfrac{5}{6} = \dfrac{100 + 20}{6} = 20$, donc
+$$V(X) = E(X^2) - E(X)^2 = 20 - 0 = 20.$$
+
+**Étape 3 — Variance du gain total.**
+Les $100$ parties sont indépendantes et de même loi, donc
+$$V(S) = 100 \times V(X) = 100 \times 20 = 2\,000.$$
+
+> **Conclusion.** La variance du gain total sur $100$ parties est $\boxed{2000}$.`,
+    r`**Étape 1 — Espérance de $X$.**
+La variable $X$ vaut $200$ avec la probabilité $0{,}02$ et $0$ sinon. Donc
+$$E(X) = 200 \times 0{,}02 = 4.$$
+
+**Étape 2 — Calculer $E(X^2)$ puis $V(X)$.**
+$$E(X^2) = 200^2 \times 0{,}02 = 40\,000 \times 0{,}02 = 800.$$
+Ainsi $V(X) = E(X^2) - E(X)^2 = 800 - 16 = 784$.
+
+**Étape 3 — Développer $f(x)$.**
+Par linéarité de l'espérance :
+$$f(x) = E\bigl(X^2 - 2xX + x^2\bigr) = E(X^2) - 2x\,E(X) + x^2.$$
+En remplaçant $E(X) = 4$ et $E(X^2) = 800$ :
+$$f(x) = 800 - 8x + x^2 = x^2 - 8x + 800.$$
+On vérifie que $f(x) = (x - 4)^2 + 784$ : le minimum vaut bien $784 = V(X)$, atteint en $x = 4 = E(X)$.
+
+> **Conclusion.** L'expression développée est $\boxed{x^2 - 8x + 800}$.`,
+    r`**Étape 1 — Étudier un contrat.**
+Soit $X$ le coût d'un contrat : $P(X = 400) = 0{,}05$ et $P(X = 0) = 0{,}95$. Alors
+$$\mu = 400 \times 0{,}05 = 20, \qquad E(X^2) = 400^2 \times 0{,}05 = 8\,000,$$
+d'où $V(X) = 8\,000 - 20^2 = 8\,000 - 400 = 7\,600$.
+
+**Étape 2 — Dispersion relative de $S_n$.**
+Pour $n$ contrats indépendants, $E(S_n) = 20n$ et $V(S_n) = 7\,600n$, donc
+$$\frac{\sigma(S_n)}{E(S_n)} = \frac{\sqrt{7\,600n}}{20n} = \frac{\sqrt{7\,600}\sqrt{n}}{20n} = \frac{\sqrt{19}}{\sqrt{n}} = \sqrt{\frac{19}{n}}.$$
+
+**Étape 3 — Résoudre l'inégalité.**
+On veut $\sqrt{\dfrac{19}{n}} \le 0{,}05$, soit $\dfrac{19}{n} \le 0{,}05^2 = 0{,}0025$, donc
+$$n \ge \frac{19}{0{,}0025} = 7\,600.$$
+Pour $n = 7\,600$, $\sigma(S_n) = 7\,600$ et $E(S_n) = 152\,000$, le rapport vaut bien $0{,}05$. Le plus petit entier est donc $7\,600$.
+
+> **Conclusion.** Le nombre minimal de contrats est $\boxed{7600}$.`,
+    r`**Étape 1 — Étudier la formule A.**
+La formule A donne un gain certain $X_A = 2$ : $E(X_A) = 2$ et $V(X_A) = 0$. Pour $100$ parties, $S_A = 200$ €, donc $E(S_A) = 200$ et $\sigma(S_A) = 0$.
+
+**Étape 2 — Étudier la formule B.**
+Pour une partie, $X_B$ vaut $10$ avec la probabilité $0{,}2$ et $0$ sinon :
+$$E(X_B) = 10 \times 0{,}2 = 2, \qquad E(X_B^2) = 100 \times 0{,}2 = 20,$$
+donc $V(X_B) = 20 - 2^2 = 16$ et $\sigma(X_B) = 4$.
+
+**Étape 3 — Passer à $100$ parties et comparer.**
+$E(S_B) = 100 \times 2 = 200 = E(S_A)$ : B est fausse. $V(S_B) = 100 \times 16 = 1\,600$, donc $\sigma(S_B) = \sqrt{1\,600} = 40$ : A est vraie, C est fausse (car $\sigma(S_A) = 0$) et D est fausse (D confond variance $1\,600$ et écart type $40$, ou multiplie par $n$).
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\sigma(S_B) = 40$ et $E(S_B) = 200$ ».`,
+    r`**Étape 1 — Variance de $S_n$.**
+Chaque lancer a pour variance $V = \dfrac{35}{12}$ et pour espérance $\dfrac{7}{2}$. Pour $n$ lancers indépendants :
+$$E(S_n) = \frac{7}{2}n = 3{,}5n, \qquad V(S_n) = \frac{35}{12}n.$$
+
+**Étape 2 — Appliquer Bienaymé-Tchebychev.**
+Avec $a = 0{,}5n > 0$ :
+$$P\bigl(\lvert S_n - 3{,}5n \rvert \ge 0{,}5n\bigr) \le \frac{\frac{35}{12}n}{(0{,}5n)^2} = \frac{\frac{35}{12}n}{0{,}25n^2} = \frac{35}{3n}.$$
+En effet, $\dfrac{35}{12} \div \dfrac{1}{4} = \dfrac{35}{12} \times 4 = \dfrac{35}{3}$.
+
+**Étape 3 — Chercher le plus petit entier $n$.**
+On veut $\dfrac{35}{3n} \le 0{,}05$, soit $3n \ge \dfrac{35}{0{,}05} = 700$, donc $n \ge \dfrac{700}{3} \approx 233{,}3$. Le plus petit entier convenable est $n = 234$. Vérification : pour $n = 234$, $\dfrac{35}{702} \approx 0{,}0499 \le 0{,}05$ ; pour $n = 233$, $\dfrac{35}{699} \approx 0{,}0501 > 0{,}05$.
+
+> **Conclusion.** Le plus petit entier $n$ qui convient est $\boxed{234}$.`,
+    r`**Étape 1 — Loi du gain d'une partie.**
+Soit $X$ le gain d'une partie. $X$ prend les valeurs $12$, $3$ et $0$ avec les probabilités $\dfrac{1}{6}$, $\dfrac{2}{6} = \dfrac{1}{3}$ et $\dfrac{3}{6} = \dfrac{1}{2}$. Donc
+$$E(X) = 12 \times \frac{1}{6} + 3 \times \frac{1}{3} + 0 \times \frac{1}{2} = 2 + 1 = 3.$$
+
+**Étape 2 — Variance d'une partie.**
+$$E(X^2) = 12^2 \times \frac{1}{6} + 3^2 \times \frac{1}{3} = 24 + 3 = 27,$$
+d'où $V(X) = 27 - 3^2 = 18$.
+
+**Étape 3 — Dispersion relative du gain total.**
+Pour $n$ parties indépendantes : $E(S_n) = 3n$ et $\sigma(S_n) = \sqrt{18n} = 3\sqrt{2n}$. Ainsi
+$$\frac{\sigma(S_n)}{E(S_n)} = \frac{3\sqrt{2n}}{3n} = \sqrt{\frac{2}{n}}.$$
+On veut $\sqrt{\dfrac{2}{n}} \le 0{,}05$, soit $\dfrac{2}{n} \le 0{,}0025$, donc $n \ge \dfrac{2}{0{,}0025} = 800$. Pour $n = 800$ : $\sigma(S_n) = 120$ et $E(S_n) = 2\,400$, le rapport vaut $0{,}05$.
+
+> **Conclusion.** Le nombre minimal de parties est $\boxed{800}$.`,
+    r`**Étape 1 — Étudier un tirage.**
+L'urne contient $2$ boules rouges sur $5$, donc la probabilité de tirer une boule rouge est $p = \dfrac{2}{5} = 0{,}4$. Pour chaque tirage $i$, soit $X_i$ l'indicatrice de l'événement « boule rouge ». Alors
+$$E(X_i) = 0{,}4, \qquad V(X_i) = p(1 - p) = 0{,}4 \times 0{,}6 = 0{,}24.$$
+
+**Étape 2 — Nombre de boules rouges sur $150$ tirages.**
+Les tirages étant avec remise, les $X_i$ sont indépendantes et $N = X_1 + \dots + X_{150}$. Donc
+$$E(N) = 150 \times 0{,}4 = 60, \qquad V(N) = 150 \times 0{,}24 = 36, \qquad \sigma(N) = \sqrt{36} = 6.$$
+A est vraie, B est vraie.
+
+**Étape 3 — Contrôler C et D.**
+C est fausse : $150\sqrt{0{,}24} \approx 73{,}5$, ce qui revient à multiplier l'écart type par $n$ ; le bon calcul est $\sqrt{150}\times\sqrt{0{,}24}=\sqrt{36}=6$.
+La dispersion relative vaut $\dfrac{\sigma(N)}{E(N)} = \dfrac{6}{60} = 0{,}1$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $E(N) = 60$ », la proposition B : « $V(N) = 36$ » et la proposition D : « La dispersion relative de $N$ vaut $0{,}1$ ».`,
+    r`**Étape 1 — Espérance et variance du coût d'un contrat.**
+Soit $X$ le coût d'un contrat : $P(X = 800) = 0{,}02$ et $P(X = 0) = 0{,}98$. Alors
+$$\mu = E(X) = 800 \times 0{,}02 = 16.$$
+Ensuite $E(X^2) = 800^2 \times 0{,}02 = 640\,000 \times 0{,}02 = 12\,800$, donc
+$$V(X) = E(X^2) - \mu^2 = 12\,800 - 16^2 = 12\,800 - 256 = 12\,544.$$
+On remarque que $12\,544 = 112^2$, donc $\sigma(X) = 112$ €.
+
+**Étape 2 — Passage au portefeuille de $10\,000$ contrats.**
+Les contrats sont indépendants et de même loi :
+$$E(S) = 10\,000 \times 16 = 160\,000, \qquad \sigma(S) = \sqrt{10\,000} \times 112 = 100 \times 112 = 11\,200.$$
+On obtient le même résultat avec $V(S) = 10\,000 \times 12\,544 = 125\,440\,000$ puis $\sigma(S) = \sqrt{125\,440\,000} = 11\,200$.
+
+**Étape 3 — Dispersion relative en pourcentage.**
+$$\frac{\sigma(S)}{E(S)} = \frac{11\,200}{160\,000} = 0{,}07 = 7\,\%.$$
+Le total se concentre bien autour de son espérance : l'écart type ne croît qu'en $\sqrt{n}$ alors que l'espérance croît en $n$.
+
+> **Conclusion.** La dispersion relative du portefeuille est $\boxed{7}$ %, soit $7\,\%$.`,
   ],
   "1re-variables-aleatoires-p11-s0": [
     r`**Étape 1 — Rappeler la condition de somme.** Dans la loi d'une variable aléatoire $X$, la somme des probabilités de toutes les valeurs prises par $X$ vaut $1$.

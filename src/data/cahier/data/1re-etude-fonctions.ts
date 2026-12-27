@@ -466,6 +466,50 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Somme de valeurs pour une fonction impaire croissante`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$ et croissante sur $[0\,;\,+\infty[$. On sait que $f(2)=3$ et $f(5)=8$. Calculer $f(-5)+f(-2)$.`, type: "numeric", answer: { type: "numeric", value: -11 }, difficulty: 6 },
     { title: r`Conséquences pour une fonction paire croissante`, prompt: r`Soit $f$ une fonction définie sur $\mathbb{R}$, paire et croissante sur $[0\,;\,+\infty[$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tous réels $a$ et $b$ tels que $a<b\le 0$, on a $f(a)\ge f(b)$.`, r`Si $f$ admet un minimum sur $\mathbb{R}$, alors ce minimum est $f(0)$.`, r`Pour tout réel $x$, $f(-x)\le f(x)$.`, r`Si $f(2)=1$, alors $f(-5)\le 1$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
   ],
+  "1re-etude-fonctions-symetries-s0": [
+    { title: r`Un domaine d'étude non centré en 0`, prompt: r`Pour étudier la parité d'une fonction, son domaine de définition doit être centré en $0$, c'est-à-dire contenir $-x$ dès qu'il contient $x$. Parmi les ensembles suivants, lequel n'est pas centré en $0$ ?`, type: "qcm", options: [r`L'intervalle $[-4\,;\,4]$`, r`L'intervalle $[-1\,;\,2]$`, r`L'ensemble $\mathbb{R}$`, r`L'ensemble $\mathbb{R}^*$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Exprimer f(-x) pour un polynôme de degré 3`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^3 - 4x$. Exprimer $f(-x)$ en fonction de $x$, sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "-x^3+4*x", variable: "x" }, difficulty: 1 },
+    { title: r`Parité d'une puissance de x`, prompt: r`La fonction $f$ définie sur $\mathbb{R}$ par $f(x) = x^7$ est-elle paire, impaire, ou ni paire ni impaire ? Répondre par « paire », « impaire » ou « ni paire ni impaire ».`, type: "short", answer: { type: "short", accepted: ["impaire"] }, difficulty: 1 },
+    { title: r`Utiliser la parité pour calculer une image`, prompt: r`Soit $f$ une fonction paire définie sur $\mathbb{R}$ telle que $f(3) = -1$. Que vaut $f(-3)$ ?`, type: "qcm", options: [r`$1$`, r`$0$`, r`$-1$`, r`$-3$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Parité d'une fonction rationnelle`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}^*$ par $f(x) = \dfrac{x^2+1}{x}$. Quelle est la parité de $f$ ?`, type: "qcm", options: [r`$f$ est paire.`, r`$f$ est impaire.`, r`$f$ n'est ni paire ni impaire.`, r`On ne peut pas savoir car le domaine n'est pas centré en $0$.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Somme d'une image et de f(0) pour une fonction impaire`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$ telle que $f(2) = 3$. Calculer $f(-2) + f(0)$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 2 },
+    { title: r`Vrai ou faux sur les règles de parité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? (On précise que $f$ et $g$ désignent des fonctions définies sur $\mathbb{R}$.)`, type: "multi", options: [r`Si $f$ est impaire, alors $f(0)=0$.`, r`La somme d'une fonction paire et d'une fonction impaire est une fonction paire.`, r`Le produit de deux fonctions impaires est une fonction paire.`, r`Il existe une fonction à la fois paire et impaire qui n'est pas la fonction nulle.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Dérivée d'une fonction paire`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^4 - 2x^2 + 5$. Calculer $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "4*x^3-4*x", variable: "x" }, difficulty: 2 },
+    { title: r`Déterminer un paramètre pour qu'une fonction soit impaire`, prompt: r`Soit $a$ un réel et $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = 2x^3 + ax^2 + 5x$. La fonction $f$ est impaire. Calculer $f(2)$.`, type: "numeric", answer: { type: "numeric", value: 26 }, difficulty: 3 },
+    { title: r`Parité d'une fonction racine carrée`, prompt: r`Soit $f$ la fonction définie sur $[-2\,;\,2]$ par $f(x) = \sqrt{4-x^2}$. Quelle est la parité de $f$ ? Répondre par « paire », « impaire » ou « ni paire ni impaire ».`, type: "short", answer: { type: "short", accepted: ["paire"] }, difficulty: 3 },
+    { title: r`Exploiter la symétrie centrale d'une courbe`, prompt: r`Soit $f$ une fonction définie sur $[-3\,;\,3]$ dont la courbe dans un repère est symétrique par rapport à l'origine $O$ du repère. On sait que $f(2) = 4$ et que le point $A(1\,;\,3)$ appartient à cette courbe. Calculer $f(-1) + f(-2)$.`, type: "qcm", options: [r`$1$`, r`$7$`, r`$-1$`, r`$-7$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Combinaisons d'une fonction paire et d'une fonction impaire`, prompt: r`Soit $f$ une fonction paire et $g$ une fonction impaire, toutes deux définies sur $\mathbb{R}$. Parmi les fonctions suivantes, lesquelles sont paires ?`, type: "multi", options: [r`La fonction $x \mapsto f(x) + g(x)$.`, r`La fonction $x \mapsto f(x) \times g(x)$.`, r`La fonction $x \mapsto (g(x))^2$.`, r`La fonction $x \mapsto f(x) + 3$.`], answer: { type: "multi", correct: [2, 3] }, difficulty: 3 },
+    { title: r`Trouver le paramètre puis calculer une image`, prompt: r`Soit $a$ un réel. On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = (a-1)x^3 + (a^2-4)x^2 + (a+1)x + 2a - 4$. Dans un repère, la courbe de $f$ est symétrique par rapport à l'origine du repère. Calculer $f(2)$.`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 4 },
+    { title: r`Simplifier avant de dériver`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \dfrac{x^3+x}{x^2+1}$. Après avoir justifié que $f$ est impaire, calculer $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "1", variable: "x" }, difficulty: 4 },
+    { title: r`Identifier un polynôme pair de degré 4`, prompt: r`Soit $f$ une fonction polynôme de degré inférieur ou égal à $4$ qui est paire. On sait que $f(0)=1$, $f(1)=5$ et $f(2)=17$. Calculer $f(3)$.`, type: "numeric", answer: { type: "numeric", value: 37 }, difficulty: 4 },
+    { title: r`Vrai ou faux : dérivée, valeur absolue et parité`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $f$ est paire et dérivable sur $\mathbb{R}$, alors $f'(0)=0$.`, r`La fonction définie sur $\mathbb{R}$ par $f(x)=x^2+\lvert x\rvert$ est paire.`, r`Si $f$ est impaire sur $\mathbb{R}$, alors la fonction $x\mapsto (f(x))^2$ est impaire.`, r`La fonction définie sur $\mathbb{R}$ par $f(x)=x^3-x^2$ est impaire.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Partie impaire d'un polynôme`, prompt: r`On dit qu'une fonction $f$ définie sur $\mathbb{R}$ se décompose en $f=p+q$, où $p$ est la partie paire de $f$ et $q$ sa partie impaire, avec $p$ paire et $q$ impaire. Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+2x^2-3x+4$. En calculant $f(x)$ et $f(-x)$, déterminer l'expression de la partie impaire $q(x)$.`, type: "expression", answer: { type: "expression", expected: "x^3-3*x", variable: "x" }, difficulty: 5 },
+    { title: r`Parité d'une expression avec de grandes puissances`, prompt: r`Soit $P$ la fonction définie sur $\mathbb{R}$ par $P(x) = (x+1)^{26} - (x-1)^{26}$. Montrer que $P$ est impaire, puis calculer $P(-1)$.`, type: "numeric", answer: { type: "numeric", value: -67108864, tolerance: 0.5 }, difficulty: 5 },
+    { title: r`Étude complète d'une fonction rationnelle impaire`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \dfrac{3x}{x^2+1}$. 1. Justifier que $f$ est impaire. 2. Calculer $f'(x)$ et vérifier que $f'$ est paire. 3. En déduire la valeur exacte de $f'(-2)$.`, type: "numeric", answer: { type: "numeric", value: -0.36 }, difficulty: 6 },
+    { title: r`Vrai ou faux sur la parité de fonctions composées`, prompt: r`Soit $f$ une fonction quelconque définie sur $\mathbb{R}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La fonction $x \mapsto f(x^2)$ est paire.`, r`La fonction $x \mapsto x\,f(x^2)$ est impaire.`, r`Si $f$ est impaire, alors la fonction $x \mapsto f(x^2)$ est impaire.`, r`La fonction $x \mapsto f(\lvert x\rvert)$ est paire.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "1re-etude-fonctions-symetries-s1": [
+    { title: r`Axe de symétrie d'une parabole`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2+4x-1$. Quelle est l'équation de l'axe de symétrie de la parabole représentant $f$ ?`, type: "qcm", options: [r`$x=2$`, r`$x=4$`, r`$x=-2$`, r`$x=-4$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Centre de symétrie d'une hyperbole`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}\setminus\{5\}$ par $f(x)=\dfrac{3}{x-5}+2$. Le point $\Omega(a\,;\,b)$ est le centre de symétrie de la courbe de $f$. Calculer $a+b$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 1 },
+    { title: r`Vrai ou faux sur l'axe d'une parabole`, prompt: r`Vrai ou faux : la courbe de la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^2-4x+7$ admet la droite d'équation $x=2$ pour axe de symétrie. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Centre de symétrie d'une cubique`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+3x^2-2$. La courbe de $f$ admet un centre de symétrie $\Omega$. Quelles sont les coordonnées de $\Omega$ ?`, type: "qcm", options: [r`$(1\,;\,0)$`, r`$(-1\,;\,0)$`, r`$(0\,;\,-2)$`, r`$(-1\,;\,2)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Reconnaître les caractérisations d'une symétrie`, prompt: r`Soit $f$ une fonction définie sur $\mathcal{D}_f$ et $\mathcal{C}_f$ sa courbe dans un repère. Pour deux réels $a$ et $b$, parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La droite d'équation $x=a$ est un axe de symétrie de $\mathcal{C}_f$ si et seulement si la fonction $X\mapsto f(a+X)$ est paire.`, r`Le point $\Omega(a\,;\,b)$ est un centre de symétrie de $\mathcal{C}_f$ si et seulement si la fonction $X\mapsto f(a+X)-b$ est impaire.`, r`Si $\Omega(a\,;\,b)$ est un centre de symétrie de $\mathcal{C}_f$, alors $\Omega$ appartient à $\mathcal{C}_f$.`, r`Si $\Omega$ est un centre de symétrie de $\mathcal{C}_f$, il est le milieu de tout segment joignant deux points symétriques de $\mathcal{C}_f$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Ordonnée du sommet d'une parabole`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2-8x+1$. La droite d'équation $x=a$ est l'axe de symétrie de la parabole représentant $f$. Calculer $f(a)$.`, type: "numeric", answer: { type: "numeric", value: -15 }, difficulty: 2 },
+    { title: r`Expression de f(a+h) pour une parabole`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2-6x+11$. La droite d'équation $x=a$ est un axe de symétrie de la courbe de $f$. Donner l'expression développée et réduite de $f(a+h)$ en fonction de $h$.`, type: "expression", answer: { type: "expression", expected: "h^2+2", variable: "h" }, difficulty: 2 },
+    { title: r`Point symétrique par rapport au centre`, prompt: r`Soit $f$ une fonction définie sur $\mathbb{R}$ dont la courbe admet le point $\Omega(3\,;\,2)$ pour centre de symétrie. On sait que le point $A(5\,;\,1)$ appartient à cette courbe. Le symétrique $B$ de $A$ par rapport à $\Omega$ appartient aussi à la courbe. Quelles sont les coordonnées de $B$ ?`, type: "qcm", options: [r`$(1\,;\,1)$`, r`$(1\,;\,3)$`, r`$(5\,;\,3)$`, r`$(-2\,;\,1)$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Corde parallèle à l'axe d'une parabole`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2-2x+3$ et $\mathcal{C}_f$ sa courbe. La droite d'équation $y=5$ coupe $\mathcal{C}_f$ en deux points $A$ et $B$, symétriques par rapport à l'axe de symétrie de $\mathcal{C}_f$. Calculer $AB^2$.`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 3 },
+    { title: r`Étudier la symétrie d'une cubique`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3-3x^2+3x+1$ et $\mathcal{C}_f$ sa courbe. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le point $\Omega(1\,;\,2)$ est un centre de symétrie de $\mathcal{C}_f$.`, r`La fonction $f$ est impaire.`, r`La droite d'équation $x=1$ est un axe de symétrie de $\mathcal{C}_f$.`, r`La fonction $g$ définie sur $\mathbb{R}$ par $g(X)=f(1+X)-2$ est impaire.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 3 },
+    { title: r`Exprimer f(1+h) pour un polynôme de degré 4`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^4-4x^3+6x^2-4x+3$. On admet que la droite d'équation $x=1$ est un axe de symétrie de la courbe de $f$. Donner l'expression développée et réduite de $f(1+h)$ en fonction de $h$.`, type: "expression", answer: { type: "expression", expected: "h^4+2", variable: "h" }, difficulty: 3 },
+    { title: r`Axe de symétrie d'une somme de valeurs absolues`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x-3 \rvert+\lvert x+1 \rvert$. La courbe de $f$ admet un axe de symétrie vertical. Quelle est son équation ?`, type: "qcm", options: [r`$x=1$`, r`$x=2$`, r`$x=-1$`, r`$x=3$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Centre de symétrie d'un trinôme cubique`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3-3x^2+5x+1$ et $\mathcal{C}_f$ sa courbe. Le point $\Omega(a\,;\,b)$ est le centre de symétrie de $\mathcal{C}_f$. Calculer $a+b$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Centre de symétrie d'une transformée de fonction impaire`, prompt: r`Soit $g$ une fonction impaire définie sur $\mathbb{R}$. On définit la fonction $f$ sur $\mathbb{R}$ par $f(x)=g(2x-6)-1$. La courbe de $f$ admet un centre de symétrie. Quelles sont ses coordonnées ?`, type: "qcm", options: [r`$(6\,;\,-1)$`, r`$(-3\,;\,-1)$`, r`$(3\,;\,1)$`, r`$(3\,;\,-1)$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Centre de symétrie d'une fonction rationnelle`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}\setminus\{2\}$ par $f(x)=\dfrac{x^2-3x+6}{x-2}$ et $\mathcal{C}_f$ sa courbe. Le point $\Omega(a\,;\,b)$ est le centre de symétrie de $\mathcal{C}_f$. Calculer $a+b$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Exprimer f(-1+h) et reconnaître une parité décalée`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}\setminus\{-1\}$ par $f(x)=\dfrac{x^2+2x+3}{x+1}$. Donner l'expression développée et réduite de $f(-1+h)$ en fonction de $h$ (avec $h\neq 0$).`, type: "expression", answer: { type: "expression", expected: "h+2/h", variable: "h" }, difficulty: 4 },
+    { title: r`Déterminer l'ordonnée du centre d'une cubique paramétrée`, prompt: r`Soit $a$ un réel et $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+ax^2+3x$. La courbe de $f$ admet un centre de symétrie $\Omega(-1\,;\,b)$. Calculer $a+b$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Composer un axe et un centre de symétrie`, prompt: r`Soit $f$ une fonction définie sur $\mathbb{R}$ dont la courbe $\mathcal{C}_f$ admet le point $\Omega(2\,;\,3)$ pour centre de symétrie et la droite d'équation $x=5$ pour axe de symétrie. On sait que $f(1)=4$. Calculer $f(13)$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Paramètre pour un centre imposé`, prompt: r`Soit $m$ un réel. On considère la fonction $f$ définie sur $\mathbb{R}\setminus\{1\}$ par $f(x)=\dfrac{x^2+mx+3}{x-1}$. On suppose que la courbe de $f$ admet le point $\Omega(1\,;\,4)$ pour centre de symétrie. Calculer $f(2)$.`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 6 },
+    { title: r`Synthèse sur une famille de fonctions rationnelles`, prompt: r`Soit $m$ un réel. On considère la fonction $f$ définie sur $\mathbb{R}\setminus\{1\}$ par $f(x)=\dfrac{x^2+2x+m}{x-1}$ et $\mathcal{C}_f$ sa courbe. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $m$, $\mathcal{C}_f$ admet $\Omega(1\,;\,4)$ pour centre de symétrie.`, r`$\mathcal{C}_f$ admet $\Omega(1\,;\,4)$ pour centre de symétrie si et seulement si $m=-3$.`, r`Pour $m=-3$, $\mathcal{C}_f$ est la droite d'équation $y=x+3$ privée du point $(1\,;\,4)$.`, r`Pour tout réel $m$ et tout $h\neq 0$, $f(1+h)+f(1-h)=8$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+  ],
   "1re-etude-fonctions-symetries-s2": [
     { title: r`Reconnaître une fonction paire parmi quatre`, prompt: r`Parmi les fonctions suivantes, définies sur $\mathbb{R}$, quelle est la seule fonction paire ?`, type: "qcm", options: [r`$x \mapsto x^{5}$`, r`$x \mapsto x^{4}$`, r`$x \mapsto x^{3} + x^{2}$`, r`$x \mapsto \mathrm{e}^{x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Parité d'un polynôme aux puissances paires`, prompt: r`Déterminer la parité de la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = 3x^{6} - 5x^{2} + 1$. Répondre par « paire », « impaire » ou « ni paire ni impaire ».`, type: "short", answer: { type: "short", accepted: ["paire"] }, difficulty: 1 },
@@ -487,6 +531,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Déterminer un polynôme impair sous contraintes`, prompt: r`Soit $f$ la fonction polynôme définie sur $\mathbb{R}$ par $f(x) = ax^{3} + bx^{2} + cx + d$, où $a$, $b$, $c$ et $d$ sont des réels. On sait que $f$ est impaire, que $f(1) = 4$ et que $f(2) = 14$. Donner l'expression de $f(x)$.`, type: "expression", answer: { type: "expression", expected: "x^3+3*x" }, difficulty: 5 },
     { title: r`Synthèse sur une fonction rationnelle impaire`, prompt: r`Soit $f$ la fonction définie par $f(x) = \dfrac{x^{3} - 3x}{x^{2} - 4}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le domaine de définition de $f$ est $\mathbb{R}\setminus\{-2\,;\,2\}$.`, r`$f$ est paire.`, r`$f$ est impaire.`, r`$f(-1) = -\dfrac{2}{3}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
     { title: r`Exploiter l'imparité pour calculer des images négatives`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$. On sait que, pour tout réel $x \ge 0$, on a $f(x) = x^{2} - 4x$. Calculer $f(-3) + f(-1)$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 6 },
+  ],
+  "1re-etude-fonctions-symetries-s3": [
+    { title: r`Parité d'une fonction polynôme de degré 3`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = 5x^3 - 2x$. La fonction $f$ est :`, type: "qcm", options: [r`paire`, r`impaire`, r`ni paire ni impaire`, r`paire et impaire`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Image d'un réel négatif par une fonction paire`, prompt: r`Soit $f$ une fonction paire définie sur $[-4\,;\,4]$. On sait que $f(3) = 7$. Quelle est la valeur de $f(-3)$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 1 },
+    { title: r`Valeur en zéro d'une fonction impaire`, prompt: r`Vrai ou faux : si $f$ est une fonction impaire définie sur $\mathbb{R}$, alors $f(0) = 0$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Sens de variation d'une fonction paire sur la partie négative`, prompt: r`Soit $f$ une fonction paire définie sur $[-3\,;\,3]$, strictement décroissante sur $[0\,;\,3]$. Sur l'intervalle $[-3\,;\,0]$, la fonction $f$ est :`, type: "qcm", options: [r`décroissante`, r`constante`, r`croissante`, r`ni croissante ni décroissante`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Valeur d'un extremum d'une fonction impaire`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$. Sur $]0\,;\,+\infty[$, $f$ admet un maximum égal à $5$ atteint en $x = 2$. Quelle est la valeur du minimum de $f$ sur $]-\infty\,;\,0[$ ?`, type: "numeric", answer: { type: "numeric", value: -5 }, difficulty: 2 },
+    { title: r`Parité d'une fonction rationnelle`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}^*$ par $f(x) = \dfrac{3x}{x^2 + 1}$. La fonction $f$ est :`, type: "qcm", options: [r`paire`, r`ni paire ni impaire`, r`paire et impaire`, r`impaire`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Parité, fonction nulle et dérivabilité en zéro`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $f$ est impaire et définie en $0$, alors $f(0) = 0$.`, r`Si $f(0) = 0$, alors $f$ est impaire.`, r`La fonction nulle est à la fois paire et impaire.`, r`Si $f$ est paire et dérivable en $0$, alors $f'(0) = 0$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Parité et domaine non centré en zéro`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R} \setminus \{1\}$ par $f(x) = \dfrac{1}{x - 1}$. Est-elle paire, impaire, ou ni paire ni impaire ? Répondre par « paire », « impaire » ou « ni paire ni impaire ».`, type: "short", answer: { type: "short", accepted: ["ni paire ni impaire", "ni l'un ni l'autre", "ni l'une ni l'autre", "aucune des deux"] }, difficulty: 2 },
+    { title: r`Minimum d'une fonction paire du quatrième degré`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^4 - 8x^2$. En étudiant $f$ sur $[0\,;\,+\infty[$ puis en utilisant la parité, déterminer la valeur du minimum de $f$ sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: -16 }, difficulty: 3 },
+    { title: r`Expression d'une fonction impaire sur les réels négatifs`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$. On sait que, pour tout réel $x \ge 0$, $f(x) = x^2 - 4x$. Donner l'expression de $f(x)$ en fonction de $x$ pour tout réel $x \le 0$.`, type: "expression", answer: { type: "expression", expected: "-x^2-4x", variable: "x" }, difficulty: 3 },
+    { title: r`Variations d'une fonction impaire sur la partie négative`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$. On sait que $f$ est croissante sur $[0\,;\,2]$ et décroissante sur $[2\,;\,+\infty[$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$f$ est décroissante sur $]-\infty\,;\,-2]$ et croissante sur $[-2\,;\,0]$.`, r`$f$ est croissante sur $]-\infty\,;\,-2]$ et décroissante sur $[-2\,;\,0]$.`, r`$f$ est décroissante sur $\mathbb{R}$.`, r`$f$ est croissante sur $\mathbb{R}$.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Maximum sur les réels négatifs d'une fonction impaire`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}^*$ par $g(x) = 2x + \dfrac{8}{x}$. En étudiant $g$ sur $]0\,;\,+\infty[$ puis en utilisant sa parité, déterminer la valeur du maximum de $g$ sur $]-\infty\,;\,0[$.`, type: "numeric", answer: { type: "numeric", value: -8 }, difficulty: 3 },
+    { title: r`Paramètre pour un minimum imposé d'une fonction paire`, prompt: r`Soit $a$ un réel strictement positif et $f_a$ la fonction définie sur $\mathbb{R}$ par $f_a(x) = x^4 - 2ax^2 + 1$. Déterminer la valeur de $a$ pour laquelle le minimum de $f_a$ sur $\mathbb{R}$ est égal à $-3$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Tableau de variations d'une fonction paire sur un intervalle`, prompt: r`Soit $f$ une fonction paire définie sur $[-4\,;\,4]$. On sait que $f$ est strictement croissante sur $[0\,;\,2]$, strictement décroissante sur $[2\,;\,4]$, et que $f(0) = -1$, $f(2) = 3$ et $f(4) = 0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f$ est croissante sur $[-4\,;\,-2]$ et décroissante sur $[-2\,;\,0]$.`, r`Le maximum de $f$ sur $[-4\,;\,4]$ est $3$, atteint en $x = 2$ et en $x = -2$.`, r`Le minimum de $f$ sur $[-4\,;\,4]$ est $0$, atteint en $x = 4$ et en $x = -4$.`, r`Le minimum de $f$ sur $[-4\,;\,4]$ est $-1$, atteint en $x = 0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Maximum local d'une fonction impaire avec valeur absolue`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x\lvert x\rvert - 3x$. En utilisant la parité de $f$, déterminer la valeur du maximum local de $f$ sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: 2.25 }, difficulty: 4 },
+    { title: r`Parité de la fonction dérivée d'une fonction paire`, prompt: r`Soit $f$ une fonction paire définie et dérivable sur $\mathbb{R}$. Pour tout réel $x > 0$, on sait que $f'(x) = x^2 - 2x$. Donner l'expression de $f'(x)$ en fonction de $x$ pour tout réel $x < 0$.`, type: "expression", answer: { type: "expression", expected: "-x^2-2x", variable: "x" }, difficulty: 4 },
+    { title: r`Nombre d'entiers donnant trois solutions par symétrie`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = x^3 - 12x$. Déterminer le nombre d'entiers relatifs $m$ tels que l'équation $f(x) = m$ admette exactement trois solutions réelles distinctes.`, type: "numeric", answer: { type: "numeric", value: 31 }, difficulty: 5 },
+    { title: r`Parties paire et impaire d'une fonction quelconque`, prompt: r`Soit $f$ une fonction définie sur $\mathbb{R}$. On pose, pour tout réel $x$, $g(x) = f(x) + f(-x)$ et $h(x) = f(x) - f(-x)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$g$ est paire.`, r`$h$ est impaire.`, r`$f$ est nécessairement paire ou impaire.`, r`Si $f$ est paire, alors $h$ est la fonction nulle.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Étude complète d'une fonction impaire du troisième degré`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^3 - 27x$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$f$ est croissante sur $\mathbb{R}$.`, r`$f$ admet un maximum local égal à $54$ atteint en $x = 3$.`, r`$f$ est décroissante sur $[-3\,;\,3]$ et $f(-3) = 54$.`, r`$f$ est croissante sur $[-3\,;\,3]$ et $f(3) = -54$.`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Minimum local déduit de la dérivée et de l'imparité`, prompt: r`Soit $f$ une fonction impaire définie et dérivable sur $\mathbb{R}$, telle que $f(1) = 2$ et, pour tout réel $x \ge 0$, $f'(x) = x^2 - 4x + 3$. Déterminer la valeur du minimum local de $f$ sur $]-\infty\,;\,0[$.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 6 },
   ],
   "1re-etude-fonctions-p9-s0": [
     { title: r`Dérivée nulle et stricte croissance`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^5$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$f$ est strictement croissante sur $\mathbb{R}$ seulement si $f'(x)>0$ pour tout réel $x$.`, r`$f$ n'est pas strictement croissante sur $\mathbb{R}$ parce que $f'(0)=0$.`, r`$f$ est strictement croissante sur $\mathbb{R}$ bien que $f'(0)=0$.`, r`$f$ admet un extremum en $0$ parce que $f'(0)=0$.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
@@ -5624,6 +5690,485 @@ D : $f(-5)=f(5)$ et $5>2$, donc $f(-5)\ge f(2)=1$, et non $f(-5)\le 1$. D est fa
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tous réels $a$ et $b$ tels que $a<b\le 0$, on a $f(a)\ge f(b)$. » et la proposition B : « Si $f$ admet un minimum sur $\mathbb{R}$, alors ce minimum est $f(0)$. ».`,
   ],
+  "1re-etude-fonctions-symetries-s0": [
+    r`**Étape 1 — Tester l'intervalle $[-4\,;\,4]$.**
+Si $x \in [-4\,;\,4]$, alors $-4 \le x \le 4$, donc $-4 \le -x \le 4$ et $-x \in [-4\,;\,4]$. Cet intervalle est centré en $0$.
+
+**Étape 2 — Tester les trois autres ensembles.**
+Pour $\mathbb{R}^*$ : si $x \neq 0$, alors $-x \neq 0$, donc $-x \in \mathbb{R}^*$. Pour $\mathbb{R}$, il n'y a aucune condition. En revanche, dans $[-1\,;\,2]$, le nombre $2$ est présent mais son opposé $-2$ ne l'est pas : cet intervalle n'est pas centré en $0$.
+
+**Étape 3 — Éliminer les distracteurs.**
+A, C et D sont centrés en $0$, seul B ne l'est pas.
+
+> **Conclusion.** La bonne réponse est la proposition B : « L'intervalle $[-1\,;\,2]$ ».`,
+    r`**Étape 1 — Remplacer $x$ par $-x$.**
+Pour tout réel $x$, $f(-x) = (-x)^3 - 4(-x)$.
+
+**Étape 2 — Calculer en tenant compte des signes.**
+On a $(-x)^3 = -(x^3) = -x^3$ et $-4(-x) = +4x$. Donc
+$$f(-x) = -x^3 + 4x.$$
+
+**Étape 3 — Interpréter le résultat.**
+On remarque que $f(-x) = -(x^3 - 4x) = -f(x)$ : la fonction $f$ est donc impaire, ce qui est cohérent avec la présence de puissances impaires uniquement.
+
+> **Conclusion.** Pour tout réel $x$, $f(-x) = \boxed{-x^3+4x}$.`,
+    r`**Étape 1 — Vérifier le domaine.**
+La fonction $f(x) = x^7$ est définie sur $\mathbb{R}$, qui est bien centré en $0$ : pour tout réel $x$, $-x$ est aussi dans $\mathbb{R}$.
+
+**Étape 2 — Calculer $f(-x)$.**
+$$f(-x) = (-x)^7 = -x^7 = -f(x),$$
+car $7$ est un exposant impair : le signe moins sort de la puissance.
+
+**Étape 3 — Conclure.**
+Pour tout réel $x$, $f(-x) = -f(x)$ : la fonction $f$ est impaire. Sa courbe est symétrique par rapport à l'origine du repère.
+
+> **Conclusion.** La fonction $f$ est impaire : la réponse est « impaire ».`,
+    r`**Étape 1 — Traduire la parité de $f$.**
+Comme $f$ est paire, pour tout réel $x$ de son domaine, $f(-x) = f(x)$.
+
+**Étape 2 — Appliquer la relation en $x = 3$.**
+En remplaçant $x$ par $3$, on obtient
+$$f(-3) = f(3) = -1.$$
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition A correspond à l'imparité ($f(-3) = -f(3) = 1$), pas à la parité. La proposition B confond avec la propriété $f(0)=0$ des fonctions impaires. La proposition D recopie l'opposé de l'abscisse. Seule C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $-1$ ».`,
+    r`**Étape 1 — Vérifier que le domaine est centré en $0$.**
+Le domaine est $\mathbb{R}^*$ : si $x \neq 0$, alors $-x \neq 0$, donc $-x \in \mathbb{R}^*$. La proposition D est donc fausse.
+
+**Étape 2 — Calculer $f(-x)$.**
+Pour tout $x \neq 0$,
+$$f(-x) = \dfrac{(-x)^2+1}{-x} = \dfrac{x^2+1}{-x} = -\dfrac{x^2+1}{x} = -f(x).$$
+
+**Étape 3 — Écarter les autres propositions.**
+On a $f(-x) = -f(x)$ : la fonction est impaire (proposition B). Elle n'est pas paire (propositions A et C fausses), car $f(-x)$ est l'opposé de $f(x)$, et non $f(x)$ : par exemple $f(1)=2$ alors que $f(-1)=-2$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est impaire. ».`,
+    r`**Étape 1 — Exploiter l'imparité en $x = 2$.**
+Comme $f$ est impaire, $f(-x) = -f(x)$ pour tout réel $x$. Ainsi
+$$f(-2) = -f(2) = -3.$$
+
+**Étape 2 — Exploiter la propriété en $0$.**
+Le domaine est $\mathbb{R}$, donc $0$ appartient au domaine. Comme $f$ est impaire, $f(0) = -f(0)$ (car $-0 = 0$). On en déduit $2f(0) = 0$, donc $f(0) = 0$.
+
+**Étape 3 — Additionner.**
+$$f(-2) + f(0) = -3 + 0 = -3.$$
+La courbe d'une fonction impaire passe toujours par l'origine du repère.
+
+> **Conclusion.** $f(-2) + f(0) = \boxed{-3}$.`,
+    r`**Étape 1 — Analyser A.**
+Si $f$ est impaire sur $\mathbb{R}$, alors $0$ est dans son domaine et $f(0) = -f(0)$, donc $f(0) = 0$. A est vraie.
+
+**Étape 2 — Analyser B et C.**
+Pour B, avec $f(x)=x^2$ et $g(x)=x^3$, $(f+g)(1) = 2$ et $(f+g)(-1) = 0$ : la somme n'est pas paire, B est fausse. Pour C, $(fg)(-x) = (-f(x))(-g(x)) = f(x)g(x)$ : le produit de deux fonctions impaires est pair. C est vraie.
+
+**Étape 3 — Analyser D.**
+Si $f$ est paire et impaire, $f(x) = f(-x) = -f(x)$, donc $f(x)=0$ pour tout $x$ : seule la fonction nulle est à la fois paire et impaire. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est impaire, alors $f(0)=0$. » et la proposition C : « Le produit de deux fonctions impaires est une fonction paire. ».`,
+    r`**Étape 1 — Dériver terme à terme.**
+Pour tout réel $x$, $f(x) = x^4 - 2x^2 + 5$. On sait que $(x^4)' = 4x^3$ et $(x^2)' = 2x$, donc
+$$f'(x) = 4x^3 - 2 \times 2x + 0 = 4x^3 - 4x.$$
+
+**Étape 2 — Contrôler le résultat par la parité.**
+On a $f(-x) = x^4 - 2x^2 + 5 = f(x)$ : $f$ est paire. La dérivée d'une fonction paire doit être impaire. Or $f'(-x) = 4(-x)^3 - 4(-x) = -4x^3 + 4x = -f'(x)$ : le résultat est cohérent.
+
+> **Conclusion.** $f'(x) = \boxed{4x^3-4x}$.`,
+    r`**Étape 1 — Traduire l'hypothèse d'imparité.**
+Pour tout réel $x$, $f(-x) = -f(x)$. Or $f(-x) = 2(-x)^3 + a(-x)^2 + 5(-x) = -2x^3 + ax^2 - 5x$ et $-f(x) = -2x^3 - ax^2 - 5x$. L'égalité donne donc $ax^2 = -ax^2$, soit $2ax^2 = 0$ pour tout réel $x$.
+
+**Étape 2 — Déterminer $a$.**
+En $x = 1$, on obtient $2a = 0$, donc $a = 0$. Ainsi $f(x) = 2x^3 + 5x$.
+
+**Étape 3 — Calculer $f(2)$.**
+$$f(2) = 2 \times 2^3 + 5 \times 2 = 16 + 10 = 26.$$
+
+**Étape 4 — Vérifier.**
+$f(-2) = 2(-8) + 5(-2) = -26 = -f(2)$, ce qui confirme l'imparité.
+
+> **Conclusion.** $f(2) = \boxed{26}$.`,
+    r`**Étape 1 — Vérifier que le domaine est centré en $0$.**
+La fonction est définie lorsque $4 - x^2 \ge 0$, c'est-à-dire $x \in [-2\,;\,2]$. Cet intervalle est centré en $0$ : si $x \in [-2\,;\,2]$, alors $-x \in [-2\,;\,2]$.
+
+**Étape 2 — Calculer $f(-x)$.**
+Pour tout $x \in [-2\,;\,2]$,
+$$f(-x) = \sqrt{4 - (-x)^2} = \sqrt{4 - x^2} = f(x),$$
+car $(-x)^2 = x^2$.
+
+**Étape 3 — Conclure.**
+Pour tout $x$ du domaine, $f(-x) = f(x)$ : la fonction $f$ est paire. Sa courbe est un demi-cercle de centre $O$, symétrique par rapport à l'axe des ordonnées.
+
+> **Conclusion.** La fonction $f$ est paire : la réponse est « paire ».`,
+    r`**Étape 1 — Traduire la symétrie de la courbe.**
+La courbe de $f$ est symétrique par rapport à l'origine $O$ : la fonction $f$ est donc impaire sur $[-3\,;\,3]$, c'est-à-dire $f(-x) = -f(x)$ pour tout $x \in [-3\,;\,3]$.
+
+**Étape 2 — Lire les images connues.**
+Le point $A(1\,;\,3)$ appartient à la courbe, donc $f(1) = 3$. L'énoncé donne aussi $f(2) = 4$.
+
+**Étape 3 — Calculer la somme demandée.**
+Par imparité, $f(-1) = -f(1) = -3$ et $f(-2) = -f(2) = -4$. Ainsi
+$$f(-1) + f(-2) = -3 - 4 = -7.$$
+
+**Étape 4 — Écarter les distracteurs.**
+La proposition B ($7$) oublie les signes, la proposition C ($-1$) et la proposition A ($1$) proviennent d'erreurs de calcul. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-7$ ».`,
+    r`**Étape 1 — Étudier $x \mapsto f(x)+g(x)$.**
+En $-x$ : $f(-x)+g(-x) = f(x)-g(x)$, qui n'est en général ni $f(x)+g(x)$, ni son opposé (prendre $f(x)=x^2$ et $g(x)=x$). A est fausse.
+
+**Étape 2 — Étudier $x \mapsto f(x)g(x)$ et $x \mapsto (g(x))^2$.**
+Pour le produit : $f(-x)g(-x) = f(x)\times(-g(x)) = -f(x)g(x)$. Le produit est impair, donc pas pair : B est fausse. Pour le carré : $(g(-x))^2 = (-g(x))^2 = (g(x))^2$. La fonction est paire : C est vraie.
+
+**Étape 3 — Étudier $x \mapsto f(x)+3$.**
+En $-x$ : $f(-x)+3 = f(x)+3$. La somme d'une fonction paire et de la constante $3$ (qui est paire) est paire : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition C : « La fonction $x \mapsto (g(x))^2$. » et la proposition D : « La fonction $x \mapsto f(x) + 3$. ».`,
+    r`**Étape 1 — Traduire la symétrie par rapport à l'origine.**
+La courbe de $f$ est symétrique par rapport à l'origine du repère : la fonction $f$ est donc impaire sur $\mathbb{R}$.
+
+**Étape 2 — Utiliser la propriété en $0$.**
+Comme $f$ est impaire et que $0 \in \mathbb{R}$, on a $f(0) = 0$. Or $f(0) = 2a - 4$, donc $2a - 4 = 0$, soit $a = 2$.
+
+**Étape 3 — Vérifier que $a = 2$ convient.**
+Pour $a = 2$ : $f(x) = (2-1)x^3 + (4-4)x^2 + (2+1)x + 0 = x^3 + 3x$. Alors $f(-x) = -x^3 - 3x = -f(x)$ : $f$ est bien impaire.
+
+**Étape 4 — Calculer $f(2)$.**
+$$f(2) = 2^3 + 3 \times 2 = 8 + 6 = 14.$$
+
+> **Conclusion.** $f(2) = \boxed{14}$.`,
+    r`**Étape 1 — Justifier que $f$ est impaire.**
+Pour tout réel $x$,
+$$f(-x) = \dfrac{(-x)^3 + (-x)}{(-x)^2 + 1} = \dfrac{-x^3 - x}{x^2 + 1} = -f(x).$$
+La fonction $f$ est donc impaire sur $\mathbb{R}$.
+
+**Étape 2 — Simplifier l'expression de $f(x)$.**
+Pour tout réel $x$, $x^3 + x = x(x^2 + 1)$. Comme $x^2 + 1 > 0$, on peut simplifier :
+$$f(x) = \dfrac{x(x^2+1)}{x^2+1} = x.$$
+
+**Étape 3 — Dériver.**
+La fonction $f$ est donc la fonction identité : $f'(x) = 1$ pour tout réel $x$. On vérifie la cohérence : $f'$ est constante, donc paire, comme attendu pour la dérivée d'une fonction impaire.
+
+> **Conclusion.** $f'(x) = \boxed{1}$.`,
+    r`**Étape 1 — Exploiter la parité du polynôme.**
+Comme $f$ est un polynôme de degré au plus $4$, on peut l'écrire $f(x) = ax^4 + bx^3 + cx^2 + dx + e$. La parité donne $f(-x) = f(x)$ pour tout $x$, donc $f(x) - f(-x) = 2bx^3 + 2dx = 0$ pour tout $x$. Un polynôme nul a tous ses coefficients nuls, donc $b = d = 0$ et $f(x) = ax^4 + cx^2 + e$.
+
+**Étape 2 — Utiliser les trois valeurs données.**
+$f(0)=1$ donne $e = 1$. $f(1)=5$ donne $a + c + 1 = 5$, soit $a + c = 4$. $f(2)=17$ donne $16a + 4c + 1 = 17$, soit $4a + c = 4$.
+
+**Étape 3 — Résoudre le système.**
+En soustrayant les deux équations : $3a = 0$, donc $a = 0$, puis $c = 4$. Ainsi $f(x) = 4x^2 + 1$.
+
+**Étape 4 — Calculer $f(3)$.**
+$$f(3) = 4 \times 3^2 + 1 = 36 + 1 = 37.$$
+
+> **Conclusion.** $f(3) = \boxed{37}$.`,
+    r`**Étape 1 — Analyser A.**
+Si $f$ est paire et dérivable sur $\mathbb{R}$, sa dérivée $f'$ est impaire : $f'(-x) = -f'(x)$. Or $0 \in \mathbb{R}$, donc $f'(0) = -f'(0)$ et $f'(0) = 0$. A est vraie.
+
+**Étape 2 — Analyser B.**
+$x \mapsto x^2$ et $x \mapsto \lvert x\rvert$ sont paires (car $\lvert -x\rvert = \lvert x\rvert$) ; la somme de deux fonctions paires est paire. B est vraie.
+
+**Étape 3 — Analyser C et D.**
+Pour C : $(f(-x))^2 = (-f(x))^2 = (f(x))^2$ : le carré d'une fonction impaire est pair. C est fausse. Pour D : $f(1) = 0$ et $f(-1) = -2$, donc $f(-1) \neq f(1)$ et $f(-1) \neq -f(1) = 0$ : ni paire ni impaire. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est paire et dérivable sur $\mathbb{R}$, alors $f'(0)=0$. » et la proposition B : « La fonction définie sur $\mathbb{R}$ par $f(x)=x^2+\lvert x\rvert$ est paire. ».`,
+    r`**Étape 1 — Écrire le système liant $p$ et $q$.**
+Pour tout réel $x$, $f(x) = p(x) + q(x)$. En remplaçant $x$ par $-x$ et en utilisant $p(-x) = p(x)$ et $q(-x) = -q(x)$, on obtient $f(-x) = p(x) - q(x)$.
+
+**Étape 2 — Isoler la partie impaire $q$.**
+En soustrayant les deux égalités : $f(x) - f(-x) = 2q(x)$, donc
+$$q(x) = \dfrac{f(x) - f(-x)}{2}.$$
+
+**Étape 3 — Calculer $q(x)$.**
+On a $f(-x) = (-x)^3 + 2(-x)^2 - 3(-x) + 4 = -x^3 + 2x^2 + 3x + 4$. Donc
+$$f(x) - f(-x) = (x^3 + 2x^2 - 3x + 4) - (-x^3 + 2x^2 + 3x + 4) = 2x^3 - 6x,$$
+d'où $q(x) = x^3 - 3x$. On vérifie que $q$ est impaire et que la partie paire restante est $p(x) = 2x^2 + 4$.
+
+> **Conclusion.** La partie impaire est $q(x) = \boxed{x^3-3x}$.`,
+    r`**Étape 1 — Calculer $P(-x)$.**
+Pour tout réel $x$, $P(-x) = (-x+1)^{26} - (-x-1)^{26} = (1-x)^{26} - (-(x+1))^{26}$. Comme $26$ est pair, $(1-x)^{26} = (x-1)^{26}$ et $(-(x+1))^{26} = (x+1)^{26}$. Ainsi
+$$P(-x) = (x-1)^{26} - (x+1)^{26} = -\left[(x+1)^{26} - (x-1)^{26}\right] = -P(x).$$
+La fonction $P$ est impaire.
+
+**Étape 2 — Exploiter l'imparité en $-1$.**
+Comme $P$ est impaire, $P(-1) = -P(1)$.
+
+**Étape 3 — Calculer $P(1)$ puis conclure.**
+$P(1) = 2^{26} - 0^{26} = 2^{26}$. Or $2^{26} = 2^{20} \times 2^6 = 1\,048\,576 \times 64 = 67\,108\,864$. Donc $P(-1) = -67\,108\,864$.
+
+> **Conclusion.** $P(-1) = \boxed{-67108864}$.`,
+    r`**Étape 1 — Justifier que $f$ est impaire (question 1).**
+Le domaine $\mathbb{R}$ est centré en $0$, et pour tout réel $x$,
+$$f(-x) = \dfrac{3(-x)}{(-x)^2+1} = \dfrac{-3x}{x^2+1} = -f(x).$$
+La fonction $f$ est donc impaire.
+
+**Étape 2 — Calculer $f'(x)$ (question 2).**
+On dérive le quotient avec $u(x)=3x$ et $v(x)=x^2+1$ : $u'(x)=3$ et $v'(x)=2x$.
+$$f'(x) = \dfrac{3(x^2+1) - 3x \times 2x}{(x^2+1)^2} = \dfrac{3 - 3x^2}{(x^2+1)^2}.$$
+Alors $f'(-x) = \dfrac{3 - 3(-x)^2}{((-x)^2+1)^2} = f'(x)$ : $f'$ est paire, ce qui est cohérent avec la propriété du cours (la dérivée d'une fonction impaire est paire).
+
+**Étape 3 — Calculer $f'(-2)$ (question 3).**
+Par parité, $f'(-2) = f'(2) = \dfrac{3 - 3 \times 4}{(4+1)^2} = \dfrac{-9}{25} = -0.36$.
+
+> **Conclusion.** $f'(-2) = \boxed{-0.36}$.`,
+    r`**Étape 1 — Analyser A et B.**
+Pour $g(x)=f(x^2)$ : $g(-x)=f((-x)^2)=f(x^2)=g(x)$, donc $g$ est paire quelle que soit $f$ : A est vraie. Pour $h(x)=x\,f(x^2)$ : $h(-x)=(-x)f((-x)^2)=-x\,f(x^2)=-h(x)$, donc $h$ est impaire : B est vraie.
+
+**Étape 2 — Analyser C.**
+Si $f$ est impaire, $g(x)=f(x^2)$ reste paire ; pour être aussi impaire, elle serait nulle. Or $f(x)=x^3$ (impaire) donne $g(x)=x^6$, paire mais pas impaire car $g(-1)=1\neq -g(1)$. C est fausse.
+
+**Étape 3 — Analyser D.**
+Pour $k(x)=f(\lvert x\rvert)$ : comme $\lvert -x\rvert=\lvert x\rvert$, $k(-x)=f(\lvert -x\rvert)=f(\lvert x\rvert)=k(x)$. $k$ est paire : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La fonction $x \mapsto f(x^2)$ est paire. », la proposition B : « La fonction $x \mapsto x\,f(x^2)$ est impaire. » et la proposition D : « La fonction $x \mapsto f(\lvert x\rvert)$ est paire. ».`,
+  ],
+  "1re-etude-fonctions-symetries-s1": [
+    r`**Étape 1 — Écrire la forme canonique.**
+On reconnaît le début d'un carré : $x^2+4x=(x+2)^2-4$. Donc
+$$f(x)=(x+2)^2-4-1=(x+2)^2-5.$$
+
+**Étape 2 — Lire l'axe de symétrie.**
+Pour tout réel $h$, $f(-2+h)=h^2-5=f(-2-h)$. La droite d'équation $x=-2$ est donc l'axe de symétrie de la parabole, et son sommet est le point de coordonnées $(-2\,;\,-5)$.
+
+**Étape 3 — Éliminer les autres propositions.**
+$x=2$ et $x=4$ sont fausses : $f(0)=-1$ alors que $f(4)=16+16-1=31$. Pour $x=-4$, on obtient $-b/a=-4$ au lieu de $-b/(2a)=-2$, erreur classique. La proposition C est la seule correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x=-2$ ».`,
+    r`**Étape 1 — Calculer $f(5+h)+f(5-h)$.**
+Pour tout réel $h$ non nul,
+$$f(5+h)+f(5-h)=\left(\frac{3}{h}+2\right)+\left(\frac{3}{-h}+2\right)=\frac{3}{h}-\frac{3}{h}+4=4.$$
+
+**Étape 2 — Identifier l'ordonnée du centre.**
+On a $f(5+h)+f(5-h)=4=2\times 2$, donc le point de coordonnées $(5\,;\,2)$ est un centre de symétrie de la courbe : $a=5$ et $b=2$. La courbe est une hyperbole d'asymptotes les droites d'équations $x=5$ et $y=2$.
+
+**Étape 3 — Conclure.**
+Ainsi $a+b=5+2=7$.
+
+> **Conclusion.** On obtient $\boxed{7}$.`,
+    r`**Étape 1 — Calculer $f(2+h)$ et $f(2-h)$.**
+Pour tout réel $h$,
+$$f(2+h)=(2+h)^2-4(2+h)+7=h^2+4h+4-8-4h+7=h^2+3.$$
+De même, $f(2-h)=(2-h)^2-4(2-h)+7=h^2-4h+4-8+4h+7=h^2+3$.
+
+**Étape 2 — Appliquer la caractérisation.**
+On a $f(2+h)=f(2-h)$ pour tout réel $h$, donc la droite d'équation $x=2$ est bien un axe de symétrie de la courbe. On pouvait aussi écrire $f(x)=(x-2)^2+3$.
+
+**Étape 3 — Conclure.**
+L'affirmation est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer $f(-1+h)$ et $f(-1-h)$.**
+On développe :
+$$f(-1+h)=(-1+h)^3+3(-1+h)^2-2=h^3-3h,$$
+$$f(-1-h)=(-1-h)^3+3(-1-h)^2-2=-h^3+3h.$$
+
+**Étape 2 — Additionner et identifier $b$.**
+Pour tout réel $h$, $f(-1+h)+f(-1-h)=0=2\times 0$. Le point $\Omega(-1\,;\,0)$ est donc un centre de symétrie de la courbe.
+
+**Étape 3 — Éliminer les autres propositions.**
+$f(1)=2$ et $f(-1)=0$, donc $f(1)+f(-1)=2\neq -4$ : le point $(0\,;\,-2)$ n'est pas centre de symétrie. De même $f(-1)+f(1)=2\neq 4$ écarte $(-1\,;\,2)$, et $f(1+h)+f(1-h)$ vaut $2f(1)=4\neq 0$ pour $h=0$, ce qui écarte $(1\,;\,0)$. La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(-1\,;\,0)$ ».`,
+    r`**Étape 1 — Justifier A et B.**
+En posant $X=x-a$ et $Y=y-b$, le point $\Omega(a\,;\,b)$ devient l'origine du nouveau repère. La fonction $g(X)=f(a+X)$ est paire si et seulement si $\mathcal{C}_f$ est symétrique par rapport à la droite d'équation $x=a$ : A est vraie. La fonction $g(X)=f(a+X)-b$ est impaire si et seulement si $\Omega$ est centre de symétrie : B est vraie.
+
+**Étape 2 — Réfuter C.**
+Le centre de symétrie n'appartient pas forcément à la courbe. Par exemple, la courbe de $f(x)=\frac{3}{x-5}+2$ a pour centre $(5\,;\,2)$, mais $5$ n'appartient pas au domaine de définition de $f$. C est fausse.
+
+**Étape 3 — Justifier D.**
+Si $M(a+h\,;\,f(a+h))$ et $M'(a-h\,;\,f(a-h))$ sont deux points symétriques de la courbe, leur milieu a pour coordonnées $(a\,;\,\frac{f(a+h)+f(a-h)}{2})=(a\,;\,b)$ car $f(a+h)+f(a-h)=2b$. C'est bien $\Omega$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La droite d'équation $x=a$ est un axe de symétrie de $\mathcal{C}_f$ si et seulement si la fonction $X\mapsto f(a+X)$ est paire. », la proposition B : « Le point $\Omega(a\,;\,b)$ est un centre de symétrie de $\mathcal{C}_f$ si et seulement si la fonction $X\mapsto f(a+X)-b$ est impaire. » et la proposition D : « Si $\Omega$ est un centre de symétrie de $\mathcal{C}_f$, il est le milieu de tout segment joignant deux points symétriques de $\mathcal{C}_f$. ».`,
+    r`**Étape 1 — Trouver l'abscisse $a$ de l'axe.**
+On écrit $f$ sous forme canonique :
+$$f(x)=x^2-8x+1=(x-4)^2-16+1=(x-4)^2-15.$$
+Pour tout réel $h$, $f(4+h)=h^2-15=f(4-h)$, donc l'axe de symétrie est la droite d'équation $x=4$ et $a=4$.
+
+**Étape 2 — Calculer $f(a)$.**
+$f(4)=4^2-8\times 4+1=16-32+1=-15$. C'est l'ordonnée du sommet de la parabole, point de coordonnées $(4\,;\,-15)$.
+
+**Étape 3 — Vérifier.**
+On contrôle avec la forme canonique : $f(4)=(4-4)^2-15=-15$.
+
+> **Conclusion.** On obtient $\boxed{-15}$.`,
+    r`**Étape 1 — Déterminer $a$.**
+On met $f$ sous forme canonique : $x^2-6x=(x-3)^2-9$, donc
+$$f(x)=(x-3)^2-9+11=(x-3)^2+2.$$
+Ainsi $f(3+h)=f(3-h)$ pour tout réel $h$ : l'axe de symétrie est la droite d'équation $x=3$, donc $a=3$.
+
+**Étape 2 — Calculer $f(3+h)$.**
+En remplaçant $x$ par $3+h$ :
+$$f(3+h)=((3+h)-3)^2+2=h^2+2.$$
+
+**Étape 3 — Vérifier la symétrie.**
+On a bien $f(3-h)=(-h)^2+2=h^2+2=f(3+h)$. L'expression développée et réduite est $h^2+2$.
+
+> **Conclusion.** L'expression demandée est $\boxed{h^2+2}$.`,
+    r`**Étape 1 — Traduire la symétrie centrale.**
+Dire que $\Omega$ est le centre de symétrie de la courbe signifie que $\Omega$ est le milieu de tout segment joignant deux points symétriques de la courbe. Si $B(x_B\,;\,y_B)$ est le symétrique de $A(5\,;\,1)$ par rapport à $\Omega(3\,;\,2)$, alors
+$$\frac{5+x_B}{2}=3 \qquad\text{et}\qquad \frac{1+y_B}{2}=2.$$
+
+**Étape 2 — Résoudre.**
+On obtient $5+x_B=6$, soit $x_B=1$, et $1+y_B=4$, soit $y_B=3$. Donc $B(1\,;\,3)$.
+
+**Étape 3 — Vérifier et éliminer.**
+On contrôle avec la propriété du cours : $f(3+h)+f(3-h)=4$. Pour $x=5$, $h=2$, donc $f(1)=4-f(5)=3$ : le point $(1\,;\,3)$ est bien sur la courbe. $(1\,;\,1)$ et $(-2\,;\,1)$ ont une ordonnée fausse ; $(5\,;\,3)$ conserve l'abscisse de $A$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(1\,;\,3)$ ».`,
+    r`**Étape 1 — Déterminer l'axe de symétrie.**
+$f(x)=x^2-2x+3=(x-1)^2+2$, donc pour tout réel $h$, $f(1+h)=h^2+2=f(1-h)$ : l'axe de symétrie est la droite d'équation $x=1$.
+
+**Étape 2 — Trouver les abscisses de $A$ et $B$.**
+Les points d'intersection vérifient $f(x)=5$, soit $(x-1)^2+2=5$, donc $(x-1)^2=3$, d'où $x=1-\sqrt{3}$ ou $x=1+\sqrt{3}$. Les deux points sont bien symétriques par rapport à la droite d'équation $x=1$.
+
+**Étape 3 — Calculer $AB^2$.**
+La distance entre $A$ et $B$ vaut $AB=(1+\sqrt{3})-(1-\sqrt{3})=2\sqrt{3}$. Ainsi $AB^2=(2\sqrt{3})^2=4\times 3=12$.
+
+> **Conclusion.** On obtient $\boxed{12}$.`,
+    r`**Étape 1 — Calculer $f(1+h)$ et $f(1-h)$.**
+On développe :
+$$f(1+h)=1+3h+3h^2+h^3-3-6h-3h^2+3+3h+1=h^3+2,$$
+et de même $f(1-h)=-h^3+2$.
+
+**Étape 2 — Tester le centre et l'axe.**
+La somme vaut $f(1+h)+f(1-h)=4=2\times 2$ pour tout réel $h$ : $\Omega(1\,;\,2)$ est un centre de symétrie, A est vraie. En revanche $f(1+h)\neq f(1-h)$ dès que $h\neq 0$, donc la droite d'équation $x=1$ n'est pas un axe de symétrie : C est fausse.
+
+**Étape 3 — Tester la parité.**
+$f(0)=1\neq 0$, donc $f$ n'est pas impaire : B est fausse. Enfin $g(X)=f(1+X)-2=X^3$, fonction impaire : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le point $\Omega(1\,;\,2)$ est un centre de symétrie de $\mathcal{C}_f$. » et la proposition D : « La fonction $g$ définie sur $\mathbb{R}$ par $g(X)=f(1+X)-2$ est impaire. ».`,
+    r`**Étape 1 — Développer $f(1+h)$.**
+On utilise le binôme de Newton :
+$$(1+h)^4=1+4h+6h^2+4h^3+h^4,\quad (1+h)^3=1+3h+3h^2+h^3.$$
+Donc
+$$f(1+h)=(1+4h+6h^2+4h^3+h^4)-4(1+3h+3h^2+h^3)+6(1+2h+h^2)-4(1+h)+3.$$
+
+**Étape 2 — Réduire.**
+Constantes : $1-4+6-4+3=2$. Termes en $h$ : $4-12+12-4=0$. Termes en $h^2$ : $6-12+6=0$. Termes en $h^3$ : $4-4=0$. Il reste $f(1+h)=h^4+2$.
+
+**Étape 3 — Vérifier la symétrie.**
+Ainsi $f(1-h)=(-h)^4+2=h^4+2=f(1+h)$, ce qui confirme que la droite d'équation $x=1$ est un axe de symétrie de la courbe. Astuce : on pouvait aussi remarquer que $f(x)=(x-1)^4+2$.
+
+> **Conclusion.** L'expression demandée est $\boxed{h^4+2}$.`,
+    r`**Étape 1 — Calculer $f(1+h)$ et $f(1-h)$.**
+Pour tout réel $h$,
+$$f(1+h)=\lvert h-2 \rvert+\lvert h+2 \rvert,$$
+$$f(1-h)=\lvert -h-2 \rvert+\lvert -h+2 \rvert=\lvert h+2 \rvert+\lvert h-2 \rvert.$$
+
+**Étape 2 — Conclure à l'axe de symétrie.**
+On a $f(1+h)=f(1-h)$ pour tout réel $h$, donc la droite d'équation $x=1$ est un axe de symétrie de la courbe. Interprétation : $f(x)$ est la somme des distances de $x$ aux points d'abscisses $3$ et $-1$, dont le milieu a pour abscisse $\frac{3+(-1)}{2}=1$.
+
+**Étape 3 — Éliminer les autres propositions.**
+Pour $x=2$, on aurait $f(4)=f(0)$ : or $f(4)=6$ et $f(0)=4$. Pour $x=-1$, on aurait $f(0)=f(-2)$ : or $f(-2)=6$. Pour $x=3$, on aurait $f(4)=f(2)$ : or $f(2)=4$. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x=1$ ».`,
+    r`**Étape 1 — Choisir l'abscisse du centre.**
+En développant $f(a+h)$, le coefficient de $h^2$ vaut $3a-3$. Pour que $f(a+h)+f(a-h)$ soit constant, il faut que les termes en $h^2$ disparaissent, donc $3a-3=0$, soit $a=1$. Calculons avec $a=1$ :
+$$f(1+h)=(1+3h+3h^2+h^3)-3(1+2h+h^2)+5(1+h)+1=h^3+2h+4.$$
+En remplaçant $h$ par $-h$, on obtient $f(1-h)=-h^3-2h+4$.
+
+**Étape 2 — Identifier le centre.**
+Pour tout réel $h$,
+$$f(1+h)+f(1-h)=8=2\times 4.$$
+Donc $\Omega(1\,;\,4)$ est un centre de symétrie de $\mathcal{C}_f$ : $a=1$ et $b=4$.
+
+**Étape 3 — Vérifier et conclure.**
+On contrôle que $f(1)=1-3+5+1=4$, ordonnée du centre. Ainsi $a+b=1+4=5$.
+
+> **Conclusion.** On obtient $\boxed{5}$.`,
+    r`**Étape 1 — Se placer au point candidat $\Omega(3\,;\,-1)$.**
+Remarquons que $2x-6=2(x-3)$. Pour tout réel $h$,
+$$f(3+h)=g(2h)-1 \qquad\text{et}\qquad f(3-h)=g(-2h)-1.$$
+
+**Étape 2 — Utiliser l'imparité de $g$.**
+Comme $g$ est impaire, $g(-2h)=-g(2h)$. Donc
+$$f(3+h)+f(3-h)=g(2h)-1-g(2h)-1=-2=2\times(-1).$$
+Ainsi $\Omega(3\,;\,-1)$ est un centre de symétrie de la courbe de $f$.
+
+**Étape 3 — Éliminer les autres propositions.**
+Le décalage $x-3$ donne l'abscisse $3$ et non $-3$ ou $6$ ; le $-1$ ajouté à $g(2x-6)$ donne l'ordonnée $-1$ et non $1$. La proposition D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(3\,;\,-1)$ ».`,
+    r`**Étape 1 — Écrire $f(2+h)$.**
+Pour $h\neq 0$,
+$$f(2+h)=\frac{(2+h)^2-3(2+h)+6}{h}=\frac{h^2+h+4}{h}=h+1+\frac{4}{h}.$$
+
+**Étape 2 — Écrire $f(2-h)$ puis additionner.**
+En remplaçant $h$ par $-h$ : $f(2-h)=-h+1-\frac{4}{h}$. Donc
+$$f(2+h)+f(2-h)=\left(h+1+\frac{4}{h}\right)+\left(-h+1-\frac{4}{h}\right)=2=2\times 1.$$
+
+**Étape 3 — Conclure.**
+Le point $\Omega(2\,;\,1)$ est donc le centre de symétrie de $\mathcal{C}_f$ : $a=2$, $b=1$, d'où $a+b=3$. On retrouve que les asymptotes sont les droites d'équations $x=2$ et $y=x-1$.
+
+> **Conclusion.** On obtient $\boxed{3}$.`,
+    r`**Étape 1 — Calculer le numérateur.**
+Pour $x=-1+h$ :
+$$(-1+h)^2+2(-1+h)+3=(1-2h+h^2)+(-2+2h)+3=h^2+2.$$
+Le dénominateur vaut $x+1=(-1+h)+1=h$.
+
+**Étape 2 — Simplifier.**
+Ainsi, pour $h\neq 0$,
+$$f(-1+h)=\frac{h^2+2}{h}=h+\frac{2}{h}.$$
+
+**Étape 3 — Interpréter la symétrie.**
+La fonction $g(h)=f(-1+h)=h+\frac{2}{h}$ vérifie $g(-h)=-h-\frac{2}{h}=-g(h)$ : elle est impaire. Donc $f(-1+h)+f(-1-h)=0$ et le point $\Omega(-1\,;\,0)$ est un centre de symétrie de la courbe de $f$.
+
+> **Conclusion.** L'expression demandée est $\boxed{h+2/h}$.`,
+    r`**Étape 1 — Calculer $f(-1+h)+f(-1-h)$.**
+On développe séparément :
+$$f(-1+h)=(a-4)+(6-2a)h+(a-3)h^2+h^3,$$
+$$f(-1-h)=(a-4)-(6-2a)h+(a-3)h^2-h^3.$$
+
+**Étape 2 — Imposer que la somme soit constante.**
+En additionnant, les termes en $h$ et $h^3$ s'éliminent :
+$$f(-1+h)+f(-1-h)=2(a-4)+2(a-3)h^2.$$
+Pour que $\Omega(-1\,;\,b)$ soit un centre de symétrie, cette somme doit être constante, égale à $2b$, pour tout réel $h$. Il faut donc $a-3=0$, soit $a=3$.
+
+**Étape 3 — Calculer $b$ puis $a+b$.**
+Avec $a=3$, la somme vaut $2(3-4)=-2=2\times(-1)$, donc $b=-1$. Contrôle : $f(x)=x^3+3x^2+3x=(x+1)^3-1$. Ainsi $a+b=3+(-1)=2$.
+
+> **Conclusion.** On obtient $\boxed{2}$.`,
+    r`**Étape 1 — Traduire les deux symétries.**
+Le centre $\Omega(2\,;\,3)$ donne, pour tout réel $x$ : $f(x)+f(4-x)=6$.
+L'axe d'équation $x=5$ donne, pour tout réel $x$ : $f(x)=f(10-x)$.
+
+**Étape 2 — Ramener $f(13)$ à une valeur connue.**
+D'après l'axe : $f(13)=f(10-13)=f(-3)$.
+D'après le centre appliqué à $x=-3$ : $f(-3)=6-f(4-(-3))=6-f(7)$.
+D'après l'axe : $f(7)=f(10-7)=f(3)$.
+D'après le centre appliqué à $x=3$ : $f(3)=6-f(4-3)=6-f(1)=6-4=2$.
+
+**Étape 3 — Remonter la chaîne.**
+On obtient $f(-3)=6-2=4$, donc $f(13)=4$. En composant les deux symétries, on montre d'ailleurs que $f$ est périodique de période $12$.
+
+> **Conclusion.** On obtient $\boxed{4}$.`,
+    r`**Étape 1 — Traduire la symétrie.**
+Pour tout réel $h\neq 0$,
+$$f(1+h)=\frac{1+2h+h^2+m+mh+3}{h}=h+(m+2)+\frac{m+4}{h},$$
+$$f(1-h)=\frac{1-2h+h^2+m-mh+3}{-h}=-h+(m+2)-\frac{m+4}{h}.$$
+
+**Étape 2 — Déterminer $m$.**
+En additionnant : $f(1+h)+f(1-h)=2(m+2)$. Or $\Omega(1\,;\,4)$ est centre de symétrie, donc cette somme vaut $2\times 4=8$. Ainsi $2(m+2)=8$, soit $m+2=4$ et $m=2$.
+
+**Étape 3 — Calculer $f(2)$.**
+Avec $m=2$ : $f(2)=\frac{4+4+3}{2-1}=11$. Contrôle par symétrie : $f(0)=\frac{3}{-1}=-3$ et $f(0)+f(2)=8$, d'où $f(2)=8-(-3)=11$.
+
+> **Conclusion.** On obtient $\boxed{11}$.`,
+    r`**Étape 1 — Calculer $f(1+h)+f(1-h)$.**
+Pour $h\neq 0$,
+$$f(1+h)=\frac{1+2h+h^2+2+2h+m}{h}=h+4+\frac{m+3}{h},$$
+$$f(1-h)=\frac{1-2h+h^2+2-2h+m}{-h}=-h+4-\frac{m+3}{h}.$$
+La somme vaut donc $8$ pour tout réel $m$ et tout $h\neq 0$ : A et D sont vraies, et la condition de B n'est pas nécessaire.
+
+**Étape 2 — Étudier le cas $m=-3$.**
+Alors $f(x)=\frac{x^2+2x-3}{x-1}=\frac{(x-1)(x+3)}{x-1}=x+3$ pour tout $x\neq 1$. La courbe est la droite d'équation $y=x+3$ privée du point $(1\,;\,4)$ : C est vraie.
+
+**Étape 3 — Éliminer B.**
+B est fausse : pour $m=0$ par exemple, $f(x)=\frac{x^2+2x}{x-1}$ admet déjà $\Omega(1\,;\,4)$ pour centre de symétrie puisque la somme précédente vaut $8$ pour tout $m$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout réel $m$, $\mathcal{C}_f$ admet $\Omega(1\,;\,4)$ pour centre de symétrie. », la proposition C : « Pour $m=-3$, $\mathcal{C}_f$ est la droite d'équation $y=x+3$ privée du point $(1\,;\,4)$. » et la proposition D : « Pour tout réel $m$ et tout $h\neq 0$, $f(1+h)+f(1-h)=8$. ».`,
+  ],
   "1re-etude-fonctions-symetries-s2": [
     r`**Étape 1 — Appliquer la règle des puissances.**
 Pour $n \in \mathbb{N}^*$, on a $(-x)^n = (-1)^n x^n$ : la fonction $x \mapsto x^n$ est paire si $n$ est pair et impaire si $n$ est impair. Ainsi $x \mapsto x^4$ est paire et $x \mapsto x^5$ est impaire.
@@ -5821,6 +6366,254 @@ $$f(-3) + f(-1) = 3 + 3 = 6.$$
 On peut contrôler que $f(-3) = -f(3)$ : la courbe est symétrique par rapport à l'origine, donc les images de $3$ et de $-3$ sont opposées, ici toutes deux égales à $3$ car $f(3) = -3$.
 
 > **Conclusion.** On a $f(-3) + f(-1) = \boxed{6}$.`,
+  ],
+  "1re-etude-fonctions-symetries-s3": [
+    r`**Étape 1 — Calculer $f(-x)$.**
+Pour tout réel $x$ :
+$$f(-x) = 5(-x)^3 - 2(-x) = -5x^3 + 2x = -(5x^3 - 2x) = -f(x).$$
+La fonction $f$ est donc impaire.
+
+**Étape 2 — Éliminer les autres propositions.**
+$f$ n'est pas paire : $f(1) = 5 - 2 = 3$ alors que $f(-1) = -5 + 2 = -3$, donc $f(-1) \neq f(1)$. Elle n'est pas non plus « paire et impaire » : la seule fonction à la fois paire et impaire est la fonction nulle, or $f(1) = 3 \neq 0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « impaire ».`,
+    r`**Étape 1 — Traduire la parité.**
+Dire que $f$ est paire signifie que, pour tout $x$ de $[-4\,;\,4]$, on a $f(-x) = f(x)$. L'intervalle $[-4\,;\,4]$ est bien centré en $0$ : si $x$ y est, alors $-x$ y est aussi.
+
+**Étape 2 — Appliquer à $x = 3$.**
+Les nombres $3$ et $-3$ appartiennent à $[-4\,;\,4]$, donc
+$$f(-3) = f(3) = 7.$$
+
+**Étape 3 — Interpréter graphiquement.**
+Les points de la courbe d'abscisses $3$ et $-3$ ont la même ordonnée $7$ : ils sont symétriques par rapport à l'axe des ordonnées, ce qui est cohérent avec la parité de $f$.
+
+> **Conclusion.** On a $f(-3) = \boxed{7}$.`,
+    r`**Étape 1 — Écrire la définition de l'imparité.**
+Comme $f$ est impaire et définie en $0$, on a, pour tout réel $x$ : $f(-x) = -f(x)$.
+
+**Étape 2 — Prendre $x = 0$.**
+En remplaçant $x$ par $0$, on obtient $f(-0) = -f(0)$, c'est-à-dire $f(0) = -f(0)$. Donc $2f(0) = 0$, soit $f(0) = 0$.
+
+**Étape 3 — Vérifier que la réciproque est fausse.**
+La fonction définie par $f(x) = x^2$ vérifie $f(0) = 0$, mais elle est paire : $f(-1) = f(1) = 1 \neq -f(1)$. Avoir $f(0) = 0$ ne suffit donc pas à être impaire ; c'est l'hypothèse « $f$ impaire » qui impose $f(0) = 0$.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Prendre deux réels de $[-3\,;\,0]$.**
+Soient $a < b$ deux réels de $[-3\,;\,0]$. En multipliant par $-1$, l'ordre s'inverse : $0 \le -b < -a \le 3$.
+
+**Étape 2 — Utiliser la décroissance sur $[0\,;\,3]$.**
+Comme $f$ est décroissante sur $[0\,;\,3]$ et $-b < -a$, on obtient $f(-b) \ge f(-a)$.
+
+**Étape 3 — Utiliser la parité.**
+La fonction $f$ est paire, donc $f(-b) = f(b)$ et $f(-a) = f(a)$. L'inégalité devient $f(b) \ge f(a)$ : pour $a < b$, on a $f(a) \le f(b)$.
+
+**Étape 4 — Conclure et écarter les distracteurs.**
+$f$ est donc croissante sur $[-3\,;\,0]$, ce qui correspond à la proposition C. Pour une fonction paire, les variations s'inversent de part et d'autre de $0$ : répondre « décroissante » revient à oublier cette inversion. $f$ n'est pas constante puisqu'elle est strictement décroissante sur $[0\,;\,3]$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « croissante ».`,
+    r`**Étape 1 — Traduire l'hypothèse.**
+Sur $]0\,;\,+\infty[$, le maximum de $f$ vaut $5$ et est atteint en $2$ : pour tout $x > 0$, $f(x) \le 5$, avec $f(2) = 5$.
+
+**Étape 2 — Passer aux réels négatifs.**
+Soit $x < 0$. Alors $-x > 0$, donc $f(-x) \le 5$. Comme $f$ est impaire, $f(-x) = -f(x)$, d'où $-f(x) \le 5$, c'est-à-dire $f(x) \ge -5$.
+
+**Étape 3 — Vérifier que la borne est atteinte.**
+En $x = -2$, on a $f(-2) = -f(2) = -5$. Ainsi $f(x) \ge -5$ pour tout $x < 0$, avec égalité en $-2$ : $-5$ est bien le minimum de $f$ sur $]-\infty\,;\,0[$.
+
+> **Conclusion.** Le minimum de $f$ sur $]-\infty\,;\,0[$ vaut $\boxed{-5}$.`,
+    r`**Étape 1 — Vérifier que le domaine est centré en $0$.**
+Le domaine est $\mathbb{R}^* = \mathbb{R} \setminus \{0\}$ : si $x \neq 0$, alors $-x \neq 0$. Ce domaine est symétrique par rapport à $0$, on peut donc tester la parité.
+
+**Étape 2 — Calculer $f(-x)$.**
+Pour tout $x \neq 0$ :
+$$f(-x) = \frac{3(-x)}{(-x)^2 + 1} = \frac{-3x}{x^2 + 1} = -f(x).$$
+La fonction $f$ est donc impaire.
+
+**Étape 3 — Éliminer les autres propositions.**
+$f$ n'est pas paire : $f(1) = \dfrac{3}{2}$ et $f(-1) = -\dfrac{3}{2}$, donc $f(-1) \neq f(1)$. Elle n'est pas « paire et impaire » : cela imposerait $f(x) = 0$ pour tout $x \neq 0$, ce qui est faux puisque $f(1) = \dfrac{3}{2}$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « impaire ».`,
+    r`**Étape 1 — Analyser les propositions A et B.**
+Si $f$ est impaire, $f(-0) = -f(0)$, soit $f(0) = -f(0)$, donc $f(0) = 0$ : A est vraie. La réciproque est fausse : $f(x) = x^2$ vérifie $f(0) = 0$ mais $f(-1) = f(1) = 1$ ; elle est paire, pas impaire. B est fausse.
+
+**Étape 2 — Analyser la proposition C.**
+La fonction nulle vérifie $f(-x) = 0 = f(x)$ et $f(-x) = 0 = -f(x)$ : elle est paire et impaire. C est vraie.
+
+**Étape 3 — Analyser la proposition D.**
+Si $f$ est paire, $f(-x) = f(x)$. En dérivant, $-f'(-x) = f'(x)$ : $f'$ est impaire, donc $f'(0) = 0$. D est vraie. Pour une fonction impaire, rien de tel : $f(x) = x$ a $f'(0) = 1$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est impaire et définie en $0$, alors $f(0) = 0$. », la proposition C : « La fonction nulle est à la fois paire et impaire. » et la proposition D : « Si $f$ est paire et dérivable en $0$, alors $f'(0) = 0$. ».`,
+    r`**Étape 1 — Examiner le domaine.**
+Le domaine de $f$ est $\mathcal{D}_f = \mathbb{R} \setminus \{1\}$. Il n'est pas centré en $0$ : le réel $-1$ appartient à $\mathcal{D}_f$ (car $-1 \neq 1$), mais son opposé $1$ n'appartient pas à $\mathcal{D}_f$.
+
+**Étape 2 — Rappeler la condition nécessaire.**
+Pour qu'une fonction soit paire ou impaire, son domaine doit être symétrique par rapport à $0$ : si $x \in \mathcal{D}_f$, alors $-x \in \mathcal{D}_f$. Ce n'est pas le cas ici, donc $f$ n'est ni paire ni impaire.
+
+**Étape 3 — Vérifier par le calcul.**
+$f(2) = \dfrac{1}{2 - 1} = 1$ et $f(-2) = \dfrac{1}{-2 - 1} = -\dfrac{1}{3}$. Ainsi $f(-2) \neq f(2)$ et $f(-2) \neq -f(2)$ : la conclusion est confirmée.
+
+> **Conclusion.** La fonction $f$ n'est ni paire ni impaire : la réponse est « ni paire ni impaire ».`,
+    r`**Étape 1 — Justifier la parité et réduire le domaine.**
+Pour tout réel $x$, $f(-x) = (-x)^4 - 8(-x)^2 = x^4 - 8x^2 = f(x)$ : $f$ est paire. Les valeurs sur $]-\infty\,;\,0]$ recopient celles sur $[0\,;\,+\infty[$ ; il suffit donc d'étudier $f$ sur $[0\,;\,+\infty[$.
+
+**Étape 2 — Dériver et étudier le signe sur $[0\,;\,+\infty[$.**
+$$f'(x) = 4x^3 - 16x = 4x(x^2 - 4) = 4x(x - 2)(x + 2).$$
+Sur $[0\,;\,+\infty[$, $4x \ge 0$ et $x + 2 > 0$ : $f'(x)$ a le signe de $x - 2$. Il est négatif sur $]0\,;\,2[$, nul en $2$, positif sur $]2\,;\,+\infty[$.
+
+**Étape 3 — Variations et minimum.**
+$f$ est décroissante sur $[0\,;\,2]$, croissante sur $[2\,;\,+\infty[$, et $f(2) = 16 - 32 = -16$. Par parité, les variations s'inversent sur $]-\infty\,;\,0]$ : $f$ décroît sur $]-\infty\,;\,-2]$ et croît sur $[-2\,;\,0]$, avec $f(-2) = f(2) = -16$. Le minimum sur $\mathbb{R}$ vaut donc $-16$, atteint en $2$ et en $-2$.
+
+> **Conclusion.** Le minimum de $f$ sur $\mathbb{R}$ est $\boxed{-16}$.`,
+    r`**Étape 1 — Se ramener à un réel positif.**
+Soit $x \le 0$ un réel. Alors $-x \ge 0$, donc on peut appliquer la formule donnée à $-x$ :
+$$f(-x) = (-x)^2 - 4(-x) = x^2 + 4x.$$
+
+**Étape 2 — Utiliser l'imparité.**
+Comme $f$ est impaire, $f(x) = -f(-x)$. Ainsi, pour tout $x \le 0$ :
+$$f(x) = -(x^2 + 4x) = -x^2 - 4x.$$
+
+**Étape 3 — Vérifier.**
+En $x = 0$, les deux formules donnent $f(0) = 0$, ce qui est cohérent avec l'imparité d'une fonction définie en $0$. Pour $x = -2$ : $f(-2) = -4 + 8 = 4$ et $f(2) = 4 - 8 = -4$, donc bien $f(-2) = -f(2)$.
+
+> **Conclusion.** Pour tout réel $x \le 0$, on a $f(x) = \boxed{-x^2 - 4x}$.`,
+    r`**Étape 1 — Rappeler la règle pour une fonction impaire.**
+Si $f$ est impaire, $f(-x) = -f(x)$ pour tout réel $x$. Sur la partie négative du domaine, les variations se conservent (contrairement au cas d'une fonction paire) et les extremums changent de signe.
+
+**Étape 2 — Traduire la croissance sur $[0\,;\,2]$.**
+Soient $a < b$ dans $[-2\,;\,0]$. Alors $0 \le -b < -a \le 2$ ; comme $f$ croît sur $[0\,;\,2]$, $f(-b) \le f(-a)$, soit $-f(b) \le -f(a)$, donc $f(a) \le f(b)$. Ainsi $f$ est croissante sur $[-2\,;\,0]$.
+
+**Étape 3 — Traduire la décroissance sur $[2\,;\,+\infty[$.**
+Soient $a < b \le -2$. Alors $2 \le -b < -a$ ; comme $f$ décroît sur $[2\,;\,+\infty[$, $f(-b) \ge f(-a)$, soit $-f(b) \ge -f(a)$, donc $f(a) \ge f(b)$ : $f$ est décroissante sur $]-\infty\,;\,-2]$.
+
+**Étape 4 — Éliminer les autres propositions.**
+A est vraie ; B, qui échange les deux intervalles, est fausse. C et D sont fausses : sur $[0\,;\,+\infty[$, $f$ croît puis décroît à partir de $2$, elle n'est pas monotone sur $\mathbb{R}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f$ est décroissante sur $]-\infty\,;\,-2]$ et croissante sur $[-2\,;\,0]$. ».`,
+    r`**Étape 1 — Vérifier la parité.**
+Pour tout $x \neq 0$, $g(-x) = 2(-x) + \dfrac{8}{-x} = -2x - \dfrac{8}{x} = -g(x)$ : $g$ est impaire. Il suffit donc d'étudier $g$ sur $]0\,;\,+\infty[$.
+
+**Étape 2 — Dériver et étudier le signe sur $]0\,;\,+\infty[$.**
+$$g'(x) = 2 - \frac{8}{x^2} = \frac{2x^2 - 8}{x^2} = \frac{2(x - 2)(x + 2)}{x^2}.$$
+Sur $]0\,;\,+\infty[$, $x^2 > 0$ et $x + 2 > 0$ : $g'(x)$ a le signe de $x - 2$. Donc $g$ est décroissante sur $]0\,;\,2]$ et croissante sur $[2\,;\,+\infty[$.
+
+**Étape 3 — Extremum sur $]0\,;\,+\infty[$.**
+$g$ admet un minimum en $x = 2$, égal à $g(2) = 4 + 4 = 8$.
+
+**Étape 4 — Passer aux réels négatifs par imparité.**
+Pour une fonction impaire, un minimum de valeur $M$ en $a > 0$ correspond à un maximum de valeur $-M$ en $-a < 0$. Le maximum de $g$ sur $]-\infty\,;\,0[$ vaut donc $-8$, atteint en $x = -2$ (en effet $g(-2) = -4 - 4 = -8$).
+
+> **Conclusion.** Le maximum de $g$ sur $]-\infty\,;\,0[$ vaut $\boxed{-8}$.`,
+    r`**Étape 1 — Exploiter la parité.**
+$f_a(-x) = (-x)^4 - 2a(-x)^2 + 1 = x^4 - 2ax^2 + 1 = f_a(x)$ : $f_a$ est paire. Les valeurs sur $]-\infty\,;\,0]$ recopient celles sur $[0\,;\,+\infty[$ : le minimum sur $\mathbb{R}$ est donc le minimum sur $[0\,;\,+\infty[$.
+
+**Étape 2 — Dériver sur $[0\,;\,+\infty[$.**
+$$f_a'(x) = 4x^3 - 4ax = 4x(x^2 - a) = 4x(x - \sqrt{a})(x + \sqrt{a}).$$
+Sur $[0\,;\,+\infty[$, $4x \ge 0$ et $x + \sqrt{a} > 0$ : $f_a'(x)$ a le signe de $x - \sqrt{a}$.
+
+**Étape 3 — Dresser les variations.**
+$f_a$ est décroissante sur $[0\,;\,\sqrt{a}]$, croissante sur $[\sqrt{a}\,;\,+\infty[$ : le minimum est atteint en $\sqrt{a}$ et vaut
+$$f_a(\sqrt{a}) = (\sqrt{a})^4 - 2a(\sqrt{a})^2 + 1 = a^2 - 2a^2 + 1 = 1 - a^2.$$
+
+**Étape 4 — Résoudre l'équation.**
+On veut $1 - a^2 = -3$, soit $a^2 = 4$. Comme $a > 0$, la seule solution est $a = 2$. Vérification : $f_2(\sqrt{2}) = 4 - 8 + 1 = -3$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{2}$.`,
+    r`**Étape 1 — Utiliser la parité pour les variations.**
+$f$ est paire : les variations s'inversent de part et d'autre de $0$. Sur $[0\,;\,4]$, $f$ croît sur $[0\,;\,2]$ puis décroît sur $[2\,;\,4]$ ; donc $f$ décroît sur $[-2\,;\,0]$ et croît sur $[-4\,;\,-2]$. La proposition A est vraie.
+
+**Étape 2 — Déterminer le maximum.**
+Sur $[0\,;\,4]$, $f$ croît de $f(0) = -1$ jusqu'à $f(2) = 3$, puis décroît jusqu'à $f(4) = 0$ : le maximum sur $[0\,;\,4]$ est $3$, atteint en $2$. Par parité, $f(-2) = f(2) = 3$ et les valeurs sur $[-4\,;\,0]$ recopient celles sur $[0\,;\,4]$. Le maximum sur $[-4\,;\,4]$ est donc $3$, atteint en $2$ et en $-2$ : B est vraie.
+
+**Étape 3 — Déterminer le minimum et écarter C.**
+Sur $[2\,;\,4]$, $f$ décroît de $3$ à $0$, donc $f(x) \ge 0$ ; sur $[0\,;\,2]$, $f$ croît à partir de $f(0) = -1$. Le minimum sur $[0\,;\,4]$ est donc $-1$, atteint uniquement en $0$ (stricte monotonie). Par parité, le minimum sur $[-4\,;\,4]$ est $-1$, atteint uniquement en $0$. C est fausse et D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f$ est croissante sur $[-4\,;\,-2]$ et décroissante sur $[-2\,;\,0]$. », la proposition B : « Le maximum de $f$ sur $[-4\,;\,4]$ est $3$, atteint en $x = 2$ et en $x = -2$. » et la proposition D : « Le minimum de $f$ sur $[-4\,;\,4]$ est $-1$, atteint en $x = 0$. ».`,
+    r`**Étape 1 — Vérifier la parité et réduire le domaine.**
+Pour tout réel $x$, $f(-x) = (-x)\lvert -x\rvert - 3(-x) = -x\lvert x\rvert + 3x = -f(x)$ : $f$ est impaire. Il suffit d'étudier $f$ sur $[0\,;\,+\infty[$ puis de compléter.
+
+**Étape 2 — Étudier sur $[0\,;\,+\infty[$.**
+Pour $x \ge 0$, $f(x) = x^2 - 3x$ et $f'(x) = 2x - 3$, qui s'annule en $\dfrac{3}{2}$ en changeant de signe de $-$ en $+$. $f$ admet un minimum local en $\dfrac{3}{2}$, de valeur
+$$f\left(\frac{3}{2}\right) = \frac{9}{4} - \frac{9}{2} = -\frac{9}{4}.$$
+Sur $[0\,;\,+\infty[$, $f$ tend vers $+\infty$ : elle n'a pas de maximum local.
+
+**Étape 3 — Compléter par imparité.**
+Par imparité, un minimum local de valeur $M$ en $a > 0$ donne un maximum local de valeur $-M$ en $-a < 0$. Le minimum local $-\dfrac{9}{4}$ en $\dfrac{3}{2}$ donne donc un maximum local $\dfrac{9}{4}$ en $-\dfrac{3}{2}$.
+
+**Étape 4 — Vérifier directement.**
+Pour $x \le 0$, $f(x) = -x^2 - 3x = -\left(x + \frac{3}{2}\right)^2 + \frac{9}{4}$ : le maximum vaut bien $\dfrac{9}{4} = 2.25$ en $x = -\dfrac{3}{2}$.
+
+> **Conclusion.** Le maximum local de $f$ sur $\mathbb{R}$ vaut $\boxed{2.25}$.`,
+    r`**Étape 1 — Dériver la relation de parité.**
+La parité de $f$ s'écrit $f(-x) = f(x)$ pour tout réel $x$. En dérivant par rapport à $x$, le membre de gauche donne $-f'(-x)$ et le membre de droite donne $f'(x)$. Ainsi $-f'(-x) = f'(x)$, soit $f'(-x) = -f'(x)$ : la fonction $f'$ est impaire.
+
+**Étape 2 — Exprimer $f'(x)$ pour $x < 0$.**
+Soit $x < 0$. Alors $-x > 0$, donc la formule donnée s'applique à $-x$ :
+$$f'(-x) = (-x)^2 - 2(-x) = x^2 + 2x.$$
+Comme $f'$ est impaire, $f'(x) = -f'(-x) = -(x^2 + 2x) = -x^2 - 2x$.
+
+**Étape 3 — Vérifier sur un exemple.**
+La fonction $f(x) = \dfrac{\lvert x\rvert^3}{3} - x^2$ est paire et dérivable sur $\mathbb{R}$. Pour $x > 0$, $f'(x) = x^2 - 2x$ ; pour $x < 0$, $f(x) = -\dfrac{x^3}{3} - x^2$, donc $f'(x) = -x^2 - 2x$, ce qui confirme le résultat.
+
+> **Conclusion.** Pour tout réel $x < 0$, on a $f'(x) = \boxed{-x^2 - 2x}$.`,
+    r`**Étape 1 — Exploiter la parité de $f$.**
+$f(-x) = (-x)^3 - 12(-x) = -x^3 + 12x = -f(x)$ : $f$ est impaire. On étudie $f$ sur $[0\,;\,+\infty[$.
+
+**Étape 2 — Étudier $f$ sur $[0\,;\,+\infty[$.**
+$f'(x) = 3x^2 - 12 = 3(x - 2)(x + 2)$ a le signe de $x - 2$ sur $[0\,;\,+\infty[$. $f$ décroît sur $[0\,;\,2]$, croît sur $[2\,;\,+\infty[$, avec $f(0) = 0$ et $f(2) = 8 - 24 = -16$.
+
+**Étape 3 — Compléter le tableau par imparité.**
+Les variations se conservent : $f$ croît sur $]-\infty\,;\,-2]$, décroît sur $[-2\,;\,2]$, croît sur $[2\,;\,+\infty[$. Le minimum local $-16$ en $2$ correspond au maximum local $16$ en $-2$.
+
+**Étape 4 — Discuter le nombre de solutions de $f(x) = m$.**
+D'après ce tableau : si $m < -16$ ou $m > 16$, une seule solution ; si $m = 16$ ou $m = -16$, deux solutions ; si $-16 < m < 16$, exactement trois solutions distinctes, une dans chacun des intervalles $]-\infty\,;\,-2[$, $]-2\,;\,2[$ et $]2\,;\,+\infty[$.
+
+**Étape 5 — Compter les entiers.**
+Les entiers cherchés vérifient $-15 \le m \le 15$, soit $15 - (-15) + 1 = 31$ entiers.
+
+> **Conclusion.** Il y a $\boxed{31}$ entiers relatifs $m$ qui conviennent.`,
+    r`**Étape 1 — Étudier la parité de $g$.**
+Pour tout réel $x$ :
+$$g(-x) = f(-x) + f(-(-x)) = f(-x) + f(x) = g(x).$$
+La fonction $g$ est donc paire : A est vraie.
+
+**Étape 2 — Étudier la parité de $h$.**
+De même, $h(-x) = f(-x) - f(-(-x)) = f(-x) - f(x) = -\bigl(f(x) - f(-x)\bigr) = -h(x)$. La fonction $h$ est donc impaire : B est vraie.
+
+**Étape 3 — Réfuter C par un contre-exemple.**
+Prenons $f(x) = x^2 + x$. Alors $f(1) = 2$ et $f(-1) = 0$. Comme $f(-1) \neq f(1)$, $f$ n'est pas paire ; comme $f(-1) \neq -f(1)$, $f$ n'est pas impaire. C est fausse.
+
+**Étape 4 — Vérifier D.**
+Si $f$ est paire, alors $f(-x) = f(x)$ pour tout réel $x$, donc $h(x) = f(x) - f(-x) = 0$ pour tout $x$ : $h$ est la fonction nulle. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $g$ est paire. », la proposition B : « $h$ est impaire. » et la proposition D : « Si $f$ est paire, alors $h$ est la fonction nulle. ».`,
+    r`**Étape 1 — Exploiter la parité.**
+Pour tout réel $x$, $f(-x) = -x^3 + 27x = -f(x)$ : $f$ est impaire. On étudie $f$ sur $[0\,;\,+\infty[$ puis on complète.
+
+**Étape 2 — Étudier $f$ sur $[0\,;\,+\infty[$.**
+$$f'(x) = 3x^2 - 27 = 3(x - 3)(x + 3).$$
+Sur $[0\,;\,+\infty[$, $f'(x) = 3(x - 3)(x + 3)$ a le signe de $x - 3$. $f$ décroît sur $[0\,;\,3]$, croît sur $[3\,;\,+\infty[$, et $f(3) = 27 - 81 = -54$ est un minimum local en $3$.
+
+**Étape 3 — Compléter par imparité sur $]-\infty\,;\,0]$.**
+Les variations se conservent : $f$ croît sur $]-\infty\,;\,-3]$ et décroît sur $[-3\,;\,0]$. Le minimum local $-54$ en $3$ devient un maximum local $54$ en $-3$ : $f(-3) = -f(3) = 54$.
+
+**Étape 4 — Conclure et éliminer les distracteurs.**
+Au total, $f$ croît sur $]-\infty\,;\,-3]$, décroît sur $[-3\,;\,3]$, croît sur $[3\,;\,+\infty[$ : A et D sont fausses. Le maximum local $54$ est atteint en $-3$, pas en $3$ : B est fausse. C est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ est décroissante sur $[-3\,;\,3]$ et $f(-3) = 54$. ».`,
+    r`**Étape 1 — Exploiter la parité de $f$ et de $f'$.**
+$f$ est impaire : $f(-x) = -f(x)$ pour tout réel $x$. En dérivant, $-f'(-x) = -f'(x)$, soit $f'(-x) = f'(x)$ : $f'$ est paire. Ainsi, pour tout $x < 0$,
+$$f'(x) = f'(-x) = (-x)^2 - 4(-x) + 3 = x^2 + 4x + 3.$$
+
+**Étape 2 — Étudier le signe de $f'$ sur $]-\infty\,;\,0[$.**
+Or $x^2 + 4x + 3 = (x + 1)(x + 3)$ : sur $]-\infty\,;\,0[$, $f'$ est positif sur $]-\infty\,;\,-3[$, négatif sur $]-3\,;\,-1[$, positif sur $]-1\,;\,0[$. $f$ croît sur $]-\infty\,;\,-3]$, décroît sur $[-3\,;\,-1]$, croît sur $[-1\,;\,0[$.
+
+**Étape 3 — Identifier et calculer le minimum local.**
+Le seul changement de signe de $-$ en $+$ se produit en $x = -1$ : $f$ admet un minimum local en $-1$ (et un maximum local en $-3$). Par imparité, $f(-1) = -f(1) = -2$.
+
+**Étape 4 — Vérifier par la partie positive.**
+Sur $[0\,;\,+\infty[$, $f'(x) = (x - 1)(x - 3)$ change de signe de $+$ en $-$ en $x = 1$ : $f$ admet un maximum local $f(1) = 2$ en $1$, qui correspond bien au minimum local $-2$ en $-1$.
+
+> **Conclusion.** Le minimum local de $f$ sur $]-\infty\,;\,0[$ vaut $\boxed{-2}$.`,
   ],
   "1re-etude-fonctions-p9-s0": [
     r`**Étape 1 — Calculer la dérivée.**

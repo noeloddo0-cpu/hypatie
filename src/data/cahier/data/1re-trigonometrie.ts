@@ -356,6 +356,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Aire d'une portion de couronne`, prompt: r`Deux cercles concentriques ont pour rayons $4$ cm et $10$ cm. Un angle au centre de $72^\circ$ délimite, entre ces deux cercles, une portion de couronne. Calculer l'aire de cette portion, en cm$^2$, arrondie à l'unité.`, type: "numeric", answer: { type: "numeric", value: 53, tolerance: 0.5 }, difficulty: 6 },
     { title: r`Comparer deux secteurs de même périmètre`, prompt: r`Deux secteurs angulaires ont pour périmètre $30$ cm. Le premier est un demi-disque (angle au centre $\pi$ radians) ; le second a pour angle au centre $1$ radian. Calculer la différence entre l'aire du premier secteur et celle du second, en cm$^2$, arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 3.48, tolerance: 0.005 }, difficulty: 6 },
   ],
+  "1re-trigonometrie-longueur-arc-s3": [
+    { title: r`Longueur d'un arc d'angle π/3`, prompt: r`Sur le cercle trigonométrique, la longueur de l'arc intercepté par un angle au centre de $\frac{\pi}{3}$ radians est :`, type: "qcm", options: [r`$\frac{\pi}{3}$`, r`$\frac{2\pi}{3}$`, r`$\frac{\pi}{6}$`, r`$3\pi$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Périmètre d'un secteur d'angle π/2`, prompt: r`Un secteur du cercle trigonométrique a pour angle au centre $\frac{\pi}{2}$ radians. Calculer son périmètre, arrondi au centième.`, type: "numeric", answer: { type: "numeric", value: 3.57, tolerance: 0.005 }, difficulty: 1 },
+    { title: r`Longueur d'arc et mesure en radians`, prompt: r`Vrai ou faux : sur le cercle trigonométrique, la longueur $L$ d'un arc intercepté par un angle au centre de $\theta$ radians vérifie $L=\theta$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Aire d'un secteur d'angle π/3`, prompt: r`L'aire d'un secteur du cercle trigonométrique dont l'angle au centre mesure $\frac{\pi}{3}$ radians est :`, type: "qcm", options: [r`$\frac{\pi}{3}$`, r`$\frac{\pi}{6}$`, r`$\frac{\pi}{2}$`, r`$\frac{\pi}{12}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Point associé au réel 10`, prompt: r`Sur le cercle trigonométrique, le point associé au réel $10$ coïncide avec le point associé au réel :`, type: "qcm", options: [r`$4\pi - 10$`, r`$10 - \pi$`, r`$10 - 2\pi$`, r`$2\pi - 10$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Réel associé à -π/3 dans l'intervalle [0 ; 2π[`, prompt: r`Quel est le réel de l'intervalle $[0\,;\,2\pi[$ associé au même point du cercle trigonométrique que le réel $-\frac{\pi}{3}$ ? Donner la valeur exacte.`, type: "numeric", answer: { type: "numeric", value: 5.235987755982989, tolerance: 0.0005 }, difficulty: 2 },
+    { title: r`Réels associés au même point que π/4`, prompt: r`Parmi les réels suivants, lesquels définissent le même point du cercle trigonométrique que le réel $\frac{\pi}{4}$ ?`, type: "multi", options: [r`$\frac{9\pi}{4}$`, r`$\frac{5\pi}{4}$`, r`$-\frac{7\pi}{4}$`, r`$\frac{\pi}{4}+\pi$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Retrouver l'angle à partir du périmètre`, prompt: r`Un secteur du cercle trigonométrique a pour périmètre $2+\frac{2\pi}{3}$. Quelle est, en radians, la mesure de son angle au centre ? Donner la valeur exacte.`, type: "numeric", answer: { type: "numeric", value: 2.0943951023931953, tolerance: 0.0005 }, difficulty: 2 },
+    { title: r`Point associé au réel 20`, prompt: r`Quel réel de l'intervalle $[0\,;\,2\pi[$ définit le même point du cercle trigonométrique que le réel $20$ ?`, type: "qcm", options: [r`$20 - 4\pi$`, r`$20 - 6\pi$`, r`$6\pi - 20$`, r`$20 - 8\pi$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Aire d'un secteur après réduction de 25π/6`, prompt: r`Le réel $x=\frac{25\pi}{6}$ définit un point $M$ du cercle trigonométrique. On note $\theta$ le réel de l'intervalle $[0\,;\,2\pi[$ associé au même point $M$. Calculer l'aire du secteur du cercle trigonométrique d'angle au centre $\theta$, arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 0.26, tolerance: 0.005 }, difficulty: 3 },
+    { title: r`Aire d'un secteur en fonction de son périmètre`, prompt: r`Un secteur du cercle trigonométrique a un périmètre égal à $x$, où $x$ est un réel tel que $x>2$. Exprimer l'aire de ce secteur en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(x-2)/2", variable: "x" }, difficulty: 3 },
+    { title: r`Longueur d'un arc de rayon 5 et d'angle 144 degrés`, prompt: r`Un secteur circulaire de rayon $5$ cm a pour angle au centre $144^\circ$. Calculer la longueur de son arc, arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 12.57, tolerance: 0.005 }, difficulty: 3 },
+    { title: r`Entier k tel que 2027π/12 - (-13π/12) = 2kπ`, prompt: r`On considère les réels $x=\frac{2027\pi}{12}$ et $y=-\frac{13\pi}{12}$. 1. Justifier que $x$ et $y$ définissent le même point du cercle trigonométrique. 2. Déterminer l'entier relatif $k$ tel que $x-y=2k\pi$.`, type: "numeric", answer: { type: "numeric", value: 85 }, difficulty: 4 },
+    { title: r`Aire d'un secteur de périmètre 2 + 5π/6`, prompt: r`Un secteur du cercle trigonométrique a pour périmètre $2+\frac{5\pi}{6}$. Quelle est son aire ?`, type: "qcm", options: [r`$\frac{5\pi}{24}$`, r`$\frac{5\pi}{6}$`, r`$\frac{5\pi}{3}$`, r`$\frac{5\pi}{12}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Reconnaître des réels associés au même point`, prompt: r`Parmi les affirmations suivantes sur l'enroulement de la droite réelle, lesquelles sont vraies ?`, type: "multi", options: [r`Le réel $\frac{17\pi}{3}$ définit le même point que le réel $\frac{5\pi}{3}$.`, r`Le réel $\frac{7\pi}{6}$ définit le même point que le réel $\frac{5\pi}{6}$.`, r`Le réel $-\frac{7\pi}{6}$ définit le même point que le réel $\frac{5\pi}{6}$.`, r`Le réel $3$ définit le même point que le réel $3-8\pi$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Périmètre d'un secteur en fonction de son aire`, prompt: r`Un secteur du cercle trigonométrique a une aire égale à $x$, où $x$ est un réel strictement positif. Exprimer le périmètre de ce secteur en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2*x+2", variable: "x" }, difficulty: 4 },
+    { title: r`Compter les réels associés à π/3 dans un intervalle`, prompt: r`Combien de réels $x$ de l'intervalle $]0\,;\,100[$ sont associés au même point du cercle trigonométrique que le réel $\frac{\pi}{3}$ ?`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 5 },
+    { title: r`Angle tel que le périmètre vaut trois fois l'aire`, prompt: r`Soit $x$ un réel de l'intervalle $[0\,;\,2\pi[$. Le périmètre du secteur du cercle trigonométrique d'angle au centre $x$ est égal à trois fois l'aire de ce secteur. Déterminer $x$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Mobile sur le cercle trigonométrique pendant 50 secondes`, prompt: r`Un mobile $M$ parcourt le cercle trigonométrique dans le sens trigonométrique à la vitesse de $1$ unité de longueur par seconde. À l'instant $t=0$, il se trouve au point $A(1\,;\,0)$. 1. Justifier que le point $M$ à l'instant $t=50$ est le point associé au réel $50$. 2. Déterminer le réel $\theta \in [0\,;\,2\pi[$ associé à ce même point. 3. En déduire l'aire du secteur angulaire d'angle au centre $\theta$, arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 3.01, tolerance: 0.005 }, difficulty: 6 },
+    { title: r`Synthèse : aire, périmètre et enroulement`, prompt: r`Un secteur du cercle trigonométrique a pour aire $\frac{5\pi}{12}$. 1. Déterminer la mesure $\theta$ de son angle au centre, avec $\theta\in[0\,;\,2\pi[$. 2. En déduire le périmètre de ce secteur, arrondi au centième. 3. Le réel $x=\frac{77\pi}{6}$ définit-il le même point du cercle trigonométrique que le réel $\theta$ ? Justifier.`, type: "numeric", answer: { type: "numeric", value: 4.62, tolerance: 0.005 }, difficulty: 6 },
+  ],
   "1re-trigonometrie-triangle-rectangle-s0": [
     { title: r`Cosinus de l'angle $\widehat{ABC}$`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $AB = 8$, $AC = 6$ et $BC = 10$. Que vaut $\cos\widehat{ABC}$ ?`, type: "qcm", options: [r`$0{,}8$`, r`$0{,}6$`, r`$0{,}75$`, r`$1{,}25$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Tangente de l'angle $\widehat{KLM}$`, prompt: r`$KLM$ est un triangle rectangle en $K$ tel que $KL = 8$, $KM = 15$ et $LM = 17$. Calculer la valeur exacte de $\tan\widehat{KLM}$.`, type: "numeric", answer: { type: "numeric", value: 1.875 }, difficulty: 1 },
@@ -4077,6 +4099,225 @@ $$\mathcal{A}_2=\frac{1}{2}\times 10^2\times 1=50\ \text{cm}^2.$$
 $\mathcal{A}_1-\mathcal{A}_2\approx 53{,}477-50=3{,}477$, soit $3{,}48$ cm$^2$ arrondi au centième. C'est donc le demi-disque qui a la plus grande aire.
 
 > **Conclusion.** La différence des aires est d'environ $\boxed{3{,}48}$ cm$^2$.`,
+  ],
+  "1re-trigonometrie-longueur-arc-s3": [
+    r`**Étape 1 — Rappeler la formule.**
+Sur le cercle trigonométrique, $r=1$, donc la longueur d'un arc d'angle au centre $\theta$ en radians vaut $L=r\theta=\theta$.
+
+**Étape 2 — Appliquer à $\theta=\frac{\pi}{3}$.**
+$$L=\frac{\pi}{3}.$$
+Un tour complet mesure $2\pi$, un demi-cercle $\pi$, un quart de cercle $\frac{\pi}{2}$ : $\frac{\pi}{3}$ est bien compris entre $0$ et $\frac{\pi}{2}$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B vaut $\frac{2\pi}{3}$ (rayon $2$ au lieu de $1$) ; C vaut $\frac{\pi}{6}$, moitié de la bonne valeur ; D vaut $3\pi$, obtenu en multipliant par $3$ au lieu de diviser.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac{\pi}{3}$ ».`,
+    r`**Étape 1 — Identifier la formule du périmètre.**
+Pour un secteur du cercle trigonométrique d'angle $\theta$ en radians, $\mathcal{P}=r(\theta+2)=2+\theta$ car $r=1$.
+
+**Étape 2 — Calculer la valeur exacte.**
+Ici $\theta=\frac{\pi}{2}$, angle d'un quart de cercle :
+$$\mathcal{P}=2+\frac{\pi}{2}.$$
+
+**Étape 3 — Donner l'arrondi demandé.**
+Comme $\pi\approx 3{,}14159$, on a $\frac{\pi}{2}\approx 1{,}5708$, d'où $\mathcal{P}\approx 3{,}5708$. Le chiffre des millièmes est $0$, donc l'arrondi au centième est $3{,}57$.
+
+> **Conclusion.** Le périmètre du secteur vaut $\boxed{3{,}57}$ (en unités de longueur).`,
+    r`**Étape 1 — Rappeler la relation entre longueur d'arc et angle.**
+Pour un cercle de rayon $r$, la longueur d'un arc intercepté par un angle au centre $\theta$ en radians est $L=r\theta$.
+
+**Étape 2 — Simplifier sur le cercle trigonométrique.**
+Ici $r=1$, donc $L=1\times\theta=\theta$ : la longueur de l'arc est exactement égale à la mesure de l'angle au centre en radians.
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $\theta=\pi$ (un demi-cercle), $L=\pi$, ce qui est bien la longueur d'un demi-cercle de rayon $1$. L'affirmation est donc vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Rappeler la formule de l'aire.**
+L'aire d'un secteur de rayon $r$ et d'angle au centre $\theta$ en radians est $\mathcal{A}=\frac{1}{2}r^2\theta$. Sur le cercle trigonométrique, $r=1$, donc $\mathcal{A}=\frac{\theta}{2}$.
+
+**Étape 2 — Calculer l'aire pour $\theta=\frac{\pi}{3}$.**
+$$\mathcal{A}=\frac{1}{2}\times 1^2\times\frac{\pi}{3}=\frac{\pi}{6}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A vaut $\frac{\pi}{3}$ : c'est $\theta$, longueur de l'arc et non aire. C vaut $\frac{\pi}{2}$, valeur obtenue pour $\theta=\pi$. D vaut $\frac{\pi}{12}$, divisé par $2$ en trop. Seule B est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\frac{\pi}{6}$ ».`,
+    r`**Étape 1 — Rappeler le critère.**
+Deux réels définissent le même point du cercle trigonométrique si leur différence est un multiple entier de $2\pi$.
+
+**Étape 2 — Retrancher un tour complet à $10$.**
+Comme $2\pi\approx 6{,}283$, on a $2\pi<10<4\pi$. Ainsi
+$$10-2\pi\approx 3{,}717\in[0\,;\,2\pi[,$$
+donc $10$ et $10-2\pi$ définissent le même point.
+
+**Étape 3 — Éliminer les autres propositions.**
+A : $10-(4\pi-10)=20-4\pi\approx 7{,}43$, strictement entre $2\pi$ et $4\pi$, donc pas multiple de $2\pi$. B : la différence avec $10$ vaut $\pi$. D : $10-(2\pi-10)=20-2\pi\approx 13{,}72$, strictement entre $4\pi$ et $6\pi$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $10 - 2\pi$ ».`,
+    r`**Étape 1 — Utiliser la caractérisation des points confondus.**
+$x$ et $x'$ définissent le même point si et seulement si $x'-x=2k\pi$ avec $k\in\mathbb{Z}$. On cherche donc $x'=-\frac{\pi}{3}+2k\pi$ dans $[0\,;\,2\pi[$.
+
+**Étape 2 — Déterminer $k$.**
+Pour $k=0$, $x'=-\frac{\pi}{3}<0$. Pour $k=1$,
+$$x'=-\frac{\pi}{3}+2\pi=\frac{-\pi+6\pi}{3}=\frac{5\pi}{3},$$
+et $0\le\frac{5\pi}{3}<2\pi$ car $5<6$. Donc $x'=\frac{5\pi}{3}$.
+
+**Étape 3 — Vérifier.**
+On a $\frac{5\pi}{3}-\left(-\frac{\pi}{3}\right)=2\pi$ et $\frac{5\pi}{3}\approx 5{,}236$.
+
+> **Conclusion.** Le réel cherché est $\boxed{\dfrac{5\pi}{3} \approx 5{,}236}$.`,
+    r`**Étape 1 — Rappeler le critère.**
+$x$ et $x'$ définissent le même point du cercle trigonométrique si et seulement si $x'-x$ est un multiple entier de $2\pi$.
+
+**Étape 2 — Tester les propositions.**
+A : $\frac{9\pi}{4}-\frac{\pi}{4}=2\pi$ : vrai.
+B : $\frac{5\pi}{4}-\frac{\pi}{4}=\pi$, pas un multiple de $2\pi$ : faux.
+C : $-\frac{7\pi}{4}-\frac{\pi}{4}=-2\pi$ : vrai.
+D : $\left(\frac{\pi}{4}+\pi\right)-\frac{\pi}{4}=\pi$ : faux.
+
+**Étape 3 — Conclure.**
+$\frac{9\pi}{4}$ et $-\frac{7\pi}{4}$ s'obtiennent depuis $\frac{\pi}{4}$ en ajoutant ou retranchant $2\pi$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\frac{9\pi}{4}$ » et la proposition C : « $-\frac{7\pi}{4}$ ».`,
+    r`**Étape 1 — Isoler l'angle dans la formule du périmètre.**
+Pour un secteur du cercle trigonométrique d'angle $\theta$ en radians, $\mathcal{P}=r(\theta+2)=2+\theta$ puisque $r=1$. On a donc $\theta=\mathcal{P}-2$.
+
+**Étape 2 — Calculer $\theta$.**
+$$\theta=\left(2+\frac{2\pi}{3}\right)-2=\frac{2\pi}{3}.$$
+
+**Étape 3 — Contrôler la plausibilité.**
+Comme $0<\frac{2\pi}{3}<2\pi$, l'angle obtenu est bien compris entre $0$ et $2\pi$ : le résultat est plausible. Numériquement, $\frac{2\pi}{3}\approx 2{,}0944$ rad.
+
+> **Conclusion.** L'angle au centre mesure $\boxed{\dfrac{2\pi}{3} \approx 2{,}0944}$ radian.`,
+    r`**Étape 1 — Encadrer $20$ entre deux multiples de $2\pi$.**
+On a $6\pi\approx 18{,}850$ et $8\pi\approx 25{,}133$, donc $6\pi<20<8\pi$ : le réel $20$ correspond à un peu plus de trois tours ($20\div 2\pi\approx 3{,}18$).
+
+**Étape 2 — Retrancher trois tours complets.**
+$$20-6\pi\approx 20-18{,}850=1{,}150.$$
+Comme $0\le 20-6\pi<2\pi$, ce réel est le représentant cherché dans $[0\,;\,2\pi[$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A : $20-4\pi\approx 7{,}43>2\pi$. C : $6\pi-20\approx -1{,}15<0$. D : $20-8\pi\approx -5{,}13<0$. Aucune n'appartient à $[0\,;\,2\pi[$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $20 - 6\pi$ ».`,
+    r`**Étape 1 — Réduire $\frac{25\pi}{6}$ modulo $2\pi$.**
+On écrit $\frac{25\pi}{6}=\frac{24\pi}{6}+\frac{\pi}{6}=4\pi+\frac{\pi}{6}$. Or $4\pi=2\times 2\pi$, donc $M$ est aussi le point associé à $\frac{\pi}{6}$.
+
+**Étape 2 — Vérifier l'appartenance à $[0\,;\,2\pi[$.**
+Comme $0\le\frac{\pi}{6}<2\pi$, le réel réduit est $\theta=\frac{\pi}{6}$.
+
+**Étape 3 — Calculer l'aire du secteur.**
+Sur le cercle trigonométrique, $\mathcal{A}=\frac{\theta}{2}=\frac{1}{2}\times\frac{\pi}{6}=\frac{\pi}{12}$. Or $\frac{\pi}{12}\approx 0{,}2618$, d'où l'arrondi au centième : $0{,}26$.
+
+> **Conclusion.** L'aire du secteur vaut $\boxed{0{,}26}$ (arrondie au centième).`,
+    r`**Étape 1 — Exprimer l'angle en fonction du périmètre.**
+Sur le cercle trigonométrique, $\mathcal{P}=2+\theta$. Ici $\mathcal{P}=x$, donc $\theta=x-2$. Comme $x>2$, cet angle est bien positif.
+
+**Étape 2 — Exprimer l'aire.**
+L'aire du secteur est $\mathcal{A}=\frac{\theta}{2}$. En remplaçant $\theta$ par $x-2$ :
+$$\mathcal{A}=\frac{x-2}{2}.$$
+
+**Étape 3 — Vérifier sur un exemple.**
+Si $x=2+\frac{\pi}{2}$ (quart de cercle), alors $\theta=\frac{\pi}{2}$ et $\mathcal{A}=\frac{\pi}{4}$. La formule donne $\frac{2+\frac{\pi}{2}-2}{2}=\frac{\pi}{4}$ : c'est cohérent.
+
+> **Conclusion.** L'aire du secteur est $\boxed{\dfrac{x-2}{2}}$, soit l'expression (x-2)/2.`,
+    r`**Étape 1 — Convertir l'angle en radians.**
+On multiplie les degrés par $\frac{\pi}{180}$ :
+$$\theta=\frac{144\pi}{180}=\frac{4\pi}{5}\ \text{rad},$$
+car $\frac{144}{180}=\frac{4}{5}$.
+
+**Étape 2 — Calculer la longueur de l'arc.**
+Pour un rayon $r=5$ cm et un angle $\theta$ en radians, $L=r\theta$ :
+$$L=5\times\frac{4\pi}{5}=4\pi\ \text{cm}.$$
+
+**Étape 3 — Donner l'arrondi au centième.**
+On a $4\pi\approx 12{,}5664$, donc l'arrondi au centième est $12{,}57$ cm. De plus $\frac{4\pi}{5}<\pi$ : l'arc mesure moins qu'un demi-cercle ($5\pi\approx 15{,}71$ cm), ce qui est cohérent.
+
+> **Conclusion.** La longueur de l'arc est $\boxed{12{,}57}$ cm.`,
+    r`**Étape 1 — Calculer la différence $x-y$.**
+On pose $x=\frac{2027\pi}{12}$ et $y=-\frac{13\pi}{12}$. Alors
+$$x-y=\frac{2027\pi}{12}-\left(-\frac{13\pi}{12}\right)=\frac{2027\pi+13\pi}{12}=\frac{2040\pi}{12}=170\pi.$$
+
+**Étape 2 — Montrer que $x$ et $y$ définissent le même point.**
+On a $x-y=170\pi=85\times 2\pi$. La différence est un multiple entier de $2\pi$, donc $x$ et $y$ définissent le même point du cercle trigonométrique.
+
+**Étape 3 — Identifier $k$.**
+L'égalité $x-y=2k\pi$ devient $2k\pi=170\pi$, d'où $2k=170$ et $k=85$.
+
+> **Conclusion.** L'entier relatif cherché est $\boxed{85}$.`,
+    r`**Étape 1 — Retrouver l'angle.**
+Sur le cercle trigonométrique, $\mathcal{P}=2+\theta$. Ici $\mathcal{P}=2+\frac{5\pi}{6}$, donc $\theta=\frac{5\pi}{6}$ rad, un angle compris entre $\frac{\pi}{2}$ et $\pi$.
+
+**Étape 2 — Calculer l'aire.**
+L'aire d'un secteur du cercle trigonométrique est $\mathcal{A}=\frac{\theta}{2}$ :
+$$\mathcal{A}=\frac{1}{2}\times\frac{5\pi}{6}=\frac{5\pi}{12}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A vaut $\frac{5\pi}{24}$, divisé par $2$ en trop. B vaut $\frac{5\pi}{6}$ : c'est l'angle $\theta$, pas l'aire. C vaut $\frac{5\pi}{3}=2\theta$. La proposition D est la seule exacte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\frac{5\pi}{12}$ ».`,
+    r`**Étape 1 — Critère.**
+Deux réels définissent le même point si leur différence est un multiple entier de $2\pi$.
+
+**Étape 2 — Tester.**
+A : $\frac{17\pi}{3}-\frac{5\pi}{3}=4\pi$ : vraie. B : $\frac{7\pi}{6}-\frac{5\pi}{6}=\frac{\pi}{3}$ : fausse. C : $-\frac{7\pi}{6}-\frac{5\pi}{6}=-2\pi$ : vraie. D : $3-(3-8\pi)=8\pi$ : vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le réel $\frac{17\pi}{3}$ définit le même point que le réel $\frac{5\pi}{3}$. », la proposition C : « Le réel $-\frac{7\pi}{6}$ définit le même point que le réel $\frac{5\pi}{6}$. » et la proposition D : « Le réel $3$ définit le même point que le réel $3-8\pi$. ».`,
+    r`**Étape 1 — Exprimer l'angle en fonction de l'aire.**
+Sur le cercle trigonométrique, $\mathcal{A}=\frac{\theta}{2}$. Ici $\mathcal{A}=x$, donc $\theta=2x$, qui est bien positif car $x>0$.
+
+**Étape 2 — Exprimer le périmètre.**
+Le périmètre du secteur est $\mathcal{P}=2+\theta$. En remplaçant $\theta$ par $2x$ :
+$$\mathcal{P}=2+2x.$$
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=\frac{\pi}{4}$, $\theta=2\times\frac{\pi}{4}=\frac{\pi}{2}$ et $\mathcal{P}=2+\frac{\pi}{2}$. La formule donne bien $2+2\times\frac{\pi}{4}=2+\frac{\pi}{2}$.
+
+> **Conclusion.** Le périmètre du secteur est $\boxed{2x+2}$.`,
+    r`**Étape 1 — Caractériser les réels associés à $\frac{\pi}{3}$.**
+Ce sont les réels $x=\frac{\pi}{3}+2k\pi$ avec $k\in\mathbb{Z}$, car $x-\frac{\pi}{3}$ doit être un multiple entier de $2\pi$.
+
+**Étape 2 — Encadrer $x$ entre $0$ et $100$.**
+Pour $k=-1$, $x\approx -5{,}24<0$, donc $k\ge 0$. Pour $k=15$, $x=\frac{\pi}{3}+30\pi\approx 95{,}30<100$. Pour $k=16$, $x=\frac{\pi}{3}+32\pi\approx 101{,}58>100$, donc $k\le 15$.
+
+**Étape 3 — Compter.**
+Les entiers $k$ vont de $0$ à $15$, soit $15-0+1=16$ valeurs.
+
+> **Conclusion.** Il existe $\boxed{16}$ réels de $]0\,;\,100[$ qui définissent le même point que $\frac{\pi}{3}$.`,
+    r`**Étape 1 — Traduire la condition par une équation.**
+Sur le cercle trigonométrique, le périmètre d'un secteur d'angle $x$ vaut $\mathcal{P}=2+x$ et son aire vaut $\mathcal{A}=\frac{x}{2}$. La condition « le périmètre est égal à trois fois l'aire » s'écrit
+$$2+x=3\times\frac{x}{2}.$$
+
+**Étape 2 — Résoudre l'équation.**
+En multipliant les deux membres par $2$ : $4+2x=3x$, donc $x=4$.
+
+**Étape 3 — Vérifier la plausibilité.**
+On a bien $0\le 4<2\pi\approx 6{,}283$. De plus, pour $x=4$ : $\mathcal{P}=2+4=6$ et $\mathcal{A}=\frac{4}{2}=2$, et $3\times 2=6$. La solution convient.
+
+> **Conclusion.** Le réel cherché est $\boxed{4}$.`,
+    r`**Étape 1 — Relier la position du mobile à un réel.**
+Le mobile part de $A(1\,;\,0)$ et parcourt le cercle trigonométrique, de rayon $1$, dans le sens trigonométrique à la vitesse de $1$ unité par seconde. En $50$ secondes, il parcourt un arc de longueur $50$ : il est donc au point associé au réel $50$.
+
+**Étape 2 — Réduire $50$ modulo $2\pi$.**
+On a $14\pi\approx 43{,}982$ et $16\pi\approx 50{,}265$, donc $14\pi<50<16\pi$ : après $7$ tours,
+$$\theta=50-14\pi\approx 6{,}018\in[0\,;\,2\pi[.$$
+
+**Étape 3 — Calculer l'aire.**
+$$\mathcal{A}=\frac{\theta}{2}=25-7\pi\approx 25-21{,}991=3{,}009.$$
+L'arrondi au centième est $3{,}01$.
+
+> **Conclusion.** L'aire du secteur vaut $\boxed{3{,}01}$.`,
+    r`**Étape 1 — Déterminer l'angle $\theta$.**
+Sur le cercle trigonométrique, $\mathcal{A}=\frac{\theta}{2}$. Donc $\theta=2\mathcal{A}=2\times\frac{5\pi}{12}=\frac{5\pi}{6}$, qui appartient bien à $[0\,;\,2\pi[$.
+
+**Étape 2 — Calculer le périmètre du secteur.**
+$\mathcal{P}=2+\theta=2+\frac{5\pi}{6}\approx 2+2{,}61799=4{,}61799$. L'arrondi au centième est $4{,}62$.
+
+**Étape 3 — Comparer $\frac{77\pi}{6}$ et $\theta$.**
+$\frac{77\pi}{6}-\frac{5\pi}{6}=\frac{72\pi}{6}=12\pi=6\times 2\pi$, multiple entier de $2\pi$ : $x$ et $\theta$ définissent donc le même point du cercle trigonométrique.
+
+> **Conclusion.** Le périmètre du secteur vaut $\boxed{4{,}62}$ (arrondi au centième).`,
   ],
   "1re-trigonometrie-triangle-rectangle-s0": [
     r`**Étape 1 — Repérer les côtés par rapport à l'angle $\widehat{ABC}$.**

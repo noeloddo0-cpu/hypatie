@@ -92,6 +92,50 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Déterminer $e^{2a}$ à partir de deux relations`, prompt: r`Deux réels $a$ et $b$ vérifient $e^{a}e^{b}=e^{7}$ et $e^{a-b}=e^{3}$. Déterminer l'exposant $n$ tel que $e^{2a}=e^{n}$.`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 6 },
     { title: r`Synthèse sur les propriétés algébriques`, prompt: r`Parmi les égalités suivantes, lesquelles sont vraies pour tous réels $a$, $b$ et $x$ ?`, type: "multi", options: [r`$e^{a+b}=e^{a}e^{b}$`, r`$e^{a-b}=\dfrac{e^{a}}{e^{b}}$`, r`$e^{-a}=\dfrac{1}{e^{a}}$`, r`$e^{2x}=2e^{x}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
+  "1re-exponentielle-nombre-e-s0": [
+    { title: r`Définition de la fonction exponentielle`, prompt: r`La fonction exponentielle est l'unique fonction définie et dérivable sur $\mathbb{R}$ vérifiant :`, type: "qcm", options: [r`$f'(x) = 1$ et $f(0) = 1$`, r`$f'(x) = f(x)$ et $f(0) = 0$`, r`$f'(x) = f(x)$ et $f(0) = 1$`, r`$f'(x) = f(x)$ et $f(1) = 0$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Nombre dérivé de l'exponentielle en zéro`, prompt: r`On note $\exp$ la fonction exponentielle. En utilisant la définition du cours, calculer le nombre dérivé $\exp'(0)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Le nombre e est-il rationnel ?`, prompt: r`Le nombre $e$ est défini par $e = \exp(1)$. Peut-il s'écrire sous la forme d'une fraction $\dfrac{p}{q}$ où $p$ et $q$ sont des entiers ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Approximation affine de l'exponentielle en 0`, prompt: r`En utilisant l'approximation affine $\exp(x) \approx 1 + x$ au voisinage de $0$, donner une valeur approchée de $\exp(0{,}001)$.`, type: "numeric", answer: { type: "numeric", value: 1.001 }, difficulty: 1 },
+    { title: r`Propriétés élémentaires de l'exponentielle`, prompt: r`Parmi les affirmations suivantes sur la fonction exponentielle, lesquelles sont vraies ?`, type: "multi", options: [r`$\exp(0) = 0$`, r`$\exp(x) > 0$`, r`$\exp'(x) = \exp(x)$`, r`$\exp(-x) = \dfrac{1}{\exp(x)}$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 2 },
+    { title: r`Affirmation vraie sur le nombre e`, prompt: r`Le nombre $e$ est défini par $e = \exp(1)$ et l'on sait que $e \approx 2{,}718\,281\,828$. Parmi les affirmations suivantes, laquelle est vraie ?`, type: "qcm", options: [r`$e = \dfrac{2718}{1000}$`, r`$e \approx 2{,}718$ au millième près`, r`$e$ est un nombre rationnel`, r`$e \approx 2{,}718$ au centième près`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Dérivée de exp(x) moins x`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \exp(x) - x$. Calculer $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "e^x-1", variable: "x" }, difficulty: 2 },
+    { title: r`Valeur approchée de exp(-2)`, prompt: r`On donne $\exp(2) \approx 7{,}389$. En utilisant la propriété $\exp(-x) = \dfrac{1}{\exp(x)}$, donner une valeur approchée de $\exp(-2)$ arrondie au millième.`, type: "numeric", answer: { type: "numeric", value: 0.135, tolerance: 0.0005 }, difficulty: 2 },
+    { title: r`Dérivée du produit f(x)f(-x)`, prompt: r`Soit $f$ une fonction dérivable sur $\mathbb{R}$ telle que $f' = f$. On pose $\varphi(x) = f(x)f(-x)$. Quelle est l'expression de $\varphi'(x)$ ?`, type: "qcm", options: [r`$\varphi'(x) = 2f(x)f(-x)$`, r`$\varphi'(x) = f(x)f(-x)$`, r`$\varphi'(x) = -2f(x)f(-x)$`, r`$\varphi'(x) = 0$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Conséquences de l'étude de f(x)f(-x)`, prompt: r`Soit $f$ une fonction dérivable sur $\mathbb{R}$ telle que $f' = f$ et $f(0) = 1$. On pose $\varphi(x) = f(x)f(-x)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\varphi'(x) = 0$ pour tout réel $x$`, r`$\varphi(x) = 1$ pour tout réel $x$`, r`$\varphi(x) = 0$ pour tout réel $x$`, r`$f(x)$ peut s'annuler sur $\mathbb{R}$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Dérivée en zéro du produit (2x+1)exp(x)`, prompt: r`Soit $h$ la fonction définie sur $\mathbb{R}$ par $h(x) = (2x+1)\exp(x)$. Calculer $h'(0)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Parité de la fonction exponentielle`, prompt: r`La fonction exponentielle $\exp$ est-elle paire, impaire, ou ni l'une ni l'autre ? Répondre par « paire », « impaire » ou « ni l'une ni l'autre ».`, type: "short", answer: { type: "short", accepted: ["ni l'une ni l'autre", "ni l'un ni l'autre", "ni paire ni impaire"] }, difficulty: 3 },
+    { title: r`Limite d'un taux d'accroissement en 1`, prompt: r`Soit $\exp$ la fonction exponentielle et $h$ un réel non nul. La quantité $\dfrac{\exp(1+h) - \mathrm{e}}{h}$ est le taux d'accroissement de $\exp$ entre $1$ et $1+h$. Quelle est sa limite lorsque $h$ tend vers $0$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$\mathrm{e}$`, r`$\mathrm{e} - 1$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Simplifier avant de dériver (x+1)exp(x) - exp(x)`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x) = (x+1)\exp(x) - \exp(x)$. Calculer $g'(x)$.`, type: "expression", answer: { type: "expression", expected: "(x+1)*e^x", variable: "x" }, difficulty: 4 },
+    { title: r`Synthèse sur la fonction vérifiant f' = f et f(0) = 1`, prompt: r`Soit $f$ une fonction dérivable sur $\mathbb{R}$ telle que $f' = f$ et $f(0) = 1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f$ est la fonction exponentielle`, r`Pour tout réel $x$, $f(x) \neq 0$`, r`$f(-1) = -\mathrm{e}$`, r`Pour tout réel $x$, $f(x) = 1+x$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Identifier un coefficient dans une dérivée`, prompt: r`Déterminer le réel $b$ tel que la fonction $F$ définie sur $\mathbb{R}$ par $F(x) = (x^2 - 2x + b)\exp(x)$ vérifie $F'(x) = x^2\exp(x)$ pour tout réel $x$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Dérivée en zéro d'un quotient mettant en jeu f(-x)`, prompt: r`Soit $f$ une fonction dérivable sur $\mathbb{R}$ telle que $f' = f$ et $f(0) = 1$. On pose $g(x) = \dfrac{f(x) - f(-x)}{f(x) + f(-x)}$. Calculer $g'(0)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 5 },
+    { title: r`Dérivée du quotient x sur exp(x)`, prompt: r`Soit $f$ la fonction exponentielle et $h$ la fonction définie sur $\mathbb{R}$ par $h(x) = \dfrac{x}{f(x)}$. Montrer que $h'(x) = \dfrac{1-x}{f(x)}$, puis donner l'expression de $h'(x)$ en utilisant uniquement $\mathrm{e}^{-x}$.`, type: "expression", answer: { type: "expression", expected: "(1-x)*e^-x", variable: "x" }, difficulty: 5 },
+    { title: r`Dérivée en zéro d'une expression mêlant f(x)f(-x)`, prompt: r`Soit $f$ une fonction dérivable sur $\mathbb{R}$ telle que $f' = f$ et $f(0) = 1$. On pose $g(x) = f(x)f(-x) + (x-2)f(x)$. Quelle est la valeur de $g'(0)$ ?`, type: "qcm", options: [r`$-1$`, r`$0$`, r`$1$`, r`$-2$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Étude d'une fonction et recherche d'un maximum`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x) = \dfrac{x+1}{\exp(x)}$. 1. Montrer que $g(x) = (x+1)\mathrm{e}^{-x}$. 2. Calculer $g'(x)$ et en déduire le sens de variation de $g$ sur $\mathbb{R}$. 3. En déduire la valeur du maximum de $g$ sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+  ],
+  "1re-exponentielle-nombre-e-s2": [
+    { title: r`Produit de deux exponentielles`, prompt: r`Simplifier l'expression $A=\mathrm{e}^{3x+2}\,\mathrm{e}^{-x+1}$ pour tout réel $x$.`, type: "qcm", options: [r`$\mathrm{e}^{4x+3}$`, r`$\mathrm{e}^{2x+3}$`, r`$\mathrm{e}^{2x+1}$`, r`$\mathrm{e}^{2x-1}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Produit de trois puissances de e`, prompt: r`Calculer la valeur exacte de $\mathrm{e}^{2}\times\mathrm{e}^{-5}\times\mathrm{e}^{3}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Puissance négative de e`, prompt: r`Vrai ou faux : pour tout entier naturel $n$ non nul, $\exp(-n)=-\exp(n)$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Quotient d'un carré d'exponentielle`, prompt: r`Simplifier l'expression $B=\dfrac{\left(\mathrm{e}^{x+1}\right)^{2}}{\mathrm{e}^{x}}$ pour tout réel $x$.`, type: "expression", answer: { type: "expression", expected: "exp(x+2)", variable: "x" }, difficulty: 1 },
+    { title: r`Puissance troisième et produit`, prompt: r`Simplifier l'expression $C=\left(\mathrm{e}^{x-2}\right)^{3}\,\mathrm{e}^{-2x}$ pour tout réel $x$.`, type: "qcm", options: [r`$\mathrm{e}^{x-2}$`, r`$\mathrm{e}^{5x-6}$`, r`$\mathrm{e}^{x+6}$`, r`$\mathrm{e}^{x-6}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Reconnaître e à la puissance x plus 1`, prompt: r`Parmi les expressions suivantes, lesquelles sont égales à $\mathrm{e}^{x+1}$ pour tout réel $x$ ?`, type: "multi", options: [r`$\mathrm{e}^{x}\times\mathrm{e}$`, r`$\mathrm{e}^{x}+\mathrm{e}$`, r`$\dfrac{\mathrm{e}^{2x+2}}{\mathrm{e}^{x+1}}$`, r`$\left(\mathrm{e}^{x-1}\right)^{2}\,\mathrm{e}^{-x}$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Exposant rationnel et puissance huitième`, prompt: r`En utilisant la règle $\left(\mathrm{e}^{x}\right)^{y}=\mathrm{e}^{xy}$ valable pour tous réels $x$ et $y$, écrire $\left(\mathrm{e}^{\frac{1}{2}}\right)^{8}$ sous la forme $\mathrm{e}^{k}$ et donner la valeur de $k$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Puissance quatrième de e puissance x`, prompt: r`Simplifier l'expression $D=\dfrac{\left(\mathrm{e}^{x}\right)^{4}\,\mathrm{e}^{-x}}{\mathrm{e}^{2x}}$ pour tout réel $x$.`, type: "expression", answer: { type: "expression", expected: "exp(x)", variable: "x" }, difficulty: 2 },
+    { title: r`Quotient puis produit d'exponentielles`, prompt: r`Simplifier l'expression $E=\dfrac{\mathrm{e}^{2x+1}}{\mathrm{e}^{x-3}}\times\mathrm{e}^{-x}$ pour tout réel $x$.`, type: "qcm", options: [r`$\mathrm{e}^{4}$`, r`$\mathrm{e}^{x+4}$`, r`$\mathrm{e}^{-2}$`, r`$\mathrm{e}^{4x+4}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Simplification d'une expression indépendante de x`, prompt: r`Pour tout réel $x$, on pose $f(x)=\dfrac{\left(\mathrm{e}^{x-1}\right)^{4}\,\mathrm{e}^{-2x}}{\mathrm{e}^{2x-6}}$. Après simplification, $f(x)$ s'écrit $\mathrm{e}^{k}$ où $k$ est un réel constant. Donner la valeur de $k$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Puissance quatrième d'une exponentielle fractionnaire`, prompt: r`Simplifier l'expression $G=\left(\mathrm{e}^{\frac{x}{2}+1}\right)^{4}\,\mathrm{e}^{-x}$ pour tout réel $x$.`, type: "expression", answer: { type: "expression", expected: "exp(x+4)", variable: "x" }, difficulty: 3 },
+    { title: r`Indépendance d'une expression en x`, prompt: r`Pour tout réel $x$, on pose $H=\dfrac{\left(\mathrm{e}^{x}\right)^{3}\,\mathrm{e}^{-2x}}{\mathrm{e}^{x}}$. Vrai ou faux : l'expression $H$ est indépendante de $x$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
+    { title: r`Cube, produit et quotient d'exponentielles`, prompt: r`Simplifier l'expression $K=\dfrac{\left(\mathrm{e}^{x+1}\right)^{3}\,\mathrm{e}^{-2x}}{\mathrm{e}^{x-5}}$ pour tout réel $x$.`, type: "qcm", options: [r`$\mathrm{e}^{-2}$`, r`$\mathrm{e}^{6x+8}$`, r`$\mathrm{e}^{2x-2}$`, r`$\mathrm{e}^{8}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Propriétés des puissances de e`, prompt: r`Parmi les égalités suivantes, lesquelles sont vraies pour tous réels $x$ et $y$ (et tout entier $n$) ?`, type: "multi", options: [r`$\mathrm{e}^{x-y}=\dfrac{\mathrm{e}^{x}}{\mathrm{e}^{y}}$`, r`$\left(\mathrm{e}^{x}\right)^{y}=\mathrm{e}^{xy}$`, r`$\mathrm{e}^{-x}=-\mathrm{e}^{x}$`, r`$\exp(n)=\mathrm{e}^{n}$ pour tout entier $n\in\mathbb{Z}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Équation exponentielle par comparaison`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{2x+1}\,\mathrm{e}^{3-x}=\mathrm{e}^{7}$. On rappelle que $\mathrm{e}^{A}=\mathrm{e}^{B}$ équivaut à $A=B$ pour tous réels $A$ et $B$. Donner la solution.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Quotient de produits de puissances de e`, prompt: r`Simplifier l'expression $L=\dfrac{\left(\mathrm{e}^{2x+1}\right)^{3}\,\mathrm{e}^{-3x}}{\mathrm{e}^{2x-2}}$ pour tout réel $x$.`, type: "expression", answer: { type: "expression", expected: "exp(x+5)", variable: "x" }, difficulty: 4 },
+    { title: r`Équation avec exposant rationnel`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\left(\mathrm{e}^{\frac{x}{2}-1}\right)^{4}\,\mathrm{e}^{-2x+7}=\mathrm{e}^{x+6}$. On rappelle que $\mathrm{e}^{A}=\mathrm{e}^{B}$ équivaut à $A=B$ pour tous réels $A$ et $B$. Donner la solution.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 5 },
+    { title: r`Étude d'une fonction constante`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\dfrac{\left(\mathrm{e}^{x-1}\right)^{3}\,\mathrm{e}^{-2x}}{\mathrm{e}^{x-3}\,\mathrm{e}^{-2}}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f(x)=\mathrm{e}^{2}$ pour tout réel $x$.`, r`$f(x)=\mathrm{e}^{2x+2}$ pour tout réel $x$.`, r`$f$ est constante sur $\mathbb{R}$.`, r`L'équation $f(x)=0$ admet exactement une solution.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 5 },
+    { title: r`Paramètre pour une fonction constante`, prompt: r`Soit $a$ un réel. Pour tout réel $x$, on pose $f_a(x)=\dfrac{\left(\mathrm{e}^{ax+1}\right)^{2}\,\mathrm{e}^{x+2}}{\mathrm{e}^{4x+5}}$. Pour quelle valeur de $a$ la fonction $f_a$ est-elle constante sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$a=2$`, r`$a=1$`, r`$a=\dfrac{3}{2}$`, r`$a=-\dfrac{3}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Vérifier une identité avec exposant rationnel`, prompt: r`Vrai ou faux : pour tout réel $x$, on a $\dfrac{\left(\mathrm{e}^{\frac{x}{3}+2}\right)^{6}\,\mathrm{e}^{-x+1}}{\mathrm{e}^{x}\,\mathrm{e}^{3}}=\mathrm{e}^{10}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 6 },
+  ],
   "1re-exponentielle-nombre-e-s3": [
     { title: r`Résoudre une équation exponentielle simple`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{3x} = \mathrm{e}^{x+8}$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
     { title: r`Inéquation exponentielle à une étape`, prompt: r`Résoudre dans $\mathbb{R}$ l'inéquation $\mathrm{e}^{x} \ge \mathrm{e}^{4}$. Quelle est la borne inférieure de l'ensemble des solutions ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
@@ -201,6 +245,31 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Étude complète d'un produit affine-exponentiel`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x+1)\mathrm{e}^{-2x}$. On note $\mathcal{C}$ sa courbe dans un repère orthonormé. 1. Justifier que $f$ est dérivable sur $\mathbb{R}$ et calculer $f'(x)$. 2. Dresser le tableau de variations de $f$ sur $\mathbb{R}$. 3. Déterminer une équation de la tangente à $\mathcal{C}$ au point d'abscisse $0$. 4. Déterminer la valeur exacte du maximum de $f$ sur $\mathbb{R}$.`, type: "expression", answer: { type: "expression", expected: "e/2", variable: "x" }, difficulty: 5 },
     { title: r`Synthèse sur une fonction affine multipliée par une exponentielle`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x-2)\mathrm{e}^{-x}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $x$, $f'(x)=(3-x)\mathrm{e}^{-x}$.`, r`$f$ est strictement croissante sur $]-\infty\,;\,3]$ et strictement décroissante sur $[3\,;\,+\infty[$.`, r`La tangente à la courbe de $f$ au point d'abscisse $0$ a pour équation $y=3x+2$.`, r`Le maximum de $f$ sur $\mathbb{R}$ vaut $\mathrm{e}^{-3}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
     { title: r`Étude synthétique d'un produit quadratique-exponentiel`, prompt: r`Soit $h$ la fonction définie sur $\mathbb{R}$ par $h(x)=(x^2-3x+3)\mathrm{e}^{-x}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $x$, $h'(x)=-(x-2)(x-3)\mathrm{e}^{-x}$.`, r`$h$ est strictement croissante sur $[2\,;\,+\infty[$.`, r`$h$ admet un minimum local au point d'abscisse $3$.`, r`La tangente à la courbe de $h$ au point d'abscisse $0$ a pour équation $y=3-6x$.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 6 },
+  ],
+  "1re-exponentielle-derivee-ax-s2": [
+    { title: r`Signe de la dérivée de $x\mapsto \mathrm{e}^{-0{,}8x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-0{,}8x}$. Pour tout réel $x$, le nombre $f'(x)$ :`, type: "qcm", options: [r`est strictement positif`, r`est strictement négatif`, r`change de signe en $x=0$`, r`est égal à $\mathrm{e}^{-0{,}8x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Valeur de $g(2)$ pour $g(x)=\mathrm{e}^{-0{,}5x}$`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x)=\mathrm{e}^{-0{,}5x}$. Calculer $g(2)$ et donner la valeur arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 0.37, tolerance: 0.005 }, difficulty: 1 },
+    { title: r`Dérivée de $f(x)=\mathrm{e}^{-6x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-6x}$. Donner l'expression de $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "-6*exp(-6*x)", variable: "x" }, difficulty: 1 },
+    { title: r`Diviser par $\mathrm{e}^{2}$ quand $x$ augmente de $1$`, prompt: r`Vrai ou faux : pour la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-2x}$, lorsque $x$ augmente de $1$, la valeur de $f(x)$ est divisée par $\mathrm{e}^{2}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Facteur multiplicatif de $\mathrm{e}^{0{,}25x}$ sur un pas de $4$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{0{,}25x}$. Lorsque $x$ augmente de $4$, la valeur de $f(x)$ est multipliée par :`, type: "qcm", options: [r`$\mathrm{e}$`, r`$\mathrm{e}^{0{,}25}$`, r`$4\,\mathrm{e}^{0{,}25}$`, r`$\mathrm{e}^{4}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Valeur de $\mathrm{e}^{0{,}3x}$ en $x=5$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{0{,}3x}$. Calculer $f(5)$ et donner la valeur arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 4.48, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Dérivée de $f(x)=\mathrm{e}^{2x}-\mathrm{e}^{-3x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}-\mathrm{e}^{-3x}$. Donner l'expression de $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "2*exp(2*x)+3*exp(-3*x)", variable: "x" }, difficulty: 2 },
+    { title: r`Analyser la fonction $x\mapsto \mathrm{e}^{2x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f'(x)=2\,\mathrm{e}^{2x}$ pour tout réel $x$.`, r`$f(0)=1$ et $f$ est strictement croissante sur $\mathbb{R}$.`, r`$f(1)=2\,\mathrm{e}$.`, r`Lorsque $x$ augmente de $1$, $f(x)$ est multiplié par $2\,\mathrm{e}$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Symétrie des courbes de $u(t)=\mathrm{e}^{0{,}3t}$ et $v(t)=\mathrm{e}^{-0{,}3t}$`, prompt: r`Soit $u$ et $v$ les fonctions définies sur $\mathbb{R}$ par $u(t)=\mathrm{e}^{0{,}3t}$ et $v(t)=\mathrm{e}^{-0{,}3t}$. Dans un repère orthonormé, leurs courbes représentatives sont symétriques par rapport à :`, type: "qcm", options: [r`l'axe des abscisses`, r`l'origine du repère`, r`la droite d'équation $y=x$`, r`l'axe des ordonnées`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Résoudre $g(x)=\mathrm{e}^{2}$ avec $g(x)=\mathrm{e}^{-0{,}4x}$`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x)=\mathrm{e}^{-0{,}4x}$. Résoudre dans $\mathbb{R}$ l'équation $g(x)=\mathrm{e}^{2}$.`, type: "numeric", answer: { type: "numeric", value: -5 }, difficulty: 3 },
+    { title: r`Dérivée du produit $h(t)=t\,\mathrm{e}^{-0{,}4t}$`, prompt: r`Soit $h$ la fonction définie sur $\mathbb{R}$ par $h(t)=t\,\mathrm{e}^{-0{,}4t}$. Donner l'expression de $h'(t)$.`, type: "expression", answer: { type: "expression", expected: "(1-0.4*t)*exp(-0.4*t)", variable: "t" }, difficulty: 3 },
+    { title: r`Division par une puissance de $\mathrm{e}$ sur un pas de $4$`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x)=\mathrm{e}^{-0{,}75x}$. Lorsque $x$ augmente de $4$, la valeur de $g(x)$ est divisée par $\mathrm{e}^{k}$, où $k$ est un réel. Quelle est la valeur de $k$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Dérivée de $f(x)=\dfrac{\mathrm{e}^{2x}+1}{\mathrm{e}^{-3x}}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\dfrac{\mathrm{e}^{2x}+1}{\mathrm{e}^{-3x}}$. Montrer que $f$ est dérivable sur $\mathbb{R}$, puis donner l'expression développée et réduite de $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "5*exp(5*x)+3*exp(3*x)", variable: "x" }, difficulty: 4 },
+    { title: r`Résoudre $\mathrm{e}^{3x}=\mathrm{e}^{4}\,\mathrm{e}^{-2x}$`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{3x}=\mathrm{e}^{4}\,\mathrm{e}^{-2x}$.`, type: "numeric", answer: { type: "numeric", value: 0.8 }, difficulty: 4 },
+    { title: r`Signe de $h(x)=\mathrm{e}^{3x}-\mathrm{e}^{-2x}$`, prompt: r`Pour tout réel $x$, on pose $h(x)=\mathrm{e}^{3x}-\mathrm{e}^{-2x}$. Sur $\mathbb{R}$, le signe de $h(x)$ est donné par :`, type: "qcm", options: [r`$h(x)>0$ pour tout réel $x$`, r`$h(x)<0$ pour tout réel $x$`, r`$h(x)<0$ si $x<0$, $h(0)=0$ et $h(x)>0$ si $x>0$`, r`$h(x)>0$ si $x<0$, $h(0)=0$ et $h(x)<0$ si $x>0$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Comparer $f(x)=\mathrm{e}^{2x}$ et $g(x)=\mathrm{e}^{-3x}$`, prompt: r`Soit $f$ et $g$ les fonctions définies sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}$ et $g(x)=\mathrm{e}^{-3x}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f(x)>g(x)$ pour tout réel $x$.`, r`$f(1)=\mathrm{e}^{2}\approx 7{,}389$ et $g(1)=\mathrm{e}^{-3}\approx 0{,}050$.`, r`$f'(x)>0$ et $g'(x)<0$ pour tout réel $x$.`, r`Quand $x$ augmente de $1$, $f(x)$ est multiplié par $\mathrm{e}^{2}$ et $g(x)$ est divisé par $\mathrm{e}^{3}$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
+    { title: r`Plus grande valeur de $m$ pour que $f_m$ soit croissante`, prompt: r`Pour tout réel $m$, on pose $f_m(x)=\mathrm{e}^{2x}+m\,\mathrm{e}^{-3x}$ pour $x\in\mathbb{R}$. Quelle est la plus grande valeur de $m$ pour laquelle la fonction $f_m$ est strictement croissante sur $[0\,;\,+\infty[$ ?`, type: "numeric", answer: { type: "numeric", value: 0.6666666666666666 }, difficulty: 5 },
+    { title: r`Plus petit entier $n$ tel que $f(n)\ge 1000\,g(n)$`, prompt: r`Soit $f$ et $g$ les fonctions définies sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{1{,}5x}$ et $g(x)=\mathrm{e}^{-0{,}5x}$. Déterminer le plus petit entier naturel $n$ tel que $f(n)\ge 1000\,g(n)$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Étude comparée de $u(t)=\mathrm{e}^{0{,}25t}$ et $v(t)=\mathrm{e}^{-0{,}25t}$`, prompt: r`On considère les fonctions $u$ et $v$ définies sur $\mathbb{R}$ par $u(t)=\mathrm{e}^{0{,}25t}$ et $v(t)=\mathrm{e}^{-0{,}25t}$.
+1. Justifier que $u$ est strictement croissante et que $v$ est strictement décroissante sur $\mathbb{R}$.
+2. Calculer $u(4)$, $v(4)$, $u(8)$ et $v(8)$, puis montrer que les courbes de $u$ et $v$ sont symétriques par rapport à l'axe des ordonnées.
+3. Résoudre dans $\mathbb{R}$ l'équation $u(t)=\mathrm{e}\times v(t)$ et donner la valeur de $t$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
+    { title: r`Synthèse sur $f(x)=\mathrm{e}^{2x}$ et $g(x)=\mathrm{e}^{-3x}$`, prompt: r`Soit $f$ et $g$ les fonctions définies sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}$ et $g(x)=\mathrm{e}^{-3x}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f'(x)-g'(x)>0$ pour tout réel $x$.`, r`$f(x)-g(x)$ a le même signe que $x$ sur $\mathbb{R}$.`, r`La fonction $x\mapsto f(x)\,g(x)$ est strictement décroissante sur $\mathbb{R}$.`, r`La fonction $f+g$ admet un minimum égal à $2$ en $x=0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
   "1re-exponentielle-derivee-ax-s3": [
     { title: r`Dérivée de $\mathrm{e}^{-3x}$ en $0$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-3x}$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 1 },
@@ -333,6 +402,130 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Synthèse sur le signe de $\mathrm{e}^x-a$`, prompt: r`Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Pour $a\le 0$ et tout réel $x$, $\mathrm{e}^x-a>0$.`, r`Pour $a>0$, $\mathrm{e}^x<a$ équivaut à $x<\ln a$.`, r`L'équation $\mathrm{e}^x=0$ admet la solution $x=0$.`, r`$1-\mathrm{e}^x\le 0$ équivaut à $x\ge 0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
     { title: r`Plus grand entier solution de $\mathrm{e}^{2x}<\mathrm{e}^6$`, prompt: r`Quel est le plus grand entier $x$ solution de l'inéquation $\mathrm{e}^{2x}-\mathrm{e}^6<0$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
     { title: r`Équation $\mathrm{e}^x+2=0$`, prompt: r`Que peut-on dire de l'équation $\mathrm{e}^x+2=0$ ?`, type: "qcm", options: [r`Elle admet pour solution $x=-\ln 2$.`, r`Elle n'admet aucune solution réelle.`, r`Elle admet pour solution $x=\ln 2$.`, r`Elle admet exactement deux solutions.`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+  ],
+  "1re-exponentielle-modelisation-s0": [
+    { title: r`Valeur initiale d'un modèle exponentiel`, prompt: r`La masse (en grammes) d'un échantillon est modélisée par $f(t)=40\,\mathrm{e}^{-0.25t}$, où $t$ est le temps en heures. Quelle est la valeur de $f(0)$ ?`, type: "qcm", options: [r`$-0.25$`, r`$0$`, r`$40$`, r`$40\,\mathrm{e}^{-0.25}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Dérivée en 0 d'un modèle exponentiel`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(t)=3\,\mathrm{e}^{2t}$. En utilisant la relation $f'(t)=k\,f(t)$ du modèle exponentiel, calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 1 },
+    { title: r`Sens de variation d'une décroissance exponentielle`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(t)=2\,\mathrm{e}^{-5t}$. La fonction $f$ est-elle croissante ou décroissante sur $\mathbb{R}$ ? Répondre par « croissante » ou « décroissante ».`, type: "short", answer: { type: "short", accepted: ["décroissante"] }, difficulty: 1 },
+    { title: r`Taux k connaissant la valeur et la dérivée en 0`, prompt: r`Soit $f(t)=C\,\mathrm{e}^{kt}$ un modèle exponentiel. On sait que $f(0)=8$ et $f'(0)=-24$. Déterminer la valeur de $k$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 1 },
+    { title: r`Facteur multiplicatif pour un pas de 25 ans`, prompt: r`Un capital placé est modélisé par $C(t)=2000\,\mathrm{e}^{0.04t}$, où $t$ est le temps en années. Par quel nombre le capital est-il multiplié lorsqu'on avance de $h=25$ années ?`, type: "qcm", options: [r`$\mathrm{e}$`, r`$\mathrm{e}^{0.04}$`, r`$2$`, r`$\mathrm{e}^{25}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Rapport des valeurs après un pas de 10`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(t)=5\,\mathrm{e}^{0.2t}$. Calculer le rapport $\dfrac{f(t+10)}{f(t)}$ et donner son arrondi au centième.`, type: "numeric", answer: { type: "numeric", value: 7.39, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Raison d'une suite géométrique associée au modèle`, prompt: r`Pour tout entier naturel $n$, on pose $u_n=7\,\mathrm{e}^{3n}$. La suite $(u_n)$ est géométrique ; donner sa raison sous la forme $\mathrm{e}^a$, où $a$ est un nombre réel.`, type: "expression", answer: { type: "expression", expected: "e^3" }, difficulty: 2 },
+    { title: r`Propriétés générales du modèle exponentiel`, prompt: r`Soit $f(t)=C\,\mathrm{e}^{kt}$ un modèle exponentiel, avec $C>0$ et $k\in\mathbb{R}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $k>0$, la suite de terme général $f(n)$ est géométrique de raison $\mathrm{e}^{k}$`, r`Pour tous réels $t$ et $h$, on a $f(t+h)=f(t)+f(h)$`, r`Si $k<0$, alors $f$ est strictement décroissante sur $\mathbb{R}$`, r`Pour tout réel $t$, on a $f'(t)=k\,C$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Population : facteur multiplicatif sur 5 heures`, prompt: r`Une population est modélisée par $P(t)=P_0\,\mathrm{e}^{kt}$, où $t$ est le temps en heures. On sait que $P(0)=300$ et que $P(2)=300\,\mathrm{e}^{1.2}$. Par quel facteur la population est-elle multipliée lorsque $t$ augmente de $5$ heures ? Donner l'arrondi au centième.`, type: "numeric", answer: { type: "numeric", value: 20.09, tolerance: 0.005 }, difficulty: 3 },
+    { title: r`Retrouver l'expression de f à partir de f(0) et f'(0)`, prompt: r`On considère une fonction $f$ définie sur $\mathbb{R}$ par $f(t)=C\,\mathrm{e}^{kt}$ telle que $f(0)=12$ et $f'(0)=36$. Quelle est l'expression de $f(t)$ ?`, type: "qcm", options: [r`$36\,\mathrm{e}^{12t}$`, r`$12\,\mathrm{e}^{3t}$`, r`$12\,\mathrm{e}^{36t}$`, r`$36\,\mathrm{e}^{3t}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Analyser un modèle de décroissance exponentielle`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(t)=6\,\mathrm{e}^{-0.5t}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f$ est strictement décroissante sur $[0\,;\,+\infty[$`, r`Pour tout $t\ge 0$, on a $f'(t)=-3\,\mathrm{e}^{-0.5t}$`, r`$f(2)=\dfrac{6}{\mathrm{e}}$`, r`Pour tout $t\ge 0$, on a $f(t+2)=\dfrac{f(t)}{4}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Deux points de la courbe : calculer f'(0)`, prompt: r`La courbe d'une fonction $f(t)=C\,\mathrm{e}^{kt}$ passe par les points $A(0\,;\,5)$ et $B(2\,;\,5\,\mathrm{e}^{6})$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 3 },
+    { title: r`Retrouver la valeur initiale avec deux valeurs`, prompt: r`Soit $f(t)=C\,\mathrm{e}^{kt}$ un modèle exponentiel avec $C>0$. On sait que $f(1)=10$ et $f(3)=40$. Calculer $f(0)$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Symétrie des courbes de e^{kt} et e^{-kt}`, prompt: r`Pour $k>0$, on note $\mathcal{C}_+$ la courbe de la fonction $t\mapsto \mathrm{e}^{kt}$ et $\mathcal{C}_-$ celle de la fonction $t\mapsto \mathrm{e}^{-kt}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Les deux courbes sont symétriques par rapport à l'axe des abscisses, car $\mathrm{e}^{-kt}=-\mathrm{e}^{kt}$ pour tout réel $t$`, r`Les deux courbes sont symétriques par rapport à l'origine du repère, car $\mathrm{e}^{-k(-t)}=\mathrm{e}^{kt}$ pour tout réel $t$`, r`Les deux courbes se coupent aux points de coordonnées $(1\,;\,\mathrm{e}^{k})$ et $(0\,;\,1)$`, r`Les deux courbes sont symétriques par rapport à l'axe des ordonnées et passent toutes deux par le point de coordonnées $(0\,;\,1)$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Déterminer f avec f' = -3f et une valeur en 1`, prompt: r`Soit $f$ une fonction dérivable sur $\mathbb{R}$ telle que $f'(t)=-3\,f(t)$ pour tout réel $t$ et $f(1)=2\,\mathrm{e}^{-3}$. On admet que $f$ est de la forme $f(t)=C\,\mathrm{e}^{kt}$. Déterminer l'expression de $f(t)$ en fonction de $t$.`, type: "expression", answer: { type: "expression", expected: "2*exp(-3*t)", variable: "t" }, difficulty: 4 },
+    { title: r`Doubler tous les 3 pas : calculer f(12)`, prompt: r`Soit $f(t)=C\,\mathrm{e}^{kt}$ une fonction du modèle exponentiel telle que $f(0)=50$ et $f(t+3)=2\,f(t)$ pour tout réel $t$. Calculer $f(12)$.`, type: "numeric", answer: { type: "numeric", value: 800 }, difficulty: 4 },
+    { title: r`Propriétés du temps de doublement`, prompt: r`Soit $f(t)=C\,\mathrm{e}^{kt}$ avec $C>0$ et $k>0$. On note $T$ le temps de doublement, c'est-à-dire le réel tel que $\mathrm{e}^{kT}=2$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $t$, $f(t+T)=2\,f(t)$`, r`Pour tout réel $t$ et tout entier naturel $n$, $f(t+nT)=2^n\,f(t)$`, r`$f(3T)=6\,f(0)$`, r`Pour tout réel $t$, $f(t+T)=f(t)+f(T)$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 5 },
+    { title: r`Pas de 3 unités et dérivée en 0`, prompt: r`Soit $f(t)=C\,\mathrm{e}^{kt}$ un modèle exponentiel tel que $f(t+3)=\mathrm{e}^{6}\,f(t)$ pour tout réel $t$ et $f'(0)=14$. Calculer $f(0)$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 5 },
+    { title: r`Décroissance radioactive et seuil de 40 mg`, prompt: r`La masse (en milligrammes) d'une substance radioactive est modélisée par $m(t)=m_0\,\mathrm{e}^{-kt}$, où $t$ est le temps en jours et $k>0$. On mesure $m(0)=640$ et $m(4)=320$. Au bout de combien de jours la masse devient-elle inférieure ou égale à $40$ mg ?`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 6 },
+    { title: r`Chiffre d'affaires : dérivée du modèle`, prompt: r`Le chiffre d'affaires d'une entreprise, en milliers d'euros, est modélisé par $f(t)=C\,\mathrm{e}^{kt}$ pour $t\ge 0$, où $t$ est le nombre d'années écoulées depuis 2020. En 2020, il vaut $250$ milliers d'euros et, en 2024, il a été multiplié par $\mathrm{e}^2$. Donner l'expression de $f'(t)$ pour tout $t\ge 0$.`, type: "expression", answer: { type: "expression", expected: "125*exp(0.5*t)", variable: "t" }, difficulty: 6 },
+  ],
+  "1re-exponentielle-modelisation-s1": [
+    { title: r`Capital après deux ans à intérêts composés`, prompt: r`Un capital de $1\,500$ € est placé à intérêts composés au taux annuel de $10\,\%$. Quel est le capital, en euros, au bout de $2$ ans ?`, type: "numeric", answer: { type: "numeric", value: 1815 }, difficulty: 1 },
+    { title: r`Nature de la suite des capitaux annuels`, prompt: r`On place un capital $C_0$ à intérêts composés au taux annuel $r>0$ et on note $C_n$ le capital au bout de $n$ années. La suite $(C_n)$ est :`, type: "qcm", options: [r`arithmétique de raison $1+r$`, r`géométrique de raison $1+r$`, r`géométrique de raison $r$`, r`arithmétique de raison $C_0(1+r)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Valeur acquise au bout de trois ans`, prompt: r`Un capital de $4\,000$ € est placé à intérêts composés au taux annuel de $2{,}5\,\%$. Quelle est sa valeur acquise au bout de $3$ ans ? Arrondir au centime d'euro.`, type: "numeric", answer: { type: "numeric", value: 4307.56, tolerance: 0.005 }, difficulty: 1 },
+    { title: r`Lien entre taux instantané et taux annuel`, prompt: r`Dans le modèle continu $C(t)=C_0\,\mathrm{e}^{kt}$ associé à un taux annuel $r>0$, le taux instantané $k$ est l'unique réel tel que :`, type: "qcm", options: [r`$\mathrm{e}^{k}=1-r$`, r`$\mathrm{e}^{k}=r$`, r`$k=1+r$`, r`$\mathrm{e}^{k}=1+r$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Intérêts acquis sur trois ans`, prompt: r`Un capital de $5\,000$ € est placé à intérêts composés au taux annuel de $4\,\%$ pendant $3$ ans. Quel est le montant total des intérêts acquis, en euros, arrondi au centime ?`, type: "numeric", answer: { type: "numeric", value: 624.32, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Taux instantané associé à un taux de 4 pour cent`, prompt: r`Un placement est rémunéré au taux annuel de $4\,\%$ à intérêts composés. Dans le modèle continu associé $C(t)=C_0\,\mathrm{e}^{kt}$, le taux instantané $k$ vaut, à $10^{-4}$ près :`, type: "qcm", options: [r`$k\approx 0{,}0400$`, r`$k\approx 0{,}0408$`, r`$k\approx 0{,}0392$`, r`$k\approx 0{,}3922$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Intérêts composés et intérêts simples`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Les intérêts d'une année s'ajoutent au capital et produisent à leur tour des intérêts.`, r`Sans capitalisation des intérêts, un capital de $2\,000$ € placé à $3\,\%$ rapporte $60$ € par an.`, r`Après $n$ années, un capital $C_0$ placé au taux annuel $r$ devient $C_0(1+nr)$.`, r`Au bout de $2$ ans à $4\,\%$, un capital de $1\,000$ € placé à intérêts composés devient $1\,081{,}60$ €.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Vrai ou faux sur deux années à 4 pour cent`, prompt: r`Vrai ou faux : un capital placé pendant deux ans à intérêts composés au taux annuel de $4\,\%$ est multiplié par $1{,}08$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Écart entre intérêts composés et intérêts simples`, prompt: r`Un capital de $2\,000$ € est placé au taux annuel de $3\,\%$ pendant $10$ ans. De quel montant, en euros, les intérêts composés dépassent-ils les intérêts simples (sans capitalisation des intérêts) ? Arrondir au centime.`, type: "numeric", answer: { type: "numeric", value: 87.83, tolerance: 0.005 }, difficulty: 3 },
+    { title: r`Modèle continu exact et modèle simplifié`, prompt: r`Soit $r>0$ un taux annuel et $k$ le taux instantané associé. On note $C_n=C_0(1+r)^n$ le capital après $n$ années et $C(t)=C_0\,\mathrm{e}^{kt}$ le modèle continu exact. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout entier naturel $n$, on a $C(n)=C_n$.`, r`Le taux instantané associé à $r=5\,\%$ vaut exactement $0{,}05$.`, r`Pour $r>0$ et $t>0$, le modèle $C_0\,\mathrm{e}^{rt}$ sous-estime le capital réel.`, r`Pour $r>0$, on a $k<r$.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 3 },
+    { title: r`Retrouver le taux annuel à partir du modèle continu`, prompt: r`Un capital évolue selon le modèle continu $C(t)=C_0\,\mathrm{e}^{0{,}06t}$, où $t$ est exprimé en années. Quel est le taux annuel $r$, en pourcentage et arrondi au centième, tel que le capital soit multiplié par $1+r$ au bout d'une année ?`, type: "qcm", options: [r`$6{,}00\,\%$`, r`$6{,}18\,\%$`, r`$5{,}83\,\%$`, r`$6{,}36\,\%$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Expression du capital après n années`, prompt: r`Un capital est placé à intérêts composés au taux annuel de $4\,\%$. Au bout de $2$ ans, il vaut $2\,704$ €. Pour tout entier naturel $n$, exprimer le capital $C_n$, en euros, au bout de $n$ années, en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "2500*1.04^n", variable: "n" }, difficulty: 3 },
+    { title: r`Nombre minimal d'années pour doubler un capital`, prompt: r`Un capital est placé à intérêts composés au taux annuel de $6\,\%$. Quelle est la plus petite valeur entière de $n$ telle que le capital ait au moins doublé au bout de $n$ années ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 4 },
+    { title: r`Écart relatif entre modèle simplifié et modèle exact`, prompt: r`Un capital $C_0>0$ est placé à intérêts composés au taux annuel $r>0$. On note $k=\ln(1+r)$ et on compare, pour $t>0$, le modèle exact $C(t)=C_0\,\mathrm{e}^{kt}$ au modèle simplifié $S(t)=C_0\,\mathrm{e}^{rt}$. On appelle écart relatif la quantité $\dfrac{S(t)-C(t)}{C(t)}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Le modèle simplifié surestime le modèle exact, et l'écart relatif augmente avec $t$.`, r`Le modèle simplifié surestime le modèle exact, et l'écart relatif diminue quand $t$ augmente.`, r`Le modèle simplifié sous-estime le modèle exact, et l'écart relatif augmente avec $t$.`, r`Les deux modèles donnent le même capital pour tout $t>0$.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Taux annuel pour doubler un capital en vingt ans`, prompt: r`Un capital placé à intérêts composés double en $20$ ans. Quel est le taux annuel $r$, en pourcentage arrondi au centième, de ce placement ?`, type: "numeric", answer: { type: "numeric", value: 3.53, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Modèle discret et modèle continu pour 2 000 euros à 6 pour cent`, prompt: r`Un capital de $2\,000$ € est placé à intérêts composés au taux annuel de $6\,\%$. On note $C_n$ le capital après $n$ années et $C(t)=2\,000\,\mathrm{e}^{kt}$ le modèle continu exact associé. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$C(2)=2\,247{,}20$ €`, r`$k=\ln(1{,}06)\approx 0{,}0583$`, r`$C(10)=2\,000\,\mathrm{e}^{0{,}6}$ €`, r`$C(10)\approx 3\,581{,}70$ €`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Deux placements, intérêts composés contre intérêts simples`, prompt: r`Léa place $3\,000$ € au taux annuel de $4\,\%$ à intérêts composés. Tom place $3\,000$ € au taux annuel de $5\,\%$ à intérêts simples (les intérêts ne sont jamais capitalisés). Au bout de combien d'années le capital de Léa dépasse-t-il, pour la première fois, celui de Tom ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 5 },
+    { title: r`Année où les intérêts annuels dépassent 300 euros`, prompt: r`Un capital de $5\,000$ € est placé à intérêts composés au taux annuel de $3\,\%$. À partir de quelle année les intérêts acquis au cours de cette année (différence entre le capital en fin d'année et le capital en début d'année) dépassent-ils $300$ € ?`, type: "numeric", answer: { type: "numeric", value: 25 }, difficulty: 5 },
+    { title: r`Choisir entre deux banques sur dix ans`, prompt: r`Une entreprise dispose de $10\,000$ € à placer pendant $10$ ans. Deux banques lui proposent :
+- Banque A : intérêts composés au taux annuel de $3{,}2\,\%$ ;
+- Banque B : modèle continu $C(t)=10\,000\,\mathrm{e}^{0{,}03t}$, où $t$ est exprimé en années.
+Quel est, arrondi au centime d'euro, le capital obtenu au bout de $10$ ans avec l'offre la plus avantageuse ?`, type: "numeric", answer: { type: "numeric", value: 13702.41, tolerance: 0.005 }, difficulty: 6 },
+    { title: r`Synthèse sur le modèle continu et discret`, prompt: r`Pour un capital $C_0>0$ placé à intérêts composés au taux annuel $r>0$, on note $C_n$ le capital après $n$ années et $k$ le taux instantané associé. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La suite $(C_n)$ est géométrique de raison $\mathrm{e}^{k}$.`, r`Pour tout réel $t\ge 0$, le modèle continu exact donne $C(t)=C_0(1+r)^t$.`, r`Si $r=3\,\%$, alors $k\approx 0{,}0296$.`, r`Pour $r>0$ et $t>0$, on a $C_0\,\mathrm{e}^{rt}<C_0(1+r)^t$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
+  "1re-exponentielle-modelisation-s2": [
+    { title: r`Proportion de médicament restante après 12 heures`, prompt: r`Un médicament a une demi-vie de $4$ heures dans l'organisme. La proportion de médicament encore présente $12$ heures après la prise est :`, type: "qcm", options: [r`$\dfrac{1}{3}$`, r`$\dfrac{1}{8}$`, r`$\dfrac{1}{6}$`, r`$\dfrac{1}{12}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Masse restante d'une substance radioactive`, prompt: r`Une substance radioactive a une masse initiale de $80$ g et une demi-vie de $5$ jours. Quelle masse, en grammes, reste-t-il au bout de $20$ jours ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Exprimer le taux de décroissance en fonction de la demi-vie`, prompt: r`Une grandeur positive suit le modèle de décroissance $N(t)=N_0\,\mathrm{e}^{-\lambda t}$, avec $\lambda>0$. On note $d$ sa demi-vie, définie par $\mathrm{e}^{-\lambda d}=\dfrac{1}{2}$. Exprimer $\lambda$ en fonction de $d$.`, type: "expression", answer: { type: "expression", expected: "ln(2)/d", variable: "d" }, difficulty: 1 },
+    { title: r`Demi-vie d'une dilution par doublement du volume`, prompt: r`On dilue une solution en doublant son volume à chaque étape : sa concentration est donc divisée par $2$ à chaque étape. La demi-vie de cette décroissance, exprimée en nombre d'étapes, est égale à :`, type: "qcm", options: [r`$1$ étape`, r`$2$ étapes`, r`$\dfrac{1}{2}$ étape`, r`$\ln 2$ étape`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Demi-vie d'un polluant modélisé par une exponentielle`, prompt: r`La concentration d'un polluant dans une rivière suit $C(t)=C_0\,\mathrm{e}^{-0{,}25t}$, où $t$ est exprimé en heures. Calculer la demi-vie $T$ de ce polluant, en heures, arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 2.77, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Propriétés générales d'une décroissance exponentielle`, prompt: r`Une grandeur positive $N$ suit le modèle $N(t)=N_0\,\mathrm{e}^{-\lambda t}$ avec $\lambda>0$, et $T$ désigne sa demi-vie. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$N(t)=N_0\left(\dfrac{1}{2}\right)^{t/T}$ pour tout réel $t\ge 0$.`, r`À chaque demi-vie, la grandeur diminue de la même quantité $\dfrac{N_0}{2}$.`, r`$T=\dfrac{\ln 2}{\lambda}$.`, r`Au bout de $3$ demi-vies, il reste $\dfrac{N_0}{8}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Vrai ou faux sur une baisse de moitié en 3 heures`, prompt: r`Vrai ou faux : si une grandeur qui décroît exponentiellement diminue de $50\,\%$ en $3$ heures, alors elle aura diminué de $100\,\%$ en $6$ heures. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Choisir l'expression de la masse avec une demi-vie de 8 jours`, prompt: r`La demi-vie d'une substance radioactive est de $8$ jours. Sa masse initiale est $m_0$. Quelle expression donne sa masse $m(t)$ au bout de $t$ jours ?`, type: "qcm", options: [r`$m_0\,\mathrm{e}^{-8t}$`, r`$m_0\left(\dfrac{1}{2}\right)^{8t}$`, r`$m_0\left(\dfrac{1}{2}\right)^{t/8}$`, r`$m_0\left(1-\dfrac{t}{8}\right)$ pour $t\ge 0$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Proportion de polluant restante après 5 heures`, prompt: r`La concentration d'un polluant décroît selon $C(t)=C_0\,\mathrm{e}^{-0{,}3t}$, avec $t$ en heures. Quelle proportion de la concentration initiale reste-t-il au bout de $5$ heures ? Donner le résultat en pourcentage, arrondi à $0{,}1\,\%$.`, type: "numeric", answer: { type: "numeric", value: 22.3, tolerance: 0.05 }, difficulty: 3 },
+    { title: r`Volume restant dans une citerne qui s'évapore`, prompt: r`Une citerne contient $500$ litres d'eau. Chaque heure, $20\,\%$ du volume restant s'évapore, de sorte que le volume est multiplié par $0{,}8$ à chaque heure. Exprimer le volume $V(t)$, en litres, restant au bout de $t$ heures ($t\ge 0$).`, type: "expression", answer: { type: "expression", expected: "500*0.8^t", variable: "t" }, difficulty: 3 },
+    { title: r`Datation d'un os contenant 30 pour cent de carbone 14`, prompt: r`Un fragment d'os ancien contient encore $30\,\%$ du carbone 14 qu'il contenait de son vivant. On rappelle que la demi-vie du carbone 14 est $T=5\,730$ ans. On note $t\ge 0$ l'âge de l'os, en années. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`L'âge $t$ vérifie $\left(\dfrac{1}{2}\right)^{t/5\,730}=0{,}3$.`, r`L'os est âgé d'environ $10\,000$ ans.`, r`L'âge vérifie $t=5\,730\times\dfrac{\ln 0{,}3}{\ln 2}$.`, r`Comme il reste plus de $25\,\%$ du carbone 14, l'os a moins de $11\,460$ ans.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Rapport des masses de deux substances radioactives`, prompt: r`Deux substances radioactives $A$ et $B$ ont la même masse initiale. La demi-vie de $A$ est le double de celle de $B$. Au bout d'une durée égale à deux demi-vies de $B$, le rapport $\dfrac{m_A}{m_B}$ des masses restantes vaut :`, type: "qcm", options: [r`$\dfrac{1}{2}$`, r`$\dfrac{1}{4}$`, r`$4$`, r`$2$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Demi-vie d'un médicament après une baisse de 40 pour cent`, prompt: r`Un médicament est éliminé selon $C(t)=C_0\,\mathrm{e}^{-\lambda t}$, avec $t$ en heures. Au bout de $6$ heures, la concentration a diminué de $40\,\%$. Calculer la demi-vie $T$ du médicament, en heures, arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 8.14, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Vrai ou faux sur dix étapes de dilution`, prompt: r`Vrai ou faux : dans une dilution consistant à doubler le volume à chaque étape, après $10$ étapes la concentration a diminué de plus de $99{,}9\,\%$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 4 },
+    { title: r`Comparer deux populations radioactives de taux doubles`, prompt: r`Deux populations de noyaux radioactifs évoluent selon $N_A(t)=N_0\,\mathrm{e}^{-\lambda_A t}$ et $N_B(t)=N_0\,\mathrm{e}^{-\lambda_B t}$, avec $\lambda_A=2\lambda_B$ et $N_0>0$. On note $T_A$ et $T_B$ leurs demi-vies. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Les deux populations sont égales au bout d'une durée $T_A$.`, r`La demi-vie de $A$ est égale à la moitié de celle de $B$.`, r`Au bout d'une durée égale à $T_B$, la population $A$ a été divisée par $4$.`, r`Au bout d'une durée égale à $T_A$, il reste plus de la moitié de la population $B$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
+    { title: r`Retrouver la loi de décroissance à partir de deux mesures`, prompt: r`Le nombre de noyaux radioactifs d'un échantillon suit une loi de décroissance exponentielle $N(t)=N_0\,\mathrm{e}^{-\lambda t}$, où $t$ est exprimé en jours. On mesure que $N(2)=4\,N(8)$. Exprimer $\dfrac{N(t)}{N(0)}$ en fonction de $t$.`, type: "expression", answer: { type: "expression", expected: "(1/2)^(t/3)", variable: "t" }, difficulty: 4 },
+    { title: r`Injections répétées d'un médicament à chaque demi-vie`, prompt: r`Un patient reçoit une dose $D$ d'un médicament par injection, à des instants espacés d'une durée égale à la demi-vie du médicament. On note $Q_n$ la quantité présente dans l'organisme juste après la $n$-ième injection. On a $Q_1=D$. Quelle est la valeur de $Q_4$ ?`, type: "qcm", options: [r`$\dfrac{7D}{4}$`, r`$\dfrac{15D}{8}$`, r`$\dfrac{3D}{2}$`, r`$\dfrac{15D}{4}$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Dilution quotidienne et décroissance radioactive combinées`, prompt: r`Un traceur radioactif, de demi-vie $8$ jours, est dilué chaque jour : on double le volume de la solution, ce qui divise sa concentration par $2$ chaque jour. La concentration initiale est $C_0$. Au bout de combien de jours la concentration est-elle divisée par $1\,000$ ? Arrondir au dixième.`, type: "numeric", answer: { type: "numeric", value: 8.9, tolerance: 0.05 }, difficulty: 5 },
+    { title: r`Synthèse sur un médicament de demi-vie 6 heures`, prompt: r`Un médicament administré à un patient a une demi-vie de $6$ heures : sa concentration dans le sang suit $C(t)=C_0\left(\dfrac{1}{2}\right)^{t/6}$, où $t$ est exprimé en heures. On donne $\ln 2\approx 0{,}693$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Au bout de $18$ heures, la concentration est divisée par $8$.`, r`Au bout de $3$ heures, il reste plus de $70\,\%$ de la concentration initiale.`, r`La concentration est réduite de $90\,\%$ au bout d'environ $19{,}9$ heures.`, r`La concentration devient nulle au bout de $12$ heures.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Deux polluants de demi-vies 5 ans et 20 ans`, prompt: r`Deux polluants $A$ et $B$ présents dans un lac ont la même concentration initiale. Leurs demi-vies sont respectivement $5$ ans et $20$ ans. Au bout de combien d'années la concentration de $A$ est-elle égale au vingtième de celle de $B$ ? Arrondir au dixième.`, type: "numeric", answer: { type: "numeric", value: 28.8, tolerance: 0.05 }, difficulty: 6 },
+  ],
+  "1re-exponentielle-modelisation-s3": [
+    { title: r`Rapport constant d'une série exponentielle`, prompt: r`On relève les valeurs d'une grandeur $f(t)$ à des instants espacés d'une unité : $f(0)=80$, $f(1)=100$, $f(2)=125$, $f(3)=156{,}25$. Calculer le rapport constant $\dfrac{f(t+1)}{f(t)}$.`, type: "numeric", answer: { type: "numeric", value: 1.25 }, difficulty: 1 },
+    { title: r`Choisir entre modèle affine et modèle exponentiel`, prompt: r`On dispose des valeurs $f(0)=12$, $f(1)=17$, $f(2)=22$, $f(3)=27$. Quel modèle simple est adapté à ces données ?`, type: "qcm", options: [r`$f(t)=12\times 1{,}4^{t}$, car $\dfrac{f(1)}{f(0)}\approx 1{,}4$`, r`$f(t)=5t+12$, car les différences successives sont constantes et valent $5$`, r`$f(t)=12t+5$, car $f(0)=12$ et $f(1)=17$`, r`Aucun modèle affine ni exponentiel n'est adapté, car les rapports $17/12$, $22/17$ et $27/22$ ne sont pas constants`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Calculer le taux k pour un pas de 0,5`, prompt: r`Une grandeur est modélisée par $f(t)=C\,\mathrm{e}^{kt}$. Entre deux mesures espacées de $h=0{,}5$, la valeur est multipliée par $q=2$. Donner $k$ arrondi au millième.`, type: "numeric", answer: { type: "numeric", value: 1.386, tolerance: 0.0005 }, difficulty: 1 },
+    { title: r`Reconnaître un modèle affine`, prompt: r`On considère les valeurs $f(0)=7$, $f(1)=11$, $f(2)=15$, $f(3)=19$. Parmi les deux mots « affine » et « exponentielle », lequel désigne le modèle simple adapté à ces données ? Répondre par « affine » ou par « exponentielle ».`, type: "short", answer: { type: "short", accepted: ["affine"] }, difficulty: 1 },
+    { title: r`Écrire le modèle exponentiel à partir des rapports`, prompt: r`Les valeurs d'une grandeur $f(t)$, relevées à pas constant, ont des rapports successifs tous égaux à $1{,}2$, et $f(0)=150$. Donner l'expression de $f(t)$ sous la forme $C\times q^{t}$.`, type: "expression", answer: { type: "expression", expected: "150*1.2^t", variable: "t" }, difficulty: 2 },
+    { title: r`Série décroissante : quel modèle exponentiel ?`, prompt: r`On dispose des valeurs $f(0)=500$, $f(1)=400$, $f(2)=320$, $f(3)=256$. Quelle affirmation est exacte ?`, type: "qcm", options: [r`Le modèle adapté est $f(t)=500\times 1{,}25^{t}$, car $\dfrac{500}{400}=1{,}25$`, r`Le modèle adapté est $f(t)=500-100t$, car les baisses successives valent $100$`, r`Le modèle adapté est $f(t)=500\times 0{,}8^{t}$, car les rapports successifs valent tous $0{,}8$`, r`Le modèle exponentiel est à écarter, car les rapports successifs diminuent`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Repérer les séries à modèle exponentiel`, prompt: r`Parmi les quatre séries de valeurs suivantes, relevées pour $t=0,1,2,3$, lesquelles sont compatibles avec un modèle exponentiel $f(t)=C\,\mathrm{e}^{kt}$ ?`, type: "multi", options: [r`$t=0,1,2,3$ : $30$ ; $45$ ; $67{,}5$ ; $101{,}25$`, r`$t=0,1,2,3$ : $10$ ; $15$ ; $20$ ; $25$`, r`$t=0,1,2,3$ : $64$ ; $32$ ; $16$ ; $8$`, r`$t=0,1,2,3$ : $4$ ; $9$ ; $15$ ; $23$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Prévoir une valeur par le modèle exponentiel`, prompt: r`Une grandeur $f(t)$ prend les valeurs $f(0)=250$, $f(1)=300$, $f(2)=360$, $f(3)=432$. Après avoir vérifié que les rapports successifs sont constants, calculer $f(4)$.`, type: "numeric", answer: { type: "numeric", value: 518.4 }, difficulty: 2 },
+    { title: r`Taux k pour des mesures espacées de deux unités`, prompt: r`On relève les valeurs d'une grandeur modélisée par $f(t)=C\,\mathrm{e}^{kt}$ : $f(0)=81$, $f(2)=54$, $f(4)=36$, $f(6)=24$. Vérifier que les rapports $\dfrac{f(t+2)}{f(t)}$ sont constants, puis donner $k$ arrondi au millième.`, type: "numeric", answer: { type: "numeric", value: -0.203, tolerance: 0.0005 }, difficulty: 3 },
+    { title: r`Repérer l'erreur de conclusion sur une série`, prompt: r`Un élève étudie la série $f(0)=10$, $f(1)=20$, $f(2)=30$, $f(3)=50$ et calcule les rapports $\dfrac{20}{10}=2$, $\dfrac{30}{20}=1{,}5$ et $\dfrac{50}{30}\approx 1{,}67$. Quelle conclusion est correcte ?`, type: "qcm", options: [r`Le modèle exponentiel est adapté avec $q=2$, car $\dfrac{f(1)}{f(0)}=2$`, r`Le modèle affine est adapté avec $m=10$, car $f(0)=10$ et $f(1)=20$`, r`Le modèle exponentiel est adapté avec $q\approx 1{,}67$, car $\dfrac{f(3)}{f(2)}\approx 1{,}67$`, r`Ni les rapports ni les différences ne sont constants : le modèle exponentiel simple est à écarter`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Rapports, raison et sens de variation`, prompt: r`Soit $f(t)=C\,\mathrm{e}^{kt}$ un modèle exponentiel ($C>0$ et $k$ réel non nul) et $q=\dfrac{f(t+h)}{f(t)}$ le rapport constant pour un pas $h>0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$q=\mathrm{e}^{kh}$`, r`$C=f(h)$`, r`Si $0<q<1$, alors $k<0$ et $f$ est décroissante`, r`Si $q>1$, alors $k>0$ et $f$ est croissante`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Chiffre d'affaires : retrouver la raison annuelle`, prompt: r`Le chiffre d'affaires d'une entreprise, en milliers d'euros, est modélisé par $f(t)=C\times q^{t}$, où $t$ est le nombre d'années écoulées depuis 2020. On sait que $f(0)=400$ et que, le modèle exponentiel étant vérifié, $f(2)=484$. Donner l'expression de $f(t)$.`, type: "expression", answer: { type: "expression", expected: "400*1.1^t", variable: "t" }, difficulty: 3 },
+    { title: r`Déterminer un paramètre pour obtenir un modèle exponentiel`, prompt: r`Soit $a>0$. On considère les valeurs $f(0)=a$, $f(1)=a+3$, $f(2)=3a+3$ et $f(3)=24$, relevées à pas constant $h=1$. Pour quelle valeur de $a$ ces données sont-elles compatibles avec un modèle exponentiel $f(t)=C\,\mathrm{e}^{kt}$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Analyser une série de rapports constants`, prompt: r`On relève les valeurs d'une grandeur $f(t)$ à $t=0,1,2,3$ : $f(0)=200$, $f(1)=260$, $f(2)=338$, $f(3)=439{,}4$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Les rapports successifs valent tous $1{,}3$`, r`Les différences successives valent toutes $60$`, r`Le modèle $f(t)=200\,\mathrm{e}^{kt}$ avec $k\approx 0{,}262$ convient`, r`En poursuivant ce modèle, $f(4)=571{,}22$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Quand le modèle exponentiel dépasse le modèle affine`, prompt: r`Deux grandeurs évoluant en fonction du temps $t$ (entier, $t\ge 0$) sont modélisées par $A(t)=50t+400$ (modèle affine) et $B(t)=150\times 1{,}25^{t}$ (modèle exponentiel). Déterminer le plus petit entier $t$ tel que $B(t)>A(t)$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
+    { title: r`Retrouver l'expression d'un modèle à partir de deux mesures`, prompt: r`Une population est modélisée par $f(t)=C\times q^{t}$, où $t$ est exprimé en heures. On sait que $f(1)=60$ et $f(3)=375$, et que les rapports successifs pour un pas d'une heure sont constants. Donner l'expression de $f(t)$.`, type: "expression", answer: { type: "expression", expected: "24*2.5^t", variable: "t" }, difficulty: 4 },
+    { title: r`Seuil dépassé par un modèle exponentiel`, prompt: r`Une grandeur est modélisée par $f(t)=C\,\mathrm{e}^{kt}$. On mesure $f(1)=180$, $f(3)=405$ et $f(5)=911{,}25$. Après avoir vérifié que le modèle exponentiel est adapté, déterminer le plus petit entier naturel $t$ tel que $f(t)\ge 10\,f(0)$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 5 },
+    { title: r`Valeur d'un terme avec un pas de deux`, prompt: r`Pour tout réel $t$, une grandeur vérifie $f(t)=C\,\mathrm{e}^{kt}$ et $f(t+2)=3\,f(t)$. On sait de plus que $f(0)=10$. Que vaut $f(3)$ ?`, type: "qcm", options: [r`$30\sqrt{3}$`, r`$90$, car $f(3)=9\,f(0)$`, r`$10\sqrt{3}$`, r`$30$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Concentration d'un médicament : modèle et seuil`, prompt: r`Un laboratoire étudie la concentration $f(t)$ d'un médicament dans le sang, en mg/L, en fonction du temps $t$ en heures : $f(0)=80$, $f(1)=60$, $f(2)=45$, $f(3)=33{,}75$. On admet que le modèle exponentiel $f(t)=C\times q^{t}$ se poursuit. Déterminer le plus petit entier $t$ tel que $f(t)<12$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 6 },
+    { title: r`Bactéries mesurées toutes les demi-heures`, prompt: r`Une population de bactéries, exprimée en milliers d'individus, est mesurée toutes les demi-heures : à $t=0$ elle vaut $1600$, à $t=0{,}5$ elle vaut $800$, à $t=1$ elle vaut $400$, à $t=1{,}5$ elle vaut $200$ et à $t=2$ elle vaut $100$. On note $k$ le réel tel que $f(t)=1600\,\mathrm{e}^{kt}$. Quelle affirmation est exacte ?`, type: "qcm", options: [r`$f(t)=1600\times 0{,}5^{t}$, car le rapport $0{,}5$ s'applique à chaque heure`, r`$f(t)=1600\times 0{,}25^{t}$ et $k\approx -1{,}386$`, r`$f(t)=1600\times 4^{t}$, car diviser par $0{,}5$ revient à multiplier par $4$`, r`La population diminue de $50\,\%$ par heure, soit une division par $2$ toutes les heures`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+  ],
+  "1re-exponentielle-modelisation-s4": [
+    { title: r`Inégalité e^u ≥ 1+u pour u = 0,5`, prompt: r`Pour tout réel $u$, on a $\mathrm{e}^u \ge 1+u$. En prenant $u = 0.5$, laquelle des inégalités suivantes obtient-on ?`, type: "qcm", options: [r`$\mathrm{e}^{0.5} \ge 1.5$`, r`$0.5\,\mathrm{e}^{0.5} \ge 1.5$`, r`$\mathrm{e}^{0.5} = 1.5$`, r`$\mathrm{e}^{0.5} \le 1.5$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Minorer un modèle exponentiel par une fonction affine`, prompt: r`Une population est modélisée par $P(t) = 1000\,\mathrm{e}^{0.04t}$ pour $t \ge 0$ ($t$ en années). En utilisant $\mathrm{e}^u \ge 1+u$, on obtient $P(t) \ge 1000 + b\,t$ pour tout $t \ge 0$. Quelle est la valeur de $b$ ?`, type: "numeric", answer: { type: "numeric", value: 40 }, difficulty: 1 },
+    { title: r`Dérivée de g(x) = e^x - x - 1`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x) = \mathrm{e}^{x} - x - 1$. Donner l'expression de sa fonction dérivée $g'(x)$.`, type: "expression", answer: { type: "expression", expected: "exp(x)-1", variable: "x" }, difficulty: 1 },
+    { title: r`Variations de g sur l'intervalle [0 ; +∞[`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(u) = \mathrm{e}^{u} - u - 1$. On sait que $g'(u) = \mathrm{e}^{u} - 1$. Sur l'intervalle $[0\,;\,+\infty[$, la fonction $g$ est-elle croissante ou décroissante ?`, type: "short", answer: { type: "short", accepted: ["croissante"] }, difficulty: 1 },
+    { title: r`Vrai ou faux sur l'inégalité e^u ≥ 1+u`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $u$, $\mathrm{e}^u \ge 1+u$.`, r`Il existe un réel $u$ tel que $\mathrm{e}^u < 1+u$.`, r`L'égalité $\mathrm{e}^u = 1+u$ est vraie uniquement pour $u = 0$.`, r`L'égalité $\mathrm{e}^u = 1+u$ est vraie aussi pour $u = 1$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Minorant affine de $t \mapsto \mathrm{e}^{0.05t}$`, prompt: r`Parmi les fonctions affines suivantes, laquelle minore $t \mapsto \mathrm{e}^{0.05t}$ pour tout réel $t \ge 0$ ?`, type: "qcm", options: [r`$t + 0.05$`, r`$2t$`, r`$1 + 0.05\,t$`, r`$1 + t$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Déterminer e^k puis une population à t = 3`, prompt: r`Une population est modélisée par $P(t) = P_0\,\mathrm{e}^{kt}$, où $t$ est exprimé en années et $P_0 = 400$. On sait que $P(1) = 2.5\,P_0$. Quelle est la valeur de $P(3)$ ?`, type: "numeric", answer: { type: "numeric", value: 6250 }, difficulty: 2 },
+    { title: r`Dérivée de g(x) = e^{0,5x} - 0,5x - 1`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x) = \mathrm{e}^{0.5x} - 0.5x - 1$. Donner l'expression de sa fonction dérivée $g'(x)$.`, type: "expression", answer: { type: "expression", expected: "0.5*exp(0.5*x)-0.5", variable: "x" }, difficulty: 2 },
+    { title: r`L'écart e^{kt} - (1+kt) augmente-t-il avec t ?`, prompt: r`Soit $k > 0$. Pour $t \ge 0$, on pose $h(t) = \mathrm{e}^{kt} - (1+kt)$. La fonction $h$ est-elle croissante sur $[0\,;\,+\infty[$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
+    { title: r`Comparer deux modèles exponentiels`, prompt: r`Deux populations sont modélisées pour $t \ge 0$ par $f(t) = 3\,\mathrm{e}^{0.2t}$ et $g(t) = 100\,\mathrm{e}^{0.1t}$ (en milliers d'individus, $t$ en années). Que peut-on affirmer pour $t$ assez grand ?`, type: "qcm", options: [r`$g$ finit par dominer $f$, car sa valeur initiale $100$ est supérieure à $3$.`, r`$f$ finit par dominer $g$, car son taux $0.2$ dépasse $0.1$.`, r`Le rapport $\dfrac{f(t)}{g(t)}$ reste constant au cours du temps.`, r`$g$ finit par dominer $f$, car $0.1$ est plus petit que $0.2$.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Quand la borne affine atteint un seuil`, prompt: r`Une population est modélisée par $P(t) = 200\,\mathrm{e}^{0.15t}$ pour $t \ge 0$ ($t$ en années). On sait que $P(t) \ge 200(1+0.15t)$ pour tout $t \ge 0$. À partir de quelle durée $t$, exprimée en années, la borne inférieure $200(1+0.15t)$ atteint-elle $560$ ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 3 },
+    { title: r`Domaine de validité et sens de variation`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Un modèle $C\,\mathrm{e}^{kt}$ avec $k > 0$ décrit une décroissance.`, r`Dans un milieu restreint, une population ne peut pas croître indéfiniment.`, r`Un modèle exponentiel n'est valable que sur un domaine limité.`, r`Une croissance exponentielle finit toujours par être dépassée par une croissance affine.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 3 },
+    { title: r`Étude de f(x) = e^x - e x et expression de f(x+1)`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \mathrm{e}^{x} - \mathrm{e}\,x$.
+1. Montrer que $f'(x) = \mathrm{e}^{x} - \mathrm{e}$, puis que $f$ atteint son minimum en $x = 1$ et que ce minimum vaut $0$.
+2. En déduire que pour tout réel $x$, $\mathrm{e}^{x-1} \ge x$.
+3. Donner l'expression développée et réduite de $f(x+1)$.`, type: "expression", answer: { type: "expression", expected: "exp(x+1)-e*x-e", variable: "x" }, difficulty: 4 },
+    { title: r`Taux annuel et taux instantané pour k = 0,05`, prompt: r`Un capital est modélisé par $C(t) = C_0\,\mathrm{e}^{kt}$, où $t$ est exprimé en années et $k = 0.05$. Le taux annuel $r$ est défini par $C(1) = C_0(1+r)$. Quelle est la valeur de $r$, en pourcentage, arrondie au centième ?`, type: "qcm", options: [r`$5\,\%$`, r`$4.88\,\%$`, r`$5.26\,\%$`, r`$5.13\,\%$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Seuil de dépassement entre deux modèles exponentiels`, prompt: r`On considère $f(t) = 5\,\mathrm{e}^{0.4t}$ et $g(t) = 80\,\mathrm{e}^{0.1t}$ pour $t \ge 0$.
+1. Montrer que $f(t) > g(t)$ équivaut à $\mathrm{e}^{0.3t} > 16$.
+2. En utilisant une calculatrice, déterminer le plus petit entier $t \ge 0$ tel que $f(t) > g(t)$.`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 4 },
+    { title: r`Analyser le modèle P(t) = 500 e^{0,08t}`, prompt: r`Une population est modélisée par $P(t) = 500\,\mathrm{e}^{0.08t}$ ($t$ en années, $t \ge 0$). Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $t \ge 0$, $P(t) \ge 500 + 40t$.`, r`Pour tout $t \ge 0$, $P(t) = 500 + 40t$.`, r`Ce modèle peut être extrapolé sans limite sur plusieurs siècles pour une population réelle.`, r`Pour tout $t \ge 0$, $P(t) > 0$.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 4 },
+    { title: r`Renforcer l'inégalité avec le terme x²/2`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x) = \mathrm{e}^{x} - 1 - x - \dfrac{x^2}{2}$.
+1. Montrer que $f'(x) = \mathrm{e}^{x} - 1 - x$.
+2. En utilisant $\mathrm{e}^{x} \ge 1+x$ pour $x \ge 0$, en déduire le signe de $f'(x)$ puis que $f(x) \ge 0$ pour tout $x \ge 0$.
+3. Appliquer l'inégalité obtenue à $x = 0.5$ : quelle valeur minimale garantit-on pour $\mathrm{e}^{0.5}$ ?`, type: "numeric", answer: { type: "numeric", value: 1.625 }, difficulty: 5 },
+    { title: r`Plus grand réel m tel que e^x ≥ m x`, prompt: r`On cherche le plus grand réel $m$ tel que $\mathrm{e}^{x} \ge m\,x$ pour tout réel $x$. En étudiant la fonction $h$ définie sur $]0\,;\,+\infty[$ par $h(x) = \dfrac{\mathrm{e}^{x}}{x}$, déterminer ce réel $m$.`, type: "qcm", options: [r`$\mathrm{e}$`, r`$1$`, r`$\mathrm{e}^2$`, r`$\dfrac{\mathrm{e}}{2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Comparer intérêts composés continus et intérêts simples`, prompt: r`Un capital de $1000$ € est placé selon deux formules. La formule A donne $C(t) = 1000\,\mathrm{e}^{0.03t}$ et la formule B donne $D(t) = 1000 + 40t$, où $t$ est la durée en années ($t \ge 0$).
+1. Montrer que pour tout $t \ge 0$, $C(t) \ge 1000 + 30t$.
+2. Calculer $C(18)$, $D(18)$, $C(19)$ et $D(19)$, arrondis au centième.
+3. Déterminer le plus petit entier $t \ge 1$ tel que $C(t) \ge D(t)$.`, type: "numeric", answer: { type: "numeric", value: 19 }, difficulty: 6 },
+    { title: r`Synthèse : deux modèles et domaine de validité`, prompt: r`Dans un milieu restreint, une population de bactéries (en millions) est modélisée sur $[0\,;\,8]$ (en heures) par $P(t) = 2\,\mathrm{e}^{0.5t}$. Un second modèle est $Q(t) = 10\,\mathrm{e}^{0.2t}$. Parmi les affirmations suivantes, laquelle est vraie ?`, type: "qcm", options: [r`Le plus petit entier $t \ge 0$ tel que $P(t) > Q(t)$ est $t = 5$.`, r`Le modèle $P$ peut être extrapolé sans limite au-delà de $8$ heures.`, r`Pour tout $t \ge 0$, $P(t) \ge 2 + t$.`, r`$Q$ finit par dominer $P$, car sa valeur initiale $10$ est supérieure à $2$.`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
   ],
   "tle-exponentielle-p9-s0": [
     { title: r`Simplifier $\mathrm{e}^2\,\mathrm{e}^5$`, prompt: r`Pour tout réel $x$, on a $\mathrm{e}^2\times\mathrm{e}^5=\mathrm{e}^n$. Que vaut $n$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 1 },
@@ -1458,6 +1651,478 @@ La propriété des puissances donne $e^{2x}=(e^{x})^2$, et non $2e^{x}$. Par exe
 Les égalités vraies sont celles des propositions A, B et C.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « $e^{a+b}=e^{a}e^{b}$ », la proposition B : « $e^{a-b}=\dfrac{e^{a}}{e^{b}}$ » et la proposition C : « $e^{-a}=\dfrac{1}{e^{a}}$ ».`,
+  ],
+  "1re-exponentielle-nombre-e-s0": [
+    r`**Étape 1 — Rappeler la définition du cours.**
+La fonction exponentielle est l'unique fonction $f$, définie et dérivable sur $\mathbb{R}$, telle que $f' = f$ et $f(0) = 1$. La première condition signifie que pour tout réel $x$, $f'(x) = f(x)$ ; la seconde fixe la valeur de $f$ en $0$.
+
+**Étape 2 — Éliminer les distracteurs.**
+A impose une dérivée constante égale à $1$ : on aurait $f(x) = x + c$, et l'égalité $f' = f$ serait fausse. B remplace $f(0) = 1$ par $f(0) = 0$, ce qui contredit la définition. D impose $f(1) = 0$, contraire à $f(1) = \mathrm{e} \neq 0$. Seule C réunit les deux conditions $f'(x) = f(x)$ et $f(0) = 1$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f'(x) = f(x)$ et $f(0) = 1$ ».`,
+    r`**Étape 1 — Utiliser la définition $f' = f$.**
+La fonction exponentielle est dérivable sur $\mathbb{R}$ et vérifie $\exp'(x) = \exp(x)$ pour tout réel $x$. On peut donc remplacer $x$ par $0$ :
+$$\exp'(0) = \exp(0).$$
+
+**Étape 2 — Utiliser la valeur en $0$.**
+Par définition, $\exp(0) = 1$. Ainsi
+$$\exp'(0) = 1.$$
+
+**Étape 3 — Interpréter le résultat.**
+Le nombre dérivé en $0$ est le coefficient directeur de la tangente à la courbe de l'exponentielle au point d'abscisse $0$. Cette tangente a donc pour équation $y = \exp(0) + \exp'(0)(x - 0) = 1 + x$.
+
+> **Conclusion.** Le nombre dérivé vaut $\boxed{1}$.`,
+    r`**Étape 1 — Rappeler la définition et la valeur approchée de $e$.**
+Le nombre $e$ est l'image de $1$ par la fonction exponentielle : $e = \exp(1)$. Sa valeur approchée est
+$$e \approx 2{,}718\,281\,828.$$
+
+**Étape 2 — Utiliser l'irrationalité admise.**
+Le cours admet que $e$ est irrationnel : il n'est égal à aucune fraction $\dfrac{p}{q}$ avec $p$ et $q$ entiers. Par exemple, $\dfrac{2718}{1000} = 2{,}718$ n'est qu'une valeur approchée : puisque $e \approx 2{,}718\,281\,828$, on a $\dfrac{2718}{1000} \neq e$.
+
+**Étape 3 — Conclure.**
+Un nombre qui n'est pas rationnel est irrationnel : $e$ ne peut donc pas s'écrire sous la forme d'une fraction.
+
+> **Conclusion.** Le nombre $e$ n'est pas rationnel : la réponse est « non ».`,
+    r`**Étape 1 — Retrouver l'approximation affine.**
+Comme $\exp'(0) = \exp(0) = 1$, l'approximation affine de $\exp$ au voisinage de $0$ est
+$$\exp(x) \approx \exp(0) + \exp'(0)(x - 0) = 1 + x.$$
+
+**Étape 2 — Remplacer $x$ par $0{,}001$.**
+Pour $x = 0{,}001$, on obtient
+$$\exp(0{,}001) \approx 1 + 0{,}001 = 1{,}001.$$
+
+**Étape 3 — Vérifier la cohérence.**
+La valeur exacte est $\exp(0{,}001) \approx 1{,}001\,000\,5$, très proche de $1{,}001$ : l'approximation affine est fiable pour $x$ proche de $0$.
+
+> **Conclusion.** L'approximation affine donne $\exp(0{,}001) \approx \boxed{1{,}001}$.`,
+    r`**Étape 1 — Vérifier A et B.**
+Par définition, $\exp(0) = 1$ et non $0$, donc A est fausse. Le cours démontre que $\exp(x) > 0$ pour tout réel $x$ : B est vraie.
+
+**Étape 2 — Vérifier C.**
+La fonction exponentielle est l'unique fonction dérivable telle que $f' = f$, donc $\exp'(x) = \exp(x)$ pour tout réel $x$ : C est vraie.
+
+**Étape 3 — Vérifier D.**
+En posant $\varphi(x) = \exp(x)\exp(-x)$, on montre que $\varphi$ est constante égale à $\varphi(0) = 1$, donc $\exp(-x)\exp(x) = 1$. Comme $\exp(x) \neq 0$, on en déduit $\exp(-x) = \dfrac{1}{\exp(x)}$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $\exp(x) > 0$ », la proposition C : « $\exp'(x) = \exp(x)$ » et la proposition D : « $\exp(-x) = \dfrac{1}{\exp(x)}$ ».`,
+    r`**Étape 1 — Exploiter l'irrationalité de $e$.**
+Le cours admet que $e$ est irrationnel : ce n'est pas un nombre rationnel, donc C est fausse. De plus $\dfrac{2718}{1000} = 2{,}718$ exactement, alors que $e \approx 2{,}718\,281\,828$ : ces deux nombres sont différents, donc A est fausse.
+
+**Étape 2 — Arrondir au millième.**
+On a $e = 2{,}718\,281\ldots$ Le chiffre suivant les millièmes est $2 < 5$, donc l'arrondi au millième est $2{,}718$. La proposition B est vraie.
+
+**Étape 3 — Vérifier le centième.**
+Au centième près, le chiffre suivant est $8 \ge 5$ : l'arrondi est $2{,}72$ et non $2{,}718$. La proposition D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $e \approx 2{,}718$ au millième près ».`,
+    r`**Étape 1 — Dériver chaque terme séparément.**
+La dérivée de $\exp(x)$ est $\exp'(x) = \exp(x)$. La dérivée de $x$ est $1$. La dérivée d'une différence est la différence des dérivées.
+
+**Étape 2 — Calculer $f'(x)$.**
+Pour tout réel $x$,
+$$f'(x) = \exp'(x) - 1 = \exp(x) - 1 = \mathrm{e}^{x} - 1.$$
+
+**Étape 3 — Vérifier en $x = 0$.**
+On a $f(0) = \exp(0) - 0 = 1$ et $f'(0) = \mathrm{e}^{0} - 1 = 0$ : la tangente à la courbe au point d'abscisse $0$ est horizontale.
+
+> **Conclusion.** L'expression de la dérivée est $\boxed{\mathrm{e}^{x}-1}$.`,
+    r`**Étape 1 — Appliquer la propriété avec $x = 2$.**
+Pour tout réel $x$, $\exp(-x) = \dfrac{1}{\exp(x)}$. Avec $x = 2$ :
+$$\exp(-2) = \frac{1}{\exp(2)} \approx \frac{1}{7{,}389}.$$
+
+**Étape 2 — Calculer la valeur approchée.**
+On a $\dfrac{1}{7{,}389} \approx 0{,}135\,336$. Le quatrième chiffre après la virgule est $3$, inférieur à $5$, donc l'arrondi au millième est $0{,}135$.
+
+**Étape 3 — Éviter l'erreur de signe.**
+La fonction exponentielle est strictement positive : $\exp(-2) > 0$. On ne peut donc pas écrire $\exp(-2) = -\exp(2)$ ni obtenir un résultat négatif.
+
+> **Conclusion.** Arrondie au millième, on obtient $\exp(-2) \approx \boxed{0{,}135}$.`,
+    r`**Étape 1 — Dériver $x \mapsto f(-x)$.**
+La fonction $x \mapsto f(-x)$ a pour dérivée $x \mapsto -f'(-x)$. Comme $f' = f$, cette dérivée vaut $-f(-x)$.
+
+**Étape 2 — Appliquer la formule d'un produit.**
+On a $\varphi(x) = f(x)f(-x)$, donc
+$$\varphi'(x) = f'(x)f(-x) + f(x)\big(-f'(-x)\big).$$
+Comme $f'(x) = f(x)$ et $f'(-x) = f(-x)$,
+$$\varphi'(x) = f(x)f(-x) - f(x)f(-x) = 0.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A et C correspondent à une erreur de signe : on additionnerait les deux termes au lieu de les soustraire. B oublie la dérivée du second facteur. Seule D est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\varphi'(x) = 0$ ».`,
+    r`**Étape 1 — Calculer $\varphi'(x)$.**
+En dérivant $f(x)f(-x)$ comme un produit, avec $f' = f$ :
+$$\varphi'(x) = f'(x)f(-x) - f(x)f'(-x) = f(x)f(-x) - f(x)f(-x) = 0.$$
+La proposition A est vraie.
+
+**Étape 2 — En déduire la constance de $\varphi$.**
+Une fonction de dérivée nulle est constante, donc $\varphi(x) = \varphi(0) = f(0)f(-0) = 1 \times 1 = 1$. La proposition B est vraie, la proposition C est fausse.
+
+**Étape 3 — Étudier l'annulation de $f$.**
+Pour tout réel $x$, $f(x)f(-x) = 1 \neq 0$, donc aucun des deux facteurs n'est nul : $f(x) \neq 0$ pour tout réel $x$. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\varphi'(x) = 0$ pour tout réel $x$ » et la proposition B : « $\varphi(x) = 1$ pour tout réel $x$ ».`,
+    r`**Étape 1 — Appliquer la formule du produit.**
+$h$ est de la forme $uv$ avec $u(x) = 2x+1$ et $v(x) = \exp(x)$. On a $u'(x) = 2$ et $v'(x) = \exp(x)$, donc
+$$h'(x) = 2\exp(x) + (2x+1)\exp(x).$$
+
+**Étape 2 — Factoriser par $\exp(x)$.**
+Pour tout réel $x$,
+$$h'(x) = (2 + 2x + 1)\exp(x) = (2x+3)\exp(x).$$
+
+**Étape 3 — Évaluer en $x = 0$.**
+On utilise $\exp(0) = 1$ :
+$$h'(0) = (2 \times 0 + 3)\exp(0) = 3 \times 1 = 3.$$
+
+**Étape 4 — Vérifier.**
+La dérivée d'un produit n'est pas le produit des dérivées : écrire $h'(x) = 2\exp(x)$ aurait oublié le terme $(2x+1)\exp(x)$.
+
+> **Conclusion.** On obtient $\boxed{3}$.`,
+    r`**Étape 1 — Rappeler les définitions.**
+Une fonction $f$ définie sur $\mathbb{R}$ est paire si $f(-x) = f(x)$ pour tout réel $x$, et impaire si $f(-x) = -f(x)$ pour tout réel $x$.
+
+**Étape 2 — Tester la parité.**
+Pour $x = 1$, on a $\exp(-1) = \dfrac{1}{\mathrm{e}}$ et $\exp(1) = \mathrm{e}$. Comme $\mathrm{e} > 1$, on a $\dfrac{1}{\mathrm{e}} < 1 < \mathrm{e}$, donc $\exp(-1) \neq \exp(1)$ : la fonction n'est pas paire.
+
+**Étape 3 — Tester l'imparité.**
+Pour tout réel $x$, $\exp(x) > 0$ et $\exp(-x) = \dfrac{1}{\exp(x)} > 0$. Or $-\exp(x) < 0$ : l'égalité $\exp(-x) = -\exp(x)$ est impossible. La fonction n'est pas impaire.
+
+> **Conclusion.** La fonction exponentielle n'est ni paire ni impaire : la réponse est « ni l'une ni l'autre ».`,
+    r`**Étape 1 — Reconnaître un nombre dérivé.**
+Le taux d'accroissement de $\exp$ entre $1$ et $1+h$ vaut $\dfrac{\exp(1+h) - \exp(1)}{h}$. Or $\exp(1) = \mathrm{e}$. Lorsque $h$ tend vers $0$, ce quotient tend vers le nombre dérivé $\exp'(1)$.
+
+**Étape 2 — Calculer $\exp'(1)$.**
+La fonction exponentielle vérifie $\exp'(x) = \exp(x)$ pour tout réel $x$. Donc
+$$\exp'(1) = \exp(1) = \mathrm{e}.$$
+La limite cherchée est donc $\mathrm{e} \approx 2{,}718$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B confond avec $\exp'(0) = 1$. A est la limite du taux d'accroissement de la fonction identité, et non de l'exponentielle. D retranche $\exp(0) = 1$ au résultat. Seule la proposition C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\mathrm{e}$ ».`,
+    r`**Étape 1 — Simplifier l'expression de $g(x)$.**
+En factorisant par $\exp(x)$ :
+$$g(x) = (x+1)\exp(x) - \exp(x) = (x+1-1)\exp(x) = x\exp(x).$$
+
+**Étape 2 — Dériver le produit $x\exp(x)$.**
+Avec $u(x) = x$ et $v(x) = \exp(x)$, on a $u'(x) = 1$ et $v'(x) = \exp(x)$. Donc
+$$g'(x) = 1 \times \exp(x) + x\exp(x) = (x+1)\exp(x).$$
+
+**Étape 3 — Vérifier par l'autre méthode.**
+En dérivant directement $(x+1)\exp(x) - \exp(x)$ :
+$$g'(x) = \big(\exp(x) + (x+1)\exp(x)\big) - \exp(x) = (x+1)\exp(x).$$
+Les deux calculs donnent le même résultat.
+
+> **Conclusion.** La dérivée est $\boxed{(x+1)\mathrm{e}^{x}}$.`,
+    r`**Étape 1 — Identifier $f$ (A).**
+L'unique fonction dérivable sur $\mathbb{R}$ telle que $f' = f$ et $f(0) = 1$ est la fonction exponentielle : A est vraie.
+
+**Étape 2 — Étudier $f(x)f(-x)$ (B).**
+Pour $\varphi(x) = f(x)f(-x)$, on a $\varphi'(x) = f(x)f(-x) - f(x)f(-x) = 0$, donc $\varphi$ est constante égale à $\varphi(0) = 1$. Ainsi $f(x)f(-x) = 1 \neq 0$, d'où $f(x) \neq 0$ : B est vraie.
+
+**Étape 3 — Réfuter C et D.**
+$f(-1) = \dfrac{1}{f(1)} = \dfrac{1}{\mathrm{e}} > 0$ et non $-\mathrm{e}$ : C est fausse. L'égalité $f(x) = 1+x$ n'est qu'une approximation affine en $0$ : pour $x = 1$, $2 \neq \mathrm{e}$, donc D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f$ est la fonction exponentielle » et la proposition B : « Pour tout réel $x$, $f(x) \neq 0$ ».`,
+    r`**Étape 1 — Dériver $F$ comme un produit.**
+Posons $u(x) = x^2 - 2x + b$, donc $u'(x) = 2x - 2$, et $v(x) = \exp(x)$, donc $v'(x) = \exp(x)$. Alors
+$$F'(x) = (2x-2)\exp(x) + (x^2-2x+b)\exp(x).$$
+
+**Étape 2 — Factoriser par $\exp(x)$.**
+$$F'(x) = \big(x^2 + (2x - 2x) + (b - 2)\big)\exp(x) = (x^2 + b - 2)\exp(x).$$
+
+**Étape 3 — Identifier avec $x^2\exp(x)$.**
+Comme $\exp(x) > 0$ pour tout réel $x$, l'égalité $(x^2 + b - 2)\exp(x) = x^2\exp(x)$ équivaut à $x^2 + b - 2 = x^2$, soit $b - 2 = 0$, d'où $b = 2$.
+
+**Étape 4 — Vérifier.**
+Pour $b = 2$, on a $F(x) = (x^2 - 2x + 2)\exp(x)$ et $F'(x) = (x^2 + 2 - 2)\exp(x) = x^2\exp(x)$. Le coefficient trouvé convient.
+
+> **Conclusion.** Le réel cherché est $\boxed{2}$.`,
+    r`**Étape 1 — Calculer les dérivées du numérateur et du dénominateur.**
+Posons $N(x) = f(x) - f(-x)$ et $D(x) = f(x) + f(-x)$. Comme la dérivée de $x \mapsto f(-x)$ est $-f'(-x) = -f(-x)$, on obtient
+$$N'(x) = f(x) + f(-x), \qquad D'(x) = f(x) - f(-x).$$
+
+**Étape 2 — Évaluer en $x = 0$.**
+Avec $f(0) = 1$ : $N(0) = 1 - 1 = 0$, $D(0) = 1 + 1 = 2$, $N'(0) = 1 + 1 = 2$ et $D'(0) = 1 - 1 = 0$.
+
+**Étape 3 — Appliquer la formule du quotient en $0$.**
+$$g'(0) = \frac{N'(0)D(0) - N(0)D'(0)}{D(0)^2} = \frac{2 \times 2 - 0 \times 0}{2^2} = \frac{4}{4} = 1.$$
+
+**Étape 4 — Remarque de définition.**
+Pour tout réel $x$, $f(x) > 0$ et $f(-x) > 0$, donc $D(x) > 0$ : le quotient $g(x)$ est bien défini sur $\mathbb{R}$.
+
+> **Conclusion.** Le nombre dérivé en $0$ vaut $\boxed{1}$.`,
+    r`**Étape 1 — Dériver le quotient.**
+Avec $u(x) = x$ et $v(x) = f(x) = \exp(x)$, on a $u'(x) = 1$ et $v'(x) = \exp(x)$. Donc
+$$h'(x) = \frac{1 \times \exp(x) - x\exp(x)}{\left(\exp(x)\right)^2} = \frac{(1-x)\exp(x)}{\exp(x)^2}.$$
+
+**Étape 2 — Simplifier par $\exp(x)$.**
+Comme $\exp(x) \neq 0$ pour tout réel $x$,
+$$h'(x) = \frac{1-x}{\exp(x)}.$$
+
+**Étape 3 — Passer à l'écriture avec $\mathrm{e}^{-x}$.**
+La propriété du cours donne $\dfrac{1}{\exp(x)} = \exp(-x) = \mathrm{e}^{-x}$. Ainsi
+$$h'(x) = (1-x)\mathrm{e}^{-x}.$$
+
+**Étape 4 — Vérifier en $x = 0$.**
+$h(0) = 0$ et $h'(0) = (1-0)\mathrm{e}^{0} = 1$ : la tangente en $0$ a pour équation $y = x$, ce qui est cohérent avec $h(x) \approx x$ au voisinage de $0$.
+
+> **Conclusion.** L'expression cherchée est $\boxed{(1-x)\mathrm{e}^{-x}}$.`,
+    r`**Étape 1 — Simplifier $f(x)f(-x)$.**
+Comme dans la démonstration du cours, la fonction $\varphi(x) = f(x)f(-x)$ vérifie $\varphi'(x) = f(x)f(-x) - f(x)f(-x) = 0$. Elle est donc constante, égale à $\varphi(0) = f(0)^2 = 1$. Ainsi
+$$g(x) = 1 + (x-2)f(x).$$
+
+**Étape 2 — Dériver $g$.**
+La dérivée de la constante $1$ est nulle. Pour le produit $(x-2)f(x)$, on obtient $1 \times f(x) + (x-2)f'(x) = (x-1)f(x)$ puisque $f' = f$. Donc
+$$g'(x) = (x-1)f(x).$$
+
+**Étape 3 — Évaluer en $0$ et éliminer les distracteurs.**
+$g'(0) = (0-1)f(0) = -1 \times 1 = -1$. Les valeurs $0$, $1$ et $-2$ proviennent d'erreurs de signe ou d'un oubli de la dérivée du facteur $x-2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-1$ ».`,
+    r`**Étape 1 — Réécrire $g$ avec $\mathrm{e}^{-x}$.**
+La propriété $\exp(-x) = \dfrac{1}{\exp(x)}$ donne $\dfrac{1}{\exp(x)} = \mathrm{e}^{-x}$, donc $g(x) = (x+1)\mathrm{e}^{-x}$.
+
+**Étape 2 — Calculer $g'(x)$.**
+La dérivée de $x \mapsto \mathrm{e}^{-x}$ est $x \mapsto -\mathrm{e}^{-x}$. Par la formule du produit :
+$$g'(x) = \mathrm{e}^{-x} + (x+1)(-\mathrm{e}^{-x}) = -x\mathrm{e}^{-x}.$$
+
+**Étape 3 — Étudier le signe de $g'(x)$.**
+Comme $\mathrm{e}^{-x} > 0$ pour tout réel $x$, $g'(x)$ a le signe de $-x$ : $g$ est croissante sur $]-\infty\,;\,0]$ et décroissante sur $[0\,;\,+\infty[$.
+
+**Étape 4 — Calculer le maximum.**
+Le maximum est atteint en $x = 0$ et vaut $g(0) = \dfrac{1}{\exp(0)} = 1$.
+
+> **Conclusion.** Le maximum de $g$ sur $\mathbb{R}$ est $\boxed{1}$.`,
+  ],
+  "1re-exponentielle-nombre-e-s2": [
+    r`**Étape 1 — Appliquer la règle du produit.**
+Pour tous réels $x$ et $y$, $\mathrm{e}^{x}\,\mathrm{e}^{y}=\mathrm{e}^{x+y}$. Ici, en regroupant les termes en $x$ et les constantes :
+$$A=\mathrm{e}^{3x+2}\,\mathrm{e}^{-x+1}=\mathrm{e}^{(3x+2)+(-x+1)}=\mathrm{e}^{2x+3}.$$
+
+**Étape 2 — Éliminer les autres propositions.**
+A additionne les coefficients de $x$ sans tenir compte du signe de $-x$ : $3x+x=4x$, ce qui est faux. C omet la constante $1$ dans l'exposant et donne $2x+1$. D se trompe sur la constante : $2+1=3$ et non $-1$.
+
+**Étape 3 — Vérifier sur une valeur.**
+Pour $x=0$, $A=\mathrm{e}^{2}\times\mathrm{e}^{1}=\mathrm{e}^{3}$, ce qui correspond bien à $\mathrm{e}^{2\times0+3}=\mathrm{e}^{3}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\mathrm{e}^{2x+3}$ ».`,
+    r`**Étape 1 — Regrouper les trois facteurs.**
+La règle $\mathrm{e}^{x}\,\mathrm{e}^{y}=\mathrm{e}^{x+y}$ s'étend à un produit de plusieurs facteurs :
+$$\mathrm{e}^{2}\times\mathrm{e}^{-5}\times\mathrm{e}^{3}=\mathrm{e}^{2+(-5)+3}.$$
+
+**Étape 2 — Calculer l'exposant.**
+On a $2-5+3=0$, donc l'expression vaut $\mathrm{e}^{0}$.
+
+**Étape 3 — Conclure.**
+Comme $\mathrm{e}^{0}=\exp(0)=1$, la valeur exacte est $1$. On peut aussi vérifier avec la règle du quotient : $\mathrm{e}^{2}\,\mathrm{e}^{3}=\mathrm{e}^{5}$ et $\mathrm{e}^{5}\,\mathrm{e}^{-5}=\mathrm{e}^{5-5}=\mathrm{e}^{0}=1$.
+
+> **Conclusion.** La valeur exacte est $\boxed{1}$.`,
+    r`**Étape 1 — Rappeler la définition pour les entiers.**
+Pour tout entier naturel $n$, la relation fonctionnelle donne $\exp(n)=\exp(1)^n=\mathrm{e}^{n}$, et $\exp(-n)=\mathrm{e}^{-n}$.
+
+**Étape 2 — Utiliser la puissance négative.**
+Pour $n\ge 1$, $\mathrm{e}^{-n}=\dfrac{1}{\mathrm{e}^{n}}$. Comme $\mathrm{e}^{n}>0$, on a $\mathrm{e}^{-n}>0$, alors que $-\exp(n)=-\mathrm{e}^{n}<0$.
+
+**Étape 3 — Donner un contre-exemple.**
+Pour $n=1$, $\exp(-1)=\mathrm{e}^{-1}\approx 0{,}368$ tandis que $-\exp(1)=-\mathrm{e}\approx -2{,}718$. L'égalité annoncée est donc fausse : l'opposé $-\exp(n)$ ne doit pas être confondu avec l'inverse $\dfrac{1}{\exp(n)}$.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Développer la puissance.**
+Pour tout réel $x$, $\left(\mathrm{e}^{x+1}\right)^{2}=\mathrm{e}^{2(x+1)}=\mathrm{e}^{2x+2}$ : on multiplie l'exposant par $2$.
+
+**Étape 2 — Diviser par $\mathrm{e}^{x}$.**
+On utilise $\dfrac{\mathrm{e}^{a}}{\mathrm{e}^{b}}=\mathrm{e}^{a-b}$ avec $a=2x+2$ et $b=x$ :
+$$B=\frac{\mathrm{e}^{2x+2}}{\mathrm{e}^{x}}=\mathrm{e}^{(2x+2)-x}=\mathrm{e}^{x+2}.$$
+
+**Étape 3 — Vérifier.**
+Pour $x=0$, $B=\dfrac{\mathrm{e}^{2}}{\mathrm{e}^{0}}=\mathrm{e}^{2}$, ce qui est cohérent avec $\mathrm{e}^{0+2}=\mathrm{e}^{2}$. L'expression simplifiée ne dépend plus que de l'exposant $x+2$.
+
+> **Conclusion.** La forme simplifiée est $\boxed{\mathrm{exp}(x+2)}$.`,
+    r`**Étape 1 — Calculer la puissance.**
+La règle $\left(\mathrm{e}^{x}\right)^{n}=\mathrm{e}^{nx}$ donne, avec $n=3$ : $\left(\mathrm{e}^{x-2}\right)^{3}=\mathrm{e}^{3(x-2)}=\mathrm{e}^{3x-6}$.
+
+**Étape 2 — Multiplier par $\mathrm{e}^{-2x}$.**
+On additionne les exposants :
+$$C=\mathrm{e}^{3x-6}\,\mathrm{e}^{-2x}=\mathrm{e}^{(3x-6)+(-2x)}=\mathrm{e}^{x-6}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A $\mathrm{e}^{x-2}$ oublie de multiplier $-2$ par $3$ dans le cube ; B $\mathrm{e}^{5x-6}$ ajoute $2x$ au lieu de le retrancher ; C $\mathrm{e}^{x+6}$ développe $3(x-2)$ en $3x+6$. Pour $x=2$ : $C=(\mathrm{e}^{0})^{3}\,\mathrm{e}^{-4}=\mathrm{e}^{-4}=\mathrm{e}^{2-6}$, ce qui confirme D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\mathrm{e}^{x-6}$ ».`,
+    r`**Étape 1 — Tester les expressions proposées.**
+Pour tout réel $x$ :
+- A : $\mathrm{e}^{x}\times\mathrm{e}=\mathrm{e}^{x}\times\mathrm{e}^{1}=\mathrm{e}^{x+1}$ : vraie.
+- C : $\dfrac{\mathrm{e}^{2x+2}}{\mathrm{e}^{x+1}}=\mathrm{e}^{(2x+2)-(x+1)}=\mathrm{e}^{x+1}$ : vraie.
+
+**Étape 2 — Réfuter les deux autres propositions.**
+B propose la somme $\mathrm{e}^{x}+\mathrm{e}$ : pour $x=0$, elle vaut $1+\mathrm{e}\neq\mathrm{e}$, donc B est fausse. Pour D : $\left(\mathrm{e}^{x-1}\right)^{2}\,\mathrm{e}^{-x}=\mathrm{e}^{2x-2}\,\mathrm{e}^{-x}=\mathrm{e}^{x-2}$, qui n'est pas égal à $\mathrm{e}^{x+1}$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\mathrm{e}^{x}\times\mathrm{e}$ » et la proposition C : « $\dfrac{\mathrm{e}^{2x+2}}{\mathrm{e}^{x+1}}$ ».`,
+    r`**Étape 1 — Identifier la règle à utiliser.**
+On admet que pour tous réels $x$ et $y$, $\left(\mathrm{e}^{x}\right)^{y}=\mathrm{e}^{xy}$. Cette règle étend aux exposants réels la règle des puissances entières.
+
+**Étape 2 — Appliquer la règle.**
+Ici $x=\dfrac{1}{2}$ et $y=8$ :
+$$\left(\mathrm{e}^{\frac{1}{2}}\right)^{8}=\mathrm{e}^{\frac{1}{2}\times 8}=\mathrm{e}^{4}.$$
+
+**Étape 3 — Conclure.**
+En identifiant $\mathrm{e}^{k}=\mathrm{e}^{4}$, on obtient $k=4$. Ce résultat est cohérent avec la définition : $\mathrm{e}^{\frac{1}{2}}$ est l'unique réel positif dont le carré vaut $\mathrm{e}$, et élever ce nombre à la puissance $8$, c'est élever $\mathrm{e}$ à la puissance $4$.
+
+> **Conclusion.** On a $k=\boxed{4}$.`,
+    r`**Étape 1 — Simplifier la puissance.**
+Pour tout réel $x$, $\left(\mathrm{e}^{x}\right)^{4}=\mathrm{e}^{4x}$ d'après $\left(\mathrm{e}^{x}\right)^{n}=\mathrm{e}^{nx}$ avec $n=4$.
+
+**Étape 2 — Regrouper numérateur et dénominateur.**
+Au numérateur, $\mathrm{e}^{4x}\,\mathrm{e}^{-x}=\mathrm{e}^{4x-x}=\mathrm{e}^{3x}$. Puis on divise par $\mathrm{e}^{2x}$ :
+$$D=\frac{\mathrm{e}^{3x}}{\mathrm{e}^{2x}}=\mathrm{e}^{3x-2x}=\mathrm{e}^{x}.$$
+
+**Étape 3 — Vérifier.**
+Pour $x=1$, $D=\dfrac{\mathrm{e}^{4}\,\mathrm{e}^{-1}}{\mathrm{e}^{2}}=\mathrm{e}^{4-1-2}=\mathrm{e}^{1}$, ce qui correspond à $\mathrm{e}^{1}$. L'expression obtenue est bien $\mathrm{e}^{x}$.
+
+> **Conclusion.** La forme simplifiée est $\boxed{\mathrm{exp}(x)}$.`,
+    r`**Étape 1 — Diviser les deux premières exponentielles.**
+On applique $\dfrac{\mathrm{e}^{a}}{\mathrm{e}^{b}}=\mathrm{e}^{a-b}$ :
+$$\frac{\mathrm{e}^{2x+1}}{\mathrm{e}^{x-3}}=\mathrm{e}^{(2x+1)-(x-3)}=\mathrm{e}^{x+4}.$$
+Retrancher $x-3$ revient à ajouter $3$.
+
+**Étape 2 — Multiplier par $\mathrm{e}^{-x}$.**
+$$E=\mathrm{e}^{x+4}\times\mathrm{e}^{-x}=\mathrm{e}^{(x+4)+(-x)}=\mathrm{e}^{4}.$$
+L'expression est donc constante, indépendante de $x$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B $\mathrm{e}^{x+4}$ oublie le facteur $\mathrm{e}^{-x}$. C $\mathrm{e}^{-2}$ vient d'une erreur de signe sur $x-3$. D $\mathrm{e}^{4x+4}$ additionne tous les exposants.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\mathrm{e}^{4}$ ».`,
+    r`**Étape 1 — Simplifier la puissance.**
+$\left(\mathrm{e}^{x-1}\right)^{4}=\mathrm{e}^{4(x-1)}=\mathrm{e}^{4x-4}$. Le numérateur devient
+$$\mathrm{e}^{4x-4}\,\mathrm{e}^{-2x}=\mathrm{e}^{4x-4-2x}=\mathrm{e}^{2x-4}.$$
+
+**Étape 2 — Diviser par le dénominateur.**
+$$f(x)=\frac{\mathrm{e}^{2x-4}}{\mathrm{e}^{2x-6}}=\mathrm{e}^{(2x-4)-(2x-6)}=\mathrm{e}^{2x-4-2x+6}=\mathrm{e}^{2}.$$
+Les termes en $x$ s'éliminent : $f(x)$ est constante.
+
+**Étape 3 — Conclure.**
+On a $f(x)=\mathrm{e}^{k}$ avec $k=2$. Vérification pour $x=1$ : $f(1)=\dfrac{\mathrm{e}^{0}\,\mathrm{e}^{-2}}{\mathrm{e}^{-4}}=\mathrm{e}^{-2+4}=\mathrm{e}^{2}$.
+
+> **Conclusion.** La valeur de $k$ est $\boxed{2}$.`,
+    r`**Étape 1 — Élever la puissance à la quatrième.**
+Pour tout réel $x$, $\left(\mathrm{e}^{\frac{x}{2}+1}\right)^{4}=\mathrm{e}^{4\left(\frac{x}{2}+1\right)}=\mathrm{e}^{2x+4}$.
+
+**Étape 2 — Multiplier par $\mathrm{e}^{-x}$.**
+On additionne les exposants :
+$$G=\mathrm{e}^{2x+4}\,\mathrm{e}^{-x}=\mathrm{e}^{2x+4-x}=\mathrm{e}^{x+4}.$$
+
+**Étape 3 — Vérifier.**
+Pour $x=0$, $G=\left(\mathrm{e}^{1}\right)^{4}\,\mathrm{e}^{0}=\mathrm{e}^{4}$, ce que confirme $\mathrm{e}^{0+4}=\mathrm{e}^{4}$. Pour $x=2$, $G=\left(\mathrm{e}^{2}\right)^{4}\mathrm{e}^{-2}=\mathrm{e}^{6}$, ce que confirme $\mathrm{e}^{2+4}=\mathrm{e}^{6}$.
+
+> **Conclusion.** La forme simplifiée est $\boxed{\mathrm{exp}(x+4)}$.`,
+    r`**Étape 1 — Simplifier la puissance.**
+$\left(\mathrm{e}^{x}\right)^{3}=\mathrm{e}^{3x}$. Le numérateur vaut donc
+$$\mathrm{e}^{3x}\,\mathrm{e}^{-2x}=\mathrm{e}^{3x-2x}=\mathrm{e}^{x}.$$
+
+**Étape 2 — Diviser par $\mathrm{e}^{x}$.**
+$$H=\frac{\mathrm{e}^{x}}{\mathrm{e}^{x}}=\mathrm{e}^{x-x}=\mathrm{e}^{0}=1.$$
+Ainsi, pour tout réel $x$, $H=1$ : la valeur de $H$ ne dépend pas de $x$.
+
+**Étape 3 — Conclure.**
+L'expression $H$ est bien indépendante de $x$ ; elle est constante et égale à $1$. L'affirmation est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Développer le cube.**
+$\left(\mathrm{e}^{x+1}\right)^{3}=\mathrm{e}^{3(x+1)}=\mathrm{e}^{3x+3}$. En multipliant par $\mathrm{e}^{-2x}$ :
+$$\mathrm{e}^{3x+3}\,\mathrm{e}^{-2x}=\mathrm{e}^{3x+3-2x}=\mathrm{e}^{x+3}.$$
+
+**Étape 2 — Diviser par $\mathrm{e}^{x-5}$.**
+$$K=\frac{\mathrm{e}^{x+3}}{\mathrm{e}^{x-5}}=\mathrm{e}^{(x+3)-(x-5)}=\mathrm{e}^{x+3-x+5}=\mathrm{e}^{8}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A $\mathrm{e}^{-2}$ vient de $(x+3)-(x+5)$ et C $\mathrm{e}^{2x-2}$ de $(x+3)+(x-5)$. B $\mathrm{e}^{6x+8}$ double les coefficients de $x$ au lieu de les soustraire. Pour $x=0$, $K=\mathrm{e}^{3}\,\mathrm{e}^{5}=\mathrm{e}^{8}$, ce qui confirme D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\mathrm{e}^{8}$ ».`,
+    r`**Étape 1 — Vérifier les égalités du cours.**
+- A : règle du quotient $\mathrm{e}^{x-y}=\dfrac{\mathrm{e}^{x}}{\mathrm{e}^{y}}$ : vraie.
+- B : règle admise $\left(\mathrm{e}^{x}\right)^{y}=\mathrm{e}^{xy}$ pour tous réels $x$ et $y$ : vraie.
+
+**Étape 2 — Vérifier D et réfuter C.**
+Pour $n\in\mathbb{N}$, $\exp(n)=\exp(1)^{n}=\mathrm{e}^{n}$ et $\exp(-n)=\mathrm{e}^{-n}$, donc D est vraie pour tout $n\in\mathbb{Z}$. En revanche $\mathrm{e}^{-x}=\dfrac{1}{\mathrm{e}^{x}}\neq -\mathrm{e}^{x}$ : C est fausse.
+
+> **Conclusion.** Bonnes réponses : la proposition A : « $\mathrm{e}^{x-y}=\dfrac{\mathrm{e}^{x}}{\mathrm{e}^{y}}$ », la proposition B : « $\left(\mathrm{e}^{x}\right)^{y}=\mathrm{e}^{xy}$ » et la proposition D : « $\exp(n)=\mathrm{e}^{n}$ pour tout entier $n\in\mathbb{Z}$ ».`,
+    r`**Étape 1 — Simplifier le membre de gauche.**
+On regroupe les exponentielles en additionnant les exposants :
+$$\mathrm{e}^{2x+1}\,\mathrm{e}^{3-x}=\mathrm{e}^{(2x+1)+(3-x)}=\mathrm{e}^{x+4}.$$
+L'équation devient $\mathrm{e}^{x+4}=\mathrm{e}^{7}$.
+
+**Étape 2 — Comparer les exposants.**
+Comme $\mathrm{e}^{A}=\mathrm{e}^{B}$ équivaut à $A=B$, on obtient :
+$$x+4=7.$$
+
+**Étape 3 — Résoudre et vérifier.**
+Donc $x=7-4=3$. Vérification : pour $x=3$, $\mathrm{e}^{2\times3+1}\,\mathrm{e}^{3-3}=\mathrm{e}^{7}\times\mathrm{e}^{0}=\mathrm{e}^{7}$. La solution est bien $3$.
+
+> **Conclusion.** La solution de l'équation est $\boxed{3}$.`,
+    r`**Étape 1 — Simplifier le cube.**
+$\left(\mathrm{e}^{2x+1}\right)^{3}=\mathrm{e}^{3(2x+1)}=\mathrm{e}^{6x+3}$. En multipliant par $\mathrm{e}^{-3x}$ :
+$$\mathrm{e}^{6x+3}\,\mathrm{e}^{-3x}=\mathrm{e}^{6x+3-3x}=\mathrm{e}^{3x+3}.$$
+
+**Étape 2 — Diviser par $\mathrm{e}^{2x-2}$.**
+$$L=\frac{\mathrm{e}^{3x+3}}{\mathrm{e}^{2x-2}}=\mathrm{e}^{(3x+3)-(2x-2)}=\mathrm{e}^{3x+3-2x+2}=\mathrm{e}^{x+5}.$$
+
+**Étape 3 — Vérifier.**
+Pour $x=0$, $L=\dfrac{\mathrm{e}^{3}}{\mathrm{e}^{-2}}=\mathrm{e}^{5}$, ce qui correspond à $\mathrm{e}^{0+5}=\mathrm{e}^{5}$. Pour $x=1$, $L=\dfrac{\mathrm{e}^{9}\,\mathrm{e}^{-3}}{\mathrm{e}^{0}}=\mathrm{e}^{6}$, ce qui correspond à $\mathrm{e}^{1+5}=\mathrm{e}^{6}$.
+
+> **Conclusion.** La forme simplifiée est $\boxed{\mathrm{exp}(x+5)}$.`,
+    r`**Étape 1 — Simplifier le membre de gauche.**
+D'une part, $\left(\mathrm{e}^{\frac{x}{2}-1}\right)^{4}=\mathrm{e}^{4\left(\frac{x}{2}-1\right)}=\mathrm{e}^{2x-4}$. En multipliant par $\mathrm{e}^{-2x+7}$ :
+$$\mathrm{e}^{2x-4}\,\mathrm{e}^{-2x+7}=\mathrm{e}^{2x-4-2x+7}=\mathrm{e}^{3}.$$
+Le membre de gauche est donc constant, égal à $\mathrm{e}^{3}$.
+
+**Étape 2 — Comparer les exposants.**
+L'équation devient $\mathrm{e}^{3}=\mathrm{e}^{x+6}$, donc $x+6=3$.
+
+**Étape 3 — Résoudre et vérifier.**
+On obtient $x=3-6=-3$. Pour $x=-3$ : $\left(\mathrm{e}^{-\frac{3}{2}-1}\right)^{4}=\mathrm{e}^{-10}$ et $\mathrm{e}^{-2(-3)+7}=\mathrm{e}^{13}$, le produit vaut $\mathrm{e}^{3}=\mathrm{e}^{-3+6}$. L'égalité est vérifiée.
+
+> **Conclusion.** La solution de l'équation est $\boxed{-3}$.`,
+    r`**Étape 1 — Simplifier le numérateur.**
+$\left(\mathrm{e}^{x-1}\right)^{3}=\mathrm{e}^{3x-3}$, donc
+$$\left(\mathrm{e}^{x-1}\right)^{3}\,\mathrm{e}^{-2x}=\mathrm{e}^{3x-3-2x}=\mathrm{e}^{x-3}.$$
+
+**Étape 2 — Simplifier le quotient.**
+$\mathrm{e}^{x-3}\,\mathrm{e}^{-2}=\mathrm{e}^{x-5}$, donc
+$$f(x)=\frac{\mathrm{e}^{x-3}}{\mathrm{e}^{x-5}}=\mathrm{e}^{(x-3)-(x-5)}=\mathrm{e}^{2}.$$
+Ainsi $f(x)=\mathrm{e}^{2}$ pour tout réel $x$ : A est vraie, B est fausse, et $f$ est constante : C est vraie.
+
+**Étape 3 — Étudier l'équation $f(x)=0$.**
+Or $f(x)=\mathrm{e}^{2}>0$ : l'équation $f(x)=0$ n'a aucune solution, D est fausse.
+
+> **Conclusion.** Bonnes réponses : la proposition A : « $f(x)=\mathrm{e}^{2}$ pour tout réel $x$. » et la proposition C : « $f$ est constante sur $\mathbb{R}$. ».`,
+    r`**Étape 1 — Développer le carré.**
+$\left(\mathrm{e}^{ax+1}\right)^{2}=\mathrm{e}^{2(ax+1)}=\mathrm{e}^{2ax+2}$. Puis avec $\mathrm{e}^{x+2}$ :
+$$\mathrm{e}^{2ax+2}\,\mathrm{e}^{x+2}=\mathrm{e}^{2ax+2+x+2}=\mathrm{e}^{(2a+1)x+4}.$$
+
+**Étape 2 — Diviser par le dénominateur.**
+$$f_a(x)=\frac{\mathrm{e}^{(2a+1)x+4}}{\mathrm{e}^{4x+5}}=\mathrm{e}^{(2a+1)x+4-(4x+5)}=\mathrm{e}^{(2a-3)x-1}.$$
+
+**Étape 3 — Condition pour être constante.**
+L'exposant $(2a-3)x-1$ doit être indépendant de $x$, donc son coefficient est nul :
+$$2a-3=0\iff a=\frac{3}{2}.$$
+Pour $a=\dfrac{3}{2}$, $f_a(x)=\mathrm{e}^{-1}$. Les autres valeurs laissent un terme en $x$ : A donne $\mathrm{e}^{x-1}$, B $\mathrm{e}^{-x-1}$, D $\mathrm{e}^{-6x-1}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $a=\dfrac{3}{2}$ ».`,
+    r`**Étape 1 — Simplifier la puissance du numérateur.**
+$$\left(\mathrm{e}^{\frac{x}{3}+2}\right)^{6}=\mathrm{e}^{6\left(\frac{x}{3}+2\right)}=\mathrm{e}^{2x+12}.$$
+En multipliant par $\mathrm{e}^{-x+1}$ :
+$$\mathrm{e}^{2x+12}\,\mathrm{e}^{-x+1}=\mathrm{e}^{2x+12-x+1}=\mathrm{e}^{x+13}.$$
+
+**Étape 2 — Simplifier le dénominateur puis le quotient.**
+Le dénominateur vaut $\mathrm{e}^{x}\,\mathrm{e}^{3}=\mathrm{e}^{x+3}$. Donc
+$$\frac{\mathrm{e}^{x+13}}{\mathrm{e}^{x+3}}=\mathrm{e}^{(x+13)-(x+3)}=\mathrm{e}^{10}.$$
+
+**Étape 3 — Conclure.**
+L'égalité $\dfrac{\left(\mathrm{e}^{\frac{x}{3}+2}\right)^{6}\,\mathrm{e}^{-x+1}}{\mathrm{e}^{x}\,\mathrm{e}^{3}}=\mathrm{e}^{10}$ est vraie pour tout réel $x$. L'affirmation est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
   ],
   "1re-exponentielle-nombre-e-s3": [
     r`**Étape 1 — Utiliser l'injectivité de l'exponentielle.**
@@ -2620,6 +3285,244 @@ $h(0)=3$ et $h'(0)=-(0-2)(0-3)\mathrm{e}^{0}=-6$. La tangente en $0$ a pour équ
 
 > **Conclusion.** La bonne réponse regroupe les propositions A : « Pour tout réel $x$, $h'(x)=-(x-2)(x-3)\mathrm{e}^{-x}$. » et D : « La tangente à la courbe de $h$ au point d'abscisse $0$ a pour équation $y=3-6x$. ».`,
   ],
+  "1re-exponentielle-derivee-ax-s2": [
+    r`**Étape 1 — Dériver la fonction.**
+La fonction $f(x)=\mathrm{e}^{-0{,}8x}$ est de la forme $x\mapsto \mathrm{e}^{ax}$ avec $a=-0{,}8$. Sa dérivée vaut donc
+$$f'(x)=-0{,}8\,\mathrm{e}^{-0{,}8x}.$$
+
+**Étape 2 — Étudier le signe.**
+Pour tout réel $x$, $\mathrm{e}^{-0{,}8x}>0$. Le produit $-0{,}8\,\mathrm{e}^{-0{,}8x}$ est donc strictement négatif pour tout réel $x$ : la proposition B est vraie.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse : le coefficient $a=-0{,}8$ est négatif. C est fausse : $f'(x)$ ne s'annule jamais et garde le même signe. D est fausse : il manque le facteur $-0{,}8$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « est strictement négatif ».`,
+    r`**Étape 1 — Remplacer $x$ par $2$.**
+On a $g(2)=\mathrm{e}^{-0{,}5\times 2}=\mathrm{e}^{-1}$.
+
+**Étape 2 — Donner une valeur approchée.**
+Comme $\mathrm{e}\approx 2{,}718$, on obtient $\mathrm{e}^{-1}=\dfrac{1}{\mathrm{e}}\approx 0{,}3679$ (plus précisément $0{,}367879$).
+
+**Étape 3 — Arrondir au centième.**
+La troisième décimale est $7$, donc on arrondit par excès : $g(2)\approx 0{,}37$.
+
+> **Conclusion.** La valeur arrondie au centième est $g(2)\approx\boxed{0{,}37}$.`,
+    r`**Étape 1 — Identifier la forme.**
+La fonction $f(x)=\mathrm{e}^{-6x}$ est de la forme $x\mapsto \mathrm{e}^{ax}$ avec $a=-6$.
+
+**Étape 2 — Appliquer la formule de dérivation.**
+Pour tout réel $x$, la dérivée de $x\mapsto \mathrm{e}^{ax}$ est $x\mapsto a\,\mathrm{e}^{ax}$. Ainsi
+$$f'(x)=-6\,\mathrm{e}^{-6x}.$$
+
+**Étape 3 — Vérifier le signe.**
+Comme $\mathrm{e}^{-6x}>0$ et $-6<0$, on obtient $f'(x)<0$ pour tout réel $x$ : $f$ est bien strictement décroissante, ce qui est cohérent avec $a<0$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{-6\,\mathrm{e}^{-6x}}$, soit $-6*exp(-6*x)$.`,
+    r`**Étape 1 — Calculer la valeur après augmentation de $1$.**
+Si $x$ devient $x+1$, la nouvelle valeur est
+$$f(x+1)=\mathrm{e}^{-2(x+1)}=\mathrm{e}^{-2x-2}=\mathrm{e}^{-2x}\times\mathrm{e}^{-2}.$$
+
+**Étape 2 — Interpréter le facteur obtenu.**
+On sait que $\mathrm{e}^{-2}=\dfrac{1}{\mathrm{e}^{2}}$. Donc $f(x+1)=\dfrac{f(x)}{\mathrm{e}^{2}}$ : chaque fois que $x$ augmente de $1$, la valeur de $f(x)$ est divisée par $\mathrm{e}^{2}$.
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=0$, $f(0)=1$ et $f(1)=\mathrm{e}^{-2}\approx 0{,}135$. Or $1\div\mathrm{e}^{2}\approx 1\div 7{,}389\approx 0{,}135$ : c'est cohérent.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Traduire « $x$ augmente de $4$ ».**
+Si $x$ augmente de $4$, la nouvelle valeur est
+$$f(x+4)=\mathrm{e}^{0{,}25(x+4)}=\mathrm{e}^{0{,}25x+1}=\mathrm{e}^{0{,}25x}\times\mathrm{e}^{1}.$$
+
+**Étape 2 — Conclure sur le facteur.**
+On obtient $f(x+4)=\mathrm{e}\times f(x)$ : la valeur est multipliée par $\mathrm{e}$. La proposition A est donc vraie.
+
+**Étape 3 — Éliminer les autres propositions.**
+B est le facteur obtenu pour une augmentation de $x$ de $1$ seulement. D serait le facteur de la fonction $x\mapsto\mathrm{e}^{4x}$. C cumule deux erreurs en multipliant le facteur par $4$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\mathrm{e}$ ».`,
+    r`**Étape 1 — Remplacer $x$ par $5$.**
+On a $f(5)=\mathrm{e}^{0{,}3\times 5}=\mathrm{e}^{1{,}5}$.
+
+**Étape 2 — Donner une valeur approchée.**
+On sait que $\mathrm{e}\approx 2{,}718$ et $\mathrm{e}^{0{,}5}\approx 1{,}649$, donc
+$$\mathrm{e}^{1{,}5}=\mathrm{e}\times\mathrm{e}^{0{,}5}\approx 2{,}718\times 1{,}649\approx 4{,}482.$$
+Plus précisément, $\mathrm{e}^{1{,}5}\approx 4{,}48169$.
+
+**Étape 3 — Arrondir au centième.**
+La troisième décimale est $1$, donc on arrondit par défaut : $f(5)\approx 4{,}48$.
+
+> **Conclusion.** La valeur arrondie au centième est $f(5)\approx\boxed{4{,}48}$.`,
+    r`**Étape 1 — Dériver chaque terme séparément.**
+Pour $x\mapsto \mathrm{e}^{2x}$, avec $a=2>0$, la dérivée est $2\,\mathrm{e}^{2x}$.
+Pour $x\mapsto \mathrm{e}^{-3x}$, avec $a=-3<0$, la dérivée est $-3\,\mathrm{e}^{-3x}$.
+
+**Étape 2 — Appliquer la dérivée d'une différence.**
+$f$ est la différence de ces deux fonctions, donc on soustrait la dérivée du second terme :
+$$f'(x)=2\,\mathrm{e}^{2x}-\left(-3\,\mathrm{e}^{-3x}\right)=2\,\mathrm{e}^{2x}+3\,\mathrm{e}^{-3x}.$$
+
+**Étape 3 — Vérifier le signe.**
+Les deux termes sont strictement positifs, donc $f'(x)>0$ pour tout réel $x$ et $f$ est strictement croissante sur $\mathbb{R}$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{2\,\mathrm{e}^{2x}+3\,\mathrm{e}^{-3x}}$, soit $2*exp(2*x)+3*exp(-3*x)$.`,
+    r`**Étape 1 — Dériver et étudier les variations.**
+Avec $a=2>0$, on a $f'(x)=2\,\mathrm{e}^{2x}>0$ pour tout réel $x$. Donc A est vraie et $f$ est strictement croissante. De plus $f(0)=\mathrm{e}^{0}=1$, donc B est vraie.
+
+**Étape 2 — Calculer $f(1)$.**
+On a $f(1)=\mathrm{e}^{2\times 1}=\mathrm{e}^{2}\approx 7{,}389$, et non $2\,\mathrm{e}\approx 5{,}437$. C est fausse.
+
+**Étape 3 — Étudier l'effet d'une augmentation de $1$.**
+$f(x+1)=\mathrm{e}^{2x+2}=\mathrm{e}^{2}\times f(x)$ : la valeur est multipliée par $\mathrm{e}^{2}$, pas par $2\,\mathrm{e}$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f'(x)=2\,\mathrm{e}^{2x}$ pour tout réel $x$. » et la proposition B : « $f(0)=1$ et $f$ est strictement croissante sur $\mathbb{R}$. ».`,
+    r`**Étape 1 — Comparer $u(-t)$ et $v(t)$.**
+Pour tout réel $t$, $u(-t)=\mathrm{e}^{0{,}3\times(-t)}=\mathrm{e}^{-0{,}3t}=v(t)$.
+
+**Étape 2 — Interpréter la relation.**
+Le symétrique du point $M(t\,;\,u(t))$ de la courbe de $u$ par rapport à l'axe des ordonnées est $M'(-t\,;\,u(t))$. Or $u(t)=v(-t)$, donc $M'$ est sur la courbe de $v$ : les courbes sont symétriques par rapport à l'axe des ordonnées. La proposition D est vraie.
+
+**Étape 3 — Éliminer les autres propositions.**
+Les symétries par rapport à l'axe des abscisses ou à l'origine donneraient des ordonnées négatives, impossibles car $\mathrm{e}^{at}>0$. La droite $y=x$ échange abscisse et ordonnée, sans rapport avec la relation $v(t)=u(-t)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « l'axe des ordonnées ».`,
+    r`**Étape 1 — Écrire l'équation.**
+On cherche les réels $x$ tels que $\mathrm{e}^{-0{,}4x}=\mathrm{e}^{2}$.
+
+**Étape 2 — Utiliser la stricte monotonie de l'exponentielle.**
+La fonction exponentielle est strictement croissante sur $\mathbb{R}$ : pour tous réels $u$ et $v$, $\mathrm{e}^{u}=\mathrm{e}^{v}$ équivaut à $u=v$. Donc
+$$\mathrm{e}^{-0{,}4x}=\mathrm{e}^{2}\iff -0{,}4x=2.$$
+
+**Étape 3 — Résoudre et vérifier.**
+On divise par $-0{,}4$ : $x=\dfrac{2}{-0{,}4}=-5$. Vérification : $g(-5)=\mathrm{e}^{-0{,}4\times(-5)}=\mathrm{e}^{2}$.
+
+> **Conclusion.** La solution de l'équation est $\boxed{-5}$.`,
+    r`**Étape 1 — Identifier la forme du produit.**
+$h(t)=t\,\mathrm{e}^{-0{,}4t}$ est le produit de $u(t)=t$ et de $v(t)=\mathrm{e}^{-0{,}4t}$.
+
+**Étape 2 — Dériver chaque facteur.**
+On a $u'(t)=1$ et, avec $a=-0{,}4$, $v'(t)=-0{,}4\,\mathrm{e}^{-0{,}4t}$.
+
+**Étape 3 — Appliquer la formule $(uv)'=u'v+uv'$.**
+$$h'(t)=1\times\mathrm{e}^{-0{,}4t}+t\times\left(-0{,}4\,\mathrm{e}^{-0{,}4t}\right)=(1-0{,}4t)\,\mathrm{e}^{-0{,}4t}.$$
+
+**Étape 4 — Contrôler le signe.**
+Comme $\mathrm{e}^{-0{,}4t}>0$, $h'(t)$ a le signe de $1-0{,}4t$ : $h$ croît pour $t<2{,}5$ puis décroît, ce qui est cohérent avec la présence du facteur $t$ et de la décroissance exponentielle.
+
+> **Conclusion.** On obtient $h'(t)=\boxed{(1-0{,}4t)\,\mathrm{e}^{-0{,}4t}}$, soit $(1-0.4*t)*exp(-0.4*t)$.`,
+    r`**Étape 1 — Calculer $g(x+4)$.**
+Si $x$ augmente de $4$, la nouvelle valeur est
+$$g(x+4)=\mathrm{e}^{-0{,}75(x+4)}=\mathrm{e}^{-0{,}75x-3}=\mathrm{e}^{-0{,}75x}\times\mathrm{e}^{-3}.$$
+
+**Étape 2 — Interpréter la division.**
+Comme $\mathrm{e}^{-3}=\dfrac{1}{\mathrm{e}^{3}}$, on obtient $g(x+4)=\dfrac{g(x)}{\mathrm{e}^{3}}$. La valeur de $g(x)$ est donc divisée par $\mathrm{e}^{3}$ : par identification avec $\mathrm{e}^{k}$, on a $k=3$.
+
+**Étape 3 — Vérifier par un exemple.**
+Pour $x=0$, $g(0)=1$ et $g(4)=\mathrm{e}^{-3}\approx 0{,}050$, or $1\div\mathrm{e}^{3}\approx 1\div 20{,}086\approx 0{,}050$.
+
+> **Conclusion.** La valeur demandée est $k=\boxed{3}$.`,
+    r`**Étape 1 — Simplifier l'expression de $f$.**
+Pour tout réel $x$, $\mathrm{e}^{-3x}\neq 0$, donc
+$$f(x)=\frac{\mathrm{e}^{2x}+1}{\mathrm{e}^{-3x}}=\left(\mathrm{e}^{2x}+1\right)\mathrm{e}^{3x}=\mathrm{e}^{5x}+\mathrm{e}^{3x}.$$
+Une somme d'exponentielles est dérivable sur $\mathbb{R}$, donc $f$ est dérivable sur $\mathbb{R}$.
+
+**Étape 2 — Dériver terme à terme.**
+Avec les coefficients $5$ et $3$ :
+$$f'(x)=5\,\mathrm{e}^{5x}+3\,\mathrm{e}^{3x}.$$
+
+**Étape 3 — Vérifier le signe.**
+Les deux termes $5\,\mathrm{e}^{5x}$ et $3\,\mathrm{e}^{3x}$ sont strictement positifs, donc $f'(x)>0$ : $f$ est strictement croissante sur $\mathbb{R}$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{5\,\mathrm{e}^{5x}+3\,\mathrm{e}^{3x}}$, soit $5*exp(5*x)+3*exp(3*x)$.`,
+    r`**Étape 1 — Regrouper les exponentielles.**
+Pour tout réel $x$, $\mathrm{e}^{4}\,\mathrm{e}^{-2x}=\mathrm{e}^{4-2x}$. L'équation devient
+$$\mathrm{e}^{3x}=\mathrm{e}^{4-2x}.$$
+
+**Étape 2 — Utiliser la stricte monotonie de l'exponentielle.**
+L'exponentielle est strictement croissante sur $\mathbb{R}$, donc $\mathrm{e}^{u}=\mathrm{e}^{v}$ équivaut à $u=v$ :
+$$3x=4-2x.$$
+
+**Étape 3 — Résoudre et vérifier.**
+$5x=4$, donc $x=\dfrac{4}{5}=0{,}8$. Vérification : $\mathrm{e}^{3\times 0{,}8}=\mathrm{e}^{2{,}4}$ et $\mathrm{e}^{4}\,\mathrm{e}^{-2\times 0{,}8}=\mathrm{e}^{4-1{,}6}=\mathrm{e}^{2{,}4}$.
+
+> **Conclusion.** L'unique solution est $\boxed{0{,}8}$.`,
+    r`**Étape 1 — Factoriser $h(x)$.**
+Pour tout réel $x$, $h(x)=\mathrm{e}^{3x}-\mathrm{e}^{-2x}=\mathrm{e}^{-2x}\left(\mathrm{e}^{5x}-1\right)$. Comme $\mathrm{e}^{-2x}>0$, $h(x)$ a le même signe que $\mathrm{e}^{5x}-1$.
+
+**Étape 2 — Étudier le signe de $\mathrm{e}^{5x}-1$.**
+L'exponentielle est strictement croissante et $\mathrm{e}^{0}=1$ :
+- si $x<0$, alors $5x<0$, donc $\mathrm{e}^{5x}<1$ et $\mathrm{e}^{5x}-1<0$ ;
+- si $x=0$, alors $\mathrm{e}^{5x}-1=0$ ;
+- si $x>0$, alors $5x>0$, donc $\mathrm{e}^{5x}>1$ et $\mathrm{e}^{5x}-1>0$.
+
+**Étape 3 — Conclure et éliminer les autres propositions.**
+$h$ est négatif sur $]-\infty\,;\,0[$, nul en $0$ et positif sur $]0\,;\,+\infty[$ : C est vraie. A et B sont fausses car $h$ change de signe, D donne le signe opposé.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $h(x)<0$ si $x<0$, $h(0)=0$ et $h(x)>0$ si $x>0$ ».`,
+    r`**Étape 1 — Dériver et calculer les valeurs.**
+$f'(x)=2\,\mathrm{e}^{2x}>0$ et $g'(x)=-3\,\mathrm{e}^{-3x}<0$ pour tout réel $x$ : C est vraie. De plus $f(1)=\mathrm{e}^{2}\approx 7{,}389$ et $g(1)=\mathrm{e}^{-3}\approx 0{,}050$ : B est vraie.
+
+**Étape 2 — Réfuter A.**
+En $x=-1$, $f(-1)=\mathrm{e}^{-2}\approx 0{,}135$ et $g(-1)=\mathrm{e}^{3}\approx 20{,}086$, donc $f(-1)<g(-1)$ : A est fausse.
+
+**Étape 3 — Facteurs multiplicatifs.**
+$f(x+1)=\mathrm{e}^{2x}\mathrm{e}^{2}$ et $g(x+1)=\mathrm{e}^{-3x}\mathrm{e}^{-3}=g(x)\div\mathrm{e}^{3}$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $f(1)=\mathrm{e}^{2}\approx 7{,}389$ et $g(1)=\mathrm{e}^{-3}\approx 0{,}050$. », la proposition C : « $f'(x)>0$ et $g'(x)<0$ pour tout réel $x$. » et la proposition D : « Quand $x$ augmente de $1$, $f(x)$ est multiplié par $\mathrm{e}^{2}$ et $g(x)$ est divisé par $\mathrm{e}^{3}$. ».`,
+    r`**Étape 1 — Dériver $f_m$.**
+Pour tout réel $x$,
+$$f_m'(x)=2\,\mathrm{e}^{2x}-3m\,\mathrm{e}^{-3x}=\mathrm{e}^{-3x}\left(2\,\mathrm{e}^{5x}-3m\right).$$
+Comme $\mathrm{e}^{-3x}>0$, $f_m'(x)$ a le signe de $2\,\mathrm{e}^{5x}-3m$.
+
+**Étape 2 — Condition nécessaire.**
+Si $m>\dfrac{2}{3}$, alors $f_m'(0)=2-3m<0$ : $f_m$ décroît au voisinage de $0$ et n'est pas croissante sur $[0\,;\,+\infty[$. Donc $m\le\dfrac{2}{3}$.
+
+**Étape 3 — Condition suffisante.**
+Si $m\le\dfrac{2}{3}$, pour tout $x\ge 0$, $\mathrm{e}^{5x}\ge 1$ donne $2\,\mathrm{e}^{5x}-3m\ge 2-3m\ge 0$, avec égalité seulement en $x=0$ si $m=\dfrac{2}{3}$. Donc $f_m'(x)>0$ pour $x>0$ et $f_m$ est strictement croissante sur $[0\,;\,+\infty[$.
+
+> **Conclusion.** La plus grande valeur de $m$ est $\boxed{\dfrac{2}{3}}$.`,
+    r`**Étape 1 — Simplifier l'inégalité.**
+Comme $g(n)=\mathrm{e}^{-0{,}5n}>0$, l'inégalité $f(n)\ge 1000\,g(n)$ équivaut à
+$$\frac{f(n)}{g(n)}\ge 1000,\qquad\text{soit}\qquad \frac{\mathrm{e}^{1{,}5n}}{\mathrm{e}^{-0{,}5n}}=\mathrm{e}^{2n}\ge 1000.$$
+
+**Étape 2 — Tester les valeurs de $n$.**
+On connaît $\mathrm{e}^{2}\approx 7{,}389$ et $\mathrm{e}^{3}\approx 20{,}086$. Pour $n=3$ : $\mathrm{e}^{6}=\left(\mathrm{e}^{3}\right)^{2}\approx 403{,}4<1000$. Pour $n=4$ : $\mathrm{e}^{8}=\left(\mathrm{e}^{2}\right)^{4}\approx 2981>1000$.
+
+**Étape 3 — Conclure pour les entiers plus petits.**
+Comme $n\mapsto\mathrm{e}^{2n}$ est strictement croissante, pour $n\le 3$ on a $\mathrm{e}^{2n}\le\mathrm{e}^{6}<1000$. Le plus petit entier naturel qui convient est donc $n=4$.
+
+> **Conclusion.** Le plus petit entier naturel cherché est $\boxed{4}$.`,
+    r`**Question 1 — Variations.**
+
+**Étape 1 — Dériver.**
+$u'(t)=0{,}25\,\mathrm{e}^{0{,}25t}>0$ et $v'(t)=-0{,}25\,\mathrm{e}^{-0{,}25t}<0$ pour tout réel $t$ : $u$ est strictement croissante et $v$ strictement décroissante sur $\mathbb{R}$.
+
+**Question 2 — Valeurs et symétrie.**
+
+**Étape 1 — Calculer.**
+$u(4)=\mathrm{e}\approx 2{,}718$, $v(4)=\mathrm{e}^{-1}\approx 0{,}368$, $u(8)=\mathrm{e}^{2}\approx 7{,}389$, $v(8)=\mathrm{e}^{-2}\approx 0{,}135$.
+
+**Étape 2 — Symétrie.**
+Pour tout réel $t$, $u(-t)=\mathrm{e}^{-0{,}25t}=v(t)$ : les courbes sont symétriques par rapport à l'axe des ordonnées.
+
+**Question 3 — Résoudre $u(t)=\mathrm{e}\times v(t)$.**
+
+**Étape 1 — Résoudre.**
+$\mathrm{e}\times v(t)=\mathrm{e}^{1-0{,}25t}$, donc $\mathrm{e}^{0{,}25t}=\mathrm{e}^{1-0{,}25t}$. Par stricte monotonie de l'exponentielle : $0{,}25t=1-0{,}25t$, soit $0{,}5t=1$ et $t=2$.
+
+> **Conclusion.** La solution de l'équation est $t=\boxed{2}$.`,
+    r`**Étape 1 — Étudier $f'-g'$.**
+$f'(x)=2\,\mathrm{e}^{2x}$ et $g'(x)=-3\,\mathrm{e}^{-3x}$, donc $f'(x)-g'(x)=2\,\mathrm{e}^{2x}+3\,\mathrm{e}^{-3x}>0$ pour tout réel $x$ : A est vraie.
+
+**Étape 2 — Signe de $f-g$.**
+$f(x)-g(x)=\mathrm{e}^{-3x}\left(\mathrm{e}^{5x}-1\right)$ a le signe de $\mathrm{e}^{5x}-1$ (car $\mathrm{e}^{-3x}>0$), donc celui de $x$ : B est vraie.
+
+**Étape 3 — Produit $fg$.**
+$f(x)g(x)=\mathrm{e}^{2x}\mathrm{e}^{-3x}=\mathrm{e}^{-x}$, de dérivée $-\mathrm{e}^{-x}<0$ : $fg$ est strictement décroissante sur $\mathbb{R}$. C est vraie.
+
+**Étape 4 — Réfuter D.**
+$(f+g)'(0)=f'(0)+g'(0)=2-3=-1<0$ : $f+g$ décroît en $0$. D'ailleurs $(f+g)(0{,}1)=\mathrm{e}^{0{,}2}+\mathrm{e}^{-0{,}3}\approx 1{,}962<2=(f+g)(0)$. Le minimum n'est pas $2$ en $0$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f'(x)-g'(x)>0$ pour tout réel $x$. », la proposition B : « $f(x)-g(x)$ a le même signe que $x$ sur $\mathbb{R}$. » et la proposition C : « La fonction $x\mapsto f(x)\,g(x)$ est strictement décroissante sur $\mathbb{R}$. ».`,
+  ],
   "1re-exponentielle-derivee-ax-s3": [
     r`**Étape 1 — Appliquer la formule de dérivation.**
 Pour tout réel $x$, la dérivée de $\mathrm{e}^{ax}$ est $a\,\mathrm{e}^{ax}$. Ici $a=-3$, donc
@@ -3635,6 +4538,1077 @@ Les affirmations vraies sont A, B et C.
 **Étape 3 — Choisir la proposition.** L'équation n'admet aucune solution réelle, ce qui correspond à la proposition B. Les propositions A et C proposent des solutions qui donneraient $\mathrm{e}^x=-2$ ou $\mathrm{e}^x=2$ (et non $-2$), et D est exclue.
 
 > **Conclusion.** La bonne réponse est la proposition B : « Elle n'admet aucune solution réelle. ».`,
+  ],
+  "1re-exponentielle-modelisation-s0": [
+    r`**Étape 1 — Identifier la valeur initiale.**
+Dans le modèle $f(t)=C\,\mathrm{e}^{kt}$, la valeur initiale est $C=f(0)$. Ici $f(t)=40\,\mathrm{e}^{-0.25t}$, donc $C=40$ et $k=-0.25$.
+
+**Étape 2 — Calculer $f(0)$.**
+$$f(0)=40\,\mathrm{e}^{-0.25\times 0}=40\,\mathrm{e}^{0}=40\times 1=40.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A donne le taux $k=-0.25$ et non la valeur initiale ; B confond $f(0)$ avec $0$ ; D oublie que $\mathrm{e}^{0}=1$ et laisse le facteur $\mathrm{e}^{-0.25}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $40$ ».`,
+    r`**Étape 1 — Reconnaître le modèle.**
+La fonction $f(t)=3\,\mathrm{e}^{2t}$ est de la forme $C\,\mathrm{e}^{kt}$ avec $C=3$ et $k=2$. La relation du cours donne $f'(t)=k\,f(t)$.
+
+**Étape 2 — Exprimer la dérivée.**
+$$f'(t)=2\times f(t)=2\times 3\,\mathrm{e}^{2t}=6\,\mathrm{e}^{2t}.$$
+
+**Étape 3 — Évaluer en $t=0$.**
+$$f'(0)=6\,\mathrm{e}^{2\times 0}=6\,\mathrm{e}^{0}=6.$$
+On vérifie que $f'(0)=k\,f(0)=2\times 3=6$.
+
+> **Conclusion.** La valeur de $f'(0)$ est $\boxed{6}$.`,
+    r`**Étape 1 — Identifier le signe de $k$.**
+La fonction $f(t)=2\,\mathrm{e}^{-5t}$ est de la forme $C\,\mathrm{e}^{kt}$ avec $C=2>0$ et $k=-5<0$.
+
+**Étape 2 — Appliquer la règle du cours.**
+Pour $k<0$, le modèle exponentiel $t\mapsto C\,\mathrm{e}^{kt}$ est strictement décroissant sur $\mathbb{R}$. En effet, $f'(t)=-5\times 2\,\mathrm{e}^{-5t}=-10\,\mathrm{e}^{-5t}<0$ pour tout réel $t$.
+
+**Étape 3 — Conclure sur le sens de variation.**
+La fonction $f$ est donc strictement décroissante sur $\mathbb{R}$.
+
+> **Conclusion.** La fonction $f$ est strictement décroissante : la réponse est « décroissante ».`,
+    r`**Étape 1 — Utiliser la valeur en $0$.**
+Pour $f(t)=C\,\mathrm{e}^{kt}$, on a $f(0)=C\,\mathrm{e}^{0}=C$. Ici $f(0)=8$, donc $C=8$ et $f(t)=8\,\mathrm{e}^{kt}$.
+
+**Étape 2 — Écrire $f'(0)$ en fonction de $k$.**
+La relation du cours $f'(t)=k\,f(t)$ donne, en $t=0$ :
+$$f'(0)=k\,f(0)=8k.$$
+
+**Étape 3 — Résoudre et vérifier.**
+L'énoncé donne $f'(0)=-24$, donc $8k=-24$ et $k=\dfrac{-24}{8}=-3$. Ainsi $f(t)=8\,\mathrm{e}^{-3t}$ et $f'(t)=-24\,\mathrm{e}^{-3t}$, ce qui redonne bien $f'(0)=-24$.
+
+> **Conclusion.** Le taux du modèle est $\boxed{-3}$.`,
+    r`**Étape 1 — Appliquer la propriété du pas.**
+Pour tout pas $h>0$, $C(t+h)=C(t)\,\mathrm{e}^{kh}$. Ici $k=0.04$ et $h=25$, donc
+$$kh=0.04\times 25=1.$$
+
+**Étape 2 — Calculer le facteur multiplicatif.**
+$$C(t+25)=C(t)\,\mathrm{e}^{1}=\mathrm{e}\times C(t).$$
+Le capital est donc multiplié par $\mathrm{e}\approx 2.718$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B donne $\mathrm{e}^{0.04}$, soit $\mathrm{e}^{k}$ : c'est le facteur pour un pas de $1$ année. C confond avec un doublement, qui donnerait le facteur $2$ et non $\mathrm{e}$. D donne $\mathrm{e}^{25}$, où l'exposant $25$ n'a pas été multiplié par $k$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\mathrm{e}$ ».`,
+    r`**Étape 1 — Utiliser la propriété du pas.**
+Pour $f(t)=5\,\mathrm{e}^{0.2t}$, on a, pour tout réel $t$ et tout pas $h$ :
+$$f(t+h)=f(t)\,\mathrm{e}^{0.2h}.$$
+
+**Étape 2 — Prendre $h=10$.**
+$$\frac{f(t+10)}{f(t)}=\mathrm{e}^{0.2\times 10}=\mathrm{e}^{2}.$$
+Le rapport est donc constant, égal à $\mathrm{e}^{2}$ : en avançant de $10$ unités, la grandeur est multipliée par un facteur fixe.
+
+**Étape 3 — Donner l'arrondi demandé.**
+Comme $\mathrm{e}\approx 2.718$, on a $\mathrm{e}^{2}\approx 7.389$. L'arrondi au centième est $7.39$.
+
+> **Conclusion.** Le rapport vaut $\mathrm{e}^{2}$ et son arrondi au centième est $\boxed{7.39}$.`,
+    r`**Étape 1 — Écrire le terme général.**
+Pour tout entier naturel $n$, $u_n=7\,\mathrm{e}^{3n}$. La fonction exponentielle transforme les sommes en produits : $\mathrm{e}^{3n}=\left(\mathrm{e}^{3}\right)^{n}$.
+
+**Étape 2 — Identifier la forme géométrique.**
+Ainsi
+$$u_n=7\times\left(\mathrm{e}^{3}\right)^{n}.$$
+C'est la forme $u_n=u_0\times q^{n}$ d'une suite géométrique de premier terme $u_0=7$ et de raison $q=\mathrm{e}^{3}$.
+
+**Étape 3 — Vérifier avec le quotient.**
+Pour tout $n$, $\dfrac{u_{n+1}}{u_n}=\dfrac{7\,\mathrm{e}^{3(n+1)}}{7\,\mathrm{e}^{3n}}=\mathrm{e}^{3}$. Le quotient est constant : la raison est bien $\mathrm{e}^{3}$.
+
+> **Conclusion.** La raison de la suite $(u_n)$ est $\boxed{\mathrm{e}^{3}}$.`,
+    r`**Étape 1 — Étudier la suite des valeurs entières.**
+Pour $k>0$, $f(n)=C\,\mathrm{e}^{kn}=C\left(\mathrm{e}^{k}\right)^{n}$ : la suite est géométrique de raison $\mathrm{e}^{k}$. La proposition A est vraie.
+
+**Étape 2 — Réfuter B et D.**
+Pour le modèle exponentiel, $f(t+h)=f(t)\,\mathrm{e}^{kh}$ : c'est un produit, pas une somme, donc B est fausse. De plus $f'(t)=k\,f(t)=kC\,\mathrm{e}^{kt}$, qui dépend de $t$ : D est fausse.
+
+**Étape 3 — Vérifier C.**
+Si $k<0$, alors $\mathrm{e}^{k}<1$ et, pour $h>0$, $f(t+h)=f(t)\,\mathrm{e}^{kh}<f(t)$ : la fonction $f$ est strictement décroissante. C est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $k>0$, la suite de terme général $f(n)$ est géométrique de raison $\mathrm{e}^{k}$ » et la proposition C : « Si $k<0$, alors $f$ est strictement décroissante sur $\mathbb{R}$ ».`,
+    r`**Étape 1 — Déterminer $k$.**
+On a $P(0)=P_0=300$, donc $P(t)=300\,\mathrm{e}^{kt}$. Or $P(2)=300\,\mathrm{e}^{2k}=300\,\mathrm{e}^{1.2}$, donc $\mathrm{e}^{2k}=\mathrm{e}^{1.2}$, d'où $2k=1.2$ et $k=0.6$.
+
+**Étape 2 — Calculer le facteur pour un pas de $5$ heures.**
+$$P(t+5)=P(t)\,\mathrm{e}^{5k}=P(t)\,\mathrm{e}^{5\times 0.6}=P(t)\,\mathrm{e}^{3}.$$
+La population est donc multipliée par $\mathrm{e}^{3}$.
+
+**Étape 3 — Arrondir.**
+On a $\mathrm{e}^{3}\approx 20.0855$, donc l'arrondi au centième est $20.09$.
+
+> **Conclusion.** Le facteur multiplicatif est $\mathrm{e}^{3}$, soit $\boxed{20.09}$ au centième.`,
+    r`**Étape 1 — Déterminer $C$.**
+Pour $f(t)=C\,\mathrm{e}^{kt}$, on a $f(0)=C$. Ici $f(0)=12$, donc $C=12$ et $f(t)=12\,\mathrm{e}^{kt}$.
+
+**Étape 2 — Déterminer $k$.**
+La relation $f'(t)=k\,f(t)$ donne $f'(0)=k\,f(0)=12k$. Comme $f'(0)=36$, on obtient $12k=36$, soit $k=3$. Ainsi $f(t)=12\,\mathrm{e}^{3t}$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et D donnent $f(0)=36$ au lieu de $12$. C donne $k=36$, donc $f'(0)=12\times 36=432\neq 36$. Seule B vérifie $f(0)=12$ et $f'(0)=3\times 12=36$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $12\,\mathrm{e}^{3t}$ ».`,
+    r`**Étape 1 — Étudier le sens de variation.**
+Ici $C=6>0$ et $k=-0.5<0$ : $f$ est strictement décroissante sur $[0\,;\,+\infty[$. A est vraie.
+
+**Étape 2 — Calculer la dérivée.**
+$$f'(t)=k\,f(t)=-0.5\times 6\,\mathrm{e}^{-0.5t}=-3\,\mathrm{e}^{-0.5t}.$$
+B est vraie.
+
+**Étape 3 — Tester C et D.**
+$f(2)=6\,\mathrm{e}^{-0.5\times 2}=6\,\mathrm{e}^{-1}=\dfrac{6}{\mathrm{e}}$ : C est vraie. Pour D, $f(t+2)=f(t)\,\mathrm{e}^{-0.5\times 2}=\dfrac{f(t)}{\mathrm{e}}$, et non $\dfrac{f(t)}{4}$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f$ est strictement décroissante sur $[0\,;\,+\infty[$ », la proposition B : « Pour tout $t\ge 0$, on a $f'(t)=-3\,\mathrm{e}^{-0.5t}$ » et la proposition C : « $f(2)=\dfrac{6}{\mathrm{e}}$ ».`,
+    r`**Étape 1 — Utiliser le point $A$.**
+$A(0\,;\,5)$ appartient à la courbe, donc $f(0)=5$. Or $f(0)=C\,\mathrm{e}^{0}=C$, donc $C=5$ et $f(t)=5\,\mathrm{e}^{kt}$.
+
+**Étape 2 — Utiliser le point $B$.**
+$B(2\,;\,5\,\mathrm{e}^{6})$ donne $f(2)=5\,\mathrm{e}^{2k}=5\,\mathrm{e}^{6}$, donc $\mathrm{e}^{2k}=\mathrm{e}^{6}$, puis $2k=6$ et $k=3$. Ainsi $f(t)=5\,\mathrm{e}^{3t}$.
+
+**Étape 3 — Calculer $f'(0)$.**
+La relation $f'(t)=k\,f(t)$ donne
+$$f'(0)=3\times f(0)=3\times 5=15.$$
+
+> **Conclusion.** La valeur de $f'(0)$ est $\boxed{15}$.`,
+    r`**Étape 1 — Former le quotient.**
+Pour $f(t)=C\,\mathrm{e}^{kt}$, on a $f(3)=C\,\mathrm{e}^{3k}$ et $f(1)=C\,\mathrm{e}^{k}$. En divisant :
+$$\frac{f(3)}{f(1)}=\mathrm{e}^{3k-k}=\mathrm{e}^{2k}=\frac{40}{10}=4.$$
+
+**Étape 2 — En déduire $\mathrm{e}^{k}$.**
+Comme $\mathrm{e}^{2k}=\left(\mathrm{e}^{k}\right)^{2}=4$ et $\mathrm{e}^{k}>0$, on obtient $\mathrm{e}^{k}=2$.
+
+**Étape 3 — Calculer $f(0)$.**
+On sait que $f(1)=C\,\mathrm{e}^{k}=10$, donc $C=\dfrac{10}{\mathrm{e}^{k}}=\dfrac{10}{2}=5$. Ainsi $f(0)=C=5$ et $f(t)=5\,\mathrm{e}^{kt}$.
+
+> **Conclusion.** La valeur initiale est $\boxed{5}$.`,
+    r`**Étape 1 — Étudier la symétrie.**
+Pour tout réel $t$, $\mathrm{e}^{-k(-t)}=\mathrm{e}^{kt}$ : les courbes sont symétriques par rapport à l'axe des ordonnées. De plus $\mathrm{e}^{k\times 0}=\mathrm{e}^{-k\times 0}=1$ : elles passent toutes deux par $(0\,;\,1)$.
+
+**Étape 2 — Éliminer A et B.**
+Les deux courbes sont au-dessus de l'axe des abscisses car $\mathrm{e}^{kt}>0$ et $\mathrm{e}^{-kt}>0$ : A est fausse. L'égalité écrite en B caractérise la symétrie par rapport à l'axe des ordonnées, pas par rapport à l'origine : B est fausse.
+
+**Étape 3 — Éliminer C.**
+En $t=1$, $\mathrm{e}^{k}\neq\mathrm{e}^{-k}$ car $k>0$ : les courbes ne se coupent pas en $(1\,;\,\mathrm{e}^{k})$. C est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Les deux courbes sont symétriques par rapport à l'axe des ordonnées et passent toutes deux par le point de coordonnées $(0\,;\,1)$ ».`,
+    r`**Étape 1 — Identifier $k$.**
+La fonction est de la forme $f(t)=C\,\mathrm{e}^{kt}$, donc $f'(t)=k\,C\,\mathrm{e}^{kt}=k\,f(t)$. En identifiant avec $f'(t)=-3\,f(t)$ pour tout réel $t$, on obtient $k=-3$. Ainsi $f(t)=C\,\mathrm{e}^{-3t}$.
+
+**Étape 2 — Déterminer $C$.**
+On utilise $f(1)=2\,\mathrm{e}^{-3}$ :
+$$C\,\mathrm{e}^{-3\times 1}=2\,\mathrm{e}^{-3},\qquad\text{donc}\qquad C=2.$$
+
+**Étape 3 — Vérifier.**
+On a bien $f(t)=2\,\mathrm{e}^{-3t}$, $f(1)=2\,\mathrm{e}^{-3}$ et $f'(t)=-3\times 2\,\mathrm{e}^{-3t}=-3\,f(t)$.
+
+> **Conclusion.** L'expression cherchée est $\boxed{2\operatorname{exp}(-3t)}$.`,
+    r`**Étape 1 — Traduire l'information $f(t+3)=2\,f(t)$.**
+Pour $f(t)=C\,\mathrm{e}^{kt}$,
+$$f(t+3)=C\,\mathrm{e}^{k(t+3)}=C\,\mathrm{e}^{kt}\,\mathrm{e}^{3k}=f(t)\,\mathrm{e}^{3k}.$$
+L'énoncé donne donc $\mathrm{e}^{3k}=2$.
+
+**Étape 2 — Calculer de proche en proche.**
+En partant de $f(0)=50$ :
+$$f(3)=2\,f(0)=100,\quad f(6)=2\,f(3)=200,$$
+$$f(9)=2\,f(6)=400,\quad f(12)=2\,f(9)=800.$$
+
+**Étape 3 — Vérifier avec l'exposant.**
+On a $f(12)=50\,\mathrm{e}^{12k}=50\left(\mathrm{e}^{3k}\right)^{4}=50\times 2^{4}=800$.
+
+> **Conclusion.** La valeur de $f(12)$ est $\boxed{800}$.`,
+    r`**Étape 1 — Démontrer A.**
+Pour tout réel $t$, $f(t+T)=C\,\mathrm{e}^{k(t+T)}=C\,\mathrm{e}^{kt}\,\mathrm{e}^{kT}=f(t)\times 2=2\,f(t)$. A est vraie.
+
+**Étape 2 — Démontrer B et réfuter C.**
+En répétant A, $f(t+2T)=2\,f(t+T)=4\,f(t)$, et plus généralement $f(t+nT)=2^{n}\,f(t)$ pour tout entier naturel $n$. B est vraie. Pour $n=3$ et $t=0$ : $f(3T)=2^{3}f(0)=8\,f(0)\neq 6\,f(0)$. C est fausse.
+
+**Étape 3 — Réfuter D.**
+On sait que $f(T)=2\,f(0)=2C$. Donc $f(t)+f(T)=f(t)+2C$. En $t=0$, cela vaut $3C$, alors que $f(0+T)=2C$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout réel $t$, $f(t+T)=2\,f(t)$ » et la proposition B : « Pour tout réel $t$ et tout entier naturel $n$, $f(t+nT)=2^n\,f(t)$ ».`,
+    r`**Étape 1 — Traduire la relation sur le pas $3$.**
+Pour $f(t)=C\,\mathrm{e}^{kt}$,
+$$f(t+3)=f(t)\,\mathrm{e}^{3k}.$$
+Or $f(t+3)=\mathrm{e}^{6}f(t)$ pour tout $t$, donc $\mathrm{e}^{3k}=\mathrm{e}^{6}$, puis $3k=6$ et $k=2$. Ainsi $f(t)=C\,\mathrm{e}^{2t}$.
+
+**Étape 2 — Utiliser la dérivée en $0$.**
+La relation du cours donne $f'(t)=k\,f(t)=2\,f(t)$. En $t=0$ :
+$$f'(0)=2\,f(0)=2C.$$
+
+**Étape 3 — Résoudre et vérifier.**
+Comme $f'(0)=14$, on obtient $2C=14$, donc $C=7$. Vérification : $f(t)=7\,\mathrm{e}^{2t}$, $f(t+3)=7\,\mathrm{e}^{2t+6}=\mathrm{e}^{6}f(t)$ et $f'(0)=14$.
+
+> **Conclusion.** La valeur initiale est $\boxed{7}$.`,
+    r`**Étape 1 — Exploiter les deux mesures.**
+On a $m(0)=m_0=640$, donc $m(t)=640\,\mathrm{e}^{-kt}$. Puis $m(4)=640\,\mathrm{e}^{-4k}=320$, d'où $\mathrm{e}^{-4k}=\dfrac{320}{640}=\dfrac{1}{2}$.
+
+**Étape 2 — Montrer que la masse est divisée par $2$ tous les $4$ jours.**
+Pour tout $t\ge 0$ :
+$$m(t+4)=640\,\mathrm{e}^{-k(t+4)}=640\,\mathrm{e}^{-kt}\,\mathrm{e}^{-4k}=\frac{1}{2}m(t).$$
+
+**Étape 3 — Compter les demi-vies.**
+Ainsi $m(4)=320$, $m(8)=160$, $m(12)=80$ et $m(16)=40$ (en mg). Comme $m$ est strictement décroissante, c'est à partir de $t=16$ jours que la masse devient inférieure ou égale à $40$ mg.
+
+> **Conclusion.** La masse devient inférieure ou égale à $40$ mg au bout de $\boxed{16}$ jours.`,
+    r`**Étape 1 — Déterminer $C$.**
+En $2020$, on a $t=0$ et $f(0)=250$. Or $f(0)=C\,\mathrm{e}^{0}=C$, donc $C=250$ et $f(t)=250\,\mathrm{e}^{kt}$.
+
+**Étape 2 — Déterminer $k$.**
+En $2024$, on a $t=4$ et le chiffre d'affaires a été multiplié par $\mathrm{e}^{2}$ : $f(4)=250\,\mathrm{e}^{2}$. Donc $250\,\mathrm{e}^{4k}=250\,\mathrm{e}^{2}$, soit $4k=2$ et $k=0.5$.
+
+**Étape 3 — Dériver.**
+Pour $f(t)=250\,\mathrm{e}^{0.5t}$, la relation du cours donne
+$$f'(t)=0.5\times 250\,\mathrm{e}^{0.5t}=125\,\mathrm{e}^{0.5t}.$$
+
+> **Conclusion.** Pour tout $t\ge 0$, on a $\boxed{125\operatorname{exp}(0.5t)}$.`,
+  ],
+  "1re-exponentielle-modelisation-s1": [
+    r`**Étape 1 — Écrire la formule des intérêts composés.**
+Un capital $C_0$ placé au taux annuel $r$ devient, après $n$ années, $C_n=C_0(1+r)^n$. Ici $C_0=1\,500$, $r=0{,}10$ et $n=2$.
+
+**Étape 2 — Appliquer la formule.**
+$$C_2=1\,500\times(1+0{,}10)^2=1\,500\times 1{,}10^2=1\,500\times 1{,}21=1\,815.$$
+On vérifie année par année : $1\,500\times 1{,}10=1\,650$ € après un an, puis $1\,650\times 1{,}10=1\,815$ € après deux ans.
+
+> **Conclusion.** Au bout de $2$ ans, le capital est $\boxed{1815}$ €.`,
+    r`**Étape 1 — Relier deux capitaux annuels consécutifs.**
+Chaque année, les intérêts s'ajoutent au capital : le capital est donc multiplié par $1+r$. Ainsi $C_{n+1}=C_n(1+r)$, ce qui signifie que $(C_n)$ est une suite géométrique de raison $1+r$.
+
+**Étape 2 — Éliminer les autres propositions.**
+A et D proposent une suite arithmétique : ce serait le cas avec des intérêts simples, où l'on ajoute chaque année le même montant. C donne la raison $r$ : on ajouterait $r$ au capital au lieu de le multiplier par $1+r$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « géométrique de raison $1+r$ ».`,
+    r`**Étape 1 — Identifier les paramètres.**
+On a $C_0=4\,000$, le taux annuel $r=0{,}025$ et $n=3$ années. La valeur acquise est $C_3=4\,000\times 1{,}025^3$.
+
+**Étape 2 — Calculer la puissance.**
+On a $1{,}025^2=1{,}050625$, puis
+$$1{,}025^3=1{,}050625\times 1{,}025=1{,}076890625.$$
+
+**Étape 3 — Calculer et arrondir.**
+$$C_3=4\,000\times 1{,}076890625=4\,307{,}5625.$$
+La troisième décimale est $2$, donc l'arrondi au centime est $4\,307{,}56$.
+
+> **Conclusion.** La valeur acquise au bout de $3$ ans est $\boxed{4307.56}$ €.`,
+    r`**Étape 1 — Traduire la notion de taux instantané.**
+Dans le modèle continu $C(t)=C_0\,\mathrm{e}^{kt}$, le capital au bout d'un an est $C(1)=C_0\,\mathrm{e}^{k}$. Il doit être égal au capital $C_1=C_0(1+r)$ du modèle discret. Comme $C_0>0$, on obtient $\mathrm{e}^{k}=1+r$.
+
+**Étape 2 — Éliminer les autres propositions.**
+A donne $\mathrm{e}^{k}=1-r<1$, donc $k<0$ : ce serait une décroissance. B oublie le $1$ de $1+r$. C confond la valeur de $\mathrm{e}^{k}$ avec celle de $k$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\mathrm{e}^{k}=1+r$ ».`,
+    r`**Étape 1 — Calculer le capital acquis.**
+Avec $C_0=5\,000$, $r=0{,}04$ et $n=3$ :
+$$C_3=5\,000\times 1{,}04^3=5\,000\times 1{,}124864=5\,624{,}32.$$
+
+**Étape 2 — Retrancher le capital initial.**
+Les intérêts acquis sont la différence entre le capital final et le capital de départ :
+$$I=C_3-C_0=5\,624{,}32-5\,000=624{,}32.$$
+
+**Étape 3 — Vérifier.**
+Année par année : $5\,000\times 1{,}04=5\,200$, puis $5\,200\times 1{,}04=5\,408$, puis $5\,408\times 1{,}04=5\,624{,}32$. Ce n'est pas $5\,000\times 0{,}04\times 3=600$ €, qui correspond aux intérêts simples.
+
+> **Conclusion.** Le montant total des intérêts acquis est $\boxed{624.32}$ €.`,
+    r`**Étape 1 — Utiliser la relation entre $k$ et $r$.**
+Le taux instantané vérifie $\mathrm{e}^{k}=1+r$, donc $k=\ln(1+r)$. Ici $r=0{,}04$, d'où $k=\ln(1{,}04)$.
+
+**Étape 2 — Calculer et arrondir.**
+$$\ln(1{,}04)\approx 0{,}0392207.$$
+À $10^{-4}$ près, on obtient $k\approx 0{,}0392$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A confond $k$ avec $r=0{,}04$. B calcule $\mathrm{e}^{0{,}04}-1\approx 0{,}0408$, qui est la conversion inverse. D est un décalage de virgule ($0{,}3922$). La proposition C est donc la bonne.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $k\approx 0{,}0392$ ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A est vraie : les intérêts s'ajoutent au capital et rapportent à leur tour des intérêts. B est vraie : sans capitalisation, les intérêts valent $2\,000\times 0{,}03=60$ € par an.
+
+**Étape 2 — Vérifier C et D.**
+C est fausse : après $n$ années, le capital est $C_0(1+r)^n$ et non $C_0(1+nr)$. D est vraie : $1\,000\times 1{,}04^2=1\,081{,}60$ €.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Les intérêts d'une année s'ajoutent au capital et produisent à leur tour des intérêts. », la proposition B : « Sans capitalisation des intérêts, un capital de $2\,000$ € placé à $3\,\%$ rapporte $60$ € par an. » et la proposition D : « Au bout de $2$ ans à $4\,\%$, un capital de $1\,000$ € placé à intérêts composés devient $1\,081{,}60$ €. ».`,
+    r`**Étape 1 — Calculer le coefficient multiplicateur.**
+Placer un capital à intérêts composés au taux annuel de $4\,\%$ revient à le multiplier par $1+0{,}04=1{,}04$ chaque année. Au bout de deux ans, le coefficient multiplicateur est donc
+$$1{,}04^2=1{,}0816.$$
+
+**Étape 2 — Comparer avec $1{,}08$.**
+Le capital est multiplié par $1{,}0816$, ce qui correspond à une hausse globale de $8{,}16\,\%$, et non par $1{,}08$. La valeur $1{,}08$ serait obtenue avec des intérêts simples : $1+2\times 0{,}04=1{,}08$.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Calculer les intérêts composés.**
+Avec $C_0=2\,000$, $r=0{,}03$ et $n=10$ :
+$$C_{10}=2\,000\times 1{,}03^{10}\approx 2\,000\times 1{,}343916=2\,687{,}83.$$
+Les intérêts composés valent donc environ $2\,687{,}83-2\,000=687{,}83$ €.
+
+**Étape 2 — Calculer les intérêts simples.**
+Sans capitalisation, les intérêts sont chaque année $2\,000\times 0{,}03=60$ €, soit $60\times 10=600$ € au total.
+
+**Étape 3 — Faire la différence.**
+$$687{,}8328-600=87{,}8328\approx 87{,}83.$$
+
+> **Conclusion.** Les intérêts composés dépassent les intérêts simples de $\boxed{87.83}$ €.`,
+    r`**Étape 1 — Justifier A.**
+Comme $\mathrm{e}^{k}=1+r$, pour tout entier naturel $n$ :
+$$C(n)=C_0\,\mathrm{e}^{kn}=C_0\left(\mathrm{e}^{k}\right)^n=C_0(1+r)^n=C_n.$$
+A est vraie : le modèle continu exact redonne le modèle discret aux dates entières.
+
+**Étape 2 — Réfuter B.**
+Pour $r=0{,}05$, on a $k=\ln(1{,}05)\approx 0{,}0488$, qui n'est pas égal à $0{,}05$. B est fausse.
+
+**Étape 3 — Étudier C et D.**
+Pour $r>0$, $\mathrm{e}^{r}>1+r$, donc $r>\ln(1+r)=k$. Ainsi $\mathrm{e}^{rt}>\mathrm{e}^{kt}$ pour $t>0$ : le modèle simplifié surestime le capital, C est fausse et D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout entier naturel $n$, on a $C(n)=C_n$. » et la proposition D : « Pour $r>0$, on a $k<r$. ».`,
+    r`**Étape 1 — Traduire l'énoncé.**
+Dans le modèle continu, le capital est multiplié par $\mathrm{e}^{0{,}06}$ au bout d'un an ; dans le modèle discret annuel, il est multiplié par $1+r$. Donc $1+r=\mathrm{e}^{0{,}06}$, soit $r=\mathrm{e}^{0{,}06}-1$.
+
+**Étape 2 — Calculer et arrondir.**
+$$\mathrm{e}^{0{,}06}\approx 1{,}0618365,\qquad r\approx 0{,}0618365\approx 6{,}18\,\%.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A confond $r$ avec le taux instantané $k=0{,}06$. C calcule $\ln(1{,}06)\approx 0{,}0583$, qui est le taux instantané associé à $6\,\%$. D provient du calcul erroné $0{,}06\times 1{,}06=0{,}0636$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $6{,}18\,\%$ ».`,
+    r`**Étape 1 — Retrouver le capital initial.**
+Pour $n=2$, on a $C_2=C_0\times 1{,}04^2=C_0\times 1{,}0816$. Donc
+$$C_0=\frac{2\,704}{1{,}0816}=2\,500.$$
+On vérifie que $2\,500\times 1{,}0816=2\,704$.
+
+**Étape 2 — Écrire la formule générale.**
+Le capital après $n$ années vaut $C_n=C_0(1+r)^n$, soit ici $C_n=2\,500\times 1{,}04^n$.
+
+**Étape 3 — Vérifier.**
+Pour $n=2$, on retrouve $2\,500\times 1{,}04^2=2\,704$ ; pour $n=0$, $C_0=2\,500$. La formule est cohérente.
+
+> **Conclusion.** Le capital au bout de $n$ années est $C_n=\boxed{2500*1.04^n}$ euros.`,
+    r`**Étape 1 — Traduire « au moins doublé ».**
+Après $n$ années, le capital vaut $C_0\times 1{,}06^n$. Il a au moins doublé lorsque $1{,}06^n\ge 2$.
+
+**Étape 2 — Résoudre l'inéquation avec les logarithmes.**
+Comme $\ln$ est strictement croissante, $n\ln(1{,}06)\ge\ln 2$. Or $\ln(1{,}06)>0$, donc
+$$n\ge\frac{\ln 2}{\ln 1{,}06}\approx\frac{0{,}6931}{0{,}05827}\approx 11{,}90.$$
+
+**Étape 3 — Conclure avec des entiers.**
+Le plus petit entier vérifiant cette condition est $12$. Vérification : $1{,}06^{11}\approx 1{,}898<2$ et $1{,}06^{12}\approx 2{,}012\ge 2$.
+
+> **Conclusion.** Le capital a au moins doublé au bout de $\boxed{12}$ années.`,
+    r`**Étape 1 — Comparer les deux modèles.**
+Pour $r>0$, on a $\mathrm{e}^{r}>1+r$, donc $r>\ln(1+r)=k$. Ainsi, pour $t>0$ :
+$$\frac{S(t)}{C(t)}=\frac{\mathrm{e}^{rt}}{\mathrm{e}^{kt}}=\mathrm{e}^{(r-k)t}>1.$$
+Le modèle simplifié surestime donc le modèle exact.
+
+**Étape 2 — Étudier l'écart relatif.**
+$$\frac{S(t)-C(t)}{C(t)}=\mathrm{e}^{(r-k)t}-1.$$
+Comme $r-k>0$, cette quantité est strictement croissante en $t$ : l'écart relatif augmente.
+
+**Étape 3 — Choisir la proposition.**
+B est fausse car l'écart augmente ; C est fausse car c'est une surestimation ; D est fausse car les modèles ne coïncident que si $r=k$. A est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Le modèle simplifié surestime le modèle exact, et l'écart relatif augmente avec $t$. ».`,
+    r`**Étape 1 — Poser l'équation.**
+Le capital double en $20$ ans à intérêts composés : pour $C_0>0$,
+$$C_0(1+r)^{20}=2C_0\quad\text{donc}\quad (1+r)^{20}=2.$$
+
+**Étape 2 — Isoler $1+r$.**
+Comme $1+r>0$, on prend la racine vingtième :
+$$1+r=2^{1/20}=\mathrm{e}^{(\ln 2)/20}.$$
+
+**Étape 3 — Calculer et arrondir.**
+$$\frac{\ln 2}{20}\approx 0{,}034657,\qquad 1+r\approx\mathrm{e}^{0{,}034657}\approx 1{,}03526.$$
+Donc $r\approx 0{,}03526$, soit $r\approx 3{,}53\,\%$. Vérification : $1{,}0353^{20}\approx 2{,}00$.
+
+> **Conclusion.** Le taux annuel du placement est $\boxed{3{,}53}\,\%$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A est vraie : $C(2)=2\,000\,\mathrm{e}^{2k}=2\,000(1{,}06)^2=2\,247{,}20$ €. B est vraie : $\mathrm{e}^{k}=1{,}06$ donne $k=\ln(1{,}06)\approx 0{,}0583$.
+
+**Étape 2 — Réfuter C.**
+La valeur $2\,000\,\mathrm{e}^{0{,}6}$ correspond au modèle simplifié utilisant le taux $0{,}06$ : elle vaut environ $3\,644{,}24$ €, et non le capital exact. C est fausse.
+
+**Étape 3 — Vérifier D.**
+Dans le modèle exact, $C(10)=2\,000\times 1{,}06^{10}$. Or $1{,}06^{10}\approx 1{,}790848$, donc $C(10)\approx 3\,581{,}70$ €. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $C(2)=2\,247{,}20$ € », la proposition B : « $k=\ln(1{,}06)\approx 0{,}0583$ » et la proposition D : « $C(10)\approx 3\,581{,}70$ € ».`,
+    r`**Étape 1 — Exprimer les deux capitaux.**
+Léa obtient $L_n=3\,000\times 1{,}04^n$ (intérêts composés) et Tom $T_n=3\,000(1+0{,}05n)$ (intérêts simples). Comme $3\,000>0$, on compare $1{,}04^n$ et $1+0{,}05n$.
+
+**Étape 2 — Trouver le premier entier convenable.**
+Pour $1\le n\le 11$, le calcul donne $1{,}04^n<1+0{,}05n$ (par exemple $n=11$ : $1{,}539<1{,}55$). Pour $n=12$ : $1{,}601>1{,}60$. Donc $L_n<T_n$ pour $1\le n\le 11$ et $L_{12}>T_{12}$.
+
+**Étape 3 — Justifier la poursuite.**
+Si $1{,}04^n>1+0{,}05n$, alors $1{,}04^{n+1}>1{,}04(1+0{,}05n)=1+0{,}05(n+1)+0{,}04(1+0{,}05n)-0{,}05$. Or $0{,}04\times 1{,}6-0{,}05=0{,}014>0$, donc l'inégalité persiste pour tout $n\ge 12$.
+
+> **Conclusion.** Le capital de Léa dépasse pour la première fois celui de Tom au bout de $\boxed{12}$ années.`,
+    r`**Étape 1 — Exprimer les intérêts d'une année.**
+Le capital en fin d'année $n$ vaut $C_n=5\,000\times 1{,}03^n$. Les intérêts acquis pendant l'année $n$ sont
+$$I_n=C_n-C_{n-1}=5\,000\times 1{,}03^{n-1}(1{,}03-1)=150\times 1{,}03^{n-1}.$$
+
+**Étape 2 — Résoudre l'inéquation.**
+On veut $150\times 1{,}03^{n-1}>300$, soit $1{,}03^{n-1}>2$. En appliquant $\ln$ :
+$$n-1>\frac{\ln 2}{\ln 1{,}03}\approx\frac{0{,}6931}{0{,}02956}\approx 23{,}45.$$
+
+**Étape 3 — Conclure avec des entiers.**
+Le plus petit entier $n-1$ convenable est donc $24$, d'où $n=25$. Vérification : $I_{24}=150\times 1{,}03^{23}\approx 296{,}04$ € et $I_{25}=150\times 1{,}03^{24}\approx 304{,}92$ €.
+
+> **Conclusion.** Les intérêts annuels dépassent $300$ € à partir de la $\boxed{25}$-ième année.`,
+    r`**Étape 1 — Calculer le capital avec la banque A.**
+La banque A applique les intérêts composés au taux annuel de $3{,}2\,\%$ :
+$$C_A=10\,000\times 1{,}032^{10}\approx 10\,000\times 1{,}370241=13\,702{,}41.$$
+
+**Étape 2 — Calculer le capital avec la banque B.**
+La banque B suit le modèle continu $C(t)=10\,000\,\mathrm{e}^{0{,}03t}$ :
+$$C_B=10\,000\times\mathrm{e}^{0{,}03\times 10}=10\,000\times\mathrm{e}^{0{,}3}\approx 10\,000\times 1{,}349859=13\,498{,}59.$$
+
+**Étape 3 — Comparer.**
+Comme $13\,702{,}41>13\,498{,}59$, la banque A est plus avantageuse (pour B, le taux annuel équivalent est $\mathrm{e}^{0{,}03}-1\approx 3{,}05\,\%<3{,}2\,\%$).
+
+> **Conclusion.** Le capital le plus élevé au bout de $10$ ans est $\boxed{13702.41}$ €, obtenu avec la banque A.`,
+    r`**Étape 1 — Justifier A et B.**
+Comme $\mathrm{e}^{k}=1+r$, la raison de la suite $(C_n)$ est $1+r=\mathrm{e}^{k}$ : A est vraie. Pour tout $t\ge 0$ :
+$$C(t)=C_0\,\mathrm{e}^{kt}=C_0(\mathrm{e}^{k})^t=C_0(1+r)^t,$$
+donc B est vraie.
+
+**Étape 2 — Vérifier C.**
+Pour $r=3\,\%$, $k=\ln(1{,}03)\approx 0{,}0296$. C est vraie.
+
+**Étape 3 — Réfuter D.**
+Comme $k<r$, pour $t>0$ : $\mathrm{e}^{rt}>\mathrm{e}^{kt}=(1+r)^t$, soit $C_0\,\mathrm{e}^{rt}>C_0(1+r)^t$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La suite $(C_n)$ est géométrique de raison $\mathrm{e}^{k}$. », la proposition B : « Pour tout réel $t\ge 0$, le modèle continu exact donne $C(t)=C_0(1+r)^t$. » et la proposition C : « Si $r=3\,\%$, alors $k\approx 0{,}0296$. ».`,
+  ],
+  "1re-exponentielle-modelisation-s2": [
+    r`**Étape 1 — Compter les demi-vies.**
+La demi-vie du médicament est de $4$ heures. En $12$ heures, il s'écoule
+$$\frac{12}{4}=3$$
+périodes de demi-vie.
+
+**Étape 2 — Diviser par deux à chaque demi-vie.**
+Après une demi-vie, il reste la moitié de la quantité présente ; après deux demi-vies, la moitié de ce reste, soit le quart ; après trois demi-vies, le huitième :
+$$N(12)=\frac{N_0}{2^3}=\frac{N_0}{8}.$$
+La proportion restante est donc $\frac{1}{8}$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A revient à diviser par $3$, c'est-à-dire par le nombre de demi-vies, ce qui n'a pas de sens ici. C divise par $6$, obtenu en calculant $12/2$. D divise par $12$, le nombre d'heures. Seule B donne $\frac{1}{8}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{1}{8}$ ».`,
+    r`**Étape 1 — Déterminer le nombre de demi-vies.**
+La demi-vie est de $5$ jours. La durée écoulée est de $20$ jours, soit
+$$\frac{20}{5}=4$$
+demi-vies.
+
+**Étape 2 — Appliquer la division par deux.**
+Après $n$ demi-vies, la masse restante vaut $\frac{m_0}{2^n}$. Ici $m_0=80$ g et $n=4$, donc
+$$m(20)=\frac{80}{2^4}=\frac{80}{16}=5\text{ g}.$$
+
+**Étape 3 — Vérifier étape par étape.**
+$80\to 40$ g (5 jours), $40\to 20$ g (10 jours), $20\to 10$ g (15 jours), $10\to 5$ g (20 jours). On retrouve bien $5$ g.
+
+> **Conclusion.** La masse restante au bout de $20$ jours est $\boxed{5}$ g.`,
+    r`**Étape 1 — Écrire la définition de la demi-vie.**
+La demi-vie $d$ est la durée au bout de laquelle la grandeur est divisée par $2$. Elle vérifie donc
+$$\mathrm{e}^{-\lambda d}=\frac{1}{2}.$$
+
+**Étape 2 — Prendre le logarithme.**
+Les deux membres sont strictement positifs, donc on peut appliquer $\ln$ :
+$$-\lambda d=\ln\frac{1}{2}=\ln 1-\ln 2=-\ln 2.$$
+Ainsi $\lambda d=\ln 2$, c'est-à-dire $\lambda d\approx 0{,}693$.
+
+**Étape 3 — Isoler le taux $\lambda$.**
+Comme $d>0$,
+$$\lambda=\frac{\ln 2}{d}.$$
+Le taux de décroissance est inversement proportionnel à la demi-vie.
+
+> **Conclusion.** On obtient $\lambda=\boxed{\dfrac{\ln 2}{d}}$, soit $\mathrm{ln}(2)/d$.`,
+    r`**Étape 1 — Traduire l'énoncé par une relation.**
+Notons $C_n$ la concentration après $n$ étapes, avec $C_0$ la concentration initiale. Doubler le volume divise la concentration par $2$, donc
+$$C_n=\frac{C_0}{2^n}.$$
+
+**Étape 2 — Identifier la demi-vie.**
+La demi-vie est le nombre d'étapes $n$ tel que $C_n=\frac{C_0}{2}$. Or $\frac{C_0}{2^n}=\frac{C_0}{2}$ donne $2^n=2$, soit $n=1$. La concentration est donc divisée par $2$ en une seule étape : la demi-vie vaut $1$ étape.
+
+**Étape 3 — Écarter les autres choix.**
+B confond « diviser par $2$ » avec « attendre $2$ étapes ». C propose une demi-étape, qui ne divise la concentration que par $\sqrt{2}$. D confond la demi-vie avec le produit $\lambda T=\ln 2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $1$ étape ».`,
+    r`**Étape 1 — Écrire l'équation de la demi-vie.**
+La demi-vie $T$ est définie par $C(T)=\frac{C_0}{2}$, c'est-à-dire
+$$\mathrm{e}^{-0{,}25T}=\frac{1}{2}.$$
+
+**Étape 2 — Résoudre avec le logarithme.**
+On applique $\ln$ aux deux membres :
+$$-0{,}25T=\ln\frac{1}{2}=-\ln 2,\qquad\text{donc}\qquad T=\frac{\ln 2}{0{,}25}=4\ln 2.$$
+
+**Étape 3 — Calculer et arrondir.**
+Avec $\ln 2\approx 0{,}6931$, on obtient $T\approx 4\times 0{,}6931=2{,}7726$ heures. Arrondie au centième, la demi-vie vaut $2{,}77$ heures, ce qui signale une décroissance rapide.
+
+> **Conclusion.** La demi-vie du polluant est d'environ $\boxed{2.77}$ heures.`,
+    r`**Étape 1 — Vérifier la formule générale (A).**
+On sait que $\mathrm{e}^{-\lambda T}=\frac{1}{2}$, donc $\mathrm{e}^{-\lambda}=\left(\frac{1}{2}\right)^{1/T}$. En élevant à la puissance $t$ :
+$$N(t)=N_0\left(\mathrm{e}^{-\lambda}\right)^{t}=N_0\left(\frac{1}{2}\right)^{t/T}.$$
+A est vraie.
+
+**Étape 2 — Vérifier C et D.**
+Comme $\mathrm{e}^{-\lambda T}=\frac{1}{2}$, on a $-\lambda T=-\ln 2$, soit $T=\frac{\ln 2}{\lambda}$ : C est vraie. Pour $t=3T$, $N(3T)=\frac{N_0}{2^3}=\frac{N_0}{8}$ : D est vraie.
+
+**Étape 3 — Réfuter B.**
+Entre deux demi-vies consécutives, la grandeur perd la moitié de ce qu'elle valait au début de la période : d'abord $\frac{N_0}{2}$, puis $\frac{N_0}{4}$, puis $\frac{N_0}{8}$. La quantité perdue n'est donc pas constante : B est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $N(t)=N_0\left(\dfrac{1}{2}\right)^{t/T}$ pour tout réel $t\ge 0$. », la proposition C : « $T=\dfrac{\ln 2}{\lambda}$. » et la proposition D : « Au bout de $3$ demi-vies, il reste $\dfrac{N_0}{8}$. ».`,
+    r`**Étape 1 — Interpréter la baisse de $50\,\%$ en $3$ heures.**
+Diminuer de $50\,\%$ revient à multiplier par $0{,}5=\frac{1}{2}$. La demi-vie de la grandeur est donc $T=3$ heures.
+
+**Étape 2 — Calculer ce qui reste au bout de $6$ heures.**
+En $6$ heures, il s'écoule $\frac{6}{3}=2$ demi-vies. La grandeur restante vaut
+$$N(6)=\frac{N_0}{2^2}=\frac{N_0}{4}=25\,\%\,N_0.$$
+Elle a donc diminué de $75\,\%$, et non de $100\,\%$.
+
+**Étape 3 — Justifier l'impossibilité d'atteindre $0$.**
+Pour tout réel $t$, $N(t)=N_0\,\mathrm{e}^{-\lambda t}>0$ : une décroissance exponentielle ne s'annule jamais, elle s'approche seulement de $0$. L'affirmation est fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Compter les demi-vies écoulées.**
+La demi-vie vaut $T=8$ jours. Au bout de $t$ jours, le nombre de demi-vies écoulées est
+$$n=\frac{t}{8}.$$
+
+**Étape 2 — Appliquer la formule du cours.**
+La masse restante est la masse initiale multipliée par $\frac{1}{2}$ à chaque demi-vie :
+$$m(t)=m_0\left(\frac{1}{2}\right)^{t/8}.$$
+On vérifie : pour $t=8$, $m(8)=\frac{m_0}{2}$ ; pour $t=16$, $m(16)=\frac{m_0}{4}$.
+
+**Étape 3 — Écarter les autres propositions.**
+A donne $m(8)=m_0\,\mathrm{e}^{-64}$, absurde. B donne $m(8)=m_0\left(\frac{1}{2}\right)^{64}$, absurde. D est une décroissance affine : elle donne $m(8)=0$ puis des valeurs négatives, ce qui ne correspond pas à une décroissance exponentielle.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $m_0\left(\dfrac{1}{2}\right)^{t/8}$ ».`,
+    r`**Étape 1 — Remplacer $t$ par $5$.**
+On a
+$$C(5)=C_0\,\mathrm{e}^{-0{,}3\times 5}=C_0\,\mathrm{e}^{-1{,}5}.$$
+
+**Étape 2 — Calculer la valeur numérique.**
+À la calculatrice, $\mathrm{e}^{-1{,}5}\approx 0{,}22313$. Donc
+$$\frac{C(5)}{C_0}\approx 0{,}22313=22{,}313\,\%.$$
+
+**Étape 3 — Arrondir et vérifier.**
+Arrondi à $0{,}1\,\%$, il reste environ $22{,}3\,\%$ de la concentration initiale. Contrôle : la demi-vie vaut $T=\frac{\ln 2}{0{,}3}\approx 2{,}31$ h ; en $5$ h il y a environ $2{,}16$ demi-vies, et $\frac{C_0}{2^{2{,}16}}\approx 0{,}223\,C_0$, ce qui confirme le résultat.
+
+> **Conclusion.** Il reste environ $\boxed{22.3}$ % de la concentration initiale.`,
+    r`**Étape 1 — Modéliser une heure de baisse.**
+À chaque heure, le volume restant est multiplié par $0{,}8$ : $V(t+1)=0{,}8\,V(t)$. C'est une décroissance exponentielle de raison $0{,}8$ par heure.
+
+**Étape 2 — Exprimer le volume après $t$ heures.**
+En partant de $V(0)=500$ litres, on obtient
+$$V(t)=500\times 0{,}8^{t}.$$
+Pour $t=1$, on retrouve $400$ litres ; pour $t=2$, $320$ litres, ce qui correspond bien à deux baisses successives de $20\,\%$.
+
+**Étape 3 — Interpréter comme décroissance $\mathrm{e}^{-\lambda t}$.**
+On peut écrire $0{,}8^{t}=\mathrm{e}^{t\ln 0{,}8}=\mathrm{e}^{-\lambda t}$ avec $\lambda=-\ln 0{,}8\approx 0{,}223$, donc la demi-vie vaut $T=\frac{\ln 2}{\lambda}\approx 3{,}1$ heures.
+
+> **Conclusion.** Le volume restant est $V(t)=\boxed{500\times 0{,}8^{t}}$, soit $500*0.8^t$.`,
+    r`**Étape 1 — Traduire la proportion restante (A).**
+On a $N(t)=N_0\left(\frac{1}{2}\right)^{t/5\,730}$, et il reste $30\,\%$ du carbone 14 initial, donc $\left(\frac{1}{2}\right)^{t/5\,730}=0{,}3$ : A est vraie.
+
+**Étape 2 — Résoudre (B et C).**
+En appliquant $\ln$ : $-\frac{t}{5\,730}\ln 2=\ln 0{,}3$, donc
+$$t=-5\,730\times\frac{\ln 0{,}3}{\ln 2}\approx 9\,953\text{ ans}.$$
+L'os a environ $10\,000$ ans : B est vraie. La formule de C, sans le signe moins, donne un âge négatif : C est fausse.
+
+**Étape 3 — Comparer avec $11\,460$ ans (D).**
+$11\,460$ ans $=2T$, durée au bout de laquelle il reste $25\,\%$ du carbone 14. La proportion restante diminuant avec le temps, $30\,\%>25\,\%$ entraîne un âge inférieur à $11\,460$ ans : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « L'âge $t$ vérifie $\left(\dfrac{1}{2}\right)^{t/5\,730}=0{,}3$. », la proposition B : « L'os est âgé d'environ $10\,000$ ans. » et la proposition D : « Comme il reste plus de $25\,\%$ du carbone 14, l'os a moins de $11\,460$ ans. ».`,
+    r`**Étape 1 — Compter les demi-vies de chaque substance.**
+Notons $T_B$ la demi-vie de $B$, de sorte que celle de $A$ est $T_A=2T_B$. La durée considérée est $t=2T_B=T_A$.
+
+**Étape 2 — Calculer les masses restantes.**
+Pour $A$, la durée écoulée vaut exactement une demi-vie :
+$$m_A=\frac{m_0}{2}.$$
+Pour $B$, la durée écoulée vaut deux demi-vies :
+$$m_B=\frac{m_0}{2^2}=\frac{m_0}{4}.$$
+
+**Étape 3 — Former le rapport.**
+$$\frac{m_A}{m_B}=\frac{m_0/2}{m_0/4}=\frac{4}{2}=2.$$
+B correspond à $\frac{1}{4}$, valeur de $\frac{m_B}{m_0}$ ; A à $\frac{1}{2}$, valeur de $\frac{m_A}{m_0}$ ; C est l'inverse du bon rapport.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $2$ ».`,
+    r`**Étape 1 — Traduire la baisse de $40\,\%$.**
+Si la concentration a diminué de $40\,\%$, il en reste $60\,\%$. Donc
+$$C(6)=0{,}6\,C_0=C_0\,\mathrm{e}^{-6\lambda},\qquad\mathrm{e}^{-6\lambda}=0{,}6.$$
+
+**Étape 2 — Calculer $\lambda$.**
+En appliquant $\ln$ : $-6\lambda=\ln 0{,}6$, donc
+$$\lambda=-\frac{\ln 0{,}6}{6}=\frac{\ln(5/3)}{6}\approx 0{,}0851\text{ h}^{-1}.$$
+
+**Étape 3 — En déduire la demi-vie.**
+La demi-vie vérifie $\lambda T=\ln 2$, donc
+$$T=\frac{\ln 2}{\lambda}=\frac{6\ln 2}{\ln(5/3)}\approx 8{,}1415\text{ h}.$$
+Arrondie au centième, la demi-vie vaut $8{,}14$ heures.
+
+> **Conclusion.** La demi-vie du médicament est d'environ $\boxed{8.14}$ heures.`,
+    r`**Étape 1 — Exprimer la concentration après $10$ étapes.**
+Doubler le volume divise la concentration par $2$ à chaque étape. Après $n$ étapes,
+$$C_n=\frac{C_0}{2^n}.$$
+
+**Étape 2 — Calculer la concentration restante pour $n=10$.**
+$$C_{10}=\frac{C_0}{2^{10}}=\frac{C_0}{1\,024}\approx 0{,}000977\,C_0.$$
+Il reste donc environ $0{,}0977\,\%$ de la concentration initiale.
+
+**Étape 3 — Calculer la baisse et comparer.**
+La concentration a diminué de
+$$100\,\%-0{,}0977\,\%=99{,}9023\,\%.$$
+Or $99{,}9023>99{,}9$ : la baisse dépasse bien $99{,}9\,\%$. L'affirmation est vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Comparer les demi-vies (B).**
+La demi-vie vérifie $T=\frac{\ln 2}{\lambda}$. Comme $\lambda_A=2\lambda_B$,
+$$T_A=\frac{\ln 2}{2\lambda_B}=\frac{T_B}{2}.$$
+La demi-vie de $A$ est bien la moitié de celle de $B$ : B est vraie.
+
+**Étape 2 — Interpréter la durée $T_B$ (C).**
+Comme $T_B=2T_A$, la durée $T_B$ correspond à deux demi-vies de $A$. La population $A$ est donc divisée par $2^2=4$ : C est vraie.
+
+**Étape 3 — Étudier $t=T_A$ (A et D).**
+$N_A$ et $N_B$ sont égales si et seulement si $\mathrm{e}^{-2\lambda_B t}=\mathrm{e}^{-\lambda_B t}$, soit $t=0$ : A est fausse. À $t=T_A=T_B/2$, il reste pour $B$ la proportion $\left(\frac{1}{2}\right)^{1/2}=\frac{1}{\sqrt{2}}\approx 0{,}707>\frac{1}{2}$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « La demi-vie de $A$ est égale à la moitié de celle de $B$. », la proposition C : « Au bout d'une durée égale à $T_B$, la population $A$ a été divisée par $4$. » et la proposition D : « Au bout d'une durée égale à $T_A$, il reste plus de la moitié de la population $B$. ».`,
+    r`**Étape 1 — Exploiter la mesure $N(2)=4\,N(8)$.**
+Avec $N(t)=N_0\,\mathrm{e}^{-\lambda t}$, on a $N(2)=N_0\,\mathrm{e}^{-2\lambda}$ et $N(8)=N_0\,\mathrm{e}^{-8\lambda}$. Donc
+$$\mathrm{e}^{-2\lambda}=4\,\mathrm{e}^{-8\lambda},$$
+soit en divisant par $\mathrm{e}^{-8\lambda}$ : $\mathrm{e}^{6\lambda}=4$.
+
+**Étape 2 — Déterminer la demi-vie.**
+On sait que $\mathrm{e}^{-\lambda T}=\frac{1}{2}$. Or $\mathrm{e}^{6\lambda}=4=2^2$ donne $\mathrm{e}^{-6\lambda}=\frac{1}{4}=\left(\frac{1}{2}\right)^{2}$. Ainsi $6$ jours correspondent à deux demi-vies : $T=3$ jours.
+
+**Étape 3 — Conclure sur le rapport.**
+Pour tout $t\ge 0$,
+$$\frac{N(t)}{N(0)}=\left(\frac{1}{2}\right)^{t/T}=\left(\frac{1}{2}\right)^{t/3}.$$
+Vérification : $\left(\frac{1}{2}\right)^{8/3}=\left(\frac{1}{2}\right)^{2}\times\left(\frac{1}{2}\right)^{2/3}$, donc $N(8)=\frac{1}{4}N(2)$, c'est-à-dire $N(2)=4\,N(8)$.
+
+> **Conclusion.** On obtient $\dfrac{N(t)}{N(0)}=\boxed{\left(\frac{1}{2}\right)^{t/3}}$, soit $(1/2)^(t/3)$.`,
+    r`**Étape 1 — Comprendre l'évolution entre deux injections.**
+Entre deux injections, la durée écoulée est égale à la demi-vie : la quantité présente est donc divisée par $2$ avant l'injection suivante.
+
+**Étape 2 — Calculer de proche en proche.**
+Juste après la première injection : $Q_1=D$.
+Avant la deuxième, il reste $\frac{D}{2}$, donc $Q_2=D+\frac{D}{2}=\frac{3D}{2}$.
+Avant la troisième, il reste $\frac{3D}{4}$, donc $Q_3=D+\frac{3D}{4}=\frac{7D}{4}$.
+Avant la quatrième, il reste $\frac{7D}{8}$, donc
+$$Q_4=D+\frac{7D}{8}=\frac{15D}{8}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A vaut $\frac{7D}{4}=Q_3$ et C vaut $\frac{3D}{2}=Q_2$ : ces valeurs correspondent aux injections précédentes. D, égal à $\frac{15D}{4}$, surestime la quantité en oubliant une division par $2$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{15D}{8}$ ».`,
+    r`**Étape 1 — Modéliser la concentration.**
+La radioactivité divise la concentration par $2$ tous les $8$ jours : facteur $\left(\frac{1}{2}\right)^{t/8}$. La dilution quotidienne la divise par $2$ chaque jour : facteur $\left(\frac{1}{2}\right)^{t}$. Au total,
+$$C(t)=C_0\left(\frac{1}{2}\right)^{t/8}\times\left(\frac{1}{2}\right)^{t}=C_0\left(\frac{1}{2}\right)^{9t/8}.$$
+
+**Étape 2 — Poser l'équation.**
+On cherche $t$ tel que $C(t)=\frac{C_0}{1\,000}$, soit
+$$\left(\frac{1}{2}\right)^{9t/8}=10^{-3}.$$
+En passant au logarithme : $\frac{9t}{8}\ln 2=3\ln 10$, d'où
+$$t=\frac{8\ln 1\,000}{9\ln 2}\approx 8{,}858.$$
+
+**Étape 3 — Arrondir et vérifier.**
+Arrondi au dixième, on obtient $t\approx 8{,}9$ jours. Contrôle : $\left(\frac{1}{2}\right)^{9\times 8{,}9/8}=\left(\frac{1}{2}\right)^{10{,}0125}\approx 9{,}7\times 10^{-4}$, proche de $10^{-3}$.
+
+> **Conclusion.** La concentration est divisée par $1\,000$ au bout d'environ $\boxed{8.9}$ jours.`,
+    r`**Étape 1 — Vérifier A.**
+$18$ heures représentent $\frac{18}{6}=3$ demi-vies, donc
+$$C(18)=C_0\left(\frac{1}{2}\right)^{3}=\frac{C_0}{8}.$$
+La concentration est bien divisée par $8$ : A est vraie.
+
+**Étape 2 — Vérifier B et C.**
+En $3$ heures, $\frac{C(3)}{C_0}=\left(\frac{1}{2}\right)^{1/2}=\frac{1}{\sqrt{2}}\approx 0{,}7071$, soit $70{,}7\,\%>70\,\%$ : B est vraie.
+Pour une réduction de $90\,\%$, il reste $10\,\%$ : $\left(\frac{1}{2}\right)^{t/6}=0{,}1$, donc
+$$t=\frac{6\ln 10}{\ln 2}\approx 6\times 3{,}322\approx 19{,}9\text{ heures}.$$
+C est vraie.
+
+**Étape 3 — Réfuter D.**
+Une exponentielle strictement décroissante n'est jamais nulle : en $12$ heures il reste $\frac{C_0}{4}$, et la concentration s'approche de $0$ sans l'atteindre. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Au bout de $18$ heures, la concentration est divisée par $8$. », la proposition B : « Au bout de $3$ heures, il reste plus de $70\,\%$ de la concentration initiale. » et la proposition C : « La concentration est réduite de $90\,\%$ au bout d'environ $19{,}9$ heures. ».`,
+    r`**Étape 1 — Exprimer chaque concentration.**
+Pour $t$ en années,
+$$C_A(t)=C_0\left(\frac{1}{2}\right)^{t/5}\qquad\text{et}\qquad C_B(t)=C_0\left(\frac{1}{2}\right)^{t/20}.$$
+
+**Étape 2 — Former le rapport et simplifier.**
+$$\frac{C_A(t)}{C_B(t)}=\left(\frac{1}{2}\right)^{t/5-t/20}=\left(\frac{1}{2}\right)^{3t/20},$$
+car $\frac{t}{5}-\frac{t}{20}=\frac{4t-t}{20}=\frac{3t}{20}$. On cherche $t$ tel que
+$$\left(\frac{1}{2}\right)^{3t/20}=\frac{1}{20}.$$
+En appliquant $\ln$ : $\frac{3t}{20}\ln 2=\ln 20$, d'où
+$$t=\frac{20\ln 20}{3\ln 2}\approx 28{,}813.$$
+
+**Étape 3 — Arrondir et vérifier.**
+Arrondi au dixième, cela donne $28{,}8$ ans. Contrôle : $C_A$ a subi $28{,}8/5=5{,}76$ demi-vies et $C_B$ $28{,}8/20=1{,}44$ demi-vie, donc le rapport vaut $2^{-5{,}76+1{,}44}=2^{-4{,}32}\approx 0{,}05=\frac{1}{20}$.
+
+> **Conclusion.** La concentration de $A$ est le vingtième de celle de $B$ au bout d'environ $\boxed{28.8}$ années.`,
+  ],
+  "1re-exponentielle-modelisation-s3": [
+    r`**Étape 1 — Calculer les rapports successifs.**
+On divise chaque valeur par la précédente :
+$$\frac{f(1)}{f(0)}=\frac{100}{80}=1{,}25,\qquad \frac{f(2)}{f(1)}=\frac{125}{100}=1{,}25,\qquad \frac{f(3)}{f(2)}=\frac{156{,}25}{125}=1{,}25.$$
+**Étape 2 — Conclure.**
+Les trois rapports sont égaux au même nombre $q=1{,}25$ : les données sont compatibles avec le modèle exponentiel $f(t)=80\times 1{,}25^{t}$. Le rapport constant demandé est donc $1{,}25$.
+
+> **Conclusion.** Le rapport constant vaut $\boxed{1{,}25}$.`,
+    r`**Étape 1 — Calculer les différences successives.**
+$17-12=5$, $22-17=5$ et $27-22=5$. Les différences $f(t+1)-f(t)$ sont constantes, égales à $5$ : le modèle est affine, $f(t)=mt+p$ avec $m=5$ et $p=f(0)=12$, soit $f(t)=5t+12$. La proposition B est exacte.
+**Étape 2 — Écarter le modèle exponentiel.**
+Les rapports valent $\frac{17}{12}\approx 1{,}417$, $\frac{22}{17}\approx 1{,}294$ et $\frac{27}{22}\approx 1{,}227$ : ils ne sont pas constants. Le modèle exponentiel est donc écarté, ce qui élimine A (un seul rapport) et D (le modèle affine convient). C échange $m$ et $p$ : $12t+5$ donnerait $f(2)=29\neq 22$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f(t)=5t+12$, car les différences successives sont constantes et valent $5$ ».`,
+    r`**Étape 1 — Traduire l'énoncé par une égalité.**
+Pour un pas $h=0{,}5$, le rapport constant est $q=\frac{f(t+0{,}5)}{f(t)}=\mathrm{e}^{0{,}5k}$. Donc $\mathrm{e}^{0{,}5k}=2$.
+**Étape 2 — Résoudre avec la calculatrice.**
+On cherche l'exposant qui donne $2$ : $\mathrm{e}^{0{,}6931}\approx 2$, donc $0{,}5k\approx 0{,}6931$, soit $k\approx \frac{0{,}6931}{0{,}5}=1{,}3863$.
+**Étape 3 — Arrondir et vérifier.**
+Au millième, $k\approx 1{,}386$. Vérification : $\mathrm{e}^{0{,}5\times 1{,}386}\approx\mathrm{e}^{0{,}693}\approx 2$.
+
+> **Conclusion.** Le taux vaut $k\approx\boxed{1{,}386}$.`,
+    r`**Étape 1 — Calculer les différences.**
+$11-7=4$, $15-11=4$ et $19-15=4$ : les différences successives sont constantes, égales à $4$. C'est la caractéristique d'un modèle affine $f(t)=4t+7$.
+**Étape 2 — Vérifier que le modèle exponentiel ne convient pas.**
+Les rapports valent $\frac{11}{7}\approx 1{,}571$, $\frac{15}{11}\approx 1{,}364$ et $\frac{19}{15}\approx 1{,}267$ : ils ne sont pas constants, donc le modèle exponentiel est écarté.
+**Étape 3 — Répondre.**
+Le modèle simple adapté est donc le modèle affine.
+
+> **Conclusion.** Le modèle adapté est le modèle affine : la réponse est « affine ».`,
+    r`**Étape 1 — Identifier la raison et le coefficient initial.**
+Les rapports successifs sont tous égaux à $q=1{,}2>1$ : la grandeur suit un modèle exponentiel $f(t)=C\times q^{t}$ avec $C=f(0)=150$.
+**Étape 2 — Écrire l'expression.**
+On obtient $f(t)=150\times 1{,}2^{t}$. On peut aussi l'écrire $f(t)=150\,\mathrm{e}^{kt}$ avec $\mathrm{e}^{k}=1{,}2$, soit $k\approx 0{,}182$.
+**Étape 3 — Vérifier.**
+$f(0)=150$, $f(1)=150\times 1{,}2=180$ et $f(2)=180\times 1{,}2=216$ : chaque valeur est bien multipliée par $1{,}2$ quand $t$ augmente de $1$.
+
+> **Conclusion.** L'expression du modèle est $\boxed{150 \times 1.2^{t}}$.`,
+    r`**Étape 1 — Calculer les rapports successifs.**
+$\frac{400}{500}=0{,}8$, $\frac{320}{400}=0{,}8$ et $\frac{256}{320}=0{,}8$. Les rapports sont constants et égaux à $q=0{,}8$, compris entre $0$ et $1$ : le modèle exponentiel $f(t)=500\times 0{,}8^{t}$ est adapté (décroissance). La proposition C est exacte.
+**Étape 2 — Écarter les autres propositions.**
+A utilise le rapport inverse $500/400=1{,}25$, qui donnerait une croissance et $f(1)=625$. B est fausse car les baisses valent $100$, puis $80$, puis $64$ : elles ne sont pas constantes. D est faux puisque les rapports sont tous égaux à $0{,}8$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Le modèle adapté est $f(t)=500\times 0{,}8^{t}$, car les rapports successifs valent tous $0{,}8$ ».`,
+    r`**Étape 1 — Tester la série A.**
+$\frac{45}{30}=1{,}5$, $\frac{67{,}5}{45}=1{,}5$ et $\frac{101{,}25}{67{,}5}=1{,}5$ : rapports constants, modèle exponentiel adapté (A vraie).
+**Étape 2 — Tester la série B.**
+Différences constantes égales à $5$ : modèle affine $f(t)=5t+10$ ; les rapports $1{,}5$, $1{,}33$, $1{,}25$ ne sont pas constants, B fausse.
+**Étape 3 — Tester C et D.**
+Pour C : $\frac{32}{64}=\frac{16}{32}=\frac{8}{16}=0{,}5$ : décroissance exponentielle, C est vraie. Pour D : différences $5$, $6$, $8$ et rapports $2{,}25$, $1{,}67$, $1{,}53$, rien n'est constant : D fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $t=0,1,2,3$ : $30$ ; $45$ ; $67{,}5$ ; $101{,}25$ » et la proposition C : « $t=0,1,2,3$ : $64$ ; $32$ ; $16$ ; $8$ ».`,
+    r`**Étape 1 — Vérifier la constance des rapports.**
+$\frac{300}{250}=1{,}2$, $\frac{360}{300}=1{,}2$ et $\frac{432}{360}=1{,}2$. Les rapports successifs sont constants, égaux à $q=1{,}2$ : le modèle est $f(t)=250\times 1{,}2^{t}$.
+**Étape 2 — Calculer $f(4)$.**
+Pour passer de $t=3$ à $t=4$, on multiplie par $1{,}2$ :
+$$f(4)=f(3)\times 1{,}2=432\times 1{,}2=518{,}4.$$
+**Étape 3 — Vérifier.**
+$250\times 1{,}2^{4}=250\times 2{,}0736=518{,}4$. Le résultat est cohérent.
+
+> **Conclusion.** On obtient $f(4)=\boxed{518.4}$.`,
+    r`**Étape 1 — Calculer les rapports à l'écart de deux unités.**
+$\frac{54}{81}=\frac{2}{3}$, $\frac{36}{54}=\frac{2}{3}$ et $\frac{24}{36}=\frac{2}{3}$. Les rapports sont constants : pour $h=2$, $q=\frac{2}{3}$, donc le modèle $f(t)=81\,\mathrm{e}^{kt}$ est adapté avec $\mathrm{e}^{2k}=\frac{2}{3}$.
+**Étape 2 — Déterminer $2k$ puis $k$.**
+Numériquement, $\mathrm{e}^{-0{,}4055}\approx 0{,}6667$, donc $2k\approx -0{,}4055$ et $k\approx -0{,}2027$.
+**Étape 3 — Arrondir et vérifier.**
+Au millième, $k\approx -0{,}203$. On vérifie que $\mathrm{e}^{2\times(-0{,}203)}\approx 0{,}666$, proche de $\frac{2}{3}$. Le signe négatif traduit la décroissance.
+
+> **Conclusion.** Le taux vaut $k\approx\boxed{-0{,}203}$.`,
+    r`**Étape 1 — Étudier les rapports.**
+Les rapports $2$, $1{,}5$ et $1{,}67$ ne sont pas tous égaux : le modèle exponentiel simple n'est pas adapté. A et C sont fausses, car chacune ne retient qu'un seul rapport.
+**Étape 2 — Étudier les différences.**
+$20-10=10$, $30-20=10$ mais $50-30=20$ : les différences ne sont pas constantes non plus. Le modèle affine n'est pas adapté : B est fausse, car elle ne considère que les deux premières valeurs.
+**Étape 3 — Conclure.**
+Ni les rapports ni les différences ne sont constants : aucun modèle simple ne convient, le modèle exponentiel simple est à écarter. D est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Ni les rapports ni les différences ne sont constants : le modèle exponentiel simple est à écarter ».`,
+    r`**Étape 1 — Établir la formule du rapport.**
+Pour $f(t)=C\,\mathrm{e}^{kt}$, on a
+$$q=\frac{f(t+h)}{f(t)}=\frac{C\,\mathrm{e}^{k(t+h)}}{C\,\mathrm{e}^{kt}}=\mathrm{e}^{kh}.$$
+A est vraie. De plus $f(0)=C$, alors que $f(h)=C\,\mathrm{e}^{kh}$ : B est fausse.
+**Étape 2 — Relier $q$ au signe de $k$.**
+Comme $h>0$, $q<1$ équivaut à $\mathrm{e}^{kh}<1$, donc $kh<0$, soit $k<0$ : $f$ est décroissante. C est vraie. De même, $q>1$ donne $k>0$ et $f$ croissante : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $q=\mathrm{e}^{kh}$ », la proposition C : « Si $0<q<1$, alors $k<0$ et $f$ est décroissante » et la proposition D : « Si $q>1$, alors $k>0$ et $f$ est croissante ».`,
+    r`**Étape 1 — Utiliser la valeur initiale.**
+Comme $f(0)=C\times q^{0}=C$, on a $C=400$.
+**Étape 2 — Trouver la raison $q$.**
+De $f(2)=484$, on tire $400\,q^{2}=484$, donc $q^{2}=\frac{484}{400}=1{,}21$. Comme $q>0$, $q=\sqrt{1{,}21}=1{,}1$. Ainsi $f(t)=400\times 1{,}1^{t}$.
+**Étape 3 — Vérifier.**
+$f(1)=400\times 1{,}1=440$ et $f(2)=440\times 1{,}1=484$, ce qui correspond bien à l'énoncé. Le chiffre d'affaires augmente donc de $10\,\%$ par an.
+
+> **Conclusion.** L'expression du modèle est $\boxed{400 \times 1.1^{t}}$.`,
+    r`**Étape 1 — Traduire la condition sur les rapports.**
+Pour un modèle exponentiel à pas constant $h=1$, les rapports $\frac{f(1)}{f(0)}$, $\frac{f(2)}{f(1)}$ et $\frac{f(3)}{f(2)}$ doivent être égaux. En particulier :
+$$\frac{a+3}{a}=\frac{3a+3}{a+3}.$$
+**Étape 2 — Résoudre l'équation.**
+En multipliant en croix (dénominateurs non nuls car $a>0$) :
+$$(a+3)^{2}=a(3a+3)\iff a^{2}+6a+9=3a^{2}+3a\iff 2a^{2}-3a-9=0.$$
+Le discriminant vaut $\Delta=(-3)^{2}-4\times 2\times(-9)=9+72=81$, d'où $a=\frac{3+9}{4}=3$ ou $a=\frac{3-9}{4}=-\frac{3}{2}$. Comme $a>0$, on retient $a=3$.
+**Étape 3 — Vérifier.**
+Pour $a=3$, les valeurs sont $3$, $6$, $12$, $24$ : les rapports valent tous $2$. Le modèle $f(t)=3\times 2^{t}$ convient.
+
+> **Conclusion.** La valeur cherchée est $\boxed{3}$.`,
+    r`**Étape 1 — Calculer rapports et différences.**
+Rapports : $\frac{260}{200}=\frac{338}{260}=\frac{439{,}4}{338}=1{,}3$ : constants, donc A est vraie. Différences : $260-200=60$, $338-260=78$, $439{,}4-338=101{,}4$ : non constantes, B est fausse.
+**Étape 2 — Identifier le modèle.**
+Les rapports constants égaux à $1{,}3$ donnent $f(t)=200\times 1{,}3^{t}=200\,\mathrm{e}^{kt}$ avec $\mathrm{e}^{k}=1{,}3$, soit $k\approx 0{,}262$ : C est vraie.
+**Étape 3 — Prévoir $f(4)$.**
+$f(4)=439{,}4\times 1{,}3=571{,}22$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Les rapports successifs valent tous $1{,}3$ », la proposition C : « Le modèle $f(t)=200\,\mathrm{e}^{kt}$ avec $k\approx 0{,}262$ convient » et la proposition D : « En poursuivant ce modèle, $f(4)=571{,}22$ ».`,
+    r`**Étape 1 — Comparer les deux modèles valeurs par valeurs.**
+On calcule $B(t)=150\times 1{,}25^{t}$ et $A(t)=50t+400$ :
+- $t=4$ : $B(4)\approx 366{,}21$ et $A(4)=600$ ;
+- $t=5$ : $B(5)\approx 457{,}76$ et $A(5)=650$ ;
+- $t=6$ : $B(6)\approx 572{,}20$ et $A(6)=700$ ;
+- $t=7$ : $B(7)\approx 715{,}26$ et $A(7)=750$ ;
+- $t=8$ : $B(8)\approx 894{,}07$ et $A(8)=800$.
+**Étape 2 — Justifier que $8$ est le plus petit entier.**
+Pour $t=7$, $B(7)<A(7)$ ; pour $t=8$, $B(8)>A(8)$. Aux entiers $t$ de $0$ à $6$, on vérifie de même que $B(t)<A(t)$. Le plus petit entier qui convient est donc $8$.
+
+> **Conclusion.** Le plus petit entier tel que $B(t)>A(t)$ est $\boxed{8}$.`,
+    r`**Étape 1 — Déterminer la raison $q$.**
+Entre $t=1$ et $t=3$, il y a deux pas d'une heure : $f(3)=f(1)\times q^{2}$, soit $375=60\,q^{2}$. Donc $q^{2}=\frac{375}{60}=6{,}25$ et, comme $q>0$, $q=2{,}5$.
+**Étape 2 — Retrouver $C$.**
+On sait que $f(1)=C\times q=60$, donc $C=\frac{60}{2{,}5}=24$. Ainsi $f(t)=24\times 2{,}5^{t}$.
+**Étape 3 — Vérifier.**
+$f(0)=24$, $f(1)=60$, $f(2)=150$ et $f(3)=375$ : chaque valeur est bien multipliée par $2{,}5$ en une heure.
+
+> **Conclusion.** L'expression du modèle est $\boxed{24 \times 2.5^{t}}$.`,
+    r`**Étape 1 — Vérifier le modèle et trouver le rapport pour deux heures.**
+$\frac{405}{180}=2{,}25$ et $\frac{911{,}25}{405}=2{,}25$. Les rapports pour un pas de $2$ sont constants : $\mathrm{e}^{2k}=2{,}25$, donc $\mathrm{e}^{k}=\sqrt{2{,}25}=1{,}5$ (car $\mathrm{e}^{k}>0$).
+**Étape 2 — Retrouver $C$ et $f(0)$.**
+$f(1)=C\,\mathrm{e}^{k}=1{,}5\,C=180$, donc $C=120$ et $f(0)=120$. Le modèle est $f(t)=120\times 1{,}5^{t}$.
+**Étape 3 — Résoudre l'inégalité.**
+On cherche $f(t)\ge 10\,f(0)=1200$, soit $1{,}5^{t}\ge 10$. On calcule $1{,}5^{5}\approx 7{,}594<10$ et $1{,}5^{6}\approx 11{,}391\ge 10$. Le plus petit entier naturel convenable est donc $t=6$.
+
+> **Conclusion.** Le plus petit entier naturel $t$ tel que $f(t)\ge 10\,f(0)$ est $\boxed{6}$.`,
+    r`**Étape 1 — Exploiter la relation $f(t+2)=3\,f(t)$.**
+Pour $f(t)=C\,\mathrm{e}^{kt}$, on a $f(t+2)=f(t)\,\mathrm{e}^{2k}$. Donc $\mathrm{e}^{2k}=3$. Comme $\mathrm{e}^{k}>0$, on en déduit $\mathrm{e}^{k}=\sqrt{3}$.
+**Étape 2 — Calculer $f(3)$.**
+$f(3)=f(0)\,\mathrm{e}^{3k}=10\times(\mathrm{e}^{k})^{3}=10\times(\sqrt{3})^{3}=10\times 3\sqrt{3}=30\sqrt{3}$.
+**Étape 3 — Écarter les autres propositions.**
+B ($90$) multiplie $f(0)$ par $3^{2}$ au lieu de $3\sqrt{3}$ ; C ($10\sqrt{3}$) est $f(1)$ et non $f(3)$ ; D ($30$) est $f(2)$. Seule A convient ; une valeur approchée est $30\sqrt{3}\approx 51{,}96$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $30\sqrt{3}$ ».`,
+    r`**Étape 1 — Identifier le modèle exponentiel.**
+$\frac{60}{80}=0{,}75$, $\frac{45}{60}=0{,}75$ et $\frac{33{,}75}{45}=0{,}75$ : les rapports sont constants, égaux à $q=0{,}75$. Le modèle est donc $f(t)=80\times 0{,}75^{t}$ (décroissance, car $0<q<1$).
+**Étape 2 — Résoudre $f(t)<12$.**
+On cherche $80\times 0{,}75^{t}<12$, soit $0{,}75^{t}<0{,}15$. En calculant les puissances successives de $0{,}75$ : $0{,}75^{6}\approx 0{,}178>0{,}15$ et $0{,}75^{7}\approx 0{,}133<0{,}15$.
+**Étape 3 — Conclure et vérifier.**
+Ainsi $f(6)\approx 14{,}24>12$ et $f(7)\approx 10{,}68<12$. Le plus petit entier $t$ tel que $f(t)<12$ est donc $7$.
+
+> **Conclusion.** Le plus petit entier tel que $f(t)<12$ est $\boxed{7}$.`,
+    r`**Étape 1 — Rapport pour un demi-pas.**
+$\frac{800}{1600}=\frac{400}{800}=\frac{200}{400}=\frac{100}{200}=0{,}5$ : pour un pas de $0{,}5$ heure, $f(t+0{,}5)=0{,}5\,f(t)=\mathrm{e}^{0{,}5k}f(t)$, d'où $\mathrm{e}^{0{,}5k}=0{,}5$.
+**Étape 2 — Exprimer le modèle par heure.**
+En deux demi-heures, $f(t+1)=0{,}5^{2}f(t)=0{,}25\,f(t)$. Comme $f(0)=1600$, $f(t)=1600\times 0{,}25^{t}$, $\mathrm{e}^{k}=0{,}25$ et $k\approx -1{,}386$ : B est exacte.
+**Étape 3 — Écarter les autres propositions.**
+A donnerait $f(1)=800$ au lieu de $400$ ; C une croissance. D est fausse : divisée par $2$ toutes les demi-heures, la population l'est par $4$ chaque heure, soit $-75\,\%$ par heure.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f(t)=1600\times 0{,}25^{t}$ et $k\approx -1{,}386$ ».`,
+  ],
+  "1re-exponentielle-modelisation-s4": [
+    r`**Étape 1 — Appliquer l'inégalité du cours.**
+Pour tout réel $u$, $\mathrm{e}^u \ge 1+u$. En remplaçant $u$ par $0.5$, on obtient directement $\mathrm{e}^{0.5} \ge 1+0.5$, soit $\mathrm{e}^{0.5} \ge 1.5$.
+
+**Étape 2 — Éliminer les autres propositions.**
+B multiplie $\mathrm{e}^{0.5}$ par $0.5$, ce qui n'a rien à voir avec l'inégalité. C et D contredisent le sens de l'inégalité : il n'y a pas égalité (seulement pour $u=0$) et $\mathrm{e}^{0.5} \approx 1.649$ n'est pas inférieur à $1.5$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\mathrm{e}^{0.5} \ge 1.5$ ».`,
+    r`**Étape 1 — Appliquer l'inégalité $\mathrm{e}^u \ge 1+u$.**
+En posant $u = 0.04t$, on obtient $\mathrm{e}^{0.04t} \ge 1+0.04t$ pour tout réel $t$.
+
+**Étape 2 — Multiplier par la valeur initiale.**
+Comme $1000 > 0$, la multiplication conserve l'inégalité :
+$$P(t) = 1000\,\mathrm{e}^{0.04t} \ge 1000(1+0.04t) = 1000 + 40t.$$
+Par identification, $b = 40$.
+
+**Étape 3 — Vérifier.**
+À $t = 100$, la borne vaut $1000+4000 = 5000$, tandis que $P(100) = 1000\,\mathrm{e}^{4} \approx 54600$ : la minoration est cohérente.
+
+> **Conclusion.** On a $b = \boxed{40}$.`,
+    r`**Étape 1 — Dériver terme à terme.**
+La dérivée de $\mathrm{e}^{x}$ est $\mathrm{e}^{x}$, celle de $-x$ est $-1$ et celle de la constante $-1$ est $0$. Donc, pour tout réel $x$,
+$$g'(x) = \mathrm{e}^{x} - 1.$$
+
+**Étape 2 — Interpréter le signe.**
+Comme $\mathrm{e}^{0} = 1$, on a $g'(x) < 0$ pour $x < 0$ et $g'(x) > 0$ pour $x > 0$ : $g$ est décroissante puis croissante et admet son minimum en $x = 0$, avec $g(0) = 1-0-1 = 0$. On retrouve ainsi $\mathrm{e}^x \ge 1+x$.
+
+> **Conclusion.** La dérivée est $\boxed{\mathrm{e}^{x}-1}$, soit $exp(x)-1$.`,
+    r`**Étape 1 — Étudier le signe de $g'(u)$.**
+Pour $u \ge 0$, on sait que $\mathrm{e}^{u} \ge 1$, donc $g'(u) = \mathrm{e}^{u} - 1 \ge 0$. La dérivée est positive sur $[0\,;\,+\infty[$.
+
+**Étape 2 — Conclure sur les variations.**
+Une fonction dont la dérivée est positive sur un intervalle y est croissante. Ici $g$ est donc croissante sur $[0\,;\,+\infty[$ (strictement sur $]0\,;\,+\infty[$).
+
+**Étape 3 — Vérifier.**
+$g(0) = 0$ et $g(1) = \mathrm{e} - 2 \approx 0.718 > 0 = g(0)$, ce qui confirme que $g$ ne décroît pas sur cet intervalle.
+
+> **Conclusion.** La fonction $g$ est « croissante » sur $[0\,;\,+\infty[$.`,
+    r`**Étape 1 — Vérifier A et B.**
+Pour tout réel $u$, $\mathrm{e}^u \ge 1+u$ d'après le cours : A est vraie. B est la négation de A, donc fausse.
+
+**Étape 2 — Étudier le cas d'égalité.**
+La fonction $\mathrm{e}^u - u - 1$ a pour dérivée $\mathrm{e}^u - 1$, négative pour $u<0$, positive pour $u>0$. Son minimum est $0$, atteint en $u=0$ : l'égalité n'a donc lieu qu'en $u=0$, et C est vraie.
+
+**Étape 3 — Éliminer D.**
+Pour $u = 1$, $\mathrm{e} \approx 2.718 \neq 2$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout réel $u$, $\mathrm{e}^u \ge 1+u$. » et la proposition C : « L'égalité $\mathrm{e}^u = 1+u$ est vraie uniquement pour $u = 0$. ».`,
+    r`**Étape 1 — Utiliser l'inégalité du cours.**
+Pour tout réel $u$, $\mathrm{e}^u \ge 1+u$. Avec $u = 0.05t$, on obtient $\mathrm{e}^{0.05t} \ge 1+0.05t$ pour tout $t$, donc en particulier pour $t \ge 0$ : la proposition C convient.
+
+**Étape 2 — Éliminer les autres propositions.**
+A : pour $t = 20$, $t+0.05 = 20.05 > \mathrm{e}^{1} \approx 2.718$. B : pour $t = 100$, $2t = 200 > \mathrm{e}^{5} \approx 148.4$. D : pour $t = 1$, $1+t = 2 > \mathrm{e}^{0.05} \approx 1.051$. Ces trois fonctions ne minorcent pas $\mathrm{e}^{0.05t}$ sur $[0\,;\,+\infty[$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $1 + 0.05\,t$ ».`,
+    r`**Étape 1 — Déterminer $\mathrm{e}^k$.**
+À $t = 1$, $P(1) = P_0\,\mathrm{e}^{k} = 2.5\,P_0$. Comme $P_0 = 400 \neq 0$, on divise par $P_0$ et on obtient $\mathrm{e}^{k} = 2.5$.
+
+**Étape 2 — Calculer $P(3)$.**
+Pour $t = 3$, $P(3) = P_0\,\mathrm{e}^{3k} = P_0\left(\mathrm{e}^{k}\right)^3 = 400 \times 2.5^3$. Or $2.5^2 = 6.25$ et $2.5^3 = 15.625$, donc
+$$P(3) = 400 \times 15.625 = 6250.$$
+
+**Étape 3 — Vérifier l'ordre de grandeur.**
+La population est multipliée par $2.5$ chaque année : $400 \to 1000 \to 2500 \to 6250$ en trois ans. Le résultat est cohérent.
+
+> **Conclusion.** On obtient $P(3) = \boxed{6250}$.`,
+    r`**Étape 1 — Dériver $\mathrm{e}^{0.5x}$.**
+Si $u(x) = 0.5x$, alors $u'(x) = 0.5$ et la dérivée de $\mathrm{e}^{u(x)}$ est $u'(x)\,\mathrm{e}^{u(x)} = 0.5\,\mathrm{e}^{0.5x}$.
+
+**Étape 2 — Dériver les autres termes.**
+La dérivée de $-0.5x$ est $-0.5$ et celle de la constante $-1$ est $0$. En regroupant :
+$$g'(x) = 0.5\,\mathrm{e}^{0.5x} - 0.5.$$
+
+**Étape 3 — Contrôler le signe.**
+$g'(x) = 0.5\left(\mathrm{e}^{0.5x}-1\right)$ est négative pour $x<0$ et positive pour $x>0$ : $g$ admet un minimum en $x=0$, ce qui est cohérent avec l'inégalité $\mathrm{e}^u \ge 1+u$ appliquée à $u = 0.5x$.
+
+> **Conclusion.** La dérivée est $\boxed{0.5\,\mathrm{e}^{0.5x}-0.5}$, soit $0.5*exp(0.5*x)-0.5$.`,
+    r`**Étape 1 — Dériver $h$.**
+La dérivée de $\mathrm{e}^{kt}$ est $k\,\mathrm{e}^{kt}$ (car $k$ est une constante) et celle de $1+kt$ est $k$. Donc
+$$h'(t) = k\,\mathrm{e}^{kt} - k = k\left(\mathrm{e}^{kt}-1\right).$$
+
+**Étape 2 — Étudier le signe.**
+Pour $t \ge 0$ et $k > 0$, on a $kt \ge 0$, donc $\mathrm{e}^{kt} \ge \mathrm{e}^0 = 1$, d'où $\mathrm{e}^{kt}-1 \ge 0$. Comme $k > 0$, $h'(t) \ge 0$ pour tout $t \ge 0$ (et $h'(t) > 0$ pour $t > 0$).
+
+**Étape 3 — Conclure.**
+La fonction $h$ est donc croissante sur $[0\,;\,+\infty[$ : l'écart $\mathrm{e}^{kt}-(1+kt)$ augmente avec $t$.
+
+> **Conclusion.** Oui, la fonction $h$ est croissante sur $[0\,;\,+\infty[$.`,
+    r`**Étape 1 — Comparer les deux modèles.**
+On forme le rapport :
+$$\frac{f(t)}{g(t)} = \frac{3\,\mathrm{e}^{0.2t}}{100\,\mathrm{e}^{0.1t}} = 0.03\,\mathrm{e}^{0.1t}.$$
+Comme $0.1 > 0$, $\mathrm{e}^{0.1t}$ devient aussi grand que l'on veut : pour $t$ assez grand, $f(t) > g(t)$.
+
+**Étape 2 — Interpréter.**
+Le plus grand taux $k$ l'emporte ($0.2 > 0.1$), même si $f$ part de plus bas ($3 < 100$).
+
+**Étape 3 — Éliminer les distracteurs.**
+A et D oublient que la valeur initiale ne compte plus pour $t$ grand ; C est faux car le rapport dépend de $t$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ finit par dominer $g$, car son taux $0.2$ dépasse $0.1$. ».`,
+    r`**Étape 1 — Écrire la minoration.**
+En posant $u = 0.15t$, l'inégalité $\mathrm{e}^u \ge 1+u$ donne $\mathrm{e}^{0.15t} \ge 1+0.15t$, donc, en multipliant par $200 > 0$ :
+$$P(t) \ge 200(1+0.15t) = 200 + 30t.$$
+
+**Étape 2 — Résoudre l'équation du seuil.**
+On cherche $t$ tel que $200(1+0.15t) = 560$ :
+$$1+0.15t = \frac{560}{200} = 2.8, \qquad 0.15t = 1.8, \qquad t = \frac{1.8}{0.15} = 12.$$
+
+**Étape 3 — Vérifier.**
+$200(1+0.15 \times 12) = 200 \times 2.8 = 560$. La borne affine atteint $560$ au bout de $12$ années.
+
+> **Conclusion.** La borne atteint $560$ à partir de $t = \boxed{12}$ années.`,
+    r`**Étape 1 — Sens de variation (A).**
+Si $k > 0$, $\mathrm{e}^{kt}$ augmente avec $t$ : le modèle décrit une croissance. A est fausse.
+
+**Étape 2 — Comparaison avec l'affine (D).**
+Pour $k > 0$, $\mathrm{e}^{kt} \ge 1+kt$ : l'exponentielle dépasse l'affine et l'écart croît. D est fausse.
+
+**Étape 3 — Domaine de validité (B, C).**
+Dans un milieu restreint, la population ne peut croître indéfiniment : le modèle a un domaine de validité limité. B et C sont vraies.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Dans un milieu restreint, une population ne peut pas croître indéfiniment. » et la proposition C : « Un modèle exponentiel n'est valable que sur un domaine limité. ».`,
+    r`**Étape 1 — Dériver $f$ et trouver son minimum.**
+$f'(x) = \mathrm{e}^{x} - \mathrm{e} = 0 \iff \mathrm{e}^{x} = \mathrm{e} \iff x = 1$. $f' < 0$ sur $]-\infty\,;\,1[$ et $f' > 0$ sur $]1\,;\,+\infty[$ : le minimum est donc $f(1) = \mathrm{e} - \mathrm{e} = 0$.
+
+**Étape 2 — En déduire l'inégalité.**
+Pour tout réel $x$, $f(x) \ge 0$, soit $\mathrm{e}^{x} \ge \mathrm{e}\,x$. En divisant par $\mathrm{e} > 0$ : $\mathrm{e}^{x-1} \ge x$.
+
+**Étape 3 — Calculer $f(x+1)$.**
+$$f(x+1) = \mathrm{e}^{x+1} - \mathrm{e}(x+1) = \mathrm{e}^{x+1} - \mathrm{e}\,x - \mathrm{e}.$$
+
+> **Conclusion.** L'expression cherchée est $\boxed{\mathrm{e}^{x+1}-\mathrm{e}\,x-\mathrm{e}}$, soit $exp(x+1)-e*x-e$.`,
+    r`**Étape 1 — Traduire la donnée.**
+$C(1) = C_0(1+r)$ et $C(1) = C_0\,\mathrm{e}^{0.05}$. Comme $C_0 \neq 0$, on obtient $1+r = \mathrm{e}^{0.05}$.
+
+**Étape 2 — Calculer $r$.**
+À la calculatrice, $\mathrm{e}^{0.05} \approx 1.051271$, donc $r \approx 0.051271$, soit environ $5.13\,\%$ : la proposition D convient.
+
+**Étape 3 — Éliminer les distracteurs.**
+A confond le taux annuel avec le taux instantané $k = 0.05$. B correspond à $1-\mathrm{e}^{-0.05} \approx 0.04877$. C correspond à $\frac{1}{1-0.05}-1 \approx 0.05263$. Ces valeurs ne vérifient pas $1+r = \mathrm{e}^{0.05}$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $5.13\,\%$ ».`,
+    r`**Étape 1 — Établir l'équivalence.**
+Comme $g(t) > 0$ pour tout $t$, $f(t) > g(t)$ équivaut à $\frac{f(t)}{g(t)} > 1$, soit
+$$\frac{5\,\mathrm{e}^{0.4t}}{80\,\mathrm{e}^{0.1t}} = \frac{1}{16}\,\mathrm{e}^{0.3t} > 1 \iff \mathrm{e}^{0.3t} > 16.$$
+
+**Étape 2 — Chercher le plus petit entier $t$.**
+La fonction $t \mapsto \mathrm{e}^{0.3t}$ est croissante. À la calculatrice : $\mathrm{e}^{2.7} \approx 14.88 < 16$ et $\mathrm{e}^{3} \approx 20.09 > 16$.
+
+**Étape 3 — Conclure.**
+Pour $t = 9$, $f(9) < g(9)$ ; pour $t = 10$, $f(10) > g(10)$ : le plus petit entier convenable est $10$.
+
+> **Conclusion.** Le plus petit entier tel que $f(t) > g(t)$ est $\boxed{10}$.`,
+    r`**Étape 1 — Établir la minoration (A et B).**
+Comme $\mathrm{e}^{0.08t} \ge 1+0.08t$, on a $P(t) \ge 500(1+0.08t) = 500+40t$ : A est vraie. Pour $t > 0$, l'inégalité est stricte : $P(t) \neq 500+40t$, B est fausse.
+
+**Étape 2 — Vérifier la positivité (D).**
+Pour tout réel $t$, $\mathrm{e}^{0.08t} > 0$, donc $P(t) > 0$ : D est vraie.
+
+**Étape 3 — Domaine de validité (C).**
+Une population réelle ne peut pas croître indéfiniment dans un milieu restreint : extrapoler ce modèle sur plusieurs siècles n'a pas de sens. C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $t \ge 0$, $P(t) \ge 500 + 40t$. » et la proposition D : « Pour tout $t \ge 0$, $P(t) > 0$. ».`,
+    r`**Étape 1 — Calculer $f'(x)$.**
+La dérivée de $\mathrm{e}^{x}$ est $\mathrm{e}^{x}$, celle de $-1-x$ est $-1$, celle de $-\frac{x^2}{2}$ est $-x$. Donc $f'(x) = \mathrm{e}^{x} - 1 - x$.
+
+**Étape 2 — Étudier le signe de $f'$ grâce au cours.**
+Pour $x \ge 0$, $\mathrm{e}^{x} \ge 1+x$, donc $f'(x) \ge 0$ : $f$ est croissante sur $[0\,;\,+\infty[$. Comme $f(0) = 1-1-0-0 = 0$, on a $f(x) \ge 0$, soit $\mathrm{e}^{x} \ge 1+x+\frac{x^2}{2}$.
+
+**Étape 3 — Appliquer à $x = 0.5$.**
+$\mathrm{e}^{0.5} \ge 1 + 0.5 + \frac{0.5^2}{2} = 1 + 0.5 + 0.125 = 1.625$. (Or $\mathrm{e}^{0.5} \approx 1.649 \ge 1.625$.)
+
+> **Conclusion.** L'inégalité garantit $\mathrm{e}^{0.5} \ge \boxed{1.625}$.`,
+    r`**Étape 1 — Traiter le cas $x \le 0$.**
+Si $x \le 0$ et $m > 0$, $mx \le 0 < \mathrm{e}^{x}$ : la contrainte vient des $x > 0$.
+
+**Étape 2 — Étudier $h(x) = \frac{\mathrm{e}^{x}}{x}$ sur $]0\,;\,+\infty[$.**
+$h'(x) = \frac{\mathrm{e}^{x}(x-1)}{x^2}$ : $h$ décroît sur $]0\,;\,1]$, croît sur $[1\,;\,+\infty[$, minimum $h(1) = \mathrm{e}$.
+
+**Étape 3 — Conclure.**
+Pour $x>0$, $\mathrm{e}^{x} \ge m x \iff m \le h(x)$, donc $m \le \mathrm{e}$. De plus $m = \mathrm{e}$ convient car $\mathrm{e}^{x} \ge \mathrm{e}\,x \iff \mathrm{e}^{x-1} \ge x$ (inégalité du cours). Les autres valeurs sont trop petites ou échouent.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\mathrm{e}$ ».`,
+    r`**Étape 1 — Minorer $C(t)$.**
+Pour tout $t \ge 0$, $\mathrm{e}^{0.03t} \ge 1+0.03t$, donc $C(t) \ge 1000(1+0.03t) = 1000+30t$.
+
+**Étape 2 — Comparer les deux formules.**
+$C(18) = 1000\,\mathrm{e}^{0.54} \approx 1716.01 < 1720 = D(18)$, tandis que $C(19) = 1000\,\mathrm{e}^{0.57} \approx 1768.27 > 1760 = D(19)$.
+
+**Étape 3 — Justifier qu'aucun entier plus petit ne convient.**
+L'écart $\varphi = C-D$ a pour dérivée $30\,\mathrm{e}^{0.03t}-40$, négative puis positive : $\varphi$ décroît puis croît. Comme $\varphi(1) \approx -9.55$ et $\varphi(18) \approx -3.99$, on a $C(t) < D(t)$ pour $1 \le t \le 18$.
+
+> **Conclusion.** Le plus petit entier tel que $C(t) \ge D(t)$ est $\boxed{19}$.`,
+    r`**Étape 1 — Minoration (proposition C).**
+Pour tout $t \ge 0$, $\mathrm{e}^{0.5t} \ge 1+0.5t$, donc $P(t) \ge 2(1+0.5t) = 2+t$ : C est vraie.
+
+**Étape 2 — Comparer $P$ et $Q$ (A et D).**
+$P(t) > Q(t) \iff 2\,\mathrm{e}^{0.5t} > 10\,\mathrm{e}^{0.2t} \iff \mathrm{e}^{0.3t} > 5$. Or $\mathrm{e}^{1.5} \approx 4.48 < 5 < 6.05 \approx \mathrm{e}^{1.8}$ : le plus petit entier est $t = 6$, A est fausse. Comme $0.5 > 0.2$, $P$ finit par dominer $Q$ : D est fausse.
+
+**Étape 3 — Domaine de validité (B).**
+Le modèle n'est prévu que sur $[0\,;\,8]$ : l'extrapoler sans limite est exclu. B est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Pour tout $t \ge 0$, $P(t) \ge 2 + t$. ».`,
   ],
   "tle-exponentielle-p9-s0": [
     r`**Étape 1 — Rappeler la règle de multiplication.** Pour tous réels $a$ et $b$, on a $\mathrm{e}^a\,\mathrm{e}^b=\mathrm{e}^{a+b}$. Les exposants s'additionnent lorsque l'on multiplie deux exponentielles de même base.

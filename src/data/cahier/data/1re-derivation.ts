@@ -214,6 +214,31 @@ Que peut-on en conclure ?`, type: "qcm", options: [r`$f$ est dérivable en $0$ e
 5. Calculer $T(0{,}1)\times T(-0{,}1)$.`, type: "numeric", answer: { type: "numeric", value: -1.21 }, difficulty: 6 },
     { title: r`Choisir la rédaction correcte de la non-dérivabilité`, prompt: r`Quatre élèves doivent justifier que la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$ n'est pas dérivable en $0$. Quelle rédaction est correcte ?`, type: "qcm", options: [r`Pour $h \neq 0$, $\dfrac{f(0+h)-f(0)}{h}=\dfrac{\lvert h \rvert}{h}$. Ce quotient vaut $1$ si $h>0$ et $-1$ si $h<0$ ; il ne tend donc pas vers un même nombre réel quand $h$ tend vers $0$.`, r`Pour $h \neq 0$, $\dfrac{f(0+h)-f(0)}{h}=\dfrac{\lvert h \rvert}{h}$, et comme $\lvert h \rvert$ tend vers $0$, le quotient tend vers $0$.`, r`Pour $h>0$, $\dfrac{f(0+h)-f(0)}{h}=1$, donc $f$ n'est pas dérivable en $0$.`, r`Comme $f(0)=0$, le nombre dérivé en $0$ vaut $0$ : $f$ est dérivable en $0$.`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
   ],
+  "1re-derivation-derivabilite-s1": [
+    { title: r`Dérivée à droite d'un tronc de parabole en 1`, prompt: r`Soit $f$ la fonction définie sur $[1\,;\,+\infty[$ par $f(x) = x^2 + 3x$. En revenant à la définition du nombre dérivé à droite, calculer $f'_d(1)$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Reconnaître la définition de la dérivée à droite`, prompt: r`Soit $f$ une fonction définie sur un intervalle de la forme $[a\,;\,a+\alpha[$ avec $\alpha > 0$. Dire que $f$ est dérivable à droite en $a$ signifie que :`, type: "qcm", options: [r`$\lim_{h \to 0^+} \frac{f(a+h)-f(a)}{h}$ est un nombre réel fini.`, r`$\lim_{h \to 0^-} \frac{f(a+h)-f(a)}{h}$ est un nombre réel fini.`, r`$\lim_{h \to 0^+} \frac{f(a+h)-f(a)}{h} = +\infty$.`, r`$f$ est continue en $a$.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Dérivée à gauche de la fonction inverse en 2`, prompt: r`Soit $f$ la fonction définie sur $]0\,;\,+\infty[$ par $f(x) = \dfrac{1}{x}$. En revenant à la définition, calculer le nombre dérivé à gauche $f'_g(2)$.`, type: "numeric", answer: { type: "numeric", value: -0.25 }, difficulty: 1 },
+    { title: r`Dérivée à gauche en une borne du domaine`, prompt: r`Soit $f$ la fonction définie sur $[2\,;\,+\infty[$ par $f(x) = x^2$. La fonction $f$ admet-elle une dérivée à gauche en $2$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Dérivée à droite d'une fraction rationnelle`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x) = \dfrac{x}{x+1}$. Soit $a \ge 0$. En revenant à la définition, exprimer la dérivée à droite $f'_d(a)$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "1/(a+1)^2", variable: "a" }, difficulty: 2 },
+    { title: r`Le théorème de dérivabilité en un point`, prompt: r`Soit $f$ une fonction définie sur un intervalle ouvert contenant un réel $a$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $f$ est dérivable en $a$, alors $f'_g(a) = f'_d(a)$.`, r`Si $f'_g(a)$ et $f'_d(a)$ existent, sont finies et différentes, alors $f$ n'est pas dérivable en $a$.`, r`Si $f'_g(a) = f'_d(a)$, alors $f$ est dérivable en $a$.`, r`Si $f$ est continue en $a$, alors $f$ est dérivable en $a$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Raccordement de deux morceaux en 0`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^2$ si $x \le 0$ et $f(x) = 2x$ si $x > 0$. Que peut-on dire de $f$ en $0$ ?`, type: "qcm", options: [r`$f$ est dérivable en $0$ et $f'(0) = 0$.`, r`$f$ est dérivable en $0$ et $f'(0) = 2$.`, r`$f$ n'est pas dérivable en $0$ car $f'_g(0) \neq f'_d(0)$.`, r`$f$ n'est pas dérivable en $0$ car $f$ n'est pas continue en $0$.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Somme des nombres dérivés latéraux en 1`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^2 + 2x$ si $x \le 1$ et $f(x) = 4x - 1$ si $x > 1$. Calculer $S = f'_g(1) + f'_d(1)$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 2 },
+    { title: r`Limite infinie du quotient à droite en 0`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x) = x + \sqrt{x}$. Que peut-on dire de $f$ en $0$ ?`, type: "qcm", options: [r`$f$ est dérivable en $0$ et $f'(0) = 1$.`, r`$f$ est dérivable en $0$ et $f'(0) = 0$.`, r`$f$ n'est pas dérivable en $0$, car le quotient $\frac{f(0+h)-f(0)}{h}$ tend vers $+\infty$ quand $h$ tend vers $0$ par valeurs positives.`, r`$f$ n'est pas dérivable en $0$, car le quotient $\frac{f(0+h)-f(0)}{h}$ tend vers $-\infty$ quand $h$ tend vers $0$ par valeurs positives.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Déterminer un paramètre pour rendre $f$ dérivable en 3`, prompt: r`Soit $a$ et $b$ deux réels. On définit $f$ sur $\mathbb{R}$ par $f(x) = x^2 - 2x + 5$ si $x \le 3$ et $f(x) = a x + b$ si $x > 3$. Déterminer la valeur de $b$ pour que $f$ soit dérivable en $3$.`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 3 },
+    { title: r`Dérivabilité en 0 : tri de quatre fonctions`, prompt: r`Parmi les fonctions suivantes, définies sur $\mathbb{R}$, lesquelles sont dérivables en $0$ ?`, type: "multi", options: [r`$f(x) = \sqrt{x^2 + 1}$`, r`$g(x) = \lvert x \rvert + x^2$`, r`$h(x) = \dfrac{x}{1 + \lvert x \rvert}$`, r`$k(x) = (x + 1)\lvert x \rvert$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Somme des ordonnées à l'origine de deux demi-tangentes`, prompt: r`Soit $f$ une fonction définie et continue sur $\mathbb{R}$, dérivable sur $]-\infty\,;\,1[$ et sur $]1\,;\,+\infty[$, telle que $f(1) = 2$, $f'_g(1) = -3$ et $f'_d(1) = 1$. La courbe de $f$ admet deux demi-tangentes au point d'abscisse $1$. Calculer la somme de leurs ordonnées à l'origine.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 3 },
+    { title: r`La fonction $x \sin(1/x)$ en 0`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(0) = 0$ et, pour tout $x \neq 0$, $f(x) = x \sin\!\left(\dfrac{1}{x}\right)$. Que peut-on dire de $f$ en $0$ ?`, type: "qcm", options: [r`$f$ est dérivable en $0$ et $f'(0) = 1$.`, r`$f$ n'est pas dérivable en $0$ car le quotient $\frac{f(0+h)-f(0)}{h}$ vaut $\sin\!\left(\frac{1}{h}\right)$ et n'a pas de limite quand $h$ tend vers $0$.`, r`$f$ n'est pas dérivable en $0$ car $f$ n'est pas continue en $0$.`, r`$f$ est dérivable en $0$ et $f'(0) = 0$.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Étudier la dérivabilité en 0 de $x^2\sin(1/x)+3x$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(0) = 0$ et, pour tout $x \neq 0$, $f(x) = x^2 \sin\!\left(\dfrac{1}{x}\right) + 3x$. Montrer que $f$ est dérivable en $0$, puis donner la valeur de $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Dérivée en 0 de $x\lvert x-a \rvert$ selon le paramètre $a$`, prompt: r`Soit $a$ un réel non nul. On définit $f_a$ sur $\mathbb{R}$ par $f_a(x) = x\lvert x - a \rvert$. Montrer que $f_a$ est dérivable en $0$, puis exprimer $f_a'(0)$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "abs(a)", variable: "a" }, difficulty: 4 },
+    { title: r`Compter les points de non-dérivabilité d'une somme de valeurs absolues`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \bigl\lvert \lvert x \rvert - 1 \bigr\rvert + \bigl\lvert \lvert x \rvert - 2 \bigr\rvert$. En combien de points de $\mathbb{R}$ la fonction $f$ n'est-elle pas dérivable ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`La fonction $x^2$ sur les rationnels et $0$ sur les irrationnels`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^2$ si $x$ est rationnel et $f(x) = 0$ si $x$ est irrationnel. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f$ est continue en $0$.`, r`$f$ est dérivable en $0$ et $f'(0) = 0$.`, r`$f$ est dérivable en $1$.`, r`$f$ est continue sur $\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 5 },
+    { title: r`Quel couple $(a\,;\,b)$ rend $f$ dérivable en 0 ?`, prompt: r`Soit $a$ et $b$ deux réels. On définit $f$ sur $\mathbb{R}$ par $f(x) = x^2 + x$ si $x \le 0$ et $f(x) = a x^2 + b x$ si $x > 0$. Parmi les couples suivants, lequel rend $f$ dérivable en $0$ ?`, type: "qcm", options: [r`$(a\,;\,b) = (1\,;\,0)$`, r`$(a\,;\,b) = (2\,;\,-1)$`, r`$(a\,;\,b) = (0\,;\,0)$`, r`$(a\,;\,b) = (5\,;\,1)$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Synthèse : valeur de $m$ rendant $f_m$ dérivable en 1`, prompt: r`Pour tout réel $m$, on définit $f_m$ sur $\mathbb{R}$ par $f_m(x) = 2x^2 + m x - 1$ si $x \le 1$ et $f_m(x) = m x^2 + x$ si $x > 1$.
+1. Montrer que $f_m$ est continue en $1$ pour tout réel $m$.
+2. Calculer les nombres dérivés à gauche et à droite de $f_m$ en $1$, notés $f'_{m,g}(1)$ et $f'_{m,d}(1)$, en fonction de $m$.
+3. Déterminer la valeur de $m$ pour laquelle $f_m$ est dérivable en $1$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
+    { title: r`Synthèse : fonction polynôme et racine carrée en 0`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^2 + 2x + 1$ si $x \le 0$ et $f(x) = 1 + \sqrt{x}$ si $x > 0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f$ est continue en $0$.`, r`$f'_g(0) = 2$.`, r`Pour $h > 0$, le quotient $\frac{f(h)-f(0)}{h}$ vaut $\frac{1}{\sqrt{h}}$ et tend vers $+\infty$, donc $f$ n'est pas dérivable en $0$.`, r`$f$ est dérivable en $0$ et $f'(0) = 2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
   "1re-derivation-derivabilite-s2": [
     { title: r`Nature du taux de variation`, prompt: r`Soit $f$ une fonction définie sur un intervalle contenant $a$ et $a+h$, avec $h \neq 0$. On note $A(a\,;\,f(a))$ et $M(a+h\,;\,f(a+h))$ les points correspondants de la courbe de $f$. Le taux de variation $\dfrac{f(a+h)-f(a)}{h}$ est égal à :`, type: "qcm", options: [r`l'ordonnée à l'origine de la droite $(AM)$`, r`le coefficient directeur de la droite $(AM)$`, r`la longueur du segment $[AM]$`, r`l'abscisse du point $M$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Taux de variation de la fonction carré`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2$. On prend $a=1$ et $h=0{,}5$. Calculer le taux de variation $\dfrac{f(a+h)-f(a)}{h}$. Ce nombre est le coefficient directeur de la droite joignant $A(1\,;\,f(1))$ à $M(1{,}5\,;\,f(1{,}5))$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 1 },
@@ -3078,6 +3103,256 @@ On a $f(0+h)-f(0)=\lvert h \rvert$, donc le quotient vaut $\frac{\lvert h \rvert
 La rédaction B confond $\lvert h \rvert$ et le quotient $\frac{\lvert h \rvert}{h}$. La rédaction C n'étudie que le cas $h>0$ et ne peut donc pas conclure à la non-dérivabilité. La rédaction D confond la valeur de $f$ en $0$ avec le nombre dérivé : ici $f'(0)$ n'existe pas.
 
 > **Conclusion.** La bonne réponse est la proposition A : « Pour $h \neq 0$, $\dfrac{f(0+h)-f(0)}{h}=\dfrac{\lvert h \rvert}{h}$. Ce quotient vaut $1$ si $h>0$ et $-1$ si $h<0$ ; il ne tend donc pas vers un même nombre réel quand $h$ tend vers $0$. ».`,
+  ],
+  "1re-derivation-derivabilite-s1": [
+    r`**Étape 1 — Calculer $f(1)$ et $f(1+h)$.**
+On a $f(1) = 1^2 + 3 \times 1 = 4$. Pour $h > 0$, $1+h$ appartient à l'intervalle de définition et
+$$f(1+h) = (1+h)^2 + 3(1+h) = 1 + 2h + h^2 + 3 + 3h = 4 + 5h + h^2.$$
+
+**Étape 2 — Former le quotient et simplifier.**
+Pour $h > 0$,
+$$\frac{f(1+h) - f(1)}{h} = \frac{(4 + 5h + h^2) - 4}{h} = \frac{5h + h^2}{h} = 5 + h.$$
+
+**Étape 3 — Passer à la limite.**
+Quand $h$ tend vers $0$ par valeurs strictement positives, $5 + h$ tend vers $5$. Le quotient tend donc vers le nombre fini $5$ : $f'_d(1) = 5$. On vérifie que $f'(x) = 2x + 3$ donne bien $f'(1) = 5$.
+
+> **Conclusion.** La dérivée à droite vaut $f'_d(1) = \boxed{5}$.`,
+    r`**Étape 1 — Relire la définition.**
+$f$ est dérivable à droite en $a$ lorsque le quotient $\frac{f(a+h)-f(a)}{h}$, défini pour $h > 0$ assez petit, tend vers un nombre réel fini quand $h$ tend vers $0$ par valeurs strictement positives. Ce nombre est $f'_d(a)$.
+
+**Étape 2 — Identifier la bonne proposition.**
+La proposition A traduit exactement cette définition.
+
+**Étape 3 — Éliminer les autres propositions.**
+B décrit la dérivée à gauche ($h$ tend vers $0$ par valeurs négatives, ce qui suppose $f$ définie à gauche de $a$). C décrit une limite infinie, qui ne donne pas un nombre dérivé (penser à $\sqrt{x}$ en $0$). D est une condition nécessaire mais non suffisante : $\lvert x \rvert$ est continue en $0$ sans y être dérivable.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\lim_{h \to 0^+} \frac{f(a+h)-f(a)}{h}$ est un nombre réel fini. ».`,
+    r`**Étape 1 — Calculer $f(2)$ et $f(2+h)$.**
+On a $f(2) = \frac{1}{2}$. Pour $h < 0$ assez proche de $0$, on a $2 + h > 0$, donc $f(2+h) = \frac{1}{2+h}$.
+
+**Étape 2 — Former et simplifier le quotient.**
+Pour $h \neq 0$,
+$$\frac{f(2+h)-f(2)}{h} = \frac{1}{h}\left(\frac{1}{2+h} - \frac{1}{2}\right) = \frac{2 - (2+h)}{2h(2+h)} = \frac{-h}{2h(2+h)} = -\frac{1}{2(2+h)}.$$
+
+**Étape 3 — Calculer la limite à gauche.**
+Quand $h$ tend vers $0$ par valeurs négatives, $2(2+h)$ tend vers $4$, donc le quotient tend vers $-\frac{1}{4}$. Ainsi $f'_g(2) = -\frac{1}{4} = -0.25$.
+
+> **Conclusion.** Le nombre dérivé à gauche vaut $f'_g(2) = \boxed{-0.25}$.`,
+    r`**Étape 1 — Rappeler la définition de la dérivée à gauche.**
+$f'_g(a)$ est la limite du quotient $\frac{f(a+h)-f(a)}{h}$ quand $h$ tend vers $0$ par valeurs strictement négatives. Il faut donc que $f(a+h)$ soit défini pour tout $h < 0$ assez proche de $0$, autrement dit que $f$ soit définie sur un intervalle du type $]a-\alpha\,;\,a]$.
+
+**Étape 2 — Examiner le domaine de $f$.**
+Ici $f$ n'est définie que sur $[2\,;\,+\infty[$. Pour $h < 0$, le réel $2 + h$ est strictement inférieur à $2$ et n'appartient pas au domaine : le quotient $\frac{f(2+h)-f(2)}{h}$ n'existe pas.
+
+**Étape 3 — Conclure.**
+On ne peut pas faire tendre $h$ vers $0$ par valeurs négatives : $f$ n'admet pas de dérivée à gauche en $2$. Elle possède en revanche une dérivée à droite en $2$, égale à $4$.
+
+> **Conclusion.** La fonction $f$ n'admet pas de dérivée à gauche en $2$ : la réponse est « non ».`,
+    r`**Étape 1 — Calculer $f(a)$ et $f(a+h)$.**
+Pour $h > 0$ (donc $a + h \ge 0$), on a $f(a) = \frac{a}{a+1}$ et $f(a+h) = \frac{a+h}{a+h+1}$.
+
+**Étape 2 — Simplifier le quotient.**
+Pour $h \neq 0$,
+$$\frac{f(a+h)-f(a)}{h} = \frac{1}{h}\left(\frac{a+h}{a+h+1} - \frac{a}{a+1}\right) = \frac{(a+h)(a+1) - a(a+h+1)}{h(a+1)(a+h+1)}.$$
+Or $(a+h)(a+1) - a(a+h+1) = a^2 + a + ah + h - a^2 - ah - a = h$, donc le quotient vaut $\frac{1}{(a+1)(a+h+1)}$.
+
+**Étape 3 — Passer à la limite.**
+Quand $h$ tend vers $0$ par valeurs positives, $(a+1)(a+h+1)$ tend vers $(a+1)^2$, donc $f'_d(a) = \frac{1}{(a+1)^2}$.
+
+> **Conclusion.** Pour tout $a \ge 0$, $f'_d(a) = \boxed{1/(a+1)^2}$.`,
+    r`**Étape 1 — Rappeler le théorème.**
+Pour $f$ définie sur un intervalle ouvert contenant $a$ : $f$ est dérivable en $a$ si et seulement si $f$ est dérivable à droite et à gauche en $a$ et si $f'_g(a) = f'_d(a)$.
+
+**Étape 2 — Valider A, B et C.**
+Si $f$ est dérivable en $a$, les deux nombres dérivés latéraux existent et sont égaux : A est vraie. Deux limites finies mais différentes ne peuvent pas être égales : B est vraie. Si $f'_g(a) = f'_d(a)$, les deux nombres existent et sont égaux, donc $f$ est dérivable en $a$ : C est vraie.
+
+**Étape 3 — Réfuter D.**
+La continuité est nécessaire mais non suffisante : $f(x) = \lvert x \rvert$ est continue en $0$ avec $f'_g(0) = -1 \neq 1 = f'_d(0)$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est dérivable en $a$, alors $f'_g(a) = f'_d(a)$. », la proposition B : « Si $f'_g(a)$ et $f'_d(a)$ existent, sont finies et différentes, alors $f$ n'est pas dérivable en $a$. » et la proposition C : « Si $f'_g(a) = f'_d(a)$, alors $f$ est dérivable en $a$. ».`,
+    r`**Étape 1 — Vérifier la continuité en $0$.**
+On a $f(0) = 0^2 = 0$. Pour $x < 0$, $f(x) = x^2$ tend vers $0$ ; pour $x > 0$, $f(x) = 2x$ tend vers $0$. Les limites à gauche et à droite valent $f(0)$ : $f$ est continue en $0$, donc la proposition D est fausse.
+
+**Étape 2 — Calculer les nombres dérivés latéraux.**
+Pour $h < 0$, $\frac{f(h)-f(0)}{h} = \frac{h^2}{h} = h$, qui tend vers $0$ : $f'_g(0) = 0$.
+Pour $h > 0$, $\frac{f(h)-f(0)}{h} = \frac{2h}{h} = 2$, donc $f'_d(0) = 2$.
+
+**Étape 3 — Conclure.**
+Les deux limites existent et sont finies, mais $0 \neq 2$ : $f$ n'est pas dérivable en $0$. La proposition C est correcte ; A et B ne retiennent qu'un seul des deux nombres dérivés latéraux.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ n'est pas dérivable en $0$ car $f'_g(0) \neq f'_d(0)$. ».`,
+    r`**Étape 1 — Calculer $f(1)$ et vérifier la continuité.**
+On a $f(1) = 1^2 + 2 = 3$. Pour $h < 0$, $f(1+h) = (1+h)^2 + 2(1+h) = 3 + 4h + h^2$. Pour $h > 0$, $f(1+h) = 4(1+h) - 1 = 3 + 4h$. Dans les deux cas, $f(1+h)$ tend vers $3 = f(1)$ : $f$ est continue en $1$.
+
+**Étape 2 — Nombre dérivé à gauche.**
+Pour $h < 0$, $\frac{f(1+h)-f(1)}{h} = \frac{4h + h^2}{h} = 4 + h$, qui tend vers $4$. Donc $f'_g(1) = 4$.
+
+**Étape 3 — Nombre dérivé à droite.**
+Pour $h > 0$, $\frac{f(1+h)-f(1)}{h} = \frac{4h}{h} = 4$. Donc $f'_d(1) = 4$.
+
+**Étape 4 — Sommer.**
+$S = f'_g(1) + f'_d(1) = 4 + 4 = 8$. Les deux nombres dérivés latéraux sont égaux : $f$ est dérivable en $1$ et $f'(1) = 4$.
+
+> **Conclusion.** On obtient $S = \boxed{8}$.`,
+    r`**Étape 1 — Former le quotient à droite.**
+On a $f(0) = 0 + \sqrt{0} = 0$. Pour $h > 0$, $f(0+h) = h + \sqrt{h}$, donc
+$$\frac{f(0+h)-f(0)}{h} = \frac{h + \sqrt{h}}{h} = 1 + \frac{\sqrt{h}}{h} = 1 + \frac{1}{\sqrt{h}}.$$
+
+**Étape 2 — Calculer la limite.**
+Quand $h$ tend vers $0$ par valeurs positives, $\sqrt{h}$ tend vers $0$ par valeurs positives, donc $\frac{1}{\sqrt{h}}$ tend vers $+\infty$. Le quotient tend vers $+\infty$ : sa limite n'est pas un nombre réel fini, donc $f$ n'est pas dérivable en $0$ et $f'_d(0)$ n'existe pas. Comme $f$ n'est pas définie à gauche de $0$, on n'étudie que la limite à droite.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et B supposent une limite finie : fausses. D se trompe de signe : pour $h > 0$, le quotient est positif et tend vers $+\infty$. La proposition C est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ n'est pas dérivable en $0$, car le quotient $\frac{f(0+h)-f(0)}{h}$ tend vers $+\infty$ quand $h$ tend vers $0$ par valeurs positives. ».`,
+    r`**Étape 1 — Utiliser la continuité en $3$.**
+On a $f(3) = 9 - 6 + 5 = 8$. Pour $x > 3$, $f(x) = ax + b$ doit tendre vers $8$ quand $x$ tend vers $3$, sinon $f$ n'est pas continue en $3$ et donc pas dérivable. Ainsi $3a + b = 8$.
+
+**Étape 2 — Nombre dérivé à gauche en $3$.**
+Pour $h < 0$,
+$$f(3+h) = (3+h)^2 - 2(3+h) + 5 = 8 + 4h + h^2,$$
+donc $\frac{f(3+h)-f(3)}{h} = \frac{4h + h^2}{h} = 4 + h$, qui tend vers $4$ : $f'_g(3) = 4$.
+
+**Étape 3 — Nombre dérivé à droite en $3$.**
+Pour $h > 0$, en utilisant $3a + b = 8$ : $f(3+h) = a(3+h) + b = 8 + ah$, donc $\frac{f(3+h)-f(3)}{h} = \frac{ah}{h} = a$ : $f'_d(3) = a$.
+
+**Étape 4 — Égaler les nombres dérivés.**
+$f$ est dérivable en $3$ si et seulement si $a = 4$. Alors $3 \times 4 + b = 8$, soit $b = -4$. Vérification : $f(x) = 4x - 4$ pour $x > 3$, et $f'(3) = 4$ à gauche comme à droite.
+
+> **Conclusion.** Pour que $f$ soit dérivable en $3$, il faut $b = \boxed{-4}$.`,
+    r`**Étape 1 — Tester $f$ en $0$.**
+$f(0) = 1$ et, pour $h \neq 0$,
+$$\frac{f(h)-f(0)}{h} = \frac{\sqrt{1+h^2}-1}{h} = \frac{h^2}{h(\sqrt{1+h^2}+1)} = \frac{h}{\sqrt{1+h^2}+1}.$$
+Quand $h$ tend vers $0$, ce quotient tend vers $\frac{0}{2} = 0$, des deux côtés : $f$ est dérivable en $0$ avec $f'(0) = 0$. A est vraie.
+
+**Étape 2 — Tester $g$.**
+$g(0) = 0$ et $\frac{g(h)-g(0)}{h} = \frac{\lvert h \rvert}{h} + h$. Pour $h > 0$ cela vaut $1 + h$, de limite $1$ ; pour $h < 0$ cela vaut $-1 + h$, de limite $-1$. Les limites diffèrent : $g$ n'est pas dérivable en $0$. B est fausse.
+
+**Étape 3 — Tester $h$.**
+$h(0) = 0$ et, pour $h \neq 0$, $\frac{h(h)-h(0)}{h} = \frac{1}{1+\lvert h \rvert}$. Pour $h > 0$ cela vaut $\frac{1}{1+h}$, pour $h < 0$ cela vaut $\frac{1}{1-h}$ ; dans les deux cas la limite est $1$. $h$ est dérivable en $0$ avec $h'(0) = 1$. C est vraie.
+
+**Étape 4 — Tester $k$.**
+$k(0) = 0$ et $\frac{k(h)-k(0)}{h} = \frac{(h+1)\lvert h \rvert}{h}$. Pour $h > 0$ cela vaut $1 + h$, de limite $1$ ; pour $h < 0$ cela vaut $-(1+h)$, de limite $-1$. $k$ n'est pas dérivable en $0$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f(x) = \sqrt{x^2 + 1}$ » et la proposition C : « $h(x) = \dfrac{x}{1 + \lvert x \rvert}$ ».`,
+    r`**Étape 1 — Équation de la demi-tangente à gauche.**
+Elle passe par le point $(1\,;\,f(1)) = (1\,;\,2)$ et son coefficient directeur est $f'_g(1) = -3$. Son équation est donc
+$$y = -3(x - 1) + 2 = -3x + 5.$$
+Son ordonnée à l'origine est $5$.
+
+**Étape 2 — Équation de la demi-tangente à droite.**
+Elle passe par $(1\,;\,2)$ et son coefficient directeur est $f'_d(1) = 1$. Son équation est
+$$y = 1 \times (x - 1) + 2 = x + 1.$$
+Son ordonnée à l'origine est $1$.
+
+**Étape 3 — Sommer et interpréter.**
+La somme demandée vaut $5 + 1 = 6$. Comme $f'_g(1) \neq f'_d(1)$, $f$ n'est pas dérivable en $1$ : la courbe présente un point anguleux en $(1\,;\,2)$ et n'admet pas de tangente unique en ce point.
+
+> **Conclusion.** La somme des ordonnées à l'origine vaut $\boxed{6}$.`,
+    r`**Étape 1 — Former le quotient en $0$.**
+On a $f(0) = 0$. Pour $h \neq 0$,
+$$\frac{f(0+h)-f(0)}{h} = \frac{h\sin\!\left(\frac{1}{h}\right)}{h} = \sin\!\left(\frac{1}{h}\right).$$
+
+**Étape 2 — Montrer que ce quotient n'a pas de limite.**
+Pour $n \ge 0$, posons $h_n = \frac{1}{\frac{\pi}{2} + 2n\pi}$ ; alors $h_n$ tend vers $0$ et $\sin\!\left(\frac{1}{h_n}\right) = \sin\!\left(\frac{\pi}{2} + 2n\pi\right) = 1$. Posons $h'_n = \frac{1}{-\frac{\pi}{2} + 2n\pi}$ pour $n \ge 1$ ; alors $h'_n$ tend vers $0$ et $\sin\!\left(\frac{1}{h'_n}\right) = \sin\!\left(-\frac{\pi}{2} + 2n\pi\right) = -1$. Le quotient ne peut donc avoir aucune limite quand $h$ tend vers $0$ : ni $f'_d(0)$ ni $f'_g(0)$ n'existent.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et D supposent une limite finie : fausses. C est fausse : pour $x \neq 0$, $\lvert f(x) \rvert \le \lvert x \rvert$, donc $f(x)$ tend vers $0 = f(0)$ : $f$ est continue en $0$. Seule B est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ n'est pas dérivable en $0$ car le quotient $\frac{f(0+h)-f(0)}{h}$ vaut $\sin\!\left(\frac{1}{h}\right)$ et n'a pas de limite quand $h$ tend vers $0$. ».`,
+    r`**Étape 1 — Former le quotient en $0$.**
+On a $f(0) = 0$. Pour $h \neq 0$,
+$$\frac{f(0+h)-f(0)}{h} = \frac{h^2\sin\!\left(\frac{1}{h}\right) + 3h}{h} = h\sin\!\left(\frac{1}{h}\right) + 3.$$
+
+**Étape 2 — Encadrer le terme oscillant.**
+Pour tout $h \neq 0$, $\left\lvert \sin\!\left(\frac{1}{h}\right) \right\rvert \le 1$, donc
+$$\left\lvert h\sin\!\left(\frac{1}{h}\right) \right\rvert \le \lvert h \rvert.$$
+Comme $\lvert h \rvert$ tend vers $0$ quand $h$ tend vers $0$, le théorème d'encadrement donne $\lim_{h \to 0} h\sin\!\left(\frac{1}{h}\right) = 0$, que $h$ soit positif ou négatif.
+
+**Étape 3 — Conclure.**
+Le quotient tend vers $0 + 3 = 3$ quand $h$ tend vers $0$. Les limites à droite et à gauche existent, sont finies et égales à $3$ : $f$ est dérivable en $0$ et $f'(0) = 3$. Le facteur $h$ neutralise l'oscillation de $\sin(1/h)$.
+
+> **Conclusion.** La fonction $f$ est dérivable en $0$ et $f'(0) = \boxed{3}$.`,
+    r`**Étape 1 — Former le quotient.**
+On a $f_a(0) = 0 \times \lvert -a \rvert = 0$. Pour $h \neq 0$,
+$$\frac{f_a(0+h)-f_a(0)}{h} = \frac{h\lvert h-a \rvert}{h} = \lvert h-a \rvert.$$
+
+**Étape 2 — Étudier le signe de $h-a$ au voisinage de $0$.**
+Comme $a \neq 0$ :
+- si $a > 0$, pour $\lvert h \rvert < a$ on a $h - a < 0$, donc $\lvert h-a \rvert = a - h$, qui tend vers $a = \lvert a \rvert$ ;
+- si $a < 0$, pour $\lvert h \rvert < -a$ on a $h - a > 0$, donc $\lvert h-a \rvert = h - a$, qui tend vers $-a = \lvert a \rvert$.
+
+Dans les deux cas, la limite est $\lvert a \rvert$, que $h$ tende vers $0$ par valeurs positives ou négatives.
+
+**Étape 3 — Conclure.**
+Les deux limites latérales sont finies et égales à $\lvert a \rvert$ : $f_a$ est dérivable en $0$ et $f_a'(0) = \lvert a \rvert$.
+
+> **Conclusion.** Pour tout réel $a$ non nul, $f_a$ est dérivable en $0$ et $f_a'(0) = \boxed{\operatorname{abs}(a)}$ (c'est-à-dire $\lvert a \rvert$).`,
+    r`**Étape 1 — Simplifier sur $[0\,;\,+\infty[$.**
+Pour $x \ge 0$, $\lvert x \rvert = x$, donc $f(x) = \lvert x-1 \rvert + \lvert x-2 \rvert$. En discutant le signe de $x-1$ et $x-2$ :
+- si $0 \le x \le 1$ : $f(x) = (1-x) + (2-x) = 3 - 2x$, de pente $-2$ ;
+- si $1 \le x \le 2$ : $f(x) = (x-1) + (2-x) = 1$, de pente $0$ ;
+- si $x \ge 2$ : $f(x) = (x-1) + (x-2) = 2x - 3$, de pente $2$.
+
+**Étape 2 — Tester les jonctions.**
+Sur $]0\,;\,1[$, $]1\,;\,2[$ et $]2\,;\,+\infty[$, $f$ est affine donc dérivable. En $1$ : $f'_g(1) = -2$ et $f'_d(1) = 0$, limites différentes, donc $f$ n'est pas dérivable en $1$. En $2$ : $f'_g(2) = 0$ et $f'_d(2) = 2$, donc $f$ n'est pas dérivable en $2$. En $0$ : $f'_d(0) = -2$ ; pour $x \le 0$ proche de $0$, $f(x) = 3 + 2x$, donc $f'_g(0) = 2 \neq -2$ : $f$ n'est pas dérivable en $0$ non plus.
+
+**Étape 3 — Utiliser la parité.**
+$f(-x) = f(x)$ : la fonction est paire, donc elle n'est pas dérivable en $-1$ ni en $-2$. Elle l'est partout ailleurs. Il y a donc exactement $5$ points de non-dérivabilité : $-2$, $-1$, $0$, $1$ et $2$.
+
+> **Conclusion.** La fonction $f$ n'est pas dérivable en exactement $\boxed{5}$ points de $\mathbb{R}$.`,
+    r`**Étape 1 — Continuité en $0$.**
+$f(0) = 0^2 = 0$. Pour tout réel $x$, $f(x)$ vaut soit $x^2$, soit $0$ ; dans les deux cas $\lvert f(x) - f(0) \rvert = \lvert f(x) \rvert \le x^2$. Comme $x^2$ tend vers $0$ quand $x$ tend vers $0$, $f(x)$ tend vers $0 = f(0)$ : $f$ est continue en $0$. A est vraie.
+
+**Étape 2 — Dérivabilité en $0$.**
+Pour $h \neq 0$, le quotient $\frac{f(h)-f(0)}{h}$ vaut $h$ si $h$ est rationnel et $0$ si $h$ est irrationnel. Dans tous les cas, $\left\lvert \frac{f(h)-f(0)}{h} \right\rvert \le \lvert h \rvert$. Quand $h$ tend vers $0$, le quotient tend donc vers $0$, des deux côtés : $f'_g(0) = f'_d(0) = 0$. $f$ est dérivable en $0$ et $f'(0) = 0$. B est vraie.
+
+**Étape 3 — Réfuter C et D.**
+$f(1) = 1$. La suite $x_n = 1 + \frac{\sqrt{2}}{n}$ est irrationnelle et tend vers $1$, avec $f(x_n) = 0$, qui tend vers $0 \neq 1 = f(1)$. $f$ n'est pas continue en $1$, donc pas dérivable en $1$ : C est fausse. $f$ n'est pas continue sur $\mathbb{R}$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f$ est continue en $0$. » et la proposition B : « $f$ est dérivable en $0$ et $f'(0) = 0$. ».`,
+    r`**Étape 1 — Vérifier la continuité en $0$.**
+$f(0) = 0^2 + 0 = 0$. Pour $x < 0$, $f(x) = x^2 + x$ tend vers $0$ ; pour $x > 0$, $f(x) = ax^2 + bx$ tend vers $0$. $f$ est donc continue en $0$ quels que soient $a$ et $b$.
+
+**Étape 2 — Nombre dérivé à gauche.**
+Pour $h < 0$, $\frac{f(h)-f(0)}{h} = \frac{h^2 + h}{h} = h + 1$, qui tend vers $1$ quand $h$ tend vers $0^-$. Donc $f'_g(0) = 1$.
+
+**Étape 3 — Nombre dérivé à droite.**
+Pour $h > 0$, $\frac{f(h)-f(0)}{h} = \frac{ah^2 + bh}{h} = ah + b$, qui tend vers $b$ quand $h$ tend vers $0^+$. Donc $f'_d(0) = b$.
+
+**Étape 4 — Conclure.**
+D'après le théorème, $f$ est dérivable en $0$ si et seulement si $f'_g(0) = f'_d(0)$, soit $b = 1$ ; le coefficient $a$ n'intervient pas. Seul le couple $(5\,;\,1)$ vérifie $b = 1$. A donne $f'_d(0) = 0$, B donne $f'_d(0) = -1$ et C donne $f'_d(0) = 0$, tous différents de $1$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(a\,;\,b) = (5\,;\,1)$ ».`,
+    r`**Étape 1 — Question 1 : continuité en $1$.**
+On a $f_m(1) = 2 + m - 1 = m + 1$. Pour $x < 1$, $f_m(x) = 2x^2 + mx - 1$ tend vers $2 + m - 1 = m + 1$ ; pour $x > 1$, $f_m(x) = mx^2 + x$ tend vers $m + 1$. Les deux limites valent $f_m(1)$ : $f_m$ est continue en $1$ pour tout réel $m$.
+
+**Étape 2 — Question 2 : nombres dérivés latéraux.**
+Pour $h < 0$,
+$$f_m(1+h) = 2(1+h)^2 + m(1+h) - 1 = (m+1) + (4+m)h + 2h^2,$$
+donc $\frac{f_m(1+h)-f_m(1)}{h} = 4 + m + 2h$, qui tend vers $4 + m$ : $f'_{m,g}(1) = 4 + m$.
+Pour $h > 0$,
+$$f_m(1+h) = m(1+h)^2 + (1+h) = (m+1) + (2m+1)h + mh^2,$$
+donc le quotient vaut $2m + 1 + mh$, qui tend vers $2m + 1$ : $f'_{m,d}(1) = 2m + 1$.
+
+**Étape 3 — Question 3 : égalité des nombres dérivés.**
+$f_m$ est dérivable en $1$ si et seulement si $4 + m = 2m + 1$, c'est-à-dire $m = 3$. Pour $m = 3$, les deux nombres dérivés valent $7$ et $f_3'(1) = 7$.
+
+> **Conclusion.** La fonction $f_m$ est dérivable en $1$ pour $m = \boxed{3}$.`,
+    r`**Étape 1 — Continuité en $0$.**
+$f(0) = 0^2 + 0 + 1 = 1$. Pour $x < 0$, $f(x) = (x+1)^2$ tend vers $1$ ; pour $x > 0$, $f(x) = 1 + \sqrt{x}$ tend vers $1$. Donc $f(x)$ tend vers $1 = f(0)$ : $f$ est continue en $0$. A est vraie.
+
+**Étape 2 — Nombre dérivé à gauche.**
+Pour $h < 0$, $f(h) = h^2 + 2h + 1$, donc
+$$\frac{f(h)-f(0)}{h} = \frac{h^2 + 2h}{h} = h + 2,$$
+qui tend vers $2$ quand $h$ tend vers $0^-$. Ainsi $f'_g(0) = 2$. B est vraie.
+
+**Étape 3 — Quotient à droite.**
+Pour $h > 0$, $f(h) = 1 + \sqrt{h}$, donc
+$$\frac{f(h)-f(0)}{h} = \frac{1 + \sqrt{h} - 1}{h} = \frac{\sqrt{h}}{h} = \frac{1}{\sqrt{h}},$$
+qui tend vers $+\infty$ quand $h$ tend vers $0^+$. La limite à droite n'est pas finie : $f'_d(0)$ n'existe pas comme nombre réel et $f$ n'est pas dérivable en $0$. C est vraie ; D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f$ est continue en $0$. », la proposition B : « $f'_g(0) = 2$. » et la proposition C : « Pour $h > 0$, le quotient $\frac{f(h)-f(0)}{h}$ vaut $\frac{1}{\sqrt{h}}$ et tend vers $+\infty$, donc $f$ n'est pas dérivable en $0$. ».`,
   ],
   "1re-derivation-derivabilite-s2": [
     r`**Étape 1 — Relier le quotient aux coordonnées de $A$ et de $M$.**
