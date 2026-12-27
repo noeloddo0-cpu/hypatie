@@ -92,6 +92,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Déterminer $e^{2a}$ à partir de deux relations`, prompt: r`Deux réels $a$ et $b$ vérifient $e^{a}e^{b}=e^{7}$ et $e^{a-b}=e^{3}$. Déterminer l'exposant $n$ tel que $e^{2a}=e^{n}$.`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 6 },
     { title: r`Synthèse sur les propriétés algébriques`, prompt: r`Parmi les égalités suivantes, lesquelles sont vraies pour tous réels $a$, $b$ et $x$ ?`, type: "multi", options: [r`$e^{a+b}=e^{a}e^{b}$`, r`$e^{a-b}=\dfrac{e^{a}}{e^{b}}$`, r`$e^{-a}=\dfrac{1}{e^{a}}$`, r`$e^{2x}=2e^{x}$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
+  "1re-exponentielle-nombre-e-s3": [
+    { title: r`Résoudre une équation exponentielle simple`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{3x} = \mathrm{e}^{x+8}$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
+    { title: r`Inéquation exponentielle à une étape`, prompt: r`Résoudre dans $\mathbb{R}$ l'inéquation $\mathrm{e}^{x} \ge \mathrm{e}^{4}$. Quelle est la borne inférieure de l'ensemble des solutions ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
+    { title: r`Comparer des exponentielles de même base`, prompt: r`Parmi les nombres suivants, lequel est le plus petit ?`, type: "qcm", options: [r`$\mathrm{e}^{0}$`, r`$\mathrm{e}^{-1}$`, r`$\mathrm{e}^{0.5}$`, r`$\mathrm{e}^{1}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Équation avec exposant nul`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{2x-5} = 1$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 1 },
+    { title: r`Équivalence exponentielle et inégalité`, prompt: r`Pour quels réels $x$ a-t-on $\mathrm{e}^{x} > 1$ ?`, type: "qcm", options: [r`$x > 1$`, r`$x \ge 0$`, r`$x > 0$`, r`$x < 0$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Inéquation avec exposant négatif`, prompt: r`Résoudre dans $\mathbb{R}$ l'inéquation $\mathrm{e}^{-2x+3} \le 1$. On donnera la borne inférieure de l'ensemble des solutions.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 2 },
+    { title: r`Équation du second degré en exposant`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{x^2-2x} = \mathrm{e}^{3x-6}$. Quelle est la plus petite solution ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Inéquation produit dans l'exposant`, prompt: r`Résoudre dans $\mathbb{R}$ l'inéquation $\mathrm{e}^{(x-2)(x+3)} \ge 1$. L'ensemble des solutions est :`, type: "qcm", options: [r`$[-3\,;\,2]$`, r`$[-2\,;\,3]$`, r`$]-\infty\,;\,-2] \cup [3\,;\,+\infty[$`, r`$]-\infty\,;\,-3] \cup [2\,;\,+\infty[$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Encadrement d'une exponentielle`, prompt: r`Déterminer l'ensemble des réels $x$ tels que $1 < \mathrm{e}^{x} \le \mathrm{e}^{3}$.`, type: "qcm", options: [r`$]0\,;\,3]$`, r`$[0\,;\,3[$`, r`$]1\,;\,3]$`, r`$]0\,;\,3[$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Vrai ou faux sur la stricte croissance`, prompt: r`Un élève affirme : « La stricte croissance de la fonction exponentielle permet d'affirmer directement que $2\mathrm{e}^{3} > \mathrm{e}^{3}$. » Cette affirmation est-elle vraie ou fausse ? Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Équation avec binôme dans l'exposant`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{x^2} = \mathrm{e}^{5x-6}$. Quel est le plus grand des nombres $x$ solutions ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Inéquation avec deux exponentielles`, prompt: r`Résoudre dans $\mathbb{R}$ l'inéquation $\mathrm{e}^{2x+1} < \mathrm{e}^{4x-7}$. Quel est le plus petit entier relatif solution ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Ensemble des solutions d'une inéquation`, prompt: r`Résoudre dans $\mathbb{R}$ l'inéquation $\mathrm{e}^{1-3x} \ge \mathrm{e}^{x+9}$. L'ensemble des solutions est :`, type: "qcm", options: [r`$[-2\,;\,+\infty[$`, r`$]-\infty\,;\,-2]$`, r`$]-\infty\,;\,2]$`, r`$[2\,;\,+\infty[$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Produit d'exponentielles à comparer`, prompt: r`Résoudre dans $\mathbb{R}$ l'inéquation $\mathrm{e}^{x}\times \mathrm{e}^{2-x^2} \ge 1$. L'ensemble des solutions est :`, type: "qcm", options: [r`$]-\infty\,;\,-1] \cup [2\,;\,+\infty[$`, r`$[-2\,;\,1]$`, r`$[-1\,;\,2]$`, r`$[1\,;\,2]$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Inéquation avec exposant constant`, prompt: r`Résoudre dans $\mathbb{R}$ l'inéquation $\mathrm{e}^{x} \ge \mathrm{e}^{2}$. L'ensemble des solutions est :`, type: "qcm", options: [r`$]-\infty\,;\,2]$`, r`$[0\,;\,+\infty[$`, r`$[1\,;\,+\infty[$`, r`$[2\,;\,+\infty[$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Injection de l'exponentielle`, prompt: r`Pour quels réels $x$ a-t-on $\mathrm{e}^{x^2+1} = \mathrm{e}^{2x}$ ? L'ensemble des solutions est :`, type: "qcm", options: [r`$\{-1\,;\,1\}$`, r`$\{1\}$`, r`$\{0\,;\,1\}$`, r`$\varnothing$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Égalité d'exponentielles et identité remarquable`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{x^2-4x} = \mathrm{e}^{-4}$. L'ensemble des solutions est :`, type: "qcm", options: [r`$\{-2\,;\,2\}$`, r`$\{0\,;\,4\}$`, r`$\{2\}$`, r`$\varnothing$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Équation exponentielle sans solution`, prompt: r`Soit $a$ un réel tel que $\mathrm{e}^{a} = \mathrm{e}^{a+1}$. Que peut-on dire de $a$ ? Répondre par une courte expression, par exemple « aucune solution », « $a = 0$ » ou « $a = 1$ ».`, type: "short", answer: { type: "short", accepted: ["aucune solution", "impossible", "il n'existe pas"] }, difficulty: 5 },
+    { title: r`Problème de seuil avec inéquation exponentielle`, prompt: r`Une grandeur modélisée par $f(t) = \mathrm{e}^{2t-3}$ doit rester supérieure ou égale à $1$. Pour quelles valeurs de $t$ est-ce le cas ?`, type: "qcm", options: [r`$[\tfrac{3}{2}\,;\,+\infty[$`, r`$]-\infty\,;\,\tfrac{3}{2}]$`, r`$[3\,;\,+\infty[$`, r`$[\tfrac{2}{3}\,;\,+\infty[$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Bilan de la stricte croissance`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies pour tous réels $a$ et $b$ ?`, type: "multi", options: [r`$\mathrm{e}^{a} = \mathrm{e}^{b} \iff a = b$`, r`$\mathrm{e}^{a} < \mathrm{e}^{b} \iff a < b$`, r`$\mathrm{e}^{a} \ge 1 \iff a \ge 0$`, r`$\mathrm{e}^{a} > 0 \iff a > 0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
   "tle-exponentielle-p3-s0": [
     { title: r`Dérivée de la fonction exponentielle`, prompt: r`Soit $f$ la fonction exponentielle, définie sur $\mathbb{R}$ par $f(x)=e^x$. Sa dérivée $f'$ vérifie :`, type: "qcm", options: [r`$f'(x)=e^{x-1}$ pour tout $x\in\mathbb{R}$ et $f'(0)=0$`, r`$f'(x)=x e^{x-1}$`, r`$f'(x)=e^x$`, r`$f'(x)=e^x-1$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Dérivée de $e^{2x}$ en $0$`, prompt: r`Soit $f(x)=e^{2x}$. Que vaut $f'(0)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
@@ -135,6 +157,72 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Minimum de $x\mapsto e^x-2x$`, prompt: r`Vrai ou faux : la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=e^x-2x$ admet un minimum sur $\mathbb{R}$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 5 },
     { title: r`Minimum de $e^{2x}-2e^x$`, prompt: r`Soit $f(x)=e^{2x}-2e^x$. Que vaut le minimum de $f$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 6 },
     { title: r`Synthèse sur les variations`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`La fonction $x\mapsto x e^{-x}$ est strictement croissante sur $\mathbb{R}$.`, r`La fonction $x\mapsto(x-1)e^x$ est croissante sur $[0\,;\,+\infty[$.`, r`Pour tout réel $x$, $e^{2x}=e^x\times e^x$.`, r`L'équation $e^{2x}-e^x-2=0$ admet une unique solution réelle.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 6 },
+  ],
+  "1re-exponentielle-derivee-ax-s0": [
+    { title: r`Dérivée de $f(x)=\mathrm{e}^{5x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{5x}$. Calculer $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "5*exp(5*x)", variable: "x" }, difficulty: 1 },
+    { title: r`Dérivée de $x \mapsto \mathrm{e}^{-4x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-4x}$. Quelle est l'expression de $f'(x)$ ?`, type: "qcm", options: [r`$4\,\mathrm{e}^{-4x}$`, r`$-4\,\mathrm{e}^{-4x}$`, r`$-\mathrm{e}^{-4x}$`, r`$\mathrm{e}^{-4x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Nombre dérivé en $0$ de $g(t)=4\,\mathrm{e}^{3t}$`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(t)=4\,\mathrm{e}^{3t}$. Calculer $g'(0)$.`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 1 },
+    { title: r`Variation de $x \mapsto \mathrm{e}^{-7x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-7x}$. La fonction $f$ est-elle croissante ou décroissante sur $\mathbb{R}$ ? Répondre par « croissante » ou par « décroissante ».`, type: "short", answer: { type: "short", accepted: ["décroissante"] }, difficulty: 1 },
+    { title: r`Dérivée de $g(t)=-2\,\mathrm{e}^{-5t}$`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(t)=-2\,\mathrm{e}^{-5t}$. Calculer $g'(t)$.`, type: "expression", answer: { type: "expression", expected: "10*exp(-5*t)", variable: "t" }, difficulty: 2 },
+    { title: r`Dérivée de $x \mapsto \mathrm{e}^{3x/4}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{3x/4}$. Quelle est l'expression de $f'(x)$ ?`, type: "qcm", options: [r`$\dfrac{4}{3}\,\mathrm{e}^{3x/4}$`, r`$3\,\mathrm{e}^{3x/4}$`, r`$\dfrac{3}{4}\,\mathrm{e}^{3x/4}$`, r`$-\dfrac{3}{4}\,\mathrm{e}^{3x/4}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Nombre dérivé en $0$ de $f(x)=2\,\mathrm{e}^{-3x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=2\,\mathrm{e}^{-3x}$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: -6 }, difficulty: 2 },
+    { title: r`Vrai ou faux sur la dérivée de $\mathrm{e}^{2x+1}$`, prompt: r`Vrai ou faux : la dérivée de la fonction $x\mapsto \mathrm{e}^{2x+1}$ est la fonction $x\mapsto 2\,\mathrm{e}^{2x}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Justification de la formule pour $a$ entier naturel`, prompt: r`Soit $n$ un entier naturel non nul et $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{nx}$. On écrit $f(x)=\big(\mathrm{e}^{x}\big)^{n}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f'(x)=\mathrm{e}^{nx}$ car la dérivée de $\mathrm{e}^{u}$ est $\mathrm{e}^{u}$.`, r`En dérivant $n$ facteurs égaux à $\mathrm{e}^{x}$, on obtient $f'(x)=n\,\mathrm{e}^{x}\big(\mathrm{e}^{x}\big)^{n-1}$.`, r`$n\,\mathrm{e}^{x}\big(\mathrm{e}^{x}\big)^{n-1}=n\,\mathrm{e}^{nx}$ pour tout réel $x$.`, r`Pour tout réel $x$, $f'(x)=n\,\mathrm{e}^{nx}$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 3 },
+    { title: r`Nombre dérivé en $0$ d'une différence d'exponentielles`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}-3\,\mathrm{e}^{-x}$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Dérivée de $3\,\mathrm{e}^{2x+1}-\mathrm{e}^{-4x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=3\,\mathrm{e}^{2x+1}-\mathrm{e}^{-4x}$. Calculer $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "6*exp(2*x+1)+4*exp(-4*x)", variable: "x" }, difficulty: 3 },
+    { title: r`Reconnaître une dérivée correcte parmi quatre`, prompt: r`Pour chacune des fonctions suivantes, une dérivée est proposée. Pour quelle fonction la dérivée proposée est-elle correcte ?`, type: "qcm", options: [r`$f(x)=\mathrm{e}^{5x-1}$ et $f'(x)=5\,\mathrm{e}^{5x-1}$`, r`$f(x)=4\,\mathrm{e}^{2x}$ et $f'(x)=4\,\mathrm{e}^{2x}$`, r`$f(x)=\mathrm{e}^{-3x}$ et $f'(x)=3\,\mathrm{e}^{-3x}$`, r`$f(x)=\mathrm{e}^{7x}$ et $f'(x)=7x\,\mathrm{e}^{7x}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Simplifier une expression avant de dériver`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\dfrac{\mathrm{e}^{5x}\,\mathrm{e}^{-2x}}{\mathrm{e}^{4x}}$. Montrer que $f$ s'écrit sous la forme $x\mapsto \mathrm{e}^{ax}$ pour un réel $a$ à préciser, puis calculer $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "-exp(-x)", variable: "x" }, difficulty: 4 },
+    { title: r`Retrouver $a$ et $b$ à partir de deux valeurs`, prompt: r`Soit $a$ et $b$ deux nombres réels et $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{ax+b}$. On sait que $f(0)=\mathrm{e}^{2}$ et que $f'(0)=-2\,\mathrm{e}^{2}$. Calculer $f'(1)$.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 4 },
+    { title: r`Tangente en $0$ coupant l'axe des abscisses en $1/3$`, prompt: r`Soit $a$ un réel non nul et $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{ax}$. La tangente à la courbe de $f$ au point d'abscisse $0$ coupe l'axe des abscisses au point d'abscisse $\dfrac{1}{3}$. Que vaut $f'(0)$ ?`, type: "qcm", options: [r`$-\dfrac{1}{3}$`, r`$-3$`, r`$\dfrac{1}{3}$`, r`$-1$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Signe de la dérivée et variations de $x \mapsto \mathrm{e}^{ax}$`, prompt: r`Soit $a$ un réel non nul et $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{ax}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $a>0$, alors $f$ est strictement croissante sur $\mathbb{R}$.`, r`Si $a<0$, alors $f$ est strictement décroissante sur $\mathbb{R}$.`, r`Pour tout réel $x$, $f'(x)$ a le même signe que $x$.`, r`Si $a<0$, alors $f'(x)<0$ pour tout réel $x$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Aire du triangle formé par une tangente et les axes`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-4x}$ et $T$ la tangente à la courbe de $f$ au point d'abscisse $0$. La droite $T$ coupe l'axe des ordonnées en $B$ et l'axe des abscisses en $A$. Le point $O$ est l'origine du repère. Calculer l'aire du triangle $OAB$.`, type: "numeric", answer: { type: "numeric", value: 0.125 }, difficulty: 5 },
+    { title: r`Développer avant de dériver une somme d'exponentielles`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\left(\mathrm{e}^{2x}+\mathrm{e}^{-2x}\right)^{2}$. Développer $f(x)$ à l'aide des règles de calcul sur les exponentielles, puis calculer $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "4*exp(4*x)-4*exp(-4*x)", variable: "x" }, difficulty: 5 },
+    { title: r`Tangente et étude d'une combinaison d'exponentielles`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}-2\,\mathrm{e}^{-x}$. On note $T$ la tangente à la courbe de $f$ au point d'abscisse $0$. 1. Calculer $f'(x)$ puis $f'(0)$. 2. Déterminer $f(0)$ et une équation de $T$. 3. La droite $T$ coupe l'axe des abscisses au point d'abscisse $x_0$. Calculer $x_0$.`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 6 },
+    { title: r`Dérivée d'une fonction de la forme $1/\mathrm{e}^{3x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\dfrac{1}{\mathrm{e}^{3x}}$. En écrivant $f(x)$ sous la forme $\mathrm{e}^{ax}$, quelle est l'expression de $f'(x)$ ?`, type: "qcm", options: [r`$\dfrac{3}{\mathrm{e}^{3x}}$`, r`$-\dfrac{1}{\mathrm{e}^{3x}}$`, r`$\dfrac{1}{3\,\mathrm{e}^{3x}}$`, r`$-\dfrac{3}{\mathrm{e}^{3x}}$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+  ],
+  "1re-exponentielle-derivee-ax-s1": [
+    { title: r`Sens de variation d'une exponentielle de coefficient négatif`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-4x}$. La fonction $f$ est :`, type: "qcm", options: [r`strictement croissante sur $\mathbb{R}$`, r`strictement décroissante sur $\mathbb{R}$`, r`constante égale à $1$ sur $\mathbb{R}$`, r`décroissante sur $[0\,;\,+\infty[$ seulement`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Pente de la tangente à l'origine`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-3x}$. Quel est le coefficient directeur de la tangente à la courbe de $f$ au point d'abscisse $0$ ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 1 },
+    { title: r`Équation de la tangente à l'origine pour un coefficient négatif`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-2x}$. La tangente à la courbe de $f$ au point d'abscisse $0$ a pour équation :`, type: "qcm", options: [r`$y=1-2x$`, r`$y=-2x$`, r`$y=1+2x$`, r`$y=-2x+2$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Cas du coefficient nul`, prompt: r`Vrai ou faux : la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{0x}$ est strictement croissante sur $\mathbb{R}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Analyse des variations pour un coefficient strictement négatif`, prompt: r`Soit $a=-\frac{1}{2}$ et $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{ax}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f'(x)=-\frac{1}{2}\mathrm{e}^{-x/2}$ pour tout réel $x$.`, r`$f$ est strictement décroissante sur $\mathbb{R}$.`, r`$f'(x)<0$ pour tout réel $x$.`, r`La courbe de $f$ traverse l'axe des abscisses au point d'abscisse $0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Tangente à l'origine pour une somme avec une fonction affine`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}+3x$. Quel est le coefficient directeur de la tangente à la courbe de $f$ au point d'abscisse $0$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 2 },
+    { title: r`Dérivée d'un produit par une exponentielle`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x\,\mathrm{e}^{3x}$. Donner l'expression de $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "(3*x+1)*exp(3*x)", variable: "x" }, difficulty: 2 },
+    { title: r`Intervalle de croissance d'un produit affine-exponentiel`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x+2)\mathrm{e}^{-x}$. Sur quel intervalle $f$ est-elle strictement croissante ?`, type: "qcm", options: [r`$]-\infty\,;\,-2]$`, r`$[0\,;\,+\infty[$`, r`$\mathbb{R}$`, r`$]-\infty\,;\,-1]$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Tangente passant par l'origine`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}$. Pour quel réel $x_0$ la tangente à la courbe de $f$ au point d'abscisse $x_0$ passe-t-elle par l'origine du repère ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 3 },
+    { title: r`Comportement asymptotique d'une exponentielle décroissante`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-5x}$. Après avoir justifié son sens de variation sur $\mathbb{R}$, déterminer $\lim_{x\to+\infty} f(x)$.`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 3 },
+    { title: r`Dérivée d'un quotient de deux exponentielles`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\dfrac{\mathrm{e}^{2x}-1}{\mathrm{e}^{2x}+1}$. Justifier que $f$ est dérivable sur $\mathbb{R}$, puis donner l'expression de $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "4*exp(2*x)/(exp(2*x)+1)^2", variable: "x" }, difficulty: 3 },
+    { title: r`Comparaison de la vitesse de décroissance vers zéro`, prompt: r`On considère les quatre fonctions définies sur $\mathbb{R}$ par $f_1(x)=\mathrm{e}^{-0{,}25x}$, $f_2(x)=\mathrm{e}^{-0{,}5x}$, $f_3(x)=\mathrm{e}^{-4x}$ et $f_4(x)=\mathrm{e}^{-x}$. Quand $x$ tend vers $+\infty$, laquelle de leurs courbes se rapproche le plus rapidement de l'axe des abscisses ?`, type: "qcm", options: [r`La courbe de $f_1$`, r`La courbe de $f_2$`, r`La courbe de $f_3$`, r`La courbe de $f_4$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Tableau de variations d'un produit quadratique-exponentiel`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x^2+3x+1)\mathrm{e}^{-x}$. Parmi les propositions suivantes, laquelle décrit correctement les variations de $f$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$f$ est strictement croissante sur $\mathbb{R}$.`, r`$f$ est strictement décroissante sur $\mathbb{R}$.`, r`$f$ est strictement décroissante sur $[-2\,;\,1]$ et strictement croissante sur $]-\infty\,;\,-2]$ et sur $[1\,;\,+\infty[$.`, r`$f$ est strictement croissante sur $[-2\,;\,1]$ et strictement décroissante sur $]-\infty\,;\,-2]$ et sur $[1\,;\,+\infty[$.`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Somme des abscisses des tangentes horizontales`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(2x^2-3x)\mathrm{e}^{-x}$. La courbe de $f$ admet deux tangentes horizontales. Quelle est la somme des abscisses de leurs points de contact ?`, type: "numeric", answer: { type: "numeric", value: 3.5 }, difficulty: 4 },
+    { title: r`Existence d'une tangente de pente donnée`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x+2)\mathrm{e}^{-x}$. Existe-t-il un réel $x$ tel que la tangente à la courbe de $f$ au point d'abscisse $x$ soit parallèle à la droite d'équation $y=-2x$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
+    { title: r`Deux tangentes perpendiculaires en zéro`, prompt: r`Dans un repère orthonormé, on considère les courbes $\mathcal{C}_a$ et $\mathcal{C}_b$ d'équations respectives $y=\mathrm{e}^{ax}$ et $y=\mathrm{e}^{bx}$, où $a$ et $b$ sont deux réels non nuls. La tangente à $\mathcal{C}_b$ au point d'abscisse $0$ passe par le point de coordonnées $(2\,;\,0)$, et les tangentes à $\mathcal{C}_a$ et $\mathcal{C}_b$ au point d'abscisse $0$ sont perpendiculaires. Que vaut $a+b$ ?`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 4 },
+    { title: r`Condition sur un paramètre pour la stricte croissance`, prompt: r`Pour tout réel $m$, on pose $f_m(x)=\mathrm{e}^{2x}-m\mathrm{e}^{x}$ pour $x\in\mathbb{R}$. À quelle condition sur $m$ la fonction $f_m$ est-elle strictement croissante sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$m<0$`, r`$m\le 0$`, r`$m\ge 0$`, r`$0\le m\le 2$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Étude complète d'un produit affine-exponentiel`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x+1)\mathrm{e}^{-2x}$. On note $\mathcal{C}$ sa courbe dans un repère orthonormé. 1. Justifier que $f$ est dérivable sur $\mathbb{R}$ et calculer $f'(x)$. 2. Dresser le tableau de variations de $f$ sur $\mathbb{R}$. 3. Déterminer une équation de la tangente à $\mathcal{C}$ au point d'abscisse $0$. 4. Déterminer la valeur exacte du maximum de $f$ sur $\mathbb{R}$.`, type: "expression", answer: { type: "expression", expected: "e/2", variable: "x" }, difficulty: 5 },
+    { title: r`Synthèse sur une fonction affine multipliée par une exponentielle`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x-2)\mathrm{e}^{-x}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $x$, $f'(x)=(3-x)\mathrm{e}^{-x}$.`, r`$f$ est strictement croissante sur $]-\infty\,;\,3]$ et strictement décroissante sur $[3\,;\,+\infty[$.`, r`La tangente à la courbe de $f$ au point d'abscisse $0$ a pour équation $y=3x+2$.`, r`Le maximum de $f$ sur $\mathbb{R}$ vaut $\mathrm{e}^{-3}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Étude synthétique d'un produit quadratique-exponentiel`, prompt: r`Soit $h$ la fonction définie sur $\mathbb{R}$ par $h(x)=(x^2-3x+3)\mathrm{e}^{-x}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $x$, $h'(x)=-(x-2)(x-3)\mathrm{e}^{-x}$.`, r`$h$ est strictement croissante sur $[2\,;\,+\infty[$.`, r`$h$ admet un minimum local au point d'abscisse $3$.`, r`La tangente à la courbe de $h$ au point d'abscisse $0$ a pour équation $y=3-6x$.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 6 },
+  ],
+  "1re-exponentielle-derivee-ax-s3": [
+    { title: r`Dérivée de $\mathrm{e}^{-3x}$ en $0$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-3x}$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 1 },
+    { title: r`Dérivée d'une somme de deux exponentielles`, prompt: r`Quelle est la fonction dérivée de $g(x)=\mathrm{e}^{5x}-\mathrm{e}^{-2x}$ définie sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$5\,\mathrm{e}^{5x}-2\,\mathrm{e}^{-2x}$`, r`$\mathrm{e}^{5x}+\mathrm{e}^{-2x}$`, r`$5\,\mathrm{e}^{5x}+2\,\mathrm{e}^{-2x}$`, r`$5\,\mathrm{e}^{5x}-2\,\mathrm{e}^{2x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Dérivée de $x\,\mathrm{e}^{x}$`, prompt: r`Donner l'expression de la dérivée de la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x\,\mathrm{e}^{x}$.`, type: "expression", answer: { type: "expression", expected: "(x+1)*e^x", variable: "x" }, difficulty: 1 },
+    { title: r`Vrai ou faux sur la dérivée de $\mathrm{e}^{2x}$`, prompt: r`Vrai ou faux : la dérivée de la fonction $x\mapsto \mathrm{e}^{2x}$ est $x\mapsto 2x\,\mathrm{e}^{2x}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Minimum de $\mathrm{e}^{2x}-4\,\mathrm{e}^{x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}-4\,\mathrm{e}^{x}$. Quelle est la valeur de son minimum sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 2 },
+    { title: r`Dérivée d'un quotient d'exponentielles`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x)=\dfrac{\mathrm{e}^{x}}{\mathrm{e}^{x}+1}$. Quelle est l'expression de $g'(x)$ ?`, type: "qcm", options: [r`$\dfrac{\mathrm{e}^{x}}{\left(\mathrm{e}^{x}+1\right)^{2}}$`, r`$\dfrac{1}{\left(\mathrm{e}^{x}+1\right)^{2}}$`, r`$\dfrac{\mathrm{e}^{2x}}{\left(\mathrm{e}^{x}+1\right)^{2}}$`, r`$\dfrac{\mathrm{e}^{x}}{\mathrm{e}^{x}+1}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Dérivée de $(2-x)\mathrm{e}^{x}$`, prompt: r`Donner l'expression de la dérivée de la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=(2-x)\,\mathrm{e}^{x}$.`, type: "expression", answer: { type: "expression", expected: "(1-x)*e^x", variable: "x" }, difficulty: 2 },
+    { title: r`Signe de la dérivée de $\mathrm{e}^{-3x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{-3x}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f'(x)=-3\,\mathrm{e}^{-3x}$ pour tout réel $x$.`, r`$f'(x)=3\,\mathrm{e}^{-3x}$ pour tout réel $x$.`, r`Pour tout réel $x$, $f'(x)<0$.`, r`$f$ est strictement croissante sur $\mathbb{R}$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Abscisse du maximum de $(x+2)\mathrm{e}^{-x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x+2)\,\mathrm{e}^{-x}$. En quelle valeur de $x$ la fonction $f$ atteint-elle son maximum ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 3 },
+    { title: r`Variations de $\mathrm{e}^{2x}-\mathrm{e}^{-2x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}-\mathrm{e}^{-2x}$. Quelle est l'affirmation correcte sur les variations de $f$ ?`, type: "qcm", options: [r`$f$ est strictement décroissante sur $\mathbb{R}$.`, r`$f$ est strictement croissante sur $\mathbb{R}$.`, r`$f$ est décroissante sur $]-\infty\,;\,0]$ et croissante sur $[0\,;\,+\infty[$.`, r`$f$ est croissante sur $]-\infty\,;\,0]$ et décroissante sur $[0\,;\,+\infty[$.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Maximum de $\mathrm{e}^{2x}-2\,\mathrm{e}^{4x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}-2\,\mathrm{e}^{4x}$. Quelle est la valeur de son maximum sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.125 }, difficulty: 3 },
+    { title: r`Dérivées strictement positives sur $\mathbb{R}$`, prompt: r`Parmi les fonctions suivantes, lesquelles ont une dérivée strictement positive sur $\mathbb{R}$ ?`, type: "multi", options: [r`$x\mapsto x+\mathrm{e}^{2x}$`, r`$x\mapsto \mathrm{e}^{3x}$`, r`$x\mapsto x-\mathrm{e}^{-x}$`, r`$x\mapsto \mathrm{e}^{2x}-x$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Variations de $(x^2-3)\mathrm{e}^{x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x^2-3)\,\mathrm{e}^{x}$. Quelle est l'affirmation correcte sur les variations de $f$ ?`, type: "qcm", options: [r`$f$ est croissante sur $]-\infty\,;\,-3]$, décroissante sur $[-3\,;\,1]$ et croissante sur $[1\,;\,+\infty[$.`, r`$f$ est décroissante sur $]-\infty\,;\,-3]$, croissante sur $[-3\,;\,1]$ et décroissante sur $[1\,;\,+\infty[$.`, r`$f$ est croissante sur $]-\infty\,;\,1]$ et décroissante sur $[1\,;\,+\infty[$.`, r`$f$ est strictement croissante sur $\mathbb{R}$.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Maximum du quotient $\mathrm{e}^{x}/(\mathrm{e}^{2x}+1)$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\dfrac{\mathrm{e}^{x}}{\mathrm{e}^{2x}+1}$. Quelle est la valeur de son maximum sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 4 },
+    { title: r`Paramètre $a$ pour un minimum égal à $-9$`, prompt: r`Soit $a$ un réel strictement positif. La fonction $f_a$ définie sur $\mathbb{R}$ par $f_a(x)=\mathrm{e}^{2x}-a\,\mathrm{e}^{x}$ admet un minimum sur $\mathbb{R}$. Quelle est la valeur de $a$ pour laquelle ce minimum vaut $-9$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
+    { title: r`Dérivée du quotient $\mathrm{e}^{x}/(\mathrm{e}^{x}-1)$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}\setminus\{0\}$ par $f(x)=\dfrac{\mathrm{e}^{x}}{\mathrm{e}^{x}-1}$. Donner l'expression de $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "-e^x/(e^x-1)^2", variable: "x" }, difficulty: 4 },
+    { title: r`Sens de variation de $\mathrm{e}^{2x}-2x\,\mathrm{e}^{x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}-2x\,\mathrm{e}^{x}$. Quelle est l'affirmation correcte sur les variations de $f$ ?`, type: "qcm", options: [r`$f$ est strictement croissante sur $\mathbb{R}$.`, r`$f$ est strictement décroissante sur $\mathbb{R}$.`, r`$f$ est décroissante sur $]-\infty\,;\,0]$ et croissante sur $[0\,;\,+\infty[$.`, r`$f$ est croissante sur $]-\infty\,;\,0]$ et décroissante sur $[0\,;\,+\infty[$.`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Minimum de $\mathrm{e}^{2x}-\mathrm{e}^{x}+\mathrm{e}^{-x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}-\mathrm{e}^{x}+\mathrm{e}^{-x}$. Quelle est la valeur de son minimum sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 5 },
+    { title: r`Étude complète de $(x+1)^2\mathrm{e}^{x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x+1)^{2}\mathrm{e}^{x}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f'(x)=(x+1)(x+3)\mathrm{e}^{x}$ pour tout réel $x$.`, r`$f$ est strictement croissante sur $[-3\,;\,-1]$.`, r`$f$ admet un maximum local en $x=-3$.`, r`$f'(x)=(x+1)^{2}\mathrm{e}^{x}$ pour tout réel $x$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
+    { title: r`Résolution de $f(x)=2$ pour $(x^2-2x+2)\mathrm{e}^{-x}$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=(x^{2}-2x+2)\mathrm{e}^{-x}$. Après avoir justifié que $f$ est strictement décroissante sur $\mathbb{R}$, résoudre l'équation $f(x)=2$. Quelle est la solution de cette équation ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 6 },
   ],
   "tle-exponentielle-p6-s0": [
     { title: r`Équivalence $e^A=e^B$`, prompt: r`Pour tous réels $A$ et $B$, $e^A=e^B$ équivaut à :`, type: "qcm", options: [r`$A=B$`, r`$A+B=0$`, r`$A=e^B$`, r`$A=-B$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
@@ -1371,6 +1459,225 @@ Les égalités vraies sont celles des propositions A, B et C.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « $e^{a+b}=e^{a}e^{b}$ », la proposition B : « $e^{a-b}=\dfrac{e^{a}}{e^{b}}$ » et la proposition C : « $e^{-a}=\dfrac{1}{e^{a}}$ ».`,
   ],
+  "1re-exponentielle-nombre-e-s3": [
+    r`**Étape 1 — Utiliser l'injectivité de l'exponentielle.**
+La fonction exponentielle est strictement croissante sur $\mathbb{R}$, donc injective : pour tous réels $a$ et $b$, $\mathrm{e}^{a} = \mathrm{e}^{b} \iff a = b$.
+
+**Étape 2 — Résoudre l'équation obtenue.**
+$$\mathrm{e}^{3x} = \mathrm{e}^{x+8} \iff 3x = x+8 \iff 2x = 8 \iff x = 4.$$
+
+**Étape 3 — Vérifier.**
+Pour $x = 4$ : $3x = 12$ et $x+8 = 12$, donc $\mathrm{e}^{3x} = \mathrm{e}^{12} = \mathrm{e}^{x+8}$. La solution $4$ convient.
+
+> **Conclusion.** L'unique solution de l'équation est $\boxed{4}$.`,
+    r`**Étape 1 — Comparer deux exponentielles.**
+L'inéquation s'écrit $\mathrm{e}^{x} \ge \mathrm{e}^{4}$ : les deux membres sont des exponentielles.
+
+**Étape 2 — Appliquer la stricte croissance.**
+Comme la fonction exponentielle est strictement croissante sur $\mathbb{R}$, on peut comparer les exposants dans le même sens :
+$$\mathrm{e}^{x} \ge \mathrm{e}^{4} \iff x \ge 4.$$
+
+**Étape 3 — Conclure et vérifier.**
+L'ensemble des solutions est $[4\,;\,+\infty[$, dont la borne inférieure est $4$. Pour $x = 4$, $\mathrm{e}^{4} \ge \mathrm{e}^{4}$ est vrai ; pour $x = 3$, $\mathrm{e}^{3} < \mathrm{e}^{4}$.
+
+> **Conclusion.** La borne inférieure de l'ensemble des solutions est $\boxed{4}$.`,
+    r`**Étape 1 — Utiliser la stricte croissance.**
+La fonction exponentielle est strictement croissante sur $\mathbb{R}$ : si $a < b$, alors $\mathrm{e}^{a} < \mathrm{e}^{b}$. Il suffit donc de ranger les exposants.
+
+**Étape 2 — Ranger les exposants.**
+On a $-1 < 0 < 0.5 < 1$, donc
+$$\mathrm{e}^{-1} < \mathrm{e}^{0} < \mathrm{e}^{0.5} < \mathrm{e}^{1}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A donne $\mathrm{e}^{0} = 1 > \mathrm{e}^{-1}$ ; C donne $\mathrm{e}^{0.5} > \mathrm{e}^{0} > \mathrm{e}^{-1}$ ; D donne $\mathrm{e}^{1} > \mathrm{e}^{-1}$. Ces trois nombres sont plus grands que $\mathrm{e}^{-1} \approx 0.37$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\mathrm{e}^{-1}$ ».`,
+    r`**Étape 1 — Remplacer $1$ par une exponentielle.**
+On sait que $\mathrm{e}^{0} = 1$. L'équation s'écrit donc $\mathrm{e}^{2x-5} = \mathrm{e}^{0}$.
+
+**Étape 2 — Comparer les exposants.**
+L'exponentielle est strictement croissante, donc injective :
+$$\mathrm{e}^{2x-5} = \mathrm{e}^{0} \iff 2x-5 = 0.$$
+
+**Étape 3 — Résoudre et vérifier.**
+$2x = 5$, soit $x = \frac{5}{2} = 2.5$. Pour $x = 2.5$, on a $2x-5 = 0$ et $\mathrm{e}^{0} = 1$.
+
+> **Conclusion.** L'unique solution de l'équation est $\boxed{2.5}$.`,
+    r`**Étape 1 — Écrire $1$ comme une exponentielle.**
+On a $1 = \mathrm{e}^{0}$, donc $\mathrm{e}^{x} > 1 \iff \mathrm{e}^{x} > \mathrm{e}^{0}$.
+
+**Étape 2 — Appliquer la stricte croissance.**
+L'exponentielle est strictement croissante, donc $\mathrm{e}^{x} > \mathrm{e}^{0} \iff x > 0$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A donne $x > 1$ : trop restrictif, car $x = 0.5$ convient. B donne $x \ge 0$ : l'inégalité étant stricte, $x = 0$ ne convient pas car $\mathrm{e}^{0} = 1$. D donne $x < 0$ : alors $\mathrm{e}^{x} < 1$, c'est le contraire.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x > 0$ ».`,
+    r`**Étape 1 — Écrire $1$ sous forme d'exponentielle.**
+$1 = \mathrm{e}^{0}$, donc $\mathrm{e}^{-2x+3} \le 1 \iff \mathrm{e}^{-2x+3} \le \mathrm{e}^{0}$.
+
+**Étape 2 — Comparer les exposants dans le même sens.**
+L'exponentielle étant strictement croissante sur $\mathbb{R}$ :
+$$\mathrm{e}^{-2x+3} \le \mathrm{e}^{0} \iff -2x+3 \le 0.$$
+
+**Étape 3 — Résoudre et vérifier.**
+$-2x \le -3 \iff x \ge \frac{3}{2}$ (on divise par $-2 < 0$, d'où le changement de sens). L'ensemble des solutions est $[\frac{3}{2}\,;\,+\infty[$, de borne inférieure $1.5$. Pour $x = 2$, $\mathrm{e}^{-1} \le 1$ ; pour $x = 1$, $\mathrm{e}^{1} > 1$.
+
+> **Conclusion.** La borne inférieure est $\boxed{1.5}$.`,
+    r`**Étape 1 — Traduire par une égalité d'exposants.**
+Pour tous réels $a$ et $b$, $\mathrm{e}^{a} = \mathrm{e}^{b} \iff a = b$. Ainsi
+$$\mathrm{e}^{x^2-2x} = \mathrm{e}^{3x-6} \iff x^2-2x = 3x-6.$$
+
+**Étape 2 — Résoudre l'équation du second degré.**
+En regroupant : $x^2-5x+6 = 0$. Or $(x-2)(x-3) = x^2-5x+6$ (somme $5$, produit $6$), donc $x = 2$ ou $x = 3$.
+
+**Étape 3 — Répondre à la question posée.**
+Les solutions sont $2$ et $3$ ; la plus petite est $2$.
+
+> **Conclusion.** La plus petite solution est $\boxed{2}$.`,
+    r`**Étape 1 — Se ramener à une comparaison d'exponentielles.**
+$1 = \mathrm{e}^{0}$, donc $\mathrm{e}^{(x-2)(x+3)} \ge 1 \iff \mathrm{e}^{(x-2)(x+3)} \ge \mathrm{e}^{0}$.
+
+**Étape 2 — Appliquer la stricte croissance.**
+L'exponentielle est strictement croissante : $(x-2)(x+3) \ge 0$. Le produit s'annule en $-3$ et $2$ et est du signe de $1 > 0$ à l'extérieur des racines.
+
+**Étape 3 — Comparer avec les propositions.**
+L'ensemble des solutions est $]-\infty\,;\,-3] \cup [2\,;\,+\infty[$. A et B donnent l'intervalle situé entre les racines, où le produit est négatif ; C inverse l'ordre des racines.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $]-\infty\,;\,-3] \cup [2\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Traduire les deux inégalités.**
+On a $1 = \mathrm{e}^{0}$ et $\mathrm{e}^{3}$ est une exponentielle, donc
+$$1 < \mathrm{e}^{x} \le \mathrm{e}^{3} \iff \mathrm{e}^{0} < \mathrm{e}^{x} \le \mathrm{e}^{3}.$$
+
+**Étape 2 — Appliquer la stricte croissance.**
+La fonction exponentielle est strictement croissante sur $\mathbb{R}$, donc $0 < x \le 3$.
+
+**Étape 3 — Traduire en intervalle et éliminer.**
+L'ensemble des solutions est $]0\,;\,3]$. B exclut $0$ et inclut $3$ à tort ; C remplace la borne $0$ par $1$ ; D exclut $3$ alors que $\mathrm{e}^{3} \le \mathrm{e}^{3}$ est vrai.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $]0\,;\,3]$ ».`,
+    r`**Étape 1 — Rappeler le domaine d'application du théorème.**
+La stricte croissance de l'exponentielle permet de comparer $\mathrm{e}^{a}$ et $\mathrm{e}^{b}$ : $\mathrm{e}^{a} > \mathrm{e}^{b} \iff a > b$. Elle ne s'applique pas directement à $2\mathrm{e}^{3}$ et $\mathrm{e}^{3}$, qui ne sont pas des exponentielles.
+
+**Étape 2 — Justifier l'inégalité correctement.**
+L'inégalité $2\mathrm{e}^{3} > \mathrm{e}^{3}$ est vraie, mais parce que $\mathrm{e}^{3} > 0$ : en ajoutant $\mathrm{e}^{3}$ aux deux membres de l'inégalité $0 < \mathrm{e}^{3}$, on obtient bien $\mathrm{e}^{3} < 2\mathrm{e}^{3}$.
+
+**Étape 3 — Conclure.**
+L'inégalité est vraie, mais la justification invoquée est fausse : l'affirmation de l'élève est donc fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Traduire par une égalité d'exposants.**
+La fonction exponentielle est injective : $\mathrm{e}^{a} = \mathrm{e}^{b} \iff a = b$. Donc
+$$\mathrm{e}^{x^2} = \mathrm{e}^{5x-6} \iff x^2 = 5x-6.$$
+
+**Étape 2 — Résoudre l'équation du second degré.**
+$x^2-5x+6 = 0$, soit $(x-2)(x-3) = 0$. Les solutions sont $x = 2$ et $x = 3$.
+
+**Étape 3 — Vérifier et choisir la plus grande.**
+Pour $x = 2$ : $x^2 = 4$ et $5x-6 = 4$. Pour $x = 3$ : $x^2 = 9$ et $5x-6 = 9$. Le plus grand des deux nombres solutions est $3$.
+
+> **Conclusion.** Le plus grand nombre solution est $\boxed{3}$.`,
+    r`**Étape 1 — Comparer les exposants.**
+La fonction exponentielle est strictement croissante sur $\mathbb{R}$ : pour tous réels $a$ et $b$, $\mathrm{e}^{a} < \mathrm{e}^{b} \iff a < b$. Ainsi
+$$\mathrm{e}^{2x+1} < \mathrm{e}^{4x-7} \iff 2x+1 < 4x-7.$$
+
+**Étape 2 — Résoudre l'inéquation du premier degré.**
+$2x+1 < 4x-7 \iff 1+7 < 4x-2x \iff 8 < 2x \iff x > 4$. L'ensemble des solutions est $]4\,;\,+\infty[$.
+
+**Étape 3 — Chercher le plus petit entier relatif solution.**
+Les entiers solutions sont $5, 6, 7, \ldots$ car $4$ lui-même n'est pas solution (inégalité stricte). Le plus petit est donc $5$. On vérifie : pour $x=5$, $2x+1=11 < 13=4x-7$.
+
+> **Conclusion.** Le plus petit entier relatif solution est $\boxed{5}$.`,
+    r`**Étape 1 — Comparer les exposants.**
+L'exponentielle est strictement croissante sur $\mathbb{R}$ :
+$$\mathrm{e}^{1-3x} \ge \mathrm{e}^{x+9} \iff 1-3x \ge x+9.$$
+
+**Étape 2 — Résoudre l'inéquation.**
+$1-3x \ge x+9 \iff -4x \ge 8 \iff x \le -2$ (en divisant par $-4 < 0$, le sens change). L'ensemble des solutions est $]-\infty\,;\,-2]$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A correspond à $x \ge -2$, sens inversé ; C et D donnent $x \le 2$ ou $x \ge 2$, la racine a été mal recopiée. Pour $x=-2$ : $1-3x=7$ et $x+9=7$, l'égalité est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $]-\infty\,;\,-2]$ ».`,
+    r`**Étape 1 — Regrouper en une seule exponentielle.**
+Pour tous réels $u$ et $v$, $\mathrm{e}^{u}\times\mathrm{e}^{v} = \mathrm{e}^{u+v}$ (on ne multiplie jamais les exposants). Ainsi
+$$\mathrm{e}^{x}\times\mathrm{e}^{2-x^2} = \mathrm{e}^{x+2-x^2}.$$
+
+**Étape 2 — Se ramener à une comparaison d'exposants.**
+$\mathrm{e}^{x+2-x^2} \ge 1 \iff \mathrm{e}^{x+2-x^2} \ge \mathrm{e}^{0} \iff x+2-x^2 \ge 0$, par stricte croissance de l'exponentielle.
+
+**Étape 3 — Résoudre et choisir.**
+$x+2-x^2 \ge 0 \iff x^2-x-2 \le 0 \iff (x+1)(x-2) \le 0$. Les racines sont $-1$ et $2$, le trinôme est négatif entre les racines : $x \in [-1\,;\,2]$. A est l'extérieur des racines (signe inversé), B et D sont fausses.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $[-1\,;\,2]$ ».`,
+    r`**Étape 1 — Comparer les exposants.**
+La fonction exponentielle est strictement croissante sur $\mathbb{R}$ : $\mathrm{e}^{a} \ge \mathrm{e}^{b} \iff a \ge b$. Ici,
+$$\mathrm{e}^{x} \ge \mathrm{e}^{2} \iff x \ge 2.$$
+
+**Étape 2 — Traduire en intervalle.**
+L'ensemble des solutions est $[2\,;\,+\infty[$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A donne $x \le 2$, soit le sens inverse ; B oublie la borne $2$ et donne $x \ge 0$ ; C donne $x \ge 1$, insuffisant car $\mathrm{e}^{1} < \mathrm{e}^{2}$. Pour $x = 2$, $\mathrm{e}^{2} \ge \mathrm{e}^{2}$ est vrai.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $[2\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Écrire l'équation entre exponentielles.**
+$\mathrm{e}^{x^2+1} = \mathrm{e}^{2x}$ : l'exponentielle est injective, donc
+$$\mathrm{e}^{x^2+1} = \mathrm{e}^{2x} \iff x^2+1 = 2x.$$
+
+**Étape 2 — Reconnaître une identité remarquable.**
+$x^2+1 = 2x \iff x^2-2x+1 = 0 \iff (x-1)^2 = 0$, d'où l'unique solution $x = 1$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A : $x = -1$ donne $x^2+1 = 2$ et $2x = -2$, donc $\mathrm{e}^{2} \neq \mathrm{e}^{-2}$. C : $x = 0$ donne $1 \neq 0$ en exposants. D : le carré nul admet bien une solution, $1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\{1\}$ ».`,
+    r`**Étape 1 — Traduire par une égalité d'exposants.**
+La fonction exponentielle est injective : $\mathrm{e}^{a} = \mathrm{e}^{b} \iff a = b$. Donc
+$$\mathrm{e}^{x^2-4x} = \mathrm{e}^{-4} \iff x^2-4x = -4.$$
+
+**Étape 2 — Résoudre l'équation du second degré.**
+$x^2-4x+4 = 0 \iff (x-2)^2 = 0$, qui admet pour unique solution $x = 2$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A : $x = -2$ donne $x^2-4x = 12 \neq -4$. B : $x = 0$ donne $0 \neq -4$. D : l'équation admet bien une solution. Pour $x = 2$, on obtient $\mathrm{e}^{4-8} = \mathrm{e}^{-4}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\{2\}$ ».`,
+    r`**Étape 1 — Traduire par une égalité d'exposants.**
+L'exponentielle est injective : pour tous réels $a$ et $b$, $\mathrm{e}^{a} = \mathrm{e}^{b} \iff a = b$. Donc
+$$\mathrm{e}^{a} = \mathrm{e}^{a+1} \iff a = a+1.$$
+
+**Étape 2 — Résoudre l'équation obtenue.**
+$a = a+1 \iff 0 = 1$, égalité fausse : l'équation n'a aucune solution.
+
+**Étape 3 — Vérifier autrement.**
+On peut aussi écrire $\mathrm{e}^{a+1} = \mathrm{e}^{a}\times\mathrm{e}^{1}$, donc l'équation devient $\mathrm{e}^{a} = \mathrm{e}^{a}\times\mathrm{e}$, soit, comme $\mathrm{e}^{a} \neq 0$, $1 = \mathrm{e}$, ce qui est faux car $\mathrm{e} \approx 2.718 \neq 1$.
+
+> **Conclusion.** La réponse est « aucune solution ».`,
+    r`**Étape 1 — Se ramener à une comparaison d'exponentielles.**
+On a $1 = \mathrm{e}^{0}$, donc la condition devient $\mathrm{e}^{2t-3} \ge \mathrm{e}^{0}$.
+
+**Étape 2 — Appliquer la stricte croissance.**
+L'exponentielle est strictement croissante sur $\mathbb{R}$ :
+$$\mathrm{e}^{2t-3} \ge \mathrm{e}^{0} \iff 2t-3 \ge 0 \iff 2t \ge 3 \iff t \ge \frac{3}{2}.$$
+
+**Étape 3 — Traduire en intervalle et éliminer.**
+L'ensemble des solutions est $[\frac{3}{2}\,;\,+\infty[$. B correspond à $t \le \frac{3}{2}$, sens inversé ; C à $t \ge 3$, dû à l'oubli de la division par $2$ ; D à la fraction $\frac{2}{3}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $[\tfrac{3}{2}\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Exploiter la stricte croissance de l'exponentielle.**
+La fonction exponentielle est strictement croissante sur $\mathbb{R}$, donc pour tous réels $a$ et $b$ :
+$$\mathrm{e}^{a} = \mathrm{e}^{b} \iff a = b, \qquad \mathrm{e}^{a} < \mathrm{e}^{b} \iff a < b.$$
+Les affirmations A et B sont donc vraies.
+
+**Étape 2 — Examiner l'affirmation C.**
+$\mathrm{e}^{0} = 1$ et l'exponentielle est strictement croissante : $\mathrm{e}^{a} \ge \mathrm{e}^{0} \iff a \ge 0$. L'affirmation C est vraie.
+
+**Étape 3 — Réfuter l'affirmation D.**
+$\mathrm{e}^{a} > 0$ est vrai pour tout réel $a$, y compris $a < 0$, par exemple $\mathrm{e}^{-1} > 0$. L'équivalence avec $a > 0$ est donc fausse : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont les propositions A : « $\mathrm{e}^{a} = \mathrm{e}^{b} \iff a = b$ », B : « $\mathrm{e}^{a} < \mathrm{e}^{b} \iff a < b$ » et C : « $\mathrm{e}^{a} \ge 1 \iff a \ge 0$ ».`,
+  ],
   "tle-exponentielle-p3-s0": [
     r`**Étape 1 — Rappeler la définition de la dérivée de l'exponentielle.**
 La fonction exponentielle est définie et dérivable sur $\mathbb{R}$, et elle est égale à sa propre dérivée : pour tout $x\in\mathbb{R}$,
@@ -1842,6 +2149,742 @@ Pour $g(x)=(x-1)e^x$, on a $g'(x)=e^x+(x-1)e^x=x e^x$. Pour $x\ge0$, $x e^x\ge0$
 Posons $t=e^x>0$. L'équation $e^{2x}-e^x-2=0$ devient $t^2-t-2=0$, soit $(t-2)(t+1)=0$. Comme $t>0$, la seule possibilité est $t=2$, c'est-à-dire $e^x=2$, donc $x=\ln2$. L'équation admet bien une unique solution réelle. La proposition D est vraie.
 
 > **Conclusion.** Les bonnes réponses sont la proposition B : « La fonction $x\mapsto(x-1)e^x$ est croissante sur $[0\,;\,+\infty[$. », la proposition C : « Pour tout réel $x$, $e^{2x}=e^x\times e^x$. » et la proposition D : « L'équation $e^{2x}-e^x-2=0$ admet une unique solution réelle. ».`,
+  ],
+  "1re-exponentielle-derivee-ax-s0": [
+    r`**Étape 1 — Identifier le coefficient de la variable.**
+La fonction $f$ est de la forme $x\mapsto \mathrm{e}^{ax}$ avec $a=5$.
+
+**Étape 2 — Appliquer la formule de dérivation.**
+Pour tout réel $x$, $\big(\mathrm{e}^{ax}\big)'=a\,\mathrm{e}^{ax}$. Ici,
+$$f'(x)=5\,\mathrm{e}^{5x}.$$
+
+**Étape 3 — Vérifier la cohérence.**
+L'exposant $5x$ a pour coefficient $5$ : la dérivée est bien la fonction multipliée par $5$. On a par exemple $f(0)=1$ et $f'(0)=5$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{5\,\mathrm{e}^{5x}}$, soit $5*exp(5*x)$.`,
+    r`**Étape 1 — Écrire la fonction sous la forme $\mathrm{e}^{ax}$.**
+On a $f(x)=\mathrm{e}^{-4x}$, donc $a=-4$.
+
+**Étape 2 — Appliquer la formule $\big(\mathrm{e}^{ax}\big)'=a\,\mathrm{e}^{ax}$.**
+Pour tout réel $x$,
+$$f'(x)=(-4)\,\mathrm{e}^{-4x}=-4\,\mathrm{e}^{-4x}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A oublie le signe de $a$ ; C oublie de multiplier par $a$ ; D est la fonction $f$ elle-même, pas sa dérivée. La bonne réponse est la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-4\,\mathrm{e}^{-4x}$ ».`,
+    r`**Étape 1 — Dériver la fonction $g$.**
+La fonction $g$ est de la forme $t\mapsto C\,\mathrm{e}^{at}$ avec $C=4$ et $a=3$. Comme $\big(C\,\mathrm{e}^{at}\big)'=aC\,\mathrm{e}^{at}$, on obtient, pour tout réel $t$ :
+$$g'(t)=3\times 4\,\mathrm{e}^{3t}=12\,\mathrm{e}^{3t}.$$
+
+**Étape 2 — Évaluer en $t=0$.**
+On remplace $t$ par $0$ :
+$$g'(0)=12\,\mathrm{e}^{3\times 0}=12\,\mathrm{e}^{0}=12\times 1=12.$$
+
+**Étape 3 — Vérifier.**
+Le coefficient $12$ est bien le produit de la constante $4$ par l'exposant $a=3$. La valeur $g'(0)=12$ est positive, ce qui est cohérent avec le fait que $g$ est croissante sur $\mathbb{R}$.
+
+> **Conclusion.** On obtient $g'(0)=\boxed{12}$.`,
+    r`**Étape 1 — Calculer la dérivée de $f$.**
+Ici $a=-7$. Pour tout réel $x$,
+$$f'(x)=-7\,\mathrm{e}^{-7x}.$$
+
+**Étape 2 — Étudier le signe de $f'(x)$.**
+Pour tout réel $x$, $\mathrm{e}^{-7x}>0$ car la fonction exponentielle est strictement positive. En multipliant par $-7<0$, on obtient $f'(x)<0$ pour tout $x\in\mathbb{R}$.
+
+**Étape 3 — Conclure sur le sens de variation.**
+Comme $f$ est dérivable sur $\mathbb{R}$ et que sa dérivée est strictement négative sur $\mathbb{R}$, la fonction $f$ est strictement décroissante sur $\mathbb{R}$. La réponse attendue est donc « décroissante ».
+
+> **Conclusion.** La fonction $f$ est strictement « décroissante » sur $\mathbb{R}$.`,
+    r`**Étape 1 — Repérer la constante et le coefficient de l'exposant.**
+On a $g(t)=C\,\mathrm{e}^{at}$ avec $C=-2$ et $a=-5$.
+
+**Étape 2 — Appliquer la formule $\big(C\,\mathrm{e}^{at}\big)'=aC\,\mathrm{e}^{at}$.**
+On multiplie la constante $C$ par l'exposant $a$ :
+$$aC=(-5)\times(-2)=10.$$
+Ainsi, pour tout réel $t$,
+$$g'(t)=10\,\mathrm{e}^{-5t}.$$
+
+**Étape 3 — Éviter l'erreur de signe.**
+Le produit de deux nombres négatifs est positif : la dérivée n'a pas de signe moins. On vérifie que $g(0)=-2$ et $g'(0)=10>0$ : la fonction $g$, négative en $0$, y est croissante, ce qui est cohérent.
+
+> **Conclusion.** On obtient $g'(t)=\boxed{10\,\mathrm{e}^{-5t}}$, soit $10*exp(-5*t)$.`,
+    r`**Étape 1 — Lire le coefficient de $x$ dans l'exposant.**
+On a $f(x)=\mathrm{e}^{ax}$ avec $a=\dfrac{3}{4}$.
+
+**Étape 2 — Appliquer la formule.**
+Pour tout réel $x$,
+$$f'(x)=\frac{3}{4}\,\mathrm{e}^{3x/4}.$$
+
+**Étape 3 — Éliminer les distracteurs.**
+A inverse le coefficient et la constante ; B oublie le dénominateur $4$ ; D ajoute un signe moins sans raison. Seule C donne le bon coefficient $\dfrac{3}{4}$ devant l'exponentielle.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{3}{4}\,\mathrm{e}^{3x/4}$ ».`,
+    r`**Étape 1 — Calculer la dérivée de $f$.**
+On a $f(x)=C\,\mathrm{e}^{ax}$ avec $C=2$ et $a=-3$. Donc, pour tout réel $x$,
+$$f'(x)=(-3)\times 2\,\mathrm{e}^{-3x}=-6\,\mathrm{e}^{-3x}.$$
+
+**Étape 2 — Remplacer $x$ par $0$.**
+$$f'(0)=-6\,\mathrm{e}^{-3\times 0}=-6\,\mathrm{e}^{0}=-6\times 1=-6.$$
+
+**Étape 3 — Contrôler le résultat.**
+Le nombre dérivé en $0$ est le coefficient directeur de la tangente au point d'abscisse $0$. Ici, comme $f'(0)=aC=-6$, on retrouve bien $-6$ : l'exponentielle vaut $1$ en $0$ et ne laisse pas de trace dans le résultat final.
+
+> **Conclusion.** On obtient $f'(0)=\boxed{-6}$.`,
+    r`**Étape 1 — Calculer la vraie dérivée.**
+La fonction s'écrit $f(x)=\mathrm{e}^{ax+b}$ avec $a=2$ et $b=1$. La formule $\big(\mathrm{e}^{ax+b}\big)'=a\,\mathrm{e}^{ax+b}$ donne
+$$f'(x)=2\,\mathrm{e}^{2x+1}.$$
+
+**Étape 2 — Comparer avec la dérivée proposée.**
+L'affirmation propose $2\,\mathrm{e}^{2x}$, c'est-à-dire $\mathrm{e}^{2x}$ au lieu de $\mathrm{e}^{2x+1}$. Or, pour tout réel $x$, $\mathrm{e}^{2x+1}=\mathrm{e}^{2x}\times \mathrm{e}\neq \mathrm{e}^{2x}$ puisque $\mathrm{e}\neq 1$.
+
+**Étape 3 — Conclure.**
+Les deux fonctions ne coïncident pas : par exemple, en $x=0$, la vraie dérivée vaut $2\,\mathrm{e}$ alors que la fonction proposée vaut $2$. L'affirmation est donc fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Écrire $f$ comme un produit de $n$ facteurs.**
+Pour tout réel $x$, $f(x)=\big(\mathrm{e}^{x}\big)^{n}$ est le produit de $n$ facteurs égaux à $\mathrm{e}^{x}$.
+
+**Étape 2 — Dériver le produit.**
+La dérivée de $n$ facteurs identiques égaux à $u$ est $n\,u^{n-1}u'$. Avec $u(x)=\mathrm{e}^{x}$, donc $u'(x)=\mathrm{e}^{x}$, on obtient
+$$f'(x)=n\,\big(\mathrm{e}^{x}\big)^{n-1}\times \mathrm{e}^{x}=n\,\big(\mathrm{e}^{x}\big)^{n}=n\,\mathrm{e}^{nx}.$$
+La proposition B est vraie.
+
+**Étape 3 — Analyser les autres propositions.**
+On a $\big(\mathrm{e}^{x}\big)^{n-1}\times \mathrm{e}^{x}=\big(\mathrm{e}^{x}\big)^{n}=\mathrm{e}^{nx}$ : la proposition C est vraie, donc D aussi. La proposition A est fausse : la dérivée de $\mathrm{e}^{u}$ est $u'\,\mathrm{e}^{u}$ et non $\mathrm{e}^{u}$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « En dérivant $n$ facteurs égaux à $\mathrm{e}^{x}$, on obtient $f'(x)=n\,\mathrm{e}^{x}\big(\mathrm{e}^{x}\big)^{n-1}$. », la proposition C : « $n\,\mathrm{e}^{x}\big(\mathrm{e}^{x}\big)^{n-1}=n\,\mathrm{e}^{nx}$ pour tout réel $x$. » et la proposition D : « Pour tout réel $x$, $f'(x)=n\,\mathrm{e}^{nx}$. ».`,
+    r`**Étape 1 — Dériver chaque terme séparément.**
+Le premier terme $\mathrm{e}^{2x}$ a pour dérivée $2\,\mathrm{e}^{2x}$. Le second terme $-3\,\mathrm{e}^{-x}$ s'écrit $C\,\mathrm{e}^{ax}$ avec $C=-3$ et $a=-1$, donc sa dérivée vaut $(-1)\times(-3)\,\mathrm{e}^{-x}=3\,\mathrm{e}^{-x}$.
+
+**Étape 2 — Additionner les dérivées.**
+La dérivée d'une somme est la somme des dérivées :
+$$f'(x)=2\,\mathrm{e}^{2x}+3\,\mathrm{e}^{-x}.$$
+
+**Étape 3 — Évaluer en $0$.**
+$$f'(0)=2\,\mathrm{e}^{0}+3\,\mathrm{e}^{0}=2+3=5.$$
+
+**Étape 4 — Vérifier le signe.**
+Les deux termes de $f'(x)$ sont strictement positifs, donc $f'(0)>0$. Le résultat $5$ est cohérent.
+
+> **Conclusion.** On obtient $f'(0)=\boxed{5}$.`,
+    r`**Étape 1 — Dériver le premier terme.**
+Le terme $3\,\mathrm{e}^{2x+1}$ est de la forme $C\,\mathrm{e}^{ax+b}$ avec $C=3$, $a=2$ et $b=1$. Sa dérivée est $aC\,\mathrm{e}^{ax+b}=6\,\mathrm{e}^{2x+1}$.
+
+**Étape 2 — Dériver le second terme.**
+Le terme $-\mathrm{e}^{-4x}$ a pour coefficient $C=-1$ et pour exposant $a=-4$. Sa dérivée vaut $(-4)\times(-1)\,\mathrm{e}^{-4x}=4\,\mathrm{e}^{-4x}$.
+
+**Étape 3 — Regrouper et vérifier.**
+En additionnant, on obtient
+$$f'(x)=6\,\mathrm{e}^{2x+1}+4\,\mathrm{e}^{-4x}.$$
+Les deux coefficients $6$ et $4$ sont positifs : les erreurs classiques seraient d'écrire $-4\,\mathrm{e}^{-4x}$ (oubli du signe) ou $2\,\mathrm{e}^{2x+1}$ (oubli du facteur $3$).
+
+> **Conclusion.** On obtient $f'(x)=\boxed{6\,\mathrm{e}^{2x+1}+4\,\mathrm{e}^{-4x}}$, soit $6*exp(2*x+1)+4*exp(-4*x)$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour $f(x)=\mathrm{e}^{5x-1}$, on a $a=5$ et $b=-1$. La dérivée est $f'(x)=5\,\mathrm{e}^{5x-1}$ : la proposition A est correcte.
+
+**Étape 2 — Montrer que B, C et D sont fausses.**
+Pour B, $(4\,\mathrm{e}^{2x})'=2\times 4\,\mathrm{e}^{2x}=8\,\mathrm{e}^{2x}\neq 4\,\mathrm{e}^{2x}$.
+Pour C, $(\mathrm{e}^{-3x})'=-3\,\mathrm{e}^{-3x}\neq 3\,\mathrm{e}^{-3x}$ : le signe est faux.
+Pour D, $(\mathrm{e}^{7x})'=7\,\mathrm{e}^{7x}$ : le $x$ en facteur est en trop.
+
+**Étape 3 — Conclure.**
+Chaque distracteur traduit une erreur classique : oubli de la constante, oubli du signe de $a$, ou confusion entre $a$ et $ax$. Seule A est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f(x)=\mathrm{e}^{5x-1}$ et $f'(x)=5\,\mathrm{e}^{5x-1}$ ».`,
+    r`**Étape 1 — Regrouper les exponentielles.**
+Pour tout réel $x$, on utilise $\mathrm{e}^{u}\mathrm{e}^{v}=\mathrm{e}^{u+v}$ et $\dfrac{\mathrm{e}^{u}}{\mathrm{e}^{v}}=\mathrm{e}^{u-v}$ :
+$$f(x)=\frac{\mathrm{e}^{5x-2x}}{\mathrm{e}^{4x}}=\mathrm{e}^{3x-4x}=\mathrm{e}^{-x}.$$
+Ainsi $f$ est bien de la forme $x\mapsto \mathrm{e}^{ax}$ avec $a=-1$.
+
+**Étape 2 — Dériver la forme simplifiée.**
+Pour tout réel $x$,
+$$f'(x)=(-1)\,\mathrm{e}^{-x}=-\mathrm{e}^{-x}.$$
+
+**Étape 3 — Vérifier sur un exemple.**
+En $x=0$, la formule simplifiée donne $f(0)=1$ et $f'(0)=-1$. En dérivant terme à terme sans simplifier, on aurait des calculs bien plus lourds : simplifier d'abord est indispensable ici.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{-\mathrm{e}^{-x}}$, soit $-exp(-x)$.`,
+    r`**Étape 1 — Utiliser $f(0)=\mathrm{e}^{2}$.**
+On a $f(0)=\mathrm{e}^{a\times 0+b}=\mathrm{e}^{b}$, donc $\mathrm{e}^{b}=\mathrm{e}^{2}$, d'où $b=2$ car la fonction exponentielle est strictement croissante.
+
+**Étape 2 — Utiliser $f'(0)=-2\,\mathrm{e}^{2}$.**
+Pour tout réel $x$, $f'(x)=a\,\mathrm{e}^{ax+b}$. Donc
+$$f'(0)=a\,\mathrm{e}^{b}=a\,\mathrm{e}^{2}.$$
+L'égalité $a\,\mathrm{e}^{2}=-2\,\mathrm{e}^{2}$ donne $a=-2$.
+
+**Étape 3 — Calculer $f'(1)$.**
+On a $f'(x)=-2\,\mathrm{e}^{-2x+2}$, donc
+$$f'(1)=-2\,\mathrm{e}^{-2+2}=-2\,\mathrm{e}^{0}=-2.$$
+On vérifie que $f(0)=\mathrm{e}^{2}$ et que $f'(0)=-2\,\mathrm{e}^{2}$ : les deux conditions sont bien respectées.
+
+> **Conclusion.** On obtient $f'(1)=\boxed{-2}$.`,
+    r`**Étape 1 — Calculer $f(0)$ et $f'(0)$.**
+On a $f(0)=\mathrm{e}^{0}=1$ et, pour tout réel $x$, $f'(x)=a\,\mathrm{e}^{ax}$, donc $f'(0)=a\,\mathrm{e}^{0}=a$.
+
+**Étape 2 — Écrire l'équation de la tangente.**
+La tangente $T$ au point d'abscisse $0$ a pour équation
+$$y=f'(0)(x-0)+f(0)=ax+1.$$
+
+**Étape 3 — Utiliser le point d'intersection.**
+Le point de coordonnées $\left(\dfrac{1}{3}\,;\,0\right)$ appartient à $T$ :
+$$0=a\times\frac{1}{3}+1,$$
+donc $\dfrac{a}{3}=-1$ et $a=-3$. Ainsi $f'(0)=a=-3$. Les propositions A et C confondent $a$ avec son inverse, D correspond à $a=-1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-3$ ».`,
+    r`**Étape 1 — Calculer et étudier le signe de $f'(x)$.**
+Pour tout réel $x$, $f'(x)=a\,\mathrm{e}^{ax}$. Comme $\mathrm{e}^{ax}>0$, le signe de $f'(x)$ est celui de $a$, constant sur $\mathbb{R}$.
+
+**Étape 2 — Analyser chaque affirmation.**
+Si $a>0$, alors $f'(x)>0$ pour tout réel $x$ : $f$ est strictement croissante, A est vraie.
+Si $a<0$, alors $f'(x)<0$ pour tout réel $x$ : $f$ est strictement décroissante, B et D sont vraies.
+
+**Étape 3 — Réfuter C.**
+La proposition C est fausse : $f'(x)$ garde le signe de $a$ et ne dépend pas du signe de $x$. Par exemple, avec $a=2$, $f'(-1)=2\,\mathrm{e}^{-2}>0$ alors que $-1<0$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $a>0$, alors $f$ est strictement croissante sur $\mathbb{R}$. », la proposition B : « Si $a<0$, alors $f$ est strictement décroissante sur $\mathbb{R}$. » et la proposition D : « Si $a<0$, alors $f'(x)<0$ pour tout réel $x$. ».`,
+    r`**Étape 1 — Déterminer $f(0)$ et $f'(0)$.**
+On a $f(0)=\mathrm{e}^{0}=1$. Pour tout réel $x$, $f'(x)=-4\,\mathrm{e}^{-4x}$, donc $f'(0)=-4$.
+
+**Étape 2 — Écrire l'équation de la tangente $T$.**
+Au point d'abscisse $0$, $T$ a pour équation
+$$y=f'(0)(x-0)+f(0)=-4x+1.$$
+
+**Étape 3 — Trouver les points $A$ et $B$.**
+Pour $x=0$, $y=1$ : $B(0\,;\,1)$. Pour $y=0$, $-4x+1=0$ donne $x=\dfrac{1}{4}$ : $A\left(\dfrac{1}{4}\,;\,0\right)$.
+
+**Étape 4 — Calculer l'aire.**
+Le triangle $OAB$ est rectangle en $O$, de côtés $OA=\dfrac{1}{4}$ et $OB=1$. Son aire vaut
+$$\frac{OA\times OB}{2}=\frac{1}{2}\times\frac{1}{4}\times 1=\frac{1}{8}=0.125.$$
+
+> **Conclusion.** L'aire du triangle $OAB$ est $\boxed{0.125}$.`,
+    r`**Étape 1 — Développer le carré.**
+Pour tout réel $x$,
+$$f(x)=\left(\mathrm{e}^{2x}\right)^{2}+2\,\mathrm{e}^{2x}\mathrm{e}^{-2x}+\left(\mathrm{e}^{-2x}\right)^{2}.$$
+Or $\mathrm{e}^{2x}\mathrm{e}^{-2x}=\mathrm{e}^{0}=1$, donc
+$$f(x)=\mathrm{e}^{4x}+2+\mathrm{e}^{-4x}.$$
+
+**Étape 2 — Dériver chaque terme.**
+La dérivée de $\mathrm{e}^{4x}$ est $4\,\mathrm{e}^{4x}$, celle de la constante $2$ est $0$, et celle de $\mathrm{e}^{-4x}$ est $-4\,\mathrm{e}^{-4x}$. Ainsi
+$$f'(x)=4\,\mathrm{e}^{4x}-4\,\mathrm{e}^{-4x}.$$
+
+**Étape 3 — Vérifier.**
+En $x=0$, $f(0)=(1+1)^2=4$ et $f'(0)=4-4=0$, ce que confirme la formule développée. L'astuce consiste à développer d'abord : la fonction obtenue est une somme de deux fonctions du type $x\mapsto \mathrm{e}^{ax}$, que l'on sait dériver.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{4\,\mathrm{e}^{4x}-4\,\mathrm{e}^{-4x}}$, soit $4*exp(4*x)-4*exp(-4*x)$.`,
+    r`**Étape 1 — Calculer $f'(x)$ et $f'(0)$.**
+$\mathrm{e}^{2x}$ a pour dérivée $2\,\mathrm{e}^{2x}$ et $-2\,\mathrm{e}^{-x}$ a pour dérivée $(-2)\times(-1)\,\mathrm{e}^{-x}=2\,\mathrm{e}^{-x}$. Donc
+$$f'(x)=2\,\mathrm{e}^{2x}+2\,\mathrm{e}^{-x}, \qquad f'(0)=2+2=4.$$
+
+**Étape 2 — Déterminer $f(0)$ et l'équation de $T$.**
+$f(0)=\mathrm{e}^{0}-2\,\mathrm{e}^{0}=1-2=-1$. La tangente en $0$ a pour équation
+$$y=f'(0)(x-0)+f(0)=4x-1.$$
+
+**Étape 3 — Trouver $x_0$.**
+Le point d'intersection de $T$ avec l'axe des abscisses vérifie $y=0$ :
+$$4x_0-1=0 \iff x_0=\frac{1}{4}=0.25.$$
+
+**Étape 4 — Vérifier.**
+En $x_0=0.25$, $4\times 0.25-1=0$. De plus $T$ passe bien par le point $(0\,;\,-1)$ de la courbe de $f$.
+
+> **Conclusion.** On obtient $x_0=\boxed{0.25}$.`,
+    r`**Étape 1 — Écrire $f$ sous la forme $\mathrm{e}^{ax}$.**
+Pour tout réel $x$,
+$$f(x)=\frac{1}{\mathrm{e}^{3x}}=\mathrm{e}^{-3x}.$$
+On reconnaît $x\mapsto \mathrm{e}^{ax}$ avec $a=-3$.
+
+**Étape 2 — Dériver.**
+Pour tout réel $x$,
+$$f'(x)=(-3)\,\mathrm{e}^{-3x}=-\frac{3}{\mathrm{e}^{3x}}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A est l'opposé du bon résultat (erreur de signe) ; B oublie le facteur $3$ ; C divise par $3$ au lieu de multiplier. La proposition D est la seule correcte. On peut aussi retrouver le résultat avec la dérivée de l'inverse : $f'(x)=-\dfrac{u'(x)}{u(x)^2}$ avec $u(x)=\mathrm{e}^{3x}$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\dfrac{3}{\mathrm{e}^{3x}}$ ».`,
+  ],
+  "1re-exponentielle-derivee-ax-s1": [
+    r`**Étape 1 — Dériver la fonction.**
+Pour $f(x)=\mathrm{e}^{ax}$ avec $a=-4$, on a $f'(x)=a\,\mathrm{e}^{ax}=-4\mathrm{e}^{-4x}$.
+
+**Étape 2 — Étudier le signe de la dérivée.**
+Pour tout réel $x$, $\mathrm{e}^{-4x}>0$, donc $-4\mathrm{e}^{-4x}<0$. Ainsi $f'(x)<0$ pour tout $x\in\mathbb{R}$ : la fonction $f$ est strictement décroissante sur $\mathbb{R}$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A décrit le cas $a>0$ ; C correspondrait à $a=0$ ; D est fausse car le signe de $f'$ est constant sur $\mathbb{R}$, et pas seulement sur $[0\,;\,+\infty[$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « strictement décroissante sur $\mathbb{R}$ ».`,
+    r`**Étape 1 — Dériver $f$.**
+Avec $a=-3$, la formule $(\mathrm{e}^{ax})'=a\,\mathrm{e}^{ax}$ donne $f'(x)=-3\mathrm{e}^{-3x}$ pour tout $x\in\mathbb{R}$.
+
+**Étape 2 — Évaluer en $0$.**
+$f'(0)=-3\mathrm{e}^{0}=-3\times 1=-3$. Le coefficient directeur de la tangente au point d'abscisse $0$ est donc $-3$.
+
+**Étape 3 — Vérifier l'équation de la tangente.**
+On a aussi $f(0)=1$, donc la tangente en $0$ a pour équation $y=1-3x$ ; sa pente est bien $-3$ et elle coupe l'axe des ordonnées en $1$.
+
+> **Conclusion.** Le coefficient directeur de la tangente vaut $\boxed{-3}$.`,
+    r`**Étape 1 — Calculer l'image et la dérivée en $0$.**
+$f(0)=\mathrm{e}^{0}=1$. Avec $a=-2$, $f'(x)=-2\mathrm{e}^{-2x}$, donc $f'(0)=-2$.
+
+**Étape 2 — Écrire l'équation de la tangente.**
+Pour $a=-2$, la tangente en $0$ a pour équation $y=f(0)+f'(0)x=1-2x$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B omet l'ordonnée à l'origine $1$ ; C utilise la pente $+2$ au lieu de $-2$ ; D donne l'ordonnée à l'origine $2$ au lieu de $1$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $y=1-2x$ ».`,
+    r`**Étape 1 — Simplifier l'expression de $f$.**
+Pour tout réel $x$, $0x=0$, donc $f(x)=\mathrm{e}^{0}=1$.
+
+**Étape 2 — Étudier la dérivée.**
+La fonction $f$ est constante : $f'(x)=0$ pour tout $x\in\mathbb{R}$. On peut aussi écrire $f'(x)=0\times\mathrm{e}^{0x}=0$.
+
+**Étape 3 — Conclure sur la monotonie.**
+Une fonction constante n'est pas strictement croissante : par exemple $f(0)=f(1)=1$ alors que $0<1$. L'affirmation est donc fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Dériver et étudier le signe.**
+Ici $a=-\frac{1}{2}$ et $ax=-\frac{x}{2}$, donc $f'(x)=-\frac{1}{2}\mathrm{e}^{-x/2}$. Comme $\mathrm{e}^{-x/2}>0$ pour tout réel $x$, on a $f'(x)<0$ sur $\mathbb{R}$ : $f$ est strictement décroissante. Les propositions A, B et C sont vraies.
+
+**Étape 2 — Examiner la positivité de $f$.**
+Pour tout réel $x$, $\mathrm{e}^{-x/2}>0$. En particulier $f(0)=\mathrm{e}^{0}=1$ : la courbe passe par le point $(0\,;\,1)$ et ne traverse jamais l'axe des abscisses. La proposition D est fausse.
+
+> **Conclusion.** La bonne réponse regroupe les propositions A : « $f'(x)=-\frac{1}{2}\mathrm{e}^{-x/2}$ pour tout réel $x$. », B : « $f$ est strictement décroissante sur $\mathbb{R}$. » et C : « $f'(x)<0$ pour tout réel $x$. ».`,
+    r`**Étape 1 — Dériver la somme.**
+La dérivée de $\mathrm{e}^{2x}$ est $2\mathrm{e}^{2x}$ et celle de $3x$ est $3$. Ainsi, pour tout réel $x$, $f'(x)=2\mathrm{e}^{2x}+3$.
+
+**Étape 2 — Évaluer en $0$.**
+$f'(0)=2\mathrm{e}^{0}+3=2\times 1+3=5$. Le coefficient directeur de la tangente en $0$ vaut donc $5$.
+
+**Étape 3 — Vérifier.**
+On a $f(0)=1$, donc la tangente en $0$ est $y=1+5x$. Sa pente est bien $5$.
+
+> **Conclusion.** Le coefficient directeur cherché est $\boxed{5}$.`,
+    r`**Étape 1 — Reconnaître un produit.**
+On pose $u(x)=x$ et $v(x)=\mathrm{e}^{3x}$. Alors $u'(x)=1$ et $v'(x)=3\mathrm{e}^{3x}$ car $(\mathrm{e}^{3x})'=3\mathrm{e}^{3x}$.
+
+**Étape 2 — Appliquer la formule du produit.**
+$f'(x)=u'(x)v(x)+u(x)v'(x)=\mathrm{e}^{3x}+x\times 3\mathrm{e}^{3x}$.
+
+**Étape 3 — Factoriser par l'exponentielle.**
+$f'(x)=(1+3x)\mathrm{e}^{3x}$, soit $(3x+1)\mathrm{e}^{3x}$. Le facteur $\mathrm{e}^{3x}$ est strictement positif : le signe de $f'(x)$ est donc celui de $3x+1$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{(3x+1)\mathrm{e}^{3x}}$, soit $(3*x+1)*exp(3*x)$.`,
+    r`**Étape 1 — Dériver $f$.**
+$f$ est un produit : $f'(x)=1\times\mathrm{e}^{-x}+(x+2)\times(-\mathrm{e}^{-x})=(-x-1)\mathrm{e}^{-x}$.
+
+**Étape 2 — Factoriser et étudier le signe.**
+Pour tout réel $x$, $\mathrm{e}^{-x}>0$. Le signe de $f'(x)$ est donc celui de $-x-1$. Or $-x-1>0$ équivaut à $x<-1$. Ainsi $f'$ est positive sur $]-\infty\,;\,-1[$ et négative sur $]-1\,;\,+\infty[$.
+
+**Étape 3 — Conclure et éliminer les distracteurs.**
+$f$ est strictement croissante sur $]-\infty\,;\,-1]$ et strictement décroissante sur $[-1\,;\,+\infty[$. A confond avec le zéro de $x+2$, B propose un intervalle sur lequel $f$ est en réalité décroissante et C oublie le signe du facteur $-x-1$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $]-\infty\,;\,-1]$ ».`,
+    r`**Étape 1 — Dériver et écrire la tangente en $x_0$.**
+$f'(x)=2\mathrm{e}^{2x}$. Au point d'abscisse $x_0$, on a $f(x_0)=\mathrm{e}^{2x_0}$ et $f'(x_0)=2\mathrm{e}^{2x_0}$. La tangente a pour équation $y=\mathrm{e}^{2x_0}+2\mathrm{e}^{2x_0}(x-x_0)$.
+
+**Étape 2 — Imposer le passage par l'origine.**
+L'origine $O(0\,;\,0)$ appartient à cette droite si et seulement si $0=\mathrm{e}^{2x_0}-2x_0\mathrm{e}^{2x_0}$, soit $\mathrm{e}^{2x_0}(1-2x_0)=0$.
+
+**Étape 3 — Résoudre.**
+Comme $\mathrm{e}^{2x_0}>0$, l'équation équivaut à $1-2x_0=0$, d'où $x_0=\frac{1}{2}=0.5$.
+
+> **Conclusion.** La tangente passe par l'origine pour $\boxed{0.5}$ (soit $x_0=\frac{1}{2}$).`,
+    r`**Étape 1 — Étudier les variations.**
+$f'(x)=-5\mathrm{e}^{-5x}$. Comme $\mathrm{e}^{-5x}>0$ pour tout réel $x$, $f'(x)<0$ : $f$ est strictement décroissante sur $\mathbb{R}$.
+
+**Étape 2 — Calculer la limite en $+\infty$.**
+On écrit $\mathrm{e}^{-5x}=\dfrac{1}{\mathrm{e}^{5x}}$. Or $\lim_{x\to+\infty}5x=+\infty$ et $\lim_{X\to+\infty}\mathrm{e}^{X}=+\infty$, donc $\lim_{x\to+\infty}\mathrm{e}^{5x}=+\infty$, puis $\lim_{x\to+\infty}\dfrac{1}{\mathrm{e}^{5x}}=0$.
+
+**Étape 3 — Interpréter graphiquement.**
+Comme $\mathrm{e}^{-5x}>0$, la courbe reste strictement au-dessus de l'axe des abscisses : elle s'en rapproche sans jamais le toucher. Cet axe est une asymptote horizontale en $+\infty$.
+
+> **Conclusion.** La limite cherchée est « 0 ».`,
+    r`**Étape 1 — Justifier la dérivabilité.**
+Pour tout réel $x$, $\mathrm{e}^{2x}>0$, donc $\mathrm{e}^{2x}+1>0$ : le dénominateur ne s'annule jamais. Le quotient de deux fonctions dérivables sur $\mathbb{R}$ est donc dérivable sur $\mathbb{R}$.
+
+**Étape 2 — Appliquer la formule du quotient.**
+Posons $u(x)=\mathrm{e}^{2x}-1$ et $v(x)=\mathrm{e}^{2x}+1$. Alors $u'(x)=v'(x)=2\mathrm{e}^{2x}$ et
+$$f'(x)=\frac{u'(x)v(x)-u(x)v'(x)}{v(x)^2}=\frac{2\mathrm{e}^{2x}(\mathrm{e}^{2x}+1)-(\mathrm{e}^{2x}-1)2\mathrm{e}^{2x}}{(\mathrm{e}^{2x}+1)^2}.$$
+
+**Étape 3 — Simplifier.**
+En factorisant par $2\mathrm{e}^{2x}$ au numérateur :
+$$f'(x)=\frac{2\mathrm{e}^{2x}\left((\mathrm{e}^{2x}+1)-(\mathrm{e}^{2x}-1)\right)}{(\mathrm{e}^{2x}+1)^2}=\frac{4\mathrm{e}^{2x}}{(\mathrm{e}^{2x}+1)^2}.$$
+Ce résultat est strictement positif sur $\mathbb{R}$, donc $f$ est strictement croissante sur $\mathbb{R}$.
+
+> **Conclusion.** On a $f'(x)=\boxed{\dfrac{4\mathrm{e}^{2x}}{(\mathrm{e}^{2x}+1)^2}}$, soit $4*exp(2*x)/(exp(2*x)+1)^2$.`,
+    r`**Étape 1 — Identifier le rôle de chaque coefficient.**
+Pour $a<0$, la fonction $x\mapsto\mathrm{e}^{ax}$ est strictement décroissante et $\mathrm{e}^{ax}>0$ pour tout $x$ : sa courbe se rapproche donc de l'axe des abscisses quand $x$ tend vers $+\infty$, sans jamais le toucher.
+
+**Étape 2 — Comparer les coefficients.**
+Les coefficients sont $a_1=-0{,}25$, $a_2=-0{,}5$, $a_3=-4$ et $a_4=-1$. Le cours indique que plus $\lvert a\rvert$ est grand, plus la fonction varie rapidement. Ici $\lvert a_3\rvert=4$ est le plus grand des quatre.
+
+**Étape 3 — Vérifier par un calcul.**
+Pour $f_3(x)=\mathrm{e}^{-4x}$, la dérivée vaut $-4\mathrm{e}^{-4x}$ : en valeur absolue, la pente est plus forte que pour $f_1$, $f_2$ ou $f_4$. C'est donc la courbe de $f_3$ qui descend le plus vite vers l'axe des abscisses.
+
+> **Conclusion.** La bonne réponse est la proposition C : « La courbe de $f_3$ ».`,
+    r`**Étape 1 — Dériver le produit.**
+Avec $u(x)=x^2+3x+1$ et $v(x)=\mathrm{e}^{-x}$, on a $u'(x)=2x+3$ et $v'(x)=-\mathrm{e}^{-x}$. Donc
+$$f'(x)=(2x+3)\mathrm{e}^{-x}-(x^2+3x+1)\mathrm{e}^{-x}=(-x^2-x+2)\mathrm{e}^{-x}.$$
+
+**Étape 2 — Factoriser et étudier le signe.**
+$-x^2-x+2=-(x+2)(x-1)$. Comme $\mathrm{e}^{-x}>0$ pour tout réel $x$, le signe de $f'(x)$ est celui de $-(x+2)(x-1)$. Ce produit est positif entre les racines $-2$ et $1$, négatif à l'extérieur.
+
+**Étape 3 — Dresser le tableau de variations.**
+$f$ est donc strictement décroissante sur $]-\infty\,;\,-2]$, strictement croissante sur $[-2\,;\,1]$ et strictement décroissante sur $[1\,;\,+\infty[$. Cela élimine A, B et C, qui donnent un signe constant ou inversé.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f$ est strictement croissante sur $[-2\,;\,1]$ et strictement décroissante sur $]-\infty\,;\,-2]$ et sur $[1\,;\,+\infty[$. »`,
+    r`**Étape 1 — Calculer la dérivée.**
+Posons $u(x)=2x^2-3x$ et $v(x)=\mathrm{e}^{-x}$. Alors $u'(x)=4x-3$ et $v'(x)=-\mathrm{e}^{-x}$. Ainsi
+$$f'(x)=(4x-3)\mathrm{e}^{-x}-(2x^2-3x)\mathrm{e}^{-x}=(-2x^2+7x-3)\mathrm{e}^{-x}.$$
+
+**Étape 2 — Traduire la tangente horizontale.**
+La tangente est horizontale exactement lorsque $f'(x)=0$. Comme $\mathrm{e}^{-x}>0$ pour tout réel $x$, cela équivaut à $-2x^2+7x-3=0$, soit $2x^2-7x+3=0$.
+
+**Étape 3 — Résoudre et additionner les abscisses.**
+Le discriminant vaut $\Delta=(-7)^2-4\times 2\times 3=49-24=25$, donc les solutions sont $x_1=\frac{7-5}{4}=\frac{1}{2}$ et $x_2=\frac{7+5}{4}=3$. La somme cherchée est $\frac{1}{2}+3=\frac{7}{2}=3.5$.
+
+> **Conclusion.** La somme des abscisses vaut $\boxed{3.5}$ (soit $\frac{7}{2}$).`,
+    r`**Étape 1 — Dériver $f$.**
+$f'(x)=1\times\mathrm{e}^{-x}+(x+2)\times(-\mathrm{e}^{-x})=(-x-1)\mathrm{e}^{-x}=-(x+1)\mathrm{e}^{-x}$.
+
+**Étape 2 — Traduire la condition de parallélisme.**
+La tangente au point d'abscisse $x$ est parallèle à la droite d'équation $y=-2x$ si et seulement si son coefficient directeur vaut $-2$, c'est-à-dire $-(x+1)\mathrm{e}^{-x}=-2$, ou encore $(x+1)\mathrm{e}^{-x}=2$.
+
+**Étape 3 — Majorer la fonction auxiliaire.**
+Posons $g(x)=(x+1)\mathrm{e}^{-x}$. Alors $g'(x)=\mathrm{e}^{-x}-(x+1)\mathrm{e}^{-x}=-x\mathrm{e}^{-x}$. Ainsi $g$ est croissante sur $]-\infty\,;\,0]$ et décroissante sur $[0\,;\,+\infty[$ : son maximum est $g(0)=1$. Donc $g(x)\le 1<2$ pour tout réel $x$ : l'équation $g(x)=2$ n'a aucune solution.
+
+> **Conclusion.** Une telle tangente n'existe pas : la réponse est « non ».`,
+    r`**Étape 1 — Écrire les tangentes en $0$.**
+Pour $x\mapsto\mathrm{e}^{ax}$, la tangente en $0$ a pour équation $y=1+ax$. De même, la tangente à $\mathcal{C}_b$ en $0$ a pour équation $y=1+bx$.
+
+**Étape 2 — Déterminer $b$.**
+Cette droite passe par le point $(2\,;\,0)$ : $0=1+2b$, donc $b=-\frac{1}{2}$.
+
+**Étape 3 — Déterminer $a$ puis $a+b$.**
+Les tangentes en $0$ ont pour pentes $a$ et $b$. Dans un repère orthonormé, deux droites non verticales sont perpendiculaires si et seulement si le produit de leurs coefficients directeurs vaut $-1$. Ainsi $ab=-1$, d'où $a\times\left(-\frac{1}{2}\right)=-1$, donc $a=2$.
+
+**Étape 4 — Calculer la somme.**
+$a+b=2-\frac{1}{2}=\frac{3}{2}=1.5$.
+
+> **Conclusion.** On obtient $a+b=\boxed{1.5}$ (soit $\frac{3}{2}$).`,
+    r`**Étape 1 — Dériver $f_m$.**
+$f_m'(x)=2\mathrm{e}^{2x}-m\mathrm{e}^{x}=\mathrm{e}^{x}(2\mathrm{e}^{x}-m)$.
+
+**Étape 2 — Étudier le signe.**
+Pour tout réel $x$, $\mathrm{e}^{x}>0$ : le signe de $f_m'(x)$ est donc celui de $2\mathrm{e}^{x}-m$.
+- Si $m\le 0$, alors $2\mathrm{e}^{x}-m>0$ pour tout $x$, donc $f_m'(x)>0$ et $f_m$ est strictement croissante sur $\mathbb{R}$.
+- Si $m>0$, comme $\mathrm{e}^{x}$ tend vers $0$ quand $x$ tend vers $-\infty$, il existe des réels $x$ tels que $2\mathrm{e}^{x}<m$ ; pour ceux-ci $f_m'(x)<0$ et $f_m$ n'est pas croissante sur $\mathbb{R}$.
+
+**Étape 3 — Conclure.**
+La condition nécessaire et suffisante est donc $m\le 0$. A oublie le cas $m=0$, C accepte des valeurs strictement positives qui ne conviennent pas et D omet les réels strictement négatifs tout en incluant $0<m\le 2$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $m\le 0$ ».`,
+    r`**Étape 1 — Dériver $f$ (question 1).**
+$f$ est le produit de $u(x)=x+1$ et $v(x)=\mathrm{e}^{-2x}$, dérivables sur $\mathbb{R}$. On a $u'(x)=1$ et $v'(x)=-2\mathrm{e}^{-2x}$, donc
+$$f'(x)=\mathrm{e}^{-2x}-2(x+1)\mathrm{e}^{-2x}=(-2x-1)\mathrm{e}^{-2x}.$$
+
+**Étape 2 — Dresser le tableau de variations (question 2).**
+Comme $\mathrm{e}^{-2x}>0$, $f'(x)$ a le signe de $-2x-1$ : positif pour $x<-\frac{1}{2}$, nul en $-\frac{1}{2}$, négatif pour $x>-\frac{1}{2}$. $f$ est donc strictement croissante sur $]-\infty\,;\,-\frac{1}{2}]$ et strictement décroissante sur $[-\frac{1}{2}\,;\,+\infty[$. De plus, $f(x)$ tend vers $-\infty$ en $-\infty$ et vers $0$ en $+\infty$ (asymptote $y=0$).
+
+**Étape 3 — Déterminer la tangente en $0$ (question 3).**
+$f(0)=1\times\mathrm{e}^{0}=1$ et $f'(0)=(-1)\mathrm{e}^{0}=-1$. La tangente en $0$ a donc pour équation $y=1-x$.
+
+**Étape 4 — Trouver le maximum (question 4).**
+Le tableau montre que le maximum est atteint en $x=-\frac{1}{2}$ et vaut $f\left(-\frac{1}{2}\right)=\left(-\frac{1}{2}+1\right)\mathrm{e}^{-2\times(-1/2)}=\frac{1}{2}\mathrm{e}=\frac{\mathrm{e}}{2}$.
+
+> **Conclusion.** Le maximum de $f$ sur $\mathbb{R}$ vaut $\boxed{\frac{\mathrm{e}}{2}}$, soit $e/2$.`,
+    r`**Étape 1 — Dériver et étudier les variations.**
+Avec $f(x)=(x-2)\mathrm{e}^{-x}$, on a $f'(x)=\mathrm{e}^{-x}-(x-2)\mathrm{e}^{-x}=(3-x)\mathrm{e}^{-x}$ : la proposition A est vraie. Comme $\mathrm{e}^{-x}>0$, $f'(x)>0$ pour $x<3$ et $f'(x)<0$ pour $x>3$. Ainsi $f$ est strictement croissante sur $]-\infty\,;\,3]$ et strictement décroissante sur $[3\,;\,+\infty[$ : B est vraie.
+
+**Étape 2 — Identifier le maximum.**
+Le changement de signe de $f'$ en $3$ montre que $f$ atteint son maximum en $3$. Ce maximum vaut $f(3)=(3-2)\mathrm{e}^{-3}=\mathrm{e}^{-3}$ : D est vraie.
+
+**Étape 3 — Vérifier la tangente en $0$.**
+$f(0)=-2\mathrm{e}^{0}=-2$ et $f'(0)=3\mathrm{e}^{0}=3$. La tangente en $0$ a pour équation $y=-2+3(x-0)=3x-2$, et non $3x+2$ : C est fausse.
+
+> **Conclusion.** La bonne réponse regroupe les propositions A : « Pour tout réel $x$, $f'(x)=(3-x)\mathrm{e}^{-x}$. », B : « $f$ est strictement croissante sur $]-\infty\,;\,3]$ et strictement décroissante sur $[3\,;\,+\infty[$. » et D : « Le maximum de $f$ sur $\mathbb{R}$ vaut $\mathrm{e}^{-3}$. ».`,
+    r`**Étape 1 — Dériver $h$.**
+Avec $h(x)=(x^2-3x+3)\mathrm{e}^{-x}$, on obtient
+$$h'(x)=(2x-3)\mathrm{e}^{-x}-(x^2-3x+3)\mathrm{e}^{-x}=(-x^2+5x-6)\mathrm{e}^{-x}=-(x-2)(x-3)\mathrm{e}^{-x}.$$
+La proposition A est vraie.
+
+**Étape 2 — Étudier le signe et les variations.**
+Comme $\mathrm{e}^{-x}>0$, le signe de $h'(x)$ est l'opposé de celui de $(x-2)(x-3)$ : $h'(x)<0$ sur $]-\infty\,;\,2[$, $h'(x)>0$ sur $]2\,;\,3[$ et $h'(x)<0$ sur $]3\,;\,+\infty[$. $h$ est donc décroissante sur $]-\infty\,;\,2]$, croissante sur $[2\,;\,3]$ puis décroissante sur $[3\,;\,+\infty[$. La proposition B est fausse.
+
+**Étape 3 — Identifier les extrema locaux.**
+En $x=2$, $h'$ passe du signe $-$ au signe $+$ : $h$ admet un minimum local en $2$. En $x=3$, $h'$ passe du signe $+$ au signe $-$ : $h$ admet un maximum local en $3$. La proposition C est fausse.
+
+**Étape 4 — Vérifier la tangente en $0$.**
+$h(0)=3$ et $h'(0)=-(0-2)(0-3)\mathrm{e}^{0}=-6$. La tangente en $0$ a pour équation $y=3-6x$ : la proposition D est vraie.
+
+> **Conclusion.** La bonne réponse regroupe les propositions A : « Pour tout réel $x$, $h'(x)=-(x-2)(x-3)\mathrm{e}^{-x}$. » et D : « La tangente à la courbe de $h$ au point d'abscisse $0$ a pour équation $y=3-6x$. ».`,
+  ],
+  "1re-exponentielle-derivee-ax-s3": [
+    r`**Étape 1 — Appliquer la formule de dérivation.**
+Pour tout réel $x$, la dérivée de $\mathrm{e}^{ax}$ est $a\,\mathrm{e}^{ax}$. Ici $a=-3$, donc
+$$f'(x)=-3\,\mathrm{e}^{-3x}.$$
+
+**Étape 2 — Évaluer en $0$.**
+On remplace $x$ par $0$ : $\mathrm{e}^{-3\times 0}=\mathrm{e}^{0}=1$, donc
+$$f'(0)=-3\times 1=-3.$$
+
+**Étape 3 — Vérifier le signe.**
+Le facteur $-3$ est négatif, donc $f'(x)<0$ pour tout réel $x$, ce qui est cohérent avec une fonction $f$ strictement décroissante. L'erreur classique qui consiste à écrire $f'(x)=3\,\mathrm{e}^{-3x}$ donnerait $3$, valeur exclue.
+
+> **Conclusion.** On obtient $f'(0)=\boxed{-3}$.`,
+    r`**Étape 1 — Dériver terme à terme.**
+On utilise $(\mathrm{e}^{ax})'=a\,\mathrm{e}^{ax}$. Pour le premier terme, $a=5$, donc $(\mathrm{e}^{5x})'=5\,\mathrm{e}^{5x}$. Pour le second, $a=-2$, donc $(\mathrm{e}^{-2x})'=-2\,\mathrm{e}^{-2x}$.
+
+**Étape 2 — Tenir compte du signe moins devant le second terme.**
+Comme $g(x)=\mathrm{e}^{5x}-\mathrm{e}^{-2x}$, on soustrait la dérivée du second terme :
+$$g'(x)=5\,\mathrm{e}^{5x}-\left(-2\,\mathrm{e}^{-2x}\right)=5\,\mathrm{e}^{5x}+2\,\mathrm{e}^{-2x}.$$
+
+**Étape 3 — Éliminer les distracteurs.**
+A garde un signe moins devant $2\,\mathrm{e}^{-2x}$ : c'est l'erreur de signe la plus fréquente. B omet les facteurs $5$ et $-2$. D remplace $\mathrm{e}^{-2x}$ par $\mathrm{e}^{2x}$. Seule C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $5\,\mathrm{e}^{5x}+2\,\mathrm{e}^{-2x}$ ».`,
+    r`**Étape 1 — Reconnaître un produit.**
+La fonction $f$ est le produit $u\times v$ avec $u(x)=x$ et $v(x)=\mathrm{e}^{x}$. On a donc $u'(x)=1$ et $v'(x)=\mathrm{e}^{x}$.
+
+**Étape 2 — Appliquer la règle du produit.**
+Pour tout réel $x$,
+$$f'(x)=u'(x)v(x)+u(x)v'(x)=1\times \mathrm{e}^{x}+x\,\mathrm{e}^{x}.$$
+
+**Étape 3 — Factoriser par l'exponentielle.**
+L'exponentielle $\mathrm{e}^{x}$ est commune aux deux termes :
+$$f'(x)=(x+1)\,\mathrm{e}^{x}.$$
+
+> **Conclusion.** La dérivée est $\boxed{(x+1)\mathrm{e}^{x}}$.`,
+    r`**Étape 1 — Appliquer la formule $(\mathrm{e}^{ax})'=a\,\mathrm{e}^{ax}$.**
+Ici $a=2$. Pour tout réel $x$,
+$$\left(\mathrm{e}^{2x}\right)'=2\,\mathrm{e}^{2x}.$$
+Le facteur $2$ multiplie l'exponentielle, mais il n'y a aucun facteur $x$ : le $2x$ proposé provient d'une confusion avec la dérivée de $x^{2}$.
+
+**Étape 2 — Comparer avec l'affirmation.**
+L'affirmation propose $2x\,\mathrm{e}^{2x}$, ce qui est faux. Par exemple, en $x=0$, la vraie dérivée vaut $2$ alors que l'expression proposée vaut $0$.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Dériver.**
+Pour tout réel $x$,
+$$f'(x)=2\,\mathrm{e}^{2x}-4\,\mathrm{e}^{x}.$$
+
+**Étape 2 — Factoriser par $\mathrm{e}^{x}$.**
+L'exponentielle $\mathrm{e}^{x}$ est strictement positive et commune aux deux termes :
+$$f'(x)=2\,\mathrm{e}^{x}\left(\mathrm{e}^{x}-2\right).$$
+
+**Étape 3 — Étudier le signe.**
+Comme $2\,\mathrm{e}^{x}>0$, le signe de $f'(x)$ est celui de $\mathrm{e}^{x}-2$. Or $\mathrm{e}^{x}<2\iff x<\ln 2$. Donc $f$ est strictement décroissante sur $]-\infty\,;\,\ln 2]$ et strictement croissante sur $[\ln 2\,;\,+\infty[$.
+
+**Étape 4 — Calculer le minimum.**
+Le minimum est atteint en $x=\ln 2$ :
+$$f(\ln 2)=\mathrm{e}^{2\ln 2}-4\,\mathrm{e}^{\ln 2}=4-4\times 2=-4.$$
+
+> **Conclusion.** Le minimum de $f$ vaut $\boxed{-4}$.`,
+    r`**Étape 1 — Poser $u$ et $v$.**
+On a $g=\dfrac{u}{v}$ avec $u(x)=\mathrm{e}^{x}$ et $v(x)=\mathrm{e}^{x}+1$. Donc $u'(x)=\mathrm{e}^{x}$ et $v'(x)=\mathrm{e}^{x}$.
+
+**Étape 2 — Appliquer la formule du quotient.**
+$$g'(x)=\frac{u'(x)v(x)-u(x)v'(x)}{v(x)^{2}}=\frac{\mathrm{e}^{x}(\mathrm{e}^{x}+1)-\mathrm{e}^{x}\times \mathrm{e}^{x}}{(\mathrm{e}^{x}+1)^{2}}.$$
+
+**Étape 3 — Simplifier.**
+Le numérateur vaut $\mathrm{e}^{2x}+\mathrm{e}^{x}-\mathrm{e}^{2x}=\mathrm{e}^{x}$, d'où
+$$g'(x)=\frac{\mathrm{e}^{x}}{(\mathrm{e}^{x}+1)^{2}}.$$
+
+**Étape 4 — Éliminer les distracteurs.**
+B oublie le facteur $\mathrm{e}^{x}$ du numérateur, C omet la simplification $\mathrm{e}^{x}\times\mathrm{e}^{x}-\mathrm{e}^{2x}=0$, D recopie $g$ elle-même. La proposition A est la seule correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{\mathrm{e}^{x}}{\left(\mathrm{e}^{x}+1\right)^{2}}$ ».`,
+    r`**Étape 1 — Reconnaître un produit.**
+On pose $u(x)=2-x$ et $v(x)=\mathrm{e}^{x}$. Alors $u'(x)=-1$ et $v'(x)=\mathrm{e}^{x}$.
+
+**Étape 2 — Appliquer la règle du produit.**
+$$f'(x)=u'(x)v(x)+u(x)v'(x)=-\mathrm{e}^{x}+(2-x)\,\mathrm{e}^{x}.$$
+
+**Étape 3 — Factoriser et réduire.**
+En factorisant par $\mathrm{e}^{x}$ :
+$$f'(x)=\left(-1+2-x\right)\mathrm{e}^{x}=(1-x)\,\mathrm{e}^{x}.$$
+On vérifie en $x=0$ : $-\mathrm{e}^{0}+2\,\mathrm{e}^{0}=1$ et $(1-0)\,\mathrm{e}^{0}=1$.
+
+> **Conclusion.** La dérivée est $\boxed{(1-x)\mathrm{e}^{x}}$.`,
+    r`**Étape 1 — Calculer la dérivée.**
+Avec $(\mathrm{e}^{ax})'=a\,\mathrm{e}^{ax}$ et $a=-3$, on obtient $f'(x)=-3\,\mathrm{e}^{-3x}$ pour tout réel $x$. L'affirmation A est vraie.
+
+**Étape 2 — Étudier le signe.**
+Pour tout réel $x$, $\mathrm{e}^{-3x}>0$. En multipliant par $-3<0$, on obtient $f'(x)<0$ pour tout réel $x$. L'affirmation C est vraie.
+
+**Étape 3 — Éliminer B et D.**
+B a perdu le signe moins du facteur $-3$. Puisque $f'(x)<0$ sur $\mathbb{R}$, la fonction $f$ est strictement décroissante sur $\mathbb{R}$, et non croissante : D est fausse. Le signe de $f'$ ne dépend pas de $x$, il reste constant.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f'(x)=-3\,\mathrm{e}^{-3x}$ pour tout réel $x$. » et la proposition C : « Pour tout réel $x$, $f'(x)<0$. ».`,
+    r`**Étape 1 — Dériver le produit.**
+On pose $u(x)=x+2$ et $v(x)=\mathrm{e}^{-x}$, donc $u'(x)=1$ et $v'(x)=-\mathrm{e}^{-x}$. Ainsi
+$$f'(x)=1\times \mathrm{e}^{-x}+(x+2)\left(-\mathrm{e}^{-x}\right)=\mathrm{e}^{-x}\left(1-x-2\right).$$
+
+**Étape 2 — Simplifier et factoriser.**
+$$f'(x)=(-x-1)\,\mathrm{e}^{-x}=-(x+1)\,\mathrm{e}^{-x}.$$
+
+**Étape 3 — Déterminer le signe.**
+Comme $\mathrm{e}^{-x}>0$, $f'(x)$ a le signe de $-(x+1)$ : positif pour $x<-1$, négatif pour $x>-1$. La fonction $f$ est donc croissante sur $]-\infty\,;\,-1]$ puis décroissante sur $[-1\,;\,+\infty[$.
+
+**Étape 4 — Conclure.**
+Le maximum est atteint en $x=-1$, et il vaut $f(-1)=\mathrm{e}$.
+
+> **Conclusion.** Le maximum de $f$ est atteint pour $x=\boxed{-1}$.`,
+    r`**Étape 1 — Calculer la dérivée.**
+Pour tout réel $x$,
+$$f'(x)=2\,\mathrm{e}^{2x}-\left(-2\,\mathrm{e}^{-2x}\right)=2\,\mathrm{e}^{2x}+2\,\mathrm{e}^{-2x}.$$
+
+**Étape 2 — Étudier le signe.**
+Les deux termes $2\,\mathrm{e}^{2x}$ et $2\,\mathrm{e}^{-2x}$ sont strictement positifs pour tout réel $x$. Leur somme est donc strictement positive :
+$$f'(x)=2\left(\mathrm{e}^{2x}+\mathrm{e}^{-2x}\right)>0\quad\text{pour tout }x\in\mathbb{R}.$$
+
+**Étape 3 — Conclure et éliminer les autres propositions.**
+Une fonction dont la dérivée est strictement positive sur $\mathbb{R}$ est strictement croissante sur $\mathbb{R}$ : B est correcte. A, C et D supposent toutes une décroissance sur au moins un intervalle, ce qui contredit $f'(x)>0$ partout. Le signe de $f'$ ne change jamais.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est strictement croissante sur $\mathbb{R}$. ».`,
+    r`**Étape 1 — Dériver.**
+$$f'(x)=2\,\mathrm{e}^{2x}-2\times 4\,\mathrm{e}^{4x}=2\,\mathrm{e}^{2x}-8\,\mathrm{e}^{4x}.$$
+
+**Étape 2 — Factoriser par $\mathrm{e}^{2x}$.**
+$$f'(x)=2\,\mathrm{e}^{2x}\left(1-4\,\mathrm{e}^{2x}\right).$$
+
+**Étape 3 — Étudier le signe.**
+Comme $2\,\mathrm{e}^{2x}>0$, le signe de $f'(x)$ est celui de $1-4\,\mathrm{e}^{2x}$. Or
+$$1-4\,\mathrm{e}^{2x}>0\iff \mathrm{e}^{2x}<\frac{1}{4}\iff 2x<-\ln 4\iff x<-\ln 2.$$
+La dérivée $f'$ est donc positive sur $]-\infty\,;\,-\ln 2[$, négative sur $]-\ln 2\,;\,+\infty[$ : $f$ admet un maximum en $x=-\ln 2$.
+
+**Étape 4 — Calculer ce maximum.**
+En $x=-\ln 2$, $\mathrm{e}^{2x}=\mathrm{e}^{-2\ln 2}=\dfrac{1}{4}$ et $\mathrm{e}^{4x}=\left(\mathrm{e}^{2x}\right)^{2}=\dfrac{1}{16}$. D'où
+$$f(-\ln 2)=\frac{1}{4}-2\times\frac{1}{16}=\frac{1}{4}-\frac{1}{8}=\frac{1}{8}=0.125.$$
+
+> **Conclusion.** Le maximum de $f$ vaut $\boxed{0.125}$.`,
+    r`**Étape 1 — Dériver la fonction A.**
+Pour $u(x)=x+\mathrm{e}^{2x}$, on a $u'(x)=1+2\,\mathrm{e}^{2x}$. Or $2\,\mathrm{e}^{2x}>0$, donc $u'(x)>1>0$ sur $\mathbb{R}$ : A convient.
+
+**Étape 2 — Dériver les fonctions B et C.**
+Pour $v(x)=\mathrm{e}^{3x}$, $v'(x)=3\,\mathrm{e}^{3x}>0$ sur $\mathbb{R}$ : B convient. Pour $w(x)=x-\mathrm{e}^{-x}$, $w'(x)=1-\left(-\mathrm{e}^{-x}\right)=1+\mathrm{e}^{-x}>0$ sur $\mathbb{R}$ : C convient.
+
+**Étape 3 — Étudier la fonction D.**
+Pour $t(x)=\mathrm{e}^{2x}-x$, on a $t'(x)=2\,\mathrm{e}^{2x}-1$. En $x=-1$, $t'(-1)=2\,\mathrm{e}^{-2}-1<0$ car $\mathrm{e}^{-2}<\frac{1}{2}$. Ainsi $t'$ n'est pas strictement positive sur $\mathbb{R}$ : D est exclue.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $x\mapsto x+\mathrm{e}^{2x}$ », la proposition B : « $x\mapsto \mathrm{e}^{3x}$ » et la proposition C : « $x\mapsto x-\mathrm{e}^{-x}$ ».`,
+    r`**Étape 1 — Dériver.**
+Ici $u(x)=x^{2}-3$ et $v(x)=\mathrm{e}^{x}$ donnent $u'(x)=2x$, $v'(x)=\mathrm{e}^{x}$, donc
+$$f'(x)=2x\,\mathrm{e}^{x}+(x^{2}-3)\,\mathrm{e}^{x}=(x^{2}+2x-3)\,\mathrm{e}^{x}.$$
+
+**Étape 2 — Factoriser.**
+Or $x^{2}+2x-3=(x-1)(x+3)$, donc
+$$f'(x)=(x-1)(x+3)\,\mathrm{e}^{x}.$$
+
+**Étape 3 — Étudier le signe.**
+Comme $\mathrm{e}^{x}>0$, $f'(x)$ a le signe de $(x-1)(x+3)$, positif hors des racines $-3$ et $1$, négatif entre elles. Ainsi $f$ est croissante sur $]-\infty\,;\,-3]$, décroissante sur $[-3\,;\,1]$ et croissante sur $[1\,;\,+\infty[$.
+
+**Étape 4 — Choisir la proposition.**
+Seule A convient : B inverse les variations, C oublie la racine $-3$, D suppose $f'\ge 0$ partout, or $f'(0)=-3$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f$ est croissante sur $]-\infty\,;\,-3]$, décroissante sur $[-3\,;\,1]$ et croissante sur $[1\,;\,+\infty[$. ».`,
+    r`**Étape 1 — Dériver.**
+On pose $u(x)=\mathrm{e}^{x}$ et $v(x)=\mathrm{e}^{2x}+1$, d'où $u'(x)=\mathrm{e}^{x}$ et $v'(x)=2\,\mathrm{e}^{2x}$. Alors
+$$f'(x)=\frac{\mathrm{e}^{x}(\mathrm{e}^{2x}+1)-\mathrm{e}^{x}\times 2\,\mathrm{e}^{2x}}{(\mathrm{e}^{2x}+1)^{2}}.$$
+
+**Étape 2 — Simplifier.**
+En développant, le numérateur vaut $\mathrm{e}^{x}(1-\mathrm{e}^{2x})$, d'où
+$$f'(x)=\frac{\mathrm{e}^{x}(1-\mathrm{e}^{2x})}{(\mathrm{e}^{2x}+1)^{2}}.$$
+
+**Étape 3 — Étudier le signe.**
+Le dénominateur et $\mathrm{e}^{x}$ sont strictement positifs ; $f'(x)$ a donc le signe de $1-\mathrm{e}^{2x}$, positif pour $x<0$, négatif pour $x>0$. Ainsi $f$ est croissante sur $]-\infty\,;\,0]$, décroissante sur $[0\,;\,+\infty[$.
+
+**Étape 4 — Maximum.**
+Il est atteint en $x=0$ :
+$$f(0)=\frac{\mathrm{e}^{0}}{\mathrm{e}^{0}+1}=\frac{1}{2}=0.5.$$
+
+> **Conclusion.** Le maximum de $f$ vaut $\boxed{0.5}$.`,
+    r`**Étape 1 — Dériver et factoriser.**
+$$f_a'(x)=2\,\mathrm{e}^{2x}-a\,\mathrm{e}^{x}=\mathrm{e}^{x}\left(2\,\mathrm{e}^{x}-a\right).$$
+
+**Étape 2 — Étudier le signe.**
+Comme $\mathrm{e}^{x}>0$, $f_a'(x)$ a le signe de $2\,\mathrm{e}^{x}-a$. Avec $a>0$,
+$$2\,\mathrm{e}^{x}-a<0\iff \mathrm{e}^{x}<\frac{a}{2}\iff x<\ln\frac{a}{2}.$$
+La fonction $f_a$ est donc décroissante sur $]-\infty\,;\,\ln\frac{a}{2}]$ et croissante sur $[\ln\frac{a}{2}\,;\,+\infty[$ : son minimum est atteint en $x=\ln\frac{a}{2}$.
+
+**Étape 3 — Exprimer le minimum en fonction de $a$.**
+En ce point, $\mathrm{e}^{x}=\dfrac{a}{2}$ et $\mathrm{e}^{2x}=\dfrac{a^{2}}{4}$, donc
+$$m(a)=\frac{a^{2}}{4}-a\times\frac{a}{2}=-\frac{a^{2}}{4}.$$
+
+**Étape 4 — Résoudre $m(a)=-9$.**
+$$-\frac{a^{2}}{4}=-9\iff a^{2}=36\iff a=6\ \text{ou}\ a=-6.$$
+Comme $a>0$, on retient $a=6$.
+
+> **Conclusion.** La valeur cherchée est $a=\boxed{6}$.`,
+    r`**Étape 1 — Poser $u$ et $v$.**
+On a $u(x)=\mathrm{e}^{x}$ et $v(x)=\mathrm{e}^{x}-1$, donc $u'(x)=\mathrm{e}^{x}$ et $v'(x)=\mathrm{e}^{x}$.
+
+**Étape 2 — Appliquer la règle du quotient.**
+Pour $x\neq 0$,
+$$f'(x)=\frac{u'(x)v(x)-u(x)v'(x)}{v(x)^{2}}=\frac{\mathrm{e}^{x}\left(\mathrm{e}^{x}-1\right)-\mathrm{e}^{x}\times \mathrm{e}^{x}}{\left(\mathrm{e}^{x}-1\right)^{2}}.$$
+
+**Étape 3 — Simplifier.**
+Au numérateur, $\mathrm{e}^{x}(\mathrm{e}^{x}-1)-\mathrm{e}^{2x}=\mathrm{e}^{2x}-\mathrm{e}^{x}-\mathrm{e}^{2x}=-\mathrm{e}^{x}$. Ainsi
+$$f'(x)=\frac{-\mathrm{e}^{x}}{\left(\mathrm{e}^{x}-1\right)^{2}}=-\frac{\mathrm{e}^{x}}{\left(\mathrm{e}^{x}-1\right)^{2}}.$$
+On remarque que $f'(x)<0$ pour tout $x\neq 0$ : $f$ est strictement décroissante sur $]-\infty\,;\,0[$ et sur $]0\,;\,+\infty[$.
+
+> **Conclusion.** La dérivée est $\boxed{-\mathrm{e}^{x}/(\mathrm{e}^{x}-1)^{2}}$.`,
+    r`**Étape 1 — Dériver.**
+La dérivée de $2x\,\mathrm{e}^{x}$ est $2\,\mathrm{e}^{x}+2x\,\mathrm{e}^{x}$, donc
+$$f'(x)=2\,\mathrm{e}^{2x}-2\,\mathrm{e}^{x}-2x\,\mathrm{e}^{x}=2\,\mathrm{e}^{x}\left(\mathrm{e}^{x}-1-x\right).$$
+
+**Étape 2 — Signe de $g(x)=\mathrm{e}^{x}-1-x$.**
+On a $g'(x)=\mathrm{e}^{x}-1$, négatif pour $x<0$, positif pour $x>0$. Donc $g$ décroît sur $]-\infty\,;\,0]$, croît sur $[0\,;\,+\infty[$ et son minimum vaut $g(0)=0$.
+
+**Étape 3 — Conclure sur $f$.**
+Donc $g\ge 0$ partout, avec égalité seulement en $0$. Comme $2\,\mathrm{e}^{x}>0$, $f'(x)\ge 0$ sur $\mathbb{R}$ et $f'$ ne s'annule qu'en $0$ : $f$ est strictement croissante sur $\mathbb{R}$.
+
+**Étape 4 — Éliminer les autres propositions.**
+B, C et D supposent $f'<0$ sur un intervalle, ce qui est exclu.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f$ est strictement croissante sur $\mathbb{R}$. ».`,
+    r`**Étape 1 — Calculer la dérivée.**
+$$f'(x)=2\,\mathrm{e}^{2x}-\mathrm{e}^{x}-\mathrm{e}^{-x}.$$
+
+**Étape 2 — Factoriser en multipliant par $\mathrm{e}^{x}$.**
+Comme $\mathrm{e}^{x}>0$, $f'(x)$ a le même signe que $\mathrm{e}^{x}f'(x)=2\,\mathrm{e}^{3x}-\mathrm{e}^{2x}-1$. En posant $t=\mathrm{e}^{x}>0$ :
+$$2t^{3}-t^{2}-1=(t-1)(2t^{2}+t+1).$$
+
+**Étape 3 — Étudier le signe.**
+Le trinôme $2t^{2}+t+1$ a pour discriminant $\Delta=1-8=-7<0$ et pour coefficient dominant $2>0$ : il est strictement positif pour tout réel $t$. Donc $\mathrm{e}^{x}f'(x)$ a le signe de $t-1=\mathrm{e}^{x}-1$, c'est-à-dire celui de $x$.
+
+**Étape 4 — Calculer le minimum.**
+Ainsi $f$ décroît sur $]-\infty\,;\,0]$, croît sur $[0\,;\,+\infty[$ et son minimum vaut
+$$f(0)=\mathrm{e}^{0}-\mathrm{e}^{0}+\mathrm{e}^{0}=1-1+1=1.$$
+
+> **Conclusion.** Le minimum de $f$ vaut $\boxed{1}$.`,
+    r`**Étape 1 — Dériver le produit.**
+On a $u(x)=(x+1)^{2}$, $u'(x)=2(x+1)$, $v(x)=\mathrm{e}^{x}$, $v'(x)=\mathrm{e}^{x}$, donc
+$$f'(x)=2(x+1)\mathrm{e}^{x}+(x+1)^{2}\mathrm{e}^{x}=(x+1)(x+3)\mathrm{e}^{x}.$$
+A est vraie ; D oublie la dérivée de $(x+1)^{2}$ et est fausse.
+
+**Étape 2 — Signe et variations.**
+Comme $\mathrm{e}^{x}>0$, $f'(x)$ a le signe de $(x+1)(x+3)$, positif hors des racines $-3$ et $-1$, négatif entre elles. Ainsi $f$ est croissante sur $]-\infty\,;\,-3]$, décroissante sur $[-3\,;\,-1]$, croissante sur $[-1\,;\,+\infty[$ : B est fausse.
+
+**Étape 3 — Identifier l'extremum.**
+En $-3$, $f'$ passe du $+$ au $-$ : $f$ admet un maximum local en $-3$, égal à $4\,\mathrm{e}^{-3}$, donc C est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f'(x)=(x+1)(x+3)\mathrm{e}^{x}$ pour tout réel $x$. » et la proposition C : « $f$ admet un maximum local en $x=-3$. ».`,
+    r`**Étape 1 — Dériver le produit.**
+On pose $u(x)=x^{2}-2x+2$, donc $u'(x)=2x-2$, et $v(x)=\mathrm{e}^{-x}$, donc $v'(x)=-\mathrm{e}^{-x}$. Ainsi
+$$f'(x)=(2x-2)\mathrm{e}^{-x}-(x^{2}-2x+2)\mathrm{e}^{-x}.$$
+
+**Étape 2 — Factoriser et reconnaître un carré.**
+$$f'(x)=\mathrm{e}^{-x}\left(2x-2-x^{2}+2x-2\right)=\mathrm{e}^{-x}\left(-x^{2}+4x-4\right)=-(x-2)^{2}\mathrm{e}^{-x}.$$
+
+**Étape 3 — Justifier la stricte décroissance.**
+Pour tout réel $x$, $\mathrm{e}^{-x}>0$ et $(x-2)^{2}\ge 0$, donc $f'(x)\le 0$. La dérivée ne s'annule qu'en $x=2$, un point isolé, sans changer de signe : $f$ est strictement décroissante sur $\mathbb{R}$.
+
+**Étape 4 — Résoudre $f(x)=2$.**
+On remarque que $f(0)=(0-0+2)\mathrm{e}^{0}=2$. Comme $f$ est strictement décroissante, l'équation $f(x)=2$ admet une unique solution : $x=0$.
+
+> **Conclusion.** L'unique solution de l'équation est $\boxed{0}$.`,
   ],
   "tle-exponentielle-p6-s0": [
     r`**Étape 1 — Utiliser la stricte croissance de l'exponentielle.**

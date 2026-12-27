@@ -466,6 +466,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Somme de valeurs pour une fonction impaire croissante`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$ et croissante sur $[0\,;\,+\infty[$. On sait que $f(2)=3$ et $f(5)=8$. Calculer $f(-5)+f(-2)$.`, type: "numeric", answer: { type: "numeric", value: -11 }, difficulty: 6 },
     { title: r`Conséquences pour une fonction paire croissante`, prompt: r`Soit $f$ une fonction définie sur $\mathbb{R}$, paire et croissante sur $[0\,;\,+\infty[$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tous réels $a$ et $b$ tels que $a<b\le 0$, on a $f(a)\ge f(b)$.`, r`Si $f$ admet un minimum sur $\mathbb{R}$, alors ce minimum est $f(0)$.`, r`Pour tout réel $x$, $f(-x)\le f(x)$.`, r`Si $f(2)=1$, alors $f(-5)\le 1$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
   ],
+  "1re-etude-fonctions-symetries-s2": [
+    { title: r`Reconnaître une fonction paire parmi quatre`, prompt: r`Parmi les fonctions suivantes, définies sur $\mathbb{R}$, quelle est la seule fonction paire ?`, type: "qcm", options: [r`$x \mapsto x^{5}$`, r`$x \mapsto x^{4}$`, r`$x \mapsto x^{3} + x^{2}$`, r`$x \mapsto \mathrm{e}^{x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Parité d'un polynôme aux puissances paires`, prompt: r`Déterminer la parité de la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = 3x^{6} - 5x^{2} + 1$. Répondre par « paire », « impaire » ou « ni paire ni impaire ».`, type: "short", answer: { type: "short", accepted: ["paire"] }, difficulty: 1 },
+    { title: r`Reconnaître une fonction impaire parmi quatre`, prompt: r`Parmi les fonctions suivantes, définies sur $\mathbb{R}$, quelle est la seule fonction impaire ?`, type: "qcm", options: [r`$x \mapsto \cos x$`, r`$x \mapsto \lvert x \rvert$`, r`$x \mapsto x^{2} + 1$`, r`$x \mapsto x\lvert x \rvert$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Parité d'un polynôme aux puissances impaires`, prompt: r`Déterminer la parité de la fonction $g$ définie sur $\mathbb{R}$ par $g(x) = 4x^{5} - 7x^{3} + 2x$. Répondre par « paire », « impaire » ou « ni paire ni impaire ».`, type: "short", answer: { type: "short", accepted: ["impaire"] }, difficulty: 1 },
+    { title: r`Symétrie de la courbe d'une fonction paire`, prompt: r`Dans un repère orthonormé, la courbe représentative d'une fonction paire définie sur $\mathbb{R}$ est symétrique par rapport :`, type: "qcm", options: [r`à l'origine du repère`, r`à l'axe des abscisses`, r`à l'axe des ordonnées`, r`à la droite d'équation $y = x$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Images opposées d'une fonction paire et d'une fonction impaire`, prompt: r`Soit $f$ une fonction paire et $g$ une fonction impaire, toutes deux définies sur $\mathbb{R}$. On sait que $f(2) = 5$ et $g(2) = 3$. Calculer $f(-2) + g(-2)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Règles de parité d'une somme et d'un produit`, prompt: r`Les fonctions considérées sont définies sur $\mathbb{R}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La somme de deux fonctions impaires est une fonction impaire.`, r`Le produit de deux fonctions impaires est une fonction paire.`, r`Le produit d'une fonction paire et d'une fonction impaire est une fonction paire.`, r`La somme d'une fonction paire et d'une fonction impaire est toujours une fonction paire.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Domaine de définition non centré en zéro`, prompt: r`Soit $f$ la fonction définie par $f(x) = \dfrac{1}{x - 2}$. Quelle affirmation est exacte ?`, type: "qcm", options: [r`$f$ n'est ni paire ni impaire, car son domaine de définition $\mathbb{R}\setminus\{2\}$ n'est pas centré en $0$.`, r`$f$ est impaire, car $f(-x) = -f(x)$ pour tout $x \neq 2$.`, r`$f$ est paire, car $f(-x) = f(x)$ pour tout $x \neq 2$.`, r`$f$ est paire, car elle est de la forme $\dfrac{1}{u}$ avec $u$ paire.`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Parité d'un quotient rationnel`, prompt: r`Soit $f$ la fonction définie par $f(x) = \dfrac{x}{x^{2} - 4}$. Laquelle des descriptions suivantes est exacte ?`, type: "qcm", options: [r`$f$ est paire sur $\mathbb{R}\setminus\{-2\,;\,2\}$.`, r`$f$ est impaire sur $\mathbb{R}\setminus\{-2\,;\,2\}$.`, r`$f$ n'est ni paire ni impaire, car son domaine n'est pas centré en $0$.`, r`$f$ n'est ni paire ni impaire, car $f(-1) = -\dfrac{1}{3}$ et $-f(1) = \dfrac{1}{3}$.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Calculer l'image de moins x par une somme de carrés`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = (2x - 1)^{2} + (2x + 1)^{2}$. Calculer $f(-x)$ et donner son expression développée et réduite.`, type: "expression", answer: { type: "expression", expected: "8*x^2+2" }, difficulty: 3 },
+    { title: r`Valeur absolue et racine carrée sur un intervalle centré`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Sur $[-1\,;\,1]$, la fonction $x \mapsto \sqrt{1 - x^{2}}$ est paire.`, r`Sur $[-1\,;\,1]$, la fonction $x \mapsto x\sqrt{1 - x^{2}}$ est impaire.`, r`La fonction $x \mapsto \sqrt{1 - x^{2}}$ est définie sur $\mathbb{R}$ tout entier.`, r`Sur $[-1\,;\,1]$, la fonction $x \mapsto x\sqrt{1 - x^{2}}$ est paire.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Parité de la fonction exponentielle`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \mathrm{e}^{x}$. Quelle affirmation est exacte ?`, type: "qcm", options: [r`$f$ est paire, car $\mathrm{e}^{-x} = \mathrm{e}^{x}$ pour tout réel $x$.`, r`$f$ est impaire, car $\mathrm{e}^{-x} = -\mathrm{e}^{x}$ pour tout réel $x$.`, r`$f$ n'est ni paire ni impaire, car $\mathrm{e}^{-1} \neq \mathrm{e}$ et $\mathrm{e}^{0} = 1 \neq 0$.`, r`$f$ n'est ni paire ni impaire, car son domaine de définition n'est pas centré en $0$.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Calculer l'image de moins x par une fonction rationnelle`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \dfrac{x^{5} - 2x}{x^{2} + 3}$. Calculer $f(-x)$ et donner l'expression obtenue.`, type: "expression", answer: { type: "expression", expected: "(-x^5+2*x)/(x^2+3)" }, difficulty: 4 },
+    { title: r`Somme d'un terme pair et d'un terme impair`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \dfrac{x^{2}}{x^{2} + 1} + \dfrac{x}{x^{2} + 2}$. Quelle affirmation est exacte ?`, type: "qcm", options: [r`$f$ est paire.`, r`$f$ n'est ni paire ni impaire, car $f(1) = f(-1)$.`, r`$f$ est impaire.`, r`$f$ n'est ni paire ni impaire, car $f(1) = \dfrac{5}{6}$ et $f(-1) = \dfrac{1}{6}$.`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Parité d'une différence de cubes`, prompt: r`Déterminer la parité de la fonction $f$ définie sur $\mathbb{R}$ par $f(x) = (x + 1)^{3} - (x - 1)^{3}$. Répondre par « paire », « impaire » ou « ni paire ni impaire ».`, type: "short", answer: { type: "short", accepted: ["paire"] }, difficulty: 4 },
+    { title: r`Reconnaître des fonctions impaires parmi quatre quotients`, prompt: r`Parmi les fonctions suivantes, lesquelles sont impaires sur leur domaine de définition ?`, type: "multi", options: [r`$x \mapsto \dfrac{x}{x^{2} + 1}$`, r`$x \mapsto \dfrac{x^{2}}{x^{2} + 1}$`, r`$x \mapsto \dfrac{x^{3} + x}{x^{2} - 4}$`, r`$x \mapsto \dfrac{1}{x^{2}}$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Partie paire d'une fonction définie sur R`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \dfrac{x^{3} + x^{2} + x}{x^{2} + 1}$. On pose $p(x) = \dfrac{f(x) + f(-x)}{2}$ et $i(x) = \dfrac{f(x) - f(-x)}{2}$. Après avoir justifié que $p$ est paire et $i$ impaire, donner l'expression réduite de $p(x)$.`, type: "expression", answer: { type: "expression", expected: "x^2/(x^2+1)" }, difficulty: 5 },
+    { title: r`Déterminer un polynôme impair sous contraintes`, prompt: r`Soit $f$ la fonction polynôme définie sur $\mathbb{R}$ par $f(x) = ax^{3} + bx^{2} + cx + d$, où $a$, $b$, $c$ et $d$ sont des réels. On sait que $f$ est impaire, que $f(1) = 4$ et que $f(2) = 14$. Donner l'expression de $f(x)$.`, type: "expression", answer: { type: "expression", expected: "x^3+3*x" }, difficulty: 5 },
+    { title: r`Synthèse sur une fonction rationnelle impaire`, prompt: r`Soit $f$ la fonction définie par $f(x) = \dfrac{x^{3} - 3x}{x^{2} - 4}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le domaine de définition de $f$ est $\mathbb{R}\setminus\{-2\,;\,2\}$.`, r`$f$ est paire.`, r`$f$ est impaire.`, r`$f(-1) = -\dfrac{2}{3}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+    { title: r`Exploiter l'imparité pour calculer des images négatives`, prompt: r`Soit $f$ une fonction impaire définie sur $\mathbb{R}$. On sait que, pour tout réel $x \ge 0$, on a $f(x) = x^{2} - 4x$. Calculer $f(-3) + f(-1)$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 6 },
+  ],
   "1re-etude-fonctions-p9-s0": [
     { title: r`Dérivée nulle et stricte croissance`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^5$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$f$ est strictement croissante sur $\mathbb{R}$ seulement si $f'(x)>0$ pour tout réel $x$.`, r`$f$ n'est pas strictement croissante sur $\mathbb{R}$ parce que $f'(0)=0$.`, r`$f$ est strictement croissante sur $\mathbb{R}$ bien que $f'(0)=0$.`, r`$f$ admet un extremum en $0$ parce que $f'(0)=0$.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Dérivée nulle implique-t-elle un extremum`, prompt: r`Soit $f$ une fonction dérivable sur un intervalle ouvert contenant $a$. Si $f'(a)=0$, la fonction $f$ admet-elle nécessairement un extremum local en $a$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
@@ -5601,6 +5623,204 @@ C : $f(-x)=f(x)$ pour tout $x$, donc l'inégalité $f(-x)\le f(x)$ est fausse en
 D : $f(-5)=f(5)$ et $5>2$, donc $f(-5)\ge f(2)=1$, et non $f(-5)\le 1$. D est fausse. Les affirmations vraies sont A et B.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tous réels $a$ et $b$ tels que $a<b\le 0$, on a $f(a)\ge f(b)$. » et la proposition B : « Si $f$ admet un minimum sur $\mathbb{R}$, alors ce minimum est $f(0)$. ».`,
+  ],
+  "1re-etude-fonctions-symetries-s2": [
+    r`**Étape 1 — Appliquer la règle des puissances.**
+Pour $n \in \mathbb{N}^*$, on a $(-x)^n = (-1)^n x^n$ : la fonction $x \mapsto x^n$ est paire si $n$ est pair et impaire si $n$ est impair. Ainsi $x \mapsto x^4$ est paire et $x \mapsto x^5$ est impaire.
+**Étape 2 — Éliminer les autres propositions.**
+La fonction $x \mapsto x^3 + x^2$ mêle une puissance impaire et une puissance paire : elle n'est ni paire ni impaire. La fonction $x \mapsto \mathrm{e}^x$ n'est ni paire ni impaire, car $\mathrm{e}^{-1} \neq \mathrm{e}$ et $\mathrm{e}^0 = 1 \neq 0$.
+**Étape 3 — Vérifier la bonne réponse.**
+Pour tout réel $x$, $(-x)^4 = x^4$, donc la fonction $x \mapsto x^4$ vérifie bien $f(-x) = f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x \mapsto x^{4}$ ».`,
+    r`**Étape 1 — Identifier les exposants présents.**
+La fonction $f$ est une fonction polynôme. Les exposants des termes en $x$ sont $6$ et $2$, qui sont pairs ; le terme constant $1$ s'écrit $x^0$ avec $0$ pair également.
+**Étape 2 — Calculer $f(-x)$.**
+En remplaçant $x$ par $-x$ :
+$$f(-x) = 3(-x)^6 - 5(-x)^2 + 1 = 3x^6 - 5x^2 + 1 = f(x)$$
+car $(-x)^6 = x^6$ et $(-x)^2 = x^2$.
+**Étape 3 — Conclure.**
+Comme $f(-x) = f(x)$ pour tout réel $x$, la fonction $f$ est paire et sa courbe est symétrique par rapport à l'axe des ordonnées.
+
+> **Conclusion.** La fonction $f$ est paire : la réponse est « paire ».`,
+    r`**Étape 1 — Rappeler les parités de référence.**
+La fonction cosinus est paire : $\cos(-x) = \cos x$. La fonction valeur absolue est paire : $\lvert -x \rvert = \lvert x \rvert$. La fonction $x \mapsto x^2 + 1$ est une fonction polynôme dont toutes les puissances sont paires, donc elle est paire.
+**Étape 2 — Étudier la dernière fonction.**
+Pour $x \mapsto x\lvert x \rvert$, on a
+$$(-x)\lvert -x \rvert = -x\lvert x \rvert,$$
+car $\lvert -x \rvert = \lvert x \rvert$. La fonction est donc impaire.
+**Étape 3 — Contrôler sur un exemple.**
+Pour $x = 2$ : $f(-2) = (-2)\times 2 = -4$ et $-f(2) = -(2\times 2) = -4$. L'égalité $f(-x) = -f(x)$ est vérifiée, donc $x \mapsto x\lvert x \rvert$ est impaire.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x \mapsto x\lvert x \rvert$ ».`,
+    r`**Étape 1 — Repérer les exposants.**
+Dans l'expression de $g$, tous les exposants sont impairs : $5$, $3$ et $1$ pour le terme $2x = 2x^1$. Il n'y a ni terme constant ni puissance paire de $x$.
+**Étape 2 — Calculer $g(-x)$.**
+Pour tout réel $x$,
+$$g(-x) = 4(-x)^5 - 7(-x)^3 + 2(-x) = -4x^5 + 7x^3 - 2x.$$
+**Étape 3 — Comparer avec $-g(x)$.**
+On a $-g(x) = -4x^5 + 7x^3 - 2x$, donc $g(-x) = -g(x)$ pour tout réel $x$. La fonction $g$ est impaire et sa courbe est symétrique par rapport à l'origine du repère.
+
+> **Conclusion.** La fonction $g$ est impaire : la réponse est « impaire ».`,
+    r`**Étape 1 — Traduire la parité en égalité.**
+Une fonction $f$ est paire lorsque, pour tout $x$ de son domaine, $f(-x) = f(x)$. Les points de la courbe de coordonnées $(x\,;\,f(x))$ et $(-x\,;\,f(-x))$ ont donc la même ordonnée et des abscisses opposées.
+**Étape 2 — Interpréter géométriquement.**
+Le point $(-x\,;\,f(x))$ est l'image du point $(x\,;\,f(x))$ par la symétrie orthogonale par rapport à l'axe des ordonnées. La courbe est donc globalement invariante par cette symétrie.
+**Étape 3 — Écarter les autres propositions.**
+La symétrie par rapport à l'origine du repère correspond aux fonctions impaires. La symétrie par rapport à l'axe des abscisses ne convient pas à la courbe d'une fonction, et la droite d'équation $y = x$ échange abscisse et ordonnée.
+
+> **Conclusion.** La bonne réponse est la proposition C : « à l'axe des ordonnées ».`,
+    r`**Étape 1 — Exploiter la parité de $f$.**
+La fonction $f$ est paire, donc $f(-2) = f(2) = 5$.
+**Étape 2 — Exploiter l'imparité de $g$.**
+La fonction $g$ est impaire, donc $g(-2) = -g(2) = -3$.
+**Étape 3 — Additionner et vérifier.**
+On obtient
+$$f(-2) + g(-2) = 5 + (-3) = 2.$$
+Attention, la fonction paire conserve la valeur tandis que la fonction impaire change le signe : l'ordre des signes est essentiel dans ce calcul.
+
+> **Conclusion.** On a $f(-2) + g(-2) = \boxed{2}$.`,
+    r`**Étape 1 — Justifier A.**
+Si $f$ et $g$ sont impaires, alors $(f+g)(-x) = f(-x) + g(-x) = -f(x) - g(x) = -(f+g)(x)$. La somme de deux fonctions impaires est impaire : A est vraie.
+**Étape 2 — Justifier B et réfuter C.**
+Si $f$ et $g$ sont impaires, $(fg)(-x) = f(-x)g(-x) = (-f(x))(-g(x)) = f(x)g(x)$ : le produit de deux fonctions impaires est pair, B est vraie. Pour $f$ paire et $g$ impaire, $(fg)(-x) = f(x)(-g(x)) = -(fg)(x)$ : le produit est impair, donc C est fausse.
+**Étape 3 — Réfuter D.**
+Avec $f(x) = x^2$ (paire) et $g(x) = x$ (impaire), $(f+g)(x) = x^2 + x$ n'est ni paire ni impaire : $(f+g)(1) = 2$ alors que $(f+g)(-1) = 0$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La somme de deux fonctions impaires est une fonction impaire. » et la proposition B : « Le produit de deux fonctions impaires est une fonction paire. ».`,
+    r`**Étape 1 — Déterminer le domaine de définition.**
+La fonction $f$ est définie lorsque $x - 2 \neq 0$, c'est-à-dire $x \neq 2$. Son domaine est donc $\mathcal{D}_f = \mathbb{R}\setminus\{2\}$.
+**Étape 2 — Vérifier que le domaine est centré en $0$.**
+La parité exige que $x \in \mathcal{D}_f$ entraîne $-x \in \mathcal{D}_f$. Or $2 \in \mathcal{D}_f$ mais $-2 \notin \mathcal{D}_f$ : le domaine n'est pas centré en $0$.
+**Étape 3 — Conclure et écarter les autres propositions.**
+La fonction $f$ n'est donc ni paire ni impaire. Les égalités $f(-x) = -f(x)$ et $f(-x) = f(x)$ ne peuvent pas être vérifiées pour tout $x$ du domaine, ce qui élimine B et C. Enfin, $u(x) = x - 2$ n'est pas paire, donc D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f$ n'est ni paire ni impaire, car son domaine de définition $\mathbb{R}\setminus\{2\}$ n'est pas centré en $0$. ».`,
+    r`**Étape 1 — Déterminer le domaine de définition.**
+On résout $x^2 - 4 = 0$, soit $x = -2$ ou $x = 2$. Donc $\mathcal{D}_f = \mathbb{R}\setminus\{-2\,;\,2\}$, ensemble bien centré en $0$ : si $x \neq \pm 2$, alors $-x \neq \pm 2$.
+**Étape 2 — Calculer $f(-x)$.**
+Pour tout $x \in \mathcal{D}_f$,
+$$f(-x) = \frac{-x}{(-x)^2 - 4} = \frac{-x}{x^2 - 4} = -f(x).$$
+La fonction $f$ est donc impaire.
+**Étape 3 — Écarter les autres propositions.**
+A et C sont fausses d'après ce qui précède. Pour D, calculons $f(-1) = \dfrac{-1}{1 - 4} = \dfrac{1}{3}$ et $-f(1) = -\dfrac{1}{1 - 4} = \dfrac{1}{3}$ : l'égalité $f(-1) = -f(1)$ est vraie, donc D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est impaire sur $\mathbb{R}\setminus\{-2\,;\,2\}$. ».`,
+    r`**Étape 1 — Remplacer $x$ par $-x$ avec des parenthèses.**
+$$f(-x) = (2(-x) - 1)^2 + (2(-x) + 1)^2 = (-2x - 1)^2 + (-2x + 1)^2.$$
+**Étape 2 — Développer chaque carré.**
+D'une part $(-2x - 1)^2 = (2x + 1)^2 = 4x^2 + 4x + 1$. D'autre part $(-2x + 1)^2 = (1 - 2x)^2 = 4x^2 - 4x + 1$.
+**Étape 3 — Réduire.**
+En additionnant :
+$$f(-x) = (4x^2 + 4x + 1) + (4x^2 - 4x + 1) = 8x^2 + 2.$$
+On constate que $f(-x) = f(x)$ : la fonction $f$ est paire.
+
+> **Conclusion.** On obtient $f(-x) = \boxed{8x^2+2}$, soit $f(-x) = 8*x^2+2$.`,
+    r`**Étape 1 — Justifier A.**
+Pour $x \in [-1\,;\,1]$, on a $-x \in [-1\,;\,1]$ et
+$$\sqrt{1 - (-x)^2} = \sqrt{1 - x^2}.$$
+La fonction $x \mapsto \sqrt{1 - x^2}$ est donc paire.
+**Étape 2 — Justifier B et réfuter D.**
+En multipliant par $x$, on obtient
+$$(-x)\sqrt{1 - (-x)^2} = -x\sqrt{1 - x^2},$$
+donc la fonction $x \mapsto x\sqrt{1 - x^2}$ est impaire : B est vraie et D est fausse.
+**Étape 3 — Réfuter C.**
+La racine carrée $\sqrt{1 - x^2}$ n'existe que si $1 - x^2 \ge 0$, c'est-à-dire $x \in [-1\,;\,1]$. La fonction n'est pas définie sur $\mathbb{R}$ tout entier, par exemple pas en $x = 2$. Les affirmations vraies sont A et B.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Sur $[-1\,;\,1]$, la fonction $x \mapsto \sqrt{1 - x^{2}}$ est paire. » et la proposition B : « Sur $[-1\,;\,1]$, la fonction $x \mapsto x\sqrt{1 - x^{2}}$ est impaire. ».`,
+    r`**Étape 1 — Vérifier le domaine.**
+La fonction exponentielle est définie sur $\mathbb{R}$, domaine centré en $0$ : la parité peut être étudiée. La proposition D est fausse.
+**Étape 2 — Tester la parité.**
+Si $f$ était paire, on aurait $\mathrm{e}^{-x} = \mathrm{e}^{x}$ pour tout réel $x$. Or pour $x = 1$, $\mathrm{e}^{-1} \approx 0{,}368$ et $\mathrm{e}^{1} \approx 2{,}718$, donc $\mathrm{e}^{-1} \neq \mathrm{e}$ : $f$ n'est pas paire. Cela réfute aussi A.
+**Étape 3 — Tester l'imparité.**
+Si $f$ était impaire, on aurait $\mathrm{e}^{-x} = -\mathrm{e}^{x}$ pour tout réel $x$. En $x = 0$, cela donnerait $\mathrm{e}^{0} = -\mathrm{e}^{0}$, soit $1 = -1$, ce qui est absurde. Donc $f$ n'est pas impaire et B est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ n'est ni paire ni impaire, car $\mathrm{e}^{-1} \neq \mathrm{e}$ et $\mathrm{e}^{0} = 1 \neq 0$. ».`,
+    r`**Étape 1 — Remplacer $x$ par $-x$.**
+Pour tout réel $x$,
+$$f(-x) = \frac{(-x)^5 - 2(-x)}{(-x)^2 + 3}.$$
+**Étape 2 — Simplifier les puissances.**
+Comme $5$ est impair, $(-x)^5 = -x^5$ ; comme $2$ est pair, $(-x)^2 = x^2$. Ainsi
+$$f(-x) = \frac{-x^5 + 2x}{x^2 + 3}.$$
+**Étape 3 — Reconnaître l'imparité.**
+On peut écrire $f(-x) = -\dfrac{x^5 - 2x}{x^2 + 3} = -f(x)$. Le numérateur est impair, le dénominateur est pair et ne s'annule jamais, donc $f$ est impaire.
+
+> **Conclusion.** On obtient $f(-x) = \boxed{\dfrac{-x^5 + 2x}{x^2 + 3}}$, ce qui s'écrit aussi $(-x^5+2*x)/(x^2+3)$.`,
+    r`**Étape 1 — Étudier chaque terme séparément.**
+Le terme $x \mapsto \dfrac{x^2}{x^2 + 1}$ est pair : en remplaçant $x$ par $-x$, il est inchangé. Le terme $x \mapsto \dfrac{x}{x^2 + 2}$ est impair : seul le numérateur change de signe.
+**Étape 2 — Additionner un terme pair et un terme impair.**
+La somme d'une fonction paire et d'une fonction impaire n'est en général ni paire ni impaire. Calculons pour $x = 1$ :
+$$f(1) = \frac{1}{2} + \frac{1}{3} = \frac{5}{6}, \qquad f(-1) = \frac{1}{2} - \frac{1}{3} = \frac{1}{6}.$$
+**Étape 3 — Conclure.**
+Comme $f(-1) \neq f(1)$, $f$ n'est pas paire ; comme $f(-1) = \dfrac{1}{6} \neq -\dfrac{5}{6} = -f(1)$, $f$ n'est pas impaire. Les propositions A, B et C sont donc fausses, et D est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f$ n'est ni paire ni impaire, car $f(1) = \dfrac{5}{6}$ et $f(-1) = \dfrac{1}{6}$. ».`,
+    r`**Étape 1 — Calculer $f(-x)$.**
+En remplaçant $x$ par $-x$ :
+$$f(-x) = (-x + 1)^3 - (-x - 1)^3 = (1 - x)^3 - (-(x + 1))^3.$$
+**Étape 2 — Simplifier les signes.**
+Comme $(-(x + 1))^3 = -(x + 1)^3$ et $(1 - x)^3 = -(x - 1)^3$, on obtient
+$$f(-x) = -(x - 1)^3 + (x + 1)^3 = (x + 1)^3 - (x - 1)^3 = f(x).$$
+**Étape 3 — Vérifier par le développement.**
+On peut aussi développer : $(x + 1)^3 - (x - 1)^3 = (x^3 + 3x^2 + 3x + 1) - (x^3 - 3x^2 + 3x - 1) = 6x^2 + 2$. Toutes les puissances sont paires, donc $f$ est paire.
+
+> **Conclusion.** La fonction $f$ est paire : la réponse est « paire ».`,
+    r`**Étape 1 — Étudier A et B.**
+Pour $f(x) = \dfrac{x}{x^2 + 1}$, définie sur $\mathbb{R}$ : $f(-x) = \dfrac{-x}{(-x)^2 + 1} = \dfrac{-x}{x^2 + 1} = -f(x)$, donc A est impaire. Pour $g(x) = \dfrac{x^2}{x^2 + 1}$ : $g(-x) = \dfrac{x^2}{x^2 + 1} = g(x)$, donc B est paire.
+**Étape 2 — Étudier C.**
+Le domaine est $\mathbb{R}\setminus\{-2\,;\,2\}$, centré en $0$. Pour $x$ dans ce domaine,
+$$h(-x) = \frac{(-x)^3 + (-x)}{(-x)^2 - 4} = \frac{-x^3 - x}{x^2 - 4} = -h(x).$$
+C est impaire.
+**Étape 3 — Étudier D.**
+Sur $\mathbb{R}^*$, $k(-x) = \dfrac{1}{(-x)^2} = \dfrac{1}{x^2} = k(x)$ : D est paire. Les seules fonctions impaires sont donc A et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $x \mapsto \dfrac{x}{x^{2} + 1}$ » et la proposition C : « $x \mapsto \dfrac{x^{3} + x}{x^{2} - 4}$ ».`,
+    r`**Étape 1 — Justifier la parité de $p$ et de $i$.**
+Pour tout réel $x$,
+$$p(-x) = \frac{f(-x) + f(x)}{2} = p(x), \qquad i(-x) = \frac{f(-x) - f(x)}{2} = -i(x).$$
+La fonction $p$ est donc paire et la fonction $i$ est impaire. De plus, $p(x) + i(x) = f(x)$.
+**Étape 2 — Calculer $p(x)$.**
+On a $f(x) = \dfrac{x^3 + x^2 + x}{x^2 + 1}$ et $f(-x) = \dfrac{-x^3 + x^2 - x}{x^2 + 1}$. En additionnant, les termes en $x^3$ et en $x$ s'annulent :
+$$f(x) + f(-x) = \frac{2x^2}{x^2 + 1}.$$
+**Étape 3 — Diviser par $2$.**
+Ainsi
+$$p(x) = \frac{1}{2}\times\frac{2x^2}{x^2 + 1} = \frac{x^2}{x^2 + 1}.$$
+On vérifie que $i(x) = f(x) - p(x) = \dfrac{x^3 + x}{x^2 + 1} = x$ est bien impaire.
+
+> **Conclusion.** La partie paire est $p(x) = \boxed{\dfrac{x^2}{x^2 + 1}}$, ce qui s'écrit aussi $x^2/(x^2+1)$.`,
+    r`**Étape 1 — Exploiter l'imparité.**
+Pour tout réel $x$, $f(-x) = -f(x)$ donne
+$$-ax^3 + bx^2 - cx + d = -ax^3 - bx^2 - cx - d.$$
+En identifiant les coefficients, $b = -b$ et $d = -d$, donc $b = 0$ et $d = 0$. Une fonction polynôme impaire ne contient que des puissances impaires : $f(x) = ax^3 + cx$.
+**Étape 2 — Traduire les deux valeurs.**
+$f(1) = 4$ donne $a + c = 4$. $f(2) = 14$ donne $8a + 2c = 14$, soit en divisant par $2$ : $4a + c = 7$.
+**Étape 3 — Résoudre le système.**
+En soustrayant les deux équations : $(4a + c) - (a + c) = 7 - 4$, donc $3a = 3$ et $a = 1$. Puis $c = 4 - a = 3$.
+**Étape 4 — Vérifier.**
+$f(-x) = -x^3 - 3x = -f(x)$ : $f$ est impaire. $f(1) = 1 + 3 = 4$ et $f(2) = 8 + 6 = 14$. Tout est cohérent.
+
+> **Conclusion.** La fonction cherchée est $f(x) = \boxed{x^3 + 3x}$, soit $f(x) = x^3+3*x$.`,
+    r`**Étape 1 — Déterminer le domaine.**
+La fonction $f$ existe si $x^2 - 4 \neq 0$, c'est-à-dire $x \neq -2$ et $x \neq 2$. Donc $\mathcal{D}_f = \mathbb{R}\setminus\{-2\,;\,2\}$ : A est vraie. Ce domaine est centré en $0$.
+**Étape 2 — Étudier la parité.**
+Pour tout $x \in \mathcal{D}_f$,
+$$f(-x) = \frac{(-x)^3 - 3(-x)}{(-x)^2 - 4} = \frac{-x^3 + 3x}{x^2 - 4} = -\frac{x^3 - 3x}{x^2 - 4} = -f(x).$$
+La fonction $f$ est impaire : C est vraie et B est fausse.
+**Étape 3 — Calculer $f(-1)$.**
+$$f(-1) = \frac{(-1)^3 - 3(-1)}{(-1)^2 - 4} = \frac{-1 + 3}{1 - 4} = \frac{2}{-3} = -\frac{2}{3}.$$
+D est donc vraie. Les affirmations vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le domaine de définition de $f$ est $\mathbb{R}\setminus\{-2\,;\,2\}$. », la proposition C : « $f$ est impaire. » et la proposition D : « $f(-1) = -\dfrac{2}{3}$. ».`,
+    r`**Étape 1 — Calculer les images des réels positifs.**
+La formule $f(x) = x^2 - 4x$ est valable pour $x \ge 0$. Pour $x = 3$ : $f(3) = 3^2 - 4 \times 3 = 9 - 12 = -3$. Pour $x = 1$ : $f(1) = 1^2 - 4 \times 1 = 1 - 4 = -3$.
+**Étape 2 — Passer aux réels négatifs par imparité.**
+La fonction $f$ est impaire, donc $f(-x) = -f(x)$ pour tout réel $x$. Ainsi $f(-3) = -f(3) = 3$ et $f(-1) = -f(1) = 3$.
+**Étape 3 — Additionner et vérifier.**
+On obtient
+$$f(-3) + f(-1) = 3 + 3 = 6.$$
+On peut contrôler que $f(-3) = -f(3)$ : la courbe est symétrique par rapport à l'origine, donc les images de $3$ et de $-3$ sont opposées, ici toutes deux égales à $3$ car $f(3) = -3$.
+
+> **Conclusion.** On a $f(-3) + f(-1) = \boxed{6}$.`,
   ],
   "1re-etude-fonctions-p9-s0": [
     r`**Étape 1 — Calculer la dérivée.**

@@ -5368,7 +5368,7 @@ export const cahierOutline: CahierOutlineChapter[] = [
         subparts: [
           { id: "tle-logique-propositions-s0", title: "Propositions et connecteurs logiques" },
           { id: "tle-logique-propositions-s1", title: "Négation et lois de De Morgan" },
-          { id: "tle-logique-propositions-s2", title: "Quantificateurs « pour tout » et « il existe »" },
+          { id: "tle-logique-propositions-s2", title: "Quantificateurs universel et existentiel" },
           { id: "tle-logique-propositions-s3", title: "Négation d'une proposition quantifiée" },
         ],
       },
@@ -5378,8 +5378,8 @@ export const cahierOutline: CahierOutlineChapter[] = [
         title: "Implication, réciproque, contraposée et équivalence",
         kind: "cours",
         subparts: [
-          { id: "tle-logique-implication-s0", title: "Implication et condition suffisante" },
-          { id: "tle-logique-implication-s1", title: "Réciproque et contraposée d'une implication" },
+          { id: "tle-logique-implication-s0", title: "Implication et vocabulaire" },
+          { id: "tle-logique-implication-s1", title: "Réciproque et contraposée" },
           { id: "tle-logique-implication-s2", title: "Équivalence logique et conditions nécessaires et suffisantes" },
           { id: "tle-logique-implication-s3", title: "Contre-exemple et réfutation" },
         ],

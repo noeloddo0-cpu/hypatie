@@ -2175,7 +2175,7 @@ On obtient $z_0 = 2\mathrm{e}^{i\pi/6} = \sqrt{3} + i$, $z_1 = 2\mathrm{e}^{i5\p
     kind: "cours",
     body: r`**Calculer $\Delta$ et résoudre dans $\mathbb{C}$.** Pour résoudre l'équation $az^2 + bz + c = 0$ avec $a, b, c \in \mathbb{C}$ et $a \neq 0$, on calcule le discriminant $\Delta = b^2 - 4ac$. Dans $\mathbb{C}$, tout nombre complexe admet une racine carrée : si $\Delta = 0$, l'équation a une solution double $z_0 = -\frac{b}{2a}$ ; si $\Delta \neq 0$, en choisissant une racine carrée $\delta$ de $\Delta$ (c'est-à-dire $\delta^2 = \Delta$), les deux solutions sont
 $$z_1 = \frac{-b+\delta}{2a}, \qquad z_2 = \frac{-b-\delta}{2a}.$$
-Lorsque $\Delta$ n'est pas un réel positif (en particulier lorsque les coefficients sont réels et $\Delta < 0$), on cherche une racine carrée $\delta = x + iy$ de $\Delta$ : en écrivant $\Delta = \alpha + i\beta$, on résout $x^2 - y^2 = \alpha$, $2xy = \beta$ et $x^2 + y^2 = \lvert\Delta\rvert$. Lorsque $\Delta = 0$, l'équation admet une unique solution, la racine double $z_0 = -\frac{b}{2a}$. Dans tous les cas, en développant $a(z-z_1)(z-z_2)$, on obtient les relations $z_1+z_2 = -\frac{b}{a}$ et $z_1z_2 = \frac{c}{a}$, qui permettent de contrôler les solutions.
+Lorsque $\Delta$ n'est pas un réel positif (en particulier lorsque les coefficients sont réels et $\Delta < 0$), on cherche une racine carrée $\delta = x + iy$ de $\Delta$ : en écrivant $\Delta = \alpha + i\beta$, on résout $x^2 - y^2 = \alpha$, $2xy = \beta$ et $x^2 + y^2 = \lvert\Delta\rvert$. Dans tous les cas, en développant $a(z-z_1)(z-z_2)$, on obtient les relations $z_1+z_2 = -\frac{b}{a}$ et $z_1z_2 = \frac{c}{a}$, qui permettent de contrôler les solutions ; elles restent vraies lorsque $\Delta = 0$, avec $z_1 = z_2 = z_0$.
 
 **Exemple.** Résolvons $z^2 + 2z + 5 = 0$ dans $\mathbb{C}$. On a $\Delta = 2^2 - 4 \times 1 \times 5 = 4 - 20 = -16$. Une racine carrée de $-16$ est $\delta = 4i$. Les solutions sont
 $$z_1 = \frac{-2+4i}{2} = -1+2i, \qquad z_2 = \frac{-2-4i}{2} = -1-2i.$$
@@ -2183,7 +2183,7 @@ On vérifie : $(-1+2i)^2 = 1 - 4i - 4 = -3-4i$, puis $(-3-4i) + 2(-1+2i) + 5 = -
 
 **Résoudre $z^2 = \alpha$**. Pour trouver les racines carrées d'un complexe $\alpha = x+iy$ non nul, on peut poser $z = a+ib$ : l'équation $z^2 = \alpha$ donne $a^2 - b^2 = x$ et $2ab = y$, et l'égalité des modules donne $a^2 + b^2 = \lvert\alpha\rvert = \sqrt{x^2+y^2}$. On en tire
 $$a^2 = \frac{\lvert\alpha\rvert + x}{2}, \qquad b^2 = \frac{\lvert\alpha\rvert - x}{2},$$
-le signe de $b$ étant choisi selon le signe de $y$ (ou $ab > 0$ si $y > 0$, $ab < 0$ si $y < 0$). Les deux racines carrées sont opposées.
+Quant aux signes, on les choisit de sorte que $2ab = y$ : si $y > 0$, $a$ et $b$ ont le même signe ; si $y < 0$, ils ont des signes contraires ; si $y = 0$, l'un des deux est nul et l'autre est déterminé par $a^2 - b^2 = x$. Les deux racines carrées obtenues sont opposées. On peut aussi voir $z^2 = \alpha$ comme l'équation $z^2 - \alpha = 0$, de discriminant $\Delta = 4\alpha$ : une racine carrée de $4\alpha$ est $2\delta$ si $\delta^2 = \alpha$, et les formules du second degré redonnent $z = \pm\delta$.
 
 **Exemple.** Cherchons les racines carrées de $\alpha = 3 + 4i$. On a $\lvert\alpha\rvert = \sqrt{9+16} = 5$. Donc $a^2 = \frac{5+3}{2} = 4$ et $b^2 = \frac{5-3}{2} = 1$. Comme $2ab = 4 > 0$, $a$ et $b$ ont le même signe. Les solutions sont $z = 2+i$ et $z = -2-i$. Vérification : $(2+i)^2 = 4 + 4i + i^2 = 3 + 4i$. Pour $\alpha = -3 + 4i$, $\lvert\alpha\rvert = 5$, $a^2 = 1$, $b^2 = 4$ et $2ab = 4 > 0$, donc $z = 1+2i$ ou $z = -1-2i$.
 
@@ -3302,72 +3302,44 @@ car $\ln$ est strictement croissante, donc sa réciproque $\exp$ l'est aussi et 
   "tle-logique-implication": {
     title: r`Implication, réciproque, contraposée et équivalence`,
     kind: "cours",
-    body: r`**Implication et condition suffisante.** Soient $P$ et $Q$ deux propositions. L'**implication** « $P$ implique $Q$ », notée $P \Rightarrow Q$, se lit aussi « si $P$ alors $Q$ », « $Q$ si $P$ » ou « $P$ seulement si $Q$ ». Elle est **fausse dans le seul cas où $P$ est vraie et $Q$ fausse** ; dans les trois autres cas (toutes deux vraies, $P$ fausse et $Q$ vraie, toutes deux fausses), elle est vraie. En particulier, lorsque l'hypothèse $P$ est fausse, l'implication est vraie quelle que soit la valeur de vérité de $Q$ : on dit qu'elle est vraie par vacuité. Cela signifie seulement que l'implication ne peut pas être mise en défaut, et non que $Q$ soit vraie.
+    body: r`**Implication et vocabulaire.** Soient $P$ et $Q$ deux propositions. L'**implication** « $P$ implique $Q$ », notée $P\Rightarrow Q$, se lit « si $P$ alors $Q$ », « $Q$ si $P$ » ou « $P$ seulement si $Q$ ». Elle est **fausse dans le seul cas où $P$ est vraie et $Q$ est fausse** ; dans les trois autres cas, elle est vraie. En particulier, lorsque $P$ est fausse, $P\Rightarrow Q$ est vraie : on dit qu'elle est vraie par vacuité, ce qui signifie seulement qu'elle ne peut pas être mise en défaut, et non que $Q$ soit vraie.
 
-**Vocabulaire.** Dire que $P \Rightarrow Q$ équivaut à l'une des formulations suivantes :
+Le vocabulaire associé est le suivant :
 - $P$ est une **condition suffisante** de $Q$ : il suffit que $P$ soit vraie pour que $Q$ le soit ;
-- $Q$ est une **condition nécessaire** de $P$ : il est nécessaire que $Q$ soit vraie pour que $P$ puisse l'être ; si $Q$ est fausse, alors $P$ est fausse.
+- $Q$ est une **condition nécessaire** de $P$ : si $Q$ est fausse, $P$ ne peut pas être vraie.
 
-La **négation** de $P \Rightarrow Q$ est la proposition « $P$ et non $Q$ ». Pour **réfuter** une implication, il faut donc exhiber une situation où $P$ est vraie et $Q$ est fausse : un tel cas est un **contre-exemple** à l'implication.
+La négation de $P\Rightarrow Q$ est la proposition « $P$ et non $Q$ ». Pour réfuter une implication, il faut donc exhiber une situation où $P$ est vraie et $Q$ est fausse : un tel cas est un **contre-exemple**.
 
-**Exemple.** Soit $n$ un entier. L'implication « si $n$ est divisible par $4$, alors $n$ est pair » est vraie : si $n=4k$ avec $k \in \mathbb{Z}$, alors $n=2(2k)$ est pair. Ici, « $n$ est divisible par $4$ » est une condition suffisante pour que $n$ soit pair, et « $n$ est pair » est une condition nécessaire pour que $n$ soit divisible par $4$.
+**Exemple.** Soit $n$ un entier. L'implication « si $n$ est divisible par $4$, alors $n$ est pair » est vraie : si $n=4k$ avec $k\in\mathbb{Z}$, alors $n=2(2k)$ est pair. Ainsi, « $n$ divisible par $4$ » est une condition suffisante pour que $n$ soit pair, et « $n$ pair » est une condition nécessaire pour que $n$ soit divisible par $4$. En revanche, l'implication « si $n$ est pair, alors $n$ est divisible par $4$ » est fausse : $n=6$ est pair mais $6=4\times 1+2$. La négation de l'implication initiale, « $n$ est divisible par $4$ et $n$ est impair », est donc fausse pour tout entier $n$.
 
-En revanche, l'implication « si $n$ est pair, alors $n$ est divisible par $4$ » est fausse : $n=6$ est pair mais n'est pas divisible par $4$. Sa négation, « $n$ est pair et $n$ n'est pas divisible par $4$ », est donc vraie pour $n=6$.
+**Réciproque et contraposée.** Soit l'implication $P\Rightarrow Q$.
+- Sa **réciproque** est l'implication $Q\Rightarrow P$.
+- Sa **contraposée** est l'implication $(\neg Q)\Rightarrow(\neg P)$.
 
-**Remarque.** Une implication n'affirme pas que son hypothèse soit vraie. La proposition « pour tout réel $x$, si $x^2=-1$ alors $x=0$ » est vraie, car aucun réel ne vérifie $x^2=-1$ : l'implication ne présente aucune faiblesse. En revanche, on ne peut pas en déduire que $0$ vérifie $x^2=-1$. Dans une démonstration, on ne suppose l'hypothèse vraie que le temps du raisonnement, pour en tirer des conséquences.
+L'implication et sa contraposée ont toujours la même valeur de vérité :
+$$(P\Rightarrow Q)\ \Leftrightarrow\ (\neg Q\Rightarrow\neg P).$$
+En effet, $P\Rightarrow Q$ est fausse exactement lorsque $P$ est vraie et $Q$ fausse ; dans ce cas, $\neg Q$ est vraie et $\neg P$ est fausse, donc $\neg Q\Rightarrow\neg P$ est fausse aussi. Dans les trois autres cas, l'implication est vraie, et sa contraposée l'est également. En revanche, la réciproque $Q\Rightarrow P$ est une autre implication, dont la valeur de vérité peut différer de celle de $P\Rightarrow Q$. Pour démontrer $P\Rightarrow Q$, il est donc légitime de démontrer sa contraposée.
 
-**Réciproque et contraposée d'une implication.** Soit l'implication $P \Rightarrow Q$.
-- Sa **réciproque** est l'implication $Q \Rightarrow P$.
-- Sa **contraposée** est l'implication $(\text{non } Q) \Rightarrow (\text{non } P)$.
+**Exemple.** Pour $n\in\mathbb{N}$, l'implication « si $n$ est divisible par $6$, alors $n$ est divisible par $3$ » est vraie, car $6=3\times 2$. Sa contraposée, « si $n$ n'est pas divisible par $3$, alors $n$ n'est pas divisible par $6$ », est vraie aussi. Sa réciproque, « si $n$ est divisible par $3$, alors $n$ est divisible par $6$ », est fausse : $n=3$ est divisible par $3$ mais pas par $6$. Autre usage : pour prouver « si $n^2$ est impair, alors $n$ est impair », on démontre la contraposée « si $n$ est pair, alors $n^2$ est pair » ; en écrivant $n=2k$, on obtient $n^2=4k^2=2(2k^2)$, qui est pair.
 
-**Propriété.** Une implication et sa contraposée ont toujours la même valeur de vérité : elles sont logiquement équivalentes. En revanche, une implication et sa réciproque peuvent avoir des valeurs de vérité différentes.
+**Équivalence logique et conditions nécessaires et suffisantes.** Deux propositions $P$ et $Q$ sont **logiquement équivalentes**, ce que l'on note $P\Leftrightarrow Q$, lorsqu'elles ont la même valeur de vérité. Par définition,
+$$P\Leftrightarrow Q \quad\text{signifie}\quad (P\Rightarrow Q)\ \text{et}\ (Q\Rightarrow P).$$
+On lit « $P$ si et seulement si $Q$ », abrégé en « $P$ ssi $Q$ », ou encore « $P$ est une condition nécessaire et suffisante de $Q$ ». L'équivalence est symétrique : $P$ est nécessaire et suffisante pour $Q$ si et seulement si $Q$ l'est pour $P$. Pour démontrer $P\Leftrightarrow Q$, on procède par **double implication** : on démontre $P\Rightarrow Q$ (sens direct), puis $Q\Rightarrow P$ (sens réciproque). On peut aussi enchaîner des équivalences justifiées pas à pas, ou utiliser une contraposée pour l'un des deux sens. Une suite d'implications $P\Rightarrow R\Rightarrow Q$ ne prouve pas $Q\Rightarrow P$ et ne suffit donc pas à conclure à l'équivalence.
 
-**Justification.** L'implication $P \Rightarrow Q$ est fausse exactement lorsque $P$ est vraie et $Q$ est fausse, c'est-à-dire lorsque non $Q$ est vraie et non $P$ est fausse. C'est précisément la seule situation où la contraposée $(\text{non } Q) \Rightarrow (\text{non } P)$ est fausse. Les deux implications sont donc fausses dans les mêmes cas, et vraies dans les mêmes cas. Pour la réciproque, il suffit d'un cas où $P$ est vraie et $Q$ fausse : l'implication initiale est fausse, tandis que sa réciproque, dont l'hypothèse $Q$ est fausse, est vraie.
+**Exemple.** Pour tout réel $x$ et tout réel $a>0$,
+$$x^2=a \iff \big(x=\sqrt{a}\ \text{ou}\ x=-\sqrt{a}\big),$$
+$$x^2\ge a \iff \big(x\ge\sqrt{a}\ \text{ou}\ x\le -\sqrt{a}\big), \qquad x^2\le a \iff -\sqrt{a}\le x\le\sqrt{a}.$$
+Ces équivalences proviennent de la factorisation $x^2-a=(x-\sqrt{a})(x+\sqrt{a})$ et d'un tableau de signes : ainsi, $x^2\ge 9$ équivaut à $x\ge 3$ ou $x\le -3$.
 
-**Exemple.** L'implication « si $n$ est divisible par $4$, alors $n$ est pair » est vraie. Sa contraposée est « si $n$ n'est pas pair, alors $n$ n'est pas divisible par $4$ », soit « si $n$ est impair, alors $n$ n'est pas divisible par $4$ » : elle est vraie elle aussi. Sa réciproque « si $n$ est pair, alors $n$ est divisible par $4$ » est fausse, comme le montre $n=6$.
+**Exemple.** Pour tout entier $n$, la propriété « $n$ est pair » équivaut à « $n^2$ est pair ». Si $n=2k$, alors $n^2=2(2k^2)$ est pair. Réciproquement, si $n^2$ est pair, $n$ ne peut pas être impair, car le carré d'un entier impair $n=2k+1$ vaut $n^2=2(2k^2+2k)+1$, qui est impair ; donc $n$ est pair.
 
-**Exemple.** Pour un réel $x$, l'implication « si $x \ge 2$, alors $x^2 \ge 4$ » est vraie. Sa contraposée « si $x^2 < 4$, alors $x < 2$ » est vraie. Sa réciproque « si $x^2 \ge 4$, alors $x \ge 2$ » est fausse : pour $x=-3$, on a $x^2=9 \ge 4$ mais $x \ge 2$ est faux.
+**Contre-exemple et réfutation.** Pour réfuter une universelle « $\forall x\in E,\ P(x)$ », il suffit d'exhiber un $x_0\in E$ tel que $P(x_0)$ soit fausse : c'est un **contre-exemple**. Pour une implication universelle $P(x)\Rightarrow Q(x)$, un contre-exemple vérifie $P(x_0)$ vraie et $Q(x_0)$ fausse. Un exemple ne prouve jamais une universelle, et un contre-exemple ne réfute pas une existentielle « $\exists x\in E,\ P(x)$ » : il faut prouver que $P(x)$ est fausse pour tout $x\in E$. Un contre-exemple doit respecter les hypothèses.
 
-**Attention.** La contraposée n'est pas la réciproque, et la négation d'une implication n'est ni sa réciproque ni sa contraposée. Pour obtenir la contraposée, on inverse le sens de l'implication **et** on nie les deux propositions. Pour obtenir la réciproque, on inverse le sens sans rien nier.
+**Exemple.** « Tout nombre premier est impair » est réfutée par $2$, premier et pair ; « $\forall x\in\mathbb{R},\ x^2\ge x$ » l'est par $x=\frac{1}{2}$ ; « $\forall x\in\mathbb{R},\ x^2\ge 4\Rightarrow x\ge 2$ » l'est par $x=-3$. « $\exists x\in\mathbb{R},\ x^2+x+1=0$ » est fausse, car $x^2+x+1=(x+\frac{1}{2})^2+\frac{3}{4}>0$ pour tout $x$ : une preuve générale est nécessaire. Pour $n\in\mathbb{Z}$, « $n$ pair » est nécessaire mais non suffisante pour « $4\mid n$ » ($n=6$).
 
-**Équivalence logique et conditions nécessaires et suffisantes.** Deux propositions $P$ et $Q$ sont **logiquement équivalentes**, ce que l'on note $P \Leftrightarrow Q$, lorsqu'elles ont la même valeur de vérité. Par définition,
-$$P \Leftrightarrow Q \quad \text{signifie} \quad (P \Rightarrow Q) \text{ et } (Q \Rightarrow P).$$
-On lit « $P$ si et seulement si $Q$ », que l'on abrège parfois en « $P$ ssi $Q$ ». Pour démontrer une équivalence, on procède donc souvent par **double implication** : on démontre d'abord $P \Rightarrow Q$, puis la réciproque $Q \Rightarrow P$. On peut aussi enchaîner des équivalences logiques justifiées, ou démontrer la contraposée dans l'un des deux sens.
+**Méthode pratique.** Identifier la forme logique : implication, contraposée, équivalence ou réfutation. Pour $P\Rightarrow Q$, supposer $P$ et établir $Q$ ; pour la contraposée, supposer $\neg Q$ et établir $\neg P$. Pour une équivalence, rédiger les deux sens. Pour réfuter une universelle, exhiber un cas où les hypothèses sont vraies et la conclusion fausse.
 
-**Vocabulaire.** Dire que $P \Leftrightarrow Q$ équivaut à dire que $P$ est une **condition nécessaire et suffisante** de $Q$ (on dit aussi « il faut et il suffit que $P$ pour que $Q$ »). Attention aux deux expressions voisines : « $P$ si $Q$ » signifie $Q \Rightarrow P$, tandis que « $P$ seulement si $Q$ » signifie $P \Rightarrow Q$ ; l'équivalence affirme les deux à la fois.
-
-**Exemple.** Pour tout réel $x$, on a l'équivalence
-$$x^2 = 4 \iff x = 2 \text{ ou } x = -2.$$
-En effet, si $x=2$ ou $x=-2$, alors $x^2=4$. Réciproquement, si $x^2=4$, alors $x^2-4=0$, c'est-à-dire $(x-2)(x+2)=0$, donc $x-2=0$ ou $x+2=0$, d'où $x=2$ ou $x=-2$.
-
-**Exemple.** Pour tout entier $n$, « $n$ est impair » équivaut à « $n^2$ est impair ». Le sens direct se démontre directement : si $n=2k+1$ avec $k \in \mathbb{Z}$, alors $n^2 = 4k^2+4k+1 = 2(2k^2+2k)+1$ est impair. Le sens réciproque se démontre par contraposée : si $n$ est pair, $n=2k$, alors $n^2=4k^2=2(2k^2)$ est pair, donc « $n^2$ impair » entraîne « $n$ impair ».
-
-**Exemple.** Pour un triangle $ABC$, les deux propriétés « le triangle $ABC$ est rectangle en $A$ » et « $BC^2 = AB^2 + AC^2$ » sont équivalentes : c'est le théorème de Pythagore et sa réciproque.
-
-**Remarque.** Pour montrer qu'une condition n'est **pas** nécessaire, ou pas suffisante, un contre-exemple suffit. Ainsi, pour résoudre $x^2 = 4$ dans $\mathbb{R}$, la condition « $x = 2$ » est suffisante (car $2^2=4$) mais pas nécessaire (car $-2$ convient aussi). La condition « $x \in \{-2\,;\,2\}$ » est, elle, nécessaire et suffisante. Enfin, une équivalence $P \Leftrightarrow Q$ équivaut à $(\text{non } P) \Leftrightarrow (\text{non } Q)$ : on peut donc lire une équivalence dans les deux sens ou par contraposée.
-
-**Contre-exemple et réfutation.** Pour démontrer qu'une proposition universelle « pour tout $x \in E$, $P(x)$ » est **fausse**, il suffit d'exhiber un élément $x_0 \in E$ pour lequel $P(x_0)$ est faux : cet élément est un **contre-exemple**. Un seul contre-exemple constitue une démonstration complète de la fausseté de la proposition universelle. En revanche, un exemple, ou même mille exemples vérifiés, ne démontre jamais une proposition universelle.
-
-Pour réfuter une implication $P \Rightarrow Q$, on cherche un cas où $P$ est vraie et $Q$ est fausse : c'est sa négation, $P$ et non $Q$. Pour réfuter une équivalence $P \Leftrightarrow Q$, il suffit de réfuter l'une des deux implications : soit un cas où $P$ est vraie et $Q$ fausse, soit un cas où $Q$ est vraie et $P$ fausse.
-
-**Exemple.** Les propositions suivantes sont fausses ; on donne un contre-exemple pour chacune.
-- « Tout nombre premier est impair » : $2$ est premier et pair.
-- « Pour tout réel $x$, $x^2 \ge x$ » : pour $x=\frac{1}{2}$, on a $x^2 = \frac{1}{4} < \frac{1}{2} = x$.
-- « Pour tout réel $x$, si $x^2 \ge 4$, alors $x \ge 2$ » : $x=-3$ vérifie $x^2=9 \ge 4$ mais pas $x \ge 2$.
-
-En revanche, « il existe un réel $x$ tel que $x^2+x+1 = 0$ » est une proposition **existentielle** fausse. Pour la réfuter, un contre-exemple ne suffit pas : il faut démontrer que $x^2+x+1 \ne 0$ pour tout réel $x$. Or, pour tout réel $x$,
-$$x^2+x+1 = \left(x+\frac{1}{2}\right)^2 + \frac{3}{4} > 0,$$
-donc l'équation n'a aucune solution réelle.
-
-**Attention.** Un contre-exemple doit respecter toutes les hypothèses de la proposition réfutée. Pour réfuter « tout entier divisible par $4$ est pair », on ne peut pas utiliser $n=2$, qui n'est pas divisible par $4$ ; cette proposition est d'ailleurs vraie. De même, réfuter la réciproque d'une implication ne réfute pas l'implication elle-même.
-
-**Méthode pratique.** Pour utiliser une implication ou une équivalence :
-1. Avant de démontrer $P \Rightarrow Q$, écrire clairement $P$, $Q$ et leurs négations ; si la démonstration directe résiste, essayer la contraposée.
-2. Pour démontrer $P \Leftrightarrow Q$, annoncer les deux sens et rédiger une implication complète pour chacun.
-3. Pour réfuter une proposition universelle, chercher un objet qui satisfait toutes les hypothèses mais pas la conclusion, puis vérifier ce contre-exemple par un calcul explicite.
-4. Pour traduire une phrase, repérer « si », « alors », « seulement si », « il faut », « il suffit », « si et seulement si » et écrire la flèche correspondante.
-
-**Pièges à éviter.** Utiliser la réciproque comme si elle était acquise ; confondre contraposée et réciproque ; croire que la négation de $P \Rightarrow Q$ est $(\text{non } P) \Rightarrow (\text{non } Q)$ ou $P \Rightarrow (\text{non } Q)$ ; oublier que $P \Rightarrow Q$ est vraie quand $P$ est fausse ; confondre condition nécessaire et condition suffisante ; croire qu'un exemple démontre une propriété universelle ; réfuter une proposition existentielle par un seul cas.`,
+**Pièges à éviter.** Confondre implication et réciproque, ou réciproque et contraposée ; écrire que la négation de $P\Rightarrow Q$ est $\neg P\Rightarrow\neg Q$ ou $P\Rightarrow\neg Q$, plutôt que $P\land\neg Q$ ; oublier que $P\Rightarrow Q$ est vraie si $P$ est fausse ; confondre nécessaire et suffisant ; prendre un exemple pour une preuve universelle ou un contre-exemple pour une réfutation existentielle.`,
   },
   "tle-logique-methodes": {
     title: r`Méthodes de démonstration`,
@@ -3464,7 +3436,7 @@ Il faut enfin veiller à ce que la variable quantifiée soit bien celle qui appa
 
 **Confusion entre implication, réciproque et contraposée.** De l'implication $P \Rightarrow Q$, on ne peut pas déduire sa réciproque $Q \Rightarrow P$ : les deux énoncés ont des valeurs de vérité indépendantes. L'erreur classique consiste à utiliser la réciproque comme si elle était acquise. Par exemple, « si $x = 2$, alors $x^2 = 4$ » est vraie ; sa réciproque « si $x^2 = 4$, alors $x = 2$ » est fausse, car $x = -2$ vérifie $x^2 = 4$ sans vérifier $x = 2$. De même, « si $n$ est divisible par $4$, alors $n$ est pair » est vraie, mais sa réciproque est fausse pour $n = 6$. Dans ces deux cas, la contraposée est vraie, car elle est équivalente à l'implication de départ : « si $x^2 \ne 4$, alors $x \ne 2$ » et « si $n$ est impair, alors $n$ n'est pas divisible par $4$ ».
 
-L'erreur se complique lorsqu'on nie une implication. La négation de $P \Rightarrow Q$ n'est ni $(\text{non } P) \Rightarrow (\text{non } Q)$, ni $P \Rightarrow (\text{non } Q)$, ni $Q \Rightarrow P$ : c'est la conjonction « $P$ et non $Q$ ». Par exemple, nier « si $x \ge 2$, alors $x^2 \ge 4$ » donne « $x \ge 2$ et $x^2 < 4$ ». Cette négation est fausse pour tout réel $x$ (si $x \ge 2$, alors $x^2 \ge 4$), ce qui confirme que l'implication initiale est vraie. En revanche, écrire « si $x \ge 2$, alors $x^2 < 4$ » ne donne pas la négation : c'est une autre implication, fausse elle aussi, mais pour une raison différente, car son hypothèse est réalisable et sa conclusion ne l'est pas.
+L'erreur se complique lorsqu'on nie une implication. La négation de $P \Rightarrow Q$ n'est ni $(\text{non } P) \Rightarrow (\text{non } Q)$, ni $P \Rightarrow (\text{non } Q)$, ni $Q \Rightarrow P$ : c'est la conjonction « $P$ et non $Q$ ». Par exemple, nier « si $x \ge 2$, alors $x^2 \ge 4$ » donne « $x \ge 2$ et $x^2 < 4$ ». Cette négation est fausse pour tout réel $x$ (si $x \ge 2$, alors $x^2 \ge 4$), ce qui confirme que l'implication initiale est vraie. En revanche, écrire « si $x \ge 2$, alors $x^2 < 4$ » ne donne pas la négation : c'est une autre implication, fausse elle aussi, mais pour une raison différente, car son hypothèse est réalisable et sa conclusion est incompatible avec elle.
 
 Il faut aussi distinguer **condition nécessaire** et **condition suffisante**. Dans « si $n$ est divisible par $4$, alors $n$ est pair », la divisibilité par $4$ est suffisante pour la parité, et la parité est nécessaire pour la divisibilité par $4$. Dire « il faut que $n$ soit pair pour que $n$ soit divisible par $4$ » est correct ; dire « il suffit que $n$ soit pair pour que $n$ soit divisible par $4$ » est faux. Enfin, l'équivalence $P \Leftrightarrow Q$ exige de démontrer les **deux** sens : un seul sens établi ne permet pas de conclure à l'équivalence.
 
@@ -3496,7 +3468,7 @@ Il faut également distinguer deux situations logiques. Un exemple vérifiant $P
 - **Hypothèses d'un théorème non vérifiées.** On applique le théorème des valeurs intermédiaires sans avoir vérifié la continuité sur l'intervalle fermé, ou le théorème du signe de la dérivée sans avoir précisé que $f$ est dérivable sur l'intervalle. De même, écrire « $f'(0)=0$ donc $f$ admet un extremum en $0$ » est faux sans condition supplémentaire : pour $f(x)=x^3$, on a $f'(0)=0$ mais $f$ n'a ni maximum ni minimum en $0$.
 - **Conclusion absente ou mal formulée.** La dernière phrase doit reprendre l'énoncé démontré, avec son quantificateur : « Ainsi, pour tout réel $x$, ... ». Un calcul qui s'arrête sans phrase de conclusion laisse la preuve inachevée.
 
-**Exemple.** Voici une rédaction incomplète : « $f(x)=x^2+2x$, on calcule $f'(x)=2x+2$, c'est positif, donc $f$ est croissante. » Voici une rédaction complète : « Soit $f$ définie sur $\mathbb{R}$ par $f(x)=x^2+2x$. La fonction $f$ est dérivable sur $\mathbb{R}$ et, pour tout réel $x$, $f'(x)=2x+2$. Pour tout $x>0$, on a $2x+2>0$. La dérivée de $f$ étant strictement positive sur $[0\,;\,+\infty[$, la fonction $f$ est strictement croissante sur $[0\,;\,+\infty[$. » La conclusion précise l'intervalle, la nature de la monotonie et le quantificateur.
+**Exemple.** Voici une rédaction incomplète : « $f(x)=x^2+2x$, on calcule $f'(x)=2x+2$, c'est positif, donc $f$ est croissante. » Voici une rédaction complète : « Soit $f$ définie sur $\mathbb{R}$ par $f(x)=x^2+2x$. La fonction $f$ est dérivable sur $\mathbb{R}$ et, pour tout réel $x$, $f'(x)=2x+2$. Pour tout $x \ge 0$, on a $2x+2 \ge 2 > 0$. La dérivée de $f$ étant strictement positive sur $[0\,;\,+\infty[$, la fonction $f$ est strictement croissante sur $[0\,;\,+\infty[$. » La conclusion précise l'intervalle, la nature de la monotonie et le quantificateur.
 
 **Méthode pratique.** Pour relire une démonstration avant de rendre :
 1. Vérifier que toutes les lettres sont introduites et que leur domaine est précisé.
@@ -3509,69 +3481,49 @@ Il faut également distinguer deux situations logiques. Un exemple vérifiant $P
   "tle-logique-propositions": {
     title: r`Propositions, connecteurs et quantificateurs`,
     kind: "cours",
-    body: r`**Propositions et connecteurs logiques.** En mathématiques, une **proposition** (ou assertion) est un énoncé dont on peut dire, sans ambiguïté, s'il est vrai ou s'il est faux. Ainsi, « $2+3=5$ » et « $17$ est un nombre premier » sont des propositions, la première vraie et la seconde fausse. En revanche, « $x^2 \ge 0$ » n'est pas une proposition tant que l'on n'a pas précisé ce qu'est $x$ : c'est un énoncé relatif à une variable, appelé prédicat. Une question, un ordre ou une définition ne sont pas des propositions.
+    body: r`**Propositions et connecteurs logiques.** Une **proposition** (ou assertion) est un énoncé mathématique dont on peut décider, sans ambiguïté, s'il est vrai ou s'il est faux. Ainsi, « $2+3=5$ » et « $17$ est premier » sont des propositions ; en revanche, « $x^2\ge 0$ » n'en est pas une tant que $x$ n'est pas fixé ou quantifié : c'est un **prédicat**. Une question, un ordre ou une définition ne sont pas des propositions.
 
-À partir de propositions $P$ et $Q$, on construit de nouvelles propositions :
-- la **négation** « non $P$ » (parfois notée $\neg P$) est vraie lorsque $P$ est fausse, et fausse lorsque $P$ est vraie ;
-- la **conjonction** « $P$ et $Q$ » (notée $P \land Q$) est vraie lorsque $P$ et $Q$ sont toutes deux vraies, et fausse dans tous les autres cas ;
-- la **disjonction** « $P$ ou $Q$ » (notée $P \lor Q$) est fausse lorsque $P$ et $Q$ sont toutes deux fausses, et vraie dans tous les autres cas.
+À partir de propositions $P$ et $Q$, on construit :
+- la **négation** $\neg P$ (« non $P$ »), vraie lorsque $P$ est fausse et fausse lorsque $P$ est vraie ;
+- la **conjonction** $P\land Q$ (« $P$ et $Q$ »), vraie lorsque $P$ et $Q$ sont toutes deux vraies, fausse sinon ;
+- la **disjonction** $P\lor Q$ (« $P$ ou $Q$ »), fausse lorsque $P$ et $Q$ sont toutes deux fausses, vraie sinon.
 
-Le « ou » mathématique est **inclusif** : « $P$ ou $Q$ » signifie « l'une au moins des deux propositions est vraie », sans exclure que les deux le soient. Par exemple, pour un entier $n$, la proposition « $n$ est divisible par $2$ ou $n$ est divisible par $3$ » est vraie pour $n=6$, où les deux assertions sont vraies. Il ne faut jamais confondre ce « ou » avec le « ou bien » exclusif du langage courant.
+Le « ou » mathématique est **inclusif** : « $P$ ou $Q$ » signifie que l'une au moins des deux propositions est vraie, les deux pouvant l'être simultanément. Par exemple, pour un entier $n$, « $n$ est divisible par $2$ ou $n$ est divisible par $3$ » est vraie pour $n=6$, où les deux assertions sont vraies. Le « ou bien » exclusif du langage courant n'est pas utilisé en mathématiques. Dans une expression composée, la négation est prioritaire sur « et », elle-même prioritaire sur « ou » ; des parenthèses permettent de lever toute ambiguïté.
 
-**Exemple.** Soient $P$ : « $7$ est premier » (vraie) et $Q$ : « $7$ est pair » (fausse). Alors « $P$ et $Q$ » est fausse, « $P$ ou $Q$ » est vraie, « non $P$ » est fausse et « non $Q$ » est vraie.
+**Exemple.** Soient $P$ : « $7$ est premier » (vraie) et $Q$ : « $7$ est pair » (fausse). Alors $P\land Q$ est fausse, $P\lor Q$ est vraie, $\neg P$ est fausse et $\neg Q$ est vraie. De même, pour un réel $x$, le prédicat « $x^2\ge 0$ » devient une proposition vraie lorsqu'on écrit « pour tout réel $x$, $x^2\ge 0$ ».
 
-**Négation et lois de De Morgan.** La négation de $P$, notée « non $P$ », a toujours la valeur de vérité opposée à celle de $P$. En particulier, la négation de la négation redonne la proposition initiale : non(non $P$) équivaut à $P$.
-
-Lorsque $P$ et $Q$ sont composées, la négation se distribue en échangeant les connecteurs. Ce sont les **lois de De Morgan** :
-$$\text{non}(P \text{ et } Q) \iff (\text{non } P) \text{ ou } (\text{non } Q),$$
-$$\text{non}(P \text{ ou } Q) \iff (\text{non } P) \text{ et } (\text{non } Q).$$
-La première signifie que « $P$ et $Q$ » est faux exactement lorsqu'au moins l'une des deux propositions est fausse ; la seconde, que « $P$ ou $Q$ » est faux exactement lorsque les deux propositions sont fausses.
+**Négation et lois de De Morgan.** La négation $\neg P$ a toujours la valeur de vérité opposée à celle de $P$ ; en particulier, $\neg(\neg P)$ a la même valeur de vérité que $P$. Lorsque $P$ et $Q$ sont composées, la négation s'échange avec les connecteurs selon les **lois de De Morgan** :
+$$\neg(P\land Q)\ \text{a même valeur de vérité que}\ (\neg P)\lor(\neg Q), \qquad \neg(P\lor Q)\ \text{a même valeur de vérité que}\ (\neg P)\land(\neg Q).$$
+Ainsi, la négation d'un « et » est un « ou » de négations, et la négation d'un « ou » est un « et » de négations : le connecteur change toujours. Pour les inégalités, la négation de $x\le a$ est $x>a$, celle de $x<a$ est $x\ge a$, et celle d'un encadrement $a\le x\le b$ est $x<a$ ou $x>b$ : les bornes deviennent strictes lorsqu'elles étaient incluses, et le « et » devient un « ou ».
 
 **Exemple.** Pour des réels $x$ et $y$ :
-- la négation de « $x \ge 2$ et $y \ge 2$ » est « $x < 2$ ou $y < 2$ » ;
-- la négation de « $x=0$ ou $y=0$ » est « $x \ne 0$ et $y \ne 0$ » ;
-- la négation de « $0 \le x \le 1$ » est « $x < 0$ ou $x > 1$ ».
+- la négation de « $x\ge 2$ et $y\ge 2$ » est « $x<2$ ou $y<2$ » ;
+- la négation de « $x=0$ ou $y=0$ » est « $x\ne 0$ et $y\ne 0$ » ;
+- la négation de « $0\le x\le 1$ » est « $x<0$ ou $x>1$ » ;
+- la négation de « $x\le 1$ » est « $x>1$ », et non « $x\ge 1$ ».
 
-**Attention.** La négation d'une inégalité large est une inégalité stricte : « non($x \le 1$) » s'écrit « $x > 1$ », et non « $x \ge 1$ ». De même, la négation de « $x=1$ » est « $x \ne 1$ ». Enfin, la négation de « $x \ge 2$ et $x \le 5$ » est « $x < 2$ ou $x > 5$ », et non « $x < 2$ et $x > 5$ » : le connecteur doit changer.
+**Quantificateurs universel et existentiel.** Soit $P(x)$ un prédicat portant sur une variable $x$ appartenant à un ensemble $E$, appelé **domaine**. On introduit deux quantificateurs :
+- le quantificateur universel $\forall$, qui se lit « pour tout » : la proposition « $\forall x\in E,\ P(x)$ » est vraie lorsque $P(x)$ est vraie pour chaque $x\in E$ ; un seul élément de $E$ pour lequel $P(x)$ est fausse suffit à la réfuter ;
+- le quantificateur existentiel $\exists$, qui se lit « il existe » : la proposition « $\exists x\in E,\ P(x)$ » est vraie lorsqu'au moins un $x\in E$ vérifie $P(x)$ ; elle est fausse lorsque $P(x)$ est fausse pour tout $x\in E$.
 
-**Quantificateurs « pour tout » et « il existe ».** Soit $P(x)$ un énoncé dépendant d'une variable $x$ appartenant à un ensemble $E$ (le **domaine** ou ensemble de référence). On obtient une proposition en introduisant un **quantificateur** :
-- le quantificateur universel : « **pour tout** $x$ appartenant à $E$, $P(x)$ » est vrai si $P(x)$ est vrai pour chacun des éléments $x$ de $E$ ; il suffit d'un seul élément de $E$ pour lequel $P(x)$ est faux (un **contre-exemple**) pour que la proposition soit fausse ;
-- le quantificateur existentiel : « **il existe** $x$ appartenant à $E$ tel que $P(x)$ » est vrai s'il y a au moins un élément de $E$ pour lequel $P(x)$ est vrai ; il suffit d'un tel exemple pour la prouver, mais il faut que $P(x)$ soit faux pour tout $x \in E$ pour la réfuter.
-
-On note souvent ces quantificateurs $\forall$ (« pour tout ») et $\exists$ (« il existe ») ; en français, il est tout aussi rigoureux d'écrire les mots, et c'est ce que nous privilégions. La variable $x$ est dite **muette** : « pour tout $x \in \mathbb{R}$, $x^2 \ge 0$ » et « pour tout $t \in \mathbb{R}$, $t^2 \ge 0$ » énoncent la même proposition. Il ne faut jamais oublier le domaine : « pour tout $x$, $x^2 \ge 1$ » n'a pas de sens précis, tandis que « pour tout $x \in \mathbb{R}$, $x^2 \ge 1$ » est une proposition fausse (contre-exemple $x=0$) et « pour tout $x \in ]-\infty\,;\,-1] \cup [1\,;\,+\infty[$, $x^2 \ge 1$ » est vraie.
+Le domaine est indispensable : « $\forall x\in\mathbb{R},\ x^2\ge 1$ » est fausse, avec le contre-exemple $x=0$, tandis que « $\forall x\in\,]-\infty\,;\,-1]\cup[1\,;\,+\infty[,\ x^2\ge 1$ » est vraie. La variable $x$ est dite **muette** : la renommer ne change pas le sens de la proposition. Enfin, l'ordre de quantificateurs successifs est essentiel. La proposition « $\forall x\in\mathbb{R},\ \exists y\in\mathbb{R},\ x+y=0$ » est vraie, car on choisit $y=-x$ pour chaque $x$. En revanche, « $\exists y\in\mathbb{R},\ \forall x\in\mathbb{R},\ x+y=0$ » est fausse : $x=0$ imposerait $y=0$, puis $x=1$ donnerait $1=0$. On note parfois $\exists!$ pour signifier « il existe un unique ».
 
 **Exemple.**
-- « Pour tout $x \in \mathbb{R}$, $x^2 \ge 0$ » est vraie.
-- « Il existe $x \in \mathbb{R}$ tel que $x^2 = 2$ » est vraie, car $x = \sqrt{2}$ convient.
-- « Il existe $x \in \mathbb{R}$ tel que $x^2 + 1 = 0$ » est fausse, car $x^2 + 1 \ge 1 > 0$ pour tout réel $x$.
-- « Pour tout entier naturel $n$, $n \ge 1$ » est fausse, car $n=0$ est un contre-exemple.
-- « Il existe un entier naturel $n$ tel que $n$ soit pair et premier » est vraie : $n=2$.
+- « $\forall x\in\mathbb{R},\ x^2\ge 0$ » est vraie.
+- « $\exists x\in\mathbb{R},\ x^2=2$ » est vraie, car $x=\sqrt{2}$ convient.
+- « $\exists x\in\mathbb{R},\ x^2+1=0$ » est fausse, car $x^2+1\ge 1>0$ pour tout réel $x$.
+- « $\forall n\in\mathbb{N},\ n\ge 1$ » est fausse : $n=0$ est un contre-exemple.
+- « $\forall x\in\mathbb{R},\ \exists y\in\mathbb{R},\ xy=1$ » est fausse : pour $x=0$, aucun $y$ ne convient.
 
-**Remarque.** L'ordre des quantificateurs est essentiel lorsque plusieurs variables interviennent. Comparons :
-- « Pour tout $x \in \mathbb{R}$, il existe $y \in \mathbb{R}$ tel que $x+y=0$. » Cette proposition est vraie : pour un $x$ donné, on choisit $y=-x$.
-- « Il existe $y \in \mathbb{R}$ tel que pour tout $x \in \mathbb{R}$, $x+y=0$. » Cette proposition est fausse : si un tel $y$ existait, en prenant $x=0$ on aurait $y=0$, puis en prenant $x=1$ on obtiendrait $1=0$, contradiction.
+**Négation d'une proposition quantifiée.** Pour nier une proposition quantifiée, on change le quantificateur, on conserve le domaine et on nie la propriété intérieure :
+$$\neg\big(\forall x\in E,\ P(x)\big)\ \Leftrightarrow\ \exists x\in E,\ \neg P(x), \qquad \neg\big(\exists x\in E,\ P(x)\big)\ \Leftrightarrow\ \forall x\in E,\ \neg P(x).$$
+Un énoncé universel est faux dès qu'il a un contre-exemple ; un énoncé existentiel est faux lorsque le prédicat est faux partout. Avec plusieurs quantificateurs, on les inverse tous, dans l'ordre : la négation de « $\forall x\in\mathbb{R},\ \exists y\in\mathbb{R},\ y^2=x$ » est « $\exists x\in\mathbb{R},\ \forall y\in\mathbb{R},\ y^2\ne x$ ».
 
-Changer l'ordre des quantificateurs change donc entièrement le sens. De même, « il existe un unique $x \in \mathbb{R}$ tel que $x^2 = a$ » est vraie pour $a=0$ (avec $x=0$), mais fausse pour $a>0$ (deux solutions $x=\sqrt{a}$ et $x=-\sqrt{a}$) et pour $a<0$ (aucune solution).
+**Exemple.** La négation de « $\forall x\in\mathbb{R},\ x^2\ge 1$ » est « $\exists x\in\mathbb{R},\ x^2<1$ ». Pour $f$ définie sur $I$, « $f$ est croissante sur $I$ » s'écrit « $\forall x,y\in I,\ x\le y\Rightarrow f(x)\le f(y)$ » ; sa négation est « $\exists x,y\in I,\ x\le y\ \text{et}\ f(x)>f(y)$ ». Enfin, « la suite $(u_n)$ est majorée » s'écrit « $\exists M\in\mathbb{R},\ \forall n\in\mathbb{N},\ u_n\le M$ », de négation « $\forall M\in\mathbb{R},\ \exists n\in\mathbb{N},\ u_n>M$ ».
 
-**Négation d'une proposition quantifiée.** Nier un énoncé quantifié revient à changer le quantificateur, sans changer le domaine, et à nier l'énoncé qui suit :
-$$\text{non}(\text{pour tout } x \in E,\ P(x)) \iff \text{il existe } x \in E \text{ tel que } \text{non } P(x),$$
-$$\text{non}(\text{il existe } x \in E \text{ tel que } P(x)) \iff \text{pour tout } x \in E,\ \text{non } P(x).$$
-Justification : « pour tout $x \in E$, $P(x)$ » est faux lorsqu'il existe au moins un $x \in E$ pour lequel $P(x)$ est faux. De même, « il existe $x \in E$ tel que $P(x)$ » est faux lorsque, pour chaque $x \in E$, $P(x)$ est faux. Lorsqu'il y a plusieurs quantificateurs, on les inverse tous, un par un.
+**Méthode pratique.** Écrire la proposition sous forme quantifiée, avec domaine et ordre des quantificateurs. Pour la nier, échanger $\forall$ et $\exists$, conserver le domaine, puis nier le prédicat avec les lois de De Morgan et les règles sur les inégalités. Relire la négation en français et vérifier qu'elle dit le contraire.
 
-**Exemple.** Négations utiles :
-- la négation de « pour tout $x \in \mathbb{R}$, $x^2 \ge 1$ » est « il existe $x \in \mathbb{R}$ tel que $x^2 < 1$ » (vraie pour $x=0$) ;
-- la négation de « il existe $x \in \mathbb{R}$ tel que $x^2+x+1=0$ » est « pour tout $x \in \mathbb{R}$, $x^2+x+1 \ne 0$ » ;
-- la négation de « pour tout réel $x$, il existe $y \in \mathbb{R}$ tel que $y^2 = x$ » est « il existe un réel $x$ tel que, pour tout $y \in \mathbb{R}$, $y^2 \ne x$ » (vraie avec $x=-1$) ;
-- si $f$ est définie sur un intervalle $I$, « $f$ est croissante sur $I$ » signifie « pour tous $x,y \in I$, si $x \le y$ alors $f(x) \le f(y)$ ». Sa négation est « il existe $x,y \in I$ tels que $x \le y$ et $f(x) > f(y)$ » ;
-- « la suite $(u_n)$ est majorée » signifie « il existe $M \in \mathbb{R}$ tel que pour tout $n \in \mathbb{N}$, $u_n \le M$ ». Sa négation est « pour tout $M \in \mathbb{R}$, il existe $n \in \mathbb{N}$ tel que $u_n > M$ ».
-
-**Méthode pratique.** Pour traduire ou nier une proposition logique :
-1. Identifier tous les quantificateurs, expliciter leur domaine et l'ordre dans lequel ils apparaissent.
-2. Repérer les connecteurs « et », « ou », l'implication et les inégalités.
-3. Pour nier : remplacer « pour tout » par « il existe », « il existe » par « pour tout », conserver le domaine, puis nier l'énoncé intérieur en échangeant « et » et « ou ».
-4. Relire la négation en français et vérifier qu'elle dit exactement le contraire de l'énoncé de départ.
-
-**Pièges à éviter.** Oublier le domaine ou le quantificateur ; croire que la négation de « pour tout » est « pour aucun » ou « pour tout ... non » ; transformer une inégalité large en inégalité stricte au lieu de prendre la complémentaire ; oublier d'échanger « et » et « ou » ; croire que le « ou » mathématique est exclusif ; échanger deux quantificateurs ; confondre « il existe au moins un » et « il existe un unique ».`,
+**Pièges à éviter.** Oublier domaine ou quantificateur ; croire que la négation de « pour tout » est « pour aucun » ; oublier d'échanger « et » et « ou » ; intervertir deux quantificateurs ; croire qu'un exemple prouve une universelle ou qu'un contre-exemple réfute une existentielle.`,
   },
   "tle-primitives-composees": {
     title: r`Primitive de $v'(u)\,u'$ : la forme générale`,

@@ -598,6 +598,100 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Inégalités et récurrence`, prompt: r`Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Pour tout $n\in\mathbb{N}$, $2^n\geq1$.`, r`Pour tout réel $a\geq0$ et tout $n\in\mathbb{N}$, $(1+a)^n\geq1+na$.`, r`La suite définie par $u_0=1$ et $u_{n+1}=\dfrac{u_n}{2}+1$ est majorée par $2$.`, r`La suite $u_n=\dfrac{1}{n+2}$ définie sur $\mathbb{N}$ est croissante.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Différence pour 3 moins 2 sur n plus 1`, prompt: r`Pour $n\in\mathbb{N}$, on pose $u_n=3-\dfrac{2}{n+1}$. Exprimer $u_{n+1}-u_n$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "2/((n+1)*(n+2))", variable: "n" }, difficulty: 6 },
   ],
+  "1re-suites-limites-intuitives-s0": [
+    { title: r`Limite de 7 moins 3 sur n plus 1`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = 7 - \dfrac{3}{n+1}$. Calculer $\lim\limits_{n \to +\infty} u_n$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 1 },
+    { title: r`Interpréter la notation lim u_n = 4`, prompt: r`Que signifie l'égalité $\lim\limits_{n \to +\infty} u_n = 4$ pour une suite $(u_n)$ ?`, type: "qcm", options: [r`La suite $(u_n)$ converge vers $4$.`, r`La suite $(u_n)$ est constante et égale à $4$.`, r`La suite $(u_n)$ tend vers $+\infty$.`, r`Le terme $u_4$ est la limite de la suite.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`La suite (-1)^n possède-t-elle une limite ?`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = (-1)^n$. La suite $(u_n)$ possède-t-elle une limite ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Reconnaître une suite qui tend vers moins l'infini`, prompt: r`Parmi les quatre suites suivantes, laquelle tend vers $-\infty$ quand $n$ tend vers $+\infty$ ?`, type: "qcm", options: [r`$u_n = \dfrac{n+1}{n+2}$`, r`$v_n = 2 + \dfrac{1}{n}$`, r`$w_n = -3n + 5$`, r`$t_n = (-1)^n$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Conjecturer une limite à partir d'un tableau de valeurs`, prompt: r`Un tableau de valeurs de la suite $u_n = \dfrac{5n+3}{n+1}$ donne $u_{10} \approx 4{,}8182$, $u_{100} \approx 4{,}9802$, $u_{1000} \approx 4{,}9980$ et $u_{10000} \approx 4{,}9998$. Quelle limite peut-on conjecturer pour la suite $(u_n)$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 2 },
+    { title: r`Simplifier l'expression d'une suite`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = \dfrac{n^2+3n+2}{n+2}$. Montrer que l'expression de $u_n$ se simplifie et donner cette expression simplifiée en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n+1", variable: "n" }, difficulty: 2 },
+    { title: r`Modifier les premiers termes change-t-il la limite ?`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = \dfrac{n+1}{n+2}$. On définit une nouvelle suite $(v_n)$ en posant $v_0 = 100$, $v_1 = -50$, $v_2 = 0$, et $v_n = u_n$ pour tout $n \ge 3$. Quelle est la limite de la suite $(v_n)$ ?`, type: "qcm", options: [r`$+\infty$`, r`$1$`, r`$0$`, r`Aucune limite`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Propriétés d'une limite de suite`, prompt: r`Parmi les affirmations suivantes sur les suites, lesquelles sont vraies ?`, type: "multi", options: [r`Si une suite possède une limite, cette limite est unique.`, r`Modifier un nombre fini de termes d'une suite peut changer sa limite.`, r`Une suite qui tend vers $+\infty$ ne peut pas converger vers un réel.`, r`Toute suite possède une limite.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Rapprocher les termes de la limite à moins de 0,01`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = 4 - \dfrac{5}{n+2}$. On note $\ell$ sa limite. Déterminer le plus petit entier $N$ tel que, pour tout $n \ge N$, on ait $\lvert u_n - \ell \rvert < 0{,}01$.`, type: "numeric", answer: { type: "numeric", value: 499 }, difficulty: 3 },
+    { title: r`Comportement de la suite (3n+10)/(n+3)`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = \dfrac{3n+10}{n+3}$. Que peut-on affirmer sur le comportement de $(u_n)$ quand $n$ tend vers $+\infty$ ?`, type: "qcm", options: [r`La suite converge vers $3$ et tous ses termes sont inférieurs à $3$.`, r`La suite tend vers $+\infty$.`, r`La suite converge vers $10$.`, r`La suite converge vers $3$ et tous ses termes sont supérieurs à $3$.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Déterminer un paramètre pour une limite donnée`, prompt: r`Soit $a$ un réel et $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = \dfrac{an+5}{n+2}$. La suite $(u_n)$ converge vers $4$. Quelle est la valeur de $a$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
+    { title: r`Conjecturer un comportement à partir d'un graphique`, prompt: r`Sur un graphique, on a placé les points de coordonnées $(n\,;\,u_n)$ pour $0 \le n \le 30$. On observe que tous les points sont situés sous la droite d'équation $y = 3$, et qu'ils s'en rapprochent quand $n$ augmente. Parmi les affirmations suivantes, lesquelles peut-on conjecturer ?`, type: "multi", options: [r`La suite $(u_n)$ converge vers $3$.`, r`Pour $n$ assez grand, tous les termes $u_n$ sont aussi proches que l'on veut de $3$.`, r`Il existe un rang $n$ à partir duquel $u_n = 3$.`, r`La suite $(u_n)$ tend vers $+\infty$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Simplifier une fraction rationnelle pour conjecturer une limite`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 2$ par $u_n = \dfrac{2n^2+3n-2}{n^2+n-2}$. 1. Factoriser le numérateur et le dénominateur par des polynômes du premier degré. 2. En déduire une expression simplifiée de $u_n$, puis montrer que $u_n = 2 + \dfrac{1}{n-1}$. 3. En déduire la limite de $(u_n)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Une suite qui oscille autour de sa limite`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = 2 + \dfrac{(-1)^n}{n+1}$. Que peut-on affirmer ?`, type: "qcm", options: [r`La suite n'a pas de limite, car le signe de $u_n - 2$ change selon la parité de $n$.`, r`La suite converge vers $2$.`, r`La suite converge vers $3$.`, r`La suite tend vers $+\infty$.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Écrire une fraction sous la forme a + b/(n+2)`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = \dfrac{4n-3}{n+2}$. Donner l'écriture de $u_n$ sous la forme $a + \dfrac{b}{n+2}$, où $a$ et $b$ sont deux nombres réels.`, type: "expression", answer: { type: "expression", expected: "4-11/(n+2)", variable: "n" }, difficulty: 4 },
+    { title: r`Une suite non monotone peut-elle converger ?`, prompt: r`Vrai ou faux : une suite $(u_n)$ qui n'est pas monotone ne peut pas converger vers un réel. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
+    { title: r`Quantité conjuguée et dépassement d'un seuil`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = \dfrac{1}{\sqrt{n+1}-\sqrt{n}}$. 1. Montrer que $u_n = \sqrt{n+1}+\sqrt{n}$. 2. En déduire que $(u_n)$ tend vers $+\infty$. 3. Déterminer le plus petit entier $N$ tel que $u_N > 10$.`, type: "numeric", answer: { type: "numeric", value: 25 }, difficulty: 5 },
+    { title: r`Étudier une suite dont le terme dépend de la parité`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = \dfrac{2-(-1)^n n}{n+1}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La suite $(u_n)$ converge vers $0$.`, r`Pour $n$ pair, $u_n = -1 + \dfrac{3}{n+1}$.`, r`Pour $n$ impair, $u_n = 1 + \dfrac{1}{n+1}$.`, r`Les termes d'indice pair s'approchent de $-1$ et ceux d'indice impair s'approchent de $1$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 5 },
+    { title: r`Étude complète d'une suite rationnelle du second degré`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \in \mathbb{N}$ par $u_n = \dfrac{3n^2+4n+2}{(n+1)^2}$. 1. Montrer que $u_n = 3 - \dfrac{2n+1}{(n+1)^2}$. 2. En déduire la limite de $(u_n)$. 3. Déterminer le plus petit entier $N$ tel que, pour tout $n \ge N$, on ait $u_n > 2{,}9$.`, type: "numeric", answer: { type: "numeric", value: 19 }, difficulty: 6 },
+    { title: r`Synthèse : comportements de plusieurs suites`, prompt: r`Parmi les quatre affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La suite de terme général $\dfrac{4n-1}{n+1}$ converge vers $4$.`, r`La suite de terme général $(-1)^n + \dfrac{1}{n}$ (pour $n \ge 1$) converge vers $0$.`, r`La suite de terme général $\dfrac{n^2+2n}{n+1} - n$ tend vers $+\infty$.`, r`Modifier un nombre fini de termes de la suite de terme général $\dfrac{4n-1}{n+1}$ ne change pas sa limite.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 6 },
+  ],
+  "1re-suites-limites-intuitives-s1": [
+    { title: r`Reconnaître une suite qui tend vers zéro`, prompt: r`Parmi les suites définies pour tout entier $n\ge0$, laquelle tend vers $0$ ?`, type: "qcm", options: [r`$u_n=\left(\dfrac{5}{4}\right)^n$`, r`$v_n=\left(\dfrac{4}{5}\right)^n$`, r`$w_n=1^n$`, r`$t_n=(-1)^n$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Calculer un terme d'une suite géométrique`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n\ge0$ par $u_n=\left(\dfrac{5}{2}\right)^n$. Calculer $u_3$ et donner sa valeur exacte.`, type: "numeric", answer: { type: "numeric", value: 15.625 }, difficulty: 1 },
+    { title: r`Limite de la suite des puissances de moins un`, prompt: r`La suite $(u_n)$ définie pour tout entier $n\ge0$ par $u_n=(-1)^n$ admet-elle une limite ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Différence de deux termes consécutifs`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n\ge0$ par $u_n=\left(\dfrac{4}{3}\right)^n$. Exprimer $u_{n+1}-u_n$ en fonction de $n$, sous forme simplifiée.`, type: "expression", answer: { type: "expression", expected: "(1/3)*(4/3)^n", variable: "n" }, difficulty: 1 },
+    { title: r`Variations et limite d'une raison entre zéro et un`, prompt: r`La suite $(u_n)$ définie pour tout entier $n\ge0$ par $u_n=\left(\dfrac{4}{5}\right)^n$ est :`, type: "qcm", options: [r`décroissante et de limite $0$`, r`croissante et de limite $0$`, r`décroissante et de limite $1$`, r`constante et de limite $\dfrac{4}{5}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Déterminer un rang par minoration`, prompt: r`On rappelle que, pour tout réel $a>0$ et tout entier $n\ge0$, on a $(1+a)^n\ge1+na$. Déterminer le plus petit entier $n$ tel que cette minoration, appliquée à $q=\dfrac{5}{4}$, garantisse $q^n>50$.`, type: "numeric", answer: { type: "numeric", value: 197 }, difficulty: 2 },
+    { title: r`Raison négative comprise entre moins un et zéro`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n\ge0$ par $u_n=\left(-\dfrac{3}{4}\right)^n$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La suite $(u_n)$ tend vers $0$.`, r`Les termes de la suite changent alternativement de signe.`, r`La suite $(u_n)$ est décroissante.`, r`La suite $(u_n)$ tend vers $-\infty$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Puissance inverse d'une puissance`, prompt: r`On sait que $\left(\dfrac{3}{2}\right)^8=25{,}628\,906\,25$. En déduire une valeur approchée de $\left(\dfrac{2}{3}\right)^8$ arrondie au millième.`, type: "numeric", answer: { type: "numeric", value: 0.039, tolerance: 0.0005 }, difficulty: 2 },
+    { title: r`Limites des termes de rangs pairs et impairs`, prompt: r`On considère la suite $(u_n)$ définie pour tout entier $n\ge0$ par $u_n=\left(-\dfrac{5}{4}\right)^n$. Que peut-on dire des suites extraites $(u_{2n})$ et $(u_{2n+1})$ ?`, type: "qcm", options: [r`$(u_{2n})$ tend vers $-\infty$ et $(u_{2n+1})$ tend vers $+\infty$.`, r`Les deux suites extraites tendent vers $0$.`, r`$(u_{2n})$ tend vers $+\infty$ et $(u_{2n+1})$ tend vers $-\infty$.`, r`Les deux suites extraites tendent vers $+\infty$.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Majorer une puissance par son inverse`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n\ge0$ par $u_n=\left(\dfrac{3}{4}\right)^n$. On pose $v_n=\left(\dfrac{4}{3}\right)^n$, de sorte que $u_n=\dfrac{1}{v_n}$, et on admet que $v_n\ge1+\dfrac{n}{3}$ pour tout $n\ge0$. Déterminer le plus petit entier $n$ tel que cette minoration permette de garantir $u_n<\dfrac{1}{10}$.`, type: "numeric", answer: { type: "numeric", value: 28 }, difficulty: 3 },
+    { title: r`Identifier les suites de limite nulle`, prompt: r`Parmi les suites suivantes, lesquelles ont pour limite $0$ ?`, type: "multi", options: [r`$u_n=0^n$ pour $n\ge1$`, r`$v_n=1^n$ pour $n\ge0$`, r`$w_n=\left(\dfrac{\sqrt{2}}{2}\right)^n$ pour $n\ge0$`, r`$t_n=\left(-\dfrac{1}{2}\right)^n$ pour $n\ge0$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Différence des termes pour une raison négative`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n\ge0$ par $u_n=\left(-\dfrac{2}{3}\right)^n$. En utilisant la relation $u_{n+1}-u_n=u_n(q-1)$ avec $q=-\dfrac{2}{3}$, exprimer $u_{n+1}-u_n$ en fonction de $n$, sous forme simplifiée.`, type: "expression", answer: { type: "expression", expected: "(-5/3)*(-2/3)^n", variable: "n" }, difficulty: 3 },
+    { title: r`Ensemble des raisons donnant une limite finie`, prompt: r`Pour quelles valeurs du réel $q$ la suite $(q^n)_{n\ge1}$ admet-elle une limite finie ?`, type: "qcm", options: [r`$q\in[-1\,;\,1]$`, r`$q\in]-1\,;\,1]$`, r`$q\in[0\,;\,1]$`, r`$q\in]-1\,;\,1[$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Sens de variation et signe de la différence`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies pour tout entier $n\ge0$ et tout réel $q$ lorsque les expressions ont un sens ?`, type: "multi", options: [r`Pour $q>1$, on a $q^{n+1}-q^n=q^n(q-1)>0$.`, r`Pour $0<q<1$, la suite $(q^n)$ est décroissante.`, r`Pour $0<q<1$, on a $q^{n+1}-q^n>0$.`, r`Une suite croissante dont tous les termes sont supérieurs à $2$ ne peut pas tendre vers $0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Appliquer la minoration avec une racine carrée`, prompt: r`On considère $q=\sqrt{2}=1+(\sqrt{2}-1)$. On admet que $q^n\ge1+n(\sqrt{2}-1)$ pour tout entier $n\ge0$. Déterminer le plus petit entier $n$ tel que cette minoration garantisse $q^n>100$.`, type: "numeric", answer: { type: "numeric", value: 240 }, difficulty: 4 },
+    { title: r`Repérer une erreur sur une raison négative`, prompt: r`Un élève affirme : « Pour $q=-\dfrac{4}{3}$, comme $\left(\dfrac{4}{3}\right)^n$ tend vers $+\infty$, la suite $(q^n)$ tend vers $+\infty$. » Quelle proposition décrit correctement l'erreur commise et la véritable conclusion ?`, type: "qcm", options: [r`Aucune erreur : la suite $(q^n)$ tend vers $+\infty$.`, r`Il a oublié que $q<0$ : la suite $(q^n)$ tend vers $0$.`, r`Il a confondu $q^n$ avec $nq$ : la suite $(q^n)$ est constante.`, r`Il a négligé le facteur $(-1)^n$ : la suite n'a pas de limite, car $\lvert q^n\rvert$ tend vers $+\infty$ en alternant de signe.`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Minorer la valeur absolue d'une puissance négative`, prompt: r`On considère la suite $(u_n)$ définie pour tout entier $n\ge0$ par $u_n=\left(-\dfrac{5}{3}\right)^n$. On admet que $\left(\dfrac{5}{3}\right)^n\ge1+\dfrac{2n}{3}$ pour tout $n\ge0$.
+1. Justifier que $\lvert u_n\rvert\ge1+\dfrac{2n}{3}$ pour tout $n\ge0$.
+2. Déterminer le plus petit entier pair $N$ tel que, pour tout $n\ge N$, cette minoration garantisse $\lvert u_n\rvert>100$.
+3. Quel est alors le signe de $u_N$ ?`, type: "numeric", answer: { type: "numeric", value: 150 }, difficulty: 5 },
+    { title: r`Étudier les termes de rang pair d'une raison négative`, prompt: r`On considère la suite $(u_n)$ définie pour tout entier $n\ge0$ par $u_n=q^n$, où $q$ est un réel tel que $-1<q<0$. On pose $v_n=u_{2n}=q^{2n}$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$(v_n)$ est croissante et tend vers $1$.`, r`$(v_n)$ est décroissante, positive et tend vers $0$.`, r`$(v_n)$ change alternativement de signe et tend vers $0$.`, r`$(v_n)$ est constante et égale à $q^2$.`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Seuil de divergence et suite inverse`, prompt: r`On considère les suites $(u_n)$ et $(v_n)$ définies pour tout entier $n\ge0$ par $u_n=\left(\dfrac{11}{10}\right)^n$ et $v_n=\left(\dfrac{10}{11}\right)^n$.
+1. Montrer que $u_n\ge1+\dfrac{n}{10}$ pour tout $n\ge0$.
+2. En déduire que $0<v_n\le\dfrac{1}{1+\frac{n}{10}}$.
+3. Déterminer le plus petit entier $N$ tel que, pour tout $n\ge N$, la minoration de $u_n$ et la majoration de $v_n$ garantissent à la fois $u_n>500$ et $v_n<\dfrac{1}{500}$.`, type: "numeric", answer: { type: "numeric", value: 4991 }, difficulty: 6 },
+    { title: r`Synthèse sur les puissances selon la raison`, prompt: r`Pour $q\in\mathbb{R}$, on note $(u_n)_{n\ge1}$ la suite de terme général $u_n=q^n$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La suite $(u_n)$ tend vers $0$ si et seulement si $-1<q<1$.`, r`Les termes de $(u_n)$ changent alternativement de signe si et seulement si $q<0$.`, r`La suite $(u_n)$ n'a pas de limite si et seulement si $q\le-1$.`, r`Pour $-1<q<0$, la suite $(u_n)$ est décroissante.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
+  "1re-suites-limites-intuitives-s2": [
+    { title: r`Reconnaître une suite qui tend vers plus l'infini`, prompt: r`Parmi les quatre suites suivantes, laquelle tend vers $+\infty$ ?`, type: "qcm", options: [r`$u_n=-n^2$`, r`$u_n=\sqrt{n}$`, r`$u_n=1-2n$`, r`$u_n=(-1)^n n$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Seuil dépassé par une suite arithmétique`, prompt: r`Soit $(u_n)$ la suite arithmétique de premier terme $u_0=3$ et de raison $4$, définie pour tout $n\in\mathbb{N}$. Quel est le plus petit entier $n$ tel que $u_n>100$ ?`, type: "numeric", answer: { type: "numeric", value: 25 }, difficulty: 1 },
+    { title: r`Limite de sept moins deux puissance n`, prompt: r`Vrai ou faux : la suite $(u_n)$ définie pour tout $n\in\mathbb{N}$ par $u_n=7-2^n$ tend vers $-\infty$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Quatre suites face à la divergence`, prompt: r`Parmi les suites suivantes, lesquelles tendent vers $+\infty$ ?`, type: "multi", options: [r`$u_n=n^2+3n$`, r`$v_n=\sqrt{n}+5$`, r`$w_n=5-2n$`, r`$t_n=3\times2^n$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
+    { title: r`Suite linéaire perturbée par une oscillation`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\in\mathbb{N}$ par $u_n=2n+5(-1)^n$. Que peut-on dire de $(u_n)$ ?`, type: "qcm", options: [r`Elle n'a pas de limite à cause des oscillations.`, r`Elle tend vers $-\infty$.`, r`Elle tend vers $+\infty$.`, r`Elle converge vers $0$.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Premier dépassement d'une suite oscillante`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n\ge1$ par $u_n=2n+(-1)^n$. Quel est le plus petit entier $n$ tel que $u_n>20$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
+    { title: r`Seuil de dépassement exprimé en fonction du paramètre`, prompt: r`Soit $m$ un réel strictement positif. On considère la suite $(u_n)$ définie pour tout $n\in\mathbb{N}$ par $u_n=n^2$. Pour que $u_n>m$, il suffit que $n$ soit strictement supérieur à un réel $S(m)$. Donner l'expression de $S(m)$ en fonction de $m$ (utiliser la lettre $m$ comme variable).`, type: "expression", answer: { type: "expression", expected: "sqrt(m)", variable: "m" }, difficulty: 2 },
+    { title: r`Limite d'une suite croissante majorée`, prompt: r`Vrai ou faux : si une suite $(u_n)$ est croissante et majorée par $12$, alors sa limite peut être strictement supérieure à $12$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Suite décroissante non minorée`, prompt: r`Soit $(u_n)$ une suite décroissante qui n'est pas minorée. Que peut-on affirmer ?`, type: "qcm", options: [r`$(u_n)$ converge vers un réel.`, r`$(u_n)$ n'a pas de limite.`, r`$(u_n)$ tend vers $-\infty$.`, r`$(u_n)$ tend vers $+\infty$.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Analyser la suite n moins un puissance n`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n\ge1$ par $u_n=n-(-1)^n$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$u_1=2$`, r`$(u_n)$ est croissante.`, r`$(u_n)$ tend vers $+\infty$.`, r`$(u_n)$ n'a pas de limite car elle n'est pas monotone.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Seuil d'une suite racine carrée décalée`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\in\mathbb{N}$ par $u_n=\sqrt{n}-10$. Quel est le plus petit entier $n$ tel que $u_n>5$ ?`, type: "numeric", answer: { type: "numeric", value: 226 }, difficulty: 3 },
+    { title: r`Terme général d'une suite arithmétique divergente`, prompt: r`Soit $(u_n)$ une suite arithmétique de raison $7$ telle que $u_4=30$. Exprimer $u_n$ en fonction de $n$ (utiliser la lettre $n$ comme variable).`, type: "expression", answer: { type: "expression", expected: "7*n+2", variable: "n" }, difficulty: 3 },
+    { title: r`Produit d'une oscillation par un terme linéaire`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\in\mathbb{N}$ par $u_n=n\bigl(2+(-1)^n\bigr)$. Que peut-on dire de $(u_n)$ ?`, type: "qcm", options: [r`Elle tend vers $+\infty$.`, r`Elle converge vers $2$.`, r`Elle n'a pas de limite, car $(-1)^n$ oscille.`, r`Elle est croissante.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Propriétés d'une suite croissante majorée`, prompt: r`Soit $(u_n)$ une suite croissante et majorée par $5$, telle que $u_0=2$. Parmi les affirmations suivantes, lesquelles sont toujours vraies ?`, type: "multi", options: [r`$(u_n)$ converge vers un réel $\ell$ tel que $\ell\le5$.`, r`$(u_n)$ est bornée.`, r`$(u_n)$ tend vers $+\infty$.`, r`La limite de $(u_n)$ vaut nécessairement $5$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Trinôme et dépassement d'un grand seuil`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\in\mathbb{N}$ par $u_n=n^2-10n+30$. Quel est le plus petit entier $n$ tel que $u_n>2026$ ?`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 4 },
+    { title: r`Une suite non bornée sans limite`, prompt: r`Vrai ou faux : la suite $(u_n)$ définie pour tout $n\in\mathbb{N}$ par $u_n=(-1)^n\sqrt{n}$ est bornée. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
+    { title: r`Seuil définitif pour une suite oscillante`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\in\mathbb{N}$ par $u_n=2n+5(-1)^n$. Quel est le plus petit entier $N$ tel que $u_n>100$ pour tout $n\ge N$ ?`, type: "numeric", answer: { type: "numeric", value: 52 }, difficulty: 5 },
+    { title: r`Suite non bornée : quelles conséquences`, prompt: r`Soit $(u_n)$ une suite non bornée. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $(u_n)$ est croissante, alors elle tend vers $+\infty$.`, r`$(u_n)$ tend nécessairement vers $+\infty$ ou vers $-\infty$.`, r`Si $(u_n)$ est décroissante, alors elle tend vers $-\infty$.`, r`$(u_n)$ ne peut pas converger vers un réel.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 5 },
+    { title: r`Deux suites voisines : somme ou produit par une alternance`, prompt: r`On considère les suites définies pour tout $n\in\mathbb{N}$ par $u_n=3n+2(-1)^n$ et $v_n=(-1)^n(3n+2)$. Parmi les affirmations suivantes, laquelle est vraie ?`, type: "qcm", options: [r`$(u_n)$ et $(v_n)$ n'ont pas de limite.`, r`$(u_n)$ et $(v_n)$ tendent vers $+\infty$.`, r`$(u_n)$ n'a pas de limite et $(v_n)$ tend vers $+\infty$.`, r`$(u_n)$ tend vers $+\infty$ et $(v_n)$ n'a pas de limite.`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Croissance d'une population de bactéries`, prompt: r`Dans un laboratoire, une population de bactéries est modélisée par $u_n=3\times2^n$, où $u_n$ est le nombre de millions de bactéries au bout de $n$ jours ($n\in\mathbb{N}$). 1. Justifier que $u_n$ tend vers $+\infty$. 2. Quel est le plus petit nombre de jours $n$ tel que la population dépasse $10\,000$ millions de bactéries ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 6 },
+  ],
+  "1re-suites-limites-intuitives-s3": [
+    { title: r`Conjecturer une limite à partir d'une table de valeurs`, prompt: r`On considère la suite $(u_n)$ définie pour tout entier $n \ge 0$ par $u_n = 5 - \dfrac{4}{n+2}$. Un tableau de valeurs donne $u_{10} \approx 4{,}667$, $u_{100} \approx 4{,}961$, $u_{1\,000} \approx 4{,}996$ et $u_{10^6} \approx 4{,}999996$. Que peut-on conjecturer pour la limite de $(u_n)$ ?`, type: "qcm", options: [r`$0$`, r`$4$`, r`$+\infty$`, r`$5$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Écart à une limite conjecturée`, prompt: r`Une suite $(u_n)$ prend les valeurs $u_{100} = 2{,}37$, $u_{1\,000} = 2{,}037$ et $u_{10\,000} = 2{,}0037$. Un élève conjecture que $\lim\limits_{n \to +\infty} u_n = 2$. Calculer $|u_{1\,000} - 2|$.`, type: "numeric", answer: { type: "numeric", value: 0.037 }, difficulty: 1 },
+    { title: r`Décomposer une fraction pour conjecturer la limite`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 1$ par $u_n = \dfrac{4n+3}{n}$. Donner l'expression de $u_n$ sous la forme $a + \dfrac{b}{n}$, où $a$ et $b$ sont des constantes ; cette écriture permet de conjecturer la limite de $(u_n)$.`, type: "expression", answer: { type: "expression", expected: "4+3/n", variable: "n" }, difficulty: 1 },
+    { title: r`Suite croissante et majorée`, prompt: r`Soit $(u_n)$ une suite croissante et majorée par $4$. Vrai ou faux : la suite $(u_n)$ converge. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Lire un nuage de points autour d'une droite`, prompt: r`Sur un graphique, on a représenté le nuage de points de coordonnées $(n\,;\,u_n)$ pour $n$ allant de $1$ à $50$. Quand $n$ augmente, les points s'approchent de la droite d'équation $y = 2{,}5$ : ils sont tantôt au-dessus, tantôt en dessous de cette droite, et l'écart à la droite devient de plus en plus petit. Que peut-on conjecturer ?`, type: "qcm", options: [r`La suite $(u_n)$ n'a pas de limite puisque ses termes oscillent autour de $2{,}5$.`, r`La suite $(u_n)$ converge vers $2{,}5$.`, r`La suite $(u_n)$ a pour limite $0$.`, r`La suite $(u_n)$ tend vers $+\infty$.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Calculer des termes proches pour conjecturer`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 0$ par $u_n = \dfrac{3n - 5}{n + 2}$. Calculer $u_{98}$ et $u_{998}$, puis conjecturer la limite de $(u_n)$ quand $n$ tend vers $+\infty$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Suites géométriques : lesquelles tendent vers plus l'infini`, prompt: r`Parmi les suites suivantes, lesquelles ont pour limite $+\infty$ quand $n$ tend vers $+\infty$ ?`, type: "multi", options: [r`$u_n = (1{,}03)^n$`, r`$v_n = (0{,}97)^n$`, r`$w_n = \left(\dfrac{5}{3}\right)^n$`, r`$t_n = (-1{,}2)^n$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Le piège d'une table de valeurs trop courte`, prompt: r`Soit $(v_n)$ la suite définie pour tout entier $n \ge 0$ par $v_n = (1{,}02)^n$. Un tableau donne $v_{10} \approx 1{,}219$, $v_{20} \approx 1{,}486$ et $v_{30} \approx 1{,}811$. Un élève en déduit que $(v_n)$ converge vers un réel proche de $1{,}8$. Quelle conclusion est correcte ?`, type: "qcm", options: [r`La suite converge vers $2$ environ.`, r`La suite est croissante et majorée, donc elle converge.`, r`La suite tend vers $+\infty$, car $1{,}02 > 1$.`, r`La suite converge vers $1{,}8$ environ.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Trouver le rang où l'écart devient inférieur à un centième`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 0$ par $u_n = 3 - \dfrac{2}{n+1}$. On conjecture que $\lim\limits_{n \to +\infty} u_n = 3$. Quel est le plus petit entier $n$ tel que $|u_n - 3| \le 10^{-2}$ ?`, type: "numeric", answer: { type: "numeric", value: 199 }, difficulty: 3 },
+    { title: r`Décomposer une fraction rationnelle en trois termes`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 1$ par $u_n = \dfrac{5n^2 + 2n + 7}{n^2}$. Donner l'expression de $u_n$ sous la forme $a + \dfrac{b}{n} + \dfrac{c}{n^2}$, où $a$, $b$ et $c$ sont des constantes.`, type: "expression", answer: { type: "expression", expected: "5+2/n+7/n^2", variable: "n" }, difficulty: 3 },
+    { title: r`Un majorant n'est pas forcément la limite`, prompt: r`Soit $(u_n)$ une suite croissante et majorée par $7$, telle que $u_{1\,000} = 6{,}999$. Peut-on affirmer que $\lim\limits_{n \to +\infty} u_n = 7$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
+    { title: r`Vrai ou faux sur les conjectures de convergence`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Une suite croissante converge toujours.`, r`Une suite peut converger sans être monotone.`, r`Une suite bornée converge toujours.`, r`La suite $(u_n)$ définie par $u_n = \dfrac{1}{\sqrt{n}}$ pour $n \ge 1$ tend vers $0$.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 3 },
+    { title: r`Reconnaître une suite géométrique cachée et franchir un seuil`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 0$ par $u_n = \dfrac{2^n + 5^n}{5^n}$. Après avoir transformé l'écriture de $u_n$, déterminer le plus petit entier $n$ tel que $u_n \le 1{,}001$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
+    { title: r`Convergence malgré des oscillations de part et d'autre de la limite`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 1$ par $u_n = \dfrac{2n + 3(-1)^n}{n}$. On donne $u_{10} = 2{,}3$, $u_{11} \approx 1{,}727$, $u_{100} = 2{,}03$ et $u_{101} \approx 1{,}970$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`La suite $(u_n)$ converge vers le réel $2$.`, r`La suite $(u_n)$ n'a pas de limite, car ses termes changent de signe autour de $2$.`, r`La suite $(u_n)$ converge vers $2{,}3$.`, r`La suite $(u_n)$ tend vers $+\infty$.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Exprimer l'écart à la limite conjecturée`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 0$ par $u_n = \dfrac{4n^2 + 3n + 2}{n^2 + 1}$. On note $\ell$ la limite conjecturée de $(u_n)$. Exprimer $u_n - \ell$ sous la forme d'une fraction simplifiée.`, type: "expression", answer: { type: "expression", expected: "(3*n-2)/(n^2+1)", variable: "n" }, difficulty: 4 },
+    { title: r`Simplifier une différence de deux expressions`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 0$ par $u_n = \dfrac{n^2 + 3}{n+1} - n$. Après avoir simplifié $u_n$ et conjecturé sa limite $\ell$, déterminer le plus petit entier $n$ tel que $|u_n - \ell| \le 10^{-2}$.`, type: "numeric", answer: { type: "numeric", value: 399 }, difficulty: 4 },
+    { title: r`Conjecturer la limite d'une somme de premiers entiers divisée par n au carré`, prompt: r`Pour tout entier $n \ge 1$, on pose $u_n = \dfrac{1 + 2 + \cdots + n}{n^2}$. Un tableau donne $u_{10} = 0{,}55$, $u_{100} = 0{,}505$ et $u_{1\,000} = 0{,}5005$. Quelle limite peut-on conjecturer pour $(u_n)$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$\dfrac{1}{2}$`, r`$+\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Comparer deux puissances au numérateur et au dénominateur`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 0$ par $u_n = \dfrac{2^{n+1} + 3^n}{3^{n+1} + 2^n}$. On donne $u_5 \approx 0{,}403$, $u_{10} \approx 0{,}343$ et $u_{20} \approx 0{,}3335$. Après avoir transformé l'écriture de $u_n$, conjecturer la limite de $(u_n)$ quand $n$ tend vers $+\infty$.`, type: "numeric", answer: { type: "numeric", value: 0.3333333333333333 }, difficulty: 5 },
+    { title: r`Synthèse : limite, variations, minorant et seuil d'une suite oscillante`, prompt: r`Pour tout entier $n \ge 1$, on pose $u_n = 2 + \dfrac{3}{n} + \dfrac{(-1)^n}{n}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La suite $(u_n)$ a pour limite $2$.`, r`La suite $(u_n)$ est décroissante.`, r`Pour tout entier $n \ge 400$, on a $|u_n - 2| \le 10^{-2}$.`, r`La suite $(u_n)$ est minorée par $2$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+    { title: r`Synthèse : seuil respecté pour tous les rangs à partir d'un certain rang`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n \ge 0$ par $u_n = \dfrac{3n + 5(-1)^n}{n+2}$. On note $\ell$ la limite conjecturée de $(u_n)$. Déterminer le plus petit entier $n_0$ tel que, pour tout entier $n \ge n_0$, on ait $\lvert u_n - \ell \rvert \le 10^{-2}$.`, type: "numeric", answer: { type: "numeric", value: 1098 }, difficulty: 6 },
+  ],
   "1re-suites-p8-s0": [
     { title: r`Première étape d'une modélisation`, prompt: r`Quelle est la première étape d'une démarche de modélisation d'un problème concret par une suite ?`, type: "qcm", options: [r`Résoudre immédiatement l'équation $u_{n+1}=u_n$ sans identifier la grandeur.`, r`Identifier la grandeur qui évolue et la noter $u_n$ avec un indice $n$ clair.`, r`Calculer d'abord la somme de tous les termes possibles avant même de commencer la modélisation.`, r`Donner directement la réponse sans écrire de relation.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Production du deuxième mois`, prompt: r`Une entreprise produit $300$ pièces le premier mois puis $40$ pièces de plus chaque mois. Quelle est sa production au deuxième mois ?`, type: "numeric", answer: { type: "numeric", value: 340 }, difficulty: 1 },
@@ -6235,6 +6329,926 @@ $u_{n+1}-u_n=\left(3-\dfrac{2}{n+2}\right)-\left(3-\dfrac{2}{n+1}\right)=\dfrac{
 On obtient $\dfrac{2(n+2)-2(n+1)}{(n+1)(n+2)}=\dfrac{2n+4-2n-2}{(n+1)(n+2)}=\dfrac{2}{(n+1)(n+2)}$. Pour $n=0$, cela donne $1$, ce qui correspond à $u_1-u_0=2-1=1$.
 
 > **Conclusion.** L'expression obtenue est $\boxed{2/((n+1)(n+2))}$.`,
+  ],
+  "1re-suites-limites-intuitives-s0": [
+    r`**Étape 1 — Observer le terme qui dépend de $n$.**
+Quand $n$ devient très grand, $n+1$ devient très grand et le quotient $\dfrac{3}{n+1}$ devient aussi petit que l'on veut.
+
+**Étape 2 — Conjecturer la limite.**
+Par exemple, pour $n = 99$, $\dfrac{3}{n+1} = \dfrac{3}{100} = 0{,}03$, et pour $n = 999$, $\dfrac{3}{n+1} = 0{,}003$. Ainsi $u_n$ devient aussi proche que l'on veut de $7$ quand $n$ grandit. On écrit :
+$$\lim_{n \to +\infty} u_n = 7.$$
+
+**Étape 3 — Vérifier.**
+On a $u_{99} = 7 - 0{,}03 = 6{,}97$ et $u_{999} = 7 - 0{,}003 = 6{,}997$ : les termes se rapprochent bien de $7$, par valeurs inférieures.
+
+> **Conclusion.** On a $\lim\limits_{n \to +\infty} u_n = \boxed{7}$.`,
+    r`**Étape 1 — Se rappeler la définition.**
+Écrire $\lim\limits_{n \to +\infty} u_n = 4$ signifie que, pour $n$ assez grand, les termes $u_n$ deviennent aussi proches que l'on veut de $4$. On dit alors que la suite $(u_n)$ converge vers $4$.
+
+**Étape 2 — Écarter les propositions fausses.**
+La proposition B confond « tendre vers $4$ » et « être égal à $4$ » : une suite qui converge vers $4$ n'est pas nécessairement constante, par exemple $u_n = 4 + \dfrac{1}{n+1}$ converge vers $4$ sans être constante. La proposition C décrit une suite qui tend vers $+\infty$, ce qui n'a rien à voir avec la limite finie $4$. La proposition D confond l'indice $4$ avec la valeur limite $4$ : $u_4$ est un seul terme de la suite, pas sa limite.
+
+**Étape 3 — Conclure.**
+La seule proposition correcte est donc la proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « La suite $(u_n)$ converge vers $4$. ».`,
+    r`**Étape 1 — Calculer les premiers termes.**
+Pour $n = 0$, $u_0 = (-1)^0 = 1$ ; pour $n = 1$, $u_1 = -1$ ; pour $n = 2$, $u_2 = 1$ ; pour $n = 3$, $u_3 = -1$. Plus généralement, $u_n = 1$ si $n$ est pair et $u_n = -1$ si $n$ est impair.
+
+**Étape 2 — Examiner les trois comportements possibles.**
+Les termes ne se rapprochent d'aucun nombre réel fixe : ils prennent indéfiniment les valeurs $1$ et $-1$, sans se stabiliser. Ils ne deviennent pas non plus plus grands que n'importe quel nombre fixé à l'avance, ni plus petits que n'importe quel nombre négatif, puisque tous les termes restent dans l'intervalle $[-1\,;\,1]$.
+
+**Étape 3 — Conclure.**
+Aucun des trois comportements types n'est réalisé : la suite $((-1)^n)$ n'a pas de limite.
+
+> **Conclusion.** La suite $((-1)^n)$ n'a pas de limite : la réponse est « non ».`,
+    r`**Étape 1 — Étudier la suite $w_n = -3n + 5$.**
+Quand $n$ grandit, $-3n$ devient un nombre négatif de plus en plus grand en valeur absolue : par exemple $w_{100} = -295$ et $w_{1000} = -2995$. Les termes deviennent plus petits que n'importe quel nombre négatif fixé à l'avance : la suite $(w_n)$ tend donc vers $-\infty$.
+
+**Étape 2 — Écarter les autres suites.**
+Pour $u_n = \dfrac{n+1}{n+2} = 1 - \dfrac{1}{n+2}$, les termes se rapprochent de $1$ : la suite converge vers $1$. Pour $v_n = 2 + \dfrac{1}{n}$, les termes se rapprochent de $2$ : la suite converge vers $2$. Enfin $t_n = (-1)^n$ vaut alternativement $1$ et $-1$ : elle ne se stabilise pas et n'a pas de limite.
+
+**Étape 3 — Conclure.**
+La seule suite qui tend vers $-\infty$ est $(w_n)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $w_n = -3n + 5$ ».`,
+    r`**Étape 1 — Observer les valeurs du tableau.**
+Les termes augmentent : $4{,}8182$, puis $4{,}9802$, puis $4{,}9980$, puis $4{,}9998$. Les écarts avec $5$ valent environ $0{,}1818$, puis $0{,}0198$, puis $0{,}0020$, puis $0{,}0002$ : ils deviennent très petits quand $n$ grandit. Tout porte à conjecturer que la suite converge vers $5$.
+
+**Étape 2 — Confirmer par une transformation algébrique.**
+On cherche à écrire $u_n$ sous la forme $5$ moins une quantité qui tend vers $0$. Or $5(n+1) = 5n+5$, donc
+$$5n+3 = 5(n+1) - 2 \qquad\text{et}\qquad u_n = \frac{5(n+1)-2}{n+1} = 5 - \frac{2}{n+1}.$$
+
+**Étape 3 — Conclure.**
+Le quotient $\dfrac{2}{n+1}$ devient aussi petit que l'on veut quand $n$ grandit : $u_n$ devient donc aussi proche que l'on veut de $5$. La conjecture est confirmée.
+
+> **Conclusion.** On conjecture que $\lim\limits_{n \to +\infty} u_n = \boxed{5}$.`,
+    r`**Étape 1 — Factoriser le numérateur.**
+On développe
+$$(n+1)(n+2) = n^2 + 2n + n + 2 = n^2 + 3n + 2,$$
+donc $n^2+3n+2 = (n+1)(n+2)$.
+
+**Étape 2 — Simplifier la fraction.**
+Pour tout $n \in \mathbb{N}$, on a $n+2 \ge 2$, donc $n+2 \neq 0$. On peut simplifier par $n+2$ :
+$$u_n = \frac{(n+1)(n+2)}{n+2} = n+1.$$
+
+**Étape 3 — Interpréter.**
+Ainsi $u_n = n+1$ pour tout $n \in \mathbb{N}$ : les termes $1$, $2$, $3$, $4$, etc. deviennent plus grands que n'importe quel nombre fixé à l'avance. La suite $(u_n)$ tend donc vers $+\infty$.
+
+> **Conclusion.** L'expression simplifiée est $\boxed{n+1}$, et la suite tend vers $+\infty$.`,
+    r`**Étape 1 — Déterminer la limite de $(u_n)$.**
+On réécrit $u_n = \dfrac{n+2-1}{n+2} = 1 - \dfrac{1}{n+2}$. Quand $n$ tend vers $+\infty$, $\dfrac{1}{n+2}$ tend vers $0$, donc la suite $(u_n)$ converge vers $1$.
+
+**Étape 2 — Comparer $(u_n)$ et $(v_n)$.**
+Les deux suites coïncident pour tout $n \ge 3$ : $(v_n)$ ne diffère de $(u_n)$ que par trois termes, $v_0$, $v_1$ et $v_2$. Le comportement à l'infini ne dépend pas des premiers termes : modifier un nombre fini de termes ne change ni la nature de la suite, ni sa limite éventuelle. Donc $(v_n)$ converge aussi vers $1$.
+
+**Étape 3 — Écarter les autres propositions.**
+La valeur $v_0 = 100$ ne fait pas tendre la suite vers $+\infty$ ; $v_2 = 0$ ne l'attire pas vers $0$ ; les termes particuliers $v_0$, $v_1$, $v_2$ ne détruisent pas la convergence : la proposition D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Vérifier la proposition A.**
+C'est la propriété d'unicité de la limite : si une suite possède une limite, celle-ci est unique. Une suite ne peut pas tendre à la fois vers deux réels distincts, ni vers un réel et vers $+\infty$. La proposition A est vraie.
+
+**Étape 2 — Examiner les propositions B et C.**
+D'après le cours, le comportement à l'infini ne dépend pas des premiers termes : modifier un nombre fini de termes ne change ni la nature de la suite, ni sa limite éventuelle. La proposition B est donc fausse. La proposition C est une conséquence de l'unicité : tendre vers $+\infty$ exclut de converger vers un réel. C est vraie.
+
+**Étape 3 — Réfuter la proposition D.**
+La suite $u_n = (-1)^n$ prend alternativement les valeurs $1$ et $-1$ : elle ne se stabilise pas et ne tend ni vers $+\infty$ ni vers $-\infty$. Elle n'a pas de limite, donc D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si une suite possède une limite, cette limite est unique. » et la proposition C : « Une suite qui tend vers $+\infty$ ne peut pas converger vers un réel. ».`,
+    r`**Étape 1 — Identifier la limite $\ell$.**
+Quand $n$ grandit, $\dfrac{5}{n+2}$ devient aussi petit que l'on veut. Donc $u_n$ se rapproche de $4$ : la limite est $\ell = 4$, et $u_n < 4$ pour tout $n$.
+
+**Étape 2 — Traduire la condition.**
+Comme $u_n < 4$, on a $\lvert u_n - \ell \rvert = 4 - u_n = \dfrac{5}{n+2}$. La condition $\lvert u_n - \ell \rvert < 0{,}01$ équivaut donc à
+$$\frac{5}{n+2} < 0{,}01 \iff 5 < 0{,}01\,(n+2) \iff n+2 > 500 \iff n > 498.$$
+
+**Étape 3 — Trouver le plus petit entier $N$.**
+Les entiers naturels strictement supérieurs à $498$ sont $499, 500, 501, \ldots$ : le plus petit est $N = 499$. Vérification : pour $n = 498$, $\dfrac{5}{500} = 0{,}01$, la condition n'est pas vérifiée ; pour $n = 499$, $\dfrac{5}{501} \approx 0{,}00998 < 0{,}01$.
+
+> **Conclusion.** Le plus petit entier convenable est $\boxed{499}$.`,
+    r`**Étape 1 — Faire apparaître $n+3$ au numérateur.**
+On a $3(n+3) = 3n+9$, donc $3n+10 = 3(n+3)+1$. En divisant par $n+3$ :
+$$u_n = \frac{3(n+3)+1}{n+3} = 3 + \frac{1}{n+3}.$$
+
+**Étape 2 — Conjecturer la limite et la position des termes.**
+Quand $n$ grandit, $\dfrac{1}{n+3}$ devient aussi petit que l'on veut : $u_n$ se rapproche donc de $3$. De plus, $\dfrac{1}{n+3} > 0$, donc $u_n > 3$ pour tout $n \in \mathbb{N}$ : les termes sont tous supérieurs à $3$.
+
+**Étape 3 — Éliminer les autres propositions.**
+La proposition A est fausse car les termes sont au-dessus de $3$, pas en dessous. La proposition B est fausse : pour $n$ grand, la suite reste proche de $3$, elle ne dépasse pas n'importe quel nombre fixé. La proposition C confond le nombre $10$ du numérateur avec la limite.
+
+> **Conclusion.** La bonne réponse est la proposition D : « La suite converge vers $3$ et tous ses termes sont supérieurs à $3$. ».`,
+    r`**Étape 1 — Faire apparaître $n+2$ au numérateur.**
+On écrit $a(n+2) = an + 2a$, donc $an + 5 = a(n+2) + (5 - 2a)$. En divisant par $n+2$ :
+$$u_n = \frac{a(n+2) + (5-2a)}{n+2} = a + \frac{5-2a}{n+2}.$$
+
+**Étape 2 — Déterminer la limite en fonction de $a$.**
+Le nombre $5-2a$ est fixe, indépendant de $n$. Quand $n$ grandit, $\dfrac{5-2a}{n+2}$ devient aussi petit que l'on veut (ou vaut $0$ si $a = 2{,}5$). Ainsi $u_n$ se rapproche de $a$, donc la suite $(u_n)$ converge vers $a$.
+
+**Étape 3 — Utiliser l'unicité de la limite.**
+La suite converge vers $4$ et sa limite est $a$ : par unicité de la limite, $a = 4$. On vérifie : pour $a = 4$, $u_n = 4 + \dfrac{5-8}{n+2} = 4 - \dfrac{3}{n+2}$, qui converge bien vers $4$.
+
+> **Conclusion.** La valeur du paramètre est $\boxed{4}$.`,
+    r`**Étape 1 — Décrire la situation observée.**
+Les points $(n\,;\,u_n)$ sont tous en dessous de la droite d'équation $y = 3$ et s'en rapprochent quand $n$ augmente : les ordonnées $u_n$ sont inférieures à $3$ et deviennent de plus en plus proches de $3$. C'est le comportement d'une suite qui converge vers $3$.
+
+**Étape 2 — Valider les propositions A et B.**
+La proposition A est vraie : c'est la lecture graphique de la convergence vers $3$. La proposition B est la traduction intuitive de cette convergence : pour $n$ assez grand, tous les termes $u_n$ sont aussi proches que l'on veut de $3$. B est vraie.
+
+**Étape 3 — Réfuter les propositions C et D.**
+Rien n'indique que les points atteignent la droite : au contraire, ils sont situés sous cette droite, donc on ne peut pas conjecturer que $u_n = 3$ à partir d'un certain rang. C est fausse. Enfin les points se rapprochent de la droite d'équation $y = 3$ et ne montent pas indéfiniment : la suite ne tend pas vers $+\infty$, D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La suite $(u_n)$ converge vers $3$. » et la proposition B : « Pour $n$ assez grand, tous les termes $u_n$ sont aussi proches que l'on veut de $3$. ».`,
+    r`**Étape 1 — Factoriser numérateur et dénominateur.**
+On développe $(2n-1)(n+2) = 2n^2+4n-n-2 = 2n^2+3n-2$ et $(n-1)(n+2) = n^2+2n-n-2 = n^2+n-2$. Donc
+$$u_n = \frac{(2n-1)(n+2)}{(n-1)(n+2)}.$$
+
+**Étape 2 — Simplifier pour $n \ge 2$.**
+Pour $n \ge 2$, on a $n+2 \ge 4$, donc $n+2 \neq 0$ et on peut simplifier :
+$$u_n = \frac{2n-1}{n-1}.$$
+
+**Étape 3 — Faire apparaître la limite.**
+On écrit $2n-1 = 2(n-1)+1$, d'où
+$$u_n = \frac{2(n-1)+1}{n-1} = 2 + \frac{1}{n-1}.$$
+Quand $n$ grandit, $\dfrac{1}{n-1}$ devient aussi petit que l'on veut : $u_n$ se rapproche de $2$. Comme $\dfrac{1}{n-1} > 0$ pour $n \ge 2$, les termes restent supérieurs à $2$.
+
+> **Conclusion.** On conjecture que $\lim\limits_{n \to +\infty} u_n = \boxed{2}$.`,
+    r`**Étape 1 — Calculer quelques termes.**
+On a $u_0 = 2 + 1 = 3$, $u_1 = 2 - \dfrac{1}{2} = 1{,}5$, $u_2 = 2 + \dfrac{1}{3} \approx 2{,}33$, $u_3 = 2 - \dfrac{1}{4} = 1{,}75$, et $u_{100} \approx 2{,}0099$, $u_{101} \approx 1{,}9902$. Les termes encadrent $2$ et s'en rapprochent.
+
+**Étape 2 — Majorer l'écart à $2$.**
+Pour tout $n \in \mathbb{N}$,
+$$\lvert u_n - 2 \rvert = \left\lvert \frac{(-1)^n}{n+1} \right\rvert = \frac{1}{n+1}.$$
+Or $\dfrac{1}{n+1}$ devient aussi petit que l'on veut quand $n$ grandit : pour $n$ assez grand, tous les termes $u_n$ sont aussi proches que l'on veut de $2$. La suite converge donc vers $2$.
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse : l'alternance du signe ne fait que placer les termes tantôt au-dessus, tantôt en dessous de $2$, sans empêcher la convergence. La proposition C confond le premier terme $u_0 = 3$ avec la limite. La proposition D est fausse : les termes restent entre $1{,}5$ et $3$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « La suite converge vers $2$. ».`,
+    r`**Étape 1 — Faire apparaître $n+2$ au numérateur.**
+On calcule $4(n+2) = 4n+8$. Pour retrouver $4n-3$, on retranche $11$ :
+$$4n-3 = 4n+8-11 = 4(n+2)-11.$$
+
+**Étape 2 — Diviser par $n+2$.**
+Pour tout $n \in \mathbb{N}$, $n+2 \neq 0$, donc
+$$u_n = \frac{4(n+2)-11}{n+2} = \frac{4(n+2)}{n+2} - \frac{11}{n+2} = 4 - \frac{11}{n+2}.$$
+On a donc $a = 4$ et $b = -11$.
+
+**Étape 3 — Interpréter et vérifier.**
+Quand $n$ grandit, $\dfrac{11}{n+2}$ devient aussi petit que l'on veut : $u_n$ devient aussi proche que l'on veut de $4$, par valeurs inférieures. Vérification pour $n = 0$ : $\dfrac{4 \times 0 - 3}{0+2} = -1{,}5$ et $4 - \dfrac{11}{2} = -1{,}5$.
+
+> **Conclusion.** On obtient $u_n = \boxed{4-11/(n+2)}$, c'est-à-dire $4 - \dfrac{11}{n+2}$ avec $a = 4$ et $b = -11$.`,
+    r`**Étape 1 — Chercher un contre-exemple.**
+Pour tout entier $n \ge 1$, posons $u_n = 1 + \dfrac{(-1)^n}{n}$. Calculons les premiers termes : $u_1 = 1 - 1 = 0$, $u_2 = 1 + \dfrac{1}{2} = 1{,}5$, $u_3 = 1 - \dfrac{1}{3} \approx 0{,}67$, $u_4 = 1 + \dfrac{1}{4} = 1{,}25$. La suite descend, monte, redescend : elle n'est pas monotone.
+
+**Étape 2 — Montrer que ce contre-exemple converge.**
+Pour tout $n \ge 1$,
+$$\lvert u_n - 1 \rvert = \left\lvert \frac{(-1)^n}{n} \right\rvert = \frac{1}{n}.$$
+Quand $n$ grandit, $\dfrac{1}{n}$ devient aussi petit que l'on veut : tous les termes $u_n$ deviennent aussi proches que l'on veut de $1$. La suite $(u_n)$ converge donc vers $1$ sans être monotone.
+
+**Étape 3 — Conclure.**
+Le contre-exemple réfute l'affirmation : une suite non monotone peut très bien converger.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Multiplier par la quantité conjuguée.**
+Pour tout $n \in \mathbb{N}$, $\sqrt{n+1}-\sqrt{n} > 0$. En multipliant le numérateur et le dénominateur par $\sqrt{n+1}+\sqrt{n}$ :
+$$u_n = \frac{\sqrt{n+1}+\sqrt{n}}{(\sqrt{n+1}-\sqrt{n})(\sqrt{n+1}+\sqrt{n})} = \frac{\sqrt{n+1}+\sqrt{n}}{(n+1)-n} = \sqrt{n+1}+\sqrt{n}.$$
+
+**Étape 2 — Conjecturer le comportement à l'infini.**
+Quand $n$ grandit, $\sqrt{n+1}$ et $\sqrt{n}$ deviennent plus grands que n'importe quel nombre fixé à l'avance : la suite $(u_n)$ tend donc vers $+\infty$.
+
+**Étape 3 — Chercher le plus petit entier $N$ tel que $u_N > 10$.**
+La suite est croissante, comme somme de deux quantités croissantes. On teste autour de $N = 25$ :
+$$u_{24} = \sqrt{25}+\sqrt{24} = 5 + 2\sqrt{6} \approx 9{,}899 < 10, \qquad u_{25} = \sqrt{26}+5 \approx 10{,}099 > 10.$$
+Comme la suite est croissante, $u_n > 10$ pour tout $n \ge 25$, et $N = 24$ ne convient pas. Le plus petit entier cherché est donc $25$.
+
+> **Conclusion.** Le plus petit entier tel que $u_N > 10$ est $\boxed{25}$.`,
+    r`**Étape 1 — Traiter le cas $n$ pair.**
+Si $n$ est pair, $(-1)^n = 1$, donc
+$$u_n = \frac{2-n}{n+1} = \frac{-(n+1)+3}{n+1} = -1 + \frac{3}{n+1}.$$
+La proposition B est vraie. Quand $n$ grandit en restant pair, $\dfrac{3}{n+1}$ tend vers $0$, donc $u_n$ s'approche de $-1$.
+
+**Étape 2 — Traiter le cas $n$ impair.**
+Si $n$ est impair, $(-1)^n = -1$, donc
+$$u_n = \frac{2+n}{n+1} = \frac{(n+1)+1}{n+1} = 1 + \frac{1}{n+1}.$$
+La proposition C est vraie. Quand $n$ grandit en restant impair, $u_n$ s'approche de $1$. La proposition D est donc vraie aussi.
+
+**Étape 3 — Réfuter la proposition A.**
+Pour $n = 100$, $u_{100} = -1 + \dfrac{3}{101} \approx -0{,}97$ ; pour $n = 101$, $u_{101} = 1 + \dfrac{1}{102} \approx 1{,}01$. Les termes d'indice pair restent proches de $-1$ et ceux d'indice impair de $1$ : la suite ne se stabilise pas et n'a pas de limite, donc elle ne converge pas vers $0$. A est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Pour $n$ pair, $u_n = -1 + \dfrac{3}{n+1}$. », la proposition C : « Pour $n$ impair, $u_n = 1 + \dfrac{1}{n+1}$. » et la proposition D : « Les termes d'indice pair s'approchent de $-1$ et ceux d'indice impair s'approchent de $1$. ».`,
+    r`**Étape 1 — Établir l'écriture de $u_n$.**
+On développe $3(n+1)^2 = 3(n^2+2n+1) = 3n^2+6n+3$. Donc
+$$3n^2+4n+2 = 3(n+1)^2 - (2n+1), \qquad u_n = 3 - \frac{2n+1}{(n+1)^2}.$$
+
+**Étape 2 — Conjecturer la limite.**
+Pour $n$ grand, $(n+1)^2$ croît beaucoup plus vite que $2n+1$ : le quotient $\dfrac{2n+1}{(n+1)^2}$ devient aussi petit que l'on veut. Ainsi $u_n$ se rapproche de $3$, et $u_n < 3$ pour tout $n$.
+
+**Étape 3 — Résoudre l'inéquation $u_n > 2{,}9$.**
+$$3 - \frac{2n+1}{(n+1)^2} > 2{,}9 \iff \frac{2n+1}{(n+1)^2} < 0{,}1 \iff 10(2n+1) < (n+1)^2.$$
+Or $10(2n+1) < n^2+2n+1 \iff n^2 - 18n - 9 > 0$. Les racines de $n^2-18n-9$ sont $9 - 3\sqrt{10}$ et $9 + 3\sqrt{10} \approx 18{,}49$. Pour $n \in \mathbb{N}$, l'inégalité équivaut donc à $n \ge 19$.
+
+**Étape 4 — Vérifier.**
+$u_{18} = 3 - \dfrac{37}{361} \approx 2{,}8975 < 2{,}9$ et $u_{19} = 3 - \dfrac{39}{400} = 2{,}9025 > 2{,}9$. Le plus petit entier convenable est bien $19$.
+
+> **Conclusion.** Le plus petit entier tel que $u_n > 2{,}9$ pour tout $n \ge N$ est $\boxed{19}$.`,
+    r`**Étape 1 — Étudier $a_n = \dfrac{4n-1}{n+1}$.**
+On écrit $4(n+1) = 4n+4$, donc $4n-1 = 4(n+1) - 5$ et
+$$a_n = 4 - \frac{5}{n+1}.$$
+Quand $n$ grandit, $\dfrac{5}{n+1}$ tend vers $0$, donc $(a_n)$ converge vers $4$. La proposition A est vraie.
+
+**Étape 2 — Examiner $b_n = (-1)^n + \dfrac{1}{n}$.**
+Pour $n$ pair, $b_n = 1 + \dfrac{1}{n}$ s'approche de $1$ ; pour $n$ impair, $b_n = -1 + \dfrac{1}{n}$ s'approche de $-1$. Les termes ne se stabilisent pas et ne tendent ni vers $+\infty$ ni vers $-\infty$ : $(b_n)$ n'a pas de limite. B est fausse.
+
+**Étape 3 — Examiner $c_n = \dfrac{n^2+2n}{n+1} - n$.**
+On a $(n+1)^2 = n^2+2n+1$, donc $\dfrac{n^2+2n}{n+1} = \dfrac{(n+1)^2-1}{n+1} = n+1 - \dfrac{1}{n+1}$. Ainsi
+$$c_n = 1 - \frac{1}{n+1},$$
+qui converge vers $1$ et non vers $+\infty$. C est fausse.
+
+**Étape 4 — Conclure pour D.**
+La proposition D est la propriété du cours : modifier un nombre fini de termes d'une suite ne change ni sa nature ni sa limite. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La suite de terme général $\dfrac{4n-1}{n+1}$ converge vers $4$. » et la proposition D : « Modifier un nombre fini de termes de la suite de terme général $\dfrac{4n-1}{n+1}$ ne change pas sa limite. ».`,
+  ],
+  "1re-suites-limites-intuitives-s1": [
+    r`**Étape 1 — Appliquer la règle selon la position de $q$ par rapport à $1$.**
+Pour $u_n=\left(\dfrac54\right)^n$, on a $q=\dfrac54>1$, donc $u_n$ tend vers $+\infty$. Pour $w_n=1^n$, la suite est constante égale à $1$, donc tend vers $1$. Pour $t_n=(-1)^n$, les termes valent alternativement $1$ et $-1$ : la suite n'a pas de limite. Enfin, $v_n=\left(\dfrac45\right)^n$ a une raison $q=\dfrac45$ telle que $0<q<1$.
+
+**Étape 2 — Conclure pour $v_n$ et éliminer les autres propositions.**
+Comme $0<\dfrac45<1$, la suite $v_n=\left(\dfrac45\right)^n$ tend vers $0$. Les propositions A, C et D ne conviennent donc pas : A diverge vers $+\infty$, C tend vers $1$ et D n'a pas de limite.
+
+**Étape 3 — Vérification par les premiers termes.**
+On a $v_0=1$, $v_1=0{,}8$, $v_2=0{,}64$, $v_3=0{,}512$ : les termes diminuent et se rapprochent bien de $0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $v_n=\left(\dfrac{4}{5}\right)^n$ ».`,
+    r`**Étape 1 — Identifier la raison et l'indice.**
+La suite est géométrique de raison $q=\dfrac52$ et $u_n=q^n$. Le terme demandé est $u_3=q^3$.
+
+**Étape 2 — Calculer la puissance.**
+$$u_3=\left(\frac52\right)^3=\frac{5^3}{2^3}=\frac{125}{8}=15{,}625.$$
+
+**Étape 3 — Vérifier par le produit.**
+On retrouve $u_3=u_2\times\dfrac52=\dfrac{25}{4}\times\dfrac52=\dfrac{125}{8}$. La valeur exacte est donc $15{,}625$.
+
+> **Conclusion.** Le terme $u_3$ vaut $\boxed{15{,}625}$.`,
+    r`**Étape 1 — Calculer les premiers termes.**
+Pour $u_n=(-1)^n$, on a $u_0=(-1)^0=1$, $u_1=-1$, $u_2=1$, $u_3=-1$. Plus généralement, $u_{2k}=1$ et $u_{2k+1}=-1$ pour tout entier $k\ge0$.
+
+**Étape 2 — Montrer que la suite n'a pas de limite.**
+Les termes de rang pair valent tous $1$ et tendent donc vers $1$, tandis que les termes de rang impair valent tous $-1$ et tendent vers $-1$. Une suite qui admet une limite aurait toutes ses suites extraites convergent vers cette même limite. Ici $1\neq-1$, donc la suite $(u_n)$ n'a pas de limite.
+
+**Étape 3 — Interpréter avec le cours.**
+On est dans le cas $q=-1$ : $q^n$ alterne entre $1$ et $-1$. La suite n'est donc pas convergente et la réponse à la question est négative.
+
+> **Conclusion.** La suite $(u_n)$ n'admet pas de limite : la réponse est « non ».`,
+    r`**Étape 1 — Factoriser par $u_n$.**
+On a $u_n=\left(\dfrac43\right)^n$ et $u_{n+1}=\left(\dfrac43\right)^{n+1}=\dfrac43\times\left(\dfrac43\right)^n$. Ainsi
+$$u_{n+1}-u_n=\left(\frac43\right)^n\left(\frac43-1\right)=\left(\frac43\right)^n\times\frac13.$$
+
+**Étape 2 — Simplifier et vérifier le signe.**
+On obtient $u_{n+1}-u_n=\dfrac13\left(\dfrac43\right)^n$. Comme $\dfrac43>1$, cette différence est strictement positive pour tout $n$ : la suite $(u_n)$ est croissante, ce qui est cohérent avec le fait qu'elle tend vers $+\infty$.
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $n=0$ : $u_1-u_0=\dfrac43-1=\dfrac13$, ce que donne aussi la formule $\dfrac13\times\left(\dfrac43\right)^0=\dfrac13$.
+
+> **Conclusion.** On a $u_{n+1}-u_n=\boxed{(1/3)\times(4/3)^n}$.`,
+    r`**Étape 1 — Étudier le sens de variation.**
+Ici $q=\dfrac45$, donc $0<q<1$. Pour tout $n\ge0$,
+$$u_{n+1}-u_n=\left(\frac45\right)^n\left(\frac45-1\right)=-\frac15\left(\frac45\right)^n<0.$$
+La suite $(u_n)$ est donc strictement décroissante.
+
+**Étape 2 — Déterminer la limite.**
+Comme $0<\dfrac45<1$, le cours indique que $\left(\dfrac45\right)^n$ tend vers $0$. La suite est donc décroissante et sa limite est $0$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B est fausse car la suite décroît au lieu de croître. C est fausse car la limite est $0$ et non $1$. D est fausse car $u_0=1$ et $u_1=\dfrac45$ : la suite n'est pas constante.
+
+> **Conclusion.** La bonne réponse est la proposition A : « décroissante et de limite $0$ ».`,
+    r`**Étape 1 — Écrire la raison sous la forme $1+a$.**
+On a $\dfrac54=1+\dfrac14$, donc $a=\dfrac14>0$. La minoration admise donne, pour tout entier $n\ge0$,
+$$\left(\frac54\right)^n\ge1+n\times\frac14=1+\frac n4.$$
+
+**Étape 2 — Résoudre l'inégalité.**
+Pour que la minoration garantisse $\left(\dfrac54\right)^n>50$, il suffit que
+$$1+\frac n4>50\iff \frac n4>49\iff n>196.$$
+Le plus petit entier vérifiant cette condition est donc $n=197$.
+
+**Étape 3 — Vérifier le rang trouvé.**
+Pour $n=197$, la minoration vaut $1+\dfrac{197}{4}=1+49{,}25=50{,}25>50$. Pour $n=196$, elle vaut exactement $1+49=50$, ce qui ne permet pas de conclure strictement. Ainsi $197$ est bien le plus petit entier convenant.
+
+> **Conclusion.** Le plus petit entier $n$ tel que la minoration garantisse l'inégalité est $\boxed{197}$.`,
+    r`**Étape 1 — Reconnaître le cas $-1<q<0$.**
+Ici $q=-\dfrac34$, donc $-1<q<0$. Le cours indique que dans ce cas $q^n$ tend vers $0$ en changeant alternativement de signe. La proposition A est donc vraie.
+
+**Étape 2 — Vérifier l'alternance des signes.**
+On écrit $u_n=(-1)^n\left(\dfrac34\right)^n$. Le facteur $\left(\dfrac34\right)^n$ est strictement positif, tandis que $(-1)^n$ vaut $1$ si $n$ est pair et $-1$ si $n$ est impair. Les termes changent donc bien de signe à chaque rang : B est vraie.
+
+**Étape 3 — Réfuter C et D.**
+La suite n'est pas décroissante : $u_0=1$, $u_1=-0{,}75$ puis $u_2=0{,}5625>u_1$, donc elle remonte au rang $2$. C est fausse. Enfin, comme $\left(\dfrac34\right)^n$ tend vers $0$, les termes se rapprochent de $0$ et non de $-\infty$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La suite $(u_n)$ tend vers $0$. » et la proposition B : « Les termes de la suite changent alternativement de signe. ».`,
+    r`**Étape 1 — Utiliser les puissances inverses.**
+On remarque que $\dfrac23$ est l'inverse de $\dfrac32$. Pour tout entier $n\ge0$,
+$$\left(\frac23\right)^n=\frac{1}{\left(\frac32\right)^n}.$$
+
+**Étape 2 — Remplacer par la valeur donnée.**
+Pour $n=8$,
+$$\left(\frac23\right)^8=\frac{1}{\left(\frac32\right)^8}=\frac{1}{25{,}628\,906\,25}\approx0{,}039\,018.$$
+
+**Étape 3 — Arrondir au millième.**
+Le chiffre des millièmes est $9$ et le chiffre suivant est $0$, donc l'arrondi au millième est $0{,}039$. On vérifie que $0{,}039\times25{,}628\,906\,25\approx0{,}999\,5$, proche de $1$.
+
+> **Conclusion.** Une valeur approchée de $\left(\dfrac23\right)^8$ arrondie au millième est $\boxed{0{,}039}$.`,
+    r`**Étape 1 — Exprimer les termes de rang pair.**
+On a $u_n=\left(-\dfrac54\right)^n$, donc
+$$u_{2n}=\left(-\frac54\right)^{2n}=\left(\frac54\right)^{2n}=\left(\frac{25}{16}\right)^n.$$
+La raison $\dfrac{25}{16}$ est strictement supérieure à $1$, donc $u_{2n}$ tend vers $+\infty$.
+
+**Étape 2 — Exprimer les termes de rang impair.**
+De même,
+$$u_{2n+1}=-\frac54\times\left(\frac{25}{16}\right)^n.$$
+Le facteur $\left(\dfrac{25}{16}\right)^n$ tend vers $+\infty$ et il est multiplié par $-\dfrac54<0$, donc $u_{2n+1}$ tend vers $-\infty$.
+
+**Étape 3 — Conclure et éliminer les autres propositions.**
+La suite $(u_n)$ alterne donc entre des valeurs positives de plus en plus grandes et des valeurs négatives de valeur absolue de plus en plus grande : elle n'a pas de limite. Les propositions A, B et D sont donc fausses.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(u_{2n})$ tend vers $+\infty$ et $(u_{2n+1})$ tend vers $-\infty$. ».`,
+    r`**Étape 1 — Passer à l'inverse dans l'inégalité.**
+Pour tout $n\ge0$, $v_n=\left(\dfrac43\right)^n\ge1+\dfrac n3>0$. Comme $u_n=\dfrac{1}{v_n}$ et que $v_n>0$, on obtient
+$$0<u_n\le\frac{1}{1+\frac n3}.$$
+
+**Étape 2 — Majorer par $\dfrac{1}{10}$ et résoudre.**
+La minoration garantit $u_n<\dfrac{1}{10}$ dès que
+$$\frac{1}{1+\frac n3}<\frac{1}{10}\iff 1+\frac n3>10\iff \frac n3>9\iff n>27.$$
+Le plus petit entier satisfaisant $n>27$ est $n=28$.
+
+**Étape 3 — Vérifier le rang limite.**
+Pour $n=28$, la majoration vaut $\dfrac{1}{1+\frac{28}{3}}=\dfrac{3}{31}\approx0{,}0968<\dfrac{1}{10}$. Pour $n=27$, elle vaut exactement $\dfrac{1}{10}$, ce qui ne suffit pas pour une inégalité stricte. La réponse est donc bien $28$.
+
+> **Conclusion.** Le plus petit entier $n$ tel que la minoration garantisse $u_n<\dfrac{1}{10}$ est $\boxed{28}$.`,
+    r`**Étape 1 — Examiner les deux cas particuliers.**
+Pour $n\ge1$, $u_n=0^n=0$ : la suite $(u_n)$ est constante égale à $0$, donc sa limite est $0$. La proposition A est vraie. Pour tout $n\ge0$, $v_n=1^n=1$ : la suite $(v_n)$ est constante égale à $1$, donc tend vers $1$ et non vers $0$. La proposition B est fausse.
+
+**Étape 2 — Étudier les deux raisons comprises entre $0$ et $1$.**
+On a $0<\dfrac{\sqrt2}{2}<1$, donc la suite $w_n=\left(\dfrac{\sqrt2}{2}\right)^n$ tend vers $0$ : C est vraie. De même, $-1<-\dfrac12<0$, donc $t_n=\left(-\dfrac12\right)^n$ tend vers $0$ en alternant de signe : D est vraie.
+
+**Étape 3 — Récapituler.**
+Les suites qui tendent vers $0$ sont donc $u_n$, $w_n$ et $t_n$, soit les propositions A, C et D. Seule $v_n$ tend vers $1$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $u_n=0^n$ pour $n\ge1$ », la proposition C : « $w_n=\left(\dfrac{\sqrt{2}}{2}\right)^n$ pour $n\ge0$ » et la proposition D : « $t_n=\left(-\dfrac{1}{2}\right)^n$ pour $n\ge0$ ».`,
+    r`**Étape 1 — Calculer $q-1$.**
+Ici $q=-\dfrac23$, donc
+$$q-1=-\frac23-1=-\frac23-\frac33=-\frac53.$$
+
+**Étape 2 — Appliquer la formule de la différence.**
+On sait que $u_{n+1}-u_n=u_n(q-1)$ avec $u_n=\left(-\dfrac23\right)^n$. En remplaçant,
+$$u_{n+1}-u_n=\left(-\frac23\right)^n\times\left(-\frac53\right).$$
+
+**Étape 3 — Vérifier sur les premiers termes et interpréter.**
+Pour $n=0$, $u_1-u_0=-\dfrac23-1=-\dfrac53$, ce qui correspond à la formule. Pour $n=1$, $u_2-u_1=\dfrac49+\dfrac23=\dfrac{10}{9}$ et la formule donne $\left(-\dfrac23\right)\times\left(-\dfrac53\right)=\dfrac{10}{9}$. La différence change donc de signe selon la parité de $n$.
+
+> **Conclusion.** On a $u_{n+1}-u_n=\boxed{(-5/3)\times(-2/3)^n}$.`,
+    r`**Étape 1 — Passer en revue les comportements du cours.**
+Si $-1<q<1$, alors $q^n$ tend vers $0$ : la limite est finie, et $q=0$ est inclus. Si $q=1$, alors $q^n=1$ pour tout $n\ge1$ : la limite vaut $1$, finie elle aussi. En revanche, si $q>1$, $q^n$ tend vers $+\infty$ ; si $q=-1$, la suite alterne entre $1$ et $-1$ et n'a pas de limite ; si $q<-1$, elle alterne de signe avec une valeur absolue qui tend vers $+\infty$ et n'a pas de limite.
+
+**Étape 2 — Assembler les valeurs de $q$ convenables.**
+Les valeurs donnant une limite finie sont donc celles de l'intervalle $]-1\,;\,1]$ : $-1$ est exclu, tandis que $1$ est inclus.
+
+**Étape 3 — Éliminer les autres intervalles.**
+A contient $-1$, qui ne convient pas. C oublie les raisons strictement négatives comprises entre $-1$ et $0$, qui donnent pourtant une limite nulle. D oublie la valeur $q=1$, pour laquelle la suite stationne à $1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $q\in]-1\,;\,1]$ ».`,
+    r`**Étape 1 — Justifier les deux premières propositions.**
+Pour $q>1$, on a $q^n>0$ et $q-1>0$, donc
+$$q^{n+1}-q^n=q^n(q-1)>0.$$
+La proposition A est vraie. Pour $0<q<1$, on a encore $q^n>0$ mais $q-1<0$, donc $q^{n+1}-q^n<0$ : la suite $(q^n)$ est strictement décroissante. B est vraie et C, qui annonce une différence positive, est fausse.
+
+**Étape 2 — Analyser la dernière affirmation.**
+Si une suite est croissante et que tous ses termes sont supérieurs à $2$, alors chaque terme reste supérieur à $2>0$ : une telle suite ne peut pas s'approcher de $0$. La proposition D est donc vraie.
+
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et D. La proposition C est la seule fausse : elle confond le signe de $q-1$ avec celui de $1-q$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $q>1$, on a $q^{n+1}-q^n=q^n(q-1)>0$. », la proposition B : « Pour $0<q<1$, la suite $(q^n)$ est décroissante. » et la proposition D : « Une suite croissante dont tous les termes sont supérieurs à $2$ ne peut pas tendre vers $0$. ».`,
+    r`**Étape 1 — Poser la minoration.**
+On a $q=\sqrt2=1+(\sqrt2-1)$ avec $a=\sqrt2-1>0$. La minoration admise donne, pour tout $n\ge0$,
+$$q^n\ge1+n(\sqrt2-1).$$
+
+**Étape 2 — Résoudre l'inégalité.**
+Pour que la minoration garantisse $q^n>100$, il suffit que
+$$1+n(\sqrt2-1)>100\iff n(\sqrt2-1)>99\iff n>\frac{99}{\sqrt2-1}.$$
+En multipliant le numérateur et le dénominateur par $\sqrt2+1$, on obtient
+$$\frac{99}{\sqrt2-1}=99(\sqrt2+1)\approx99\times2{,}414\,213\,56\approx239{,}007.$$
+
+**Étape 3 — Identifier le plus petit entier.**
+Le plus petit entier strictement supérieur à $239{,}007$ est $240$. On vérifie qu'au rang $239$ la minoration vaut environ $99{,}997<100$, tandis qu'au rang $240$ elle vaut environ $100{,}411>100$.
+
+> **Conclusion.** Le plus petit entier $n$ tel que la minoration garantisse $(\sqrt2)^n>100$ est $\boxed{240}$.`,
+    r`**Étape 1 — Analyser l'erreur de l'élève.**
+L'élève remplace $q=-\dfrac43$ par $\lvert q\rvert=\dfrac43$ et applique le cas $q>1$. Il oublie le facteur $(-1)^n$ dans l'écriture
+$$q^n=\left(-\frac43\right)^n=(-1)^n\left(\frac43\right)^n.$$
+
+**Étape 2 — Étudier séparément le signe et la valeur absolue.**
+Le facteur $(-1)^n$ fait alterner le signe : les termes de rang pair sont positifs, ceux de rang impair sont négatifs. En revanche, $\left(\dfrac43\right)^n$ tend vers $+\infty$ car $\dfrac43>1$, donc $\lvert q^n\rvert=\left(\dfrac43\right)^n$ tend vers $+\infty$.
+
+**Étape 3 — Conclure et éliminer les autres propositions.**
+La suite ne tend ni vers $+\infty$, ni vers $0$, ni vers une constante : elle alterne des valeurs positives et négatives de valeur absolue croissante, donc elle n'a pas de limite. Seule la proposition D décrit correctement cette situation.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Il a négligé le facteur $(-1)^n$ : la suite n'a pas de limite, car $\lvert q^n\rvert$ tend vers $+\infty$ en alternant de signe. ».`,
+    r`**Étape 1 — Exprimer la valeur absolue de $u_n$.**
+On a $u_n=\left(-\dfrac53\right)^n=(-1)^n\left(\dfrac53\right)^n$. Comme $\left(\dfrac53\right)^n>0$, on a $\lvert u_n\rvert=\left(\dfrac53\right)^n$. La minoration admise donne donc, pour tout $n\ge0$,
+$$\lvert u_n\rvert\ge1+\frac{2n}{3}.$$
+
+**Étape 2 — Résoudre l'inégalité stricte.**
+Pour que la minoration garantisse $\lvert u_n\rvert>100$, il suffit que
+$$1+\frac{2n}{3}>100\iff \frac{2n}{3}>99\iff n>148{,}5.$$
+Les entiers $n$ convenant sont donc ceux tels que $n\ge149$.
+
+**Étape 3 — Tenir compte de la parité demandée.**
+Le plus petit entier pair supérieur ou égal à $149$ est $N=150$. Vérifions : au rang $148$, la minoration vaut $1+\dfrac{296}{3}=\dfrac{299}{3}\approx99{,}67<100$, donc $148$ ne convient pas ; au rang $150$, elle vaut $1+100=101>100$, et elle est croissante en $n$, donc elle reste supérieure à $100$ pour tout $n\ge150$.
+
+**Étape 4 — Déterminer le signe de $u_N$.**
+Comme $N=150$ est pair, $(-1)^{150}=1$ et $u_{150}=\left(\dfrac53\right)^{150}>0$. Le terme $u_N$ est donc positif.
+
+> **Conclusion.** Le plus petit entier pair $N$ convenant est $\boxed{150}$, et $u_N$ est positif.`,
+    r`**Étape 1 — Calculer $v_n$ en fonction de $q^2$.**
+On a $v_n=u_{2n}=q^{2n}=\left(q^2\right)^n$. La suite $(v_n)$ est donc géométrique de raison $Q=q^2$.
+
+**Étape 2 — Localiser la nouvelle raison $Q$.**
+Comme $-1<q<0$, on a $0<q^2<1$, c'est-à-dire $0<Q<1$. D'après le cours, une suite géométrique de raison $Q$ telle que $0<Q<1$ est décroissante, ses termes sont strictement positifs et elle tend vers $0$. Les propositions A, C et D sont donc fausses.
+
+**Étape 3 — Vérifier sur un exemple.**
+Avec $q=-\dfrac12$, on obtient $Q=\dfrac14$ et $v_n=\left(\dfrac14\right)^n$ : $v_0=1$, $v_1=0{,}25$, $v_2=0{,}0625$. La suite est bien décroissante, positive et tend vers $0$, ce qui confirme la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(v_n)$ est décroissante, positive et tend vers $0$. ».`,
+    r`**Étape 1 — Établir la minoration de $u_n$.**
+On écrit $\dfrac{11}{10}=1+\dfrac{1}{10}$ avec $a=\dfrac{1}{10}>0$. La minoration admise donne, pour tout $n\ge0$,
+$$u_n=\left(\frac{11}{10}\right)^n\ge1+\frac{n}{10}.$$
+
+**Étape 2 — Majorer $v_n$.**
+Comme $v_n=\left(\dfrac{10}{11}\right)^n=\dfrac{1}{u_n}$ et que $u_n\ge1+\dfrac{n}{10}>0$, on obtient
+$$0<v_n\le\frac{1}{1+\frac{n}{10}}.$$
+
+**Étape 3 — Traduire les deux conditions au rang $N$.**
+Pour que la minoration garantisse $u_n>500$ pour tout $n\ge N$, il suffit que $1+\dfrac{N}{10}>500$, soit $\dfrac{N}{10}>499$, c'est-à-dire $N>4990$. Pour la seconde condition, la majoration de $v_n$ est strictement inférieure à $\dfrac{1}{500}$ exactement sous la même condition :
+$$\frac{1}{1+\frac{N}{10}}<\frac{1}{500}\iff 1+\frac{N}{10}>500\iff N>4990.$$
+La minoration de $u_n$ est croissante et la majoration de $v_n$ est décroissante : ces inégalités restent donc vraies pour tout $n\ge N$.
+
+**Étape 4 — Conclure sur le plus petit entier.**
+Le plus petit entier strictement supérieur à $4990$ est $N=4991$. On vérifie qu'au rang $4991$, $1+\dfrac{4991}{10}=500{,}1>500$, tandis qu'au rang $4990$ la minoration vaut exactement $500$, ce qui ne donne pas l'inégalité stricte. Cette valeur illustre la divergence très lente de $\left(\dfrac{11}{10}\right)^n$.
+
+> **Conclusion.** Le plus petit entier $N$ tel que les encadrements précédents garantissent les deux inégalités pour tout $n\ge N$ est $\boxed{4991}$.`,
+    r`**Étape 1 — Étudier la limite selon $q$.**
+Si $-1<q<1$, alors $q^n$ tend vers $0$, y compris pour $q=0$ puisque $0^n=0$ pour $n\ge1$ : A est vraie. Si $q=1$, la limite est $1$, donc la condition « tend vers $0$ » exclut bien $q=1$. Pour $q>1$, la suite tend vers $+\infty$, et pour $q\le-1$, elle n'a pas de limite : elle ne tend donc pas vers $0$.
+
+**Étape 2 — Étudier l'alternance du signe.**
+Pour $q<0$, on a $q^n=(-1)^n\lvert q\rvert^n$ avec $\lvert q\rvert^n>0$ : le signe alterne à chaque rang. Réciproquement, si $q\ge0$, tous les termes sont positifs ou nuls, donc le signe n'alterne pas. B est vraie.
+
+**Étape 3 — Étudier l'absence de limite.**
+La suite n'a pas de limite exactement lorsque $q=-1$ (alternance $1,-1$) ou $q<-1$ (alternance de signe avec $\lvert q^n\rvert$ tendant vers $+\infty$), c'est-à-dire lorsque $q\le-1$ : C est vraie. Enfin, pour $-1<q<0$, la suite n'est pas décroissante : par exemple avec $q=-\dfrac12$, $u_1=-\dfrac12$, $u_2=\dfrac14$ et $u_3=-\dfrac18$, donc $u_2>u_1$ puis $u_3<u_2$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La suite $(u_n)$ tend vers $0$ si et seulement si $-1<q<1$. », la proposition B : « Les termes de $(u_n)$ changent alternativement de signe si et seulement si $q<0$. » et la proposition C : « La suite $(u_n)$ n'a pas de limite si et seulement si $q\le-1$. ».`,
+  ],
+  "1re-suites-limites-intuitives-s2": [
+    r`**Étape 1 — Relire les comportements de référence.**
+D'après le cours, les suites $(n^2)$, $(\sqrt{n})$ et $(2^n)$ tendent vers $+\infty$. En changeant le signe, $(-n^2)$ tend vers $-\infty$. Une suite arithmétique $u_n=u_0+nr$ tend vers $+\infty$ si $r>0$ et vers $-\infty$ si $r<0$.
+
+**Étape 2 — Examiner chaque proposition.**
+A : $u_n=-n^2$ tend vers $-\infty$ et non vers $+\infty$. C : $u_n=1-2n$ est arithmétique de raison $r=-2<0$, donc tend vers $-\infty$. D : pour $n$ pair, $(-1)^n n=n$ devient aussi grand que l'on veut, tandis que pour $n$ impair, $(-1)^n n=-n$ devient aussi petit que l'on veut : cette suite n'a pas de limite.
+
+**Étape 3 — Conclure pour la proposition B.**
+Pour tout réel $M>0$, $\sqrt{n}>M$ dès que $n>M^2$. Donc $u_n=\sqrt{n}$ dépasse n'importe quel réel $M$ fixé à l'avance : elle tend vers $+\infty$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $u_n=\sqrt{n}$ ».`,
+    r`**Étape 1 — Écrire le terme général.**
+Pour une suite arithmétique, $u_n=u_0+nr=3+4n$. Comme la raison $r=4$ est strictement positive, la suite tend vers $+\infty$ : elle finira donc par dépasser $100$.
+
+**Étape 2 — Résoudre l'inéquation.**
+$$3+4n>100 \iff 4n>97 \iff n>\frac{97}{4}=24{,}25.$$
+Le plus petit entier strictement supérieur à $24{,}25$ est $25$.
+
+**Étape 3 — Vérifier le rang trouvé.**
+On calcule $u_{24}=3+4\times24=99<100$ et $u_{25}=3+4\times25=103>100$. Le rang $24$ ne convient pas, le rang $25$ convient, et comme la suite est croissante, tous les rangs suivants conviennent aussi.
+
+> **Conclusion.** Le plus petit entier tel que $u_n>100$ est $\boxed{25}$.`,
+    r`**Étape 1 — Revenir à la définition de la limite $-\infty$.**
+Dire que $(u_n)$ tend vers $-\infty$ signifie que, pour tout réel $M$ fixé à l'avance, $u_n<M$ dès que $n$ est assez grand.
+
+**Étape 2 — Traduire l'inégalité.**
+$$u_n < M \iff 7-2^n < M \iff 2^n > 7-M.$$
+La suite $(2^n)$ est géométrique de raison $2>1$ : elle tend vers $+\infty$. Elle dépasse donc le réel $7-M$ dès que $n$ est assez grand, et par suite $u_n<M$ pour $n$ assez grand, quel que soit $M$.
+
+**Étape 3 — Vérifier sur des valeurs.**
+$u_{10}=7-1\,024=-1\,017$ et $u_{20}=7-1\,048\,576=-1\,048\,569$ : les termes plongent bien vers $-\infty$. L'affirmation est vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Rappeler les comportements de référence.**
+On sait que $(n^2)$, $(\sqrt{n})$ et $(2^n)$ tendent vers $+\infty$, et qu'une suite arithmétique $u_0+nr$ tend vers $+\infty$ si $r>0$, vers $-\infty$ si $r<0$. De plus, ajouter une suite bornée à une suite qui tend vers $+\infty$, ou multiplier une telle suite par un nombre $a>0$, redonne une suite qui tend vers $+\infty$.
+
+**Étape 2 — Examiner chaque suite.**
+A : pour $n\ge0$, $3n\ge0$ donc $u_n=n^2+3n\ge n^2$, qui tend vers $+\infty$. B : $v_n=\sqrt{n}+5$ est la somme de $\sqrt{n}$, qui tend vers $+\infty$, et de la constante $5$, qui est bornée : $v_n$ tend vers $+\infty$. D : $t_n=3\times2^n$ est le produit de $2^n$, qui tend vers $+\infty$, par $3>0$ : $t_n$ tend vers $+\infty$.
+
+**Étape 3 — Écarter la fausse proposition.**
+C : $w_n=5-2n$ est arithmétique de raison $-2<0$ ; elle tend vers $-\infty$ et non vers $+\infty$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $u_n=n^2+3n$ », la proposition B : « $v_n=\sqrt{n}+5$ » et la proposition D : « $t_n=3\times2^n$ ».`,
+    r`**Étape 1 — Séparer les deux termes.**
+$u_n$ est la somme de $2n$ et de $5(-1)^n$. La suite $(2n)$ est arithmétique de raison $2>0$ : elle tend vers $+\infty$. La suite $5(-1)^n$ prend alternativement les valeurs $5$ et $-5$ : elle est bornée.
+
+**Étape 2 — Appliquer la règle d'addition.**
+Ajouter une suite bornée à une suite qui tend vers $+\infty$ donne encore une suite qui tend vers $+\infty$. Donc $(u_n)$ tend vers $+\infty$.
+
+**Étape 3 — Éliminer les autres propositions.**
+Pour $n$ pair, $u_n=2n+5$ ; pour $n$ impair, $u_n=2n-5$. Dans tous les cas $u_n\ge2n-5$, donc $u_n$ dépasse n'importe quel réel $M$ dès que $2n-5>M$. La suite ne converge pas vers $0$ (D fausse), ne tend pas vers $-\infty$ (B fausse), et les oscillations du terme borné ne l'empêchent pas de tendre vers $+\infty$ (A fausse).
+
+> **Conclusion.** La bonne réponse est la proposition C : « Elle tend vers $+\infty$. ».`,
+    r`**Étape 1 — Étudier les deux parités.**
+Si $n$ est pair, $(-1)^n=1$ et $u_n=2n+1$. Si $n$ est impair, $(-1)^n=-1$ et $u_n=2n-1$. Dans tous les cas $u_n\ge2n-1$, donc $u_n>20$ dès que $2n-1>20$, c'est-à-dire $n\ge11$.
+
+**Étape 2 — Chercher si un rang plus petit convient.**
+Pour $n=10$, qui est pair, $u_{10}=2\times10+1=21>20$ : le rang $10$ convient déjà. Pour $n\le9$ : si $n$ est pair, alors $n\le8$ et $u_n\le17$ ; si $n$ est impair, alors $n\le9$ et $u_n\le2\times9-1=17$. Aucun rang $n\le9$ ne dépasse $20$.
+
+**Étape 3 — Vérifier.**
+$u_9=18-1=17<20$ et $u_{10}=20+1=21>20$. Le plus petit entier cherché est donc $10$.
+
+> **Conclusion.** Le plus petit entier tel que $u_n>20$ est $\boxed{10}$.`,
+    r`**Étape 1 — Traduire la condition.**
+Comme $n\ge0$ et $m>0$, l'inégalité $n^2>m$ équivaut à $n>\sqrt{m}$. En effet, la fonction racine carrée est croissante sur $[0\,;\,+\infty[$ : si $n>\sqrt{m}$, alors $n^2>(\sqrt{m})^2=m$.
+
+**Étape 2 — Vérifier la réciproque.**
+Si $0\le n\le\sqrt{m}$, alors $n^2\le(\sqrt{m})^2=m$, donc $u_n>m$ est faux. Le seuil est donc exactement $\sqrt{m}$ : $u_n>m$ dès que $n>\sqrt{m}$.
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $m=100$, $S(m)=\sqrt{100}=10$ : on a $u_9=81<100$ et $u_{11}=121>100$. Le raisonnement est confirmé.
+
+> **Conclusion.** Le seuil demandé est $\boxed{\sqrt{m}}$.`,
+    r`**Étape 1 — Citer la propriété du cours.**
+Toute suite croissante et majorée par un réel $M$ converge vers une limite inférieure ou égale à $M$. C'est un résultat admis en Première et démontré en Terminale.
+
+**Étape 2 — Appliquer avec $M=12$.**
+Ici $(u_n)$ est croissante et $u_n\le12$ pour tout $n$. Elle converge donc vers un réel $\ell$ tel que $\ell\le12$ : la limite ne peut pas être strictement supérieure à $12$.
+
+**Étape 3 — Interpréter l'affirmation.**
+L'affirmation prétend que la limite peut être strictement supérieure à $12$, ce que la propriété exclut. Elle est donc fausse. Remarquons que c'est l'hypothèse « majorée par $12$ » qui empêche la suite de tendre vers $+\infty$.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Énoncer la propriété analogue pour les suites décroissantes.**
+Le cours admet que toute suite croissante non majorée tend vers $+\infty$. De façon symétrique, toute suite décroissante qui n'est pas minorée tend vers $-\infty$.
+
+**Étape 2 — Appliquer l'hypothèse.**
+Ici $(u_n)$ est décroissante et non minorée : pour tout réel $M$, il existe un rang $n$ tel que $u_n<M$. Comme la suite ne remonte jamais, tous les termes de rang supérieur restent eux aussi inférieurs à $M$. Ainsi $u_n$ devient plus petit que n'importe quel réel fixé à l'avance.
+
+**Étape 3 — Éliminer les autres propositions.**
+Une suite qui tend vers $-\infty$ ne converge vers aucun réel (A fausse) et ne tend pas vers $+\infty$ (D fausse). Elle possède bien une limite, au sens de limite infinie (B fausse).
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(u_n)$ tend vers $-\infty$. ».`,
+    r`**Étape 1 — Calculer les premiers termes.**
+$u_1=1-(-1)^1=1+1=2$, donc A est vraie. Ensuite $u_2=2-1=1$, $u_3=3-(-1)=4$ et $u_4=4-1=3$. Comme $u_2=1<u_1=2$, la suite n'est pas croissante : B est fausse.
+
+**Étape 2 — Montrer la divergence vers $+\infty$.**
+Si $n$ est pair, $u_n=n-1$ ; si $n$ est impair, $u_n=n+1$. Dans tous les cas $u_n\ge n-1$. Or $n-1$ dépasse n'importe quel réel $M$ dès que $n>M+1$, donc $(u_n)$ tend vers $+\infty$ : C est vraie.
+
+**Étape 3 — Réfuter D.**
+Le fait de ne pas être monotone n'empêche pas une suite de tendre vers $+\infty$ : cette suite en est justement un exemple. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $u_1=2$ » et la proposition C : « $(u_n)$ tend vers $+\infty$. ».`,
+    r`**Étape 1 — Isoler la racine carrée.**
+$$u_n>5 \iff \sqrt{n}-10>5 \iff \sqrt{n}>15.$$
+La fonction racine carrée est croissante sur $[0\,;\,+\infty[$ : l'inégalité $\sqrt{n}>15$ équivaut donc à $n>15^2=225$.
+
+**Étape 2 — Trouver le plus petit entier.**
+Le plus petit entier strictement supérieur à $225$ est $226$.
+
+**Étape 3 — Vérifier.**
+$u_{225}=\sqrt{225}-10=15-10=5$, qui n'est pas strictement supérieur à $5$. En revanche, $u_{226}=\sqrt{226}-10\approx15{,}033-10=5{,}033>5$. Remarquons que $(u_n)$ tend bien vers $+\infty$ : $\sqrt{n}$ tend vers $+\infty$ et l'on ajoute la constante bornée $-10$.
+
+> **Conclusion.** Le plus petit entier tel que $u_n>5$ est $\boxed{226}$.`,
+    r`**Étape 1 — Retrouver le premier terme.**
+Pour une suite arithmétique de raison $r=7$, on a $u_n=u_0+7n$. En particulier, $u_4=u_0+7\times4=u_0+28$. Comme $u_4=30$, on obtient $u_0=30-28=2$.
+
+**Étape 2 — Écrire le terme général.**
+On remplace : $u_n=u_0+7n=2+7n$, c'est-à-dire $u_n=7n+2$.
+
+**Étape 3 — Vérifier et interpréter.**
+Pour $n=4$ : $7\times4+2=30$, ce qui correspond bien à l'énoncé. La raison $7$ est strictement positive : cette suite arithmétique tend donc vers $+\infty$.
+
+> **Conclusion.** Le terme général est $u_n=\boxed{7n+2}$ (expression à saisir avec la variable $n$ : $7n+2$).`,
+    r`**Étape 1 — Étudier les deux cas de parité.**
+Si $n$ est pair, $(-1)^n=1$ et $u_n=n(2+1)=3n$. Si $n$ est impair, $(-1)^n=-1$ et $u_n=n(2-1)=n$.
+
+**Étape 2 — Encadrer par en dessous.**
+Le facteur $2+(-1)^n$ vaut $3$ ou $1$ : il est toujours supérieur ou égal à $1$. Donc $u_n\ge n$ pour tout $n$. Or $n$ dépasse n'importe quel réel $M$ dès que $n>M$, donc $(u_n)$ tend vers $+\infty$.
+
+**Étape 3 — Éliminer les autres propositions.**
+La suite n'est pas croissante : $u_1=1$, $u_2=6$, $u_3=3$, donc $u_3<u_2$ (D fausse). Elle ne converge pas vers $2$ (B fausse). Enfin, l'oscillation du facteur $(-1)^n$ ne l'empêche pas de tendre vers $+\infty$ (C fausse).
+
+> **Conclusion.** La bonne réponse est la proposition A : « Elle tend vers $+\infty$. ».`,
+    r`**Étape 1 — Appliquer la propriété de convergence.**
+$(u_n)$ est croissante et majorée par $5$ : d'après la propriété admise en Première, elle converge vers un réel $\ell$ vérifiant $\ell\le5$. A est donc vraie.
+
+**Étape 2 — Montrer que la suite est bornée.**
+Comme $(u_n)$ est croissante, $u_n\ge u_0=2$ pour tout $n$ : la suite est minorée par $2$. Elle est aussi majorée par $5$, donc bornée (tous ses termes appartiennent à $[2\,;\,5]$). B est vraie.
+
+**Étape 3 — Réfuter C et D.**
+Une suite majorée par $5$ ne peut pas tendre vers $+\infty$ : C est fausse. La limite n'est pas forcément $5$ : la suite constante $u_n=2$ (croissante au sens large, majorée par $5$, avec $u_0=2$) a pour limite $2\ne5$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(u_n)$ converge vers un réel $\ell$ tel que $\ell\le5$. » et la proposition B : « $(u_n)$ est bornée. ».`,
+    r`**Étape 1 — Mettre le trinôme sous forme canonique.**
+$$u_n=n^2-10n+30=(n-5)^2-25+30=(n-5)^2+5.$$
+Ainsi $u_n\ge5$ pour tout $n$, avec égalité pour $n=5$. Comme $(n-5)^2$ tend vers $+\infty$ et que l'on ajoute la constante bornée $5$, la suite $(u_n)$ tend vers $+\infty$.
+
+**Étape 2 — Résoudre l'inéquation.**
+$$u_n>2026 \iff (n-5)^2+5>2026 \iff (n-5)^2>2021.$$
+Or $44^2=1936<2021$ et $45^2=2025>2021$. Pour $n\le49$, on a $n-5\le44$ et $u_n\le44^2+5=1941<2026$ (ou $u_n\le30$ si $n\le5$). Pour $n=50$, $(n-5)^2=45^2=2025>2021$.
+
+**Étape 3 — Vérifier.**
+$u_{49}=49^2-10\times49+30=2401-490+30=1941<2026$ et $u_{50}=2500-500+30=2030>2026$. Le rang $49$ échoue, le rang $50$ convient.
+
+> **Conclusion.** Le plus petit entier tel que $u_n>2026$ est $\boxed{50}$.`,
+    r`**Étape 1 — Examiner la valeur absolue des termes.**
+Pour tout $n$, $\lvert u_n\rvert=\lvert(-1)^n\rvert\sqrt{n}=\sqrt{n}$. Or $\sqrt{n}$ tend vers $+\infty$ : pour tout réel $M>0$, il existe des rangs $n$ pour lesquels $\sqrt{n}>M$.
+
+**Étape 2 — Conclure sur la borne.**
+Si la suite était bornée, il existerait un réel $M$ tel que $\lvert u_n\rvert\le M$ pour tout $n$, donc $\sqrt{n}\le M$ pour tout $n$, ce qui est impossible. La suite n'est donc pas bornée : l'affirmation est fausse.
+
+**Étape 3 — Préciser le comportement.**
+Pour $n$ pair, $u_n=\sqrt{n}$ tend vers $+\infty$ ; pour $n$ impair, $u_n=-\sqrt{n}$ tend vers $-\infty$. La suite est non bornée mais n'a pas de limite : elle n'est ni convergente, ni de limite $+\infty$, ni de limite $-\infty$.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Séparer selon la parité.**
+Si $n$ est pair, $(-1)^n=1$ et $u_n=2n+5$. Si $n$ est impair, $(-1)^n=-1$ et $u_n=2n-5$. La condition « $u_n>100$ pour tout $n\ge N$ » doit être vérifiée sur les rangs pairs comme sur les rangs impairs.
+
+**Étape 2 — Résoudre sur chaque parité.**
+Rangs pairs : $2n+5>100 \iff 2n>95 \iff n>47{,}5$, donc tout rang pair $n\ge48$ convient. Rangs impairs : $2n-5>100 \iff 2n>105 \iff n>52{,}5$, donc tout rang impair $n\ge53$ convient. En particulier, les rangs impairs $49$ et $51$ échouent encore : $u_{49}=98-5=93$ et $u_{51}=102-5=97$.
+
+**Étape 3 — Trouver le dernier rang qui échoue.**
+Le plus grand rang ne vérifiant pas $u_n>100$ est $n=51$. Ainsi $u_{52}=104+5=109>100$, $u_{53}=106-5=101>100$, et tous les termes de rang $n\ge52$ dépassent $100$. Le plus petit $N$ possible est donc $52$.
+
+> **Conclusion.** Le plus petit entier $N$ tel que $u_n>100$ pour tout $n\ge N$ est $\boxed{52}$.`,
+    r`**Étape 1 — Analyser la proposition B.**
+Une suite non bornée n'a pas forcément une limite infinie : la suite $v_n=(-1)^n n$ est non bornée (pour $n$ pair, $v_n=n$ devient arbitrairement grand) mais alterne des valeurs positives et négatives, donc n'a pas de limite. B est fausse.
+
+**Étape 2 — Exploiter la monotonie pour A et C.**
+Si $(u_n)$ est croissante et non bornée, comme elle est minorée par $u_0$, elle n'est pas majorée : d'après le cours, elle tend vers $+\infty$. A est vraie. Si elle est décroissante et non bornée, comme elle est majorée par $u_0$, elle n'est pas minorée : elle tend vers $-\infty$. C est vraie.
+
+**Étape 3 — Justifier D.**
+Toute suite convergente est bornée : à partir d'un certain rang, ses termes restent proches de sa limite, et il n'y a qu'un nombre fini de termes avant ce rang. Une suite non bornée ne peut donc pas converger vers un réel : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $(u_n)$ est croissante, alors elle tend vers $+\infty$. », la proposition C : « Si $(u_n)$ est décroissante, alors elle tend vers $-\infty$. » et la proposition D : « $(u_n)$ ne peut pas converger vers un réel. ».`,
+    r`**Étape 1 — Étudier $(u_n)$, qui est une somme.**
+$u_n=3n+2(-1)^n$ est la somme de $3n$, suite arithmétique de raison $3>0$ qui tend vers $+\infty$, et de $2(-1)^n$, qui prend les valeurs $2$ et $-2$ : cette seconde suite est bornée. Ajouter une suite bornée à une suite qui tend vers $+\infty$ donne une suite qui tend vers $+\infty$. Donc $(u_n)$ tend vers $+\infty$.
+
+**Étape 2 — Étudier $(v_n)$, qui est un produit.**
+Si $n$ est pair, $v_n=3n+2$ tend vers $+\infty$ ; si $n$ est impair, $v_n=-(3n+2)$ tend vers $-\infty$. Les termes de rang pair deviennent aussi grands que l'on veut et ceux de rang impair aussi petits que l'on veut : $(v_n)$ n'est ni convergente, ni de limite $+\infty$, ni de limite $-\infty$. Elle n'a pas de limite.
+
+**Étape 3 — Éliminer les autres propositions.**
+Seule la proposition D décrit correctement les deux suites. A et B leur attribuent le même comportement, et C inverse les rôles de $(u_n)$ et de $(v_n)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(u_n)$ tend vers $+\infty$ et $(v_n)$ n'a pas de limite. ».`,
+    r`**Étape 1 — Justifier la divergence vers $+\infty$.**
+La suite $(2^n)$ est géométrique de raison $2>1$ : elle tend vers $+\infty$. Multiplier une suite qui tend vers $+\infty$ par le nombre $a=3>0$ donne une suite qui tend vers $+\infty$. Donc $(u_n)$ tend vers $+\infty$ : la population croît sans limite.
+
+**Étape 2 — Traduire la question par une inégalité.**
+On cherche le plus petit entier $n$ tel que $3\times2^n>10\,000$, c'est-à-dire
+$$2^n>\frac{10\,000}{3}\approx3\,333{,}3.$$
+
+**Étape 3 — Encadrer par des puissances de $2$.**
+On connaît $2^{10}=1\,024$, $2^{11}=2\,048$ et $2^{12}=4\,096$. Ainsi $3\times2^{11}=6\,144<10\,000$ et $3\times2^{12}=12\,288>10\,000$. La suite $(u_n)$ étant croissante, tous les rangs $n\ge12$ conviennent et aucun rang $n\le11$ ne convient.
+
+> **Conclusion.** Le plus petit nombre de jours tel que la population dépasse $10\,000$ millions de bactéries est $\boxed{12}$.`,
+  ],
+  "1re-suites-limites-intuitives-s3": [
+    r`**Étape 1 — Repérer le terme qui varie.**
+L'expression $u_n = 5 - \dfrac{4}{n+2}$ est la différence d'une constante $5$ et du quotient $\dfrac{4}{n+2}$. Quand $n$ prend des valeurs de plus en plus grandes, le dénominateur $n+2$ grandit et le quotient $\dfrac{4}{n+2}$ devient aussi petit que l'on veut : il tend vers $0$.
+
+**Étape 2 — Conjecturer la limite.**
+Les valeurs du tableau confirment ce raisonnement : l'écart $u_n - 5 = -\dfrac{4}{n+2}$ vaut environ $-0{,}333$ pour $n = 10$, $-0{,}039$ pour $n = 100$ et $-4 \times 10^{-6}$ pour $n = 10^6$. Ces écarts tendent vers $0$, donc on conjecture que $\lim\limits_{n \to +\infty} u_n = 5$.
+
+**Étape 3 — Éliminer les autres propositions.**
+La proposition A (limite $0$) oublie la constante $5$. La proposition B (limite $4$) confond la limite avec le numérateur $4$ du quotient. La proposition C ($+\infty$) est fausse : la suite est croissante, mais majorée par $5$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $5$ ».`,
+    r`**Étape 1 — Identifier le candidat limite.**
+Les valeurs $u_{100} = 2{,}37$, $u_{1\,000} = 2{,}037$ et $u_{10\,000} = 2{,}0037$ se rapprochent de $2$. On peut remarquer que $u_n = 2 + \dfrac{37}{n}$ pour ces valeurs, ce qui suggère $\lim\limits_{n \to +\infty} u_n = 2$.
+
+**Étape 2 — Calculer l'écart à la limite conjecturée.**
+On sait que $u_{1\,000} = 2{,}037$, donc
+$$|u_{1\,000} - 2| = |2{,}037 - 2| = 0{,}037.$$
+
+**Étape 3 — Interpréter.**
+L'écart vaut $0{,}037$, puis $0{,}0037$ pour $n = 10\,000$ : il est divisé par $10$ quand l'indice est multiplié par $10$, et devient aussi petit que l'on veut. La conjecture $\lim\limits_{n \to +\infty} u_n = 2$ est donc cohérente avec les valeurs observées.
+
+> **Conclusion.** On a $|u_{1\,000} - 2| = \boxed{0.037}$.`,
+    r`**Étape 1 — Séparer la constante et le terme en $\dfrac{1}{n}$.**
+Pour $n \ge 1$, on décompose le quotient terme à terme :
+$$\dfrac{4n+3}{n} = \dfrac{4n}{n} + \dfrac{3}{n} = 4 + \dfrac{3}{n}.$$
+On a donc $a = 4$ et $b = 3$.
+
+**Étape 2 — Conjecturer la limite.**
+Quand $n$ tend vers $+\infty$, le terme $\dfrac{3}{n}$ devient aussi petit que l'on veut : il tend vers $0$. La suite $u_n = 4 + \dfrac{3}{n}$ s'approche donc de $4$ : on conjecture que $\lim\limits_{n \to +\infty} u_n = 4$. Vérifions : $u_{100} = 4{,}03$ et $u_{10\,000} = 4{,}0003$, l'écart $u_n - 4 = \dfrac{3}{n}$ tend bien vers $0$.
+
+**Étape 3 — Vérifier l'expression.**
+Pour $n = 1$ : $\dfrac{4+3}{1} = 7$ et $4 + \dfrac{3}{1} = 7$. Pour $n = 2$ : $\dfrac{11}{2} = 5{,}5$ et $4 + \dfrac{3}{2} = 5{,}5$. L'égalité est vérifiée.
+
+> **Conclusion.** On obtient $u_n = \boxed{4+3/n}$, ce qui suggère que la limite de $(u_n)$ est $4$.`,
+    r`**Étape 1 — Identifier le théorème du cours.**
+Le cours rappelle qu'une suite croissante et majorée converge : c'est le résultat qui permet de justifier l'existence d'une limite à partir du sens de variation et d'un encadrement.
+
+**Étape 2 — Appliquer le théorème à $(u_n)$.**
+La suite $(u_n)$ est croissante et majorée par $4$, donc elle est croissante et majorée. D'après le théorème, elle converge vers un réel $\ell$ vérifiant $u_0 \le \ell \le 4$ si la suite est définie à partir du rang $0$.
+
+**Étape 3 — Préciser ce que l'on ne peut pas dire.**
+Le théorème garantit la convergence, mais pas la valeur de la limite : être majorée par $4$ ne signifie pas que la limite vaut $4$. Par exemple, la suite constante égale à $2$ est croissante, majorée par $4$, et converge vers $2$. L'affirmation « la suite converge » est donc toujours vraie.
+
+> **Conclusion.** La réponse est « vrai » : une suite croissante et majorée converge.`,
+    r`**Étape 1 — Traduire les indices du graphique.**
+Sur le nuage de points de coordonnées $(n\,;\,u_n)$, la droite d'équation $y = 2{,}5$ joue le rôle d'une asymptote horizontale : quand $n$ augmente, les points s'en approchent, donc les nombres $|u_n - 2{,}5|$ deviennent de plus en plus petits.
+
+**Étape 2 — Conjecturer la limite.**
+L'écart à $2{,}5$ devient aussi petit que l'on veut quand $n$ grandit : on conjecture que $\lim\limits_{n \to +\infty} u_n = 2{,}5$. Le fait que les points soient alternativement au-dessus et en dessous de la droite montre seulement que la suite n'est pas monotone ; cela n'empêche pas la convergence, comme pour la suite $1 + \dfrac{(-1)^n}{n}$ étudiée en cours.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse : l'oscillation autour de $2{,}5$ n'empêche pas la convergence. C est fausse : les points se rapprochent de $2{,}5$, pas de $0$. D est fausse : les ordonnées restent proches de $2{,}5$, elles ne deviennent pas arbitrairement grandes.
+
+> **Conclusion.** La bonne réponse est la proposition B : « La suite $(u_n)$ converge vers $2{,}5$. »`,
+    r`**Étape 1 — Calculer $u_{98}$.**
+Pour $n = 98$, le dénominateur vaut $n + 2 = 100$, ce qui donne un quotient exact :
+$$u_{98} = \dfrac{3 \times 98 - 5}{98 + 2} = \dfrac{294 - 5}{100} = \dfrac{289}{100} = 2{,}89.$$
+
+**Étape 2 — Calculer $u_{998}$.**
+Pour $n = 998$, le dénominateur vaut $1\,000$ :
+$$u_{998} = \dfrac{3 \times 998 - 5}{998 + 2} = \dfrac{2\,994 - 5}{1\,000} = \dfrac{2\,989}{1\,000} = 2{,}989.$$
+
+**Étape 3 — Conjecturer la limite.**
+Les valeurs $u_{98} = 2{,}89$ et $u_{998} = 2{,}989$ se rapprochent de $3$. On le comprend en réécrivant :
+$$u_n = \dfrac{3(n+2) - 11}{n+2} = 3 - \dfrac{11}{n+2}.$$
+Le terme $\dfrac{11}{n+2}$ tend vers $0$, donc on conjecture que $\lim\limits_{n \to +\infty} u_n = 3$.
+
+> **Conclusion.** La limite conjecturée de la suite $(u_n)$ est $\boxed{3}$.`,
+    r`**Étape 1 — Rappeler le comportement de $q^n$.**
+Pour $q > 1$, la suite $(q^n)$ tend vers $+\infty$. Pour $0 < q < 1$, elle tend vers $0$. Pour $q < 0$, ses termes changent alternativement de signe : si $q < -1$, elle n'a pas de limite.
+
+**Étape 2 — Étudier chaque suite.**
+A : $q = 1{,}03 > 1$, donc $(1{,}03)^n$ tend vers $+\infty$ : la proposition A est vraie.
+B : $q = 0{,}97$ vérifie $0 < q < 1$, donc $(0{,}97)^n$ tend vers $0$ : B est fausse.
+C : $q = \dfrac{5}{3} > 1$, donc $\left(\dfrac{5}{3}\right)^n$ tend vers $+\infty$ : C est vraie.
+D : $q = -1{,}2 < -1$ ; les termes $(-1{,}2)^n$ sont alternativement positifs et négatifs, avec une valeur absolue qui grandit : la suite n'a pas de limite. D est fausse.
+
+**Étape 3 — Conclure.**
+Les seules suites qui tendent vers $+\infty$ sont celles des propositions A et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $u_n = (1{,}03)^n$ » et la proposition C : « $w_n = \left(\dfrac{5}{3}\right)^n$ ».`,
+    r`**Étape 1 — Reconnaître une suite géométrique.**
+La suite $(v_n)$ est géométrique de raison $q = 1{,}02$. Comme $q > 1$, ses termes sont croissants et la suite $(q^n)$ tend vers $+\infty$. Le tableau limité aux trente premiers rangs donne une fausse impression de convergence lente vers un réel proche de $1{,}8$.
+
+**Étape 2 — Poursuivre le calcul.**
+En continuant, $v_{50} \approx 2{,}692$ et $v_{100} \approx 7{,}245$ : les termes finissent par devenir aussi grands que l'on veut. Une table de valeurs trop courte peut donc conduire à une conjecture fausse.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse : extrapoler la table vers $2$ n'a pas de fondement, la suite dépasse $2$ dès que $n \ge 36$. B est fausse : la suite est croissante mais elle n'est pas majorée, le théorème « croissante et majorée » ne s'applique pas. D est fausse : $v_{30} \approx 1{,}811$ n'est qu'une étape, la suite ne converge pas.
+
+> **Conclusion.** La bonne réponse est la proposition C : « La suite tend vers $+\infty$, car $1{,}02 > 1$. »`,
+    r`**Étape 1 — Exprimer l'écart $|u_n - 3|$.**
+Pour tout entier $n \ge 0$ :
+$$u_n - 3 = -\dfrac{2}{n+1}, \qquad\text{donc}\qquad |u_n - 3| = \dfrac{2}{n+1}.$$
+
+**Étape 2 — Résoudre l'inégalité.**
+On cherche le plus petit entier $n \ge 0$ tel que
+$$\dfrac{2}{n+1} \le 10^{-2} = \dfrac{1}{100}.$$
+Comme $n + 1 > 0$, en multipliant par $100(n+1)$ on obtient $200 \le n + 1$, soit $n \ge 199$.
+
+**Étape 3 — Vérifier le rang.**
+Pour $n = 199$ : $\dfrac{2}{200} = 0{,}01 \le 10^{-2}$, l'inégalité est vérifiée (c'est même une égalité). Pour $n = 198$ : $\dfrac{2}{199} \approx 0{,}01005 > 10^{-2}$, elle est fausse. Le plus petit entier qui convient est donc bien $n = 199$.
+
+> **Conclusion.** Le plus petit entier tel que $|u_n - 3| \le 10^{-2}$ est $\boxed{199}$.`,
+    r`**Étape 1 — Décomposer la fraction.**
+Pour $n \ge 1$, on sépare les trois termes du numérateur :
+$$u_n = \dfrac{5n^2}{n^2} + \dfrac{2n}{n^2} + \dfrac{7}{n^2} = 5 + \dfrac{2}{n} + \dfrac{7}{n^2}.$$
+On a donc $a = 5$, $b = 2$ et $c = 7$.
+
+**Étape 2 — Conjecturer la limite.**
+Quand $n$ grandit, $\dfrac{2}{n}$ et $\dfrac{7}{n^2}$ deviennent aussi petits que l'on veut : ces deux termes tendent vers $0$. La suite s'approche donc de $5$ : on conjecture que $\lim\limits_{n \to +\infty} u_n = 5$. Par exemple $u_{10} = 5 + 0{,}2 + 0{,}07 = 5{,}27$ et $u_{100} = 5 + 0{,}02 + 0{,}0007 = 5{,}0207$.
+
+**Étape 3 — Vérifier l'expression.**
+Pour $n = 1$ : $\dfrac{5+2+7}{1} = 14$ et $5 + 2 + 7 = 14$. Pour $n = 2$ : $\dfrac{20+4+7}{4} = \dfrac{31}{4} = 7{,}75$ et $5 + 1 + \dfrac{7}{4} = 7{,}75$. L'expression est correcte.
+
+> **Conclusion.** On obtient $u_n = \boxed{5+2/n+7/n^2}$, ce qui suggère que la limite de $(u_n)$ est $5$.`,
+    r`**Étape 1 — Ce que le cours permet d'affirmer.**
+La suite $(u_n)$ est croissante et majorée par $7$ : d'après le théorème du cours, elle converge vers un réel $\ell$. Comme la suite est croissante, tous les termes de rang $n \ge 1\,000$ vérifient $u_n \ge u_{1\,000} = 6{,}999$, et tous les termes sont majorés par $7$. On sait seulement que $6{,}999 \le \ell \le 7$.
+
+**Étape 2 — Chercher un contre-exemple.**
+Rien n'oblige $\ell$ à être égal à $7$. Considérons la suite constante $u_n = 6{,}999$ pour tout $n \ge 1$. Elle est croissante (au sens large), majorée par $7$, et $u_{1\,000} = 6{,}999$. Pourtant sa limite est $6{,}999 \ne 7$.
+
+**Étape 3 — Conclure.**
+L'observation de termes très proches de $7$ ne suffit pas : une suite croissante majorée par $7$ peut converger vers n'importe quel réel $\ell$ vérifiant $6{,}999 \le \ell \le 7$. On ne peut donc pas affirmer que la limite vaut $7$.
+
+> **Conclusion.** La réponse est « non » : la limite est seulement comprise entre $6{,}999$ et $7$.`,
+    r`**Étape 1 — Étudier les deux affirmations fausses.**
+A est fausse : la suite $u_n = n$ est croissante et tend vers $+\infty$. Être croissante ne suffit pas, il faut aussi être majorée. C est fausse : la suite $(-1)^n$ est bornée (ses termes valent $1$ ou $-1$) mais elle n'a pas de limite.
+
+**Étape 2 — Étudier les deux affirmations vraies.**
+B est vraie : une suite peut converger sans être monotone. L'exemple du cours $u_n = 1 + \dfrac{(-1)^n}{n}$ oscille autour de $1$ et converge vers $1$. D est vraie : pour $n \ge 1$, $\dfrac{1}{\sqrt{n}}$ est l'inverse de $\sqrt{n}$ ; or $\sqrt{n}$ devient aussi grand que l'on veut quand $n$ grandit, donc $\dfrac{1}{\sqrt{n}}$ tend vers $0$.
+
+**Étape 3 — Conclure.**
+Les affirmations vraies sont donc les propositions B et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Une suite peut converger sans être monotone. » et la proposition D : « La suite $(u_n)$ définie par $u_n = \dfrac{1}{\sqrt{n}}$ pour $n \ge 1$ tend vers $0$. »`,
+    r`**Étape 1 — Transformer l'écriture de $u_n$.**
+En séparant les deux termes du numérateur et en utilisant $\dfrac{2^n}{5^n} = \left(\dfrac{2}{5}\right)^n$ :
+$$u_n = \dfrac{2^n}{5^n} + \dfrac{5^n}{5^n} = 1 + \left(\dfrac{2}{5}\right)^n.$$
+La suite est donc de la forme $1 + q^n$ avec $q = \dfrac{2}{5} = 0{,}4$.
+
+**Étape 2 — Conjecturer la limite.**
+Comme $0 < q < 1$, la suite $(q^n)$ tend vers $0$. On conjecture donc que $\lim\limits_{n \to +\infty} u_n = 1$. Les termes se rapprochent de $1$ : $u_2 = 1{,}16$, $u_5 = 1{,}01024$ et $u_{10} \approx 1{,}0001$.
+
+**Étape 3 — Résoudre l'inégalité $u_n \le 1{,}001$.**
+Comme $u_n = 1 + 0{,}4^n$, la condition équivaut à $0{,}4^n \le 0{,}001$. On calcule $0{,}4^7 \approx 0{,}00164 > 0{,}001$ et $0{,}4^8 \approx 0{,}000656 \le 0{,}001$ (car $0{,}4^8 = \dfrac{65\,536}{10^8}$). La suite $(0{,}4^n)$ étant décroissante, le plus petit entier qui convient est $n = 8$.
+
+> **Conclusion.** Le plus petit entier $n$ tel que $u_n \le 1{,}001$ est $\boxed{8}$.`,
+    r`**Étape 1 — Réécrire $u_n$.**
+En séparant les deux termes du numérateur :
+$$u_n = \dfrac{2n}{n} + \dfrac{3(-1)^n}{n} = 2 + \dfrac{3(-1)^n}{n}.$$
+Le terme $(-1)^n$ vaut $1$ ou $-1$ : il change de signe, mais l'écart à $2$ est
+$$|u_n - 2| = \left|\dfrac{3(-1)^n}{n}\right| = \dfrac{3}{n}.$$
+
+**Étape 2 — Conjecturer la limite.**
+L'écart $\dfrac{3}{n}$ devient aussi petit que l'on veut quand $n$ grandit, donc $\lim\limits_{n \to +\infty} u_n = 2$. Les valeurs de l'énoncé le confirment : $u_{10} = 2{,}3$ et $u_{100} = 2{,}03$ sont au-dessus de $2$, $u_{11} \approx 1{,}727$ et $u_{101} \approx 1{,}970$ sont en dessous, avec des écarts respectifs d'environ $0{,}3$ ; $0{,}03$ ; $0{,}273$ et $0{,}030$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B est fausse : l'alternance des termes autour de $2$ n'empêche pas la convergence. C est fausse : $2{,}3$ n'est que le terme $u_{10}$, pas la limite. D est fausse : les termes restent proches de $2$, ils ne deviennent pas grands.
+
+> **Conclusion.** La bonne réponse est la proposition A : « La suite $(u_n)$ converge vers le réel $2$. »`,
+    r`**Étape 1 — Conjecturer la limite $\ell$.**
+Pour $n$ grand, le terme dominant du numérateur est $4n^2$ et celui du dénominateur est $n^2$. Le quotient se rapproche donc de $\dfrac{4n^2}{n^2} = 4$ : on conjecture que $\ell = 4$. En effet $u_{10} = \dfrac{432}{101} \approx 4{,}277$ et $u_{100} = \dfrac{40\,302}{10\,001} \approx 4{,}0298$.
+
+**Étape 2 — Calculer $u_n - 4$.**
+On réduit au dénominateur commun $n^2 + 1$ :
+$$u_n - 4 = \dfrac{4n^2 + 3n + 2 - 4(n^2 + 1)}{n^2 + 1} = \dfrac{4n^2 + 3n + 2 - 4n^2 - 4}{n^2 + 1} = \dfrac{3n - 2}{n^2 + 1}.$$
+
+**Étape 3 — Interpréter l'écart.**
+Pour $n \ge 1$, $3n - 2 > 0$, donc $|u_n - 4| = \dfrac{3n - 2}{n^2 + 1}$. En divisant numérateur et dénominateur par $n^2$, on obtient $\dfrac{\frac{3}{n} - \frac{2}{n^2}}{1 + \frac{1}{n^2}}$ : le numérateur tend vers $0$ et le dénominateur vers $1$, donc l'écart tend vers $0$. Cela confirme la conjecture $\lim\limits_{n \to +\infty} u_n = 4$.
+
+> **Conclusion.** On a $u_n - \ell = \boxed{(3n-2)/(n^2+1)}$ avec $\ell = 4$.`,
+    r`**Étape 1 — Simplifier $u_n$.**
+On réduit au même dénominateur $n + 1$ :
+$$u_n = \dfrac{n^2 + 3 - n(n+1)}{n+1} = \dfrac{n^2 + 3 - n^2 - n}{n+1} = \dfrac{3 - n}{n+1}.$$
+Puis on fait apparaître $-1$ :
+$$u_n = \dfrac{-(n+1) + 4}{n+1} = -1 + \dfrac{4}{n+1}.$$
+
+**Étape 2 — Conjecturer la limite.**
+Le terme $\dfrac{4}{n+1}$ tend vers $0$ quand $n$ grandit, donc on conjecture que $\lim\limits_{n \to +\infty} u_n = -1$. Vérifions : $u_{10} = \dfrac{-7}{11} \approx -0{,}636$ et $u_{100} = \dfrac{-97}{101} \approx -0{,}960$, qui s'approche bien de $-1$.
+
+**Étape 3 — Résoudre l'inégalité.**
+L'écart vaut $|u_n - \ell| = |u_n + 1| = \dfrac{4}{n+1}$. On veut
+$$\dfrac{4}{n+1} \le 10^{-2} \iff n + 1 \ge 400 \iff n \ge 399.$$
+Pour $n = 398$, $\dfrac{4}{399} \approx 0{,}01003 > 10^{-2}$ ; pour $n = 399$, $\dfrac{4}{400} = 10^{-2}$. Le plus petit entier est donc $n = 399$.
+
+> **Conclusion.** Le plus petit entier tel que $|u_n - \ell| \le 10^{-2}$ est $\boxed{399}$.`,
+    r`**Étape 1 — Exprimer le numérateur.**
+La somme $1 + 2 + \cdots + n$ est la somme des $n$ premiers entiers : elle vaut $\dfrac{n(n+1)}{2}$. Ainsi, pour $n \ge 1$,
+$$u_n = \dfrac{n(n+1)}{2n^2} = \dfrac{n+1}{2n} = \dfrac{1}{2} + \dfrac{1}{2n}.$$
+
+**Étape 2 — Conjecturer la limite.**
+Le terme $\dfrac{1}{2n}$ tend vers $0$ quand $n$ grandit, donc on conjecture que $\lim\limits_{n \to +\infty} u_n = \dfrac{1}{2}$. Le tableau le confirme : $u_{10} = 0{,}55$, $u_{100} = 0{,}505$ et $u_{1\,000} = 0{,}5005$ s'approchent de $0{,}5$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse : le numérateur est de l'ordre de $\dfrac{n^2}{2}$, il n'est pas négligeable devant $n^2$. B est fausse : $u_n = \dfrac{1}{2} + \dfrac{1}{2n}$ n'approche pas $1$ ; l'erreur consiste à remplacer $\dfrac{n+1}{2n}$ par $\dfrac{n}{n}$. D est fausse : la suite est décroissante et majorée par $u_1 = 1$, elle ne tend pas vers $+\infty$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Repérer les termes dominants.**
+Au numérateur $2^{n+1} + 3^n$, c'est $3^n$ qui l'emporte sur $2^{n+1}$ ; au dénominateur $3^{n+1} + 2^n$, c'est $3^{n+1}$ qui l'emporte. On divise donc numérateur et dénominateur par $3^n$ :
+$$u_n = \dfrac{2 \times \left(\dfrac{2}{3}\right)^n + 1}{3 + \left(\dfrac{2}{3}\right)^n}.$$
+
+**Étape 2 — Étudier le terme $\left(\dfrac{2}{3}\right)^n$.**
+Comme $0 < \dfrac{2}{3} < 1$, la suite $\left(\dfrac{2}{3}\right)^n$ tend vers $0$. Le numérateur s'approche donc de $0 + 1 = 1$ et le dénominateur de $3 + 0 = 3$. On conjecture ainsi que $\lim\limits_{n \to +\infty} u_n = \dfrac{1}{3}$.
+
+**Étape 3 — Vérifier avec des valeurs.**
+Le tableau donné est cohérent : $u_1 = \dfrac{7}{11} \approx 0{,}636$, $u_5 \approx 0{,}403$, $u_{10} \approx 0{,}343$ et $u_{20} \approx 0{,}3335$, de plus en plus proche de $0{,}333\ldots$
+
+> **Conclusion.** La limite conjecturée de $(u_n)$ est $\boxed{\dfrac{1}{3}}$.`,
+    r`**Étape 1 — Réécrire l'écart à $2$.**
+On a $u_n - 2 = \dfrac{3 + (-1)^n}{n}$. Selon la parité de $n$, le numérateur vaut $4$ (si $n$ est pair) ou $2$ (si $n$ est impair). Dans tous les cas,
+$$|u_n - 2| = \dfrac{3 + (-1)^n}{n} \le \dfrac{4}{n}.$$
+Comme $\dfrac{4}{n}$ tend vers $0$, on conjecture que $\lim\limits_{n \to +\infty} u_n = 2$ : la proposition A est vraie.
+
+**Étape 2 — Étudier le sens de variation et l'encadrement.**
+Calculons les premiers termes : $u_1 = 4$, $u_2 = 4$, $u_3 = \dfrac{8}{3} \approx 2{,}667$ et $u_4 = 3$. On a $u_3 < u_4$ : la suite n'est pas décroissante, donc B est fausse. De plus $3 + (-1)^n \ge 2 > 0$, donc $u_n - 2 > 0$ pour tout $n \ge 1$ : la suite est minorée par $2$, la proposition D est vraie.
+
+**Étape 3 — Vérifier le seuil de la proposition C.**
+Pour $n \ge 400$, on a $\dfrac{4}{n} \le \dfrac{4}{400} = 10^{-2}$, donc $|u_n - 2| \le 10^{-2}$ : la proposition C est vraie. Ce rang est optimal au sens où $u_{398} = 2 + \dfrac{4}{398}$ donne un écart $\dfrac{4}{398} > 10^{-2}$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La suite $(u_n)$ a pour limite $2$. », la proposition C : « Pour tout entier $n \ge 400$, on a $|u_n - 2| \le 10^{-2}$. » et la proposition D : « La suite $(u_n)$ est minorée par $2$. »`,
+    r`**Étape 1 — Conjecturer la limite $\ell$.**
+Pour $n$ grand, $\dfrac{3n}{n+2}$ se rapproche de $3$ et $\dfrac{5(-1)^n}{n+2}$ tend vers $0$ en changeant de signe. On conjecture donc que $\ell = 3$.
+
+**Étape 2 — Calculer l'écart $|u_n - 3|$.**
+$$u_n - 3 = \dfrac{3n + 5(-1)^n - 3(n+2)}{n+2} = \dfrac{5(-1)^n - 6}{n+2}.$$
+Si $n$ est pair, $5(-1)^n - 6 = 5 - 6 = -1$, donc $|u_n - 3| = \dfrac{1}{n+2}$. Si $n$ est impair, $5(-1)^n - 6 = -5 - 6 = -11$, donc $|u_n - 3| = \dfrac{11}{n+2}$.
+
+**Étape 3 — Résoudre l'inégalité selon la parité.**
+Pour $n$ pair : $\dfrac{1}{n+2} \le \dfrac{1}{100} \iff n \ge 98$. Pour $n$ impair : $\dfrac{11}{n+2} \le \dfrac{1}{100} \iff n + 2 \ge 1\,100 \iff n \ge 1\,098$, donc pour les rangs impairs à partir de $1\,099$. Le rang $1\,097$ (impair) échoue encore : $\dfrac{11}{1\,099} \approx 0{,}01001 > 10^{-2}$. À partir de $n = 1\,098$, tous les rangs conviennent : $1\,098$ est pair et les rangs impairs suivants sont au moins égaux à $1\,099$.
+
+> **Conclusion.** Le plus petit entier $n_0$ tel que $|u_n - 3| \le 10^{-2}$ pour tout $n \ge n_0$ est $\boxed{1098}$.`,
   ],
   "1re-suites-p8-s0": [
     r`**Étape 1 — Comprendre la démarche de modélisation.**

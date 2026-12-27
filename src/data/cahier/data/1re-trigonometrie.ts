@@ -290,6 +290,160 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Bilan sur les formules de symétrie`, prompt: r`Quelles égalités sont vraies pour tout réel $a$ ?`, type: "multi", options: [r`$\cos(\pi-a)=-\cos a$`, r`$\sin(\pi+a)=-\sin a$`, r`$\sin(2\pi-a)=\sin a$`, r`$\cos(-a)=\cos a$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
     { title: r`Sinus de $-\frac{11\pi}{6}$ en deux étapes`, prompt: r`Que vaut $\sin\left(-\frac{11\pi}{6}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 6 },
   ],
+  "1re-trigonometrie-longueur-arc-s0": [
+    { title: r`Longueur de l'arc intercepté par un angle de 1 radian`, prompt: r`Sur un cercle de rayon $r$, un angle au centre de $1$ radian intercepte un arc de quelle longueur ?`, type: "qcm", options: [r`$\dfrac{r}{2}$`, r`$r$`, r`$2r$`, r`$\pi r$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Convertir $\dfrac{3\pi}{4}$ radians en degrés`, prompt: r`Quelle est la mesure en degrés d'un angle de $\dfrac{3\pi}{4}$ radians ?`, type: "numeric", answer: { type: "numeric", value: 135 }, difficulty: 1 },
+    { title: r`Nommer l'unité définie par un arc de longueur égale au rayon`, prompt: r`Quelle est l'unité de mesure d'un angle définie comme la mesure de l'angle au centre qui intercepte, sur un cercle de rayon $r$, un arc de longueur égale à $r$ ? Répondre par un seul mot.`, type: "short", answer: { type: "short", accepted: ["radian", "radians", "le radian", "un radian"] }, difficulty: 1 },
+    { title: r`Valeurs remarquables : degrés et radians`, prompt: r`Parmi les égalités suivantes, lesquelles sont correctes ?`, type: "multi", options: [r`$30^\circ = \dfrac{\pi}{6}$ rad`, r`$45^\circ = \dfrac{\pi}{3}$ rad`, r`$60^\circ = \dfrac{\pi}{3}$ rad`, r`$90^\circ = \dfrac{\pi}{2}$ rad`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 1 },
+    { title: r`Convertir $\dfrac{5\pi}{12}$ radians en degrés`, prompt: r`Un angle mesure $\dfrac{5\pi}{12}$ radians. Quelle est sa mesure en degrés ?`, type: "numeric", answer: { type: "numeric", value: 75 }, difficulty: 2 },
+    { title: r`Signe d'un angle en radians et sens de rotation`, prompt: r`Le plan est orienté dans le sens trigonométrique (sens inverse des aiguilles d'une montre). Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Un angle de $-\dfrac{\pi}{3}$ radians correspond à une rotation de $60^\circ$ dans le sens des aiguilles d'une montre.`, r`Un angle de $-\dfrac{\pi}{3}$ radians correspond à une rotation de $60^\circ$ dans le sens trigonométrique.`, r`Un angle de $\dfrac{\pi}{2}$ radians correspond à une rotation de $90^\circ$ dans le sens trigonométrique.`, r`La mesure en radians d'un angle est toujours un nombre positif.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Convertir $150^\circ$ en radians`, prompt: r`Un angle mesure $150^\circ$. Quelle est sa mesure exacte en radians ?`, type: "qcm", options: [r`$\dfrac{5\pi}{6}$ rad`, r`$\dfrac{2\pi}{3}$ rad`, r`$\dfrac{3\pi}{4}$ rad`, r`$\dfrac{7\pi}{6}$ rad`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Comparer $2$ radians et $100^\circ$`, prompt: r`Vrai ou faux : un angle de $2$ radians est plus grand qu'un angle de $100^\circ$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Longueur d'un arc après triplement du rayon`, prompt: r`Sur un cercle de rayon $r$, un angle au centre de $2$ radians intercepte un arc de longueur $2r$. On remplace ce cercle par un cercle de même centre et de rayon $3r$. Quelle est la longueur de l'arc intercepté par le même angle de $2$ radians ?`, type: "qcm", options: [r`$2r$`, r`$3r$`, r`$9r$`, r`$6r$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Retrouver le rayon d'un cercle à partir d'un arc`, prompt: r`Un angle au centre de $1{,}5$ radian intercepte sur un cercle un arc de longueur $9$ cm. Quel est le rayon de ce cercle, en centimètres ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 3 },
+    { title: r`Proportionnalité entre arc, rayon et tour complet`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Un angle de $1$ radian intercepte sur un cercle de rayon $5$ cm un arc de longueur $5$ cm.`, r`Si l'on double le rayon du cercle, la longueur de l'arc intercepté par un même angle double aussi.`, r`Un tour complet correspond à un arc de longueur $2\pi r$ et à un angle de $2\pi$ radians.`, r`Un angle de $\pi$ radians correspond à un tour complet.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Convertir un angle négatif en degrés`, prompt: r`Un angle orienté mesure $-\dfrac{5\pi}{9}$ radians. Quelle est sa mesure en degrés ?`, type: "numeric", answer: { type: "numeric", value: -100 }, difficulty: 3 },
+    { title: r`Longueur d'un arc en fonction du rayon`, prompt: r`Sur un cercle de rayon $x$ (en centimètres), un angle au centre de $4$ radians intercepte un arc de longueur $\ell$ (en centimètres). Exprimer $\ell$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "4*x", variable: "x" }, difficulty: 4 },
+    { title: r`Convertir $\dfrac{13\pi}{15}$ radians en degrés`, prompt: r`À combien de degrés correspond un angle de $\dfrac{13\pi}{15}$ radians ?`, type: "qcm", options: [r`$144^\circ$`, r`$150^\circ$`, r`$156^\circ$`, r`$168^\circ$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Un angle de $3$ radians dépasse-t-il l'angle plat ?`, prompt: r`Vrai ou faux : un angle de $3$ radians est plus grand qu'un angle plat (demi-tour). Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
+    { title: r`Longueur d'un arc parcouru dans le sens horaire`, prompt: r`Un mobile décrit sur un cercle de rayon $10$ cm un arc correspondant à un angle au centre de $-\dfrac{2\pi}{5}$ radians. Quelle longueur d'arc, en centimètres, a-t-il parcourue ? Donner la valeur arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 12.57, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Distance entre deux villes sur un même méridien`, prompt: r`On assimile la Terre à une sphère de rayon $6\,400$ km. Deux villes situées sur un même méridien sont séparées par un angle au centre de $15^\circ$. Quelle distance, arrondie au kilomètre, sépare ces deux villes le long du méridien ?`, type: "numeric", answer: { type: "numeric", value: 1676, tolerance: 0.5 }, difficulty: 5 },
+    { title: r`Plus petit entier de radians dépassant deux tours`, prompt: r`Quel est le plus petit entier naturel $n$ tel qu'un angle de $n$ radians soit strictement plus grand que deux tours complets ?`, type: "qcm", options: [r`$6$`, r`$7$`, r`$12$`, r`$13$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Angle orienté total après deux déplacements sur un cercle`, prompt: r`Un mobile se déplace sur un cercle de rayon $6$ cm. Il parcourt d'abord un arc de longueur $3\pi$ cm dans le sens trigonométrique, puis un arc de longueur $6\pi$ cm dans le sens inverse. Quelle est la mesure en degrés de l'angle orienté total décrit par le mobile ?`, type: "numeric", answer: { type: "numeric", value: -90 }, difficulty: 6 },
+    { title: r`Analyser un angle de $-\dfrac{3\pi}{5}$ radians sur un cercle`, prompt: r`Un cercle a pour rayon $10$ cm. Un angle au centre de $-\dfrac{3\pi}{5}$ radians y intercepte un arc. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`L'angle mesure $-108^\circ$.`, r`L'arc est parcouru dans le sens trigonométrique.`, r`La longueur de l'arc est $6\pi$ cm.`, r`La longueur de l'arc est $10\pi$ cm.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
+  ],
+  "1re-trigonometrie-longueur-arc-s1": [
+    { title: r`Longueur d'un arc sur un cercle de rayon 6 cm`, prompt: r`Un cercle a pour rayon $r = 6$ cm. Un angle au centre de mesure $\theta = \dfrac{\pi}{4}$ rad intercepte un arc. Quelle est la longueur exacte de cet arc ?`, type: "qcm", options: [r`$\dfrac{3\pi}{4}$ cm`, r`$\dfrac{\pi}{24}$ cm`, r`$\dfrac{3\pi}{2}$ cm`, r`$24\pi$ cm`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Angle au centre associé à un arc de longueur 15 cm`, prompt: r`Sur un cercle de rayon $r = 6$ cm, un arc a pour longueur $L = 15$ cm. Quelle est la mesure $\theta$ de l'angle au centre qui intercepte cet arc, en radians ?`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 1 },
+    { title: r`Vérifier une longueur d'arc sur un cercle de rayon 7 cm`, prompt: r`Sur un cercle de rayon $7$ cm, un angle au centre de $2$ radians intercepte-t-il un arc de longueur $14$ cm ? Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Longueur d'un arc pour un angle de 1,6 radian`, prompt: r`Un arc de cercle est tracé sur un cercle de rayon $r = 4{,}5$ cm et est intercepté par un angle au centre de $\theta = 1{,}6$ rad. Quelle est la longueur de cet arc ?`, type: "qcm", options: [r`$2{,}8125$ cm`, r`$6{,}1$ cm`, r`$0{,}72$ cm`, r`$7{,}2$ cm`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Arc intercepté par un angle de 40 degrés`, prompt: r`Un cercle a pour rayon $r = 9$ cm. Un angle au centre de mesure $40^\circ$ intercepte un arc. Quelle est la longueur exacte de cet arc ?`, type: "qcm", options: [r`$\dfrac{2\pi}{9}$ cm`, r`$2\pi$ cm`, r`$\pi$ cm`, r`$18\pi$ cm`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Rayon d'un cercle connaissant un arc et son angle`, prompt: r`Un arc de longueur $L = 8\pi$ cm est intercepté par un angle au centre de mesure $\theta = \dfrac{2\pi}{3}$ rad. Quel est le rayon $r$ du cercle, en centimètres ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 2 },
+    { title: r`Proportionnalité entre angle, rayon et longueur d'arc`, prompt: r`Parmi les affirmations suivantes sur la longueur $L$ d'un arc de cercle de rayon $r$ intercepté par un angle au centre de mesure $\theta$ radians, lesquelles sont vraies ?`, type: "multi", options: [r`Si l'on double la mesure $\theta$ de l'angle sans changer le rayon, la longueur de l'arc double.`, r`Si l'on double le rayon sans changer l'angle, la longueur de l'arc est multipliée par $4$.`, r`À angle au centre fixé, la longueur de l'arc est proportionnelle au rayon du cercle.`, r`Pour $\theta = 2\pi$ radians, la formule $L = r\theta$ redonne la longueur $2\pi r$ d'un tour complet.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Arc de méridien terrestre pour un angle de 3 degrés`, prompt: r`On assimile la Terre à une sphère de rayon $R = 6\,400$ km. Quelle est la longueur, arrondie au kilomètre, d'un arc de méridien correspondant à un angle au centre de $3^\circ$ ?`, type: "numeric", answer: { type: "numeric", value: 335, tolerance: 0.5 }, difficulty: 2 },
+    { title: r`Arc parcouru par la grande aiguille d'une horloge`, prompt: r`La grande aiguille d'une horloge mesure $12$ cm. Entre $12$ h $00$ et $12$ h $20$, son extrémité décrit un arc de cercle. Quelle est la longueur exacte de cet arc ?`, type: "qcm", options: [r`$4\pi$ cm`, r`$6\pi$ cm`, r`$12\pi$ cm`, r`$8\pi$ cm`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Angle au centre en degrés pour un arc de 10 cm`, prompt: r`Un arc de longueur $L = 10$ cm est tracé sur un cercle de rayon $r = 8$ cm. Quelle est la mesure en degrés de l'angle au centre correspondant, arrondie au dixième ?`, type: "numeric", answer: { type: "numeric", value: 71.6, tolerance: 0.05 }, difficulty: 3 },
+    { title: r`Distance parcourue par une roue de 30 cm de rayon`, prompt: r`Une roue de rayon $30$ cm roule sans glisser sur le sol. Elle effectue $5$ tours complets. Quelle distance, arrondie au centimètre, a parcouru le centre de la roue ?`, type: "numeric", answer: { type: "numeric", value: 942, tolerance: 0.5 }, difficulty: 3 },
+    { title: r`Longueur d'arc sur un cercle de rayon x pour un angle fixé`, prompt: r`Sur un cercle de rayon $5$ cm, un arc de longueur $7$ cm est intercepté par un angle au centre $\theta$. Exprimer, en fonction de $x$ (avec $x > 0$, en cm), la longueur $L(x)$ de l'arc intercepté par le même angle $\theta$ sur un cercle de rayon $x$ cm.`, type: "expression", answer: { type: "expression", expected: "7*x/5", variable: "x" }, difficulty: 3 },
+    { title: r`Comparaison de quatre longueurs d'arc`, prompt: r`On considère quatre arcs de cercles : l'arc rouge a pour rayon $6$ cm et pour angle au centre $\dfrac{3\pi}{4}$ rad ; l'arc bleu a pour rayon $10$ cm et pour angle $1{,}4$ rad ; l'arc vert a pour rayon $6{,}5$ cm et pour angle $120^\circ$ ; l'arc jaune a pour rayon $8$ cm et pour angle $90^\circ$. Quel est l'arc le plus long ?`, type: "qcm", options: [r`l'arc rouge`, r`l'arc bleu`, r`l'arc vert`, r`l'arc jaune`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Analyser un arc de 72 degrés sur un cercle de rayon 10 cm`, prompt: r`Sur un cercle de rayon $r = 10$ cm, on considère un arc intercepté par un angle au centre de $72^\circ$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La mesure de l'angle au centre est $\frac{2\pi}{5}$ rad.`, r`La longueur de l'arc est $4\pi$ cm.`, r`Si l'on double le rayon et si l'on divise l'angle par deux, la longueur de l'arc est divisée par deux.`, r`Pour obtenir un arc de longueur $5\pi$ cm sur ce même cercle, il faut un angle au centre de $90^\circ$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Variation d'une longueur d'arc en pourcentage`, prompt: r`Sur un cercle de rayon $r$, un arc est intercepté par un angle au centre de $\theta$ radians. On augmente la mesure $\theta$ de $20\,\%$ et on diminue le rayon $r$ de $20\,\%$. Quel est le pourcentage de variation de la longueur de l'arc (négatif en cas de baisse) ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 4 },
+    { title: r`Angle au centre en radians en fonction du rayon`, prompt: r`Un arc de longueur $30$ cm est tracé sur un cercle de rayon $2x + 3$ cm, avec $x > 0$. Exprimer, en fonction de $x$, la mesure en radians $\theta(x)$ de l'angle au centre qui intercepte cet arc.`, type: "expression", answer: { type: "expression", expected: "30/(2*x+3)", variable: "x" }, difficulty: 4 },
+    { title: r`Deux cercles concentriques et deux arcs de 10 cm et 15 cm`, prompt: r`Deux cercles concentriques ont des rayons qui diffèrent de $4$ cm. Une demi-droite issue du centre commun coupe le petit cercle en $A$ et le grand cercle en $B$ ; une seconde demi-droite issue du même centre les coupe en $A'$ et $B'$. L'arc $AA'$ du petit cercle mesure $10$ cm et l'arc $BB'$ du grand cercle mesure $15$ cm. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le rayon du petit cercle mesure $8$ cm.`, r`Le rayon du grand cercle mesure $14$ cm.`, r`L'angle au centre mesure $1{,}25$ rad.`, r`L'angle au centre mesure $2$ rad.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 5 },
+    { title: r`Deux roues dentées en contact`, prompt: r`Deux roues dentées sont en contact : la grande roue a un rayon de $12$ cm et la petite roue un rayon de $8$ cm. Lorsque les roues tournent sans glisser l'une sur l'autre, un point de la circonférence de la grande roue parcourt un arc de même longueur qu'un point de la circonférence de la petite roue. La grande roue effectue $5$ tours complets. Combien de tours la petite roue effectue-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 7.5 }, difficulty: 5 },
+    { title: r`Distance entre deux villes situées sur un même méridien`, prompt: r`On assimile la Terre à une sphère de rayon $R = 6\,371$ km. Deux villes sont situées sur le même méridien : la première a pour latitude $50{,}0^\circ$ Nord et la seconde $41{,}5^\circ$ Nord. Quelle est la distance entre ces deux villes le long du méridien, arrondie au kilomètre ?`, type: "numeric", answer: { type: "numeric", value: 945, tolerance: 0.5 }, difficulty: 6 },
+    { title: r`Longueur d'un tour de piste d'athlétisme`, prompt: r`Une piste d'athlétisme est constituée de deux lignes droites de $84{,}39$ m chacune et de deux demi-cercles de rayon $36{,}8$ m. Dans le couloir extérieur, le rayon des demi-cercles augmente de $1{,}1$ m, tandis que les lignes droites sont inchangées. De quelle longueur, arrondie au centimètre, un tour du couloir extérieur dépasse-t-il un tour du couloir intérieur ?`, type: "numeric", answer: { type: "numeric", value: 6.91, tolerance: 0.005 }, difficulty: 6 },
+  ],
+  "1re-trigonometrie-longueur-arc-s2": [
+    { title: r`Périmètre d'un secteur de rayon 9 cm`, prompt: r`Un secteur angulaire a pour rayon $9$ cm et pour angle au centre $1{,}5$ radian. Calculer son périmètre en cm.`, type: "numeric", answer: { type: "numeric", value: 31.5 }, difficulty: 1 },
+    { title: r`Aire d'un secteur de rayon 2 cm`, prompt: r`Un secteur angulaire a pour rayon $2$ cm et pour angle au centre $\frac{3\pi}{4}$ radians. Quelle est son aire en cm$^2$ ?`, type: "qcm", options: [r`$3\pi$`, r`$\frac{3\pi}{4}$`, r`$\frac{3\pi}{2}$`, r`$6\pi$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Angle au centre connaissant le périmètre`, prompt: r`Un secteur angulaire a pour rayon $5$ cm et pour périmètre $12$ cm. Quelle est la mesure de son angle au centre, en radians ?`, type: "numeric", answer: { type: "numeric", value: 0.4 }, difficulty: 1 },
+    { title: r`Aire d'un secteur et demi-produit rayon-arc`, prompt: r`Vrai ou faux : pour un secteur angulaire de rayon $r$ et de longueur d'arc $L$, son aire $\mathcal{A}$ vérifie $\mathcal{A}=\frac{1}{2}rL$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Aire d'un secteur de 120 degrés`, prompt: r`Un secteur angulaire a pour rayon $9$ cm et pour angle au centre $120^\circ$. Calculer son aire en cm$^2$, arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 84.82, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Angle au centre connaissant l'aire`, prompt: r`Un secteur angulaire a pour aire $12$ cm$^2$ et pour rayon $4$ cm. Quelle est la mesure de son angle au centre, en radians ?`, type: "qcm", options: [r`$1{,}5$ rad`, r`$0{,}75$ rad`, r`$6$ rad`, r`$0{,}375$ rad`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Aire exprimée en fonction du rayon`, prompt: r`Un secteur angulaire a pour longueur d'arc $6$ cm. On note $x$ la longueur de son rayon en cm. Exprimer l'aire $\mathcal{A}$ de ce secteur, en cm$^2$, en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "3*x", variable: "x" }, difficulty: 2 },
+    { title: r`Formules du périmètre et de l'aire`, prompt: r`Un secteur angulaire a pour rayon $r>0$ et pour angle au centre $\theta$ radians ($0<\theta\le 2\pi$) ; son arc mesure $L=r\theta$. Parmi les affirmations suivantes, lesquelles sont exactes ?`, type: "multi", options: [r`$\mathcal{P}=r(\theta+2)$`, r`$\mathcal{A}=r^2\theta$`, r`$\mathcal{A}=\dfrac{1}{2}rL$`, r`$\mathcal{P}=r\theta+r$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Aire d'un secteur dont on connaît le périmètre`, prompt: r`Un secteur angulaire a pour périmètre $15$ cm et pour angle au centre $1$ radian. Calculer son aire en cm$^2$.`, type: "numeric", answer: { type: "numeric", value: 12.5 }, difficulty: 3 },
+    { title: r`Périmètre égal au double de l'arc`, prompt: r`Un secteur angulaire a un périmètre égal au double de la longueur de son arc. Quelle est la mesure de son angle au centre, en radians ?`, type: "qcm", options: [r`$0{,}5$ rad`, r`$1$ rad`, r`$\pi$ rad`, r`$2$ rad`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Aire en fonction du rayon à périmètre fixé`, prompt: r`Un secteur angulaire a pour périmètre $28$ cm. On note $x$ la longueur de son rayon en cm. Exprimer l'aire $\mathcal{A}$ de ce secteur, en cm$^2$, en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "14*x-x^2", variable: "x" }, difficulty: 3 },
+    { title: r`Effet d'un doublement du rayon`, prompt: r`On double le rayon d'un secteur angulaire et on divise son angle au centre par deux. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La longueur de son arc est inchangée.`, r`Son aire est doublée.`, r`Son aire est inchangée.`, r`Son périmètre est inchangé.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Aire maximale d'un secteur de périmètre 24 cm`, prompt: r`On considère tous les secteurs angulaires de périmètre $24$ cm. Quelle est la plus grande aire possible d'un tel secteur, en cm$^2$ ?`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 4 },
+    { title: r`Deux secteurs possibles pour une même aire`, prompt: r`Un secteur angulaire a pour aire $30$ cm$^2$ et pour périmètre $22$ cm. Quelle est la plus grande valeur possible de son angle au centre, en radians ?`, type: "numeric", answer: { type: "numeric", value: 2.4 }, difficulty: 4 },
+    { title: r`Aire en fonction de l'angle à périmètre fixé`, prompt: r`Un secteur angulaire a pour périmètre $18$ cm. On note $x$ la mesure en radians de son angle au centre ($x>0$). Exprimer l'aire $\mathcal{A}$ de ce secteur, en cm$^2$, en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "162*x/(x+2)^2", variable: "x" }, difficulty: 4 },
+    { title: r`Secteur de périmètre égal à la moitié de celui du disque`, prompt: r`Dans un disque de rayon $10$ cm, on découpe un secteur angulaire dont le périmètre est égal à la moitié du périmètre du disque. Calculer l'aire de ce secteur, en cm$^2$, arrondie à l'unité.`, type: "numeric", answer: { type: "numeric", value: 57, tolerance: 0.5 }, difficulty: 4 },
+    { title: r`Périmètre minimal d'un secteur d'aire donnée`, prompt: r`Un secteur angulaire a pour aire $8$ cm$^2$. On note $r>0$ son rayon en cm et $\theta$ son angle au centre en radians. Donner la valeur exacte du périmètre minimal que peut avoir un tel secteur, en cm.`, type: "expression", answer: { type: "expression", expected: "8*sqrt(2)", variable: "x" }, difficulty: 5 },
+    { title: r`Deux secteurs de même aire et de même périmètre`, prompt: r`Deux secteurs angulaires de rayons respectifs $r$ et $R$ (avec $r\neq R$) et d'angles au centre respectifs $\theta$ et $\varphi$ (en radians) ont la même aire et le même périmètre. Montrer que le produit $\theta\varphi$ est constant et donner sa valeur.`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 5 },
+    { title: r`Aire d'une portion de couronne`, prompt: r`Deux cercles concentriques ont pour rayons $4$ cm et $10$ cm. Un angle au centre de $72^\circ$ délimite, entre ces deux cercles, une portion de couronne. Calculer l'aire de cette portion, en cm$^2$, arrondie à l'unité.`, type: "numeric", answer: { type: "numeric", value: 53, tolerance: 0.5 }, difficulty: 6 },
+    { title: r`Comparer deux secteurs de même périmètre`, prompt: r`Deux secteurs angulaires ont pour périmètre $30$ cm. Le premier est un demi-disque (angle au centre $\pi$ radians) ; le second a pour angle au centre $1$ radian. Calculer la différence entre l'aire du premier secteur et celle du second, en cm$^2$, arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 3.48, tolerance: 0.005 }, difficulty: 6 },
+  ],
+  "1re-trigonometrie-triangle-rectangle-s0": [
+    { title: r`Cosinus de l'angle $\widehat{ABC}$`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $AB = 8$, $AC = 6$ et $BC = 10$. Que vaut $\cos\widehat{ABC}$ ?`, type: "qcm", options: [r`$0{,}8$`, r`$0{,}6$`, r`$0{,}75$`, r`$1{,}25$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Tangente de l'angle $\widehat{KLM}$`, prompt: r`$KLM$ est un triangle rectangle en $K$ tel que $KL = 8$, $KM = 15$ et $LM = 17$. Calculer la valeur exacte de $\tan\widehat{KLM}$.`, type: "numeric", answer: { type: "numeric", value: 1.875 }, difficulty: 1 },
+    { title: r`Nom du rapport opposé sur hypoténuse`, prompt: r`Dans un triangle rectangle, le rapport $\dfrac{\text{côté opposé}}{\text{hypoténuse}}$ est la définition de quelle fonction trigonométrique ? Répondre par un seul mot.`, type: "short", answer: { type: "short", accepted: ["sinus", "sin", "le sinus"] }, difficulty: 1 },
+    { title: r`Hypoténuse, côté adjacent et côté opposé`, prompt: r`$ABC$ est un triangle rectangle en $A$ et $\theta = \widehat{ABC}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$[BC]$ est l'hypoténuse du triangle.`, r`$[BA]$ est le côté adjacent à l'angle $\theta$.`, r`$[BC]$ est le côté opposé à l'angle $\theta$.`, r`$[AC]$ est le côté adjacent à l'angle $\theta$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 1 },
+    { title: r`Sinus d'un angle aigu connaissant son cosinus`, prompt: r`$\theta$ est un angle aigu tel que $\cos\theta = 0{,}6$. Que vaut $\sin\theta$ ?`, type: "qcm", options: [r`$0{,}4$`, r`$0{,}8$`, r`$-0{,}8$`, r`$0{,}64$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Tangente déduite du sinus`, prompt: r`$\theta$ est un angle aigu tel que $\sin\theta = \dfrac{5}{13}$. Calculer la valeur exacte de $\tan\theta$.`, type: "numeric", answer: { type: "numeric", value: 0.4166666666666667 }, difficulty: 2 },
+    { title: r`Longueur $AC$ exprimée en fonction de $x$`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $AB = 3x$ et $BC = 5x$, où $x$ est un réel strictement positif. Exprimer la longueur $AC$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "4*x", variable: "x" }, difficulty: 2 },
+    { title: r`Hypoténuse connaissant le sinus`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $AC = 9$ et $\sin\widehat{ABC} = \dfrac{3}{4}$. Calculer la longueur $BC$.`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 2 },
+    { title: r`Pourquoi le cosinus ne dépend pas du triangle`, prompt: r`Pour un angle aigu $\theta$ donné, la valeur de $\cos\theta$ est la même dans tous les triangles rectangles ayant cet angle $\theta$. Pourquoi ?`, type: "qcm", options: [r`Parce que tous les triangles rectangles ont la même hypoténuse.`, r`Parce que le théorème de Pythagore donne $BA = AC$ dans tout triangle rectangle.`, r`Parce que le cosinus d'un angle aigu est toujours le même nombre, quel que soit l'angle.`, r`Parce que deux triangles rectangles ayant le même angle aigu $\theta$ sont semblables, donc leurs côtés homologues sont proportionnels : les rapports restent inchangés.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Projection du côté $AB$ sur l'hypoténuse`, prompt: r`$ABC$ est un triangle rectangle en $A$ avec $AB = 6$ et $AC = 8$. Le point $H$ est le pied de la hauteur issue de $A$ sur le segment $[BC]$. Calculer la longueur $BH$.`, type: "numeric", answer: { type: "numeric", value: 3.6 }, difficulty: 3 },
+    { title: r`Propriétés du cosinus, du sinus et de la tangente`, prompt: r`Pour un angle aigu $\theta$, parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$0 < \cos\theta < 1$ et $0 < \sin\theta < 1$`, r`$\cos^2\theta + \sin^2\theta = 1$`, r`$\tan\theta = \dfrac{\sin\theta}{\cos\theta}$`, r`$\cos\theta + \sin\theta = 1$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Aire d'un triangle rectangle connaissant un cosinus`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $BC = 30$ et $\cos\widehat{ABC} = \dfrac{3}{5}$. Calculer l'aire du triangle $ABC$.`, type: "numeric", answer: { type: "numeric", value: 216 }, difficulty: 3 },
+    { title: r`Cosinus d'un angle dont la tangente vaut 2`, prompt: r`$\theta$ est un angle aigu tel que $\tan\theta = 2$. Que vaut $\cos\theta$ ?`, type: "qcm", options: [r`$\dfrac{1}{2}$`, r`$\dfrac{2}{\sqrt{5}}$`, r`$\dfrac{\sqrt{5}}{5}$`, r`$\dfrac{\sqrt{5}}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Hauteur et segments de l'hypoténuse`, prompt: r`$ABC$ est un triangle rectangle en $A$. Le point $H$ est le pied de la hauteur issue de $A$ sur $[BC]$, avec $BH = 4$ et $CH = 9$. Calculer $\tan\widehat{ABC}$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 4 },
+    { title: r`Vraies ou fausses affirmations sur un angle aigu`, prompt: r`$\theta$ désigne un angle aigu. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\tan\theta$ peut être supérieur à $1$.`, r`$\cos\theta$ peut être supérieur à $1$.`, r`$(\cos\theta + \sin\theta)^2 = 1 + 2\sin\theta\cos\theta$.`, r`$\cos^2\theta - \sin^2\theta = 1$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Sinus d'un angle avec un côté variable`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $BC = 10$ et $AB = x$, où $x$ est un réel vérifiant $0 < x < 10$. Exprimer $\sin\widehat{ABC}$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "sqrt(100-x^2)/10", variable: "x" }, difficulty: 4 },
+    { title: r`Cosinus au carré en fonction de la tangente`, prompt: r`$\theta$ est un angle aigu tel que $\tan\theta = x$, où $x$ est un réel strictement positif. Exprimer $\cos^2\theta$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "1/(1+x^2)", variable: "x" }, difficulty: 5 },
+    { title: r`Produit du cosinus et du sinus connaissant leur somme`, prompt: r`$\theta$ est un angle aigu tel que $\cos\theta + \sin\theta = \dfrac{7}{5}$. Calculer $\cos\theta \times \sin\theta$.`, type: "numeric", answer: { type: "numeric", value: 0.48 }, difficulty: 5 },
+    { title: r`Identités trigonométriques dérivées`, prompt: r`Pour un angle aigu $\theta$, parmi les égalités suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\sin^2\theta = 1 - \cos^2\theta$`, r`$\tan\theta \times \cos\theta = \sin\theta$`, r`$\dfrac{1}{\cos^2\theta} = 1 + \tan^2\theta$`, r`$\cos^2\theta = 1 + \sin^2\theta$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Hauteur d'un triangle rectangle 3-4-5`, prompt: r`$ABC$ est un triangle rectangle en $A$ avec $AB = 4$ et $AC = 3$. Le point $H$ est le pied de la hauteur issue de $A$ sur $[BC]$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$\cos\widehat{ABC} = \dfrac{3}{4}$`, r`$\sin\widehat{ABC} = \dfrac{4}{5}$`, r`$AH = \dfrac{12}{5}$`, r`$BH = \dfrac{9}{5}$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+  ],
+  "1re-trigonometrie-triangle-rectangle-s1": [
+    { title: r`Lecture des longueurs sur le cercle trigonométrique`, prompt: r`Dans un repère orthonormé, $M$ est le point du cercle trigonométrique tel que l'angle $\widehat{IOM}$ mesure $\theta$ radians, avec $0 < \theta < \frac{\pi}{2}$. Le point $H$ est le projeté orthogonal de $M$ sur la droite $(OI)$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$OH = \sin\theta$ et $HM = \cos\theta$`, r`$OH = \cos\theta$ et $HM = \sin\theta$`, r`$OH = \tan\theta$ et $HM = 1$`, r`$OH = \cos\theta$ et $HM = \tan\theta$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Côté adjacent et cosinus dans un triangle rectangle`, prompt: r`Le triangle $KLM$ est rectangle en $L$ et son hypoténuse mesure $KM = 14$ cm. L'angle $\widehat{KML}$ mesure $\frac{\pi}{3}$ radians. Calculer la longueur $LM$, en centimètres.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 1 },
+    { title: r`Réglage de la calculatrice pour un angle en degrés`, prompt: r`Pour obtenir la valeur de $\cos(30^\circ)$ à la calculatrice, dans quel mode faut-il la régler ?`, type: "qcm", options: [r`En mode radians, car le cosinus se calcule toujours en radians.`, r`En mode radians, puis convertir le résultat en degrés.`, r`Dans n'importe quel mode, le résultat est le même.`, r`En mode degrés, car l'angle est donné en degrés.`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Valeur de sinus de pi sur trois`, prompt: r`Donner la valeur de $\sin\frac{\pi}{3}$ (la valeur exacte est attendue, un arrondi au millième est aussi accepté).`, type: "numeric", answer: { type: "numeric", value: 0.8660254037844386, tolerance: 0.0005 }, difficulty: 1 },
+    { title: r`Aire d'un triangle rectangle avec un angle de pi sur quatre`, prompt: r`Le triangle $ABC$ est rectangle en $A$. Son hypoténuse mesure $BC = 10$ cm et l'angle $\widehat{ABC}$ mesure $\frac{\pi}{4}$ radians. Calculer l'aire du triangle $ABC$, en cm².`, type: "numeric", answer: { type: "numeric", value: 25 }, difficulty: 2 },
+    { title: r`Égalités trigonométriques vraies pour un angle aigu`, prompt: r`Soit $\theta$ un angle aigu, c'est-à-dire $0 < \theta < \frac{\pi}{2}$. Parmi les égalités suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\cos\left(\frac{\pi}{2} - \theta\right) = \sin\theta$`, r`$\sin\left(\frac{\pi}{2} - \theta\right) = \sin\theta$`, r`$\tan\theta = \dfrac{\sin\theta}{\cos\theta}$`, r`$\cos^2\theta + \sin^2\theta = 1$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Calcul d'une expression avec les valeurs remarquables`, prompt: r`Calculer la valeur exacte de $A = \tan\frac{\pi}{4} + \cos\frac{\pi}{6} \times \sin\frac{\pi}{3}$.`, type: "numeric", answer: { type: "numeric", value: 1.75 }, difficulty: 2 },
+    { title: r`Hauteur d'un triangle équilatéral de côté six`, prompt: r`Un triangle équilatéral a pour côté $6$ cm. Quelle est la longueur de l'une de ses hauteurs ?`, type: "qcm", options: [r`$3$ cm`, r`$3\sqrt{3}$ cm`, r`$6\sqrt{3}$ cm`, r`$3\sqrt{2}$ cm`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Vrai ou faux : comparaison de cosinus et de sinus`, prompt: r`Vrai ou faux ? Pour tout réel $\theta$ tel que $0 < \theta < \frac{\pi}{2}$, on a $\cos\theta < \sin\theta$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Aire du triangle formé sur le cercle trigonométrique`, prompt: r`Dans un repère orthonormé, $M$ est le point du cercle trigonométrique associé à l'angle $\theta = \frac{\pi}{3}$ et $H$ est le projeté orthogonal de $M$ sur la droite $(OI)$. Calculer l'aire du triangle $OIM$, arrondie au millième.`, type: "numeric", answer: { type: "numeric", value: 0.433, tolerance: 0.0005 }, difficulty: 3 },
+    { title: r`Côté opposé exprimé en fonction d'une longueur x`, prompt: r`Le triangle $ABC$ est rectangle en $B$ et l'angle $\widehat{BAC}$ mesure $\frac{\pi}{3}$ radians. On note $AB = x$. Exprimer la longueur $BC$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*sqrt(3)", variable: "x" }, difficulty: 3 },
+    { title: r`Retrouver un angle à partir du quotient opposé sur adjacent`, prompt: r`Dans un triangle rectangle, un angle aigu $\theta$ a pour côté opposé $3$ cm et pour côté adjacent $3\sqrt{3}$ cm. Quelle est la valeur de $\theta$ ?`, type: "qcm", options: [r`$\frac{\pi}{3}$`, r`$\frac{\pi}{2}$`, r`$\frac{\pi}{6}$`, r`$\frac{\pi}{4}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Diagonale d'un losange et angle de pi sur trois`, prompt: r`$ABCD$ est un losange de côté $5$ cm tel que l'angle $\widehat{BAD}$ mesure $\frac{\pi}{3}$ radians. Les diagonales $[AC]$ et $[BD]$ se coupent au point $O$. Calculer $AC^2$.`, type: "numeric", answer: { type: "numeric", value: 75 }, difficulty: 4 },
+    { title: r`Propriétés vraies pour tout angle aigu`, prompt: r`Soit $\theta$ un réel tel que $0 < \theta < \frac{\pi}{2}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\sin\theta < 1$`, r`$\cos\theta > 1$`, r`$\sin\theta + \cos\theta \le 1$`, r`$\tan\theta \times \cos\theta = \sin\theta$`], answer: { type: "multi", correct: [0, 3] }, difficulty: 4 },
+    { title: r`Aire d'un triangle sur le cercle avec un cosinus donné`, prompt: r`Dans un repère orthonormé, $M$ est le point du cercle trigonométrique associé à un angle $\theta \in \,]0\,;\frac{\pi}{2}[$ tel que $\cos\theta = \frac{3}{5}$. Calculer l'aire du triangle $OIM$.`, type: "numeric", answer: { type: "numeric", value: 0.4 }, difficulty: 4 },
+    { title: r`Aire d'un triangle rectangle isocèle selon son hypoténuse`, prompt: r`Le triangle $ABC$ est rectangle et isocèle en $A$. Son hypoténuse mesure $BC = x$. Exprimer l'aire du triangle $ABC$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^2/4", variable: "x" }, difficulty: 4 },
+    { title: r`Hauteur d'une tour mesurée par deux angles de visée`, prompt: r`Au pied d'une tour verticale de sommet $S$ et de base $H$, un observateur situé en un point $A$ du sol mesure l'angle $\widehat{SAH} = 60^\circ$. Il recule de $20$ m en ligne droite jusqu'à un point $B$ et mesure alors l'angle $\widehat{SBH} = 30^\circ$. Calculer la hauteur $SH$ de la tour, arrondie au dixième de mètre.`, type: "numeric", answer: { type: "numeric", value: 17.3, tolerance: 0.05 }, difficulty: 5 },
+    { title: r`Hauteur issue de l'angle droit en fonction de l'hypoténuse`, prompt: r`Le triangle $ABC$ est rectangle en $A$, son hypoténuse mesure $BC = r$ et l'angle $\widehat{ABC}$ mesure $\frac{\pi}{3}$ radians. Le point $H$ est le pied de la hauteur issue de $A$ sur la droite $(BC)$. Exprimer la longueur $AH$ en fonction de $r$.`, type: "expression", answer: { type: "expression", expected: "r*sqrt(3)/4", variable: "r" }, difficulty: 5 },
+    { title: r`Longueur d'une base dans un trapèze rectangle`, prompt: r`$ABCD$ est un trapèze tel que les angles en $A$ et en $D$ soient droits, les droites $(DC)$ et $(AB)$ étant parallèles. On donne $AB = 10$ cm, $BC = 8$ cm et l'angle $\widehat{ABC} = 60^\circ$. Calculer la longueur $DC$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 6 },
+    { title: r`Configuration dans un triangle équilatéral avec projection`, prompt: r`$ABC$ est un triangle équilatéral de côté $4$ cm. Le point $I$ est le milieu de $[BC]$ et $H$ est le projeté orthogonal de $I$ sur la droite $(AC)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$AI = 2\sqrt{3}$ cm`, r`$CH = 2$ cm`, r`$IH = \sqrt{3}$ cm`, r`$AH = 2$ cm`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
+  ],
+  "1re-trigonometrie-triangle-rectangle-s2": [
+    { title: r`Côté adjacent d'un triangle rectangle`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $BC = 10$ cm et $\widehat{ABC} = 30^\circ$. Quelle est la longueur de $BA$ ?`, type: "qcm", options: [r`$5$ cm`, r`$5\sqrt{3}$ cm`, r`$10\sqrt{3}$ cm`, r`$\frac{10\sqrt{3}}{3}$ cm`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Côté opposé calculé par le sinus`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $BC = 12$ cm et $\widehat{ABC} = 40^\circ$. Calculer la longueur $AC$, arrondie au centième de centimètre.`, type: "numeric", answer: { type: "numeric", value: 7.71, tolerance: 0.005 }, difficulty: 1 },
+    { title: r`Angle remarquable reconnu par son sinus`, prompt: r`Dans un triangle rectangle, l'hypoténuse mesure $14$ cm et le côté opposé à l'angle aigu $\theta$ mesure $7$ cm. Quelle est la mesure de l'angle $\theta$ en degrés ?`, type: "short", answer: { type: "short", accepted: ["30", "30 degres"] }, difficulty: 1 },
+    { title: r`Côté opposé obtenu par la tangente`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $AB = 4$ cm et $\widehat{ABC} = 60^\circ$. Quelle est la longueur de $AC$ ?`, type: "qcm", options: [r`$4\sqrt{3}$ cm`, r`$\frac{4\sqrt{3}}{3}$ cm`, r`$2\sqrt{3}$ cm`, r`$8$ cm`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Retrouver l'hypoténuse avec le sinus`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $AC = 6$ cm et $\widehat{ABC} = 30^\circ$. Quelle est la longueur de l'hypoténuse $BC$ ?`, type: "qcm", options: [r`$3$ cm`, r`$4\sqrt{3}$ cm`, r`$12$ cm`, r`$6\sqrt{3}$ cm`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Angle entre un câble et le sol`, prompt: r`Un mât vertical de $7$ m est maintenu par un câble tendu du sommet du mât jusqu'à un piquet planté dans le sol à $5$ m du pied du mât. Calculer la mesure de l'angle entre le câble et le sol, arrondie au centième de degré.`, type: "numeric", answer: { type: "numeric", value: 54.46, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Toutes les mesures d'un triangle rectangle`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $BC = 8$ cm et $AB = 4$ cm. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\widehat{ABC} = 60^\circ$`, r`$AC = 4\sqrt{3}$ cm`, r`$\widehat{ACB} = 30^\circ$`, r`$AC = 4$ cm`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Exprimer l'hypoténuse avec le cosinus`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $\widehat{ABC} = 40^\circ$ et $AB = 5$ cm. Quelle expression donne la longueur $BC$, en cm ?`, type: "qcm", options: [r`$\dfrac{\cos 40^\circ}{5}$`, r`$5\cos 40^\circ$`, r`$\dfrac{5}{\sin 40^\circ}$`, r`$\dfrac{5}{\cos 40^\circ}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Cosinus après calcul de l'hypoténuse`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $AB = 5$ cm et $AC = 12$ cm. Quelle est la valeur de $\cos\widehat{ABC}$ ?`, type: "qcm", options: [r`$\dfrac{5}{13}$`, r`$\dfrac{12}{13}$`, r`$\dfrac{5}{12}$`, r`$\dfrac{12}{5}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Relations toujours vraies dans un triangle rectangle`, prompt: r`$ABC$ est un triangle rectangle en $A$ et $\widehat{ABC}$ est un angle aigu. Parmi les égalités suivantes, lesquelles sont toujours vraies ?`, type: "multi", options: [r`$BC = \dfrac{AB}{\cos\widehat{ABC}}$`, r`$AC = AB\tan\widehat{ABC}$`, r`$BC = \dfrac{AC}{\cos\widehat{ABC}}$`, r`$AB = BC\sin\widehat{ABC}$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Angle remarquable reconnu par sa tangente`, prompt: r`Dans un triangle rectangle, l'angle aigu $\theta$ est tel que son côté opposé et son côté adjacent mesurent tous les deux $7$ cm. Quelle est la mesure de l'angle $\theta$ en degrés ?`, type: "short", answer: { type: "short", accepted: ["45", "45 degres", "pi/4"] }, difficulty: 3 },
+    { title: r`Longueur horizontale d'une rampe`, prompt: r`Une rampe rectiligne de $4{,}6$ m de long permet de franchir une marche de $0{,}40$ m. Elle forme avec l'horizontale un angle $\alpha$. Calculer la longueur horizontale parcourue, arrondie au centième de mètre.`, type: "numeric", answer: { type: "numeric", value: 4.58, tolerance: 0.005 }, difficulty: 3 },
+    { title: r`Triangle isocèle et angles à la base`, prompt: r`$ABC$ est un triangle isocèle en $A$ tel que $AB = AC = 10$ cm et $BC = 12$ cm. On note $H$ le milieu de $[BC]$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$AH = 8$ cm`, r`$\cos\widehat{ABC} = 0{,}8$`, r`$\widehat{ABC} \approx 53{,}1^\circ$`, r`$\sin\widehat{BAH} = 0{,}6$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Aire d'un triangle rectangle en fonction de l'angle`, prompt: r`$ABC$ est un triangle rectangle en $A$ tel que $BC = 10$ cm. On pose $x = \widehat{ABC}$ en radians, avec $0 < x < \frac{\pi}{2}$. Exprimer l'aire du triangle $ABC$, en cm², en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "50*sin(x)*cos(x)", variable: "x" }, difficulty: 4 },
+    { title: r`Produit du sinus et du cosinus connaissant la tangente`, prompt: r`Un angle aigu $\theta$ vérifie $\tan\theta = \dfrac{3}{4}$. Sans calculatrice, calculer la valeur exacte de $\sin\theta \times \cos\theta$.`, type: "numeric", answer: { type: "numeric", value: 0.48 }, difficulty: 4 },
+    { title: r`Angle au centre et corde d'un cercle`, prompt: r`Dans un cercle de centre $O$ et de rayon $5$ cm, une corde $[AB]$ mesure $8$ cm. Calculer la mesure de l'angle au centre $\widehat{AOB}$, arrondie au dixième de degré.`, type: "numeric", answer: { type: "numeric", value: 106.3, tolerance: 0.05 }, difficulty: 4 },
+    { title: r`Aire maximale d'un triangle rectangle d'hypoténuse fixée`, prompt: r`$ABC$ est un triangle rectangle en $A$ d'hypoténuse $BC = 12$ cm. On pose $x = \widehat{ABC}$ avec $0 < x < \frac{\pi}{2}$. Exprimer l'aire du triangle $ABC$, en cm², en fonction de $x$, puis déterminer l'aire maximale que peut avoir ce triangle.`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 5 },
+    { title: r`Hauteur d'une tour mesurée sous deux angles`, prompt: r`Un géomètre mesure l'angle d'élévation du sommet d'une tour verticale : depuis un point $A$ du sol, cet angle vaut $30^\circ$ ; en s'avançant de $40$ m en ligne droite vers la tour, depuis un point $B$, il vaut $45^\circ$. Calculer la hauteur de la tour, arrondie au centième de mètre.`, type: "numeric", answer: { type: "numeric", value: 54.64, tolerance: 0.005 }, difficulty: 5 },
+    { title: r`Longueur d'un côté dans un triangle non rectangle`, prompt: r`$ABC$ est un triangle tel que $AB = 8$ cm, $\widehat{ABC} = 45^\circ$ et $\widehat{ACB} = 30^\circ$. Calculer la longueur $BC$, arrondie au centième de centimètre.`, type: "numeric", answer: { type: "numeric", value: 15.45, tolerance: 0.005 }, difficulty: 6 },
+    { title: r`Dénivelé d'une route à pente de 12 pour cent`, prompt: r`Une route rectiligne a une pente de $12\,\%$ : elle monte de $12$ m pour $100$ m parcourus horizontalement. Un cycliste parcourt $2$ km sur cette route. Calculer le dénivelé positif accumulé, arrondi au mètre près.`, type: "numeric", answer: { type: "numeric", value: 238, tolerance: 0.5 }, difficulty: 6 },
+  ],
+  "1re-trigonometrie-triangle-rectangle-s3": [
+    { title: r`Définition de l'angle d'élévation`, prompt: r`Un observateur regarde le sommet d'une tour située au-dessus de lui : sa ligne de visée forme avec l'horizontale un angle aigu compris entre $0^\circ$ et $90^\circ$. Comment appelle-t-on cet angle ? Répondre par un mot.`, type: "short", answer: { type: "short", accepted: ["élévation"] }, difficulty: 1 },
+    { title: r`Hauteur d'un arbre vu sous 45 degrés`, prompt: r`Un observateur placé au sol à $15$ m du pied d'un arbre, supposé vertical, voit le sommet de l'arbre sous un angle d'élévation de $45^\circ$. Quelle est la hauteur de l'arbre ?`, type: "qcm", options: [r`$15\sqrt{3}$ m`, r`$15$ m`, r`$15\sqrt{2}$ m`, r`$7{,}5$ m`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Échelle appuyée contre un mur`, prompt: r`Une échelle de $8$ m est appuyée contre un mur vertical. Elle forme avec le sol un angle de $30^\circ$. Quelle hauteur atteint le sommet de l'échelle sur le mur, en mètres ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
+    { title: r`Propriétés utiles dans un triangle rectangle`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies pour un triangle rectangle ?`, type: "multi", options: [r`Pour un angle aigu $\theta$, on a $0 < \cos\theta < 1$.`, r`L'hypoténuse est toujours le côté le plus long du triangle.`, r`Un angle d'élévation peut mesurer plus de $90^\circ$.`, r`Pour un angle aigu $\theta$, on a $\tan\theta = \frac{\text{côté opposé}}{\text{côté adjacent}}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
+    { title: r`Hauteur d'un arbre avec la taille de l'observateur`, prompt: r`Un observateur dont les yeux sont à $1{,}60$ m du sol se place à $10$ m du pied d'un arbre vertical. Il mesure l'angle d'élévation du sommet de l'arbre : $45^\circ$. Quelle est la hauteur de l'arbre, en mètres ?`, type: "numeric", answer: { type: "numeric", value: 11.6 }, difficulty: 2 },
+    { title: r`Distance horizontale d'un avion en vol`, prompt: r`Un avion vole à $1\,200$ m d'altitude. Le pilote voit un point du sol sous un angle de dépression de $60^\circ$. Quelle est la distance horizontale entre l'avion et ce point ?`, type: "qcm", options: [r`$400\sqrt{3}$ m`, r`$600\sqrt{3}$ m`, r`$600$ m`, r`$1\,200\sqrt{3}$ m`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Angle d'inclinaison d'un toboggan`, prompt: r`Un toboggan mesure $5$ m le long de sa pente et son sommet culmine à $3$ m au-dessus du sol. Quelle est la mesure de l'angle formé par la pente avec le sol, arrondie au degré ?`, type: "qcm", options: [r`$31^\circ$`, r`$37^\circ$`, r`$53^\circ$`, r`$45^\circ$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Vérifier des affirmations sur les angles de visée`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le côté opposé à l'angle $\theta$ est l'hypoténuse du triangle.`, r`L'angle de dépression se mesure entre la verticale et la ligne de visée.`, r`Si l'hypoténuse mesure $10$ et $\theta = 30^\circ$, le côté adjacent à $\theta$ mesure $5\sqrt{3}$.`, r`Si le côté opposé à $\theta$ mesure $6$ et l'hypoténuse $12$, alors $\theta = 30^\circ$.`], answer: { type: "multi", correct: [2, 3] }, difficulty: 2 },
+    { title: r`Angle d'un hauban avec le sol`, prompt: r`Un mât vertical de $12$ m est maintenu par un hauban tendu du sommet du mât jusqu'à un point du sol situé à $5$ m du pied du mât. Quelle est la mesure de l'angle formé par le hauban avec le sol, arrondie au dixième de degré ?`, type: "numeric", answer: { type: "numeric", value: 67.4, tolerance: 0.05 }, difficulty: 3 },
+    { title: r`Distance horizontale exprimée en fonction de la hauteur`, prompt: r`Un arbre vertical mesure $x$ mètres de haut. Un observateur placé au sol, à une distance horizontale $d$ de l'arbre, voit son sommet sous un angle d'élévation de $30^\circ$. Exprimer la distance horizontale $d$, en mètres, en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "sqrt(3)*x", variable: "x" }, difficulty: 3 },
+    { title: r`Hauteur d'un pylône vue sous un angle avec la verticale`, prompt: r`Un câble de $30$ m relie le sommet d'un pylône vertical à un point du sol. Le câble forme avec la verticale du pylône un angle de $40^\circ$. Quelle est la hauteur du pylône, arrondie au dixième de mètre ?`, type: "qcm", options: [r`$19{,}3$ m`, r`$25{,}2$ m`, r`$35{,}8$ m`, r`$23{,}0$ m`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Sinus d'un angle dans un triangle 5-12-13`, prompt: r`Dans le triangle $ABC$ rectangle en $B$, on a $AC = 13$ cm et $AB = 5$ cm. Quelle est la valeur de $\sin(\widehat{ACB})$ ?`, type: "qcm", options: [r`$\dfrac{5}{13}$`, r`$\dfrac{12}{13}$`, r`$\dfrac{5}{12}$`, r`$\dfrac{12}{5}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Hauteur d'un arbre après rapprochement`, prompt: r`Un observateur voit le sommet d'un arbre vertical sous un angle d'élévation $\theta$ tel que $\tan\theta = \frac{3}{4}$. Il s'approche de $7$ m de l'arbre : l'angle d'élévation devient alors $45^\circ$. Quelle est la hauteur de l'arbre ?`, type: "qcm", options: [r`$28$ m`, r`$9{,}3$ m`, r`$21$ m`, r`$5{,}25$ m`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Hauteur d'un immeuble vue du sommet d'une tour`, prompt: r`Du sommet d'une tour de $50$ m de haut, on voit le pied d'un immeuble sous un angle de dépression de $60^\circ$ et le sommet du même immeuble sous un angle de dépression de $35^\circ$. L'immeuble et la tour sont verticaux. Quelle est la hauteur de l'immeuble, arrondie au dixième de mètre ?`, type: "numeric", answer: { type: "numeric", value: 29.8, tolerance: 0.05 }, difficulty: 4 },
+    { title: r`Pylône maintenu par deux câbles`, prompt: r`Un pylône vertical de $12$ m est maintenu par deux câbles tendus depuis son sommet jusqu'au sol, de part et d'autre du pied du pylône. Chaque câble forme avec le sol un angle de $60^\circ$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Chaque câble mesure $8\sqrt{3}$ m.`, r`Chaque câble mesure $24$ m.`, r`La distance entre les deux points d'ancrage au sol est $8\sqrt{3}$ m.`, r`L'angle entre les deux câbles, au sommet du pylône, mesure $60^\circ$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Hauteur d'une tour vue sous deux angles de dépression`, prompt: r`Du sommet $S$ d'une tour de hauteur $h$, on voit deux points $A$ et $B$ du sol, alignés avec le pied $H$ de la tour et situés du même côté de $H$. Les angles de dépression vers $A$ et vers $B$ mesurent respectivement $45^\circ$ et $30^\circ$, et $AB = 20$ m. Quelle est la hauteur $h$ de la tour, arrondie au centième de mètre ?`, type: "numeric", answer: { type: "numeric", value: 27.320508075688775, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Hauteur du socle d'une statue`, prompt: r`Un observateur, dont les yeux sont au niveau du sol, voit le bas d'une statue posée sur un socle vertical sous un angle d'élévation de $30^\circ$, et le haut de la statue sous un angle d'élévation de $60^\circ$. La statue mesure $10$ m de haut. Quelle est la hauteur du socle, en mètres ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 5 },
+    { title: r`Hauteur d'un triangle non rectangle`, prompt: r`Soit $ABC$ un triangle tel que $AB = 10$ cm, $\widehat{BAC} = 30^\circ$ et $\widehat{ABC} = 45^\circ$. Soit $H$ le pied de la hauteur issue de $C$ dans le triangle $ABC$. Calculer la longueur $CH$, arrondie au centième de centimètre.`, type: "numeric", answer: { type: "numeric", value: 3.66, tolerance: 0.005 }, difficulty: 5 },
+    { title: r`Distance entre deux bornes vues par un drone`, prompt: r`Un drone vole à altitude constante, à $120$ m au-dessus d'un terrain horizontal. Il vise deux bornes $A$ et $B$ situées au sol, de part et d'autre de la verticale du drone. Les angles de dépression mesurés vers $A$ et vers $B$ sont respectivement $35^\circ$ et $50^\circ$. Quelle est la distance $AB$ entre les deux bornes, arrondie au mètre ?`, type: "numeric", answer: { type: "numeric", value: 272, tolerance: 0.5 }, difficulty: 6 },
+    { title: r`Hauteur d'un arbre mesurée en reculant`, prompt: r`Un observateur dont les yeux sont à $1{,}65$ m du sol mesure l'angle d'élévation du sommet d'un arbre vertical : $42^\circ$. Il recule de $10$ m en s'éloignant de l'arbre et mesure alors un angle d'élévation de $32^\circ$. Quelle est la hauteur de l'arbre, arrondie au dixième de mètre ?`, type: "numeric", answer: { type: "numeric", value: 22.1, tolerance: 0.05 }, difficulty: 6 },
+  ],
   "1re-trigonometrie-p8-s0": [
     { title: r`Conversion de 60 degrés en radians`, prompt: r`À combien de radians correspond un angle de $60^\circ$ ?`, type: "qcm", options: [r`$\frac{\pi}{3}$`, r`$\frac{\pi}{6}$`, r`$\frac{\pi}{2}$`, r`$60\pi$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Coefficient de conversion degrés-radians`, prompt: r`Dans la conversion $x^\circ=\frac{\pi x}{180}$, par quel nombre faut-il diviser $\pi x$ ?`, type: "numeric", answer: { type: "numeric", value: 180 }, difficulty: 1 },
@@ -3210,6 +3364,1759 @@ On obtient
 $$\sin\left(-\frac{11\pi}{6}\right)=-\left(-\frac{1}{2}\right)=\frac{1}{2}=0{,}5.$$
 
 > **Conclusion.** $\sin\left(-\frac{11\pi}{6}\right)=\frac{1}{2}=\boxed{0.5}$.`,
+  ],
+  "1re-trigonometrie-longueur-arc-s0": [
+    r`**Étape 1 — Appliquer la définition du radian.**
+Par définition, un angle au centre de $1$ radian intercepte, sur un cercle de rayon $r$, un arc de longueur égale au rayon, soit $r$. La proposition B est donc la bonne.
+
+**Étape 2 — Écarter les autres propositions.**
+Un arc de longueur $\dfrac{r}{2}$ correspondrait à un angle de $\dfrac{1}{2}$ radian (A). Un arc de longueur $2r$ correspondrait à un angle de $2$ radians (C). Un arc de longueur $\pi r$ est un demi-cercle, intercepté par un angle de $\pi$ radians, pas de $1$ radian (D).
+
+> **Conclusion.** La bonne réponse est la proposition B : « $r$ ».`,
+    r`**Étape 1 — Écrire la formule de conversion.**
+Pour passer des radians aux degrés, on multiplie par $\dfrac{180}{\pi}$ :
+$$\theta_{\text{deg}} = \frac{180}{\pi}\,\theta_{\text{rad}}.$$
+
+**Étape 2 — Remplacer $\theta_{\text{rad}}$ par $\dfrac{3\pi}{4}$.**
+$$\theta_{\text{deg}} = \frac{180}{\pi}\times\frac{3\pi}{4} = \frac{180\times 3}{4} = \frac{540}{4} = 135.$$
+Les $\pi$ se simplifient.
+
+**Étape 3 — Vérifier.**
+Réciproquement, $135^\circ$ correspond à $135\times\dfrac{\pi}{180} = \dfrac{3\pi}{4}$ radians, ce qui confirme le résultat.
+
+> **Conclusion.** La mesure en degrés est $\boxed{135}$ degrés.`,
+    r`**Étape 1 — Reconnaître la définition.**
+Le radian est la mesure d'un angle au centre qui intercepte, sur un cercle de rayon $r$, un arc de longueur égale au rayon $r$. Cette définition ne dépend pas du cercle choisi : si l'on double le rayon, la longueur interceptée double aussi.
+
+**Étape 2 — Écarter l'autre unité usuelle.**
+Le degré correspond à un partage du tour complet en $360$ parts égales : sa définition ne fait pas intervenir la longueur d'un arc. L'unité demandée est donc le radian.
+
+> **Conclusion.** L'unité de mesure est le « radian ».`,
+    r`**Étape 1 — Rappeler la formule de conversion.**
+Pour convertir des degrés en radians, on multiplie par $\dfrac{\pi}{180}$ :
+$$\theta_{\text{rad}} = \frac{\pi}{180}\,\theta_{\text{deg}}.$$
+
+**Étape 2 — Vérifier chaque égalité.**
+- A : $30^\circ$ donne $30\times\dfrac{\pi}{180} = \dfrac{\pi}{6}$ rad : égalité correcte.
+- B : $45^\circ$ donne $45\times\dfrac{\pi}{180} = \dfrac{\pi}{4}$ rad, et non $\dfrac{\pi}{3}$ rad : B est fausse.
+- C : $60^\circ$ donne $60\times\dfrac{\pi}{180} = \dfrac{\pi}{3}$ rad : égalité correcte.
+- D : $90^\circ$ donne $90\times\dfrac{\pi}{180} = \dfrac{\pi}{2}$ rad : égalité correcte.
+
+**Étape 3 — Conclure.**
+Les égalités correctes sont donc A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $30^\circ = \dfrac{\pi}{6}$ rad », la proposition C : « $60^\circ = \dfrac{\pi}{3}$ rad » et la proposition D : « $90^\circ = \dfrac{\pi}{2}$ rad ».`,
+    r`**Étape 1 — Écrire la formule de conversion.**
+Pour convertir des radians en degrés, on multiplie par $\dfrac{180}{\pi}$ :
+$$\theta_{\text{deg}} = \frac{180}{\pi}\,\theta_{\text{rad}}.$$
+
+**Étape 2 — Calculer.**
+$$\theta_{\text{deg}} = \frac{180}{\pi}\times\frac{5\pi}{12} = \frac{180\times 5}{12} = \frac{900}{12} = 75.$$
+
+**Étape 3 — Vérifier.**
+$75^\circ$ correspondent à $75\times\dfrac{\pi}{180} = \dfrac{5\pi}{12}$ radians. Le résultat est cohérent.
+
+> **Conclusion.** La mesure en degrés est $\boxed{75}$ degrés.`,
+    r`**Étape 1 — Interpréter le signe.**
+Un angle est positif dans le sens trigonométrique (anti-horaire) et négatif dans le sens opposé. Ainsi $-\dfrac{\pi}{3}$ radians correspond à une rotation de $60^\circ$ dans le sens des aiguilles d'une montre : A est vraie, B est fausse.
+
+**Étape 2 — Vérifier les autres affirmations.**
+$\dfrac{\pi}{2}$ radians $= \dfrac{180^\circ}{2} = 90^\circ$, et comme la mesure est positive, la rotation se fait dans le sens trigonométrique : C est vraie. Enfin, en radians un angle est un nombre réel : il peut être négatif, donc D est fausse (l'angle $-\dfrac{\pi}{3}$ radians en est un contre-exemple).
+
+**Étape 3 — Conclure.**
+Seules A et C sont vraies.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Un angle de $-\dfrac{\pi}{3}$ radians correspond à une rotation de $60^\circ$ dans le sens des aiguilles d'une montre. » et la proposition C : « Un angle de $\dfrac{\pi}{2}$ radians correspond à une rotation de $90^\circ$ dans le sens trigonométrique. ».`,
+    r`**Étape 1 — Utiliser la proportionnalité.**
+On sait que $180^\circ$ correspondent à $\pi$ radians. Donc $150^\circ$ correspondent à
+$$\theta_{\text{rad}} = \frac{\pi}{180}\times 150 = \frac{150\pi}{180} = \frac{5\pi}{6}\text{ rad}.$$
+
+**Étape 2 — Écarter les distracteurs.**
+$\dfrac{2\pi}{3}$ rad $= 120^\circ$, $\dfrac{3\pi}{4}$ rad $= 135^\circ$ et $\dfrac{7\pi}{6}$ rad $= 210^\circ$. Aucune de ces valeurs ne correspond à $150^\circ$.
+
+**Étape 3 — Vérifier.**
+$\dfrac{5\pi}{6}$ rad $= \dfrac{5\times 180}{6} = 150^\circ$. La proposition A est donc correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{5\pi}{6}$ rad ».`,
+    r`**Étape 1 — Convertir $2$ radians en degrés.**
+$$\theta_{\text{deg}} = \frac{180}{\pi}\times 2 = \frac{360}{\pi} \approx 114{,}59^\circ.$$
+En effet $\pi \approx 3{,}1416$, donc $360 \div \pi \approx 114{,}59$.
+
+**Étape 2 — Comparer avec $100^\circ$.**
+$114{,}59^\circ > 100^\circ$ : un angle de $2$ radians est bien plus grand qu'un angle de $100^\circ$.
+
+**Étape 3 — Vérification par l'autre conversion.**
+$100^\circ$ correspondent à $\dfrac{100\pi}{180} = \dfrac{5\pi}{9} \approx 1{,}745$ rad, et $2 > 1{,}745$. L'affirmation est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Relier angle, rayon et longueur d'arc.**
+La définition du radian repose sur une proportionnalité : sur un cercle de rayon $r$, un angle de $1$ radian intercepte un arc de longueur $r$ ; un angle de $2$ radians intercepte donc un arc de longueur $2r$. Plus généralement, la longueur de l'arc est proportionnelle au rayon.
+
+**Étape 2 — Calculer avec le nouveau rayon.**
+Le rayon est multiplié par $3$ (de $r$ à $3r$). Or la définition ne dépend pas du cercle choisi : si l'on triple le rayon, la longueur interceptée triple aussi. On obtient $3 \times 2r = 6r$.
+
+**Étape 3 — Écarter les distracteurs.**
+$2r$ est la longueur sur le cercle initial (A) ; $3r$ est le nouveau rayon, pas l'arc (B) ; $9r$ viendrait d'un facteur $3^2$ qui n'a pas lieu d'être ici (C).
+
+> **Conclusion.** La bonne réponse est la proposition D : « $6r$ ».`,
+    r`**Étape 1 — Relier longueur d'arc, rayon et angle.**
+Sur un cercle de rayon $r$, un angle au centre de $1$ radian intercepte un arc de longueur $r$. Par proportionnalité, un angle de $1{,}5$ radian intercepte un arc de longueur $1{,}5\,r$.
+
+**Étape 2 — Poser l'équation et résoudre.**
+On sait que cet arc mesure $9$ cm, donc
+$$1{,}5\,r = 9 \quad\text{soit}\quad r = \frac{9}{1{,}5} = \frac{90}{15} = 6.$$
+
+**Étape 3 — Vérifier.**
+Sur un cercle de rayon $6$ cm, un angle de $1{,}5$ radian intercepte un arc de longueur $6 \times 1{,}5 = 9$ cm. Le rayon est donc bien $6$ cm.
+
+> **Conclusion.** Le rayon du cercle est $\boxed{6}$ cm.`,
+    r`**Étape 1 — Examiner A et B.**
+A : par définition, sur un cercle de rayon $5$ cm, un angle de $1$ radian intercepte un arc de longueur égale au rayon, soit $5$ cm : A est vraie. B : si le rayon double, la longueur interceptée double aussi (la définition du radian ne dépend pas du cercle choisi) : B est vraie.
+
+**Étape 2 — Examiner C et D.**
+C : un tour complet correspond à un arc de longueur $2\pi r$, soit $2\pi$ radians : C est vraie. D : $\pi$ radians correspondent à $180^\circ$, c'est-à-dire à un demi-tour (demi-cercle), pas à un tour complet : D est fausse.
+
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Un angle de $1$ radian intercepte sur un cercle de rayon $5$ cm un arc de longueur $5$ cm. », la proposition B : « Si l'on double le rayon du cercle, la longueur de l'arc intercepté par un même angle double aussi. » et la proposition C : « Un tour complet correspond à un arc de longueur $2\pi r$ et à un angle de $2\pi$ radians. ».`,
+    r`**Étape 1 — Convertir la valeur absolue.**
+On convertit d'abord $\dfrac{5\pi}{9}$ radians en degrés :
+$$\frac{180}{\pi}\times\frac{5\pi}{9} = \frac{180\times 5}{9} = 20\times 5 = 100.$$
+Donc $\dfrac{5\pi}{9}$ radians correspondent à $100^\circ$.
+
+**Étape 2 — Tenir compte du signe.**
+L'angle mesure $-\dfrac{5\pi}{9}$ radians : son signe est négatif, ce qui signifie que la rotation se fait dans le sens inverse du sens trigonométrique (sens des aiguilles d'une montre). Sa mesure en degrés est donc $-100^\circ$.
+
+**Étape 3 — Vérifier.**
+$-\dfrac{5\pi}{9}$ rad $= -\dfrac{5\times 180}{9}^\circ = -100^\circ$. Le calcul est cohérent.
+
+> **Conclusion.** La mesure en degrés est $\boxed{-100}$ degrés.`,
+    r`**Étape 1 — Traduire l'angle en longueur d'arc.**
+Sur un cercle de rayon $x$, un angle de $1$ radian intercepte un arc de longueur $x$. Par proportionnalité (la définition du radian ne dépend pas du cercle choisi), un angle de $4$ radians intercepte un arc de longueur $4 \times x$.
+
+**Étape 2 — Écrire l'expression demandée.**
+La longueur de l'arc, en centimètres, est donc
+$$\ell = 4x.$$
+Il s'agit d'une fonction linéaire du rayon $x$ : si le rayon double, la longueur de l'arc double aussi.
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x = 3$ cm, on obtient $\ell = 4 \times 3 = 12$ cm, ce qui est cohérent avec un arc quatre fois plus long que le rayon.
+
+> **Conclusion.** La longueur de l'arc est $\boxed{\ell = 4x}$ (en centimètres).`,
+    r`**Étape 1 — Écrire la formule de conversion.**
+$$\theta_{\text{deg}} = \frac{180}{\pi}\,\theta_{\text{rad}} = \frac{180}{\pi}\times\frac{13\pi}{15}.$$
+
+**Étape 2 — Simplifier le calcul.**
+Les $\pi$ se simplifient et $\dfrac{180}{15} = 12$, donc
+$$\theta_{\text{deg}} = 13 \times 12 = 156^\circ.$$
+
+**Étape 3 — Écarter les distracteurs.**
+$144^\circ = \dfrac{4\pi}{5}$ rad, $150^\circ = \dfrac{5\pi}{6}$ rad et $168^\circ = \dfrac{14\pi}{15}$ rad : aucune de ces mesures ne correspond à $\dfrac{13\pi}{15}$ radians. La proposition C est la bonne.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $156^\circ$ ».`,
+    r`**Étape 1 — Exprimer l'angle plat en radians.**
+Un angle plat correspond à un demi-tour, soit $180^\circ$, c'est-à-dire $\pi$ radians.
+
+**Étape 2 — Comparer $3$ et $\pi$.**
+On sait que $\pi \approx 3{,}1416$, donc $3 < \pi$. Un angle de $3$ radians mesure donc moins de $\pi$ radians, c'est-à-dire moins que l'angle plat.
+
+**Étape 3 — Vérification en degrés.**
+$3$ radians correspondent à $\dfrac{180}{\pi}\times 3 = \dfrac{540}{\pi} \approx 171{,}9^\circ$, et $171{,}9^\circ < 180^\circ$. L'angle de $3$ radians ne dépasse pas l'angle plat : l'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Déterminer l'angle décrit.**
+L'angle au centre vaut $-\dfrac{2\pi}{5}$ radians. Le signe négatif indique seulement le sens de parcours (sens horaire) ; la longueur d'arc, toujours positive, dépend de la valeur absolue de l'angle, soit $\dfrac{2\pi}{5}$ radians.
+
+**Étape 2 — Calculer la longueur de l'arc.**
+Sur un cercle de rayon $r$, un angle de $\theta$ radians (avec $\theta > 0$) intercepte un arc de longueur $\ell = r\theta$. Ici $r = 10$ cm et $\theta = \dfrac{2\pi}{5}$, donc
+$$\ell = 10 \times \frac{2\pi}{5} = 4\pi \approx 12{,}566.$$
+
+**Étape 3 — Arrondir.**
+Au centième, on obtient $12{,}57$ cm (la troisième décimale est $6$, donc on arrondit par excès).
+
+> **Conclusion.** La longueur d'arc parcourue est d'environ $\boxed{12.57}$ cm.`,
+    r`**Étape 1 — Convertir l'angle en radians.**
+L'angle au centre vaut $15^\circ$. Or $180^\circ$ correspondent à $\pi$ radians, donc
+$$15^\circ = \frac{15\pi}{180} = \frac{\pi}{12}\text{ rad}.$$
+
+**Étape 2 — Calculer la longueur de l'arc.**
+Sur une sphère de rayon $R = 6\,400$ km, la longueur de l'arc de méridien intercepté par un angle au centre $\theta$ (en radians) est $\ell = R\theta$. Ainsi
+$$\ell = 6\,400 \times \frac{\pi}{12} = \frac{1\,600\pi}{3} \approx 1\,675{,}5\text{ km}.$$
+
+**Étape 3 — Arrondir au kilomètre.**
+La valeur exacte est $\dfrac{1\,600\pi}{3} \approx 1\,675{,}52$ km. Comme la première décimale est $5$, on arrondit à l'unité supérieure : $1\,676$ km.
+
+> **Conclusion.** La distance entre les deux villes est d'environ $\boxed{1676}$ km.`,
+    r`**Étape 1 — Traduire « deux tours complets » en radians.**
+Un tour complet correspond à $2\pi$ radians. Deux tours complets correspondent donc à
+$$2 \times 2\pi = 4\pi\text{ radians}.$$
+
+**Étape 2 — Encadrer $4\pi$ par deux entiers consécutifs.**
+On sait que $\pi \approx 3{,}14159$, donc $4\pi \approx 12{,}566$. Ainsi $12 < 4\pi < 13$.
+
+**Étape 3 — Trouver le plus petit entier qui convient.**
+Un angle de $12$ radians est plus petit que $4\pi$ radians (il ne dépasse pas deux tours) ; un angle de $13$ radians est plus grand que $4\pi$ radians. Le plus petit entier naturel cherché est donc $n = 13$.
+
+**Étape 4 — Vérifier en degrés.**
+$13$ radians $\approx 744{,}8^\circ > 720^\circ = 2 \times 360^\circ$, alors que $12$ radians $\approx 687{,}5^\circ < 720^\circ$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $13$ ».`,
+    r`**Étape 1 — Calculer l'angle du premier déplacement.**
+Sur un cercle de rayon $r = 6$ cm, un arc de longueur $\ell$ parcouru dans le sens trigonométrique correspond à un angle orienté $\theta = \dfrac{\ell}{r}$. Pour $\ell_1 = 3\pi$ cm :
+$$\theta_1 = +\frac{3\pi}{6} = +\frac{\pi}{2}\text{ rad}.$$
+
+**Étape 2 — Calculer l'angle du second déplacement.**
+Le second arc, de longueur $6\pi$ cm, est parcouru dans le sens inverse : l'angle est négatif.
+$$\theta_2 = -\frac{6\pi}{6} = -\pi\text{ rad}.$$
+
+**Étape 3 — Additionner les angles orientés.**
+$$\theta = \theta_1 + \theta_2 = \frac{\pi}{2} - \pi = -\frac{\pi}{2}\text{ rad}.$$
+
+**Étape 4 — Convertir en degrés.**
+$$-\frac{\pi}{2}\text{ rad} = -\frac{180^\circ}{2} = -90^\circ.$$
+Le mobile a donc décrit au total un quart de tour dans le sens horaire.
+
+> **Conclusion.** La mesure en degrés de l'angle orienté total est $\boxed{-90}$ degrés.`,
+    r`**Étape 1 — Analyser A.**
+$$\left\lvert-\frac{3\pi}{5}\right\rvert \text{ rad} = \frac{3\times 180^\circ}{5} = \frac{540^\circ}{5} = 108^\circ.$$
+L'angle mesure donc $-108^\circ$ : A est vraie.
+
+**Étape 2 — Analyser B.**
+L'angle est négatif : il est orienté dans le sens inverse du sens trigonométrique (sens horaire). L'arc n'est donc pas parcouru dans le sens trigonométrique : B est fausse.
+
+**Étape 3 — Analyser C et D.**
+La longueur de l'arc intercepté par un angle de mesure absolue $\theta$ radians sur un cercle de rayon $r$ vaut $\ell = r\theta$. Ici
+$$\ell = 10 \times \frac{3\pi}{5} = 6\pi\text{ cm}.$$
+C est vraie. Pour obtenir $10\pi$ cm, il faudrait un angle de mesure absolue $\pi$ radians, soit un demi-tour : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « L'angle mesure $-108^\circ$. » et la proposition C : « La longueur de l'arc est $6\pi$ cm. ».`,
+  ],
+  "1re-trigonometrie-longueur-arc-s1": [
+    r`**Étape 1 — Appliquer la formule de la longueur d'un arc.**
+Sur un cercle de rayon $r$, un angle au centre de mesure $\theta$ radians intercepte un arc de longueur
+$$L = r\,\theta.$$
+Ici, $r = 6$ cm et $\theta = \frac{\pi}{4}$ rad : les données sont bien dans les unités requises.
+
+**Étape 2 — Effectuer le calcul.**
+$$L = 6 \times \frac{\pi}{4} = \frac{6\pi}{4} = \frac{3\pi}{2}\ \text{cm}.$$
+On obtient $L \approx 4{,}71$ cm. C'est cohérent : $\frac{\pi}{4}$ rad est la moitié d'un quart de tour, et un quart de tour sur ce cercle mesure $\frac{2\pi \times 6}{4} = 3\pi$ cm, dont la moitié vaut $\frac{3\pi}{2}$ cm.
+
+**Étape 3 — Éliminer les autres propositions.**
+A vaut $\frac{3\pi}{4}$ cm : c'est $3 \times \frac{\pi}{4}$, obtenu avec un rayon de $3$ cm au lieu de $6$ cm. B vaut $\frac{\pi}{24}$ cm : c'est $\frac{\pi}{4}$ divisé par $6$ au lieu d'être multiplié par $6$. D vaut $24\pi$ cm : c'est $6 \times 4\pi$, obtenu en multipliant par $4\pi$ au lieu de $\frac{\pi}{4}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{3\pi}{2}$ cm ».`,
+    r`**Étape 1 — Isoler l'angle dans la formule $L = r\,\theta$.**
+La longueur d'un arc de cercle de rayon $r$ intercepté par un angle au centre de $\theta$ radians vaut $L = r\,\theta$. En divisant chaque membre par $r$ (ici $r = 6 \neq 0$), on obtient
+$$\theta = \frac{L}{r}.$$
+
+**Étape 2 — Calculer la mesure en radians.**
+On remplace $L$ et $r$ par leurs valeurs :
+$$\theta = \frac{15}{6} = 2{,}5\ \text{rad}.$$
+
+**Étape 3 — Vérifier.**
+En reportant dans la formule initiale, $r\,\theta = 6 \times 2{,}5 = 15$ cm : on retrouve bien la longueur de l'arc. À titre indicatif, $2{,}5$ rad représente environ $2{,}5 \times \frac{180}{\pi} \approx 143{,}2^\circ$.
+
+> **Conclusion.** La mesure de l'angle au centre est $\boxed{2.5}$ rad.`,
+    r`**Étape 1 — Identifier les données.**
+Le cercle a pour rayon $r = 7$ cm et l'angle au centre mesure $\theta = 2$ radians. La longueur de l'arc intercepté est donc donnée par la formule $L = r\,\theta$, à condition d'exprimer l'angle en radians, ce qui est bien le cas ici.
+
+**Étape 2 — Calculer la longueur de l'arc.**
+On multiplie le rayon par la mesure de l'angle :
+$$L = 7 \times 2 = 14\ \text{cm}.$$
+
+**Étape 3 — Conclure sur l'affirmation.**
+La longueur obtenue est exactement celle annoncée dans l'énoncé, $14$ cm. L'affirmation est donc vraie : un angle de $2$ radians intercepte bien un arc de $14$ cm sur un cercle de rayon $7$ cm.
+
+> **Conclusion.** L'arc mesure bien $14$ cm : la réponse est « vrai ».`,
+    r`**Étape 1 — Repérer la formule adaptée.**
+L'angle est donné en radians ($\theta = 1{,}6$ rad), on peut donc appliquer directement la relation $L = r\,\theta$ avec le rayon $r = 4{,}5$ cm.
+
+**Étape 2 — Calculer la longueur de l'arc.**
+$$L = 4{,}5 \times 1{,}6.$$
+On peut décomposer : $4{,}5 \times 1{,}6 = 4{,}5 \times 1 + 4{,}5 \times 0{,}6 = 4{,}5 + 2{,}7 = 7{,}2$. Ainsi, $L = 7{,}2$ cm.
+
+**Étape 3 — Éliminer les autres propositions.**
+A vaut $2{,}8125$ cm : c'est le quotient $\frac{4{,}5}{1{,}6}$, obtenu en divisant le rayon par l'angle. B vaut $6{,}1$ cm : c'est la somme $4{,}5 + 1{,}6$. C vaut $0{,}72$ cm : c'est le résultat d'une erreur de virgule ($0{,}45 \times 1{,}6$). Seule la proposition D donne le bon produit.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $7{,}2$ cm ».`,
+    r`**Étape 1 — Convertir l'angle en radians.**
+La formule $L = r\,\theta$ n'est valable que si $\theta$ est exprimé en radians. On convertit donc $40^\circ$ :
+$$\theta = 40 \times \frac{\pi}{180} = \frac{40\pi}{180} = \frac{2\pi}{9}\ \text{rad}.$$
+
+**Étape 2 — Calculer la longueur de l'arc.**
+Avec $r = 9$ cm :
+$$L = 9 \times \frac{2\pi}{9} = 2\pi\ \text{cm} \approx 6{,}28\ \text{cm}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A vaut $\frac{2\pi}{9}$ cm : c'est seulement la mesure de l'angle en radians, sans multiplication par le rayon. C vaut $\pi$ cm, valeur qui ne correspond à aucun calcul correct. D vaut $18\pi$ cm : c'est $9 \times 2\pi$, obtenu en oubliant de diviser l'angle par $9$ après la conversion. La longueur exacte est bien $2\pi$ cm.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $2\pi$ cm ».`,
+    r`**Étape 1 — Isoler le rayon dans la formule $L = r\,\theta$.**
+L'angle est exprimé en radians ($\theta = \frac{2\pi}{3}$ rad), donc la relation $L = r\,\theta$ s'applique directement. Comme $\theta \neq 0$, on divise par $\theta$ :
+$$r = \frac{L}{\theta}.$$
+
+**Étape 2 — Calculer le rayon.**
+On remplace $L = 8\pi$ cm et $\theta = \frac{2\pi}{3}$ :
+$$r = \frac{8\pi}{\frac{2\pi}{3}} = 8\pi \times \frac{3}{2\pi} = \frac{24}{2} = 12\ \text{cm}.$$
+
+**Étape 3 — Vérifier.**
+Avec $r = 12$ cm et $\theta = \frac{2\pi}{3}$ rad, on retrouve $L = 12 \times \frac{2\pi}{3} = 8\pi$ cm, ce qui correspond bien à la longueur annoncée. Le rayon du cercle est donc $12$ cm.
+
+> **Conclusion.** Le rayon du cercle est $\boxed{12}$ cm.`,
+    r`**Étape 1 — Rappeler la formule et sa signification.**
+Sur un cercle de rayon $r$, un angle au centre de $\theta$ radians intercepte un arc de longueur $L = r\,\theta$. Cette longueur est donc proportionnelle à $\theta$ et à $r$.
+
+**Étape 2 — Examiner chaque affirmation.**
+A : si $\theta$ devient $2\theta$ à rayon inchangé, $L$ devient $r \times 2\theta = 2L$ : la longueur double, A est vraie.
+B : si $r$ devient $2r$ à angle inchangé, $L$ devient $2r\theta = 2L$ : la longueur est multipliée par $2$, et non par $4$. B est fausse.
+C : pour $\theta$ fixé, $L = \theta \times r$ est bien proportionnelle au rayon $r$ : C est vraie.
+D : en remplaçant $\theta$ par $2\pi$, on obtient $L = r \times 2\pi = 2\pi r$, longueur d'un tour complet : D est vraie.
+
+**Étape 3 — Conclure.**
+Les affirmations vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si l'on double la mesure $\theta$ de l'angle sans changer le rayon, la longueur de l'arc double. », la proposition C : « À angle au centre fixé, la longueur de l'arc est proportionnelle au rayon du cercle. » et la proposition D : « Pour $\theta = 2\pi$ radians, la formule $L = r\theta$ redonne la longueur $2\pi r$ d'un tour complet. ».`,
+    r`**Étape 1 — Convertir l'angle en radians.**
+L'angle au centre vaut $3^\circ$. En radians, cela donne
+$$\theta = 3 \times \frac{\pi}{180} = \frac{3\pi}{180} = \frac{\pi}{60}\ \text{rad}.$$
+
+**Étape 2 — Appliquer la formule $L = R\,\theta$.**
+Le méridien est un cercle de rayon $R = 6\,400$ km. L'arc correspondant à l'angle $\theta$ a donc pour longueur
+$$L = 6\,400 \times \frac{\pi}{60} = \frac{6\,400\pi}{60} = \frac{320\pi}{3}\ \text{km}.$$
+
+**Étape 3 — Donner la valeur arrondie.**
+On a $\frac{320\pi}{3} \approx 335{,}10$ km. Le chiffre des dixièmes est $1$, donc l'arrondi au kilomètre est $335$ km. On peut vérifier avec l'ordre de grandeur du cours : $1^\circ$ correspond à environ $111{,}7$ km sur ce globe, et $3 \times 111{,}7 = 335{,}1$ km.
+
+> **Conclusion.** La longueur de l'arc de méridien est d'environ $\boxed{335}$ km.`,
+    r`**Étape 1 — Déterminer l'angle décrit par la grande aiguille.**
+La grande aiguille parcourt un tour complet, soit $360^\circ$ ou $2\pi$ radians, en $60$ minutes. En $20$ minutes, elle décrit donc le tiers d'un tour :
+$$\theta = \frac{20}{60} \times 2\pi = \frac{2\pi}{3}\ \text{rad},$$
+ce qui correspond bien à $120^\circ$.
+
+**Étape 2 — Calculer la longueur de l'arc.**
+L'extrémité de l'aiguille décrit un arc de cercle de rayon $r = 12$ cm, intercepté par l'angle $\theta = \frac{2\pi}{3}$ rad :
+$$L = r\,\theta = 12 \times \frac{2\pi}{3} = 4 \times 2\pi = 8\pi\ \text{cm} \approx 25{,}13\ \text{cm}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A vaut $4\pi$ cm : c'est la longueur obtenue pour un angle de $\frac{\pi}{3}$ rad, soit $10$ minutes. B vaut $6\pi$ cm : elle correspond à un quart de tour ($\frac{\pi}{2}$ rad, soit $15$ minutes). C vaut $12\pi$ cm : c'est $12 \times \pi$, donc un arc de $\pi$ radians (un demi-tour). La longueur exacte est $8\pi$ cm, proposition D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $8\pi$ cm ».`,
+    r`**Étape 1 — Calculer l'angle en radians.**
+La formule $L = r\,\theta$ donne, avec $L = 10$ cm et $r = 8$ cm :
+$$\theta = \frac{L}{r} = \frac{10}{8} = 1{,}25\ \text{rad}.$$
+
+**Étape 2 — Convertir en degrés.**
+Un angle de $\pi$ radians vaut $180^\circ$ ; par proportionnalité, $\theta$ radians valent $\theta \times \frac{180}{\pi}$ degrés. Donc
+$$\theta_{\text{deg}} = 1{,}25 \times \frac{180}{\pi} = \frac{225}{\pi} \approx 71{,}6197^\circ.$$
+
+**Étape 3 — Arrondir au dixième et vérifier.**
+Le chiffre des centièmes est $1$, donc l'arrondi au dixième est $71{,}6^\circ$. Vérification : $71{,}6^\circ$ correspond à $71{,}6 \times \frac{\pi}{180} \approx 1{,}2496$ rad, et $8 \times 1{,}2496 \approx 9{,}997$ cm, proche de $10$ cm.
+
+> **Conclusion.** La mesure de l'angle au centre est d'environ $\boxed{71.6}$ degrés.`,
+    r`**Étape 1 — Traduire les tours complets en radians.**
+Un tour complet correspond à un angle de $2\pi$ radians. En $5$ tours, la roue tourne donc d'un angle total
+$$\theta = 5 \times 2\pi = 10\pi\ \text{rad}.$$
+
+**Étape 2 — Relier la distance parcourue à la longueur d'arc.**
+Lorsque la roue roule sans glisser, la distance parcourue par son centre est égale à la longueur de l'arc de cercle développé sur le sol : c'est la longueur d'un arc de rayon $r = 30$ cm intercepté par l'angle total $\theta$. Ainsi
+$$L = r\,\theta = 30 \times 10\pi = 300\pi\ \text{cm}.$$
+
+**Étape 3 — Donner la valeur arrondie au centimètre.**
+On a $300\pi \approx 942{,}48$ cm. La partie décimale $0{,}48$ est inférieure à $0{,}5$, donc l'arrondi au centimètre est $942$ cm. On peut aussi raisonner par tour : la circonférence vaut $2\pi \times 30 = 60\pi \approx 188{,}5$ cm, et $5 \times 188{,}5 = 942{,}5$ cm.
+
+> **Conclusion.** Le centre de la roue a parcouru environ $\boxed{942}$ cm.`,
+    r`**Étape 1 — Déterminer l'angle au centre commun.**
+Sur le cercle de rayon $5$ cm, l'arc de longueur $L = 7$ cm est intercepté par l'angle $\theta$ tel que $L = 5\,\theta$. Ainsi
+$$\theta = \frac{7}{5} = 1{,}4\ \text{rad}.$$
+
+**Étape 2 — Exprimer la longueur d'arc sur un cercle de rayon $x$.**
+Le même angle $\theta$ intercepte, sur un cercle de rayon $x$ cm, un arc de longueur
+$$L(x) = x\,\theta = \frac{7}{5}\,x = 1{,}4\,x = \frac{7x}{5}.$$
+
+**Étape 3 — Vérifier et interpréter.**
+On retrouve bien $L(5) = \frac{7 \times 5}{5} = 7$ cm pour $x = 5$. Pour $x = 9$, on obtient $L(9) = \frac{63}{5} = 12{,}6$ cm : à angle fixé, la longueur de l'arc est proportionnelle au rayon.
+
+> **Conclusion.** La longueur de l'arc est $L(x) = \boxed{7x/5}$ (en cm).`,
+    r`**Étape 1 — Exprimer chaque longueur en centimètres.**
+La formule $L = r\,\theta$ exige un angle en radians. On convertit les angles donnés en degrés : $120^\circ = 120 \times \frac{\pi}{180} = \frac{2\pi}{3}$ rad et $90^\circ = \frac{\pi}{2}$ rad.
+
+**Étape 2 — Calculer les quatre longueurs.**
+Arc rouge : $L_1 = 6 \times \frac{3\pi}{4} = \frac{18\pi}{4} = \frac{9\pi}{2} \approx 14{,}14$ cm.
+Arc bleu : $L_2 = 10 \times 1{,}4 = 14$ cm.
+Arc vert : $L_3 = 6{,}5 \times \frac{2\pi}{3} = \frac{13\pi}{3} \approx 13{,}61$ cm.
+Arc jaune : $L_4 = 8 \times \frac{\pi}{2} = 4\pi \approx 12{,}57$ cm.
+
+**Étape 3 — Comparer et classer.**
+On a $14{,}14 > 14 > 13{,}61 > 12{,}57$ : l'arc rouge est le plus long, devant l'arc bleu de très peu. Les arcs vert et jaune sont plus courts. La bonne réponse est donc la proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « l'arc rouge ».`,
+    r`**Étape 1 — Convertir l'angle de $72^\circ$ en radians.**
+$$\theta = 72 \times \frac{\pi}{180} = \frac{72\pi}{180} = \frac{2\pi}{5}\ \text{rad}.$$
+L'affirmation A est donc vraie.
+
+**Étape 2 — Calculer la longueur de l'arc.**
+Avec $r = 10$ cm et $\theta = \frac{2\pi}{5}$ rad :
+$$L = r\,\theta = 10 \times \frac{2\pi}{5} = 4\pi\ \text{cm} \approx 12{,}57\ \text{cm}.$$
+L'affirmation B est vraie.
+
+**Étape 3 — Tester les deux dernières affirmations.**
+C : la nouvelle longueur vaut $L' = (2r) \times \frac{\theta}{2} = r\,\theta = L$. La longueur est inchangée, et non divisée par deux : C est fausse.
+D : pour $L = 5\pi$ cm et $r = 10$ cm, $\theta = \frac{L}{r} = \frac{5\pi}{10} = \frac{\pi}{2}$ rad, soit $\frac{180}{2} = 90^\circ$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La mesure de l'angle au centre est $\frac{2\pi}{5}$ rad. », la proposition B : « La longueur de l'arc est $4\pi$ cm. » et la proposition D : « Pour obtenir un arc de longueur $5\pi$ cm sur ce même cercle, il faut un angle au centre de $90^\circ$. ».`,
+    r`**Étape 1 — Traduire les variations en coefficients.**
+Augmenter $\theta$ de $20\,\%$ revient à le multiplier par $1 + \frac{20}{100} = 1{,}2$. Diminuer $r$ de $20\,\%$ revient à le multiplier par $1 - \frac{20}{100} = 0{,}8$. Notons $\theta' = 1{,}2\,\theta$ et $r' = 0{,}8\,r$ les nouvelles valeurs.
+
+**Étape 2 — Exprimer la nouvelle longueur d'arc.**
+La longueur initiale est $L = r\,\theta$. La nouvelle longueur vaut
+$$L' = r'\,\theta' = 0{,}8\,r \times 1{,}2\,\theta = 0{,}8 \times 1{,}2 \times r\,\theta = 0{,}96\,L.$$
+
+**Étape 3 — Calculer le pourcentage de variation.**
+On a $L' = L \times (1 - 0{,}04)$ : la longueur a diminué de $4\,\%$, ce qui correspond à un pourcentage de variation égal à $-4$. La baisse d'un facteur $0{,}8$ ne compense pas la hausse d'un facteur $1{,}2$, car $0{,}96 < 1$.
+
+> **Conclusion.** Le pourcentage de variation de la longueur de l'arc est $\boxed{-4}$.`,
+    r`**Étape 1 — Isoler la mesure de l'angle.**
+Sur un cercle de rayon $r$, la longueur d'un arc intercepté par un angle au centre de $\theta$ radians vaut $L = r\,\theta$. Ici $L = 30$ cm et $r = 2x + 3$ cm, donc
+$$\theta(x) = \frac{L}{r} = \frac{30}{2x + 3}.$$
+
+**Étape 2 — Justifier que l'expression est bien définie.**
+Comme $x > 0$, on a $2x + 3 > 3 > 0$ : le rayon est strictement positif et le quotient $\frac{30}{2x + 3}$ est bien défini pour tout $x > 0$.
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x = 1$, le rayon vaut $2 \times 1 + 3 = 5$ cm, et la formule donne $\theta(1) = \frac{30}{5} = 6$ rad. On vérifie que $5 \times 6 = 30$ cm : la longueur de l'arc est bien retrouvée.
+
+> **Conclusion.** La mesure de l'angle au centre est $\theta(x) = \boxed{30/(2x+3)}$ rad.`,
+    r`**Étape 1 — Poser les inconnues.**
+Notons $r$ le rayon du petit cercle et $R$ celui du grand cercle. On sait que $R = r + 4$. Les deux arcs sont interceptés par le même angle au centre $\theta$ (en radians), donc
+$$r\,\theta = 10 \qquad\text{et}\qquad R\,\theta = (r + 4)\,\theta = 15.$$
+
+**Étape 2 — Déterminer l'angle au centre.**
+En soustrayant la première égalité de la seconde :
+$$(r + 4)\,\theta - r\,\theta = 15 - 10 \iff 4\,\theta = 5 \iff \theta = \frac{5}{4} = 1{,}25\ \text{rad}.$$
+L'angle mesure $1{,}25$ rad : C est vraie, D est fausse.
+
+**Étape 3 — Déterminer les rayons.**
+On a $r = \frac{10}{\theta} = \frac{10}{1{,}25} = 8$ cm : A est vraie. Puis $R = r + 4 = 12$ cm, et non $14$ cm : B est fausse. Vérification : $12 \times 1{,}25 = 15$ cm.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le rayon du petit cercle mesure $8$ cm. » et la proposition C : « L'angle au centre mesure $1{,}25$ rad. ».`,
+    r`**Étape 1 — Calculer l'angle total de la grande roue.**
+Un tour complet correspond à $2\pi$ radians. La grande roue effectue $5$ tours complets, donc elle tourne d'un angle total
+$$\theta_G = 5 \times 2\pi = 10\pi\ \text{rad}.$$
+
+**Étape 2 — Calculer la longueur d'arc développée par la grande roue.**
+La grande roue a pour rayon $r_G = 12$ cm. La longueur d'arc parcourue par un point de sa circonférence vaut
+$$L = r_G\,\theta_G = 12 \times 10\pi = 120\pi\ \text{cm}.$$
+
+**Étape 3 — En déduire l'angle total de la petite roue.**
+Sans glissement, la petite roue développe la même longueur d'arc $L = 120\pi$ cm. Son rayon est $r_P = 8$ cm, donc son angle total vérifie $8\,\theta_P = 120\pi$, soit
+$$\theta_P = \frac{120\pi}{8} = 15\pi\ \text{rad}.$$
+
+**Étape 4 — Convertir en nombre de tours.**
+Chaque tour vaut $2\pi$ radians, donc la petite roue effectue $\frac{15\pi}{2\pi} = 7{,}5$ tours. On vérifie la cohérence : le rayon de la petite roue est $\frac{8}{12} = \frac{2}{3}$ de celui de la grande, elle tourne donc $\frac{3}{2} = 1{,}5$ fois plus vite, et $5 \times 1{,}5 = 7{,}5$.
+
+> **Conclusion.** La petite roue effectue $\boxed{7.5}$ tours.`,
+    r`**Étape 1 — Calculer l'écart de latitude.**
+Les deux villes sont sur le même méridien : l'arc qui les sépare correspond donc à l'écart de leurs latitudes, soit
+$$\Delta\varphi = 50{,}0 - 41{,}5 = 8{,}5^\circ.$$
+
+**Étape 2 — Convertir cet écart en radians.**
+$$\Delta\varphi = 8{,}5 \times \frac{\pi}{180} = \frac{17\pi}{360}\ \text{rad} \approx 0{,}14835\ \text{rad}.$$
+
+**Étape 3 — Appliquer la formule $L = R\,\theta$.**
+Le méridien est un cercle de rayon $R = 6\,371$ km, donc
+$$L = 6\,371 \times \frac{17\pi}{360} \approx 6\,371 \times 0{,}148353 \approx 945{,}16\ \text{km}.$$
+
+**Étape 4 — Arrondir et vérifier.**
+Au kilomètre près, la distance est $945$ km. On peut contrôler avec le repère du cours : $1^\circ$ de latitude vaut environ $6\,371 \times \frac{\pi}{180} \approx 111{,}2$ km, et $8{,}5 \times 111{,}2 = 945{,}2$ km, ce qui confirme le résultat.
+
+> **Conclusion.** La distance entre les deux villes le long du méridien est d'environ $\boxed{945}$ km.`,
+    r`**Étape 1 — Exprimer la longueur d'un tour de piste.**
+Un tour est formé de deux lignes droites et de deux demi-cercles. Un demi-cercle est un arc de rayon $r$ intercepté par un angle de $\pi$ radians : sa longueur vaut $\pi r$. Les deux demi-cercles ont donc une longueur totale de $2\pi r$. Ainsi, la longueur d'un tour de rayon $r$ est
+$$P(r) = 2 \times 84{,}39 + 2\pi r.$$
+
+**Étape 2 — Calculer la différence entre les deux couloirs.**
+Le rayon passe de $r_1 = 36{,}8$ m à $r_2 = 36{,}8 + 1{,}1 = 37{,}9$ m. Les lignes droites sont identiques et s'annulent dans la différence :
+$$P(r_2) - P(r_1) = 2\pi(r_2 - r_1) = 2\pi \times 1{,}1 = 2{,}2\pi\ \text{m}.$$
+
+**Étape 3 — Donner la valeur arrondie au centimètre.**
+On a $2{,}2\pi \approx 6{,}9115$ m. Au centimètre près, le tour extérieur dépasse le tour intérieur de $6{,}91$ m. Vérification : le tour intérieur mesure $168{,}78 + 2\pi \times 36{,}8 \approx 400{,}00$ m et le tour extérieur $168{,}78 + 2\pi \times 37{,}9 \approx 406{,}91$ m.
+
+> **Conclusion.** Un tour du couloir extérieur dépasse un tour du couloir intérieur d'environ $\boxed{6.91}$ m.`,
+  ],
+  "1re-trigonometrie-longueur-arc-s2": [
+    r`**Étape 1 — Rappeler la formule du périmètre.**
+Le périmètre d'un secteur de rayon $r$ et d'angle au centre $\theta$ radians est la somme de la longueur de l'arc $L=r\theta$ et des deux rayons :
+$$\mathcal{P}=r\theta+2r=r(\theta+2).$$
+
+**Étape 2 — Remplacer par les valeurs.**
+Ici $r=9$ et $\theta=1{,}5$, donc
+$$\mathcal{P}=9\times(1{,}5+2)=9\times 3{,}5=31{,}5.$$
+
+**Étape 3 — Vérifier.**
+L'arc mesure $9\times 1{,}5=13{,}5$ cm ; en ajoutant les deux rayons, on retrouve $13{,}5+2\times 9=13{,}5+18=31{,}5$ cm.
+
+> **Conclusion.** Le périmètre du secteur est $\boxed{31.5}$ cm.`,
+    r`**Étape 1 — Appliquer la formule de l'aire.**
+L'aire d'un secteur de rayon $r$ et d'angle $\theta$ radians vaut $\mathcal{A}=\frac{1}{2}r^2\theta$.
+
+**Étape 2 — Calculer.**
+Avec $r=2$ et $\theta=\frac{3\pi}{4}$ :
+$$\mathcal{A}=\frac{1}{2}\times 2^2\times\frac{3\pi}{4}=\frac{1}{2}\times 4\times\frac{3\pi}{4}=\frac{3\pi}{2}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A correspond à $r^2\theta=3\pi$ (oubli du $\frac{1}{2}$) ; B correspond à $\frac{1}{2}r\theta=\frac{3\pi}{4}$ (le rayon n'est pas au carré) ; D correspond à $2r^2\theta=6\pi$ (multiplication par $2$ au lieu d'une division par $2$).
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{3\pi}{2}$ ».`,
+    r`**Étape 1 — Écrire l'équation donnée par le périmètre.**
+Le périmètre du secteur vaut $\mathcal{P}=r(\theta+2)$. Avec $r=5$ et $\mathcal{P}=12$ :
+$$5(\theta+2)=12.$$
+
+**Étape 2 — Isoler l'angle.**
+On divise les deux membres par $5$ : $\theta+2=\frac{12}{5}=2{,}4$, puis $\theta=2{,}4-2=0{,}4$ rad.
+
+**Étape 3 — Vérifier.**
+L'arc mesure $5\times 0{,}4=2$ cm et le périmètre vaut $2+2\times 5=12$ cm, ce qui correspond bien à l'énoncé.
+
+> **Conclusion.** L'angle au centre mesure $\boxed{0.4}$ radian.`,
+    r`**Étape 1 — Exprimer la longueur de l'arc.**
+Pour un secteur de rayon $r$ et d'angle au centre $\theta$ radians, l'arc mesure $L=r\theta$.
+
+**Étape 2 — Relier l'aire à la longueur de l'arc.**
+L'aire du secteur vaut
+$$\mathcal{A}=\frac{1}{2}r^2\theta=\frac{1}{2}r\times(r\theta)=\frac{1}{2}rL.$$
+On obtient bien la moitié du produit du rayon par la longueur de l'arc, par analogie avec l'aire d'un triangle $\frac{1}{2}\times\text{base}\times\text{hauteur}$.
+
+**Étape 3 — Conclure.**
+L'égalité $\mathcal{A}=\frac{1}{2}rL$ est vraie pour tout secteur angulaire ; l'affirmation est donc vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Convertir l'angle en radians.**
+La formule de l'aire exige un angle en radians :
+$$\theta=120\times\frac{\pi}{180}=\frac{2\pi}{3}\ \text{rad}.$$
+
+**Étape 2 — Appliquer la formule de l'aire.**
+Avec $r=9$ et $\theta=\frac{2\pi}{3}$ :
+$$\mathcal{A}=\frac{1}{2}r^2\theta=\frac{1}{2}\times 9^2\times\frac{2\pi}{3}=\frac{1}{2}\times 81\times\frac{2\pi}{3}=27\pi.$$
+
+**Étape 3 — Donner la valeur arrondie.**
+$27\pi\approx 84{,}823$ cm$^2$, donc l'aire arrondie au centième est $84{,}82$ cm$^2$. Utiliser $120$ à la place de $\theta$ aurait donné un résultat absurde : l'angle doit être en radians.
+
+> **Conclusion.** L'aire du secteur est $\boxed{84{,}82}$ cm$^2$.`,
+    r`**Étape 1 — Écrire la relation entre aire, rayon et angle.**
+On a $\mathcal{A}=\frac{1}{2}r^2\theta$. Ici $r=4$ et $\mathcal{A}=12$, donc
+$$12=\frac{1}{2}\times 4^2\times\theta=8\theta.$$
+
+**Étape 2 — Résoudre.**
+On divise par $8$ : $\theta=\frac{12}{8}=1{,}5$ rad.
+
+**Étape 3 — Éliminer les autres propositions.**
+B correspond à l'oubli du $\frac{1}{2}$ dans la formule ($16\theta=12$ donne $0{,}75$) ; C correspond à l'utilisation de $r$ au lieu de $r^2$ ($\frac{1}{2}\times 4\times\theta=12$ donne $6$) ; D cumule l'oubli du $\frac{1}{2}$ et une division supplémentaire par $2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $1{,}5$ rad ».`,
+    r`**Étape 1 — Utiliser la formule avec la longueur d'arc.**
+L'aire d'un secteur s'écrit $\mathcal{A}=\frac{1}{2}rL$, où $L$ est la longueur de l'arc et $r$ le rayon.
+
+**Étape 2 — Remplacer par les données.**
+Ici $r=x$ et $L=6$, donc
+$$\mathcal{A}=\frac{1}{2}\times x\times 6=3x.$$
+
+**Étape 3 — Vérifier la cohérence.**
+L'aire est proportionnelle au rayon, ce qui est logique puisque l'arc est fixé : en doublant le rayon, on double l'aire. Pour $x=2$ cm, la formule donne $6$ cm$^2$, et en effet $\frac{1}{2}\times 2\times 6=6$.
+
+> **Conclusion.** L'aire du secteur est $\boxed{3x}$ cm$^2$.`,
+    r`**Étape 1 — Vérifier le périmètre.**
+Le périmètre d'un secteur est la somme de l'arc $L=r\theta$ et des deux rayons : $\mathcal{P}=r\theta+2r=r(\theta+2)$. La proposition A est vraie.
+
+**Étape 2 — Vérifier les formules de l'aire.**
+L'aire est proportionnelle à l'angle : $\mathcal{A}=\frac{\theta}{2\pi}\times\pi r^2=\frac{1}{2}r^2\theta$. La proposition B est fausse (il manque le facteur $\frac{1}{2}$). La proposition C est vraie car $\frac{1}{2}rL=\frac{1}{2}r\times r\theta=\frac{1}{2}r^2\theta$.
+
+**Étape 3 — Réfuter D.**
+La proposition D omet un rayon : $r\theta+r$ ne compte que l'arc et un seul rayon. Seules A et C sont exactes.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\mathcal{P}=r(\theta+2)$ » et la proposition C : « $\mathcal{A}=\dfrac{1}{2}rL$ ».`,
+    r`**Étape 1 — Trouver le rayon.**
+Le périmètre vaut $\mathcal{P}=r(\theta+2)$. Avec $\theta=1$ et $\mathcal{P}=15$ :
+$$r(1+2)=15,\quad\text{soit}\quad 3r=15,\quad\text{donc}\quad r=5\ \text{cm}.$$
+
+**Étape 2 — Calculer l'aire.**
+$$\mathcal{A}=\frac{1}{2}r^2\theta=\frac{1}{2}\times 5^2\times 1=\frac{25}{2}=12{,}5\ \text{cm}^2.$$
+
+**Étape 3 — Vérifier.**
+L'arc mesure $5\times 1=5$ cm ; le périmètre est $5+2\times 5=15$ cm et l'aire $\frac{1}{2}\times 5\times 5=12{,}5$ cm$^2$. Les deux données de l'énoncé sont bien respectées.
+
+> **Conclusion.** L'aire du secteur est $\boxed{12.5}$ cm$^2$.`,
+    r`**Étape 1 — Traduire l'énoncé en équation.**
+Le périmètre vaut $\mathcal{P}=r\theta+2r$ et l'arc vaut $L=r\theta$. La condition $\mathcal{P}=2L$ donne
+$$r\theta+2r=2r\theta.$$
+
+**Étape 2 — Résoudre en tenant compte de $r>0$.**
+En retranchant $r\theta$ aux deux membres : $2r=r\theta$. Comme $r\neq 0$, on divise par $r$ : $\theta=2$ rad.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est l'inverse de la bonne valeur ; B donnerait $L=r$ et $\mathcal{P}=3r=3L$, donc $\mathcal{P}\neq 2L$ ; C donnerait $\mathcal{P}=r(\pi+2)$, différent de $2L=2\pi r$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $2$ rad ».`,
+    r`**Étape 1 — Exprimer la longueur de l'arc.**
+Le périmètre vaut $x(\theta+2)=28$, donc $x\theta=28-2x$ : la longueur de l'arc est $L=28-2x$.
+
+**Étape 2 — Utiliser la formule de l'aire.**
+$$\mathcal{A}=\frac{1}{2}rL=\frac{1}{2}\,x(28-2x)=\frac{1}{2}\,x\times 2(14-x)=x(14-x)=14x-x^2.$$
+
+**Étape 3 — Contrôler le résultat.**
+Pour $x=7$ cm : $L=28-14=14$ cm, $\theta=\frac{14}{7}=2$ rad et $\mathcal{A}=\frac{1}{2}\times 7^2\times 2=49$ cm$^2$. La formule donne $14\times 7-7^2=98-49=49$, ce qui est cohérent.
+
+> **Conclusion.** L'aire du secteur est $\boxed{14x-x^2}$ cm$^2$.`,
+    r`**Étape 1 — Étudier la longueur de l'arc.**
+Initialement $L=r\theta$. Après transformation, $r'=2r$ et $\theta'=\frac{\theta}{2}$, donc
+$$L'=r'\theta'=2r\times\frac{\theta}{2}=r\theta=L.$$
+La longueur de l'arc est inchangée : A est vraie.
+
+**Étape 2 — Étudier l'aire.**
+$$\mathcal{A}'=\frac{1}{2}(r')^2\theta'=\frac{1}{2}\times 4r^2\times\frac{\theta}{2}=r^2\theta=2\times\left(\frac{1}{2}r^2\theta\right)=2\mathcal{A}.$$
+L'aire est doublée : B est vraie et C est fausse.
+
+**Étape 3 — Étudier le périmètre.**
+$\mathcal{P}'=2r\left(\frac{\theta}{2}+2\right)=r\theta+4r$, alors que $\mathcal{P}=r\theta+2r$. Le périmètre augmente de $2r$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La longueur de son arc est inchangée. » et la proposition B : « Son aire est doublée. ».`,
+    r`**Étape 1 — Exprimer l'aire en fonction du rayon.**
+Pour un rayon $r$ en cm, le périmètre donne $L=24-2r$, avec $0<r<12$. Alors
+$$\mathcal{A}=\frac{1}{2}rL=\frac{1}{2}r(24-2r)=12r-r^2.$$
+
+**Étape 2 — Mettre sous forme canonique.**
+$$12r-r^2=36-(r-6)^2.$$
+Comme $(r-6)^2\ge 0$, on a $\mathcal{A}\le 36$, avec égalité si et seulement si $r=6$.
+
+**Étape 3 — Vérifier que le maximum est atteint.**
+Pour $r=6$ cm : $L=24-12=12$ cm et $\theta=\frac{L}{r}=2$ rad, angle bien compris entre $0$ et $2\pi$. L'aire vaut alors $\frac{1}{2}\times 36\times 2=36$ cm$^2$.
+
+> **Conclusion.** La plus grande aire possible est $\boxed{36}$ cm$^2$.`,
+    r`**Étape 1 — Exprimer l'aire en fonction du rayon.**
+Notons $r$ le rayon en cm. Le périmètre donne $L=22-2r$, donc
+$$\mathcal{A}=\frac{1}{2}r(22-2r)=11r-r^2.$$
+
+**Étape 2 — Résoudre l'équation $\mathcal{A}=30$.**
+$$11r-r^2=30\iff r^2-11r+30=0\iff (r-5)(r-6)=0.$$
+Il y a donc deux rayons possibles : $r=5$ cm ou $r=6$ cm.
+
+**Étape 3 — Calculer les angles correspondants.**
+Si $r=5$ cm, alors $L=22-10=12$ cm et $\theta=\frac{12}{5}=2{,}4$ rad. Si $r=6$ cm, alors $L=22-12=10$ cm et $\theta=\frac{10}{6}=\frac{5}{3}\approx 1{,}67$ rad. Les deux angles appartiennent à $]0\,;\,2\pi[$, et le plus grand vaut $2{,}4$ rad.
+
+> **Conclusion.** La plus grande valeur possible de l'angle au centre est $\boxed{2.4}$ rad.`,
+    r`**Étape 1 — Exprimer le rayon en fonction de $x$.**
+Le périmètre vaut $r(x+2)=18$, donc
+$$r=\frac{18}{x+2}.$$
+
+**Étape 2 — Remplacer dans la formule de l'aire.**
+$$\mathcal{A}=\frac{1}{2}r^2x=\frac{1}{2}\times\left(\frac{18}{x+2}\right)^2\times x=\frac{1}{2}\times\frac{324x}{(x+2)^2}=\frac{162x}{(x+2)^2}.$$
+
+**Étape 3 — Vérifier sur un cas particulier.**
+Pour $x=2$ rad : $r=\frac{18}{4}=4{,}5$ cm et $\mathcal{A}=\frac{1}{2}\times 4{,}5^2\times 2=20{,}25$ cm$^2$. La formule donne $\frac{162\times 2}{(2+2)^2}=\frac{324}{16}=20{,}25$, ce qui est cohérent.
+
+> **Conclusion.** L'aire du secteur est $\boxed{162x/(x+2)^2}$ cm$^2$.`,
+    r`**Étape 1 — Calculer le périmètre imposé.**
+Le périmètre du disque de rayon $10$ cm vaut $2\pi\times 10=20\pi$ cm. Le périmètre du secteur est donc égal à $10\pi$ cm.
+
+**Étape 2 — Déterminer l'angle au centre.**
+On résout $10(\theta+2)=10\pi$, d'où $\theta+2=\pi$ et $\theta=\pi-2$ rad. Comme $0<\pi-2<2\pi$, ce secteur existe bien.
+
+**Étape 3 — Calculer et arrondir l'aire.**
+$$\mathcal{A}=\frac{1}{2}\times 10^2\times(\pi-2)=50(\pi-2)\approx 57{,}08\ \text{cm}^2.$$
+L'aire arrondie à l'unité est donc $57$ cm$^2$.
+
+> **Conclusion.** L'aire du secteur est $\boxed{57}$ cm$^2$ (valeur exacte $50(\pi-2)$ cm$^2$).`,
+    r`**Étape 1 — Exprimer le périmètre en fonction du rayon.**
+L'aire vaut $\frac{1}{2}r^2\theta=8$, donc $\theta=\frac{16}{r^2}$. Le périmètre est alors
+$$\mathcal{P}=r\theta+2r=\frac{16}{r}+2r.$$
+
+**Étape 2 — Minorer le périmètre.**
+Pour tout $r>0$,
+$$\mathcal{P}-8\sqrt{2}=2r-8\sqrt{2}+\frac{16}{r}=\left(\sqrt{2r}-\frac{4}{\sqrt{r}}\right)^2\ge 0.$$
+On a donc $\mathcal{P}\ge 8\sqrt{2}$.
+
+**Étape 3 — Vérifier que la borne est atteinte.**
+Il y a égalité lorsque $\sqrt{2r}=\frac{4}{\sqrt{r}}$, soit $2r=\frac{16}{r}$, donc $r^2=8$ et $r=2\sqrt{2}$ cm. Alors $\theta=\frac{16}{8}=2$ rad, angle valide, et le périmètre vaut bien $8\sqrt{2}$ cm.
+
+> **Conclusion.** Le périmètre minimal vaut $\boxed{8\sqrt{2}}$ cm.`,
+    r`**Étape 1 — Traduire l'égalité des périmètres.**
+Les périmètres valent $r\theta+2r$ et $R\varphi+2R$. Leur égalité donne
+$$r\theta-R\varphi=2(R-r).$$
+
+**Étape 2 — Traduire l'égalité des aires.**
+Les aires valent $\frac{1}{2}r^2\theta$ et $\frac{1}{2}R^2\varphi$. Leur égalité donne $r^2\theta=R^2\varphi$, soit $r(r\theta)=R(R\varphi)$. En posant $L=r\theta$ et $L'=R\varphi$, on obtient $L'=\frac{rL}{R}$.
+
+**Étape 3 — Résoudre le système.**
+En remplaçant dans la première égalité : $L-\frac{rL}{R}=2(R-r)$, soit $L\times\frac{R-r}{R}=2(R-r)$. Comme $R\neq r$, on simplifie par $R-r$ : $L=2R$, puis $L'=\frac{r\times 2R}{R}=2r$. Ainsi $\theta=\frac{L}{r}=\frac{2R}{r}$ et $\varphi=\frac{L'}{R}=\frac{2r}{R}$, d'où
+$$\theta\varphi=\frac{2R}{r}\times\frac{2r}{R}=4.$$
+
+**Étape 4 — Vérifier sur un exemple.**
+Pour $r=2$ et $R=4$ : $\theta=4$ rad et $\varphi=1$ rad donnent la même aire $8$ cm$^2$, le même périmètre $12$ cm et un produit égal à $4$.
+
+> **Conclusion.** Le produit $\theta\varphi$ est constant et vaut « 4 ».`,
+    r`**Étape 1 — Convertir l'angle en radians.**
+$$\theta=72\times\frac{\pi}{180}=\frac{2\pi}{5}\ \text{rad}.$$
+
+**Étape 2 — Calculer l'aire comme différence de deux aires de secteurs.**
+Le grand secteur a pour aire $\frac{1}{2}\times 10^2\times\frac{2\pi}{5}=20\pi$ cm$^2$ et le petit secteur a pour aire $\frac{1}{2}\times 4^2\times\frac{2\pi}{5}=\frac{16\pi}{5}$ cm$^2$.
+
+**Étape 3 — Soustraire et arrondir.**
+$$\mathcal{A}=20\pi-\frac{16\pi}{5}=\frac{100\pi-16\pi}{5}=\frac{84\pi}{5}\approx 52{,}78\ \text{cm}^2.$$
+L'aire arrondie à l'unité est donc $53$ cm$^2$.
+
+> **Conclusion.** L'aire de la portion de couronne est $\boxed{53}$ cm$^2$ (soit $\frac{84\pi}{5}$ cm$^2$ exactement).`,
+    r`**Étape 1 — Étudier le demi-disque.**
+Son périmètre vaut $r_1(\pi+2)=30$, donc $r_1=\frac{30}{\pi+2}\approx 5{,}835$ cm. Son aire est
+$$\mathcal{A}_1=\frac{1}{2}\pi r_1^2=\frac{\pi}{2}\times\left(\frac{30}{\pi+2}\right)^2\approx 53{,}477\ \text{cm}^2.$$
+
+**Étape 2 — Étudier le secteur d'angle 1 radian.**
+Son périmètre vaut $r_2(1+2)=30$, donc $r_2=10$ cm. Son aire est
+$$\mathcal{A}_2=\frac{1}{2}\times 10^2\times 1=50\ \text{cm}^2.$$
+
+**Étape 3 — Calculer la différence et arrondir.**
+$\mathcal{A}_1-\mathcal{A}_2\approx 53{,}477-50=3{,}477$, soit $3{,}48$ cm$^2$ arrondi au centième. C'est donc le demi-disque qui a la plus grande aire.
+
+> **Conclusion.** La différence des aires est d'environ $\boxed{3{,}48}$ cm$^2$.`,
+  ],
+  "1re-trigonometrie-triangle-rectangle-s0": [
+    r`**Étape 1 — Repérer les côtés par rapport à l'angle $\widehat{ABC}$.**
+Dans le triangle $ABC$ rectangle en $A$, l'hypoténuse est $[BC]$, de longueur $10$. Pour l'angle $\theta = \widehat{ABC}$, le côté adjacent est $[BA]$ (longueur $8$) et le côté opposé est $[AC]$ (longueur $6$).
+
+**Étape 2 — Appliquer la définition du cosinus.**
+$$\cos\widehat{ABC} = \frac{\text{adjacent}}{\text{hypoténuse}} = \frac{BA}{BC} = \frac{8}{10} = 0{,}8.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+B donne $\frac{AC}{BC} = \frac{6}{10} = 0{,}6$, qui est le sinus de l'angle. C donne $\frac{AC}{BA} = \frac{6}{8} = 0{,}75$, qui est la tangente. D donne $\frac{BC}{BA} = \frac{10}{8} = 1{,}25$, qui est l'inverse du cosinus.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0{,}8$ ».`,
+    r`**Étape 1 — Identifier les côtés pour l'angle $\widehat{KLM}$.**
+Le triangle $KLM$ est rectangle en $K$, donc son hypoténuse est $[LM]$ : l'angle $\widehat{KLM}$ est bien un angle aigu. Pour cet angle, le côté adjacent est $[KL]$ (longueur $8$) et le côté opposé est $[KM]$ (longueur $15$).
+
+**Étape 2 — Appliquer la définition de la tangente.**
+$$\tan\widehat{KLM} = \frac{\text{opposé}}{\text{adjacent}} = \frac{KM}{KL} = \frac{15}{8} = 1{,}875.$$
+
+**Étape 3 — Vérifier la cohérence.**
+On contrôle avec Pythagore : $KL^2 + KM^2 = 8^2 + 15^2 = 64 + 225 = 289 = 17^2 = LM^2$. De plus $\sin\widehat{KLM} = \frac{15}{17}$ et $\cos\widehat{KLM} = \frac{8}{17}$, donc $\frac{\sin\widehat{KLM}}{\cos\widehat{KLM}} = \frac{15}{8} = \tan\widehat{KLM}$.
+
+> **Conclusion.** La tangente de l'angle $\widehat{KLM}$ vaut $\boxed{1{,}875}$.`,
+    r`**Étape 1 — Rappeler les trois définitions.**
+Dans un triangle rectangle, pour un angle aigu $\theta$ :
+$$\cos\theta = \frac{\text{adjacent}}{\text{hypoténuse}}, \qquad \sin\theta = \frac{\text{opposé}}{\text{hypoténuse}}, \qquad \tan\theta = \frac{\text{opposé}}{\text{adjacent}}.$$
+
+**Étape 2 — Reconnaître le rapport demandé.**
+Dans un triangle $ABC$ rectangle en $A$ avec $\theta = \widehat{ABC}$, le rapport « côté opposé sur hypoténuse » s'écrit $\frac{AC}{BC}$. D'après le cours, ce rapport est le sinus de l'angle $\theta$.
+
+**Étape 3 — Écarter les confusions.**
+Le cosinus est le rapport adjacent sur hypoténuse ; la tangente est le rapport opposé sur adjacent. Seul le mot « sinus » (ou son abréviation « sin ») répond à la question.
+
+> **Conclusion.** Le rapport « côté opposé sur hypoténuse » définit le sinus de l'angle : la réponse est « sinus ».`,
+    r`**Étape 1 — Identifier l'hypoténuse.**
+Le triangle $ABC$ est rectangle en $A$. L'hypoténuse est le côté opposé à l'angle droit, donc $[BC]$ : la proposition A est vraie.
+
+**Étape 2 — Nommer les côtés adjacents et opposés à $\theta$.**
+L'angle $\theta = \widehat{ABC}$ a pour sommet $B$. Le côté qui porte cet angle, outre l'hypoténuse, est $[BA]$ : c'est le côté adjacent, donc B est vraie. La proposition C est fausse : $[BC]$ est l'hypoténuse, pas le côté opposé. La proposition D est fausse : $[AC]$ ne porte pas l'angle $\theta$, c'est le côté opposé.
+
+**Étape 3 — Récapituler.**
+Pour l'angle $\widehat{ABC}$ : hypoténuse $[BC]$, côté adjacent $[BA]$, côté opposé $[AC]$. Les seules affirmations vraies sont A et B.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $[BC]$ est l'hypoténuse du triangle. » et la proposition B : « $[BA]$ est le côté adjacent à l'angle $\theta$. ».`,
+    r`**Étape 1 — Utiliser la relation fondamentale.**
+Pour tout angle aigu $\theta$, $\cos^2\theta + \sin^2\theta = 1$. On connaît $\cos\theta = 0{,}6$, donc
+$$\sin^2\theta = 1 - \cos^2\theta = 1 - 0{,}6^2 = 1 - 0{,}36 = 0{,}64.$$
+
+**Étape 2 — Choisir la racine positive.**
+L'angle $\theta$ est aigu, donc $\sin\theta > 0$ : $\sin\theta = \sqrt{0{,}64} = 0{,}8$. La proposition B est correcte.
+
+**Étape 3 — Éliminer les autres propositions.**
+A vaut $1 - 0{,}6 = 0{,}4$ : c'est l'erreur classique « $1 - \cos\theta$ » au lieu de $1 - \cos^2\theta$. C est négatif, or le sinus d'un angle aigu est strictement positif. D vaut $0{,}64 = \sin^2\theta$ : on a oublié la racine carrée.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0{,}8$ ».`,
+    r`**Étape 1 — Calculer le cosinus de $\theta$.**
+Pour un angle aigu $\theta$, $\cos^2\theta + \sin^2\theta = 1$ et $\cos\theta > 0$. Avec $\sin\theta = \frac{5}{13}$ :
+$$\cos^2\theta = 1 - \left(\frac{5}{13}\right)^2 = 1 - \frac{25}{169} = \frac{144}{169}, \qquad \cos\theta = \frac{12}{13}.$$
+
+**Étape 2 — Appliquer la relation entre tangente, sinus et cosinus.**
+$$\tan\theta = \frac{\sin\theta}{\cos\theta} = \frac{5/13}{12/13} = \frac{5}{12}.$$
+
+**Étape 3 — Vérifier.**
+On peut aussi voir le triangle rectangle associé : côté opposé $5$, adjacent $12$, hypoténuse $13$, car $5^2 + 12^2 = 25 + 144 = 169 = 13^2$. Alors $\tan\theta = \frac{\text{opposé}}{\text{adjacent}} = \frac{5}{12}$, ce qui confirme le résultat.
+
+> **Conclusion.** La valeur exacte de la tangente est $\boxed{\dfrac{5}{12}}$.`,
+    r`**Étape 1 — Appliquer le théorème de Pythagore.**
+Le triangle $ABC$ est rectangle en $A$, donc $[BC]$ est l'hypoténuse et
+$$AB^2 + AC^2 = BC^2.$$
+
+**Étape 2 — Isoler $AC^2$ puis $AC$.**
+On remplace : $(3x)^2 + AC^2 = (5x)^2$, soit $9x^2 + AC^2 = 25x^2$, d'où
+$$AC^2 = 25x^2 - 9x^2 = 16x^2.$$
+Comme $x > 0$, on a $AC > 0$ et $AC = \sqrt{16x^2} = \sqrt{16}\sqrt{x^2} = 4x$.
+
+**Étape 3 — Vérifier.**
+Pour $x = 1$, on retrouve le triangle $3$-$4$-$5$ : $AB = 3$, $AC = 4$, $BC = 5$ et $3^2 + 4^2 = 9 + 16 = 25 = 5^2$. L'expression $AC = 4x$ est donc cohérente.
+
+> **Conclusion.** L'expression de $AC$ en fonction de $x$ est $\boxed{4x}$.`,
+    r`**Étape 1 — Écrire la définition du sinus.**
+Dans le triangle $ABC$ rectangle en $A$, pour l'angle $\widehat{ABC}$, le côté opposé est $[AC]$ et l'hypoténuse est $[BC]$. Ainsi
+$$\sin\widehat{ABC} = \frac{AC}{BC}.$$
+
+**Étape 2 — Résoudre l'équation.**
+On sait que $AC = 9$ et $\sin\widehat{ABC} = \frac{3}{4}$, donc
+$$\frac{3}{4} = \frac{9}{BC} \iff BC = \frac{9}{3/4} = 9 \times \frac{4}{3} = 12.$$
+
+**Étape 3 — Vérifier.**
+On a bien $\frac{AC}{BC} = \frac{9}{12} = \frac{3}{4}$. De plus $0 < \frac{3}{4} < 1$ est compatible avec un angle aigu. L'hypoténuse mesure donc $12$ unités de longueur.
+
+> **Conclusion.** La longueur de l'hypoténuse est $\boxed{12}$.`,
+    r`**Étape 1 — Se souvenir de la définition de deux triangles semblables.**
+Deux triangles sont semblables lorsque leurs angles homologues ont la même mesure. Alors leurs côtés homologues sont proportionnels : il existe un même coefficient $k > 0$ tel que chaque côté de l'un vaut $k$ fois le côté homologue de l'autre.
+
+**Étape 2 — Appliquer aux deux triangles rectangles.**
+Deux triangles rectangles qui ont le même angle aigu $\theta$ ont l'angle droit, l'angle $\theta$, et donc leur troisième angle égal : ils sont semblables. En notant $BA$, $AC$, $BC$ les côtés de l'un et $B'A'$, $A'C'$, $B'C'$ ceux de l'autre :
+$$\frac{B'A'}{B'C'} = \frac{k \times BA}{k \times BC} = \frac{BA}{BC}.$$
+Le rapport adjacent sur hypoténuse ne dépend donc que de $\theta$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est faux : les hypoténuses peuvent être différentes (par exemple $10$ et $15$). B est faux : dans un triangle rectangle en $A$, $[BC]$ est l'hypoténuse, strictement plus longue que $[BA]$. C est faux : le cosinus dépend de l'angle $\theta$ choisi ; ce qui est indépendant, c'est le triangle choisi pour un angle $\theta$ fixé. Seule D explique correctement cette indépendance.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Parce que deux triangles rectangles ayant le même angle aigu $\theta$ sont semblables, donc leurs côtés homologues sont proportionnels : les rapports restent inchangés. ».`,
+    r`**Étape 1 — Calculer l'hypoténuse $BC$.**
+Le triangle $ABC$ est rectangle en $A$, donc d'après le théorème de Pythagore :
+$$BC^2 = AB^2 + AC^2 = 6^2 + 8^2 = 36 + 64 = 100, \qquad BC = 10.$$
+
+**Étape 2 — Calculer le cosinus de l'angle $\widehat{ABC}$.**
+Pour l'angle $\widehat{ABC}$, le côté adjacent est $[BA]$ et l'hypoténuse est $[BC]$ :
+$$\cos\widehat{ABC} = \frac{BA}{BC} = \frac{6}{10} = 0{,}6.$$
+
+**Étape 3 — Utiliser le petit triangle rectangle $ABH$.**
+Comme $H$ appartient à $[BC]$, l'angle $\widehat{ABH}$ est exactement l'angle $\widehat{ABC}$. Dans le triangle $ABH$ rectangle en $H$ :
+$$\cos\widehat{ABH} = \frac{BH}{BA}, \quad\text{donc}\quad BH = BA \times \cos\widehat{ABC} = 6 \times 0{,}6 = 3{,}6.$$
+
+**Étape 4 — Vérifier.**
+On a $CH = BC - BH = 10 - 3{,}6 = 6{,}4$. Dans $ABH$ : $AH^2 = AB^2 - BH^2 = 36 - 12{,}96 = 23{,}04$, donc $AH = 4{,}8$. Alors $AH^2 + CH^2 = 23{,}04 + 40{,}96 = 64 = AC^2$ : les calculs sont cohérents.
+
+> **Conclusion.** La longueur $BH$ vaut $\boxed{3{,}6}$.`,
+    r`**Étape 1 — Vérifier les encadrements.**
+Dans un triangle rectangle, l'hypoténuse est le plus long côté : pour un angle aigu $\theta$, les côtés adjacent et opposé sont strictement plus courts que l'hypoténuse et de longueur non nulle. Donc $0 < \cos\theta < 1$ et $0 < \sin\theta < 1$ : la proposition A est vraie.
+
+**Étape 2 — Vérifier la relation fondamentale.**
+Le théorème de Pythagore donne $BA^2 + AC^2 = BC^2$. En divisant par $BC^2$ :
+$$\frac{BA^2}{BC^2} + \frac{AC^2}{BC^2} = 1, \quad\text{soit}\quad \cos^2\theta + \sin^2\theta = 1.$$
+La proposition B est vraie.
+
+**Étape 3 — Vérifier la relation de la tangente et éliminer D.**
+On a $\frac{\sin\theta}{\cos\theta} = \frac{AC/BC}{BA/BC} = \frac{AC}{BA} = \tan\theta$ : la proposition C est vraie. En revanche $\cos\theta + \sin\theta$ n'est pas constant : avec $\cos\theta = 0{,}8$ et $\sin\theta = 0{,}6$, on obtient $1{,}4 \neq 1$. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $0 < \cos\theta < 1$ et $0 < \sin\theta < 1$ », la proposition B : « $\cos^2\theta + \sin^2\theta = 1$ » et la proposition C : « $\tan\theta = \dfrac{\sin\theta}{\cos\theta}$ ».`,
+    r`**Étape 1 — Calculer le côté adjacent $AB$.**
+Pour l'angle $\widehat{ABC}$, le côté adjacent est $[AB]$ et l'hypoténuse est $[BC]$. Ainsi
+$$\cos\widehat{ABC} = \frac{AB}{BC}, \quad\text{donc}\quad AB = BC \times \cos\widehat{ABC} = 30 \times \frac{3}{5} = 18.$$
+
+**Étape 2 — Calculer le côté opposé $AC$.**
+L'angle $\widehat{ABC}$ est aigu, donc $\sin\widehat{ABC} > 0$. La relation fondamentale donne
+$$\sin^2\widehat{ABC} = 1 - \left(\frac{3}{5}\right)^2 = 1 - \frac{9}{25} = \frac{16}{25}, \quad\text{d'où}\quad \sin\widehat{ABC} = \frac{4}{5}.$$
+Alors $AC = BC \times \sin\widehat{ABC} = 30 \times \frac{4}{5} = 24$. On vérifie avec Pythagore : $18^2 + 24^2 = 324 + 576 = 900 = 30^2$.
+
+**Étape 3 — Calculer l'aire du triangle.**
+Le triangle est rectangle en $A$, donc son aire est
+$$\mathcal{A} = \frac{AB \times AC}{2} = \frac{18 \times 24}{2} = 216.$$
+
+> **Conclusion.** L'aire du triangle $ABC$ vaut $\boxed{216}$.`,
+    r`**Étape 1 — Traduire $\tan\theta = 2$ avec sinus et cosinus.**
+Pour un angle aigu $\theta$, $\tan\theta = \frac{\sin\theta}{\cos\theta}$ et $\cos\theta \neq 0$. Donc $\frac{\sin\theta}{\cos\theta} = 2$, soit $\sin\theta = 2\cos\theta$.
+
+**Étape 2 — Utiliser la relation fondamentale.**
+On remplace dans $\cos^2\theta + \sin^2\theta = 1$ :
+$$\cos^2\theta + (2\cos\theta)^2 = 1 \iff \cos^2\theta + 4\cos^2\theta = 1 \iff 5\cos^2\theta = 1, \quad\text{d'où}\quad \cos^2\theta = \frac{1}{5}.$$
+Comme $\theta$ est aigu, $\cos\theta > 0$, donc $\cos\theta = \frac{1}{\sqrt{5}} = \frac{\sqrt{5}}{5}$ : la proposition C est correcte.
+
+**Étape 3 — Éliminer les autres propositions et vérifier.**
+A vaut $\frac{1}{2}$ : c'est $\frac{1}{\tan\theta}$, pas le cosinus. B vaut $\frac{2}{\sqrt{5}}$ : c'est $\sin\theta$, puisque $\sin\theta = 2\cos\theta$. D vaut $\frac{\sqrt{5}}{2} > 1$, impossible pour le cosinus d'un angle aigu. Vérification : $\frac{\sin\theta}{\cos\theta} = \frac{2/\sqrt{5}}{1/\sqrt{5}} = 2$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{\sqrt{5}}{5}$ ».`,
+    r`**Étape 1 — Traduire la configuration par une égalité de Pythagore.**
+Notons $h = AH$. Le triangle $ABH$ est rectangle en $H$ et $BH = 4$, donc $AB^2 = h^2 + 4^2 = h^2 + 16$. De même, dans $ACH$ rectangle en $H$ avec $CH = 9$, on a $AC^2 = h^2 + 9^2 = h^2 + 81$. Enfin $BC = BH + CH = 4 + 9 = 13$.
+
+**Étape 2 — Calculer $AH$.**
+Le triangle $ABC$ est rectangle en $A$, donc $AB^2 + AC^2 = BC^2$ :
+$$(h^2 + 16) + (h^2 + 81) = 13^2 \iff 2h^2 + 97 = 169 \iff 2h^2 = 72 \iff h^2 = 36.$$
+Comme $h > 0$, on obtient $AH = 6$.
+
+**Étape 3 — Calculer la tangente dans le triangle $ABH$.**
+Le point $H$ appartient au segment $[BC]$, donc l'angle $\widehat{ABH}$ est le même angle que $\widehat{ABC}$. Dans le triangle $ABH$ rectangle en $H$ :
+$$\tan\widehat{ABC} = \tan\widehat{ABH} = \frac{AH}{BH} = \frac{6}{4} = 1{,}5.$$
+
+**Étape 4 — Vérifier dans le grand triangle.**
+$AB = \sqrt{6^2 + 4^2} = \sqrt{52} = 2\sqrt{13}$ et $AC = \sqrt{6^2 + 9^2} = \sqrt{117} = 3\sqrt{13}$. Alors $\frac{AC}{AB} = \frac{3\sqrt{13}}{2\sqrt{13}} = \frac{3}{2} = 1{,}5$.
+
+> **Conclusion.** La tangente de l'angle $\widehat{ABC}$ vaut $\boxed{1{,}5}$.`,
+    r`**Étape 1 — Examiner la tangente (proposition A).**
+La tangente est le rapport du côté opposé sur le côté adjacent : elle n'est pas bornée par $1$. Dans un triangle $3$-$4$-$5$, pour l'angle dont le côté opposé mesure $4$ et le côté adjacent mesure $3$, on a $\tan\theta = \frac{4}{3} > 1$. La proposition A est vraie.
+
+**Étape 2 — Examiner le cosinus (proposition B).**
+Pour tout angle aigu $\theta$, $0 < \cos\theta < 1$ : un cosinus ne peut jamais dépasser $1$. La proposition B est fausse.
+
+**Étape 3 — Développer le carré (proposition C).**
+$$(\cos\theta + \sin\theta)^2 = \cos^2\theta + 2\sin\theta\cos\theta + \sin^2\theta = 1 + 2\sin\theta\cos\theta.$$
+La proposition C est vraie.
+
+**Étape 4 — Étudier la proposition D.**
+L'égalité $\cos^2\theta - \sin^2\theta = 1$ équivaudrait à $\cos^2\theta = 1 + \sin^2\theta$, ce qui est impossible puisque $\cos^2\theta = 1 - \sin^2\theta$ et $\sin\theta > 0$. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\tan\theta$ peut être supérieur à $1$. » et la proposition C : « $(\cos\theta + \sin\theta)^2 = 1 + 2\sin\theta\cos\theta$. ».`,
+    r`**Étape 1 — Exprimer le côté opposé $AC$.**
+Le triangle $ABC$ est rectangle en $A$ et son hypoténuse est $[BC]$ avec $BC = 10$. Le théorème de Pythagore donne
+$$AB^2 + AC^2 = BC^2, \quad\text{soit}\quad x^2 + AC^2 = 100, \quad\text{d'où}\quad AC^2 = 100 - x^2.$$
+Comme $AC > 0$, on a $AC = \sqrt{100 - x^2}$.
+
+**Étape 2 — Calculer le sinus de l'angle $\widehat{ABC}$.**
+Pour l'angle $\widehat{ABC}$, le côté opposé est $[AC]$ et l'hypoténuse est $[BC]$, donc
+$$\sin\widehat{ABC} = \frac{AC}{BC} = \frac{\sqrt{100 - x^2}}{10}.$$
+
+**Étape 3 — Contrôler sur un cas particulier.**
+Pour $x = 6$, on obtient $\frac{\sqrt{100 - 36}}{10} = \frac{\sqrt{64}}{10} = \frac{8}{10} = 0{,}8$. Or le triangle $6$-$8$-$10$ donne bien un côté opposé de $8$ et $\sin\widehat{ABC} = \frac{8}{10} = 0{,}8$. De plus $0 < x < 10$ garantit $0 < \sin\widehat{ABC} < 1$.
+
+> **Conclusion.** L'expression de $\sin\widehat{ABC}$ en fonction de $x$ est $\boxed{\sqrt{100-x^2}/10}$.`,
+    r`**Étape 1 — Relier $\sin\theta$ et $\cos\theta$ grâce à la tangente.**
+Pour un angle aigu $\theta$, $\cos\theta > 0$ et
+$$\tan\theta = \frac{\sin\theta}{\cos\theta} = x, \quad\text{donc}\quad \sin\theta = x\cos\theta.$$
+
+**Étape 2 — Remplacer dans la relation fondamentale.**
+On sait que $\cos^2\theta + \sin^2\theta = 1$. En remplaçant $\sin\theta$ par $x\cos\theta$ :
+$$\cos^2\theta + (x\cos\theta)^2 = 1 \iff \cos^2\theta + x^2\cos^2\theta = 1 \iff (1 + x^2)\cos^2\theta = 1.$$
+
+**Étape 3 — Isoler $\cos^2\theta$ et vérifier.**
+Comme $1 + x^2 > 0$, on divise par $1 + x^2$ :
+$$\cos^2\theta = \frac{1}{1 + x^2}.$$
+Vérification avec $x = 2$ : on trouve $\cos^2\theta = \frac{1}{5}$, ce qui est cohérent avec $\cos\theta = \frac{\sqrt{5}}{5}$ obtenu pour $\tan\theta = 2$. On remarque aussi que $0 < \cos^2\theta < 1$, comme attendu pour un angle aigu.
+
+> **Conclusion.** L'expression de $\cos^2\theta$ en fonction de $x$ est $\boxed{1/(1+x^2)}$.`,
+    r`**Étape 1 — Élever la somme au carré.**
+On donne $\cos\theta + \sin\theta = \frac{7}{5}$. En élevant au carré :
+$$(\cos\theta + \sin\theta)^2 = \left(\frac{7}{5}\right)^2 = \frac{49}{25}.$$
+
+**Étape 2 — Développer avec la relation fondamentale.**
+$$(\cos\theta + \sin\theta)^2 = \cos^2\theta + 2\cos\theta\sin\theta + \sin^2\theta = 1 + 2\cos\theta\sin\theta.$$
+Donc
+$$1 + 2\cos\theta\sin\theta = \frac{49}{25}, \quad\text{soit}\quad 2\cos\theta\sin\theta = \frac{49}{25} - 1 = \frac{24}{25}.$$
+
+**Étape 3 — Conclure et vérifier l'existence.**
+En divisant par $2$ : $\cos\theta\sin\theta = \frac{12}{25} = 0{,}48$. Ce couple est bien réalisable : avec $\cos\theta = \frac{4}{5}$ et $\sin\theta = \frac{3}{5}$, on a $\frac{4}{5} + \frac{3}{5} = \frac{7}{5}$ et $\cos^2\theta + \sin^2\theta = \frac{16}{25} + \frac{9}{25} = 1$.
+
+> **Conclusion.** On obtient $\cos\theta \times \sin\theta = \boxed{0{,}48}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+A : de la relation fondamentale $\cos^2\theta + \sin^2\theta = 1$, on tire $\sin^2\theta = 1 - \cos^2\theta$ : la proposition A est vraie. B : $\tan\theta \times \cos\theta = \frac{\sin\theta}{\cos\theta} \times \cos\theta = \sin\theta$, car $\cos\theta \neq 0$ pour un angle aigu : la proposition B est vraie.
+
+**Étape 2 — Vérifier la proposition C.**
+$$1 + \tan^2\theta = 1 + \frac{\sin^2\theta}{\cos^2\theta} = \frac{\cos^2\theta + \sin^2\theta}{\cos^2\theta} = \frac{1}{\cos^2\theta}.$$
+La proposition C est vraie.
+
+**Étape 3 — Éliminer la proposition D.**
+L'égalité $\cos^2\theta = 1 + \sin^2\theta$ contredirait $\cos^2\theta + \sin^2\theta = 1$ : en remplaçant, on obtiendrait $2\sin^2\theta = 0$, donc $\sin\theta = 0$, ce qui est impossible pour un angle aigu. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\sin^2\theta = 1 - \cos^2\theta$ », la proposition B : « $\tan\theta \times \cos\theta = \sin\theta$ » et la proposition C : « $\dfrac{1}{\cos^2\theta} = 1 + \tan^2\theta$ ».`,
+    r`**Étape 1 — Calculer l'hypoténuse et les rapports de $\widehat{ABC}$.**
+Le triangle $ABC$ est rectangle en $A$ avec $AB = 4$ et $AC = 3$. Pythagore donne $BC^2 = 4^2 + 3^2 = 25$, donc $BC = 5$. Pour l'angle $\widehat{ABC}$, le côté adjacent est $[BA]$ (longueur $4$) et le côté opposé est $[AC]$ (longueur $3$). Ainsi
+$$\cos\widehat{ABC} = \frac{4}{5}, \qquad \sin\widehat{ABC} = \frac{3}{5}, \qquad \tan\widehat{ABC} = \frac{3}{4}.$$
+Les propositions A (qui donne $\frac{3}{4}$, c'est la tangente) et B (qui donne $\frac{4}{5}$, c'est le cosinus) sont fausses.
+
+**Étape 2 — Calculer $AH$ par l'aire.**
+L'aire du triangle $ABC$ se calcule de deux façons :
+$$\frac{AB \times AC}{2} = \frac{BC \times AH}{2}, \quad\text{donc}\quad AH = \frac{AB \times AC}{BC} = \frac{4 \times 3}{5} = \frac{12}{5}.$$
+La proposition C est vraie.
+
+**Étape 3 — Contrôler $BH$ et éliminer D.**
+Dans le triangle $ABH$ rectangle en $H$, l'angle $\widehat{ABH}$ est l'angle $\widehat{ABC}$, donc $BH = AB \times \cos\widehat{ABC} = 4 \times \frac{4}{5} = \frac{16}{5}$. La proposition D, qui donne $\frac{9}{5}$, est fausse : cette valeur est en réalité $CH$. Vérification : $BH^2 + AH^2 = \frac{256}{25} + \frac{144}{25} = \frac{400}{25} = 16 = AB^2$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $AH = \dfrac{12}{5}$ ».`,
+  ],
+  "1re-trigonometrie-triangle-rectangle-s1": [
+    r`**Étape 1 — Identifier le triangle rectangle.**
+Le triangle $OMH$ est rectangle en $H$ et son hypoténuse est le rayon du cercle trigonométrique : $OM = 1$.
+
+**Étape 2 — Reconnaître côté adjacent et côté opposé.**
+Dans le triangle $OMH$, le côté $[OH]$ est le côté adjacent à l'angle $\widehat{HOM} = \theta$, tandis que $[HM]$ est le côté opposé à cet angle. La définition du cours donne donc
+$$OH = OM \times \cos\theta = \cos\theta \qquad\text{et}\qquad HM = OM \times \sin\theta = \sin\theta.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A échange sinus et cosinus. C et D utilisent $\tan\theta$, qui est un rapport de longueurs et non la longueur d'un côté ; de plus $HM \neq 1$ puisque $OM = 1$ est l'hypoténuse. Seule B est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $OH = \cos\theta$ et $HM = \sin\theta$ ».`,
+    r`**Étape 1 — Repérer l'hypoténuse et le côté cherché.**
+Le triangle est rectangle en $L$, donc $[KM]$ est l'hypoténuse et $KM = 14$. Par rapport à l'angle $\widehat{KML} = \frac{\pi}{3}$, le côté $[LM]$ est le côté adjacent, tandis que $[KL]$ est le côté opposé.
+
+**Étape 2 — Appliquer la définition du cosinus.**
+Dans un triangle rectangle, le côté adjacent à un angle aigu vaut l'hypoténuse multipliée par le cosinus de cet angle :
+$$LM = KM \times \cos\frac{\pi}{3} = 14 \times \frac{1}{2} = 7.$$
+
+**Étape 3 — Vérifier.**
+On a bien $LM < KM$, et $\cos\frac{\pi}{3} = \frac{1}{2}$ : le côté adjacent à l'angle de $\frac{\pi}{3}$ est la moitié de l'hypoténuse. La longueur cherchée est $7$ cm.
+
+> **Conclusion.** La longueur $LM$ vaut $\boxed{7}$ cm.`,
+    r`**Étape 1 — Lire l'unité de l'angle.**
+L'angle est noté $30^\circ$ : il est exprimé en degrés, et non en radians (l'écriture en radians serait $\frac{\pi}{6}$).
+
+**Étape 2 — Choisir le mode de la calculatrice.**
+La calculatrice doit être réglée dans l'unité de l'angle donné, donc en mode degrés. On obtient alors $\cos(30^\circ) = \frac{\sqrt{3}}{2} \approx 0{,}866$.
+
+**Étape 3 — Éliminer les autres propositions.**
+En mode radians, la machine interprète $30$ comme $30$ radians et calcule $\cos(30) \approx 0{,}154$, différent de $\frac{\sqrt{3}}{2}$ : A est fausse et C aussi. Le mode ne convertit pas un résultat en degrés : c'est l'unité de l'angle saisi qui change, donc B est fausse. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « En mode degrés, car l'angle est donné en degrés. ».`,
+    r`**Étape 1 — Construire le triangle de référence.**
+On coupe un triangle équilatéral de côté $2$ en deux triangles rectangles égaux par une hauteur. On obtient un triangle rectangle d'hypoténuse $2$, dont un côté de l'angle droit vaut $1$ et dont les angles aigus valent $\frac{\pi}{6}$ et $\frac{\pi}{3}$.
+
+**Étape 2 — Calculer le second côté de l'angle droit.**
+Par le théorème de Pythagore, l'autre côté de l'angle droit mesure
+$$\sqrt{2^2 - 1^2} = \sqrt{3}.$$
+C'est le côté opposé à l'angle de $\frac{\pi}{3}$.
+
+**Étape 3 — Appliquer la définition du sinus.**
+$$\sin\frac{\pi}{3} = \frac{\text{côté opposé}}{\text{hypoténuse}} = \frac{\sqrt{3}}{2} \approx 0{,}866.$$
+On vérifie que $\frac{\sqrt{3}}{2} \approx 0{,}866025$, cohérent avec la calculatrice réglée en mode radians.
+
+> **Conclusion.** On obtient $\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2} \approx \boxed{0.866}$.`,
+    r`**Étape 1 — Calculer les deux côtés de l'angle droit.**
+Le triangle est rectangle en $A$, donc $[BC]$ est l'hypoténuse. Par rapport à l'angle $\widehat{ABC} = \frac{\pi}{4}$ :
+$$AB = BC \times \cos\frac{\pi}{4} = 10 \times \frac{\sqrt{2}}{2} = 5\sqrt{2}, \qquad AC = BC \times \sin\frac{\pi}{4} = 10 \times \frac{\sqrt{2}}{2} = 5\sqrt{2}.$$
+
+**Étape 2 — Calculer l'aire.**
+Dans un triangle rectangle, les deux côtés de l'angle droit forment une base et la hauteur correspondante :
+$$\mathcal{A} = \frac{AB \times AC}{2} = \frac{5\sqrt{2} \times 5\sqrt{2}}{2} = \frac{25 \times 2}{2} = 25.$$
+
+**Étape 3 — Vérifier.**
+L'égalité $AB = AC = 5\sqrt{2}$ était prévisible : un triangle rectangle dont un angle aigu mesure $\frac{\pi}{4}$ est isocèle. Son aire est bien $25$ cm².
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{25}$ cm².`,
+    r`**Étape 1 — Se placer dans un triangle rectangle.**
+Considérons un triangle rectangle dont l'hypoténuse mesure $r$ et dont l'un des angles aigus vaut $\theta$. Ses côtés de l'angle droit mesurent $r\cos\theta$ (côté adjacent) et $r\sin\theta$ (côté opposé). L'autre angle aigu vaut $\pi - \frac{\pi}{2} - \theta = \frac{\pi}{2} - \theta$.
+
+**Étape 2 — Établir la formule des angles complémentaires.**
+Le côté opposé à l'angle $\frac{\pi}{2} - \theta$ est le côté adjacent à l'angle $\theta$, de longueur $r\cos\theta$. Donc
+$$\sin\left(\frac{\pi}{2}-\theta\right) = \frac{r\cos\theta}{r} = \cos\theta, \qquad \cos\left(\frac{\pi}{2}-\theta\right) = \frac{r\sin\theta}{r} = \sin\theta.$$
+A est donc vraie et B est fausse, car elle remplace $\cos\theta$ par $\sin\theta$.
+
+**Étape 3 — Établir les deux autres égalités.**
+La tangente est le rapport du côté opposé au côté adjacent :
+$$\tan\theta = \frac{r\sin\theta}{r\cos\theta} = \frac{\sin\theta}{\cos\theta},$$
+ce qui prouve C. Enfin, le théorème de Pythagore donne $(r\cos\theta)^2 + (r\sin\theta)^2 = r^2$, soit, après division par $r^2 > 0$,
+$$\cos^2\theta + \sin^2\theta = 1 :$$
+D est vraie. Les égalités vraies sont A, C et D.
+
+> **Conclusion.** Les bonnes réponses sont les propositions A : « $\cos\left(\frac{\pi}{2} - \theta\right) = \sin\theta$ », C : « $\tan\theta = \dfrac{\sin\theta}{\cos\theta}$ » et D : « $\cos^2\theta + \sin^2\theta = 1$ ».`,
+    r`**Étape 1 — Remplacer chaque valeur remarquable.**
+D'après le cours : $\tan\frac{\pi}{4} = 1$, $\cos\frac{\pi}{6} = \frac{\sqrt{3}}{2}$ et $\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$.
+
+**Étape 2 — Effectuer le produit.**
+$$\cos\frac{\pi}{6} \times \sin\frac{\pi}{3} = \frac{\sqrt{3}}{2} \times \frac{\sqrt{3}}{2} = \frac{3}{4}.$$
+
+**Étape 3 — Additionner et vérifier.**
+$$A = 1 + \frac{3}{4} = \frac{7}{4} = 1{,}75.$$
+Le produit vaut $0{,}75$ et $\tan\frac{\pi}{4} = 1$ : le résultat est cohérent. La valeur exacte est $\frac{7}{4}$.
+
+> **Conclusion.** On obtient $A = \frac{7}{4} = \boxed{1.75}$.`,
+    r`**Étape 1 — Faire apparaître un triangle rectangle.**
+Notons $ABC$ le triangle équilatéral de côté $6$ et $H$ le milieu de $[BC]$. La hauteur issue de $A$ passe par $H$ et est perpendiculaire à $(BC)$ : $BH = 3$ cm et $ABH$ est rectangle en $H$, d'hypoténuse $6$ cm.
+
+**Étape 2 — Utiliser le triangle demi-équilatéral.**
+Le triangle $ABH$ est la moitié d'un triangle équilatéral de côté $6$ : ses côtés sont proportionnels à $1$, $\sqrt{3}$ et $2$ (coefficient $3$). L'angle $\widehat{ABH}$ vaut $\frac{\pi}{3}$, donc
+$$AH = AB \times \sin\frac{\pi}{3} = 6 \times \frac{\sqrt{3}}{2} = 3\sqrt{3}.$$
+
+**Étape 3 — Éliminer les autres propositions et vérifier.**
+Pythagore donne $AH^2 = 6^2 - 3^2 = 27 = (3\sqrt{3})^2$. A oublie la racine carrée, C est deux fois trop grand et D confond $\sin\frac{\pi}{3}$ avec $\sin\frac{\pi}{4}$. La bonne réponse est B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $3\sqrt{3}$ cm ».`,
+    r`**Étape 1 — Chercher un angle aigu qui contredit l'inégalité.**
+Prenons $\theta = \frac{\pi}{6}$. Les valeurs remarquables donnent
+$$\cos\frac{\pi}{6} = \frac{\sqrt{3}}{2} \approx 0{,}866 \qquad\text{et}\qquad \sin\frac{\pi}{6} = \frac{1}{2} = 0{,}5.$$
+Donc $\cos\frac{\pi}{6} > \sin\frac{\pi}{6}$, ce qui contredit l'inégalité $\cos\theta < \sin\theta$.
+
+**Étape 2 — Expliquer la situation.**
+Dans un triangle rectangle d'hypoténuse $r$ et d'angle $\theta$, les côtés adjacent et opposé valent $r\cos\theta$ et $r\sin\theta$. Pour $\theta = \frac{\pi}{4}$, ils sont égaux : $\cos\frac{\pi}{4} = \sin\frac{\pi}{4} = \frac{\sqrt{2}}{2}$. L'inégalité $\cos\theta < \sin\theta$ dépend donc de la position de $\theta$ par rapport à $\frac{\pi}{4}$ : elle est fausse pour $\theta < \frac{\pi}{4}$.
+
+**Étape 3 — Conclure.**
+Un seul contre-exemple suffit pour réfuter un énoncé « pour tout $\theta$ » : l'affirmation est fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Lire les longueurs sur le cercle trigonométrique.**
+$M$ est sur le cercle trigonométrique de centre $O$ et $I$ est un point de ce cercle, donc $OM = OI = 1$. Pour $\theta = \frac{\pi}{3}$, le projeté orthogonal $H$ de $M$ sur $(OI)$ donne
+$$OH = \cos\frac{\pi}{3} = \frac{1}{2}, \qquad HM = \sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}.$$
+
+**Étape 2 — Calculer l'aire du triangle $OIM$.**
+Prenons pour base $[OI]$, de longueur $1$. La hauteur relative à cette base est la distance de $M$ à $(OI)$, soit $HM = \frac{\sqrt{3}}{2}$. Ainsi
+$$\mathcal{A} = \frac{OI \times HM}{2} = \frac{1 \times \frac{\sqrt{3}}{2}}{2} = \frac{\sqrt{3}}{4}.$$
+
+**Étape 3 — Donner l'arrondi demandé.**
+Comme $\sqrt{3} \approx 1{,}73205$, on a $\frac{\sqrt{3}}{4} \approx 0{,}43301$, soit $0{,}433$ au millième près. Cette aire est bien inférieure à celle du quart de disque de rayon $1$.
+
+> **Conclusion.** L'aire du triangle $OIM$ vaut $\frac{\sqrt{3}}{4}$, soit $\boxed{0.433}$ au millième près.`,
+    r`**Étape 1 — Identifier le côté cherché par rapport à l'angle.**
+Le triangle est rectangle en $B$, donc $[AC]$ est l'hypoténuse. Par rapport à l'angle $\widehat{BAC} = \frac{\pi}{3}$, le côté $[AB]$ est le côté adjacent et $[BC]$ est le côté opposé.
+
+**Étape 2 — Exprimer $BC$ avec la tangente.**
+La tangente d'un angle aigu est le quotient du côté opposé par le côté adjacent :
+$$\tan\frac{\pi}{3} = \frac{BC}{AB} = \frac{BC}{x}, \qquad\text{donc}\qquad BC = x\tan\frac{\pi}{3}.$$
+
+**Étape 3 — Remplacer la valeur remarquable.**
+Or $\tan\frac{\pi}{3} = \sqrt{3}$, donc $BC = x\sqrt{3}$.
+
+**Étape 4 — Vérifier par une autre méthode.**
+On peut aussi calculer $AC = \frac{AB}{\cos\frac{\pi}{3}} = \frac{x}{\frac{1}{2}} = 2x$, puis $BC = AC\sin\frac{\pi}{3} = 2x \times \frac{\sqrt{3}}{2} = x\sqrt{3}$. Le résultat est confirmé.
+
+> **Conclusion.** On a $BC = \boxed{x\sqrt{3}}$, soit $x\sqrt{3}$.`,
+    r`**Étape 1 — Calculer la tangente de l'angle.**
+Pour l'angle aigu $\theta$ de ce triangle rectangle,
+$$\tan\theta = \frac{\text{côté opposé}}{\text{côté adjacent}} = \frac{3}{3\sqrt{3}} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}.$$
+
+**Étape 2 — Reconnaître une valeur remarquable.**
+Le cours donne $\tan\frac{\pi}{6} = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}$, tandis que $\tan\frac{\pi}{4} = 1$ et $\tan\frac{\pi}{3} = \sqrt{3}$. La valeur obtenue est donc celle de l'angle $\frac{\pi}{6}$ : $\theta = \frac{\pi}{6}$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A donnerait $\tan\theta = \sqrt{3}$, D donnerait $\tan\theta = 1$, et B correspond à un angle droit, qui n'est pas un angle aigu et pour lequel la tangente n'est pas définie. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{\pi}{6}$ ».`,
+    r`**Étape 1 — Utiliser les propriétés du losange.**
+Dans un losange, les diagonales sont perpendiculaires, se coupent en leur milieu $O$ et chaque diagonale bissecte les angles du losange. Ainsi le triangle $ABO$ est rectangle en $O$ et $\widehat{BAO} = \frac{1}{2}\widehat{BAD} = \frac{\pi}{6}$.
+
+**Étape 2 — Calculer $AO$ avec le cosinus.**
+Dans le triangle $ABO$, l'hypoténuse est $AB = 5$ et le côté $[AO]$ est adjacent à l'angle $\widehat{BAO} = \frac{\pi}{6}$. Donc
+$$AO = AB \times \cos\frac{\pi}{6} = 5 \times \frac{\sqrt{3}}{2} = \frac{5\sqrt{3}}{2}.$$
+
+**Étape 3 — Calculer $AC$ puis $AC^2$.**
+Comme $O$ est le milieu de $[AC]$, on a $AC = 2\,AO = 5\sqrt{3}$, d'où
+$$AC^2 = (5\sqrt{3})^2 = 25 \times 3 = 75.$$
+
+**Étape 4 — Vérifier par une autre méthode.**
+Le triangle $ABD$ est isocèle en $A$ avec un angle de $\frac{\pi}{3}$ : il est équilatéral, donc $BD = 5$ et $BO = \frac{5}{2}$. Pythagore dans $ABO$ donne $AO^2 = 25 - \frac{25}{4} = \frac{75}{4}$, puis $AC^2 = 4\,AO^2 = 75$. Le résultat est confirmé.
+
+> **Conclusion.** On obtient $AC^2 = \boxed{75}$.`,
+    r`**Étape 1 — Revenir au triangle rectangle du cercle trigonométrique.**
+Soit $M$ le point du cercle trigonométrique tel que $\widehat{IOM} = \theta$ et $H$ son projeté orthogonal sur $(OI)$. Le triangle $OMH$ est rectangle en $H$, d'hypoténuse $OM = 1$, avec $OH = \cos\theta$ et $HM = \sin\theta$. Comme $0 < \theta < \frac{\pi}{2}$, les points $O$, $H$ et $M$ ne sont pas alignés, et $H$ est distinct de $O$ et de $M$.
+
+**Étape 2 — Étudier les propositions A et B.**
+Dans un triangle rectangle, chaque côté de l'angle droit est strictement plus court que l'hypoténuse. Ainsi $HM < OM$, soit $\sin\theta < 1$ : A est vraie. De même $OH < OM$, soit $\cos\theta < 1$ : B est fausse.
+
+**Étape 3 — Étudier les propositions C et D.**
+L'inégalité triangulaire stricte dans le triangle $OMH$ donne $OH + HM > OM$, c'est-à-dire $\sin\theta + \cos\theta > 1$ : C est fausse. Enfin, comme $\cos\theta \neq 0$,
+$$\tan\theta \times \cos\theta = \frac{\sin\theta}{\cos\theta} \times \cos\theta = \sin\theta,$$
+donc D est vraie. Les affirmations vraies sont A et D.
+
+> **Conclusion.** Les bonnes réponses sont les propositions A : « $\sin\theta < 1$ » et D : « $\tan\theta \times \cos\theta = \sin\theta$ ».`,
+    r`**Étape 1 — Traduire la donnée sur le cercle trigonométrique.**
+Dans le repère orthonormé $(O\,;I\,;J)$, le point $M$ associé à $\theta$ a pour coordonnées $(\cos\theta\,;\sin\theta)$. Son projeté orthogonal $H$ sur $(OI)$ vérifie donc $OH = \cos\theta = \frac{3}{5}$, et $HM = \lvert \sin\theta \rvert$.
+
+**Étape 2 — Calculer $\sin\theta$ par le théorème de Pythagore.**
+Comme $M$ est sur le cercle, $OM = 1$. Le triangle $OMH$ est rectangle en $H$, donc
+$$HM^2 = OM^2 - OH^2 = 1 - \left(\frac{3}{5}\right)^2 = 1 - \frac{9}{25} = \frac{16}{25}.$$
+Pour $\theta \in ]0\,;\frac{\pi}{2}[$, on a $\sin\theta > 0$, donc $HM = \sin\theta = \frac{4}{5}$.
+
+**Étape 3 — Calculer l'aire du triangle $OIM$.**
+La base $[OI]$ mesure $1$ et la hauteur correspondante est $HM = \frac{4}{5}$. Donc
+$$\mathcal{A} = \frac{OI \times HM}{2} = \frac{1 \times \frac{4}{5}}{2} = \frac{2}{5} = 0{,}4.$$
+On vérifie que $\cos^2\theta + \sin^2\theta = \frac{9}{25} + \frac{16}{25} = 1$, ce qui confirme la valeur de $\sin\theta$.
+
+> **Conclusion.** L'aire du triangle $OIM$ est $\frac{2}{5}$, soit $\boxed{0.4}$.`,
+    r`**Étape 1 — Déterminer les angles du triangle.**
+Le triangle est rectangle en $A$ et isocèle en $A$, donc $AB = AC$. La somme des angles vaut $\pi$ et les deux angles aigus sont égaux : chacun mesure
+$$\frac{\pi - \frac{\pi}{2}}{2} = \frac{\pi}{4}.$$
+Ainsi $\widehat{ABC} = \widehat{ACB} = \frac{\pi}{4}$.
+
+**Étape 2 — Exprimer les côtés de l'angle droit.**
+L'hypoténuse est $BC = x$. Dans le triangle rectangle, le côté $[AB]$ est adjacent à l'angle $\widehat{ABC}$ et $[AC]$ est opposé à ce même angle :
+$$AB = x\cos\frac{\pi}{4} = x \times \frac{\sqrt{2}}{2} = \frac{x\sqrt{2}}{2}, \qquad AC = x\sin\frac{\pi}{4} = x \times \frac{\sqrt{2}}{2} = \frac{x\sqrt{2}}{2}.$$
+On retrouve bien $AB = AC$.
+
+**Étape 3 — Calculer l'aire.**
+Les côtés $[AB]$ et $[AC]$ sont perpendiculaires, donc
+$$\mathcal{A} = \frac{AB \times AC}{2} = \frac{1}{2} \times \frac{x\sqrt{2}}{2} \times \frac{x\sqrt{2}}{2} = \frac{1}{2} \times \frac{2x^2}{4} = \frac{x^2}{4}.$$
+
+**Étape 4 — Vérifier.**
+Pour $x = 2$, on obtient $AB = AC = \sqrt{2}$ et une aire égale à $\frac{(\sqrt{2})^2}{2} = 1$, ce que donne aussi $\frac{x^2}{4} = \frac{4}{4} = 1$. La formule est cohérente.
+
+> **Conclusion.** L'aire du triangle $ABC$ vaut $\boxed{\dfrac{x^2}{4}}$, soit $x^2/4$.`,
+    r`**Étape 1 — Traduire les deux visées par des tangentes.**
+Notons $h = SH$ la hauteur de la tour et $x = AH$ la distance initiale. Les points $B$, $A$, $H$ sont alignés dans cet ordre, donc $BH = x + 20$. Les triangles $SAH$ et $SBH$ sont rectangles en $H$. Ainsi
+$$\tan 60^\circ = \frac{SH}{AH} = \frac{h}{x} \qquad\text{et}\qquad \tan 30^\circ = \frac{SH}{BH} = \frac{h}{x + 20}.$$
+Comme $\tan 60^\circ = \sqrt{3}$ et $\tan 30^\circ = \frac{1}{\sqrt{3}}$, on obtient $h = x\sqrt{3}$ et $h = \frac{x + 20}{\sqrt{3}}$.
+
+**Étape 2 — Résoudre l'équation.**
+En égalant les deux expressions de $h$ :
+$$x\sqrt{3} = \frac{x + 20}{\sqrt{3}} \quad\Longrightarrow\quad 3x = x + 20 \quad\Longrightarrow\quad 2x = 20 \quad\Longrightarrow\quad x = 10.$$
+
+**Étape 3 — Calculer la hauteur et vérifier.**
+On obtient $h = 10\sqrt{3} \approx 17{,}3205$, soit $17{,}3$ m au dixième près. Vérification : $BH = 30$ m et $\frac{h}{BH} = \frac{10\sqrt{3}}{30} = \frac{\sqrt{3}}{3} = \tan 30^\circ$. De plus, en reculant, l'angle de visée diminue de $60^\circ$ à $30^\circ$, ce qui est cohérent.
+
+> **Conclusion.** La hauteur de la tour est $SH = 10\sqrt{3} \approx \boxed{17.3}$ m.`,
+    r`**Étape 1 — Calculer le côté $AB$.**
+Le triangle $ABC$ est rectangle en $A$, donc $[BC]$ est l'hypoténuse et $BC = r$. Par rapport à l'angle $\widehat{ABC} = \frac{\pi}{3}$, le côté $[AB]$ est le côté adjacent :
+$$AB = BC \times \cos\frac{\pi}{3} = r \times \frac{1}{2} = \frac{r}{2}.$$
+
+**Étape 2 — Se placer dans le triangle $ABH$.**
+Comme $H$ est le pied de la hauteur issue de $A$, le triangle $ABH$ est rectangle en $H$ et son hypoténuse est $AB = \frac{r}{2}$. L'angle $\widehat{ABH}$ est l'angle $\widehat{ABC}$, soit $\frac{\pi}{3}$. Le côté $[AH]$ est opposé à cet angle, donc
+$$AH = AB \times \sin\frac{\pi}{3} = \frac{r}{2} \times \frac{\sqrt{3}}{2} = \frac{r\sqrt{3}}{4}.$$
+
+**Étape 3 — Vérifier par le calcul de l'aire.**
+On a aussi $AC = r\sin\frac{\pi}{3} = \frac{r\sqrt{3}}{2}$. L'aire de $ABC$ vaut $\frac{AB \times AC}{2} = \frac{r^2\sqrt{3}}{8}$ et aussi $\frac{BC \times AH}{2} = \frac{r\,AH}{2}$. En égalant, $AH = \frac{2}{r} \times \frac{r^2\sqrt{3}}{8} = \frac{r\sqrt{3}}{4}$. Le résultat est confirmé.
+
+> **Conclusion.** On a $AH = \boxed{\dfrac{r\sqrt{3}}{4}}$, soit $r\sqrt{3}/4$.`,
+    r`**Étape 1 — Construire une hauteur auxiliaire.**
+Soit $H$ le projeté orthogonal de $C$ sur la droite $(AB)$. Comme $(DC)$ est parallèle à $(AB)$ et que les angles en $A$ et en $D$ sont droits, le quadrilatère $ADCH$ est un rectangle : en particulier $DC = AH$ et $CH = AD$.
+
+**Étape 2 — Travailler dans le triangle rectangle $BCH$.**
+Le triangle $BCH$ est rectangle en $H$ et son hypoténuse est $BC = 8$ cm. L'angle $\widehat{CBH}$ est l'angle $\widehat{ABC}$, qui mesure $60^\circ$. Le côté $[BH]$ est adjacent à cet angle, donc
+$$BH = BC \times \cos 60^\circ = 8 \times \frac{1}{2} = 4\text{ cm}.$$
+De plus $CH = BC \times \sin 60^\circ = 8 \times \frac{\sqrt{3}}{2} = 4\sqrt{3}$ cm, donc $AD = 4\sqrt{3}$ cm.
+
+**Étape 3 — Calculer $DC$.**
+Comme $BH = 4 < 10 = AB$, le point $H$ appartient au segment $[AB]$, donc $AH = AB - BH = 10 - 4 = 6$ cm. Le rectangle $ADCH$ donne enfin
+$$DC = AH = 6\text{ cm}.$$
+
+**Étape 4 — Contrôle de cohérence.**
+En partant de $B$ vers $C$, le déplacement horizontal est $4$ et le déplacement vertical est $4\sqrt{3}$ : le rapport $\frac{4\sqrt{3}}{4} = \sqrt{3}$ correspond bien à un angle de $60^\circ$ avec l'horizontale. La longueur $DC$ est donc $6$ cm.
+
+> **Conclusion.** La longueur de la base $DC$ est $\boxed{6}$ cm.`,
+    r`**Étape 1 — Calculer $AI$.**
+Le triangle $ABC$ est équilatéral, donc $AB = AC = BC = 4$ cm. Le point $I$ est le milieu de $[BC]$, donc $BI = IC = 2$ cm. Dans un triangle équilatéral, la médiane issue de $A$ est aussi une hauteur : le triangle $ABI$ est rectangle en $I$. Le théorème de Pythagore donne
+$$AI^2 = AB^2 - BI^2 = 4^2 - 2^2 = 16 - 4 = 12, \qquad\text{donc}\qquad AI = \sqrt{12} = 2\sqrt{3}\text{ cm}.$$
+La proposition A est vraie.
+
+**Étape 2 — Étudier le triangle rectangle $IHC$.**
+Comme $H$ est le projeté orthogonal de $I$ sur $(AC)$, le triangle $IHC$ est rectangle en $H$. Son hypoténuse est $IC = 2$ cm et l'angle $\widehat{ICH}$ est l'angle $\widehat{ACB}$ du triangle équilatéral, soit $60^\circ$. Ainsi
+$$CH = IC \times \cos 60^\circ = 2 \times \frac{1}{2} = 1\text{ cm}, \qquad IH = IC \times \sin 60^\circ = 2 \times \frac{\sqrt{3}}{2} = \sqrt{3}\text{ cm}.$$
+Donc B est fausse ($CH = 1$ et non $2$) et C est vraie.
+
+**Étape 3 — Calculer $AH$.**
+Le point $H$ appartient au segment $[AC]$, donc
+$$AH = AC - CH = 4 - 1 = 3\text{ cm}.$$
+La proposition D, qui annonce $AH = 2$ cm, est fausse. Les seules affirmations vraies sont A et C.
+
+> **Conclusion.** Les bonnes réponses sont les propositions A : « $AI = 2\sqrt{3}$ cm » et C : « $IH = \sqrt{3}$ cm ».`,
+  ],
+  "1re-trigonometrie-triangle-rectangle-s2": [
+    r`**Étape 1 — Identifier le côté cherché.**
+Dans le triangle $ABC$ rectangle en $A$, l'hypoténuse est $BC$ et, par rapport à l'angle $\widehat{ABC}$, le côté $BA$ est le côté adjacent. La relation du cours est donc
+$$BA = BC \cos\widehat{ABC} = 10 \cos 30^\circ.$$
+
+**Étape 2 — Calculer.**
+Comme $\cos 30^\circ = \frac{\sqrt{3}}{2}$, on obtient
+$$BA = 10 \times \frac{\sqrt{3}}{2} = 5\sqrt{3}\ \text{cm} \approx 8{,}66\ \text{cm}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A donne $5 = 10\sin 30^\circ$, c'est le côté opposé $AC$ et non $BA$. C et D viennent d'erreurs de formule : $10\sqrt{3}$ utilise un cosinus pris égal à $\sqrt{3}$, et $\frac{10\sqrt{3}}{3} = 10\tan 30^\circ$ utilise la tangente.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $5\sqrt{3}$ cm ».`,
+    r`**Étape 1 — Repérer le côté opposé et l'hypoténuse.**
+Le triangle est rectangle en $A$, donc $BC$ est l'hypoténuse. Par rapport à l'angle $\widehat{ABC}$, le côté $AC$ est le côté opposé. On utilise donc la formule du sinus :
+$$AC = BC \sin\widehat{ABC} = 12 \sin 40^\circ.$$
+
+**Étape 2 — Calculer et arrondir.**
+La calculatrice, réglée en degrés, donne $\sin 40^\circ \approx 0{,}6428$, d'où
+$$AC \approx 12 \times 0{,}6428 \approx 7{,}713\ \text{cm}.$$
+Le chiffre des millièmes est $3$, donc l'arrondi au centième est $7{,}71$ cm.
+
+**Étape 3 — Contrôler par le théorème de Pythagore.**
+Le côté adjacent vaut $BA = 12\cos 40^\circ \approx 9{,}19$ cm, et $9{,}19^2 + 7{,}71^2 \approx 84{,}46 + 59{,}44 = 143{,}90 \approx 144 = 12^2$ : le résultat est cohérent.
+
+> **Conclusion.** La longueur $AC$ est $\boxed{7{,}71}$ cm (valeur arrondie au centième).`,
+    r`**Étape 1 — Calculer le sinus de l'angle.**
+Dans ce triangle rectangle, on connaît le côté opposé à $\theta$ et l'hypoténuse. Le rapport adapté est donc le sinus :
+$$\sin\theta = \frac{\text{côté opposé}}{\text{hypoténuse}} = \frac{7}{14} = \frac{1}{2}.$$
+
+**Étape 2 — Reconnaître une valeur remarquable.**
+Parmi les valeurs remarquables du cours, $\sin 30^\circ = \frac{1}{2}$. L'angle $\theta$ étant aigu, c'est le seul angle dont le sinus vaut $\frac{1}{2}$ : $\theta = 30^\circ$. À la calculatrice, on aurait tapé $\sin^{-1}(0{,}5)$ et obtenu $30$.
+
+**Étape 3 — Vérifier.**
+On a bien $14\sin 30^\circ = 14 \times \frac{1}{2} = 7$ cm, ce qui redonne la longueur du côté opposé. L'angle $\theta$ mesure donc $30$ degrés.
+
+> **Conclusion.** La mesure de l'angle $\theta$ est « 30 » degrés, c'est-à-dire $30^\circ$.`,
+    r`**Étape 1 — Choisir la bonne relation.**
+Le triangle $ABC$ est rectangle en $A$. Par rapport à l'angle $\widehat{ABC}$, le côté $AB$ est le côté adjacent et $AC$ est le côté opposé. La relation qui les relie est la tangente :
+$$AC = AB \tan\widehat{ABC} = 4 \tan 60^\circ.$$
+
+**Étape 2 — Calculer.**
+Comme $\tan 60^\circ = \sqrt{3}$, on trouve
+$$AC = 4\sqrt{3}\ \text{cm} \approx 6{,}93\ \text{cm}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+B est la valeur de $4\tan 30^\circ = \frac{4\sqrt{3}}{3}$ : l'angle a été confondu avec son complémentaire. C vaut $4\sin 60^\circ = 2\sqrt{3}$, obtenu en utilisant le sinus à la place de la tangente. D vaut $\frac{4}{\cos 60^\circ} = 8$, ce qui donnerait l'hypoténuse $BC$ et non $AC$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $4\sqrt{3}$ cm ».`,
+    r`**Étape 1 — Isoler l'hypoténuse.**
+Dans le triangle rectangle en $A$, le côté $AC$ est opposé à l'angle $\widehat{ABC}$. La relation $AC = BC\sin\widehat{ABC}$ s'écrit aussi
+$$BC = \frac{AC}{\sin\widehat{ABC}} = \frac{6}{\sin 30^\circ}.$$
+
+**Étape 2 — Calculer.**
+Comme $\sin 30^\circ = \frac{1}{2}$, on obtient
+$$BC = \frac{6}{\frac{1}{2}} = 6 \times 2 = 12\ \text{cm}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A vaut $6\sin 30^\circ = 3$ : c'est le produit et non la division par le sinus. B vaut $\frac{6}{\cos 30^\circ} = 4\sqrt{3}$, obtenu en divisant par le cosinus au lieu du sinus. D vaut $\frac{6}{\tan 30^\circ} = 6\sqrt{3}$, en utilisant la tangente. L'hypoténuse est bien $12$ cm, ce qui est cohérent puisqu'elle est plus longue que le côté $AC = 6$ cm.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $12$ cm ».`,
+    r`**Étape 1 — Modéliser par un triangle rectangle.**
+Le mât est vertical, donc perpendiculaire au sol : on obtient un triangle rectangle dont l'angle droit est au pied du mât. L'angle $\alpha$ cherché est l'angle entre le câble et le sol. Par rapport à $\alpha$, le mât de $7$ m est le côté opposé et le segment de $5$ m est le côté adjacent.
+
+**Étape 2 — Calculer la tangente puis l'angle.**
+On a
+$$\tan\alpha = \frac{\text{opposé}}{\text{adjacent}} = \frac{7}{5} = 1{,}4.$$
+La calculatrice en mode degrés donne, avec la touche $\tan^{-1}$,
+$$\alpha = \tan^{-1}(1{,}4) \approx 54{,}462^\circ.$$
+
+**Étape 3 — Arrondir et vérifier.**
+Au centième de degré, $\alpha \approx 54{,}46^\circ$. Contrôle : le câble mesure $\frac{7}{\sin 54{,}46^\circ} \approx 8{,}60$ m, et $\frac{5}{8{,}60} \approx 0{,}581 \approx \cos 54{,}46^\circ$.
+
+> **Conclusion.** L'angle entre le câble et le sol mesure $\boxed{54{,}46}$ degrés (arrondi au centième).`,
+    r`**Étape 1 — Calculer le cosinus de l'angle $\widehat{ABC}$.**
+Dans le triangle rectangle en $A$, $BC = 8$ cm est l'hypoténuse et $AB = 4$ cm est le côté adjacent à l'angle $\widehat{ABC}$. Donc
+$$\cos\widehat{ABC} = \frac{AB}{BC} = \frac{4}{8} = \frac{1}{2}.$$
+L'angle $\widehat{ABC}$ est aigu et son cosinus vaut $\frac{1}{2}$, donc $\widehat{ABC} = 60^\circ$ : A est vraie.
+
+**Étape 2 — Calculer $AC$ et l'angle $\widehat{ACB}$.**
+Le côté $AC$ est opposé à $\widehat{ABC}$, donc
+$$AC = BC\sin 60^\circ = 8 \times \frac{\sqrt{3}}{2} = 4\sqrt{3}\ \text{cm} \approx 6{,}93\ \text{cm}.$$
+B est vraie et D est fausse. Les deux angles aigus d'un triangle rectangle sont complémentaires, donc $\widehat{ACB} = 90^\circ - 60^\circ = 30^\circ$ : C est vraie.
+
+**Étape 3 — Contrôler.**
+$AB^2 + AC^2 = 4^2 + (4\sqrt{3})^2 = 16 + 48 = 64 = 8^2 = BC^2$, ce qui est cohérent.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\widehat{ABC} = 60^\circ$ », la proposition B : « $AC = 4\sqrt{3}$ cm » et la proposition C : « $\widehat{ACB} = 30^\circ$ ».`,
+    r`**Étape 1 — Écrire la relation du cours.**
+Dans le triangle rectangle en $A$, $BC$ est l'hypoténuse et $AB$ est le côté adjacent à l'angle $\widehat{ABC}$. La relation $BA = BC\cos\widehat{ABC}$ donne, en isolant $BC$ :
+$$BC = \frac{BA}{\cos\widehat{ABC}} = \frac{5}{\cos 40^\circ}.$$
+
+**Étape 2 — Comparer avec les propositions.**
+On reconnaît la proposition D. Numériquement, $\cos 40^\circ \approx 0{,}766$, donc $BC \approx \frac{5}{0{,}766} \approx 6{,}53$ cm, ce qui est bien supérieur au côté adjacent $AB = 5$ cm, comme attendu pour l'hypoténuse.
+
+**Étape 3 — Éliminer les autres propositions.**
+A inverse le quotient, ce qui donnerait environ $0{,}15$ cm. B donnerait $5\cos 40^\circ \approx 3{,}83$ cm, c'est-à-dire la projection de $AB$ et non l'hypoténuse. C divise par le sinus alors que $AB$ est le côté adjacent à l'angle, pas le côté opposé.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{5}{\cos 40^\circ}$ ».`,
+    r`**Étape 1 — Calculer l'hypoténuse avec le théorème de Pythagore.**
+Le triangle est rectangle en $A$, donc
+$$BC^2 = AB^2 + AC^2 = 5^2 + 12^2 = 25 + 144 = 169,$$
+d'où $BC = \sqrt{169} = 13$ cm.
+
+**Étape 2 — Calculer le cosinus de l'angle $\widehat{ABC}$.**
+Par rapport à l'angle $\widehat{ABC}$, le côté adjacent est $AB = 5$ cm et l'hypoténuse est $BC = 13$ cm. Ainsi
+$$\cos\widehat{ABC} = \frac{AB}{BC} = \frac{5}{13} \approx 0{,}385.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+B vaut $\frac{12}{13}$, qui est $\sin\widehat{ABC}$ et non son cosinus. C vaut $\frac{5}{12}$, rapport du côté adjacent au côté opposé, qui ne correspond à aucun des trois rapports du cours pour l'angle $\widehat{ABC}$. D vaut $\frac{12}{5} = \tan\widehat{ABC}$. Seule A correspond à $\cos\widehat{ABC}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{5}{13}$ ».`,
+    r`**Étape 1 — Rappeler les relations du cours.**
+Dans le triangle rectangle en $A$, $BC$ est l'hypoténuse, $AB$ est le côté adjacent à l'angle $\widehat{ABC}$ et $AC$ est le côté opposé. Les relations du cours sont
+$$BA = BC\cos\widehat{ABC}, \qquad AC = BC\sin\widehat{ABC}, \qquad AC = BA\tan\widehat{ABC}.$$
+
+**Étape 2 — Étudier chaque proposition.**
+A : de $AB = BC\cos\widehat{ABC}$ on tire $BC = \frac{AB}{\cos\widehat{ABC}}$, le cosinus étant non nul car l'angle est aigu : vraie. B : c'est exactement la troisième relation du cours : vraie. C : $AC$ est le côté opposé, donc $BC = \frac{AC}{\sin\widehat{ABC}}$ et non $\frac{AC}{\cos\widehat{ABC}}$ : fausse. D : $AB$ est le côté adjacent, donc $AB = BC\cos\widehat{ABC}$ et non $BC\sin\widehat{ABC}$ : fausse.
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $BC = 10$ et $\widehat{ABC} = 60^\circ$, on a $AB = 5$ et $AC = 5\sqrt{3}$. Alors $\frac{AB}{\cos 60^\circ} = 10 = BC$ et $AB\tan 60^\circ = 5\sqrt{3} = AC$, tandis que $\frac{AC}{\cos 60^\circ} = 10\sqrt{3} \ne BC$ et $BC\sin 60^\circ = 5\sqrt{3} \ne AB$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $BC = \dfrac{AB}{\cos\widehat{ABC}}$ » et la proposition B : « $AC = AB\tan\widehat{ABC}$ ».`,
+    r`**Étape 1 — Calculer la tangente de l'angle.**
+Le côté opposé et le côté adjacent à l'angle $\theta$ ont la même longueur $7$ cm. Le rapport adapté est la tangente :
+$$\tan\theta = \frac{\text{opposé}}{\text{adjacent}} = \frac{7}{7} = 1.$$
+
+**Étape 2 — Reconnaître la valeur remarquable.**
+La valeur remarquable du cours est $\tan 45^\circ = 1$. Comme $\theta$ est un angle aigu, c'est la seule solution : $\theta = 45^\circ$. À la calculatrice, la touche $\tan^{-1}$ appliquée à $1$ redonne bien $45$.
+
+**Étape 3 — Vérifier avec le sinus.**
+L'hypoténuse vaut $\sqrt{7^2 + 7^2} = 7\sqrt{2}$ cm, donc $\sin\theta = \frac{7}{7\sqrt{2}} = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$, ce qui correspond bien à $\theta = 45^\circ$ (soit $\frac{\pi}{4}$ radian).
+
+> **Conclusion.** La mesure de l'angle $\theta$ est « 45 » degrés, soit $45^\circ$.`,
+    r`**Étape 1 — Calculer le sinus de l'angle $\alpha$.**
+La rampe est l'hypoténuse d'un triangle rectangle dont le côté opposé à $\alpha$ est la hauteur de la marche, $0{,}40$ m. Ainsi
+$$\sin\alpha = \frac{0{,}40}{4{,}6} = \frac{2}{23} \approx 0{,}0870.$$
+
+**Étape 2 — En déduire l'angle $\alpha$.**
+La calculatrice donne
+$$\alpha = \sin^{-1}\left(\frac{2}{23}\right) \approx 4{,}988^\circ.$$
+On vérifie que $\sin 4{,}988^\circ \approx 0{,}0870$.
+
+**Étape 3 — Calculer la longueur horizontale.**
+C'est le côté adjacent à $\alpha$ :
+$$L = 4{,}6\cos\alpha \approx 4{,}6 \times 0{,}99621 \approx 4{,}5826\ \text{m}.$$
+L'arrondi au centième est $4{,}58$ m. Contrôle par Pythagore : $\sqrt{4{,}6^2 - 0{,}40^2} = \sqrt{21{,}16 - 0{,}16} = \sqrt{21} \approx 4{,}5826$ m.
+
+> **Conclusion.** La longueur horizontale parcourue est $\boxed{4{,}58}$ m (arrondie au centième).`,
+    r`**Étape 1 — Utiliser la médiatrice issue du sommet principal.**
+Dans un triangle isocèle en $A$, la médiane issue de $A$ est aussi la hauteur et la bissectrice : $H$ est le milieu de $[BC]$ et $(AH)$ est perpendiculaire à $(BC)$. Donc $BH = \frac{12}{2} = 6$ cm et le triangle $ABH$ est rectangle en $H$.
+
+**Étape 2 — Calculer $AH$ et le cosinus de $\widehat{ABC}$.**
+Par le théorème de Pythagore dans $ABH$ :
+$$AH^2 = AB^2 - BH^2 = 10^2 - 6^2 = 100 - 36 = 64,$$
+donc $AH = 8$ cm. Dans $ABH$, pour l'angle $\widehat{ABC}$ (sommet $B$), le côté adjacent est $BH = 6$ et l'hypoténuse est $AB = 10$, donc
+$$\cos\widehat{ABC} = \frac{6}{10} = 0{,}6 \ne 0{,}8.$$
+A est vraie, B est fausse (0,8 correspondrait à $\frac{AH}{AB}$).
+
+**Étape 3 — Trouver l'angle et vérifier D.**
+La calculatrice donne $\widehat{ABC} = \cos^{-1}(0{,}6) \approx 53{,}13^\circ$, donc $\widehat{ABC} \approx 53{,}1^\circ$ : C est vraie. Pour l'angle $\widehat{BAH}$, le côté opposé est $BH = 6$ et l'hypoténuse est $AB = 10$, donc $\sin\widehat{BAH} = \frac{6}{10} = 0{,}6$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $AH = 8$ cm », la proposition C : « $\widehat{ABC} \approx 53{,}1^\circ$ » et la proposition D : « $\sin\widehat{BAH} = 0{,}6$ ».`,
+    r`**Étape 1 — Exprimer les deux côtés de l'angle droit.**
+L'hypoténuse est $BC = 10$ cm. Par rapport à l'angle $\widehat{ABC} = x$, le côté adjacent est $AB$ et le côté opposé est $AC$. Les relations du cours donnent
+$$AB = 10\cos x, \qquad AC = 10\sin x.$$
+
+**Étape 2 — Calculer l'aire.**
+L'aire d'un triangle rectangle est la moitié du produit des longueurs des deux côtés de l'angle droit :
+$$\mathcal{A}(x) = \frac{1}{2} \times AB \times AC = \frac{1}{2} \times 10\cos x \times 10\sin x = 50\sin x\cos x.$$
+L'aire est exprimée en cm².
+
+**Étape 3 — Vérifier sur un angle connu.**
+Pour $x = \frac{\pi}{4}$, on a $AB = AC = 10 \times \frac{\sqrt{2}}{2} = 5\sqrt{2}$, donc l'aire vaut $\frac{1}{2} \times 5\sqrt{2} \times 5\sqrt{2} = 25$ cm². La formule donne $50 \times \frac{\sqrt{2}}{2} \times \frac{\sqrt{2}}{2} = 50 \times \frac{1}{2} = 25$ cm², ce qui est cohérent.
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{50\,\text{sin}(x)\,\text{cos}(x)}$ cm².`,
+    r`**Étape 1 — Construire un triangle rectangle adapté.**
+Comme $\tan\theta = \frac{\text{opposé}}{\text{adjacent}} = \frac{3}{4}$, on considère un triangle rectangle dont un angle aigu vaut $\theta$, dont le côté opposé mesure $3k$ et le côté adjacent $4k$ (avec $k > 0$). Par le théorème de Pythagore, l'hypoténuse mesure
+$$\sqrt{(3k)^2 + (4k)^2} = \sqrt{25k^2} = 5k.$$
+
+**Étape 2 — Lire le sinus et le cosinus.**
+Dans ce triangle,
+$$\sin\theta = \frac{3k}{5k} = \frac{3}{5}, \qquad \cos\theta = \frac{4k}{5k} = \frac{4}{5}.$$
+Les rapports ne dépendent pas de $k$ : ils ne dépendent que de l'angle $\theta$.
+
+**Étape 3 — Multiplier et contrôler.**
+$$\sin\theta \times \cos\theta = \frac{3}{5} \times \frac{4}{5} = \frac{12}{25} = 0{,}48.$$
+Contrôle : $\frac{\sin\theta}{\cos\theta} = \frac{3/5}{4/5} = \frac{3}{4} = \tan\theta$, et $\left(\frac{3}{5}\right)^2 + \left(\frac{4}{5}\right)^2 = \frac{9}{25} + \frac{16}{25} = 1$, en accord avec $3^2 + 4^2 = 5^2$.
+
+> **Conclusion.** La valeur de $\sin\theta \times \cos\theta$ est $\boxed{0{,}48}$.`,
+    r`**Étape 1 — Faire apparaître un triangle rectangle.**
+Soit $H$ le milieu de la corde $[AB]$. La droite $(OH)$ est perpendiculaire à $(AB)$, donc le triangle $OHA$ est rectangle en $H$. On a $AH = \frac{AB}{2} = 4$ cm et $OA = 5$ cm (rayon du cercle).
+
+**Étape 2 — Calculer la moitié de l'angle au centre.**
+Par le théorème de Pythagore, $OH = \sqrt{OA^2 - AH^2} = \sqrt{25 - 16} = 3$ cm. Dans le triangle $OHA$, l'angle $\widehat{AOH}$ a pour côté opposé $AH = 4$ et pour hypoténuse $OA = 5$, donc
+$$\sin\widehat{AOH} = \frac{4}{5} = 0{,}8, \qquad \widehat{AOH} = \sin^{-1}(0{,}8) \approx 53{,}13^\circ.$$
+
+**Étape 3 — Doubler et arrondir.**
+Le triangle $OAB$ est isocèle en $O$ (car $OA = OB$) ; la hauteur $(OH)$ est donc aussi la bissectrice de l'angle $\widehat{AOB}$, d'où
+$$\widehat{AOB} = 2\widehat{AOH} \approx 2 \times 53{,}130^\circ = 106{,}26^\circ.$$
+Au dixième de degré, $\widehat{AOB} \approx 106{,}3^\circ$. Contrôle : $\cos\widehat{AOH} = \frac{OH}{OA} = \frac{3}{5} = 0{,}6$, cohérent avec $\widehat{AOH} \approx 53{,}13^\circ$.
+
+> **Conclusion.** L'angle au centre $\widehat{AOB}$ mesure $\boxed{106{,}3}$ degrés (arrondi au dixième).`,
+    r`**Étape 1 — Exprimer l'aire en fonction de $x$.**
+Dans le triangle rectangle en $A$ d'hypoténuse $BC = 12$ cm, le côté adjacent à l'angle $\widehat{ABC} = x$ est $AB = 12\cos x$ et le côté opposé est $AC = 12\sin x$. L'aire vaut donc
+$$\mathcal{A}(x) = \frac{1}{2} \times AB \times AC = \frac{1}{2} \times 12\cos x \times 12\sin x = 72\sin x\cos x.$$
+
+**Étape 2 — Majorer le produit $\sin x\cos x$.**
+Le théorème de Pythagore dans $ABC$ donne $AB^2 + AC^2 = BC^2$, soit, en divisant par $12^2$, $\cos^2 x + \sin^2 x = 1$. Or, pour tous réels,
+$$(\sin x - \cos x)^2 = \sin^2 x + \cos^2 x - 2\sin x\cos x = 1 - 2\sin x\cos x \ge 0.$$
+Donc $\sin x\cos x \le \frac{1}{2}$, et $\mathcal{A}(x) \le 72 \times \frac{1}{2} = 36$.
+
+**Étape 3 — Atteindre le maximum.**
+Il y a égalité si et seulement si $\sin x = \cos x$, c'est-à-dire $AB = AC$ : le triangle est isocèle rectangle en $A$, donc $x = \frac{\pi}{4}$. Alors $AB = AC = 12\cos\frac{\pi}{4} = 6\sqrt{2}$ cm et l'aire vaut $\frac{1}{2} \times (6\sqrt{2})^2 = 36$ cm². Le maximum est bien atteint. (Avec la formule du double angle, $\mathcal{A}(x) = 36\sin(2x) \le 36$.)
+
+> **Conclusion.** L'aire maximale du triangle $ABC$ est $\boxed{36}$ cm².`,
+    r`**Étape 1 — Traduire la situation.**
+Soit $S$ le sommet de la tour, $P$ son pied au sol et $h = SP$ la hauteur cherchée. Les triangles $SPA$ et $SPB$ sont rectangles en $P$, avec $AP = AB + BP = 40 + BP$. Dans $SPB$, l'angle $\widehat{SBP}$ vaut $45^\circ$, donc
+$$BP = \frac{h}{\tan 45^\circ} = h.$$
+
+**Étape 2 — Exploiter le premier triangle.**
+Dans $SPA$, l'angle $\widehat{SAP}$ vaut $30^\circ$ et
+$$AP = \frac{h}{\tan 30^\circ} = h\sqrt{3}.$$
+Or $AP = AB + BP = 40 + h$, d'où
+$$h\sqrt{3} = 40 + h, \qquad\text{soit}\qquad h(\sqrt{3} - 1) = 40.$$
+
+**Étape 3 — Résoudre et arrondir.**
+On obtient
+$$h = \frac{40}{\sqrt{3} - 1} = \frac{40(\sqrt{3} + 1)}{3 - 1} = 20(\sqrt{3} + 1) \approx 54{,}641\ \text{m}.$$
+Contrôle : $AP = h\sqrt{3} \approx 94{,}64$ m et $40 + BP \approx 40 + 54{,}64 = 94{,}64$ m. La hauteur est donc $54{,}64$ m au centième près.
+
+> **Conclusion.** La hauteur de la tour est $\boxed{54{,}64}$ m (arrondie au centième).`,
+    r`**Étape 1 — Abaisser la hauteur issue de $A$.**
+Soit $H$ le pied de la hauteur issue de $A$ dans le triangle $ABC$. Les angles $\widehat{ABC}$ et $\widehat{ACB}$ sont aigus, donc $H$ appartient au segment $[BC]$ et $BC = BH + HC$. Les triangles $ABH$ et $ACH$ sont rectangles en $H$.
+
+**Étape 2 — Calculer $AH$ et $BH$ dans le triangle $ABH$.**
+L'hypoténuse est $AB = 8$ cm et l'angle en $B$ vaut $45^\circ$ :
+$$AH = AB\sin 45^\circ = 8 \times \frac{\sqrt{2}}{2} = 4\sqrt{2}\ \text{cm}, \qquad BH = AB\cos 45^\circ = 4\sqrt{2}\ \text{cm}.$$
+
+**Étape 3 — Calculer $HC$ dans le triangle $ACH$.**
+Dans $ACH$, l'angle $\widehat{ACH}$ vaut $30^\circ$ et le côté opposé est $AH = 4\sqrt{2}$ cm. Donc
+$$HC = \frac{AH}{\tan 30^\circ} = 4\sqrt{2} \times \sqrt{3} = 4\sqrt{6}\ \text{cm}.$$
+
+**Étape 4 — Additionner et arrondir.**
+Ainsi
+$$BC = BH + HC = 4\sqrt{2} + 4\sqrt{6} \approx 5{,}657 + 9{,}798 = 15{,}455\ \text{cm}.$$
+Plus précisément, $4\sqrt{2} + 4\sqrt{6} \approx 15{,}4548$, donc l'arrondi au centième est $15{,}45$ cm. Contrôle : $AC = \frac{AH}{\sin 30^\circ} = 8\sqrt{2} \approx 11{,}31$ cm, et la hauteur vaut bien $AC\sin 30^\circ = 4\sqrt{2}$ cm.
+
+> **Conclusion.** La longueur $BC$ est $\boxed{15{,}45}$ cm (arrondie au centième).`,
+    r`**Étape 1 — Calculer l'angle de la route avec l'horizontale.**
+Soit $\alpha$ cet angle. La pente de $12\,\%$ signifie que, pour $100$ m parcourus horizontalement, on monte de $12$ m : dans le triangle rectangle formé par la route, l'horizontale et la verticale,
+$$\tan\alpha = \frac{12}{100} = 0{,}12, \qquad \alpha = \tan^{-1}(0{,}12) \approx 6{,}843^\circ.$$
+
+**Étape 2 — Calculer le sinus de $\alpha$ ou utiliser Pythagore.**
+La calculatrice donne $\sin\alpha \approx 0{,}11914$. On peut vérifier : pour $100$ m horizontaux, la route mesure $\sqrt{100^2 + 12^2} = \sqrt{10\,144} \approx 100{,}717$ m, et $\frac{12}{100{,}717} \approx 0{,}11915$.
+
+**Étape 3 — Calculer le dénivelé pour $2$ km.**
+Le cycliste parcourt $2000$ m sur la route, qui est l'hypoténuse ; le dénivelé est le côté opposé à $\alpha$ :
+$$d = 2000\sin\alpha \approx 2000 \times 0{,}119145 \approx 238{,}29\ \text{m}.$$
+L'arrondi au mètre près est $238$ m. Contrôle par proportionnalité : $2000 \times \frac{12}{100{,}717} \approx 238{,}29$ m.
+
+> **Conclusion.** Le dénivelé positif accumulé est $\boxed{238}$ m (arrondi au mètre près).`,
+  ],
+  "1re-trigonometrie-triangle-rectangle-s3": [
+    r`**Étape 1 — Rappeler la définition du cours.**
+Lorsqu'un observateur vise un point situé au-dessus de l'horizontale, l'angle de visée se mesure entre l'horizontale et la ligne de visée vers ce point.
+
+**Étape 2 — Identifier le vocabulaire.**
+Cet angle est appelé angle d'élévation. À l'inverse, si le point visé est situé au-dessous de l'horizontale, on parle d'angle de dépression.
+
+**Étape 3 — Vérifier avec un schéma mental.**
+Le triangle formé par l'observateur, la verticale du point visé et l'horizontale est rectangle, et l'angle d'élévation est l'un de ses angles aigus, compris entre $0^\circ$ et $90^\circ$.
+
+> **Conclusion.** L'angle formé par l'horizontale et la ligne de visée vers un point situé au-dessus est l'angle d'élévation : la réponse est « élévation ».`,
+    r`**Étape 1 — Schématiser la situation.**
+Le triangle formé par l'observateur, le pied de l'arbre et son sommet est rectangle au pied. La distance horizontale vaut $15$ m : c'est le côté adjacent à l'angle de $45^\circ$. La hauteur $h$ est le côté opposé.
+
+**Étape 2 — Appliquer la tangente.**
+Comme on ne connaît pas l'hypoténuse, on utilise la tangente :
+$$\tan 45^\circ = \frac{h}{15}, \qquad\text{donc}\qquad h = 15\tan 45^\circ = 15 \times 1 = 15\ \text{m}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A correspondrait à $15\sqrt{3}$, valeur obtenue avec $\tan 60^\circ$ et non $\tan 45^\circ$. C correspondrait à $15\sqrt{2}$, valeur qui utilise l'hypoténuse et non la tangente. D est la moitié de la distance, sans justification. La hauteur trouvée, $15$ m, est bien inférieure à l'hypoténuse $15\sqrt{2} \approx 21{,}2$ m.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $15$ m ».`,
+    r`**Étape 1 — Identifier le triangle rectangle.**
+L'échelle, le mur et le sol forment un triangle rectangle au pied du mur. L'échelle est l'hypoténuse, de longueur $8$ m. L'angle de $30^\circ$ est l'angle entre le sol et l'échelle. La hauteur $h$ atteinte sur le mur est le côté opposé à cet angle.
+
+**Étape 2 — Utiliser le sinus.**
+Puisque l'on connaît l'hypoténuse et que l'on cherche le côté opposé, on utilise le sinus :
+$$\sin 30^\circ = \frac{h}{8}, \qquad\text{donc}\qquad h = 8\sin 30^\circ = 8 \times \frac{1}{2} = 4\ \text{m}.$$
+
+**Étape 3 — Vérifier la vraisemblance.**
+Le côté opposé à un angle de $30^\circ$ mesure la moitié de l'hypoténuse : $h = 4$ m est bien inférieur à $8$ m. Utiliser le cosinus aurait donné la distance au pied du mur, $8\cos 30^\circ = 4\sqrt{3}$ m, et non la hauteur.
+
+> **Conclusion.** Le sommet de l'échelle atteint le mur à la hauteur $\boxed{4}$ m.`,
+    r`**Étape 1 — Examiner les affirmations sur le cosinus et la tangente.**
+Pour un angle aigu $\theta$ (donc $0^\circ < \theta < 90^\circ$), le cosinus est le rapport du côté adjacent à l'hypoténuse. Comme le côté adjacent est strictement plus court que l'hypoténuse, $0 < \cos\theta < 1$ : A est vraie. Par définition, $\tan\theta$ est le rapport du côté opposé au côté adjacent : D est vraie.
+
+**Étape 2 — Examiner l'affirmation sur l'hypoténuse.**
+Dans un triangle rectangle, l'angle droit est le plus grand angle ; le côté qui lui est opposé, l'hypoténuse, est donc le plus long côté. B est vraie.
+
+**Étape 3 — Réfuter C.**
+L'angle d'élévation se mesure entre l'horizontale et la ligne de visée vers un point situé au-dessus. C'est un angle aigu, strictement compris entre $0^\circ$ et $90^\circ$ : il ne peut pas dépasser $90^\circ$. C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour un angle aigu $\theta$, on a $0 < \cos\theta < 1$. », la proposition B : « L'hypoténuse est toujours le côté le plus long du triangle. » et la proposition D : « Pour un angle aigu $\theta$, on a $\tan\theta = \frac{\text{côté opposé}}{\text{côté adjacent}}$. ».`,
+    r`**Étape 1 — Séparer la hauteur en deux parties.**
+La hauteur de l'arbre est la somme de la hauteur des yeux de l'observateur, $1{,}60$ m, et de la hauteur $h'$ du sommet de l'arbre au-dessus de l'horizontale passant par les yeux.
+
+**Étape 2 — Calculer $h'$ dans le triangle rectangle.**
+Le triangle formé par les yeux, le point de l'arbre situé à la hauteur des yeux et le sommet est rectangle. La distance horizontale $10$ m est le côté adjacent à l'angle de $45^\circ$, et $h'$ est le côté opposé :
+$$\tan 45^\circ = \frac{h'}{10}, \qquad\text{donc}\qquad h' = 10\tan 45^\circ = 10\ \text{m}.$$
+
+**Étape 3 — Ajouter et vérifier.**
+La hauteur totale vaut $h = 1{,}60 + 10 = 11{,}60$ m. Le résultat est cohérent : à $45^\circ$, le triangle rectangle est isocèle et le côté opposé égale le côté adjacent ; on obtient bien $11{,}6$ m, supérieur à $10$ m.
+
+> **Conclusion.** La hauteur de l'arbre est $\boxed{11{,}6}$ m.`,
+    r`**Étape 1 — Schématiser et traduire l'angle de dépression.**
+Soit $P$ l'avion, $H$ son projeté vertical au sol et $M$ le point visé. Le triangle $PHM$ est rectangle en $H$ et $PH = 1\,200$ m. L'angle de dépression de $60^\circ$ mesuré depuis l'avion est l'angle entre l'horizontale passant par $P$ et la ligne de visée $(PM)$. Comme $(HM)$ est horizontale, cet angle est égal à l'angle $\widehat{PMH}$ (angles alternes-internes). La distance horizontale cherchée est $HM$.
+
+**Étape 2 — Utiliser la tangente.**
+Dans le triangle rectangle, $PH = 1\,200$ m est le côté opposé à l'angle de $60^\circ$ et $HM$ est le côté adjacent :
+$$\tan 60^\circ = \frac{1\,200}{HM}, \qquad\text{donc}\qquad HM = \frac{1\,200}{\tan 60^\circ} = \frac{1\,200}{\sqrt{3}} = 400\sqrt{3}\ \text{m}.$$
+En effet $\frac{1\,200}{\sqrt{3}} = \frac{1\,200\sqrt{3}}{3} = 400\sqrt{3} \approx 692{,}82$ m.
+
+**Étape 3 — Éliminer les autres propositions.**
+B ($600\sqrt{3}$ m) et C ($600$ m) utilisent le sinus ou le cosinus de $60^\circ$ comme si $1\,200$ m était l'hypoténuse, or ici l'hypoténuse est $PM$, pas l'altitude. D ($1\,200\sqrt{3}$ m) vient de $1\,200\tan 60^\circ$, c'est-à-dire d'une multiplication au lieu d'une division par la tangente. Seule la proposition A convient ; on vérifie que $PM = \frac{1\,200}{\sin 60^\circ} = 800\sqrt{3} \approx 1\,385{,}6$ m est bien plus grand que $HM \approx 692{,}8$ m.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $400\sqrt{3}$ m ».`,
+    r`**Étape 1 — Identifier les côtés par rapport à l'angle.**
+La pente du toboggan est l'hypoténuse du triangle rectangle, de longueur $5$ m. La hauteur du sommet, $3$ m, est le côté opposé à l'angle $\theta$ formé avec le sol. Le côté adjacent est la distance horizontale entre le pied du toboggan et la verticale du sommet, inconnue.
+
+**Étape 2 — Choisir la relation et calculer.**
+Connaissant l'hypoténuse et le côté opposé, on utilise le sinus :
+$$\sin\theta = \frac{3}{5} = 0{,}6.$$
+La calculatrice étant en mode degrés, on obtient $\theta = \arcsin(0{,}6) \approx 36{,}87^\circ$, soit $37^\circ$ arrondi au degré.
+
+**Étape 3 — Éliminer les autres propositions.**
+A vient de $\arctan(0{,}6) \approx 31^\circ$, qui utiliserait la tangente alors que $5$ m est l'hypoténuse. C vient de $\arccos(0{,}6) \approx 53^\circ$, qui échange côté opposé et côté adjacent. D supposerait un triangle rectangle isocèle, ce qui donnerait une pente différente. On vérifie que $0 < 0{,}6 < 1$, donc l'angle existe bien.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $37^\circ$ ».`,
+    r`**Étape 1 — Analyser les deux premières affirmations.**
+Dans un triangle rectangle, l'hypoténuse est le côté opposé à l'angle droit, pas à l'angle aigu $\theta$ : A est fausse. L'angle de dépression se mesure entre l'horizontale et la ligne de visée vers un point situé au-dessous, et non entre la verticale et cette ligne : B est fausse.
+
+**Étape 2 — Vérifier l'affirmation C.**
+L'hypoténuse vaut $10$ et l'angle vaut $30^\circ$. Le côté adjacent à $\theta$ s'obtient avec le cosinus :
+$$\text{adjacent} = 10\cos 30^\circ = 10 \times \frac{\sqrt{3}}{2} = 5\sqrt{3}.$$
+C est vraie.
+
+**Étape 3 — Vérifier l'affirmation D.**
+Le côté opposé vaut $6$ et l'hypoténuse $12$, donc
+$$\sin\theta = \frac{6}{12} = 0{,}5 = \sin 30^\circ.$$
+Comme $\theta$ est un angle aigu, $\theta = 30^\circ$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition C : « Si l'hypoténuse mesure $10$ et $\theta = 30^\circ$, le côté adjacent à $\theta$ mesure $5\sqrt{3}$. » et la proposition D : « Si le côté opposé à $\theta$ mesure $6$ et l'hypoténuse $12$, alors $\theta = 30^\circ$. ».`,
+    r`**Étape 1 — Reconnaître un triangle rectangle.**
+Le mât, le sol et le hauban forment un triangle rectangle au pied du mât. L'angle $\theta$ cherché est l'angle entre le sol et le hauban. Le côté opposé à $\theta$ est le mât, de longueur $12$ m ; le côté adjacent est la distance au pied, $5$ m.
+
+**Étape 2 — Calculer la longueur du hauban.**
+Par le théorème de Pythagore, le hauban mesure
+$$\sqrt{12^2 + 5^2} = \sqrt{144 + 25} = \sqrt{169} = 13\ \text{m}.$$
+C'est bien l'hypoténuse, le plus long côté du triangle.
+
+**Étape 3 — Déterminer l'angle.**
+On connaît le côté opposé et le côté adjacent, donc on utilise la tangente :
+$$\tan\theta = \frac{12}{5} = 2{,}4.$$
+La calculatrice en mode degrés donne $\theta = \arctan(2{,}4) \approx 67{,}38^\circ$, soit $67{,}4^\circ$ arrondi au dixième. On vérifie la cohérence : $\sin\theta = \frac{12}{13} \approx 0{,}92$, ce qui correspond bien à un angle proche de $67^\circ$.
+
+> **Conclusion.** L'angle formé par le hauban avec le sol est $\boxed{67{,}4^\circ}$ (arrondi au dixième de degré).`,
+    r`**Étape 1 — Identifier le triangle rectangle.**
+L'arbre vertical, le sol horizontal et la ligne de visée forment un triangle rectangle au pied de l'arbre. L'angle d'élévation de $30^\circ$ est l'angle entre le sol et la ligne de visée. Le côté opposé à cet angle est l'arbre, de hauteur $x$ ; le côté adjacent est la distance horizontale $d$.
+
+**Étape 2 — Écrire la relation avec la tangente.**
+On cherche le côté adjacent et on connaît le côté opposé, donc on utilise la tangente :
+$$\tan 30^\circ = \frac{x}{d}.$$
+
+**Étape 3 — Isoler $d$ et simplifier.**
+Comme $d > 0$ et $\tan 30^\circ = \frac{1}{\sqrt{3}}$ :
+$$d = \frac{x}{\tan 30^\circ} = x\sqrt{3}.$$
+On vérifie la vraisemblance : pour $x = 10$ m, on obtient $d = 10\sqrt{3} \approx 17{,}3$ m, distance bien supérieure à la hauteur, ce qui est cohérent avec un angle de $30^\circ$ assez faible.
+
+> **Conclusion.** La distance horizontale vaut $d = \boxed{\sqrt{3}\,x}$ mètres.`,
+    r`**Étape 1 — Repérer l'angle dans le triangle rectangle.**
+Le pylône, le sol et le câble forment un triangle rectangle au pied du pylône. Le câble est l'hypoténuse, de longueur $30$ m. L'angle de $40^\circ$ est donné avec la verticale, au sommet du pylône : c'est l'angle entre le câble et le pylône. La hauteur $h$ du pylône est le côté adjacent à cet angle de $40^\circ$.
+
+**Étape 2 — Choisir la relation et calculer.**
+Comme on connaît l'hypoténuse et qu'on cherche le côté adjacent à l'angle de $40^\circ$, on utilise le cosinus :
+$$\cos 40^\circ = \frac{h}{30}, \qquad\text{donc}\qquad h = 30\cos 40^\circ \approx 30 \times 0{,}7660 \approx 22{,}98\ \text{m}.$$
+La calculatrice doit être en mode degrés. L'arrondi au dixième donne $23{,}0$ m, ce qui correspond à la proposition D.
+
+**Étape 3 — Éliminer les autres propositions.**
+A ($19{,}3$ m) vaut $30\sin 40^\circ$ : c'est la distance horizontale entre le pied du pylône et le point d'attache, obtenue en confondant côté opposé et côté adjacent. B ($25{,}2$ m) vaut $30\tan 40^\circ$, ce qui utilise la tangente alors que $30$ m est l'hypoténuse. C ($35{,}8$ m) vaut $30/\tan 40^\circ$, valeur supérieure à l'hypoténuse $30$ m : c'est impossible puisque l'hypoténuse est le plus long côté. Seule la proposition D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $23{,}0$ m ».`,
+    r`**Étape 1 — Faire une figure et repérer l'hypoténuse.**
+Le triangle est rectangle en $B$, donc l'hypoténuse est le côté opposé à $B$ : c'est $AC = 13$ cm. Pour l'angle $\widehat{ACB}$, le côté opposé est $AB = 5$ cm et le côté adjacent est $BC$, de longueur inconnue.
+
+**Étape 2 — Calculer $BC$ avec le théorème de Pythagore.**
+Aucun angle n'est donné, mais le triangle est rectangle :
+$$AC^2 = AB^2 + BC^2, \qquad\text{donc}\qquad BC^2 = 13^2 - 5^2 = 169 - 25 = 144, \qquad BC = 12\ \text{cm}.$$
+
+**Étape 3 — Calculer le sinus et éliminer les distracteurs.**
+$$\sin(\widehat{ACB}) = \frac{\text{opposé}}{\text{hypoténuse}} = \frac{AB}{AC} = \frac{5}{13}.$$
+B donne $\frac{12}{13} = \cos(\widehat{ACB})$, C donne $\frac{5}{12} = \tan(\widehat{ACB})$ et D est l'inverse de la tangente. La bonne réponse est donc A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{5}{13}$ ».`,
+    r`**Étape 1 — Traduire les deux angles en distances.**
+Notons $h$ la hauteur de l'arbre et $d$ la distance initiale de l'observateur au pied de l'arbre. Dans le triangle rectangle initial, $\tan\theta = \frac{h}{d} = \frac{3}{4}$, donc $d = \frac{4h}{3}$. Après un rapprochement de $7$ m, la distance vaut $d - 7$ et l'angle mesure $45^\circ$, donc
+$$\tan 45^\circ = \frac{h}{d-7} = 1, \qquad\text{d'où}\qquad d - 7 = h.$$
+
+**Étape 2 — Résoudre l'équation.**
+En remplaçant $d$ par $\frac{4h}{3}$ :
+$$\frac{4h}{3} - 7 = h \iff \frac{4h}{3} - h = 7 \iff \frac{h}{3} = 7 \iff h = 21.$$
+
+**Étape 3 — Vérifier et éliminer les autres propositions.**
+La distance initiale vaut $d = \frac{4 \times 21}{3} = 28$ m, et après rapprochement $28 - 7 = 21$ m : on a bien $\frac{21}{28} = \frac{3}{4}$, puis $\frac{21}{21} = 1 = \tan 45^\circ$. A est la distance initiale $28$ m et non la hauteur ; B vient de $7 \div \frac{3}{4} \approx 9{,}3$ ; D vient de $7 \times \frac{3}{4} = 5{,}25$. La bonne réponse est C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $21$ m ».`,
+    r`**Étape 1 — Calculer la distance horizontale entre la tour et l'immeuble.**
+Notons $d$ cette distance. L'angle de dépression de $60^\circ$ vers le pied de l'immeuble est l'angle entre l'horizontale passant par le sommet de la tour et la ligne de visée. Dans le triangle rectangle formé par le sommet de la tour, le pied de l'immeuble et la verticale, cet angle a pour côté opposé la hauteur de la tour, $50$ m, et pour côté adjacent $d$ :
+$$\tan 60^\circ = \frac{50}{d}, \qquad\text{donc}\qquad d = \frac{50}{\tan 60^\circ} = \frac{50}{\sqrt{3}} \approx 28{,}87\ \text{m}.$$
+
+**Étape 2 — Calculer la dénivellation jusqu'au sommet de l'immeuble.**
+L'angle de dépression de $35^\circ$ vers le sommet de l'immeuble donne, dans un triangle rectangle analogue, une dénivellation $v$ telle que
+$$\tan 35^\circ = \frac{v}{d}, \qquad\text{donc}\qquad v = d\tan 35^\circ \approx 28{,}87 \times 0{,}7002 \approx 20{,}21\ \text{m}.$$
+Le sommet de l'immeuble est donc environ $20{,}21$ m plus bas que le sommet de la tour.
+
+**Étape 3 — En déduire la hauteur de l'immeuble.**
+La hauteur de l'immeuble vaut $50 - v \approx 50 - 20{,}21 = 29{,}79$ m, soit $29{,}8$ m arrondi au dixième. On vérifie la cohérence : l'immeuble est plus bas que la tour et l'angle de dépression vers son sommet ($35^\circ$) est plus petit que celui vers son pied ($60^\circ$). Calculatrice en mode degrés.
+
+> **Conclusion.** La hauteur de l'immeuble est $\boxed{29{,}8}$ m (arrondie au dixième).`,
+    r`**Étape 1 — Étudier un câble dans son triangle rectangle.**
+Pour un câble, le triangle formé par le pylône ($12$ m), le sol et le câble est rectangle au pied du pylône. L'angle au sol vaut $60^\circ$ ; le côté opposé est le pylône ($12$ m) et le câble est l'hypoténuse.
+$$\sin 60^\circ = \frac{12}{L}, \qquad\text{donc}\qquad L = \frac{12}{\sin 60^\circ} = \frac{12}{\sqrt{3}/2} = \frac{24}{\sqrt{3}} = 8\sqrt{3}\ \text{m}.$$
+A est vraie. B est fausse : $24$ m serait obtenu en remplaçant $\sin 60^\circ$ par $\frac{1}{2}$ (soit un angle de $30^\circ$), or $8\sqrt{3} \approx 13{,}86$ m.
+
+**Étape 2 — Calculer la distance entre les deux ancrages.**
+Pour un côté, la distance au pied du pylône est
+$$x = \frac{12}{\tan 60^\circ} = \frac{12}{\sqrt{3}} = 4\sqrt{3}\ \text{m}.$$
+Les deux ancrages sont de part et d'autre du pied, donc la distance entre eux vaut $2x = 8\sqrt{3}$ m. C est vraie.
+
+**Étape 3 — Déterminer l'angle entre les deux câbles.**
+Chaque câble forme avec le sol un angle de $60^\circ$. Dans le triangle rectangle, l'angle entre le câble et le pylône vertical vaut $90^\circ - 60^\circ = 30^\circ$. Les deux câbles étant de part et d'autre du pylône, l'angle entre eux au sommet vaut $30^\circ + 30^\circ = 60^\circ$. D est vraie. Le triangle formé par les deux câbles et le sol est donc équilatéral : ses trois côtés mesurent $8\sqrt{3}$ m.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Chaque câble mesure $8\sqrt{3}$ m. », la proposition C : « La distance entre les deux points d'ancrage au sol est $8\sqrt{3}$ m. » et la proposition D : « L'angle entre les deux câbles, au sommet du pylône, mesure $60^\circ$. ».`,
+    r`**Étape 1 — Traduire les angles de dépression.**
+Notons $H$ le pied de la tour. Pour le point $A$, l'angle de dépression de $45^\circ$ mesuré depuis le sommet $S$ est l'angle entre l'horizontale passant par $S$ et la ligne de visée $(SA)$. Comme $(HA)$ est horizontale, l'angle $\widehat{SAH}$ vaut aussi $45^\circ$ (angles alternes-internes). De même, $\widehat{SBH} = 30^\circ$.
+
+**Étape 2 — Exprimer $HA$ et $HB$ en fonction de $h$.**
+Dans le triangle $SHA$ rectangle en $H$ :
+$$\tan 45^\circ = \frac{h}{HA}, \qquad\text{donc}\qquad HA = \frac{h}{\tan 45^\circ} = h.$$
+Dans le triangle $SHB$ rectangle en $H$ :
+$$\tan 30^\circ = \frac{h}{HB}, \qquad\text{donc}\qquad HB = \frac{h}{\tan 30^\circ} = h\sqrt{3}.$$
+Comme $30^\circ < 45^\circ$, le point $B$ est plus éloigné que $A$ : l'ordre sur le sol est $H$, $A$, $B$, donc $HB - HA = AB = 20$ m.
+
+**Étape 3 — Résoudre et vérifier.**
+On obtient
+$$h\sqrt{3} - h = 20 \iff h(\sqrt{3} - 1) = 20 \iff h = \frac{20}{\sqrt{3} - 1} = 10(\sqrt{3} + 1) \approx 27{,}32\ \text{m}.$$
+En effet $\frac{20}{\sqrt{3}-1} = \frac{20(\sqrt{3}+1)}{(\sqrt{3}-1)(\sqrt{3}+1)} = \frac{20(\sqrt{3}+1)}{2} = 10(\sqrt{3}+1)$. Vérification : $HA \approx 27{,}32$ m, $HB \approx 27{,}32 \times 1{,}732 \approx 47{,}32$ m, et $47{,}32 - 27{,}32 = 20$ m.
+
+> **Conclusion.** La hauteur de la tour est $h = 10(\sqrt{3}+1) \approx \boxed{27{,}32}$ m.`,
+    r`**Étape 1 — Poser les inconnues et les deux triangles rectangles.**
+Soit $s$ la hauteur du socle, en mètres, et $d$ la distance horizontale entre l'observateur et le socle. Le bas de la statue est à la hauteur $s$ et le haut à la hauteur $s + 10$. Les deux triangles rectangles formés avec l'observateur ont le même côté adjacent $d$.
+
+**Étape 2 — Écrire les deux relations avec la tangente.**
+Pour le bas de la statue, vu sous $30^\circ$ : $\tan 30^\circ = \frac{s}{d}$, donc $d = \frac{s}{\tan 30^\circ} = s\sqrt{3}$.
+Pour le haut de la statue, vu sous $60^\circ$ : $\tan 60^\circ = \frac{s + 10}{d}$, donc $d = \frac{s + 10}{\tan 60^\circ} = \frac{s + 10}{\sqrt{3}}$.
+
+**Étape 3 — Résoudre l'équation.**
+En égalant les deux expressions de $d$ :
+$$s\sqrt{3} = \frac{s + 10}{\sqrt{3}} \iff 3s = s + 10 \iff 2s = 10 \iff s = 5.$$
+La distance horizontale vaut alors $d = 5\sqrt{3} \approx 8{,}66$ m.
+
+**Étape 4 — Vérifier.**
+Avec $s = 5$ m, pour le bas de la statue : $\frac{5}{5\sqrt{3}} = \frac{1}{\sqrt{3}} = \tan 30^\circ$ ; pour le haut : $\frac{15}{5\sqrt{3}} = \frac{3}{\sqrt{3}} = \sqrt{3} = \tan 60^\circ$. Les deux angles annoncés sont bien retrouvés.
+
+> **Conclusion.** La hauteur du socle est $\boxed{5}$ m.`,
+    r`**Étape 1 — Créer deux triangles rectangles avec la hauteur.**
+Le triangle $ABC$ n'est pas rectangle (ses angles mesurent $30^\circ$, $45^\circ$ et $105^\circ$) : on ne peut pas lui appliquer directement la trigonométrie. La hauteur $(CH)$ le partage en deux triangles rectangles en $H$ : $AHC$ et $BHC$. Comme $\widehat{BAC}$ et $\widehat{ABC}$ sont aigus, $H$ est situé entre $A$ et $B$, donc $AB = AH + HB$.
+
+**Étape 2 — Exprimer $AH$ et $HB$ en fonction de $CH$.**
+Dans le triangle $AHC$ rectangle en $H$ : $\tan 30^\circ = \frac{CH}{AH}$, donc $AH = \frac{CH}{\tan 30^\circ} = CH\sqrt{3}$.
+Dans le triangle $BHC$ rectangle en $H$ : $\tan 45^\circ = \frac{CH}{HB}$, donc $HB = \frac{CH}{\tan 45^\circ} = CH$.
+
+**Étape 3 — Résoudre et arrondir.**
+Comme $AH + HB = AB = 10$ cm :
+$$CH\sqrt{3} + CH = 10 \iff CH(\sqrt{3} + 1) = 10 \iff CH = \frac{10}{\sqrt{3} + 1} = 5(\sqrt{3} - 1) \approx 3{,}6603\ \text{cm}.$$
+On a multiplié par l'expression conjuguée : $\frac{10(\sqrt{3}-1)}{(\sqrt{3}+1)(\sqrt{3}-1)} = \frac{10(\sqrt{3}-1)}{2} = 5(\sqrt{3}-1)$. L'arrondi au centième donne $3{,}66$ cm.
+
+**Étape 4 — Vérifier la vraisemblance.**
+$CH \approx 3{,}66$ cm est bien inférieur aux côtés obliques $AC = \frac{CH}{\sin 30^\circ} \approx 7{,}32$ cm et $BC = \frac{CH}{\sin 45^\circ} \approx 5{,}18$ cm. De plus $AH \approx 6{,}34$ cm et $HB \approx 3{,}66$ cm, avec $AH + HB \approx 10$ cm. Calculatrice en mode degrés.
+
+> **Conclusion.** La hauteur $CH$ mesure environ $\boxed{3{,}66}$ cm (arrondie au centième).`,
+    r`**Étape 1 — Modéliser la situation.**
+Soit $D$ la position du drone et $H$ son projeté vertical sur le sol. Le triangle $DHA$ est rectangle en $H$, avec $DH = 120$ m. L'angle de dépression de $35^\circ$ mesuré depuis $D$ vers $A$ est l'angle entre l'horizontale passant par $D$ et la ligne de visée $(DA)$. Comme $(HA)$ est horizontale, cet angle est égal à l'angle $\widehat{DAH}$ (angles alternes-internes). De même, $\widehat{DBH} = 50^\circ$.
+
+**Étape 2 — Calculer $HA$ et $HB$.**
+Dans le triangle $DHA$ rectangle en $H$ : $\tan 35^\circ = \frac{DH}{HA} = \frac{120}{HA}$, donc
+$$HA = \frac{120}{\tan 35^\circ} \approx \frac{120}{0{,}7002} \approx 171{,}38\ \text{m}.$$
+Dans le triangle $DHB$ rectangle en $H$ : $\tan 50^\circ = \frac{120}{HB}$, donc
+$$HB = \frac{120}{\tan 50^\circ} \approx \frac{120}{1{,}1918} \approx 100{,}69\ \text{m}.$$
+
+**Étape 3 — Additionner et vérifier.**
+Les bornes sont de part et d'autre du point $H$, donc $H$ appartient au segment $[AB]$ et
+$$AB = HA + HB \approx 171{,}38 + 100{,}69 = 272{,}07\ \text{m}.$$
+L'arrondi au mètre donne $272$ m. On vérifie la cohérence : l'angle de dépression vers $B$ ($50^\circ$) est plus grand que celui vers $A$ ($35^\circ$), donc $B$ est plus proche de $H$ que $A$, et l'on a bien $HB < HA$. Calculatrice en mode degrés.
+
+> **Conclusion.** La distance entre les deux bornes est $\boxed{272}$ m (arrondie au mètre).`,
+    r`**Étape 1 — Se ramener à un triangle rectangle au niveau des yeux.**
+Notons $h$ la hauteur du sommet de l'arbre au-dessus du niveau des yeux de l'observateur et $d$ sa distance horizontale initiale à l'arbre. La hauteur totale de l'arbre sera $h + 1{,}65$. Le triangle formé par les yeux, le point de l'arbre situé à la hauteur des yeux et le sommet est rectangle, de côté opposé $h$.
+
+**Étape 2 — Écrire les deux relations.**
+À la position initiale, $\tan 42^\circ = \frac{h}{d}$, donc $d = \frac{h}{\tan 42^\circ}$.
+Après avoir reculé de $10$ m, la distance horizontale vaut $d + 10$ et $\tan 32^\circ = \frac{h}{d + 10}$, donc $d + 10 = \frac{h}{\tan 32^\circ}$.
+En soustrayant la première égalité de la seconde :
+$$10 = \frac{h}{\tan 32^\circ} - \frac{h}{\tan 42^\circ} = h\left(\frac{1}{\tan 32^\circ} - \frac{1}{\tan 42^\circ}\right).$$
+
+**Étape 3 — Calculer $h$ puis la hauteur de l'arbre.**
+Numériquement, $\frac{1}{\tan 32^\circ} \approx 1{,}6003$ et $\frac{1}{\tan 42^\circ} \approx 1{,}1106$, donc
+$$h \approx \frac{10}{1{,}6003 - 1{,}1106} \approx \frac{10}{0{,}4897} \approx 20{,}42\ \text{m}.$$
+La hauteur totale de l'arbre vaut $h + 1{,}65 \approx 20{,}42 + 1{,}65 = 22{,}07$ m, soit $22{,}1$ m arrondi au dixième.
+
+**Étape 4 — Vérifier.**
+Avec $h \approx 20{,}42$ m, la distance initiale est $d \approx \frac{20{,}42}{0{,}9004} \approx 22{,}68$ m ; après recul, $\frac{20{,}42}{22{,}68 + 10} \approx \frac{20{,}42}{32{,}68} \approx 0{,}625 \approx \tan 32^\circ$. L'angle a bien diminué en reculant, ce qui est cohérent. Calculatrice en mode degrés.
+
+> **Conclusion.** La hauteur de l'arbre est $\boxed{22{,}1}$ m (arrondie au dixième).`,
   ],
   "1re-trigonometrie-p8-s0": [
     r`**Étape 1 — Utiliser la conversion.**

@@ -180,6 +180,98 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Tangentes, sécantes et positions relatives`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`La droite $y=2x+3$ coupe la parabole d'équation $y=x^2$ en deux points distincts et n'est pas tangente à cette parabole.`, r`La tangente à la parabole d'équation $y=x^2$ parallèle à la droite $y=2x+3$ est la droite $y=2x-1$.`, r`La tangente à la courbe de $f(x)=x^3$ en $A(-1\,;\,-1)$ ne coupe la courbe en aucun autre point.`, r`La tangente à la courbe de $f(x)=x^3$ en $A(1\,;\,1)$ coupe la courbe en un autre point que $A$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
     { title: r`Ordonnée à l'origine de la tangente à la racine carrée`, prompt: r`Soit $f(x)=\sqrt{x}$ définie sur $]0\,;\,+\infty[$ et $a>0$. La tangente à la courbe de $f$ en $A(a\,;\,\sqrt{a})$ coupe l'axe des ordonnées au point d'ordonnée $3$. Déterminer $a$.`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 6 },
   ],
+  "1re-derivation-derivabilite-s0": [
+    { title: r`Définition du taux de variation`, prompt: r`Soit $f$ une fonction définie sur un intervalle contenant $a$, et $h$ un réel non nul tel que $a+h$ appartienne à cet intervalle. Le taux de variation de $f$ entre $a$ et $a+h$ est le quotient :`, type: "qcm", options: [r`$\dfrac{f(a+h)+f(a)}{h}$`, r`$\dfrac{f(a+h)-f(a)}{h}$`, r`$\dfrac{f(a+h)-f(a)}{a+h}$`, r`$\dfrac{f(h)-f(a)}{h}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Taux de variation de la valeur absolue pour h négatif`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$. Calculer le taux de variation de $f$ entre $0$ et $-0{,}04$, c'est-à-dire le nombre $\dfrac{f(-0{,}04)-f(0)}{-0{,}04}$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`Écrire une valeur absolue sans barres`, prompt: r`Pour tout réel $x \le 0$, l'expression $\lvert x \rvert$ est égale à une expression simple en fonction de $x$. Quelle est cette expression ?`, type: "short", answer: { type: "short", accepted: ["-x"] }, difficulty: 1 },
+    { title: r`Signification de « dérivable en a »`, prompt: r`Soit $f$ une fonction définie sur un intervalle ouvert contenant $a$. Dire que $f$ est dérivable en $a$ signifie que, lorsque $h$ tend vers $0$, le quotient $\dfrac{f(a+h)-f(a)}{h}$ :`, type: "qcm", options: [r`tend vers un même nombre réel quand $h$ tend vers $0$`, r`tend vers $+\infty$ quand $h$ tend vers $0$ par valeurs positives`, r`reste constant pour tout $h \neq 0$`, r`tend vers $f(a)$ quand $h$ tend vers $0$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Lecture géométrique du taux de variation`, prompt: r`Soit $f$ une fonction définie sur un intervalle contenant $a$ et $h \neq 0$. Le taux de variation $\dfrac{f(a+h)-f(a)}{h}$ est le coefficient directeur de la droite qui passe par les points de coordonnées :`, type: "qcm", options: [r`$(a\,;\,f(a+h))$ et $(a+h\,;\,f(a))$`, r`$(0\,;\,f(a))$ et $(h\,;\,f(a+h))$`, r`$(a\,;\,f(a))$ et $(a+h\,;\,f(a+h))$`, r`$(a\,;\,f(a))$ et $(h\,;\,f(a+h))$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Affirmations sur le nombre dérivé`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`Si $f$ est dérivable en $a$, le quotient $\dfrac{f(a+h)-f(a)}{h}$ tend vers un même nombre réel quand $h$ tend vers $0$.`, r`Ce nombre réel est noté $f'(a)$ et s'appelle le nombre dérivé de $f$ en $a$.`, r`Si le quotient vaut $1$ pour $h>0$ et $-1$ pour $h<0$, alors $f$ est dérivable en $a$.`, r`Si $f$ n'est pas dérivable en $a$, le quotient tend vers $+\infty$ quand $h$ tend vers $0$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Taux de variation d'un carré entre 3 et 3+h`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2$. Pour $h \neq 0$, exprimer le taux de variation de $f$ entre $3$ et $3+h$ en fonction de $h$, sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "h+6", variable: "h" }, difficulty: 2 },
+    { title: r`Somme de deux taux de variation opposés`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$. On calcule le taux de variation de $f$ entre $0$ et $0{,}001$, puis le taux de variation de $f$ entre $0$ et $-0{,}001$. Quelle est la somme de ces deux nombres ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
+    { title: r`Premières propriétés de la valeur absolue en 0`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$. Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`$f(0)=0$.`, r`Pour tout $h \neq 0$, $\dfrac{f(0+h)-f(0)}{h}=\dfrac{\lvert h \rvert}{h}$.`, r`Pour $h<0$, ce quotient vaut $-1$.`, r`Quand $h$ tend vers $0$, ce quotient tend vers $0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Taux de variation de la valeur absolue entre -2 et 3`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$. Calculer le taux de variation de $f$ entre $-2$ et $3$.`, type: "numeric", answer: { type: "numeric", value: 0.2 }, difficulty: 3 },
+    { title: r`Que vaut le nombre dérivé de la valeur absolue en 0 ?`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$. Que peut-on dire de $f'(0)$ ?`, type: "qcm", options: [r`$f'(0)=0$, car $f(0)=0$`, r`$f'(0)=1$`, r`$f'(0)=-1$`, r`$f'(0)$ n'existe pas`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Taux de variation d'un carré entre -1 et -1+h`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2$. Pour $h \neq 0$, exprimer le taux de variation de $f$ entre $-1$ et $-1+h$ en fonction de $h$, sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "h-2", variable: "h" }, difficulty: 3 },
+    { title: r`Compter les affirmations vraies sur la valeur absolue`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$. On considère les quatre affirmations suivantes :
+(1) $f$ est dérivable en $0$.
+(2) Pour tout $h \neq 0$, le taux de variation de $f$ entre $0$ et $0+h$ vaut $1$ si $h>0$ et $-1$ si $h<0$.
+(3) Le quotient $\dfrac{f(0+h)-f(0)}{h}$ tend vers $0$ quand $h$ tend vers $0$.
+(4) $f(0)=0$.
+Combien de ces affirmations sont vraies ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Dérivabilité : quatre affirmations à trier`, prompt: r`Soit $f$ une fonction définie sur un intervalle ouvert contenant $a$. Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`Si $f$ est dérivable en $a$, alors $\dfrac{f(a+h)-f(a)}{h}$ tend vers $f'(a)$ quand $h$ tend vers $0$.`, r`Si le quotient tend vers $2$ pour $h>0$ et vers $-2$ pour $h<0$, alors $f$ est dérivable en $a$.`, r`Pour $f(x)=\lvert x \rvert$, le quotient $\dfrac{f(0+h)-f(0)}{h}$ est constant sur $]0\,;\,+\infty[$ et sur $]-\infty\,;\,0[$.`, r`Pour $f(x)=\lvert x \rvert$, on peut écrire $f'(0)=0$ car $f(0)=0$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Nombre dérivé en 0 d'un polynôme de degré trois`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3-2x^2+2x+5$. En calculant le taux de variation de $f$ entre $0$ et $0+h$ pour $h \neq 0$, montrer que $f$ est dérivable en $0$ et donner $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Interpréter un tableau de valeurs du taux de variation`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$. On a calculé le quotient $T(h)=\dfrac{f(0+h)-f(0)}{h}$ pour quelques valeurs de $h$ :
+pour $h=0{,}2$, $T(h)=1$ ; pour $h=0{,}001$, $T(h)=1$ ; pour $h=-0{,}2$, $T(h)=-1$ ; pour $h=-0{,}001$, $T(h)=-1$.
+Que peut-on en conclure ?`, type: "qcm", options: [r`$f$ est dérivable en $0$ et $f'(0)=1$, puisque le quotient vaut $1$ pour $h>0$.`, r`$f$ est dérivable en $0$ et $f'(0)=0$, car les valeurs du quotient se rapprochent de $0$.`, r`$f$ n'est pas dérivable en $0$, car le quotient ne tend pas vers un même nombre réel.`, r`$f$ n'est pas dérivable en $0$, car le quotient n'est pas défini pour $h=0$.`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Taux de variation de la valeur absolue entre -3 et b`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$ et $b$ un réel strictement positif. Exprimer le taux de variation de $f$ entre $-3$ et $b$ en fonction de $b$, sous la forme d'un quotient.`, type: "expression", answer: { type: "expression", expected: "(b-3)/(b+3)", variable: "b" }, difficulty: 5 },
+    { title: r`Coefficient directeur d'une corde entre deux points`, prompt: r`Soit $f(x)=\lvert x \rvert$ et $h$ un réel strictement positif. On considère les points $A(-h\,;\,f(-h))$ et $B(3h\,;\,f(3h))$ dans un repère du plan. Montrer que le coefficient directeur de la droite $(AB)$ est un nombre indépendant de $h$ et donner sa valeur.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 5 },
+    { title: r`Étude complète de x au carré plus valeur absolue en 0`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^2+\lvert x \rvert$. Pour $h \neq 0$, on pose $T(h)=\dfrac{f(0+h)-f(0)}{h}$.
+1. Justifier que $f(0)=0$.
+2. Pour $h>0$, exprimer $T(h)$ en fonction de $h$.
+3. Pour $h<0$, exprimer $T(h)$ en fonction de $h$.
+4. La fonction $f$ est-elle dérivable en $0$ ? Justifier.
+5. Calculer $T(0{,}1)\times T(-0{,}1)$.`, type: "numeric", answer: { type: "numeric", value: -1.21 }, difficulty: 6 },
+    { title: r`Choisir la rédaction correcte de la non-dérivabilité`, prompt: r`Quatre élèves doivent justifier que la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$ n'est pas dérivable en $0$. Quelle rédaction est correcte ?`, type: "qcm", options: [r`Pour $h \neq 0$, $\dfrac{f(0+h)-f(0)}{h}=\dfrac{\lvert h \rvert}{h}$. Ce quotient vaut $1$ si $h>0$ et $-1$ si $h<0$ ; il ne tend donc pas vers un même nombre réel quand $h$ tend vers $0$.`, r`Pour $h \neq 0$, $\dfrac{f(0+h)-f(0)}{h}=\dfrac{\lvert h \rvert}{h}$, et comme $\lvert h \rvert$ tend vers $0$, le quotient tend vers $0$.`, r`Pour $h>0$, $\dfrac{f(0+h)-f(0)}{h}=1$, donc $f$ n'est pas dérivable en $0$.`, r`Comme $f(0)=0$, le nombre dérivé en $0$ vaut $0$ : $f$ est dérivable en $0$.`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
+  "1re-derivation-derivabilite-s2": [
+    { title: r`Nature du taux de variation`, prompt: r`Soit $f$ une fonction définie sur un intervalle contenant $a$ et $a+h$, avec $h \neq 0$. On note $A(a\,;\,f(a))$ et $M(a+h\,;\,f(a+h))$ les points correspondants de la courbe de $f$. Le taux de variation $\dfrac{f(a+h)-f(a)}{h}$ est égal à :`, type: "qcm", options: [r`l'ordonnée à l'origine de la droite $(AM)$`, r`le coefficient directeur de la droite $(AM)$`, r`la longueur du segment $[AM]$`, r`l'abscisse du point $M$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Taux de variation de la fonction carré`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2$. On prend $a=1$ et $h=0{,}5$. Calculer le taux de variation $\dfrac{f(a+h)-f(a)}{h}$. Ce nombre est le coefficient directeur de la droite joignant $A(1\,;\,f(1))$ à $M(1{,}5\,;\,f(1{,}5))$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 1 },
+    { title: r`Nommer le point singulier de la valeur absolue`, prompt: r`La courbe de la fonction valeur absolue $x \mapsto \lvert x \rvert$ est formée de deux demi-droites qui forment un angle en $O(0\,;\,0)$. Comment appelle-t-on un point de la courbe où les deux demi-tangentes sont distinctes, comme le point $O$ ici ?`, type: "short", answer: { type: "short", accepted: ["point anguleux", "un point anguleux"] }, difficulty: 1 },
+    { title: r`Équation de la tangente en A(1;1)`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2$. La tangente à la courbe de $f$ au point $A(1\,;\,1)$ a pour équation $y=f'(a)(x-a)+f(a)$ avec $a=1$. Donner l'expression développée et réduite de $mx+p$, où $y=mx+p$ est l'équation de cette tangente.`, type: "expression", answer: { type: "expression", expected: "2*x-1" }, difficulty: 1 },
+    { title: r`Produit des coefficients directeurs pour $2\lvert x \rvert$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=2\lvert x \rvert$. Pour $x \ge 0$, $f(x)=2x$ ; pour $x \le 0$, $f(x)=-2x$. La courbe admet en $O$ deux demi-tangentes, portées par ces deux demi-droites. Calculer le produit du coefficient directeur de la demi-tangente de droite ($x \ge 0$) par celui de la demi-tangente de gauche ($x \le 0$).`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 2 },
+    { title: r`La valeur absolue en zéro : ce qui est vrai`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f$ est continue en $0$.`, r`$f$ est dérivable en $0$.`, r`$f'_g(0)=-1$ et $f'_d(0)=1$.`, r`La courbe de $f$ admet en $O$ une tangente d'équation $y=0$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Tangente horizontale à une parabole`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2-4x+3$. Donner l'expression développée et réduite de $mx+p$, où $y=mx+p$ est l'équation de la tangente à la courbe de $f$ au point d'abscisse $2$.`, type: "expression", answer: { type: "expression", expected: "-1" }, difficulty: 2 },
+    { title: r`Continuité sans dérivabilité`, prompt: r`Vrai ou faux : toute fonction $f$ continue en un réel $a$ est dérivable en $a$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Racine carrée en zéro : dérivabilité et demi-tangente`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=\sqrt{x}$. Pour $h>0$, le taux de variation de $f$ en $0$ vaut $\dfrac{\sqrt{h}-0}{h}=\dfrac{1}{\sqrt{h}}$. Que peut-on conclure ?`, type: "qcm", options: [r`$f$ est dérivable en $0$ et $f'(0)=0$.`, r`$f$ n'est pas continue en $0$.`, r`$f$ n'est pas dérivable en $0$, mais sa courbe admet une demi-tangente verticale en $O$.`, r`$f$ est dérivable en $0$ et $f'(0)=+\infty$.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Taux de variation de la racine carrée égal à 25`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=\sqrt{x}$. Pour $h>0$, le taux de variation de $f$ entre $0$ et $h$ vaut $\dfrac{f(h)-f(0)}{h}=\dfrac{1}{\sqrt{h}}$. Déterminer la valeur exacte de $h$ pour laquelle ce taux de variation est égal à $25$.`, type: "numeric", answer: { type: "numeric", value: 0.0016, tolerance: 0.000001 }, difficulty: 3 },
+    { title: r`Point anguleux défini par deux demi-tangentes`, prompt: r`La courbe d'une fonction $f$ définie sur $\mathbb{R}$ présente en $A(-1\,;\,3)$ un point anguleux. La demi-tangente à gauche a pour équation $y=2x+5$ et la demi-tangente à droite a pour équation $y=-x+2$. Que peut-on affirmer ?`, type: "qcm", options: [r`$f'_g(-1)=2$ et $f'_d(-1)=-1$.`, r`$f$ est dérivable en $-1$ et $f'(-1)=2$.`, r`$f$ est dérivable en $-1$ et $f'(-1)=-1$.`, r`Les deux demi-tangentes sont perpendiculaires.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Point anguleux de la fonction $x \mapsto \lvert x^2-1 \rvert$ en 1`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x^2-1 \rvert$.
+Pour $x$ dans l'intervalle $]0\,;\,2[$ : si $x<1$, alors $x^2-1<0$ et $f(x)=1-x^2$ ; si $x>1$, alors $x^2-1>0$ et $f(x)=x^2-1$.
+Calculer $f'_g(1)$ et $f'_d(1)$, puis donner le produit $f'_g(1) \times f'_d(1)$.`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 3 },
+    { title: r`Dérivabilité, continuité et tangente : vraies affirmations`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $f$ est dérivable en $a$, alors $f$ est continue en $a$.`, r`Si $f$ est continue en $a$, alors $f$ est dérivable en $a$.`, r`La fonction racine carrée n'est pas dérivable en $0$ car le taux de variation en $0$ tend vers $+\infty$.`, r`La courbe de la fonction valeur absolue admet une tangente en $O$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Quand les demi-tangentes sont-elles perpendiculaires ?`, prompt: r`Soit $a$ un réel et $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert+ax$. En $O$, la courbe de $f$ présente un point anguleux et ses deux demi-tangentes ont pour coefficients directeurs $a+1$ et $a-1$. Pour quelle valeur de $a$ ces deux demi-tangentes sont-elles perpendiculaires ?`, type: "qcm", options: [r`$a=1$`, r`$a=-1$`, r`$a=\dfrac{1}{2}$`, r`$a=0$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Raccordement dérivable de deux morceaux`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2$ si $x \le 2$ et $f(x)=ax+b$ si $x>2$, où $a$ et $b$ sont deux réels. Déterminer $a$ et $b$ pour que $f$ soit dérivable en $2$. Donner alors l'expression développée et réduite de $mx+p$, où $y=mx+p$ est l'équation de la demi-tangente à droite en $A(2\,;\,f(2))$.`, type: "expression", answer: { type: "expression", expected: "4*x-4" }, difficulty: 4 },
+    { title: r`Dérivabilité en zéro par la quantité conjuguée`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(0)=0$ et, pour $x \neq 0$, $f(x)=\dfrac{\sqrt{x^2+1}-1}{x}$. Montrer que $f$ est dérivable en $0$, puis donner la valeur de $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 4 },
+    { title: r`Paramètre $m$ et dérivabilité en $0$ de $x \mapsto \lvert x \rvert(x+m)$`, prompt: r`Pour tout réel $m$, on considère la fonction $f_m$ définie sur $\mathbb{R}$ par $f_m(x)=\lvert x \rvert(x+m)$. Pour quelle valeur de $m$ la fonction $f_m$ est-elle dérivable en $0$ ?`, type: "qcm", options: [r`$m=0$`, r`$m=1$`, r`$m=-1$`, r`Aucune valeur de $m$ ne convient.`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Fonctions dérivables en zéro : tri parmi quatre`, prompt: r`Parmi les fonctions suivantes, définies sur $\mathbb{R}$, lesquelles sont dérivables en $0$ ?`, type: "multi", options: [r`$x \mapsto \lvert x \rvert$`, r`$x \mapsto x\lvert x \rvert$`, r`$x \mapsto \lvert x \rvert^3$`, r`$x \mapsto \sqrt{\lvert x \rvert}$`], answer: { type: "multi", correct: [1, 2] }, difficulty: 5 },
+    { title: r`Synthèse : étude de $f(x)=\lvert x-1 \rvert+x^2$ en $1$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x-1 \rvert+x^2$, et $\mathcal{C}$ sa courbe dans un repère.
+1. Exprimer $f(x)$ sans valeur absolue selon que $x \le 1$ ou $x \ge 1$.
+2. Montrer que $f$ est continue en $1$, puis calculer $f'_g(1)$ et $f'_d(1)$. La fonction $f$ est-elle dérivable en $1$ ?
+3. En déduire que $\mathcal{C}$ présente un point anguleux en $A(1\,;\,1)$ et donner l'équation de chacune des deux demi-tangentes en $A$.
+4. Donner l'expression développée et réduite de $mx+p$, où $y=mx+p$ est l'équation de la demi-tangente à droite en $A$.`, type: "expression", answer: { type: "expression", expected: "3*x-2" }, difficulty: 6 },
+    { title: r`Synthèse : la courbe de $f(x)=\lvert x \rvert+x^2$ en $O$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\lvert x \rvert+x^2$, et $\mathcal{C}$ sa courbe dans un repère.
+1. Exprimer $f(x)$ sans valeur absolue selon le signe de $x$.
+2. Calculer $f'_g(0)$ et $f'_d(0)$. Que peut-on en déduire pour $\mathcal{C}$ en $O$ ?
+3. Donner les équations des deux demi-tangentes en $O$ et vérifier qu'elles sont perpendiculaires.
+4. La courbe $\mathcal{C}$ admet-elle une tangente en $O$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 6 },
+  ],
+  "1re-derivation-derivabilite-s3": [
+    { title: r`Nombre dérivé à droite de la valeur absolue`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x - 3 \rvert$. Le nombre dérivé à droite $f'_d(3)$ vaut :`, type: "qcm", options: [r`$-1$`, r`$1$`, r`$0$`, r`$3$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Nombre dérivé à gauche de $\lvert 2x - 6 \rvert$ en $3$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert 2x - 6 \rvert$. Calculer le nombre dérivé à gauche $f'_g(3)$.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 1 },
+    { title: r`Dérivabilité de la valeur absolue en $0$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x \rvert$. La fonction $f$ est-elle dérivable en $0$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Valeur absolue neutralisée par un facteur`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x\lvert x + 1 \rvert$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Étude de $\lvert x^2 - 4 \rvert$ en $2$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x^2 - 4 \rvert$. Que peut-on dire de $f$ en $2$ ?`, type: "qcm", options: [r`$f$ est dérivable en $2$ et $f'(2) = 0$.`, r`$f$ est dérivable en $2$ et $f'(2) = 4$.`, r`$f$ n'est pas dérivable en $2$ : sa courbe présente un point anguleux en $(2\,;\,0)$.`, r`$f$ n'est pas continue en $2$.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Dérivabilité en $0$ de $\lvert x^2 - 2x - 3 \rvert$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x^2 - 2x - 3 \rvert$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Équation d'une demi-tangente à droite`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x^2 - 3x + 2 \rvert$. Donner l'équation réduite de la demi-tangente à droite à la courbe de $f$ au point d'abscisse $1$.`, type: "expression", answer: { type: "expression", expected: "x-1", variable: "x" }, difficulty: 2 },
+    { title: r`Continuité et dérivabilité en $2$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x - 2 \rvert$. Vrai ou faux : « $f$ est continue en $2$ mais n'est pas dérivable en $2$. » Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Étude de $\lvert x + 1 \rvert + \lvert x - 1 \rvert$ en $1$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x + 1 \rvert + \lvert x - 1 \rvert$. Que peut-on dire de $f$ en $1$ ?`, type: "qcm", options: [r`$f$ n'est pas dérivable en $1$ : sa courbe présente un point anguleux en $(1\,;\,2)$.`, r`$f$ est dérivable en $1$ et $f'(1) = 2$.`, r`$f$ est dérivable en $1$ et $f'(1) = 0$.`, r`$f$ n'est pas dérivable en $1$ : sa courbe présente une demi-tangente verticale en $(1\,;\,2)$.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Quatre fonctions à tester en $0$`, prompt: r`Parmi les fonctions suivantes, lesquelles sont dérivables en $0$ ?`, type: "multi", options: [r`$f_1(x) = x\lvert x - 2 \rvert$`, r`$f_2(x) = \lvert x \rvert + x$`, r`$f_3(x) = x^2\lvert x \rvert$`, r`$f_4(x) = \lvert x^2 - 1 \rvert$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Points de non-dérivabilité de $\lvert x^2 - x \rvert$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x^2 - x \rvert$. Combien de réels $a$ existe-t-il tels que $f$ ne soit pas dérivable en $a$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Un paramètre ne supprime pas un point anguleux`, prompt: r`Soit $m$ un réel et $g_m$ la fonction définie sur $\mathbb{R}$ par $g_m(x) = \lvert x^2 - 1 \rvert + m x$. Existe-t-il un réel $m$ tel que $g_m$ soit dérivable en $1$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
+    { title: r`Limite d'un quotient avec racine carrée`, prompt: r`Soit $f$ la fonction définie sur $]-\infty\,;\,3]$ par $f(x) = \sqrt{3 - x}$. La limite, quand $h$ tend vers $0$ par valeurs strictement négatives, du quotient $\dfrac{f(3+h) - f(3)}{h}$ est :`, type: "qcm", options: [r`$+\infty$`, r`$0$`, r`$-1$`, r`$-\infty$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Étude de $\bigl\lvert \lvert x \rvert - 1 \bigr\rvert$ en quatre points`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \bigl\lvert \lvert x \rvert - 1 \bigr\rvert$. En quels points parmi les suivants $f$ n'est-elle pas dérivable ?`, type: "multi", options: [r`$-1$`, r`$0$`, r`$1$`, r`$2$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Dérivée d'une somme de deux valeurs absolues`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x^2 - 3x \rvert + \lvert x^2 - 4 \rvert$. Donner l'expression de $f'(x)$ pour $x \in ]0\,;\,1[$.`, type: "expression", answer: { type: "expression", expected: "-4*x+3", variable: "x" }, difficulty: 4 },
+    { title: r`Nombre dérivé à droite d'un quotient avec valeur absolue`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \dfrac{\lvert x - 1 \rvert}{x^2 + 1}$. Calculer le nombre dérivé à droite $f'_d(1)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 4 },
+    { title: r`Somme des nombres dérivés à droite de $\lvert x^3 - 3x \rvert$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x^3 - 3x \rvert$. La fonction $f$ n'est pas dérivable en exactement trois réels. Calculer la somme de ses nombres dérivés à droite en ces trois réels.`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 5 },
+    { title: r`Étude de $x\sqrt{\lvert x \rvert}$ en $0$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x\sqrt{\lvert x \rvert}$. Que peut-on dire de $f$ en $0$ ?`, type: "qcm", options: [r`$f$ n'est pas dérivable en $0$ : sa courbe admet une demi-tangente verticale en l'origine.`, r`$f$ est dérivable en $0$ et $f'(0) = 0$.`, r`$f$ est dérivable en $0$ et $f'(0) = 1$.`, r`$f$ n'est pas dérivable en $0$ : sa courbe présente un point anguleux en l'origine.`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Synthèse sur $\lvert x^2 - 4x + 3 \rvert$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x^2 - 4x + 3 \rvert$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f$ est dérivable en $0$ et $f'(0) = 4$.`, r`$f$ est dérivable en $2$ et $f'(2) = 0$.`, r`$f$ n'est pas dérivable en $1$ et $f'_d(1) = 2$.`, r`$f$ est dérivable en $3$ et $f'(3) = 2$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 6 },
+    { title: r`Synthèse sur $\lvert x^2 - 2x \rvert$`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \lvert x^2 - 2x \rvert$.
+1. Montrer que $f(x) = \lvert x \rvert\,\lvert x - 2 \rvert$ pour tout réel $x$.
+2. Étudier la dérivabilité de $f$ en $0$ et en $2$.
+3. Justifier que $f$ est dérivable en $1$ et en $3$, puis calculer $f'(1)$ et $f'(3)$.
+4. Calculer $S = f'(1) + f'(3) + f'_d(0) + f'_g(2)$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
+  ],
   "1re-derivation-p3-s0": [
     { title: r`Définition de la fonction dérivée`, prompt: r`Soit $f$ une fonction dérivable sur un intervalle $I$. La fonction dérivée $f'$ de $f$ est :`, type: "qcm", options: [r`la fonction qui, à tout $x$ de $I$, associe le nombre dérivé $f'(x)$.`, r`la fonction qui, à tout $x$ de $I$, associe $f(x)$.`, r`un nombre constant indépendant de $x$.`, r`la fonction qui, à tout $x$ de $I$, associe le quotient $\frac{f(x+h)-f(x)}{h}$ pour tout $h \neq 0$.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Valeur de la fonction dérivée en un point`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^2$, et $f'$ sa fonction dérivée. Calculer $f'(-3)$.`, type: "numeric", answer: { type: "numeric", value: -6 }, difficulty: 1 },
@@ -2753,6 +2845,808 @@ La condition $a>0$ est respectée.
 Pour $a=36$ : $f(36)=6$ et $f'(36)=\frac{1}{2\sqrt{36}}=\frac{1}{12}$. La tangente est $y=\frac{1}{12}(x-36)+6=\frac{x}{12}-3+6=\frac{x}{12}+3$, d'ordonnée à l'origine $3$.
 
 > **Conclusion.** La valeur cherchée est $a=\boxed{36}$.`,
+  ],
+  "1re-derivation-derivabilite-s0": [
+    r`**Étape 1 — Rappeler la définition.**
+Le taux de variation de $f$ entre $a$ et $a+h$ mesure la variation de $f$ rapportée à la variation de la variable :
+$$\frac{f(a+h)-f(a)}{h}=\frac{f(a+h)-f(a)}{(a+h)-a}.$$
+
+**Étape 2 — Éliminer les distracteurs.**
+La proposition A additionne $f(a+h)$ et $f(a)$ au lieu de les soustraire. La proposition C divise par $a+h$ au lieu de $h$. La proposition D remplace $f(a+h)$ par $f(h)$, ce qui ne coïncide avec le bon quotient que si $a=0$.
+
+**Étape 3 — Conclure.**
+La seule expression correcte est $\dfrac{f(a+h)-f(a)}{h}$, qui correspond à la proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{f(a+h)-f(a)}{h}$ ».`,
+    r`**Étape 1 — Calculer les valeurs de $f$.**
+On a $f(0)=\lvert 0 \rvert=0$ et $f(-0{,}04)=\lvert -0{,}04 \rvert=0{,}04$, car $-0{,}04 \le 0$ donc $\lvert -0{,}04 \rvert=-(-0{,}04)=0{,}04$.
+
+**Étape 2 — Former le quotient.**
+$$\frac{f(-0{,}04)-f(0)}{-0{,}04}=\frac{0{,}04-0}{-0{,}04}=\frac{0{,}04}{-0{,}04}=-1.$$
+
+**Étape 3 — Interpréter.**
+Le résultat est négatif : c'est cohérent avec $h=-0{,}04<0$, pour lequel $\lvert h \rvert=-h$ et donc $\dfrac{\lvert h \rvert}{h}=\dfrac{-h}{h}=-1$. Pour tout $h<0$, le taux de variation de la valeur absolue entre $0$ et $h$ vaut ainsi $-1$.
+
+> **Conclusion.** Le taux de variation vaut $\boxed{-1}$.`,
+    r`**Étape 1 — Utiliser la définition de la valeur absolue.**
+Par définition, pour tout réel $x$, on a $\lvert x \rvert=x$ si $x \ge 0$ et $\lvert x \rvert=-x$ si $x \le 0$.
+
+**Étape 2 — Appliquer au cas $x \le 0$.**
+Ici $x$ est négatif ou nul, donc on est dans le second cas : $\lvert x \rvert=-x$. Par exemple, pour $x=-7$, on obtient $\lvert -7 \rvert=7=-(-7)$.
+
+**Étape 3 — Vérifier la cohérence.**
+L'expression $-x$ est bien positive ou nulle lorsque $x \le 0$, comme doit l'être une valeur absolue. Le signe moins ne signifie pas que le résultat est négatif : il sert seulement à prendre l'opposé de $x$.
+
+> **Conclusion.** Pour $x \le 0$, on a $\lvert x \rvert=$ « $-x$ ».`,
+    r`**Étape 1 — Relire la définition du cours.**
+La fonction $f$ est dérivable en $a$ si, lorsque $h$ tend vers $0$, le quotient $\dfrac{f(a+h)-f(a)}{h}$ tend vers un même nombre réel. Ce nombre est alors noté $f'(a)$ et appelé nombre dérivé de $f$ en $a$.
+
+**Étape 2 — Analyser les distracteurs.**
+La proposition B décrit une limite infinie : dans ce cas, $f$ n'est pas dérivable en $a$. La proposition C est trop forte, car le quotient dépend en général de $h$ (pour $f(x)=x^2$ en $a=0$, il vaut $h$). La proposition D confond le quotient avec $f(a+h)$, qui tend vers $f(a)$ lorsque $f$ est continue en $a$.
+
+**Étape 3 — Conclure.**
+Seule la proposition A traduit exactement la définition de la dérivabilité en $a$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « tend vers un même nombre réel quand $h$ tend vers $0$ ».`,
+    r`**Étape 1 — Se souvenir de l'interprétation graphique.**
+Le quotient s'écrit
+$$\frac{f(a+h)-f(a)}{h}=\frac{f(a+h)-f(a)}{(a+h)-a}.$$
+C'est une différence d'ordonnées divisée par la différence des abscisses correspondantes : c'est le coefficient directeur de la droite passant par $A(a\,;\,f(a))$ et $B(a+h\,;\,f(a+h))$.
+
+**Étape 2 — Éliminer les autres propositions.**
+La proposition A échange les ordonnées des deux points. La proposition B utilise les abscisses $0$ et $h$ au lieu de $a$ et $a+h$. La proposition D mélange l'abscisse $h$ et l'ordonnée $f(a+h)$.
+
+**Étape 3 — Conclure.**
+La droite qui convient passe par les points $(a\,;\,f(a))$ et $(a+h\,;\,f(a+h))$ : c'est la proposition C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(a\,;\,f(a))$ et $(a+h\,;\,f(a+h))$ ».`,
+    r`**Étape 1 — Vérifier A et B.**
+La proposition A est la définition même de la dérivabilité en $a$ : le quotient $\frac{f(a+h)-f(a)}{h}$ doit tendre vers un même nombre réel quand $h$ tend vers $0$. La proposition B est la définition du nombre dérivé : ce réel est noté $f'(a)$. A et B sont vraies.
+
+**Étape 2 — Analyser C.**
+Si le quotient vaut $1$ pour $h>0$ et $-1$ pour $h<0$, il ne tend pas vers un même nombre réel quand $h$ tend vers $0$. C'est exactement ce qui se passe pour $f(x)=\lvert x \rvert$ en $0$. C est donc fausse.
+
+**Étape 3 — Analyser D.**
+« Non dérivable » ne signifie pas « le quotient tend vers $+\infty$ ». Pour $f(x)=\lvert x \rvert$ en $0$, le quotient ne tend ni vers $+\infty$ ni vers $-\infty$ : il vaut $1$ ou $-1$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est dérivable en $a$, le quotient $\dfrac{f(a+h)-f(a)}{h}$ tend vers un même nombre réel quand $h$ tend vers $0$. » et la proposition B : « Ce nombre réel est noté $f'(a)$ et s'appelle le nombre dérivé de $f$ en $a$. ».`,
+    r`**Étape 1 — Écrire le quotient.**
+Le taux de variation de $f$ entre $3$ et $3+h$ est
+$$T(h)=\frac{f(3+h)-f(3)}{h}=\frac{(3+h)^2-9}{h}.$$
+
+**Étape 2 — Développer le numérateur.**
+On a $(3+h)^2=9+6h+h^2$, donc
+$$(3+h)^2-9=6h+h^2=h(6+h).$$
+
+**Étape 3 — Simplifier par $h$.**
+Comme $h \neq 0$, on peut diviser par $h$ :
+$$T(h)=\frac{h(6+h)}{h}=h+6.$$
+Vérification : pour $h=1$, $T(1)=7$ et $\frac{4^2-3^2}{1}=16-9=7$.
+
+> **Conclusion.** Le taux de variation vaut $\boxed{h+6}$.`,
+    r`**Étape 1 — Calculer le premier taux de variation.**
+Pour $h=0{,}001>0$, on a $\lvert h \rvert=h$, donc
+$$\frac{f(0{,}001)-f(0)}{0{,}001}=\frac{0{,}001-0}{0{,}001}=\frac{h}{h}=1.$$
+
+**Étape 2 — Calculer le second taux de variation.**
+Pour $h=-0{,}001<0$, on a $\lvert h \rvert=-h=0{,}001$, donc
+$$\frac{f(-0{,}001)-f(0)}{-0{,}001}=\frac{0{,}001-0}{-0{,}001}=\frac{-h}{h}=-1.$$
+
+**Étape 3 — Additionner.**
+La somme cherchée vaut $1+(-1)=0$. Ces deux valeurs opposées illustrent le fait que le quotient $\frac{\lvert h \rvert}{h}$ ne tend pas vers un même nombre réel quand $h$ tend vers $0$.
+
+> **Conclusion.** La somme des deux taux de variation vaut $\boxed{0}$.`,
+    r`**Étape 1 — Calculer $f(0)$ et le quotient.**
+On a $f(0)=\lvert 0 \rvert=0$, donc la proposition A est vraie. Pour tout $h \neq 0$,
+$$\frac{f(0+h)-f(0)}{h}=\frac{\lvert h \rvert-0}{h}=\frac{\lvert h \rvert}{h},$$
+donc la proposition B est vraie.
+
+**Étape 2 — Étudier le signe de $h$.**
+Si $h<0$, alors $\lvert h \rvert=-h$ et le quotient vaut $\frac{-h}{h}=-1$ : la proposition C est vraie. Si $h>0$, le quotient vaut $\frac{h}{h}=1$.
+
+**Étape 3 — Étudier la limite.**
+Le quotient prend la valeur $1$ pour $h>0$ et $-1$ pour $h<0$ : il ne tend pas vers $0$ quand $h$ tend vers $0$. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f(0)=0$. », la proposition B : « Pour tout $h \neq 0$, $\dfrac{f(0+h)-f(0)}{h}=\dfrac{\lvert h \rvert}{h}$. » et la proposition C : « Pour $h<0$, ce quotient vaut $-1$. ».`,
+    r`**Étape 1 — Identifier $a$ et $h$.**
+Ici $a=-2$ et $a+h=3$, donc $h=3-(-2)=5$. Le taux de variation cherché est
+$$\frac{f(3)-f(-2)}{3-(-2)}=\frac{f(3)-f(-2)}{5}.$$
+
+**Étape 2 — Calculer les images.**
+On a $f(3)=\lvert 3 \rvert=3$ et $f(-2)=\lvert -2 \rvert=2$, car $-2 \le 0$ donc $\lvert -2 \rvert=-(-2)=2$.
+
+**Étape 3 — Calculer le quotient.**
+$$\frac{f(3)-f(-2)}{5}=\frac{3-2}{5}=\frac{1}{5}=0{,}2.$$
+Point de vigilance : la valeur absolue change d'expression entre $-2$ et $3$, mais la formule du taux de variation reste valable telle quelle.
+
+> **Conclusion.** Le taux de variation vaut $\boxed{0.2}$.`,
+    r`**Étape 1 — Calculer le taux de variation en $0$.**
+Pour $h \neq 0$, on a $f(0+h)-f(0)=\lvert h \rvert-0=\lvert h \rvert$, donc
+$$\frac{f(0+h)-f(0)}{h}=\frac{\lvert h \rvert}{h}=\begin{cases}1 & \text{si } h>0,\\ -1 & \text{si } h<0.\end{cases}$$
+
+**Étape 2 — Étudier la limite quand $h$ tend vers $0$.**
+Pour $h>0$, le quotient reste constamment égal à $1$ ; pour $h<0$, il reste constamment égal à $-1$. Il ne tend donc pas vers un même nombre réel quand $h$ tend vers $0$ : $f$ n'est pas dérivable en $0$.
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A confond la valeur de $f$ en $0$ avec celle de $f'$ en $0$. La proposition B ne retient que le comportement pour $h>0$ et la proposition C que celui pour $h<0$. Aucun nombre dérivé n'existe : $f'(0)$ ne peut pas s'écrire.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f'(0)$ n'existe pas ».`,
+    r`**Étape 1 — Écrire le quotient.**
+Le taux de variation de $f$ entre $-1$ et $-1+h$ est
+$$T(h)=\frac{f(-1+h)-f(-1)}{h}=\frac{(-1+h)^2-1}{h}.$$
+
+**Étape 2 — Développer le carré.**
+On a $(-1+h)^2=1-2h+h^2$, donc
+$$(-1+h)^2-1=-2h+h^2=h(h-2).$$
+
+**Étape 3 — Simplifier par $h$.**
+Comme $h \neq 0$,
+$$T(h)=\frac{h(h-2)}{h}=h-2.$$
+Vérification : pour $h=1$, $T(1)=-1$ et $\frac{f(0)-f(-1)}{1}=\frac{0-1}{1}=-1$.
+
+> **Conclusion.** Le taux de variation vaut $\boxed{h-2}$.`,
+    r`**Étape 1 — Étudier les affirmations (1) et (2).**
+Pour $h \neq 0$, le taux de variation vaut $\frac{f(0+h)-f(0)}{h}=\frac{\lvert h \rvert}{h}$. Si $h>0$, alors $\lvert h \rvert=h$ et le quotient vaut $1$ ; si $h<0$, alors $\lvert h \rvert=-h$ et le quotient vaut $-1$. L'affirmation (2) est donc vraie. Comme le quotient ne tend pas vers un même réel quand $h$ tend vers $0$, $f$ n'est pas dérivable en $0$ : l'affirmation (1) est fausse.
+
+**Étape 2 — Étudier les affirmations (3) et (4).**
+Le quotient vaut constamment $1$ ou $-1$ : il ne tend pas vers $0$, donc (3) est fausse. Enfin $f(0)=\lvert 0 \rvert=0$, donc (4) est vraie.
+
+**Étape 3 — Compter les affirmations vraies.**
+Seules les affirmations (2) et (4) sont vraies : il y a donc $2$ affirmations vraies.
+
+> **Conclusion.** Le nombre d'affirmations vraies est $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier A.**
+Si $f$ est dérivable en $a$, le quotient $\frac{f(a+h)-f(a)}{h}$ tend vers le nombre dérivé $f'(a)$ quand $h$ tend vers $0$. La proposition A est vraie.
+
+**Étape 2 — Réfuter B.**
+Si le quotient tend vers $2$ quand $h$ tend vers $0$ par valeurs positives et vers $-2$ par valeurs négatives, il ne tend pas vers un même nombre réel quand $h$ tend vers $0$. La fonction $f$ n'est donc pas dérivable en $a$ : la proposition B est fausse.
+
+**Étape 3 — Vérifier C et réfuter D.**
+Pour $f(x)=\lvert x \rvert$, le quotient vaut $\frac{\lvert h \rvert}{h}$ : il est constamment égal à $1$ pour $h>0$ et à $-1$ pour $h<0$, donc constant sur chacun des deux intervalles. La proposition C est vraie. La proposition D est fausse : la valeur de $f(0)$ ne détermine pas $f'(0)$, et ici $f'(0)$ n'existe pas.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est dérivable en $a$, alors $\dfrac{f(a+h)-f(a)}{h}$ tend vers $f'(a)$ quand $h$ tend vers $0$. » et la proposition C : « Pour $f(x)=\lvert x \rvert$, le quotient $\dfrac{f(0+h)-f(0)}{h}$ est constant sur $]0\,;\,+\infty[$ et sur $]-\infty\,;\,0[$. ».`,
+    r`**Étape 1 — Calculer $f(0)$.**
+On a $f(0)=0^3-2\times 0^2+2\times 0+5=5$.
+
+**Étape 2 — Simplifier le taux de variation.**
+Pour $h \neq 0$,
+$$f(0+h)-f(0)=h^3-2h^2+2h+5-5=h^3-2h^2+2h=h(h^2-2h+2).$$
+En divisant par $h$ :
+$$\frac{f(0+h)-f(0)}{h}=h^2-2h+2.$$
+
+**Étape 3 — Étudier la limite quand $h$ tend vers $0$.**
+Quand $h$ tend vers $0$, $h^2-2h+2$ tend vers $0-0+2=2$. Le quotient tend donc vers un même nombre réel, $2$ : la fonction $f$ est dérivable en $0$ et $f'(0)=2$.
+
+> **Conclusion.** On a $f'(0)=\boxed{2}$.`,
+    r`**Étape 1 — Lire les valeurs du tableau.**
+Pour $h>0$, le quotient $T(h)$ reste égal à $1$, même pour $h=0{,}001$ : il tend vers $1$ quand $h$ tend vers $0$ par valeurs positives. Pour $h<0$, $T(h)$ reste égal à $-1$ : il tend vers $-1$ quand $h$ tend vers $0$ par valeurs négatives.
+
+**Étape 2 — Confronter à la définition.**
+La fonction $f$ serait dérivable en $0$ si le quotient tendait vers un même nombre réel quand $h$ tend vers $0$, quel que soit le signe de $h$. Ici les deux comportements donnent des limites différentes, $1$ et $-1$ : $f$ n'est pas dérivable en $0$.
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition A ne regarde que $h>0$. La proposition B interprète mal des valeurs qui restent égales à $1$ ou à $-1$. La proposition D est fausse : le quotient est défini pour tout $h \neq 0$, et l'absence de valeur pour $h=0$ n'empêche pas la limite d'exister.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ n'est pas dérivable en $0$, car le quotient ne tend pas vers un même nombre réel. ».`,
+    r`**Étape 1 — Écrire le quotient.**
+Le taux de variation de $f$ entre $-3$ et $b$ est
+$$\frac{f(b)-f(-3)}{b-(-3)}=\frac{\lvert b \rvert-\lvert -3 \rvert}{b+3}.$$
+
+**Étape 2 — Simplifier les valeurs absolues.**
+Comme $b>0$, on a $\lvert b \rvert=b$. D'autre part, $-3 \le 0$ donc $\lvert -3 \rvert=-(-3)=3$. Ainsi
+$$\frac{f(b)-f(-3)}{b+3}=\frac{b-3}{b+3}.$$
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $b=1$, la formule donne $\frac{1-3}{1+3}=-\frac{1}{2}$, et directement $\frac{f(1)-f(-3)}{1-(-3)}=\frac{1-3}{4}=-\frac{1}{2}$. Le résultat dépend de $b$ : il n'est pas constant.
+
+> **Conclusion.** Le taux de variation vaut $\boxed{(b-3)/(b+3)}$.`,
+    r`**Étape 1 — Calculer les ordonnées des deux points.**
+Comme $h>0$, on a $-h<0$, donc $f(-h)=\lvert -h \rvert=h$, et $3h>0$, donc $f(3h)=\lvert 3h \rvert=3h$. Ainsi $A(-h\,;\,h)$ et $B(3h\,;\,3h)$.
+
+**Étape 2 — Calculer le coefficient directeur.**
+Le coefficient directeur de la droite $(AB)$ est le taux de variation de $f$ entre $-h$ et $3h$ :
+$$\frac{f(3h)-f(-h)}{3h-(-h)}=\frac{3h-h}{3h+h}=\frac{2h}{4h}.$$
+
+**Étape 3 — Simplifier.**
+Comme $h \neq 0$, on peut diviser numérateur et dénominateur par $2h$ :
+$$\frac{2h}{4h}=\frac{1}{2}=0{,}5.$$
+Le résultat ne dépend pas de $h$ : toutes les cordes joignant un point d'abscisse $-h$ à un point d'abscisse $3h$ ont le même coefficient directeur $0{,}5$.
+
+> **Conclusion.** Le coefficient directeur de $(AB)$ vaut $\boxed{0.5}$.`,
+    r`**Étape 1 — Calculer $f(0)$ et $T(h)$.**
+On a $f(0)=0^2+\lvert 0 \rvert=0$. Pour $h \neq 0$,
+$$T(h)=\frac{f(0+h)-f(0)}{h}=\frac{h^2+\lvert h \rvert}{h}=h+\frac{\lvert h \rvert}{h}.$$
+
+**Étape 2 — Distinguer les signes de $h$.**
+Si $h>0$, alors $\lvert h \rvert=h$ et $T(h)=h+1$. Si $h<0$, alors $\lvert h \rvert=-h$ et $T(h)=h-1$.
+
+**Étape 3 — Conclure sur la dérivabilité.**
+Quand $h$ tend vers $0$ par valeurs positives, $T(h)=h+1$ tend vers $1$. Quand $h$ tend vers $0$ par valeurs négatives, $T(h)=h-1$ tend vers $-1$. Les deux limites sont différentes : $f$ n'est pas dérivable en $0$.
+
+**Étape 4 — Calculer le produit demandé.**
+On a $T(0{,}1)=0{,}1+1=1{,}1$ et $T(-0{,}1)=-0{,}1-1=-1{,}1$, donc
+$$T(0{,}1)\times T(-0{,}1)=1{,}1\times(-1{,}1)=-1{,}21.$$
+
+> **Conclusion.** On a $T(0{,}1)\times T(-0{,}1)=\boxed{-1.21}$.`,
+    r`**Étape 1 — Rappeler ce qu'il faut démontrer.**
+Pour prouver que $f$ n'est pas dérivable en $0$, il faut montrer que le quotient $\frac{f(0+h)-f(0)}{h}$ ne tend pas vers un même nombre réel quand $h$ tend vers $0$. Il faut donc étudier les deux signes de $h$.
+
+**Étape 2 — Analyser la rédaction A.**
+On a $f(0+h)-f(0)=\lvert h \rvert$, donc le quotient vaut $\frac{\lvert h \rvert}{h}$, égal à $1$ si $h>0$ et à $-1$ si $h<0$. Les valeurs restent $1$ d'un côté et $-1$ de l'autre : le quotient ne tend pas vers un même réel. La rédaction A est rigoureuse et complète.
+
+**Étape 3 — Repérer les erreurs des autres rédactions.**
+La rédaction B confond $\lvert h \rvert$ et le quotient $\frac{\lvert h \rvert}{h}$. La rédaction C n'étudie que le cas $h>0$ et ne peut donc pas conclure à la non-dérivabilité. La rédaction D confond la valeur de $f$ en $0$ avec le nombre dérivé : ici $f'(0)$ n'existe pas.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Pour $h \neq 0$, $\dfrac{f(0+h)-f(0)}{h}=\dfrac{\lvert h \rvert}{h}$. Ce quotient vaut $1$ si $h>0$ et $-1$ si $h<0$ ; il ne tend donc pas vers un même nombre réel quand $h$ tend vers $0$. ».`,
+  ],
+  "1re-derivation-derivabilite-s2": [
+    r`**Étape 1 — Relier le quotient aux coordonnées de $A$ et de $M$.**
+Pour deux points $A(x_A\,;\,y_A)$ et $M(x_M\,;\,y_M)$ tels que $x_M \neq x_A$, le coefficient directeur de la droite $(AM)$ vaut $\dfrac{y_M-y_A}{x_M-x_A}$. Ici, $y_M-y_A=f(a+h)-f(a)$ et $x_M-x_A=(a+h)-a=h$. Le quotient $\dfrac{f(a+h)-f(a)}{h}$ est donc exactement le coefficient directeur de la droite $(AM)$.
+
+**Étape 2 — Éliminer les autres propositions.**
+L'ordonnée à l'origine de $(AM)$ est l'ordonnée de son point d'intersection avec l'axe des ordonnées : ce n'est pas le quotient étudié, donc A est fausse. La longueur $AM$ vaut $\sqrt{h^2+(f(a+h)-f(a))^2}$, ce qui n'est pas le quotient : C est fausse. Enfin, l'abscisse de $M$ est $a+h$, et non le quotient : D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « le coefficient directeur de la droite $(AM)$ ».`,
+    r`**Étape 1 — Calculer les images de $a$ et de $a+h$.**
+On a $f(a)=f(1)=1^2=1$ et $f(a+h)=f(1{,}5)=1{,}5^2=2{,}25$.
+
+**Étape 2 — Appliquer la définition du taux de variation.**
+$$\frac{f(1{,}5)-f(1)}{0{,}5}=\frac{2{,}25-1}{0{,}5}=\frac{1{,}25}{0{,}5}=2{,}5.$$
+
+**Étape 3 — Vérifier par le coefficient directeur.**
+Avec $A(1\,;\,1)$ et $M(1{,}5\,;\,2{,}25)$, on retrouve $\dfrac{y_M-y_A}{x_M-x_A}=\dfrac{2{,}25-1}{1{,}5-1}=2{,}5$.
+
+> **Conclusion.** Le taux de variation vaut $\boxed{2{,}5}$.`,
+    r`**Étape 1 — Décrire la courbe de la valeur absolue en $O$.**
+Pour $x \ge 0$, la courbe est la demi-droite d'équation $y=x$, de coefficient directeur $1$. Pour $x \le 0$, c'est la demi-droite d'équation $y=-x$, de coefficient directeur $-1$.
+
+**Étape 2 — Interpréter avec les dérivées à gauche et à droite.**
+On a $f'_d(0)=1$ et $f'_g(0)=-1$. Ces deux nombres finis sont différents : la courbe présente en $O$ deux demi-tangentes distinctes, $y=x$ pour $x \ge 0$ et $y=-x$ pour $x \le 0$. Aucune droite unique n'est tangente à la courbe en $O$ : celle-ci n'est pas lisse. Un tel point, où la courbe forme une cassure, s'appelle un point anguleux.
+
+> **Conclusion.** Le point $O$ est un point anguleux : la réponse est « point anguleux ».`,
+    r`**Étape 1 — Calculer $f(1)$ et $f'(1)$.**
+On a $f(1)=1^2=1$. La fonction carré est dérivable sur $\mathbb{R}$ avec $f'(x)=2x$, donc $f'(1)=2\times 1=2$. Le coefficient directeur de la tangente est $m=f'(1)=2$.
+
+**Étape 2 — Appliquer la formule de la tangente.**
+$$y=f'(1)(x-1)+f(1)=2(x-1)+1=2x-2+1=2x-1.$$
+
+**Étape 3 — Vérifier.**
+La droite d'équation $y=2x-1$ passe par $A(1\,;\,1)$ car $2\times 1-1=1$, et son coefficient directeur vaut $2=f'(1)$.
+
+> **Conclusion.** L'équation de la tangente est $y=\boxed{2x-1}$.`,
+    r`**Étape 1 — Lire le coefficient directeur de chaque demi-droite.**
+Pour $x \ge 0$, $f(x)=2x$ : la demi-droite a pour coefficient directeur $2$, donc $f'_d(0)=2$. Pour $x \le 0$, $f(x)=-2x$ : la demi-droite a pour coefficient directeur $-2$, donc $f'_g(0)=-2$.
+
+**Étape 2 — Multiplier les deux coefficients directeurs.**
+$$2\times(-2)=-4.$$
+
+**Étape 3 — Interpréter.**
+Les deux demi-tangentes en $O$ ont pour équations $y=2x$ à droite et $y=-2x$ à gauche. Leur produit vaut $-4\neq -1$ : elles ne sont pas perpendiculaires, contrairement à celles de la fonction $x \mapsto \lvert x \rvert$, dont les coefficients directeurs $1$ et $-1$ ont pour produit $-1$.
+
+> **Conclusion.** Le produit demandé vaut $\boxed{-4}$.`,
+    r`**Étape 1 — Étudier la continuité et les dérivées à gauche et à droite.**
+Pour tout réel $h$, $\lvert h \rvert$ tend vers $0=f(0)$ quand $h$ tend vers $0$ : $f$ est continue en $0$, donc A est vraie.
+Pour $h>0$ : $\dfrac{f(h)-f(0)}{h}=\dfrac{h}{h}=1$, donc $f'_d(0)=1$. Pour $h<0$ : $\dfrac{f(h)-f(0)}{h}=\dfrac{-h}{h}=-1$, donc $f'_g(0)=-1$. La proposition C est vraie.
+
+**Étape 2 — Conclure sur la dérivabilité et la tangente.**
+Comme $f'_g(0)=-1 \neq 1=f'_d(0)$, $f$ n'est pas dérivable en $0$ : B est fausse. La courbe présente un point anguleux en $O$, avec deux demi-tangentes distinctes $y=x$ et $y=-x$. Aucune droite unique n'est tangente à la courbe en $O$ ; en particulier, la droite d'équation $y=0$ n'est ni l'une ni l'autre de ces demi-tangentes, donc D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f$ est continue en $0$. » et la proposition C : « $f'_g(0)=-1$ et $f'_d(0)=1$. ».`,
+    r`**Étape 1 — Calculer $f(2)$ et $f'(2)$.**
+On a $f(2)=2^2-4\times 2+3=4-8+3=-1$. La fonction $f$ est dérivable sur $\mathbb{R}$ avec $f'(x)=2x-4$, donc $f'(2)=2\times 2-4=0$.
+
+**Étape 2 — Appliquer la formule de la tangente.**
+$$y=f'(2)(x-2)+f(2)=0\times(x-2)+(-1)=-1.$$
+
+**Étape 3 — Interpréter.**
+Le coefficient directeur est nul : la tangente en $A(2\,;\,-1)$ est horizontale. Elle a pour équation $y=-1$, ce qui correspond à $m=0$ et $p=-1$.
+
+> **Conclusion.** L'équation de la tangente est $y=\boxed{-1}$.`,
+    r`**Étape 1 — Rappeler le sens de l'implication connue.**
+Si $f$ est dérivable en $a$, alors $f$ est continue en $a$ : la dérivabilité entraîne la continuité. L'affirmation proposée énonce la réciproque, « la continuité entraîne la dérivabilité ».
+
+**Étape 2 — Chercher un contre-exemple.**
+La fonction valeur absolue $f(x)=\lvert x \rvert$ est continue en $0$ car $\lvert h \rvert$ tend vers $0=f(0)$. Pourtant $f'_g(0)=-1$ et $f'_d(0)=1$ : ces deux nombres finis sont différents, donc $f$ n'est pas dérivable en $0$.
+
+**Étape 3 — Conclure.**
+La réciproque est fausse : la fonction valeur absolue en $0$ est un contre-exemple.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Étudier la limite du taux de variation.**
+Quand $h$ tend vers $0$ par valeurs strictement positives, $\sqrt{h}$ tend vers $0$ par valeurs positives, donc $\dfrac{1}{\sqrt{h}}$ tend vers $+\infty$. Le taux de variation n'a pas de limite finie : $f$ n'est pas dérivable en $0$.
+
+**Étape 2 — Interpréter graphiquement.**
+Le coefficient directeur de la droite $(OM)$ devient arbitrairement grand : quand $h$ tend vers $0$, la droite $(OM)$ pivote autour de $O$ et se rapproche de la droite verticale $x=0$. La courbe admet donc en $O$ une demi-tangente verticale, sans que $f$ soit dérivable en $0$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse puisque le quotient ne tend pas vers un réel fini. B est fausse car $\sqrt{h}$ tend vers $0=f(0)$, donc $f$ est continue en $0$. D est fausse car un nombre dérivé est un réel fini, jamais $+\infty$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ n'est pas dérivable en $0$, mais sa courbe admet une demi-tangente verticale en $O$. ».`,
+    r`**Étape 1 — Écrire l'équation vérifiée par $h$.**
+On cherche $h>0$ tel que $\dfrac{1}{\sqrt{h}}=25$, c'est-à-dire $\sqrt{h}=\dfrac{1}{25}$.
+
+**Étape 2 — Isoler $h$.**
+En élevant au carré les deux membres, qui sont positifs :
+$$h=\left(\frac{1}{25}\right)^2=\frac{1}{625}=0{,}0016.$$
+
+**Étape 3 — Vérifier.**
+Pour $h=0{,}0016$, on a $\sqrt{h}=0{,}04$ et $\dfrac{1}{0{,}04}=25$. On retrouve bien le taux de variation demandé. On remarque que $h$ est très petit : le taux de variation devient grand quand $h$ s'approche de $0$, ce qui est cohérent avec la demi-tangente verticale de la courbe de la racine carrée en $O$.
+
+> **Conclusion.** La valeur cherchée est $h=\boxed{0{,}0016}$.`,
+    r`**Étape 1 — Lire les coefficients directeurs.**
+Une droite d'équation $y=mx+p$ a pour coefficient directeur $m$. La demi-tangente à gauche, $y=2x+5$, a pour coefficient directeur $2$, donc $f'_g(-1)=2$. La demi-tangente à droite, $y=-x+2$, a pour coefficient directeur $-1$, donc $f'_d(-1)=-1$. La proposition A est vraie.
+
+**Étape 2 — Écarter B et C.**
+Comme $f'_g(-1)=2 \neq -1=f'_d(-1)$, la fonction $f$ n'admet pas de nombre dérivé en $-1$ : elle n'est pas dérivable en $-1$. Les propositions B et C sont donc fausses.
+
+**Étape 3 — Tester la perpendicularité et vérifier la cohérence.**
+Le produit des coefficients directeurs vaut $2\times(-1)=-2\neq -1$ : les demi-tangentes ne sont pas perpendiculaires, D est fausse. Enfin, $2\times(-1)+5=3$ et $-(-1)+2=3$ : les deux demi-droites passent bien par $A(-1\,;\,3)$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f'_g(-1)=2$ et $f'_d(-1)=-1$. ».`,
+    r`**Étape 1 — Dériver à gauche de $1$.**
+Pour $x<1$ assez proche de $1$, $f(x)=1-x^2$. Cette expression est dérivable et sa dérivée vaut $-2x$. En $1$, on obtient $f'_g(1)=-2\times 1=-2$.
+
+**Étape 2 — Dériver à droite de $1$.**
+Pour $x>1$ assez proche de $1$, $f(x)=x^2-1$, de dérivée $2x$. En $1$, on obtient $f'_d(1)=2\times 1=2$.
+
+**Étape 3 — Interpréter et calculer le produit.**
+Comme $f'_g(1)=-2 \neq 2=f'_d(1)$, la fonction $f$ n'est pas dérivable en $1$ et sa courbe présente un point anguleux en $(1\,;\,0)$. Le produit demandé vaut
+$$f'_g(1)\times f'_d(1)=(-2)\times 2=-4.$$
+Ce produit étant différent de $-1$, les deux demi-tangentes ne sont pas perpendiculaires.
+
+> **Conclusion.** Le produit demandé vaut $\boxed{-4}$.`,
+    r`**Étape 1 — Analyser l'implication de la proposition A.**
+Le cours affirme que si $f$ est dérivable en $a$, alors $f$ est continue en $a$ : la dérivabilité entraîne la continuité. La proposition A est vraie.
+
+**Étape 2 — Réfuter B par un contre-exemple.**
+La réciproque est fausse. La fonction valeur absolue est continue en $0$ car $\lvert h \rvert$ tend vers $0$, mais $f'_g(0)=-1 \neq 1=f'_d(0)$ : elle n'est pas dérivable en $0$. La proposition B est fausse.
+
+**Étape 3 — Vérifier C et D.**
+Pour $f(x)=\sqrt{x}$ et $h>0$, $\dfrac{f(h)-f(0)}{h}=\dfrac{\sqrt{h}}{h}=\dfrac{1}{\sqrt{h}}$, qui tend vers $+\infty$ quand $h$ tend vers $0$ par valeurs positives. Il n'y a pas de limite finie, donc $f$ n'est pas dérivable en $0$ : C est vraie. En $O$, la courbe de la valeur absolue présente un point anguleux avec deux demi-tangentes distinctes $y=x$ et $y=-x$ : aucune droite unique n'est tangente, D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $f$ est dérivable en $a$, alors $f$ est continue en $a$. » et la proposition C : « La fonction racine carrée n'est pas dérivable en $0$ car le taux de variation en $0$ tend vers $+\infty$. ».`,
+    r`**Étape 1 — Traduire la perpendicularité.**
+Deux droites de coefficients directeurs $m_1$ et $m_2$ non nuls sont perpendiculaires si et seulement si $m_1 m_2=-1$. Ici les coefficients directeurs sont $a+1$ et $a-1$.
+
+**Étape 2 — Résoudre l'équation.**
+$$(a+1)(a-1)=-1 \iff a^2-1=-1 \iff a^2=0 \iff a=0.$$
+
+**Étape 3 — Vérifier et éliminer les autres valeurs.**
+Pour $a=0$, $f(x)=\lvert x \rvert$ et les coefficients directeurs valent $1$ et $-1$, dont le produit vaut bien $-1$ : les demi-tangentes $y=x$ et $y=-x$ sont perpendiculaires. Pour $a=1$, les coefficients sont $2$ et $0$ (produit $0$). Pour $a=-1$, ils valent $0$ et $-2$ (produit $0$). Pour $a=\dfrac{1}{2}$, ils valent $\dfrac{3}{2}$ et $-\dfrac{1}{2}$ (produit $-\dfrac{3}{4}$). Aucune de ces trois valeurs ne convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $a=0$ ».`,
+    r`**Étape 1 — Calculer la dérivée à gauche en $2$.**
+Pour $x \le 2$, $f(x)=x^2$, donc $f'(x)=2x$ et $f'_g(2)=2\times 2=4$. De plus $f(2)=2^2=4$.
+
+**Étape 2 — Calculer la dérivée à droite en $2$.**
+Pour $h>0$, $f(2+h)=a(2+h)+b$, donc
+$$\frac{f(2+h)-f(2)}{h}=\frac{2a+b-4}{h}+a.$$
+Pour que cette quantité ait une limite finie quand $h$ tend vers $0$ par valeurs positives, il faut déjà $2a+b-4=0$ (continuité en $2$), et la limite vaut alors $a$. Ainsi, lorsque $2a+b=4$, on a $f'_d(2)=a$.
+
+**Étape 3 — Imposer la dérivabilité en $2$.**
+La fonction $f$ est dérivable en $2$ si et seulement si $f'_g(2)=f'_d(2)$, soit $a=4$. Alors $2\times 4+b=4$, d'où $b=-4$.
+
+**Étape 4 — Écrire la demi-tangente à droite.**
+Elle passe par $A(2\,;\,4)$ avec le coefficient directeur $f'_d(2)=4$ :
+$$y=4(x-2)+4=4x-8+4=4x-4.$$
+
+> **Conclusion.** La demi-tangente à droite a pour équation $y=\boxed{4x-4}$.`,
+    r`**Étape 1 — Écrire le taux de variation en $0$.**
+Pour $h \neq 0$, on a $f(0)=0$ donc
+$$\frac{f(h)-f(0)}{h}=\frac{\sqrt{h^2+1}-1}{h^2}.$$
+
+**Étape 2 — Multiplier par la quantité conjuguée.**
+Pour $h \neq 0$, on a $h^2+1>0$ et
+$$\frac{\sqrt{h^2+1}-1}{h^2}=\frac{\left(\sqrt{h^2+1}-1\right)\left(\sqrt{h^2+1}+1\right)}{h^2\left(\sqrt{h^2+1}+1\right)}=\frac{h^2+1-1}{h^2\left(\sqrt{h^2+1}+1\right)}=\frac{1}{\sqrt{h^2+1}+1}.$$
+
+**Étape 3 — Passer à la limite.**
+Quand $h$ tend vers $0$ (à droite comme à gauche), $h^2+1$ tend vers $1$, donc $\sqrt{h^2+1}+1$ tend vers $2$ et le quotient tend vers $\dfrac{1}{2}$. La limite est finie et ne dépend pas du signe de $h$ : $f$ est dérivable en $0$ et $f'(0)=\dfrac{1}{2}$.
+
+> **Conclusion.** On a $f'(0)=\boxed{\dfrac{1}{2}}$, soit $0{,}5$.`,
+    r`**Étape 1 — Calculer le taux de variation à droite en $0$.**
+On a $f_m(0)=0$. Pour $h>0$, $\lvert h \rvert=h$, donc
+$$\frac{f_m(h)-f_m(0)}{h}=\frac{h(h+m)}{h}=h+m.$$
+Quand $h$ tend vers $0$ par valeurs positives, ce quotient tend vers $m$ : ainsi $(f_m)'_d(0)=m$.
+
+**Étape 2 — Calculer le taux de variation à gauche en $0$.**
+Pour $h<0$, $\lvert h \rvert=-h$, donc
+$$\frac{f_m(h)-f_m(0)}{h}=\frac{-h(h+m)}{h}=-(h+m).$$
+Quand $h$ tend vers $0$ par valeurs négatives, ce quotient tend vers $-m$ : ainsi $(f_m)'_g(0)=-m$.
+
+**Étape 3 — Imposer l'égalité des dérivées à gauche et à droite.**
+Les deux limites sont finies pour tout réel $m$. La fonction $f_m$ est dérivable en $0$ si et seulement si $(f_m)'_g(0)=(f_m)'_d(0)$, c'est-à-dire $-m=m$, soit $2m=0$, donc $m=0$.
+
+**Étape 4 — Vérifier et éliminer les autres valeurs.**
+Pour $m=0$, $f_0(x)=\lvert x \rvert x$ (soit $x^2$ pour $x \ge 0$ et $-x^2$ pour $x \le 0$) et $f_0'(0)=0$. Pour $m=1$, on a $(f_m)'_g(0)=-1$ et $(f_m)'_d(0)=1$ : point anguleux, pas de dérivée. Pour $m=-1$, on a $(f_m)'_g(0)=1$ et $(f_m)'_d(0)=-1$ : même conclusion. La proposition D est donc fausse puisque $m=0$ convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $m=0$ ».`,
+    r`**Étape 1 — Tester la proposition A.**
+Pour $f(x)=\lvert x \rvert$ : si $h>0$, $\dfrac{f(h)-f(0)}{h}=1$ ; si $h<0$, ce quotient vaut $-1$. Les limites à droite et à gauche sont différentes : $f$ n'est pas dérivable en $0$.
+
+**Étape 2 — Tester les propositions B et C.**
+Pour $f(x)=x\lvert x \rvert$ : si $h>0$, $\dfrac{f(h)-f(0)}{h}=\dfrac{h^2}{h}=h$, qui tend vers $0$ ; si $h<0$, $\dfrac{f(h)-f(0)}{h}=\dfrac{-h^2}{h}=-h$, qui tend vers $0$. Donc $f$ est dérivable en $0$ avec $f'(0)=0$ : B convient.
+Pour $f(x)=\lvert x \rvert^3$ : si $h>0$, $\dfrac{\lvert h \rvert^3}{h}=h^2$, qui tend vers $0$ ; si $h<0$, $\dfrac{\lvert h \rvert^3}{h}=\dfrac{-h^3}{h}=-h^2$, qui tend vers $0$. Donc $f$ est dérivable en $0$ avec $f'(0)=0$ : C convient.
+
+**Étape 3 — Tester la proposition D.**
+Pour $f(x)=\sqrt{\lvert x \rvert}$ et $h>0$, $\dfrac{f(h)-f(0)}{h}=\dfrac{\sqrt{h}}{h}=\dfrac{1}{\sqrt{h}}$, qui tend vers $+\infty$ : il n'y a pas de limite finie, donc $f$ n'est pas dérivable en $0$ (sa courbe admet une demi-tangente verticale à droite).
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $x \mapsto x\lvert x \rvert$ » et la proposition C : « $x \mapsto \lvert x \rvert^3$ ».`,
+    r`**Question 1 — Exprimer $f$ sans valeur absolue.**
+
+**Étape 1 — Étudier le signe de $x-1$.**
+Si $x \le 1$, alors $x-1 \le 0$, donc $\lvert x-1 \rvert=1-x$ et $f(x)=1-x+x^2=x^2-x+1$.
+Si $x \ge 1$, alors $x-1 \ge 0$, donc $\lvert x-1 \rvert=x-1$ et $f(x)=x-1+x^2=x^2+x-1$.
+
+**Question 2 — Continuité et dérivées à gauche et à droite en $1$.**
+
+**Étape 2 — Montrer la continuité en $1$.**
+On a $f(1)=\lvert 0 \rvert+1^2=1$. À gauche, $x^2-x+1$ tend vers $1$ ; à droite, $x^2+x-1$ tend vers $1$. Donc $f$ est continue en $1$.
+
+**Étape 3 — Calculer $f'_g(1)$ et $f'_d(1)$.**
+Pour $x \le 1$, $f(x)=x^2-x+1$ et $f'(x)=2x-1$, donc $f'_g(1)=2\times 1-1=1$.
+Pour $x \ge 1$, $f(x)=x^2+x-1$ et $f'(x)=2x+1$, donc $f'_d(1)=2\times 1+1=3$.
+Comme $f'_g(1)=1 \neq 3=f'_d(1)$, la fonction $f$ n'est pas dérivable en $1$.
+
+**Question 3 — Point anguleux et demi-tangentes en $A(1\,;\,1)$.**
+
+**Étape 4 — Interpréter et écrire les demi-tangentes.**
+Les dérivées à gauche et à droite en $1$ sont finies mais différentes : $\mathcal{C}$ présente un point anguleux en $A(1\,;\,1)$, avec deux demi-tangentes distinctes.
+À gauche : $y=f'_g(1)(x-1)+f(1)=1\times(x-1)+1=x$.
+À droite : $y=f'_d(1)(x-1)+f(1)=3(x-1)+1=3x-3+1=3x-2$.
+
+**Question 4 — Équation réduite de la demi-tangente à droite.**
+
+**Étape 5 — Conclure et vérifier.**
+La demi-tangente à droite a pour équation $y=3x-2$. Elle passe par $A(1\,;\,1)$ car $3\times 1-2=1$, et son coefficient directeur $3$ est bien $f'_d(1)$.
+
+> **Conclusion.** La demi-tangente à droite en $A$ a pour équation $y=\boxed{3x-2}$.`,
+    r`**Question 1 — Exprimer $f$ sans valeur absolue.**
+
+**Étape 1 — Étudier le signe de $x$.**
+Si $x \ge 0$, alors $\lvert x \rvert=x$ et $f(x)=x^2+x$.
+Si $x \le 0$, alors $\lvert x \rvert=-x$ et $f(x)=x^2-x$.
+
+**Question 2 — Dérivées à gauche et à droite en $0$.**
+
+**Étape 2 — Calculer $f'_d(0)$ et $f'_g(0)$.**
+Pour $x \ge 0$, $f(x)=x^2+x$ et $f'(x)=2x+1$, donc $f'_d(0)=1$.
+Pour $x \le 0$, $f(x)=x^2-x$ et $f'(x)=2x-1$, donc $f'_g(0)=-1$.
+On peut aussi vérifier avec les taux de variation : pour $h>0$, $\dfrac{f(h)-f(0)}{h}=\dfrac{h+h^2}{h}=1+h$, qui tend vers $1$ ; pour $h<0$, $\dfrac{f(h)-f(0)}{h}=\dfrac{-h+h^2}{h}=-1+h$, qui tend vers $-1$.
+Les dérivées à gauche et à droite sont finies mais différentes : $\mathcal{C}$ présente un point anguleux en $O(0\,;\,0)$ et $f$ n'est pas dérivable en $0$.
+
+**Question 3 — Demi-tangentes en $O$.**
+
+**Étape 3 — Écrire et comparer les deux demi-tangentes.**
+À droite : $y=f'_d(0)(x-0)+f(0)=1\times x+0=x$.
+À gauche : $y=f'_g(0)(x-0)+f(0)=-1\times x+0=-x$.
+Le produit de leurs coefficients directeurs vaut $1\times(-1)=-1$ : les deux demi-tangentes sont perpendiculaires et forment un angle droit en $O$.
+
+**Question 4 — Existence d'une tangente en $O$.**
+
+**Étape 4 — Conclure.**
+Les deux demi-tangentes sont distinctes, l'une de coefficient directeur $1$ et l'autre de coefficient directeur $-1$ : aucune droite passant par $O$ ne peut être la position limite de $(OM)$ quand $h$ tend vers $0$. La courbe $\mathcal{C}$ n'admet pas de tangente en $O$.
+
+> **Conclusion.** La courbe $\mathcal{C}$ n'admet pas de tangente en $O$ : la réponse est « non ».`,
+  ],
+  "1re-derivation-derivabilite-s3": [
+    r`**Étape 1 — Calculer $f(3)$ et $f(3+h)$.**
+On a $f(3) = \lvert 3 - 3 \rvert = 0$, puis, pour tout réel $h$,
+$$f(3+h) = \lvert (3+h) - 3 \rvert = \lvert h \rvert.$$
+
+**Étape 2 — Former et simplifier le quotient.**
+Pour $h \neq 0$,
+$$\frac{f(3+h) - f(3)}{h} = \frac{\lvert h \rvert - 0}{h} = \frac{\lvert h \rvert}{h}.$$
+Si $h > 0$, alors $\lvert h \rvert = h$ et le quotient vaut $1$. Si $h < 0$, alors $\lvert h \rvert = -h$ et le quotient vaut $-1$.
+
+**Étape 3 — Conclure et éliminer les autres propositions.**
+La limite à droite vaut $f'_d(3) = 1$, ce qui correspond à la proposition B. La limite à gauche vaut $f'_g(3) = -1$ (proposition A) : les deux limites sont différentes, donc $f$ n'est pas dérivable en $3$ et sa courbe présente un point anguleux en $(3\,;\,0)$. La valeur $0$ (proposition C) est $f(3)$, pas un nombre dérivé ; $3$ (proposition D) est l'abscisse du point.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Calculer $f(3)$ et $f(3+h)$.**
+On a $f(3) = \lvert 2 \times 3 - 6 \rvert = 0$. Pour tout réel $h$,
+$$f(3+h) = \lvert 2(3+h) - 6 \rvert = \lvert 6 + 2h - 6 \rvert = \lvert 2h \rvert = 2\lvert h \rvert.$$
+
+**Étape 2 — Simplifier le quotient pour $h < 0$.**
+Pour $h \neq 0$,
+$$\frac{f(3+h) - f(3)}{h} = \frac{2\lvert h \rvert}{h}.$$
+On cherche la limite à gauche, donc on prend $h < 0$ : dans ce cas $\lvert h \rvert = -h$, et le quotient vaut
+$$\frac{2(-h)}{h} = -2.$$
+Le quotient est donc constamment égal à $-2$ pour $h < 0$, et sa limite quand $h$ tend vers $0$ par valeurs négatives est $-2$.
+
+**Étape 3 — Vérifier.**
+Pour $h > 0$, on obtient $\frac{2h}{h} = 2$, donc $f'_d(3) = 2$. Les nombres dérivés à gauche et à droite diffèrent : $f$ n'est pas dérivable en $3$, mais le nombre dérivé à gauche demandé est bien $-2$.
+
+> **Conclusion.** Le nombre dérivé à gauche est $f'_g(3) = \boxed{-2}$.`,
+    r`**Étape 1 — Calculer $f(0)$ et le quotient.**
+Ici $f(0) = \lvert 0 \rvert = 0$. Pour $h \neq 0$,
+$$\frac{f(0+h) - f(0)}{h} = \frac{\lvert h \rvert}{h}.$$
+
+**Étape 2 — Étudier les deux côtés.**
+Si $h > 0$, alors $\lvert h \rvert = h$ et le quotient vaut $1$, donc la limite à droite est $f'_d(0) = 1$. Si $h < 0$, alors $\lvert h \rvert = -h$ et le quotient vaut $-1$, donc la limite à gauche est $f'_g(0) = -1$.
+
+**Étape 3 — Conclure.**
+Les deux limites existent et sont finies, mais elles sont différentes ($1 \neq -1$). La fonction $f$ n'est donc pas dérivable en $0$ : sa courbe présente un point anguleux à l'origine. Attention, $f$ reste continue en $0$ : non dérivable ne signifie pas non continue.
+
+> **Conclusion.** La fonction $f$ n'est pas dérivable en $0$ : la réponse est « non ».`,
+    r`**Étape 1 — Calculer $f(0)$ et $f(h)$.**
+On a $f(0) = 0 \times \lvert 0 + 1 \rvert = 0$. Pour tout réel $h$,
+$$f(h) = h\lvert h + 1 \rvert.$$
+
+**Étape 2 — Simplifier le quotient.**
+Pour $h \neq 0$,
+$$\frac{f(h) - f(0)}{h} = \frac{h\lvert h + 1 \rvert}{h} = \lvert h + 1 \rvert.$$
+Le facteur $h$ se simplifie : la valeur absolue ne porte pas sur $h$, mais sur $h + 1$.
+
+**Étape 3 — Calculer la limite.**
+Quand $h$ tend vers $0$, $h + 1$ tend vers $1 > 0$. Pour $h$ assez proche de $0$ (par exemple $\lvert h \rvert < 1$), on a $h + 1 > 0$, donc $\lvert h + 1 \rvert = h + 1$. Ainsi le quotient tend vers $1$ quand $h$ tend vers $0$, que $h$ soit positif ou négatif.
+
+**Étape 4 — Conclure.**
+Les limites à droite et à gauche sont finies et égales à $1$ : $f$ est dérivable en $0$ et $f'(0) = 1$.
+
+> **Conclusion.** $f'(0) = \boxed{1}$.`,
+    r`**Étape 1 — Calculer $f(2)$ et simplifier l'expression dans la valeur absolue.**
+On a $f(2) = \lvert 2^2 - 4 \rvert = 0$. Pour tout réel $h$,
+$$(2+h)^2 - 4 = 4 + 4h + h^2 - 4 = h(4+h).$$
+Pour $\lvert h \rvert < 4$, on a $4 + h > 0$, donc $\lvert (2+h)^2 - 4 \rvert = \lvert h \rvert(4+h)$.
+
+**Étape 2 — Former le quotient et calculer les limites.**
+Pour $h \neq 0$ (avec $\lvert h \rvert < 4$),
+$$\frac{f(2+h) - f(2)}{h} = \frac{\lvert h \rvert(4+h)}{h}.$$
+Si $h > 0$, le quotient vaut $4 + h$ et tend vers $4$ : $f'_d(2) = 4$. Si $h < 0$, il vaut $-(4+h)$ et tend vers $-4$ : $f'_g(2) = -4$.
+
+**Étape 3 — Conclure et éliminer les distracteurs.**
+Les limites à droite et à gauche sont finies mais différentes : $f$ n'est pas dérivable en $2$ et sa courbe présente un point anguleux en $(2\,;\,0)$, ce qui correspond à la proposition C. A confond nombre dérivé et valeur de $f$ (ou oublie le côté gauche) ; B ne regarde que la limite à droite ; D est faux car $f$ est continue en $2$ (sa limite en $2$ vaut $f(2) = 0$).
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ n'est pas dérivable en $2$ : sa courbe présente un point anguleux en $(2\,;\,0)$. ».`,
+    r`**Étape 1 — Calculer $f(0)$ et déterminer le signe de l'expression.**
+On a $f(0) = \lvert 0^2 - 2 \times 0 - 3 \rvert = \lvert -3 \rvert = 3$. Pour $h$ assez proche de $0$ (par exemple $\lvert h \rvert < 1$), on a
+$$h^2 - 2h - 3 = (h - 3)(h + 1) < 0,$$
+car $h - 3 < 0$ et $h + 1 > 0$. Donc $\lvert h^2 - 2h - 3 \rvert = -(h^2 - 2h - 3) = -h^2 + 2h + 3$.
+
+**Étape 2 — Former le quotient.**
+Pour $h \neq 0$ et $\lvert h \rvert < 1$,
+$$f(h) - f(0) = (-h^2 + 2h + 3) - 3 = 2h - h^2,$$
+d'où
+$$\frac{f(h) - f(0)}{h} = \frac{2h - h^2}{h} = 2 - h.$$
+
+**Étape 3 — Calculer la limite.**
+Quand $h$ tend vers $0$, $2 - h$ tend vers $2$, que $h$ soit positif ou négatif. Les deux limites sont finies et égales à $2$.
+
+> **Conclusion.** La fonction $f$ est dérivable en $0$ et $f'(0) = \boxed{2}$.`,
+    r`**Étape 1 — Calculer $f(1)$ et simplifier l'expression dans la valeur absolue.**
+On a $f(1) = \lvert 1 - 3 + 2 \rvert = 0$. Pour tout réel $h$,
+$$(1+h)^2 - 3(1+h) + 2 = 1 + 2h + h^2 - 3 - 3h + 2 = h^2 - h = h(h - 1).$$
+Pour $0 < \lvert h \rvert < 1$, on a $h - 1 < 0$, donc $\lvert h(h-1) \rvert = \lvert h \rvert(1 - h)$.
+
+**Étape 2 — Calculer le nombre dérivé à droite.**
+Pour $h > 0$ (et $h$ assez petit),
+$$\frac{f(1+h) - f(1)}{h} = \frac{\lvert h \rvert(1-h)}{h} = \frac{h(1-h)}{h} = 1 - h.$$
+Quand $h$ tend vers $0$ par valeurs positives, ce quotient tend vers $1$. Donc $f'_d(1) = 1$.
+
+**Étape 3 — Écrire l'équation de la demi-tangente.**
+La demi-tangente à droite passe par le point $(1\,;\,f(1)) = (1\,;\,0)$ et a pour coefficient directeur $f'_d(1) = 1$. Son équation réduite est
+$$y = 1 \times (x - 1) + 0 = x - 1.$$
+Remarque : à gauche, le quotient vaut $-(1-h)$ et tend vers $-1$, donc $f$ n'est pas dérivable en $1$ et la demi-tangente à gauche a pour équation $y = -x + 1$.
+
+> **Conclusion.** L'équation réduite de la demi-tangente à droite est $y = \boxed{x-1}$.`,
+    r`**Étape 1 — Étudier la continuité en $2$.**
+On a $f(2) = \lvert 2 - 2 \rvert = 0$ et, pour tout réel $h$, $f(2+h) = \lvert h \rvert$. Or $\lvert h \rvert$ tend vers $0$ quand $h$ tend vers $0$. Donc $\lim_{x \to 2} f(x) = 0 = f(2)$ : la fonction $f$ est continue en $2$.
+
+**Étape 2 — Étudier la dérivabilité en $2$.**
+Pour $h \neq 0$,
+$$\frac{f(2+h) - f(2)}{h} = \frac{\lvert h \rvert - 0}{h} = \frac{\lvert h \rvert}{h}.$$
+Si $h > 0$, ce quotient vaut $1$ ; si $h < 0$, il vaut $-1$. Les limites à droite et à gauche valent donc $1$ et $-1$ : elles sont différentes, donc $f$ n'est pas dérivable en $2$ (point anguleux en $(2\,;\,0)$).
+
+**Étape 3 — Conclure sur l'affirmation.**
+L'affirmation est vraie : $f$ est bien continue en $2$ tout en étant non dérivable en $2$. C'est le contre-exemple classique au raisonnement faux « non dérivable donc non continue ».
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Calculer $f(1)$ et simplifier $f(1+h)$.**
+On a $f(1) = \lvert 1 + 1 \rvert + \lvert 1 - 1 \rvert = 2 + 0 = 2$. Pour $\lvert h \rvert < 1$, on a $2 + h > 0$ et donc
+$$f(1+h) = \lvert 2+h \rvert + \lvert h \rvert = 2 + h + \lvert h \rvert.$$
+
+**Étape 2 — Former le quotient et calculer les limites.**
+Pour $h \neq 0$ (et $\lvert h \rvert < 1$),
+$$\frac{f(1+h) - f(1)}{h} = \frac{2 + h + \lvert h \rvert - 2}{h} = \frac{h + \lvert h \rvert}{h} = 1 + \frac{\lvert h \rvert}{h}.$$
+Si $h > 0$, le quotient vaut $2$ et tend vers $2$ : $f'_d(1) = 2$. Si $h < 0$, il vaut $0$ : $f'_g(1) = 0$.
+
+**Étape 3 — Conclure et éliminer les distracteurs.**
+Les limites à droite et à gauche sont finies et différentes ($2 \neq 0$) : $f$ n'est pas dérivable en $1$ et sa courbe présente un point anguleux en $(1\,;\,2)$, proposition A. B oublie le côté gauche ; C confond avec $f'(0) = 0$ (sur $]-1\,;\,1[$, $f$ est constante égale à $2$) ; D est faux car les limites sont finies, pas infinies.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f$ n'est pas dérivable en $1$ : sa courbe présente un point anguleux en $(1\,;\,2)$. ».`,
+    r`**Étape 1 — Tester $f_1$ en $0$.**
+$f_1(0) = 0$ et, pour $h \neq 0$,
+$$\frac{f_1(h) - f_1(0)}{h} = \frac{h\lvert h - 2 \rvert}{h} = \lvert h - 2 \rvert.$$
+Pour $\lvert h \rvert < 2$, $\lvert h - 2 \rvert = 2 - h$, qui tend vers $2$ quand $h$ tend vers $0$. Les deux limites sont égales à $2$ : $f_1$ est dérivable en $0$ (avec $f_1'(0) = 2$). A est vraie.
+
+**Étape 2 — Tester $f_2$ en $0$.**
+$f_2(0) = 0$ et, pour $h \neq 0$,
+$$\frac{f_2(h) - f_2(0)}{h} = \frac{\lvert h \rvert + h}{h} = \frac{\lvert h \rvert}{h} + 1.$$
+Cette quantité tend vers $2$ si $h > 0$ et vers $0$ si $h < 0$ : les limites diffèrent, $f_2$ n'est pas dérivable en $0$. B est fausse.
+
+**Étape 3 — Tester $f_3$ et $f_4$ en $0$.**
+Pour $f_3$ : $f_3(0) = 0$ et, pour $h \neq 0$, $\frac{f_3(h) - f_3(0)}{h} = \frac{h^2\lvert h \rvert}{h} = h\lvert h \rvert$, qui tend vers $0$ des deux côtés : $f_3$ est dérivable en $0$ avec $f_3'(0) = 0$. C est vraie.
+Pour $f_4$ : $f_4(0) = 1$ et, pour $\lvert h \rvert < 1$, $h^2 - 1 < 0$, donc $f_4(h) = 1 - h^2$. Ainsi $\frac{f_4(h) - f_4(0)}{h} = \frac{-h^2}{h} = -h$, qui tend vers $0$ des deux côtés : $f_4$ est dérivable en $0$ avec $f_4'(0) = 0$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f_1(x) = x\lvert x - 2 \rvert$ », la proposition C : « $f_3(x) = x^2\lvert x \rvert$ » et la proposition D : « $f_4(x) = \lvert x^2 - 1 \rvert$ ».`,
+    r`**Étape 1 — Repérer les points où l'expression s'annule.**
+On factorise $x^2 - x = x(x - 1)$. Les seuls points où le polynôme $x^2 - x$ s'annule sont $0$ et $1$. Pour tout réel $a$ distinct de $0$ et de $1$, on a $a^2 - a \neq 0$ et, par continuité, $x^2 - x$ garde un signe constant au voisinage de $a$. Sur cet intervalle, $f(x)$ est donc soit $x^2 - x$, soit $-x^2 + x$ : c'est un polynôme, dérivable en $a$. Les seuls candidats sont donc $0$ et $1$.
+
+**Étape 2 — Étudier $f$ en $0$.**
+$f(0) = 0$ et, pour $0 < \lvert h \rvert < 1$, $f(h) = \lvert h(h-1) \rvert = \lvert h \rvert(1-h)$ car $h - 1 < 0$. Donc
+$$\frac{f(h) - f(0)}{h} = \frac{\lvert h \rvert(1-h)}{h}.$$
+Si $h > 0$, ce quotient vaut $1 - h$ et tend vers $1$ ; si $h < 0$, il vaut $-(1-h)$ et tend vers $-1$. Les limites à droite et à gauche sont différentes : $f$ n'est pas dérivable en $0$.
+
+**Étape 3 — Étudier $f$ en $1$.**
+$f(1) = 0$ et, pour $0 < \lvert h \rvert < 1$, $f(1+h) = \lvert (1+h)h \rvert = \lvert h \rvert(1+h)$ car $1 + h > 0$. Le quotient vaut $1 + h$ pour $h > 0$ (limite $1$) et $-(1+h)$ pour $h < 0$ (limite $-1$). $f$ n'est pas dérivable en $1$.
+
+**Étape 4 — Conclure.**
+La fonction $f$ n'est pas dérivable en $0$ ni en $1$, et elle est dérivable partout ailleurs : il existe exactement $2$ réels $a$ tels que $f$ ne soit pas dérivable en $a$.
+
+> **Conclusion.** Il existe exactement $\boxed{2}$ réels $a$ tels que $f$ ne soit pas dérivable en $a$ (ce sont $0$ et $1$).`,
+    r`**Étape 1 — Calculer $g_m(1)$ et $g_m(1+h)$.**
+On a $g_m(1) = \lvert 1^2 - 1 \rvert + m \times 1 = m$. Pour tout réel $h$,
+$$g_m(1+h) = \lvert (1+h)^2 - 1 \rvert + m(1+h) = \lvert 2h + h^2 \rvert + m + mh.$$
+Or $2h + h^2 = h(2+h)$ et, pour $\lvert h \rvert < 2$, on a $2 + h > 0$, donc $\lvert h(2+h) \rvert = \lvert h \rvert(2+h)$.
+
+**Étape 2 — Former le quotient.**
+Pour $h \neq 0$ (et $\lvert h \rvert < 2$),
+$$\frac{g_m(1+h) - g_m(1)}{h} = \frac{\lvert h \rvert(2+h) + mh}{h} = \frac{\lvert h \rvert(2+h)}{h} + m.$$
+
+**Étape 3 — Comparer les limites à droite et à gauche.**
+Si $h > 0$, le quotient vaut $2 + h + m$ et tend vers $2 + m$ : $g'_{m,d}(1) = 2 + m$. Si $h < 0$, il vaut $-(2+h) + m$ et tend vers $-2 + m$ : $g'_{m,g}(1) = -2 + m$.
+Les deux limites seraient égales si et seulement si $2 + m = -2 + m$, c'est-à-dire $2 = -2$, ce qui est impossible. Quel que soit $m$, l'écart entre les deux limites vaut $4$ : le point anguleux imposé par $\lvert x^2 - 1 \rvert$ en $1$ ne peut pas être effacé par le terme $mx$, qui est dérivable.
+
+**Étape 4 — Conclure.**
+Aucun réel $m$ ne rend $g_m$ dérivable en $1$.
+
+> **Conclusion.** Il n'existe aucun réel $m$ tel que $g_m$ soit dérivable en $1$ : la réponse est « non ».`,
+    r`**Étape 1 — Vérifier le domaine de définition et calculer $f(3)$.**
+La fonction $f$ est définie sur $]-\infty\,;\,3]$ seulement : elle n'est pas définie à droite de $3$. On a $f(3) = \sqrt{3 - 3} = 0$. Pour $h < 0$, le réel $3 + h$ appartient bien au domaine et
+$$f(3+h) = \sqrt{3 - (3+h)} = \sqrt{-h}.$$
+
+**Étape 2 — Simplifier le quotient.**
+Pour $h < 0$,
+$$\frac{f(3+h) - f(3)}{h} = \frac{\sqrt{-h}}{h}.$$
+Posons $t = -h > 0$. Alors $h = -t$ et le quotient devient
+$$\frac{\sqrt{t}}{-t} = -\frac{1}{\sqrt{t}}.$$
+Le signe moins est essentiel : le numérateur est positif, mais le dénominateur $h$ est négatif.
+
+**Étape 3 — Calculer la limite et interpréter.**
+Quand $h$ tend vers $0$ par valeurs négatives, $t$ tend vers $0$ par valeurs positives, donc $\sqrt{t}$ tend vers $0$ et $-\frac{1}{\sqrt{t}}$ tend vers $-\infty$. La bonne réponse est donc la proposition D. Les propositions A, B et C sont fausses : en particulier $+\infty$ correspondrait à la limite à droite, mais $f$ n'est pas définie à droite de $3$. Géométriquement, la courbe admet en $(3\,;\,0)$ une demi-tangente verticale (dirigée vers le bas) et $f$ n'est pas dérivable en $3$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\infty$ ».`,
+    r`**Étape 1 — Étudier $f$ en $0$.**
+On a $f(0) = \lvert \lvert 0 \rvert - 1 \rvert = 1$. Pour $0 < \lvert h \rvert < 1$, on a $\lvert h \rvert - 1 < 0$, donc $f(h) = \lvert \lvert h \rvert - 1 \rvert = 1 - \lvert h \rvert$. Ainsi
+$$\frac{f(h) - f(0)}{h} = \frac{-\lvert h \rvert}{h},$$
+qui vaut $-1$ si $h > 0$ et $1$ si $h < 0$. Les limites diffèrent : $f$ n'est pas dérivable en $0$. Le point $0$ (proposition B) est donc à retenir.
+
+**Étape 2 — Étudier $f$ en $1$ et en $-1$.**
+En $1$ : $f(1) = 0$ et, pour $\lvert h \rvert < 1$, $1 + h > 0$, donc $f(1+h) = \lvert (1+h) - 1 \rvert = \lvert h \rvert$. Le quotient vaut $\frac{\lvert h \rvert}{h}$, de limite $1$ à droite et $-1$ à gauche : $f$ n'est pas dérivable en $1$ (proposition C à retenir).
+En $-1$ : $f(-1) = 0$ et, pour $\lvert h \rvert < 1$, $-1 + h < 0$, donc $\lvert -1 + h \rvert = 1 - h$ et $f(-1+h) = \lvert (1-h) - 1 \rvert = \lvert h \rvert$. Le quotient vaut encore $\frac{\lvert h \rvert}{h}$ : $f$ n'est pas dérivable en $-1$ (proposition A à retenir).
+
+**Étape 3 — Étudier $f$ en $2$.**
+On a $f(2) = \lvert 2 - 1 \rvert = 1$. Pour $h$ assez proche de $0$, $2 + h > 0$ et $2 + h - 1 = 1 + h > 0$, donc $f(2+h) = 1 + h$. Ainsi
+$$\frac{f(2+h) - f(2)}{h} = \frac{h}{h} = 1,$$
+donc $f$ est dérivable en $2$ avec $f'(2) = 1$. Le point $2$ (proposition D) n'est pas à retenir.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $-1$ », la proposition B : « $0$ » et la proposition C : « $1$ ».`,
+    r`**Étape 1 — Étudier le signe de $x^2 - 3x$ sur $]0\,;\,1[$.**
+On factorise $x^2 - 3x = x(x - 3)$. Pour $x \in ]0\,;\,1[$, on a $x > 0$ et $x - 3 < 0$, donc $x^2 - 3x < 0$. Par conséquent,
+$$\lvert x^2 - 3x \rvert = -(x^2 - 3x) = -x^2 + 3x.$$
+
+**Étape 2 — Étudier le signe de $x^2 - 4$ sur $]0\,;\,1[$.**
+Pour $x \in ]0\,;\,1[$, on a $0 < x^2 < 1$, donc $x^2 - 4 < 0$. Par conséquent,
+$$\lvert x^2 - 4 \rvert = -(x^2 - 4) = -x^2 + 4.$$
+
+**Étape 3 — Exprimer $f(x)$ sans valeur absolue, puis dériver.**
+Pour tout $x \in ]0\,;\,1[$,
+$$f(x) = (-x^2 + 3x) + (-x^2 + 4) = -2x^2 + 3x + 4.$$
+Sur l'intervalle $]0\,;\,1[$, $f$ coïncide avec une fonction polynôme : elle y est dérivable et
+$$f'(x) = -2 \times 2x + 3 = -4x + 3.$$
+
+**Étape 4 — Vérifier.**
+Par exemple, pour $x = \frac{1}{2}$ : $f\left(\frac{1}{2}\right) = \left\lvert \frac{1}{4} - \frac{3}{2} \right\rvert + \left\lvert \frac{1}{4} - 4 \right\rvert = \frac{5}{4} + \frac{15}{4} = 5$, et la formule donne $f'\left(\frac{1}{2}\right) = -2 + 3 = 1$. La fonction $f$ est croissante puis décroissante sur $]0\,;\,1[$, avec un maximum en $x = \frac{3}{4}$, ce qui est cohérent avec $f'(x) = -4x + 3$ qui s'annule en $\frac{3}{4}$.
+
+> **Conclusion.** Pour $x \in ]0\,;\,1[$, on a $f'(x) = \boxed{-4x+3}$.`,
+    r`**Étape 1 — Calculer $f(1)$ et $f(1+h)$.**
+On a $f(1) = \frac{\lvert 1 - 1 \rvert}{1^2 + 1} = 0$. Pour tout réel $h$,
+$$f(1+h) = \frac{\lvert (1+h) - 1 \rvert}{(1+h)^2 + 1} = \frac{\lvert h \rvert}{h^2 + 2h + 2}.$$
+
+**Étape 2 — Former le quotient pour $h > 0$.**
+Pour $h \neq 0$,
+$$\frac{f(1+h) - f(1)}{h} = \frac{\lvert h \rvert}{h(h^2 + 2h + 2)}.$$
+On cherche la limite à droite : pour $h > 0$, on a $\lvert h \rvert = h$, donc le quotient se simplifie en
+$$\frac{1}{h^2 + 2h + 2}.$$
+
+**Étape 3 — Calculer la limite.**
+Quand $h$ tend vers $0$ par valeurs positives, le dénominateur $h^2 + 2h + 2$ tend vers $2$, donc le quotient tend vers $\frac{1}{2} = 0.5$. Ainsi $f'_d(1) = 0.5$.
+Remarque : pour $h < 0$, $\lvert h \rvert = -h$ et le quotient vaut $-\frac{1}{h^2 + 2h + 2}$, de limite $-0.5$. Les deux limites diffèrent : $f$ n'est pas dérivable en $1$ et sa courbe présente un point anguleux en $(1\,;\,0)$.
+
+> **Conclusion.** Le nombre dérivé à droite vaut $f'_d(1) = \boxed{0.5}$.`,
+    r`**Étape 1 — Identifier les trois réels où $f$ n'est pas dérivable.**
+On factorise $x^3 - 3x = x(x^2 - 3) = x(x - \sqrt{3})(x + \sqrt{3})$. Les zéros sont $-\sqrt{3}$, $0$ et $\sqrt{3}$, et en chacun d'eux l'expression change de signe : la valeur absolue crée un point anguleux. Ce sont les trois réels annoncés par l'énoncé. Notons $r = \sqrt{3}$.
+
+**Étape 2 — Nombre dérivé à droite en $0$.**
+$f(0) = 0$ et, pour $h > 0$ assez petit ($h < r$), $h^3 - 3h = h(h^2 - 3) < 0$, donc
+$$f(h) = \lvert h^3 - 3h \rvert = h(3 - h^2) \qquad\text{et}\qquad \frac{f(h) - f(0)}{h} = 3 - h^2.$$
+Quand $h$ tend vers $0$ par valeurs positives, ce quotient tend vers $3$ : $f'_d(0) = 3$.
+
+**Étape 3 — Nombre dérivé à droite en $r = \sqrt{3}$.**
+En utilisant $r^2 = 3$ et $r^3 = 3r$,
+$$(r+h)^3 - 3(r+h) = r^3 + 3r^2h + 3rh^2 + h^3 - 3r - 3h = 6h + 3rh^2 + h^3 = h(6 + 3rh + h^2).$$
+Pour $h > 0$ assez petit, le facteur $6 + 3rh + h^2$ est strictement positif, donc
+$$\frac{f(r+h) - f(r)}{h} = 6 + 3rh + h^2 \xrightarrow[h \to 0^+]{} 6.$$
+Ainsi $f'_d(r) = 6$.
+
+**Étape 4 — Nombre dérivé à droite en $-r$.**
+De même, avec $(-r)^2 = 3$ et $(-r)^3 = -3r$,
+$$(-r+h)^3 - 3(-r+h) = -r^3 + 3r^2h - 3rh^2 + h^3 + 3r - 3h = 6h - 3rh^2 + h^3 = h(6 - 3rh + h^2).$$
+Pour $h > 0$ assez petit, le facteur $6 - 3rh + h^2$ est strictement positif, donc le quotient vaut $6 - 3rh + h^2$ et tend vers $6$ : $f'_d(-r) = 6$.
+
+**Étape 5 — Additionner.**
+La somme demandée vaut
+$$f'_d(-r) + f'_d(0) + f'_d(r) = 6 + 3 + 6 = 15.$$
+
+> **Conclusion.** La somme des nombres dérivés à droite en les trois points de non-dérivabilité vaut $\boxed{15}$.`,
+    r`**Étape 1 — Calculer $f(0)$ et former le quotient.**
+On a $f(0) = 0 \times \sqrt{\lvert 0 \rvert} = 0$. Pour $h \neq 0$,
+$$f(h) = h\sqrt{\lvert h \rvert},$$
+donc
+$$\frac{f(h) - f(0)}{h} = \frac{h\sqrt{\lvert h \rvert}}{h} = \sqrt{\lvert h \rvert}.$$
+Le facteur $h$ du numérateur se simplifie avec le $h$ du dénominateur : la valeur absolue est neutralisée, comme dans le cas de $x\lvert x \rvert$.
+
+**Étape 2 — Calculer les limites à droite et à gauche.**
+Quand $h$ tend vers $0$ par valeurs positives, $\lvert h \rvert = h$ tend vers $0$, donc $\sqrt{\lvert h \rvert}$ tend vers $0$. Quand $h$ tend vers $0$ par valeurs négatives, $\lvert h \rvert = -h$ tend encore vers $0$, donc $\sqrt{\lvert h \rvert}$ tend vers $0$. Les deux limites existent, sont finies et égales à $0$.
+
+**Étape 3 — Conclure et éliminer les autres propositions.**
+Les limites à droite et à gauche sont égales à $0$ : $f$ est dérivable en $0$ et $f'(0) = 0$, ce qui correspond à la proposition B. A et D sont fausses : le quotient tend vers $0$, et non vers $\pm\infty$ (la racine carrée est compensée par le facteur $h$) ni vers deux limites différentes. C est fausse : le quotient vaut $\sqrt{\lvert h \rvert}$, qui tend vers $0$ et non vers $1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est dérivable en $0$ et $f'(0) = 0$. ».`,
+    r`**Étape 1 — Factoriser et étudier le signe de $x^2 - 4x + 3$.**
+On a $x^2 - 4x + 3 = (x - 1)(x - 3)$. Ce trinôme est positif ou nul sur $]-\infty\,;\,1] \cup [3\,;\,+\infty[$ et négatif ou nul sur $[1\,;\,3]$.
+
+**Étape 2 — Vérifier l'affirmation A en $0$.**
+Au voisinage de $0$, le trinôme est strictement positif, donc $f(x) = x^2 - 4x + 3$. Pour $h$ assez petit,
+$$\frac{f(h) - f(0)}{h} = \frac{(h^2 - 4h + 3) - 3}{h} = \frac{h^2 - 4h}{h} = h - 4 \xrightarrow[h \to 0]{} -4.$$
+Ainsi $f$ est dérivable en $0$ avec $f'(0) = -4$ : l'affirmation A est fausse (elle donne $+4$).
+
+**Étape 3 — Vérifier l'affirmation B en $2$.**
+Comme $2 \in ]1\,;\,3[$, au voisinage de $2$ on a $x^2 - 4x + 3 < 0$, donc $f(x) = -x^2 + 4x - 3$. Cette fonction polynôme est dérivable en $2$ et $f'(2) = -2 \times 2 + 4 = 0$. L'affirmation B est vraie.
+
+**Étape 4 — Vérifier l'affirmation C en $1$.**
+$f(1) = 0$ et, pour $\lvert h \rvert < 2$,
+$$f(1+h) = \lvert (1+h-1)(1+h-3) \rvert = \lvert h(h-2) \rvert = \lvert h \rvert(2-h),$$
+car $h - 2 < 0$. Pour $h > 0$, le quotient vaut $\frac{h(2-h)}{h} = 2 - h$, de limite $2$ : $f'_d(1) = 2$. Pour $h < 0$, il vaut $\frac{(-h)(2-h)}{h} = -(2-h)$, de limite $-2$. Les limites diffèrent : $f$ n'est pas dérivable en $1$ et $f'_d(1) = 2$. L'affirmation C est vraie.
+
+**Étape 5 — Vérifier l'affirmation D en $3$.**
+$f(3) = 0$ et, pour $\lvert h \rvert < 2$, $f(3+h) = \lvert (3+h-1)(3+h-3) \rvert = \lvert (2+h)h \rvert = \lvert h \rvert(2+h)$. Le quotient vaut $2 + h$ pour $h > 0$ (limite $2$) et $-(2+h)$ pour $h < 0$ (limite $-2$). Les limites diffèrent : $f$ n'est pas dérivable en $3$, seule la dérivée à droite $f'_d(3) = 2$ existe. L'affirmation D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $f$ est dérivable en $2$ et $f'(2) = 0$. » et la proposition C : « $f$ n'est pas dérivable en $1$ et $f'_d(1) = 2$. ».`,
+    r`**Étape 1 — Question 1 : factoriser.**
+Pour tout réel $x$, $x^2 - 2x = x(x - 2)$, donc
+$$f(x) = \lvert x(x-2) \rvert = \lvert x \rvert\,\lvert x - 2 \rvert.$$
+
+**Étape 2 — Question 2 : dérivabilité en $0$.**
+$f(0) = 0$ et, pour $\lvert h \rvert < 2$, $\lvert h - 2 \rvert = 2 - h$, donc
+$$\frac{f(h) - f(0)}{h} = \frac{\lvert h \rvert(2-h)}{h}.$$
+Pour $h > 0$, ce quotient vaut $2 - h$ et tend vers $2$ : $f'_d(0) = 2$. Pour $h < 0$, il vaut $-(2-h)$ et tend vers $-2$ : $f'_g(0) = -2$. Les limites diffèrent : $f$ n'est pas dérivable en $0$ (point anguleux en $(0\,;\,0)$).
+
+**Étape 3 — Question 2 : dérivabilité en $2$.**
+$f(2) = 0$ et, pour $\lvert h \rvert < 2$, $2 + h > 0$, donc $\lvert 2 + h \rvert = 2 + h$ et
+$$\frac{f(2+h) - f(2)}{h} = \frac{(2+h)\lvert h \rvert}{h}.$$
+Pour $h > 0$, le quotient vaut $2 + h$, de limite $2$ : $f'_d(2) = 2$. Pour $h < 0$, il vaut $-(2+h)$, de limite $-2$ : $f'_g(2) = -2$. Les limites diffèrent : $f$ n'est pas dérivable en $2$ (point anguleux en $(2\,;\,0)$).
+
+**Étape 4 — Question 3 : dérivabilité en $1$ et en $3$.**
+En $1$ : $f(1) = 1 \times 1 = 1$ et, pour $\lvert h \rvert < 1$, $1 + h > 0$ et $h - 1 < 0$, donc
+$$f(1+h) = (1+h)(1-h) = 1 - h^2.$$
+Ainsi $\frac{f(1+h) - f(1)}{h} = \frac{-h^2}{h} = -h$, qui tend vers $0$ des deux côtés : $f$ est dérivable en $1$ et $f'(1) = 0$.
+En $3$ : $f(3) = 3 \times 1 = 3$ et, pour $h$ voisin de $0$, $3 + h > 0$ et $1 + h > 0$, donc $f(3+h) = (3+h)(1+h) = 3 + 4h + h^2$. Le quotient vaut $\frac{4h + h^2}{h} = 4 + h$, de limite $4$ : $f$ est dérivable en $3$ et $f'(3) = 4$.
+
+**Étape 5 — Question 4 : calculer $S$.**
+On rassemble : $S = f'(1) + f'(3) + f'_d(0) + f'_g(2) = 0 + 4 + 2 + (-2) = 4$.
+
+> **Conclusion.** On obtient $S = \boxed{4}$.`,
   ],
   "1re-derivation-p3-s0": [
     r`**Étape 1 — Relire la définition.**
