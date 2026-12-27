@@ -47,6 +47,12 @@ export interface CoursePack {
 }
 
 export interface ExerciseInput {
+  /**
+   * Identifiant stable optionnel. Lorsqu'il est fourni (réorganisation, banques
+   * existantes), `makeChapter` et `extendChapter` le conservent tel quel au lieu
+   * de renuméroter l'exercice.
+   */
+  id?: string;
   title: string;
   prompt: string;
   type: ExerciseType;
@@ -122,7 +128,7 @@ export function makeChapter(levelId: LevelId, input: ChapterInput): Chapter {
     levelId,
     exercises: input.exercises.map((ex, index) => ({
       ...ex,
-      id: `${input.id}-ex${index + 1}`,
+      id: ex.id ?? `${input.id}-ex${index + 1}`,
       chapterId: input.id,
       levelId,
     })),
@@ -131,13 +137,14 @@ export function makeChapter(levelId: LevelId, input: ChapterInput): Chapter {
 
 /**
  * Ajoute une série d'exercices à la suite de ceux d'un chapitre déjà construit.
- * Les identifiants sont renumérotés (`<chapitre>-ex1`, `-ex2`, …) pour rester
- * cohérents avec les références utilisées par les DS.
+ * Les identifiants existants sont conservés ; un exercice ajouté sans `id`
+ * reçoit le numéro suivant (`<chapitre>-ex<index+1>`), ce qui reste cohérent
+ * avec les références utilisées par les DS.
  */
 export function extendChapter(chapter: Chapter, extra: ExerciseInput[]): Chapter {
   if (!extra.length) return chapter;
   const inputs: ExerciseInput[] = [
-    ...chapter.exercises.map(({ id: _id, chapterId: _c, levelId: _l, ...rest }) => rest),
+    ...chapter.exercises.map(({ id, chapterId: _c, levelId: _l, ...rest }) => ({ ...rest, id })),
     ...extra,
   ];
   return makeChapter(chapter.levelId, { ...chapter, exercises: inputs });

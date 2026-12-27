@@ -164,6 +164,15 @@ function buildFromIds(
   };
 }
 
+/**
+ * Table d'alias des DS de chapitre : ancien identifiant (`ds-<ancienChapitre>`
+ * ou `ds2-<ancienChapitre>`) → identifiant du DS du chapitre réorganisé qui
+ * reprend les exercices de l'ancien chapitre. Vide tant que les chapitres ne
+ * sont pas réorganisés ; les identifiants hors DS (DS blancs, devoirs type
+ * grands lycées, concours) restent inchangés.
+ */
+export const examAliases: Record<string, string> = {};
+
 export function buildExams(): Exam[] {
   const chapters = [...secondeChapters, ...premiereChapters, ...terminaleChapters, ...expertesChapters];
   const chapterExams = chapters.flatMap((chapter) => {
