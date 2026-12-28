@@ -566,6 +566,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Aire d'un triangle et projeté orthogonal`, prompt: r`Dans un repère orthonormé, on considère les points $A(-1\,;\,2)$, $B(3\,;\,4)$ et $C(2\,;\,-1)$. Soit $H$ le projeté orthogonal de $C$ sur la droite $(AB)$. 1. Déterminer une équation cartésienne de $(AB)$. 2. Calculer la distance $CH$. 3. En déduire l'aire du triangle $ABC$.`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 6 },
     { title: r`Symétrique d'un point par rapport à une droite`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $x+y-4=0$ et le point $A(1\,;\,1)$. On note $H$ le projeté orthogonal de $A$ sur $d$, et $A'$ le point tel que $H$ soit le milieu du segment $[AA']$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$H(2\,;\,2)$`, r`$A'(2\,;\,2)$`, r`$AA' = 2\sqrt{2}$`, r`Pour tout point $N$ de $d$, $NA = NA'$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
   ],
+  "1re-geometrie-reperee-p6-s3": [
+    { title: r`Distance d'un point à une droite en équation cartésienne`, prompt: r`Dans un repère orthonormé, on considère le point $A(2\,;\,-1)$ et la droite $d$ d'équation $3x-4y+5=0$. La distance du point $A$ à la droite $d$ est égale à :`, type: "qcm", options: [r`$\dfrac{7}{5}$`, r`$3$`, r`$\dfrac{3}{5}$`, r`$15$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Distance d'un point à une droite donnée par son équation réduite`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour équation $y=\dfrac{3}{4}x-2$ et le point $M$ a pour coordonnées $(1\,;\,2)$. Calculer la distance du point $M$ à la droite $d$.`, type: "numeric", answer: { type: "numeric", value: 2.6 }, difficulty: 1 },
+    { title: r`Appartenance d'un point à une droite`, prompt: r`Le point $A(3\,;\,-1)$ appartient-il à la droite $d$ d'équation $2x+5y-1=0$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
+    { title: r`Aire d'un triangle à partir de la distance à sa base`, prompt: r`Dans un repère orthonormé, on donne les points $A(0\,;\,0)$, $B(4\,;\,0)$ et $C(1\,;\,3)$. En utilisant $\mathcal{A}=\dfrac{1}{2}\times AB\times d(C,(AB))$, calculer l'aire du triangle $ABC$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 1 },
+    { title: r`Droites situées à une distance donnée d'un point`, prompt: r`Dans un repère orthonormé, on considère le point $A(1\,;\,1)$. Parmi les droites suivantes, lesquelles sont situées à la distance exactement égale à $2$ du point $A$ ?`, type: "multi", options: [r`$d_1\colon 3x+4y-17=0$`, r`$d_2\colon 4x+3y-9=0$`, r`$d_3\colon 3x+4y+3=0$`, r`$d_4\colon x+y-4=0$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Distance entre deux droites parallèles`, prompt: r`Dans un repère orthonormé, on considère les droites $d_1\colon 3x+4y-5=0$ et $d_2\colon 3x+4y+15=0$. Calculer la distance entre ces deux droites parallèles.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Rayon d'un cercle tangent à une droite`, prompt: r`Dans un repère orthonormé, le cercle $\mathcal{C}$ de centre $\Omega(2\,;\,-1)$ et de rayon $r>0$ est tangent à la droite $d$ d'équation $4x-3y+5=0$. La valeur de $r$ est :`, type: "qcm", options: [r`$\dfrac{16}{25}$`, r`$2$`, r`$\dfrac{16}{5}$`, r`$5$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Longueur portée par le projeté orthogonal`, prompt: r`Dans un repère orthonormé, on considère le point $A(3\,;\,1)$ et la droite $d$ d'équation $4x-3y+2=0$. Soit $H$ le projeté orthogonal de $A$ sur $d$. Calculer la longueur $AH$.`, type: "numeric", answer: { type: "numeric", value: 2.2 }, difficulty: 2 },
+    { title: r`Paramètre rendant une droite tangente à un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ de centre $A(1\,;\,1)$ et de rayon $2$, et la droite $d_m$ d'équation $3x+4y+m=0$ où $m$ est un réel. Pour quelles valeurs de $m$ la droite $d_m$ est-elle tangente à $\mathcal{C}$ ?`, type: "qcm", options: [r`$m=3$ ou $m=-17$`, r`$m=-3$ ou $m=17$`, r`$m=10$ ou $m=-10$`, r`$m=3$ uniquement`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Aire d'un triangle par la distance à l'un de ses côtés`, prompt: r`Dans un repère orthonormé, on donne les points $A(-1\,;\,1)$, $B(3\,;\,2)$ et $C(1\,;\,4)$. Calculer l'aire du triangle $ABC$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Coordonnées du projeté orthogonal d'un point sur une droite`, prompt: r`Dans un repère orthonormé, on considère le point $A(2\,;\,3)$ et la droite $d$ d'équation $x+y-3=0$. Le projeté orthogonal $H$ de $A$ sur $d$ a pour coordonnées :`, type: "qcm", options: [r`$(2\,;\,1)$`, r`$(0\,;\,1)$`, r`$(-1\,;\,4)$`, r`$(1\,;\,2)$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Distance à une droite exprimée en fonction d'un paramètre`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+4y-12=0$ et le point $A_m(0\,;\,m)$ où $m$ est un réel. Exprimer la distance $d(A_m,d)$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "4*abs(m-3)/5", variable: "m" }, difficulty: 3 },
+    { title: r`Tangence d'un cercle et point de contact`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ de centre $\Omega(2\,;\,1)$ et de rayon $5$, et la droite $d$ d'équation $3x+4y+15=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le cercle $\mathcal{C}$ coupe la droite $d$ en deux points distincts.`, r`Le cercle $\mathcal{C}$ est tangent à la droite $d$.`, r`Le point de contact est $H(5\,;\,5)$.`, r`Le point de contact est $H(-1\,;\,-3)$.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 4 },
+    { title: r`Parallèle à distance donnée : somme des paramètres`, prompt: r`Dans un repère orthonormé, on considère la droite $d_1$ d'équation $3x+4y-7=0$ et la droite $d_2$ d'équation $3x+4y+c=0$ où $c$ est un réel. Les droites $d_1$ et $d_2$ sont parallèles et la distance entre elles est égale à $3$. Calculer la somme des valeurs possibles de $c$.`, type: "numeric", answer: { type: "numeric", value: -14 }, difficulty: 4 },
+    { title: r`Aire d'un triangle dont un sommet est mobile`, prompt: r`Dans un repère orthonormé, on donne les points $A(1\,;\,2)$ et $B(4\,;\,6)$, et le point $M(t\,;\,0)$ où $t$ est un réel. Exprimer l'aire du triangle $AMB$ en fonction de $t$.`, type: "expression", answer: { type: "expression", expected: "abs(2*t+1)", variable: "t" }, difficulty: 4 },
+    { title: r`Paramètre pour une distance égale à un`, prompt: r`Dans un repère orthonormé, on considère le point $A(1\,;\,0)$ et la droite $d_k$ d'équation $kx+y-2=0$ où $k$ est un réel. La distance du point $A$ à la droite $d_k$ est égale à $1$. La valeur de $k$ est :`, type: "qcm", options: [r`$\dfrac{3}{4}$`, r`$\dfrac{4}{3}$`, r`$-\dfrac{3}{4}$`, r`$3$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Tangente issue d'un point à un cercle centré à l'origine`, prompt: r`Dans un repère orthonormé, $\mathcal{C}$ est le cercle de centre $O(0\,;\,0)$ et de rayon $6$, et $A$ est le point de coordonnées $(10\,;\,0)$. Une droite passant par $A$, de coefficient directeur $m>0$, est tangente à $\mathcal{C}$. Déterminer la valeur de $m$.`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 5 },
+    { title: r`Abscisses possibles d'un sommet pour une aire donnée`, prompt: r`Dans un repère orthonormé, on donne les points $A(4\,;\,3)$ et $B(-2\,;\,5)$. Le point $M$ appartient à l'axe des abscisses et l'aire du triangle $ABM$ est égale à $6$. Quelles sont les abscisses possibles de $M$ ?`, type: "multi", options: [r`$7$`, r`$19$`, r`$-7$`, r`$13$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 5 },
+    { title: r`Synthèse : hauteur et aire d'un triangle rectangle`, prompt: r`Dans un repère orthonormé, on considère les points $O(0\,;\,0)$, $A(4\,;\,0)$ et $B(0\,;\,3)$. Soit $H$ le projeté orthogonal de $O$ sur la droite $(AB)$. 1. Déterminer une équation cartésienne de $(AB)$. 2. Calculer la distance $OH$. 3. Retrouver $OH$ en calculant l'aire du triangle $OAB$ de deux façons.`, type: "numeric", answer: { type: "numeric", value: 2.4 }, difficulty: 6 },
+    { title: r`Synthèse : cercle tangent aux axes et à une droite`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+4y-12=0$. Un cercle de centre $I(r\,;\,r)$, avec $r>0$, est tangent aux deux axes du repère et à la droite $d$. Déterminer la plus petite valeur possible de $r$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+  ],
   "1re-geometrie-reperee-p6-s4": [
     { title: r`Constante d'un cercle donné par son centre et son rayon`, prompt: r`Dans un repère orthonormé, le cercle $\mathcal{C}$ a pour centre $\Omega(2\,;\,-3)$ et pour rayon $4$. Son équation développée s'écrit $x^2+y^2+\alpha x+\beta y+\gamma=0$. Quelle est la valeur de $\gamma$ ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 1 },
     { title: r`Reconnaître le centre et le rayon d'un cercle`, prompt: r`Dans un repère orthonormé, l'ensemble d'équation $x^2+y^2-6x+4y-12=0$ est un cercle. Quels sont son centre et son rayon ?`, type: "qcm", options: [r`$\Omega(-3\,;\,2)$ et $r=5$`, r`$\Omega(3\,;\,-2)$ et $r=5$`, r`$\Omega(3\,;\,-2)$ et $r=25$`, r`$\Omega(-3\,;\,2)$ et $r=25$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -5774,6 +5796,235 @@ $H$ milieu de $[AA']$ donne $A' = 2H-A = (3\,;\,3)$ : B est fausse. De plus $\ov
 $(AH)\perp d$ et $H$ est le milieu de $[AA']$ : $d$ est la médiatrice de $[AA']$. Donc tout point $N$ de $d$ vérifie $NA=NA'$ : D est vraie.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « $H(2\,;\,2)$ », la proposition C : « $AA' = 2\sqrt{2}$ » et la proposition D : « Pour tout point $N$ de $d$, $NA = NA'$. ».`,
+  ],
+  "1re-geometrie-reperee-p6-s3": [
+    r`**Étape 1 — Identifier les coefficients.**
+La droite $d$ a pour équation $3x-4y+5=0$, donc $a=3$, $b=-4$ et $c=5$. Pour $A(2\,;\,-1)$, on a $x_0=2$ et $y_0=-1$.
+
+**Étape 2 — Appliquer la formule.**
+$$d(A,d)=\dfrac{\lvert 3\times 2-4\times(-1)+5\rvert}{\sqrt{3^2+(-4)^2}}=\dfrac{\lvert 6+4+5\rvert}{\sqrt{25}}=\dfrac{15}{5}=3.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A oublie que $-4\times(-1)=+4$ et calcule $6-4+5=7$, d'où $\dfrac{7}{5}$. C omet la racine carrée : $\dfrac{15}{25}=\dfrac{3}{5}$. D oublie de diviser par $\sqrt{a^2+b^2}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $3$ ».`,
+    r`**Étape 1 — Reconnaître la forme de l'équation.**
+La droite $d$ est donnée sous la forme réduite $y=mx+p$ avec $m=\dfrac{3}{4}$ et $p=-2$. Pour $M(1\,;\,2)$, on a $x_0=1$ et $y_0=2$.
+
+**Étape 2 — Appliquer la formule adaptée.**
+$$d(M,d)=\dfrac{\lvert mx_0-y_0+p\rvert}{\sqrt{m^2+1}}=\dfrac{\left\lvert \dfrac{3}{4}-2-2\right\rvert}{\sqrt{\dfrac{9}{16}+1}}.$$
+Le numérateur vaut $\left\lvert -\dfrac{13}{4}\right\rvert=\dfrac{13}{4}$ et le dénominateur vaut $\sqrt{\dfrac{25}{16}}=\dfrac{5}{4}$.
+
+**Étape 3 — Conclure.**
+$$d(M,d)=\dfrac{13/4}{5/4}=\dfrac{13}{5}=2.6.$$
+
+> **Conclusion.** La distance du point $M$ à la droite $d$ est $\boxed{2.6}$.`,
+    r`**Étape 1 — Rappeler le critère d'appartenance.**
+Un point $A(x_0\,;\,y_0)$ appartient à la droite $d\colon ax+by+c=0$ si et seulement si $ax_0+by_0+c=0$, c'est-à-dire si et seulement si $d(A,d)=0$.
+
+**Étape 2 — Remplacer par les coordonnées de $A$.**
+Pour $A(3\,;\,-1)$ et $d\colon 2x+5y-1=0$ :
+$$2\times 3+5\times(-1)-1=6-5-1=0.$$
+
+**Étape 3 — Interpréter.**
+L'égalité est vérifiée : la distance de $A$ à $d$ est donc nulle, et le point $A$ appartient bien à la droite $d$.
+
+> **Conclusion.** La réponse est « oui » : le point $A$ appartient à la droite $d$.`,
+    r`**Étape 1 — Calculer la longueur de la base $AB$.**
+Les points $A(0\,;\,0)$ et $B(4\,;\,0)$ sont sur l'axe des abscisses, donc $AB=\sqrt{(4-0)^2+(0-0)^2}=4$.
+
+**Étape 2 — Calculer la distance de $C$ à la droite $(AB)$.**
+La droite $(AB)$ est l'axe des abscisses, d'équation $y=0$. La distance de $C(1\,;\,3)$ à cette droite est la valeur absolue de son ordonnée : $d(C,(AB))=3$.
+
+**Étape 3 — Appliquer la formule de l'aire.**
+$$\mathcal{A}=\dfrac{1}{2}\times AB\times d(C,(AB))=\dfrac{1}{2}\times 4\times 3=6.$$
+
+**Étape 4 — Vérifier.**
+Le triangle a une base de $4$ unités et une hauteur de $3$ unités : son aire vaut bien $6$ unités d'aire.
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{6}$.`,
+    r`**Étape 1 — Appliquer la formule à chaque droite.**
+Pour $A(1\,;\,1)$ et $d\colon ax+by+c=0$, on calcule $\dfrac{\lvert a+b+c\rvert}{\sqrt{a^2+b^2}}$.
+
+**Étape 2 — Calculer les quatre distances.**
+$d_1$ : $\dfrac{\lvert 3+4-17\rvert}{5}=\dfrac{10}{5}=2$.
+$d_2$ : $\dfrac{\lvert 4+3-9\rvert}{5}=\dfrac{2}{5}\neq 2$.
+$d_3$ : $\dfrac{\lvert 3+4+3\rvert}{5}=\dfrac{10}{5}=2$.
+$d_4$ : $\dfrac{\lvert 1+1-4\rvert}{\sqrt{2}}=\dfrac{2}{\sqrt{2}}=\sqrt{2}\neq 2$.
+
+**Étape 3 — Conclure.**
+Seules $d_1$ et $d_3$ sont à la distance exactement égale à $2$ du point $A$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $d_1\colon 3x+4y-17=0$ » et la proposition C : « $d_3\colon 3x+4y+3=0$ ».`,
+    r`**Étape 1 — Vérifier que les droites sont parallèles.**
+Les équations $3x+4y-5=0$ et $3x+4y+15=0$ ont les mêmes coefficients pour $x$ et $y$ : les droites $d_1$ et $d_2$ sont bien parallèles.
+
+**Étape 2 — Choisir un point de $d_1$.**
+Cherchons un point simple de $d_1$. Pour $y=-1$ : $3x-4-5=0$ donne $3x=9$, donc $x=3$. Le point $P(3\,;\,-1)$ appartient à $d_1$.
+
+**Étape 3 — Calculer la distance de ce point à $d_2$.**
+$$d(P,d_2)=\dfrac{\lvert 3\times 3+4\times(-1)+15\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert 9-4+15\rvert}{5}=\dfrac{20}{5}=4.$$
+
+**Étape 4 — Conclure.**
+La distance entre deux droites parallèles est constante : elle vaut donc $4$ en tout point de $d_1$.
+
+> **Conclusion.** La distance entre les droites $d_1$ et $d_2$ est $\boxed{4}$.`,
+    r`**Étape 1 — Traduire la tangence.**
+Le cercle de centre $\Omega$ et de rayon $r$ est tangent à $d$ si et seulement si $d(\Omega,d)=r$. Il faut donc calculer la distance de $\Omega(2\,;\,-1)$ à $d\colon 4x-3y+5=0$.
+
+**Étape 2 — Appliquer la formule.**
+$$d(\Omega,d)=\dfrac{\lvert 4\times 2-3\times(-1)+5\rvert}{\sqrt{4^2+(-3)^2}}=\dfrac{\lvert 8+3+5\rvert}{\sqrt{25}}=\dfrac{16}{5}=3.2.$$
+
+**Étape 3 — Écarter les distracteurs.**
+A oublie la racine carrée : $\dfrac{16}{25}$. B commet une erreur de signe ($8-3+5=10$, d'où $2$). D confond le rayon avec le dénominateur $\sqrt{25}=5$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{16}{5}$ ».`,
+    r`**Étape 1 — Relier $AH$ à la distance de $A$ à $d$.**
+$H$ est le projeté orthogonal de $A$ sur $d$, donc la distance $d(A,d)$ est égale à la longueur $AH$.
+
+**Étape 2 — Appliquer la formule.**
+Avec $A(3\,;\,1)$ et $d\colon 4x-3y+2=0$ :
+$$d(A,d)=\dfrac{\lvert 4\times 3-3\times 1+2\rvert}{\sqrt{4^2+(-3)^2}}=\dfrac{\lvert 12-3+2\rvert}{5}=\dfrac{11}{5}=2.2.$$
+
+**Étape 3 — Vérifier et conclure.**
+Le numérateur vaut $12-3+2=11$ et le dénominateur vaut $\sqrt{16+9}=\sqrt{25}=5$, donc $AH=d(A,d)=\dfrac{11}{5}=2.2$.
+
+> **Conclusion.** La longueur $AH$ est égale à $\boxed{2.2}$.`,
+    r`**Étape 1 — Traduire la tangence.**
+La droite $d_m$ est tangente au cercle $\mathcal{C}$ de centre $A(1\,;\,1)$ et de rayon $2$ si et seulement si $d(A,d_m)=2$.
+
+**Étape 2 — Calculer la distance et résoudre.**
+$$d(A,d_m)=\dfrac{\lvert 3\times 1+4\times 1+m\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert m+7\rvert}{5}.$$
+On résout $\dfrac{\lvert m+7\rvert}{5}=2$, soit $\lvert m+7\rvert=10$. Donc $m+7=10$ ou $m+7=-10$, c'est-à-dire $m=3$ ou $m=-17$.
+
+**Étape 3 — Écarter les distracteurs.**
+B correspond à une erreur de signe sur $m+7$ (en résolvant $\lvert m-7\rvert=10$). C oublie le $7$ et résout $\lvert m\rvert=10$. D oublie la seconde solution.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $m=3$ ou $m=-17$ ».`,
+    r`**Étape 1 — Calculer $AB$ et une équation de $(AB)$.**
+$\overrightarrow{AB}(4\,;\,1)$ donc $AB=\sqrt{4^2+1^2}=\sqrt{17}$. Un vecteur normal à $(AB)$ est $(1\,;\,-4)$, donc $(AB)$ a une équation de la forme $x-4y+c=0$. Avec $A(-1\,;\,1)$ : $-1-4+c=0$, d'où $c=5$. Ainsi $(AB)\colon x-4y+5=0$.
+
+**Étape 2 — Calculer la distance de $C$ à $(AB)$.**
+$$d(C,(AB))=\dfrac{\lvert 1-4\times 4+5\rvert}{\sqrt{1^2+(-4)^2}}=\dfrac{\lvert 1-16+5\rvert}{\sqrt{17}}=\dfrac{10}{\sqrt{17}}.$$
+
+**Étape 3 — Calculer l'aire.**
+$$\mathcal{A}=\dfrac{1}{2}\times AB\times d(C,(AB))=\dfrac{1}{2}\times\sqrt{17}\times\dfrac{10}{\sqrt{17}}=5.$$
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{5}$.`,
+    r`**Étape 1 — Construire la perpendiculaire à $d$ passant par $A$.**
+La droite $d\colon x+y-3=0$ a pour vecteur normal $(1\,;\,1)$, donc pour direction $(1\,;\,-1)$. La perpendiculaire à $d$ passant par $A(2\,;\,3)$ a pour direction $(1\,;\,1)$ : ses points sont de la forme $(2+t\,;\,3+t)$.
+
+**Étape 2 — Trouver le point d'intersection avec $d$.**
+Le point $(2+t\,;\,3+t)$ appartient à $d$ si et seulement si $(2+t)+(3+t)-3=0$, soit $2t+2=0$, d'où $t=-1$. On obtient $H(1\,;\,2)$.
+
+**Étape 3 — Écarter les autres propositions.**
+A$(2\,;\,1)$ et C$(-1\,;\,4)$ appartiennent à $d$ mais ne sont pas le projeté orthogonal de $A$. B$(0\,;\,1)$ est le symétrique de $A$ par rapport à $d$ et n'appartient pas à $d$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(1\,;\,2)$ ».`,
+    r`**Étape 1 — Identifier les données.**
+La droite $d$ a pour équation $3x+4y-12=0$, donc $a=3$, $b=4$ et $c=-12$. Le point $A_m$ a pour coordonnées $x_0=0$ et $y_0=m$.
+
+**Étape 2 — Appliquer la formule.**
+$$d(A_m,d)=\dfrac{\lvert 3\times 0+4\times m-12\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert 4m-12\rvert}{5}.$$
+
+**Étape 3 — Mettre en forme l'expression.**
+On factorise $4m-12=4(m-3)$, donc $\lvert 4m-12\rvert=4\lvert m-3\rvert$ et
+$$d(A_m,d)=\dfrac{4\lvert m-3\rvert}{5}.$$
+Sous la forme attendue par l'application, l'expression est $4*abs(m-3)/5$ (variable $m$).
+
+> **Conclusion.** La distance vaut $\boxed{\dfrac{4\lvert m-3\rvert}{5}}$, soit l'expression « $4*abs(m-3)/5$ ».`,
+    r`**Étape 1 — Calculer la distance de $\Omega$ à $d$.**
+$$d(\Omega,d)=\dfrac{\lvert 3\times 2+4\times 1+15\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert 6+4+15\rvert}{5}=\dfrac{25}{5}=5.$$
+
+**Étape 2 — Conclure à la tangence.**
+Cette distance est égale au rayon $5$ : le cercle est tangent à $d$ et ne le coupe pas en deux points. A est fausse, B est vraie.
+
+**Étape 3 — Déterminer le point de contact.**
+C'est le projeté orthogonal $H$ de $\Omega$ sur $d$. La perpendiculaire à $d$ passant par $\Omega(2\,;\,1)$ a pour direction $(3\,;\,4)$ : ses points sont $(2+3t\,;\,1+4t)$. En reportant dans $3x+4y+15=0$ : $25+25t=0$, d'où $t=-1$ et $H(-1\,;\,-3)$. C est fausse, D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Le cercle $\mathcal{C}$ est tangent à la droite $d$. » et la proposition D : « Le point de contact est $H(-1\,;\,-3)$. ».`,
+    r`**Étape 1 — Choisir un point de $d_1$.**
+Le point $P(1\,;\,1)$ vérifie $3\times 1+4\times 1-7=0$ : il appartient à $d_1$.
+
+**Étape 2 — Écrire la distance entre les deux droites.**
+Comme $d_1$ et $d_2$ sont parallèles, la distance entre elles est égale à $d(P,d_2)$ :
+$$d(P,d_2)=\dfrac{\lvert 3\times 1+4\times 1+c\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert c+7\rvert}{5}.$$
+
+**Étape 3 — Résoudre l'équation.**
+On impose $\dfrac{\lvert c+7\rvert}{5}=3$, soit $\lvert c+7\rvert=15$. Donc $c+7=15$ ou $c+7=-15$, c'est-à-dire $c=8$ ou $c=-22$.
+
+**Étape 4 — Calculer la somme demandée.**
+La somme des valeurs possibles de $c$ est $8+(-22)=-14$.
+
+> **Conclusion.** La somme des valeurs possibles de $c$ est $\boxed{-14}$.`,
+    r`**Étape 1 — Calculer $AB$ et une équation de $(AB)$.**
+$\overrightarrow{AB}(3\,;\,4)$ donc $AB=\sqrt{3^2+4^2}=5$. Un vecteur normal à $(AB)$ est $(4\,;\,-3)$, donc $(AB)$ a une équation de la forme $4x-3y+c=0$. Avec $A(1\,;\,2)$ : $4-6+c=0$, d'où $c=2$. Ainsi $(AB)\colon 4x-3y+2=0$.
+
+**Étape 2 — Calculer la distance de $M$ à $(AB)$.**
+Pour $M(t\,;\,0)$ :
+$$d(M,(AB))=\dfrac{\lvert 4t-3\times 0+2\rvert}{\sqrt{4^2+(-3)^2}}=\dfrac{\lvert 4t+2\rvert}{5}.$$
+
+**Étape 3 — Calculer l'aire du triangle $AMB$.**
+$$\mathcal{A}=\dfrac{1}{2}\times AB\times d(M,(AB))=\dfrac{1}{2}\times 5\times\dfrac{\lvert 4t+2\rvert}{5}=\dfrac{\lvert 4t+2\rvert}{2}=\lvert 2t+1\rvert.$$
+Sous la forme attendue par l'application, l'aire est $abs(2*t+1)$ (variable $t$).
+
+> **Conclusion.** L'aire du triangle $AMB$ est $\boxed{\lvert 2t+1\rvert}$, soit l'expression « $abs(2*t+1)$ ».`,
+    r`**Étape 1 — Écrire la distance de $A$ à $d_k$.**
+Pour $A(1\,;\,0)$ et $d_k\colon kx+y-2=0$ :
+$$d(A,d_k)=\dfrac{\lvert k\times 1+0-2\rvert}{\sqrt{k^2+1}}=\dfrac{\lvert k-2\rvert}{\sqrt{k^2+1}}.$$
+
+**Étape 2 — Résoudre $d(A,d_k)=1$.**
+On a $\lvert k-2\rvert=\sqrt{k^2+1}$. Les deux membres étant positifs, on élève au carré :
+$$(k-2)^2=k^2+1 \iff k^2-4k+4=k^2+1 \iff -4k=-3 \iff k=\dfrac{3}{4}.$$
+
+**Étape 3 — Vérifier et écarter les distracteurs.**
+Pour $k=\dfrac{3}{4}$ : $\lvert k-2\rvert=\dfrac{5}{4}$ et $\sqrt{k^2+1}=\sqrt{\dfrac{9}{16}+1}=\dfrac{5}{4}$, donc la distance vaut bien $1$. B inverse la fraction, C vient de l'équation $\lvert k+2\rvert=\sqrt{k^2+1}$ (erreur de signe) qui donne $k=-\dfrac{3}{4}$, et D ne vérifie pas l'équation.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{3}{4}$ ».`,
+    r`**Étape 1 — Écrire une équation de la droite passant par $A$ de coefficient directeur $m$.**
+La droite $\Delta$ passant par $A(10\,;\,0)$ et de coefficient directeur $m$ a pour équation $y=m(x-10)$, soit $mx-y-10m=0$.
+
+**Étape 2 — Traduire la tangence.**
+La droite $\Delta$ est tangente au cercle $\mathcal{C}$ si et seulement si $d(O,\Delta)=6$ :
+$$\dfrac{\lvert m\times 0-0-10m\rvert}{\sqrt{m^2+1}}=6, \quad\text{soit}\quad \dfrac{10\lvert m\rvert}{\sqrt{m^2+1}}=6.$$
+
+**Étape 3 — Résoudre l'équation.**
+En élevant au carré : $\dfrac{100m^2}{m^2+1}=36$, donc $100m^2=36m^2+36$, soit $64m^2=36$ et $m^2=\dfrac{9}{16}$. Ainsi $m=\dfrac{3}{4}$ ou $m=-\dfrac{3}{4}$. Comme $m>0$, on obtient $m=0.75$.
+
+> **Conclusion.** Le coefficient directeur cherché est $\boxed{0.75}$.`,
+    r`**Étape 1 — Calculer $AB$ et une équation de $(AB)$.**
+$\overrightarrow{AB}(-6\,;\,2)$ donc $AB=\sqrt{(-6)^2+2^2}=\sqrt{40}=2\sqrt{10}$. Un vecteur normal à $(AB)$ est $(1\,;\,3)$ : en effet $1\times(-6)+3\times 2=0$. Donc $(AB)\colon x+3y+c=0$. Avec $A(4\,;\,3)$ : $4+9+c=0$, d'où $c=-13$. Ainsi $(AB)\colon x+3y-13=0$.
+
+**Étape 2 — Calculer l'aire en fonction de l'abscisse $t$ de $M$.**
+Pour $M(t\,;\,0)$ : $d(M,(AB))=\dfrac{\lvert t-13\rvert}{\sqrt{1^2+3^2}}=\dfrac{\lvert t-13\rvert}{\sqrt{10}}$.
+$$\mathcal{A}=\dfrac{1}{2}\times 2\sqrt{10}\times\dfrac{\lvert t-13\rvert}{\sqrt{10}}=\lvert t-13\rvert.$$
+
+**Étape 3 — Résoudre $\lvert t-13\rvert=6$.**
+On obtient $t-13=6$ ou $t-13=-6$, soit $t=19$ ou $t=7$. Les abscisses possibles sont donc $7$ et $19$ ; $-7$ et $13$ sont exclues.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $7$ » et la proposition B : « $19$ ».`,
+    r`**Étape 1 — Déterminer une équation de $(AB)$.**
+$\overrightarrow{AB}(-4\,;\,3)$, donc un vecteur normal à $(AB)$ est $(3\,;\,4)$ (car $3\times(-4)+4\times 3=0$). Ainsi $(AB)\colon 3x+4y+c=0$. Avec $A(4\,;\,0)$ : $12+c=0$, d'où $c=-12$ et $(AB)\colon 3x+4y-12=0$.
+
+**Étape 2 — Calculer la distance $OH$.**
+$H$ est le projeté orthogonal de $O$ sur $(AB)$, donc
+$$OH=d(O,(AB))=\dfrac{\lvert 3\times 0+4\times 0-12\rvert}{\sqrt{3^2+4^2}}=\dfrac{12}{5}=2.4.$$
+
+**Étape 3 — Retrouver $OH$ par l'aire.**
+Le triangle $OAB$ est rectangle en $O$ : son aire vaut $\mathcal{A}=\dfrac{1}{2}\times 4\times 3=6$. Avec la base $AB=\sqrt{4^2+3^2}=5$ et la hauteur $OH$ : $\mathcal{A}=\dfrac{1}{2}\times 5\times OH$, donc $OH=\dfrac{12}{5}=2.4$.
+
+> **Conclusion.** La distance $OH$ est égale à $\boxed{2.4}$.`,
+    r`**Étape 1 — Traduire la tangence aux axes.**
+Le centre est $I(r\,;\,r)$ avec $r>0$. La distance de $I$ à l'axe des abscisses (droite $y=0$) vaut $r$, et la distance de $I$ à l'axe des ordonnées (droite $x=0$) vaut $r$ : le cercle de rayon $r$ est donc bien tangent aux deux axes.
+
+**Étape 2 — Traduire la tangence à $d$.**
+Le cercle est tangent à $d\colon 3x+4y-12=0$ si et seulement si $d(I,d)=r$ :
+$$\dfrac{\lvert 3r+4r-12\rvert}{\sqrt{3^2+4^2}}=r, \quad\text{soit}\quad \lvert 7r-12\rvert=5r.$$
+
+**Étape 3 — Résoudre et choisir la plus petite valeur.**
+On a deux cas : $7r-12=5r$ donne $2r=12$, soit $r=6$ ; $7r-12=-5r$ donne $12r=12$, soit $r=1$. Les deux valeurs sont positives et conviennent ; la plus petite est $r=1$.
+
+> **Conclusion.** La plus petite valeur possible de $r$ est $\boxed{1}$.`,
   ],
   "1re-geometrie-reperee-p6-s4": [
     r`**Étape 1 — Écrire l'équation canonique.**
