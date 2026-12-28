@@ -158,6 +158,35 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Équation de la médiatrice d'un segment`, prompt: r`Dans un repère orthonormé, on considère les points $A(-1\,;\,2)$ et $B(3\,;\,4)$. La médiatrice du segment $[AB]$ est la droite $(d)$. Laquelle des équations suivantes est une équation cartésienne de $(d)$ ?`, type: "qcm", options: [r`$x-2y+5=0$`, r`$x+2y-7=0$`, r`$2x+y-10=0$`, r`$2x+y-5=0$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
     { title: r`Étude croisée de deux droites`, prompt: r`Dans un repère orthonormé, on considère la droite $(d)$ d'équation $2x+3y-6=0$ et la droite $(d')$ d'équation $y=\dfrac{2}{3}x+1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\vec{u}\binom{-3}{2}$ est un vecteur directeur de $(d)$.`, r`Les droites $(d)$ et $(d')$ sont parallèles.`, r`La droite $(d)$ coupe l'axe des ordonnées au point $B(0\,;\,2)$.`, r`Les droites $(d)$ et $(d')$ se coupent au point $E\left(\dfrac{3}{4}\,;\,\dfrac{3}{2}\right)$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
   ],
+  "1re-geometrie-reperee-p1-s3": [
+    { title: r`Vecteur normal d'une droite`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour équation cartésienne $5x-2y+7=0$. Quel vecteur est un vecteur normal à $d$ ?`, type: "qcm", options: [r`$\binom{5}{-2}$`, r`$\binom{-2}{5}$`, r`$\binom{5}{2}$`, r`$\binom{2}{5}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Position relative de deux droites`, prompt: r`On considère les droites $d\colon 2x+3y-1=0$ et $d'\colon 4x+6y+5=0$. Sont-elles strictement parallèles, confondues, perpendiculaires ou sécantes ? Répondre par « strictement parallèles », « confondues », « perpendiculaires » ou « sécantes ».`, type: "short", answer: { type: "short", accepted: ["strictement parallèles"] }, difficulty: 1 },
+    { title: r`Paramètre pour deux droites parallèles`, prompt: r`Déterminer le réel $m$ tel que les droites $d\colon 3x-2y+1=0$ et $d'\colon mx+4y-5=0$ soient parallèles.`, type: "numeric", answer: { type: "numeric", value: -6 }, difficulty: 1 },
+    { title: r`Droite perpendiculaire à une droite donnée`, prompt: r`Dans un repère orthonormé, quelle droite est perpendiculaire à la droite $d\colon 3x-4y+5=0$ ?`, type: "qcm", options: [r`$-4x+3y-2=0$`, r`$3x+4y+1=0$`, r`$4x+3y-1=0$`, r`$6x-8y+5=0$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Intersection de deux droites sécantes`, prompt: r`Les droites $d\colon 2x+y-5=0$ et $d'\colon x-3y+1=0$ se coupent en un point $M(x_M\,;\,y_M)$. Calculer $x_M+y_M$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Reconnaître des droites confondues`, prompt: r`On considère les droites $d\colon 4x-6y+2=0$ et $d'\colon -6x+9y-3=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Les droites $d$ et $d'$ sont parallèles.`, r`Les droites $d$ et $d'$ sont confondues.`, r`Les droites $d$ et $d'$ sont strictement parallèles.`, r`Les droites $d$ et $d'$ sont perpendiculaires.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Vecteur normal d'une droite d'équation réduite`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour équation réduite $y=2x+3$. Quel vecteur est un vecteur normal à $d$ ?`, type: "qcm", options: [r`$\binom{1}{2}$`, r`$\binom{2}{1}$`, r`$\binom{-1}{2}$`, r`$\binom{2}{-1}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Terme constant pour deux droites confondues`, prompt: r`Pour quelle valeur du réel $c$ les droites $d\colon 3x-y+5=0$ et $d'\colon 6x-2y+c=0$ sont-elles confondues ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
+    { title: r`Droite parallèle passant par un point`, prompt: r`Soit $d$ la droite d'équation $2x-3y+1=0$ et $A(1\,;\,5)$. La droite $\Delta$ est parallèle à $d$ et passe par $A$. Donner l'expression réduite $y=\ldots$ de la droite $\Delta$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(2*x+13)/3", variable: "x" }, difficulty: 3 },
+    { title: r`Droites perpendiculaires à une droite donnée`, prompt: r`On considère la droite $d\colon 3x+4y-7=0$. Parmi les droites suivantes, lesquelles sont perpendiculaires à $d$ ?`, type: "multi", options: [r`$4x-3y+1=0$`, r`$6x+8y-5=0$`, r`$-8x+6y-1=0$`, r`$4x+3y+2=0$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Coordonnées du point d'intersection`, prompt: r`Dans un repère orthonormé, les droites $d\colon x+2y-3=0$ et $d'\colon 2x-y+4=0$ se coupent en un point $M$. Quelles sont les coordonnées de $M$ ?`, type: "qcm", options: [r`$(2\,;\,1)$`, r`$(-1\,;\,2)$`, r`$(2\,;\,-1)$`, r`$(1\,;\,2)$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Parallélisme avec un paramètre`, prompt: r`On considère la droite $d_m\colon (m-1)x+(m+2)y+3=0$, où $m$ est un réel, et la droite $d'\colon 2x+3y-5=0$. Pour quelle valeur de $m$ la droite $d_m$ est-elle parallèle à $d'$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
+    { title: r`Droite perpendiculaire passant par un point`, prompt: r`Soit $d$ la droite d'équation $3x-2y+5=0$ et $A(-1\,;\,4)$. La droite $\Delta$ passe par $A$ et est perpendiculaire à $d$. Donner l'expression réduite $y=\ldots$ de la droite $\Delta$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(-2*x+10)/3", variable: "x" }, difficulty: 4 },
+    { title: r`Analyser les affirmations sur une droite`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 2x-3y+4=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le vecteur $\vec{u}\binom{3}{2}$ est un vecteur directeur de $d$.`, r`La droite $4x-6y+1=0$ est strictement parallèle à $d$.`, r`La droite $3x+2y-1=0$ est perpendiculaire à $d$.`, r`Le point $A(1\,;\,1)$ appartient à $d$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Aire d'un triangle dans un repère orthonormé`, prompt: r`Dans un repère orthonormé, on donne $A(-2\,;\,1)$, $B(1\,;\,3)$ et $C(3\,;\,0)$. Montrer que le triangle $ABC$ est rectangle en $B$, puis calculer son aire en unité d'aire.`, type: "numeric", answer: { type: "numeric", value: 6.5 }, difficulty: 4 },
+    { title: r`Paramètre pour des droites perpendiculaires`, prompt: r`Pour quelle valeur du réel $m$ les droites $d_m\colon (m-1)x-2y+1=0$ et $d'_m\colon 3x+(m+1)y-4=0$ sont-elles perpendiculaires ?`, type: "qcm", options: [r`$m=5$`, r`$m=\dfrac{1}{5}$`, r`$m=-5$`, r`$m=1$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Paramètre rendant deux droites confondues`, prompt: r`Pour tout réel $m$, on considère la droite $d_m\colon (m-1)x+(2m+1)y-3=0$ et la droite $\Delta\colon 2x-y+5=0$. Il existe une unique valeur de $m$ pour laquelle $d_m$ et $\Delta$ sont parallèles. Déterminer cette valeur de $m$ et la position relative des deux droites dans ce cas.`, type: "qcm", options: [r`$m=\dfrac{1}{5}$ et les droites sont confondues`, r`$m=-\dfrac{1}{5}$ et les droites sont confondues`, r`$m=-\dfrac{1}{5}$ et les droites sont strictement parallèles`, r`$m=5$ et les droites sont strictement parallèles`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Projeté orthogonal d'un point sur une droite`, prompt: r`Dans un repère orthonormé, on considère la droite $d\colon 2x-3y+1=0$ et le point $A(5\,;\,-5)$. Soit $H$ le projeté orthogonal de $A$ sur $d$ : c'est le point d'intersection de $d$ avec la droite $\Delta$ passant par $A$ et perpendiculaire à $d$. Calculer $x_H+y_H$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Orthocentre d'un triangle`, prompt: r`Dans un repère orthonormé, on considère le triangle $ABC$ avec $A(2\,;\,6)$, $B(-3\,;\,1)$ et $C(5\,;\,1)$.
+1. Justifier que la hauteur issue de $A$ est la droite d'équation $x=2$.
+2. Déterminer une équation cartésienne de la hauteur issue de $B$.
+3. En déduire les coordonnées de l'orthocentre $H$, point de concours des hauteurs, puis répondre par l'ordonnée de $H$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
+    { title: r`Famille de droites, point fixe et orthogonalité`, prompt: r`Dans un repère orthonormé, on considère les droites $d_1\colon 2x-y=0$, $d_2\colon x+2y-5=0$ et, pour tout réel $m$, la droite $\Delta_m\colon (m+1)x+(m-1)y-2m=0$.
+1. Justifier que $d_1$ et $d_2$ sont perpendiculaires.
+2. Calculer les coordonnées de leur point d'intersection $I$.
+3. Montrer que toutes les droites $\Delta_m$ passent par un point fixe $F$.
+4. Pour quelle valeur de $m$ la droite $\Delta_m$ est-elle perpendiculaire à $d_1$ ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 6 },
+  ],
   "1re-geometrie-reperee-p2-s0": [
     { title: r`Caractériser le projeté orthogonal`, prompt: r`Soit $d$ une droite du plan, $\vec{u}$ un vecteur directeur de $d$ et $M$ un point quelconque. Le projeté orthogonal $H$ de $M$ sur $d$ est l'unique point vérifiant :`, type: "qcm", options: [r`$H \in d$ et $\overrightarrow{MH} \cdot \vec{u} = 0$`, r`$H \in d$ et $\overrightarrow{MH} = \vec{u}$`, r`$H \in d$ et $\overrightarrow{MH} \cdot \vec{u} = 1$`, r`$\overrightarrow{MH} \cdot \vec{u} = 0$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Un point situé sur la droite`, prompt: r`Soit $d$ la droite d'équation $2x - y - 1 = 0$ et $M$ le point de coordonnées $(2\,;\,3)$. On note $H$ le projeté orthogonal de $M$ sur $d$. Quelle est l'ordonnée de $H$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
@@ -334,6 +363,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Parabole de foyer F(-1 ; 2) et de directrice l'axe des abscisses`, prompt: r`Déterminer l'équation de la parabole formée des points $M(x\,;\,y)$ tels que $MF=d(M,\mathcal{D})$, où $F(-1\,;\,2)$ et $\mathcal{D}$ est la droite d'équation $y=0$. Donner l'expression de $y$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(x+1)^2/4+1" }, difficulty: 6 },
     { title: r`Synthèse : points et distances sur la parabole y = x²/4`, prompt: r`Soit $F(0\,;\,1)$ et $\mathcal{D}$ la droite d'équation $y=-1$. On note $\mathcal{P}$ l'ensemble des points $M$ tels que $MF=d(M,\mathcal{D})$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\mathcal{P}$ a pour équation $y=\dfrac{x^2}{4}$.`, r`Le point $A(2\,;\,1)$ appartient à $\mathcal{P}$ et $AF=2$.`, r`Le point $K(4\,;\,5)$ appartient à $\mathcal{P}$.`, r`Le point $L\left(-3\,;\,\dfrac{9}{4}\right)$ appartient à $\mathcal{P}$ et sa distance à $\mathcal{D}$ vaut $\dfrac{5}{4}$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
   ],
+  "1re-geometrie-reperee-p4-s3": [
+    { title: r`Nombre de points d'intersection d'un cercle et d'une droite`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ d'équation $x^2+y^2=25$ et la droite $d$ d'équation $3x+4y-15=0$. Combien de points d'intersection le cercle $\mathcal{C}$ et la droite $d$ ont-ils en commun ?`, type: "qcm", options: [r`Deux points`, r`Un seul point`, r`Aucun point`, r`Une infinité de points`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Distance d'un point à une droite`, prompt: r`Dans le plan muni d'un repère orthonormé, on considère le point $O(0\,;\,0)$ et la droite $d$ d'équation $4x-3y+10=0$. Quelle est la distance du point $O$ à la droite $d$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Intersections d'une parabole et d'une droite`, prompt: r`On considère la parabole $\mathcal{P}$ d'équation $y=x^2$ et la droite $d$ d'équation $y=-x-1$. Indiquer le nombre de points d'intersection de $\mathcal{P}$ et $d$ en répondant par « aucun », « un » ou « deux ».`, type: "short", answer: { type: "short", accepted: ["aucun"] }, difficulty: 1 },
+    { title: r`Discriminant pour l'intersection d'une parabole et d'une droite`, prompt: r`On considère la parabole $\mathcal{P}$ d'équation $y=x^2$ et la droite $d$ d'équation $y=mx+p$, où $m$ et $p$ sont deux réels. En remplaçant $y$ par $x^2$, on obtient l'équation $x^2-mx-p=0$. Quel est le discriminant $\Delta$ de cette équation ?`, type: "qcm", options: [r`$\Delta = m^2-4p$`, r`$\Delta = m^2+4p$`, r`$\Delta = m^2+p$`, r`$\Delta = -m^2+4p$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Abscisse d'un point d'intersection d'un cercle et d'une droite`, prompt: r`Dans un repère orthonormé, le cercle $\mathcal{C}$ a pour équation $x^2+y^2=13$ et la droite $d$ a pour équation $y=x-1$. La droite $d$ coupe $\mathcal{C}$ en deux points. Quelle est la plus grande abscisse de ces points ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Position d'une droite par rapport à un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ de centre $\Omega(2\,;\,1)$ et de rayon $4$, et la droite $d$ d'équation $3x+4y-10=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La droite $d$ passe par le centre $\Omega$.`, r`La droite $d$ est tangente au cercle $\mathcal{C}$.`, r`La droite $d$ coupe le cercle $\mathcal{C}$ en deux points.`, r`La droite $d$ et le cercle $\mathcal{C}$ n'ont aucun point commun.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Plus grande ordonnée d'un point d'intersection`, prompt: r`On considère la parabole $\mathcal{P}$ d'équation $y=x^2$ et la droite $d$ d'équation $y=4x+5$. La droite $d$ coupe $\mathcal{P}$ en deux points. Quelle est la plus grande ordonnée de ces points ?`, type: "numeric", answer: { type: "numeric", value: 25 }, difficulty: 2 },
+    { title: r`Équation obtenue en substituant une droite dans un cercle`, prompt: r`On considère le cercle $\mathcal{C}$ d'équation $x^2+y^2=25$ et la droite $d$ d'équation $y=2x-5$. En substituant $y=2x-5$ dans l'équation du cercle, on obtient une équation du second degré en $x$. Donner cette équation développée et réduite.`, type: "expression", answer: { type: "expression", expected: "5*x^2-20*x", variable: "x" }, difficulty: 2 },
+    { title: r`Point de contact d'une tangente à un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ d'équation $x^2+y^2=100$ et la droite $d$ d'équation $6x+8y-100=0$. La droite $d$ est tangente à $\mathcal{C}$. Quel est le point de contact ?`, type: "qcm", options: [r`$(8\,;\,6)$`, r`$(-6\,;\,8)$`, r`$(6\,;\,8)$`, r`$(10\,;\,0)$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Centre, rayon et position d'une droite`, prompt: r`Dans un repère orthonormé, le cercle $\mathcal{C}$ a pour équation $x^2+y^2-4x+2y-20=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le centre du cercle est $\Omega(2\,;\,-1)$.`, r`Le rayon du cercle est $5$.`, r`Le rayon du cercle est $25$.`, r`La droite d'équation $3x+4y-10=0$ est tangente au cercle.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Équation réduite après substitution dans un cercle`, prompt: r`On considère le cercle $\mathcal{C}$ d'équation $x^2+y^2=20$ et la droite $d$ d'équation $y=x+2$. En substituant $y=x+2$ dans l'équation du cercle, on obtient une équation du second degré en $x$. Après avoir divisé les deux membres par $2$, donner l'équation obtenue sous la forme développée et réduite $x^2+bx+c=0$.`, type: "expression", answer: { type: "expression", expected: "x^2+2*x-8", variable: "x" }, difficulty: 3 },
+    { title: r`Paramètre pour une droite tangente à un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ de centre $\Omega(1\,;\,2)$ et de rayon $3$, ainsi que la droite $d_a$ d'équation $3x+4y+a=0$, où $a$ est un réel. La droite $d_a$ est tangente à $\mathcal{C}$ pour deux valeurs de $a$. Quelle est la plus petite de ces valeurs ?`, type: "numeric", answer: { type: "numeric", value: -26 }, difficulty: 3 },
+    { title: r`Points d'intersection d'un diamètre et d'un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ de centre $\Omega(3\,;\,4)$ et de rayon $5$, et la droite $d$ d'équation $4x+3y-24=0$. La droite $d$ coupe $\mathcal{C}$ en deux points. Quels sont ces deux points ?`, type: "qcm", options: [r`$(0\,;\,6)$ et $(8\,;\,0)$`, r`$(-6\,;\,0)$ et $(0\,;\,8)$`, r`$(3\,;\,4)$ et $(6\,;\,8)$`, r`$(0\,;\,8)$ et $(6\,;\,0)$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Longueur d'une corde d'un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ d'équation $x^2+y^2=25$ et la droite $d$ d'équation $3x+4y-15=0$. La droite $d$ coupe le cercle en deux points $A$ et $B$. Quelle est la longueur du segment $[AB]$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
+    { title: r`Famille de droites passant par un point du cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ d'équation $x^2+y^2=25$. Pour tout réel $m$, on note $d_m$ la droite d'équation $y=mx+5$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $m$, $d_m$ passe par $(0\,;\,5)\in\mathcal{C}$.`, r`Pour $m=0$, $d_m$ est tangente à $\mathcal{C}$.`, r`Pour tout $m\neq 0$, $d_m$ coupe $\mathcal{C}$ en deux points.`, r`Il existe $m$ tel que $d_m$ et $\mathcal{C}$ n'aient aucun point commun.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Point de contact d'une tangente de pente 1`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ d'équation $x^2+y^2=8$. La droite $d_k$ d'équation $y=x+k$ est tangente à $\mathcal{C}$ pour deux valeurs de $k$. Pour la plus grande de ces valeurs, quel est le point de contact ?`, type: "qcm", options: [r`$(2\,;\,-2)$`, r`$(-2\,;\,2)$`, r`$(2\,;\,2)$`, r`$(-2\,;\,-2)$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Intersections d'un cercle et d'une droite paramétrée`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ d'équation $x^2+y^2=25$ et la droite $d_m$ d'équation $y=x+m$, où $m$ est un réel. Pour quelles valeurs de $m$ la droite $d_m$ et le cercle $\mathcal{C}$ ont-ils au moins un point commun ? Quelle est la plus grande valeur entière de $m$ qui convient ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 5 },
+    { title: r`Tangentes issues d'un point extérieur à une parabole`, prompt: r`On considère la parabole $\mathcal{P}$ d'équation $y=x^2$ et le point $A(3\,;\,5)$. Une droite $\Delta$ passant par $A$ a pour coefficient directeur $m$ et pour équation $y=m(x-3)+5$. Exprimer que $\Delta$ est tangente à $\mathcal{P}$ par la nullité de son discriminant, puis donner la somme des valeurs possibles de $m$.`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 5 },
+    { title: r`Étude d'une tangente et de sa parallèle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ de centre $\Omega(1\,;\,2)$ et de rayon $5$, le point $A(4\,;\,6)$ et la droite $d$ d'équation $3x+4y-36=0$. 1. Montrer que $A$ appartient à $\mathcal{C}$ et que $d$ est tangente à $\mathcal{C}$ en $A$. 2. La droite $d'$ d'équation $3x+4y+c=0$ est l'autre tangente à $\mathcal{C}$ parallèle à $d$. Déterminer $c$.`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 6 },
+    { title: r`Position d'une famille de droites par rapport à un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}$ d'équation $x^2+y^2=25$. Pour tout réel $m$, on note $d_m$ la droite d'équation $y=2x+m$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La droite $d_0$ coupe $\mathcal{C}$ en deux points.`, r`La droite $d_5$ est tangente à $\mathcal{C}$.`, r`La droite $d_{12}$ n'a aucun point commun avec $\mathcal{C}$.`, r`La droite $d_{5\sqrt{5}}$ est tangente à $\mathcal{C}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+  ],
   "1re-geometrie-reperee-p4-s4": [
     { title: r`Points équidistants de deux points`, prompt: r`Dans le plan muni d'un repère orthonormé, on considère $A(-1\,;\,2)$ et $B(3\,;\,4)$. L'ensemble des points $M$ tels que $MA=MB$ est :`, type: "qcm", options: [r`le cercle de diamètre $[AB]$`, r`la médiatrice du segment $[AB]$`, r`la droite $(AB)$`, r`la parabole de foyer $A$ et de directrice $(AB)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Rayon du cercle défini par $MA^2+MB^2=26$`, prompt: r`Dans un repère orthonormé, on considère $A(0\,;\,0)$ et $B(6\,;\,0)$. L'ensemble des points $M$ tels que $MA^2+MB^2=26$ est un cercle de centre le milieu $I$ de $[AB]$. Quel est le rayon de ce cercle ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
@@ -427,6 +478,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Abscisse du point de rebroussement d'un trajet minimal`, prompt: r`Un câble relie le point $A(0\,;\,2)$ à un point $M(x\,;\,0)$ de l'axe des abscisses, puis ce point $M$ au point $B(6\,;\,6)$. Pour quelle valeur de $x$ la longueur totale $MA+MB$ est-elle minimale ?`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 6 },
     { title: r`Longueur minimale d'un trajet en deux étapes`, prompt: r`Soient $A(0\,;\,1)$ et $B(6\,;\,3)$. Pour $M$ décrivant l'axe des abscisses, quelle est la valeur minimale de la longueur $MA+MB$ ?`, type: "qcm", options: [r`$2\sqrt{10}$`, r`$2\sqrt{13}$`, r`$8$`, r`$4\sqrt{3}$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
   ],
+  "1re-geometrie-reperee-p5-s3": [
+    { title: r`Distance minimale d'un point mobile sur un axe`, prompt: r`Dans un repère orthonormé, on donne $A(0\,;\,3)$ et, pour tout réel $t$, le point $M(t\,;\,0)$. Quelle est la valeur minimale de la distance $AM$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Reconnaître un cercle par son équation`, prompt: r`Dans un repère orthonormé, l'ensemble des points $M(x\,;\,y)$ tels que $(x-2)^2+(y+1)^2=9$ est :`, type: "qcm", options: [r`le cercle de centre $(-2\,;\,1)$ et de rayon $3$`, r`le cercle de centre $(2\,;\,-1)$ et de rayon $9$`, r`le cercle de centre $(2\,;\,-1)$ et de rayon $3$`, r`la droite passant par le point de coordonnées $(2\,;\,-1)$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Carré d'une distance en fonction du paramètre`, prompt: r`Dans un repère orthonormé, on pose $B(1\,;\,0)$ et $M(t\,;\,2t)$ où $t$ est un réel. Exprimer $MB^2$ en fonction de $t$, sous forme développée.`, type: "expression", answer: { type: "expression", expected: "5*t^2-2*t+1", variable: "t" }, difficulty: 1 },
+    { title: r`Comparer une distance à 3 en élevant au carré`, prompt: r`Vrai ou faux : pour savoir si la distance $AM$ dépasse $3$, il suffit de savoir si $AM^2$ dépasse $9$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Minimum du carré d'une distance entre deux points mobiles`, prompt: r`Dans un repère orthonormé, on considère $M(t\,;\,0)$ et $N(3\,;\,t+1)$ pour $t \in \mathbb{R}$. Quelle est la valeur minimale de $MN^2$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 2 },
+    { title: r`Méthode de résolution d'un problème de distance minimale`, prompt: r`Pour déterminer la distance minimale entre un point mobile $M$ et un point fixe $A$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Paramétrer $M$ par un réel $t$.`, r`Étudier le trinôme $AM^2$ plutôt que $AM$.`, r`Accepter la valeur de $t$ qui annule la dérivée sans vérifier l'intervalle.`, r`Élever au carré sans vérifier les signes.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Carré de la distance à l'origine d'un point d'une droite`, prompt: r`Dans un repère orthonormé, $M$ est le point de la droite d'équation $y=2-x$ d'abscisse $t$. Exprimer $OM^2$ en fonction de $t$, sous forme développée.`, type: "expression", answer: { type: "expression", expected: "2*t^2-4*t+4", variable: "t" }, difficulty: 2 },
+    { title: r`Identifier l'ensemble des points équidistants de deux points`, prompt: r`Dans un repère orthonormé, on donne $A(1\,;\,2)$ et $B(3\,;\,4)$. L'ensemble des points $M(x\,;\,y)$ tels que $MA = MB$ est :`, type: "qcm", options: [r`la droite d'équation $x+y-5=0$`, r`le cercle de diamètre $[AB]$`, r`la droite d'équation $x+y+5=0$`, r`le milieu du segment $[AB]$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Minimum d'une distance avec contrainte de carré`, prompt: r`Dans un repère orthonormé, on donne $O(0\,;\,0)$ et, pour tout réel $t$, le point $M(t^2+1\,;\,2)$. Quelle est la valeur minimale du carré de la distance $OM$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Un minimum atteint hors de l'intervalle autorisé`, prompt: r`Vrai ou faux : le minimum sur $\mathbb{R}$ de la fonction $f(t) = 2t^4 + 8t^2 + 1$ est atteint pour $t = -2$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Distance de l'origine à une droite dépendant d'un paramètre`, prompt: r`Pour tout réel $m$, on note $d_m$ la droite d'équation $mx-y+3m=0$. La distance de $O$ à $d_m$ est $D(m) = \dfrac{3\lvert m\rvert}{\sqrt{m^2+1}}$. Que peut-on dire de cette distance quand $m$ décrit $\mathbb{R}$ ?`, type: "qcm", options: [r`Elle admet un maximum égal à $3$, atteint pour $m = 3$.`, r`Elle reste strictement inférieure à $3$ et s'en approche d'aussi près que l'on veut quand $\lvert m\rvert$ devient grand.`, r`Elle est constante égale à $3$ pour tout réel $m$ non nul.`, r`Elle admet un maximum égal à $3$, atteint lorsque $m$ tend vers l'infini.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Pièges de la mise au carré et cas dégénéré`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $b=0$, l'équation $(x-a)^2 = 2b(y-b/2)$ décrit encore une parabole.`, r`Élever au carré des quantités de signes inconnus peut créer des solutions parasites.`, r`Pour $b \neq 0$, $(x-a)^2 = 2b(y-b/2)$ équivaut à $MF = \lvert y \rvert$ avec $F(a\,;\,b)$.`, r`Un minimum peut être atteint à une borne de l'intervalle sans que la dérivée s'y annule.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 3 },
+    { title: r`Distance minimale d'un point d'une droite à un point fixe`, prompt: r`Dans un repère orthonormé, on donne $A(2\,;\,1)$ et $\Delta$ la droite d'équation $y = x$. Pour tout réel $t$, le point $M(t\,;\,t)$ appartient à $\Delta$. Quelle est la valeur minimale de $AM^2$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 4 },
+    { title: r`Lieu des points équidistants d'un foyer et de l'axe des abscisses`, prompt: r`Dans un repère orthonormé, on donne $F(1\,;\,2)$. Soit $\mathcal{E}$ l'ensemble des points $M(x\,;\,y)$ tels que $MF = \lvert y \rvert$. Montrer que $\mathcal{E}$ a pour équation $(x-1)^2 = 4(y-1)$, puis exprimer $y$ en fonction de $x$, sous forme développée.`, type: "expression", answer: { type: "expression", expected: "x^2/4-x/2+5/4", variable: "x" }, difficulty: 4 },
+    { title: r`Minimum d'une fonction bicarrée`, prompt: r`Pour tout réel $t$, on pose $f(t) = (t^2-3)^2 + (t^2-1)^2$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Le minimum de $f$ sur $\mathbb{R}$ vaut $2$ et est atteint pour $t = \sqrt{2}$ seulement.`, r`Le minimum de $f$ sur $\mathbb{R}$ vaut $2$ et est atteint pour $t = \sqrt{2}$ ou $t = -\sqrt{2}$.`, r`Le minimum de $f$ sur $\mathbb{R}$ vaut $10$ et est atteint pour $t = 0$.`, r`La fonction $f$ n'admet pas de minimum sur $\mathbb{R}$.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Étude d'un trinôme sur un intervalle contraint`, prompt: r`Soit $g$ la fonction définie sur $[0\,;\,+\infty[$ par $g(X) = X^2+2X-3$. Pour tout réel $t$, on pose $h(t) = g(t^2)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le minimum de $g$ sur $[0\,;\,+\infty[$ est $-4$.`, r`Le minimum de $g$ sur $[0\,;\,+\infty[$ est $-3$, atteint en $X=0$.`, r`La fonction $g$ est croissante sur $[0\,;\,+\infty[$.`, r`Le minimum de $h$ sur $\mathbb{R}$ est $-4$, atteint pour $t=-1$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
+    { title: r`Distance minimale d'un point de la parabole à un point fixe`, prompt: r`Dans un repère orthonormé, on donne $A(0\,;\,1)$ et, pour tout réel $t$, le point $M(t\,;\,t^2)$ de la parabole d'équation $y = x^2$. Quelle est la valeur minimale de $AM^2$ et pour quelle(s) valeur(s) de $t$ est-elle atteinte ?`, type: "qcm", options: [r`$1$, atteint pour $t = 0$`, r`$\dfrac{1}{2}$, atteint pour $t = \dfrac{1}{2}$`, r`$0$, atteint pour $t = 1$`, r`$\dfrac{3}{4}$, atteint pour $t = \dfrac{1}{\sqrt{2}}$ et $t = -\dfrac{1}{\sqrt{2}}$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Minimum de la somme de deux carrés de distances`, prompt: r`Dans un repère orthonormé, on donne $A(0\,;\,2)$, $B(4\,;\,0)$ et, pour tout réel $t$, le point $M(t\,;\,t)$. Quelle est la valeur minimale de $MA^2 + MB^2$ ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 5 },
+    { title: r`Longueur minimale d'un segment joignant l'origine à l'hypoténuse`, prompt: r`Dans un repère orthonormé, on considère les points $O(0\,;\,0)$, $B(3\,;\,0)$ et $C(0\,;\,4)$. Pour tout réel $t \in [0\,;\,1]$, on pose $M(3-3t\,;\,4t)$, de sorte que $M$ décrit le segment $[BC]$. Quelle est la valeur minimale de la longueur $OM$ ?`, type: "numeric", answer: { type: "numeric", value: 2.4 }, difficulty: 6 },
+    { title: r`Maximum de la distance de l'origine à une famille de droites`, prompt: r`Pour tout réel $m$, on note $d_m$ la droite d'équation $mx-y+2m+1=0$. La distance de $O$ à $d_m$ est $D(m) = \dfrac{\lvert 2m+1\rvert}{\sqrt{m^2+1}}$. Que peut-on dire de la fonction $D$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`Elle admet un maximum égal à $\sqrt{5}$, atteint pour $m = 2$.`, r`Elle admet un maximum égal à $5$, atteint pour $m = 2$.`, r`Elle est majorée par $2$, borne jamais atteinte.`, r`Elle admet un maximum égal à $\sqrt{5}$, atteint pour $m = -\dfrac{1}{2}$.`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
   "1re-geometrie-reperee-p6-s0": [
     { title: r`Vecteur normal d'une droite par ses coefficients`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour équation cartésienne $3x-2y+5=0$. Quel vecteur est un vecteur normal à $d$ ?`, type: "qcm", options: [r`$\binom{-2}{3}$`, r`$\binom{3}{-2}$`, r`$\binom{2}{3}$`, r`$\binom{-3}{2}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Coordonnée d'un vecteur directeur`, prompt: r`Dans un repère orthonormé, la droite $d$ a pour équation cartésienne $5x-2y+1=0$. Le vecteur $\vec{u}\binom{2}{k}$ est un vecteur directeur de $d$. Déterminer $k$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
@@ -470,6 +543,50 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Trois droites concourantes`, prompt: r`Dans un repère orthonormé, on considère les droites $d_1\colon x+y-2=0$, $d_2\colon 2x-y+1=0$ et $d_3\colon mx+3y-4=0$, où $m$ est un réel. Les trois droites sont concourantes en un même point. Calculer $m$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 5 },
     { title: r`Carré et distance entre côtés opposés`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,1)$, $B(5\,;\,2)$, $C(4\,;\,6)$ et $D(0\,;\,5)$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$(AB)$ et $(CD)$ sont parallèles.`, r`$(AB)$ et $(BC)$ sont perpendiculaires.`, r`La distance entre $(AB)$ et $(CD)$ vaut $17$.`, r`$ABCD$ est un rectangle non carré.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
     { title: r`Synthèse sur trois droites`, prompt: r`Dans un repère orthonormé, on considère les droites $d\colon 2x-3y+1=0$, $d'\colon 4x-6y+9=0$ et $\Delta\colon 3x+2y-5=0$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`Les droites $d$ et $d'$ sont perpendiculaires.`, r`Les droites $d$ et $d'$ sont confondues.`, r`La distance entre $d$ et $d'$ est égale à $\dfrac{4\sqrt{13}}{13}$.`, r`$\Delta$ est perpendiculaire à $d$ et à $d'$.`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+  ],
+  "1re-geometrie-reperee-p6-s2": [
+    { title: r`Projeté orthogonal sur une droite horizontale`, prompt: r`Dans un repère orthonormé du plan, on considère le point $M(5\,;\,-2)$ et la droite $d$ d'équation $y=3$. Soit $H$ le projeté orthogonal de $M$ sur $d$. Quelle est la distance $MH$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Projeté orthogonal sur une droite verticale`, prompt: r`Dans un repère orthonormé, on considère le point $M(2\,;\,1)$ et la droite $d$ d'équation $x=4$. Quelles sont les coordonnées du projeté orthogonal $H$ de $M$ sur $d$ ?`, type: "qcm", options: [r`$(2\,;\,4)$`, r`$(4\,;\,1)$`, r`$(4\,;\,2)$`, r`$(1\,;\,4)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Paramètre t du projeté orthogonal`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $3x+4y-5=0$, de vecteur normal $\vec{n}(3\,;\,4)$, et le point $M(1\,;\,2)$. Le projeté orthogonal $H$ de $M$ sur $d$ s'écrit $H=M+t\vec{n}$. Quelle est la valeur de $t$ ?`, type: "numeric", answer: { type: "numeric", value: -0.24 }, difficulty: 1 },
+    { title: r`Point de la droite le plus proche`, prompt: r`Dans un repère orthonormé, $M$ est un point et $d$ une droite. Vrai ou faux : le projeté orthogonal de $M$ sur $d$ est le point de $d$ le plus proche de $M$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Abscisse du projeté orthogonal par la formule`, prompt: r`Dans un repère orthonormé, on considère le point $M(-1\,;\,4)$ et la droite $d$ d'équation $2x-y+3=0$. Soit $H$ le projeté orthogonal de $M$ sur $d$. Quelle est l'abscisse de $H$ ?`, type: "numeric", answer: { type: "numeric", value: 0.2 }, difficulty: 2 },
+    { title: r`Coordonnées du projeté orthogonal`, prompt: r`Dans un repère orthonormé, on considère le point $M(3\,;\,1)$ et la droite $d$ d'équation $x+2y-4=0$. Quelles sont les coordonnées du projeté orthogonal $H$ de $M$ sur $d$ ?`, type: "qcm", options: [r`$\left(\dfrac{14}{5}\,;\,\dfrac{3}{5}\right)$`, r`$\left(\dfrac{16}{5}\,;\,\dfrac{7}{5}\right)$`, r`$\left(\dfrac{13}{5}\,;\,\dfrac{4}{5}\right)$`, r`$(4\,;\,3)$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Abscisse du projeté d'un point mobile de l'axe des abscisses`, prompt: r`Pour tout réel $m$, on considère le point $M(m\,;\,0)$ et $H$ son projeté orthogonal sur la droite $d$ d'équation $x+y-2=0$. L'abscisse de $H$ est une fonction affine de $m$. Donner son expression en fonction de $m$, en utilisant la lettre $x$ comme variable.`, type: "expression", answer: { type: "expression", expected: "x/2+1", variable: "x" }, difficulty: 2 },
+    { title: r`Équation de la perpendiculaire passant par un point`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $2x-3y+5=0$ et le point $M(-1\,;\,4)$. La droite $\Delta$ perpendiculaire à $d$ passant par $M$ admet une équation de la forme $3x+2y+c=0$. Quelle est la valeur de $c$ ?`, type: "numeric", answer: { type: "numeric", value: -5 }, difficulty: 2 },
+    { title: r`Analyser un projeté orthogonal`, prompt: r`Dans un repère orthonormé, on considère le point $M(2\,;\,-1)$ et la droite $d$ d'équation $x+y-3=0$. Soit $H$ le projeté orthogonal de $M$ sur $d$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$H(3\,;\,0)$`, r`$\overrightarrow{MH}(1\,;\,1)$`, r`$MH = 2$`, r`La droite $(MH)$ a pour équation $x-y-3=0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Distance d'un point à une droite`, prompt: r`Dans un repère orthonormé, on considère le point $M(0\,;\,3)$ et la droite $d$ d'équation $4x-3y+1=0$. Soit $H$ le projeté orthogonal de $M$ sur $d$. Quelle est la distance $MH$ ?`, type: "qcm", options: [r`$\dfrac{8}{25}$`, r`$\dfrac{8}{7}$`, r`$\dfrac{8}{5}$`, r`$\dfrac{24}{5}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Projeté orthogonal sur une droite donnée sous forme réduite`, prompt: r`Dans un repère orthonormé, on considère le point $M(-2\,;\,5)$ et la droite $d$ d'équation $y=2x+1$. Soit $H$ le projeté orthogonal de $M$ sur $d$. Quelle est l'ordonnée de $H$ ?`, type: "numeric", answer: { type: "numeric", value: 3.4 }, difficulty: 3 },
+    { title: r`Reconnaître les coordonnées du projeté orthogonal`, prompt: r`Dans un repère orthonormé, on considère le point $M(4\,;\,1)$ et la droite $d$ d'équation $x-2y+3=0$. Quelles sont les coordonnées du projeté orthogonal $H$ de $M$ sur $d$ ?`, type: "qcm", options: [r`$(5\,;\,-1)$`, r`$\left(\dfrac{21}{5}\,;\,\dfrac{3}{5}\right)$`, r`$(3\,;\,3)$`, r`$(3\,;\,-1)$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Un projeté orthogonal indépendant du paramètre`, prompt: r`Pour tout réel $m$, on pose $M_m(m\,;\,2m)$ et on note $H_m$ le projeté orthogonal de $M_m$ sur la droite $d$ d'équation $x+2y-10=0$. Le point $H_m$ ne dépend pas de $m$. Quel est ce point ?`, type: "qcm", options: [r`$(2\,;\,4)$`, r`$(4\,;\,2)$`, r`$(0\,;\,5)$`, r`$(5\,;\,0)$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Distance minimale à l'origine`, prompt: r`Dans un repère orthonormé, $d$ est la droite d'équation $y=x+1$. Pour tout réel $t$, $M_t$ est le point de $d$ d'abscisse $t$. La distance $OM_t$ est minimale lorsque $t$ vaut :`, type: "qcm", options: [r`$-1$`, r`$0$`, r`$\dfrac{1}{2}$`, r`$-\dfrac{1}{2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Retrouver l'ordonnée pour un projeté imposé`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $x-2y+1=0$ et le point $M(3\,;\,m)$, où $m$ est un réel. On veut que le point $H(1\,;\,1)$ soit le projeté orthogonal de $M$ sur $d$. Quelle est la valeur de $m$ ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 4 },
+    { title: r`Ordonnée du projeté orthogonal d'un point mobile`, prompt: r`Pour tout réel $m$, on considère le point $M_m(m\,;\,-m)$ et $H_m$ son projeté orthogonal sur la droite $d$ d'équation $x-2y+3=0$. L'ordonnée de $H_m$ est une fonction affine de $m$. Donner son expression en utilisant la lettre $x$ comme variable.`, type: "expression", answer: { type: "expression", expected: "(x+6)/5", variable: "x" }, difficulty: 4 },
+    { title: r`Distance minimale d'un point à une droite`, prompt: r`Dans un repère orthonormé, on considère le point $A(1\,;\,-2)$ et la droite $d$ d'équation $3x+4y-10=0$. Soit $M$ un point quelconque de $d$. Quelle est la valeur minimale de $AM^2$ ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 5 },
+    { title: r`Minimiser une somme de carrés de distances`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,2)$, $B(3\,;\,-2)$ et la droite $d$ d'équation $y=x+1$. Pour tout réel $t$, on note $M$ le point de $d$ d'abscisse $t$. Pour quelle valeur de $t$ la somme $MA^2+MB^2$ est-elle minimale ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 5 },
+    { title: r`Aire d'un triangle et projeté orthogonal`, prompt: r`Dans un repère orthonormé, on considère les points $A(-1\,;\,2)$, $B(3\,;\,4)$ et $C(2\,;\,-1)$. Soit $H$ le projeté orthogonal de $C$ sur la droite $(AB)$. 1. Déterminer une équation cartésienne de $(AB)$. 2. Calculer la distance $CH$. 3. En déduire l'aire du triangle $ABC$.`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 6 },
+    { title: r`Symétrique d'un point par rapport à une droite`, prompt: r`Dans un repère orthonormé, on considère la droite $d$ d'équation $x+y-4=0$ et le point $A(1\,;\,1)$. On note $H$ le projeté orthogonal de $A$ sur $d$, et $A'$ le point tel que $H$ soit le milieu du segment $[AA']$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$H(2\,;\,2)$`, r`$A'(2\,;\,2)$`, r`$AA' = 2\sqrt{2}$`, r`Pour tout point $N$ de $d$, $NA = NA'$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+  ],
+  "1re-geometrie-reperee-p6-s4": [
+    { title: r`Constante d'un cercle donné par son centre et son rayon`, prompt: r`Dans un repère orthonormé, le cercle $\mathcal{C}$ a pour centre $\Omega(2\,;\,-3)$ et pour rayon $4$. Son équation développée s'écrit $x^2+y^2+\alpha x+\beta y+\gamma=0$. Quelle est la valeur de $\gamma$ ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 1 },
+    { title: r`Reconnaître le centre et le rayon d'un cercle`, prompt: r`Dans un repère orthonormé, l'ensemble d'équation $x^2+y^2-6x+4y-12=0$ est un cercle. Quels sont son centre et son rayon ?`, type: "qcm", options: [r`$\Omega(-3\,;\,2)$ et $r=5$`, r`$\Omega(3\,;\,-2)$ et $r=5$`, r`$\Omega(3\,;\,-2)$ et $r=25$`, r`$\Omega(-3\,;\,2)$ et $r=25$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Nature d'un ensemble du second degré`, prompt: r`Dans un repère orthonormé, on considère l'ensemble $\mathcal{E}$ d'équation $x^2+y^2+2x-4y+5=0$. Cet ensemble est-il un cercle, un point ou l'ensemble vide ? Répondre par « cercle », « point » ou « vide ».`, type: "short", answer: { type: "short", accepted: ["point"] }, difficulty: 1 },
+    { title: r`Constante de la médiatrice d'un segment`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,2)$ et $B(4\,;\,6)$. La médiatrice de $[AB]$ a pour équation $6x+8y+c=0$. Quelle est la valeur de $c$ ?`, type: "numeric", answer: { type: "numeric", value: -47 }, difficulty: 1 },
+    { title: r`Nombre de points d'intersection d'une droite et d'un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}\colon x^2+y^2-4x+2y-20=0$ et la droite $d\colon 3x+4y-10=0$. Combien de points la droite $d$ et le cercle $\mathcal{C}$ ont-ils en commun ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Affirmations sur un cercle et deux droites`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}\colon x^2+y^2-2x+6y-6=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\mathcal{C}$ a pour centre $\Omega(1\,;\,-3)$ et pour rayon $4$.`, r`Le point $O(0\,;\,0)$ appartient à $\mathcal{C}$.`, r`La droite d'équation $y=1$ coupe $\mathcal{C}$ en deux points.`, r`Le cercle $\mathcal{C}$ coupe l'axe des abscisses en deux points.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 2 },
+    { title: r`Équation réduite d'une médiatrice`, prompt: r`Dans un repère orthonormé, on considère les points $A(-1\,;\,3)$ et $B(3\,;\,1)$. La médiatrice de $[AB]$ a une équation réduite de la forme $y=mx+p$. Donner l'expression de $mx+p$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2*x", variable: "x" }, difficulty: 2 },
+    { title: r`Distance entre le foyer et la directrice d'une parabole`, prompt: r`Dans un repère orthonormé, la parabole $\mathcal{P}$ a pour équation $y=-\dfrac{1}{4}x^2$. On note $F$ son foyer et $\Delta$ sa directrice. Calculer la distance entre $F$ et $\Delta$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Paramètre pour obtenir un cercle de rayon donné`, prompt: r`Soit $m$ un réel strictement positif. On considère l'ensemble $\mathcal{E}_m$ d'équation $x^2+y^2-2mx+4y+4=0$. Pour quelle valeur de $m$ l'ensemble $\mathcal{E}_m$ est-il un cercle de rayon $3$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Tangence d'une droite à un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}\colon x^2+y^2-4x+6y+4=0$ et la droite $d_m\colon 3x+4y+m=0$, où $m$ est un réel. Pour quelles valeurs de $m$ la droite $d_m$ est-elle tangente à $\mathcal{C}$ ?`, type: "qcm", options: [r`$m=-9$ ou $m=21$`, r`$m=9$ ou $m=-21$`, r`$m=-9$ seulement`, r`$m=21$ seulement`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Cercle défini par une somme de carrés de distances`, prompt: r`Dans le plan, on considère deux points $A$ et $B$ tels que $AB=6$, et $I$ le milieu de $[AB]$. L'ensemble des points $M$ vérifiant $MA^2+MB^2=50$ est un cercle de centre $I$. Calculer son rayon.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
+    { title: r`Directrice d'une parabole passant par un point`, prompt: r`Dans un repère orthonormé, la parabole $\mathcal{P}$ a pour équation $y=ax^2$ avec $a\neq 0$ et passe par le point $A(2\,;\,3)$. Quelle est l'équation de sa directrice ?`, type: "qcm", options: [r`$y=\dfrac{1}{3}$`, r`$y=-3$`, r`$y=-\dfrac{1}{3}$`, r`$y=3$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Étude d'une famille d'ensembles du second degré`, prompt: r`Pour $m$ réel, on considère l'ensemble $\mathcal{E}_m$ d'équation $x^2+y^2+(m-1)x+2y+m+2=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\mathcal{E}_1$ est vide.`, r`$\mathcal{E}_0$ est un cercle de centre $\left(\dfrac{1}{2}\,;\,-1\right)$.`, r`$\mathcal{E}_7$ est un cercle de rayon $2$.`, r`$\mathcal{E}_m$ est un cercle pour tout réel $m\ge 7$.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 4 },
+    { title: r`Rayon d'une famille de cercles en fonction du paramètre`, prompt: r`Pour $m$ réel, on considère l'ensemble $\mathcal{E}_m$ d'équation $x^2+y^2-2mx+4y+m+4=0$. Pour $m<0$ ou $m>1$, $\mathcal{E}_m$ est un cercle. Donner l'expression de son rayon en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "sqrt(m^2-m)", variable: "m" }, difficulty: 4 },
+    { title: r`Rayon d'un cercle défini par une somme de carrés`, prompt: r`Dans un repère orthonormé, on considère les points $A(1\,;\,2)$ et $B(5\,;\,-4)$. L'ensemble des points $M$ tels que $MA^2+MB^2=76$ est un cercle. Calculer son rayon.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Position relative d'une droite et d'un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}\colon x^2+y^2-6x+2y-6=0$ et la droite $d\colon 4x+3y-7=0$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`La droite $d$ est tangente à $\mathcal{C}$.`, r`La droite $d$ ne coupe pas $\mathcal{C}$.`, r`La droite $d$ coupe $\mathcal{C}$ en deux points et $d(\Omega\,;\,d)=\dfrac{2}{5}$.`, r`La droite $d$ coupe $\mathcal{C}$ en deux points et $d(\Omega\,;\,d)=\dfrac{8}{5}$.`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Famille de cercles de rayon constant`, prompt: r`Pour $m$ réel, on considère l'ensemble $\mathcal{E}_m$ d'équation $x^2+y^2-2mx+4my+5m^2-5=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $m$, $\mathcal{E}_m$ est un cercle de rayon $\sqrt{5}$.`, r`Le centre de $\mathcal{E}_m$ décrit la droite $y=2x$.`, r`$\mathcal{E}_0$ passe par l'origine.`, r`$\mathcal{E}_m$ passe par $A(1\,;\,1)$ pour exactement deux valeurs de $m$.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 5 },
+    { title: r`Longueur d'une corde d'un cercle`, prompt: r`Dans un repère orthonormé, le cercle $\mathcal{C}$ a pour équation $x^2+y^2-2x+4y-20=0$. La droite $d\colon 3x+4y-10=0$ coupe $\mathcal{C}$ en deux points $P$ et $Q$. Calculer la longueur $PQ$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 5 },
+    { title: r`Synthèse : cercle, médiatrice et somme de carrés`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}\colon x^2+y^2-4x+2y-4=0$ et les points $A$ et $B$ d'intersection de $\mathcal{C}$ avec la droite $y=-1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\mathcal{C}$ a pour centre $(2\,;\,-1)$ et pour rayon $3$.`, r`La médiatrice de $[AB]$ a pour équation $x=2$.`, r`Pour tout $M\in\mathcal{C}$, $MA^2+MB^2=36$.`, r`La médiatrice de $[AB]$ a pour équation $y=-1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Position relative d'une droite à paramètre et d'un cercle`, prompt: r`Dans un repère orthonormé, on considère le cercle $\mathcal{C}\colon x^2+y^2-2x+4y-11=0$ et la droite $d_m\colon 3x-4y+m=0$, où $m$ est un réel. Pour quelles valeurs de $m$ la droite $d_m$ n'a-t-elle aucun point commun avec $\mathcal{C}$ ?`, type: "qcm", options: [r`$m\in\,]-31\,;\,9[$`, r`$m=-31$ ou $m=9$`, r`$m>9$ seulement`, r`$m<-31$ ou $m>9$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
   ],
 };
 
@@ -1959,6 +2076,243 @@ La valeur $m=5$ est bien différente de $2$, donc ce cas est valable.
 **Étape 4 — Point d'intersection.** $-\dfrac{2}{3}x+2=\dfrac{2}{3}x+1$ donne $\dfrac{4}{3}x=1$, soit $x=\dfrac{3}{4}$, puis $y=\dfrac{2}{3}\times\dfrac{3}{4}+1=\dfrac{1}{2}+1=\dfrac{3}{2}$ : D est vraie.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « $\vec{u}\binom{-3}{2}$ est un vecteur directeur de $(d)$. », la proposition C : « La droite $(d)$ coupe l'axe des ordonnées au point $B(0\,;\,2)$. » et la proposition D : « Les droites $(d)$ et $(d')$ se coupent au point $E\left(\dfrac{3}{4}\,;\,\dfrac{3}{2}\right)$. ».`,
+  ],
+  "1re-geometrie-reperee-p1-s3": [
+    r`**Étape 1 — Lire les coefficients.**
+Dans une équation $ax+by+c=0$, un vecteur normal est $\vec{n}\binom{a}{b}$. Ici $a=5$, $b=-2$ et $c=7$.
+
+**Étape 2 — Conclure et éliminer.**
+Le vecteur normal est donc $\binom{5}{-2}$ : la proposition A convient. C se trompe sur le signe de $b$ ; B et D ne sont pas colinéaires à $\binom{5}{-2}$.
+
+**Étape 3 — Contrôler.**
+Un vecteur directeur est $\binom{-b}{a}=\binom{2}{5}$ : c'est la proposition D, donc pas un vecteur normal.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\binom{5}{-2}$ ».`,
+    r`**Étape 1 — Tester le parallélisme.**
+Ici $a=2$, $b=3$, $a'=4$, $b'=6$, donc
+$$ab'-a'b=2\times 6-3\times 4=12-12=0.$$
+Les couples $(2\,;\,3)$ et $(4\,;\,6)$ sont proportionnels : $d$ et $d'$ sont parallèles.
+
+**Étape 2 — Distinguer les deux cas.**
+Les triples $(2\,;\,3\,;\,-1)$ et $(4\,;\,6\,;\,5)$ ne sont pas proportionnels, car $-1\times 2=-2\neq 5$. Les droites ne sont donc pas confondues.
+
+**Étape 3 — Vérifier.**
+Le point $(2\,;\,-1)$ vérifie $2\times 2+3\times(-1)-1=0$ mais $4\times 2+6\times(-1)+5=7\neq 0$ : il appartient à $d$ seulement.
+
+> **Conclusion.** Les droites $d$ et $d'$ sont « strictement parallèles ».`,
+    r`**Étape 1 — Traduire le parallélisme.**
+Les vecteurs normaux sont $\vec{n}\binom{3}{-2}$ et $\vec{n}'\binom{m}{4}$. Les droites sont parallèles si et seulement si
+$$ab'-a'b=3\times 4-(-2)\times m=12+2m=0.$$
+
+**Étape 2 — Résoudre l'équation.**
+$12+2m=0$ équivaut à $2m=-12$, soit $m=-6$.
+
+**Étape 3 — Vérifier.**
+Pour $m=-6$, $d'$ a pour équation $-6x+4y-5=0$, de vecteur normal $\binom{-6}{4}=-2\binom{3}{-2}$, colinéaire à $\binom{3}{-2}$. De plus $3\times 4-(-2)\times(-6)=12-12=0$ : les droites sont bien parallèles (et même strictement, car $-5\neq -2\times 1$).
+
+> **Conclusion.** Les droites sont parallèles pour $m=\boxed{-6}$.`,
+    r`**Étape 1 — Lire le vecteur normal de $d$.**
+L'équation $3x-4y+5=0$ donne le vecteur normal $\vec{n}\binom{3}{-4}$.
+
+**Étape 2 — Tester chaque droite.**
+Pour $ax+by+c=0$, on calcule $3a-4b$.
+- A : $3\times(-4)-4\times 3=-12-12=-24\neq 0$.
+- B : $3\times 3-4\times 4=9-16=-7\neq 0$.
+- C : $3\times 4-4\times 3=12-12=0$.
+- D : $3\times 6-4\times(-8)=18+32=50\neq 0$.
+
+**Étape 3 — Contrôler.**
+La droite C a pour vecteur normal $\binom{4}{3}$, et $\binom{4}{3}\cdot\binom{3}{-4}=12-12=0$. La droite D, de coefficients proportionnels à ceux de $d$, est parallèle à $d$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $4x+3y-1=0$ ».`,
+    r`**Étape 1 — Vérifier que les droites sont sécantes.**
+$ab'-a'b=2\times(-3)-1\times 1=-7\neq 0$ : les vecteurs normaux ne sont pas colinéaires, les droites se coupent donc en un unique point $M$.
+
+**Étape 2 — Résoudre le système.**
+De $d$, on tire $y=5-2x$. En reportant dans $d'$ :
+$$x-3(5-2x)+1=0 \iff x-15+6x+1=0 \iff 7x=14 \iff x=2.$$
+Puis $y=5-2\times 2=1$, donc $M(2\,;\,1)$.
+
+**Étape 3 — Vérifier et conclure.**
+$2\times 2+1-5=0$ et $2-3\times 1+1=0$ : les coordonnées sont exactes. Ainsi $x_M+y_M=2+1=3$.
+
+> **Conclusion.** On obtient $x_M+y_M=\boxed{3}$.`,
+    r`**Étape 1 — Tester le parallélisme.**
+$ab'-a'b=4\times 9-(-6)\times(-6)=36-36=0$ : les vecteurs normaux sont colinéaires, donc $d$ et $d'$ sont parallèles. La proposition A est vraie.
+
+**Étape 2 — Comparer les triples.**
+On remarque $-6=-\dfrac{3}{2}\times 4$, $9=-\dfrac{3}{2}\times(-6)$ et $-3=-\dfrac{3}{2}\times 2$. Les triples $(4\,;\,-6\,;\,2)$ et $(-6\,;\,9\,;\,-3)$ sont proportionnels : les droites sont confondues. B est vraie, C est fausse.
+
+**Étape 3 — Écarter D.**
+$\vec{n}\cdot\vec{n}'=4\times(-6)+(-6)\times 9=-78\neq 0$ : D est fausse. En multipliant $d'$ par $-\dfrac{2}{3}$, on retrouve bien $4x-6y+2=0$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Les droites $d$ et $d'$ sont parallèles. » et la proposition B : « Les droites $d$ et $d'$ sont confondues. ».`,
+    r`**Étape 1 — Revenir à une équation cartésienne.**
+$y=2x+3 \iff 2x-y+3=0$. On lit $a=2$, $b=-1$ et $c=3$.
+
+**Étape 2 — Lire le vecteur normal.**
+Dans $ax+by+c=0$, un vecteur normal est $\binom{a}{b}$, soit ici $\binom{2}{-1}$ : la proposition D est correcte. Le vecteur directeur est $\binom{-b}{a}=\binom{1}{2}$, qui est la proposition A.
+
+**Étape 3 — Éliminer B et C.**
+B donne $\binom{2}{1}$ : le produit scalaire avec le vecteur directeur $\binom{1}{2}$ vaut $4\neq 0$. C donne $\binom{-1}{2}$, vecteur directeur de $2x+y+3=0$, pas vecteur normal de $d$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\binom{2}{-1}$ ».`,
+    r`**Étape 1 — Constater le parallélisme.**
+$ab'-a'b=3\times(-2)-(-1)\times 6=-6+6=0$ : les vecteurs normaux $(3\,;\,-1)$ et $(6\,;\,-2)$ sont colinéaires. Pour tout $c$, les droites sont donc parallèles.
+
+**Étape 2 — Imposer la proportionnalité des triples.**
+Les triples $(3\,;\,-1\,;\,5)$ et $(6\,;\,-2\,;\,c)$ doivent être proportionnels. Comme $6=2\times 3$ et $-2=2\times(-1)$, le rapport vaut $2$, donc $c=2\times 5=10$.
+
+**Étape 3 — Vérifier.**
+Pour $c=10$, $6x-2y+10=0$ équivaut à $3x-y+5=0$ en divisant par $2$ : les deux équations décrivent la même droite.
+
+> **Conclusion.** Les deux droites sont confondues pour $c=\boxed{10}$.`,
+    r`**Étape 1 — Traduire le parallélisme.**
+Une droite parallèle à $d\colon 2x-3y+1=0$ a le même vecteur normal $\binom{2}{-3}$, donc une équation de la forme $2x-3y+c=0$.
+
+**Étape 2 — Déterminer $c$ grâce à $A$.**
+Le point $A(1\,;\,5)$ appartient à $\Delta$, donc
+$$2\times 1-3\times 5+c=0 \iff 2-15+c=0 \iff c=13.$$
+Ainsi $\Delta\colon 2x-3y+13=0$.
+
+**Étape 3 — Écrire l'équation réduite.**
+$2x-3y+13=0 \iff 3y=2x+13 \iff y=\dfrac{2x+13}{3}$.
+
+**Étape 4 — Vérifier.**
+Pour $x=1$, $\dfrac{2+13}{3}=5$ : la droite passe par $A$. Le coefficient directeur $\dfrac{2}{3}$ est le même que celui de $d$.
+
+> **Conclusion.** L'équation réduite de $\Delta$ est $\boxed{y=(2x+13)/3}$, c'est-à-dire $y=\dfrac{2x+13}{3}$.`,
+    r`**Étape 1 — Lire le vecteur normal de $d$.**
+La droite $d\colon 3x+4y-7=0$ a pour vecteur normal $\vec{n}\binom{3}{4}$.
+
+**Étape 2 — Tester l'orthogonalité.**
+Une droite $ax+by+c=0$ est perpendiculaire à $d$ si et seulement si $3a+4b=0$.
+- A : $3\times 4+4\times(-3)=12-12=0$ : perpendiculaire.
+- B : $3\times 6+4\times 8=18+32=50\neq 0$ : parallèle à $d$.
+- C : $3\times(-8)+4\times 6=-24+24=0$ : perpendiculaire.
+- D : $3\times 4+4\times 3=12+12=24\neq 0$.
+
+**Étape 3 — Conclure.**
+Les seules droites perpendiculaires à $d$ sont A et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $4x-3y+1=0$ » et la proposition C : « $-8x+6y-1=0$ ».`,
+    r`**Étape 1 — Vérifier que les droites sont sécantes.**
+$ab'-a'b=1\times(-1)-2\times 2=-1-4=-5\neq 0$ : les droites se coupent en un unique point $M$.
+
+**Étape 2 — Résoudre le système.**
+De $d$, on tire $x=3-2y$. En reportant dans $d'$ :
+$$2(3-2y)-y+4=0 \iff 6-4y-y+4=0 \iff 10=5y \iff y=2.$$
+Puis $x=3-2\times 2=-1$, donc $M(-1\,;\,2)$.
+
+**Étape 3 — Vérifier et éliminer.**
+$-1+2\times 2-3=0$ et $2\times(-1)-2+4=0$. Pour A : $2+2\times 1-3=1\neq 0$. Pour C : $2+2\times(-1)-3=-3\neq 0$. Pour D : $1+2\times 2-3=2\neq 0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(-1\,;\,2)$ ».`,
+    r`**Étape 1 — Écrire la condition de parallélisme.**
+Les vecteurs normaux sont $\binom{m-1}{m+2}$ et $\binom{2}{3}$. Les droites sont parallèles si et seulement si
+$$ab'-a'b=3(m-1)-2(m+2)=0.$$
+
+**Étape 2 — Résoudre.**
+$$3m-3-2m-4=0 \iff m-7=0 \iff m=7.$$
+
+**Étape 3 — Vérifier la position relative.**
+Pour $m=7$, $d_7\colon 6x+9y+3=0$, soit $2x+3y+1=0$ en divisant par $3$. Les triples $(2\,;\,3\,;\,1)$ et $(2\,;\,3\,;\,-5)$ ne sont pas proportionnels : les droites sont strictement parallèles.
+
+> **Conclusion.** La droite $d_m$ est parallèle à $d'$ pour $m=\boxed{7}$.`,
+    r`**Étape 1 — Trouver un vecteur normal de $\Delta$.**
+$d\colon 3x-2y+5=0$ a pour vecteur normal $\binom{3}{-2}$. Comme $\Delta\perp d$, le vecteur normal de $\Delta$ est orthogonal à $\binom{3}{-2}$ : on choisit $\binom{2}{3}$, car $2\times 3+3\times(-2)=0$.
+
+**Étape 2 — Déterminer $\Delta$.**
+Donc $\Delta\colon 2x+3y+c=0$. Avec $A(-1\,;\,4)$ : $-2+12+c=0$, d'où $c=-10$ et $\Delta\colon 2x+3y-10=0$.
+
+**Étape 3 — Écrire l'équation réduite.**
+$2x+3y-10=0 \iff 3y=-2x+10 \iff y=\dfrac{-2x+10}{3}$.
+
+**Étape 4 — Vérifier.**
+Pour $x=-1$, $\dfrac{2+10}{3}=4$ : $\Delta$ passe par $A$.
+
+> **Conclusion.** L'équation réduite de $\Delta$ est $\boxed{y=(-2x+10)/3}$, c'est-à-dire $y=\dfrac{-2x+10}{3}$.`,
+    r`**Étape 1 — Étudier la proposition A.**
+Un vecteur directeur de $d\colon 2x-3y+4=0$ est $\binom{-b}{a}=\binom{3}{2}$. A est vraie.
+
+**Étape 2 — Étudier B et C.**
+B : $2\times(-6)-(-3)\times 4=-12+12=0$, les droites sont parallèles ; mais $(2\,;\,-3\,;\,4)$ et $(4\,;\,-6\,;\,1)$ ne sont pas proportionnels, car $4\times 1\neq 2\times 4$. Elles sont strictement parallèles : B est vraie.
+C : $2\times 3+(-3)\times 2=6-6=0$, donc C est perpendiculaire à $d$ : C est vraie.
+
+**Étape 3 — Étudier D.**
+Pour $A(1\,;\,1)$ : $2\times 1-3\times 1+4=3\neq 0$, donc $A\notin d$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le vecteur $\vec{u}\binom{3}{2}$ est un vecteur directeur de $d$. », la proposition B : « La droite $4x-6y+1=0$ est strictement parallèle à $d$. » et la proposition C : « La droite $3x+2y-1=0$ est perpendiculaire à $d$. ».`,
+    r`**Étape 1 — Calculer les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{BC}$.**
+$$\overrightarrow{AB}\binom{1-(-2)}{3-1}=\binom{3}{2} \qquad\text{et}\qquad \overrightarrow{BC}\binom{3-1}{0-3}=\binom{2}{-3}.$$
+
+**Étape 2 — Montrer que le triangle est rectangle en $B$.**
+$$\overrightarrow{AB}\cdot\overrightarrow{BC}=3\times 2+2\times(-3)=6-6=0.$$
+Les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{BC}$ sont orthogonaux, donc le triangle $ABC$ est rectangle en $B$.
+
+**Étape 3 — Calculer l'aire.**
+$AB=\sqrt{3^2+2^2}=\sqrt{13}$ et $BC=\sqrt{2^2+(-3)^2}=\sqrt{13}$, d'où
+$$\mathcal{A}=\dfrac{AB\times BC}{2}=\dfrac{\sqrt{13}\times\sqrt{13}}{2}=\dfrac{13}{2}=6{,}5.$$
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{6.5}$.`,
+    r`**Étape 1 — Identifier les vecteurs normaux.**
+$d_m$ a pour vecteur normal $\binom{m-1}{-2}$ et $d'_m$ a pour vecteur normal $\binom{3}{m+1}$.
+
+**Étape 2 — Écrire la condition d'orthogonalité.**
+Dans un repère orthonormé, les droites sont perpendiculaires si et seulement si
+$$(m-1)\times 3+(-2)\times(m+1)=0 \iff 3m-3-2m-2=0 \iff m-5=0.$$
+
+**Étape 3 — Conclure et vérifier.**
+On obtient $m=5$. Pour $m=5$ : $d_5$ a pour normale $\binom{4}{-2}$, $d'_5$ a pour normale $\binom{3}{6}$, et $4\times 3+(-2)\times 6=0$. Les valeurs $1/5$, $-5$ et $1$ ne vérifient pas $m-5=0$ : seul A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $m=5$ ».`,
+    r`**Étape 1 — Traduire le parallélisme.**
+Les normaux sont $\binom{m-1}{2m+1}$ et $\binom{2}{-1}$. Les droites sont parallèles si et seulement si
+$$(m-1)\times(-1)-2(2m+1)=0 \iff -m+1-4m-2=0 \iff -5m-1=0.$$
+La seule solution est $m=-\dfrac{1}{5}$ : l'existence est bien unique.
+
+**Étape 2 — Étudier la position relative pour $m=-\dfrac{1}{5}$.**
+Alors $m-1=-\dfrac{6}{5}$ et $2m+1=\dfrac{3}{5}$, donc $d_m\colon -\dfrac{6}{5}x+\dfrac{3}{5}y-3=0$. Les rapports $\dfrac{-6/5}{2}$, $\dfrac{3/5}{-1}$ et $\dfrac{-3}{5}$ valent tous $-\dfrac{3}{5}$ : les triples sont proportionnels.
+
+**Étape 3 — Vérifier.**
+En multipliant $d_m$ par $-\dfrac{5}{3}$, on obtient $2x-y+5=0$, soit exactement $\Delta$. Les droites sont confondues, donc C et les autres choix sont faux.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $m=-\dfrac{1}{5}$ et les droites sont confondues ».`,
+    r`**Étape 1 — Trouver l'équation de $\Delta$.**
+$d\colon 2x-3y+1=0$ a pour normal $\binom{2}{-3}$. Comme $\Delta\perp d$, son vecteur normal est orthogonal à $\binom{2}{-3}$ : on choisit $\binom{3}{2}$, car $3\times 2+2\times(-3)=0$.
+Donc $\Delta\colon 3x+2y+c'=0$ avec $A(5\,;\,-5)$ : $15-10+c'=0$, soit $c'=-5$. Ainsi $\Delta\colon 3x+2y-5=0$.
+
+**Étape 2 — Calculer le point d'intersection $H$.**
+$$\begin{cases} 2x-3y+1=0 \\ 3x+2y-5=0 \end{cases}$$
+En multipliant la première par $2$ et la seconde par $3$ : $4x-6y+2=0$ et $9x+6y-15=0$. En additionnant : $13x-13=0$, donc $x=1$. Puis $2-3y+1=0$, d'où $y=1$. Ainsi $H(1\,;\,1)$.
+
+**Étape 3 — Vérifier.**
+$H$ vérifie $2-3+1=0$ et $3+2-5=0$. De plus $\overrightarrow{AH}\binom{-4}{6}=-2\binom{2}{-3}$ est normal à $d$. Donc $x_H+y_H=2$.
+
+> **Conclusion.** On obtient $x_H+y_H=\boxed{2}$.`,
+    r`**Étape 1 — Justifier la hauteur issue de $A$.**
+$\overrightarrow{BC}\binom{8}{0}$ : la droite $(BC)$ est horizontale. La hauteur issue de $A(2\,;\,6)$ est la perpendiculaire à $(BC)$ passant par $A$ : elle est verticale, d'équation $x=2$.
+
+**Étape 2 — Équation de la hauteur issue de $B$.**
+$\overrightarrow{AC}\binom{3}{-5}$ est un vecteur normal de la hauteur issue de $B$, perpendiculaire à $(AC)$ : $3(x+3)-5(y-1)=0$, soit $3x-5y+14=0$.
+
+**Étape 3 — Coordonnées de $H$.**
+$H$ vérifie $x=2$ et $3\times 2-5y+14=0$, donc $5y=20$ et $y=4$. Ainsi $H(2\,;\,4)$. Contrôle avec la hauteur issue de $C$ : $\overrightarrow{AB}\binom{-5}{-5}$ donne $x+y-6=0$, et $2+4-6=0$.
+
+> **Conclusion.** L'ordonnée de l'orthocentre $H$ est $\boxed{4}$.`,
+    r`**Étape 1 — Perpendicularité de $d_1$ et $d_2$.**
+Leurs vecteurs normaux sont $\binom{2}{-1}$ et $\binom{1}{2}$ : $2\times 1+(-1)\times 2=0$. Dans un repère orthonormé, $d_1$ et $d_2$ sont donc perpendiculaires.
+
+**Étape 2 — Point d'intersection $I$.**
+$d_1\colon y=2x$. En reportant dans $d_2$ : $x+2(2x)-5=0$, soit $5x=5$, $x=1$, puis $y=2$. Ainsi $I(1\,;\,2)$, qui vérifie les deux équations.
+
+**Étape 3 — Point fixe $F$.**
+$\Delta_m\colon m(x+y-2)+(x-y)=0$. Si $x+y-2=0$ et $x-y=0$, alors $x=y=1$. Pour $F(1\,;\,1)$ : $(m+1)+(m-1)-2m=0$ pour tout $m$, donc $F\in\Delta_m$.
+
+**Étape 4 — $\Delta_m$ perpendiculaire à $d_1$.**
+$\binom{m+1}{m-1}\cdot\binom{2}{-1}=2(m+1)-(m-1)=m+3$. Donc $m+3=0$, soit $m=-3$.
+
+> **Conclusion.** La droite $\Delta_m$ est perpendiculaire à $d_1$ pour $m=\boxed{-3}$.`,
   ],
   "1re-geometrie-reperee-p2-s0": [
     r`**Étape 1 — Appliquer la caractérisation du cours.**
@@ -3627,6 +3981,191 @@ Pour $x=4$, $\dfrac{4^2}{4}=4\neq 5$ : $K(4\,;\,5)\notin\mathcal{P}$, C est faus
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « $\mathcal{P}$ a pour équation $y=\dfrac{x^2}{4}$. » et la proposition B : « Le point $A(2\,;\,1)$ appartient à $\mathcal{P}$ et $AF=2$. ».`,
   ],
+  "1re-geometrie-reperee-p4-s3": [
+    r`**Étape 1 — Calculer la distance de $O$ à $d$.**
+Le cercle a pour centre $O(0\,;\,0)$ et pour rayon $r=5$. On a
+$$d(O,d)=\dfrac{\lvert 3\times 0+4\times 0-15\rvert}{\sqrt{3^2+4^2}}=\dfrac{15}{5}=3.$$
+**Étape 2 — Comparer au rayon.**
+Comme $d(O,d)=3<5=r$, la droite coupe le cercle en deux points. B correspondrait à une tangente ($d(O,d)=5$), C à une droite extérieure ($d(O,d)>5$) et D est impossible.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Deux points ».`,
+    r`**Étape 1 — Rappeler la formule.**
+Pour une droite $ax+by+c=0$ et un point $A(x_A\,;\,y_A)$, la distance vaut $\dfrac{\lvert ax_A+by_A+c\rvert}{\sqrt{a^2+b^2}}$.
+**Étape 2 — Appliquer à $O(0\,;\,0)$.**
+Ici $a=4$, $b=-3$ et $c=10$, donc
+$$d(O,d)=\dfrac{\lvert 4\times 0-3\times 0+10\rvert}{\sqrt{4^2+(-3)^2}}=\dfrac{10}{\sqrt{25}}=\dfrac{10}{5}=2.$$
+**Étape 3 — Vérifier.**
+La distance est exactement $2$.
+
+> **Conclusion.** La distance du point $O$ à la droite $d$ est $\boxed{2}$.`,
+    r`**Étape 1 — Écrire l'équation aux abscisses.**
+Un point commun a une abscisse $x$ qui vérifie $x^2=-x-1$, soit $x^2+x+1=0$.
+**Étape 2 — Calculer le discriminant.**
+Pour $a=1$, $b=1$ et $c=1$ :
+$$\Delta=b^2-4ac=1^2-4\times 1\times 1=-3.$$
+**Étape 3 — Conclure.**
+Comme $\Delta<0$, l'équation n'a aucune solution réelle : la parabole et la droite n'ont aucun point commun.
+
+> **Conclusion.** Il n'y a aucun point d'intersection : la réponse est « aucun ».`,
+    r`**Étape 1 — Identifier les coefficients.**
+Dans $x^2-mx-p=0$, on lit $a=1$, $b=-m$ et $c=-p$.
+**Étape 2 — Appliquer la formule du discriminant.**
+$$\Delta=b^2-4ac=(-m)^2-4\times 1\times(-p)=m^2+4p.$$
+**Étape 3 — Écarter les autres propositions.**
+A est l'erreur de signe sur $c=-p$ ($-4\times(-p)=+4p$). C oublie le facteur $4$. D se trompe sur le signe de $m^2$ et sur celui de $4p$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\Delta = m^2+4p$ ».`,
+    r`**Étape 1 — Substituer l'équation de la droite.**
+Un point de $d$ s'écrit $(x\,;\,x-1)$. En remplaçant dans l'équation du cercle :
+$$x^2+(x-1)^2=13 \iff 2x^2-2x-12=0 \iff x^2-x-6=0.$$
+**Étape 2 — Résoudre.**
+$\Delta=(-1)^2-4\times1\times(-6)=25$, donc $x_1=\dfrac{1-5}{2}=-2$ et $x_2=\dfrac{1+5}{2}=3$.
+**Étape 3 — Vérifier.**
+Pour $x=3$, $y=2$ et $3^2+2^2=13$. La plus grande abscisse est $3$.
+
+> **Conclusion.** La plus grande abscisse est $\boxed{3}$.`,
+    r`**Étape 1 — Calculer la distance de $\Omega$ à $d$.**
+$$d(\Omega,d)=\dfrac{\lvert 3\times2+4\times1-10\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert 6+4-10\rvert}{5}=0.$$
+**Étape 2 — Comparer au rayon.**
+La distance est nulle : $d$ passe par le centre $\Omega$ (A vraie) et, comme $0<4$, elle coupe le cercle en deux points (C vraie).
+**Étape 3 — Écarter B et D.**
+Une droite passant par le centre n'est ni tangente ni extérieure au cercle : B et D sont fausses.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La droite $d$ passe par le centre $\Omega$. » et la proposition C : « La droite $d$ coupe le cercle $\mathcal{C}$ en deux points. »`,
+    r`**Étape 1 — Écrire l'équation aux abscisses.**
+On résout $x^2=4x+5$, soit $x^2-4x-5=0$.
+**Étape 2 — Calculer les racines.**
+$\Delta=(-4)^2-4\times1\times(-5)=16+20=36$. Comme $\Delta>0$, il y a deux racines : $x_1=\dfrac{4-6}{2}=-1$ et $x_2=\dfrac{4+6}{2}=5$.
+**Étape 3 — Revenir aux ordonnées.**
+Les points d'intersection sont $(-1\,;\,1)$ et $(5\,;\,25)$ : en effet $(-1)^2=1$ et $5^2=25$. La plus grande ordonnée est $25$.
+
+> **Conclusion.** La plus grande ordonnée est $\boxed{25}$.`,
+    r`**Étape 1 — Remplacer $y$ par $2x-5$.**
+Un point de $d$ s'écrit $(x\,;\,2x-5)$. En reportant dans l'équation du cercle :
+$$x^2+(2x-5)^2=25.$$
+**Étape 2 — Développer.**
+On a $(2x-5)^2=(2x)^2-2\times2x\times5+5^2=4x^2-20x+25$, donc
+$$x^2+4x^2-20x+25=25.$$
+**Étape 3 — Réduire.**
+En regroupant les termes : $5x^2-20x+25-25=0$, soit $5x^2-20x=0$. Cette équation se factorise aussi en $5x(x-4)=0$, ce qui donne les abscisses $0$ et $4$ des deux points d'intersection.
+
+> **Conclusion.** L'équation développée et réduite est $\boxed{5x^2-20x}$.`,
+    r`**Étape 1 — Vérifier la tangence.**
+Le cercle a pour centre $O(0\,;\,0)$ et pour rayon $10$. On a $d(O,d)=\dfrac{\lvert -100\rvert}{\sqrt{6^2+8^2}}=\dfrac{100}{10}=10=r$ : la droite est tangente.
+**Étape 2 — Calculer le point de contact.**
+Le point de contact $H$ est le projeté orthogonal de $O$ sur $d$. Avec $t=\dfrac{100}{100}=1$,
+$$H=O+t(a\,;\,b)=(6\,;\,8).$$
+**Étape 3 — Vérifier.**
+$6^2+8^2=100$ et $6\times6+8\times8-100=0$ : le point $(6\,;\,8)$ convient. Les autres propositions ne vérifient pas l'équation du cercle.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(6\,;\,8)$ ».`,
+    r`**Étape 1 — Mettre l'équation sous forme canonique.**
+$x^2-4x=(x-2)^2-4$ et $y^2+2y=(y+1)^2-1$. Donc
+$$(x-2)^2+(y+1)^2-4-1-20=0 \iff (x-2)^2+(y+1)^2=25.$$
+**Étape 2 — Lire le centre et le rayon.**
+Le centre est $\Omega(2\,;\,-1)$ et le rayon vaut $r=\sqrt{25}=5$ : A et B sont vraies, C est fausse.
+**Étape 3 — Étudier la droite.**
+$d(\Omega,d)=\dfrac{\lvert 3\times2+4\times(-1)-10\rvert}{5}=\dfrac{8}{5}<5$ : la droite coupe le cercle en deux points, elle n'est pas tangente. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le centre du cercle est $\Omega(2\,;\,-1)$. » et la proposition B : « Le rayon du cercle est $5$. »`,
+    r`**Étape 1 — Substituer.**
+Un point de $d$ s'écrit $(x\,;\,x+2)$. En remplaçant dans l'équation du cercle :
+$$x^2+(x+2)^2=20.$$
+**Étape 2 — Développer et réduire.**
+$(x+2)^2=x^2+4x+4$, donc $x^2+x^2+4x+4=20$, soit $2x^2+4x-16=0$.
+**Étape 3 — Diviser par $2$.**
+On obtient $x^2+2x-8=0$. Les racines sont $2$ et $-4$ : les points d'intersection sont $(2\,;\,4)$ et $(-4\,;\,-2)$, qui vérifient bien $x^2+y^2=20$.
+
+> **Conclusion.** L'équation demandée est $\boxed{x^2+2x-8}$.`,
+    r`**Étape 1 — Traduire la tangence.**
+La droite $d_a$ est tangente à $\mathcal{C}$ si et seulement si $d(\Omega,d_a)=3$.
+**Étape 2 — Calculer la distance.**
+$$d(\Omega,d_a)=\dfrac{\lvert 3\times1+4\times2+a\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert 11+a\rvert}{5}.$$
+Ainsi $\dfrac{\lvert 11+a\rvert}{5}=3$, soit $\lvert 11+a\rvert=15$.
+**Étape 3 — Résoudre.**
+$a+11=15$ donne $a=4$ ; $a+11=-15$ donne $a=-26$. La plus petite valeur est $-26$.
+
+> **Conclusion.** La plus petite valeur de $a$ est $\boxed{-26}$.`,
+    r`**Étape 1 — Montrer que $d$ passe par $\Omega$.**
+$$d(\Omega,d)=\dfrac{\lvert 4\times3+3\times4-24\rvert}{\sqrt{4^2+3^2}}=\dfrac{0}{5}=0.$$
+La droite passe par le centre : les points d'intersection sont les extrémités d'un diamètre.
+**Étape 2 — Trouver un vecteur directeur.**
+Un vecteur directeur de $d$ est $\vec{u}(-3\,;\,4)$, de norme $\sqrt{(-3)^2+4^2}=5=r$.
+**Étape 3 — Calculer les extrémités.**
+$$\Omega+\vec{u}=(0\,;\,8),\qquad \Omega-\vec{u}=(6\,;\,0).$$
+Ces deux points appartiennent à $d$ et à $\mathcal{C}$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(0\,;\,8)$ et $(6\,;\,0)$ ».`,
+    r`**Étape 1 — Distance du centre à la droite.**
+Le centre est $O(0\,;\,0)$ et le rayon vaut $5$. On a
+$$d(O,d)=\dfrac{\lvert -15\rvert}{\sqrt{3^2+4^2}}=\dfrac{15}{5}=3.$$
+Soit $H$ le projeté orthogonal de $O$ sur $d$ : $OH=3$.
+**Étape 2 — Utiliser le triangle rectangle.**
+Le triangle $OHA$ est rectangle en $H$ et $OA=5$, donc par le théorème de Pythagore :
+$$HA^2=OA^2-OH^2=25-9=16,\qquad HA=4.$$
+**Étape 3 — Conclure.**
+Le triangle $OAB$ est isocèle en $O$, donc $H$ est le milieu de $[AB]$ et $AB=2\,HA=8$.
+
+> **Conclusion.** La longueur du segment $[AB]$ est $\boxed{8}$.`,
+    r`**Étape 1 — Point fixe.**
+Pour $x=0$, $y=5$ pour tout $m$ : $d_m$ passe par $P(0\,;\,5)$ et $0^2+5^2=25$, donc $P\in\mathcal{C}$. A est vraie.
+**Étape 2 — Substituer.**
+$$x^2+(mx+5)^2=25 \iff x\big((1+m^2)x+10m\big)=0.$$
+**Étape 3 — Discuter.**
+Pour $m=0$, $x^2=0$ : un seul point, $d_0$ tangente en $P$, B vraie. Pour $m\neq0$, $x=0$ ou $x=\dfrac{-10m}{1+m^2}\neq0$ : deux points, C vraie. D est donc fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout réel $m$, $d_m$ passe par $(0\,;\,5)\in\mathcal{C}$. », la proposition B : « Pour $m=0$, $d_m$ est tangente à $\mathcal{C}$. » et la proposition C : « Pour tout $m\neq 0$, $d_m$ coupe $\mathcal{C}$ en deux points. »`,
+    r`**Étape 1 — Condition de tangence.**
+Le cercle a pour centre $O(0\,;\,0)$ et pour rayon $r=\sqrt{8}=2\sqrt{2}$. La droite $d_k$ s'écrit $x-y+k=0$, donc
+$$d(O,d_k)=\dfrac{\lvert k\rvert}{\sqrt{2}}=r \iff \lvert k\rvert=4.$$
+La plus grande valeur est $k=4$.
+**Étape 2 — Point de contact.**
+Pour $k=4$, $d$ a pour équation $x-y+4=0$. Le point de contact $H$ est le projeté orthogonal de $O$ sur $d$ :
+$$H=O-\dfrac{4}{1^2+(-1)^2}(1\,;\,-1)=(-2\,;\,2).$$
+**Étape 3 — Vérifier.**
+$(-2)^2+2^2=8$ et $-2-2+4=0$. Les autres points ne conviennent pas.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(-2\,;\,2)$ ».`,
+    r`**Étape 1 — Traduire l'intersection.**
+Le cercle a pour centre $O(0\,;\,0)$ et pour rayon $5$. La droite $d_m$ s'écrit $x-y+m=0$. Il y a au moins un point commun si et seulement si $d(O,d_m)\le 5$.
+**Étape 2 — Résoudre l'inéquation.**
+$$d(O,d_m)=\dfrac{\lvert m\rvert}{\sqrt{1^2+(-1)^2}}=\dfrac{\lvert m\rvert}{\sqrt{2}},$$
+donc $\dfrac{\lvert m\rvert}{\sqrt{2}}\le 5 \iff \lvert m\rvert\le 5\sqrt{2}$. Les valeurs convenables sont les réels de $[-5\sqrt{2}\,;\,5\sqrt{2}]$.
+**Étape 3 — Plus grand entier.**
+Or $5\sqrt{2}=\sqrt{50}\approx 7{,}07$. Le plus grand entier qui convient est $7$.
+
+> **Conclusion.** La plus grande valeur entière de $m$ qui convient est $\boxed{7}$.`,
+    r`**Étape 1 — Équation aux abscisses.**
+Un point commun vérifie $x^2=m(x-3)+5$, soit
+$$x^2-mx+3m-5=0.$$
+**Étape 2 — Condition de tangence.**
+Le discriminant vaut
+$$\Delta=(-m)^2-4\times1\times(3m-5)=m^2-12m+20.$$
+La droite est tangente si et seulement si $\Delta=0$, c'est-à-dire $m^2-12m+20=0$.
+**Étape 3 — Résoudre et sommer.**
+Le discriminant de cette équation en $m$ est $(-12)^2-4\times20=64$, donc $m=\dfrac{12-8}{2}=2$ ou $m=\dfrac{12+8}{2}=10$. La somme cherchée est $2+10=12$.
+
+> **Conclusion.** La somme des valeurs possibles de $m$ est $\boxed{12}$.`,
+    r`**Étape 1 — $A$ appartient à $\mathcal{C}$.**
+$A\Omega^2=(4-1)^2+(6-2)^2=9+16=25=5^2$, donc $A\in\mathcal{C}$.
+**Étape 2 — $d$ est tangente en $A$.**
+$3\times4+4\times6-36=0$, donc $A\in d$. De plus
+$$d(\Omega,d)=\dfrac{\lvert 3\times1+4\times2-36\rvert}{5}=\dfrac{25}{5}=5=r,$$
+donc $d$ est tangente à $\mathcal{C}$ en $A$.
+**Étape 3 — Déterminer $c$.**
+La tangence de $d'$ équivaut à
+$$d(\Omega,d')=\dfrac{\lvert 3\times1+4\times2+c\rvert}{5}=\dfrac{\lvert 11+c\rvert}{5}=5,$$
+soit $\lvert 11+c\rvert=25$, d'où $c=14$ ou $c=-36$. La valeur $c=-36$ redonne $d$ : l'autre tangente correspond à $c=14$.
+
+> **Conclusion.** L'autre tangente parallèle à $d$ correspond à $\boxed{14}$.`,
+    r`**Étape 1 — Distance de $O$ à $d_m$.**
+Le cercle a pour centre $O(0\,;\,0)$ et pour rayon $5$. La droite $d_m$ s'écrit $2x-y+m=0$, donc
+$$d(O,d_m)=\dfrac{\lvert m\rvert}{\sqrt{2^2+(-1)^2}}=\dfrac{\lvert m\rvert}{\sqrt{5}}.$$
+**Étape 2 — Comparer au rayon.**
+Pour $m=0$ : $0<5$, deux points, A vraie. Pour $m=5$ : $\sqrt{5}<5$, deux points, B fausse. Pour $m=12$ : $\dfrac{12}{\sqrt{5}}\approx 5{,}37>5$, aucun point, C vraie. Pour $m=5\sqrt{5}$ : distance $5=r$, tangence, D vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La droite $d_0$ coupe $\mathcal{C}$ en deux points. », la proposition C : « La droite $d_{12}$ n'a aucun point commun avec $\mathcal{C}$. » et la proposition D : « La droite $d_{5\sqrt{5}}$ est tangente à $\mathcal{C}$. »`,
+  ],
   "1re-geometrie-reperee-p4-s4": [
     r`**Étape 1 — Traduire la condition.**
 $MA=MB$ signifie que $M$ est à égale distance de $A$ et de $B$ : $M$ appartient à la médiatrice de $[AB]$.
@@ -4402,6 +4941,215 @@ $2\sqrt{10}=\sqrt{40}$ est la distance $AB$, non atteinte par un point de l'axe.
 
 > **Conclusion.** La bonne réponse est la proposition B : « $2\sqrt{13}$ ».`,
   ],
+  "1re-geometrie-reperee-p5-s3": [
+    r`**Étape 1 — Exprimer le carré de la distance.**
+Pour tout réel $t$,
+$$AM^2 = (t-0)^2 + (0-3)^2 = t^2 + 9.$$
+**Étape 2 — Trouver le minimum.**
+Comme $t^2 \ge 0$, on a $AM^2 \ge 9$, avec égalité si et seulement si $t = 0$, c'est-à-dire $M = O$.
+**Étape 3 — Revenir à la distance.**
+La fonction racine carrée est croissante sur $[0\,;\,+\infty[$ : $AM$ est minimal quand $AM^2$ l'est, donc $AM \ge \sqrt{9} = 3$. L'égalité est atteinte au point $M(0\,;\,0)$, c'est-à-dire à l'origine.
+
+> **Conclusion.** La distance minimale vaut $\boxed{3}$.`,
+    r`**Étape 1 — Reconnaître la forme canonique.**
+L'équation s'écrit $(x-2)^2 + (y+1)^2 = 3^2$, de la forme $(x-x_0)^2+(y-y_0)^2 = R^2$ avec $x_0=2$, $y_0=-1$ et $R=3$.
+**Étape 2 — Identifier centre et rayon.**
+C'est l'équation du cercle de centre $\Omega(2\,;\,-1)$ et de rayon $3$ : la proposition C est correcte.
+**Étape 3 — Éliminer les distracteurs.**
+A confond les signes du centre ; B prend $9$ pour le rayon au lieu de $\sqrt{9}=3$ ; D omet l'égalité à $9$, qui décrit un cercle et non une droite.
+
+> **Conclusion.** La bonne réponse est la proposition C : « le cercle de centre $(2\,;\,-1)$ et de rayon $3$ ».`,
+    r`**Étape 1 — Écrire la formule de la distance.**
+La formule du carré d'une distance donne, pour $B(1\,;\,0)$ et $M(t\,;\,2t)$,
+$$MB^2 = (t-1)^2 + (2t-0)^2.$$
+**Étape 2 — Développer chaque terme.**
+On a $(t-1)^2 = t^2-2t+1$ et $(2t)^2 = 4t^2$, donc
+$$MB^2 = t^2-2t+1+4t^2 = 5t^2-2t+1.$$
+**Étape 3 — Vérifier.**
+Pour $t=0$, $M=O$ et $MB^2 = 1$ : la formule donne $1$. Pour $t=1$, $M(1\,;\,2)$ et $MB^2 = 4$ : la formule donne $5-2+1=4$.
+
+> **Conclusion.** On obtient $\boxed{5t^2-2t+1}$.`,
+    r`**Étape 1 — Vérifier les signes.**
+La distance $AM$ est positive ou nulle, et $3 > 0$ : les deux quantités à comparer sont donc dans $[0\,;\,+\infty[$.
+**Étape 2 — Utiliser la croissance du carré.**
+La fonction $x \mapsto x^2$ est strictement croissante sur $[0\,;\,+\infty[$. Ainsi, pour $AM \ge 0$ :
+$$AM > 3 \iff AM^2 > 3^2 = 9.$$
+Aucune solution parasite n'apparaît, car les deux membres sont positifs.
+**Étape 3 — Conclure.**
+L'équivalence est vraie pour tout point $M$ du plan : l'affirmation est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Exprimer le carré de la distance.**
+On a
+$$MN^2 = (t-3)^2 + (t+1)^2 = t^2-6t+9+t^2+2t+1 = 2t^2-4t+10.$$
+**Étape 2 — Étudier le trinôme.**
+La forme canonique donne
+$$MN^2 = 2(t^2-2t+5) = 2\bigl((t-1)^2+4\bigr) = 2(t-1)^2+8.$$
+**Étape 3 — Conclure sur $\mathbb{R}$.**
+Comme $2(t-1)^2 \ge 0$, on a $MN^2 \ge 8$, avec égalité pour $t = 1$, qui appartient bien à l'intervalle de variation $\mathbb{R}$.
+
+> **Conclusion.** La valeur minimale de $MN^2$ est $\boxed{8}$.`,
+    r`**Étape 1 — Paramétrer puis élever au carré.**
+On paramètre $M$ par un réel $t$ et on exprime $AM^2$ en fonction de $t$ : on obtient un trinôme. Comme $AM \ge 0$, minimiser $AM$ revient à minimiser $AM^2$. A et B sont vraies.
+**Étape 2 — Écarter C et D.**
+Le minimum d'un trinôme peut être atteint à une borne de l'intervalle de variation de $t$, sans que la dérivée s'annule : C est fausse. Élever au carré des quantités de signes inconnus crée des solutions parasites : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Paramétrer $M$ par un réel $t$. » et la proposition B : « Étudier le trinôme $AM^2$ plutôt que $AM$. ».`,
+    r`**Étape 1 — Coordonner le point $M$.**
+Le point $M$ appartient à la droite d'équation $y = 2-x$ et a pour abscisse $t$. Son ordonnée vaut donc $2-t$ : $M(t\,;\,2-t)$.
+
+**Étape 2 — Appliquer la formule de la distance.**
+Dans un repère orthonormé, avec $O(0\,;\,0)$ :
+$$OM^2 = (t-0)^2 + \bigl((2-t)-0\bigr)^2 = t^2 + (2-t)^2.$$
+
+**Étape 3 — Développer et réduire.**
+On a $(2-t)^2 = 4 - 4t + t^2$, donc
+$$OM^2 = t^2 + 4 - 4t + t^2 = 2t^2 - 4t + 4.$$
+Pour $t=0$, $M(0\,;\,2)$ et $OM^2 = 4$, ce que confirme la formule.
+
+> **Conclusion.** On obtient $\boxed{2t^2-4t+4}$.`,
+    r`**Étape 1 — Traduire l'égalité des distances.**
+$MA = MB$ équivaut, les distances étant positives, à $MA^2 = MB^2$. Avec $M(x\,;\,y)$, $A(1\,;\,2)$ et $B(3\,;\,4)$ :
+$$(x-1)^2 + (y-2)^2 = (x-3)^2 + (y-4)^2.$$
+
+**Étape 2 — Développer et réduire.**
+On obtient $x^2-2x+1 + y^2-4y+4 = x^2-6x+9 + y^2-8y+16$, soit, après simplification des carrés, $4x + 4y - 20 = 0$, c'est-à-dire $x + y - 5 = 0$.
+
+**Étape 3 — Identifier la nature de l'ensemble.**
+C'est bien l'équation d'une droite, la médiatrice du segment $[AB]$, et non un cercle : la proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « la droite d'équation $x+y-5=0$ ».`,
+    r`**Étape 1 — Exprimer $OM^2$.**
+Avec $O(0\,;\,0)$ et $M(t^2+1\,;\,2)$ :
+$$OM^2 = (t^2+1)^2 + 2^2 = (t^2+1)^2 + 4.$$
+
+**Étape 2 — Étudier le membre de droite.**
+Pour tout réel $t$, on a $t^2 \ge 0$, donc $t^2+1 \ge 1$. La fonction carré étant croissante sur $[0\,;\,+\infty[$, $(t^2+1)^2 \ge 1$, avec égalité si et seulement si $t^2+1 = 1$, c'est-à-dire $t = 0$.
+
+**Étape 3 — En déduire le minimum.**
+Ainsi $OM^2 \ge 1 + 4 = 5$, et le minimum est atteint pour $t = 0$, au point $M(1\,;\,2)$.
+
+> **Conclusion.** La valeur minimale de $OM^2$ est $\boxed{5}$.`,
+    r`**Étape 1 — Exprimer $f$ en fonction de $t^2$.**
+On pose $X = t^2$, de sorte que $X \ge 0$ et $t^4 = X^2$. Alors
+$$f(t) = 2X^2 + 8X + 1 = 2(X+2)^2 - 7.$$
+
+**Étape 2 — Étudier sur $X \ge 0$.**
+La fonction $X \mapsto 2(X+2)^2 - 7$ est croissante sur $[0\,;\,+\infty[$ : son minimum sur cet intervalle est atteint en $X = 0$, c'est-à-dire $t = 0$, et vaut $f(0) = 1$.
+
+**Étape 3 — Réfuter l'affirmation.**
+Pour $t = -2$, on a $f(-2) = 2\times 16 + 8\times 4 + 1 = 65$, qui est très loin du minimum $1$. Le minimum n'est donc pas atteint pour $t = -2$.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Mettre la distance sous une autre forme.**
+Pour $m \neq 0$, on a $D(m) = \dfrac{3\lvert m\rvert}{\sqrt{m^2+1}} = \dfrac{3}{\sqrt{1+\frac{1}{m^2}}}$.
+
+**Étape 2 — Comparer $D(m)$ à $3$.**
+Comme $\frac{1}{m^2} > 0$, on a $\sqrt{1+\frac{1}{m^2}} > 1$, donc $D(m) < 3$ pour tout $m \neq 0$. Pour $m = 0$, $D(0) = 0 < 3$. Ainsi la distance reste strictement inférieure à $3$ : elle n'atteint jamais $3$.
+
+**Étape 3 — Étudier le comportement à l'infini.**
+Quand $\lvert m\rvert$ devient grand, $\frac{1}{m^2}$ tend vers $0$, donc $D(m)$ s'approche de $3$ d'aussi près que l'on veut sans jamais l'atteindre. La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Elle reste strictement inférieure à $3$ et s'en approche d'aussi près que l'on veut quand $\lvert m\rvert$ devient grand. ».`,
+    r`**Étape 1 — Examiner A et C.**
+Si $b = 0$, l'équation $(x-a)^2 = 2b(y-b/2)$ devient $(x-a)^2 = 0$, soit $x = a$ : c'est une droite, pas une parabole. A est fausse. Pour $b \neq 0$, l'équation s'obtient en élevant au carré $MF = \lvert y \rvert$ avec $F(a\,;\,b)$, car $(x-a)^2+(y-b)^2 = y^2$ équivaut à $(x-a)^2 = 2b(y-b/2)$. C est vraie.
+
+**Étape 2 — Examiner B et D.**
+Élever au carré deux membres dont on ne connaît pas le signe peut faire apparaître des solutions parasites : B est vraie. Sur un intervalle fermé, le minimum d'une fonction peut être atteint à une borne sans que la dérivée s'y annule : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont B : « Élever au carré des quantités de signes inconnus peut créer des solutions parasites. », C : « Pour $b \neq 0$, $(x-a)^2 = 2b(y-b/2)$ équivaut à $MF = \lvert y \rvert$ avec $F(a\,;\,b)$. » et D : « Un minimum peut être atteint à une borne de l'intervalle sans que la dérivée s'y annule. ».`,
+    r`**Étape 1 — Exprimer $AM^2$.**
+Avec $A(2\,;\,1)$ et $M(t\,;\,t)$ :
+$$AM^2 = (t-2)^2 + (t-1)^2 = t^2-4t+4 + t^2-2t+1 = 2t^2-6t+5.$$
+
+**Étape 2 — Mettre sous forme canonique.**
+On factorise par $2$ :
+$$AM^2 = 2\left(t^2-3t+\frac{5}{2}\right) = 2\left((t-\tfrac{3}{2})^2 - \frac{9}{4} + \frac{10}{4}\right) = 2(t-\tfrac{3}{2})^2 + \frac{1}{2}.$$
+
+**Étape 3 — Conclure.**
+Comme $2(t-\frac{3}{2})^2 \ge 0$, on a $AM^2 \ge \frac{1}{2}$, avec égalité pour $t = \frac{3}{2}$. Le minimum vaut donc $\frac{1}{2} = 0{,}5$.
+
+> **Conclusion.** La valeur minimale de $AM^2$ est $\boxed{0{,}5}$.`,
+    r`**Étape 1 — Élever au carré.**
+Les deux membres $MF$ et $\lvert y \rvert$ sont positifs ou nuls, donc $MF = \lvert y \rvert$ équivaut à $MF^2 = y^2$. Avec $F(1\,;\,2)$ :
+$$(x-1)^2 + (y-2)^2 = y^2.$$
+
+**Étape 2 — Développer et réduire.**
+On développe : $(x-1)^2 + y^2 - 4y + 4 = y^2$, d'où, en simplifiant $y^2$, $(x-1)^2 = 4y - 4 = 4(y-1)$. L'ensemble $\mathcal{E}$ a bien pour équation $(x-1)^2 = 4(y-1)$.
+
+**Étape 3 — Exprimer $y$ en fonction de $x$.**
+On en déduit $y = 1 + \frac{(x-1)^2}{4} = 1 + \frac{x^2-2x+1}{4} = \frac{x^2}{4} - \frac{x}{2} + \frac{5}{4}$.
+
+> **Conclusion.** On obtient $y = \frac{x^2}{4}-\frac{x}{2}+\frac{5}{4}$, soit $x^2/4-x/2+5/4$.`,
+    r`**Étape 1 — Poser $X = t^2$.**
+Pour tout réel $t$, $X = t^2 \ge 0$, et
+$$f(t) = (X-3)^2 + (X-1)^2 = X^2-6X+9 + X^2-2X+1 = 2X^2-8X+10.$$
+
+**Étape 2 — Minimiser sur $X \ge 0$.**
+La forme canonique donne $2X^2-8X+10 = 2(X-2)^2 + 2$. Le minimum sur $\mathbb{R}$ est donc $2$, atteint pour $X = 2$, valeur qui appartient bien à $[0\,;\,+\infty[$.
+
+**Étape 3 — Revenir à $t$.**
+$X = 2$ signifie $t^2 = 2$, soit $t = \sqrt{2}$ ou $t = -\sqrt{2}$. Le minimum $2$ est donc atteint pour ces deux valeurs.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Le minimum de $f$ sur $\mathbb{R}$ vaut $2$ et est atteint pour $t = \sqrt{2}$ ou $t = -\sqrt{2}$. ».`,
+    r`**Étape 1 — Étudier $g$ sur $[0\,;\,+\infty[$.**
+On a $g(X) = (X+1)^2 - 4$. Le sommet de la parabole est en $X = -1$, valeur négative qui n'appartient pas à $[0\,;\,+\infty[$. Sur cet intervalle, $g$ est donc strictement croissante : A est fausse et C est vraie.
+
+**Étape 2 — Trouver le minimum de $g$.**
+La fonction croissante sur $[0\,;\,+\infty[$ atteint son minimum en $X = 0$ : $g(0) = -3$. B est vraie.
+
+**Étape 3 — Étudier $h(t) = g(t^2)$.**
+Pour tout réel $t$, $t^2 \ge 0$, donc $h(t) = g(t^2) \ge g(0) = -3$, avec égalité pour $t = 0$. Le minimum de $h$ vaut $-3$, pas $-4$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont B : « Le minimum de $g$ sur $[0\,;\,+\infty[$ est $-3$, atteint en $X=0$. » et C : « La fonction $g$ est croissante sur $[0\,;\,+\infty[$. ».`,
+    r`**Étape 1 — Exprimer $AM^2$.**
+Avec $A(0\,;\,1)$ et $M(t\,;\,t^2)$ :
+$$AM^2 = (t-0)^2 + (t^2-1)^2 = t^2 + t^4 - 2t^2 + 1 = t^4 - t^2 + 1.$$
+
+**Étape 2 — Poser $X = t^2$.**
+Alors $X \ge 0$ et $AM^2 = X^2 - X + 1 = (X-\frac{1}{2})^2 + \frac{3}{4}$. Le minimum sur $\mathbb{R}$ est $\frac{3}{4}$, atteint pour $X = \frac{1}{2}$, valeur positive donc autorisée.
+
+**Étape 3 — Revenir à $t$.**
+$t^2 = \frac{1}{2}$ donne $t = \frac{1}{\sqrt{2}}$ ou $t = -\frac{1}{\sqrt{2}}$. Le minimum de $AM^2$ est $\frac{3}{4}$, atteint pour ces deux valeurs.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{3}{4}$, atteint pour $t = \dfrac{1}{\sqrt{2}}$ et $t = -\dfrac{1}{\sqrt{2}}$ ».`,
+    r`**Étape 1 — Exprimer $MA^2$ et $MB^2$.**
+Avec $M(t\,;\,t)$, $A(0\,;\,2)$ et $B(4\,;\,0)$ :
+$$MA^2 = t^2 + (t-2)^2 = 2t^2 - 4t + 4, \qquad MB^2 = (t-4)^2 + t^2 = 2t^2 - 8t + 16.$$
+
+**Étape 2 — Additionner et mettre sous forme canonique.**
+On obtient $MA^2 + MB^2 = 4t^2 - 12t + 20 = 4(t^2 - 3t + 5)$. Or $t^2 - 3t + 5 = (t-\frac{3}{2})^2 + \frac{11}{4}$, donc
+$$MA^2 + MB^2 = 4(t-\tfrac{3}{2})^2 + 11.$$
+
+**Étape 3 — Conclure.**
+Cette somme est supérieure ou égale à $11$, avec égalité pour $t = \frac{3}{2}$.
+
+> **Conclusion.** La valeur minimale de $MA^2 + MB^2$ est $\boxed{11}$.`,
+    r`**Étape 1 — Exprimer $OM^2$.**
+Avec $O(0\,;\,0)$ et $M(3-3t\,;\,4t)$ :
+$$OM^2 = (3-3t)^2 + (4t)^2 = 9 - 18t + 9t^2 + 16t^2 = 25t^2 - 18t + 9.$$
+
+**Étape 2 — Minimiser sur $[0\,;\,1]$.**
+La forme canonique donne
+$$OM^2 = 25\left(t-\frac{9}{25}\right)^2 + 9 - \frac{81}{25} = 25\left(t-\frac{9}{25}\right)^2 + \frac{144}{25}.$$
+Le minimum est atteint pour $t = \frac{9}{25}$, qui appartient à $[0\,;\,1]$.
+
+**Étape 3 — Revenir à la longueur.**
+Le minimum de $OM^2$ vaut $\frac{144}{25}$, donc le minimum de $OM$ vaut $\sqrt{\frac{144}{25}} = \frac{12}{5} = 2{,}4$. On le vérifie aussi par la distance de $O$ à la droite $(BC)$ d'équation $4x+3y-12=0$ : $\frac{12}{5} = 2{,}4$.
+
+> **Conclusion.** La longueur minimale vaut $\boxed{2{,}4}$.`,
+    r`**Étape 1 — Comparer $D(m)^2$ à $5$.**
+Comme $D(m) \ge 0$, $D(m) \le \sqrt{5}$ équivaut à $D(m)^2 \le 5$. Or
+$$D(m)^2 \le 5 \iff (2m+1)^2 \le 5(m^2+1) \iff 4m^2+4m+1 \le 5m^2+5 \iff 0 \le m^2-4m+4.$$
+
+**Étape 2 — Factoriser.**
+Le membre de droite vaut $(m-2)^2$, qui est toujours positif ou nul pour tout réel $m$. L'inégalité est donc vraie pour tout $m$, et il y a égalité si et seulement si $m = 2$.
+
+**Étape 3 — Conclure.**
+Ainsi $D(m) \le \sqrt{5}$ pour tout réel $m$, avec égalité en $m = 2$ : le maximum de $D$ sur $\mathbb{R}$ vaut $\sqrt{5}$ et est atteint pour $m = 2$. La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Elle admet un maximum égal à $\sqrt{5}$, atteint pour $m = 2$. ».`,
+  ],
   "1re-geometrie-reperee-p6-s0": [
     r`**Étape 1 — Lire les coefficients.**
 Pour $ax+by+c=0$, un vecteur normal est $\vec{n}\binom{a}{b}$. Ici $a=3$ et $b=-2$, donc $\vec{n}\binom{3}{-2}$ est normal à $d$.
@@ -4775,5 +5523,452 @@ $2\times(-6)-4\times(-3)=0$ donc $d\parallel d'$ ; $aa'+bb'=2\times4+3\times6=26
 $d'\colon 2x-3y+\dfrac{9}{2}=0$ donne $\delta=\dfrac{7}{2\sqrt{13}}\neq\dfrac{4}{\sqrt{13}}$ : C est fausse. Enfin $(3\,;\,2)\cdot(2\,;\,-3)=0$, donc $\Delta\perp d$ et $\Delta\perp d'$, D est vraie.
 
 > **Conclusion.** La bonne réponse est la proposition D : « $\Delta$ est perpendiculaire à $d$ et à $d'$. ».`,
+  ],
+  "1re-geometrie-reperee-p6-s2": [
+    r`**Étape 1 — Reconnaître une droite horizontale.**
+La droite $d\colon y=3$ est horizontale, de vecteur normal $\vec{n}(0\,;\,1)$. Le projeté orthogonal $H$ de $M(5\,;\,-2)$ a donc la même abscisse que $M$ et pour ordonnée $3$ : $H(5\,;\,3)$.
+
+**Étape 2 — Calculer la distance.**
+$M$ et $H$ ont la même abscisse, donc
+$$MH = \lvert 3-(-2)\rvert = 5.$$
+
+**Étape 3 — Vérifier avec la formule.**
+Pour $d\colon 0x+1y-3=0$, on trouve $t=-\dfrac{1\times(-2)-3}{1}=5$, d'où $H=M+5\vec{n}=(5\,;\,3)$.
+
+> **Conclusion.** La distance $MH$ vaut $\boxed{5}$.`,
+    r`**Étape 1 — Identifier la droite $d$.**
+La droite $d\colon x=4$ est verticale : ses points ont pour abscisse $4$ et un vecteur normal est $\vec{n}(1\,;\,0)$.
+
+**Étape 2 — Déterminer $H$.**
+$H$ appartient à $d$, donc son abscisse vaut $4$. Comme $\overrightarrow{MH}$ est colinéaire à $\vec{n}(1\,;\,0)$, il est horizontal : l'ordonnée de $H$ est celle de $M$, soit $1$. Ainsi $H(4\,;\,1)$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A a pour ordonnée $4$, C échange abscisse et ordonnée de $M$, D inverse les coordonnées de $H$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(4\,;\,1)$ ».`,
+    r`**Étape 1 — Calculer $ax_0+by_0+c$.**
+Ici $a=3$, $b=4$, $c=-5$ et $M(1\,;\,2)$, donc
+$$ax_0+by_0+c = 3\times 1+4\times 2-5 = 3+8-5 = 6.$$
+
+**Étape 2 — Calculer $a^2+b^2$.**
+$$a^2+b^2 = 3^2+4^2 = 9+16 = 25.$$
+
+**Étape 3 — Appliquer la formule.**
+$$t = -\dfrac{ax_0+by_0+c}{a^2+b^2} = -\dfrac{6}{25} = -0.24.$$
+
+**Étape 4 — Vérifier.**
+On obtient $H(1-0.72\,;\,2-0.96) = (0.28\,;\,1.04)$ et $3\times 0.28+4\times 1.04-5 = 0.84+4.16-5 = 0$ : $H\in d$.
+
+> **Conclusion.** On a $\boxed{-0.24}$.`,
+    r`**Étape 1 — Comparer $MH$ et $MN$.**
+Soit $H$ le projeté orthogonal de $M$ sur $d$ et $N$ un point de $d$ distinct de $H$. Par définition, $(MH)\perp d$, donc le triangle $MHN$ est rectangle en $H$.
+
+**Étape 2 — Utiliser l'hypoténuse.**
+Dans ce triangle rectangle, l'hypoténuse $[MN]$ est le plus long des côtés : $MN > MH$. Ainsi $MH$ est la plus petite distance possible entre $M$ et un point de $d$. Si $N=H$, alors $MN=MH$.
+
+**Étape 3 — Conclure.**
+Le projeté orthogonal $H$ est bien le point de $d$ le plus proche de $M$ : l'affirmation est vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Identifier $a$, $b$, $c$.**
+Pour $d\colon 2x-y+3=0$, on a $a=2$, $b=-1$, $c=3$, donc $\vec{n}(2\,;\,-1)$.
+
+**Étape 2 — Calculer les ingrédients.**
+Pour $M(-1\,;\,4)$ :
+$$ax_0+by_0+c = 2\times(-1)-4+3 = -3,\qquad a^2+b^2 = 4+1 = 5.$$
+
+**Étape 3 — Calculer l'abscisse de $H$.**
+$$x_H = x_0-\dfrac{a(ax_0+by_0+c)}{a^2+b^2} = -1-\dfrac{2\times(-3)}{5} = -1+\dfrac{6}{5} = \dfrac{1}{5} = 0.2.$$
+
+**Étape 4 — Vérifier.**
+$y_H = 4-\dfrac{(-1)\times(-3)}{5} = \dfrac{17}{5}$ et $2\times\dfrac{1}{5}-\dfrac{17}{5}+3 = \dfrac{2-17+15}{5} = 0$ : $H\in d$.
+
+> **Conclusion.** L'abscisse de $H$ est $\boxed{0.2}$.`,
+    r`**Étape 1 — Calculer $ax_0+by_0+c$.**
+Ici $a=1$, $b=2$, $c=-4$ et $M(3\,;\,1)$, donc
+$$ax_0+by_0+c = 3+2\times 1-4 = 1.$$
+
+**Étape 2 — Calculer $t$.**
+Comme $a^2+b^2 = 1+4 = 5$,
+$$t = -\dfrac{1}{5}.$$
+
+**Étape 3 — Obtenir $H$.**
+$$H = M+t\vec{n} = \left(3-\dfrac{1}{5}\,;\,1-\dfrac{2}{5}\right) = \left(\dfrac{14}{5}\,;\,\dfrac{3}{5}\right).$$
+Vérification : $\dfrac{14}{5}+\dfrac{6}{5}-4 = 0$.
+
+**Étape 4 — Éliminer les autres propositions.**
+B correspond à $t=+\dfrac{1}{5}$, C à une inversion de $a$ et $b$, D à l'oubli du dénominateur $5$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\left(\dfrac{14}{5}\,;\,\dfrac{3}{5}\right)$ ».`,
+    r`**Étape 1 — Calculer $ax_0+by_0+c$.**
+Pour $d\colon x+y-2=0$, on a $a=1$, $b=1$, $c=-2$, $x_0=m$, $y_0=0$, donc
+$$ax_0+by_0+c = m+0-2 = m-2.$$
+
+**Étape 2 — Calculer $t$.**
+Comme $a^2+b^2=2$,
+$$t = -\dfrac{m-2}{2} = \dfrac{2-m}{2}.$$
+
+**Étape 3 — Exprimer l'abscisse de $H$.**
+$$x_H = m+t\times 1 = m+\dfrac{2-m}{2} = \dfrac{2m+2-m}{2} = \dfrac{m+2}{2} = \dfrac{m}{2}+1.$$
+
+**Étape 4 — Vérifier.**
+Pour $m=0$, on trouve $x_H=1$ : en effet $H(1\,;\,1)\in d$ et $\overrightarrow{MH}(1\,;\,1)$ est normal à $d$. Avec la variable $x$, l'expression est $x/2+1$.
+
+> **Conclusion.** L'abscisse cherchée est $\boxed{x/2+1}$.`,
+    r`**Étape 1 — Trouver un vecteur normal à $\Delta$.**
+$d\colon 2x-3y+5=0$ a pour vecteur normal $\vec{n}(2\,;\,-3)$ et pour vecteur directeur $\vec{u}(3\,;\,2)$. Comme $\Delta\perp d$, la droite $\Delta$ a pour vecteur normal $\vec{u}(3\,;\,2)$.
+
+**Étape 2 — Déterminer $c$.**
+Une équation de $\Delta$ est $3x+2y+c=0$. En utilisant $M(-1\,;\,4)\in\Delta$ :
+$$3\times(-1)+2\times 4+c = 0 \iff 5+c = 0 \iff c = -5.$$
+
+**Étape 3 — Vérifier.**
+$\Delta\colon 3x+2y-5=0$ passe par $M$ car $-3+8-5=0$. Son vecteur normal $(3\,;\,2)$ vérifie $(3\,;\,2)\cdot(2\,;\,-3) = 6-6 = 0$ : $\Delta\perp d$.
+
+> **Conclusion.** On a $\boxed{-5}$.`,
+    r`**Étape 1 — Calculer $H$.**
+Pour $d\colon x+y-3=0$, $\vec{n}(1\,;\,1)$, $a^2+b^2=2$ et $ax_0+by_0+c = 2-1-3 = -2$, donc $t = -\dfrac{-2}{2} = 1$ et $H = M+\vec{n} = (3\,;\,0)$ : A est vraie.
+
+**Étape 2 — Calculer $\overrightarrow{MH}$ et $MH$.**
+$\overrightarrow{MH} = (3-2\,;\,0+1) = (1\,;\,1)$ : B est vraie. Alors $MH = \sqrt{1^2+1^2} = \sqrt{2}$, donc C est fausse.
+
+**Étape 3 — Vérifier D.**
+$(MH)$ passe par $M(2\,;\,-1)$ et $H(3\,;\,0)$, or $2-(-1)-3 = 0$ et $3-0-3 = 0$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $H(3\,;\,0)$ », la proposition B : « $\overrightarrow{MH}(1\,;\,1)$ » et la proposition D : « La droite $(MH)$ a pour équation $x-y-3=0$. ».`,
+    r`**Étape 1 — Calculer $t$.**
+Pour $d\colon 4x-3y+1=0$, on a $\vec{n}(4\,;\,-3)$ et $a^2+b^2=25$. Avec $M(0\,;\,3)$ : $ax_0+by_0+c = 0-9+1 = -8$, donc
+$$t = -\dfrac{-8}{25} = \dfrac{8}{25}.$$
+
+**Étape 2 — Calculer $MH$.**
+Comme $\overrightarrow{MH} = t\vec{n}$ et $\lVert\vec{n}\rVert = \sqrt{4^2+(-3)^2} = 5$,
+$$MH = \lvert t\rvert\times 5 = \dfrac{8}{25}\times 5 = \dfrac{8}{5}.$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A oublie la racine carrée dans $a^2+b^2$, B remplace $\sqrt{a^2+b^2}$ par $a+b=7$, D multiplie par $3$ la distance. La bonne réponse est C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{8}{5}$ ».`,
+    r`**Étape 1 — Écrire $d$ sous forme cartésienne.**
+$y=2x+1$ équivaut à $2x-y+1=0$ : on a $a=2$, $b=-1$, $c=1$ et $\vec{n}(2\,;\,-1)$.
+
+**Étape 2 — Calculer $t$.**
+Avec $M(-2\,;\,5)$ :
+$$ax_0+by_0+c = 2\times(-2)-5+1 = -8,\qquad a^2+b^2 = 5,$$
+donc $t = -\dfrac{-8}{5} = \dfrac{8}{5}$.
+
+**Étape 3 — Calculer l'ordonnée de $H$.**
+$$y_H = y_0+b\,t = 5-1\times\dfrac{8}{5} = \dfrac{25}{5}-\dfrac{8}{5} = \dfrac{17}{5} = 3.4.$$
+On a aussi $x_H = -2+2\times\dfrac{8}{5} = \dfrac{6}{5}$ et $2\times\dfrac{6}{5}+1 = \dfrac{17}{5}$ : $H\in d$.
+
+> **Conclusion.** L'ordonnée de $H$ est $\boxed{3.4}$.`,
+    r`**Étape 1 — Calculer $t$.**
+Pour $d\colon x-2y+3=0$, on a $a=1$, $b=-2$, $c=3$ et $\vec{n}(1\,;\,-2)$. Avec $M(4\,;\,1)$ :
+$$ax_0+by_0+c = 4-2+3 = 5,\qquad a^2+b^2 = 5,\qquad t = -\dfrac{5}{5} = -1.$$
+
+**Étape 2 — Calculer $H$.**
+$$H = M+t\vec{n} = (4-1\,;\,1+2) = (3\,;\,3).$$
+Vérification : $3-2\times 3+3 = 0$, donc $H\in d$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A correspond à $t=+1$, B à l'erreur $c=-3$, D à une erreur de signe sur l'ordonnée de $M+t\vec{n}$. Seule C donne un point de $d$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(3\,;\,3)$ ».`,
+    r`**Étape 1 — Calculer $t$ en fonction de $m$.**
+Pour $d\colon x+2y-10=0$, $\vec{n}(1\,;\,2)$ et $a^2+b^2=5$. Avec $M_m(m\,;\,2m)$ :
+$$ax_0+by_0+c = m+4m-10 = 5(m-2),\qquad t = -\dfrac{5(m-2)}{5} = 2-m.$$
+
+**Étape 2 — Calculer $H_m$.**
+$$H_m = M_m+t\vec{n} = (m+2-m\,;\,2m+2(2-m)) = (2\,;\,4).$$
+Ainsi $H_m(2\,;\,4)$ pour tout réel $m$ : ce point ne dépend pas de $m$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B et D ne sont pas sur $d$ ; C est sur $d$ mais $\overrightarrow{M_0C} = (0\,;\,5)$ n'est pas colinéaire à $\vec{n}(1\,;\,2)$. Seule A convient, et $(2\,;\,4)\in d$ car $2+2\times 4-10=0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $(2\,;\,4)$ ».`,
+    r`**Étape 1 — Interpréter le minimum.**
+Parmi les points de $d$, le plus proche de $O$ est le projeté orthogonal $H$ de $O$ sur $d$. Donc $OM_t$ est minimale lorsque $M_t = H$.
+
+**Étape 2 — Calculer $H$.**
+$d\colon y=x+1$ s'écrit $x-y+1=0$ : $\vec{n}(1\,;\,-1)$, $a^2+b^2=2$. Pour $O(0\,;\,0)$, $ax_0+by_0+c = 1$, donc
+$$t_H = -\dfrac{1}{2},\qquad H = O-\dfrac{1}{2}(1\,;\,-1) = \left(-\dfrac{1}{2}\,;\,\dfrac{1}{2}\right).$$
+
+**Étape 3 — Lire le paramètre.**
+L'abscisse de $H$ vaut $-\dfrac{1}{2}$, d'où le minimum pour $t = -\dfrac{1}{2}$. Pour $t=-1$ ou $t=0$, on obtient $OM_t = 1$, ce qui est plus grand.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Vérifier que $H$ appartient à $d$.**
+$1-2\times 1+1 = 0$, donc $H(1\,;\,1)\in d$. Il reste à imposer que $\overrightarrow{MH}$ soit colinéaire à un vecteur normal de $d$.
+
+**Étape 2 — Traduire la colinéarité.**
+Un vecteur normal de $d\colon x-2y+1=0$ est $\vec{n}(1\,;\,-2)$. Or
+$$\overrightarrow{MH} = (1-3\,;\,1-m) = (-2\,;\,1-m).$$
+La colinéarité s'écrit
+$$(-2)\times(-2)-(1-m)\times 1 = 0 \iff 3+m = 0 \iff m = -3.$$
+
+**Étape 3 — Vérifier avec la formule.**
+Pour $m=-3$, $M(3\,;\,-3)$ : $ax_0+by_0+c = 3+6+1 = 10$, $t = -\dfrac{10}{5} = -2$, d'où $M+t\vec{n} = (1\,;\,1) = H$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{-3}$.`,
+    r`**Étape 1 — Calculer $ax_0+by_0+c$.**
+Pour $d\colon x-2y+3=0$, on a $a=1$, $b=-2$, $c=3$ et $\vec{n}(1\,;\,-2)$. Avec $M_m(m\,;\,-m)$ :
+$$ax_0+by_0+c = m-2(-m)+3 = 3m+3.$$
+
+**Étape 2 — Calculer $t$.**
+Comme $a^2+b^2=1+4=5$,
+$$t = -\dfrac{3m+3}{5}.$$
+
+**Étape 3 — Exprimer l'ordonnée de $H_m$.**
+$$y_H = y_0+b\,t = -m+(-2)\times\left(-\dfrac{3m+3}{5}\right) = \dfrac{-5m+6m+6}{5} = \dfrac{m+6}{5}.$$
+Pour $m=-1$, $M_{-1}(-1\,;\,1)\in d$, donc $H_{-1}=M_{-1}$ et $y_H = 1 = \dfrac{-1+6}{5}$ : cohérent. Avec la variable $x$, l'expression est $(x+6)/5$.
+
+> **Conclusion.** L'ordonnée cherchée est $\boxed{(x+6)/5}$.`,
+    r`**Étape 1 — Situer le minimum.**
+Soit $H$ le projeté orthogonal de $A$ sur $d$. Pour tout point $M$ de $d$, le triangle $AHM$ est rectangle en $H$ (ou $M=H$), donc $AM^2 = AH^2+HM^2 \ge AH^2$, avec égalité si et seulement si $M=H$.
+
+**Étape 2 — Calculer $H$.**
+Pour $A(1\,;\,-2)$ et $d\colon 3x+4y-10=0$ : $ax_0+by_0+c = 3-8-10 = -15$, $a^2+b^2=25$, donc $t = \dfrac{15}{25} = \dfrac{3}{5}$ et
+$$H = A+\dfrac{3}{5}(3\,;\,4) = \left(\dfrac{14}{5}\,;\,\dfrac{2}{5}\right).$$
+
+**Étape 3 — Calculer le minimum.**
+$\overrightarrow{AH} = \dfrac{3}{5}(3\,;\,4)$, donc
+$$AH^2 = \dfrac{9}{25}(9+16) = \dfrac{9}{25}\times 25 = 9.$$
+Le minimum de $AM^2$ est donc $9$, atteint en $H$.
+
+> **Conclusion.** La valeur minimale de $AM^2$ est $\boxed{9}$.`,
+    r`**Étape 1 — Exprimer $MA^2+MB^2$ en fonction de $t$.**
+Comme $M$ est sur $d\colon y=x+1$ et a pour abscisse $t$, $M(t\,;\,t+1)$. Alors
+$$MA^2 = (t-1)^2+(t-1)^2 = 2(t-1)^2,$$
+$$MB^2 = (t-3)^2+(t+3)^2 = 2t^2+18,$$
+donc $MA^2+MB^2 = 2(t^2-2t+1)+2t^2+18 = 4t^2-4t+20$.
+
+**Étape 2 — Mettre sous forme canonique.**
+$$4t^2-4t+20 = 4\left(t-\dfrac{1}{2}\right)^2+19.$$
+Cette somme vaut $19$ pour $t=\dfrac{1}{2}$ et elle est strictement supérieure à $19$ sinon.
+
+**Étape 3 — Interpréter.**
+Le point est $H\left(\dfrac{1}{2}\,;\,\dfrac{3}{2}\right)$ : c'est le projeté orthogonal sur $d$ du milieu $I(2\,;\,0)$ de $[AB]$.
+
+> **Conclusion.** La somme est minimale pour $\boxed{0.5}$.`,
+    r`**Étape 1 — Équation de $(AB)$.**
+$\overrightarrow{AB}(4\,;\,2)$ dirige $(AB)$ ; un vecteur normal est $\vec{n}(1\,;\,-2)$ car $4\times 1+2\times(-2)=0$. Donc $(AB)\colon x-2y+c=0$. Avec $A(-1\,;\,2)$ : $-1-4+c=0$, soit $c=5$. Ainsi $(AB)\colon x-2y+5=0$ (et $3-8+5=0$ pour $B$).
+
+**Étape 2 — Calculer $CH$.**
+$H$ est le projeté orthogonal de $C(2\,;\,-1)$ sur $(AB)$, donc $\overrightarrow{CH} = t\vec{n}$ avec $a=1$, $b=-2$, $c=5$ :
+$$ax_0+by_0+c = 2+2+5 = 9,\qquad a^2+b^2 = 5,\qquad t = -\dfrac{9}{5}.$$
+Ainsi $CH = \lvert t\rvert\sqrt{a^2+b^2} = \dfrac{9}{5}\sqrt{5} = \dfrac{9}{\sqrt{5}}$.
+
+**Étape 3 — Calculer l'aire.**
+$AB = \sqrt{4^2+2^2} = 2\sqrt{5}$, donc
+$$\mathcal{A} = \dfrac{AB\times CH}{2} = \dfrac{2\sqrt{5}\times\dfrac{9}{\sqrt{5}}}{2} = 9.$$
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{9}$.`,
+    r`**Étape 1 — Calculer $H$.**
+Pour $d\colon x+y-4=0$, on a $\vec{n}(1\,;\,1)$ et $a^2+b^2=2$. Avec $A(1\,;\,1)$ : $ax_0+by_0+c = 1+1-4 = -2$, donc $t = -\dfrac{-2}{2} = 1$ et
+$$H = A+\vec{n} = (2\,;\,2).$$
+A est vraie et $H\in d$ car $2+2-4=0$.
+
+**Étape 2 — Calculer $A'$ et $AA'$.**
+$H$ milieu de $[AA']$ donne $A' = 2H-A = (3\,;\,3)$ : B est fausse. De plus $\overrightarrow{AH}(1\,;\,1)$, donc $AH=\sqrt{2}$ et $AA'=2AH=2\sqrt{2}$ : C est vraie.
+
+**Étape 3 — Vérifier D.**
+$(AH)\perp d$ et $H$ est le milieu de $[AA']$ : $d$ est la médiatrice de $[AA']$. Donc tout point $N$ de $d$ vérifie $NA=NA'$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $H(2\,;\,2)$ », la proposition C : « $AA' = 2\sqrt{2}$ » et la proposition D : « Pour tout point $N$ de $d$, $NA = NA'$. ».`,
+  ],
+  "1re-geometrie-reperee-p6-s4": [
+    r`**Étape 1 — Écrire l'équation canonique.**
+Le cercle de centre $\Omega(2\,;\,-3)$ et de rayon $4$ a pour équation $(x-2)^2+(y+3)^2=4^2=16$.
+
+**Étape 2 — Développer et identifier.**
+$(x-2)^2=x^2-4x+4$ et $(y+3)^2=y^2+6y+9$. Donc $x^2+y^2-4x+6y+4+9-16=0$, soit $x^2+y^2-4x+6y-3=0$. On lit $\gamma=-3$.
+
+**Étape 3 — Vérifier.**
+Le centre redonné par la formule est $\left(-\dfrac{\alpha}{2}\,;\,-\dfrac{\beta}{2}\right)=(2\,;\,-3)$ et $x_0^2+y_0^2-\gamma=4+9+3=16=4^2$.
+
+> **Conclusion.** La constante vaut $\boxed{-3}$.`,
+    r`**Étape 1 — Regrouper les termes.**
+$x^2-6x=(x-3)^2-9$ et $y^2+4y=(y+2)^2-4$. L'équation devient $(x-3)^2+(y+2)^2-9-4-12=0$, soit $(x-3)^2+(y+2)^2=25$.
+
+**Étape 2 — Lire le centre et le rayon.**
+On reconnaît $(x-x_0)^2+(y-y_0)^2=r^2$ avec $x_0=3$, $y_0=-2$ et $r^2=25$, donc $r=5$.
+
+**Étape 3 — Éliminer les distracteurs.**
+A et D se trompent sur les signes du centre ; C et D prennent $r^2=25$ pour le rayon. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\Omega(3\,;\,-2)$ et $r=5$ ».`,
+    r`**Étape 1 — Identifier les coefficients.**
+L'équation $x^2+y^2+2x-4y+5=0$ est de la forme $x^2+y^2+\alpha x+\beta y+\gamma=0$ avec $\alpha=2$, $\beta=-4$ et $\gamma=5$.
+
+**Étape 2 — Calculer la quantité discriminante.**
+$$\alpha^2+\beta^2-4\gamma=2^2+(-4)^2-4\times5=4+16-20=0.$$
+Cette quantité est nulle : l'ensemble est réduit à un seul point.
+
+**Étape 3 — Trouver ce point.**
+On a $(x+1)^2-1+(y-2)^2-4+5=0$, soit $(x+1)^2+(y-2)^2=0$. Seul le point $(-1\,;\,2)$ convient.
+
+> **Conclusion.** L'ensemble $\mathcal{E}$ est réduit à un « point ».`,
+    r`**Étape 1 — Appliquer la formule de la médiatrice.**
+Pour $A(1\,;\,2)$ et $B(4\,;\,6)$, la médiatrice a pour équation $2(x_B-x_A)x+2(y_B-y_A)y+x_A^2+y_A^2-x_B^2-y_B^2=0$.
+
+**Étape 2 — Calculer.**
+$2(4-1)x+2(6-2)y+(1^2+2^2)-(4^2+6^2)=0$, soit $6x+8y+5-52=0$, donc $6x+8y-47=0$. Ainsi $c=-47$.
+
+**Étape 3 — Vérifier avec le milieu.**
+Le milieu de $[AB]$ est $I\left(\dfrac{5}{2}\,;\,4\right)$ et $6\times\dfrac{5}{2}+8\times4-47=15+32-47=0$.
+
+> **Conclusion.** La constante vaut $\boxed{-47}$.`,
+    r`**Étape 1 — Trouver le centre et le rayon du cercle.**
+$x^2-4x=(x-2)^2-4$ et $y^2+2y=(y+1)^2-1$, donc $\mathcal{C}$ a pour équation $(x-2)^2+(y+1)^2=25$. Son centre est $\Omega(2\,;\,-1)$ et son rayon vaut $r=5$.
+
+**Étape 2 — Calculer la distance de $\Omega$ à $d$.**
+$$d(\Omega\,;\,d)=\dfrac{\lvert 3\times2+4\times(-1)-10\rvert}{\sqrt{3^2+4^2}}=\dfrac{8}{5}=1.6.$$
+
+**Étape 3 — Comparer à $r$.**
+$1.6<5$, donc la droite coupe le cercle en deux points distincts.
+
+> **Conclusion.** La droite et le cercle ont $\boxed{2}$ points en commun.`,
+    r`**Étape 1 — Réduire l'équation.**
+$\mathcal{C}\colon (x-1)^2+(y+3)^2=16$, donc $\Omega(1\,;\,-3)$ et $r=4$ : A est vraie. En $O$, le membre de gauche vaut $-6\neq0$ : B est fausse.
+
+**Étape 2 — Étudier les deux droites.**
+La distance de $\Omega$ à $y=1$ vaut $\lvert -3-1\rvert=4=r$ : tangence, C est fausse. La distance à l'axe des abscisses vaut $3<4$ : deux points d'intersection, D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont A : « $\mathcal{C}$ a pour centre $\Omega(1\,;\,-3)$ et pour rayon $4$. » et D : « Le cercle $\mathcal{C}$ coupe l'axe des abscisses en deux points. ».`,
+    r`**Étape 1 — Écrire la condition $MA=MB$.**
+Un point $M(x\,;\,y)$ appartient à la médiatrice de $[AB]$ si, et seulement si, $MA^2=MB^2$. La formule donne $2(3-(-1))x+2(1-3)y+((-1)^2+3^2)-(3^2+1^2)=0$.
+
+**Étape 2 — Simplifier.**
+On obtient $8x-4y+10-10=0$, soit $8x-4y=0$, ou encore $y=2x$.
+
+**Étape 3 — Vérifier.**
+Le milieu de $[AB]$ est $I(1\,;\,2)$, qui vérifie $2=2\times1$. De plus $\overrightarrow{AB}(4\,;\,-2)$ et le vecteur directeur $(1\,;\,2)$ de la médiatrice ont pour produit scalaire $4-4=0$.
+
+> **Conclusion.** L'expression cherchée est $\boxed{2x}$.`,
+    r`**Étape 1 — Identifier le paramètre.**
+La parabole $y=ax^2$ a pour coefficient $a=-\dfrac{1}{4}\neq0$.
+
+**Étape 2 — Trouver le foyer et la directrice.**
+Le foyer est $\left(0\,;\,\dfrac{1}{4a}\right)$ et la directrice a pour équation $y=-\dfrac{1}{4a}$. Or $4a=-1$, donc $\dfrac{1}{4a}=-1$ : $F(0\,;\,-1)$ et $\Delta\colon y=1$.
+
+**Étape 3 — Calculer la distance.**
+La distance de $F(0\,;\,-1)$ à la droite horizontale $y=1$ vaut $\lvert 1-(-1)\rvert=2$.
+
+> **Conclusion.** La distance entre le foyer et la directrice est $\boxed{2}$.`,
+    r`**Étape 1 — Reconnaître les coefficients.**
+Dans $x^2+y^2-2mx+4y+4=0$, on a $\alpha=-2m$, $\beta=4$ et $\gamma=4$.
+
+**Étape 2 — Exprimer le rayon.**
+La quantité sous la racine vaut $\alpha^2+\beta^2-4\gamma=(-2m)^2+4^2-4\times4=4m^2$. Comme $m>0$, le rayon est $r=\dfrac{1}{2}\sqrt{4m^2}=m$.
+
+**Étape 3 — Résoudre et vérifier.**
+On veut $r=3$, donc $m=3$. Pour $m=3$, l'équation devient $x^2+y^2-6x+4y+4=0$, soit $(x-3)^2+(y+2)^2=9$ : c'est bien un cercle de rayon $3$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{3}$.`,
+    r`**Étape 1 — Déterminer le centre et le rayon.**
+$(x-2)^2-4+(y+3)^2-9+4=0$, donc $\mathcal{C}\colon (x-2)^2+(y+3)^2=9$ : centre $\Omega(2\,;\,-3)$, rayon $r=3$.
+
+**Étape 2 — Écrire la condition de tangence.**
+La distance de $\Omega$ à $d_m$ vaut $\dfrac{\lvert 3\times2+4\times(-3)+m\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert m-6\rvert}{5}$. La tangence impose $\lvert m-6\rvert=15$.
+
+**Étape 3 — Résoudre.**
+$m-6=15$ donne $m=21$ ; $m-6=-15$ donne $m=-9$. Les deux valeurs conviennent.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $m=-9$ ou $m=21$ ».`,
+    r`**Étape 1 — Appliquer la formule du milieu.**
+$I$ est le milieu de $[AB]$, donc pour tout point $M$ du plan :
+$$MA^2+MB^2=2MI^2+\dfrac{AB^2}{2}.$$
+
+**Étape 2 — Remplacer les données.**
+Ici $AB=6$, donc $\dfrac{AB^2}{2}=\dfrac{36}{2}=18$, et $MA^2+MB^2=50$ devient $2MI^2+18=50$.
+
+**Étape 3 — Reconnaître le cercle.**
+On obtient $2MI^2=32$, soit $MI^2=16$, donc $MI=4$. L'ensemble des points $M$ est donc le cercle de centre $I$ et de rayon $4$.
+
+> **Conclusion.** Le rayon du cercle est $\boxed{4}$.`,
+    r`**Étape 1 — Déterminer $a$.**
+La parabole $y=ax^2$ passe par $A(2\,;\,3)$, donc $3=a\times2^2=4a$, d'où $a=\dfrac{3}{4}$.
+
+**Étape 2 — Calculer l'ordonnée de la directrice.**
+Pour $y=ax^2$, la directrice a pour équation $y=-\dfrac{1}{4a}$. Ici $4a=3$, donc $-\dfrac{1}{4a}=-\dfrac{1}{3}$ et $\Delta\colon y=-\dfrac{1}{3}$.
+
+**Étape 3 — Éliminer les distracteurs.**
+A donne le signe opposé, B et D confondent $-\dfrac{1}{4a}$ avec $-a$ ou $a$. Seule C correspond au calcul.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $y=-\dfrac{1}{3}$ ».`,
+    r`**Étape 1 — Calculer la quantité discriminante.**
+$\alpha=m-1$, $\beta=2$, $\gamma=m+2$, donc $Q=\alpha^2+\beta^2-4\gamma=(m-1)^2+4-4(m+2)=m^2-6m-3$.
+
+**Étape 2 — Tester les quatre affirmations.**
+Pour $m=1$, $Q=-8<0$ : $\mathcal{E}_1$ est vide (A vraie). Pour $m=0$, $Q=-3<0$ : $\mathcal{E}_0$ est vide (B fausse). Pour $m=7$, $Q=4>0$ et le rayon vaut $1\neq2$ (C fausse). Or $Q$ croît pour $m\ge3$ et $Q(7)=4>0$, donc $Q>0$ pour $m\ge7$ (D vraie).
+
+> **Conclusion.** Les bonnes réponses sont A : « $\mathcal{E}_1$ est vide. » et D : « $\mathcal{E}_m$ est un cercle pour tout réel $m\ge 7$. ».`,
+    r`**Étape 1 — Calculer la quantité sous la racine.**
+Ici $\alpha=-2m$, $\beta=4$ et $\gamma=m+4$, donc $\alpha^2+\beta^2-4\gamma=4m^2+16-4m-16=4m(m-1)$.
+
+**Étape 2 — En déduire le rayon.**
+Pour $m<0$ ou $m>1$, on a $4m(m-1)>0$ et le rayon vaut
+$$r=\dfrac{1}{2}\sqrt{4m(m-1)}=\sqrt{m(m-1)}=\sqrt{m^2-m}.$$
+
+**Étape 3 — Vérifier.**
+Pour $m=-1$, l'équation devient $x^2+y^2+2x+4y+3=0$, soit $(x+1)^2+(y+2)^2=2$ : le rayon est $\sqrt{2}=\sqrt{1+1}$.
+
+> **Conclusion.** Le rayon vaut $\boxed{\sqrt{m^2-m}}$.`,
+    r`**Étape 1 — Calculer le milieu et $AB^2$.**
+Le milieu de $[AB]$ est $I\left(\dfrac{1+5}{2}\,;\,\dfrac{2-4}{2}\right)=(3\,;\,-1)$. De plus $AB^2=(5-1)^2+(-4-2)^2=16+36=52$.
+
+**Étape 2 — Appliquer la formule du milieu.**
+Pour tout point $M$, $MA^2+MB^2=2MI^2+\dfrac{AB^2}{2}=2MI^2+26$. La condition $MA^2+MB^2=76$ devient donc $2MI^2+26=76$.
+
+**Étape 3 — Trouver le rayon.**
+On obtient $MI^2=25$, soit $MI=5$. L'ensemble est le cercle de centre $I$ et de rayon $5$.
+
+> **Conclusion.** Le rayon du cercle est $\boxed{5}$.`,
+    r`**Étape 1 — Réduire l'équation du cercle.**
+$(x-3)^2-9+(y+1)^2-1-6=0$, donc $\mathcal{C}\colon (x-3)^2+(y+1)^2=16$ : centre $\Omega(3\,;\,-1)$, rayon $4$.
+
+**Étape 2 — Calculer la distance de $\Omega$ à $d$.**
+$$d(\Omega\,;\,d)=\dfrac{\lvert 4\times3+3\times(-1)-7\rvert}{\sqrt{4^2+3^2}}=\dfrac{2}{5}=0.4.$$
+
+**Étape 3 — Comparer et conclure.**
+Comme $0.4<4$, la droite coupe le cercle en deux points. A et B sont fausses ; D est erronée.
+
+> **Conclusion.** La bonne réponse est la proposition C : « La droite $d$ coupe $\mathcal{C}$ en deux points et $d(\Omega\,;\,d)=\dfrac{2}{5}$. ».`,
+    r`**Étape 1 — Calculer la quantité discriminante.**
+$\alpha=-2m$, $\beta=4m$, $\gamma=5m^2-5$, donc $\alpha^2+\beta^2-4\gamma=4m^2+16m^2-20m^2+20=20>0$ pour tout $m$. Le rayon vaut $\dfrac{1}{2}\sqrt{20}=\sqrt{5}$ : A est vraie.
+
+**Étape 2 — Tester B et C.**
+Le centre $(m\,;\,-2m)$ vérifie $y=-2x$ : B est fausse. $\mathcal{E}_0\colon x^2+y^2-5=0$ ne contient pas $O$, car $-5\neq0$ : C est fausse.
+
+**Étape 3 — Tester D.**
+En $A(1\,;\,1)$ : $5m^2+2m-3=0$, de discriminant $64$, donc $m=-1$ ou $m=\dfrac{3}{5}$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $m$, $\mathcal{E}_m$ est un cercle de rayon $\sqrt{5}$. » et la proposition D : « $\mathcal{E}_m$ passe par $A(1\,;\,1)$ pour exactement deux valeurs de $m$. ».`,
+    r`**Étape 1 — Déterminer le centre et le rayon.**
+$(x-1)^2-1+(y+2)^2-4-20=0$, donc $\mathcal{C}\colon (x-1)^2+(y+2)^2=25$. Le centre est $\Omega(1\,;\,-2)$ et le rayon vaut $r=5$.
+
+**Étape 2 — Calculer la distance de $\Omega$ à $d$.**
+$$d(\Omega\,;\,d)=\dfrac{\lvert 3\times1+4\times(-2)-10\rvert}{\sqrt{3^2+4^2}}=\dfrac{15}{5}=3.$$
+
+**Étape 3 — Calculer la corde.**
+Soit $H$ le projeté orthogonal de $\Omega$ sur $d$. Dans le triangle rectangle $\Omega HP$, $PH^2=OP^2-OH^2=5^2-3^2=16$, donc $PH=4$. Par symétrie, $H$ est le milieu de $[PQ]$ et $PQ=2PH=8$.
+
+> **Conclusion.** La longueur de la corde est $\boxed{8}$.`,
+    r`**Étape 1 — Réduire et trouver $A$, $B$.**
+$(x-2)^2+(y+1)^2=9$ : centre $(2\,;\,-1)$, rayon $3$ ; A est vraie. Avec $y=-1$, $(x-2)^2=9$, donc $x=-1$ ou $x=5$ : $A(-1\,;\,-1)$, $B(5\,;\,-1)$, de milieu $I(2\,;\,-1)$. La médiatrice de $[AB]$ est $x=2$ : B est vraie, D est fausse.
+
+**Étape 2 — Utiliser le milieu.**
+Pour $M\in\mathcal{C}$, $MI=3$ et $AB=6$, donc $MA^2+MB^2=2MI^2+\dfrac{AB^2}{2}=18+18=36$ : C est vraie.
+
+> **Conclusion.** Les bonnes réponses sont A : « $\mathcal{C}$ a pour centre $(2\,;\,-1)$ et pour rayon $3$. », B : « La médiatrice de $[AB]$ a pour équation $x=2$. » et C : « Pour tout $M\in\mathcal{C}$, $MA^2+MB^2=36$. ».`,
+    r`**Étape 1 — Déterminer le centre et le rayon.**
+$(x-1)^2-1+(y+2)^2-4-11=0$, donc $\mathcal{C}\colon (x-1)^2+(y+2)^2=16$. Son centre est $\Omega(1\,;\,-2)$ et son rayon vaut $r=4$.
+
+**Étape 2 — Calculer la distance de $\Omega$ à $d_m$.**
+$$d(\Omega\,;\,d_m)=\dfrac{\lvert 3\times1-4\times(-2)+m\rvert}{\sqrt{3^2+(-4)^2}}=\dfrac{\lvert m+11\rvert}{5}.$$
+
+**Étape 3 — Traduire l'absence d'intersection.**
+Aucun point commun équivaut à $d(\Omega\,;\,d_m)>4$, soit $\lvert m+11\rvert>20$. Donc $m+11>20$ ou $m+11<-20$, c'est-à-dire $m>9$ ou $m<-31$. Les distracteurs A, B et C correspondent à deux intersections, à la tangence et à l'oubli de $m<-31$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $m<-31$ ou $m>9$ ».`,
   ],
 };
