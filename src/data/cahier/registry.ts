@@ -19,30 +19,31 @@ import * as m16 from "./data/1re-geometrie-reperee";
 import * as m17 from "./data/1re-probabilites-conditionnelles";
 import * as m18 from "./data/1re-variables-aleatoires";
 import * as m19 from "./data/1re-logique";
-import * as m20 from "./data/tle-suites-limites";
-import * as m21 from "./data/tle-recurrence";
-import * as m22 from "./data/tle-limites-fonctions";
-import * as m23 from "./data/tle-continuite";
-import * as m24 from "./data/tle-derivation-convexite";
-import * as m25 from "./data/tle-logarithme";
-import * as m26 from "./data/tle-trigonometrie";
-import * as m27 from "./data/tle-primitives";
-import * as m28 from "./data/tle-equations-differentielles";
-import * as m29 from "./data/tle-integration";
-import * as m30 from "./data/tle-combinatoire";
-import * as m31 from "./data/tle-espace";
-import * as m32 from "./data/tle-binomiale";
-import * as m33 from "./data/tle-sommes-va";
-import * as m34 from "./data/tle-concentration";
-import * as m35 from "./data/exp-complexes-algebrique";
-import * as m36 from "./data/exp-complexes-geometrie";
-import * as m37 from "./data/exp-complexes-trigonometrie";
-import * as m38 from "./data/exp-equations-polynomes";
-import * as m39 from "./data/exp-arithmetique-bezout";
-import * as m40 from "./data/exp-arithmetique-congruences";
-import * as m41 from "./data/exp-matrices";
-import * as m42 from "./data/exp-graphes";
-import * as m43 from "./data/exp-markov";
+import * as m20 from "./data/1re-python";
+import * as m21 from "./data/tle-suites-limites";
+import * as m22 from "./data/tle-recurrence";
+import * as m23 from "./data/tle-limites-fonctions";
+import * as m24 from "./data/tle-continuite";
+import * as m25 from "./data/tle-derivation-convexite";
+import * as m26 from "./data/tle-logarithme";
+import * as m27 from "./data/tle-trigonometrie";
+import * as m28 from "./data/tle-primitives";
+import * as m29 from "./data/tle-equations-differentielles";
+import * as m30 from "./data/tle-integration";
+import * as m31 from "./data/tle-combinatoire";
+import * as m32 from "./data/tle-espace";
+import * as m33 from "./data/tle-binomiale";
+import * as m34 from "./data/tle-sommes-va";
+import * as m35 from "./data/tle-concentration";
+import * as m36 from "./data/exp-complexes-algebrique";
+import * as m37 from "./data/exp-complexes-geometrie";
+import * as m38 from "./data/exp-complexes-trigonometrie";
+import * as m39 from "./data/exp-equations-polynomes";
+import * as m40 from "./data/exp-arithmetique-bezout";
+import * as m41 from "./data/exp-arithmetique-congruences";
+import * as m42 from "./data/exp-matrices";
+import * as m43 from "./data/exp-graphes";
+import * as m44 from "./data/exp-markov";
 
 /** Registre des chapitres du cahier disponibles. Fichier généré. */
 export const bankByChapter: Record<string, Record<string, CahierExerciseInput[]>> = {
@@ -66,30 +67,31 @@ export const bankByChapter: Record<string, Record<string, CahierExerciseInput[]>
   "1re-probabilites-conditionnelles": m17.bank,
   "1re-variables-aleatoires": m18.bank,
   "1re-logique": m19.bank,
-  "tle-suites-limites": m20.bank,
-  "tle-recurrence": m21.bank,
-  "tle-limites-fonctions": m22.bank,
-  "tle-continuite": m23.bank,
-  "tle-derivation-convexite": m24.bank,
-  "tle-logarithme": m25.bank,
-  "tle-trigonometrie": m26.bank,
-  "tle-primitives": m27.bank,
-  "tle-equations-differentielles": m28.bank,
-  "tle-integration": m29.bank,
-  "tle-combinatoire": m30.bank,
-  "tle-espace": m31.bank,
-  "tle-binomiale": m32.bank,
-  "tle-sommes-va": m33.bank,
-  "tle-concentration": m34.bank,
-  "exp-complexes-algebrique": m35.bank,
-  "exp-complexes-geometrie": m36.bank,
-  "exp-complexes-trigonometrie": m37.bank,
-  "exp-equations-polynomes": m38.bank,
-  "exp-arithmetique-bezout": m39.bank,
-  "exp-arithmetique-congruences": m40.bank,
-  "exp-matrices": m41.bank,
-  "exp-graphes": m42.bank,
-  "exp-markov": m43.bank,
+  "1re-python": m20.bank,
+  "tle-suites-limites": m21.bank,
+  "tle-recurrence": m22.bank,
+  "tle-limites-fonctions": m23.bank,
+  "tle-continuite": m24.bank,
+  "tle-derivation-convexite": m25.bank,
+  "tle-logarithme": m26.bank,
+  "tle-trigonometrie": m27.bank,
+  "tle-primitives": m28.bank,
+  "tle-equations-differentielles": m29.bank,
+  "tle-integration": m30.bank,
+  "tle-combinatoire": m31.bank,
+  "tle-espace": m32.bank,
+  "tle-binomiale": m33.bank,
+  "tle-sommes-va": m34.bank,
+  "tle-concentration": m35.bank,
+  "exp-complexes-algebrique": m36.bank,
+  "exp-complexes-geometrie": m37.bank,
+  "exp-complexes-trigonometrie": m38.bank,
+  "exp-equations-polynomes": m39.bank,
+  "exp-arithmetique-bezout": m40.bank,
+  "exp-arithmetique-congruences": m41.bank,
+  "exp-matrices": m42.bank,
+  "exp-graphes": m43.bank,
+  "exp-markov": m44.bank,
 };
 
 export const solutionsByChapter: Record<string, Record<string, string[]>> = {
@@ -113,28 +115,29 @@ export const solutionsByChapter: Record<string, Record<string, string[]>> = {
   "1re-probabilites-conditionnelles": m17.solutions,
   "1re-variables-aleatoires": m18.solutions,
   "1re-logique": m19.solutions,
-  "tle-suites-limites": m20.solutions,
-  "tle-recurrence": m21.solutions,
-  "tle-limites-fonctions": m22.solutions,
-  "tle-continuite": m23.solutions,
-  "tle-derivation-convexite": m24.solutions,
-  "tle-logarithme": m25.solutions,
-  "tle-trigonometrie": m26.solutions,
-  "tle-primitives": m27.solutions,
-  "tle-equations-differentielles": m28.solutions,
-  "tle-integration": m29.solutions,
-  "tle-combinatoire": m30.solutions,
-  "tle-espace": m31.solutions,
-  "tle-binomiale": m32.solutions,
-  "tle-sommes-va": m33.solutions,
-  "tle-concentration": m34.solutions,
-  "exp-complexes-algebrique": m35.solutions,
-  "exp-complexes-geometrie": m36.solutions,
-  "exp-complexes-trigonometrie": m37.solutions,
-  "exp-equations-polynomes": m38.solutions,
-  "exp-arithmetique-bezout": m39.solutions,
-  "exp-arithmetique-congruences": m40.solutions,
-  "exp-matrices": m41.solutions,
-  "exp-graphes": m42.solutions,
-  "exp-markov": m43.solutions,
+  "1re-python": m20.solutions,
+  "tle-suites-limites": m21.solutions,
+  "tle-recurrence": m22.solutions,
+  "tle-limites-fonctions": m23.solutions,
+  "tle-continuite": m24.solutions,
+  "tle-derivation-convexite": m25.solutions,
+  "tle-logarithme": m26.solutions,
+  "tle-trigonometrie": m27.solutions,
+  "tle-primitives": m28.solutions,
+  "tle-equations-differentielles": m29.solutions,
+  "tle-integration": m30.solutions,
+  "tle-combinatoire": m31.solutions,
+  "tle-espace": m32.solutions,
+  "tle-binomiale": m33.solutions,
+  "tle-sommes-va": m34.solutions,
+  "tle-concentration": m35.solutions,
+  "exp-complexes-algebrique": m36.solutions,
+  "exp-complexes-geometrie": m37.solutions,
+  "exp-complexes-trigonometrie": m38.solutions,
+  "exp-equations-polynomes": m39.solutions,
+  "exp-arithmetique-bezout": m40.solutions,
+  "exp-arithmetique-congruences": m41.solutions,
+  "exp-matrices": m42.solutions,
+  "exp-graphes": m43.solutions,
+  "exp-markov": m44.solutions,
 };

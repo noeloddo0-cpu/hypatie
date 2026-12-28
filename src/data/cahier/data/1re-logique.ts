@@ -330,6 +330,186 @@ Combien sont vraies ?`, type: "numeric", answer: { type: "numeric", value: 2 }, 
     { title: r`Minimum d'un produit symétrique`, prompt: r`Soient $a$ et $b$ deux réels strictement positifs. Quelle est la plus petite valeur possible de $(a+b)\left(\dfrac{1}{a}+\dfrac{1}{b}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
     { title: r`Synthèse : quatre affirmations à départager`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $x$, $(x^2+1)^2 \ge 4x^2$.`, r`Pour tout réel $x$, $\dfrac{x}{x^2+1} \le \dfrac{1}{2}$.`, r`Pour tout réel $x$ non nul, $x+\dfrac{1}{x} \ge 2$.`, r`Pour tout réel $y \ge 0$, l'équation $x^2=y$ admet exactement une solution réelle $x$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
   ],
+  "1re-logique-p4-s0": [
+    { title: r`Reconnaître la réciproque d'une implication`, prompt: r`Soit $P$ et $Q$ deux propositions. La réciproque de l'implication $P \Rightarrow Q$ est :`, type: "qcm", options: [r`$\text{non } P \Rightarrow \text{non } Q$`, r`$Q \Rightarrow P$`, r`$\text{non } Q \Rightarrow \text{non } P$`, r`$P \Leftrightarrow Q$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Traduire « il suffit que »`, prompt: r`Vrai ou faux : la phrase « Pour que $Q$, il suffit que $P$ » traduit l'implication $Q \Rightarrow P$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Contre-exemple à la réciproque de $x \geq 3 \Rightarrow x^2 \geq 9$`, prompt: r`On considère l'implication : si $x \geq 3$, alors $x^2 \geq 9$. Quelle valeur de $x$ permet de prouver que sa réciproque est fausse ?`, type: "qcm", options: [r`$x = -3$`, r`$x = 3$`, r`$x = 2$`, r`$x = 0$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Reconnaître une condition suffisante`, prompt: r`Si l'implication $P \Rightarrow Q$ est vraie, alors $P$ est une condition ... de $Q$. Compléter par « nécessaire » ou par « suffisante ».`, type: "short", answer: { type: "short", accepted: ["suffisante", "suffisant"] }, difficulty: 1 },
+    { title: r`Quelle formulation traduit $P \Rightarrow Q$ ?`, prompt: r`Parmi les quatre formulations suivantes, laquelle traduit l'implication $P \Rightarrow Q$ ?`, type: "qcm", options: [r`Pour que $Q$, il faut que $P$.`, r`$P$ si $Q$.`, r`$Q$ seulement si $P$.`, r`Pour que $Q$, il suffit que $P$.`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Formulations équivalentes de $P \Rightarrow Q$`, prompt: r`Parmi les formulations suivantes, lesquelles traduisent l'implication $P \Rightarrow Q$ ?`, type: "multi", options: [r`$P$ est une condition suffisante de $Q$.`, r`$Q$ est une condition nécessaire de $P$.`, r`$P$ seulement si $Q$.`, r`$P$ si $Q$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Réciproque de la divisibilité par 6`, prompt: r`Soit $n$ un entier naturel. La réciproque de l'implication « si $n$ est divisible par $6$, alors $n$ est divisible par $3$ » est-elle vraie ? Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Compter les contre-exemples parmi les entiers de 1 à 30`, prompt: r`Un élève affirme : « si $n$ est impair, alors $n$ est un nombre premier. » Combien d'entiers $n$ compris entre $1$ et $30$ inclus fournissent un contre-exemple à cette affirmation ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+    { title: r`Interpréter « carré donc rectangle »`, prompt: r`On considère la proposition : « Pour qu'un quadrilatère soit un carré, il faut qu'il soit un rectangle. » Que peut-on en déduire ?`, type: "qcm", options: [r`Si le quadrilatère est un rectangle, alors c'est un carré.`, r`La proposition est fausse, car un rectangle n'est pas toujours un carré.`, r`La proposition signifie que tout carré est un rectangle, et elle est vraie.`, r`La proposition signifie qu'un quadrilatère est un carré si et seulement s'il est un rectangle.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Condition nécessaire de divisibilité par 12`, prompt: r`Soit $n$ un entier. On considère l'affirmation : « Pour que $n$ soit divisible par $12$, il faut que $n$ soit divisible par $4$. » Quelles affirmations sont vraies ?`, type: "multi", options: [r`Elle traduit l'implication : si $n$ est divisible par $12$, alors $n$ est divisible par $4$.`, r`Elle traduit l'implication : si $n$ est divisible par $4$, alors $n$ est divisible par $12$.`, r`Sa réciproque est fausse ; $n = 8$ est un contre-exemple.`, r`Comme l'affirmation est vraie, $n$ est divisible par $12$ si et seulement s'il est divisible par $4$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Compter les entiers qui contredisent la réciproque`, prompt: r`Soit l'implication : si $x \geq 2$, alors $x^2 \geq 4$. Combien d'entiers $x$ de l'intervalle $[-20\,;\,20]$ vérifient $x^2 \geq 4$ sans vérifier $x \geq 2$ ?`, type: "numeric", answer: { type: "numeric", value: 19 }, difficulty: 3 },
+    { title: r`Condition nécessaire pour deux solutions distinctes`, prompt: r`Soit $m \in \mathbb{R}$. On considère la proposition : « Pour que l'équation $x^2 + m x + 1 = 0$ admette deux solutions réelles distinctes, il faut que $m > 2$. » Quelle affirmation est exacte ?`, type: "qcm", options: [r`La proposition est vraie, car $\Delta = m^2 - 4 > 0$ équivaut à $m > 2$.`, r`La proposition est fausse ; il suffit de prendre $m = 0$ pour le montrer.`, r`La proposition est fausse ; avec $m = -3$, l'équation admet deux solutions réelles distinctes alors que $m > 2$ est faux.`, r`La proposition est fausse ; avec $m = 2$, l'équation admet une solution double, ce qui contredit la condition.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Tester quatre implications avec carré et valeur absolue`, prompt: r`Pour chacune des implications suivantes portant sur un réel $x$, dire si elle est vraie pour tout réel $x$. Quelles implications sont vraies ?`, type: "multi", options: [r`Si $x^2 \geq 4$, alors $x \leq -2$.`, r`Si $x^2 < 9$, alors $x < 3$.`, r`Si $\lvert x \rvert > 1$, alors $x^2 > 1$.`, r`Si $x \leq -2$, alors $x^2 \geq 4$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
+    { title: r`Contre-exemples parmi les entiers de 1 à 60`, prompt: r`Soit $n$ un entier compris entre $1$ et $60$. Combien de valeurs de $n$ fournissent un contre-exemple à l'implication : « si $n$ n'est pas divisible par $3$, alors $n$ est impair » ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 4 },
+    { title: r`Valeur de vérité et conditions nécessaires ou suffisantes`, prompt: r`Soit $P$ et $Q$ deux propositions. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Si $P \Rightarrow Q$ et $Q \Rightarrow P$ sont vraies, alors $P$ et $Q$ ont la même valeur de vérité.`, r`Si $P \Rightarrow Q$ est vraie, alors sa réciproque $Q \Rightarrow P$ est toujours vraie.`, r`Si $P$ est une condition nécessaire de $Q$, alors $Q \Rightarrow P$ est vraie.`, r`Si $P$ est une condition suffisante de $Q$, alors $Q$ est une condition nécessaire de $P$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Paramètre et discriminant toujours positif`, prompt: r`Soit $m \in \mathbb{R}$. On considère l'implication : « si l'équation $x^2 + m x + m - 1 = 0$ admet au moins une solution réelle, alors $m \leq 0$. » Cette implication est vraie :`, type: "qcm", options: [r`pour tout réel $m$`, r`exactement pour les réels $m \leq 0$`, r`exactement pour $m = 0$`, r`exactement pour les réels $m \geq 2$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Contre-exemples entiers à la réciproque avec valeur absolue`, prompt: r`On considère l'implication : si $\lvert x - 1 \rvert \leq 2$, alors $x^2 \leq 9$. Combien y a-t-il d'entiers relatifs $x$ qui fournissent un contre-exemple à sa réciproque ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Analyser une équivalence fausse et sa correction`, prompt: r`On considère la proposition : « Pour tout réel $x$, $x^2 \geq 2x$ si et seulement si $x \geq 2$. » Lesquelles des affirmations suivantes sont exactes ?`, type: "multi", options: [r`L'équivalence annoncée est fausse ; $x = -1$ est un contre-exemple.`, r`L'implication « si $x \geq 2$, alors $x^2 \geq 2x$ » est vraie.`, r`La réciproque « si $x^2 \geq 2x$, alors $x \geq 2$ » est vraie.`, r`L'équivalence correcte est : $x^2 \geq 2x \iff x \leq 0 \text{ ou } x \geq 2$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Condition nécessaire $|m|>4$ pour deux solutions`, prompt: r`Vrai ou faux : pour tout réel $m$, si l'équation $x^2 - m x + 4 = 0$ admet deux solutions réelles distinctes, alors $\lvert m \rvert > 4$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 6 },
+    { title: r`Équivalence paramétrique et trinôme toujours positif`, prompt: r`Soit $m \in \mathbb{R}$. On considère l'équivalence : « pour tout réel $x$, $x^2 + m x + 1 > 0$ si et seulement si $m > -2$ ». Pour quelle(s) valeur(s) de $m$ cette équivalence est-elle vraie ?`, type: "qcm", options: [r`$m < 2$`, r`$m \geq 2$`, r`tous les réels $m$`, r`$-2 < m < 2$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
+  "1re-logique-p4-s1": [
+    { title: r`Négation d'une inégalité large`, prompt: r`Parmi les propositions suivantes, laquelle est la négation de « $x \leq 3$ » ?`, type: "qcm", options: [r`$x < 3$`, r`$x \geq 3$`, r`$x > 3$`, r`$x \neq 3$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Négation d'une proposition existentielle`, prompt: r`La négation de la proposition « il existe un réel $x$ tel que $x^2 = -1$ » s'écrit « ... réel $x$, $x^2 \neq -1$ ». Par quels deux mots commence-t-elle ?`, type: "short", answer: { type: "short", accepted: ["pour tout", "pour tous"] }, difficulty: 1 },
+    { title: r`Contre-exemple à une proposition universelle`, prompt: r`On considère la proposition $P$ : « pour tout réel $x$, $x^2 \leq 10$ ». Pour montrer que $P$ est fausse, on cherche un entier positif $x$ tel que $x^2 > 10$. Quel est le plus petit entier positif qui convient ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
+    { title: r`Négation d'une conjonction d'inégalités`, prompt: r`Parmi les propositions suivantes, laquelle est la négation de « $x \geq 5$ et $y < -1$ » ?`, type: "qcm", options: [r`$x < 5$ et $y \geq -1$`, r`$x < 5$ ou $y \geq -1$`, r`$x \leq 5$ ou $y > -1$`, r`$x > 5$ ou $y \leq -1$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Négation d'une implication du quotidien`, prompt: r`On considère la proposition : « S'il pleut, alors je prends mon parapluie. » Parmi les propositions suivantes, laquelle est sa négation ?`, type: "qcm", options: [r`Il pleut et je ne prends pas mon parapluie.`, r`S'il ne pleut pas, alors je ne prends pas mon parapluie.`, r`Il ne pleut pas ou je prends mon parapluie.`, r`Il pleut ou je ne prends pas mon parapluie.`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Reconnaître des négations correctes`, prompt: r`Parmi les propositions suivantes, lesquelles sont correctes ?`, type: "multi", options: [r`Négation de $\forall x \in \mathbb{R},\; x^2 \geq 0$ : $\exists x \in \mathbb{R},\; x^2 < 0$.`, r`Négation de $\exists x \in \mathbb{R},\; x + 1 = 0$ : $\exists x \in \mathbb{R},\; x + 1 \neq 0$.`, r`Négation de $\forall x \in \mathbb{R},\; x \leq 1$ : $\forall x \in \mathbb{R},\; x > 1$.`, r`Négation de $\exists x \in \mathbb{R},\; x^2 = 2$ : $\forall x \in \mathbb{R},\; x^2 \neq 2$.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 2 },
+    { title: r`Connecteur manquant dans une négation`, prompt: r`La négation de la proposition « $x \in [0\,;\,1] \Rightarrow x^2 \leq x$ » s'écrit « $x \in [0\,;\,1]$ ... $x^2 > x$ ». Par quel mot, « et » ou « ou », faut-il remplacer les pointillés ?`, type: "short", answer: { type: "short", accepted: ["et"] }, difficulty: 2 },
+    { title: r`Négation avec deux quantificateurs`, prompt: r`Parmi les propositions suivantes, laquelle est la négation de « pour tout réel $x$, il existe un réel $y$ tel que $y \geq x + 1$ » ?`, type: "qcm", options: [r`Pour tout réel $x$, il existe un réel $y$ tel que $y < x + 1$.`, r`Il existe un réel $x$ et il existe un réel $y$ tels que $y < x + 1$.`, r`Pour tout réel $x$ et pour tout réel $y$, on a $y \geq x + 1$.`, r`Il existe un réel $x$ tel que, pour tout réel $y$, on a $y < x + 1$.`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Vrai ou faux sur une négation de disjonction`, prompt: r`Vrai ou faux : la négation de « $x > 4$ ou $y \leq -2$ » est « $x \leq 4$ ou $y > -2$ ». Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux", "fausse"] }, difficulty: 3 },
+    { title: r`Négation d'une existence unique`, prompt: r`Parmi les propositions suivantes, laquelle est la négation de « il existe un unique réel $x$ tel que $x^2 = 0$ » ?`, type: "qcm", options: [r`Il n'existe aucun réel $x$ tel que $x^2 = 0$.`, r`Il existe au moins deux réels $x$ tels que $x^2 = 0$.`, r`Il n'existe aucun réel $x$ tel que $x^2 = 0$, ou il en existe au moins deux.`, r`Il existe un unique réel $x$ tel que $x^2 \neq 0$.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Négations mêlant implication et quantificateurs`, prompt: r`Dans chaque proposition, $x$ et $y$ désignent des réels. Parmi les propositions suivantes, lesquelles sont correctes ?`, type: "multi", options: [r`Négation de $x \leq 2 \Rightarrow y > 1$ : $x \leq 2$ et $y \leq 1$.`, r`Négation de $x > 0$ et $y \leq 0$ : $x \leq 0$ ou $y > 0$.`, r`Négation de $\forall x,\; \exists y,\; y > x$ : $\exists x,\; \exists y,\; y \leq x$.`, r`Négation de $\exists x,\; \forall y,\; xy = 1$ : $\forall x,\; \exists y,\; xy \neq 1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Valeur de vérité d'une négation sur les entiers`, prompt: r`Soit $P$ la proposition : « pour tout entier naturel $n$, $n^2 + n$ est pair ». On écrit sa négation : « il existe un entier naturel $n$ tel que $n^2 + n$ est impair ». Cette négation est-elle vraie ou fausse ? Répondre par « vraie » ou par « fausse ».`, type: "short", answer: { type: "short", accepted: ["fausse", "faux"] }, difficulty: 3 },
+    { title: r`Négation d'une implication universelle`, prompt: r`On considère la proposition $P$ : « $\forall x \in \mathbb{R},\; (x^2 \geq 1 \Rightarrow (x \geq 1 \text{ ou } x \leq -1))$ ». Parmi les propositions suivantes, lesquelles sont équivalentes à la négation de $P$ ?`, type: "multi", options: [r`$\exists x \in \mathbb{R},\; x^2 \geq 1 \text{ et } -1 < x < 1$`, r`$\exists x \in \mathbb{R},\; x^2 < 1 \text{ et } (x < 1 \text{ ou } x > -1)$`, r`$\exists x \in \mathbb{R},\; x^2 \geq 1 \text{ et } x < 1 \text{ et } x > -1$`, r`$\forall x \in \mathbb{R},\; x^2 \geq 1 \text{ et } -1 < x < 1$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Négation d'une implication sous un quantificateur`, prompt: r`Parmi les propositions suivantes, laquelle est la négation de « $\forall x \in \mathbb{R},\; (x^2 = 1 \Rightarrow x = 1)$ » ?`, type: "qcm", options: [r`$\exists x \in \mathbb{R},\; x^2 = 1 \text{ et } x \neq 1$`, r`$\exists x \in \mathbb{R},\; x^2 \neq 1 \text{ et } x = 1$`, r`$\forall x \in \mathbb{R},\; x^2 = 1 \text{ et } x \neq 1$`, r`$\exists x \in \mathbb{R},\; x^2 = 1 \text{ ou } x \neq 1$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Négation d'une existence unique et nombre minimal`, prompt: r`Soit $P$ la proposition : « il existe un unique réel $x$ tel que $x^3 = 8$ ». Sa négation s'écrit : « il n'existe aucun réel $x$ tel que $x^3 = 8$, ou il existe au moins ... réels distincts tels que $x^3 = 8$. » Par quel nombre, en chiffres ou en toutes lettres, compléter les pointillés ?`, type: "short", answer: { type: "short", accepted: ["2", "deux"] }, difficulty: 4 },
+    { title: r`Quatre négations à examiner`, prompt: r`Dans chaque proposition, $x$ et $y$ désignent des réels. Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Négation de $\exists! x,\; x^2 = 2x$ : aucun réel $x$ tel que $x^2 = 2x$, ou au moins deux.`, r`Négation de $\forall x,\; (x^2 \leq 4 \Rightarrow -2 \leq x \leq 2)$ : $\exists x,\; x^2 \leq 4 \text{ et } x \notin [-2\,;\,2]$.`, r`Négation de $\forall x,\; \exists y,\; y > x^2$ : $\exists x,\; \exists y,\; y \leq x^2$.`, r`Négation de $x > 0 \Rightarrow \dfrac{1}{x} > 0$ : $x \leq 0 \text{ et } \dfrac{1}{x} \leq 0$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Négation et valeur de vérité avec deux quantificateurs`, prompt: r`On considère la proposition $P$ : « $\forall x \in \mathbb{R},\; \exists y \in \mathbb{R},\; y \geq x^2$ ». Parmi les propositions suivantes, laquelle donne la négation de $P$ et sa valeur de vérité ?`, type: "qcm", options: [r`$\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; y < x^2$, et cette négation est vraie.`, r`$\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; y < x^2$, et cette négation est fausse.`, r`$\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; y \leq x^2$, et cette négation est vraie.`, r`$\forall x \in \mathbb{R},\; \exists y \in \mathbb{R},\; y \leq x^2$, et cette négation est fausse.`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Compter les entiers dont la négation est vraie`, prompt: r`Pour chaque entier $n$ compris entre $1$ et $50$, on considère la proposition $P_n$ : « il existe un entier relatif $x$ tel que $x^2 = n$ ». Pour combien d'entiers $n$ de $\{1\,;\,2\,;\,\ldots\,;\,50\}$ la négation de $P_n$ est-elle vraie ?`, type: "numeric", answer: { type: "numeric", value: 43 }, difficulty: 5 },
+    { title: r`Négation d'une proposition quantifiée composée`, prompt: r`Parmi les propositions suivantes, laquelle est la négation de « $\forall x \in \mathbb{R},\; \exists y \in \mathbb{R},\; (x + y > 0 \text{ et } xy \leq 0)$ », et cette négation est-elle vraie ou fausse ?`, type: "qcm", options: [r`$\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; (x + y \leq 0 \text{ ou } xy > 0)$, négation vraie`, r`$\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; (x + y \leq 0 \text{ ou } xy > 0)$, négation fausse`, r`$\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; (x + y \leq 0 \text{ et } xy > 0)$, négation fausse`, r`$\forall x \in \mathbb{R},\; \exists y \in \mathbb{R},\; (x + y \leq 0 \text{ ou } xy > 0)$, négation fausse`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Synthèse sur les négations`, prompt: r`Dans chaque proposition, $x$ désigne un réel. Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Négation de $\forall x,\; x^2 + 1 > 0$ : $\exists x,\; x^2 + 1 \leq 0$.`, r`Négation de $\exists x,\; (x + 1)^2 = 0$ : $\forall x,\; (x + 1)^2 \neq 0$.`, r`Négation de $x \geq 0 \Rightarrow \sqrt{x} \geq 0$ : $x < 0$ et $\sqrt{x} < 0$.`, r`Négation de $\forall x,\; (x^2 = 4 \Rightarrow x = 2)$ : $\exists x,\; x^2 = 4 \text{ et } x \neq 2$, et cette négation est vraie.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "1re-logique-p4-s2": [
+    { title: r`Choisir un contre-exemple dans le bon ensemble`, prompt: r`Pour réfuter la proposition « pour tout réel $x \geq 0$, $x^2 \geq 1$ », quel réel faut-il choisir comme contre-exemple ?`, type: "qcm", options: [r`$x = -2$, car $(-2)^2 = 4 \geq 1$`, r`$x = \frac{1}{2}$, car $\left(\frac{1}{2}\right)^2 = \frac{1}{4} < 1$`, r`$x = 1$, car $1^2 = 1 \geq 1$`, r`$x = -\frac{1}{2}$, car $-\frac{1}{2} < 0$ et $\left(-\frac{1}{2}\right)^2 = \frac{1}{4} < 1$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Un exemple suffit-il à démontrer ?`, prompt: r`Un élève affirme : « Pour démontrer que $n^2 + n$ est pair pour tout entier naturel $n$, il suffit de vérifier que $1^2 + 1 = 2$ est pair. » Cette affirmation est-elle vraie ou fausse ? Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Valeur du nombre pour le contre-exemple n = 40`, prompt: r`Pour réfuter la proposition « pour tout entier naturel $n$, $n^2 + n + 41$ est un nombre premier », on choisit le contre-exemple $n = 40$. Quelle valeur obtient-on pour $n^2 + n + 41$ lorsque $n = 40$ ?`, type: "numeric", answer: { type: "numeric", value: 1681 }, difficulty: 1 },
+    { title: r`Rôle respectif de l'exemple et du contre-exemple`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Un exemple vérifiant une propriété ne suffit jamais à démontrer cette propriété pour tout $x$.`, r`Un seul contre-exemple suffit à réfuter une proposition universelle.`, r`Pour réfuter « pour tout $x \in E$, $P(x)$ », il suffit de trouver $x_0 \in E$ tel que $P(x_0)$ soit fausse.`, r`Un contre-exemple peut être choisi en dehors de l'ensemble $E$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 1 },
+    { title: r`Contre-exemple d'une implication`, prompt: r`On veut réfuter la proposition : « pour tout réel $x$, si $x^2 > 4$, alors $x > 2$ ». Quel réel est un contre-exemple valide ?`, type: "qcm", options: [r`$x = 0$, car $0^2 = 0 \leq 4$`, r`$x = 3$, car $3^2 = 9 > 4$ et $3 > 2$`, r`$x = -3$, car $(-3)^2 = 9 > 4$ mais $-3 \leq 2$`, r`$x = -1$, car $(-1)^2 = 1 \leq 4$, donc l'hypothèse $x^2 > 4$ n'est pas vérifiée`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Réfuter une proposition d'existence`, prompt: r`Vrai ou faux : pour réfuter la proposition « il existe un réel $x$ tel que $x^2 = -1$ », il suffit de donner un exemple de réel dont le carré n'est pas égal à $-1$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Plus petit contre-exemple pour n² − n + 11`, prompt: r`On veut réfuter la proposition « pour tout entier naturel $n$, $n^2 - n + 11$ est un nombre premier ». Quel est le plus petit entier naturel $n$ qui fournit un contre-exemple ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 2 },
+    { title: r`Analyser des réfutations de x² ≥ 1 pour x ≥ 0`, prompt: r`Soit $P$ la proposition : « pour tout réel $x \geq 0$, $x^2 \geq 1$ ». Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Le réel $x = -2$ est un contre-exemple de $P$.`, r`Le réel $x = \frac{1}{2}$ est un contre-exemple de $P$.`, r`Vérifier $P$ pour $x = 1$, $x = 2$ et $x = 3$ démontre $P$.`, r`La proposition $P$ est fausse.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 2 },
+    { title: r`Démontrer une existence et une unicité`, prompt: r`Pour démontrer la proposition « il existe un unique entier naturel $n$ tel que $n^2 = 9$ », laquelle des démarches est correcte ?`, type: "qcm", options: [r`Donner $n = 3$, car $3^2 = 9$, et conclure.`, r`Donner $n = 3$ et $n = -3$, car $(-3)^2 = 9$ également, ce qui fournit deux solutions.`, r`Résoudre $n^2 = 9$, qui admet $3$ et $-3$ pour solutions, donc l'unicité est démontrée.`, r`Donner $n = 3$, qui vérifie $3^2 = 9$, puis écarter $n = -3$, qui n'est pas un entier naturel.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Plus grand contre-exemple d'une implication`, prompt: r`On veut réfuter la proposition : « pour tout réel $x$, si $x < 3$, alors $x^2 < 9$ ». Quel est le plus grand réel $x$ qui est un contre-exemple de cette proposition ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 3 },
+    { title: r`Démontrer une existence avec un témoin`, prompt: r`Vrai ou faux : pour démontrer l'affirmation « il existe un entier naturel $n$ tel que $n^2 + n + 41$ ne soit pas premier », il suffit de donner un seul exemple, comme $n = 40$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
+    { title: r`Différence développée pour trouver un contre-exemple`, prompt: r`Pour réfuter la proposition « pour tout réel $x$, $(x+2)^2 = x^2 + 4$ », on pose $D(x) = (x+2)^2 - (x^2 + 4)$. Donner l'expression développée et réduite de $D(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "4*x", variable: "x" }, difficulty: 3 },
+    { title: r`Exemple, contre-exemple hors hypothèse et démonstration`, prompt: r`On considère la proposition : « pour tout entier naturel $n$, si $n$ est impair, alors $n^2 - 1$ est divisible par $8$ ». Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`Un seul exemple, $n = 3$, suffit à la démontrer car $3^2 - 1 = 2 \times 4$ est bien divisible par $8$.`, r`Elle est fausse : le contre-exemple $n = 2$, qui est pair, donne $2^2 - 1 = 3$, non divisible par $8$.`, r`Elle est vraie : on écrit $n = 2k + 1$ avec $k \in \mathbb{N}$ et on montre que $n^2 - 1$ est divisible par $8$.`, r`Elle est fausse : le contre-exemple $n = 1$ donne $1^2 - 1 = 0$, qui n'est pas divisible par $8$.`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Existence, unicité et négation`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour démontrer « il existe un unique réel $x$ tel que $x^2 = 4x - 4$ », il suffit d'exhiber $x = 2$.`, r`Pour réfuter « il existe un réel $x$ tel que $x^2 + x + 1 \leq 0$ », il faut démontrer que $x^2 + x + 1 > 0$ pour tout réel $x$.`, r`Donner $x = 2$, qui vérifie $x^2 = 4x - 4$, démontre l'existence d'une solution de cette équation.`, r`Pour démontrer « pour tout réel $x$, $x^2 + 1 > 0$ », il suffit de vérifier l'inégalité pour $x = 0$ et $x = 1$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
+    { title: r`Compter les contre-exemples valides`, prompt: r`Quatre élèves proposent un contre-exemple. Combien de ces contre-exemples sont valides ?
+1. « Pour tout réel $x$, si $x^2 > 4$, alors $x > 2$ » réfutée par $x = -3$.
+2. « Pour tout réel $x$, $x^2 \geq 1$ » réfutée par $x = -2$.
+3. « Pour tout réel $x$, $x^2 \geq x$ » réfutée par $x = \frac{1}{2}$.
+4. « Pour tout entier naturel $n$, si $n$ est impair, alors $n^2$ est impair » réfutée par $n = 2$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Implication dont l'hypothèse n'est jamais vérifiée`, prompt: r`Soit la proposition $P$ : « pour tout réel $x$, si $x^2 + x + 1 = 0$, alors $x = 1$ ». Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$P$ est fausse : il existe un réel $x$ tel que $x^2 + x + 1 \neq 0$ et $x \neq 1$.`, r`$P$ est vraie : l'équation $x^2 + x + 1 = 0$ n'a aucune solution réelle, donc l'implication est vraie pour tout $x$.`, r`$P$ est fausse : le réel $x = 1$ ne vérifie pas $x^2 + x + 1 = 0$.`, r`$P$ est fausse : $x^2 + x + 1$ n'est jamais nul, donc la conclusion $x = 1$ est fausse.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Étudier la différence (x+1)³ − (x³+1)`, prompt: r`On veut réfuter la proposition « pour tout réel $x$, $(x+1)^3 \geq x^3 + 1$ ». Pour un réel $x$, on pose $D(x) = (x+1)^3 - (x^3 + 1)$. Donner l'expression développée et réduite de $D(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "3*x^2+3*x", variable: "x" }, difficulty: 5 },
+    { title: r`Plus petit nombre premier qui réfute n² + n + 1 premier`, prompt: r`On considère la proposition : « pour tout entier $n \geq 2$, si $n$ est premier, alors $n^2 + n + 1$ est premier ». Quel est le plus petit nombre premier $n$ qui réfute cette proposition ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 5 },
+    { title: r`Étudier une implication du second degré`, prompt: r`Un élève veut étudier la proposition : « pour tout réel $x$, si $x^2 - 5x + 6 > 0$, alors $x > 3$ ou $x < 2$ ». Il remarque que $x^2 - 5x + 6 = (x-2)(x-3)$. Quelle conclusion est correcte ?`, type: "qcm", options: [r`La proposition est vraie : le produit $(x-2)(x-3)$ est strictement positif exactement lorsque $x < 2$ ou $x > 3$.`, r`La proposition est fausse : $x = 2$ est un contre-exemple car $2^2 - 5 \times 2 + 6 = 0$.`, r`La proposition est fausse : $x = 0$ est un contre-exemple car $0^2 - 5 \times 0 + 6 = 6 > 0$.`, r`La proposition est fausse : $x = 2.5$ est un contre-exemple car $(2.5 - 2)(2.5 - 3) < 0$.`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Compter les contre-exemples entiers à une inégalité`, prompt: r`On considère la proposition : « pour tout réel $x$, $x^2 - 2x + 3 \geq 5$ ». Un contre-exemple est un réel $x$ tel que $x^2 - 2x + 3 < 5$. Combien d'entiers relatifs sont des contre-exemples de cette proposition ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
+  ],
+  "1re-logique-p4-s3": [
+    { title: r`Réciproque d'une implication avec un carré`, prompt: r`L'implication « $x = -3 \Rightarrow x^2 = 9$ » est vraie. Quelle est sa réciproque, et quelle est sa valeur de vérité ?`, type: "qcm", options: [r`$x^2 = 9 \Rightarrow x = -3$ ; elle est vraie`, r`$x^2 = 9 \Rightarrow x = -3$ ; elle est fausse`, r`$x^2 = -3 \Rightarrow x = 9$ ; elle est fausse`, r`$x^2 = 9 \Rightarrow x = 3$ ; elle est fausse`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Nombre de solutions de $x^2 = 12x$`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $x^2 = 12x$. Combien de solutions réelles distinctes cette équation possède-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Implication fausse oubliant la solution nulle`, prompt: r`Vrai ou faux : pour tout réel $x$, l'implication « $x^2 = 4x \Rightarrow x = 4$ » est vraie. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Équivalence vraie pour tout réel`, prompt: r`Parmi les quatre transformations suivantes, laquelle est une équivalence vraie pour tout réel $x$ ?`, type: "qcm", options: [r`$x^2 = 25 \iff x = 5$`, r`$x^2 = 25 \iff x = \sqrt{25}$`, r`$x = -5 \iff x^2 = 25$`, r`$x^2 = 25 \iff (x - 5)(x + 5) = 0$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Somme des solutions d'une équation rationnelle`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\frac{x^2 - 4}{x - 2} = 3$. Donner la somme des solutions réelles trouvées.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Équivalences valables sur $\mathbb{R}$`, prompt: r`Parmi les équivalences suivantes, lesquelles sont vraies pour tout réel $x$ ?`, type: "multi", options: [r`$x^2 = 3x \iff x = 3$`, r`$x^2 = 3x \iff x(x - 3) = 0$`, r`$(x - 1)^2 = 0 \iff x = 1$`, r`$2x = 4 \iff x^2 = 4$`], answer: { type: "multi", correct: [1, 2] }, difficulty: 2 },
+    { title: r`Prise d'inverse et sens d'une inégalité`, prompt: r`Soit $x$ un réel non nul. L'implication « $x < 3 \Rightarrow \frac{1}{x} > \frac{1}{3}$ » est :`, type: "qcm", options: [r`vraie pour tout réel $x \neq 0$, car la fonction inverse est décroissante`, r`fausse, avec le contre-exemple $x = 6$`, r`fausse, avec le contre-exemple $x = -1$`, r`fausse, avec le contre-exemple $x = 0$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Ordre des quantificateurs dans un énoncé`, prompt: r`Vrai ou faux : l'énoncé « $\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ y > x^2$ » est vrai. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Équation irrationnelle et solutions parasites`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\sqrt{x + 4} = x - 2$. Donner la somme des solutions réelles de cette équation.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Quatre implications à départager`, prompt: r`Parmi les implications suivantes, lesquelles sont vraies pour tout réel $x$ ?`, type: "multi", options: [r`$x^2 = 9 \Rightarrow x = 3$`, r`$x = 3 \Rightarrow x^2 = 9$`, r`$x^2 < 9 \Rightarrow x < 3$`, r`$x < 3 \Rightarrow x^2 < 9$`], answer: { type: "multi", correct: [1, 2] }, difficulty: 3 },
+    { title: r`Nombre d'entiers solutions de $x^2 > x$`, prompt: r`On considère l'inéquation $x^2 > x$. Combien d'entiers relatifs $n$ tels que $-2 \le n \le 2$ sont solutions de cette inéquation ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Erreur de rédaction dans une inéquation`, prompt: r`Un élève résout l'inéquation $\frac{2}{x - 1} \le 1$ en multipliant les deux membres par $x - 1$ : il obtient $2 \le x - 1$, puis $x \ge 3$. Pourquoi ce raisonnement est-il incorrect ?`, type: "qcm", options: [r`Il est correct : multiplier par $x - 1$ conserve toujours le sens de l'inégalité.`, r`La multiplication par $x - 1$ ne conserve le sens que si $x - 1 > 0$ ; si $x - 1 < 0$, le sens change.`, r`Il ne faut jamais multiplier les deux membres d'une inéquation par une même expression.`, r`L'erreur est dans l'addition de $1$ : on obtient $x \ge 1$ et non $x \ge 3$.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Plus petite solution d'une inéquation avec racine`, prompt: r`Résoudre dans $\mathbb{R}$ l'inéquation $\sqrt{3x + 4} \le x$. Quelle est la plus petite solution réelle de cette inéquation ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Quantificateurs : quatre énoncés à évaluer`, prompt: r`Parmi les énoncés suivants, lesquels sont vrais ?`, type: "multi", options: [r`$\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y^2 = x$`, r`$\forall y \in \mathbb{R},\ \exists x \in \mathbb{R},\ y \le x^2$`, r`$\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ x \le y$`, r`$\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ x y = x$`], answer: { type: "multi", correct: [1, 3] }, difficulty: 4 },
+    { title: r`Valeur du paramètre donnant zéro solution`, prompt: r`Pour tout réel $m$, on considère l'équation $\frac{x^2 - 9}{x - 3} = m$. Pour quelle valeur de $m$ cette équation n'admet-elle aucune solution réelle ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
+    { title: r`Simplification avec somme de cubes`, prompt: r`Pour tout réel $x$ tel que $x \neq 3$ et $x \neq -3$, simplifier l'expression $\frac{x^3 + 27}{x^2 - 9}$ (on pourra utiliser $x^3 + 27 = (x + 3)(x^2 - 3x + 9)$).`, type: "expression", answer: { type: "expression", expected: "(x^2-3*x+9)/(x-3)", variable: "x" }, difficulty: 4 },
+    { title: r`Paramètres interdits dans une équation rationnelle`, prompt: r`Pour tout réel $m$, on considère l'équation $(E_m) : \frac{mx + 2}{x - 1} = 1$. On note $S$ l'ensemble des valeurs de $m$ pour lesquelles $(E_m)$ n'admet aucune solution réelle. Quelle est la somme des éléments de $S$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 5 },
+    { title: r`Analyse d'une équivalence avec inverse`, prompt: r`Un élève affirme : « Pour tout réel $x \neq 0$, $\frac{1}{x} < 1 \iff x > 1$. » Quelle est l'analyse exacte de cette affirmation ?`, type: "qcm", options: [r`Elle est fausse ; elle devient vraie si on remplace $x \neq 0$ par $x > 0$.`, r`Elle est fausse ; elle devient vraie si on remplace $x \neq 0$ par $x < 0$.`, r`Elle est fausse ; elle devient vraie si on remplace $1$ par $0$.`, r`Elle est vraie pour tout réel $x \neq 0$, car on peut multiplier les deux membres par $x$ sans changer le sens de l'inégalité.`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Inéquation rationnelle et comptage d'entiers`, prompt: r`On considère l'inéquation $\frac{2x - 3}{x + 1} \ge 1$. Après l'avoir résolue dans $\mathbb{R}$, déterminer le nombre d'entiers relatifs $n$ tels que $-10 \le n \le 10$ qui sont solutions. Combien y a-t-il de tels entiers ?`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 6 },
+    { title: r`Repérer une généralisation abusive`, prompt: r`Un élève veut démontrer la proposition : « Pour tout réel $x$, si $x^2 - 4x + 3 \le 0$, alors $x \ge 1$. » Il écrit : « Pour $x = 1$, on a $1^2 - 4 \times 1 + 3 = 0 \le 0$ et $1 \ge 1$, donc la proposition est vraie. » Pourquoi ce raisonnement est-il incorrect ?`, type: "qcm", options: [r`Parce que la proposition est fausse : le réel $x = 0$ ne vérifie pas l'inégalité $x^2 - 4x + 3 \le 0$ et pourtant $0 < 1$.`, r`Parce que l'expression $x^2 - 4x + 3$ ne s'annule pas pour $x = 1$.`, r`Parce que vérifier l'énoncé sur un seul exemple ne démontre pas une propriété valable pour tout réel $x$.`, r`Parce qu'il faudrait aussi tester $x = 3$, qui donne $3^2 - 4 \times 3 + 3 = 0 \le 0$, avant de pouvoir conclure.`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+  ],
+  "1re-logique-formulaire-s0": [
+    { title: r`Valeurs de vérité de quatre composés`, prompt: r`Soit $P$ une proposition vraie et $Q$ une proposition fausse. Parmi les quatre propositions suivantes, laquelle est vraie ?`, type: "qcm", options: [r`$P \land Q$ est vraie`, r`$P \lor Q$ est vraie`, r`$\neg P$ est vraie`, r`$\neg(P \lor Q)$ est vraie`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Double négation d'une proposition vraie`, prompt: r`Soit $P$ une proposition vraie. Que vaut la proposition $\neg(\neg P)$ ? Répondre par « vraie » ou par « fausse ».`, type: "short", answer: { type: "short", accepted: ["vraie", "vrai"] }, difficulty: 1 },
+    { title: r`Négation d'une disjonction d'inégalités`, prompt: r`Quelle est la négation de la proposition « $x \le 2$ ou $y > 5$ » ?`, type: "qcm", options: [r`$x > 2$ ou $y \le 5$`, r`$x \le 2$ et $y > 5$`, r`$x > 2$ et $y \le 5$`, r`$x > 2$ et $y > 5$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Propositions toujours vraies`, prompt: r`Parmi les propositions suivantes, lesquelles sont toujours vraies quelles que soient les valeurs de vérité de $P$ et de $Q$ ?`, type: "multi", options: [r`$P \land \neg P$`, r`$P \lor \neg P$`, r`$\neg(P \land Q) \lor (P \land Q)$`, r`$(P \lor Q) \land \neg P$`], answer: { type: "multi", correct: [1, 2] }, difficulty: 1 },
+    { title: r`Nier une conjonction en français`, prompt: r`Quelle est la négation de la proposition « Il pleut et je prends mon parapluie » ?`, type: "qcm", options: [r`Il ne pleut pas et je ne prends pas mon parapluie`, r`Il ne pleut pas ou je prends mon parapluie`, r`Il pleut ou je ne prends pas mon parapluie`, r`Il ne pleut pas ou je ne prends pas mon parapluie`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Compter les cas où une implication est vraie`, prompt: r`On considère les deux propositions $P$ et $Q$, chacune pouvant être vraie ou fausse. Combien de couples de valeurs de vérité $(P,Q)$ rendent la proposition $P \Rightarrow Q$ vraie ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Formes équivalentes d'une implication`, prompt: r`Parmi les propositions suivantes, lesquelles sont équivalentes à $P \Rightarrow Q$ ?`, type: "multi", options: [r`$P \lor \neg Q$`, r`$(\neg P) \lor Q$`, r`$(\neg Q) \Rightarrow (\neg P)$`, r`$\neg(P \land \neg Q)$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 2 },
+    { title: r`Compter les configurations pour deux propositions`, prompt: r`Parmi les quatre couples de valeurs de vérité $(P,Q)$, combien rendent la proposition $\neg(P \lor Q) \lor (P \land Q)$ vraie ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Nier une implication dont la conclusion est une conjonction`, prompt: r`Soit $P$, $Q$ et $R$ trois propositions. Quelle est la négation de la proposition $P \Rightarrow (Q \land R)$ ?`, type: "qcm", options: [r`$P \land (\neg Q \lor \neg R)$`, r`$P \land \neg Q \land \neg R$`, r`$\neg P \lor (\neg Q \land \neg R)$`, r`$\neg P \land (\neg Q \lor \neg R)$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Conséquences d'une conjonction fausse`, prompt: r`On sait que la proposition $P \land Q$ est fausse. Parmi les propositions suivantes, lesquelles sont nécessairement vraies ?`, type: "multi", options: [r`$\neg P \lor \neg Q$`, r`$P \lor \neg Q$`, r`$\neg(P \land Q)$`, r`$P \Rightarrow \neg Q$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Déduire une négation d'une implication fausse`, prompt: r`On sait que la proposition $P \Rightarrow Q$ est fausse. Que vaut la proposition $\neg P$ ? Répondre par « vraie » ou par « fausse ».`, type: "short", answer: { type: "short", accepted: ["fausse", "faux"] }, difficulty: 3 },
+    { title: r`Compter sur trois propositions`, prompt: r`On considère trois propositions $P$, $Q$ et $R$, chacune pouvant être vraie ou fausse. Combien des $8$ configurations $(P,Q,R)$ rendent la proposition $(P \land \neg Q) \lor R$ vraie ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Négation d'une implication entre composés`, prompt: r`Soit $P$, $Q$, $R$ et $S$ quatre propositions. Quelle est la négation de la proposition $(P \lor Q) \Rightarrow (R \land S)$ ?`, type: "qcm", options: [r`$(P \lor Q) \land (\neg R \land \neg S)$`, r`$(\neg P \land \neg Q) \land (\neg R \lor \neg S)$`, r`$(P \lor Q) \land (\neg R \lor \neg S)$`, r`$(\neg P \land \neg Q) \lor (\neg R \lor \neg S)$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Négation d'une implication avec inégalités`, prompt: r`Soit $R$ la proposition : « Si $x \ge 2$ et $y < 5$, alors $x+y \ge 7$. » Parmi les propositions suivantes, lesquelles sont équivalentes à la négation de $R$ ?`, type: "multi", options: [r`$x < 2$ ou $y \ge 5$ ou $x+y \ge 7$`, r`$x \ge 2$ et $y < 5$ et $x+y < 7$`, r`$x \ge 2$ et $y < 5$ et $x+y \le 7$`, r`$\neg((x < 2 \text{ ou } y \ge 5) \text{ ou } x+y \ge 7)$`], answer: { type: "multi", correct: [1, 3] }, difficulty: 4 },
+    { title: r`Déterminer une valeur de vérité par élimination`, prompt: r`On sait que la proposition $P \Rightarrow Q$ est fausse et que la proposition $Q \Rightarrow R$ est vraie. Que vaut la proposition $R \Rightarrow P$ ? Répondre par « vraie » ou par « fausse ».`, type: "short", answer: { type: "short", accepted: ["vraie", "vrai"] }, difficulty: 4 },
+    { title: r`Compter les configurations d'une conjonction d'implications`, prompt: r`Combien des $8$ configurations de valeurs de vérité de $(P,Q,R)$ rendent la proposition $(P \lor Q) \land (\neg Q \lor R)$ vraie ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Reconnaître des tautologies`, prompt: r`Parmi les propositions suivantes, lesquelles sont toujours vraies, quelles que soient les valeurs de vérité de $P$ et de $Q$ ?`, type: "multi", options: [r`$(P \Rightarrow Q) \lor (Q \Rightarrow P)$`, r`$(P \lor Q) \Rightarrow (P \land Q)$`, r`$(P \land Q) \Rightarrow P$`, r`$(P \Rightarrow Q) \Rightarrow (Q \Rightarrow P)$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 5 },
+    { title: r`Existence de trois implications fausses`, prompt: r`Existe-t-il des propositions $P$, $Q$ et $R$ telles que les propositions $P \Rightarrow Q$, $Q \Rightarrow R$ et $R \Rightarrow P$ soient toutes les trois fausses ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Compter avec quatre implications en chaîne`, prompt: r`Combien des $16$ configurations de valeurs de vérité de $(P,Q,R,S)$ rendent la proposition $(P \Rightarrow Q) \land (Q \Rightarrow R) \land (R \Rightarrow S)$ vraie ?`, type: "qcm", options: [r`$4$`, r`$8$`, r`$6$`, r`$5$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Qui dit la vérité ?`, prompt: r`Trois élèves A, B et C font chacun une déclaration. A déclare : « B ment. » B déclare : « C ment. » C déclare : « A et B mentent tous les deux. » Chaque déclaration est soit vraie ($V$), soit fausse ($F$), et mentir signifie faire une déclaration fausse. Quel élève dit la vérité ? Répondre par A, B ou C.`, type: "short", answer: { type: "short", accepted: ["B"] }, difficulty: 6 },
+  ],
+  "1re-logique-formulaire-s1": [
+    { title: r`Négation d'une inégalité universelle`, prompt: r`La négation de la proposition « $\forall x \in \mathbb{R},\ x^2+1>0$ » est :`, type: "qcm", options: [r`$\exists x \in \mathbb{R},\ x^2+1<0$`, r`$\exists x \in \mathbb{R},\ x^2+1\le 0$`, r`$\forall x \in \mathbb{R},\ x^2+1\le 0$`, r`$\exists x \in \mathbb{R},\ x^2+1\ge 0$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Nommer l'élément qui prouve une existence`, prompt: r`Pour démontrer qu'une proposition de la forme « $\exists x \in E,\ P(x)$ » est vraie, il suffit d'exhiber un élément de $E$ qui vérifie $P$. Comment appelle-t-on cet élément ?`, type: "short", answer: { type: "short", accepted: ["témoin", "un témoin"] }, difficulty: 1 },
+    { title: r`Compter les éléments qui vérifient une propriété`, prompt: r`Soit $E = \{-3\,;\,-2\,;\,-1\,;\,0\,;\,1\,;\,2\}$. Combien d'éléments $x$ de $E$ vérifient $x^2 \le 4$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Unicité mise en défaut par deux solutions`, prompt: r`Vrai ou faux : la proposition « $\exists! x \in \mathbb{R},\ x^2 = 9$ » est vraie. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Reconnaître des négations équivalentes`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\neg(\exists x \in \mathbb{R},\ x^2=-1)$ équivaut à $\forall x \in \mathbb{R},\ x^2 \neq -1$.`, r`$\neg(\forall x \in \mathbb{R},\ x^2 \ge 0)$ équivaut à $\forall x \in \mathbb{R},\ x^2 < 0$.`, r`La négation de « $x \le 3$ » est « $x < 3$ ».`, r`$\neg(\exists x \in \mathbb{R},\ x^2=2)$ équivaut à $\forall x \in \mathbb{R},\ x^2 \neq 2$.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 2 },
+    { title: r`Nier une existence avec une inégalité large`, prompt: r`La négation de la proposition « $\exists x \in \mathbb{R},\ x^2 \le 3x$ » est :`, type: "qcm", options: [r`$\forall x \in \mathbb{R},\ x^2 \ge 3x$`, r`$\exists x \in \mathbb{R},\ x^2 > 3x$`, r`$\forall x \in \mathbb{R},\ x^2 > 3x$`, r`$\forall x \in \mathbb{R},\ x^2 \le 3x$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Unique solution non nulle d'une équation`, prompt: r`On considère la proposition « il existe un unique réel $x$ non nul tel que $x^2 = 6x$ ». Quelle est la valeur de ce réel ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+    { title: r`Existence de racine réelle d'un trinôme`, prompt: r`La proposition « $\exists x \in \mathbb{R},\ x^2+2x+5 = 0$ » est-elle vraie ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 2 },
+    { title: r`Nier deux quantificateurs successifs`, prompt: r`La négation de la proposition « $\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y > x^2$ » est :`, type: "qcm", options: [r`$\exists x \in \mathbb{R},\ \forall y \in \mathbb{R},\ y \le x^2$`, r`$\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y \le x^2$`, r`$\exists x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y \le x^2$`, r`$\forall x \in \mathbb{R},\ \forall y \in \mathbb{R},\ y > x^2$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Ordre des quantificateurs dans les énoncés`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y > x$`, r`$\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ y > x$`, r`$\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ x+y = 0$`, r`$\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ x+y = 0$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Nombre de solutions distinctes d'une équation factorisable`, prompt: r`Combien de réels distincts $x$ vérifient l'équation $x^3 - 3x^2 - 9x + 27 = 0$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Nier une existence et unicité`, prompt: r`Soit $f$ une fonction définie sur $\mathbb{R}$. La négation de la proposition « il existe un unique réel $x$ tel que $f(x) = 0$ » est :`, type: "qcm", options: [r`il existe au plus un réel $x$ tel que $f(x) = 0$`, r`il existe exactement deux réels $x$ tels que $f(x) = 0$`, r`pour tout réel $x$, $f(x) \neq 0$`, r`il n'existe aucun réel $x$ tel que $f(x) = 0$, ou bien il existe au moins deux réels $x$ tels que $f(x) = 0$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Contre-exemple à une implication quantifiée`, prompt: r`On considère la proposition : « pour tout réel $x$, si $x^2 > 4x$, alors $x > 4$ ». Parmi les nombres suivants, lequel est un contre-exemple à cette proposition ?`, type: "qcm", options: [r`$x = 5$`, r`$x = 2$`, r`$x = 4$`, r`$x = -1$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Négation d'une implication et contre-exemple`, prompt: r`Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La négation de $\forall x \in \mathbb{R},\ (x^2-1>0 \Rightarrow x>1)$ est $\exists x \in \mathbb{R},\ x^2-1>0 \text{ et } x \le 1$.`, r`$\exists x \in \mathbb{R},\ x^2-1>0 \text{ et } x \le 1$ est vraie.`, r`$\forall x \in \mathbb{R},\ (x \le 1 \Rightarrow x^2 \le 1)$ est vraie.`, r`La négation de $\exists! x \in \mathbb{R},\ x^2-1=0$ est $\forall x \in \mathbb{R},\ x^2-1 \neq 0$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Plus petit entier rendant une proposition universelle fausse`, prompt: r`Quel est le plus petit entier $m \ge 0$ tel que la proposition « $\forall x \in \mathbb{R},\ x^2 + mx + 4 > 0$ » soit fausse ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Négation d'une unicité pour un trinôme`, prompt: r`Vrai ou faux : la négation de la proposition « $\exists! x \in \mathbb{R},\ x^2 + x = 0$ » est « $\forall x \in \mathbb{R},\ x^2 + x \neq 0$ ». Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 4 },
+    { title: r`Somme des paramètres offrant une solution unique`, prompt: r`On note $S$ l'ensemble des réels $m$ tels que la proposition « $\exists! x \in \mathbb{R},\ mx^2 + 2x + 1 = 0$ » soit vraie. Quelle est la somme des éléments de $S$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 5 },
+    { title: r`Caractériser l'unicité d'une racine`, prompt: r`Soit $f$ une fonction définie sur $\mathbb{R}$. Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\exists! x \in \mathbb{R},\ f(x) = 0$ implique $\exists x \in \mathbb{R},\ f(x) = 0$.`, r`La négation de $\exists x \in \mathbb{R},\ f(x) = 0$ est $\forall x \in \mathbb{R},\ f(x) \neq 0$.`, r`Si $\exists x \in \mathbb{R},\ f(x) = 2$, alors $\forall x \in \mathbb{R},\ f(x) = 2$.`, r`$\exists! x \in \mathbb{R},\ f(x)=0$ équivaut à : $\exists x \in \mathbb{R},\ f(x)=0$ et, pour tous réels $y$ et $z$, si $f(y)=0$ et $f(z)=0$, alors $y=z$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Synthèse sur les quantificateurs et un trinôme`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x^2 - 4x + 3$. Parmi les propositions suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\forall x \in \mathbb{R},\ f(x) \ge -1$`, r`$\exists! x \in \mathbb{R},\ f(x) = 3$`, r`La négation de $\exists x \in \mathbb{R},\ f(x) < 0$ est $\forall x \in \mathbb{R},\ f(x) \ge 0$.`, r`$\exists! x \in \mathbb{R},\ f(x) = -1$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+    { title: r`Compter les entiers pour lesquels un trinôme reste positif`, prompt: r`Combien d'entiers $m$ de l'ensemble $\{-5\,;\,-4\,;\,\ldots\,;\,4\,;\,5\}$ rendent la proposition « $\forall x \in \mathbb{R},\ x^2 + mx + m + 3 > 0$ » vraie ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 6 },
+  ],
+  "1re-logique-formulaire-s2": [
+    { title: r`Condition de fausseté d'une implication`, prompt: r`L'implication $P \Rightarrow Q$ est fausse exactement dans un seul cas. Lequel ?`, type: "qcm", options: [r`$P$ est fausse et $Q$ est vraie`, r`$P$ est fausse et $Q$ est fausse`, r`$P$ est vraie et $Q$ est fausse`, r`$P$ est vraie et $Q$ est vraie`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Nommer la proposition équivalente`, prompt: r`Soit $P$ et $Q$ deux propositions. La proposition $(\neg Q) \Rightarrow (\neg P)$ est équivalente à $P \Rightarrow Q$. Comment appelle-t-on cette proposition ?`, type: "short", answer: { type: "short", accepted: ["contraposée", "la contraposée", "sa contraposée"] }, difficulty: 1 },
+    { title: r`Lignes vraies d'une table de vérité`, prompt: r`Dans la table de vérité de l'implication $P \Rightarrow Q$, on considère les quatre combinaisons possibles des valeurs de vérité de $P$ et de $Q$. Combien de ces combinaisons rendent l'implication vraie ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Propositions équivalentes à une implication`, prompt: r`Parmi les quatre propositions suivantes, lesquelles sont équivalentes à l'implication $P \Rightarrow Q$ ?`, type: "multi", options: [r`$(\neg P) \lor Q$`, r`$(\neg Q) \Rightarrow (\neg P)$`, r`$(\neg P) \Rightarrow (\neg Q)$`, r`$P \land (\neg Q)$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 1 },
+    { title: r`Traduire une implication en termes de conditions`, prompt: r`On suppose que l'implication $P \Rightarrow Q$ est vraie. Parmi les formulations suivantes, laquelle traduit exactement cette implication ?`, type: "qcm", options: [r`$P$ est une condition nécessaire de $Q$`, r`$Q$ est une condition suffisante de $P$`, r`$Q$ est une condition nécessaire de $P$`, r`Pour que $P$, il suffit que $Q$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Négation d'une implication`, prompt: r`Quelle proposition est la négation de l'implication $P \Rightarrow Q$ ?`, type: "qcm", options: [r`$(\neg P) \Rightarrow (\neg Q)$`, r`$P \land (\neg Q)$`, r`$(\neg P) \land Q$`, r`$(\neg P) \lor Q$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Implications vraies pour tout réel`, prompt: r`Parmi les implications suivantes, lesquelles sont vraies pour tout réel $x$ ?`, type: "multi", options: [r`$x^2 > 1 \Rightarrow x > 1$`, r`$x = -2 \Rightarrow x^2 = 4$`, r`$x^2 \ge 1 \Rightarrow (x \ge 1 \text{ ou } x \le -1)$`, r`$x^2 = x \Rightarrow (x = 0 \text{ ou } x = 1)$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 2 },
+    { title: r`Contre-exemple pour une implication fausse`, prompt: r`On veut réfuter la proposition $\forall x \in \mathbb{R},\; (x^2 \ge 9 \Rightarrow x \ge 3)$ à l'aide d'un contre-exemple. Quel réel $x$ vérifiant à la fois $x^2 = 9$ et $x < 3$ peut-on choisir ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 2 },
+    { title: r`Analyser une implication et ses associées`, prompt: r`On considère la proposition : « Pour tout réel $x$, si $x^2 = 9$, alors $x = 3$ ». Parmi les affirmations suivantes, laquelle est vraie ?`, type: "qcm", options: [r`La proposition est vraie.`, r`Sa réciproque est fausse.`, r`Sa contraposée est vraie.`, r`Elle admet $x = -3$ comme contre-exemple.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Valeurs de vérité des transformations`, prompt: r`Soit $P$ et $Q$ deux propositions. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Une implication et sa contraposée ont toujours la même valeur de vérité.`, r`La réciproque et l'inverse d'une même implication ont toujours la même valeur de vérité.`, r`Si $P \Rightarrow Q$ est fausse, alors sa contraposée est fausse.`, r`Si $P \Rightarrow Q$ est vraie, alors sa réciproque $Q \Rightarrow P$ est vraie.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Compter les contre-exemples sur un intervalle`, prompt: r`On considère la proposition $\forall x \in \mathbb{R},\; (x^2 \ge 1 \Rightarrow x \ge 1)$. Combien d'entiers relatifs $x$ appartenant à l'intervalle $[-3\,;\,3]$ réfutent cette proposition ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Choisir entre « il faut » et « il suffit »`, prompt: r`On considère l'implication vraie : « si un entier $n$ est divisible par $4$, alors $n$ est pair ». Pour compléter la phrase « pour que $n$ soit divisible par $4$, il ...... que $n$ soit pair », faut-il écrire « faut » ou « suffit » ? Répondre par un seul mot.`, type: "short", answer: { type: "short", accepted: ["faut", "il faut"] }, difficulty: 3 },
+    { title: r`Déduire d'une implication fausse`, prompt: r`Soit $P$ et $Q$ deux propositions telles que l'implication $(\neg P) \Rightarrow Q$ soit fausse. Parmi les affirmations suivantes, laquelle est vraie ?`, type: "qcm", options: [r`$P$ est vraie et $Q$ est fausse.`, r`L'implication $P \Rightarrow Q$ est fausse.`, r`L'implication $Q \Rightarrow P$ est fausse.`, r`La proposition $P \land Q$ est fausse.`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Équivalences vraies pour tout réel`, prompt: r`Parmi les équivalences suivantes, lesquelles sont vraies pour tout réel $x$ ?`, type: "multi", options: [r`$x^2 \ge 1 \iff (x \ge 1 \text{ ou } x \le -1)$`, r`$x^2 < 4 \iff (-2 < x < 2)$`, r`$x^2 = 2x \iff x = 2$`, r`$\lvert x - 1 \rvert \le 2 \iff (-1 \le x \le 3)$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Compter les entiers qui réfutent une implication`, prompt: r`Combien d'entiers $n$ de l'ensemble $\{1\,;\,2\,;\,\ldots\,;\,60\}$ réfutent l'implication « si $n$ est un multiple de $3$, alors $n$ est un multiple de $6$ » ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 4 },
+    { title: r`Négation d'une proposition universelle`, prompt: r`On considère la proposition $P$ : « Pour tout réel $x$, $x^2 \ge 1 \Rightarrow (x \ge 1 \text{ ou } x \le -1)$ ». Quelle proposition est la négation de $P$ ?`, type: "qcm", options: [r`Pour tout réel $x$, $x^2 < 1 \Rightarrow (-1 < x < 1)$`, r`Il existe un réel $x$ tel que $x^2 \ge 1$ et $-1 < x < 1$`, r`Il existe un réel $x$ tel que $x^2 < 1$ et $(x \ge 1 \text{ ou } x \le -1)$`, r`Pour tout réel $x$, $x^2 < 1$ et $-1 < x < 1$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Les quatre cartes à retourner`, prompt: r`Quatre cartes portent une lettre sur une face et un nombre sur l'autre. Les faces visibles montrent : $A$, $B$, $2$ et $3$. On veut vérifier la règle : « si une carte porte une voyelle sur une face, alors elle porte un nombre pair sur l'autre face ». Quelles cartes faut-il retourner ?`, type: "multi", options: [r`La carte A`, r`La carte B`, r`La carte 2`, r`La carte 3`], answer: { type: "multi", correct: [0, 3] }, difficulty: 5 },
+    { title: r`Seuil d'une implication universelle`, prompt: r`On considère l'implication $I$ : « pour tout réel $x$, si $x^2 - 4x + 3 \le 0$, alors $x \le k$ », où $k$ est un réel. Quel est le plus petit réel $k$ tel que $I$ soit vraie ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 5 },
+    { title: r`Réfuter une implication du second degré`, prompt: r`On considère la proposition $Q$ : « pour tout réel $x$, si $x^2 + 2x - 3 \ge 0$, alors $x \ge 1$ ». Combien d'entiers relatifs appartenant à l'intervalle $[-6\,;\,4]$ réfutent la proposition $Q$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
+    { title: r`Retrouver une équivalence du second degré`, prompt: r`On cherche deux réels $b$ et $c$ tels que, pour tout réel $x$, on ait l'équivalence $x^2 + bx + c = 0 \iff (x = 2 \text{ ou } x = -5)$. Quel couple $(b\,;\,c)$ convient ?`, type: "qcm", options: [r`$(b\,;\,c) = (3\,;\,-10)$`, r`$(b\,;\,c) = (-3\,;\,-10)$`, r`$(b\,;\,c) = (3\,;\,10)$`, r`$(b\,;\,c) = (-3\,;\,10)$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
+  "1re-logique-formulaire-s3": [
+    { title: r`Statut de la lettre dans une identité`, prompt: r`On considère l'égalité $(x+1)^2 = x^2 + 2x + 1$, vraie pour tout réel $x$. Que peut-on dire du statut de la lettre $x$ dans cette égalité ?`, type: "qcm", options: [r`C'est une inconnue, car il faut déterminer sa valeur.`, r`C'est une variable, car elle parcourt l'ensemble des réels.`, r`C'est un paramètre, car sa valeur est fixée mais non précisée.`, r`C'est une constante, car l'égalité ne dépend pas de $x$.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Valeur d'une inconnue dans une équation`, prompt: r`On résout dans $\mathbb{R}$ l'équation $5x - 3 = 2x + 12$. La lettre $x$ est ici une inconnue : quelle valeur de $x$ vérifie l'égalité ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Réfuter une affirmation universelle`, prompt: r`L'affirmation « pour tout réel $x$, $x^2 \ge x$ » est fausse. Laquelle des valeurs suivantes permet de la réfuter par un contre-exemple ?`, type: "qcm", options: [r`$2$`, r`$0$`, r`$-1$`, r`$\dfrac{1}{2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Reconnaître une démonstration par contraposée`, prompt: r`Pour démontrer que, pour tout entier $n$, « si $n^2$ est impair alors $n$ est impair », on suppose que $n$ est pair et on démontre que $n^2$ est pair. Quelle méthode de démonstration est utilisée ? Répondre par un seul mot.`, type: "short", answer: { type: "short", accepted: ["contraposée"] }, difficulty: 1 },
+    { title: r`Identités ou équations`, prompt: r`Parmi les égalités suivantes, lesquelles sont des identités, c'est-à-dire vraies pour toutes les valeurs réelles de $x$ ?`, type: "multi", options: [r`$(x+2)^2 = x^2 + 4x + 4$`, r`$x^2 = 9$`, r`$(2x-3)(2x+3) = 4x^2 - 9$`, r`$x + 1 = 2x$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Hypothèse d'un raisonnement par l'absurde`, prompt: r`On veut démontrer par l'absurde la proposition : « pour tout entier $n$, si $n^2$ est pair, alors $n$ est pair ». Quelle hypothèse doit-on faire au départ du raisonnement par l'absurde ?`, type: "qcm", options: [r`« $n$ est impair. »`, r`« $n^2$ est impair. »`, r`« $n^2$ est pair et $n$ est impair. »`, r`« $n^2$ est pair et $n$ est pair. »`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Statut d'un paramètre dans une équation`, prompt: r`Soit $m$ un réel fixé. On considère l'équation $x^2 + x + m = 0$, d'inconnue $x$. Quel est le statut de la lettre $m$ dans cet énoncé ?`, type: "qcm", options: [r`C'est un paramètre : sa valeur est fixée mais non précisée, et on discute souvent selon ses valeurs.`, r`C'est une inconnue : sa valeur est à déterminer en résolvant l'équation.`, r`C'est une variable : elle parcourt l'ensemble $\mathbb{R}$ dans l'équation.`, r`C'est une constante : sa valeur vaut $0$ dans cette équation.`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Carré d'un entier impair et division par 4`, prompt: r`Soit $n$ un entier impair. En écrivant $n = 2k + 1$ avec $k$ entier, on montre que $n^2$ s'écrit $4q + 1$ pour un certain entier $q$. Quel est le reste de la division euclidienne de $n^2$ par $4$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Plus petite valeur d'un paramètre`, prompt: r`Déterminer le plus petit réel $m$ tel que, pour tout réel $x$, $x^2 + x + m \ge 0$.`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 3 },
+    { title: r`Étape décisive dans l'irrationalité de $\sqrt{2}$`, prompt: r`On démontre par l'absurde que $\sqrt{2}$ n'est pas rationnel. On suppose que $\sqrt{2} = \dfrac{p}{q}$ avec $p$ et $q$ entiers, $q \neq 0$ et $\mathrm{pgcd}(p,q) = 1$. On obtient $p^2 = 2q^2$. Quelle conclusion permet d'aboutir à une contradiction ?`, type: "qcm", options: [r`$p$ est pair, donc $q$ est pair, ce qui contredit $\mathrm{pgcd}(p,q) = 1$.`, r`$p$ est impair, donc $q$ est impair, ce qui contredit $\mathrm{pgcd}(p,q) = 1$.`, r`$p$ est pair, donc $q$ est impair, ce qui contredit $\mathrm{pgcd}(p,q) = 1$.`, r`$p$ et $q$ sont impairs, ce qui contredit $p^2 = 2q^2$.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Témoins d'une existence`, prompt: r`L'affirmation « il existe deux nombres irrationnels dont la somme est un entier strictement positif » est vraie. Parmi les couples suivants, lesquels en fournissent un témoin (un exemple qui la démontre) ?`, type: "multi", options: [r`$\left(\sqrt{2}\,;\,\sqrt{3}\right)$`, r`$\left(\sqrt{2}\,;\,2-\sqrt{2}\right)$`, r`$\left(0\,;\,\sqrt{2}\right)$`, r`$\left(\sqrt{3}\,;\,4-\sqrt{3}\right)$`], answer: { type: "multi", correct: [1, 3] }, difficulty: 3 },
+    { title: r`Mettre un trinôme sous forme canonique`, prompt: r`Pour tout réel $x$, écrire l'expression $x^2 + 4x + 5$ sous la forme $(x+a)^2 + b$, où $a$ et $b$ sont des réels constants. Donner l'expression obtenue.`, type: "expression", answer: { type: "expression", expected: "(x+2)^2+1", variable: "x" }, difficulty: 3 },
+    { title: r`Minimum d'une somme de valeurs absolues`, prompt: r`Pour tout réel $x$, on pose $f(x) = \lvert x-2 \rvert + \lvert x+3 \rvert$. L'ensemble des réels $x$ pour lesquels $f(x)$ atteint son minimum est :`, type: "qcm", options: [r`l'ensemble fini $\{-3\,;\,2\}$`, r`l'intervalle fermé $[-3\,;\,2]$`, r`l'intervalle ouvert $]-3\,;\,2[$`, r`l'intervalle $[2\,;\,+\infty[$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Paramètre et solution unique`, prompt: r`Soit $m$ un réel. On considère l'équation $x^2 + mx + m - 1 = 0$, d'inconnue $x$. Pour quelle valeur de $m$ cette équation admet-elle une unique solution réelle ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Affirmations vraies pour tous réels`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies pour tous réels $x$ et $y$ ?`, type: "multi", options: [r`$x^2 + y^2 \ge 2xy$`, r`$(x+y)^2 = x^2 + 2xy + y^2$`, r`si $x^2 = y^2$, alors $x = y$`, r`si $0 \le x \le y$, alors $x^2 \le y^2$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Divisibilité de $n^3 - n$ par $6$`, prompt: r`Montrer que, pour tout entier naturel $n$, le nombre $n^3 - n$ est divisible par $6$. Quel est le reste de la division euclidienne de $n^3 - n$ par $6$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 4 },
+    { title: r`Disjonction de cas et valeur absolue`, prompt: r`Pour tout réel $x$, on pose $f(x) = x^2 - 5x + 9$. Démontrer que $f(x) \ge \lvert x-5 \rvert$ pour tout réel $x$, en distinguant les cas $x \ge 5$ et $x < 5$. Pour quelle valeur de $x$ y a-t-il égalité ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Nombre de paramètres donnant une solution unique`, prompt: r`Soit $m$ un réel. On considère l'équation $(m-1)x^2 + 2x + m - 1 = 0$, d'inconnue $x$. Pour combien de valeurs de $m$ cette équation admet-elle exactement une solution réelle ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 5 },
+    { title: r`Proposition vraie pour tout réel $x$ selon $m$`, prompt: r`Pour tout réel $m$, on considère la proposition $P_m$ : « pour tout réel $x$, $x^2 + 2mx + m + 2 > 0$ ». Combien existe-t-il d'entiers relatifs $m$ tels que $P_m$ soit vraie ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
+    { title: r`Entiers $n$ tels que $n^4 + 4$ soit premier`, prompt: r`Combien existe-t-il d'entiers naturels $n$ tels que $n^4 + 4$ soit un nombre premier ? On pourra utiliser l'identité $n^4 + 4 = (n^2 + 2)^2 - 4n^2$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+  ],
 };
 
 export const solutions: Record<string, string[]> = {
@@ -3103,5 +3283,1677 @@ Pour $x=-1$, qui est non nul, $x+\frac{1}{x}=-1-1=-2$, et $-2 \ge 2$ est faux. L
 Pour $y=4 \ge 0$, l'équation $x^2=4$ admet deux solutions, $x=2$ et $x=-2$. D est fausse : l'unicité n'a lieu que pour $y=0$.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout réel $x$, $(x^2+1)^2 \ge 4x^2$. » et la proposition B : « Pour tout réel $x$, $\dfrac{x}{x^2+1} \le \dfrac{1}{2}$. ».`,
+  ],
+  "1re-logique-p4-s0": [
+    r`**Étape 1 — Identifier les rôles de $P$ et de $Q$.**
+Dans l'implication $P \Rightarrow Q$, $P$ est l'hypothèse et $Q$ la conclusion. La réciproque consiste à échanger ces deux rôles.
+
+**Étape 2 — Écrire la réciproque.**
+En échangeant $P$ et $Q$, on obtient $Q \Rightarrow P$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est l'implication contraposée de la réciproque, C est la contraposée de l'implication initiale, et D est l'équivalence des deux propositions, qui exige les deux implications à la fois.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $Q \Rightarrow P$ ».`,
+    r`**Étape 1 — Traduire la formulation.**
+« Pour que $Q$, il suffit que $P$ » signifie que la réalisation de $P$ garantit celle de $Q$. Autrement dit, $P$ est une condition suffisante de $Q$.
+
+**Étape 2 — Comparer avec l'implication proposée.**
+Cette phrase traduit donc $P \Rightarrow Q$, et non $Q \Rightarrow P$. L'implication $Q \Rightarrow P$ correspondrait à « pour que $Q$, il faut que $P$ ».
+
+**Étape 3 — Vérifier sur un exemple.**
+« Pour qu'un entier soit divisible par $6$, il suffit qu'il soit divisible par $12$ » est vrai, car $12 \Rightarrow 6$. En revanche, $n = 6$ montre que « divisible par $6$ donc divisible par $12$ » est faux. L'affirmation de l'énoncé est donc fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Écrire la réciproque.**
+L'implication initiale est $x \geq 3 \Rightarrow x^2 \geq 9$. Sa réciproque est $x^2 \geq 9 \Rightarrow x \geq 3$.
+
+**Étape 2 — Chercher un contre-exemple.**
+Un contre-exemple doit vérifier $x^2 \geq 9$ sans vérifier $x \geq 3$. Pour $x = -3$, on a $x^2 = 9 \geq 9$, mais $-3 < 3$. Donc la réciproque est fausse.
+
+**Étape 3 — Éliminer les autres valeurs.**
+$x = 3$ vérifie aussi $x \geq 3$, donc ne contredit pas la réciproque. Pour $x = 2$ et $x = 0$, on a $x^2 = 4$ et $x^2 = 0$, tous deux strictement inférieurs à $9$ : l'hypothèse de la réciproque n'est pas satisfaite.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x = -3$ ».`,
+    r`**Étape 1 — Relier condition suffisante et implication.**
+Dire que $P$ est une condition suffisante de $Q$ signifie que si $P$ est vraie, alors $Q$ est vraie : $P \Rightarrow Q$.
+
+**Étape 2 — Conclure sur le mot à compléter.**
+Comme l'énoncé suppose $P \Rightarrow Q$ vraie, $P$ est bien une condition suffisante de $Q$. Le mot attendu est donc « suffisante ».
+
+**Étape 3 — Éviter la confusion.**
+Une condition nécessaire de $Q$ serait une proposition $R$ telle que $Q \Rightarrow R$. Ici, c'est $Q$ qui est une condition nécessaire de $P$, et non $P$ qui serait une condition nécessaire de $Q$ en général.
+
+> **Conclusion.** La réponse est « suffisante ».`,
+    r`**Étape 1 — Traduire chaque formulation.**
+A « Pour que $Q$, il faut que $P$ » signifie $Q \Rightarrow P$. B « $P$ si $Q$ » signifie $Q \Rightarrow P$. C « $Q$ seulement si $P$ » signifie $Q \Rightarrow P$. D « Pour que $Q$, il suffit que $P$ » signifie $P \Rightarrow Q$.
+
+**Étape 2 — Choisir la bonne traduction.**
+Seule la proposition D donne l'implication $P \Rightarrow Q$.
+
+**Étape 3 — Vérifier avec un exemple.**
+Pour que $n$ soit divisible par $6$, il suffit que $n$ soit divisible par $12$ : c'est vrai. En revanche, « pour que $n$ soit divisible par $6$, il faut que $n$ soit divisible par $12$ » est faux, car $n = 6$ est divisible par $6$ sans l'être par $12$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Pour que $Q$, il suffit que $P$. ».`,
+    r`**Étape 1 — Traduire les conditions.**
+La proposition A signifie $P \Rightarrow Q$ : elle est vraie. La proposition B signifie aussi $P \Rightarrow Q$ : elle est vraie.
+
+**Étape 2 — Étudier les deux dernières formulations.**
+La proposition C, « $P$ seulement si $Q$ », signifie $P \Rightarrow Q$ : elle est vraie. La proposition D, « $P$ si $Q$ », signifie $Q \Rightarrow P$, ce qui est la réciproque et non l'implication demandée : elle est fausse.
+
+**Étape 3 — Rassembler les bonnes réponses.**
+Seules les propositions A, B et C traduisent $P \Rightarrow Q$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $P$ est une condition suffisante de $Q$. », la proposition B : « $Q$ est une condition nécessaire de $P$. » et la proposition C : « $P$ seulement si $Q$. ».`,
+    r`**Étape 1 — Écrire la réciproque.**
+L'implication est : si $n$ est divisible par $6$, alors $n$ est divisible par $3$. Sa réciproque est : si $n$ est divisible par $3$, alors $n$ est divisible par $6$.
+
+**Étape 2 — Chercher un contre-exemple.**
+Prenons $n = 3$. Il est divisible par $3$, mais pas par $6$. La réciproque est donc fausse.
+
+**Étape 3 — Vérifier l'implication initiale.**
+Si $n$ est divisible par $6$, alors $n = 6k = 3 \times (2k)$ est bien divisible par $3$. L'implication de départ est vraie, mais sa réciproque ne l'est pas.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Caractériser un contre-exemple.**
+L'affirmation est l'implication « $n$ impair $\Rightarrow$ $n$ premier ». Un contre-exemple est donc un entier impair qui n'est pas premier.
+
+**Étape 2 — Lister les entiers impairs de $1$ à $30$ non premiers.**
+Les entiers impairs de $1$ à $30$ sont au nombre de $15$. Ceux qui ne sont pas premiers sont $1$, $9$, $15$, $21$, $25$ et $27$ : en effet, $9 = 3^2$, $15 = 3 \times 5$, $21 = 3 \times 7$, $25 = 5^2$ et $27 = 3^3$, tandis que $1$ n'est pas premier.
+
+**Étape 3 — Compter.**
+Il y a donc $6$ contre-exemples.
+
+> **Conclusion.** Le nombre de contre-exemples est $\boxed{6}$.`,
+    r`**Étape 1 — Traduire la proposition.**
+« Pour qu'un quadrilatère soit un carré, il faut qu'il soit un rectangle » signifie : si le quadrilatère est un carré, alors c'est un rectangle. C'est l'implication carré $\Rightarrow$ rectangle.
+
+**Étape 2 — Analyser sa vérité.**
+Tout carré possède quatre angles droits, donc est un rectangle. L'implication est vraie. Elle exprime seulement une condition nécessaire : être rectangle est nécessaire pour être un carré.
+
+**Étape 3 — Éliminer les autres propositions.**
+A énonce la réciproque, fausse : un rectangle de longueur $3$ et de largeur $2$ n'est pas un carré. B confond réciproque et implication initiale. D transforme à tort l'implication en équivalence.
+
+> **Conclusion.** La bonne réponse est la proposition C : « La proposition signifie que tout carré est un rectangle, et elle est vraie. ».`,
+    r`**Étape 1 — Traduire l'affirmation.**
+« Pour que $n$ soit divisible par $12$, il faut que $n$ soit divisible par $4$ » signifie : si $n$ est divisible par $12$, alors $n$ est divisible par $4$. La proposition A est donc vraie, tandis que la proposition B est fausse.
+
+**Étape 2 — Étudier la réciproque.**
+La réciproque est : si $n$ est divisible par $4$, alors $n$ est divisible par $12$. Elle est fausse : $n = 8$ est divisible par $4$ mais pas par $12$. La proposition C est vraie.
+
+**Étape 3 — Écarter l'équivalence.**
+L'implication et sa réciproque n'étant pas toutes deux vraies, on n'a pas d'équivalence : la proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Elle traduit l'implication : si $n$ est divisible par $12$, alors $n$ est divisible par $4$. » et la proposition C : « Sa réciproque est fausse ; $n = 8$ est un contre-exemple. ».`,
+    r`**Étape 1 — Traduire la condition.**
+La réciproque de l'implication est : si $x^2 \geq 4$, alors $x \geq 2$. On cherche les entiers $x \in [-20\,;\,20]$ qui vérifient $x^2 \geq 4$ sans vérifier $x \geq 2$.
+
+**Étape 2 — Résoudre les inégalités.**
+$x^2 \geq 4 \iff x \leq -2 \text{ ou } x \geq 2$. La condition « sans vérifier $x \geq 2$ » impose $x < 2$. En combinant les deux conditions, on obtient $x \leq -2$.
+
+**Étape 3 — Compter dans l'intervalle.**
+Les entiers de $[-20\,;\,20]$ tels que $x \leq -2$ vont de $-20$ à $-2$, soit $(-2) - (-20) + 1 = 19$ entiers.
+
+> **Conclusion.** Le nombre d'entiers recherchés est $\boxed{19}$.`,
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $x^2 + m x + 1 = 0$, on a $\Delta = m^2 - 4$. Deux solutions réelles distinctes exigent $\Delta > 0$, soit $m^2 > 4$, donc $m < -2$ ou $m > 2$.
+
+**Étape 2 — Tester la condition nécessaire annoncée.**
+Elle affirme que deux solutions distinctes impliquent $m > 2$. C'est faux : pour $m = -3$, $\Delta = 5 > 0$, donc deux solutions réelles distinctes, alors que $-3 > 2$ est faux. C est exacte.
+
+**Étape 3 — Éliminer les autres propositions.**
+A oublie le cas $m < -2$. B prend $m = 0$ : alors $\Delta = -4 < 0$, donc aucune solution réelle ; ce n'est pas un contre-exemple. D prend $m = 2$ : il y a une solution double, l'hypothèse n'est pas vérifiée.
+
+> **Conclusion.** La bonne réponse est la proposition C : « La proposition est fausse ; avec $m = -3$, l'équation admet deux solutions réelles distinctes alors que $m > 2$ est faux. ».`,
+    r`**Étape 1 — Tester les deux premières implications.**
+A : si $x^2 \geq 4$, alors $x \leq -2$. C'est faux : $x = 3$ donne $9 \geq 4$, mais $3 \leq -2$ est faux. B : si $x^2 < 9$, alors $-3 < x < 3$, donc $x < 3$. C'est vrai.
+
+**Étape 2 — Tester les deux dernières implications.**
+C : si $\lvert x \rvert > 1$, alors $\lvert x \rvert^2 > 1$, c'est-à-dire $x^2 > 1$ : c'est vrai. D : si $x \leq -2$, alors $x^2 \geq 4$, car la fonction carré est décroissante sur les réels négatifs : c'est vrai.
+
+**Étape 3 — Conclure.**
+Les implications vraies pour tout réel $x$ sont donc B, C et D.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Si $x^2 < 9$, alors $x < 3$. », la proposition C : « Si $\lvert x \rvert > 1$, alors $x^2 > 1$. » et la proposition D : « Si $x \leq -2$, alors $x^2 \geq 4$. ».`,
+    r`**Étape 1 — Caractériser un contre-exemple.**
+L'implication est « $n$ non divisible par $3$ $\Rightarrow$ $n$ impair ». Un contre-exemple vérifie l'hypothèse sans vérifier la conclusion : $n$ n'est pas divisible par $3$ et $n$ est pair.
+
+**Étape 2 — Compter les entiers pairs.**
+Entre $1$ et $60$, il y a $30$ entiers pairs : $2, 4, \ldots, 60$.
+
+**Étape 3 — Retirer les multiples de $3$.**
+Parmi ces entiers pairs, ceux qui sont divisibles par $3$ sont les multiples de $6$ : $6, 12, \ldots, 60$, au nombre de $10$. Il reste donc $30 - 10 = 20$ entiers pairs non divisibles par $3$.
+
+> **Conclusion.** Le nombre de contre-exemples est $\boxed{20}$.`,
+    r`**Étape 1 — Analyser les implications entre propositions.**
+A : si $P \Rightarrow Q$ et $Q \Rightarrow P$, alors $P$ et $Q$ ont la même valeur de vérité : vrai. B : la réciproque d'une implication vraie n'est pas toujours vraie, par exemple $x \geq 1 \Rightarrow x^2 \geq 1$ : faux.
+
+**Étape 2 — Utiliser les définitions des conditions.**
+C : condition nécessaire de $Q$ signifie $Q \Rightarrow P$ : vrai. D : condition suffisante de $Q$ signifie $P \Rightarrow Q$, donc $Q$ est nécessaire pour $P$ : vrai.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $P \Rightarrow Q$ et $Q \Rightarrow P$ sont vraies, alors $P$ et $Q$ ont la même valeur de vérité. », la proposition C : « Si $P$ est une condition nécessaire de $Q$, alors $Q \Rightarrow P$ est vraie. » et la proposition D : « Si $P$ est une condition suffisante de $Q$, alors $Q$ est une condition nécessaire de $P$. ».`,
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $x^2 + m x + m - 1 = 0$, on a $\Delta = m^2 - 4(m - 1) = m^2 - 4m + 4 = (m - 2)^2$. Pour tout réel $m$, $\Delta \geq 0$ : l'équation admet donc toujours au moins une solution réelle.
+
+**Étape 2 — Simplifier l'implication.**
+L'hypothèse est toujours vraie. L'implication « au moins une solution réelle $\Rightarrow$ $m \leq 0$ » est donc équivalente à la seule conclusion $m \leq 0$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est faux pour $m = 3$, où l'implication conduit à $3 \leq 0$, ce qui est faux. C et D ne donnent que des cas particuliers et oublient d'autres réels $m \leq 0$, par exemple $m = -1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « exactement pour les réels $m \leq 0$ ».`,
+    r`**Étape 1 — Écrire la réciproque.**
+L'implication initiale est : si $\lvert x - 1 \rvert \leq 2$, alors $x^2 \leq 9$. Sa réciproque est : si $x^2 \leq 9$, alors $\lvert x - 1 \rvert \leq 2$. Un contre-exemple doit donc vérifier $x^2 \leq 9$ sans vérifier $\lvert x - 1 \rvert \leq 2$.
+
+**Étape 2 — Résoudre les deux conditions.**
+$x^2 \leq 9 \iff -3 \leq x \leq 3$. De plus, $\lvert x - 1 \rvert > 2 \iff x - 1 < -2 \text{ ou } x - 1 > 2 \iff x < -1 \text{ ou } x > 3$.
+
+**Étape 3 — Chercher les entiers.**
+Dans $[-3\,;\,3]$, la condition $x < -1$ donne $x = -3$ et $x = -2$ ; la condition $x > 3$ ne donne aucun entier. Il y a donc $2$ contre-exemples.
+
+> **Conclusion.** Le nombre d'entiers recherchés est $\boxed{2}$.`,
+    r`**Étape 1 — Résoudre l'inéquation.**
+$x^2 \geq 2x \iff x(x - 2) \geq 0$. L'équivalence annoncée est fausse : $x = -1$ vérifie $1 \geq -2$ sans vérifier $x \geq 2$. La proposition A est vraie, la proposition C est fausse.
+
+**Étape 2 — Vérifier l'implication directe.**
+Si $x \geq 2$, alors $x \geq 0$ et $x - 2 \geq 0$, donc $x(x - 2) \geq 0$, soit $x^2 \geq 2x$ : la proposition B est vraie.
+
+**Étape 3 — Corriger l'équivalence.**
+Le tableau de signes montre que $x^2 \geq 2x \iff x \leq 0 \text{ ou } x \geq 2$ : la proposition D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « L'équivalence annoncée est fausse ; $x = -1$ est un contre-exemple. », la proposition B : « L'implication « si $x \geq 2$, alors $x^2 \geq 2x$ » est vraie. » et la proposition D : « L'équivalence correcte est : $x^2 \geq 2x \iff x \leq 0 \text{ ou } x \geq 2$. ».`,
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $x^2 - m x + 4 = 0$, on a $\Delta = (-m)^2 - 4 \times 1 \times 4 = m^2 - 16$. L'équation admet deux solutions réelles distinctes si et seulement si $\Delta > 0$, c'est-à-dire $m^2 > 16$.
+
+**Étape 2 — Résoudre l'inéquation.**
+$m^2 > 16 \iff m < -4 \text{ ou } m > 4$, ce qui équivaut à $\lvert m \rvert > 4$.
+
+**Étape 3 — Conclure sur l'implication.**
+Ainsi, « deux solutions réelles distinctes » implique bien $\lvert m \rvert > 4$, et la réciproque est vraie aussi. L'affirmation est donc vraie pour tout réel $m$.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Étudier la condition sur le trinôme.**
+Pour $m$ fixé, $x^2 + m x + 1 > 0$ pour tout réel $x$ si et seulement si le discriminant $\Delta = m^2 - 4$ est strictement négatif, c'est-à-dire $-2 < m < 2$. Notons $A$ cette condition et $B$ la condition $m > -2$.
+
+**Étape 2 — Comparer les valeurs de vérité.**
+Si $m < -2$, $A$ et $B$ sont fausses toutes les deux. Si $-2 < m < 2$, $A$ et $B$ sont vraies toutes les deux. Si $m \geq 2$, $A$ est fausse mais $B$ est vraie : l'équivalence est alors fausse. Le cas $m = -2$ donne $A$ et $B$ fausses.
+
+**Étape 3 — Conclure.**
+L'équivalence $A \iff B$ est vraie exactement lorsque $m < 2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $m < 2$ ».`,
+  ],
+  "1re-logique-p4-s1": [
+    r`**Étape 1 — Identifier le type d'inégalité.**
+La proposition « $x \leq 3$ » signifie que $x$ est inférieur ou égal à $3$. Sa négation doit être vraie exactement lorsque $x$ n'est pas inférieur ou égal à $3$.
+
+**Étape 2 — Échanger l'inégalité.**
+La négation de $x \leq 3$ est $x > 3$ : l'inégalité large devient stricte et le sens s'inverse.
+
+**Étape 3 — Éliminer les distracteurs.**
+A donne $x < 3$, qui est faux pour $x = 3$ alors que $x \leq 3$ y est vrai ; B, $x \geq 3$, n'est pas la négation ; D, $x \neq 3$, est vrai pour $x = 5$, mais aussi pour $x = 1$, où $x \leq 3$ est vrai : ce n'est donc pas la négation.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x > 3$ ».`,
+    r`**Étape 1 — Reconnaître le quantificateur de départ.**
+La proposition « il existe un réel $x$ tel que $x^2 = -1$ » commence par le quantificateur existentiel $\exists$.
+
+**Étape 2 — Appliquer la règle de négation.**
+La négation de « $\exists x \in \mathbb{R},\; P(x)$ » est « $\forall x \in \mathbb{R},\; \neg P(x)$ » : le quantificateur existentiel devient un quantificateur universel, sans changer l'ordre des quantificateurs.
+
+**Étape 3 — Nier le prédicat.**
+Ici $P(x)$ est « $x^2 = -1$ ». Sa négation est $x^2 \neq -1$. La négation complète s'écrit donc « pour tout réel $x$, $x^2 \neq -1$ », soit $\forall x \in \mathbb{R},\; x^2 \neq -1$.
+
+> **Conclusion.** La négation commence par les mots « pour tout » : la réponse est « pour tout ».`,
+    r`**Étape 1 — Écrire la négation de la proposition.**
+La négation de « pour tout réel $x$, $x^2 \leq 10$ » est « il existe un réel $x$ tel que $x^2 > 10$ ». Un entier positif vérifiant $x^2 > 10$ est donc un contre-exemple qui montre que $P$ est fausse.
+
+**Étape 2 — Tester les plus petits entiers positifs.**
+Pour $x = 1$, $x^2 = 1 \leq 10$ ; pour $x = 2$, $x^2 = 4 \leq 10$ ; pour $x = 3$, $x^2 = 9 \leq 10$. Aucun de ces entiers ne convient.
+
+**Étape 3 — Trouver le premier entier qui convient.**
+Pour $x = 4$, $x^2 = 16 > 10$. Comme $x^2$ augmente avec $x$ pour $x > 0$, tous les entiers suivants conviennent aussi. Le plus petit entier positif solution est donc $4$.
+
+**Étape 4 — Vérifier.**
+$4^2 = 16 > 10$, alors que $3^2 = 9 \leq 10$ : la négation est vraie pour $x = 4$ et $3$ ne convient pas.
+
+> **Conclusion.** Le plus petit entier positif qui convient est $\boxed{4}$.`,
+    r`**Étape 1 — Reconnaître une conjonction.**
+La proposition « $x \geq 5$ et $y < -1$ » est de la forme $A \land B$, avec $A$ : « $x \geq 5$ » et $B$ : « $y < -1$ ».
+
+**Étape 2 — Appliquer la loi de De Morgan.**
+La négation de $A \land B$ est $(\neg A) \lor (\neg B)$ : le « et » devient « ou ». De plus, $\neg(x \geq 5)$ est $x < 5$ et $\neg(y < -1)$ est $y \geq -1$. La négation est donc « $x < 5$ ou $y \geq -1$ ».
+
+**Étape 3 — Éliminer les distracteurs.**
+A garde le « et » ; C garde le « ou » mais se trompe dans les inégalités ($x \leq 5$ et $y > -1$) ; D inverse les rôles de $x$ et $y$. Seule B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x < 5$ ou $y \geq -1$ ».`,
+    r`**Étape 1 — Traduire l'énoncé en implication.**
+La phrase « S'il pleut, alors je prends mon parapluie » est de la forme $P \Rightarrow Q$, avec $P$ : « il pleut » et $Q$ : « je prends mon parapluie ».
+
+**Étape 2 — Appliquer la règle de négation.**
+La négation de $P \Rightarrow Q$ est $P \land \neg Q$, soit « il pleut et je ne prends pas mon parapluie ». On garde l'hypothèse et on nie la conclusion : la négation d'une implication n'est pas une implication.
+
+**Étape 3 — Éliminer les distracteurs.**
+B nie à la fois l'hypothèse et la conclusion ; C s'écrit $\neg P \lor Q$ et est équivalente à l'implication de départ, pas à sa négation ; D remplace le « et » par « ou ». Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Il pleut et je ne prends pas mon parapluie. ».`,
+    r`**Étape 1 — Énoncer la règle.**
+Nier « $\forall x \in E,\; P(x)$ » donne « $\exists x \in E,\; \neg P(x)$ » ; nier « $\exists x \in E,\; P(x)$ » donne « $\forall x \in E,\; \neg P(x)$ » : les quantificateurs s'échangent et le prédicat est nié.
+
+**Étape 2 — Vérifier chaque proposition.**
+A : $\forall$ devient $\exists$ et $x^2 \geq 0$ devient $x^2 < 0$, c'est correct. B garde $\exists$ au lieu de $\forall$ : fausse. C garde $\forall$ au lieu de $\exists$ : fausse. D : $\exists$ devient $\forall$ et $x^2 = 2$ devient $x^2 \neq 2$, c'est correct. Seules A et D conviennent.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Négation de $\forall x \in \mathbb{R},\; x^2 \geq 0$ : $\exists x \in \mathbb{R},\; x^2 < 0$. » et la proposition D : « Négation de $\exists x \in \mathbb{R},\; x^2 = 2$ : $\forall x \in \mathbb{R},\; x^2 \neq 2$. ».`,
+    r`**Étape 1 — Reconnaître la forme de la proposition.**
+La proposition « $x \in [0\,;\,1] \Rightarrow x^2 \leq x$ » est une implication $P \Rightarrow Q$, avec $P$ : « $x \in [0\,;\,1]$ » et $Q$ : « $x^2 \leq x$ ».
+
+**Étape 2 — Nier l'implication.**
+La négation de $P \Rightarrow Q$ est $P \land \neg Q$ : on garde l'hypothèse $P$ telle quelle et on nie la conclusion $Q$. Ici $\neg Q$ est $x^2 > x$, car la négation de $x^2 \leq x$ est $x^2 > x$.
+
+**Étape 3 — Conclure sur le connecteur.**
+La négation s'écrit donc « $x \in [0\,;\,1]$ et $x^2 > x$ » : le connecteur manquant est « et ».
+
+> **Conclusion.** Le mot qui complète les pointillés est « et ».`,
+    r`**Étape 1 — Repérer les quantificateurs.**
+La proposition est de la forme $\forall x \in \mathbb{R},\; \exists y \in \mathbb{R},\; P(x,y)$ avec $P(x,y)$ : « $y \geq x + 1$ ».
+
+**Étape 2 — Appliquer la règle de négation.**
+On remplace $\forall$ par $\exists$ et $\exists$ par $\forall$, sans changer l'ordre : la négation commence par « il existe un réel $x$ tel que, pour tout réel $y$ ». Le prédicat est nié : $\neg(y \geq x + 1)$ est $y < x + 1$.
+
+**Étape 3 — Écrire la négation et éliminer les distracteurs.**
+On obtient « il existe un réel $x$ tel que, pour tout réel $y$, on a $y < x + 1$ ». A garde $\forall x$ ; B garde deux quantificateurs existentiels ; C garde deux quantificateurs universels et l'inégalité non niée.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Il existe un réel $x$ tel que, pour tout réel $y$, on a $y < x + 1$. ».`,
+    r`**Étape 1 — Appliquer la loi de De Morgan.**
+La négation de « $x > 4$ ou $y \leq -2$ » est « $\neg(x > 4)$ et $\neg(y \leq -2)$ » : le « ou » devient « et ».
+
+**Étape 2 — Nier chaque inégalité.**
+$\neg(x > 4)$ est $x \leq 4$ et $\neg(y \leq -2)$ est $y > -2$. La négation correcte est donc « $x \leq 4$ et $y > -2$ ».
+
+**Étape 3 — Comparer avec la proposition de l'énoncé.**
+L'énoncé propose « $x \leq 4$ ou $y > -2$ » : les inégalités sont bien niées, mais le connecteur « ou » a été conservé au lieu de devenir « et ». C'est donc faux. Contre-exemple : pour $x = 5$ et $y = 0$, la proposition initiale est vraie (car $x > 4$), sa négation doit être fausse, or la proposition de l'énoncé est vraie (car $y > -2$).
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Comprendre « il existe un unique ».**
+« Il existe un unique réel $x$ tel que $x^2 = 0$ » signifie qu'il existe au moins un tel réel et qu'il n'y en a pas deux distincts.
+
+**Étape 2 — Nier l'unicité.**
+La négation de « il existe un unique $x$ tel que $P(x)$ » est « il n'existe aucun $x$ tel que $P(x)$, ou il existe au moins deux $x$ distincts tels que $P(x)$ ». Les deux éventualités sont réunies par « ou ».
+
+**Étape 3 — Éliminer les distracteurs.**
+A et B ne donnent qu'une seule des deux éventualités ; D nie le prédicat mais garde l'existence et l'unicité, ce qui n'est pas la négation. Ici $x = 0$ est l'unique solution, donc la négation est fausse, mais la question porte sur sa forme.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Il n'existe aucun réel $x$ tel que $x^2 = 0$, ou il en existe au moins deux. ».`,
+    r`**Étape 1 — Nier une implication et une conjonction.**
+$\neg(P \Rightarrow Q)$ est $P \land \neg Q$ : la négation de $x \leq 2 \Rightarrow y > 1$ est $x \leq 2$ et $y \leq 1$ (A). $\neg(A \land B)$ est $(\neg A) \lor (\neg B)$ : celle de $x > 0$ et $y \leq 0$ est $x \leq 0$ ou $y > 0$ (B).
+
+**Étape 2 — Nier deux quantificateurs.**
+$\neg(\forall x,\; \exists y,\; y > x)$ est $\exists x,\; \forall y,\; y \leq x$ : C, qui garde $\exists y$, est fausse. Enfin $\neg(\exists x,\; \forall y,\; xy = 1)$ est $\forall x,\; \exists y,\; xy \neq 1$ : D est correcte.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Négation de $x \leq 2 \Rightarrow y > 1$ : $x \leq 2$ et $y \leq 1$. », la proposition B : « Négation de $x > 0$ et $y \leq 0$ : $x \leq 0$ ou $y > 0$. » et la proposition D : « Négation de $\exists x,\; \forall y,\; xy = 1$ : $\forall x,\; \exists y,\; xy \neq 1$. ».`,
+    r`**Étape 1 — Écrire la négation.**
+La négation de « $\forall n \in \mathbb{N},\; n^2 + n \text{ est pair}$ » est « $\exists n \in \mathbb{N},\; n^2 + n \text{ est impair}$ ». Pour savoir si cette négation est vraie, on cherche donc un entier naturel $n$ tel que $n^2 + n$ soit impair.
+
+**Étape 2 — Factoriser et étudier la parité.**
+On a $n^2 + n = n(n + 1)$ : c'est le produit de deux entiers consécutifs. Parmi deux entiers consécutifs, l'un est pair, donc le produit est toujours pair.
+
+**Étape 3 — Conclure.**
+Il n'existe aucun entier naturel $n$ tel que $n^2 + n$ soit impair : la négation écrite est donc fausse, et la proposition $P$ est vraie.
+
+**Étape 4 — Vérifier sur deux exemples.**
+$n = 3$ donne $9 + 3 = 12$, pair ; $n = 4$ donne $16 + 4 = 20$, pair.
+
+> **Conclusion.** La négation est fausse : la réponse est « fausse ».`,
+    r`**Étape 1 — Nier le quantificateur puis l'implication.**
+La négation commence par $\exists x \in \mathbb{R}$ : D, qui garde $\forall$, est éliminée. $\neg(A \Rightarrow B)$ s'écrit $A \land \neg B$ : on garde $x^2 \geq 1$ et on nie « $x \geq 1$ ou $x \leq -1$ », ce qui donne $x < 1$ et $x > -1$ par De Morgan.
+
+**Étape 2 — Assembler et comparer.**
+La négation est $\exists x \in \mathbb{R},\; x^2 \geq 1 \text{ et } x < 1 \text{ et } x > -1$. C'est exactement C, et comme « $-1 < x < 1$ » équivaut à « $x > -1$ et $x < 1$ », A est équivalente aussi. B nie $x^2 \geq 1$ en $x^2 < 1$ et garde la disjonction : B est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\exists x \in \mathbb{R},\; x^2 \geq 1 \text{ et } -1 < x < 1$ » et la proposition C : « $\exists x \in \mathbb{R},\; x^2 \geq 1 \text{ et } x < 1 \text{ et } x > -1$ ».`,
+    r`**Étape 1 — Nier le quantificateur.**
+La proposition commence par un quantificateur universel : sa négation commence par « il existe un réel $x$ tel que ». C, qui garde $\forall x$, est donc éliminée.
+
+**Étape 2 — Nier l'implication.**
+La négation de $A \Rightarrow B$ est $A \land \neg B$, et non $\neg A \land B$ ni $A \lor \neg B$. Avec $A$ : $x^2 = 1$ et $B$ : $x = 1$, on obtient $x^2 = 1$ et $x \neq 1$. B nie la mauvaise hypothèse.
+
+**Étape 3 — Vérifier et choisir.**
+La négation est donc $\exists x \in \mathbb{R},\; x^2 = 1 \text{ et } x \neq 1$ : c'est la proposition A. Elle est vraie pour $x = -1$, car $(-1)^2 = 1$ et $-1 \neq 1$. D utilise « ou » au lieu de « et ».
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\exists x \in \mathbb{R},\; x^2 = 1 \text{ et } x \neq 1$ ».`,
+    r`**Étape 1 — Rappeler la négation d'une existence unique.**
+La négation de « il existe un unique $x$ tel que $P(x)$ » est : « il n'existe aucun $x$ tel que $P(x)$, ou il existe au moins deux $x$ distincts tels que $P(x)$ ». Nier l'unicité, c'est dire que le nombre de solutions n'est pas exactement $1$.
+
+**Étape 2 — Identifier l'entier demandé.**
+Dans la seconde éventualité, « au moins deux » signifie deux ou plus de deux. Le nombre minimal de réels distincts à envisager est donc $2$.
+
+**Étape 3 — Vérifier sur l'exemple.**
+Ici $x^3 = 8$ équivaut à $x = 2$ : il y a exactement une solution. La négation de $P$ est donc fausse, ce qui est cohérent : il n'y a ni zéro ni au moins deux solutions.
+
+> **Conclusion.** Les pointillés se complètent par « deux », c'est-à-dire $2$ : la réponse est « deux ».`,
+    r`**Étape 1 — Vérifier A.**
+La négation de « il existe un unique $x$ tel que $P(x)$ » est « aucun $x$ tel que $P(x)$, ou au moins deux $x$ distincts » : A est vraie.
+
+**Étape 2 — Vérifier B.**
+$\neg(\forall x,\; A \Rightarrow B)$ est $\exists x,\; A \land \neg B$ ; comme $\neg(-2 \leq x \leq 2)$ est $x \notin [-2\,;\,2]$, B est vraie.
+
+**Étape 3 — Réfuter C et D.**
+Pour C, $\neg(\forall x,\; \exists y,\; y > x^2)$ est $\exists x,\; \forall y,\; y \leq x^2$, et non $\exists x,\; \exists y$ : C est fausse. Pour D, $\neg(x > 0 \Rightarrow \dfrac{1}{x} > 0)$ est $x > 0 \text{ et } \dfrac{1}{x} \leq 0$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Négation de $\exists! x,\; x^2 = 2x$ : aucun réel $x$ tel que $x^2 = 2x$, ou au moins deux. » et la proposition B : « Négation de $\forall x,\; (x^2 \leq 4 \Rightarrow -2 \leq x \leq 2)$ : $\exists x,\; x^2 \leq 4 \text{ et } x \notin [-2\,;\,2]$. ».`,
+    r`**Étape 1 — Nier la proposition $P$.**
+$P$ s'écrit $\forall x \in \mathbb{R},\; \exists y \in \mathbb{R},\; y \geq x^2$. Sa négation est $\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; y < x^2$ : on échange les quantificateurs sans changer l'ordre et on remplace $y \geq x^2$ par $y < x^2$. C, qui garde $y \leq x^2$, et D, qui garde $\forall x$, sont éliminées.
+
+**Étape 2 — Étudier la valeur de vérité.**
+Pour tout réel $x$, le choix $y = x^2$ donne $y \geq x^2$ : la proposition $P$ est donc vraie. Sa négation est par conséquent fausse, ce que confirme le choix $y = x^2$ qui contredit $y < x^2$. Entre A et B, seule B annonce que la négation est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; y < x^2$, et cette négation est fausse. ».`,
+    r`**Étape 1 — Nier la proposition $P_n$.**
+$P_n$ dit que $n$ est le carré d'un entier relatif. Sa négation est « $\forall x \in \mathbb{Z},\; x^2 \neq n$ » : elle est vraie exactement lorsque $n$ n'est pas un carré parfait.
+
+**Étape 2 — Lister les carrés parfaits entre $1$ et $50$.**
+On calcule $1^2 = 1$, $2^2 = 4$, $3^2 = 9$, $4^2 = 16$, $5^2 = 25$, $6^2 = 36$, $7^2 = 49$. Le carré suivant est $8^2 = 64 > 50$. Il y a donc $7$ carrés parfaits dans l'intervalle.
+
+**Étape 3 — Compter les entiers restants.**
+De $1$ à $50$ inclus, il y a $50$ entiers. La négation est vraie pour ceux qui ne sont pas des carrés parfaits, soit $50 - 7 = 43$ entiers (par exemple $2$, $3$ ou $50$).
+
+> **Conclusion.** La négation de $P_n$ est vraie pour $\boxed{43}$ entiers $n$.`,
+    r`**Étape 1 — Nier les quantificateurs.**
+En échangeant $\forall$ et $\exists$ sans changer l'ordre, la négation commence par $\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; \neg(x + y > 0 \text{ et } xy \leq 0)$. D garde $\forall x$ et C garde « et » sans nier : elles sont éliminées.
+
+**Étape 2 — Nier la conjonction.**
+Par De Morgan, $\neg(x + y > 0 \text{ et } xy \leq 0)$ est $x + y \leq 0 \text{ ou } xy > 0$. La négation est donc $\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; (x + y \leq 0 \text{ ou } xy > 0)$.
+
+**Étape 3 — Déterminer sa valeur de vérité.**
+La proposition initiale est vraie : si $x > 0$, on prend $y = 0$ ; si $x = 0$, on prend $y = 1$ ; si $x < 0$, on prend $y = 1 - x > 0$ (alors $x + y = 1 > 0$ et $xy < 0$). La négation est donc fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\exists x \in \mathbb{R},\; \forall y \in \mathbb{R},\; (x + y \leq 0 \text{ ou } xy > 0)$, négation fausse ».`,
+    r`**Étape 1 — Nier les quantificateurs (A et B).**
+$\neg(\forall x,\; x^2 + 1 > 0)$ est $\exists x,\; x^2 + 1 \leq 0$ : A est vraie. De même, $\neg(\exists x,\; (x + 1)^2 = 0)$ est $\forall x,\; (x + 1)^2 \neq 0$ : B est vraie.
+
+**Étape 2 — Nier une implication (C).**
+$\neg(P \Rightarrow Q)$ est $P \land \neg Q$ : il faut garder $x \geq 0$ et nier $\sqrt{x} \geq 0$ en $\sqrt{x} < 0$, donc C est fausse.
+
+**Étape 3 — Vérifier D.**
+$\neg(\forall x,\; (x^2 = 4 \Rightarrow x = 2))$ est $\exists x,\; x^2 = 4 \text{ et } x \neq 2$, vraie pour $x = -2$ car $(-2)^2 = 4$ et $-2 \neq 2$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Négation de $\forall x,\; x^2 + 1 > 0$ : $\exists x,\; x^2 + 1 \leq 0$. », la proposition B : « Négation de $\exists x,\; (x + 1)^2 = 0$ : $\forall x,\; (x + 1)^2 \neq 0$. » et la proposition D : « Négation de $\forall x,\; (x^2 = 4 \Rightarrow x = 2)$ : $\exists x,\; x^2 = 4 \text{ et } x \neq 2$, et cette négation est vraie. ».`,
+  ],
+  "1re-logique-p4-s2": [
+    r`**Étape 1 — Rappeler la définition d'un contre-exemple.**
+Pour réfuter « pour tout réel $x \geq 0$, $x^2 \geq 1$ », il faut un réel $x_0$ tel que $x_0 \geq 0$ et $x_0^2 < 1$.
+
+**Étape 2 — Éliminer les mauvais choix.**
+A : $x = -2$ vérifie $(-2)^2 = 4 \geq 1$ et n'appartient pas à l'ensemble de départ. C : $x = 1$ donne $1^2 = 1 \geq 1$, la conclusion reste vraie. D : $-\frac{1}{2} < 0$ sort aussi de l'ensemble de départ, même si son carré vaut $\frac{1}{4}$.
+
+**Étape 3 — Valider le bon choix.**
+Pour $x = \frac{1}{2}$ : on a bien $\frac{1}{2} \geq 0$, mais $\left(\frac{1}{2}\right)^2 = \frac{1}{4} < 1$. La proposition est donc réfutée.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x = \frac{1}{2}$, car $\left(\frac{1}{2}\right)^2 = \frac{1}{4} < 1$ ».`,
+    r`**Étape 1 — Identifier la nature de la proposition.**
+Il s'agit de démontrer une propriété universelle : « pour tout entier naturel $n$, $n^2 + n$ est pair ». Un exemple isolé ne prouve que le cas particulier testé.
+
+**Étape 2 — Donner une véritable démonstration.**
+Vérifier $n = 1$ montre seulement que $1^2 + 1 = 2$ est pair. Pour tous les entiers, on raisonne par disjonction de cas : si $n = 2k$ est pair, $n^2 + n = 2k(2k+1)$ est pair ; si $n = 2k + 1$ est impair, $n^2 + n = (2k+1)(2k+2) = 2(2k+1)(k+1)$ est pair.
+
+**Étape 3 — Conclure.**
+La propriété est vraie pour tout $n$, mais la vérification d'un seul exemple ne constitue pas une démonstration : l'affirmation de l'élève est fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Remplacer $n$ par $40$.**
+On calcule $40^2 + 40 + 41$. On a $40^2 = 1600$, donc
+$$40^2 + 40 + 41 = 1600 + 40 + 41 = 1681.$$
+
+**Étape 2 — Vérifier qu'il s'agit bien d'un contre-exemple.**
+On remarque que $1681 = 41^2$ : ce nombre n'est donc pas premier, car il admet le diviseur $41$ autre que $1$ et lui-même. Pour $n = 40$, la proposition « $n^2 + n + 41$ est premier » est bien fausse.
+
+**Étape 3 — Interpréter.**
+Un seul contre-exemple, $n = 40$, suffit à réfuter la proposition universelle, même si celle-ci est vraie pour $n = 0, 1, \ldots, 39$. La valeur demandée est celle du nombre pour ce contre-exemple.
+
+> **Conclusion.** Pour $n = 40$, on obtient $n^2 + n + 41 = 1681$, soit $\boxed{1681}$.`,
+    r`**Étape 1 — Distinguer exemple et contre-exemple.**
+Un exemple illustre une propriété pour une valeur particulière, mais ne démontre jamais un énoncé universel : A est vraie.
+
+**Étape 2 — Valider B et C.**
+Une proposition « pour tout $x \in E$, $P(x)$ » est réfutée dès qu'un seul $x_0 \in E$ rend $P(x_0)$ fausse : B et C sont vraies.
+
+**Étape 3 — Éliminer D.**
+Un contre-exemple doit appartenir à l'ensemble $E$, sinon il ne concerne pas la proposition. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Un exemple vérifiant une propriété ne suffit jamais à démontrer cette propriété pour tout $x$. », la proposition B : « Un seul contre-exemple suffit à réfuter une proposition universelle. » et la proposition C : « Pour réfuter « pour tout $x \in E$, $P(x)$ », il suffit de trouver $x_0 \in E$ tel que $P(x_0)$ soit fausse. ».`,
+    r`**Étape 1 — Traduire la réfutation d'une implication.**
+Pour réfuter « pour tout réel $x$, si $P(x)$ alors $Q(x)$ », il faut un réel $x_0$ tel que $P(x_0)$ soit vraie et $Q(x_0)$ soit fausse. Ici : $x_0^2 > 4$ et $x_0 \leq 2$.
+
+**Étape 2 — Éliminer les propositions.**
+A : $0^2 = 0 \leq 4$, l'hypothèse n'est pas vérifiée. B : $3^2 = 9 > 4$ et $3 > 2$, la conclusion est vraie, ce n'est pas un contre-exemple. D : $(-1)^2 = 1 \leq 4$, l'hypothèse n'est pas vérifiée.
+
+**Étape 3 — Vérifier C.**
+Pour $x = -3$ : $(-3)^2 = 9 > 4$, donc l'hypothèse est vraie, mais $-3 \leq 2$, donc la conclusion $x > 2$ est fausse. C est bien un contre-exemple.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x = -3$, car $(-3)^2 = 9 > 4$ mais $-3 \leq 2$ ».`,
+    r`**Étape 1 — Reconnaître une proposition d'existence.**
+« Il existe un réel $x$ tel que $x^2 = -1$ » est une proposition existentielle. Pour la démontrer, un témoin suffit ; pour la réfuter, il faut au contraire prouver que la propriété est fausse pour tous les réels.
+
+**Étape 2 — Rédiger la réfutation correcte.**
+Pour tout réel $x$, $x^2 \geq 0$, donc $x^2 \neq -1$. Ainsi, aucun réel n'a pour carré $-1$ : la proposition est fausse. La négation de « il existe $x$, $P(x)$ » est « pour tout $x$, non $P(x)$ ».
+
+**Étape 3 — Analyser l'argument proposé.**
+Donner un seul réel dont le carré n'est pas $-1$, par exemple $x = 0$, ne prouve rien sur les autres réels : cela ne réfute pas l'existence d'un éventuel autre réel vérifiant $x^2 = -1$. L'affirmation est donc fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Tester les premiers entiers.**
+On calcule $n^2 - n + 11$ pour les premiers entiers naturels : $n = 0$ donne $11$, $n = 1$ donne $11$, $n = 2$ donne $13$, $n = 3$ donne $17$, $n = 4$ donne $23$, $n = 5$ donne $31$. Ces valeurs sont premières.
+
+**Étape 2 — Poursuivre jusqu'au premier échec.**
+Pour $n = 6, 7, 8, 9, 10$, on obtient $41$, $53$, $67$, $83$, $101$, qui sont encore premiers. Pour $n = 11$ :
+$$11^2 - 11 + 11 = 121 = 11^2.$$
+Ce nombre n'est pas premier.
+
+**Étape 3 — Conclure.**
+Comme toutes les valeurs pour $n < 11$ sont premières et que $n = 11$ donne $121 = 11^2$, le plus petit contre-exemple est $n = 11$.
+
+> **Conclusion.** Le plus petit entier naturel qui fournit un contre-exemple est $\boxed{11}$.`,
+    r`**Étape 1 — Étudier la proposition $P$.**
+$P$ affirme que pour tout réel $x \geq 0$, $x^2 \geq 1$. Or pour $x = \frac{1}{2} \geq 0$, on a $x^2 = \frac{1}{4} < 1$. Donc $\frac{1}{2}$ est un contre-exemple de $P$ et $P$ est fausse : B et D sont vraies.
+
+**Étape 2 — Éliminer A.**
+Pour $x = -2$, on a $(-2)^2 = 4 \geq 1$ : la conclusion est vraie, et $-2$ n'appartient pas à l'ensemble de départ. A est fausse.
+
+**Étape 3 — Éliminer C.**
+Vérifier $P$ pour $x = 1$, $x = 2$ et $x = 3$ ne donne que trois exemples : cela ne démontre pas une propriété universelle, d'autant plus que $P$ est fausse. C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Le réel $x = \frac{1}{2}$ est un contre-exemple de $P$. » et la proposition D : « La proposition $P$ est fausse. ».`,
+    r`**Étape 1 — Rappeler la méthode pour une existence unique.**
+Pour démontrer « il existe un unique entier naturel $n$ tel que $n^2 = 9$ », il faut deux ingrédients : un témoin dans $\mathbb{N}$ qui vérifie l'égalité (existence), puis la preuve qu'il n'y en a pas d'autre (unicité).
+
+**Étape 2 — Éliminer A, B et C.**
+A donne un témoin sans prouver l'unicité. B propose $-3 \notin \mathbb{N}$ et donnerait deux solutions. C reconnaît deux solutions puis conclut à l'unicité : c'est contradictoire.
+
+**Étape 3 — Vérifier D.**
+$3 \in \mathbb{N}$ et $3^2 = 9$ : $3$ est un témoin. L'équation $n^2 = 9$ équivaut à $n = 3$ ou $n = -3$ ; or $-3 \notin \mathbb{N}$. Donc $3$ est l'unique entier naturel dont le carré vaut $9$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Donner $n = 3$, qui vérifie $3^2 = 9$, puis écarter $n = -3$, qui n'est pas un entier naturel. ».`,
+    r`**Étape 1 — Traduire la condition de contre-exemple.**
+Un contre-exemple à « si $x < 3$, alors $x^2 < 9$ » est un réel $x$ tel que $x < 3$ et $x^2 \geq 9$.
+
+**Étape 2 — Résoudre l'inéquation.**
+On a $x^2 \geq 9 \iff x^2 - 9 \geq 0 \iff (x-3)(x+3) \geq 0$. Les solutions sont $x \leq -3$ ou $x \geq 3$. En imposant $x < 3$, il reste $x \leq -3$.
+
+**Étape 3 — Chercher le plus grand.**
+L'ensemble des contre-exemples est $]-\infty\,;\,-3]$. Il admet un plus grand élément : $-3$. Vérification : $-3 < 3$ et $(-3)^2 = 9$, donc l'inégalité $x^2 < 9$ est fausse pour $x = -3$.
+
+> **Conclusion.** Le plus grand réel contre-exemple est $\boxed{-3}$.`,
+    r`**Étape 1 — Reconnaître une proposition d'existence.**
+L'affirmation « il existe un entier naturel $n$ tel que $n^2 + n + 41$ ne soit pas premier » est une proposition existentielle. Pour la démontrer, il suffit d'exhiber un seul témoin $n_0 \in \mathbb{N}$ qui vérifie la propriété.
+
+**Étape 2 — Vérifier que $n = 40$ est un témoin valide.**
+On calcule $40^2 + 40 + 41 = 1600 + 40 + 41 = 1681$. Or $1681 = 41^2$, donc $1681$ n'est pas premier. L'entier $40$ est bien un entier naturel qui vérifie la propriété.
+
+**Étape 3 — Conclure.**
+Un seul exemple $n = 40$ suffit donc à démontrer l'existence affirmée, contrairement au cas d'une propriété universelle où un exemple ne prouve rien.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Développer le carré.**
+On a $(x+2)^2 = x^2 + 4x + 4$ pour tout réel $x$. Donc
+$$D(x) = (x+2)^2 - (x^2 + 4) = x^2 + 4x + 4 - x^2 - 4.$$
+
+**Étape 2 — Réduire.**
+Les termes $x^2$ s'annulent, les constantes $4$ et $-4$ aussi. Il reste $D(x) = 4x$.
+
+**Étape 3 — Interpréter comme contre-exemple.**
+$D(x) \neq 0$ signifie $(x+2)^2 \neq x^2 + 4$. Par exemple, pour $x = 1$, $D(1) = 4 \neq 0$. Le réel $x = 1$ est donc un contre-exemple de la proposition.
+
+> **Conclusion.** L'expression développée et réduite est $\boxed{4x}$.`,
+    r`**Étape 1 — Comprendre la proposition.**
+La proposition est universelle et conditionnelle : pour tout $n \in \mathbb{N}$, si $n$ est impair, alors $8$ divise $n^2 - 1$. Un contre-exemple éventuel doit donc être un entier naturel impair.
+
+**Étape 2 — Éliminer A, B et D.**
+A : l'exemple $n = 3$ ($3^2 - 1 = 8$) illustre mais ne démontre pas. B : $n = 2$ est pair, il ne vérifie pas l'hypothèse. D : $0 = 8 \times 0$ est divisible par $8$, donc $n = 1$ ne réfute rien.
+
+**Étape 3 — Démontrer C.**
+Tout entier impair s'écrit $n = 2k + 1$ avec $k \in \mathbb{N}$. Alors $n^2 - 1 = (2k+1)^2 - 1 = 4k^2 + 4k = 4k(k+1)$. Or $k(k+1)$ est pair, donc $4k(k+1)$ est divisible par $8$. La proposition est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Elle est vraie : on écrit $n = 2k + 1$ avec $k \in \mathbb{N}$ et on montre que $n^2 - 1$ est divisible par $8$. ».`,
+    r`**Étape 1 — Existence et unicité.**
+Pour « il existe un unique réel $x$ tel que $x^2 = 4x - 4$ », exhiber $x = 2$ ($2^2 = 4 \times 2 - 4$) ne prouve que l'existence. L'unicité vient de $x^2 - 4x + 4 = (x-2)^2 = 0$, soit $x = 2$. Donc A est fausse et C est vraie.
+
+**Étape 2 — Négation et élimination de D.**
+La négation de « il existe $x$ tel que $P(x)$ » est « pour tout $x$, non $P(x)$ » : réfuter exige de montrer que $x^2 + x + 1 > 0$ pour tout réel $x$. B est vraie. Tester $x^2 + 1 > 0$ pour $x = 0$ puis $x = 1$ ne donne que deux exemples, pas une preuve : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Pour réfuter « il existe un réel $x$ tel que $x^2 + x + 1 \leq 0$ », il faut démontrer que $x^2 + x + 1 > 0$ pour tout réel $x$. » et la proposition C : « Donner $x = 2$, qui vérifie $x^2 = 4x - 4$, démontre l'existence d'une solution de cette équation. ».`,
+    r`**Étape 1 — Analyser le contre-exemple 1.**
+$x = -3$ : on a $(-3)^2 = 9 > 4$ et $-3 \leq 2$. L'hypothèse est vraie et la conclusion est fausse : c'est un contre-exemple valide.
+
+**Étape 2 — Analyser les contre-exemples 2 et 3.**
+$x = -2$ : $(-2)^2 = 4 \geq 1$, la conclusion reste vraie, donc ce n'est pas un contre-exemple. $x = \frac{1}{2}$ : $\left(\frac{1}{2}\right)^2 = \frac{1}{4}$ et $\frac{1}{4} < \frac{1}{2}$, donc $x^2 \geq x$ est fausse : c'est un contre-exemple valide.
+
+**Étape 3 — Analyser le contre-exemple 4.**
+$n = 2$ est pair : il ne vérifie pas l'hypothèse « $n$ est impair ». L'implication n'est donc pas mise en défaut. Ce n'est pas un contre-exemple.
+
+**Étape 4 — Compter.**
+Seuls les contre-exemples 1 et 3 sont valides, soit $2$ contre-exemples valides.
+
+> **Conclusion.** Le nombre de contre-exemples valides est $\boxed{2}$.`,
+    r`**Étape 1 — Étudier l'hypothèse de l'implication.**
+Résolvons $x^2 + x + 1 = 0$ : son discriminant vaut $\Delta = 1^2 - 4 \times 1 \times 1 = -3 < 0$. L'équation n'a donc aucune solution réelle.
+
+**Étape 2 — Conclure sur la proposition $P$.**
+Pour tout réel $x$, l'hypothèse « $x^2 + x + 1 = 0$ » est fausse. Une implication dont l'hypothèse est fausse est vraie : $P$ est vraie. Un contre-exemple devrait vérifier $x^2 + x + 1 = 0$ et $x \neq 1$, ce qui est impossible.
+
+**Étape 3 — Éliminer A, C et D.**
+A et D proposent des réels comme $x = 0$ pour lesquels l'hypothèse est fausse : ils ne réfutent rien. C confond « $x = 1$ ne vérifie pas l'hypothèse » avec un contre-exemple. B est la seule affirmation exacte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $P$ est vraie : l'équation $x^2 + x + 1 = 0$ n'a aucune solution réelle, donc l'implication est vraie pour tout $x$. ».`,
+    r`**Étape 1 — Développer $(x+1)^3$.**
+On utilise $(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$ avec $a = x$ et $b = 1$ :
+$$(x+1)^3 = x^3 + 3x^2 + 3x + 1.$$
+
+**Étape 2 — Calculer la différence.**
+$$D(x) = (x^3 + 3x^2 + 3x + 1) - (x^3 + 1) = 3x^2 + 3x.$$
+
+**Étape 3 — Trouver un contre-exemple.**
+On factorise $D(x) = 3x(x+1)$. Pour $x = -\frac{1}{2}$, $D\left(-\frac{1}{2}\right) = 3 \times \left(-\frac{1}{2}\right) \times \frac{1}{2} = -\frac{3}{4} < 0$. En effet $\left(\frac{1}{2}\right)^3 = \frac{1}{8}$ est strictement inférieur à $\left(-\frac{1}{2}\right)^3 + 1 = \frac{7}{8}$ : la proposition est fausse.
+
+> **Conclusion.** L'expression développée et réduite est $\boxed{3x^2+3x}$.`,
+    r`**Étape 1 — Tester les nombres premiers dans l'ordre.**
+On calcule $n^2 + n + 1$ pour $n$ premier :
+$n = 2$ donne $4 + 2 + 1 = 7$, qui est premier ;
+$n = 3$ donne $9 + 3 + 1 = 13$, qui est premier ;
+$n = 5$ donne $25 + 5 + 1 = 31$, qui est premier.
+
+**Étape 2 — Tester $n = 7$.**
+$n = 7$ donne $49 + 7 + 1 = 57$. Or $57 = 3 \times 19$, donc $57$ n'est pas premier.
+
+**Étape 3 — Conclure.**
+$n = 7$ est un nombre premier qui vérifie l'hypothèse « $n$ est premier » mais pas la conclusion « $n^2 + n + 1$ est premier ». Comme $2$, $3$ et $5$ ne réfutent pas la proposition, $7$ est le plus petit nombre premier contre-exemple.
+
+> **Conclusion.** Le plus petit nombre premier qui réfute la proposition est $\boxed{7}$.`,
+    r`**Étape 1 — Étudier le signe du trinôme.**
+On a $x^2 - 5x + 6 = (x-2)(x-3)$. La règle du signe d'un produit montre que $(x-2)(x-3) > 0$ exactement lorsque $x < 2$ ou $x > 3$.
+
+**Étape 2 — Conclure sur la proposition.**
+Pour tout réel $x$, si $x^2 - 5x + 6 > 0$, alors $x < 2$ ou $x > 3$, ce qui est exactement la conclusion annoncée. La proposition est donc vraie : A est correcte.
+
+**Étape 3 — Éliminer B, C et D.**
+B : pour $x = 2$, $x^2 - 5x + 6 = 0$, l'hypothèse « $> 0$ » n'est pas vérifiée. C : pour $x = 0$, l'hypothèse $6 > 0$ est vraie mais la conclusion aussi, car $0 < 2$. D : pour $x = 2.5$, le produit vaut $-0.25 < 0$, l'hypothèse est fausse. Aucun de ces réels n'est un contre-exemple.
+
+> **Conclusion.** La bonne réponse est la proposition A : « La proposition est vraie : le produit $(x-2)(x-3)$ est strictement positif exactement lorsque $x < 2$ ou $x > 3$. ».`,
+    r`**Étape 1 — Traduire la condition de contre-exemple.**
+Un réel $x$ est un contre-exemple lorsque $x^2 - 2x + 3 < 5$, c'est-à-dire $x^2 - 2x - 2 < 0$.
+
+**Étape 2 — Résoudre l'inéquation.**
+Le discriminant de $x^2 - 2x - 2$ est $\Delta = (-2)^2 - 4 \times 1 \times (-2) = 12$, d'où les racines $x_1 = 1 - \sqrt{3}$ et $x_2 = 1 + \sqrt{3}$. Le trinôme est négatif entre ses racines : les contre-exemples sont les réels de $]1 - \sqrt{3}\,;\,1 + \sqrt{3}[$, avec $1 - \sqrt{3} \approx -0.732$ et $1 + \sqrt{3} \approx 2.732$.
+
+**Étape 3 — Compter les entiers relatifs.**
+Les entiers strictement compris entre $-0.732$ et $2.732$ sont $0$, $1$ et $2$. Vérification : $x = 0$, $1$, $2$ donnent $3$, $2$, $3$, tous inférieurs à $5$ ; pour $x = -1$ ou $x = 3$ on obtient $6 \geq 5$. Il y a donc $3$ entiers contre-exemples.
+
+> **Conclusion.** Le nombre d'entiers relatifs contre-exemples est $\boxed{3}$.`,
+  ],
+  "1re-logique-p4-s3": [
+    r`**Étape 1 — Écrire la réciproque.**
+La réciproque de « $x = -3 \Rightarrow x^2 = 9$ » s'obtient en échangeant hypothèse et conclusion : c'est « $x^2 = 9 \Rightarrow x = -3$ ».
+
+**Étape 2 — Tester la réciproque.**
+Si $x^2 = 9$, alors $x = 3$ ou $x = -3$. Le réel $x = 3$ vérifie l'hypothèse $x^2 = 9$ sans vérifier la conclusion $x = -3$ : c'est un contre-exemple, la réciproque est donc fausse.
+
+**Étape 3 — Éliminer les autres propositions.**
+A affirme que la réciproque est vraie, ce que $x = 3$ contredit. C énonce « $x^2 = -3 \Rightarrow x = 9$ », qui n'est pas la réciproque et est fausse. D énonce « $x^2 = 9 \Rightarrow x = 3$ », fausse elle aussi (contre-exemple $x = -3$).
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x^2 = 9 \Rightarrow x = -3$ ; elle est fausse ».`,
+    r`**Étape 1 — Se méfier de la division par $x$.**
+Diviser les deux membres par $x$ n'est licite que si $x \neq 0$ : on perdrait alors la solution $x = 0$. Il faut donc transposer puis factoriser.
+
+**Étape 2 — Factoriser.**
+$$x^2 = 12x \iff x^2 - 12x = 0 \iff x(x - 12) = 0.$$
+Un produit de réels est nul si et seulement si l'un de ses facteurs est nul, donc $x = 0$ ou $x = 12$.
+
+**Étape 3 — Vérifier et compter.**
+$0^2 = 0 = 12 \times 0$ et $12^2 = 144 = 12 \times 12$ : les deux solutions conviennent. L'ensemble des solutions est $\{0\,;\,12\}$, qui contient deux éléments.
+
+> **Conclusion.** L'équation possède $\boxed{2}$ solutions réelles distinctes.`,
+    r`**Étape 1 — Analyser l'implication.**
+L'implication « $x^2 = 4x \Rightarrow x = 4$ » est fausse pour un réel $x$ lorsque $x^2 = 4x$ est vrai et $x = 4$ est faux. Il suffit donc de trouver un réel qui vérifie la première égalité sans vérifier la seconde.
+
+**Étape 2 — Chercher un contre-exemple.**
+On résout $x^2 = 4x$ en factorisant : $x^2 - 4x = x(x - 4) = 0$, donc $x = 0$ ou $x = 4$. Le réel $x = 0$ vérifie $0^2 = 4 \times 0$ mais $0 \neq 4$. C'est un contre-exemple valable : il satisfait bien l'hypothèse.
+
+**Étape 3 — Conclure.**
+L'implication est donc fausse pour $x = 0$ ; elle n'est pas vraie pour tout réel $x$. L'erreur vient de la division par $x$, qui fait perdre la solution nulle.
+
+> **Conclusion.** La réponse est « faux » : le contre-exemple $x = 0$ invalide l'implication.`,
+    r`**Étape 1 — Résoudre l'équation de référence.**
+L'équation $x^2 = 25$ équivaut à $x^2 - 25 = 0$, soit, par identité remarquable, $(x - 5)(x + 5) = 0$. Un produit de facteurs est nul si et seulement si l'un des facteurs est nul, donc $x^2 = 25 \iff x = 5$ ou $x = -5$.
+
+**Étape 2 — Valider la proposition D.**
+L'équation $(x - 5)(x + 5) = 0$ a exactement les mêmes solutions $5$ et $-5$ que $x^2 = 25$. Les deux propositions sont donc équivalentes pour tout réel $x$ : D est vraie.
+
+**Étape 3 — Éliminer A, B et C.**
+A est fausse : $x = -5$ vérifie $x^2 = 25$ mais pas $x = 5$. B est fausse : $\sqrt{25} = 5$, donc $x = -5$ est encore oublié. C est la réciproque d'une implication vraie ($x = -5 \Rightarrow x^2 = 25$) : elle est fausse car $x = 5$ vérifie $x^2 = 25$ sans vérifier $x = -5$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x^2 = 25 \iff (x - 5)(x + 5) = 0$ ».`,
+    r`**Étape 1 — Déterminer le domaine.**
+Le quotient $\frac{x^2 - 4}{x - 2}$ n'est défini que si $x - 2 \neq 0$, soit $x \neq 2$. L'équation est donc étudiée sur $\mathbb{R} \setminus \{2\}$.
+
+**Étape 2 — Multiplier en justifiant.**
+Pour $x \neq 2$, multiplier par $x - 2$ (non nul) conserve l'équivalence :
+$$\frac{x^2 - 4}{x - 2} = 3 \iff x^2 - 4 = 3(x - 2) \iff (x - 2)(x + 2) - 3(x - 2) = 0.$$
+En factorisant : $(x - 2)(x + 2 - 3) = (x - 2)(x - 1) = 0$, donc $x = 2$ ou $x = 1$.
+
+**Étape 3 — Écarter la solution parasite.**
+La valeur $x = 2$ est exclue du domaine : elle annule le dénominateur et ne peut être retenue. La seule solution est $x = 1$. Vérification : $\frac{1^2 - 4}{1 - 2} = \frac{-3}{-1} = 3$.
+
+> **Conclusion.** La somme des solutions vaut $\boxed{1}$.`,
+    r`**Étape 1 — Étudier A et B.**
+L'équation $x^2 = 3x$ s'écrit $x^2 - 3x = 0$, soit $x(x - 3) = 0$, donc $x = 0$ ou $x = 3$. Ainsi A est fausse (le contre-exemple $x = 0$ vérifie $x^2 = 3x$ mais pas $x = 3$), tandis que B est vraie : la factorisation donne exactement l'équivalence.
+
+**Étape 2 — Étudier C.**
+$(x - 1)^2 = 0$ équivaut à $x - 1 = 0$, car le seul réel dont le carré est nul est $0$. Donc C est vraie : $(x - 1)^2 = 0 \iff x = 1$.
+
+**Étape 3 — Étudier D.**
+$2x = 4$ donne $x = 2$, alors que $x^2 = 4$ donne $x = 2$ ou $x = -2$. Le réel $x = -2$ vérifie $x^2 = 4$ mais pas $2x = 4$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $x^2 = 3x \iff x(x - 3) = 0$ » et la proposition C : « $(x - 1)^2 = 0 \iff x = 1$ ».`,
+    r`**Étape 1 — Comprendre l'implication.**
+Pour réfuter « $x < 3 \Rightarrow \frac{1}{x} > \frac{1}{3}$ », il faut un réel $x \neq 0$ qui vérifie l'hypothèse $x < 3$ sans vérifier la conclusion $\frac{1}{x} > \frac{1}{3}$.
+
+**Étape 2 — Tester $x = -1$.**
+On a $-1 < 3$, donc l'hypothèse est vérifiée. Or $\frac{1}{-1} = -1 < \frac{1}{3}$ : la conclusion est fausse. Le réel $x = -1$ est donc un contre-exemple, et l'implication est fausse.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est faux puisque le contre-exemple précédent invalide l'implication. B est faux : pour $x = 6$, l'hypothèse $6 < 3$ est fausse, donc $6$ n'est pas un contre-exemple. D est faux : $x = 0$ est exclu de l'énoncé et $\frac{1}{0}$ n'existe pas.
+
+> **Conclusion.** La bonne réponse est la proposition C : « fausse, avec le contre-exemple $x = -1$ ».`,
+    r`**Étape 1 — Lire l'ordre des quantificateurs.**
+L'énoncé « $\exists y \in \mathbb{R},\ \forall x \in \mathbb{R},\ y > x^2$ » signifie qu'il existe un réel $y$ fixé qui dépasse $x^2$ pour tous les réels $x$ à la fois. Le $y$ doit être choisi avant $x$ et convenir à tous les $x$.
+
+**Étape 2 — Raisonner par l'absurde.**
+Supposons qu'un tel réel $y$ existe. Pour $x = 0$, on obtient $y > 0^2 = 0$, donc $y > 0$. Mais pour $x = y + 1$, on a $x^2 = (y + 1)^2 = y^2 + 2y + 1 > y$ puisque $y > 0$. Ainsi $y > x^2$ est faux pour ce $x$, ce qui contredit l'hypothèse.
+
+**Étape 3 — Comparer avec l'ordre inverse.**
+Aucun réel ne dépasse tous les carrés : l'énoncé est faux. En revanche, $\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y > x^2$ est vrai : après avoir fixé $x$, on choisit $y = x^2 + 1$.
+
+> **Conclusion.** La réponse est « faux » : aucun réel $y$ ne vérifie $y > x^2$ pour tout $x$.`,
+    r`**Étape 1 — Conditionner par le signe.**
+La racine $\sqrt{x + 4}$ est définie si $x + 4 \ge 0$, soit $x \ge -4$, et elle est positive ou nulle. Pour qu'elle soit égale à $x - 2$, il faut donc $x - 2 \ge 0$, soit $x \ge 2$.
+
+**Étape 2 — Élever au carré sous condition.**
+Pour $x \ge 2$, les deux membres sont positifs : l'élévation au carré est une équivalence.
+$$x + 4 = (x - 2)^2 \iff x + 4 = x^2 - 4x + 4 \iff x^2 - 5x = 0 \iff x(x - 5) = 0.$$
+On obtient $x = 0$ ou $x = 5$.
+
+**Étape 3 — Écarter la solution parasite.**
+La valeur $x = 0$ ne vérifie pas $x \ge 2$ : elle est exclue (d'ailleurs $\sqrt{4} = 2 \neq 0 - 2$). Pour $x = 5$ : $\sqrt{9} = 3$ et $5 - 2 = 3$. L'unique solution est donc $5$.
+
+> **Conclusion.** La somme des solutions vaut $\boxed{5}$.`,
+    r`**Étape 1 — Étudier A et B.**
+A est fausse : $x = -3$ vérifie $x^2 = 9$ mais pas $x = 3$. B est vraie : si $x = 3$, alors $x^2 = 9$. C'est l'implication directe, obtenue en élevant $x = 3$ au carré.
+
+**Étape 2 — Étudier C.**
+Si $x^2 < 9$, alors $x^2 - 9 < 0$, soit $(x - 3)(x + 3) < 0$. Le produit est négatif lorsque $x$ est strictement compris entre $-3$ et $3$. En particulier $x < 3$ : C est vraie.
+
+**Étape 3 — Étudier D.**
+Pour $x = -4$, on a bien $-4 < 3$, mais $x^2 = 16$ n'est pas inférieur à $9$. Le réel $-4$ est un contre-exemple : D est fausse. On retient donc B et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $x = 3 \Rightarrow x^2 = 9$ » et la proposition C : « $x^2 < 9 \Rightarrow x < 3$ ».`,
+    r`**Étape 1 — Résoudre l'inéquation sans diviser par $x$.**
+On ne divise pas par $x$, dont le signe est inconnu. On transpose :
+$$x^2 > x \iff x^2 - x > 0 \iff x(x - 1) > 0.$$
+Le produit $x(x - 1)$ est strictement positif lorsque $x$ et $x - 1$ ont le même signe, c'est-à-dire pour $x < 0$ ou $x > 1$.
+
+**Étape 2 — Tester les entiers de $[-2\,;\,2]$.**
+Pour $x = -2$ : $4 > -2$, vrai. Pour $x = -1$ : $1 > -1$, vrai. Pour $x = 0$ : $0 > 0$, faux. Pour $x = 1$ : $1 > 1$, faux. Pour $x = 2$ : $4 > 2$, vrai.
+
+**Étape 3 — Compter.**
+Les entiers solutions sont $-2$, $-1$ et $2$, soit trois entiers. L'erreur classique serait de diviser par $x$ et de ne garder que $x > 1$, ce qui éliminerait à tort les entiers négatifs.
+
+> **Conclusion.** Il y a $\boxed{3}$ entiers relatifs solutions dans $[-2\,;\,2]$.`,
+    r`**Étape 1 — Identifier le problème.**
+L'inéquation $\frac{2}{x - 1} \le 1$ est définie pour $x \neq 1$. En multipliant par $x - 1$, l'élève oublie le signe de ce facteur : le sens ne se conserve que si $x - 1 > 0$ ; si $x - 1 < 0$, il change.
+
+**Étape 2 — Résoudre correctement.**
+Pour $x > 1$ : $2 \le x - 1$, soit $x \ge 3$. Pour $x < 1$ : $2 \ge x - 1$, soit $x \le 3$, toujours vrai. L'ensemble des solutions est $]-\infty\,;\,1[ \cup [3\,;\,+\infty[$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est faux : pour $x = 0$, $\frac{2}{-1} = -2 \le 1$ est vrai alors que $x \ge 3$ est faux. C est faux : il suffit de discuter le signe de $x - 1$. D est faux : l'addition $2 + 1 = 3$ était correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « La multiplication par $x - 1$ ne conserve le sens que si $x - 1 > 0$ ; si $x - 1 < 0$, le sens change. »`,
+    r`**Étape 1 — Déterminer les conditions.**
+La racine $\sqrt{3x + 4}$ est définie si $3x + 4 \ge 0$, soit $x \ge -\frac{4}{3}$. De plus $\sqrt{3x + 4} \ge 0$, donc l'inégalité $\sqrt{3x + 4} \le x$ impose $x \ge 0$. Pour $x < 0$, il n'y a donc aucune solution.
+
+**Étape 2 — Élever au carré sur $[0\,;\,+\infty[$.**
+Pour $x \ge 0$, les deux membres sont positifs : l'élévation au carré donne une équivalence.
+$$3x + 4 \le x^2 \iff x^2 - 3x - 4 \ge 0 \iff (x - 4)(x + 1) \ge 0.$$
+Le produit est positif pour $x \le -1$ ou $x \ge 4$. En croisant avec $x \ge 0$, on obtient $x \ge 4$.
+
+**Étape 3 — Vérifier.**
+Pour $x = 4$ : $\sqrt{16} = 4 \le 4$, l'égalité a lieu. Pour $x = \frac{1}{2}$, $\sqrt{5.5} > 0.5$ : pas de solution. L'ensemble des solutions est $[4\,;\,+\infty[$ et sa plus petite solution est $4$.
+
+> **Conclusion.** La plus petite solution réelle est $\boxed{4}$.`,
+    r`**Étape 1 — Étudier A.**
+L'énoncé A affirme que pour tout réel $x$, il existe un réel $y$ tel que $y^2 = x$. Pour $x = -1$, aucun réel $y$ ne vérifie $y^2 = -1$, car un carré est positif ou nul. A est donc faux.
+
+**Étape 2 — Étudier B et C.**
+Pour B : fixons un réel $y$. Le réel $x = \lvert y \rvert + 1$ vérifie $x^2 = (\lvert y \rvert + 1)^2 \ge \lvert y \rvert + 1 > y$. Donc B est vrai. Pour C : aucun réel $y$ n'est supérieur ou égal à tous les réels, car $y + 1 > y$. C est faux.
+
+**Étape 3 — Étudier D.**
+Pour tout réel $x$, le choix $y = 1$ donne $xy = x \times 1 = x$. D est donc vrai : le réel $y$ peut être le même pour tous les $x$, ici $y = 1$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $\forall y \in \mathbb{R},\ \exists x \in \mathbb{R},\ y \le x^2$ » et la proposition D : « $\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ x y = x$ ».`,
+    r`**Étape 1 — Déterminer le domaine.**
+L'équation $\frac{x^2 - 9}{x - 3} = m$ n'est définie que pour $x \neq 3$. Sur ce domaine, multiplier par $x - 3$ conserve l'équivalence.
+
+**Étape 2 — Résoudre pour $m$ fixé.**
+Pour $x \neq 3$ :
+$$\frac{x^2 - 9}{x - 3} = m \iff x^2 - 9 = m(x - 3) \iff (x - 3)(x + 3) - m(x - 3) = 0.$$
+En factorisant : $(x - 3)(x + 3 - m) = 0$, donc $x = 3$ ou $x = m - 3$. La valeur $x = 3$ est exclue et n'est jamais solution.
+
+**Étape 3 — Chercher $m$ sans solution.**
+La seule solution possible est $x = m - 3$, à condition qu'elle soit différente de $3$, soit $m \neq 6$. Si $m = 6$, l'équation n'a aucune solution : pour $x \neq 3$, le quotient vaut $x + 3$, jamais égal à $6$.
+
+> **Conclusion.** L'équation n'admet aucune solution réelle pour $m = \boxed{6}$.`,
+    r`**Étape 1 — Écarter les valeurs interdites.**
+Le dénominateur $x^2 - 9 = (x - 3)(x + 3)$ s'annule pour $x = 3$ ou $x = -3$. L'expression n'est donc définie que pour $x \neq 3$ et $x \neq -3$, comme le rappelle l'énoncé.
+
+**Étape 2 — Factoriser numérateur et dénominateur.**
+Avec l'identité fournie, $x^3 + 27 = (x + 3)(x^2 - 3x + 9)$, et $x^2 - 9 = (x + 3)(x - 3)$. Pour $x \neq -3$, le facteur $x + 3$ est non nul et peut être simplifié :
+$$\frac{x^3 + 27}{x^2 - 9} = \frac{(x + 3)(x^2 - 3x + 9)}{(x + 3)(x - 3)} = \frac{x^2 - 3x + 9}{x - 3}.$$
+
+**Étape 3 — Préciser le domaine de la forme simplifiée.**
+La forme obtenue reste définie pour $x \neq 3$. La condition $x \neq -3$ provenait du seul facteur supprimé : elle ne doit pas être oubliée dans le domaine de l'expression de départ.
+
+> **Conclusion.** Pour $x \neq 3$ et $x \neq -3$, l'expression simplifiée est $\boxed{(x^2-3x+9)/(x-3)}$.`,
+    r`**Étape 1 — Fixer le domaine.**
+Pour $m$ fixé, l'équation $\frac{mx + 2}{x - 1} = 1$ n'est définie que pour $x \neq 1$. Sur ce domaine, multiplier par $x - 1$ conserve l'équivalence.
+
+**Étape 2 — Résoudre pour $m$ fixé.**
+Pour $x \neq 1$ :
+$$mx + 2 = x - 1 \iff (m - 1)x = -3.$$
+Si $m = 1$, cette équation devient $0 = -3$, impossible : $(E_1)$ n'a aucune solution. Si $m \neq 1$, elle donne l'unique candidat $x = \frac{-3}{m - 1}$.
+
+**Étape 3 — Écarter le candidat interdit.**
+Ce candidat est exclu lorsqu'il vaut $1$ : $\frac{-3}{m - 1} = 1 \iff m - 1 = -3 \iff m = -2$. Ainsi $(E_{-2})$ n'a aucune solution non plus. Pour tout $m \notin \{1\,;\,-2\}$, le candidat est bien défini et différent de $1$. Donc $S = \{1\,;\,-2\}$ et la somme vaut $1 + (-2) = -1$.
+
+> **Conclusion.** La somme des éléments de $S$ est $\boxed{-1}$.`,
+    r`**Étape 1 — Tester l'affirmation sur un exemple.**
+Pour $x = -2$, on a $\frac{1}{-2} = -0.5 < 1$, donc le membre de gauche est vrai, tandis que $x > 1$ est faux. L'équivalence est donc fausse pour tout réel $x \neq 0$ : la proposition D est éliminée.
+
+**Étape 2 — Chercher une restriction qui la rend vraie.**
+Si $x > 0$, multiplier $\frac{1}{x} < 1$ par $x > 0$ ne change pas le sens : on obtient $1 < x$. Donc pour tout réel $x > 0$, $\frac{1}{x} < 1 \iff x > 1$ : la proposition A est vraie.
+
+**Étape 3 — Éliminer B et C.**
+Pour B : si $x < 0$, alors $\frac{1}{x} < 0 < 1$ est toujours vrai, tandis que $x > 1$ est toujours faux ; l'équivalence reste fausse. Pour C : $\frac{1}{x} < 0 \iff x < 0$, ce qui n'est pas $x > 1$. C est donc fausse.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Elle est fausse ; elle devient vraie si on remplace $x \neq 0$ par $x > 0$. »`,
+    r`**Étape 1 — Regrouper dans un seul membre.**
+Le quotient n'est défini que pour $x \neq -1$. On ne multiplie pas par $x + 1$, dont le signe est inconnu ; on soustrait $1$ :
+$$\frac{2x - 3}{x + 1} - 1 \ge 0 \iff \frac{2x - 3 - (x + 1)}{x + 1} \ge 0 \iff \frac{x - 4}{x + 1} \ge 0.$$
+
+**Étape 2 — Étudier le signe du quotient.**
+Le numérateur s'annule en $4$, le dénominateur en $-1$ (valeur interdite). Le quotient est positif ou nul pour $x < -1$ ou $x \ge 4$ : $S = ]-\infty\,;\,-1[ \cup [4\,;\,+\infty[$.
+
+**Étape 3 — Compter les entiers de $[-10\,;\,10]$.**
+Pour $x < -1$ : les entiers $-10, -9, \ldots, -2$ conviennent, soit $9$ entiers. Pour $x \ge 4$ : les entiers $4, 5, \ldots, 10$ conviennent, soit $7$ entiers. Au total : $9 + 7 = 16$ entiers.
+
+> **Conclusion.** Il y a $\boxed{16}$ entiers relatifs solutions dans $[-10\,;\,10]$.`,
+    r`**Étape 1 — Ce que montre réellement le calcul.**
+Pour $x = 1$, l'élève vérifie correctement que $x^2 - 4x + 3 = 0 \le 0$ et $1 \ge 1$. Il a donc prouvé l'implication pour le seul réel $x = 1$. Un exemple ne démontre jamais une propriété universelle.
+
+**Étape 2 — Éliminer A.**
+La proposition est en réalité vraie : $x^2 - 4x + 3 = (x - 1)(x - 3) \le 0$ équivaut à $1 \le x \le 3$, donc $x \ge 1$. De plus, $x = 0$ ne vérifie pas l'hypothèse ($0^2 - 0 + 3 = 3 > 0$) : ce n'est pas un contre-exemple.
+
+**Étape 3 — Éliminer B et D.**
+B est faux : $1^2 - 4 \times 1 + 3 = 0$, l'expression s'annule bien pour $x = 1$. D est faux : tester $x = 3$ ajoute un exemple, pas une démonstration. Seule C décrit la faute.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Parce que vérifier l'énoncé sur un seul exemple ne démontre pas une propriété valable pour tout réel $x$. »`,
+  ],
+  "1re-logique-formulaire-s0": [
+    r`**Étape 1 — Remplacer $P$ par V et $Q$ par F.**
+On donne $P$ vraie et $Q$ fausse. La conjonction $P \land Q$ n'est vraie que si les deux propositions sont vraies : ici $P \land Q$ est fausse, ce qui élimine A. La négation $\neg P$ est fausse puisque $P$ est vraie : C est éliminée.
+
+**Étape 2 — Évaluer la disjonction.**
+La disjonction $P \lor Q$ est vraie dès que l'une au moins des deux propositions est vraie. Comme $P$ est vraie, $P \lor Q$ est vraie : B est correcte. Comme $P \lor Q$ est vraie, sa négation $\neg(P \lor Q)$ est fausse : D est éliminée.
+
+**Étape 3 — Vérifier.**
+Pour $(P,Q)=(V,F)$ : $P \land Q$ vaut F, $P \lor Q$ vaut V, $\neg P$ vaut F et $\neg(P \lor Q)$ vaut F. Une seule proposition est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $P \lor Q$ est vraie ».`,
+    r`**Étape 1 — Nier une première fois.**
+La négation $\neg P$ est vraie si et seulement si $P$ est fausse. Ici $P$ est vraie, donc $\neg P$ est fausse.
+
+**Étape 2 — Nier la négation.**
+La proposition $\neg P$ étant fausse, sa négation $\neg(\neg P)$ est vraie. On retrouve la règle $\neg(\neg P) \equiv P$ : la double négation conserve la valeur de vérité de $P$.
+
+**Étape 3 — Vérifier.**
+Comme $P$ est vraie, $\neg(\neg P)$ est vraie elle aussi. La réponse attendue est donc « vraie ».
+
+> **Conclusion.** La proposition $\neg(\neg P)$ est « vraie ».`,
+    r`**Étape 1 — Identifier les deux propositions niées.**
+La proposition s'écrit $A \lor B$ avec $A$ : « $x \le 2$ » et $B$ : « $y > 5$ ». Sa négation est $\neg(A \lor B)$.
+
+**Étape 2 — Appliquer la loi de De Morgan.**
+$$\neg(A \lor B) \equiv (\neg A) \land (\neg B).$$
+Or $\neg(x \le 2)$ s'écrit $x > 2$ et $\neg(y > 5)$ s'écrit $y \le 5$. La négation est donc « $x > 2$ et $y \le 5$ ».
+
+**Étape 3 — Éliminer les autres propositions.**
+A nie chaque inégalité mais garde le « ou » au lieu du « et » : c'est faux. B est l'énoncé de départ lui-même. D garde $y > 5$ au lieu de $y \le 5$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x > 2$ et $y \le 5$ ».`,
+    r`**Étape 1 — Étudier A et B.**
+A s'écrit $R \land \neg R$ avec $R = P$ : si $P$ est vraie, $\neg P$ est fausse, et si $P$ est fausse, $P$ est fausse ; A n'est jamais vraie. B s'écrit $R \lor \neg R$ : si $P$ est vraie, $P \lor \neg P$ est vraie ; si $P$ est fausse, $\neg P$ est vraie et la disjonction aussi. B est toujours vraie.
+
+**Étape 2 — Étudier C et D.**
+Pour C, posons $R = P \land Q$ : la proposition s'écrit $\neg R \lor R$, c'est le tiers exclu, donc C est toujours vraie. Pour D, prenons $P$ vraie et $Q$ fausse : $(P \lor Q) \land \neg P$ vaut $V \land F = F$, donc D n'est pas toujours vraie.
+
+**Étape 3 — Conclure.**
+Seules B et C sont toujours vraies.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $P \lor \neg P$ » et la proposition C : « $\neg(P \land Q) \lor (P \land Q)$ ».`,
+    r`**Étape 1 — Reconnaître la forme de la proposition.**
+La phrase est de la forme $P \land Q$, avec $P$ : « Il pleut » et $Q$ : « Je prends mon parapluie ». Sa négation est $\neg(P \land Q)$.
+
+**Étape 2 — Appliquer la loi de De Morgan.**
+$$\neg(P \land Q) \equiv (\neg P) \lor (\neg Q).$$
+Le « et » devient « ou » et chaque proposition est niée : on obtient « Il ne pleut pas ou je ne prends pas mon parapluie ».
+
+**Étape 3 — Éliminer les distracteurs.**
+A remplace le « ou » par « et » : c'est la négation d'une disjonction, pas d'une conjonction. B oublie de nier la seconde proposition. C oublie de nier la première. Seule D correspond.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Il ne pleut pas ou je ne prends pas mon parapluie ».`,
+    r`**Étape 1 — Les quatre couples possibles.**
+Les couples de valeurs de vérité sont $(V,V)$, $(V,F)$, $(F,V)$ et $(F,F)$.
+
+**Étape 2 — Utiliser l'implication déguisée.**
+$P \Rightarrow Q$ équivaut à $(\neg P) \lor Q$. Cette disjonction n'est fausse que si $\neg P$ et $Q$ sont fausses, c'est-à-dire si $P$ est vraie et $Q$ fausse : seul le couple $(V,F)$ rend l'implication fausse.
+
+**Étape 3 — Compter les couples gagnants.**
+Les trois autres couples $(V,V)$, $(F,V)$ et $(F,F)$ rendent $P \Rightarrow Q$ vraie. Il y a donc $3$ couples favorables sur $4$.
+
+> **Conclusion.** Le nombre de couples qui rendent $P \Rightarrow Q$ vraie est $\boxed{3}$.`,
+    r`**Étape 1 — Traduire l'implication.**
+Par définition, $P \Rightarrow Q$ équivaut à $(\neg P) \lor Q$ : la proposition B est correcte.
+
+**Étape 2 — Étudier la contraposée.**
+$(\neg Q) \Rightarrow (\neg P)$ équivaut à $\neg(\neg Q) \lor \neg P$, soit $Q \lor \neg P$, ce qui est la même disjonction que $(\neg P) \lor Q$. C est donc équivalente.
+
+**Étape 3 — Reconnaître la négation d'une conjonction.**
+$\neg(P \land \neg Q)$ équivaut, par De Morgan, à $(\neg P) \lor \neg(\neg Q)$, soit $(\neg P) \lor Q$ : D est correcte. En revanche, A s'écrit $P \lor \neg Q$ ; pour $P$ vraie et $Q$ fausse, A est vraie alors que $P \Rightarrow Q$ est fausse. A est exclue.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $(\neg P) \lor Q$ », la proposition C : « $(\neg Q) \Rightarrow (\neg P)$ » et la proposition D : « $\neg(P \land \neg Q)$ ».`,
+    r`**Étape 1 — Étudier les deux termes de la disjonction.**
+Le premier terme $\neg(P \lor Q)$ est vrai exactement quand $P \lor Q$ est fausse, c'est-à-dire quand $P$ et $Q$ sont toutes deux fausses. Le second terme $P \land Q$ est vrai exactement quand $P$ et $Q$ sont toutes deux vraies.
+
+**Étape 2 — Examiner les quatre couples.**
+- $(V,V)$ : $\neg(P \lor Q)$ est faux mais $P \land Q$ est vrai, donc la disjonction est vraie.
+- $(F,F)$ : $\neg(P \lor Q)$ est vrai, donc la disjonction est vraie.
+- $(V,F)$ et $(F,V)$ : $P \lor Q$ est vrai donc $\neg(P \lor Q)$ est faux, et $P \land Q$ est faux ; la disjonction est fausse.
+
+**Étape 3 — Compter.**
+La proposition est vraie pour deux couples seulement : $(V,V)$ et $(F,F)$.
+
+> **Conclusion.** La proposition est vraie pour $\boxed{2}$ couples de valeurs de vérité.`,
+    r`**Étape 1 — Nier l'implication.**
+La négation de $P \Rightarrow T$ est $P \land \neg T$ : on garde l'hypothèse $P$ sans la nier et on nie la conclusion. Avec $T = Q \land R$, on obtient $P \land \neg(Q \land R)$.
+
+**Étape 2 — Appliquer De Morgan à la conclusion.**
+$$\neg(Q \land R) \equiv (\neg Q) \lor (\neg R).$$
+Ainsi la négation cherchée est $P \land (\neg Q \lor \neg R)$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B applique mal De Morgan : la négation d'une conjonction est une disjonction, pas une conjonction de négations. C et D nient aussi $P$, comme si l'on transformait l'implication en disjonction, ce qui donne une proposition différente. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $P \land (\neg Q \lor \neg R)$ ».`,
+    r`**Étape 1 — Exploiter l'hypothèse.**
+Dire que $P \land Q$ est fausse signifie que $\neg(P \land Q)$ est vraie : la proposition C est vraie. Les lois de De Morgan donnent $\neg(P \land Q) \equiv (\neg P) \lor (\neg Q)$ : la proposition A est vraie elle aussi.
+
+**Étape 2 — Reconnaître une implication déguisée.**
+$P \Rightarrow \neg Q$ équivaut à $(\neg P) \lor (\neg Q)$, d'après l'implication déguisée. C'est exactement la proposition A, vraie d'après l'hypothèse : D est donc vraie.
+
+**Étape 3 — Chercher un contre-exemple pour B.**
+Prenons $P$ fausse et $Q$ vraie. Alors $P \land Q$ est fausse, mais $P \lor \neg Q$ vaut $F \lor F = F$. La proposition B n'est pas nécessairement vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\neg P \lor \neg Q$ », la proposition C : « $\neg(P \land Q)$ » et la proposition D : « $P \Rightarrow \neg Q$ ».`,
+    r`**Étape 1 — Nier l'implication.**
+La négation de $P \Rightarrow Q$ est $P \land \neg Q$. Si $P \Rightarrow Q$ est fausse, alors son opposé $P \land \neg Q$ est vraie.
+
+**Étape 2 — Lire les valeurs de vérité.**
+Pour que la conjonction $P \land \neg Q$ soit vraie, il faut que les deux propositions soient vraies : $P$ est vraie et $\neg Q$ est vraie, donc $Q$ est fausse.
+
+**Étape 3 — Conclure pour $\neg P$.**
+Puisque $P$ est vraie, sa négation $\neg P$ est fausse.
+
+> **Conclusion.** La proposition $\neg P$ est « fausse ».`,
+    r`**Étape 1 — Séparer selon la valeur de $R$.**
+Si $R$ est vraie, la disjonction $(P \land \neg Q) \lor R$ est vraie quelles que soient les valeurs de $P$ et $Q$ : cela donne $4$ configurations ($P$ et $Q$ quelconques).
+
+**Étape 2 — Étudier le cas où $R$ est fausse.**
+Si $R$ est fausse, la proposition devient $P \land \neg Q$. Elle est vraie exactement pour $P$ vraie et $Q$ fausse, soit une seule configuration : $(V,F,F)$.
+
+**Étape 3 — Additionner.**
+On obtient $4+1=5$ configurations favorables sur $8$.
+
+> **Conclusion.** La proposition est vraie pour $\boxed{5}$ configurations.`,
+    r`**Étape 1 — Nier l'implication.**
+La négation de $A \Rightarrow B$ est $A \land \neg B$. En posant $A = P \lor Q$ et $B = R \land S$, on obtient $(P \lor Q) \land \neg(R \land S)$ : l'hypothèse n'est pas niée, seule la conclusion l'est.
+
+**Étape 2 — Nier la conclusion avec De Morgan.**
+$$\neg(R \land S) \equiv (\neg R) \lor (\neg S).$$
+La négation cherchée est donc $(P \lor Q) \land (\neg R \lor \neg S)$.
+
+**Étape 3 — Éliminer les distracteurs.**
+A utilise $\neg R \land \neg S$, ce qui est faux par De Morgan. B et D nient aussi $P \lor Q$ (correctement pour B, avec $\neg P \land \neg Q$), mais la négation d'une implication ne nie jamais son hypothèse : c'est faux ici. Seule C correspond.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(P \lor Q) \land (\neg R \lor \neg S)$ ».`,
+    r`**Étape 1 — Traduire $R$.**
+Posons $A$ : « $x \ge 2$ », $B$ : « $y < 5$ » et $C$ : « $x+y \ge 7$ ». Alors $R$ s'écrit $(A \land B) \Rightarrow C$.
+
+**Étape 2 — Nier l'implication.**
+La négation est $(A \land B) \land \neg C$, soit $x \ge 2$ et $y < 5$ et $x+y < 7$ : la proposition B est correcte. La proposition C remplace $x+y < 7$ par $x+y \le 7$, qui n'est pas la négation de $x+y \ge 7$ : elle est exclue.
+
+**Étape 3 — Reconnaître $R$ autrement.**
+L'implication déguisée donne $R \equiv \neg(A \land B) \lor C$, soit $(x < 2 \text{ ou } y \ge 5) \text{ ou } x+y \ge 7$ : la proposition A est $R$ lui-même, pas $\neg R$. La proposition D est la négation de cette disjonction, donc bien $\neg R$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $x \ge 2$ et $y < 5$ et $x+y < 7$ » et la proposition D : « $\neg((x < 2 \text{ ou } y \ge 5) \text{ ou } x+y \ge 7)$ ».`,
+    r`**Étape 1 — Exploiter $P \Rightarrow Q$ fausse.**
+La négation de $P \Rightarrow Q$ est $P \land \neg Q$. Donc $P$ est vraie et $Q$ est fausse.
+
+**Étape 2 — Exploiter $Q \Rightarrow R$ vraie.**
+$Q \Rightarrow R$ équivaut à $(\neg Q) \lor R$. Comme $Q$ est fausse, $\neg Q$ est vraie et la disjonction est vraie quelle que soit la valeur de $R$ : cette hypothèse ne détermine pas $R$.
+
+**Étape 3 — Évaluer $R \Rightarrow P$.**
+$R \Rightarrow P$ équivaut à $(\neg R) \lor P$. Or $P$ est vraie, donc $(\neg R) \lor P$ est vraie que $R$ soit vraie ou fausse. La proposition $R \Rightarrow P$ est donc toujours vraie.
+
+> **Conclusion.** La proposition $R \Rightarrow P$ est « vraie ».`,
+    r`**Étape 1 — Séparer selon la valeur de $Q$.**
+Si $Q$ est fausse, $\neg Q$ est vraie donc $\neg Q \lor R$ est vraie, et $P \lor Q$ vaut $P$. La proposition devient $P \land V$, vraie si et seulement si $P$ est vraie : cela donne $(V,F,V)$ et $(V,F,F)$, soit $2$ cas.
+
+**Étape 2 — Traiter le cas où $Q$ est vraie.**
+Si $Q$ est vraie, $P \lor Q$ est vraie et $\neg Q \lor R$ vaut $R$. La proposition devient $V \land R$, vraie si et seulement si $R$ est vraie : cela donne $(V,V,V)$ et $(F,V,V)$, soit $2$ cas.
+
+**Étape 3 — Additionner.**
+Au total, $2+2=4$ configurations rendent la proposition vraie sur les $8$ possibles.
+
+> **Conclusion.** La proposition est vraie pour $\boxed{4}$ configurations.`,
+    r`**Étape 1 — Réécrire A avec des disjonctions.**
+$P \Rightarrow Q$ équivaut à $\neg P \lor Q$ et $Q \Rightarrow P$ à $\neg Q \lor P$. Leur disjonction $\neg P \lor Q \lor \neg Q \lor P$ contient $P \lor \neg P$, toujours vraie : A est toujours vraie.
+
+**Étape 2 — Justifier C.**
+Si $P \land Q$ est vraie, alors $P$ est vraie : l'implication $(P \land Q) \Rightarrow P$ ne peut pas avoir un antécédent vrai et un conséquent faux. C est toujours vraie.
+
+**Étape 3 — Réfuter B et D.**
+Pour B, avec $P$ vraie et $Q$ fausse, $P \lor Q$ est vraie mais $P \land Q$ est fausse : B est fausse. Pour D, avec $P$ fausse et $Q$ vraie, $P \Rightarrow Q$ est vraie et $Q \Rightarrow P$ est fausse : D est fausse. Seules A et C sont des tautologies.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(P \Rightarrow Q) \lor (Q \Rightarrow P)$ » et la proposition C : « $(P \land Q) \Rightarrow P$ ».`,
+    r`**Étape 1 — Traduire « $P \Rightarrow Q$ fausse ».**
+La négation de $P \Rightarrow Q$ est $P \land \neg Q$. Ainsi, $P \Rightarrow Q$ fausse impose que $P$ soit vraie et que $Q$ soit fausse.
+
+**Étape 2 — Traduire « $Q \Rightarrow R$ fausse ».**
+De même, $Q \Rightarrow R$ fausse impose que $Q$ soit vraie et que $R$ soit fausse. Les deux premières conditions exigent donc à la fois $Q$ fausse et $Q$ vraie : c'est contradictoire.
+
+**Étape 3 — Conclure sur l'existence.**
+Aucune paire de propositions ne peut rendre $P \Rightarrow Q$ et $Q \Rightarrow R$ fausses en même temps ; à plus forte raison, les trois implications ne peuvent pas être toutes fausses. De telles propositions n'existent pas.
+
+> **Conclusion.** La réponse est « non » : de telles propositions n'existent pas.`,
+    r`**Étape 1 — Traduire chaque implication.**
+$P \Rightarrow Q$ est fausse seulement si $P$ est vraie et $Q$ fausse. Pour que la conjonction des trois implications soit vraie, il faut donc interdire les enchaînements « vraie puis fausse » : une fois qu'une proposition de la chaîne est vraie, toutes celles qui la suivent doivent l'être aussi.
+
+**Étape 2 — Classer les configurations acceptées.**
+Les configurations acceptées sont : que des F ; puis $F,F,F,V$ ; puis $F,F,V,V$ ; puis $F,V,V,V$ ; puis que des V. En effet, aucune V ne peut précéder une F.
+
+**Étape 3 — Compter et vérifier.**
+On obtient $(F,F,F,F)$, $(F,F,F,V)$, $(F,F,V,V)$, $(F,V,V,V)$ et $(V,V,V,V)$, soit $5$ configurations. Par exemple $(V,F,V,V)$ est refusée car $P \Rightarrow Q$ y est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $5$ ».`,
+    r`**Étape 1 — Traduire les déclarations.**
+Notons $a$, $b$, $c$ les valeurs de vérité des déclarations de A, B et C. « B ment » signifie que $b$ est fausse : la déclaration de A équivaut à $\neg b$. De même, B affirme $\neg c$ et C affirme $\neg a \land \neg b$.
+
+**Étape 2 — Résoudre le système.**
+On a $a \equiv \neg b$, $b \equiv \neg c$ et $c \equiv \neg a \land \neg b$. Les deux premières donnent $a \equiv c$. La troisième devient $c \equiv \neg c \land \neg b$, ce qui impose $c$ fausse : sinon $\neg c$ serait fausse. Alors $b \equiv \neg c$ est vraie et $a \equiv \neg b$ est fausse.
+
+**Étape 3 — Vérifier.**
+Avec $a$ fausse, $b$ vraie et $c$ fausse : A dit « B ment » (faux, car $b$ est vraie) ; B dit « C ment » (vrai, car $c$ est fausse) ; C dit « A et B mentent » (faux, car B ne ment pas). Seul B dit la vérité.
+
+> **Conclusion.** L'élève qui dit la vérité est « B ».`,
+  ],
+  "1re-logique-formulaire-s1": [
+    r`**Étape 1 — Nier le quantificateur universel.**
+La négation de « $\forall x \in E,\ P(x)$ » est « $\exists x \in E,\ \neg P(x)$ » : le $\forall$ devient $\exists$.
+
+**Étape 2 — Nier l'inégalité.**
+Ici $P(x)$ est « $x^2+1>0$ ». La négation de « $>0$ » est « $\le 0$ », donc
+$$\neg(\forall x \in \mathbb{R},\ x^2+1>0) \iff \exists x \in \mathbb{R},\ x^2+1 \le 0.$$
+
+**Étape 3 — Éliminer les distracteurs.**
+A garde le bon quantificateur mais nie l'inégalité stricte, ce qui correspondrait à la négation de $x^2+1 \ge 0$. C garde $\forall$. D remplace « $>0$ » par « $\ge 0$ », qui n'est pas sa négation.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\exists x \in \mathbb{R},\ x^2+1\le 0$ ».`,
+    r`**Étape 1 — Relire la définition de l'existence.**
+« $\exists x \in E,\ P(x)$ » signifie « il existe au moins un élément $x$ de $E$ tel que $P(x)$ ».
+
+**Étape 2 — Identifier la méthode de preuve.**
+Pour prouver une telle proposition, il suffit de présenter un élément précis de $E$ et de vérifier qu'il satisfait $P$ : un seul exemple suffit, inutile de tous les trouver.
+
+**Étape 3 — Donner le vocabulaire.**
+L'élément ainsi exhibé s'appelle un témoin. Par exemple, $2$ est un témoin de « $\exists x \in \mathbb{R},\ x^2=4$ ».
+
+> **Conclusion.** L'élément qui prouve l'existence s'appelle un « témoin ».`,
+    r`**Étape 1 — Tester chaque élément de $E$.**
+On calcule le carré de chaque élément de $E=\{-3\,;\,-2\,;\,-1\,;\,0\,;\,1\,;\,2\}$ et on le compare à $4$ : $(-3)^2=9>4$, $(-2)^2=4 \le 4$, $(-1)^2=1 \le 4$, $0^2=0 \le 4$, $1^2=1 \le 4$, $2^2=4 \le 4$.
+
+**Étape 2 — Compter les éléments qui conviennent.**
+Seul $-3$ ne vérifie pas la condition. Les éléments qui la vérifient sont donc $-2$, $-1$, $0$, $1$ et $2$, soit cinq éléments.
+
+**Étape 3 — Vérifier.**
+$E$ contient six éléments et un seul est exclu : $6-1=5$. Le compte est cohérent.
+
+> **Conclusion.** Cinq éléments de $E$ vérifient $x^2 \le 4$ : la réponse est $\boxed{5}$.`,
+    r`**Étape 1 — Traduire la notation $\exists!$.**
+La proposition « $\exists! x \in \mathbb{R},\ x^2=9$ » signifie qu'il existe un réel $x$ vérifiant $x^2=9$ et que ce réel est unique.
+
+**Étape 2 — Résoudre l'équation.**
+$$x^2=9 \iff x=3 \ \text{ou}\ x=-3.$$
+Il y a bien existence, mais deux solutions distinctes : $3$ et $-3$.
+
+**Étape 3 — Conclure sur l'unicité.**
+Comme $3 \neq -3$ et que les deux vérifient $x^2=9$, l'unicité est mise en défaut. La proposition $\exists! x \in \mathbb{R},\ x^2=9$ est donc fausse. Sa négation est d'ailleurs vraie : il existe au moins deux réels de carré $9$.
+
+> **Conclusion.** La proposition est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Nier une existence.**
+La négation de « $\exists x \in \mathbb{R},\ P(x)$ » est « $\forall x \in \mathbb{R},\ \neg P(x)$ », et $\neg(x^2=a)$ s'écrit $x^2 \neq a$.
+
+**Étape 2 — Reconnaître A et D.**
+A applique cette règle avec $a=-1$ : $\neg(\exists x \in \mathbb{R},\ x^2=-1)$ équivaut bien à $\forall x \in \mathbb{R},\ x^2 \neq -1$. D fait de même avec $a=2$. A et D sont vraies.
+
+**Étape 3 — Réfuter B et C.**
+La négation de $\forall x,\ x^2 \ge 0$ est $\exists x,\ x^2<0$ : B, qui garde $\forall$, est fausse. La négation de $x \le 3$ est $x>3$, pas $x<3$ : C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\neg(\exists x \in \mathbb{R},\ x^2=-1)$ équivaut à $\forall x \in \mathbb{R},\ x^2 \neq -1$. » et la proposition D : « $\neg(\exists x \in \mathbb{R},\ x^2=2)$ équivaut à $\forall x \in \mathbb{R},\ x^2 \neq 2$. ».`,
+    r`**Étape 1 — Nier le quantificateur.**
+La négation de « $\exists x \in \mathbb{R},\ P(x)$ » est « $\forall x \in \mathbb{R},\ \neg P(x)$ » : le $\exists$ devient donc $\forall$.
+
+**Étape 2 — Nier l'inégalité.**
+La négation de « $x^2 \le 3x$ » est « $x^2 > 3x$ » : l'inégalité large devient stricte et le sens s'inverse. Ainsi :
+$$\neg(\exists x \in \mathbb{R},\ x^2 \le 3x) \iff \forall x \in \mathbb{R},\ x^2 > 3x.$$
+
+**Étape 3 — Éliminer les distracteurs.**
+A garde $\forall$ mais écrit $\ge$ au lieu de $>$ ; B garde le quantificateur $\exists$ ; D recopie la propriété sans la nier. Seule C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\forall x \in \mathbb{R},\ x^2 > 3x$ ».`,
+    r`**Étape 1 — Résoudre l'équation.**
+$$x^2=6x \iff x^2-6x=0 \iff x(x-6)=0.$$
+Par le produit nul, $x=0$ ou $x=6$.
+
+**Étape 2 — Tenir compte de la condition « non nul ».**
+L'énoncé impose $x \neq 0$ : on écarte donc $x=0$. Il reste l'unique candidat $x=6$.
+
+**Étape 3 — Vérifier existence et unicité.**
+$6 \neq 0$ et $6^2=36=6\times 6$ : $6$ vérifie bien l'équation. C'est le seul réel non nul solution, donc la proposition « il existe un unique réel non nul tel que $x^2=6x$ » est vraie et cet unique réel vaut $6$.
+
+> **Conclusion.** L'unique réel non nul solution est $\boxed{6}$.`,
+    r`**Étape 1 — Mettre le trinôme sous forme canonique.**
+$$x^2+2x+5=(x+1)^2-1+5=(x+1)^2+4.$$
+
+**Étape 2 — Justifier qu'il n'y a pas de solution réelle.**
+Pour tout réel $x$, $(x+1)^2 \ge 0$, donc $(x+1)^2+4 \ge 4>0$. Ainsi $x^2+2x+5$ n'est jamais nul : l'équation $x^2+2x+5=0$ n'a aucune solution réelle.
+
+**Étape 3 — Répondre à la question posée.**
+Tout réel $x$ vérifie $x^2+2x+5 \neq 0$, ce qui réfute la proposition $\exists x \in \mathbb{R},\ x^2+2x+5=0$ (on peut aussi calculer le discriminant $\Delta = 4-20=-16<0$).
+
+> **Conclusion.** La proposition est fausse : la réponse est « non ».`,
+    r`**Étape 1 — Nier les quantificateurs dans le même ordre.**
+On nie de gauche à droite : $\neg(\forall x,\ \ldots)$ donne $\exists x,\ \neg(\ldots)$, puis $\neg(\exists y,\ \ldots)$ donne $\forall y,\ \neg(\ldots)$. On obtient donc $\exists x \in \mathbb{R},\ \forall y \in \mathbb{R},\ \neg(\ldots)$.
+
+**Étape 2 — Nier la comparaison.**
+La négation de « $y > x^2$ » est « $y \le x^2$ ». D'où :
+$$\neg(\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y>x^2) \iff \exists x \in \mathbb{R},\ \forall y \in \mathbb{R},\ y \le x^2.$$
+
+**Étape 3 — Éliminer les distracteurs.**
+B et C n'inversent pas correctement les deux quantificateurs ; D garde les deux $\forall$ et l'inégalité stricte inchangée. Seule A correspond.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\exists x \in \mathbb{R},\ \forall y \in \mathbb{R},\ y \le x^2$ ».`,
+    r`**Étape 1 — Analyser A et B.**
+A : pour un réel $x$ quelconque, $y=x+1$ vérifie $y>x$. A est vraie. B exigerait un réel $y$ supérieur à tous les réels, donc à $y+1$ : impossible. B est fausse.
+
+**Étape 2 — Analyser C et D.**
+C : pour $x$ fixé, $y=-x$ vérifie $x+y=0$. C est vraie. D exigerait un même $y$ tel que $x+y=0$ pour tout $x$ : avec $x=0$ puis $x=1$, on aurait $y=0$ et $y=-1$, contradiction. D est fausse.
+
+**Étape 3 — Conclure.**
+Seules A et C sont vraies : l'ordre des quantificateurs change le sens de la proposition.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ y > x$ » et la proposition C : « $\forall x \in \mathbb{R},\ \exists y \in \mathbb{R},\ x+y = 0$ ».`,
+    r`**Étape 1 — Factoriser par regroupement.**
+$$x^3-3x^2-9x+27=x^2(x-3)-9(x-3)=(x-3)(x^2-9).$$
+
+**Étape 2 — Factoriser complètement.**
+Comme $x^2-9=(x-3)(x+3)$, on obtient
+$$x^3-3x^2-9x+27=(x-3)^2(x+3).$$
+
+**Étape 3 — Compter les solutions distinctes.**
+Un produit est nul si et seulement si l'un de ses facteurs est nul : $x-3=0$ ou $x+3=0$, soit $x=3$ ou $x=-3$. La valeur $3$ est racine double, mais elle ne compte qu'une seule fois comme réel solution. Il y a donc deux réels distincts solutions : $-3$ et $3$.
+
+> **Conclusion.** Il y a deux réels distincts solutions : la réponse est $\boxed{2}$.`,
+    r`**Étape 1 — Traduire « il existe un unique ».**
+La proposition signifie : il existe au moins un $x$ tel que $f(x)=0$, et deux tels réels sont toujours égaux (unicité).
+
+**Étape 2 — Nier existence et unicité.**
+La négation est vraie dans deux cas : soit aucun réel ne vérifie $f(x)=0$, soit il en existe au moins deux (l'unicité tombe). D'où « aucun $x$ ... ou bien au moins deux $x$ ... ».
+
+**Étape 3 — Éliminer les distracteurs.**
+A (« au plus un ») inclut encore le cas d'une solution unique ; B impose exactement deux solutions, trop restrictif ; C n'envisage que l'absence de solution. Seule D couvre les deux cas.
+
+> **Conclusion.** La bonne réponse est la proposition D : « il n'existe aucun réel $x$ tel que $f(x) = 0$, ou bien il existe au moins deux réels $x$ tels que $f(x) = 0$ ».`,
+    r`**Étape 1 — Comprendre ce qu'est un contre-exemple.**
+La proposition est : pour tout réel $x$, si $x^2>4x$, alors $x>4$. Un contre-exemple est un réel $x$ pour lequel l'hypothèse $x^2>4x$ est vraie mais la conclusion $x>4$ est fausse.
+
+**Étape 2 — Tester chaque nombre.**
+$x=5$ : $25>20$ et $5>4$, l'implication est vérifiée. $x=2$ : $4>8$ est faux, l'hypothèse n'est pas remplie. $x=4$ : $16>16$ est faux. $x=-1$ : $(-1)^2=1>-4$ est vrai, mais $-1>4$ est faux.
+
+**Étape 3 — Conclure.**
+Seul $x=-1$ satisfait l'hypothèse sans la conclusion : c'est un contre-exemple, qui réfute la proposition universelle.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x = -1$ ».`,
+    r`**Étape 1 — Nier l'implication quantifiée.**
+La négation de $\forall x,\ (P(x) \Rightarrow Q(x))$ est $\exists x,\ (P(x) \text{ et } \neg Q(x))$. Ici $\neg(x>1)$ est $x \le 1$ : A est vraie.
+
+**Étape 2 — Exhiber un témoin.**
+Pour $x=-2$ : $x^2-1=3>0$ et $-2 \le 1$. Ce témoin prouve B.
+
+**Étape 3 — Réfuter C et D.**
+C est fausse : pour $x=-2$, $x \le 1$ mais $x^2=4>1$. Pour D, $x^2-1=0$ a deux solutions $1$ et $-1$, donc $\exists!$ est fausse et sa négation est vraie, alors que $\forall x,\ x^2-1 \neq 0$ est fausse : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La négation de $\forall x \in \mathbb{R},\ (x^2-1>0 \Rightarrow x>1)$ est $\exists x \in \mathbb{R},\ x^2-1>0 \text{ et } x \le 1$. » et la proposition B : « $\exists x \in \mathbb{R},\ x^2-1>0 \text{ et } x \le 1$ est vraie. ».`,
+    r`**Étape 1 — Traduire la proposition universelle.**
+Pour $m \ge 0$, le trinôme $x^2+mx+4$ a pour coefficient dominant $1>0$. Il est strictement positif pour tout réel $x$ si et seulement si son discriminant est strictement négatif :
+$$\Delta = m^2-4\times 1 \times 4 = m^2-16.$$
+
+**Étape 2 — Résoudre l'inégalité.**
+$\Delta<0 \iff m^2<16 \iff -4<m<4$. Avec $m \ge 0$, la proposition est vraie pour $m \in \{0\,;\,1\,;\,2\,;\,3\}$.
+
+**Étape 3 — Trouver le premier entier qui échoue.**
+Pour $m=4$, $\Delta=0$ et $x^2+4x+4=(x+2)^2$ s'annule en $x=-2$ : la proposition est fausse. Le plus petit entier $m \ge 0$ cherché est donc $4$.
+
+> **Conclusion.** Le plus petit entier $m \ge 0$ qui rend la proposition fausse est $\boxed{4}$.`,
+    r`**Étape 1 — Résoudre l'équation.**
+$$x^2+x=0 \iff x(x+1)=0 \iff x=0 \ \text{ou}\ x=-1.$$
+Il y a deux solutions réelles distinctes.
+
+**Étape 2 — Évaluer la proposition d'origine et sa négation.**
+Comme il y a deux solutions, la proposition « $\exists! x \in \mathbb{R},\ x^2+x=0$ » (existence et unicité) est fausse. Sa négation est donc vraie. Or la proposition « $\forall x \in \mathbb{R},\ x^2+x \neq 0$ » est fausse, puisque $x=0$ donne $0^2+0=0$.
+
+**Étape 3 — Conclure.**
+La négation correcte de l'unicité est « aucun réel ou bien au moins deux réels vérifient $x^2+x=0$ ». La formulation proposée dans l'énoncé n'est donc pas la négation : l'affirmation est fausse.
+
+> **Conclusion.** Cette négation est incorrecte : la réponse est « faux ».`,
+    r`**Étape 1 — Traiter le cas où le coefficient dominant s'annule.**
+Si $m=0$, l'équation devient $2x+1=0$, de solution unique $x=-\dfrac{1}{2}$. Donc $m=0$ convient.
+
+**Étape 2 — Traiter le cas $m \neq 0$.**
+L'équation est alors du second degré. Elle admet une unique solution réelle si et seulement si son discriminant est nul :
+$$\Delta = 2^2-4\times m \times 1 = 4-4m = 0 \iff m=1.$$
+Pour $m=1$, l'équation est $(x+1)^2=0$, d'unique solution $x=-1$. Donc $m=1$ convient.
+
+**Étape 3 — Conclure sur la somme.**
+Les seules valeurs de $m$ qui conviennent sont $0$ et $1$ : $S=\{0\,;\,1\}$. Leur somme vaut $0+1=1$.
+
+> **Conclusion.** La somme des éléments de $S$ vaut $\boxed{1}$.`,
+    r`**Étape 1 — Analyser A et B.**
+A : $\exists!$ contient l'existence, donc A est vraie. B : $\neg(\exists x,\ P(x))$ est $\forall x,\ \neg P(x)$, donc B, qui écrit $\forall x \in \mathbb{R},\ f(x) \neq 0$, est vraie.
+
+**Étape 2 — Réfuter C.**
+C est fausse : un seul réel vérifiant $f(x)=2$ n'impose pas $f(x)=2$ pour tout $x$.
+
+**Étape 3 — Vérifier D.**
+D traduit exactement $\exists!$ (existence d'un zéro et unicité) : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\exists! x \in \mathbb{R},\ f(x) = 0$ implique $\exists x \in \mathbb{R},\ f(x) = 0$. », la proposition B : « La négation de $\exists x \in \mathbb{R},\ f(x) = 0$ est $\forall x \in \mathbb{R},\ f(x) \neq 0$. » et la proposition D : « $\exists! x \in \mathbb{R},\ f(x)=0$ équivaut à : $\exists x \in \mathbb{R},\ f(x)=0$ et, pour tous réels $y$ et $z$, si $f(y)=0$ et $f(z)=0$, alors $y=z$. ».`,
+    r`**Étape 1 — Étudier $f$.**
+On complète le carré : $f(x)=x^2-4x+3=(x-2)^2-1$. Comme $(x-2)^2 \ge 0$, on a $f(x) \ge -1$ pour tout réel $x$, avec égalité si et seulement si $x=2$. Donc A est vraie et D est vraie (l'unique réel vérifiant $f(x)=-1$ est $2$).
+
+**Étape 2 — Réfuter B.**
+$f(x)=3 \iff x^2-4x=0 \iff x(x-4)=0 \iff x=0$ ou $x=4$. Il y a deux solutions distinctes : B est fausse.
+
+**Étape 3 — Vérifier C.**
+La négation de $\exists x,\ f(x)<0$ est $\forall x,\ \neg(f(x)<0)$, soit $\forall x,\ f(x) \ge 0$. L'équivalence annoncée est correcte : C est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\forall x \in \mathbb{R},\ f(x) \ge -1$ », la proposition C : « La négation de $\exists x \in \mathbb{R},\ f(x) < 0$ est $\forall x \in \mathbb{R},\ f(x) \ge 0$. » et la proposition D : « $\exists! x \in \mathbb{R},\ f(x) = -1$ ».`,
+    r`**Étape 1 — Traduire la proposition par une condition sur le discriminant.**
+Le trinôme $x^2+mx+m+3$ a pour coefficient dominant $1>0$. Il est strictement positif pour tout réel $x$ si et seulement si
+$$\Delta = m^2-4(m+3)=m^2-4m-12<0.$$
+
+**Étape 2 — Résoudre l'inéquation.**
+On factorise : $m^2-4m-12=(m-6)(m+2)$. Le produit est négatif si et seulement si $-2<m<6$.
+
+**Étape 3 — Compter les entiers de l'ensemble proposé.**
+Parmi $\{-5\,;\,\ldots\,;\,5\}$, les entiers strictement compris entre $-2$ et $6$ sont $-1$, $0$, $1$, $2$, $3$, $4$ et $5$, soit $7$ entiers. Pour $m=-2$, $\Delta=0$ et le trinôme $(x-1)^2$ s'annule, donc la proposition est fausse.
+
+> **Conclusion.** Il y a sept entiers qui conviennent : la réponse est $\boxed{7}$.`,
+  ],
+  "1re-logique-formulaire-s2": [
+    r`**Étape 1 — Rappeler la règle de vérité.**
+Une implication $P \Rightarrow Q$ n'est fausse que lorsqu'on a à la fois $P$ vraie et $Q$ fausse. Dans les trois autres cas, elle est vraie.
+
+**Étape 2 — Traduire avec le « ou ».**
+En effet, $P \Rightarrow Q$ équivaut à $(\neg P) \lor Q$ : si $P$ est fausse, $(\neg P) \lor Q$ est vraie ; si $P$ est vraie, il faut que $Q$ le soit aussi.
+
+**Étape 3 — Éliminer les autres propositions.**
+A, B et D décrivent des situations où l'implication est vraie : A et B parce que $P$ est fausse, D parce que $Q$ est vraie. Seule C donne une implication fausse.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $P$ est vraie et $Q$ est fausse ».`,
+    r`**Étape 1 — Identifier les transformations.**
+À partir de $P \Rightarrow Q$, on échange $P$ et $Q$ puis on nie les deux propositions : on obtient $(\neg Q) \Rightarrow (\neg P)$.
+
+**Étape 2 — Reconnaître la contraposée.**
+Cette implication s'appelle la contraposée de $P \Rightarrow Q$. Elle a toujours la même valeur de vérité que l'implication de départ.
+
+**Étape 3 — Écarter les autres noms.**
+La réciproque est $Q \Rightarrow P$ et l'inverse est $(\neg P) \Rightarrow (\neg Q)$ : ni l'une ni l'autre n'échange et ne nie simultanément les deux propositions.
+
+> **Conclusion.** Cette proposition est la « contraposée » de $P \Rightarrow Q$.`,
+    r`**Étape 1 — Dresser les quatre cas.**
+Les couples de valeurs de vérité pour $(P\,;\,Q)$ sont : (vrai ; vrai), (vrai ; faux), (faux ; vrai) et (faux ; faux).
+
+**Étape 2 — Évaluer l'implication.**
+L'implication $P \Rightarrow Q$ est fausse uniquement quand $P$ est vraie et $Q$ fausse, c'est-à-dire pour le couple (vrai ; faux). Elle est donc vraie pour les trois autres couples.
+
+**Étape 3 — Vérifier avec $(\neg P) \lor Q$.**
+Pour (vrai ; vrai), $Q$ est vraie. Pour (faux ; vrai) et (faux ; faux), $\neg P$ est vraie. On retrouve bien trois cas favorables sur quatre.
+
+> **Conclusion.** Le nombre de combinaisons qui rendent l'implication vraie est $\boxed{3}$.`,
+    r`**Étape 1 — Traduire l'implication.**
+$P \Rightarrow Q$ équivaut à $(\neg P) \lor Q$ : c'est la proposition A.
+
+**Étape 2 — Utiliser la contraposée.**
+La contraposée de $P \Rightarrow Q$ est $(\neg Q) \Rightarrow (\neg P)$, et une implication est toujours équivalente à sa contraposée : c'est la proposition B.
+
+**Étape 3 — Écarter C et D.**
+C est l'inverse de l'implication : elle n'est pas équivalente en général. D est au contraire la négation de $P \Rightarrow Q$, car $\neg(P \Rightarrow Q)$ équivaut à $P \land (\neg Q)$ : elle est vraie exactement quand l'implication est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(\neg P) \lor Q$ » et la proposition B : « $(\neg Q) \Rightarrow (\neg P)$ ».`,
+    r`**Étape 1 — Rappeler le vocabulaire.**
+Lorsque $P \Rightarrow Q$ est vraie, $P$ suffit à obtenir $Q$ : $P$ est une condition suffisante de $Q$. Autrement dit, $Q$ est une condition nécessaire de $P$ : sans $Q$, on ne peut pas avoir $P$.
+
+**Étape 2 — Identifier la bonne formulation.**
+La proposition C, « $Q$ est une condition nécessaire de $P$ », est exactement cette traduction.
+
+**Étape 3 — Éliminer les distracteurs.**
+A et B échangent les rôles : dans $P \Rightarrow Q$, $P$ est suffisante (et non nécessaire) pour $Q$, tandis que $Q$ est nécessaire (et non suffisante) pour $P$. D traduit l'implication réciproque $Q \Rightarrow P$, qui n'est pas supposée vraie.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $Q$ est une condition nécessaire de $P$ ».`,
+    r`**Étape 1 — Nier à l'aide de $(\neg P) \lor Q$.**
+On sait que $P \Rightarrow Q$ équivaut à $(\neg P) \lor Q$. La négation de « $A$ ou $B$ » est « non $A$ et non $B$ ». Ici, cela donne $\neg(\neg P) \land (\neg Q)$, c'est-à-dire $P \land (\neg Q)$.
+
+**Étape 2 — Retrouver le résultat par le sens.**
+L'implication est fausse exactement lorsque $P$ est vraie et $Q$ fausse : sa négation est donc vraie exactement dans ce cas, ce qui est la proposition B.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est l'inverse de l'implication, qui n'est pas sa négation. C est fausse dès que $P$ est vraie. D est équivalente à l'implication elle-même, donc ce n'est pas sa négation.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $P \land (\neg Q)$ ».`,
+    r`**Étape 1 — Réfuter A par un contre-exemple.**
+Pour $x = -2$, on a $x^2 = 4 > 1$, mais $-2 \le 1$ : l'implication A est fausse.
+
+**Étape 2 — Vérifier B et C.**
+Pour B : si $x \neq -2$, l'hypothèse est fausse et l'implication est vraie ; si $x = -2$, alors $x^2 = 4$. Donc B est vraie pour tout réel $x$. C repose sur l'équivalence de référence $x^2 \ge 1 \iff (x \ge 1 \text{ ou } x \le -1)$ : elle est vraie.
+
+**Étape 3 — Vérifier D.**
+L'équivalence $x^2 = x \iff (x = 0 \text{ ou } x = 1)$ est vraie pour tout réel $x$, donc l'implication D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $x = -2 \Rightarrow x^2 = 4$ », la proposition C : « $x^2 \ge 1 \Rightarrow (x \ge 1 \text{ ou } x \le -1)$ » et la proposition D : « $x^2 = x \Rightarrow (x = 0 \text{ ou } x = 1)$ ».`,
+    r`**Étape 1 — Comprendre ce qu'est un contre-exemple.**
+Pour réfuter $\forall x \in \mathbb{R},\; (P(x) \Rightarrow Q(x))$, il faut exhiber un réel $x_0$ tel que $P(x_0)$ soit vraie et $Q(x_0)$ fausse.
+
+**Étape 2 — Résoudre $x^2 = 9$.**
+L'équivalence de référence $x^2 = 9 \iff (x = 3 \text{ ou } x = -3)$ donne deux candidats : $3$ et $-3$.
+
+**Étape 3 — Tester la condition $x < 3$.**
+Pour $x = 3$, on a $x \ge 3$ : la conclusion n'est pas contredite. Pour $x = -3$, on a $x^2 = (-3)^2 = 9 \ge 9$ (hypothèse vraie) et $-3 < 3$ (conclusion fausse). Le réel $-3$ est donc un contre-exemple.
+
+> **Conclusion.** Le réel à choisir est $\boxed{-3}$.`,
+    r`**Étape 1 — Chercher un contre-exemple.**
+Pour $x = -3$, on a $x^2 = 9$ (hypothèse vraie) mais $x \neq 3$ (conclusion fausse) : la proposition est fausse, A est fausse et D est vraie.
+
+**Étape 2 — Étudier la réciproque.**
+La réciproque « si $x = 3$, alors $x^2 = 9$ » est vraie, car $3^2 = 9$. Donc B est fausse.
+
+**Étape 3 — Étudier la contraposée.**
+La contraposée « si $x \neq 3$, alors $x^2 \neq 9$ » est fausse, car $x = -3$ donne $x \neq 3$ et $x^2 = 9$. Donc C est fausse : comme prévu, l'implication et sa contraposée sont toutes deux fausses.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Elle admet $x = -3$ comme contre-exemple. ».`,
+    r`**Étape 1 — Justifier A et C.**
+$P \Rightarrow Q$ et sa contraposée $(\neg Q) \Rightarrow (\neg P)$ sont équivalentes : A est vraie. Si l'une est fausse, l'autre aussi : C est vraie.
+
+**Étape 2 — Réciproque et inverse.**
+L'inverse $(\neg P) \Rightarrow (\neg Q)$ est la contraposée de la réciproque $Q \Rightarrow P$ : réciproque et inverse sont donc équivalentes. B est vraie.
+
+**Étape 3 — Réfuter D.**
+« Si $x = 2$, alors $x^2 = 4$ » est vraie, mais sa réciproque est fausse pour $x = -2$ : on a $(-2)^2 = 4$ et $-2 \neq 2$. D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Une implication et sa contraposée ont toujours la même valeur de vérité. », la proposition B : « La réciproque et l'inverse d'une même implication ont toujours la même valeur de vérité. » et la proposition C : « Si $P \Rightarrow Q$ est fausse, alors sa contraposée est fausse. ».`,
+    r`**Étape 1 — Caractériser les contre-exemples.**
+Un entier $x$ réfute la proposition si l'hypothèse $x^2 \ge 1$ est vraie et si la conclusion $x \ge 1$ est fausse, c'est-à-dire si $x^2 \ge 1$ et $x < 1$.
+
+**Étape 2 — Résoudre $x^2 \ge 1$.**
+D'après l'équivalence de référence, $x^2 \ge 1 \iff (x \ge 1 \text{ ou } x \le -1)$. Combiné avec $x < 1$, cela impose $x \le -1$.
+
+**Étape 3 — Compter dans $[-3\,;\,3]$.**
+Les entiers de $[-3\,;\,3]$ vérifiant $x \le -1$ sont $-3$, $-2$ et $-1$. Les entiers $0$, $1$, $2$, $3$ ne conviennent pas : pour $0$, l'hypothèse $x^2 \ge 1$ est fausse ; pour $1$, $2$, $3$, la conclusion $x \ge 1$ est vraie. Il y a donc trois contre-exemples.
+
+> **Conclusion.** Le nombre d'entiers qui réfutent la proposition est $\boxed{3}$.`,
+    r`**Étape 1 — Identifier l'implication.**
+On a l'implication $P \Rightarrow Q$ avec $P$ : « $n$ est divisible par $4$ » et $Q$ : « $n$ est pair ».
+
+**Étape 2 — Reconnaître la condition nécessaire.**
+Quand $P \Rightarrow Q$ est vraie, $Q$ est une condition nécessaire de $P$ : pour que $P$ soit vraie, il faut que $Q$ le soit. La phrase « pour que $n$ soit divisible par $4$, il faut que $n$ soit pair » traduit donc bien l'implication.
+
+**Étape 3 — Exclure « suffit ».**
+« Pour que $n$ soit divisible par $4$, il suffit que $n$ soit pair » signifierait que tout entier pair est divisible par $4$. C'est faux : $n = 2$ est pair mais $2$ n'est pas divisible par $4$.
+
+> **Conclusion.** Le mot correct est « faut » : pour que $n$ soit divisible par $4$, il faut que $n$ soit pair.`,
+    r`**Étape 1 — Exploiter la fausseté de $(\neg P) \Rightarrow Q$.**
+Une implication n'est fausse que si son hypothèse est vraie et sa conclusion fausse. Donc $\neg P$ est vraie et $Q$ est fausse, ce qui donne $P$ fausse et $Q$ fausse.
+
+**Étape 2 — Évaluer A, B et C.**
+A est fausse puisque $P$ est fausse. B : $P \Rightarrow Q$ est l'implication (faux $\Rightarrow$ faux), qui est vraie ; B est donc fausse. C : $Q \Rightarrow P$ est aussi (faux $\Rightarrow$ faux), donc vraie ; C est fausse.
+
+**Étape 3 — Conclure pour D.**
+$P \land Q$ est la conjonction de deux propositions fausses : elle est fausse. D est donc vraie.
+
+> **Conclusion.** La bonne réponse est la proposition D : « La proposition $P \land Q$ est fausse. ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A est l'équivalence de référence $x^2 \ge 1 \iff (x \ge 1 \text{ ou } x \le -1)$. Pour B : $x^2 < 4 \iff x^2 - 4 < 0 \iff (x-2)(x+2) < 0$, ce qui équivaut à $-2 < x < 2$.
+
+**Étape 2 — Réfuter C.**
+$x^2 = 2x \iff x^2 - 2x = 0 \iff x(x - 2) = 0 \iff (x = 0 \text{ ou } x = 2)$. La valeur $x = 0$ est oubliée dans C : l'équivalence est fausse.
+
+**Étape 3 — Vérifier D.**
+$\lvert x - 1 \rvert \le 2 \iff -2 \le x - 1 \le 2 \iff -1 \le x \le 3$ en ajoutant $1$ à chaque membre. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $x^2 \ge 1 \iff (x \ge 1 \text{ ou } x \le -1)$ », la proposition B : « $x^2 < 4 \iff (-2 < x < 2)$ » et la proposition D : « $\lvert x - 1 \rvert \le 2 \iff (-1 \le x \le 3)$ ».`,
+    r`**Étape 1 — Traduire la réfutation.**
+Un entier $n$ réfute l'implication si « $n$ est multiple de $3$ » est vrai et « $n$ est multiple de $6$ » est faux : $n$ est multiple de $3$ sans être multiple de $6$.
+
+**Étape 2 — Compter ces entiers.**
+De $1$ à $60$, il y a $60 \div 3 = 20$ multiples de $3$ et $60 \div 6 = 10$ multiples de $6$. Les multiples de $6$ sont aussi multiples de $3$, donc les contre-exemples sont les autres multiples de $3$ : il y en a $20 - 10 = 10$.
+
+**Étape 3 — Vérifier par la liste.**
+Ce sont $3$, $9$, $15$, $21$, $27$, $33$, $39$, $45$, $51$ et $57$ : leur quotient par $3$ est impair, donc aucun n'est divisible par $6$. On compte bien $10$ entiers.
+
+> **Conclusion.** Le nombre d'entiers qui réfutent l'implication est $\boxed{10}$.`,
+    r`**Étape 1 — Nier le quantificateur.**
+La négation de « pour tout réel $x$ » est « il existe un réel $x$ » : A et D, qui gardent « pour tout », sont éliminées.
+
+**Étape 2 — Nier l'implication.**
+La négation de $A \Rightarrow B$ est $A \land (\neg B)$. Ici, l'hypothèse $x^2 \ge 1$ reste vraie, et l'on nie la conclusion $(x \ge 1 \text{ ou } x \le -1)$.
+
+**Étape 3 — Nier la disjonction.**
+$\neg(x \ge 1 \text{ ou } x \le -1)$ équivaut à $x < 1$ et $x > -1$, c'est-à-dire $-1 < x < 1$. La négation est donc : il existe un réel $x$ tel que $x^2 \ge 1$ et $-1 < x < 1$, ce qui est la proposition B. C nie l'hypothèse au lieu de la conserver.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Il existe un réel $x$ tel que $x^2 \ge 1$ et $-1 < x < 1$ ».`,
+    r`**Étape 1 — Traduire la règle.**
+Pour une carte, posons $P$ : « la face cachée est une voyelle » et $Q$ : « la face cachée est un nombre pair ». La règle est $P \Rightarrow Q$, fausse seulement si $P$ est vraie et $Q$ fausse.
+
+**Étape 2 — Examiner A et 3.**
+La carte A montre une voyelle : l'autre face doit être un nombre pair, sinon la règle est réfutée. La carte 3 montre un nombre impair : par contraposée, si l'autre face était une voyelle, la règle serait fausse ; il faut la retourner.
+
+**Étape 3 — Écarter B et 2.**
+La carte B montre une consonne : $P$ est fausse, donc l'implication est vraie quelle que soit l'autre face. La carte 2 montre un nombre pair : $Q$ est vraie, donc l'implication est vraie. Ces deux cartes ne peuvent pas réfuter la règle.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La carte A » et la proposition D : « La carte 3 ».`,
+    r`**Étape 1 — Résoudre l'inéquation $x^2 - 4x + 3 \le 0$.**
+On factorise : $x^2 - 4x + 3 = (x-1)(x-3)$. Ce trinôme s'annule en $1$ et $3$ et est négatif ou nul entre ses racines, donc $x^2 - 4x + 3 \le 0 \iff 1 \le x \le 3$.
+
+**Étape 2 — Traduire la condition sur $k$.**
+L'implication $I$ est vraie pour tout réel $x$ si et seulement si tout réel de l'intervalle $[1\,;\,3]$ vérifie $x \le k$. Or $x$ peut prendre la valeur $3$ (pour $x = 3$), donc il faut $k \ge 3$.
+
+**Étape 3 — Vérifier la minimalité.**
+Si $k = 3$, tout $x \in [1\,;\,3]$ vérifie $x \le 3$ : $I$ est vraie. Si $k < 3$, pour $x = 3$ on a $x^2 - 4x + 3 = 0 \le 0$ mais $3 > k$ : $I$ est fausse. Le plus petit $k$ possible est donc $3$.
+
+> **Conclusion.** Le plus petit réel $k$ tel que l'implication soit vraie est $\boxed{3}$.`,
+    r`**Étape 1 — Résoudre l'inéquation.**
+$x^2 + 2x - 3 = (x - 1)(x + 3)$ est positif ou nul à l'extérieur des racines $-3$ et $1$ : $x^2 + 2x - 3 \ge 0 \iff (x \le -3 \text{ ou } x \ge 1)$.
+
+**Étape 2 — Caractériser les contre-exemples.**
+Un réel $x$ réfute $Q$ si $x^2 + 2x - 3 \ge 0$ et $x < 1$. Or $(x \le -3 \text{ ou } x \ge 1)$ et $x < 1$ équivaut à $x \le -3$.
+
+**Étape 3 — Compter dans $[-6\,;\,4]$.**
+Les entiers de $[-6\,;\,4]$ tels que $x \le -3$ sont $-6$, $-5$, $-4$ et $-3$. Pour chacun, $x^2 + 2x - 3$ vaut $21$, $12$, $5$ puis $0$ : l'hypothèse est vraie et $x < 1$. Les entiers $0$ à $4$ ne réfutent pas $Q$. Il y a donc $4$ contre-exemples.
+
+> **Conclusion.** Le nombre d'entiers de $[-6\,;\,4]$ qui réfutent la proposition $Q$ est $\boxed{4}$.`,
+    r`**Étape 1 — Traduire l'équivalence.**
+L'équivalence signifie que les seules solutions de $x^2 + bx + c = 0$ sont $2$ et $-5$.
+
+**Étape 2 — Factoriser le trinôme.**
+Le trinôme unitaire qui s'annule en $2$ et en $-5$ est $(x - 2)(x + 5)$. En développant :
+$$(x - 2)(x + 5) = x^2 + 5x - 2x - 10 = x^2 + 3x - 10.$$
+On lit donc $b = 3$ et $c = -10$.
+
+**Étape 3 — Vérifier et écarter les autres couples.**
+Avec $b = 3$ et $c = -10$, $x^2 + 3x - 10 = (x-2)(x+5)$ s'annule exactement pour $x = 2$ ou $x = -5$. B et D donnent $x^2 - 3x - 10 = (x-5)(x+2)$, de racines $5$ et $-2$ : faux. C donne $c = 10$ au lieu de $-10$ : faux.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $(b\,;\,c) = (3\,;\,-10)$ ».`,
+  ],
+  "1re-logique-formulaire-s3": [
+    r`**Étape 1 — Identifier le statut de la lettre.**
+L'égalité $(x+1)^2 = x^2 + 2x + 1$ est vraie pour tout réel $x$ : c'est une identité. La lettre $x$ n'est pas à déterminer, elle parcourt l'ensemble $\mathbb{R}$. C'est donc une variable.
+
+**Étape 2 — Écarter les autres statuts.**
+Une inconnue serait la valeur particulière à trouver pour qu'une équation soit vraie : A est faux. Un paramètre serait un réel fixé mais non précisé : C est faux. Enfin, en développant, le membre de gauche vaut $x^2 + 2x + 1$, qui dépend bien de $x$ : D est faux.
+
+**Étape 3 — Conclure.**
+Le statut de $x$ est celui d'une variable.
+
+> **Conclusion.** La bonne réponse est la proposition B : « C'est une variable, car elle parcourt l'ensemble des réels. »`,
+    r`**Étape 1 — Regrouper les termes en $x$.**
+On résout dans $\mathbb{R}$ l'équation $5x - 3 = 2x + 12$. En retranchant $2x$ aux deux membres puis en ajoutant $3$ :
+$$5x - 2x = 12 + 3.$$
+
+**Étape 2 — Isoler l'inconnue.**
+On obtient $3x = 15$, donc, en divisant par $3$ :
+$$x = \dfrac{15}{3} = 5.$$
+
+**Étape 3 — Vérifier.**
+Pour $x = 5$ : $5 \times 5 - 3 = 25 - 3 = 22$ et $2 \times 5 + 12 = 10 + 12 = 22$. L'égalité est vraie. La lettre $x$ est une inconnue : sa valeur est imposée par l'équation, contrairement à une variable.
+
+> **Conclusion.** La valeur qui vérifie l'égalité est $\boxed{5}$.`,
+    r`**Étape 1 — Comprendre ce qu'est un contre-exemple.**
+Pour réfuter une affirmation universelle « pour tout réel $x$, $P(x)$ », il suffit de trouver un réel $x$ pour lequel $P(x)$ est fausse. Il n'est pas nécessaire de tester toutes les valeurs.
+
+**Étape 2 — Tester chaque valeur proposée.**
+Pour $x = 2$ : $x^2 = 4 \ge 2$, A ne réfute pas. Pour $x = 0$ : $x^2 = 0 \ge 0$, B ne réfute pas. Pour $x = -1$ : $x^2 = 1 \ge -1$, C ne réfute pas. Pour $x = \dfrac{1}{2}$ : $x^2 = \dfrac{1}{4}$, or $\dfrac{1}{4} < \dfrac{1}{2}$, donc D réfute l'affirmation.
+
+**Étape 3 — Conclure.**
+La valeur $\dfrac{1}{2}$ fournit un contre-exemple : l'affirmation est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Schématiser la situation.**
+On veut prouver l'implication $P \Rightarrow Q$, où $P$ est « $n^2$ est impair » et $Q$ est « $n$ est impair ». La méthode utilisée suppose $\neg Q$ (« $n$ est pair ») et démontre $\neg P$ (« $n^2$ est pair »).
+
+**Étape 2 — Identifier la règle.**
+Prouver $P \Rightarrow Q$ en supposant $\neg Q$ pour établir $\neg P$ repose sur l'équivalence $(P \Rightarrow Q) \Leftrightarrow (\neg Q \Rightarrow \neg P)$ : c'est le raisonnement par contraposée. Ce n'est pas un raisonnement par l'absurde, car on ne cherche aucune contradiction : on établit directement $\neg P$. Le calcul de $n^2$ pair lorsque $n$ est pair est, lui, une démonstration directe.
+
+**Étape 3 — Conclure.**
+La méthode porte le nom de contraposée.
+
+> **Conclusion.** La méthode utilisée est la contraposée : la réponse attendue est « contraposée ».`,
+    r`**Étape 1 — Développer pour reconnaître une identité.**
+Pour A : $(x+2)^2 = x^2 + 4x + 4$ par l'identité remarquable $(a+b)^2 = a^2 + 2ab + b^2$ avec $a = x$ et $b = 2$. A est vraie pour tout réel $x$ : c'est une identité.
+Pour C : $(2x-3)(2x+3) = (2x)^2 - 3^2 = 4x^2 - 9$, vraie pour tout réel $x$ : c'est aussi une identité.
+
+**Étape 2 — Reconnaître des équations.**
+B s'écrit $x^2 - 9 = 0$, soit $x = 3$ ou $x = -3$ : l'égalité n'est vraie que pour deux valeurs, c'est une équation. D donne $x + 1 = 2x$, soit $x = 1$ : c'est également une équation.
+
+**Étape 3 — Conclure.**
+Seules A et C sont des identités.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(x+2)^2 = x^2 + 4x + 4$ » et la proposition C : « $(2x-3)(2x+3) = 4x^2 - 9$ ».`,
+    r`**Étape 1 — Analyser la proposition à démontrer.**
+Il s'agit de la proposition universelle : pour tout entier $n$, si $n^2$ est pair alors $n$ est pair. Elle s'écrit : pour tout entier $n$, $P(n) \Rightarrow Q(n)$, avec $P(n)$ : « $n^2$ est pair » et $Q(n)$ : « $n$ est pair ».
+
+**Étape 2 — Nier la proposition.**
+Le raisonnement par l'absurde consiste à supposer que la proposition est fausse, c'est-à-dire que sa négation est vraie. La négation de « pour tout $n$, $P(n) \Rightarrow Q(n)$ » est « il existe un entier $n$ tel que $P(n)$ et $\neg Q(n)$ ». On suppose donc qu'il existe un entier $n$ tel que $n^2$ est pair et $n$ est impair.
+
+**Étape 3 — Éliminer les autres hypothèses.**
+A oublie que $n^2$ est pair ; B nie $P$ ; D affirme la conclusion. Seule C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $n^2$ est pair et $n$ est impair. »`,
+    r`**Étape 1 — Rappeler les trois statuts possibles.**
+Une inconnue est une lettre dont on cherche la valeur pour résoudre une équation ; une variable parcourt un ensemble dans une identité ou une propriété universelle ; un paramètre est un réel fixé mais non précisé.
+
+**Étape 2 — Appliquer à l'énoncé.**
+Ici, $m$ est introduit par « Soit $m$ un réel fixé » : sa valeur ne change pas pendant le raisonnement, mais elle n'est pas précisée. C'est $x$ qui est l'inconnue de l'équation $x^2 + x + m = 0$. La lettre $m$ est donc un paramètre.
+
+**Étape 3 — Écarter les autres propositions.**
+B confond $m$ avec l'inconnue $x$ ; C confond $m$ avec une variable ; D est faux car rien n'impose $m = 0$. Seule A est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « C'est un paramètre : sa valeur est fixée mais non précisée, et on discute souvent selon ses valeurs. »`,
+    r`**Étape 1 — Traduire l'hypothèse.**
+Soit $n$ un entier impair. Il s'écrit $n = 2k + 1$ avec $k \in \mathbb{Z}$. On choisit ainsi le cas « impair » d'une disjonction de cas sur la parité des entiers (pair ou impair).
+
+**Étape 2 — Développer le carré.**
+$$n^2 = (2k+1)^2 = 4k^2 + 4k + 1 = 4(k^2 + k) + 1.$$
+En posant $q = k^2 + k$, l'entier $q$ vérifie $n^2 = 4q + 1$.
+
+**Étape 3 — Lire la division euclidienne.**
+L'écriture $n^2 = 4q + 1$ avec $0 \le 1 < 4$ est la division euclidienne de $n^2$ par $4$. Le reste est donc $1$. On vérifie par exemple avec $n = 3$ : $n^2 = 9 = 4 \times 2 + 1$.
+
+> **Conclusion.** Le reste de la division euclidienne de $n^2$ par $4$ est $\boxed{1}$.`,
+    r`**Étape 1 — Mettre le trinôme sous forme canonique.**
+Pour tout réel $x$,
+$$x^2 + x + m = \left(x + \dfrac{1}{2}\right)^2 - \dfrac{1}{4} + m.$$
+
+**Étape 2 — Analyser le signe.**
+Le carré $\left(x + \dfrac{1}{2}\right)^2$ est toujours positif ou nul, et il s'annule pour $x = -\dfrac{1}{2}$. Donc, pour tout réel $x$, $x^2 + x + m \ge m - \dfrac{1}{4}$, avec égalité en $x = -\dfrac{1}{2}$.
+
+**Étape 3 — Conclure.**
+L'inégalité $x^2 + x + m \ge 0$ est vraie pour tout réel $x$ si et seulement si $m - \dfrac{1}{4} \ge 0$, c'est-à-dire $m \ge \dfrac{1}{4}$. Le plus petit réel $m$ possible est donc $\dfrac{1}{4} = 0.25$. Pour $m = \dfrac{1}{4}$, le trinôme vaut $\left(x + \dfrac{1}{2}\right)^2 \ge 0$.
+
+> **Conclusion.** Le plus petit réel $m$ est $\boxed{0.25}$.`,
+    r`**Étape 1 — Exploiter $p^2 = 2q^2$.**
+Comme $p^2 = 2q^2$, l'entier $p^2$ est pair. Le carré d'un entier impair étant impair, $p$ est pair.
+
+**Étape 2 — En déduire que $q$ est pair.**
+Il existe un entier $p'$ tel que $p = 2p'$. Alors $p^2 = 4p'^2$, et l'égalité $p^2 = 2q^2$ donne $4p'^2 = 2q^2$, soit $q^2 = 2p'^2$. Ainsi $q^2$ est pair, donc $q$ est pair par le même argument.
+
+**Étape 3 — Constater la contradiction.**
+$p$ et $q$ sont tous deux pairs, donc divisibles par $2$ : leur plus grand diviseur commun est au moins $2$, ce qui contredit $\mathrm{pgcd}(p,q) = 1$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $p$ est pair, donc $q$ est pair, ce qui contredit $\mathrm{pgcd}(p,q) = 1$. »`,
+    r`**Étape 1 — Comprendre la notion de témoin.**
+Pour prouver une affirmation d'existence, il suffit d'exhiber un exemple, appelé témoin, qui vérifie les conditions. Il faut ici deux irrationnels dont la somme est un entier strictement positif.
+
+**Étape 2 — Tester les couples proposés.**
+A : $\sqrt{2} + \sqrt{3}$ n'est pas entier. B : $\sqrt{2}$ est irrationnel ; si $2 - \sqrt{2}$ était rationnel, alors $\sqrt{2} = 2 - (2-\sqrt{2})$ le serait aussi, absurde. Leur somme vaut $2$ : B convient. C : $0$ est rationnel, donc C ne convient pas. D : $\sqrt{3}$ et $4-\sqrt{3}$ sont irrationnels (même raisonnement) et leur somme vaut $4$ : D convient.
+
+**Étape 3 — Conclure.**
+Bilan : seuls B et D conviennent.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $\left(\sqrt{2}\,;\,2-\sqrt{2}\right)$ » et la proposition D : « $\left(\sqrt{3}\,;\,4-\sqrt{3}\right)$ ».`,
+    r`**Étape 1 — Faire apparaître le début d'un carré.**
+On sait que $(x+2)^2 = x^2 + 4x + 4$. L'expression $x^2 + 4x + 5$ contient donc le début du développement de $(x+2)^2$ :
+$$x^2 + 4x + 5 = (x^2 + 4x + 4) + 1 = (x+2)^2 + 1.$$
+
+**Étape 2 — Vérifier l'identité.**
+En développant : $(x+2)^2 + 1 = x^2 + 4x + 4 + 1 = x^2 + 4x + 5$. L'égalité est vraie pour tout réel $x$ : c'est une identité, avec $a = 2$ et $b = 1$.
+
+**Étape 3 — Interpréter.**
+Cette écriture montre que $x^2 + 4x + 5 = (x+2)^2 + 1 \ge 1 > 0$ pour tout réel $x$.
+
+> **Conclusion.** L'expression obtenue est $\boxed{(x+2)^2+1}$.`,
+    r`**Étape 1 — Procéder par disjonction de cas.**
+On partage $\mathbb{R}$ en trois intervalles selon la position de $x$ par rapport à $-3$ et $2$.
+
+**Étape 2 — Calculer $f(x)$ sur chaque intervalle.**
+Si $x \le -3$ : $f(x) = (2 - x) + (-3 - x) = -1 - 2x \ge 5$, car $x \le -3$ donne $-2x \ge 6$ ; l'égalité a lieu en $x = -3$.
+Si $-3 \le x \le 2$ : $f(x) = (2 - x) + (x + 3) = 5$.
+Si $x \ge 2$ : $f(x) = (x - 2) + (x + 3) = 2x + 1 \ge 5$, avec égalité en $x = 2$.
+
+**Étape 3 — Conclure.**
+Le minimum de $f$ vaut $5$ et il est atteint pour tout $x$ de l'intervalle $[-3\,;\,2]$, et seulement pour ceux-là. A oublie les valeurs intermédiaires, C exclut les bornes où l'égalité a pourtant lieu, D ne contient pas $-3$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « l'intervalle fermé $[-3\,;\,2]$ ».`,
+    r`**Étape 1 — Calculer le discriminant.**
+L'équation $x^2 + mx + m - 1 = 0$ est du second degré avec $a = 1$, $b = m$ et $c = m - 1$. Son discriminant vaut
+$$\Delta = m^2 - 4 \times 1 \times (m - 1) = m^2 - 4m + 4 = (m - 2)^2.$$
+
+**Étape 2 — Discuter selon le signe de $\Delta$.**
+Pour tout réel $m$, $\Delta = (m-2)^2 \ge 0$. Si $m \neq 2$, alors $\Delta > 0$ et l'équation admet deux solutions réelles distinctes. Si $m = 2$, alors $\Delta = 0$ et l'équation admet une unique solution réelle, $x = -\dfrac{m}{2} = -1$.
+
+**Étape 3 — Vérifier.**
+Pour $m = 2$, l'équation devient $x^2 + 2x + 1 = 0$, soit $(x+1)^2 = 0$, donc $x = -1$ est l'unique solution. On peut aussi factoriser : $(x+1)(x+m-1) = 0$ donne $x = -1$ ou $x = 1-m$ ; l'unicité impose $1 - m = -1$, soit $m = 2$.
+
+> **Conclusion.** L'équation admet une unique solution réelle pour $m = \boxed{2}$.`,
+    r`**Étape 1 — Étudier A.**
+Pour tous réels $x$ et $y$, $(x-y)^2 \ge 0$, donc $x^2 - 2xy + y^2 \ge 0$, c'est-à-dire $x^2 + y^2 \ge 2xy$. A est vraie.
+
+**Étape 2 — Étudier B et C.**
+B est l'identité remarquable $(x+y)^2 = x^2 + 2xy + y^2$, vraie pour tous réels $x$ et $y$.
+C est fausse : avec $x = 1$ et $y = -1$, on a $x^2 = y^2 = 1$ mais $x \neq y$. Ce contre-exemple suffit à réfuter C.
+
+**Étape 3 — Étudier D.**
+Si $0 \le x \le y$, alors $x \ge 0$ et $y \ge 0$. En multipliant $x \le y$ par $x \ge 0$ on obtient $x^2 \le xy$, puis en multipliant $x \le y$ par $y \ge 0$ on obtient $xy \le y^2$. Donc $x^2 \le y^2$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $x^2 + y^2 \ge 2xy$ », la proposition B : « $(x+y)^2 = x^2 + 2xy + y^2$ » et la proposition D : « si $0 \le x \le y$, alors $x^2 \le y^2$ ».`,
+    r`**Étape 1 — Factoriser $n^3 - n$.**
+Pour tout entier naturel $n$,
+$$n^3 - n = n(n^2 - 1) = n(n-1)(n+1) = (n-1)\,n\,(n+1).$$
+On obtient le produit de trois entiers consécutifs.
+
+**Étape 2 — Montrer la divisibilité par $2$ et par $3$ par disjonction de cas.**
+Parmi deux entiers consécutifs $n-1$ et $n$, l'un est pair : le produit est divisible par $2$.
+Parmi trois entiers consécutifs, l'un est un multiple de $3$, donc le produit est divisible par $3$.
+
+**Étape 3 — Conclure.**
+Le produit est divisible par $2$ et par $3$, qui sont premiers entre eux, donc il est divisible par $6$. Ainsi $n^3 - n = 6q$ pour un certain entier $q$, et le reste de la division euclidienne par $6$ est $0$. Vérification : pour $n = 2$, $8 - 2 = 6$.
+
+> **Conclusion.** Le reste de la division euclidienne de $n^3 - n$ par $6$ est $\boxed{0}$.`,
+    r`**Étape 1 — Étudier le cas $x \ge 5$.**
+Si $x \ge 5$, alors $\lvert x - 5 \rvert = x - 5$ et
+$$x^2 - 5x + 9 - \lvert x-5 \rvert = x^2 - 6x + 14 = (x-3)^2 + 5 \ge 5 > 0.$$
+L'inégalité est vraie et il n'y a jamais égalité dans ce cas.
+
+**Étape 2 — Étudier le cas $x < 5$.**
+Si $x < 5$, alors $\lvert x - 5 \rvert = 5 - x$ et
+$$x^2 - 5x + 9 - \lvert x-5 \rvert = x^2 - 4x + 4 = (x-2)^2 \ge 0.$$
+L'inégalité est encore vraie, avec égalité si et seulement si $x - 2 = 0$, soit $x = 2$. Or $2 < 5$, donc ce cas est bien compatible.
+
+**Étape 3 — Conclure.**
+Les deux cas couvrent tous les réels : l'inégalité est vraie pour tout $x$, et l'égalité a lieu uniquement pour $x = 2$. Vérification : $2^2 - 5 \times 2 + 9 = 3$ et $\lvert 2 - 5 \rvert = 3$.
+
+> **Conclusion.** L'égalité a lieu pour $\boxed{2}$.`,
+    r`**Étape 1 — Traiter le cas où le coefficient de $x^2$ s'annule.**
+Si $m = 1$, l'équation devient $2x = 0$, soit $x = 0$. Elle admet exactement une solution réelle : $m = 1$ convient.
+
+**Étape 2 — Traiter le cas $m \neq 1$.**
+L'équation est alors du second degré, avec $a = m-1$, $b = 2$, $c = m-1$. Son discriminant vaut
+$$\Delta = 2^2 - 4(m-1)^2 = 4\left(1 - (m-1)^2\right).$$
+Elle admet exactement une solution réelle si et seulement si $\Delta = 0$, soit $(m-1)^2 = 1$, donc $m - 1 = 1$ ou $m - 1 = -1$ : $m = 2$ ou $m = 0$. Ces deux valeurs sont différentes de $1$.
+
+**Étape 3 — Conclure.**
+Les valeurs qui conviennent sont $m = 0$, $m = 1$ et $m = 2$, soit $3$ valeurs.
+
+> **Conclusion.** L'équation admet exactement une solution réelle pour $\boxed{3}$ valeurs de $m$.`,
+    r`**Étape 1 — Traduire la condition à l'aide d'un discriminant.**
+Pour $m$ fixé, le trinôme $x^2 + 2mx + (m+2)$ a pour coefficient dominant $1 > 0$. Il est strictement positif pour tout réel $x$ si et seulement si son discriminant est strictement négatif.
+
+**Étape 2 — Calculer et factoriser le discriminant.**
+$$\Delta = (2m)^2 - 4 \times 1 \times (m+2) = 4m^2 - 4m - 8 = 4(m^2 - m - 2) = 4(m-2)(m+1).$$
+Ainsi $P_m$ est vraie si et seulement si $(m-2)(m+1) < 0$, c'est-à-dire $-1 < m < 2$.
+
+**Étape 3 — Compter les entiers relatifs.**
+Les entiers relatifs strictement compris entre $-1$ et $2$ sont $0$ et $1$ : il y en a $2$. Vérification : pour $m = 0$, $x^2 + 2 \ge 2 > 0$ ; pour $m = 1$, $x^2 + 2x + 3 = (x+1)^2 + 2 > 0$. Pour $m = -1$ ou $m = 2$, le trinôme s'annule (en $x = 1$ ou $x = -2$).
+
+> **Conclusion.** Il existe $\boxed{2}$ entiers relatifs $m$ tels que $P_m$ soit vraie.`,
+    r`**Étape 1 — Commencer par l'identité proposée.**
+Pour tout entier naturel $n$,
+$$n^4 + 4 = (n^2 + 2)^2 - 4n^2 = (n^2 + 2)^2 - (2n)^2.$$
+C'est une différence de deux carrés, que l'on factorise :
+$$n^4 + 4 = (n^2 - 2n + 2)(n^2 + 2n + 2).$$
+
+**Étape 2 — Traiter les petits cas par disjonction de cas.**
+Pour $n = 0$ : $n^4 + 4 = 4$, qui n'est pas premier. Pour $n = 1$ : $n^4 + 4 = 5$, qui est premier. Pour $n \ge 2$ : $n^2 - 2n + 2 = (n-1)^2 + 1 \ge 2$ et $n^2 + 2n + 2 \ge 10 > 1$. Le nombre $n^4 + 4$ est donc le produit de deux entiers strictement supérieurs à $1$ : il n'est pas premier.
+
+**Étape 3 — Conclure.**
+Seul $n = 1$ convient, ce qui donne un seul entier naturel.
+
+> **Conclusion.** Il y a $\boxed{1}$ entier naturel $n$ tel que $n^4 + 4$ soit premier.`,
   ],
 };

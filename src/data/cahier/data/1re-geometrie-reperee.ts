@@ -275,6 +275,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Points de l'axe des abscisses proches d'une droite`, prompt: r`Soit $d\colon 3x-4y+10=0$ et $A(2\,;\,1)$. 1. Calculer la distance de $A$ à $d$. 2. Pour $M(x\,;\,0)$, exprimer $d(M,d)$ en fonction de $x$. 3. Résoudre l'inéquation $d(M,d)\le 2$. 4. En déduire le nombre de points de l'axe des abscisses à coordonnées entières dont la distance à $d$ est inférieure ou égale à $2$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 6 },
     { title: r`Tangentes à un cercle parmi une famille de droites`, prompt: r`Soit $m$ un réel, $d_m$ la droite d'équation $4x+3y+m=0$ et $\mathcal{C}$ le cercle de centre $\Omega(1\,;\,-2)$ et de rayon $2$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La distance de $\Omega$ à $d_m$ vaut $\dfrac{\lvert m-2\rvert}{5}$.`, r`La droite $d_0$ est tangente au cercle $\mathcal{C}$.`, r`La droite $d_m$ est tangente à $\mathcal{C}$ si et seulement si $m=12$ ou $m=-8$.`, r`Pour $m=-8$, la droite $d_m$ est extérieure au cercle $\mathcal{C}$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
   ],
+  "1re-geometrie-reperee-p3-s1": [
+    { title: r`Distance entre deux droites parallèles alignées`, prompt: r`Dans un repère orthonormé, on considère les droites $d\colon 3x+4y+2=0$ et $d'\colon 3x+4y-8=0$. Quelle est la distance entre $d$ et $d'$ ?`, type: "qcm", options: [r`$2$`, r`$\dfrac{6}{5}$`, r`$\dfrac{2}{5}$`, r`$10$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Ramener les équations au même couple de coefficients`, prompt: r`Dans un repère orthonormé, on considère les droites $d\colon 4x+3y+1=0$ et $d'\colon 8x+6y-9=0$. Quelle est la distance entre $d$ et $d'$ ?`, type: "numeric", answer: { type: "numeric", value: 1.1 }, difficulty: 1 },
+    { title: r`Vrai ou faux sur une distance entre parallèles`, prompt: r`Vrai ou faux : la distance entre les droites $d\colon x+y-1=0$ et $d'\colon x+y+3=0$ vaut $2\sqrt{2}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Aire d'un triangle par la hauteur issue de C`, prompt: r`Dans un repère orthonormé, on donne $A(0\,;\,1)$, $B(4\,;\,4)$ et $C(2\,;\,0)$. Quelle est l'aire du triangle $ABC$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Distance avec des coefficients opposés`, prompt: r`Dans un repère orthonormé, on considère les droites $d\colon 4x-3y+5=0$ et $d'\colon -8x+6y-7=0$. Quelle est la distance entre $d$ et $d'$ ?`, type: "qcm", options: [r`$\dfrac{3}{100}$`, r`$\dfrac{17}{10}$`, r`$\dfrac{3}{10}$`, r`$\dfrac{1}{5}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Distance à une parallèle passant par un point`, prompt: r`Dans un repère orthonormé, $d$ est la droite d'équation $3x-4y+1=0$ et $d'$ est la droite parallèle à $d$ passant par $A(2\,;\,3)$. Quelle est la distance entre $d$ et $d'$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Propriétés de deux droites parallèles`, prompt: r`Dans un repère orthonormé, on considère les droites $d\colon 2x-y+3=0$ et $d'\colon 4x-2y-4=0$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Les droites $d$ et $d'$ sont parallèles.`, r`En divisant par $2$, $d'$ a pour équation $2x-y-2=0$.`, r`La distance entre $d$ et $d'$ est égale à $\sqrt{5}$.`, r`La distance entre $d$ et $d'$ est égale à $5$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Aire d'un triangle avec un sommet mobile sur l'axe`, prompt: r`Dans un repère orthonormé, on donne $A(0\,;\,0)$, $B(3\,;\,4)$ et $M(t\,;\,0)$ où $t$ est un réel positif ou nul. Exprimer l'aire du triangle $ABM$ en fonction de $t$.`, type: "expression", answer: { type: "expression", expected: "2*t", variable: "t" }, difficulty: 2 },
+    { title: r`Aire d'un triangle dans le repère`, prompt: r`Dans un repère orthonormé, on donne $A(-1\,;\,2)$, $B(2\,;\,6)$ et $C(4\,;\,1)$. Quelle est l'aire du triangle $ABC$ ?`, type: "qcm", options: [r`$23$`, r`$\dfrac{23}{2}$`, r`$\dfrac{23}{5}$`, r`$\dfrac{21}{2}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Déterminer la constante c pour une distance donnée`, prompt: r`Dans un repère orthonormé, on considère les droites $d\colon 3x+4y-2=0$ et $d'\colon 3x+4y+c=0$, où $c$ est un réel strictement positif. La distance entre $d$ et $d'$ vaut $2$. Quelle est la valeur de $c$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 3 },
+    { title: r`Vrai ou faux avec mise au même coefficient`, prompt: r`Vrai ou faux : les droites $d\colon 2x+3y-1=0$ et $d'\colon 4x+6y-5=0$ sont parallèles et la distance entre elles vaut $\dfrac{3}{2\sqrt{13}}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
+    { title: r`Aire d'un triangle avec une racine qui se simplifie`, prompt: r`Dans un repère orthonormé, on donne $A(1\,;\,1)$, $B(5\,;\,3)$ et $C(0\,;\,6)$. Quelle est l'aire du triangle $ABC$ ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 3 },
+    { title: r`Aire du triangle formé par une droite et les axes`, prompt: r`Dans un repère orthonormé, la droite $d\colon 3x+4y-12=0$ coupe l'axe des abscisses en $A$ et l'axe des ordonnées en $B$. Quelle est l'aire du triangle $OAB$, où $O$ est l'origine du repère ?`, type: "qcm", options: [r`$\dfrac{12}{5}$`, r`$12$`, r`$\dfrac{15}{2}$`, r`$6$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Distance entre deux parallèles avec des signes opposés`, prompt: r`Dans un repère orthonormé, on considère les droites $d_1\colon -2x+3y-1=0$ et $d_2\colon 4x-6y+7=0$. Calculer la distance entre $d_1$ et $d_2$, arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 0.69, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Droite parallèle située entre deux autres`, prompt: r`Dans un repère orthonormé, on considère les droites $d_1\colon 2x-y+1=0$, $d_2\colon 2x-y-5=0$ et $d_3\colon 2x-y+c=0$ où $c$ est un réel. La droite $d_3$ est située entre $d_1$ et $d_2$, et la distance de $d_3$ à $d_1$ est égale à deux fois la distance de $d_3$ à $d_2$. Quelle est la valeur de $c$ ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 4 },
+    { title: r`Propriétés de la distance entre deux parallèles`, prompt: r`Soit $d$ et $d'$ deux droites strictement parallèles du plan. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout point $M$ de $d$, la distance de $M$ à $d'$ est égale à la distance entre $d$ et $d'$.`, r`Il existe un point de $d$ plus éloigné de $d'$ que la distance entre $d$ et $d'$.`, r`La distance entre $d$ et $d'$ se calcule avec n'importe quel point de $d'$ et sa distance à $d$.`, r`Si $d$ et $d'$ sont parallèles, alors leur distance vaut $\dfrac{\lvert c-c'\rvert}{\sqrt{a^2+b^2}}$ sans condition sur les coefficients.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Aire d'un carré dont les sommets reposent sur deux parallèles`, prompt: r`Dans un repère orthonormé, on considère les droites $d_1\colon 3x+4y-5=0$ et $d_2\colon 3x+4y+15=0$. Un carré possède deux sommets sur $d_1$ et deux sommets sur $d_2$. Quelle est l'aire de ce carré ?`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 5 },
+    { title: r`Aire d'un triangle avec un sommet sur l'axe des abscisses`, prompt: r`Dans un repère orthonormé, on donne $A(0\,;\,1)$, $B(4\,;\,4)$ et $C(t\,;\,0)$ où $t$ est un réel tel que $t\ge -1$. Exprimer l'aire du triangle $ABC$ en fonction de $t$.`, type: "expression", answer: { type: "expression", expected: "(3*t+4)/2", variable: "t" }, difficulty: 5 },
+    { title: r`Distance d'un point d'intersection à une autre droite`, prompt: r`Dans un repère orthonormé, on considère les droites $d\colon 3x+4y-7=0$ et $d'\colon 6x+8y+9=0$. Le point $A$ est l'intersection de $d$ avec l'axe des ordonnées. Calculer la distance du point $A$ à la droite $d'$.`, type: "numeric", answer: { type: "numeric", value: 2.3 }, difficulty: 6 },
+    { title: r`Synthèse sur un triangle de sommet mobile`, prompt: r`Dans un repère orthonormé, on donne $A(1\,;\,2)$, $B(5\,;\,5)$ et la droite $d\colon 3x-4y-10=0$. Pour tout point $C$ de $d$, on considère le triangle $ABC$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Les droites $(AB)$ et $d$ sont parallèles.`, r`La distance entre $(AB)$ et $d$ vaut $3$.`, r`Pour tout point $C$ de $d$, l'aire du triangle $ABC$ vaut $15$.`, r`L'aire du triangle $ABC$ est la même pour tout point $C$ de $d$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
   "1re-geometrie-reperee-p3-s2": [
     { title: r`Distance d'un point à une droite`, prompt: r`Dans un repère orthonormé, on considère le point $A(4\,;\,1)$ et la droite $d$ d'équation $3x+4y-2=0$. Calculer la distance du point $A$ à la droite $d$.`, type: "numeric", answer: { type: "numeric", value: 2.8 }, difficulty: 1 },
     { title: r`Distance entre deux droites parallèles`, prompt: r`Dans un repère orthonormé, on considère les droites $d$ d'équation $3x+4y-7=0$ et $d'$ d'équation $6x+8y+1=0$. Quelle est la distance entre les droites $d$ et $d'$ ?`, type: "qcm", options: [r`$0{,}75$`, r`$1{,}6$`, r`$3$`, r`$1{,}5$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
@@ -3147,6 +3169,240 @@ $d(\Omega,d_0)=\dfrac{2}{5}<2$ : la droite coupe le cercle, elle n'est pas tange
 $d(\Omega,d_m)=2\iff\lvert m-2\rvert=10\iff m=12$ ou $m=-8$. C est vraie. Pour $m=-8$, la droite est tangente, donc pas extérieure : D est fausse.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « La distance de $\Omega$ à $d_m$ vaut $\dfrac{\lvert m-2\rvert}{5}$. » et la proposition C : « La droite $d_m$ est tangente à $\mathcal{C}$ si et seulement si $m=12$ ou $m=-8$. ».`,
+  ],
+  "1re-geometrie-reperee-p3-s1": [
+    r`**Étape 1 — Vérifier que les droites sont parallèles.**
+Les deux équations ont le même couple de coefficients $(a\,;\,b)=(3\,;\,4)$, donc les vecteurs normaux sont égaux et les droites $d$ et $d'$ sont parallèles.
+
+**Étape 2 — Appliquer la formule de distance.**
+Pour $d\colon 3x+4y+2=0$ et $d'\colon 3x+4y-8=0$, on a $c=2$ et $c'=-8$, d'où
+$$\delta=\dfrac{\lvert c-c'\rvert}{\sqrt{a^2+b^2}}=\dfrac{\lvert 2-(-8)\rvert}{\sqrt{3^2+4^2}}=\dfrac{10}{5}=2.$$
+
+**Étape 3 — Éliminer les distracteurs.**
+B calcule $\lvert 2+(-8)\rvert/5=6/5$ au lieu de $2-(-8)$ ; C omet la racine carrée et trouve $10/25=2/5$ ; D oublie de diviser par $\sqrt{a^2+b^2}$ et garde le numérateur $10$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2$ ».`,
+    r`**Étape 1 — Ramener les deux équations au même couple $(a\,;\,b)$.**
+Dans $d\colon 4x+3y+1=0$, on a $(a\,;\,b)=(4\,;\,3)$, tandis que $d'\colon 8x+6y-9=0$ a pour coefficients $(8\,;\,6)$. En multipliant toute l'équation de $d$ par $2$, on obtient une équation équivalente :
+$$d\colon 8x+6y+2=0.$$
+
+**Étape 2 — Identifier $c$ et $c'$, puis calculer.**
+On a maintenant $c=2$ et $c'=-9$ pour le même couple $(8\,;\,6)$ :
+$$\delta=\dfrac{\lvert 2-(-9)\rvert}{\sqrt{8^2+6^2}}=\dfrac{11}{\sqrt{100}}=\dfrac{11}{10}=1.1.$$
+
+**Étape 3 — Vérifier.**
+Multiplier une équation de droite par un nombre non nul ne change pas la droite : la distance obtenue est bien celle de $d$ à $d'$.
+
+> **Conclusion.** La distance entre $d$ et $d'$ est $\boxed{1.1}$.`,
+    r`**Étape 1 — Repérer deux droites parallèles.**
+Les équations $x+y-1=0$ et $x+y+3=0$ ont le même couple $(a\,;\,b)=(1\,;\,1)$. Les droites $d$ et $d'$ sont donc parallèles, avec $c=-1$ et $c'=3$.
+
+**Étape 2 — Calculer la distance.**
+$$\delta=\dfrac{\lvert c-c'\rvert}{\sqrt{a^2+b^2}}=\dfrac{\lvert -1-3\rvert}{\sqrt{1^2+1^2}}=\dfrac{4}{\sqrt{2}}.$$
+En multipliant numérateur et dénominateur par $\sqrt{2}$ :
+$$\delta=\dfrac{4\sqrt{2}}{2}=2\sqrt{2}.$$
+
+**Étape 3 — Conclure sur l'affirmation.**
+La distance calculée est bien $2\sqrt{2}$, comme l'annonce l'énoncé. L'affirmation est donc vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer la longueur de la base $AB$.**
+$$AB=\sqrt{(4-0)^2+(4-1)^2}=\sqrt{16+9}=\sqrt{25}=5.$$
+
+**Étape 2 — Trouver une équation de $(AB)$.**
+Le vecteur $\overrightarrow{AB}(4\,;\,3)$ dirige la droite, donc un vecteur normal est $\vec{n}(3\,;\,-4)$. La droite a une équation de la forme $3x-4y+c=0$. Comme $A(0\,;\,1)$ appartient à $(AB)$ : $0-4+c=0$, d'où $c=4$. Ainsi $(AB)\colon 3x-4y+4=0$.
+
+**Étape 3 — Calculer la hauteur issue de $C$.**
+$$d(C,(AB))=\dfrac{\lvert 3\times 2-4\times 0+4\rvert}{\sqrt{3^2+(-4)^2}}=\dfrac{\lvert 6+4\rvert}{5}=\dfrac{10}{5}=2.$$
+
+**Étape 4 — Calculer l'aire.**
+$$\mathcal{A}=\dfrac{1}{2}\times AB\times d(C,(AB))=\dfrac{1}{2}\times 5\times 2=5.$$
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{5}$.`,
+    r`**Étape 1 — Ramener les deux équations au même couple $(a\,;\,b)$.**
+En multipliant $d\colon 4x-3y+5=0$ par $2$, on obtient $8x-6y+10=0$. En multipliant $d'\colon -8x+6y-7=0$ par $-1$, on obtient $8x-6y+7=0$. Les droites ont alors le même couple $(8\,;\,-6)$.
+
+**Étape 2 — Calculer la distance.**
+Avec $c=10$ et $c'=7$ :
+$$\delta=\dfrac{\lvert 10-7\rvert}{\sqrt{8^2+(-6)^2}}=\dfrac{3}{\sqrt{100}}=\dfrac{3}{10}.$$
+
+**Étape 3 — Éliminer les distracteurs.**
+A oublie la racine carrée et calcule $3/(64+36)=3/100$ ; B ajoute $10$ et $7$ au lieu de les soustraire ; D oublie de multiplier le terme constant $5$ par $2$ et trouve $\lvert 5-7\rvert/10=1/5$. La bonne réponse est C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{3}{10}$ ».`,
+    r`**Étape 1 — Déterminer l'équation de $d'$.**
+La droite $d'$ est parallèle à $d\colon 3x-4y+1=0$, donc admet une équation de la forme $3x-4y+c=0$ avec le même vecteur normal. Elle passe par $A(2\,;\,3)$ :
+$$3\times 2-4\times 3+c=0 \iff 6-12+c=0 \iff c=6.$$
+Ainsi $d'\colon 3x-4y+6=0$.
+
+**Étape 2 — Calculer la distance entre $d$ et $d'$.**
+Les deux équations ont le même couple $(a\,;\,b)=(3\,;\,-4)$, avec $c=1$ et $c'=6$ :
+$$\delta=\dfrac{\lvert 1-6\rvert}{\sqrt{3^2+(-4)^2}}=\dfrac{5}{5}=1.$$
+
+**Étape 3 — Interpréter.**
+La distance de $A$ à $d$ vaut aussi $1$, ce qui est cohérent puisque $A$ appartient à $d'$.
+
+> **Conclusion.** La distance entre $d$ et $d'$ est $\boxed{1}$.`,
+    r`**Étape 1 — Parallélisme et normalisation.**
+Les vecteurs normaux $(2\,;\,-1)$ et $(4\,;\,-2)$ sont colinéaires, donc $d$ et $d'$ sont parallèles : A est vraie. En divisant $4x-2y-4=0$ par $2$, on obtient $2x-y-2=0$ : B est vraie.
+
+**Étape 2 — Calcul de la distance.**
+Avec le même couple $(2\,;\,-1)$, $c=3$ et $c'=-2$ :
+$$\delta=\dfrac{\lvert 3-(-2)\rvert}{\sqrt{2^2+(-1)^2}}=\dfrac{5}{\sqrt{5}}=\sqrt{5}.$$
+C est vraie. D est fausse : $5$ est le numérateur, la distance vaut $\sqrt{5}\approx 2{,}24$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Les droites $d$ et $d'$ sont parallèles. », la proposition B : « En divisant par $2$, $d'$ a pour équation $2x-y-2=0$. » et la proposition C : « La distance entre $d$ et $d'$ est égale à $\sqrt{5}$. ».`,
+    r`**Étape 1 — Calculer la longueur $AB$.**
+$$AB=\sqrt{(3-0)^2+(4-0)^2}=\sqrt{9+16}=5.$$
+
+**Étape 2 — Trouver une équation de $(AB)$.**
+Le vecteur $\overrightarrow{AB}(3\,;\,4)$ dirige $(AB)$, donc $\vec{n}(4\,;\,-3)$ est normal à $(AB)$. Comme la droite passe par l'origine $A(0\,;\,0)$, une équation est $4x-3y=0$.
+
+**Étape 3 — Calculer la hauteur issue de $M(t\,;\,0)$.**
+Pour $t\ge 0$, on a $\lvert 4t\rvert=4t$, donc
+$$d(M,(AB))=\dfrac{\lvert 4t-3\times 0\rvert}{\sqrt{4^2+(-3)^2}}=\dfrac{4t}{5}.$$
+
+**Étape 4 — Calculer l'aire.**
+$$\mathcal{A}(t)=\dfrac{1}{2}\times AB\times d(M,(AB))=\dfrac{1}{2}\times 5\times \dfrac{4t}{5}=2t.$$
+
+> **Conclusion.** L'aire du triangle $ABM$ vaut $\boxed{2t}$.`,
+    r`**Étape 1 — Calculer $AB$ et une équation de $(AB)$.**
+$$\overrightarrow{AB}(3\,;\,4),\qquad AB=\sqrt{3^2+4^2}=5.$$
+Un vecteur normal à $(AB)$ est $\vec{n}(4\,;\,-3)$. En imposant le passage par $A(-1\,;\,2)$ : $4\times(-1)-3\times 2+c=0$, soit $c=10$. Donc $(AB)\colon 4x-3y+10=0$.
+
+**Étape 2 — Calculer la hauteur issue de $C(4\,;\,1)$.**
+$$d(C,(AB))=\dfrac{\lvert 4\times 4-3\times 1+10\rvert}{5}=\dfrac{\lvert 16-3+10\rvert}{5}=\dfrac{23}{5}.$$
+
+**Étape 3 — Calculer l'aire et éliminer les distracteurs.**
+$$\mathcal{A}=\dfrac{1}{2}\times 5\times \dfrac{23}{5}=\dfrac{23}{2}=11{,}5.$$
+A oublie le facteur $\dfrac{1}{2}$ et donne $23$ ; C confond la hauteur $\dfrac{23}{5}$ avec l'aire ; D provient d'une erreur de signe dans l'équation de $(AB)$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{23}{2}$ ».`,
+    r`**Étape 1 — Écrire la distance en fonction de $c$.**
+Les deux droites ont le même couple $(a\,;\,b)=(3\,;\,4)$, avec $c_1=-2$ pour $d$ et $c_2=c$ pour $d'$. Leur distance est
+$$\delta(c)=\dfrac{\lvert -2-c\rvert}{\sqrt{3^2+4^2}}=\dfrac{\lvert c+2\rvert}{5}.$$
+
+**Étape 2 — Résoudre l'équation $\delta(c)=2$.**
+$$\dfrac{\lvert c+2\rvert}{5}=2 \iff \lvert c+2\rvert=10 \iff c+2=10 \quad\text{ou}\quad c+2=-10.$$
+On obtient $c=8$ ou $c=-12$.
+
+**Étape 3 — Utiliser la condition $c>0$.**
+Seule la valeur $c=8$ est strictement positive. Vérification : $\lvert 8+2\rvert/5=10/5=2$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{8}$.`,
+    r`**Étape 1 — Vérifier le parallélisme.**
+Les vecteurs normaux sont $(2\,;\,3)$ pour $d$ et $(4\,;\,6)=2(2\,;\,3)$ pour $d'$ : les droites sont parallèles. De plus, $d$ multipliée par $2$ donne $4x+6y-2=0$, différente de $4x+6y-5=0$ : elles sont distinctes.
+
+**Étape 2 — Ramener au même couple et calculer.**
+En multipliant $d$ par $2$, on obtient $4x+6y-2=0$. Avec $d'\colon 4x+6y-5=0$, le couple commun est $(4\,;\,6)$, avec $c=-2$ et $c'=-5$ :
+$$\delta=\dfrac{\lvert -2-(-5)\rvert}{\sqrt{4^2+6^2}}=\dfrac{3}{\sqrt{52}}=\dfrac{3}{2\sqrt{13}}.$$
+
+**Étape 3 — Conclure.**
+La valeur annoncée est bien $\dfrac{3}{2\sqrt{13}}$ et les deux droites sont parallèles : l'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Calculer $AB$ et une équation de $(AB)$.**
+$$\overrightarrow{AB}(4\,;\,2),\qquad AB=\sqrt{4^2+2^2}=\sqrt{20}=2\sqrt{5}.$$
+Un vecteur normal à $(AB)$ est $\vec{n}(1\,;\,-2)$, car $1\times 4+(-2)\times 2=0$. En imposant le passage par $A(1\,;\,1)$ : $1-2+c=0$, d'où $c=1$. Ainsi $(AB)\colon x-2y+1=0$.
+
+**Étape 2 — Calculer la hauteur issue de $C(0\,;\,6)$.**
+$$d(C,(AB))=\dfrac{\lvert 0-2\times 6+1\rvert}{\sqrt{1^2+(-2)^2}}=\dfrac{\lvert -11\rvert}{\sqrt{5}}=\dfrac{11}{\sqrt{5}}.$$
+
+**Étape 3 — Calculer l'aire.**
+$$\mathcal{A}=\dfrac{1}{2}\times 2\sqrt{5}\times \dfrac{11}{\sqrt{5}}=11.$$
+Les facteurs $\sqrt{5}$ se simplifient.
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{11}$.`,
+    r`**Étape 1 — Déterminer les points d'intersection.**
+Sur l'axe des abscisses, $y=0$ : $3x-12=0$, donc $x=4$ et $A(4\,;\,0)$. Sur l'axe des ordonnées, $x=0$ : $4y-12=0$, donc $y=3$ et $B(0\,;\,3)$.
+
+**Étape 2 — Calculer la base $AB$ et la hauteur issue de $O$.**
+$$AB=\sqrt{(0-4)^2+(3-0)^2}=\sqrt{16+9}=5.$$
+La hauteur issue de $O(0\,;\,0)$ est la distance de $O$ à $d$ :
+$$d(O,d)=\dfrac{\lvert 3\times 0+4\times 0-12\rvert}{\sqrt{3^2+4^2}}=\dfrac{12}{5}.$$
+
+**Étape 3 — Calculer l'aire et éliminer les distracteurs.**
+$$\mathcal{A}=\dfrac{1}{2}\times 5\times \dfrac{12}{5}=6.$$
+A donne seulement la hauteur $\dfrac{12}{5}$ ; B oublie le facteur $\dfrac{1}{2}$ et trouve $12$ ; C utilise $OB=3$ comme hauteur au lieu de $d(O,d)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $6$ ».`,
+    r`**Étape 1 — Ramener les deux équations au même couple $(a\,;\,b)$.**
+En multipliant $d_1\colon -2x+3y-1=0$ par $-2$, on obtient $4x-6y+2=0$. L'équation de $d_2$ est déjà $4x-6y+7=0$. Les droites ont donc le même couple $(4\,;\,-6)$.
+
+**Étape 2 — Calculer la distance exacte.**
+Avec $c=2$ et $c'=7$ :
+$$\delta=\dfrac{\lvert 2-7\rvert}{\sqrt{4^2+(-6)^2}}=\dfrac{5}{\sqrt{52}}=\dfrac{5}{2\sqrt{13}}.$$
+
+**Étape 3 — Donner l'arrondi demandé.**
+Numériquement, $\sqrt{13}\approx 3{,}6056$, donc $2\sqrt{13}\approx 7{,}2111$ et $\delta\approx 5/7{,}2111\approx 0{,}6934$. L'arrondi au centième est $0{,}69$.
+
+> **Conclusion.** La distance, arrondie au centième, est $\boxed{0{,}69}$.`,
+    r`**Étape 1 — Exprimer les deux distances.**
+Les trois droites ont le même couple $(2\,;\,-1)$. Comme $d_3$ est entre $d_1$ (constante $1$) et $d_2$ (constante $-5$), on a $-5<c<1$. Donc
+$$d(d_3,d_1)=\dfrac{\lvert c-1\rvert}{\sqrt{5}}=\dfrac{1-c}{\sqrt{5}},\qquad d(d_3,d_2)=\dfrac{\lvert c+5\rvert}{\sqrt{5}}=\dfrac{c+5}{\sqrt{5}}.$$
+
+**Étape 2 — Traduire la condition de l'énoncé.**
+$$d(d_3,d_1)=2\,d(d_3,d_2) \iff \dfrac{1-c}{\sqrt{5}}=2\times\dfrac{c+5}{\sqrt{5}} \iff 1-c=2c+10.$$
+Ainsi $-3c=9$, d'où $c=-3$.
+
+**Étape 3 — Vérifier.**
+On a bien $-5<-3<1$. De plus $d(d_3,d_1)=\dfrac{4}{\sqrt{5}}$ et $d(d_3,d_2)=\dfrac{2}{\sqrt{5}}$, soit un rapport égal à $2$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{-3}$.`,
+    r`**Étape 1 — Distance d'un point de $d$ à $d'$.**
+Soit $\delta$ la distance entre $d$ et $d'$. Pour tout point $M$ de $d$, $d(M,d')=\delta$ : elle ne dépend pas de $M$. Ainsi A est vraie et B est fausse, car aucun point de $d$ ne donne plus que $\delta$.
+
+**Étape 2 — Symétrie et condition d'emploi de la formule.**
+Le même raisonnement s'applique en partant d'un point de $d'$ : C est vraie. En revanche, la formule du cours exige le même couple $(a\,;\,b)$ dans les deux équations ; sinon il faut d'abord multiplier l'une d'elles par un réel non nul. D est donc fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout point $M$ de $d$, la distance de $M$ à $d'$ est égale à la distance entre $d$ et $d'$. » et la proposition C : « La distance entre $d$ et $d'$ se calcule avec n'importe quel point de $d'$ et sa distance à $d$. ».`,
+    r`**Étape 1 — Calculer la distance entre $d_1$ et $d_2$.**
+Les deux équations ont le même couple $(a\,;\,b)=(3\,;\,4)$, avec $c_1=-5$ et $c_2=15$ :
+$$\delta=\dfrac{\lvert -5-15\rvert}{\sqrt{3^2+4^2}}=\dfrac{20}{5}=4.$$
+
+**Étape 2 — Relier cette distance au côté du carré.**
+Les deux sommets situés sur $d_1$ forment un côté du carré : s'ils formaient une diagonale, son milieu appartiendrait à $d_1$ et aussi à $d_2$ (milieu de l'autre diagonale), ce qui est impossible car $d_1$ et $d_2$ sont distinctes. Les deux sommets de $d_2$ forment donc le côté opposé. Ces côtés opposés d'un carré sont parallèles et distants de la longueur $s$ du côté. Ainsi $s=\delta=4$.
+
+**Étape 3 — Calculer l'aire.**
+$$\mathcal{A}=s^2=4^2=16.$$
+
+> **Conclusion.** L'aire du carré est $\boxed{16}$.`,
+    r`**Étape 1 — Calculer $AB$ et une équation de $(AB)$.**
+$$\overrightarrow{AB}(4\,;\,3),\qquad AB=\sqrt{4^2+3^2}=5.$$
+Un vecteur normal à $(AB)$ est $\vec{n}(3\,;\,-4)$. En imposant le passage par $A(0\,;\,1)$ : $0-4+c=0$, donc $c=4$, et $(AB)\colon 3x-4y+4=0$.
+
+**Étape 2 — Calculer la hauteur issue de $C(t\,;\,0)$.**
+$$d(C,(AB))=\dfrac{\lvert 3t-4\times 0+4\rvert}{\sqrt{3^2+(-4)^2}}=\dfrac{\lvert 3t+4\rvert}{5}.$$
+Comme $t\ge -1$, on a $3t+4\ge 1>0$, donc $\lvert 3t+4\rvert=3t+4$ et la hauteur vaut $\dfrac{3t+4}{5}$.
+
+**Étape 3 — Calculer l'aire.**
+$$\mathcal{A}(t)=\dfrac{1}{2}\times 5\times \dfrac{3t+4}{5}=\dfrac{3t+4}{2}.$$
+
+> **Conclusion.** L'aire du triangle $ABC$ vaut $\boxed{(3t+4)/2}$.`,
+    r`**Étape 1 — Déterminer les coordonnées de $A$.**
+$A$ est l'intersection de $d\colon 3x+4y-7=0$ avec l'axe des ordonnées, donc $x_A=0$. On résout $4y-7=0$, d'où $y_A=\dfrac{7}{4}$. Ainsi $A\left(0\,;\,\dfrac{7}{4}\right)$.
+
+**Étape 2 — Calculer la distance de $A$ à $d'$.**
+Pour $d'\colon 6x+8y+9=0$, on a $a=6$, $b=8$ et $c=9$. Le numérateur vaut $6\times 0+8\times\dfrac{7}{4}+9=14+9=23$, donc
+$$d(A,d')=\dfrac{\lvert 23\rvert}{\sqrt{6^2+8^2}}=\dfrac{23}{10}=2.3.$$
+
+**Étape 3 — Vérifier par une autre méthode.**
+En multipliant $d$ par $2$, on obtient $6x+8y-14=0$, parallèle à $d'$. La distance entre ces deux droites vaut $\dfrac{\lvert -14-9\rvert}{\sqrt{36+64}}=\dfrac{23}{10}=2.3$, ce qui confirme le résultat.
+
+> **Conclusion.** La distance du point $A$ à la droite $d'$ est $\boxed{2.3}$.`,
+    r`**Étape 1 — Équation de $(AB)$.**
+$\overrightarrow{AB}(4\,;\,3)$, donc $AB=\sqrt{16+9}=5$. Un vecteur normal est $\vec{n}(3\,;\,-4)$. Comme $A(1\,;\,2)\in(AB)$ : $3-8+c=0$, d'où $c=5$ et $(AB)\colon 3x-4y+5=0$. Or $d\colon 3x-4y-10=0$ a le même vecteur normal : A est vraie.
+
+**Étape 2 — Distance entre les parallèles.**
+$$\delta=\dfrac{\lvert 5-(-10)\rvert}{\sqrt{3^2+(-4)^2}}=\dfrac{15}{5}=3.$$
+B est vraie.
+
+**Étape 3 — Aire du triangle $ABC$.**
+Pour tout $C$ de $d$, la hauteur issue de $C$ est $\delta=3$, constante : D est vraie. L'aire vaut
+$$\mathcal{A}=\dfrac{1}{2}\times 5\times 3=\dfrac{15}{2}=7{,}5,$$
+donc C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Les droites $(AB)$ et $d$ sont parallèles. », la proposition B : « La distance entre $(AB)$ et $d$ vaut $3$. » et la proposition D : « L'aire du triangle $ABC$ est la même pour tout point $C$ de $d$. ».`,
   ],
   "1re-geometrie-reperee-p3-s2": [
     r`**Étape 1 — Identifier les coefficients.**
