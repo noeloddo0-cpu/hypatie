@@ -330,6 +330,50 @@ Combien sont vraies ?`, type: "numeric", answer: { type: "numeric", value: 2 }, 
     { title: r`Minimum d'un produit symétrique`, prompt: r`Soient $a$ et $b$ deux réels strictement positifs. Quelle est la plus petite valeur possible de $(a+b)\left(\dfrac{1}{a}+\dfrac{1}{b}\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
     { title: r`Synthèse : quatre affirmations à départager`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout réel $x$, $(x^2+1)^2 \ge 4x^2$.`, r`Pour tout réel $x$, $\dfrac{x}{x^2+1} \le \dfrac{1}{2}$.`, r`Pour tout réel $x$ non nul, $x+\dfrac{1}{x} \ge 2$.`, r`Pour tout réel $y \ge 0$, l'équation $x^2=y$ admet exactement une solution réelle $x$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
   ],
+  "1re-logique-p3-s2": [
+    { title: r`Reconnaître la contraposée d'une implication`, prompt: r`On considère l'implication : « Si un quadrilatère est un carré, alors ses diagonales sont perpendiculaires. » Quelle est sa contraposée ?`, type: "qcm", options: [r`Si les diagonales d'un quadrilatère sont perpendiculaires, alors ce quadrilatère est un carré.`, r`Si un quadrilatère n'est pas un carré, alors ses diagonales ne sont pas perpendiculaires.`, r`Si les diagonales d'un quadrilatère ne sont pas perpendiculaires, alors ce quadrilatère n'est pas un carré.`, r`Si un quadrilatère est un carré, alors ses diagonales ne sont pas perpendiculaires.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Vrai ou faux sur la contraposée d'un énoncé de parité`, prompt: r`Vrai ou faux : la contraposée de l'implication « si $n$ est impair, alors $n^2$ est impair » est « si $n^2$ est pair, alors $n$ est pair ». Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Implication à démontrer par contraposée`, prompt: r`Pour démontrer que, pour tout entier naturel $n$, si $n^2$ est impair alors $n$ est impair, on peut démontrer par contraposée l'implication :`, type: "qcm", options: [r`si $n$ est pair, alors $n^2$ est pair`, r`si $n$ est impair, alors $n^2$ est impair`, r`si $n^2$ est pair, alors $n$ est pair`, r`si $n$ est pair, alors $n^2$ est impair`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Reste modulo 4 du carré d'un entier impair`, prompt: r`On veut montrer que si $n^2$ est pair, alors $n$ est pair, en raisonnant par contraposée. On suppose donc $n$ impair et on l'écrit $n = 2k+1$ avec $k \in \mathbb{N}$. Alors $n^2 = 4k^2+4k+1 = 4(k^2+k)+1$. Quel est le reste de la division euclidienne de $n^2$ par $4$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Affirmations vraies sur contraposée et raisonnement par l'absurde`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Démontrer la contraposée de $P \Rightarrow Q$ consiste à supposer $\neg Q$ et à en déduire $\neg P$.`, r`Pour démontrer $P \Rightarrow Q$ par l'absurde, on suppose $P$ et $\neg Q$.`, r`La contraposée de $P \Rightarrow Q$ est l'implication $\neg P \Rightarrow \neg Q$.`, r`Un raisonnement par l'absurde se termine en établissant directement la proposition $\neg P$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Hypothèses d'un raisonnement par l'absurde`, prompt: r`Pour démontrer par l'absurde que, pour tout entier naturel $n$, si $n^2$ est pair alors $n$ est pair, on suppose :`, type: "qcm", options: [r`$n$ impair et $n^2$ impair`, r`$n$ impair seulement`, r`$n$ pair et $n^2$ impair`, r`$n^2$ pair et $n$ impair`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Calcul intermédiaire dans l'irrationalité de racine de 2`, prompt: r`Dans un raisonnement par l'absurde, on suppose que $\sqrt{2} = \frac{p}{q}$ avec $p \in \mathbb{Z}$, $q \in \mathbb{N}^*$ et $p$, $q$ premiers entre eux. On obtient $p^2 = 2q^2$, donc $p$ est pair et s'écrit $p = 2k$. Pour $p = 12$, quelle valeur obtient-on pour $q^2$ ?`, type: "numeric", answer: { type: "numeric", value: 72 }, difficulty: 2 },
+    { title: r`Développer un produit pour une démonstration par contraposée`, prompt: r`Pour démontrer par contraposée que, pour tout réel $x$, si $x^2-5x+6 = 0$ alors $x = 2$ ou $x = 3$, on suppose que $x \neq 2$ et $x \neq 3$. Le produit $(x-2)(x-3)$ est alors non nul. Donner l'expression développée et réduite de $(x-2)(x-3)$.`, type: "expression", answer: { type: "expression", expected: "x^2-5*x+6", variable: "x" }, difficulty: 2 },
+    { title: r`Étapes de la démonstration de l'irrationalité de racine de 2`, prompt: r`On veut démontrer par l'absurde que $\sqrt{2}$ n'est pas rationnel. On suppose que $\sqrt{2} = \frac{p}{q}$ avec $p \in \mathbb{Z}$, $q \in \mathbb{N}^*$ et $p$, $q$ premiers entre eux. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`On peut écrire $p^2 = 2q^2$, ce qui montre que $p^2$ est pair.`, r`Comme $p^2$ est pair, $p$ est impair.`, r`En écrivant $p = 2k$, on obtient $q^2 = 2k^2$, donc $q$ est pair.`, r`On aboutit à la conclusion que $p$ et $q$ sont premiers entre eux.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Reste modulo 3 d'un carré non divisible par 3`, prompt: r`Pour montrer que, pour tout entier $n$, si $3$ divise $n^2$ alors $3$ divise $n$, on raisonne par contraposée. On suppose donc que $3$ ne divise pas $n$ : alors $n = 3k+1$ ou $n = 3k+2$ avec $k \in \mathbb{N}$. Quel reste obtient-on dans la division euclidienne de $n^2$ par $3$ dans chacun des deux cas ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Différence entre contraposée et raisonnement par l'absurde`, prompt: r`Pour démontrer une implication $P \Rightarrow Q$, quelle est la différence essentielle entre une démonstration par contraposée et un raisonnement par l'absurde ?`, type: "qcm", options: [r`La contraposée suppose $P$ et $\neg Q$, tandis que l'absurde suppose seulement $\neg Q$.`, r`La contraposée suppose $\neg Q$ et aboutit directement à $\neg P$, tandis que l'absurde suppose $P$ et $\neg Q$ et aboutit à une contradiction.`, r`Les deux méthodes supposent $\neg Q$ et concluent directement à $\neg P$.`, r`La contraposée suppose $\neg P$ et aboutit à $Q$, ce qui est absurde.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Vrai ou faux sur l'hypothèse de coprimalité`, prompt: r`Vrai ou faux : pour démontrer que $\sqrt{2}$ n'est pas rationnel par l'absurde, il suffit de supposer que $\sqrt{2} = \frac{p}{q}$ avec $p \in \mathbb{Z}$ et $q \in \mathbb{N}^*$, sans aucune condition sur $p$ et $q$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 3 },
+    { title: r`Analyser une preuve de divisibilité par 4 par contraposée`, prompt: r`On veut montrer que, pour tout entier naturel $n$, si $n^2$ est divisible par $4$, alors $n$ est pair. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`On peut raisonner par contraposée en supposant que $n$ est impair.`, r`Si $n = 2k+1$, alors $n^2 = 4k^2+4k+1 = 4(k^2+k)+1$, qui n'est pas divisible par $4$.`, r`La contraposée de l'énoncé est : si $n$ est pair, alors $n^2$ est divisible par $4$.`, r`On peut démontrer l'énoncé directement en écrivant $n = 2k$ et en calculant $n^2 = 4k^2$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Somme des restes possibles d'un carré modulo 5`, prompt: r`Pour montrer que, pour tout entier $n$, si $5$ divise $n^2$ alors $5$ divise $n$, on raisonne par contraposée. On suppose que $5$ ne divise pas $n$ : les restes de $n$ dans la division par $5$ sont donc $1$, $2$, $3$ ou $4$. Quels sont les restes possibles (distincts) de $n^2$ dans la division par $5$, et quelle est leur somme ? Donner cette somme.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Contradiction dans l'absence de plus petit rationnel positif`, prompt: r`On veut démontrer par l'absurde qu'il n'existe pas de nombre rationnel strictement positif plus petit que tous les autres. On suppose qu'un tel nombre $r > 0$ existe. Quelle étape conduit à une contradiction ?`, type: "qcm", options: [r`On considère $2r$, qui est rationnel et strictement supérieur à $r$, donc $r$ ne peut pas être le plus petit.`, r`On considère $\frac{r}{2}$, rationnel, strictement positif et strictement inférieur à $r$, ce qui contredit la minimalité de $r$.`, r`On considère $r-1$, qui est rationnel et strictement inférieur à $r$, ce qui contredit la minimalité de $r$.`, r`On considère $\sqrt{r}$, qui est un rationnel strictement inférieur à $r$ et contredit la minimalité de $r$.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Factoriser un trinôme pour une contraposée`, prompt: r`On veut démontrer par contraposée que, pour tout réel $x$, si $x^2-3x+2 \neq 0$, alors $x \neq 1$. La contraposée consiste à supposer $x = 1$ et à montrer que $x^2-3x+2 = 0$. Donner l'expression factorisée de $x^2-3x+2$.`, type: "expression", answer: { type: "expression", expected: "(x-1)*(x-2)", variable: "x" }, difficulty: 4 },
+    { title: r`Transformation conduisant à une contradiction modulo 5`, prompt: r`On veut démontrer par l'absurde que, pour tout entier $n$, le nombre $n^2+n+2$ n'est jamais divisible par $5$. On suppose qu'il existe un entier $n$ tel que $5$ divise $n^2+n+2$. Quelle transformation de l'expression conduit à une contradiction ?`, type: "qcm", options: [r`On multiplie par $4$ : $(2n+1)^2+7$ est divisible par $5$, donc $(2n+1)^2 \equiv 3 \pmod{5}$, impossible car un carré est congru à $0$, $1$ ou $4$ modulo $5$.`, r`On écrit $n^2+n+2 = (n+1)^2+1$, qui est toujours pair, donc jamais divisible par $5$.`, r`On écrit $n^2+n+2 = 2(n^2+n)+2-n^2$, dont le reste modulo $5$ vaut toujours $2$.`, r`On écrit $n = 5k$, alors $n^2+n+2 = 25k^2+5k+2$, qui est divisible par $5$ pour $k = 0$.`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Compter les entiers n tels que 24 divise n au carré moins 1`, prompt: r`On cherche les entiers $n$ tels que $1 \le n \le 30$ et tels que $24$ divise $n^2-1$. Par contraposée, on montre que si $24$ divise $n^2-1$, alors $n$ n'est divisible ni par $2$ ni par $3$. En admettant la réciproque pour les entiers premiers avec $6$, combien d'entiers $n$ compris entre $1$ et $30$ vérifient que $24$ divise $n^2-1$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 5 },
+    { title: r`Étapes de la démonstration de l'irrationalité de racine de 3`, prompt: r`On veut démontrer par l'absurde que $\sqrt{3}$ n'est pas rationnel. On suppose que $\sqrt{3} = \frac{p}{q}$ avec $p \in \mathbb{Z}$, $q \in \mathbb{N}^*$ et $p$, $q$ premiers entre eux. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`On obtient $p^2 = 3q^2$, donc $3$ divise $p^2$, puis $3$ divise $p$.`, r`En écrivant $p = 3k$, on obtient $q^2 = 3k^2$, donc $3$ divise $q$.`, r`On peut écrire $p = 3k+1$ sans perte de généralité, car $p$ n'est pas divisible par $3$.`, r`On aboutit à ce que $3$ divise à la fois $p$ et $q$, ce qui contredit l'hypothèse que $p$ et $q$ sont premiers entre eux.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Le nombre racine de 2 plus racine de 3 est-il rationnel`, prompt: r`Le nombre $\sqrt{2}+\sqrt{3}$ est-il un nombre rationnel ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 6 },
+  ],
+  "1re-logique-p3-s3": [
+    { title: r`Partage exhaustif pour la parité de n(n+1)`, prompt: r`Pour démontrer que, pour tout entier relatif $n$, le produit $n(n+1)$ est pair, on raisonne par disjonction de cas. Quel partage en deux cas est exhaustif et permet de conclure ?`, type: "qcm", options: [r`$n$ est pair ou $n$ est impair.`, r`$n$ est pair ou $n$ est un multiple de $3$.`, r`$n$ est positif ou $n$ est négatif.`, r`$n$ est pair ou $n$ est nul.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Valeur constante sur le cas central`, prompt: r`On veut montrer que, pour tout réel $x$, on a $\lvert x+1 \rvert + \lvert x-3 \rvert \ge 4$. En séparant les cas $x \le -1$, $-1 \le x \le 3$ et $x \ge 3$, quelle valeur la somme $\lvert x+1 \rvert + \lvert x-3 \rvert$ prend-elle lorsque $-1 \le x \le 3$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
+    { title: r`Un seul cas suffit-il pour $n^2+n$ pair ?`, prompt: r`Vrai ou faux : pour démontrer que, pour tout entier relatif $n$, le nombre $n^2+n$ est pair, il suffit d'étudier le cas où $n$ est pair. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Valeur frontière oubliée dans un partage`, prompt: r`Un élève veut démontrer une propriété portant sur tous les réels $x$. Il écrit : « Si $x<0$, alors la propriété est vraie ; si $x>0$, alors la propriété est vraie. » Quel cas a-t-il oublié dans son partage ?`, type: "qcm", options: [r`$x < 0$`, r`$x > 0$`, r`$x = 0$`, r`Aucun cas : le partage est exhaustif.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Écriture adaptée quand $n$ est impair`, prompt: r`Pour tout entier relatif $n$, on veut montrer que $n^2+3n$ est pair. On distingue deux cas selon la parité de $n$. Dans le cas où $n$ est impair, on écrit $n=2k+1$ avec $k$ entier. Quelle écriture de $n^2+3n$ permet de conclure que ce nombre est pair ?`, type: "qcm", options: [r`$n^2+3n=(2k+1)(2k+3)$`, r`$n^2+3n=2k(k+2)$`, r`$n^2+3n=(2k+1)(k+2)$`, r`$n^2+3n=2(2k+1)(k+2)$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Reconnaître un partage exhaustif de R`, prompt: r`Parmi les partages suivants, lesquels sont exhaustifs pour l'ensemble $\mathbb{R}$ des réels $x$ ? Autrement dit, pour lesquels tout réel vérifie au moins l'une des deux conditions ?`, type: "multi", options: [r`$x \le 0$ ou $x > 0$`, r`$x < 0$ ou $x > 0$`, r`$x \le -1$ ou $x \ge -1$`, r`$-1 < x < 1$ ou $x > 1$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Résolution d'une équation avec valeur absolue`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\lvert 2x-1 \rvert = 5$ en séparant les cas $2x-1 \ge 0$ et $2x-1 < 0$. Quelle est la plus grande solution ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Expression sans valeur absolue pour x inférieur ou égal à -1`, prompt: r`On veut démontrer que, pour tout réel $x$, $\lvert x-3 \rvert + \lvert x+1 \rvert \ge 4$ par disjonction de cas. Dans le cas $x \le -1$, exprimer $\lvert x-3 \rvert + \lvert x+1 \rvert$ sans valeur absolue, sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "-2*x+2", variable: "x" }, difficulty: 2 },
+    { title: r`Repérer le cas manquant dans une preuve`, prompt: r`Un élève affirme : « Pour tout réel $x$, on a $x^2 \ge x$. En effet, si $x \ge 1$, alors $x^2 \ge x$ ; et si $x \le 0$, alors $x^2 \ge 0 \ge x$. » Quelle critique de ce raisonnement est exacte ?`, type: "qcm", options: [r`Le cas $x \ge 1$ est faux : l'inégalité échoue pour $x=2$.`, r`Le partage oublie les réels tels que $0 < x < 1$, pour lesquels l'inégalité est fausse.`, r`Le partage oublie seulement la valeur $x=0$.`, r`Le raisonnement est correct : les deux cas couvrent tous les réels.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Ce qu'exige une disjonction de cas`, prompt: r`Parmi les affirmations suivantes sur la méthode de la disjonction de cas, lesquelles sont vraies ?`, type: "multi", options: [r`Un partage en cas doit être exhaustif : toute possibilité doit entrer dans au moins un cas.`, r`Deux cas peuvent se recouper sur une valeur frontière, comme $x=0$ dans les cas $x \le 0$ et $x \ge 0$.`, r`Il suffit de traiter un seul cas lorsque les deux cas se ressemblent.`, r`Après avoir traité chaque cas jusqu'au bout, il faut rédiger une conclusion explicite.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Maximum d'une différence de valeurs absolues`, prompt: r`Pour tout réel $x$, on pose $f(x) = \lvert x+3 \rvert - \lvert x-4 \rvert$. En distinguant les cas $x \le -3$, $-3 \le x \le 4$ et $x \ge 4$, déterminer la valeur maximale de $f(x)$ sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
+    { title: r`Équivalence avec une somme de valeurs absolues`, prompt: r`Vrai ou faux : pour tout réel $x$, on a l'équivalence $\lvert x-2 \rvert + \lvert x+2 \rvert = 4 \iff -2 \le x \le 2$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
+    { title: r`Minimum d'une somme de trois valeurs absolues`, prompt: r`Pour tout réel $x$, on pose $f(x) = \lvert x-1 \rvert + \lvert x-2 \rvert + \lvert x-3 \rvert$. En partageant $\mathbb{R}$ en quatre intervalles délimités par $1$, $2$ et $3$, déterminer le minimum de $f$ sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Reste de n au cube moins n modulo 6`, prompt: r`Pour tout entier relatif $n$, on considère le nombre $n^3-n$. En distinguant les cas selon la parité de $n$ et selon le reste de $n$ dans la division euclidienne par $3$, que peut-on dire du reste de la division euclidienne de $n^3-n$ par $6$ ?`, type: "qcm", options: [r`Il est toujours égal à $0$.`, r`Il est toujours égal à $0$ ou à $2$.`, r`Il est toujours égal à $2$.`, r`Il est toujours égal à $0$ ou à $3$.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Exprimer une valeur absolue de polynôme sans barres`, prompt: r`Pour tout réel $x$, on pose $f(x) = \lvert x^2-2x \rvert$. Exprimer $f(x)$ sans valeur absolue pour $0 \le x \le 2$, sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "2*x-x^2", variable: "x" }, difficulty: 4 },
+    { title: r`Affirmations de parité et de divisibilité`, prompt: r`Parmi les affirmations suivantes, portant sur tout entier relatif $n$, lesquelles sont vraies ?`, type: "multi", options: [r`$n(n+1)(n+2)$ est divisible par $6$.`, r`$n^2$ est congru à $0$ ou à $1$ modulo $4$.`, r`$n^2+n+1$ est impair.`, r`$n^3-n$ est divisible par $4$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Nombre de solutions d'une équation à doubles barres`, prompt: r`Déterminer le nombre de solutions réelles de l'équation $\lvert \lvert x \rvert - 2 \rvert = 1$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Minimum d'un carré augmenté d'une valeur absolue`, prompt: r`Pour tout réel $x$, on pose $f(x) = x^2 + \lvert x-1 \rvert$. Quelle est la valeur minimale de $f$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$1$`, r`$\dfrac{1}{2}$`, r`$\dfrac{3}{4}$`, r`$0$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Minimum d'une somme de deux valeurs absolues pondérées`, prompt: r`Pour tout réel $x$, on pose $f(x) = \lvert x-2 \rvert + \lvert 2x+1 \rvert$. En partageant $\mathbb{R}$ en trois intervalles délimités par $-\dfrac{1}{2}$ et $2$, déterminer la valeur minimale de $f$ sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 6 },
+    { title: r`Plus grand diviseur commun des produits de quatre entiers consécutifs`, prompt: r`Pour tout entier relatif $n$, on considère le produit $P(n) = n(n+1)(n+2)(n+3)$. Quel est le plus grand entier naturel $d$ tel que $P(n)$ soit divisible par $d$ pour tout entier relatif $n$ ?`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 6 },
+  ],
   "1re-logique-p4-s0": [
     { title: r`Reconnaître la réciproque d'une implication`, prompt: r`Soit $P$ et $Q$ deux propositions. La réciproque de l'implication $P \Rightarrow Q$ est :`, type: "qcm", options: [r`$\text{non } P \Rightarrow \text{non } Q$`, r`$Q \Rightarrow P$`, r`$\text{non } Q \Rightarrow \text{non } P$`, r`$P \Leftrightarrow Q$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Traduire « il suffit que »`, prompt: r`Vrai ou faux : la phrase « Pour que $Q$, il suffit que $P$ » traduit l'implication $Q \Rightarrow P$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
@@ -3283,6 +3327,451 @@ Pour $x=-1$, qui est non nul, $x+\frac{1}{x}=-1-1=-2$, et $-2 \ge 2$ est faux. L
 Pour $y=4 \ge 0$, l'équation $x^2=4$ admet deux solutions, $x=2$ et $x=-2$. D est fausse : l'unicité n'a lieu que pour $y=0$.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout réel $x$, $(x^2+1)^2 \ge 4x^2$. » et la proposition B : « Pour tout réel $x$, $\dfrac{x}{x^2+1} \le \dfrac{1}{2}$. ».`,
+  ],
+  "1re-logique-p3-s2": [
+    r`**Étape 1 — Identifier l'implication et sa structure.**
+L'implication de départ est $P \Rightarrow Q$ avec $P$ : « ce quadrilatère est un carré » et $Q$ : « ses diagonales sont perpendiculaires ». Sa contraposée est $\neg Q \Rightarrow \neg P$.
+
+**Étape 2 — Écrire la contraposée.**
+La négation de $Q$ est « ses diagonales ne sont pas perpendiculaires » et la négation de $P$ est « ce quadrilatère n'est pas un carré ». La contraposée est donc : « Si les diagonales d'un quadrilatère ne sont pas perpendiculaires, alors ce quadrilatère n'est pas un carré. »
+
+**Étape 3 — Éliminer les autres propositions.**
+A est la réciproque ($Q \Rightarrow P$) ; B est la contraposée de la réciproque ($\neg P \Rightarrow \neg Q$) ; D contredit l'hypothèse et est fausse pour un carré. Seule C traduit $\neg Q \Rightarrow \neg P$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Si les diagonales d'un quadrilatère ne sont pas perpendiculaires, alors ce quadrilatère n'est pas un carré. »`,
+    r`**Étape 1 — Reconnaître les propositions en jeu.**
+Dans l'implication « si $n$ est impair, alors $n^2$ est impair », on a $P$ : « $n$ est impair » et $Q$ : « $n^2$ est impair ».
+
+**Étape 2 — Former la contraposée.**
+La contraposée est $\neg Q \Rightarrow \neg P$. Pour un entier $n$, la négation de « $n^2$ est impair » est « $n^2$ est pair », et la négation de « $n$ est impair » est « $n$ est pair ». On obtient donc : « si $n^2$ est pair, alors $n$ est pair ».
+
+**Étape 3 — Conclure.**
+Cette implication correspond exactement à celle de l'énoncé : l'affirmation est donc vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Identifier $P$ et $Q$.**
+L'énoncé à démontrer est : pour tout $n \in \mathbb{N}$, si $n^2$ est impair ($P$), alors $n$ est impair ($Q$). Sa contraposée est $\neg Q \Rightarrow \neg P$.
+
+**Étape 2 — Écrire la contraposée.**
+La négation de « $n$ est impair » est « $n$ est pair », et la négation de « $n^2$ est impair » est « $n^2$ est pair ». La contraposée est donc : « si $n$ est pair, alors $n^2$ est pair », qui est la proposition A.
+
+**Étape 3 — Éliminer les autres propositions.**
+B est l'implication de départ elle-même ; C est la réciproque de la contraposée ; D est fausse car le carré d'un entier pair est pair. Seule A permet de conclure par contraposée.
+
+> **Conclusion.** La bonne réponse est la proposition A : « si $n$ est pair, alors $n^2$ est pair ».`,
+    r`**Étape 1 — Développer le carré d'un entier impair.**
+On écrit $n = 2k+1$ avec $k \in \mathbb{N}$. Alors
+$$n^2 = (2k+1)^2 = 4k^2+4k+1 = 4(k^2+k)+1.$$
+
+**Étape 2 — Lire la division euclidienne par $4$.**
+Comme $k^2+k$ est un entier naturel, l'écriture $n^2 = 4(k^2+k)+1$ est la division euclidienne de $n^2$ par $4$, avec pour quotient $k^2+k$ et pour reste $1$. Le reste vérifie bien $0 \le 1 < 4$.
+
+**Étape 3 — Interpréter.**
+Le reste $1$ est non nul, donc $n^2$ n'est pas divisible par $4$ : $n^2$ est impair. Par contraposée, si $n^2$ est pair, alors $n$ est pair.
+
+> **Conclusion.** Le reste de la division euclidienne de $n^2$ par $4$ est $\boxed{1}$.`,
+    r`**Étape 1 — Examiner A et B.**
+A est la définition même de la démonstration par contraposée : on suppose $\neg Q$ et on établit $\neg P$, ce qui prouve $P \Rightarrow Q$. A est vraie. Pour une implication $P \Rightarrow Q$ par l'absurde, on suppose $P$ et $\neg Q$ et on cherche une contradiction : B est vraie.
+
+**Étape 2 — Examiner C.**
+La contraposée de $P \Rightarrow Q$ est $\neg Q \Rightarrow \neg P$, et non $\neg P \Rightarrow \neg Q$ (qui est la contraposée de la réciproque). C est fausse.
+
+**Étape 3 — Examiner D.**
+Un raisonnement par l'absurde ne se termine pas en établissant $\neg P$ : il met en évidence deux énoncés incompatibles $R$ et $\neg R$ à partir de l'hypothèse $\neg P$ (ou de $P$ et $\neg Q$ pour une implication). D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Démontrer la contraposée de $P \Rightarrow Q$ consiste à supposer $\neg Q$ et à en déduire $\neg P$. » et la proposition B : « Pour démontrer $P \Rightarrow Q$ par l'absurde, on suppose $P$ et $\neg Q$. ».`,
+    r`**Étape 1 — Identifier l'implication.**
+L'énoncé est : pour tout $n \in \mathbb{N}$, si $n^2$ est pair ($P$), alors $n$ est pair ($Q$). Pour une démonstration par l'absurde d'une implication $P \Rightarrow Q$, on suppose $P$ et $\neg Q$, c'est-à-dire $n^2$ pair et $n$ impair.
+
+**Étape 2 — Comparer avec la contraposée.**
+Supposer seulement $n$ impair (proposition B) correspond au début d'une démonstration par contraposée, pas par l'absurde : on n'utilise pas l'hypothèse $n^2$ pair. A et C contiennent l'hypothèse $n^2$ impair, qui est la négation de $P$.
+
+**Étape 3 — Conclure.**
+La seule supposition correcte est donc « $n^2$ pair et $n$ impair », qui est la proposition D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $n^2$ pair et $n$ impair ».`,
+    r`**Étape 1 — Remplacer $p$ par $2k$.**
+On sait que $p^2 = 2q^2$ et que $p$ est pair, donc $p = 2k$ avec $k \in \mathbb{Z}$. Alors $p^2 = (2k)^2 = 4k^2$, et l'égalité $p^2 = 2q^2$ devient
+$$4k^2 = 2q^2 \qquad\text{soit}\qquad q^2 = 2k^2.$$
+
+**Étape 2 — Calculer pour $p = 12$.**
+Si $p = 12$, alors $p^2 = 144$. L'égalité $p^2 = 2q^2$ donne
+$$144 = 2q^2 \qquad\text{d'où}\qquad q^2 = \frac{144}{2} = 72.$$
+On retrouve aussi $k = 6$ et $q^2 = 2 \times 6^2 = 2 \times 36 = 72$ : les deux calculs sont cohérents.
+
+**Étape 3 — Interpréter.**
+On en déduit que $q^2$ est pair, donc $q$ est pair, ce qui contredira la coprimalité de $p$ et $q$ puisque $p$ est déjà pair.
+
+> **Conclusion.** Pour $p = 12$, on obtient $\boxed{72}$.`,
+    r`**Étape 1 — Développer le produit.**
+On développe $(x-2)(x-3)$ en distribuant :
+$$(x-2)(x-3) = x^2 - 3x - 2x + 6 = x^2 - 5x + 6.$$
+
+**Étape 2 — Lien avec la contraposée.**
+On veut montrer que si $x \neq 2$ et $x \neq 3$, alors $x^2-5x+6 \neq 0$. Justement, $x^2-5x+6 = (x-2)(x-3)$ est le produit de deux facteurs non nuls, donc il est non nul. La contraposée est ainsi démontrée.
+
+**Étape 3 — Vérification.**
+On vérifie en développant à nouveau : $(x-2)(x-3) = x^2 - 3x - 2x + 6 = x^2 - 5x + 6$. L'expression obtenue est bien développée et réduite.
+
+> **Conclusion.** L'expression développée et réduite est $\boxed{x^2-5x+6}$.`,
+    r`**Étape 1 — Élever au carré.**
+On suppose $\sqrt{2} = \frac{p}{q}$ avec $p$, $q$ premiers entre eux. Alors $2 = \frac{p^2}{q^2}$, donc $p^2 = 2q^2$ : $p^2$ est pair. La proposition A est vraie.
+
+**Étape 2 — Utiliser la parité.**
+Si $p^2$ est pair, alors $p$ est pair : la proposition B est fausse. On écrit $p = 2k$, d'où $4k^2 = 2q^2$ et $q^2 = 2k^2$. Ainsi $q^2$ est pair, donc $q$ est pair : la proposition C est vraie.
+
+**Étape 3 — Identifier la contradiction.**
+$p$ et $q$ sont tous deux pairs, donc $2$ les divise tous les deux, ce qui contredit le choix de $p$ et $q$ premiers entre eux. La proposition D est fausse : on ne conclut pas qu'ils sont premiers entre eux, c'est l'hypothèse de départ. Donc $\sqrt{2}$ n'est pas rationnel.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « On peut écrire $p^2 = 2q^2$, ce qui montre que $p^2$ est pair. » et la proposition C : « En écrivant $p = 2k$, on obtient $q^2 = 2k^2$, donc $q$ est pair. ».`,
+    r`**Étape 1 — Étudier le premier cas.**
+Si $n = 3k+1$, alors
+$$n^2 = 9k^2+6k+1 = 3(3k^2+2k)+1.$$
+Le reste de la division euclidienne de $n^2$ par $3$ est donc $1$.
+
+**Étape 2 — Étudier le second cas.**
+Si $n = 3k+2$, alors
+$$n^2 = 9k^2+12k+4 = 3(3k^2+4k+1)+1.$$
+Le reste de la division euclidienne de $n^2$ par $3$ est encore $1$.
+
+**Étape 3 — Conclure la contraposée.**
+Dans les deux cas, $n^2$ n'est pas divisible par $3$. On a donc montré que si $3$ ne divise pas $n$, alors $3$ ne divise pas $n^2$ : par contraposée, si $3$ divise $n^2$, alors $3$ divise $n$.
+
+> **Conclusion.** Dans les deux cas, le reste est $\boxed{1}$.`,
+    r`**Étape 1 — Rappeler la méthode par contraposée.**
+Pour prouver $P \Rightarrow Q$ par contraposée, on démontre $\neg Q \Rightarrow \neg P$ : on suppose $\neg Q$ et, par un calcul direct, on établit $\neg P$. Aucune contradiction n'est cherchée.
+
+**Étape 2 — Rappeler le raisonnement par l'absurde.**
+Pour prouver $P \Rightarrow Q$ par l'absurde, on suppose $P$ et $\neg Q$, puis on en déduit deux énoncés incompatibles $R$ et $\neg R$. La proposition B résume exactement ces deux méthodes.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et C confondent les hypothèses des deux méthodes ; D décrit une démarche incorrecte où l'on suppose $\neg P$. Seule B est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « La contraposée suppose $\neg Q$ et aboutit directement à $\neg P$, tandis que l'absurde suppose $P$ et $\neg Q$ et aboutit à une contradiction. »`,
+    r`**Étape 1 — Ce que permet la forme $\frac{p}{q}$.**
+Tout rationnel s'écrit $\frac{p}{q}$ avec $p \in \mathbb{Z}$ et $q \in \mathbb{N}^*$, mais on peut toujours choisir une écriture où $p$ et $q$ sont premiers entre eux (fraction irréductible). C'est cette hypothèse de coprimalité qui rend la contradiction possible.
+
+**Étape 2 — Où intervient la coprimalité.**
+En supposant $\sqrt{2} = \frac{p}{q}$ avec $p$ et $q$ premiers entre eux, on obtient $p^2 = 2q^2$, puis $p$ pair et $q$ pair. Donc $2$ divise $p$ et $q$, ce qui contredit précisément le fait que $p$ et $q$ sont premiers entre eux. Sans cette condition, on ne peut pas conclure à une contradiction.
+
+**Étape 3 — Répondre.**
+L'affirmation qui omet la condition sur $p$ et $q$ est donc fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Mettre en place la contraposée.**
+L'énoncé est : si $4$ divise $n^2$, alors $n$ est pair. Sa contraposée est : si $n$ est impair, alors $4$ ne divise pas $n^2$. On suppose donc $n$ impair, ce qui rend A vraie.
+
+**Étape 2 — Rédiger le calcul.**
+Avec $n = 2k+1$,
+$$n^2 = 4k^2+4k+1 = 4(k^2+k)+1.$$
+Le reste de la division par $4$ est $1$, donc $4$ ne divise pas $n^2$ : B est vraie.
+
+**Étape 3 — Éliminer C et D.**
+C énonce la réciproque (« $n$ pair donc $n^2$ divisible par $4$ »), ce n'est pas la contraposée. D prouve aussi cette réciproque en écrivant $n = 2k$ ; cela ne démontre pas l'énoncé demandé, où $n$ pair est la conclusion. C et D sont fausses.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « On peut raisonner par contraposée en supposant que $n$ est impair. » et la proposition B : « Si $n = 2k+1$, alors $n^2 = 4k^2+4k+1 = 4(k^2+k)+1$, qui n'est pas divisible par $4$. ».`,
+    r`**Étape 1 — Calculer les restes de $n^2$ modulo $5$.**
+Les restes possibles de $n$ sont $1$, $2$, $3$ et $4$. On calcule leurs carrés :
+$$1^2 = 1, \qquad 2^2 = 4, \qquad 3^2 = 9 \equiv 4 \pmod{5}, \qquad 4^2 = 16 \equiv 1 \pmod{5}.$$
+
+**Étape 2 — Identifier les restes distincts.**
+Les restes possibles de $n^2$ dans la division par $5$ sont donc $1$ et $4$ : en particulier, $n^2$ n'est jamais divisible par $5$. La contraposée est ainsi démontrée : si $5$ ne divise pas $n$, alors $5$ ne divise pas $n^2$. Donc si $5$ divise $n^2$, alors $5$ divise $n$.
+
+**Étape 3 — Calculer la somme demandée.**
+La somme des restes distincts est $1 + 4 = 5$.
+
+> **Conclusion.** La somme des restes distincts possibles est $\boxed{5}$.`,
+    r`**Étape 1 — Analyser l'hypothèse.**
+On suppose par l'absurde qu'il existe un rationnel $r > 0$ plus petit que tous les autres rationnels strictement positifs. Pour obtenir une contradiction, il faut construire un rationnel strictement positif strictement inférieur à $r$.
+
+**Étape 2 — Vérifier la construction de B.**
+Comme $r > 0$, le nombre $\frac{r}{2}$ est strictement positif et $\frac{r}{2} < r$. De plus, le quotient de deux rationnels est rationnel, donc $\frac{r}{2} \in \mathbb{Q}$. Cela contredit la minimalité de $r$ : B est correcte.
+
+**Étape 3 — Éliminer les autres propositions.**
+A donne $2r > r$, qui ne contredit pas la minimalité. C propose $r-1$, qui peut être négatif ou nul (par exemple si $r \le 1$) et n'est donc pas un rationnel strictement positif plus petit. D propose $\sqrt{r}$, qui n'est pas toujours rationnel (par exemple pour $r = 2$). Seule B aboutit à une contradiction.
+
+> **Conclusion.** La bonne réponse est la proposition B : « On considère $\frac{r}{2}$, rationnel, strictement positif et strictement inférieur à $r$, ce qui contredit la minimalité de $r$. »`,
+    r`**Étape 1 — Chercher une racine évidente.**
+Dans $x^2-3x+2$, on remarque que $1^2 - 3 \times 1 + 2 = 1 - 3 + 2 = 0$, donc $1$ est racine. De même, $2^2 - 3 \times 2 + 2 = 4 - 6 + 2 = 0$, donc $2$ est racine.
+
+**Étape 2 — Factoriser.**
+Un trinôme $x^2+bx+c$ qui s'annule en $1$ et en $2$ se factorise en $(x-1)(x-2)$. En développant :
+$$(x-1)(x-2) = x^2 - 2x - x + 2 = x^2 - 3x + 2.$$
+La factorisation est donc $x^2-3x+2 = (x-1)(x-2)$.
+
+**Étape 3 — Lien avec la contraposée.**
+Si $x = 1$, alors $x^2-3x+2 = (x-1)(x-2) = 0 \times (-1) = 0$. La contraposée de « si $x^2-3x+2 \neq 0$, alors $x \neq 1$ » est bien vérifiée.
+
+> **Conclusion.** L'expression factorisée est $\boxed{(x-1)(x-2)}$.`,
+    r`**Étape 1 — Multiplier par $4$ pour faire apparaître un carré.**
+Si $5$ divise $n^2+n+2$, alors $5$ divise $4(n^2+n+2)$. Or
+$$4(n^2+n+2) = 4n^2+4n+8 = (2n+1)^2 + 7.$$
+Donc $(2n+1)^2 \equiv -7 \equiv 3 \pmod{5}$.
+
+**Étape 2 — Utiliser les carrés modulo $5$.**
+Les carrés modulo $5$ sont $0^2 \equiv 0$, $1^2 \equiv 1$, $2^2 \equiv 4$, $3^2 \equiv 4$ et $4^2 \equiv 1$. Un carré n'est donc jamais congru à $3$ modulo $5$ : c'est une contradiction. La proposition A est correcte.
+
+**Étape 3 — Éliminer les autres propositions.**
+B est fausse car $(n+1)^2+1$ n'est pas toujours pair (pour $n = 1$, on obtient $5$). C est fausse car $2(n^2+n)+2-n^2 = n^2+2n+2 \neq n^2+n+2$. D est fausse : pour $k = 0$, $n = 0$ et $n^2+n+2 = 2$ n'est pas divisible par $5$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « On multiplie par $4$ : $(2n+1)^2+7$ est divisible par $5$, donc $(2n+1)^2 \equiv 3 \pmod{5}$, impossible car un carré est congru à $0$, $1$ ou $4$ modulo $5$. »`,
+    r`**Étape 1 — Utiliser la contraposée.**
+Si $n$ est pair, alors $n^2-1$ est impair, donc n'est pas divisible par $24$. Si $n$ est divisible par $3$, alors $n^2-1 \equiv -1 \equiv 2 \pmod{3}$, donc $n^2-1$ n'est pas divisible par $3$, a fortiori par $24$. Par contraposée, si $24$ divise $n^2-1$, alors $n$ n'est divisible ni par $2$ ni par $3$ : $n$ est premier avec $6$.
+
+**Étape 2 — Lister les entiers de $1$ à $30$ premiers avec $6$.**
+Ces entiers sont $1$, $5$, $7$, $11$, $13$, $17$, $19$, $23$, $25$ et $29$.
+
+**Étape 3 — Vérifier la réciproque et compter.**
+Pour chacun de ces entiers, $n$ est impair donc $n^2 \equiv 1 \pmod{8}$, et $n$ n'est pas divisible par $3$ donc $n^2 \equiv 1 \pmod{3}$. Comme $8$ et $3$ sont premiers entre eux, $n^2 \equiv 1 \pmod{24}$, soit $24$ divise $n^2-1$. Il y a donc exactement $10$ entiers qui conviennent ($1$ donne $n^2-1 = 0$, divisible par $24$).
+
+> **Conclusion.** Il y a $\boxed{10}$ entiers $n$ compris entre $1$ et $30$ tels que $24$ divise $n^2-1$.`,
+    r`**Étape 1 — Élever au carré.**
+On suppose $\sqrt{3} = \frac{p}{q}$ avec $p$, $q$ premiers entre eux. Alors $3 = \frac{p^2}{q^2}$, donc $p^2 = 3q^2$ : $3$ divise $p^2$. Si $p$ n'était pas divisible par $3$, il s'écrirait $p = 3k+1$ ou $p = 3k+2$, et $p^2$ aurait pour reste $1$ modulo $3$, ce qui est absurde. Donc $3$ divise $p$ : A est vraie.
+
+**Étape 2 — En déduire la divisibilité de $q$.**
+On écrit $p = 3k$. Alors $9k^2 = 3q^2$, soit $q^2 = 3k^2$. Donc $3$ divise $q^2$, puis $3$ divise $q$ par le même argument. B est vraie.
+
+**Étape 3 — Conclure et éliminer C.**
+$3$ divise $p$ et $q$, ce qui contredit le fait que $p$ et $q$ sont premiers entre eux : D est vraie. C est fausse car c'est justement la divisibilité de $p$ par $3$ que l'on vient d'établir. Donc $\sqrt{3}$ n'est pas rationnel.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « On obtient $p^2 = 3q^2$, donc $3$ divise $p^2$, puis $3$ divise $p$. », la proposition B : « En écrivant $p = 3k$, on obtient $q^2 = 3k^2$, donc $3$ divise $q$. » et la proposition D : « On aboutit à ce que $3$ divise à la fois $p$ et $q$, ce qui contredit l'hypothèse que $p$ et $q$ sont premiers entre eux. ».`,
+    r`**Étape 1 — Raisonner par l'absurde.**
+Supposons que $\sqrt{2}+\sqrt{3}$ soit rationnel : il existe $r \in \mathbb{Q}$ tel que $\sqrt{2}+\sqrt{3} = r$. En élevant au carré :
+$$r^2 = (\sqrt{2}+\sqrt{3})^2 = 2 + 3 + 2\sqrt{6} = 5 + 2\sqrt{6}.$$
+
+**Étape 2 — En déduire que $\sqrt{6}$ serait rationnel.**
+On isole la racine : $\sqrt{6} = \frac{r^2-5}{2}$. Comme $r \in \mathbb{Q}$, le membre de droite est rationnel, donc $\sqrt{6}$ serait rationnel.
+
+**Étape 3 — Montrer que $\sqrt{6}$ n'est pas rationnel.**
+Supposons $\sqrt{6} = \frac{p}{q}$ avec $p$, $q$ premiers entre eux. Alors $p^2 = 6q^2 = 2 \times 3q^2$, donc $p^2$ est divisible par $2$ et par $3$ : $p$ est divisible par $2$ et par $3$. En écrivant $p = 6k$, on obtient $36k^2 = 6q^2$, soit $q^2 = 6k^2$, donc $q$ est aussi divisible par $2$ et par $3$, en contradiction avec la coprimalité de $p$ et $q$. Ainsi $\sqrt{6}$ est irrationnel, ce qui contredit l'étape 2.
+
+> **Conclusion.** Le nombre $\sqrt{2}+\sqrt{3}$ n'est pas rationnel : la réponse est « non ».`,
+  ],
+  "1re-logique-p3-s3": [
+    r`**Étape 1 — Identifier le rôle de chaque cas.**
+Pour prouver que $n(n+1)$ est pair pour tout entier $n$, un partage exhaustif doit couvrir tous les entiers : soit $n$ est pair, soit $n$ est impair. La proposition A est donc la bonne réponse.
+
+**Étape 2 — Vérifier que ce partage permet de conclure.**
+Si $n$ est pair, $n=2k$, alors $n(n+1)=2k(n+1)$ est pair. Si $n$ est impair, $n+1$ est pair, donc $n(n+1)$ est encore pair. Les deux cas sont traités.
+
+**Étape 3 — Éliminer les autres propositions.**
+B oublie les entiers ni pairs ni multiples de $3$, comme $n=1$ ou $n=5$. C oublie $n=0$, qui n'est ni positif ni négatif. D ne couvre que les entiers pairs.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $n$ est pair ou $n$ est impair. »`,
+    r`**Étape 1 — Déterminer le signe de chaque expression.**
+Lorsque $-1 \le x \le 3$, on a $x+1 \ge 0$ et $x-3 \le 0$. Donc $\lvert x+1 \rvert = x+1$ et $\lvert x-3 \rvert = 3-x$.
+
+**Étape 2 — Additionner les deux expressions.**
+On obtient
+$$\lvert x+1 \rvert + \lvert x-3 \rvert = (x+1)+(3-x) = 4.$$
+La somme est donc constante, égale à $4$, sur tout l'intervalle $-1 \le x \le 3$.
+
+**Étape 3 — Situer ce résultat dans la démonstration.**
+Pour $x \le -1$, la somme vaut $-2x+2 \ge 4$ ; pour $x \ge 3$, elle vaut $2x-2 \ge 4$. Le cas central donne bien la valeur $4$, qui est aussi le minimum de la somme.
+
+> **Conclusion.** Sur $-1 \le x \le 3$, la somme vaut $\boxed{4}$.`,
+    r`**Étape 1 — Traiter le cas où $n$ est pair.**
+Si $n=2k$, alors $n^2+n = n(n+1) = 2k(2k+1)$ est pair : dans ce cas, la propriété est vraie.
+
+**Étape 2 — Examiner les entiers qui ne sont pas pairs.**
+Les entiers restants sont les entiers impairs. Si $n=2k+1$, alors $n+1=2k+2=2(k+1)$ est pair, donc $n(n+1)=(2k+1)\times 2(k+1)$ est pair.
+
+**Étape 3 — Conclure sur l'affirmation.**
+Le cas $n$ pair ne couvre pas les entiers impairs : il faut aussi traiter le cas $n$ impair pour que le partage soit exhaustif. Étudier un seul cas ne suffit donc pas.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Analyser le partage de l'élève.**
+L'élève a séparé les réels en deux catégories : ceux qui sont strictement négatifs ($x<0$) et ceux qui sont strictement positifs ($x>0$).
+
+**Étape 2 — Chercher les réels oubliés.**
+Le réel $x=0$ n'est ni strictement négatif ni strictement positif : il n'appartient à aucun des deux cas. Le partage n'est donc pas exhaustif et la proposition D est fausse.
+
+**Étape 3 — Identifier la bonne proposition.**
+Les réels $x<0$ et $x>0$ sont déjà traités par l'élève (propositions A et B) : ce ne sont pas des cas oubliés. Le seul cas manquant est $x=0$, ce qui correspond à la proposition C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x = 0$ ».`,
+    r`**Étape 1 — Remplacer $n$ par $2k+1$.**
+Si $n$ est impair, on écrit $n=2k+1$ avec $k$ entier. Alors
+$$n^2+3n = n(n+3) = (2k+1)(2k+4).$$
+
+**Étape 2 — Faire apparaître un facteur $2$.**
+Comme $2k+4 = 2(k+2)$, on obtient
+$$n^2+3n = 2(2k+1)(k+2).$$
+Le produit est de la forme $2K$ avec $K=(2k+1)(k+2)$ entier : il est pair.
+
+**Étape 3 — Éliminer les autres écritures.**
+Pour $k=0$, on a $n=1$ et $n^2+3n = 4$. A donne $3$, B donne $0$ et C donne $2$ : ces trois écritures sont fausses. Seule D donne $2 \times 1 \times 2 = 4$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $n^2+3n=2(2k+1)(k+2)$ ».`,
+    r`**Étape 1 — Rappeler ce qu'est un partage exhaustif.**
+Un partage de $\mathbb{R}$ est exhaustif si tout réel vérifie au moins l'une des deux conditions proposées.
+
+**Étape 2 — Examiner A et B pour le réel $0$.**
+Pour A, tout réel est soit négatif ou nul, soit strictement positif : $0$ est dans le premier cas, donc A est exhaustif. Pour B, $0$ n'est ni strictement négatif ni strictement positif : B n'est pas exhaustif.
+
+**Étape 3 — Examiner C et D.**
+Pour C, tout réel est inférieur ou égal à $-1$, ou supérieur ou égal à $-1$ : les deux cas se recoupent en $-1$ mais couvrent $\mathbb{R}$, donc C est exhaustif. Pour D, le réel $-2$ (ainsi que $1$) n'appartient à aucun des deux cas : D n'est pas exhaustif.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $x \le 0$ ou $x > 0$ » et la proposition C : « $x \le -1$ ou $x \ge -1$ ».`,
+    r`**Étape 1 — Traiter le cas $2x-1 \ge 0$.**
+Si $2x-1 \ge 0$, alors $\lvert 2x-1 \rvert = 2x-1$. L'équation devient $2x-1=5$, donc $2x=6$ et $x=3$. On vérifie $2 \times 3 - 1 = 5 \ge 0$ : la solution $3$ est valable.
+
+**Étape 2 — Traiter le cas $2x-1 < 0$.**
+Si $2x-1 < 0$, alors $\lvert 2x-1 \rvert = -(2x-1) = 1-2x$. L'équation devient $1-2x=5$, donc $-2x=4$ et $x=-2$. On vérifie $2 \times (-2)-1 = -5 < 0$ : la solution $-2$ est valable.
+
+**Étape 3 — Comparer les solutions.**
+L'ensemble des solutions est $\{-2\,;\,3\}$. La plus grande est $3$.
+
+> **Conclusion.** La plus grande solution est $\boxed{3}$.`,
+    r`**Étape 1 — Étudier le signe de $x-3$ et de $x+1$.**
+Si $x \le -1$, alors $x-3 \le -4 < 0$ et $x+1 \le 0$. Donc $\lvert x-3 \rvert = -(x-3) = 3-x$ et $\lvert x+1 \rvert = -(x+1) = -x-1$.
+
+**Étape 2 — Additionner et réduire.**
+On obtient
+$$\lvert x-3 \rvert + \lvert x+1 \rvert = (3-x)+(-x-1) = -2x+2.$$
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=-2$, la formule donne $-2 \times (-2)+2 = 6$, et directement $\lvert -5 \rvert + \lvert -1 \rvert = 5+1 = 6$. De plus, pour $x \le -1$, on a $-2x+2 \ge 4$, ce qui confirme l'inégalité voulue dans ce cas.
+
+> **Conclusion.** Pour $x \le -1$, on a $\boxed{-2x+2}$.`,
+    r`**Étape 1 — Vérifier les deux cas annoncés.**
+Pour $x \ge 1$, on a $x^2 - x = x(x-1) \ge 0$, donc l'inégalité est vraie : la proposition A est fausse. Pour $x \le 0$, on a $x^2 \ge 0$ et $0 \ge x$, donc $x^2 \ge x$ : le cas traité est correct, ce qui écarte aussi D.
+
+**Étape 2 — Chercher les réels non couverts.**
+Les cas $x \ge 1$ et $x \le 0$ ne recouvrent pas les réels strictement compris entre $0$ et $1$. Pour $x=\dfrac{1}{2}$ par exemple, $x^2=\dfrac{1}{4} < \dfrac{1}{2}=x$ : l'inégalité est fausse. Le partage n'est donc pas exhaustif.
+
+**Étape 3 — Conclure sur la critique.**
+La valeur $x=0$ est bien traitée dans le cas $x \le 0$, donc C est fausse. L'erreur est l'oubli de l'intervalle $0<x<1$, décrit par B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Le partage oublie les réels tels que $0 < x < 1$, pour lesquels l'inégalité est fausse. »`,
+    r`**Étape 1 — Rappeler la règle du partage.**
+Pour une disjonction de cas, le partage doit être exhaustif : chaque possibilité entre dans au moins un cas. C'est exactement l'affirmation A, vraie.
+
+**Étape 2 — Examiner le recoupement des cas.**
+Les cas n'ont pas besoin d'être disjoints. Les cas $x \le 0$ et $x \ge 0$ se recoupent en $x=0$, qui est alors traité deux fois : c'est permis tant que ce recoupement ne contredit pas la conclusion. L'affirmation B est vraie.
+
+**Étape 3 — Réfuter C et valider D.**
+Traiter un seul cas ne prouve rien sur les autres cas, même s'ils se ressemblent : C est fausse. Une fois tous les cas établis, il faut une phrase de synthèse explicite, comme le demande D, qui est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Un partage en cas doit être exhaustif : toute possibilité doit entrer dans au moins un cas. », la proposition B : « Deux cas peuvent se recouper sur une valeur frontière, comme $x=0$ dans les cas $x \le 0$ et $x \ge 0$. » et la proposition D : « Après avoir traité chaque cas jusqu'au bout, il faut rédiger une conclusion explicite. »`,
+    r`**Étape 1 — Traiter le cas $x \le -3$.**
+Alors $x+3 \le 0$ et $x-4 < 0$, donc $\lvert x+3 \rvert = -x-3$ et $\lvert x-4 \rvert = 4-x$. Ainsi $f(x) = (-x-3)-(4-x) = -7$.
+
+**Étape 2 — Traiter le cas $-3 \le x \le 4$.**
+Alors $x+3 \ge 0$ et $x-4 \le 0$, donc $f(x) = (x+3)-(4-x) = 2x-1$. Cette expression croît de $f(-3)=-7$ à $f(4)=7$.
+
+**Étape 3 — Traiter le cas $x \ge 4$.**
+Alors $x+3 > 0$ et $x-4 \ge 0$, donc $f(x) = (x+3)-(x-4) = 7$.
+
+**Étape 4 — Comparer les trois cas.**
+Sur $\mathbb{R}$, $f(x)$ vaut $-7$, puis varie entre $-7$ et $7$, puis vaut $7$. La valeur maximale est donc $7$, atteinte pour tout $x \ge 4$.
+
+> **Conclusion.** La valeur maximale de $f$ sur $\mathbb{R}$ est $\boxed{7}$.`,
+    r`**Étape 1 — Traiter le cas $x < -2$.**
+Alors $x-2 < 0$ et $x+2 < 0$, donc $\lvert x-2 \rvert + \lvert x+2 \rvert = (2-x)+(-x-2) = -2x$. Comme $x < -2$, on a $-2x > 4$ : la somme ne vaut pas $4$.
+
+**Étape 2 — Traiter le cas $-2 \le x \le 2$.**
+Alors $x-2 \le 0$ et $x+2 \ge 0$, donc la somme vaut $(2-x)+(x+2) = 4$. Tous les réels de $[-2\,;\,2]$ vérifient donc l'égalité.
+
+**Étape 3 — Traiter le cas $x > 2$.**
+Alors $x-2 > 0$ et $x+2 > 0$, donc la somme vaut $(x-2)+(x+2) = 2x > 4$ : l'égalité est fausse.
+
+**Étape 4 — Conclure.**
+L'égalité est vraie exactement pour $-2 \le x \le 2$, ce qui est bien l'équivalence annoncée.
+
+> **Conclusion.** L'équivalence est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Couper $\mathbb{R}$ aux points $1$, $2$ et $3$.**
+Les quatre cas sont $x \le 1$, $1 \le x \le 2$, $2 \le x \le 3$ et $x \ge 3$. Ils sont exhaustifs et se recoupent seulement aux bornes.
+
+**Étape 2 — Exprimer $f(x)$ sans valeur absolue dans chaque cas.**
+- Si $x \le 1$ : $f(x) = (1-x)+(2-x)+(3-x) = 6-3x \ge 3$.
+- Si $1 \le x \le 2$ : $f(x) = (x-1)+(2-x)+(3-x) = 4-x$, qui décroît de $3$ à $2$.
+- Si $2 \le x \le 3$ : $f(x) = (x-1)+(x-2)+(3-x) = x$, qui croît de $2$ à $3$.
+- Si $x \ge 3$ : $f(x) = (x-1)+(x-2)+(x-3) = 3x-6 \ge 3$.
+
+**Étape 3 — Conclure.**
+La plus petite valeur obtenue est $2$, atteinte en $x=2$.
+
+> **Conclusion.** Le minimum de $f$ sur $\mathbb{R}$ est $\boxed{2}$.`,
+    r`**Étape 1 — Factoriser et traiter la parité.**
+On a $n^3-n = n(n-1)(n+1) = (n-1)n(n+1)$. Si $n$ est pair, $n$ est divisible par $2$ ; si $n$ est impair, $n-1$ et $n+1$ sont pairs. Dans tous les cas, le produit est pair.
+
+**Étape 2 — Traiter le reste modulo $3$.**
+Parmi les trois entiers consécutifs $n-1$, $n$, $n+1$, l'un est divisible par $3$ : si $n \equiv 0$, c'est $n$ ; si $n \equiv 1$, c'est $n-1$ ; si $n \equiv 2$, c'est $n+1$. Donc $n^3-n$ est divisible par $3$.
+
+**Étape 3 — Conclure modulo $6$.**
+Le produit est divisible par $2$ et par $3$, qui sont premiers entre eux, donc par $6$. Le reste de la division euclidienne de $n^3-n$ par $6$ est donc toujours $0$.
+
+**Étape 4 — Éliminer les autres propositions.**
+La proposition A est la seule compatible avec ce résultat : les restes $2$ ou $3$ n'apparaissent jamais. Pour $n=2$, $n^3-n=6$, de reste $0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Il est toujours égal à $0$. »`,
+    r`**Étape 1 — Étudier le signe de $x^2-2x$.**
+Pour $0 \le x \le 2$, on factorise $x^2-2x = x(x-2)$. Comme $x \ge 0$ et $x-2 \le 0$, le produit est négatif ou nul : $x^2-2x \le 0$.
+
+**Étape 2 — Retirer la valeur absolue.**
+Pour un réel négatif ou nul $u$, $\lvert u \rvert = -u$. Ainsi, sur $[0\,;\,2]$,
+$$f(x) = \lvert x^2-2x \rvert = -(x^2-2x) = 2x-x^2.$$
+
+**Étape 3 — Vérifier.**
+Pour $x=1$, la formule donne $2-1=1$, et $\lvert 1-2 \rvert = 1$. Pour $x=0$ et $x=2$, on obtient $0$, ce qui correspond à $\lvert 0 \rvert = 0$ dans les deux cas.
+
+> **Conclusion.** Pour $0 \le x \le 2$, on a $\boxed{2x-x^2}$.`,
+    r`**Étape 1 — Valider A.**
+Parmi trois entiers consécutifs, l'un est pair et l'un est divisible par $3$. Donc $n(n+1)(n+2)$ est divisible par $2$ et par $3$, premiers entre eux, donc par $6$. A est vraie.
+
+**Étape 2 — Valider B.**
+Si $n=2k$, alors $n^2=4k^2 \equiv 0 \pmod 4$. Si $n=2k+1$, alors $n^2=4k^2+4k+1=4(k^2+k)+1 \equiv 1 \pmod 4$. B est vraie.
+
+**Étape 3 — Valider C et réfuter D.**
+On a $n^2+n=n(n+1)$ pair, donc $n^2+n+1$ est impair : C est vraie. Pour $n=2$, $n^3-n=8-2=6$ n'est pas divisible par $4$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $n(n+1)(n+2)$ est divisible par $6$. », la proposition B : « $n^2$ est congru à $0$ ou à $1$ modulo $4$. » et la proposition C : « $n^2+n+1$ est impair. ».`,
+    r`**Étape 1 — Poser $u = \lvert x \rvert$.**
+L'équation s'écrit $\lvert u-2 \rvert = 1$ avec $u = \lvert x \rvert \ge 0$. Or $\lvert u-2 \rvert = 1$ équivaut à $u-2=1$ ou $u-2=-1$, c'est-à-dire $u=3$ ou $u=1$. Ces deux valeurs sont bien positives.
+
+**Étape 2 — Revenir à $x$.**
+L'équation $\lvert x \rvert = 3$ donne $x=3$ ou $x=-3$. L'équation $\lvert x \rvert = 1$ donne $x=1$ ou $x=-1$.
+
+**Étape 3 — Compter et vérifier.**
+Les solutions sont $-3$, $-1$, $1$ et $3$, soit quatre solutions distinctes. On vérifie par exemple $x=1$ : $\lvert \lvert 1 \rvert - 2 \rvert = \lvert 1-2 \rvert = 1$. De même pour les trois autres valeurs.
+
+> **Conclusion.** L'équation admet $\boxed{4}$ solutions réelles.`,
+    r`**Étape 1 — Traiter le cas $x \ge 1$.**
+Alors $\lvert x-1 \rvert = x-1$, donc $f(x) = x^2+x-1$. Sur $[1\,;\,+\infty[$, les fonctions $x^2$ et $x-1$ sont croissantes, donc $f(x) \ge f(1) = 1$.
+
+**Étape 2 — Traiter le cas $x < 1$.**
+Alors $\lvert x-1 \rvert = 1-x$, donc
+$$f(x) = x^2-x+1 = \left(x-\dfrac{1}{2}\right)^2 + \dfrac{3}{4}.$$
+Un carré est positif ou nul, donc $f(x) \ge \dfrac{3}{4}$, avec égalité pour $x=\dfrac{1}{2}$, qui appartient bien à l'intervalle $x < 1$.
+
+**Étape 3 — Comparer et éliminer.**
+Comme $\dfrac{3}{4} < 1$, le minimum global vaut $\dfrac{3}{4}$. La valeur $1$ est seulement $f(1)$, la valeur $0$ n'est jamais atteinte, et $\dfrac{1}{2}$ est l'abscisse du minimum, pas la valeur minimale.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{3}{4}$ ».`,
+    r`**Étape 1 — Cas $x \le -\dfrac{1}{2}$.**
+Alors $x-2 < 0$ et $2x+1 \le 0$, donc $f(x) = (2-x)+(-2x-1) = 1-3x$. Cette expression décroît quand $x$ augmente, donc sur cet intervalle $f(x) \ge f\left(-\dfrac{1}{2}\right) = \dfrac{5}{2}$.
+
+**Étape 2 — Cas $-\dfrac{1}{2} \le x \le 2$.**
+Alors $x-2 \le 0$ et $2x+1 \ge 0$, donc $f(x) = (2-x)+(2x+1) = x+3$. Sur cet intervalle, $f(x)$ croît de $f\left(-\dfrac{1}{2}\right) = \dfrac{5}{2}$ jusqu'à $f(2) = 5$.
+
+**Étape 3 — Cas $x \ge 2$.**
+Alors $x-2 \ge 0$ et $2x+1 > 0$, donc $f(x) = (x-2)+(2x+1) = 3x-1 \ge 3 \times 2 - 1 = 5$.
+
+**Étape 4 — Conclure.**
+Dans les trois cas, $f(x) \ge \dfrac{5}{2}$, et l'égalité est atteinte pour $x=-\dfrac{1}{2}$. Le minimum vaut donc $\dfrac{5}{2} = 2.5$.
+
+> **Conclusion.** La valeur minimale de $f$ sur $\mathbb{R}$ est $\boxed{2.5}$.`,
+    r`**Étape 1 — Montrer que $24$ convient.**
+Parmi les quatre entiers consécutifs $n$, $n+1$, $n+2$, $n+3$, deux sont pairs ; parmi deux entiers pairs consécutifs, l'un est divisible par $4$, donc le produit est divisible par $2 \times 4 = 8$. Par ailleurs, parmi $n$, $n+1$, $n+2$, l'un est divisible par $3$. Comme $8$ et $3$ sont premiers entre eux, $P(n)$ est divisible par $24$.
+
+**Étape 2 — Montrer que $24$ est le plus grand possible.**
+Pour $n=1$, on a $P(1) = 1 \times 2 \times 3 \times 4 = 24$. Si un entier $d$ divise $P(n)$ pour tout entier $n$, il divise en particulier $P(1)=24$, donc $d \le 24$.
+
+**Étape 3 — Conclure.**
+Le plus grand entier naturel qui divise tous les $P(n)$ est donc $24$.
+
+> **Conclusion.** Le plus grand entier naturel $d$ cherché est $\boxed{24}$.`,
   ],
   "1re-logique-p4-s0": [
     r`**Étape 1 — Identifier les rôles de $P$ et de $Q$.**
