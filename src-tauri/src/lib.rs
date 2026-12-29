@@ -128,7 +128,10 @@ fn init_db(conn: &Connection) -> Result<(), String> {
     conn.execute_batch(
         r#"
         PRAGMA journal_mode = WAL;
+        PRAGMA synchronous = NORMAL;
         PRAGMA foreign_keys = ON;
+        PRAGMA busy_timeout = 5000;
+        PRAGMA temp_store = MEMORY;
 
         CREATE TABLE IF NOT EXISTS profile (
             id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -152,6 +155,7 @@ fn init_db(conn: &Connection) -> Result<(), String> {
         );
         CREATE INDEX IF NOT EXISTS idx_attempts_exercise ON attempts(exercise_id);
         CREATE INDEX IF NOT EXISTS idx_attempts_created ON attempts(created_at);
+        CREATE INDEX IF NOT EXISTS idx_attempts_chapter ON attempts(chapter_id);
 
         CREATE TABLE IF NOT EXISTS exam_sessions (
             id TEXT PRIMARY KEY,
@@ -179,6 +183,7 @@ fn init_db(conn: &Connection) -> Result<(), String> {
             last_result INTEGER
         );
         CREATE INDEX IF NOT EXISTS idx_reviews_due ON reviews(due_at);
+        CREATE INDEX IF NOT EXISTS idx_sessions_started ON exam_sessions(started_at);
 
         CREATE TABLE IF NOT EXISTS settings (
             key TEXT PRIMARY KEY,
@@ -388,7 +393,8 @@ fn change_pin(state: State<'_, Db>, current_pin: String, new_pin: String) -> Res
 
 #[tauri::command]
 fn record_attempt(state: State<'_, Db>, input: AttemptInput) -> Result<AttemptBundle, String> {
-    let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
+    let mut conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
+    let tx = conn.transaction().map_err(|e| e.to_string())?;
     let created_at = now_iso();
     let id = Uuid::new_v4().to_string();
     let attempt = Attempt {
@@ -404,7 +410,7 @@ fn record_attempt(state: State<'_, Db>, input: AttemptInput) -> Result<AttemptBu
         answer: input.answer,
         created_at,
     };
-    conn.execute(
+    tx.execute(
         "INSERT INTO attempts (id, exercise_id, chapter_id, level_id, mode, correct, score, max_score, duration_sec, answer, created_at)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
         params![
@@ -424,7 +430,7 @@ fn record_attempt(state: State<'_, Db>, input: AttemptInput) -> Result<AttemptBu
     .map_err(|e| e.to_string())?;
 
     // Révision espacée : intervalles simples et lisibles (3, 7, 14, 30, 60 jours).
-    let existing: Option<(i64, f64, i64, i64)> = conn
+    let existing: Option<(i64, f64, i64, i64)> = tx
         .query_row(
             "SELECT interval_days, ease, reps, lapses FROM reviews WHERE exercise_id = ?1",
             params![attempt.exercise_id],
@@ -461,7 +467,7 @@ fn record_attempt(state: State<'_, Db>, input: AttemptInput) -> Result<AttemptBu
         lapses,
         last_result: Some(attempt.correct),
     };
-    conn.execute(
+    tx.execute(
         "INSERT INTO reviews (exercise_id, chapter_id, level_id, due_at, interval_days, ease, reps, lapses, last_result)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
          ON CONFLICT(exercise_id) DO UPDATE SET
@@ -482,6 +488,7 @@ fn record_attempt(state: State<'_, Db>, input: AttemptInput) -> Result<AttemptBu
     )
     .map_err(|e| e.to_string())?;
 
+    tx.commit().map_err(|e| e.to_string())?;
     Ok(AttemptBundle { attempt, review })
 }
 
@@ -558,33 +565,46 @@ fn import_backup(state: State<'_, Db>, payload: BackupPayload) -> Result<Bootstr
     let tx = conn.transaction().map_err(|e| e.to_string())?;
     tx.execute_batch("DELETE FROM attempts; DELETE FROM exam_sessions; DELETE FROM reviews; DELETE FROM settings;")
         .map_err(|e| e.to_string())?;
-    for a in &payload.attempts {
-        tx.execute(
-            "INSERT OR REPLACE INTO attempts (id, exercise_id, chapter_id, level_id, mode, correct, score, max_score, duration_sec, answer, created_at)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
-            params![a.id, a.exercise_id, a.chapter_id, a.level_id, a.mode, a.correct as i64, a.score, a.max_score, a.duration_sec, a.answer, a.created_at],
-        )
-        .map_err(|e| e.to_string())?;
-    }
-    for s in &payload.sessions {
-        tx.execute(
-            "INSERT OR REPLACE INTO exam_sessions (id, exam_id, level_id, started_at, finished_at, remaining_sec, status, answers_json, score, max_score, current_index)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
-            params![s.id, s.exam_id, s.level_id, s.started_at, s.finished_at, s.remaining_sec, s.status, s.answers_json, s.score, s.max_score, s.current_index],
-        )
-        .map_err(|e| e.to_string())?;
-    }
-    for r in &payload.reviews {
-        tx.execute(
-            "INSERT OR REPLACE INTO reviews (exercise_id, chapter_id, level_id, due_at, interval_days, ease, reps, lapses, last_result)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
-            params![r.exercise_id, r.chapter_id, r.level_id, r.due_at, r.interval_days, r.ease, r.reps, r.lapses, r.last_result.map(|b| b as i64)],
-        )
-        .map_err(|e| e.to_string())?;
-    }
-    for (k, v) in &payload.settings {
-        tx.execute("INSERT OR REPLACE INTO settings (key, value) VALUES (?1, ?2)", params![k, v])
+    {
+        let mut ins_attempt = tx
+            .prepare_cached(
+                "INSERT OR REPLACE INTO attempts (id, exercise_id, chapter_id, level_id, mode, correct, score, max_score, duration_sec, answer, created_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
+            )
             .map_err(|e| e.to_string())?;
+        for a in &payload.attempts {
+            ins_attempt
+                .execute(params![a.id, a.exercise_id, a.chapter_id, a.level_id, a.mode, a.correct as i64, a.score, a.max_score, a.duration_sec, a.answer, a.created_at])
+                .map_err(|e| e.to_string())?;
+        }
+        let mut ins_session = tx
+            .prepare_cached(
+                "INSERT OR REPLACE INTO exam_sessions (id, exam_id, level_id, started_at, finished_at, remaining_sec, status, answers_json, score, max_score, current_index)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)",
+            )
+            .map_err(|e| e.to_string())?;
+        for s in &payload.sessions {
+            ins_session
+                .execute(params![s.id, s.exam_id, s.level_id, s.started_at, s.finished_at, s.remaining_sec, s.status, s.answers_json, s.score, s.max_score, s.current_index])
+                .map_err(|e| e.to_string())?;
+        }
+        let mut ins_review = tx
+            .prepare_cached(
+                "INSERT OR REPLACE INTO reviews (exercise_id, chapter_id, level_id, due_at, interval_days, ease, reps, lapses, last_result)
+                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)",
+            )
+            .map_err(|e| e.to_string())?;
+        for r in &payload.reviews {
+            ins_review
+                .execute(params![r.exercise_id, r.chapter_id, r.level_id, r.due_at, r.interval_days, r.ease, r.reps, r.lapses, r.last_result.map(|b| b as i64)])
+                .map_err(|e| e.to_string())?;
+        }
+        let mut ins_setting = tx
+            .prepare_cached("INSERT OR REPLACE INTO settings (key, value) VALUES (?1, ?2)")
+            .map_err(|e| e.to_string())?;
+        for (k, v) in &payload.settings {
+            ins_setting.execute(params![k, v]).map_err(|e| e.to_string())?;
+        }
     }
     tx.commit().map_err(|e| e.to_string())?;
     read_bootstrap(&conn)

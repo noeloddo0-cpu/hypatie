@@ -664,6 +664,50 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Synthèse : deux paramètres et deux conditions`, prompt: r`On considère la suite $(u_n)$ définie pour tout $n \ge 1$ par $u_n = \dfrac{a n^2 + 3n + b}{n^2 + n + 1}$, où $a$ et $b$ sont deux réels. On sait que $\lim_{n\to+\infty} u_n = 2$ et que $u_1 = 1$. Quelle est la valeur de $b$ ?`, type: "qcm", options: [r`$-2$`, r`$-1$`, r`$0$`, r`$2$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
     { title: r`Synthèse : paramètre dans un quotient de puissances`, prompt: r`Soit $a$ un réel. Pour tout $n \ge 0$, on pose $u_n = \dfrac{2^n + a \times 3^n}{2 \times 3^n - 2^n}$. Déterminer la valeur de $a$ pour que $\lim_{n\to+\infty} u_n = -3$.`, type: "numeric", answer: { type: "numeric", value: -6 }, difficulty: 6 },
   ],
+  "tle-suites-limites-methodes-s1": [
+    { title: r`Reconnaître l'expression conjuguée`, prompt: r`Pour étudier la limite de $\sqrt{n+4}-\sqrt{n}$ quand $n$ tend vers $+\infty$, on multiplie et on divise par une expression appelée expression conjuguée. Quelle est cette expression ?`, type: "qcm", options: [r`$\sqrt{n+4}+\sqrt{n}$`, r`$\sqrt{n+4}-\sqrt{n}$`, r`$\sqrt{n}+\sqrt{4}$`, r`$n+4-n$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Limite directe par l'expression conjuguée`, prompt: r`On pose $u_n=\sqrt{n^2+4n}-n$ pour tout entier $n\ge 1$. Déterminer $\lim_{n\to+\infty}u_n$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Signe d'une différence de racines`, prompt: r`Pour tout entier $n\ge 0$, le réel $\sqrt{n+1}-\sqrt{n}$ est-il strictement positif, strictement négatif ou nul ? Répondre par « positif », « négatif » ou « nul ».`, type: "short", answer: { type: "short", accepted: ["positif"] }, difficulty: 1 },
+    { title: r`Simplifier une différence de racines`, prompt: r`Pour $x>0$, on pose $f(x)=\sqrt{x^2+6x}-x$. Après avoir multiplié et divisé par l'expression conjuguée, puis divisé numérateur et dénominateur par $x$, donner une expression simplifiée de $f(x)$.`, type: "expression", answer: { type: "expression", expected: "6/(sqrt(1+6/x)+1)", variable: "x" }, difficulty: 1 },
+    { title: r`Limite avec un coefficient sous la racine`, prompt: r`Déterminer $\lim_{n\to+\infty}\left(\sqrt{4n^2+n}-2n\right)$.`, type: "qcm", options: [r`$0$`, r`$\dfrac{1}{4}$`, r`$\dfrac{1}{2}$`, r`$+\infty$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Produit par une racine de n`, prompt: r`Déterminer $\lim_{n\to+\infty}\sqrt{n}\left(\sqrt{n+1}-\sqrt n\right)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 2 },
+    { title: r`Repérer les suites qui tendent vers zéro`, prompt: r`Parmi les quatre suites définies pour $n\ge 1$, lesquelles ont pour limite $0$ quand $n$ tend vers $+\infty$ ?`, type: "multi", options: [r`$u_n=\sqrt{n+1}-\sqrt n$`, r`$v_n=\sqrt{n^2+n}-n$`, r`$w_n=\sqrt{n^2+1}-n$`, r`$t_n=\sqrt{n^2+2n}-n$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Inverser une différence de racines`, prompt: r`Pour $x\ge 0$, simplifier $f(x)=\dfrac{1}{\sqrt{x+1}-\sqrt{x}}$ après avoir multiplié numérateur et dénominateur par l'expression conjuguée du dénominateur.`, type: "expression", answer: { type: "expression", expected: "sqrt(x+1)+sqrt(x)", variable: "x" }, difficulty: 2 },
+    { title: r`Quotient de deux différences de racines`, prompt: r`Déterminer $\lim_{n\to+\infty}\dfrac{\sqrt{n+1}-\sqrt n}{\sqrt{n+2}-\sqrt n}$.`, type: "qcm", options: [r`$0$`, r`$\dfrac{1}{4}$`, r`$\dfrac{1}{2}$`, r`$1$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Comportement asymptotique d'une racine cubique`, prompt: r`On pose $u_n=\sqrt[3]{n^3+9}-n$ pour $n\ge 1$. En utilisant l'identité $a^3-b^3=(a-b)(a^2+ab+b^2)$, déterminer $\lim_{n\to+\infty} n^2u_n$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Propriétés d'une suite avec racine carrée`, prompt: r`On pose $u_n=\sqrt{n^2+2n}-n$ pour $n\ge 1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$u_n>0$ pour tout $n\ge 1$`, r`$u_n=\dfrac{2}{\sqrt{1+\frac{2}{n}}+1}$`, r`$\lim_{n\to+\infty}u_n=0$`, r`$\lim_{n\to+\infty}u_n=1$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Sens de variation avec racine cubique`, prompt: r`Pour $n\ge 1$, on pose $v_n=\sqrt[3]{n^3+8}-n$. La suite $(v_n)$ est-elle croissante ou décroissante ? Répondre par « croissante » ou « décroissante ».`, type: "short", answer: { type: "short", accepted: ["décroissante"] }, difficulty: 3 },
+    { title: r`Limite fine de la différence canonique`, prompt: r`On pose $u_n=\sqrt{n^2+n}-n$ pour $n\ge 1$. Déterminer $\lim_{n\to+\infty} n\left(u_n-\dfrac{1}{2}\right)$.`, type: "qcm", options: [r`$0$`, r`$\dfrac{1}{8}$`, r`$-\dfrac{1}{4}$`, r`$-\dfrac{1}{8}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Déterminer un paramètre dans une limite`, prompt: r`Soit $a$ un réel. On pose $u_n=\sqrt{n^2+an+1}-n$ pour $n$ assez grand. Déterminer la valeur de $a$ pour laquelle $\lim_{n\to+\infty}u_n=3$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 4 },
+    { title: r`Simplifier un quotient de racines`, prompt: r`Pour $x\ge 0$, on pose $f(x)=\dfrac{\sqrt{x+2}-\sqrt{x}}{\sqrt{x+2}+\sqrt{x}}$. En multipliant numérateur et dénominateur par $\sqrt{x+2}+\sqrt{x}$, donner une expression simplifiée de $f(x)$.`, type: "expression", answer: { type: "expression", expected: "2/(sqrt(x+2)+sqrt(x))^2", variable: "x" }, difficulty: 4 },
+    { title: r`Analyser une suite cubique`, prompt: r`On pose $v_n=\sqrt[3]{n^3+27}-n$ pour $n\ge 1$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$v_n>0$ pour tout $n\ge 1$`, r`$v_n=\dfrac{27}{\sqrt[3]{(n^3+27)^2}+n\sqrt[3]{n^3+27}+n^2}$`, r`$\lim_{n\to+\infty}n^2v_n=9$`, r`$\lim_{n\to+\infty}nv_n=9$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Seuil de convergence vers un demi`, prompt: r`On pose $u_n=\sqrt{n^2+n}-n$ pour $n\ge 1$. Quel est le plus petit entier $n$ tel que $\left\lvert u_n-\dfrac{1}{2}\right\rvert<10^{-2}$ ?`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 5 },
+    { title: r`Mélanger racine cubique et racine carrée`, prompt: r`Déterminer la limite de $u_n=\sqrt[3]{n^3+n^2}-\sqrt{n^2+n}$ quand $n$ tend vers $+\infty$.`, type: "numeric", answer: { type: "numeric", value: -0.16666666666666666 }, difficulty: 5 },
+    { title: r`Comparer les vitesses de convergence`, prompt: r`Pour $n\ge 1$, on pose $u_n=\dfrac{\sqrt{n^2+n}-n}{\sqrt[3]{n^3+2}-n}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\lim_{n\to+\infty}\left(\sqrt{n^2+n}-n\right)=\dfrac{1}{2}$`, r`$\lim_{n\to+\infty}\left(\sqrt[3]{n^3+2}-n\right)=0$`, r`$\lim_{n\to+\infty}u_n=+\infty$`, r`$\lim_{n\to+\infty}u_n=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Limite fine avec une racine cubique`, prompt: r`On pose $u_n=\sqrt[3]{n^3+6n^2}-n$ pour $n\ge 1$. Déterminer $\lim_{n\to+\infty}n(u_n-2)$.`, type: "qcm", options: [r`$-4$`, r`$-2$`, r`$0$`, r`$2$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
+  "tle-suites-limites-methodes-s3": [
+    { title: r`Convergence d'une suite croissante majorée`, prompt: r`Soit $(u_n)$ une suite réelle croissante et majorée par $5$. Que peut-on affirmer ?`, type: "qcm", options: [r`elle diverge vers $+\infty$ ou n'a pas de limite`, r`elle converge vers $5$`, r`elle converge vers un réel $\ell \le 5$`, r`elle n'est pas nécessairement minorée`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Limite d'une suite récurrente affine`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = 2$ et $u_{n+1} = \dfrac{1}{4}u_n + 3$ pour tout $n \in \mathbb{N}$. On admet que $(u_n)$ converge vers un réel $\ell$. Déterminer $\ell$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
+    { title: r`Hypothèses du théorème de convergence monotone`, prompt: r`Parmi les situations suivantes, lesquelles garantissent que la suite $(u_n)$ converge ?`, type: "multi", options: [r`$(u_n)$ est croissante et majorée par $3$`, r`$(u_n)$ est majorée par $2$`, r`$(u_n)$ est décroissante et minorée par $-1$`, r`$(u_n)$ est croissante et non majorée`], answer: { type: "multi", correct: [0, 2] }, difficulty: 1 },
+    { title: r`Suite majorée et convergence`, prompt: r`Vrai ou faux : toute suite réelle $(u_n)$ majorée converge. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Suite récurrente affine croissante et majorée`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = 0$ et $u_{n+1} = \dfrac{1}{3}u_n + 4$ pour tout $n \in \mathbb{N}$. Justifier que $(u_n)$ est croissante et majorée par $6$, puis déterminer sa limite $\ell$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+    { title: r`Continuité et limite d'une suite récurrente`, prompt: r`Soit $(u_n)$ une suite définie par $u_{n+1} = f(u_n)$ qui converge vers un réel $\ell$. Quelle condition suffit pour affirmer que $\ell = f(\ell)$ ?`, type: "qcm", options: [r`$f$ est croissante sur $\mathbb{R}$`, r`$f$ est continue en $\ell$`, r`$f(\ell) = 0$`, r`$(u_n)$ est majorée`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Limite d'une fraction rationnelle en n`, prompt: r`Pour tout entier $n \ge 1$, on pose $u_n = \dfrac{4n^2 - 3n + 2}{n^2 + n + 1}$. Déterminer la limite de la suite $(u_n)$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Limite d'une suite encadrée par zéro`, prompt: r`Pour tout entier $n \ge 0$, on pose $u_n = \dfrac{(-1)^n}{n+1}$. Quelle est la limite de la suite $(u_n)$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$-1$`, r`la suite n'a pas de limite`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Suite récurrente avec racine carrée`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = 1$ et $u_{n+1} = \sqrt{u_n + 2}$ pour tout $n \in \mathbb{N}$. On admet que $(u_n)$ converge vers un réel $\ell \ge 1$. Déterminer $\ell$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Deux points fixes pour une suite récurrente`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = 0$ et $u_{n+1} = \dfrac{u_n^2 + 2}{3}$ pour tout $n \in \mathbb{N}$. Démontrer que $(u_n)$ converge et déterminer sa limite $\ell$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Rôle de la continuité en un point`, prompt: r`On définit $f$ sur $\mathbb{R}$ par $f(x) = \dfrac{x}{2}$ si $x \ne 0$ et $f(0) = 1$. Soit $(u_n)$ la suite définie par $u_0 = 1$ et $u_{n+1} = f(u_n)$. Elle converge vers $\ell = 0$, mais on ne peut pas écrire $\ell = f(\ell)$. Pourquoi ?`, type: "qcm", options: [r`car la suite $(u_n)$ n'est pas croissante`, r`car $f$ n'est pas continue en $0$`, r`car la suite $(u_n)$ n'est pas majorée`, r`car $f(0) = 0$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Limite par expression conjuguée`, prompt: r`Pour tout entier $n \ge 1$, on pose $u_n = \sqrt{n^2 + 3n} - n$. Déterminer la limite de la suite $(u_n)$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 3 },
+    { title: r`Suite homographique et intervalle stable`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = 1$ et $u_{n+1} = \dfrac{2u_n + 3}{u_n + 2}$ pour tout $n \in \mathbb{N}$. Démontrer que $(u_n)$ converge et donner une valeur approchée de sa limite $\ell$ au millième.`, type: "numeric", answer: { type: "numeric", value: 1.732, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Équation polynomiale vérifiée par la limite`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = 0$ et $u_{n+1} = \sqrt{3 + u_n}$ pour tout $n \in \mathbb{N}$. On admet que $(u_n)$ converge vers un réel $\ell$. Déterminer l'expression développée et réduite du polynôme $P(x) = x^2 - ax - b$ obtenu en élevant au carré l'égalité $\ell = \sqrt{3+\ell}$.`, type: "expression", answer: { type: "expression", expected: "x^2-x-3", variable: "x" }, difficulty: 4 },
+    { title: r`Suite récurrente décroissante vers zéro`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = \dfrac{1}{2}$ et $u_{n+1} = u_n - u_n^2$ pour tout $n \in \mathbb{N}$. Quelle est la limite de la suite $(u_n)$ ?`, type: "qcm", options: [r`$\dfrac{1}{2}$`, r`$1$`, r`la suite diverge vers $-\infty$`, r`$0$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Vrai ou faux sur les suites et leurs limites`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La suite $((-1)^n)$ est majorée et convergente.`, r`La suite $\left(\dfrac{1}{n+1}\right)$ est décroissante et minorée par $0$.`, r`Pour $q = -1$, la suite $(q^n)$ converge vers $0$.`, r`La suite $\left(3 + \dfrac{(-1)^n}{n+1}\right)$ converge vers $3$.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 4 },
+    { title: r`Suite alternée des rapports de Fibonacci`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = 1$ et $u_{n+1} = 1 + \dfrac{1}{u_n}$ pour tout $n \in \mathbb{N}$. Démontrer que $(u_n)$ converge et donner une valeur approchée de sa limite $\ell$ au millième.`, type: "numeric", answer: { type: "numeric", value: 1.618, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Suite récurrente non monotone`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = 0$ et $u_{n+1} = 1 - \dfrac{u_n}{2}$ pour tout $n \in \mathbb{N}$. Démontrer que $(u_n)$ converge et déterminer la valeur exacte de sa limite $\ell$ sous forme de fraction irréductible.`, type: "numeric", answer: { type: "numeric", value: 0.6666666666666666 }, difficulty: 5 },
+    { title: r`Synthèse sur une suite explicite`, prompt: r`Pour tout entier $n \ge 0$, on pose $u_n = \dfrac{2n + 3}{n + 1}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La suite $(u_n)$ est croissante.`, r`La suite $(u_n)$ est majorée par $3$.`, r`La suite $(u_n)$ converge vers $2$.`, r`La suite $(u_n)$ est minorée par $1$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 6 },
+    { title: r`Terme général d'une suite récurrente affine`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = 5$ et $u_{n+1} = \dfrac{2}{3}u_n + 2$ pour tout $n \in \mathbb{N}$. Démontrer que $(u_n)$ converge, puis exprimer $u_n$ en fonction de $n$ pour tout $n \in \mathbb{N}$.`, type: "expression", answer: { type: "expression", expected: "6-(2/3)^n", variable: "n" }, difficulty: 6 },
+  ],
   "tle-suites-limites-p10-s0": [
     { title: r`Négation de la convergence vers L`, prompt: r`Soient $(u_n)$ une suite réelle et $L$ un réel. La négation de « $\lim u_n=L$ » est :`, type: "qcm", options: [r`$\exists\varepsilon>0,\ \forall N\in\mathbb{N},\ \exists n\ge N,\ \lvert u_n-L\rvert\ge\varepsilon$`, r`$\forall\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\ \lvert u_n-L\rvert\ge\varepsilon$`, r`$\exists\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\ \lvert u_n-L\rvert\ge\varepsilon$`, r`$\forall\varepsilon>0,\ \forall N\in\mathbb{N},\ \exists n\ge N,\ \lvert u_n-L\rvert<\varepsilon$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Rang à partir duquel la suite est proche de 0`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n\ge 1$ par $u_n=\frac1n$. Quel est le plus petit entier $N$ tel que, pour tout $n\ge N$, $\lvert u_n\rvert<0{,}01$ ?`, type: "numeric", answer: { type: "numeric", value: 101 }, difficulty: 1 },
@@ -7734,6 +7778,467 @@ Comme $0 < \frac{2}{3} < 1$, on a $\lim_{n\to+\infty}\left(\frac{2}{3}\right)^n 
 On veut $\frac{a}{2} = -3$, ce qui donne $a = -6$. Vérification : pour $a = -6$, $u_n = \frac{2^n - 6 \times 3^n}{2 \times 3^n - 2^n}$ et la limite vaut bien $\frac{-6}{2} = -3$.
 
 > **Conclusion.** La valeur cherchée est $\boxed{-6}$.`,
+  ],
+  "tle-suites-limites-methodes-s1": [
+    r`**Étape 1 — Identifier la forme indéterminée.**
+Quand $n\to+\infty$, $\sqrt{n+4}\to+\infty$ et $\sqrt{n}\to+\infty$ : la différence est indéterminée. On utilise l'identité $(a-b)(a+b)=a^2-b^2$ avec $a=\sqrt{n+4}$ et $b=\sqrt{n}$.
+
+**Étape 2 — Déterminer l'expression conjuguée.**
+L'expression conjuguée de $\sqrt{n+4}-\sqrt{n}$ est $\sqrt{n+4}+\sqrt{n}$ : leur produit vaut $(\sqrt{n+4})^2-(\sqrt{n})^2=n+4-n=4$, ce qui élimine les racines ; on multiplie et divise par $\sqrt{n+4}+\sqrt{n}$, strictement positif pour tout $n\ge0$.
+
+**Étape 3 — Éliminer les autres propositions.**
+B est l'expression de départ : son carré ne fait pas apparaître $a^2-b^2$. C ne convient pas car $\sqrt{n+4}\ne\sqrt{n}+\sqrt{4}$. D est le résultat du produit, pas le facteur cherché. La proposition A est la seule correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\sqrt{n+4}+\sqrt{n}$ ».`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $n\ge1$, $\sqrt{n^2+4n}+n>0$. On multiplie et divise $u_n$ par cette quantité :
+$$u_n=\frac{(\sqrt{n^2+4n}-n)(\sqrt{n^2+4n}+n)}{\sqrt{n^2+4n}+n}=\frac{n^2+4n-n^2}{\sqrt{n^2+4n}+n}=\frac{4n}{\sqrt{n^2+4n}+n}.$$
+
+**Étape 2 — Diviser par $n$ et passer à la limite.**
+Pour $n>0$, en factorisant $n^2$ sous la racine :
+$$u_n=\frac{4}{\sqrt{1+\dfrac{4}{n}}+1}.$$
+Or $\dfrac{4}{n}\to0$, donc $\sqrt{1+\dfrac{4}{n}}\to1$ et le dénominateur tend vers $2$. Ainsi $u_n\to\dfrac{4}{2}=2$.
+
+**Étape 3 — Vérifier le signe du dénominateur.**
+$\sqrt{n^2+4n}+n>0$ pour tout $n\ge1$ : la division est licite à partir du rang $1$. La limite est donc bien définie et vaut $2$.
+
+> **Conclusion.** On a $\lim_{n\to+\infty}u_n=\boxed{2}$.`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $n\ge0$, $\sqrt{n+1}+\sqrt n>0$. Donc
+$$\sqrt{n+1}-\sqrt n=\frac{(\sqrt{n+1}-\sqrt n)(\sqrt{n+1}+\sqrt n)}{\sqrt{n+1}+\sqrt n}=\frac{n+1-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}.$$
+
+**Étape 2 — Étudier le signe.**
+Le numérateur vaut $1>0$ et le dénominateur est une somme de deux racines carrées dont l'une au moins est strictement positive : $\sqrt{n+1}+\sqrt n>0$. Le quotient est donc strictement positif pour tout $n\ge0$. Par exemple, pour $n=1$, $\sqrt2-1\approx0{,}414>0$.
+
+**Étape 3 — Préciser la limite.**
+L'écriture obtenue montre aussi que $\sqrt{n+1}-\sqrt n\to0$, car le dénominateur tend vers $+\infty$. La quantité est donc strictement positive et tend vers $0$.
+
+> **Conclusion.** La réponse est « positif » : pour tout $n\ge0$, $\sqrt{n+1}-\sqrt n>0$.`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $x>0$, $\sqrt{x^2+6x}+x>0$. On écrit
+$$f(x)=\frac{(\sqrt{x^2+6x}-x)(\sqrt{x^2+6x}+x)}{\sqrt{x^2+6x}+x}=\frac{x^2+6x-x^2}{\sqrt{x^2+6x}+x}=\frac{6x}{\sqrt{x^2+6x}+x}.$$
+
+**Étape 2 — Diviser par $x$.**
+Comme $x>0$, on factorise $x^2$ sous la racine : $\sqrt{x^2+6x}=x\sqrt{1+\dfrac{6}{x}}$. Ainsi
+$$f(x)=\frac{6x}{x\left(\sqrt{1+\dfrac{6}{x}}+1\right)}=\frac{6}{\sqrt{1+\dfrac{6}{x}}+1}.$$
+
+**Étape 3 — Contrôler le domaine et le signe.**
+Pour $x>0$, $\dfrac{6}{x}>0$, donc la racine et le dénominateur sont bien définis et strictement positifs. Cette forme montre de plus que $f(x)\to\dfrac{6}{1+1}=3$ quand $x\to+\infty$.
+
+> **Conclusion.** Une expression simplifiée de $f(x)$ est $\boxed{6/(\sqrt{1+6/x}+1)}$.`,
+    r`**Étape 1 — Reconnaître l'indétermination.**
+Quand $n\to+\infty$, $\sqrt{4n^2+n}\to+\infty$ et $2n\to+\infty$ : on a une forme $+\infty-\infty$. On multiplie et divise par l'expression conjuguée $\sqrt{4n^2+n}+2n$, strictement positive pour $n\ge1$.
+
+**Étape 2 — Effectuer la rationalisation.**
+$$\sqrt{4n^2+n}-2n=\frac{(\sqrt{4n^2+n}-2n)(\sqrt{4n^2+n}+2n)}{\sqrt{4n^2+n}+2n}=\frac{4n^2+n-4n^2}{\sqrt{4n^2+n}+2n}=\frac{n}{\sqrt{4n^2+n}+2n}.$$
+
+**Étape 3 — Diviser par $n$ puis conclure.**
+Pour $n>0$, $\sqrt{4n^2+n}=n\sqrt{4+\dfrac{1}{n}}$, donc
+$$\frac{n}{\sqrt{4n^2+n}+2n}=\frac{1}{\sqrt{4+\dfrac{1}{n}}+2}\longrightarrow\frac{1}{\sqrt4+2}=\frac{1}{4}.$$
+La limite n'est ni $0$, ni $\frac12$, ni $+\infty$ : la proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{1}{4}$ ».`,
+    r`**Étape 1 — Rationaliser la différence.**
+Pour $n\ge1$, $\sqrt{n+1}+\sqrt n>0$, donc
+$$\sqrt{n+1}-\sqrt n=\frac{(\sqrt{n+1}-\sqrt n)(\sqrt{n+1}+\sqrt n)}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}.$$
+
+**Étape 2 — Multiplier par $\sqrt n$ et simplifier.**
+On obtient
+$$\sqrt n\left(\sqrt{n+1}-\sqrt n\right)=\frac{\sqrt n}{\sqrt{n+1}+\sqrt n}.$$
+En divisant numérateur et dénominateur par $\sqrt n>0$ :
+$$\frac{\sqrt n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{1+\dfrac{1}{n}}+1}.$$
+
+**Étape 3 — Calculer la limite.**
+Comme $\dfrac{1}{n}\to0$, on a $\sqrt{1+\dfrac{1}{n}}\to1$, donc le quotient tend vers $\dfrac{1}{1+1}=\dfrac12=0{,}5$.
+
+> **Conclusion.** La limite cherchée est $\boxed{0.5}$.`,
+    r`**Étape 1 — Calculer la limite de A.**
+$\sqrt{n+1}-\sqrt n=\dfrac{1}{\sqrt{n+1}+\sqrt n}$. Le dénominateur tend vers $+\infty$, donc $u_n\to0$. La proposition A est vraie.
+
+**Étape 2 — Calculer la limite de B.**
+$\sqrt{n^2+n}-n=\dfrac{n}{\sqrt{n^2+n}+n}=\dfrac{1}{\sqrt{1+\dfrac{1}{n}}+1}\to\dfrac12\ne0$. La proposition B est fausse.
+
+**Étape 3 — Étudier C et D.**
+Pour C : $\sqrt{n^2+1}-n=\dfrac{1}{\sqrt{n^2+1}+n}\to0$, car le numérateur est constant et le dénominateur tend vers $+\infty$. La proposition C est vraie.
+Pour D : $\sqrt{n^2+2n}-n=\dfrac{2n}{\sqrt{n^2+2n}+n}=\dfrac{2}{\sqrt{1+\dfrac{2}{n}}+1}\to1\ne0$. La proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $u_n=\sqrt{n+1}-\sqrt n$ » et la proposition C : « $w_n=\sqrt{n^2+1}-n$ ».`,
+    r`**Étape 1 — Vérifier que le dénominateur est non nul.**
+Pour $x\ge0$, $\sqrt{x+1}>\sqrt x$ (car $x+1>x$), donc $\sqrt{x+1}-\sqrt x>0$. L'expression conjuguée est $\sqrt{x+1}+\sqrt x$, elle aussi strictement positive.
+
+**Étape 2 — Multiplier par l'expression conjuguée.**
+$$f(x)=\frac{1}{\sqrt{x+1}-\sqrt x}=\frac{\sqrt{x+1}+\sqrt x}{(\sqrt{x+1}-\sqrt x)(\sqrt{x+1}+\sqrt x)}.$$
+Or $(\sqrt{x+1}-\sqrt x)(\sqrt{x+1}+\sqrt x)=(x+1)-x=1$. Donc
+$$f(x)=\frac{\sqrt{x+1}+\sqrt x}{1}=\sqrt{x+1}+\sqrt x.$$
+
+**Étape 3 — Contrôler le résultat.**
+Pour $x=0$, $f(0)=\dfrac{1}{1-0}=1$ et $\sqrt1+\sqrt0=1$. Pour $x=3$, $f(3)=\dfrac{1}{2-\sqrt3}=2+\sqrt3$ en multipliant par $2+\sqrt3$, ce qui correspond à $\sqrt4+\sqrt3=2+\sqrt3$. L'égalité est valable pour tout $x\ge0$.
+
+> **Conclusion.** On obtient $f(x)=\boxed{\sqrt{x+1}+\sqrt{x}}$.`,
+    r`**Étape 1 — Étudier la suite $u_n$ (proposition A).**
+Pour $n\ge1$, $\sqrt{n+1}+\sqrt n>0$ et
+$$u_n=\sqrt{n+1}-\sqrt n=\frac{1}{\sqrt{n+1}+\sqrt n}.$$
+Le dénominateur tend vers $+\infty$, donc $u_n\to0$. La proposition A est vraie.
+
+**Étape 2 — Étudier $v_n$ et $t_n$ (propositions B et D).**
+De même, $v_n=\sqrt{n^2+n}-n=\dfrac{n}{\sqrt{n^2+n}+n}=\dfrac{1}{\sqrt{1+\frac{1}{n}}+1}\to\dfrac12$, donc B est fausse.
+Pour $t_n$ : $t_n=\dfrac{2n}{\sqrt{n^2+2n}+n}=\dfrac{2}{\sqrt{1+\frac{2}{n}}+1}\to1$, donc D est fausse.
+
+**Étape 3 — Étudier $w_n$ (proposition C).**
+$w_n=\sqrt{n^2+1}-n=\dfrac{1}{\sqrt{n^2+1}+n}$. Le numérateur est constant et le dénominateur tend vers $+\infty$, donc $w_n\to0$. La proposition C est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $u_n=\sqrt{n+1}-\sqrt n$ » et la proposition C : « $w_n=\sqrt{n^2+1}-n$ ».`,
+    r`**Étape 1 — Écarter la forme indéterminée.**
+Quand $n\to+\infty$, $\sqrt[3]{n^3+9}\to+\infty$ et $n\to+\infty$ : la différence est indéterminée. On pose $a=\sqrt[3]{n^3+9}$ et $b=n$, puis on utilise l'identité $a^3-b^3=(a-b)(a^2+ab+b^2)$.
+
+**Étape 2 — Exprimer $u_n$ à l'aide de l'identité.**
+Comme $a^3-b^3=(n^3+9)-n^3=9$ et $a-b=u_n$, on obtient
+$$u_n=\frac{9}{a^2+ab+b^2}=\frac{9}{\sqrt[3]{(n^3+9)^2}+n\sqrt[3]{n^3+9}+n^2}.$$
+
+**Étape 3 — Factoriser par $n^2$ et conclure.**
+Pour $n\ge1$, en divisant numérateur et dénominateur par $n^2$ :
+$$n^2u_n=\frac{9}{\sqrt[3]{\left(1+\frac{9}{n^3}\right)^2}+\sqrt[3]{1+\frac{9}{n^3}}+1}\longrightarrow\frac{9}{1+1+1}=3.$$
+
+> **Conclusion.** On a $\lim_{n\to+\infty}n^2u_n=\boxed{3}$.`,
+    r`**Étape 1 — Signe et limite (proposition A).**
+Pour $n\ge1$, $n^2+2n>n^2$, donc $\sqrt{n^2+2n}>n$ et $u_n>0$ : la proposition A est vraie. En multipliant par l'expression conjuguée,
+$$u_n=\frac{n^2+2n-n^2}{\sqrt{n^2+2n}+n}=\frac{2n}{\sqrt{n^2+2n}+n}.$$
+
+**Étape 2 — Simplifier (proposition B).**
+Pour $n>0$, $\sqrt{n^2+2n}=n\sqrt{1+\dfrac{2}{n}}$, d'où
+$$u_n=\frac{2n}{n\left(\sqrt{1+\dfrac{2}{n}}+1\right)}=\frac{2}{\sqrt{1+\dfrac{2}{n}}+1}.$$
+La proposition B est vraie.
+
+**Étape 3 — Calculer la limite (propositions C et D).**
+Comme $\dfrac{2}{n}\to0$, $\sqrt{1+\dfrac{2}{n}}\to1$, donc $u_n\to\dfrac{2}{1+1}=1$. La proposition D est vraie, la proposition C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $u_n>0$ pour tout $n\ge 1$ », la proposition B : « $u_n=\dfrac{2}{\sqrt{1+\frac{2}{n}}+1}$ » et la proposition D : « $\lim_{n\to+\infty}u_n=1$ ».`,
+    r`**Étape 1 — Écrire $v_n$ avec l'identité $a^3-b^3$.**
+Pour $n\ge1$, posons $a=\sqrt[3]{n^3+8}$ et $b=n$. Alors $a-b=v_n$ et
+$$a^3-b^3=(n^3+8)-n^3=8=(a-b)(a^2+ab+b^2).$$
+Comme $a^2+ab+b^2>0$, on obtient
+$$v_n=\frac{8}{\sqrt[3]{(n^3+8)^2}+n\sqrt[3]{n^3+8}+n^2}.$$
+
+**Étape 2 — Comparer $v_{n+1}$ et $v_n$.**
+Le numérateur est constant égal à $8$. Au dénominateur, chaque terme est une fonction strictement croissante de $n$ : $n^2$ croît, $n\sqrt[3]{n^3+8}$ croît comme produit de facteurs positifs croissants, et $\sqrt[3]{(n^3+8)^2}$ aussi. Le dénominateur augmente donc strictement quand $n$ augmente, et $v_n$ diminue strictement.
+
+**Étape 3 — Conclure sur la monotonie.**
+On peut aussi vérifier que $v_1=\sqrt[3]{9}-1\approx1{,}08$ et $v_2=\sqrt[3]{16}-2\approx0{,}52$ : la suite décroît bien.
+
+> **Conclusion.** La suite $(v_n)$ est « décroissante ».`,
+    r`**Étape 1 — Simplifier $u_n$.**
+Pour $n\ge1$, en multipliant par l'expression conjuguée :
+$$u_n=\sqrt{n^2+n}-n=\frac{n^2+n-n^2}{\sqrt{n^2+n}+n}=\frac{n}{\sqrt{n^2+n}+n}=\frac{1}{\sqrt{1+\frac{1}{n}}+1}.$$
+
+**Étape 2 — Calculer $u_n-\dfrac{1}{2}$ exactement.**
+Posons $t=\sqrt{1+\frac{1}{n}}$. Alors $u_n=\frac{1}{t+1}$ et
+$$u_n-\frac{1}{2}=\frac{2-(t+1)}{2(t+1)}=\frac{1-t}{2(t+1)}=\frac{1-t^2}{2(t+1)^2}=\frac{-\frac{1}{n}}{2(t+1)^2}.$$
+
+**Étape 3 — Multiplier par $n$ et passer à la limite.**
+Ainsi $n\left(u_n-\frac{1}{2}\right)=\dfrac{-1}{2\left(\sqrt{1+\frac{1}{n}}+1\right)^2}$. Comme $\frac{1}{n}\to0$, le dénominateur tend vers $2(1+1)^2=8$, donc la limite vaut $-\frac{1}{8}$. La proposition D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\dfrac{1}{8}$ ».`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $n$ assez grand, $n^2+an+1>0$ et $\sqrt{n^2+an+1}+n>0$. Donc
+$$u_n=\frac{(\sqrt{n^2+an+1}-n)(\sqrt{n^2+an+1}+n)}{\sqrt{n^2+an+1}+n}=\frac{an+1}{\sqrt{n^2+an+1}+n}.$$
+
+**Étape 2 — Diviser par $n$ et calculer la limite.**
+Pour $n>0$, $\sqrt{n^2+an+1}=n\sqrt{1+\frac{a}{n}+\frac{1}{n^2}}$, donc
+$$u_n=\frac{a+\frac{1}{n}}{\sqrt{1+\frac{a}{n}+\frac{1}{n^2}}+1}.$$
+Quand $n\to+\infty$, $\frac{a}{n}\to0$ et $\frac{1}{n}\to0$, donc $u_n\to\frac{a}{1+1}=\frac{a}{2}$.
+
+**Étape 3 — Résoudre l'équation.**
+La condition $\lim u_n=3$ équivaut à $\frac{a}{2}=3$, soit $a=6$. Vérifions : avec $a=6$, $u_n=\sqrt{n^2+6n+1}-n\to3$.
+
+> **Conclusion.** La valeur cherchée est $a=\boxed{6}$.`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $x\ge0$, $\sqrt{x+2}+\sqrt{x}>0$. En multipliant numérateur et dénominateur par cette quantité :
+$$f(x)=\frac{(\sqrt{x+2}-\sqrt{x})(\sqrt{x+2}+\sqrt{x})}{(\sqrt{x+2}+\sqrt{x})^2}.$$
+
+**Étape 2 — Simplifier le numérateur.**
+L'identité $(a-b)(a+b)=a^2-b^2$ donne
+$$(\sqrt{x+2}-\sqrt{x})(\sqrt{x+2}+\sqrt{x})=(x+2)-x=2.$$
+Ainsi
+$$f(x)=\frac{2}{(\sqrt{x+2}+\sqrt{x})^2}.$$
+
+**Étape 3 — Contrôler le résultat.**
+Pour $x=0$ : $f(0)=\frac{\sqrt2}{\sqrt2}=1$ et $\frac{2}{(\sqrt2)^2}=\frac22=1$. Pour $x\to+\infty$, le dénominateur tend vers $+\infty$ et $f(x)\to0$, ce qui est cohérent avec le numérateur constant.
+
+> **Conclusion.** Une expression simplifiée de $f(x)$ est $\boxed{2/(\sqrt{x+2}+\sqrt{x})^2}$.`,
+    r`**Étape 1 — Signe et expression (propositions A et B).**
+Pour $n\ge1$, $n^3+27>n^3$, donc $\sqrt[3]{n^3+27}>n$ et $v_n>0$ : la proposition A est vraie. Avec $a=\sqrt[3]{n^3+27}$ et $b=n$, $a^3-b^3=27=(a-b)(a^2+ab+b^2)$, donc
+$$v_n=\frac{27}{\sqrt[3]{(n^3+27)^2}+n\sqrt[3]{n^3+27}+n^2}.$$
+La proposition B est vraie.
+
+**Étape 2 — Limite de $n^2v_n$ (proposition C).**
+En divisant par $n^2$ :
+$$n^2v_n=\frac{27}{\sqrt[3]{\left(1+\frac{27}{n^3}\right)^2}+\sqrt[3]{1+\frac{27}{n^3}}+1}\longrightarrow\frac{27}{3}=9.$$
+La proposition C est vraie.
+
+**Étape 3 — Limite de $nv_n$ (proposition D).**
+On a $nv_n=\frac{n^2v_n}{n}\to0$, donc la proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $v_n>0$ pour tout $n\ge 1$ », la proposition B : « $v_n=\dfrac{27}{\sqrt[3]{(n^3+27)^2}+n\sqrt[3]{n^3+27}+n^2}$ » et la proposition C : « $\lim_{n\to+\infty}n^2v_n=9$ ».`,
+    r`**Étape 1 — Simplifier $u_n$.**
+Pour $n\ge1$, par l'expression conjuguée :
+$$u_n=\sqrt{n^2+n}-n=\frac{n}{\sqrt{n^2+n}+n}=\frac{1}{\sqrt{1+\frac{1}{n}}+1}.$$
+
+**Étape 2 — Calculer l'écart.**
+Posons $t=\sqrt{1+\frac{1}{n}}$. Alors
+$$u_n-\frac{1}{2}=\frac{1}{t+1}-\frac{1}{2}=\frac{1-t}{2(t+1)}=\frac{1-t^2}{2(t+1)^2}=\frac{-\frac{1}{n}}{2(t+1)^2}.$$
+Donc $\left\lvert u_n-\frac{1}{2}\right\rvert=\frac{1}{2n\left(1+\sqrt{1+\frac{1}{n}}\right)^2}$.
+
+**Étape 3 — Chercher le plus petit entier $n$.**
+La condition équivaut à $2n\left(1+\sqrt{1+\frac{1}{n}}\right)^2>100$.
+Pour $n=12$ : $2\times12\times(2{,}0408)^2\approx99{,}96<100$, donc $12$ ne convient pas.
+Pour $n=13$ : $2\times13\times(2{,}0377)^2\approx108{,}0>100$, donc $13$ convient. Le membre de gauche croissant avec $n$, le plus petit entier est $13$.
+
+> **Conclusion.** Le plus petit entier cherché est $\boxed{13}$.`,
+    r`**Étape 1 — Factoriser par $n$.**
+Pour $n\ge1$, on factorise $n^3$ sous la racine cubique et $n^2$ sous la racine carrée :
+$$u_n=n\left(\left(1+\frac{1}{n}\right)^{1/3}-\left(1+\frac{1}{n}\right)^{1/2}\right).$$
+
+**Étape 2 — Faire apparaître deux taux d'accroissement.**
+En posant $h=\frac{1}{n}$ (donc $h\to0$ quand $n\to+\infty$) :
+$$u_n=\frac{(1+h)^{1/3}-1}{h}-\frac{(1+h)^{1/2}-1}{h}.$$
+Le premier quotient est le taux d'accroissement en $1$ de $t\mapsto t^{1/3}$, de dérivée $\frac13t^{-2/3}$ : il tend vers $\frac13$. Le second est le taux d'accroissement de $t\mapsto t^{1/2}$, de dérivée $\frac12t^{-1/2}$ : il tend vers $\frac12$.
+
+**Étape 3 — Soustraire les limites.**
+Par différence des limites, $u_n\to\frac13-\frac12=-\frac16$.
+
+> **Conclusion.** On a $\lim_{n\to+\infty}u_n=\boxed{\dfrac{-1}{6}}$.`,
+    r`**Étape 1 — Numérateur (proposition A).**
+Par l'expression conjuguée :
+$$\sqrt{n^2+n}-n=\frac{n}{\sqrt{n^2+n}+n}=\frac{1}{\sqrt{1+\frac{1}{n}}+1}\longrightarrow\frac12.$$
+La proposition A est vraie.
+
+**Étape 2 — Dénominateur (proposition B).**
+Avec $a=\sqrt[3]{n^3+2}$ et $b=n$, $a^3-b^3=2=(a-b)(a^2+ab+b^2)$, donc
+$$\sqrt[3]{n^3+2}-n=\frac{2}{a^2+ab+b^2}\longrightarrow0,$$
+le dénominateur tendant vers $+\infty$. La proposition B est vraie.
+
+**Étape 3 — Quotient (propositions C et D).**
+Le numérateur tend vers $\frac12>0$ et le dénominateur, strictement positif, tend vers $0$ : $u_n\to+\infty$. La proposition C est vraie, la proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lim_{n\to+\infty}(\sqrt{n^2+n}-n)=\dfrac{1}{2}$ », la proposition B : « $\lim_{n\to+\infty}(\sqrt[3]{n^3+2}-n)=0$ » et la proposition C : « $\lim_{n\to+\infty}u_n=+\infty$ ».`,
+    r`**Étape 1 — Faire apparaître $u_n-2$.**
+Posons $a=\sqrt[3]{n^3+6n^2}$. Alors $a^3=n^3+6n^2$ et
+$$(n+2)^3=n^3+6n^2+12n+8,$$
+donc $a^3-(n+2)^3=-12n-8$. Or $a-(n+2)=u_n-2$.
+
+**Étape 2 — Utiliser l'identité $a^3-b^3$.**
+Avec $b=n+2$ :
+$$u_n-2=\frac{a^3-b^3}{a^2+ab+b^2}=\frac{-12n-8}{a^2+a(n+2)+(n+2)^2}.$$
+
+**Étape 3 — Multiplier par $n$ et diviser par $n^2$.**
+Pour $n>0$ :
+$$n(u_n-2)=\frac{-12-\frac{8}{n}}{\left(\frac{a}{n}\right)^2+\frac{a}{n}\left(1+\frac{2}{n}\right)+\left(1+\frac{2}{n}\right)^2}.$$
+Comme $\frac{a}{n}=\sqrt[3]{1+\frac{6}{n}}\to1$, le dénominateur tend vers $1+1+1=3$ et le numérateur vers $-12$. Donc $n(u_n-2)\to\frac{-12}{3}=-4$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-4$ ».`,
+  ],
+  "tle-suites-limites-methodes-s3": [
+    r`**Étape 1 — Appliquer le théorème de convergence monotone.**
+La suite $(u_n)$ est croissante et majorée : d'après le théorème de convergence monotone, elle converge vers un réel $\ell$. De plus, comme $u_n \le 5$ pour tout $n$, le passage à la limite dans l'inégalité donne $\ell \le 5$. La proposition C est donc vraie.
+
+**Étape 2 — Éliminer les autres propositions.**
+A est fausse : une suite croissante et majorée ne peut ni tendre vers $+\infty$ ni diverger. B est fausse : la limite n'est pas forcément égale au majorant ; par exemple $u_n = 2 - \dfrac{1}{n+1}$ est croissante et majorée par $5$, mais converge vers $2$. D est fausse : toute suite croissante est minorée par son premier terme $u_0$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « elle converge vers un réel $\ell \le 5$ ».`,
+    r`**Étape 1 — Justifier que $\ell$ vérifie $\ell = f(\ell)$.**
+La suite est définie par $u_{n+1} = f(u_n)$ avec $f(x) = \dfrac{1}{4}x + 3$. La fonction $f$ est affine, donc continue sur $\mathbb{R}$, en particulier en $\ell$. Comme $u_n \to \ell$, on a $u_{n+1} \to \ell$ et $f(u_n) \to f(\ell)$, d'où $\ell = f(\ell)$.
+
+**Étape 2 — Résoudre l'équation.**
+$$\ell = \frac{1}{4}\ell + 3 \iff \frac{3}{4}\ell = 3 \iff \ell = 4.$$
+
+**Étape 3 — Vérifier le résultat.**
+On pose $v_n = u_n - 4$. Alors $v_{n+1} = \dfrac{1}{4}u_n - 1 = \dfrac{1}{4}(u_n - 4) = \dfrac{1}{4}v_n$. La suite $(v_n)$ est géométrique de raison $\dfrac{1}{4}$ et $v_0 = 2 - 4 = -2$, donc $u_n = 4 - 2\left(\dfrac{1}{4}\right)^n$, qui tend vers $4$.
+
+> **Conclusion.** La limite de la suite est $\boxed{4}$.`,
+    r`**Étape 1 — Reconnaître les hypothèses du théorème.**
+Le théorème de convergence monotone énonce que toute suite croissante et majorée converge, et que toute suite décroissante et minorée converge. A donne une suite croissante et majorée par $3$ : elle converge. C donne une suite décroissante et minorée par $-1$ : elle converge. Les propositions A et C sont vraies.
+
+**Étape 2 — Réfuter B et D.**
+B est fausse : la suite $u_n = (-1)^n$ est majorée par $2$ (et même par $1$) mais elle alterne entre $-1$ et $1$, donc elle diverge. Il manque l'hypothèse de croissance. D est fausse : une suite croissante non majorée tend vers $+\infty$ et diverge.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $(u_n)$ est croissante et majorée par $3$ » et la proposition C : « $(u_n)$ est décroissante et minorée par $-1$ ».`,
+    r`**Étape 1 — Identifier l'hypothèse manquante.**
+Le théorème de convergence monotone exige deux hypothèses : la monotonie (croissance ou décroissance) et le fait d'être borné du côté correspondant (majorée pour une suite croissante, minorée pour une suite décroissante). L'affirmation ne retient que « majorée », sans aucune hypothèse de monotonie : elle est donc fausse.
+
+**Étape 2 — Construire un contre-exemple.**
+Considérons la suite définie par $u_n = (-1)^n$. Pour tout $n$, $u_n \le 1$, donc la suite est majorée (par $1$). Pourtant, ses termes valent alternativement $1$ et $-1$ : la suite n'a pas de limite et ne converge pas.
+
+**Étape 3 — Conclure.**
+Une suite majorée n'est pas nécessairement convergente ; il faut ajouter la croissance pour pouvoir appliquer le théorème. L'affirmation est donc fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Montrer que $0 \le u_n \le 6$ par récurrence.**
+Initialisation : $u_0 = 0$, donc $0 \le u_0 \le 6$. Hérédité : si $0 \le u_n \le 6$, alors $\dfrac{1}{3}u_n + 4 \ge 4 \ge 0$ et $\dfrac{1}{3}u_n + 4 \le \dfrac{6}{3} + 4 = 6$, donc $0 \le u_{n+1} \le 6$. Ainsi $u_n \le 6$ pour tout $n$.
+
+**Étape 2 — Montrer que la suite est croissante.**
+$$u_{n+1} - u_n = \dfrac{1}{3}u_n + 4 - u_n = \dfrac{12 - 2u_n}{3} = \dfrac{2(6 - u_n)}{3} \ge 0$$
+car $u_n \le 6$. La suite est donc croissante.
+
+**Étape 3 — Déterminer la limite.**
+Croissante et majorée, $(u_n)$ converge vers un réel $\ell$. La fonction $f(x) = \dfrac{1}{3}x + 4$ est affine, donc continue, et $\ell = f(\ell)$ : $\ell = \dfrac{1}{3}\ell + 4$, d'où $\dfrac{2}{3}\ell = 4$ et $\ell = 6$.
+
+> **Conclusion.** La limite de la suite est $\boxed{6}$.`,
+    r`**Étape 1 — Utiliser la continuité pour passer à la limite.**
+Si $f$ est continue en $\ell$, alors comme $u_n \to \ell$, on a $f(u_n) \to f(\ell)$. Or $u_{n+1} = f(u_n)$ et $u_{n+1} \to \ell$ (une suite et sa suite décalée ont la même limite). Par unicité de la limite, $\ell = f(\ell)$. La proposition B suffit.
+
+**Étape 2 — Éliminer les autres propositions.**
+A : la croissance de $f$ ne remplace pas la continuité ; sans continuité en $\ell$, on ne peut pas échanger limite et fonction. C : si $f(\ell) = 0$, l'égalité $\ell = f(\ell)$ donnerait $\ell = 0$, ce qui n'est pas une justification. D : le caractère majoré de $(u_n)$ n'intervient pas dans le passage à la limite dans $f(u_n)$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est continue en $\ell$ ».`,
+    r`**Étape 1 — Identifier la forme indéterminée.**
+Quand $n \to +\infty$, le numérateur $4n^2 - 3n + 2$ et le dénominateur $n^2 + n + 1$ tendent tous deux vers $+\infty$ : on est face à une forme indéterminée du type $\dfrac{\infty}{\infty}$.
+
+**Étape 2 — Factoriser par le terme dominant $n^2$.**
+Pour $n \ge 1$, $n^2 \ne 0$ et
+$$u_n = \frac{n^2\left(4 - \dfrac{3}{n} + \dfrac{2}{n^2}\right)}{n^2\left(1 + \dfrac{1}{n} + \dfrac{1}{n^2}\right)} = \frac{4 - \dfrac{3}{n} + \dfrac{2}{n^2}}{1 + \dfrac{1}{n} + \dfrac{1}{n^2}}.$$
+
+**Étape 3 — Passer à la limite.**
+Comme $\dfrac{1}{n} \to 0$ et $\dfrac{1}{n^2} \to 0$, le numérateur tend vers $4$ et le dénominateur vers $1 \ne 0$. Par quotient, $u_n \to \dfrac{4}{1} = 4$.
+
+> **Conclusion.** La limite de la suite est $\boxed{4}$.`,
+    r`**Étape 1 — Encadrer la suite.**
+Pour tout entier $n \ge 0$, on a $n + 1 > 0$ et $(-1)^n \in \{-1\,;\,1\}$, donc
+$$-\frac{1}{n+1} \le u_n = \frac{(-1)^n}{n+1} \le \frac{1}{n+1}.$$
+Autrement dit, $\lvert u_n \rvert \le \dfrac{1}{n+1}$.
+
+**Étape 2 — Appliquer le théorème des gendarmes.**
+Comme $\dfrac{1}{n+1} \to 0$ et $-\dfrac{1}{n+1} \to 0$, les deux suites qui encadrent $(u_n)$ tendent vers $0$. Le théorème des gendarmes permet de conclure que $(u_n)$ converge vers $0$.
+
+**Étape 3 — Éliminer les autres propositions.**
+La suite n'est pas constante et change de signe à chaque rang : elle ne peut tendre ni vers $1$ (proposition B) ni vers $-1$ (proposition C). Elle possède bien une limite, donc D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0$ ».`,
+    r`**Étape 1 — Écrire l'équation vérifiée par la limite.**
+La fonction $f(x) = \sqrt{x + 2}$ est définie et continue sur $[-2\,;\,+\infty[$, donc en particulier en $\ell$. Comme $u_n \to \ell$ et $u_{n+1} = f(u_n)$, le passage à la limite donne $\ell = f(\ell)$, soit $\ell = \sqrt{\ell + 2}$.
+
+**Étape 2 — Résoudre l'équation.**
+Comme $\ell \ge 1 > 0$, on peut élever au carré :
+$$\ell^2 = \ell + 2 \iff \ell^2 - \ell - 2 = 0.$$
+Le discriminant vaut $\Delta = 1 + 8 = 9$, d'où les racines $\ell = \dfrac{1 - 3}{2} = -1$ et $\ell = \dfrac{1 + 3}{2} = 2$.
+
+**Étape 3 — Écarter la racine parasite.**
+L'élévation au carré peut introduire une solution étrangère : $-1$ ne convient pas, car $\sqrt{-1 + 2} = 1 \ne -1$, et l'énoncé impose $\ell \ge 1$. Seule la valeur $2$ convient, et l'on vérifie bien $\sqrt{2 + 2} = 2$.
+
+> **Conclusion.** La limite de la suite est $\boxed{2}$.`,
+    r`**Étape 1 — Montrer par récurrence que $0 \le u_n \le 1$.**
+Initialisation : $u_0 = 0$, donc $0 \le u_0 \le 1$. Hérédité : si $0 \le u_n \le 1$, alors $0 \le u_n^2 \le 1$, donc $\dfrac{2}{3} \le u_{n+1} = \dfrac{u_n^2 + 2}{3} \le 1$, et en particulier $0 \le u_{n+1} \le 1$.
+
+**Étape 2 — Montrer que la suite est croissante.**
+$$u_{n+1} - u_n = \frac{u_n^2 + 2 - 3u_n}{3} = \frac{(u_n - 1)(u_n - 2)}{3}.$$
+Comme $0 \le u_n \le 1$, on a $u_n - 1 \le 0$ et $u_n - 2 < 0$, donc leur produit est positif ou nul : $u_{n+1} - u_n \ge 0$. La suite est croissante et majorée par $1$ ; d'après le théorème de convergence monotone, elle converge vers un réel $\ell$.
+
+**Étape 3 — Déterminer $\ell$.**
+La fonction $f(x) = \dfrac{x^2 + 2}{3}$ est polynomiale, donc continue : $\ell = \dfrac{\ell^2 + 2}{3}$, soit $\ell^2 - 3\ell + 2 = 0$. Les solutions sont $\ell = 1$ et $\ell = 2$. Or $u_n \le 1$ pour tout $n$ donne $\ell \le 1$ par passage à la limite : on exclut $2$.
+
+> **Conclusion.** La suite converge et sa limite est $\boxed{1}$.`,
+    r`**Étape 1 — Calculer les premiers termes et la limite.**
+On a $u_0 = 1$, $u_1 = f(1) = \dfrac{1}{2}$, $u_2 = \dfrac{1}{4}$, et plus généralement $u_n = \left(\dfrac{1}{2}\right)^n$ pour tout $n \ge 1$. La suite est géométrique de raison $\dfrac{1}{2}$ : elle est décroissante et converge vers $0$.
+
+**Étape 2 — Comparer $f(\ell)$ et $\ell$.**
+Ici $\ell = 0$ et $f(0) = 1$, donc $\ell \ne f(\ell)$. En effet $\lim\limits_{x \to 0} f(x) = 0 \ne 1 = f(0)$ : la fonction $f$ n'est pas continue en $0$, ce qui empêche d'écrire $\ell = f(\ell)$. La proposition B est la bonne.
+
+**Étape 3 — Écarter les autres propositions.**
+A est fausse : le défaut ne vient pas de la monotonie de la suite. C est fausse : la suite est majorée par $1$. D est fausse : $f(0) = 1$ et non $0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « car $f$ n'est pas continue en $0$ ».`,
+    r`**Étape 1 — Lever la forme indéterminée.**
+Quand $n \to +\infty$, $\sqrt{n^2 + 3n} \to +\infty$ et $n \to +\infty$ : la différence est indéterminée. Pour $n \ge 1$, on multiplie et on divise par l'expression conjuguée :
+$$u_n = \frac{\left(\sqrt{n^2 + 3n} - n\right)\left(\sqrt{n^2 + 3n} + n\right)}{\sqrt{n^2 + 3n} + n} = \frac{n^2 + 3n - n^2}{\sqrt{n^2 + 3n} + n} = \frac{3n}{\sqrt{n^2 + 3n} + n}.$$
+
+**Étape 2 — Factoriser par $n$ et conclure.**
+Pour $n \ge 1$, $\sqrt{n^2 + 3n} = n\sqrt{1 + \dfrac{3}{n}}$, donc
+$$u_n = \frac{3n}{n\left(\sqrt{1 + \dfrac{3}{n}} + 1\right)} = \frac{3}{\sqrt{1 + \dfrac{3}{n}} + 1}.$$
+Comme $\dfrac{3}{n} \to 0$, le dénominateur tend vers $\sqrt{1} + 1 = 2$, donc $u_n \to \dfrac{3}{2}$.
+
+> **Conclusion.** La limite de la suite est $\boxed{\dfrac{3}{2}}$.`,
+    r`**Étape 1 — Montrer que $[1\,;\,2]$ est stable.**
+La fonction $f(x) = \dfrac{2x + 3}{x + 2}$ est définie sur $[1\,;\,2]$ et $f'(x) = \dfrac{1}{(x + 2)^2} > 0$ : elle est croissante. Or $f(1) = \dfrac{5}{3}$ et $f(2) = \dfrac{7}{4}$, donc $f([1\,;\,2]) = \left[\dfrac{5}{3}\,;\,\dfrac{7}{4}\right] \subset [1\,;\,2]$. Comme $u_0 = 1$, une récurrence donne $u_n \in [1\,;\,2]$ pour tout $n$.
+
+**Étape 2 — Utiliser une contraction.**
+Le point fixe vérifie $\ell = \dfrac{2\ell + 3}{\ell + 2}$, soit $\ell^2 = 3$, d'où $\ell = \sqrt{3}$. Pour $x \in [1\,;\,2]$, $0 < f'(x) \le \dfrac{1}{9}$. Par l'inégalité des accroissements finis, $\lvert u_{n+1} - \ell \rvert \le \dfrac{1}{9}\lvert u_n - \ell \rvert$, donc $(u_n)$ converge vers $\sqrt{3}$.
+
+**Étape 3 — Donner une valeur approchée.**
+On a $\sqrt{3} \approx 1{,}732$.
+
+> **Conclusion.** La suite converge vers $\boxed{\sqrt{3} \approx 1{,}732}$.`,
+    r`**Étape 1 — Écrire l'équation vérifiée par $\ell$.**
+La fonction $f(x) = \sqrt{3 + x}$ est continue sur $[-3\,;\,+\infty[$, donc en $\ell$. Comme $u_n \to \ell$ et $u_{n+1} = f(u_n)$, le passage à la limite donne $\ell = \sqrt{3 + \ell}$.
+
+**Étape 2 — Élever au carré et reconnaître un polynôme.**
+Comme $\ell \ge 0$, l'égalité équivaut à $\ell^2 = 3 + \ell$, soit
+$$\ell^2 - \ell - 3 = 0.$$
+En remplaçant $\ell$ par la variable $x$, on obtient le polynôme $P(x) = x^2 - x - 3$.
+
+**Étape 3 — Vérifier la cohérence.**
+Le discriminant de $x^2 - x - 3$ vaut $\Delta = 1 + 12 = 13 > 0$ : $P$ admet deux racines réelles. La racine positive $\dfrac{1 + \sqrt{13}}{2}$ est la seule à vérifier $\ell = \sqrt{3 + \ell}$, l'autre étant négative et donc étrangère.
+
+> **Conclusion.** Le polynôme cherché est $P(x) = \boxed{x^2 - x - 3}$.`,
+    r`**Étape 1 — Étudier la monotonie.**
+Pour tout $n$, $u_{n+1} - u_n = (u_n - u_n^2) - u_n = -u_n^2 \le 0$. La suite $(u_n)$ est donc décroissante (strictement tant que $u_n \ne 0$).
+
+**Étape 2 — Montrer que $0 \le u_n \le \dfrac{1}{2}$.**
+Initialisation : $u_0 = \dfrac{1}{2}$. Hérédité : si $0 \le u_n \le \dfrac{1}{2}$, alors $1 - u_n \ge \dfrac{1}{2} > 0$, donc $u_{n+1} = u_n(1 - u_n) \ge 0$, et $u_{n+1} \le u_n \le \dfrac{1}{2}$. Ainsi la suite est minorée par $0$.
+
+**Étape 3 — Déterminer la limite.**
+Décroissante et minorée, $(u_n)$ converge vers un réel $\ell$. La fonction $f(x) = x - x^2$ est polynomiale, donc continue : $\ell = \ell - \ell^2$, d'où $\ell^2 = 0$ et $\ell = 0$. Les propositions A, B et C sont exclues.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0$ ».`,
+    r`**Étape 1 — Analyser la proposition A.**
+La suite $((-1)^n)$ alterne entre $1$ et $-1$ : elle est majorée par $1$, mais elle ne converge pas. La proposition A est donc fausse.
+
+**Étape 2 — Analyser les propositions B et C.**
+La suite de terme $\dfrac{1}{n+1}$ est décroissante et positive, donc minorée par $0$ : B est vraie. En revanche, pour $q = -1$, la suite $((-1)^n)$ ne converge pas vers $0$ : C est fausse.
+
+**Étape 3 — Analyser la proposition D.**
+Pour tout $n$, $-\dfrac{1}{n+1} \le \dfrac{(-1)^n}{n+1} \le \dfrac{1}{n+1}$. Par le théorème des gendarmes, $\dfrac{(-1)^n}{n+1} \to 0$, donc $3 + \dfrac{(-1)^n}{n+1} \to 3$ : D est vraie.
+
+> **Conclusion.** Les propositions vraies sont la proposition B : « la suite $\left(\dfrac{1}{n+1}\right)$ est décroissante et minorée par $0$ » et la proposition D : « la suite $\left(3 + \dfrac{(-1)^n}{n+1}\right)$ converge vers $3$ ».`,
+    r`**Étape 1 — Encadrer la suite.**
+On vérifie par récurrence que $1 \le u_n \le 2$ : $u_0 = 1$ et, si $1 \le u_n \le 2$, alors $\dfrac{1}{2} \le \dfrac{1}{u_n} \le 1$, d'où $\dfrac{3}{2} \le u_{n+1} \le 2$.
+
+**Étape 2 — Utiliser la fonction composée.**
+La fonction $f(x) = 1 + \dfrac{1}{x}$ est décroissante sur $[1\,;\,2]$. La composée $g = f \circ f$ vérifie $g(x) = \dfrac{2x + 1}{x + 1}$ et $g'(x) = \dfrac{1}{(x + 1)^2}$, donc $0 < g'(x) \le \dfrac{1}{4}$. Le point fixe positif de $f$, $\ell = \dfrac{1 + \sqrt{5}}{2}$, vérifie aussi $g(\ell) = \ell$. L'inégalité des accroissements finis donne $\lvert u_{n+2} - \ell \rvert \le \dfrac{1}{4}\lvert u_n - \ell \rvert$. Les suites extraites $(u_{2n})$ et $(u_{2n+1})$ convergent vers $\ell$, donc aussi $(u_n)$. Numériquement, $\ell \approx 1{,}618$.
+
+> **Conclusion.** La suite converge vers $\boxed{\dfrac{1 + \sqrt{5}}{2} \approx 1{,}618}$.`,
+    r`**Étape 1 — Calculer le point fixe.**
+Si $(u_n)$ converge vers $\ell$, la fonction affine $f(x) = 1 - \dfrac{x}{2}$ est continue, donc $\ell = f(\ell)$ : $\ell = 1 - \dfrac{\ell}{2}$, d'où $\dfrac{3\ell}{2} = 1$ et $\ell = \dfrac{2}{3}$.
+
+**Étape 2 — Utiliser une suite géométrique.**
+Posons $v_n = u_n - \dfrac{2}{3}$. Alors
+$$v_{n+1} = 1 - \frac{u_n}{2} - \frac{2}{3} = \frac{1}{3} - \frac{u_n}{2} = -\frac{1}{2}\left(u_n - \frac{2}{3}\right) = -\frac{1}{2}v_n.$$
+La suite $(v_n)$ est géométrique de raison $-\dfrac{1}{2}$, avec $v_0 = -\dfrac{2}{3}$.
+
+**Étape 3 — Conclure à la convergence.**
+Comme $\lvert -\dfrac{1}{2} \rvert < 1$, on a $v_n \to 0$, donc $u_n = \dfrac{2}{3} + v_n \to \dfrac{2}{3}$. La suite n'est pas monotone : elle oscille autour de sa limite en s'en rapprochant.
+
+> **Conclusion.** La suite converge et sa limite est $\boxed{\dfrac{2}{3}}$.`,
+    r`**Étape 1 — Réécrire le terme général.**
+Pour tout $n \ge 0$, $u_n = \dfrac{2n + 3}{n + 1} = \dfrac{2(n + 1) + 1}{n + 1} = 2 + \dfrac{1}{n + 1}$.
+
+**Étape 2 — Étudier monotonie et bornes.**
+On a $u_{n+1} - u_n = \dfrac{1}{n + 2} - \dfrac{1}{n + 1} = \dfrac{-1}{(n + 1)(n + 2)} < 0$ : la suite est strictement décroissante, donc A est fausse. Pour tout $n \ge 0$, $0 < \dfrac{1}{n + 1} \le 1$, donc $2 < u_n \le 3$ : la suite est majorée par $3$ (B est vraie) et minorée par $2$, donc par $1$ (D est vraie).
+
+**Étape 3 — Déterminer la limite.**
+Comme $\dfrac{1}{n + 1} \to 0$, on obtient $u_n \to 2$ : la proposition C est vraie.
+
+> **Conclusion.** Les propositions vraies sont la proposition B : « la suite $(u_n)$ est majorée par $3$ », la proposition C : « la suite $(u_n)$ converge vers $2$ » et la proposition D : « la suite $(u_n)$ est minorée par $1$ ».`,
+    r`**Étape 1 — Déterminer le candidat limite.**
+Si $(u_n)$ converge vers $\ell$, la continuité de $f(x) = \dfrac{2}{3}x + 2$ donne $\ell = \dfrac{2}{3}\ell + 2$, soit $\dfrac{1}{3}\ell = 2$, donc $\ell = 6$.
+
+**Étape 2 — Poser une suite auxiliaire géométrique.**
+Posons $v_n = u_n - 6$. Alors
+$$v_{n+1} = \frac{2}{3}u_n + 2 - 6 = \frac{2}{3}u_n - 4 = \frac{2}{3}(u_n - 6) = \frac{2}{3}v_n.$$
+La suite $(v_n)$ est géométrique de raison $\dfrac{2}{3}$ et de premier terme $v_0 = 5 - 6 = -1$.
+
+**Étape 3 — Exprimer $u_n$ et conclure.**
+Ainsi $v_n = -\left(\dfrac{2}{3}\right)^n$ et $u_n = 6 - \left(\dfrac{2}{3}\right)^n$. Comme $0 < \dfrac{2}{3} < 1$, on a $\left(\dfrac{2}{3}\right)^n \to 0$, donc $u_n \to 6$ : la suite converge bien.
+
+> **Conclusion.** La suite converge vers $6$ et son terme général est $u_n = \boxed{6 - (2/3)^n}$.`,
   ],
   "tle-suites-limites-p10-s0": [
     r`**Étape 1 — Réciter la définition de la convergence.**

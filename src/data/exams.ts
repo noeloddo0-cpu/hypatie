@@ -1,5 +1,6 @@
 import type { Chapter, Exam, ExamQuestion, LevelId, Theme } from "./types";
 import { allSpecs, sourceById } from "./reorg";
+import { cahierChapters } from "./cahier";
 import { secondeExtrasA } from "./seconde-extras-a";
 import { secondeExtrasB } from "./seconde-extras-b";
 import { premiereExtrasA } from "./premiere-extras-a";
@@ -151,6 +152,110 @@ function chapterExam2(origin: Chapter, target: ExamTarget): Exam | null {
   };
 }
 
+/** Exercice minimal nécessaire pour composer un DS (id, difficulté, sous-partie). */
+interface DsExercise {
+  id: string;
+  difficulty: number;
+  subpartId: string;
+}
+
+/** Barème de 20 points pour des exercices de difficultés 1 à 3 (même logique que `chapterExam`). */
+function dsPoints(picked: DsExercise[]): number[] {
+  const weights = picked.map((e) => (e.difficulty === 1 ? 3 : e.difficulty === 2 ? 4 : 5));
+  const total = weights.reduce((a, b) => a + b, 0);
+  const points = weights.map((w) => Math.round((20 * w * 2) / total) / 2);
+  let sum = points.reduce((a, b) => a + b, 0);
+  let last = points.length - 1;
+  while (sum !== 20 && last >= 0) {
+    const diff = Math.round((20 - sum) * 2) / 2;
+    points[last] = Math.max(1, points[last] + diff);
+    sum = points.reduce((a, b) => a + b, 0);
+    last -= 1;
+  }
+  return points;
+}
+
+/**
+ * DS d'un chapitre neuf sans pool historique : les exercices proviennent du
+ * cahier d'entraînement du chapitre (20 par sous-partie). La sélection
+ * répartit les exercices entre les sous-parties (round-robin par difficulté) :
+ * premier DS = deux faciles, deux moyens, un exigeant ; second DS = un facile,
+ * deux moyens, deux exigeants, sans réutiliser les exercices du premier.
+ */
+function cahierChapterExams(chapterId: string, target: ExamTarget): Exam[] {
+  const chapter = cahierChapters.find((c) => c.chapterId === chapterId);
+  if (!chapter) return [];
+  const list: DsExercise[] = [];
+  for (const part of chapter.parts) {
+    for (const subpart of part.subparts) {
+      for (const ex of subpart.exercises) {
+        if (ex.difficulty >= 1 && ex.difficulty <= 3) {
+          list.push({ id: ex.id, difficulty: ex.difficulty, subpartId: subpart.id });
+        }
+      }
+    }
+  }
+  if (list.length === 0) return [];
+  const pickSpread = (plan: number[], used: Set<string>): DsExercise[] => {
+    const picked: DsExercise[] = [];
+    const counts = new Map<string, number>();
+    const candidates = (d: number) => list.filter((e) => e.difficulty === d && !used.has(e.id));
+    for (const d of plan) {
+      const pool = candidates(d).sort((a, b) => {
+        const ca = counts.get(a.subpartId) ?? 0;
+        const cb = counts.get(b.subpartId) ?? 0;
+        return ca - cb;
+      });
+      const next = pool[0];
+      if (!next) continue;
+      picked.push(next);
+      used.add(next.id);
+      counts.set(next.subpartId, (counts.get(next.subpartId) ?? 0) + 1);
+    }
+    for (const e of list) {
+      if (picked.length >= plan.length) break;
+      if (used.has(e.id)) continue;
+      picked.push(e);
+      used.add(e.id);
+    }
+    return picked;
+  };
+  const used = new Set<string>();
+  const firstPicked = pickSpread([1, 1, 2, 2, 3], used);
+  if (firstPicked.length < 5) return [];
+  const firstPoints = dsPoints(firstPicked);
+  const first: Exam = {
+    id: `ds-${target.id}`,
+    levelId: target.levelId,
+    chapterId: target.id,
+    title: `DS — ${target.title}`,
+    kind: "ds",
+    durationMin: 55,
+    description:
+      "Devoir surveillé de chapitre : les exercices du chapitre, sans indice ni corrigé, avec un chronomètre. Rédige sur feuille puis saisis ta réponse finale pour chaque exercice.",
+    questions: firstPicked.map((e, i) => ({ exerciseId: e.id, points: firstPoints[i] })),
+    tags: [target.theme],
+  };
+  const exams: Exam[] = [first];
+  const secondPicked = pickSpread([1, 2, 2, 3, 3], used);
+  if (secondPicked.length === 5) {
+    const secondPoints = [3, 4, 4, 4.5, 4.5];
+    exams.push({
+      id: `ds2-${target.id}`,
+      levelId: target.levelId,
+      chapterId: target.id,
+      title: `DS — ${target.title} (n°2)`,
+      kind: "ds",
+      durationMin: 55,
+      description:
+        "Deuxième devoir surveillé du chapitre : cinq exercices inédits (application, entraînement, problèmes de synthèse), sans indice ni corrigé, avec un chronomètre.",
+      questions: secondPicked.map((e, i) => ({ exerciseId: e.id, points: secondPoints[i] })),
+      tags: [target.theme, "Sujet n°2"],
+    });
+  }
+  return exams;
+}
+
 function buildFromIds(
   id: string,
   levelId: LevelId,
@@ -194,11 +299,14 @@ export const examAliases: Record<string, string> = {};
 const chapterExams: Exam[] = [];
 for (const spec of allSpecs) {
   const pools = spec.exercisePools ?? [];
-  if (pools.length === 0) continue;
+  const target: ExamTarget = { id: spec.id, title: spec.title, levelId: spec.levelId, theme: spec.theme };
+  if (pools.length === 0) {
+    chapterExams.push(...cahierChapterExams(spec.id, target));
+    continue;
+  }
   const originId = pools[0];
   const origin = sourceById[originId]?.chapter;
   if (!origin) throw new Error(`Pool d'exercices inconnu pour le DS : ${originId} (chapitre ${spec.id})`);
-  const target: ExamTarget = { id: spec.id, title: spec.title, levelId: spec.levelId, theme: spec.theme };
   const first = chapterExam(origin, target);
   const second = chapterExam2(origin, target);
   if (first) chapterExams.push(first);

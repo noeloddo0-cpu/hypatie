@@ -63,36 +63,53 @@ fn parse_indices(raw: &str) -> Option<Vec<usize>> {
 }
 
 fn normalize_short(raw: &str) -> String {
-    let mut s = raw.trim().to_lowercase();
-    for (from, to) in [
-        ('à', 'a'), ('â', 'a'), ('ä', 'a'), ('á', 'a'),
-        ('é', 'e'), ('è', 'e'), ('ê', 'e'), ('ë', 'e'),
-        ('î', 'i'), ('ï', 'i'), ('í', 'i'),
-        ('ô', 'o'), ('ö', 'o'), ('ó', 'o'),
-        ('ù', 'u'), ('û', 'u'), ('ü', 'u'), ('ú', 'u'),
-        ('ç', 'c'), ('ñ', 'n'), ('œ', 'o'), ('’', '\''), ('‘', '\''),
-    ] {
-        s = s.replace(from, &to.to_string());
+    let lowered = raw.trim().to_lowercase();
+    let mut cleaned = String::with_capacity(lowered.len());
+    for c in lowered.chars() {
+        let mapped = match c {
+            'à' | 'â' | 'ä' | 'á' => 'a',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'î' | 'ï' | 'í' => 'i',
+            'ô' | 'ö' | 'ó' => 'o',
+            'ù' | 'û' | 'ü' | 'ú' => 'u',
+            'ç' => 'c',
+            'ñ' => 'n',
+            'œ' => 'o',
+            '’' | '‘' => '\'',
+            other => other,
+        };
+        if mapped.is_alphanumeric() || mapped == '\'' || mapped == '-' || mapped == '_' {
+            cleaned.push(mapped);
+        } else {
+            cleaned.push(' ');
+        }
     }
-    let cleaned: String = s
-        .chars()
-        .map(|c| if c.is_alphanumeric() || c == '\'' || c == '-' || c == '_' { c } else { ' ' })
-        .collect();
-    cleaned.split_whitespace().collect::<Vec<_>>().join(" ")
+    let mut out = String::with_capacity(cleaned.len());
+    for word in cleaned.split_whitespace() {
+        if !out.is_empty() {
+            out.push(' ');
+        }
+        out.push_str(word);
+    }
+    out
 }
 
 fn normalize_math(raw: &str) -> String {
-    raw.trim()
-        .replace('−', "-")
-        .replace('–', "-")
-        .replace('×', "*")
-        .replace('·', "*")
-        .replace('÷', "/")
-        .replace('√', "sqrt")
-        .replace('π', "pi")
-        .replace('²', "^2")
-        .replace('³', "^3")
-        .to_string()
+    let trimmed = raw.trim();
+    let mut out = String::with_capacity(trimmed.len() + 4);
+    for c in trimmed.chars() {
+        match c {
+            '−' | '–' => out.push('-'),
+            '×' | '·' => out.push('*'),
+            '÷' => out.push('/'),
+            '√' => out.push_str("sqrt"),
+            'π' => out.push_str("pi"),
+            '²' => out.push_str("^2"),
+            '³' => out.push_str("^3"),
+            other => out.push(other),
+        }
+    }
+    out
 }
 
 // ---------------------------------------------------------------------------
