@@ -334,6 +334,72 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Équation $z^2-(2+i)z+2i=0$`, prompt: r`Parmi les affirmations suivantes sur l'équation $z^2-(2+i)z+2i=0$, lesquelles sont vraies ?`, type: "multi", options: [r`Son discriminant vaut $3-4i$.`, r`Ses racines sont $2$ et $i$.`, r`Elle se factorise en $(z-2)(z-i)$.`, r`Le produit de ses racines vaut $2+i$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Formule des racines à coefficients complexes`, prompt: r`Soit $az^2+bz+c=0$ avec $a,b,c\in\mathbb{C}$, $a\ne0$, et $\Delta=b^2-4ac$. Si $\delta$ est une racine carrée de $\Delta$, quelles sont les solutions ?`, type: "qcm", options: [r`$\dfrac{b\pm\delta}{2a}$`, r`$\dfrac{-b\pm\delta}{a}$`, r`$\dfrac{-b\pm\delta^2}{2a}$`, r`$\dfrac{-b\pm\delta}{2a}$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
   ],
+  "exp-equations-polynomes-methodes-s0": [
+    { title: r`Discriminant de $z^2-4z+1=0$`, prompt: r`Quel est le discriminant de l'équation $z^2-4z+1=0$ ?`, type: "qcm", options: [r`$12$`, r`$-12$`, r`$8$`, r`$16$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Plus grande racine de $z^2+2z-3=0$`, prompt: r`Résoudre dans $\mathbb{C}$ l'équation $z^2+2z-3=0$ et donner sa plus grande racine réelle.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Solutions complexes lorsque $\Delta<0$`, prompt: r`Vrai ou faux : si $\Delta<0$ pour une équation du second degré à coefficients réels, elle n'a aucune solution réelle mais possède deux solutions conjuguées non réelles dans $\mathbb{C}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Résolution de $z^2+4=0$`, prompt: r`Quelles sont les solutions dans $\mathbb{C}$ de l'équation $z^2+4=0$ ?`, type: "qcm", options: [r`$2i$ et $-2i$`, r`$4i$ et $-4i$`, r`$2$ et $-2$`, r`$2i$ uniquement`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Discriminant de $2z^2-3z+5=0$`, prompt: r`Quel est le discriminant de l'équation $2z^2-3z+5=0$ ?`, type: "qcm", options: [r`$-31$`, r`$31$`, r`$-9$`, r`$41$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Nombre de solutions de $z^2-6z+9=0$`, prompt: r`Combien l'équation $z^2-6z+9=0$ possède-t-elle de solutions distinctes dans $\mathbb{C}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Résolution de $z^2-2z+5=0$`, prompt: r`Quelles sont les solutions dans $\mathbb{C}$ de l'équation $z^2-2z+5=0$ ?`, type: "qcm", options: [r`$1\pm2i$`, r`$-1\pm2i$`, r`$2\pm i$`, r`$1\pm i$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Plus grande racine de $z^2-5z+6=0$`, prompt: r`Résoudre dans $\mathbb{C}$ l'équation $z^2-5z+6=0$ et donner sa plus grande racine réelle.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Résolution de $z^2+2z+10=0$`, prompt: r`Quelles sont les solutions dans $\mathbb{C}$ de l'équation $z^2+2z+10=0$ ?`, type: "qcm", options: [r`$-1\pm3i$`, r`$1\pm3i$`, r`$-1\pm i\sqrt{10}$`, r`$-1\pm9i$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Produit des racines de $2z^2-7z+3=0$`, prompt: r`Sans résoudre, calculer le produit des racines de l'équation $2z^2-7z+3=0$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 3 },
+    { title: r`Équations à racines non réelles conjuguées`, prompt: r`Parmi les équations suivantes, lesquelles possèdent deux solutions non réelles conjuguées dans $\mathbb{C}$ ?`, type: "multi", options: [r`$z^2+9=0$`, r`$z^2-4z+7=0$`, r`$z^2-4z+3=0$`, r`$z^2+4z+5=0$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Résolution de $z^2-z+1=0$`, prompt: r`Quelles sont les solutions dans $\mathbb{C}$ de l'équation $z^2-z+1=0$ ?`, type: "qcm", options: [r`$\dfrac{1\pm i\sqrt3}{2}$`, r`$\dfrac{-1\pm i\sqrt3}{2}$`, r`$\dfrac{1\pm i\sqrt3}{4}$`, r`$\dfrac12\pm i\sqrt3$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Résolution de $4z^2-4z+5=0$`, prompt: r`Quelles sont les solutions dans $\mathbb{C}$ de l'équation $4z^2-4z+5=0$ ?`, type: "qcm", options: [r`$\dfrac12\pm i$`, r`$1\pm2i$`, r`$-\dfrac12\pm i$`, r`$\dfrac12\pm2i$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Somme des carrés des racines de $z^2-3z+5=0$`, prompt: r`Soit $z_1$ et $z_2$ les racines dans $\mathbb{C}$ de $z^2-3z+5=0$. Calculer $z_1^2+z_2^2$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 4 },
+    { title: r`Étude de $z^2+2z+5=0$`, prompt: r`Parmi les affirmations suivantes sur l'équation $z^2+2z+5=0$, lesquelles sont vraies ?`, type: "multi", options: [r`Son discriminant vaut $-16$.`, r`Ses solutions dans $\mathbb{C}$ sont $-1+2i$ et $-1-2i$.`, r`$z^2+2z+5=(z+1-2i)(z+1+2i)$.`, r`La somme de ses racines vaut $2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Équation ayant pour racines $2\pm i$`, prompt: r`Quelle équation du second degré, à coefficients réels et de coefficient dominant $1$, admet pour racines $2+i$ et $2-i$ ?`, type: "qcm", options: [r`$z^2-4z+5=0$`, r`$z^2+4z+5=0$`, r`$z^2-4z-5=0$`, r`$z^2-5z+4=0$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Module des racines de $z^2-2z+4=0$`, prompt: r`Pour l'équation $z^2-2z+4=0$, calculer le module de chacune de ses racines dans $\mathbb{C}$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Racine double avec un paramètre`, prompt: r`Pour quelle valeur de $m$ réel l'équation $z^2+mz+4=0$ admet-elle une racine double dans $\mathbb{C}$ ?`, type: "qcm", options: [r`$m=4$ uniquement`, r`$m=\pm4$`, r`$m=2$ uniquement`, r`$m=0$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Bilan sur le second degré à coefficients réels`, prompt: r`Pour $az^2+bz+c=0$ avec $a,b,c\in\mathbb{R}$ et $a\ne0$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $\Delta>0$, l'équation possède deux racines réelles distinctes.`, r`Si $\Delta=0$, l'équation possède une racine double égale à $-\dfrac{b}{2a}$.`, r`Si $\Delta<0$, l'équation possède deux racines conjuguées non réelles.`, r`La somme des racines vaut toujours $\dfrac{b}{a}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Somme des cubes des racines de $z^2-2z+4=0$`, prompt: r`Soit $z_1$ et $z_2$ les racines dans $\mathbb{C}$ de $z^2-2z+4=0$. Calculer $z_1^3+z_2^3$.`, type: "numeric", answer: { type: "numeric", value: -16 }, difficulty: 6 },
+  ],
+  "exp-equations-polynomes-methodes-s1": [
+    { title: r`Résolution de $z^2=-9$`, prompt: r`Quelles sont les solutions dans $\mathbb{C}$ de l'équation $z^2=-9$ ?`, type: "qcm", options: [r`$3i$ et $-3i$`, r`$9i$ et $-9i$`, r`$3$ et $-3$`, r`$3i$ uniquement`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Partie réelle d'une racine carrée de $3+4i$`, prompt: r`Soit $z=x+iy$ une racine carrée de $\alpha=3+4i$ avec $x>0$. Calculer $x$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Solutions de $z^2=5$`, prompt: r`Vrai ou faux : l'équation $z^2=5$ admet exactement deux solutions dans $\mathbb{C}$, qui sont $\sqrt5$ et $-\sqrt5$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Racines carrées de $-16$`, prompt: r`Quelles sont les racines carrées dans $\mathbb{C}$ du nombre $-16$ ?`, type: "qcm", options: [r`$4i$ et $-4i$`, r`$16i$ et $-16i$`, r`$4$ et $-4$`, r`$2i$ et $-2i$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Racines carrées de $5-12i$`, prompt: r`Quelles sont les racines carrées dans $\mathbb{C}$ du nombre $\alpha=5-12i$ ?`, type: "qcm", options: [r`$\pm(3+2i)$`, r`$\pm(3-2i)$`, r`$\pm(2-3i)$`, r`$\pm(2+3i)$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Partie imaginaire d'une racine carrée de $-3+4i$`, prompt: r`Soit $z=x+iy$ une racine carrée de $\alpha=-3+4i$ avec $y>0$. Calculer $y$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Racines carrées de $7+24i$`, prompt: r`Quelles sont les racines carrées dans $\mathbb{C}$ du nombre $\alpha=7+24i$ ?`, type: "qcm", options: [r`$\pm(4+3i)$`, r`$\pm(4-3i)$`, r`$\pm(3+4i)$`, r`$\pm(3-4i)$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Module au carré d'une racine carrée`, prompt: r`Soit $z$ une racine carrée dans $\mathbb{C}$ du nombre $\alpha=5-12i$. Calculer $\lvert z\rvert^2$.`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 2 },
+    { title: r`Racines carrées de $-7+24i$`, prompt: r`Quelles sont les racines carrées dans $\mathbb{C}$ du nombre $\alpha=-7+24i$ ?`, type: "qcm", options: [r`$\pm(3+4i)$`, r`$\pm(3-4i)$`, r`$\pm(4+3i)$`, r`$\pm(4-3i)$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Partie imaginaire d'une racine carrée de $15-8i$`, prompt: r`Soit $z=x+iy$ une racine carrée de $\alpha=15-8i$ avec $x>0$. Calculer $y$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 3 },
+    { title: r`Propriétés des racines carrées`, prompt: r`Soit $\alpha$ un nombre complexe non nul. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\alpha$ admet exactement deux racines carrées dans $\mathbb{C}$, opposées l'une de l'autre.`, r`Si $\alpha>0$ est réel, ses racines carrées sont $\pm\sqrt{\alpha}$.`, r`Si $\alpha<0$ est réel, ses racines carrées sont $\pm i\sqrt{-\alpha}$.`, r`Les racines carrées de $3+4i$ sont $2-i$ et $-2+i$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Racines carrées de $-5+12i$`, prompt: r`Quelles sont les racines carrées dans $\mathbb{C}$ du nombre $\alpha=-5+12i$ ?`, type: "qcm", options: [r`$\pm(2+3i)$`, r`$\pm(2-3i)$`, r`$\pm(3+2i)$`, r`$\pm(3-2i)$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Racines carrées de $-15+8i$`, prompt: r`Quelles sont les racines carrées dans $\mathbb{C}$ du nombre $\alpha=-15+8i$ ?`, type: "qcm", options: [r`$\pm(1+4i)$`, r`$\pm(1-4i)$`, r`$\pm(4+i)$`, r`$\pm(4-i)$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Partie réelle d'une racine carrée de $9-40i$`, prompt: r`Soit $z=x+iy$ une racine carrée de $\alpha=9-40i$ avec $x>0$. Calculer $x$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Étude de $z^2=3-4i$`, prompt: r`Parmi les affirmations suivantes sur l'équation $z^2=3-4i$, lesquelles sont vraies ?`, type: "multi", options: [r`Ses solutions dans $\mathbb{C}$ sont $2-i$ et $-2+i$.`, r`La somme de ses deux solutions vaut $0$.`, r`Le produit de ses deux solutions vaut $-3+4i$.`, r`Chaque solution a pour module $\sqrt5$.`], answer: { type: "multi", correct: [0, 1, 2, 3] }, difficulty: 4 },
+    { title: r`Résolution de $z^2=2i$`, prompt: r`Quelles sont les solutions dans $\mathbb{C}$ de l'équation $z^2=2i$ ?`, type: "qcm", options: [r`$1+i$ et $-1-i$`, r`$1-i$ et $-1+i$`, r`$1+i$ et $1-i$`, r`$2i$ et $-2i$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Module au carré d'une racine carrée de $-8+6i$`, prompt: r`Soit $z$ une racine carrée dans $\mathbb{C}$ du nombre $\alpha=-8+6i$. Calculer $\lvert z\rvert^2$.`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 5 },
+    { title: r`Résolution de $z^2=-4i$`, prompt: r`Quelles sont les solutions dans $\mathbb{C}$ de l'équation $z^2=-4i$ ?`, type: "qcm", options: [r`$\sqrt2-i\sqrt2$ et $-\sqrt2+i\sqrt2$`, r`$\sqrt2+i\sqrt2$ et $-\sqrt2-i\sqrt2$`, r`$1-i$ et $-1+i$`, r`$2-2i$ et $-2+2i$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Méthode algébrique des racines carrées`, prompt: r`Soit $\alpha=a+ib$ non nul et $z=x+iy$ une racine carrée de $\alpha$. Quelles égalités ou propriétés sont vraies ?`, type: "multi", options: [r`$x^2+y^2=\lvert\alpha\rvert$`, r`$x^2=\dfrac{\lvert\alpha\rvert+a}{2}$`, r`$y^2=\dfrac{\lvert\alpha\rvert-a}{2}$`, r`$xy$ a le signe de $b$.`], answer: { type: "multi", correct: [0, 1, 2, 3] }, difficulty: 6 },
+    { title: r`Somme des modules au carré`, prompt: r`Soit $z_1$ et $z_2$ les deux solutions dans $\mathbb{C}$ de l'équation $z^2=7+24i$. Calculer $\lvert z_1\rvert^2+\lvert z_2\rvert^2$.`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 6 },
+  ],
+  "exp-equations-polynomes-methodes-s2": [
+    { title: r`Factorisation de $z^2-5z+6$`, prompt: r`Quelle est la factorisation dans $\mathbb{C}$ du polynôme $z^2-5z+6$ ?`, type: "qcm", options: [r`$(z-2)(z-3)$`, r`$(z+2)(z+3)$`, r`$(z-1)(z-6)$`, r`$(z-2)(z+3)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Racine et divisibilité`, prompt: r`Vrai ou faux : si $2$ est racine d'un polynôme $P$, alors $P(z)$ est divisible par $z-2$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Factorisation de $z^2+1$`, prompt: r`Quelle est la factorisation dans $\mathbb{C}$ du polynôme $z^2+1$ ?`, type: "qcm", options: [r`$(z-i)(z+i)$`, r`$(z-1)(z+1)$`, r`$(z-i)^2$`, r`$(z+i)^2$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Plus grande racine de $z^3-4z=0$`, prompt: r`Quelle est la plus grande racine réelle de l'équation $z^3-4z=0$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Factorisation de $2z^2-3z+1$`, prompt: r`Quelle est la factorisation dans $\mathbb{C}$ du polynôme $2z^2-3z+1$ ?`, type: "qcm", options: [r`$(z-1)(2z-1)$`, r`$(z+1)(2z-1)$`, r`$(2z+1)(z-1)$`, r`$(z-1)(z-2)$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Plus grande racine de $z^3-2z^2-z+2=0$`, prompt: r`Quelle est la plus grande racine réelle de l'équation $z^3-2z^2-z+2=0$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Factorisation de $z^3-8$`, prompt: r`Quelle est la factorisation dans $\mathbb{C}$ du polynôme $z^3-8$ ?`, type: "qcm", options: [r`$(z-2)(z^2+2z+4)$`, r`$(z-2)(z^2-2z+4)$`, r`$(z+2)(z^2-2z+4)$`, r`$(z-2)^3$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Somme des racines de $z^3-6z^2+11z-6=0$`, prompt: r`Quelle est la somme des racines dans $\mathbb{C}$ de l'équation $z^3-6z^2+11z-6=0$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+    { title: r`Résolution de $z^3=1$`, prompt: r`Quelles sont les solutions dans $\mathbb{C}$ de l'équation $z^3=1$ ?`, type: "qcm", options: [r`$1$ et $\dfrac{-1\pm i\sqrt3}{2}$`, r`$1$ et $\dfrac{1\pm i\sqrt3}{2}$`, r`$1$ uniquement`, r`$-1$ et $\pm i$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Nombre de racines de $z^4-1=0$`, prompt: r`Combien l'équation $z^4-1=0$ possède-t-elle de racines distinctes dans $\mathbb{C}$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
+    { title: r`Étude de $z^3+8$`, prompt: r`Parmi les affirmations suivantes sur le polynôme $P(z)=z^3+8$, lesquelles sont vraies ?`, type: "multi", options: [r`$P(z)=(z+2)(z^2-2z+4)$.`, r`$-2$ est racine de $P$.`, r`Les racines non réelles de $P$ sont $1+i\sqrt3$ et $1-i\sqrt3$.`, r`$P$ admet une racine double.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Résolution de $z^3-3z-2=0$`, prompt: r`Quelles sont les solutions dans $\mathbb{C}$ de l'équation $z^3-3z-2=0$ ?`, type: "qcm", options: [r`$-1$ et $2$`, r`$1$ et $-2$`, r`$-1$ uniquement`, r`$2$ uniquement`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Factorisation de $z^4-1$`, prompt: r`Quelle est la factorisation dans $\mathbb{C}$ du polynôme $z^4-1$ ?`, type: "qcm", options: [r`$(z-1)(z+1)(z-i)(z+i)$`, r`$(z-1)^2(z+1)^2$`, r`$(z-1)(z+1)(z^2+1)^2$`, r`$(z^4-1)$ ne se factorise pas`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Racine réelle de $z^3-4z^2+6z-4$`, prompt: r`Le nombre $1+i$ est racine du polynôme $P(z)=z^3-4z^2+6z-4$. Quelle est l'unique racine réelle de $P$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Étude de $z^3-27$`, prompt: r`Parmi les affirmations suivantes sur le polynôme $P(z)=z^3-27$, lesquelles sont vraies ?`, type: "multi", options: [r`$3$ est racine de $P$.`, r`$P(z)=(z-3)(z^2+3z+9)$.`, r`Les racines non réelles de $P$ sont $\dfrac{-3+3i\sqrt3}{2}$ et $\dfrac{-3-3i\sqrt3}{2}$.`, r`$P$ admet une racine double.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Factorisation de $z^4+4$`, prompt: r`Quelle est la factorisation dans $\mathbb{C}$ du polynôme $z^4+4$ en deux trinômes du second degré à coefficients réels ?`, type: "qcm", options: [r`$(z^2+2z+2)(z^2-2z+2)$`, r`$(z^2+2)(z^2+2)$`, r`$(z^2+2z+4)(z^2-2z+4)$`, r`$(z^2+4)(z^2+1)$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Produit des deux autres racines`, prompt: r`On considère $P(z)=z^3-6z^2+11z-6$. Sachant que $1$ est racine de $P$, calculer le produit des deux autres racines.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 5 },
+    { title: r`Factorisation de $z^4-5z^2+4$`, prompt: r`Quelle est la factorisation dans $\mathbb{C}$ du polynôme $z^4-5z^2+4$ ?`, type: "qcm", options: [r`$(z-1)(z+1)(z-2)(z+2)$`, r`$(z-1)^2(z-2)^2$`, r`$(z^2-1)(z^2+4)$`, r`$(z-1)(z+1)(z^2+4)$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Étude complète de $z^4+4$`, prompt: r`Parmi les affirmations suivantes sur le polynôme $P(z)=z^4+4$, lesquelles sont vraies ?`, type: "multi", options: [r`$P(z)=(z^2+2z+2)(z^2-2z+2)$.`, r`Les racines de $P$ sont $1+i$, $1-i$, $-1+i$ et $-1-i$.`, r`$P$ n'admet aucune racine réelle.`, r`La somme des racines de $P$ vaut $0$.`], answer: { type: "multi", correct: [0, 1, 2, 3] }, difficulty: 6 },
+    { title: r`Nombre de racines distinctes de $z^4-2z^3+2z^2-2z+1$`, prompt: r`Combien l'équation $z^4-2z^3+2z^2-2z+1=0$ possède-t-elle de racines distinctes dans $\mathbb{C}$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
+  ],
 };
 
 export const solutions: Record<string, string[]> = {
@@ -3647,5 +3713,703 @@ $$z=\frac{-b\pm\delta}{2a}.$$
 La proposition D est correcte. Les deux racines sont égales lorsque $\delta=0$, c'est-à-dire $\Delta=0$.
 
 > **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{-b\pm\delta}{2a}$ ».`,
+  ],
+  "exp-equations-polynomes-methodes-s0": [
+    r`**Étape 1 — Identifier les coefficients.**
+Pour $z^2-4z+1=0$, on a $a=1$, $b=-4$ et $c=1$.
+
+**Étape 2 — Appliquer la formule.**
+$$\Delta=b^2-4ac=(-4)^2-4\times1\times1=16-4=12.$$
+
+**Étape 3 — Choisir la proposition.**
+La proposition A donne $12$. Les propositions B, C et D sont fausses : B change le signe, C oublie une partie de $b^2$ et D additionne $4ac$ au lieu de le retrancher.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{12}$.`,
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $z^2+2z-3=0$, on a $a=1$, $b=2$, $c=-3$, donc
+$$\Delta=2^2-4\times1\times(-3)=4+12=16.$$
+
+**Étape 2 — Calculer les racines.**
+Comme $\Delta>0$, $\sqrt{\Delta}=4$ et
+$$z_1=\frac{-2-4}{2}=-3,\qquad z_2=\frac{-2+4}{2}=1.$$
+
+**Étape 3 — Choisir la plus grande.**
+La plus grande racine réelle est $1$.
+
+> **Conclusion.** La plus grande racine vaut $\boxed{1}$.`,
+    r`**Étape 1 — Étudier le signe de $\Delta$.**
+Pour une équation $az^2+bz+c=0$ à coefficients réels avec $a\ne0$, si $\Delta<0$, alors $\sqrt{\Delta}$ n'est pas réel et l'équation n'a aucune solution dans $\mathbb{R}$.
+
+**Étape 2 — Utiliser les nombres complexes.**
+Dans $\mathbb{C}$, on écrit $\sqrt{\Delta}=i\sqrt{-\Delta}$ avec $\sqrt{-\Delta}>0$. Les racines sont
+$$z_1=\frac{-b-i\sqrt{-\Delta}}{2a},\qquad z_2=\frac{-b+i\sqrt{-\Delta}}{2a}.$$
+Elles sont non réelles, distinctes et conjuguées l'une de l'autre : la somme et le produit sont réels.
+
+**Étape 3 — Conclure.**
+L'énoncé décrit exactement ce comportement : aucune solution réelle, deux solutions conjuguées non réelles dans $\mathbb{C}$.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Isoler le carré.**
+L'équation $z^2+4=0$ s'écrit $z^2=-4$.
+
+**Étape 2 — Reconnaître une racine carrée.**
+On a $(2i)^2=4i^2=-4$, donc $2i$ est une racine carrée de $-4$ et l'autre est son opposée $-2i$.
+
+**Étape 3 — Choisir la proposition.**
+Les solutions sont bien $2i$ et $-2i$, ce qui correspond à la proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{2i \text{ et } -2i}$.`,
+    r`**Étape 1 — Identifier les coefficients.**
+Pour $2z^2-3z+5=0$, on a $a=2$, $b=-3$ et $c=5$.
+
+**Étape 2 — Calculer.**
+$$\Delta=b^2-4ac=(-3)^2-4\times2\times5=9-40=-31.$$
+
+**Étape 3 — Choisir la proposition.**
+La proposition A donne $-31$. Les autres propositions viennent d'erreurs de signe ou d'un oubli du facteur $4$.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{-31}$.`,
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $z^2-6z+9=0$, on a $\Delta=(-6)^2-4\times1\times9=36-36=0$.
+
+**Étape 2 — Utiliser la racine double.**
+Quand $\Delta=0$, l'équation admet une unique solution (racine double) :
+$$z_0=-\frac{b}{2a}=-\frac{-6}{2}=3.$$
+On vérifie que $z^2-6z+9=(z-3)^2$.
+
+**Étape 3 — Compter les solutions distinctes.**
+$3$ est la seule solution distincte dans $\mathbb{C}$.
+
+> **Conclusion.** L'équation possède $\boxed{1}$ solution distincte.`,
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $z^2-2z+5=0$, on a $a=1$, $b=-2$, $c=5$, donc
+$$\Delta=(-2)^2-4\times1\times5=4-20=-16.$$
+
+**Étape 2 — Prendre une racine carrée de $\Delta$.**
+Une racine carrée de $-16$ est $\delta=4i$. Les solutions sont
+$$z=\frac{2\pm4i}{2}=1\pm2i.$$
+
+**Étape 3 — Choisir la proposition.**
+Les solutions $1+2i$ et $1-2i$ correspondent à la proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{1\pm2i}$.`,
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $z^2-5z+6=0$, $\Delta=25-24=1$.
+
+**Étape 2 — Calculer les racines.**
+$$z_1=\frac{5-1}{2}=2,\qquad z_2=\frac{5+1}{2}=3.$$
+
+**Étape 3 — Choisir la plus grande.**
+La plus grande racine réelle est $3$.
+
+> **Conclusion.** La plus grande racine vaut $\boxed{3}$.`,
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $z^2+2z+10=0$, on a $a=1$, $b=2$, $c=10$, donc
+$$\Delta=2^2-4\times1\times10=4-40=-36.$$
+
+**Étape 2 — Prendre une racine carrée de $\Delta$.**
+Une racine carrée de $-36$ est $\delta=6i$. Les solutions sont
+$$z=\frac{-2\pm6i}{2}=-1\pm3i.$$
+
+**Étape 3 — Choisir la proposition.**
+La proposition A correspond à $-1+3i$ et $-1-3i$.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{-1\pm3i}$.`,
+    r`**Étape 1 — Identifier $a$ et $c$.**
+Pour $2z^2-7z+3=0$, on a $a=2$, $b=-7$ et $c=3$.
+
+**Étape 2 — Appliquer la formule du produit.**
+Pour $az^2+bz+c=0$ avec $a\ne0$, le produit des deux racines vaut $z_1z_2=\dfrac{c}{a}$.
+
+**Étape 3 — Calculer.**
+$$z_1z_2=\frac{3}{2}=1{,}5.$$
+On peut vérifier avec les racines explicites : $\Delta=49-24=25$, donc les racines sont $\frac12$ et $3$, de produit $\frac32$.
+
+> **Conclusion.** Le produit des racines vaut $\boxed{1.5}$.`,
+    r`**Étape 1 — Étudier $z^2+9=0$.**
+$\Delta=-36<0$ : deux racines conjuguées non réelles, $\pm3i$. L'équation convient.
+
+**Étape 2 — Étudier $z^2-4z+7=0$.**
+$\Delta=16-28=-12<0$ : deux racines conjuguées non réelles. L'équation convient.
+
+**Étape 3 — Étudier $z^2-4z+3=0$.**
+$\Delta=16-12=4>0$ : deux racines réelles, $1$ et $3$. L'équation ne convient pas.
+
+**Étape 4 — Étudier $z^2+4z+5=0$.**
+$\Delta=16-20=-4<0$ : deux racines conjuguées non réelles, $-2\pm i$. L'équation convient.
+
+> **Conclusion.** Les équations qui conviennent sont A, B et D.`,
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $z^2-z+1=0$, on a $a=1$, $b=-1$, $c=1$, donc
+$$\Delta=(-1)^2-4\times1\times1=1-4=-3.$$
+
+**Étape 2 — Prendre une racine carrée de $\Delta$.**
+Dans $\mathbb{C}$, une racine carrée de $-3$ est $i\sqrt3$. Les solutions sont
+$$z=\frac{1\pm i\sqrt3}{2}.$$
+
+**Étape 3 — Choisir la proposition.**
+La proposition A est la seule à donner ce résultat. Les autres inversent le signe de la partie réelle ou modifient le dénominateur.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{\dfrac{1\pm i\sqrt3}{2}}$.`,
+    r`**Étape 1 — Identifier les coefficients.**
+Pour $4z^2-4z+5=0$, on a $a=4$, $b=-4$ et $c=5$.
+
+**Étape 2 — Calculer le discriminant.**
+$$\Delta=(-4)^2-4\times4\times5=16-80=-64.$$
+
+**Étape 3 — Résoudre.**
+Une racine carrée de $-64$ est $\delta=8i$, donc
+$$z=\frac{4\pm8i}{2\times4}=\frac{4\pm8i}{8}=\frac12\pm i.$$
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{\dfrac12\pm i}$.`,
+    r`**Étape 1 — Utiliser les relations de Viète.**
+Pour $z^2-3z+5=0$, on a $z_1+z_2=3$ et $z_1z_2=5$.
+
+**Étape 2 — Exprimer la somme des carrés.**
+$$z_1^2+z_2^2=(z_1+z_2)^2-2z_1z_2.$$
+
+**Étape 3 — Calculer.**
+$$z_1^2+z_2^2=3^2-2\times5=9-10=-1.$$
+Le résultat est bien réel, ce qui est cohérent avec le fait que $z_2=\overline{z_1}$.
+
+> **Conclusion.** On obtient $\boxed{-1}$.`,
+    r`**Étape 1 — Vérifier le discriminant.**
+Pour $z^2+2z+5=0$, $\Delta=2^2-4\times1\times5=4-20=-16$. L'affirmation A est vraie.
+
+**Étape 2 — Calculer les racines.**
+Une racine carrée de $-16$ est $4i$, donc
+$$z=\frac{-2\pm4i}{2}=-1\pm2i.$$
+L'affirmation B est vraie.
+
+**Étape 3 — Vérifier la factorisation.**
+Pour un trinôme unitaire de racines $z_1$ et $z_2$, on a $z^2+2z+5=(z-z_1)(z-z_2)=(z+1-2i)(z+1+2i)$. L'affirmation C est vraie (on peut aussi développer pour contrôler).
+
+**Étape 4 — Vérifier la somme.**
+La somme des racines vaut $-\dfrac{b}{a}=-2$ et non $2$. L'affirmation D est fausse.
+
+> **Conclusion.** Les affirmations vraies sont A, B et C.`,
+    r`**Étape 1 — Écrire la somme et le produit.**
+Si l'équation est $z^2-sz+p=0$, alors $s=z_1+z_2$ et $p=z_1z_2$.
+
+**Étape 2 — Calculer avec $z_1=2+i$ et $z_2=2-i$.**
+$$s=(2+i)+(2-i)=4,$$
+$$p=(2+i)(2-i)=2^2-i^2=4+1=5.$$
+
+**Étape 3 — Former l'équation.**
+L'équation est $z^2-4z+5=0$, ce qui correspond à la proposition A. On peut vérifier que les racines de cette équation sont bien $2\pm i$ car son discriminant vaut $16-20=-4$.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{z^2-4z+5=0}$.`,
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $z^2-2z+4=0$, $\Delta=(-2)^2-4\times1\times4=4-16=-12$.
+
+**Étape 2 — Calculer les racines.**
+Une racine carrée de $-12$ est $2i\sqrt3$, donc
+$$z=\frac{2\pm2i\sqrt3}{2}=1\pm i\sqrt3.$$
+
+**Étape 3 — Calculer le module.**
+Pour $z=1+i\sqrt3$,
+$$\lvert z\rvert=\sqrt{1^2+(\sqrt3)^2}=\sqrt{1+3}=\sqrt4=2.$$
+Le conjugué a le même module, donc les deux racines ont pour module $2$.
+
+> **Conclusion.** Le module de chacune des racines vaut $\boxed{2}$.`,
+    r`**Étape 1 — Écrire la condition de racine double.**
+Pour $z^2+mz+4=0$, le discriminant vaut $\Delta=m^2-4\times1\times4=m^2-16$. Une racine double apparaît si et seulement si $\Delta=0$.
+
+**Étape 2 — Résoudre l'équation en $m$.**
+$$m^2-16=0 \iff m^2=16 \iff m=4 \text{ ou } m=-4.$$
+
+**Étape 3 — Choisir la proposition.**
+Les deux valeurs conviennent : pour $m=4$, la racine double est $-2$ ; pour $m=-4$, elle vaut $2$. La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : $\boxed{m=\pm4}$.`,
+    r`**Étape 1 — Analyser le signe de $\Delta$.**
+Pour $az^2+bz+c=0$ avec $a,b,c$ réels et $a\ne0$ :
+- si $\Delta>0$, il y a deux racines réelles distinctes (A vrai) ;
+- si $\Delta=0$, il y a une racine double égale à $-\dfrac{b}{2a}$ (B vrai) ;
+- si $\Delta<0$, il y a deux racines conjuguées non réelles (C vrai).
+
+**Étape 2 — Vérifier la somme.**
+La somme des racines vaut $-\dfrac{b}{a}$, et non $\dfrac{b}{a}$. L'affirmation D est fausse.
+
+> **Conclusion.** Les affirmations vraies sont A, B et C.`,
+    r`**Étape 1 — Utiliser les relations de Viète.**
+Pour $z^2-2z+4=0$, on a $z_1+z_2=2$ et $z_1z_2=4$.
+
+**Étape 2 — Exprimer la somme des cubes.**
+$$z_1^3+z_2^3=(z_1+z_2)^3-3z_1z_2(z_1+z_2).$$
+
+**Étape 3 — Calculer.**
+$$z_1^3+z_2^3=2^3-3\times4\times2=8-24=-16.$$
+On peut contrôler avec les racines explicites $1\pm i\sqrt3$ : leur cube est réel et leur somme vaut bien $-16$.
+
+> **Conclusion.** On obtient $\boxed{-16}$.`,
+  ],
+  "exp-equations-polynomes-methodes-s1": [
+    r`**Étape 1 — Isoler le carré.**
+L'équation $z^2=-9$ s'écrit $z^2=9i^2=(3i)^2$.
+
+**Étape 2 — Utiliser la règle des racines carrées.**
+Si $z^2=\alpha$ avec $\alpha\ne0$, les solutions sont les deux racines carrées opposées de $\alpha$. Ici $\alpha=-9=(3i)^2$, donc les solutions sont $3i$ et $-3i$.
+
+**Étape 3 — Choisir la proposition.**
+La proposition A correspond exactement à ces deux solutions.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{3i \text{ et } -3i}$.`,
+    r`**Étape 1 — Utiliser la forme algébrique.**
+Soit $z=x+iy$ avec $x,y\in\mathbb{R}$. Alors
+$$z^2=(x^2-y^2)+2ixy.$$
+Dire que $z^2=3+4i$ équivaut donc à
+$$x^2-y^2=3,\qquad 2xy=4.$$
+
+**Étape 2 — Utiliser le module.**
+On sait aussi que $\lvert z\rvert^2=x^2+y^2=\lvert 3+4i\rvert=\sqrt{3^2+4^2}=5$.
+En additionnant avec $x^2-y^2=3$ :
+$$2x^2=5+3=8 \implies x^2=4.$$
+
+**Étape 3 — Choisir la racine demandée.**
+On obtient $x=\pm2$. Comme l'énoncé impose $x>0$, on prend $x=2$.
+
+> **Conclusion.** La partie réelle vaut $\boxed{2}$.`,
+    r`**Étape 1 — Résoudre dans $\mathbb{R}$.**
+L'équation $z^2=5$ a pour solutions réelles $\sqrt5$ et $-\sqrt5$, car $(\pm\sqrt5)^2=5$.
+
+**Étape 2 — Vérifier qu'il n'y en a pas d'autres dans $\mathbb{C}$.**
+Écrivons $z=x+iy$ : $z^2=(x^2-y^2)+2ixy=5$. La partie imaginaire nulle donne $xy=0$.
+- Si $y=0$, alors $x^2=5$, donc $x=\pm\sqrt5$.
+- Si $x=0$, alors $-y^2=5$, impossible pour $y$ réel.
+
+**Étape 3 — Conclure.**
+Il y a exactement deux solutions dans $\mathbb{C}$ : $\sqrt5$ et $-\sqrt5$. L'affirmation est vraie.
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Reconnaître un carré.**
+On cherche $z$ tel que $z^2=-16$. Or $(4i)^2=16i^2=-16$.
+
+**Étape 2 — Donner les deux racines.**
+Si $4i$ est une racine carrée de $-16$, l'autre est son opposée $-4i$. Il n'y en a pas d'autres d'après la règle des racines carrées d'un complexe non nul.
+
+**Étape 3 — Choisir la proposition.**
+La proposition A donne $4i$ et $-4i$.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{4i \text{ et } -4i}$.`,
+    r`**Étape 1 — Calculer le module de $\alpha$.**
+Pour $\alpha=5-12i$, on a $\lvert\alpha\rvert=\sqrt{5^2+(-12)^2}=\sqrt{25+144}=13$.
+
+**Étape 2 — Calculer $x^2$ et $y^2$.**
+Soit $z=x+iy$ une racine carrée de $\alpha$, avec $a=5$ et $b=-12$. Alors
+$$x^2=\frac{\lvert\alpha\rvert+a}{2}=\frac{13+5}{2}=9,\qquad y^2=\frac{\lvert\alpha\rvert-a}{2}=\frac{13-5}{2}=4.$$
+Donc $x=\pm3$ et $y=\pm2$.
+
+**Étape 3 — Choisir les signes.**
+On a $2xy=b=-12<0$, donc $x$ et $y$ sont de signes contraires. Les racines carrées sont donc $3-2i$ et $-3+2i$, soit $\pm(3-2i)$.
+
+**Étape 4 — Vérifier.**
+$(3-2i)^2=9-12i+4i^2=9-12i-4=5-12i$. La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : $\boxed{\pm(3-2i)}$.`,
+    r`**Étape 1 — Calculer le module de $\alpha$.**
+Pour $\alpha=-3+4i$, $\lvert\alpha\rvert=\sqrt{(-3)^2+4^2}=\sqrt{25}=5$.
+
+**Étape 2 — Calculer $y^2$.**
+Avec $a=-3$,
+$$y^2=\frac{\lvert\alpha\rvert-a}{2}=\frac{5-(-3)}{2}=4,$$
+donc $y=\pm2$.
+
+**Étape 3 — Tenir compte du signe de $b$.**
+Ici $b=4>0$, donc $2xy=b>0$ : $x$ et $y$ ont le même signe. L'énoncé impose $y>0$, donc on prend $y=2$ (et alors $x=1$, ce qui donne $z=1+2i$).
+
+> **Conclusion.** La partie imaginaire vaut $\boxed{2}$.`,
+    r`**Étape 1 — Calculer le module de $\alpha$.**
+Pour $\alpha=7+24i$, $\lvert\alpha\rvert=\sqrt{7^2+24^2}=\sqrt{49+576}=\sqrt{625}=25$.
+
+**Étape 2 — Calculer $x^2$ et $y^2$.**
+$$x^2=\frac{25+7}{2}=16,\qquad y^2=\frac{25-7}{2}=9.$$
+Donc $x=\pm4$ et $y=\pm3$.
+
+**Étape 3 — Choisir les signes.**
+Comme $b=24>0$, on a $2xy=24>0$ : $x$ et $y$ ont le même signe. Une racine carrée est $4+3i$, l'autre est $-4-3i$. Vérification : $(4+3i)^2=16+24i+9i^2=16+24i-9=7+24i$.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{\pm(4+3i)}$.`,
+    r`**Étape 1 — Utiliser le module d'une racine carrée.**
+Si $z^2=\alpha$, alors $\lvert z\rvert^2=\lvert z^2\rvert=\lvert\alpha\rvert$.
+
+**Étape 2 — Calculer $\lvert\alpha\rvert$.**
+Pour $\alpha=5-12i$,
+$$\lvert\alpha\rvert=\sqrt{5^2+(-12)^2}=\sqrt{25+144}=\sqrt{169}=13.$$
+
+**Étape 3 — Conclure.**
+On obtient $\lvert z\rvert^2=13$ (et donc $\lvert z\rvert=\sqrt{13}$).
+
+> **Conclusion.** On obtient $\boxed{13}$.`,
+    r`**Étape 1 — Calculer le module de $\alpha$.**
+Pour $\alpha=-7+24i$, $\lvert\alpha\rvert=\sqrt{(-7)^2+24^2}=\sqrt{49+576}=25$.
+
+**Étape 2 — Calculer $x^2$ et $y^2$.**
+$$x^2=\frac{25+(-7)}{2}=9,\qquad y^2=\frac{25-(-7)}{2}=16.$$
+Donc $x=\pm3$ et $y=\pm4$.
+
+**Étape 3 — Choisir les signes.**
+Ici $b=24>0$, donc $xy>0$ : les deux parties ont le même signe. Les racines carrées sont $3+4i$ et $-3-4i$, soit $\pm(3+4i)$. Vérification : $(3+4i)^2=9+24i-16=-7+24i$.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{\pm(3+4i)}$.`,
+    r`**Étape 1 — Calculer le module de $\alpha$.**
+Pour $\alpha=15-8i$, $\lvert\alpha\rvert=\sqrt{15^2+(-8)^2}=\sqrt{225+64}=17$.
+
+**Étape 2 — Calculer $x$ et $y$.**
+$$x^2=\frac{17+15}{2}=16,\qquad y^2=\frac{17-15}{2}=1.$$
+Comme $x>0$, on prend $x=4$. Ensuite $y=\pm1$.
+
+**Étape 3 — Déterminer le signe de $y$.**
+On a $2xy=b=-8<0$. Comme $x=4>0$, il faut $y<0$, donc $y=-1$. La racine correspondante est $4-i$ ; on vérifie $(4-i)^2=16-8i-1=15-8i$.
+
+> **Conclusion.** La partie imaginaire vaut $\boxed{-1}$.`,
+    r`**Étape 1 — Justifier l'existence de deux racines.**
+Tout complexe non nul $\alpha$ admet exactement deux racines carrées dans $\mathbb{C}$, opposées l'une de l'autre : si $z^2=\alpha$, alors $(-z)^2=\alpha$ et ce sont les seules. L'affirmation A est vraie.
+
+**Étape 2 — Traiter les réels.**
+Si $\alpha>0$, $\alpha=(\sqrt\alpha)^2$, donc les racines sont $\pm\sqrt\alpha$ : B est vraie.
+Si $\alpha<0$, $\alpha=(i\sqrt{-\alpha})^2$ car $(i\sqrt{-\alpha})^2=-\alpha\cdot i^2=\alpha$ : les racines sont $\pm i\sqrt{-\alpha}$ : C est vraie.
+
+**Étape 3 — Vérifier le cas $3+4i$.**
+$(2+i)^2=4+4i+i^2=3+4i$, donc les racines carrées de $3+4i$ sont $2+i$ et $-2-i$. Les nombres $2-i$ et $-2+i$ sont les racines de $3-4i$, pas de $3+4i$. L'affirmation D est fausse.
+
+> **Conclusion.** Les affirmations vraies sont A, B et C.`,
+    r`**Étape 1 — Calculer le module de $\alpha$.**
+Pour $\alpha=-5+12i$, $\lvert\alpha\rvert=\sqrt{(-5)^2+12^2}=\sqrt{25+144}=13$.
+
+**Étape 2 — Calculer $x^2$ et $y^2$.**
+$$x^2=\frac{13-5}{2}=4,\qquad y^2=\frac{13+5}{2}=9.$$
+Donc $x=\pm2$ et $y=\pm3$.
+
+**Étape 3 — Choisir les signes.**
+Ici $b=12>0$, donc $2xy=12>0$ : $x$ et $y$ ont le même signe. Les racines sont $2+3i$ et $-2-3i$, soit $\pm(2+3i)$. Vérification : $(2+3i)^2=4+12i-9=-5+12i$.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{\pm(2+3i)}$.`,
+    r`**Étape 1 — Calculer le module de $\alpha$.**
+Pour $\alpha=-15+8i$, $\lvert\alpha\rvert=\sqrt{(-15)^2+8^2}=\sqrt{225+64}=17$.
+
+**Étape 2 — Calculer $x^2$ et $y^2$.**
+$$x^2=\frac{17-15}{2}=1,\qquad y^2=\frac{17+15}{2}=16.$$
+Donc $x=\pm1$ et $y=\pm4$.
+
+**Étape 3 — Choisir les signes.**
+Comme $b=8>0$, on a $xy>0$ : même signe. Les racines sont $1+4i$ et $-1-4i$, soit $\pm(1+4i)$. Vérification : $(1+4i)^2=1+8i-16=-15+8i$.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{\pm(1+4i)}$.`,
+    r`**Étape 1 — Calculer le module de $\alpha$.**
+Pour $\alpha=9-40i$, $\lvert\alpha\rvert=\sqrt{9^2+(-40)^2}=\sqrt{81+1600}=\sqrt{1681}=41$.
+
+**Étape 2 — Calculer $x^2$.**
+Avec $a=9$,
+$$x^2=\frac{\lvert\alpha\rvert+a}{2}=\frac{41+9}{2}=25.$$
+Donc $x=\pm5$.
+
+**Étape 3 — Choisir la racine demandée.**
+L'énoncé impose $x>0$, donc $x=5$ (et $y=-4$, ce qui donne $z=5-4i$ ; on vérifie $(5-4i)^2=25-40i-16=9-40i$).
+
+> **Conclusion.** La partie réelle vaut $\boxed{5}$.`,
+    r`**Étape 1 — Vérifier les solutions.**
+On calcule $(2-i)^2=4-4i+i^2=4-4i-1=3-4i$. Donc $2-i$ est racine carrée de $3-4i$, et l'autre racine est son opposée $-2+i$. L'affirmation A est vraie.
+
+**Étape 2 — Vérifier la somme et le produit.**
+Les deux solutions sont $z_1=2-i$ et $z_2=-2+i=-z_1$.
+Leur somme vaut $z_1+z_2=0$ : B est vraie.
+Leur produit vaut $z_1z_2=-z_1^2=-(3-4i)=-3+4i$ : C est vraie.
+
+**Étape 3 — Vérifier le module.**
+$\lvert2-i\rvert=\sqrt{2^2+(-1)^2}=\sqrt5$, et l'opposé a le même module : D est vraie.
+
+> **Conclusion.** Les quatre affirmations A, B, C et D sont vraies.`,
+    r`**Étape 1 — Reconnaître un carré.**
+On développe $(1+i)^2=1+2i+i^2=1+2i-1=2i$.
+
+**Étape 2 — Donner les deux solutions.**
+Ainsi $1+i$ est une racine carrée de $2i$. L'autre est son opposée, $-1-i$. Les solutions de $z^2=2i$ sont donc $1+i$ et $-1-i$.
+
+**Étape 3 — Choisir la proposition.**
+La proposition A correspond à $1+i$ et $-1-i$. La proposition C est fausse car $1-i$ et $1-i$ ne sont pas opposés et $(1-i)^2=-2i$.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{1+i \text{ et } -1-i}$.`,
+    r`**Étape 1 — Utiliser le module.**
+Si $z^2=\alpha$, alors $\lvert z\rvert^2=\lvert\alpha\rvert$.
+
+**Étape 2 — Calculer $\lvert\alpha\rvert$.**
+Pour $\alpha=-8+6i$,
+$$\lvert\alpha\rvert=\sqrt{(-8)^2+6^2}=\sqrt{64+36}=\sqrt{100}=10.$$
+
+**Étape 3 — Conclure.**
+On obtient $\lvert z\rvert^2=10$ (donc $\lvert z\rvert=\sqrt{10}$).
+
+> **Conclusion.** On obtient $\boxed{10}$.`,
+    r`**Étape 1 — Calculer le module de $\alpha=-4i$.**
+$\lvert\alpha\rvert=\sqrt{0^2+(-4)^2}=4$.
+
+**Étape 2 — Calculer $x^2$ et $y^2$.**
+Ici $a=0$ et $b=-4$, donc
+$$x^2=\frac{4+0}{2}=2,\qquad y^2=\frac{4-0}{2}=2.$$
+Ainsi $x=\pm\sqrt2$ et $y=\pm\sqrt2$.
+
+**Étape 3 — Choisir les signes.**
+On a $2xy=b=-4<0$, donc $x$ et $y$ sont de signes contraires. Une racine carrée est $\sqrt2-i\sqrt2$, l'autre est $-\sqrt2+i\sqrt2$. Vérification :
+$$(\sqrt2-i\sqrt2)^2=2-2\times\sqrt2\times i\sqrt2+(i\sqrt2)^2=2-4i-2=-4i.$$
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{\sqrt2-i\sqrt2 \text{ et } -\sqrt2+i\sqrt2}$.`,
+    r`**Étape 1 — Traduire $z^2=\alpha$ en partie réelle et imaginaire.**
+Soit $z=x+iy$ et $\alpha=a+ib$. Alors
+$$z^2=(x^2-y^2)+2ixy=a+ib,$$
+d'où $x^2-y^2=a$ et $2xy=b$.
+
+**Étape 2 — Utiliser le module.**
+On a aussi $\lvert z\rvert^2=x^2+y^2=\lvert\alpha\rvert$. En additionnant et en retranchant $x^2-y^2=a$ :
+$$x^2=\frac{\lvert\alpha\rvert+a}{2},\qquad y^2=\frac{\lvert\alpha\rvert-a}{2}.$$
+Les égalités A, B et C sont donc vraies.
+
+**Étape 3 — Signe de $xy$.**
+Comme $2xy=b$, le produit $xy$ a le signe de $b$ (et $x,y$ sont non nuls si $b\ne0$). L'égalité D est vraie.
+
+> **Conclusion.** Les quatre affirmations A, B, C et D sont vraies.`,
+    r`**Étape 1 — Relier les deux solutions.**
+Les solutions de $z^2=7+24i$ sont deux racines carrées opposées : $z_2=-z_1$. Elles ont donc le même module.
+
+**Étape 2 — Calculer $\lvert z_1\rvert^2$.**
+$\lvert z_1\rvert^2=\lvert z_1^2\rvert=\lvert 7+24i\rvert=\sqrt{7^2+24^2}=\sqrt{49+576}=\sqrt{625}=25$.
+
+**Étape 3 — Additionner.**
+$$\lvert z_1\rvert^2+\lvert z_2\rvert^2=25+25=50.$$
+On peut vérifier avec les racines explicites $\pm(4+3i)$ : $\lvert4+3i\rvert^2=16+9=25$.
+
+> **Conclusion.** On obtient $\boxed{50}$.`,
+  ],
+  "exp-equations-polynomes-methodes-s2": [
+    r`**Étape 1 — Calculer le discriminant.**
+Pour $z^2-5z+6$, on résout $z^2-5z+6=0$ : $\Delta=25-24=1$, donc les racines sont
+$$z_1=\frac{5-1}{2}=2,\qquad z_2=\frac{5+1}{2}=3.$$
+
+**Étape 2 — Factoriser.**
+Un trinôme unitaire de racines $z_1,z_2$ s'écrit $(z-z_1)(z-z_2)$. Donc
+$$z^2-5z+6=(z-2)(z-3).$$
+
+**Étape 3 — Choisir la proposition.**
+En développant, $(z-2)(z-3)=z^2-5z+6$ : la proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{(z-2)(z-3)}$.`,
+    r`**Étape 1 — Utiliser le théorème de factorisation.**
+Si $P$ est un polynôme et $a$ un nombre, alors le reste de la division euclidienne de $P(z)$ par $z-a$ est $P(a)$. On peut écrire $P(z)=(z-a)Q(z)+P(a)$.
+
+**Étape 2 — Appliquer l'hypothèse.**
+Ici $P(2)=0$, donc $P(z)=(z-2)Q(z)$ pour un certain polynôme $Q$. Autrement dit, $z-2$ divise $P(z)$.
+
+**Étape 3 — Conclure.**
+L'affirmation est vraie, c'est le sens direct du théorème « $a$ racine de $P$ si et seulement si $z-a$ divise $P(z)$ ».
+
+> **Conclusion.** La réponse est « vrai ».`,
+    r`**Étape 1 — Chercher les racines dans $\mathbb{C}$.**
+L'équation $z^2+1=0$ s'écrit $z^2=-1$, donc $z=i$ ou $z=-i$.
+
+**Étape 2 — Factoriser avec les racines.**
+Le polynôme $z^2+1$ est unitaire et a pour racines $i$ et $-i$, donc
+$$z^2+1=(z-i)(z+i).$$
+
+**Étape 3 — Vérifier.**
+En développant : $(z-i)(z+i)=z^2-i^2=z^2+1$. La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{(z-i)(z+i)}$.`,
+    r`**Étape 1 — Factoriser par $z$.**
+$$z^3-4z=z(z^2-4)=z(z-2)(z+2)$$
+en utilisant l'identité $a^2-b^2=(a-b)(a+b)$.
+
+**Étape 2 — Lister les racines.**
+Les solutions de $z^3-4z=0$ sont $z=0$, $z=2$ et $z=-2$.
+
+**Étape 3 — Choisir la plus grande.**
+La plus grande racine réelle est $2$.
+
+> **Conclusion.** La plus grande racine vaut $\boxed{2}$.`,
+    r`**Étape 1 — Calculer les racines de $2z^2-3z+1$.**
+$\Delta=(-3)^2-4\times2\times1=9-8=1$, donc
+$$z_1=\frac{3-1}{4}=\frac12,\qquad z_2=\frac{3+1}{4}=1.$$
+
+**Étape 2 — Factoriser avec le coefficient dominant.**
+Pour $az^2+bz+c$ de racines $z_1,z_2$, on a $az^2+bz+c=a(z-z_1)(z-z_2)$. Ici $a=2$ :
+$$2z^2-3z+1=2\left(z-\frac12\right)(z-1)=(2z-1)(z-1).$$
+
+**Étape 3 — Choisir la proposition.**
+En développant, $(z-1)(2z-1)=2z^2-3z+1$ : la proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{(z-1)(2z-1)}$.`,
+    r`**Étape 1 — Chercher une racine évidente.**
+Pour $P(z)=z^3-2z^2-z+2$, on remarque $P(1)=1-2-1+2=0$. Donc $1$ est racine et $P$ se factorise par $z-1$.
+
+**Étape 2 — Factoriser.**
+En regroupant : $P(z)=z^2(z-2)-(z-2)=(z-2)(z^2-1)=(z-2)(z-1)(z+1)$.
+
+**Étape 3 — Lister les racines.**
+Les solutions sont $z=1$, $z=-1$ et $z=2$. La plus grande est $2$.
+
+> **Conclusion.** La plus grande racine vaut $\boxed{2}$.`,
+    r`**Étape 1 — Utiliser l'identité $a^3-b^3$.**
+Pour tout $a,b$, $a^3-b^3=(a-b)(a^2+ab+b^2)$. Avec $a=z$ et $b=2$ :
+$$z^3-8=(z-2)(z^2+2z+4).$$
+
+**Étape 2 — Vérifier le facteur du second degré.**
+Le discriminant de $z^2+2z+4$ vaut $4-16=-12<0$, donc ce facteur n'a pas de racine réelle, mais il a deux racines complexes $-1\pm i\sqrt3$.
+
+**Étape 3 — Choisir la proposition.**
+La proposition A correspond à $(z-2)(z^2+2z+4)$. Les autres propositions ont un signe faux dans le facteur du second degré ou oublient une racine.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{(z-2)(z^2+2z+4)}$.`,
+    r`**Étape 1 — Utiliser les relations de Viète.**
+Pour un polynôme unitaire de degré $3$, $z^3+az^2+bz+c$, la somme des racines (comptées avec multiplicité) vaut $-a$.
+
+**Étape 2 — Appliquer au polynôme.**
+Ici le coefficient de $z^2$ est $-6$, donc la somme des racines vaut $-(-6)=6$.
+
+**Étape 3 — Vérifier.**
+Le polynôme se factorise en $(z-1)(z-2)(z-3)$ et $1+2+3=6$.
+
+> **Conclusion.** La somme des racines vaut $\boxed{6}$.`,
+    r`**Étape 1 — Factoriser $z^3-1$.**
+On utilise $a^3-b^3=(a-b)(a^2+ab+b^2)$ :
+$$z^3-1=(z-1)(z^2+z+1).$$
+
+**Étape 2 — Résoudre $z^2+z+1=0$.**
+$\Delta=1-4=-3$, donc les solutions sont
+$$z=\frac{-1\pm i\sqrt3}{2}.$$
+
+**Étape 3 — Réunir les solutions.**
+Les solutions de $z^3=1$ sont $1$, $\dfrac{-1+i\sqrt3}{2}$ et $\dfrac{-1-i\sqrt3}{2}$. La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{1 \text{ et } \dfrac{-1\pm i\sqrt3}{2}}$.`,
+    r`**Étape 1 — Factoriser $z^4-1$.**
+On écrit $z^4-1=(z^2-1)(z^2+1)=(z-1)(z+1)(z^2+1)$.
+
+**Étape 2 — Factoriser $z^2+1$ dans $\mathbb{C}$.**
+$z^2+1=(z-i)(z+i)$, donc
+$$z^4-1=(z-1)(z+1)(z-i)(z+i).$$
+
+**Étape 3 — Compter les racines distinctes.**
+Les quatre nombres $1$, $-1$, $i$ et $-i$ sont distincts : l'équation possède $4$ racines distinctes.
+
+> **Conclusion.** L'équation possède $\boxed{4}$ racines distinctes.`,
+    r`**Étape 1 — Vérifier la racine évidente.**
+$P(-2)=(-2)^3+8=-8+8=0$, donc $-2$ est racine de $P(z)=z^3+8$.
+
+**Étape 2 — Factoriser.**
+Par l'identité $a^3+b^3=(a+b)(a^2-ab+b^2)$ :
+$$z^3+8=(z+2)(z^2-2z+4).$$
+L'affirmation A est vraie et B est vraie.
+
+**Étape 3 — Résoudre $z^2-2z+4=0$.**
+$\Delta=4-16=-12$, donc $z=\dfrac{2\pm2i\sqrt3}{2}=1\pm i\sqrt3$. L'affirmation C est vraie.
+
+**Étape 4 — Chercher une racine double.**
+Les trois racines $-2$, $1+i\sqrt3$ et $1-i\sqrt3$ sont distinctes, donc aucune n'est double. L'affirmation D est fausse.
+
+> **Conclusion.** Les affirmations vraies sont A, B et C.`,
+    r`**Étape 1 — Chercher une racine évidente.**
+Pour $P(z)=z^3-3z-2$, testons $z=-1$ : $P(-1)=-1+3-2=0$. Donc $-1$ est racine et $P(z)$ se factorise par $z+1$.
+
+**Étape 2 — Effectuer la division.**
+$$z^3-3z-2=(z+1)(z^2-z-2)=(z+1)(z-2)(z+1)=(z+1)^2(z-2).$$
+En développant $(z+1)^2(z-2)$ : $(z^2+2z+1)(z-2)=z^3-2z^2+2z^2-4z+z-2=z^3-3z-2$.
+
+**Étape 3 — Lister les solutions.**
+L'équation $P(z)=0$ équivaut à $z=-1$ ou $z=2$. Les solutions dans $\mathbb{C}$ sont donc $-1$ et $2$ (avec $z=-1$ racine double). La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{-1 \text{ et } 2}$.`,
+    r`**Étape 1 — Factoriser par différence de carrés.**
+$$z^4-1=(z^2-1)(z^2+1).$$
+
+**Étape 2 — Factoriser chaque facteur dans $\mathbb{C}$.**
+$z^2-1=(z-1)(z+1)$ et $z^2+1=(z-i)(z+i)$.
+
+**Étape 3 — Écrire la factorisation complète.**
+$$z^4-1=(z-1)(z+1)(z-i)(z+i).$$
+La proposition A est correcte. Les autres propositions oublient des facteurs ou confondent les racines.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{(z-1)(z+1)(z-i)(z+i)}$.`,
+    r`**Étape 1 — Utiliser les coefficients réels.**
+Le polynôme $P(z)=z^3-4z^2+6z-4$ est à coefficients réels. Donc si $1+i$ est racine, son conjugué $1-i$ est aussi racine.
+
+**Étape 2 — Utiliser la somme des racines.**
+Le polynôme est unitaire de degré $3$ et le coefficient de $z^2$ vaut $-4$, donc la somme des trois racines vaut $4$. Notons $r$ la troisième racine :
+$$(1+i)+(1-i)+r=4 \implies 2+r=4 \implies r=2.$$
+
+**Étape 3 — Vérifier.**
+$P(2)=8-16+12-4=0$. La racine réelle est bien $2$. On peut aussi factoriser $P(z)=(z-2)(z^2-2z+2)$, dont les racines sont $2$ et $1\pm i$.
+
+> **Conclusion.** La racine réelle vaut $\boxed{2}$.`,
+    r`**Étape 1 — Factoriser $z^3-27$.**
+Avec l'identité $a^3-b^3$ et $27=3^3$ :
+$$z^3-27=(z-3)(z^2+3z+9).$$
+Donc $3$ est racine (A vrai) et la factorisation est bien celle de B (vrai).
+
+**Étape 2 — Résoudre $z^2+3z+9=0$.**
+$\Delta=3^2-4\times1\times9=9-36=-27$. Une racine carrée de $-27$ est $3i\sqrt3$, donc
+$$z=\frac{-3\pm3i\sqrt3}{2}.$$
+L'affirmation C est vraie.
+
+**Étape 3 — Chercher une racine double.**
+Les trois racines $3$, $\dfrac{-3+3i\sqrt3}{2}$ et $\dfrac{-3-3i\sqrt3}{2}$ sont distinctes : aucune n'est double. L'affirmation D est fausse.
+
+> **Conclusion.** Les affirmations vraies sont A, B et C.`,
+    r`**Étape 1 — Reconnaître une différence de carrés.**
+On écrit $z^4+4=(z^4+4z^2+4)-4z^2=(z^2+2)^2-(2z)^2$. C'est bien une différence de carrés $A^2-B^2$.
+
+**Étape 2 — Factoriser.**
+$$z^4+4=(z^2+2-2z)(z^2+2+2z)=(z^2-2z+2)(z^2+2z+2).$$
+
+**Étape 3 — Choisir la proposition.**
+La proposition A correspond à $(z^2+2z+2)(z^2-2z+2)$. L'identité est parfois appelée factorisation de Sophie Germain.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{(z^2+2z+2)(z^2-2z+2)}$.`,
+    r`**Étape 1 — Utiliser le produit des racines.**
+Pour un polynôme unitaire de degré $3$, $z^3+az^2+bz+c$, le produit des racines (comptées avec multiplicité) vaut $-c$.
+
+**Étape 2 — Appliquer au polynôme.**
+Ici $P(z)=z^3-6z^2+11z-6$, donc $c=-6$ et le produit des trois racines vaut $-(-6)=6$.
+
+**Étape 3 — Tenir compte de la racine connue.**
+Puisque $1$ est racine, le produit des deux autres racines vaut $\dfrac{6}{1}=6$. On peut vérifier : $P(z)=(z-1)(z-2)(z-3)$, les deux autres racines sont $2$ et $3$, de produit $6$.
+
+> **Conclusion.** Le produit des deux autres racines vaut $\boxed{6}$.`,
+    r`**Étape 1 — Poser $X=z^2$.**
+Le polynôme $z^4-5z^2+4$ devient $X^2-5X+4$, qui se factorise en $(X-1)(X-4)$ car la somme des racines est $5$ et leur produit $4$.
+
+**Étape 2 — Revenir à $z$.**
+$$z^4-5z^2+4=(z^2-1)(z^2-4).$$
+
+**Étape 3 — Factoriser dans $\mathbb{C}$.**
+$z^2-1=(z-1)(z+1)$ et $z^2-4=(z-2)(z+2)$, donc
+$$z^4-5z^2+4=(z-1)(z+1)(z-2)(z+2).$$
+Les racines sont $1,-1,2,-2$. La proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : $\boxed{(z-1)(z+1)(z-2)(z+2)}$.`,
+    r`**Étape 1 — Vérifier la factorisation.**
+$$(z^2+2z+2)(z^2-2z+2)=(z^2+2)^2-(2z)^2=z^4+4z^2+4-4z^2=z^4+4.$$
+L'affirmation A est vraie.
+
+**Étape 2 — Trouver les racines.**
+$z^2-2z+2=0$ donne $\Delta=4-8=-4$, donc $z=1\pm i$.
+$z^2+2z+2=0$ donne $\Delta=4-8=-4$, donc $z=-1\pm i$.
+Les racines sont bien $1+i$, $1-i$, $-1+i$ et $-1-i$ : B est vraie.
+
+**Étape 3 — Racines réelles et somme.**
+Aucune des quatre racines n'est réelle, donc $P$ n'a aucune racine réelle : C est vraie.
+Le coefficient de $z^3$ est nul, donc la somme des racines vaut $0$ : D est vraie (on peut aussi vérifier $(1+i)+(1-i)+(-1+i)+(-1-i)=0$).
+
+> **Conclusion.** Les quatre affirmations A, B, C et D sont vraies.`,
+    r`**Étape 1 — Chercher une racine évidente.**
+Pour $P(z)=z^4-2z^3+2z^2-2z+1$, on remarque $P(1)=1-2+2-2+1=0$. Donc $z-1$ divise $P$.
+
+**Étape 2 — Factoriser davantage.**
+On peut regrouper :
+$$P(z)=z^4-2z^3+2z^2-2z+1=(z^2+1)(z^2-2z+1)=(z^2+1)(z-1)^2.$$
+En développant : $(z^2+1)(z^2-2z+1)=z^4-2z^3+z^2+z^2-2z+1=z^4-2z^3+2z^2-2z+1$.
+
+**Étape 3 — Lister les racines distinctes.**
+$z^2+1=0$ donne $z=i$ ou $z=-i$ ; $(z-1)^2=0$ donne $z=1$ (racine double). Les racines distinctes sont donc $1$, $i$ et $-i$, soit $3$ racines distinctes.
+
+> **Conclusion.** L'équation possède $\boxed{3}$ racines distinctes.`,
   ],
 };
