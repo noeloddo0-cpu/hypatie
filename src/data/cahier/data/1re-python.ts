@@ -2613,6 +2613,322 @@ D.sort()
 [/code]
 On pose $S = A[0][2] + C[1][2] + D[1][0] + D[0][1]$. Que vaut $S$ ?`, type: "numeric", answer: { type: "numeric", value: 21 }, difficulty: 6 },
   ],
+  "1re-python-p6-s3": [
+    { title: r`Quotient entier de 17 par 5`, prompt: r`En Python, que vaut l'expression $17 // 5$ ?`, type: "qcm", options: [r`$3$`, r`$3.4$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Reste de -17 modulo 5`, prompt: r`En Python, que vaut l'expression $(-17) \% 5$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Erreur d'une division par zéro`, prompt: r`En Python, l'évaluation de l'expression $5 // 0$ déclenche une erreur. Donner le nom exact de cette erreur, en respectant les majuscules.`, type: "short", answer: { type: "short", accepted: ["ZeroDivisionError"] }, difficulty: 1 },
+    { title: r`Résultat de divmod(200, 45)`, prompt: r`En Python, que renvoie l'appel $\texttt{divmod(200, 45)}$ ?`, type: "qcm", options: [r`$(20, 4)$`, r`$(4, 20)$`, r`$(4.44, 20)$`, r`$(5, -25)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Quotient entier de -17 par 4`, prompt: r`En Python, que vaut l'expression $(-17) // 4$ ?`, type: "numeric", answer: { type: "numeric", value: -5 }, difficulty: 2 },
+    { title: r`Reste de 7 modulo -3`, prompt: r`En Python, que vaut l'expression $7 \% (-3)$ ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 2 },
+    { title: r`Analyser le quotient et le reste de -12 par 5`, prompt: r`On pose $a = -12$ et $b = 5$. Parmi les affirmations suivantes, lesquelles sont vraies en Python ?`, type: "multi", options: [r`$a // b$ vaut $-3$.`, r`$a \% b$ vaut $3$.`, r`$a // b$ vaut $-2$.`, r`$a \% b$ vaut $-2$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Parité d'un entier négatif`, prompt: r`En Python, on pose $n = -7$. Vrai ou faux : l'expression $n \% 2$ vaut $1$, ce qui confirme que $n$ est impair. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Divmod de deux entiers négatifs`, prompt: r`En Python, que renvoie l'appel $\texttt{divmod(-7, -2)}$ ?`, type: "qcm", options: [r`$(4, 1)$`, r`$(3, 1)$`, r`$(-1, 3)$`, r`$(3, -1)$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Somme des chiffres de 4073`, prompt: r`On considère la fonction suivante :
+[code]
+def somme_chiffres(n):
+    s = 0
+    while n > 0:
+        s = s + n % 10
+        n = n // 10
+    return s
+[/code]
+Que renvoie l'appel de cette fonction avec $n = 4073$ ?`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 3 },
+    { title: r`Règles du quotient et du reste en Python`, prompt: r`Pour des entiers $a$ et $b \ne 0$, quelles affirmations sont vraies en Python ?`, type: "multi", options: [r`Pour $b > 0$, le reste $r = a \% b$ vérifie $0 \le r < b$.`, r`Pour $b \ne 0$, le quotient $q = a // b$ est le quotient arrondi vers zéro.`, r`Pour $b < 0$, le reste $r = a \% b$ est négatif ou nul.`, r`Pour tous entiers $a$ et $b \ne 0$, $a = b \times (a // b) + a \% b$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Convertir 500 minutes avec divmod`, prompt: r`Un film dure $500$ minutes. En Python, on calcule $\texttt{divmod(500, 60)}$ pour obtenir le nombre d'heures entières et le nombre de minutes restantes. Combien de minutes restent-elles ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 3 },
+    { title: r`Suite de divisions entières par 2`, prompt: r`On définit la suite d'entiers $(u_n)$ par $u_0 = -31$ et $u_{k+1} = u_k // 2$ pour tout entier $k \ge 0$, où $//$ désigne la division entière de Python. Que vaut $u_5$ ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 4 },
+    { title: r`Compter les divisions par 10 jusqu'à 1`, prompt: r`On considère la fonction suivante :
+[code]
+def etapes(n):
+    c = 0
+    while n >= 10:
+        n = n // 10
+        c = c + 1
+    return c
+[/code]
+Que renvoie l'appel de cette fonction avec $n = 10^{2026}$ ?`, type: "numeric", answer: { type: "numeric", value: 2026 }, difficulty: 4 },
+    { title: r`Boucle qui ne se termine jamais`, prompt: r`On considère la fonction suivante :
+[code]
+def mystere(n):
+    c = 0
+    while n != 0:
+        n = n // 2
+        c = c + 1
+    return c
+[/code]
+Que se passe-t-il lorsqu'on appelle cette fonction avec $n = -25$ ?`, type: "qcm", options: [r`La fonction renvoie $5$.`, r`La fonction renvoie $6$.`, r`La fonction ne s'arrête jamais (boucle infinie).`, r`La fonction lève une ZeroDivisionError.`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Analyser une fonction avec divmod`, prompt: r`On considère la fonction suivante :
+[code]
+def f(a, b):
+    q, r = divmod(a, b)
+    return q + r
+[/code]
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$f(17, 5) = 5$`, r`$f(-17, 5) = -5$`, r`$f(-17, 5) = -1$`, r`$f(17, -5) = -7$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Somme de puissances de 10 modulo 7`, prompt: r`En Python, on pose $N = 1 + 10 + 10^2 + \cdots + 10^{2025}$, puis on calcule $N \% 7$. Quelle valeur obtient-on ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 5 },
+    { title: r`Flottants et test d'égalité en Python`, prompt: r`Parmi les affirmations suivantes sur les nombres flottants en Python, lesquelles sont vraies ?`, type: "multi", options: [r`$0.1 + 0.2 == 0.3$ vaut True.`, r`$0.1 + 0.2$ vaut $0.30000000000000004$.`, r`$7.0 // 2$ vaut $3.0$.`, r`Pour tester si un flottant $x$ vaut $0.3$, on peut utiliser $\lvert x - 0.3 \rvert < 10^{-9}$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 5 },
+    { title: r`Tracer un calcul mêlant // et %`, prompt: r`On considère la fonction suivante :
+[code]
+def calcul(a, b):
+    q = a // b
+    r = a % b
+    return 2 * r - q
+[/code]
+Que renvoie l'appel de cette fonction avec $a = -47$ et $b = 6$ ?`, type: "qcm", options: [r`$-3$`, r`$10$`, r`$-6$`, r`$11$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Compter les nombres à exactement deux 7`, prompt: r`On considère la fonction suivante :
+[code]
+def nb_sept(n):
+    c = 0
+    while n > 0:
+        if n % 10 == 7:
+            c = c + 1
+        n = n // 10
+    return c
+[/code]
+Combien d'entiers $n$ tels que $1 \le n \le 2026$ donnent à cette fonction la valeur $2$ ?`, type: "numeric", answer: { type: "numeric", value: 54 }, difficulty: 6 },
+  ],
+  "1re-python-formulaire-s0": [
+    { title: r`Accès par indice positif et indice négatif`, prompt: r`On considère la liste $L = [12, 15, 9, 21]$. Quelle est la valeur de $L[1] + L[-1]$ ?`, type: "qcm", options: [r`$27$`, r`$36$`, r`$30$`, r`$33$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Effet de append puis insert sur les indices`, prompt: r`On considère la liste $L = [4, 8, 15]$. On exécute successivement L.append(16) puis L.insert(1, 23). Quelle est la valeur de $L[2]$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 1 },
+    { title: r`Méthode qui supprime et renvoie le dernier élément`, prompt: r`Sur une liste $L$ non vide, quelle méthode supprime et renvoie le dernier élément de $L$ ? Répondre par le nom de la méthode, sans parenthèses.`, type: "short", answer: { type: "short", accepted: ["pop", "L.pop()"] }, difficulty: 1 },
+    { title: r`Liste vide, agrégation et tranche hors bornes`, prompt: r`Parmi les affirmations suivantes sur les listes Python, lesquelles sont vraies ?`, type: "multi", options: [r`La longueur de la liste vide est len([]) = 0.`, r`L'appel sum([]) lève une erreur ValueError.`, r`L'appel min([]) lève une erreur ValueError.`, r`La tranche L[10:15] de la liste $L = [1, 2, 3]$ lève une IndexError.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 1 },
+    { title: r`Tranche avec des bornes négatives`, prompt: r`On considère la liste $L = [1, 2, 3, 4, 5, 6]$. Quelle est la valeur de la tranche $L[-3:-1]$ ?`, type: "qcm", options: [r`$[3, 4]$`, r`$[4, 5, 6]$`, r`$[5, 6]$`, r`$[4, 5]$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Remove, count et index sur une liste`, prompt: r`On considère la liste $L = [4, 7, 4, 9, 4, 7, 4]$. On exécute L.remove(4). Que vaut alors $L.\text{count}(4) + L.\text{index}(9)$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 2 },
+    { title: r`Méthodes en place et listes neuves`, prompt: r`Parmi les affirmations suivantes sur les listes Python, lesquelles sont vraies ?`, type: "multi", options: [r`L.append(x) ajoute x en fin de liste et modifie L en place.`, r`sorted(L) renvoie une nouvelle liste triée sans modifier L.`, r`L.sort() renvoie la liste L triée.`, r`L + M modifie L en ajoutant les éléments de M à sa suite.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Copie par tranche et somme des éléments`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [2, 5, 8]
+M = L[:]
+M.append(11)
+L[0] = 0
+[/code]
+Que vaut $\operatorname{sum}(L) + \operatorname{sum}(M)$ ?`, type: "numeric", answer: { type: "numeric", value: 39 }, difficulty: 2 },
+    { title: r`Enchaînement de pop, insert, del et append`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [5, 2, 8, 2, 9]
+x = L.pop(1)
+L.insert(2, 7)
+del L[0]
+L.append(x)
+[/code]
+Que vaut la liste $L$ à la fin ?`, type: "qcm", options: [r`$[8, 7, 2, 9, 2]$`, r`$[8, 7, 2, 9]$`, r`$[8, 2, 7, 9, 2]$`, r`$[5, 8, 7, 2, 9, 2]$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Somme d'une liste après pop et append`, prompt: r`On considère un réel $x$. On exécute le script Python suivant :
+[code]
+L = [x, 2*x + 1, x - 3, 5]
+L.pop(1)
+L.append(3*x)
+[/code]
+Exprimer en fonction de $x$ la somme des éléments de la liste $L$ obtenue.`, type: "expression", answer: { type: "expression", expected: "5*x+2", variable: "x" }, difficulty: 3 },
+    { title: r`IndexError d'un indice et sécurité d'une tranche`, prompt: r`On considère la liste $L = [2, 4, 6]$. Parmi les deux expressions $L[3]$ et $L[1:9]$, laquelle lève une erreur en Python ? Répondre par « la première » ou « la seconde ».`, type: "short", answer: { type: "short", accepted: ["la premiere", "premiere"] }, difficulty: 3 },
+    { title: r`Valeurs renvoyées par pop et somme finale`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [6, 2, 9, 4, 7]
+a = L.pop()
+b = L.pop(1)
+L.insert(0, a)
+L.remove(9)
+[/code]
+Que vaut $a + b + \operatorname{sum}(L)$ ?`, type: "numeric", answer: { type: "numeric", value: 26 }, difficulty: 3 },
+    { title: r`Alias, copie par tranche et tri en place`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [4, 1, 3, 2]
+M = L
+N = L[:]
+M.sort()
+N.append(0)
+L.reverse()
+[/code]
+Que vaut la liste $N$ à la fin ?`, type: "qcm", options: [r`$[0, 1, 2, 3, 4]$`, r`$[4, 3, 2, 1, 0]$`, r`$[4, 1, 3, 2, 0]$`, r`$[1, 2, 3, 4, 0]$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Analyse d'un script avec alias, copie et extend`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [2, 5, 1, 5]
+M = L
+N = L.copy()
+M.remove(5)
+N.extend([3, 2])
+L.insert(0, 5)
+[/code]
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La liste L vaut [5, 2, 1, 5] à la fin.`, r`La liste M vaut [2, 1, 5] à la fin.`, r`N.count(2) vaut 2 à la fin.`, r`La liste N contient 4 éléments à la fin.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Trajectoire d'un élément déplacé dans une liste`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [1, 2, 3, 4, 5, 6]
+a = L.pop(0)
+L.append(a)
+b = L.pop(-2)
+L.insert(2, b)
+L.remove(a)
+c = L[-1]
+L.extend([c, a])
+[/code]
+Que vaut $\operatorname{sum}(L)$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 26 }, difficulty: 4 },
+    { title: r`Tranche négative, extend et pop sur une liste paramétrée`, prompt: r`On considère un réel $x$. On exécute le script Python suivant :
+[code]
+L = [x, 2*x, x + 4, 3*x - 1]
+M = L[-2:]
+L.extend(M)
+L.pop(1)
+[/code]
+Exprimer en fonction de $x$ la somme des éléments de la liste $L$ obtenue.`, type: "expression", answer: { type: "expression", expected: "9*x+6", variable: "x" }, difficulty: 4 },
+    { title: r`Valeur renvoyée par sort et dernier élément`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [5, 3, 8, 1]
+a = L.sort()
+L.append(a)
+L.insert(0, 10)
+[/code]
+Que vaut $L[-1]$ à la fin ?`, type: "short", answer: { type: "short", accepted: ["none"] }, difficulty: 5 },
+    { title: r`Suivi complet d'une liste après six opérations`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [6, 3, 8, 1, 5, 2]
+a = L.pop(1)
+L.insert(2, a)
+b = L.pop()
+L.extend(L[-2:])
+L.remove(3)
+L.reverse()
+[/code]
+Que vaut $L.\text{index}(8) + L.\text{count}(1)$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 5 },
+    { title: r`Synthèse bac : alias, copie, extend et pop`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [3, 8, 1, 8, 5, 2]
+M = L[:]
+N = M
+M.remove(8)
+M.append(7)
+N.insert(0, 2)
+L.extend(M[-2:])
+L.pop(3)
+[/code]
+Que vaut la liste $L$ à la fin ?`, type: "qcm", options: [r`$[2, 3, 1, 8, 5, 2, 7]$`, r`$[3, 8, 1, 8, 5, 2, 2, 7]$`, r`$[3, 1, 5, 2, 2, 7]$`, r`$[3, 8, 1, 5, 2, 2, 7]$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Synthèse bac : tri d'une copie et alias`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [4, 2, 7, 2, 9]
+M = L[:]
+M.sort()
+N = L
+L.append(M[0])
+N.pop(3)
+[/code]
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La liste L vaut [4, 2, 7, 9, 2] à la fin.`, r`La liste M vaut [2, 2, 4, 7, 9] à la fin.`, r`Les listes L et N sont deux listes distinctes.`, r`À la fin, N.index(9) vaut 3.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "1re-python-formulaire-s2": [
+    { title: r`Liste des premiers termes par compréhension`, prompt: r`On considère la suite $(u_n)$ définie pour tout entier $n \ge 0$ par $u_n = 3n - 1$. On exécute en Python la compréhension suivante :
+[code]
+[3*n - 1 for n in range(5)]
+[/code]
+Quelle liste obtient-on ?`, type: "qcm", options: [r`$[-1, 2, 5, 8, 11]$`, r`$[-1, 2, 5, 8, 11, 14]$`, r`$[2, 5, 8, 11, 14]$`, r`$[0, 3, 6, 9, 12]$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Terme de rang 4 par récurrence`, prompt: r`On construit en Python la liste des termes d'une suite $(u_n)$ par le programme suivant :
+[code]
+u = [3]
+for k in range(4):
+    u.append(2*u[-1] - 1)
+[/code]
+La liste ainsi obtenue contient $u_0, u_1, \ldots, u_4$. Quelle est la valeur de $u_4$ ?`, type: "numeric", answer: { type: "numeric", value: 33 }, difficulty: 1 },
+    { title: r`Suite de Fibonacci par affectation simultanée`, prompt: r`On exécute le programme Python suivant :
+[code]
+a, b = 0, 1
+for k in range(5):
+    a, b = b, a + b
+[/code]
+Quelle est la valeur de la variable $a$ à la fin de l'exécution ?`, type: "qcm", options: [r`$3$`, r`$5$`, r`$8$`, r`$13$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Accumulateur d'une somme géométrique`, prompt: r`On considère la suite $(u_n)$ définie par $u_0 = 1$ et $u_{n+1} = 3u_n$. On exécute le programme suivant :
+[code]
+u = 1
+S = 0
+for k in range(4):
+    u = 3*u
+    S = S + u
+[/code]
+Que vaut la variable $S$ à la fin de la boucle ?`, type: "numeric", answer: { type: "numeric", value: 120 }, difficulty: 1 },
+    { title: r`Seuil d'une suite avec une boucle while`, prompt: r`On considère la suite $(u_n)$ définie par $u_0 = 1$ et $u_{n+1} = 2u_n + 1$. On exécute le programme suivant :
+[code]
+u = 1
+n = 0
+while u < 100:
+    u = 2*u + 1
+    n = n + 1
+[/code]
+Que vaut la variable $n$ à la sortie de la boucle ? C'est le plus petit entier $n$ tel que $u_n \ge 100$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+    { title: r`Indice du maximum avec un test strict`, prompt: r`On considère la liste $L = [4, 6, 2, 9, 5]$ et le programme Python suivant :
+[code]
+L = [4, 6, 2, 9, 5]
+m = L[0]
+i = 0
+for k in range(1, len(L)):
+    if L[k] > m:
+        m = L[k]
+        i = k
+[/code]
+Que vaut la variable $i$ à la fin de l'exécution ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$3$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Propriétés d'un algorithme de maximum`, prompt: r`On recherche le maximum d'une liste non vide $L$ en un seul parcours, sans tri préalable. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`On initialise le maximum avec le premier élément de la liste.`, r`Avec un test strict, on obtient l'indice de la dernière occurrence du maximum.`, r`Avec un test large, on obtient l'indice de la dernière occurrence du maximum.`, r`Il faut trier la liste au préalable pour trouver le maximum en un seul parcours.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Coefficient directeur d'une sécante`, prompt: r`Soit $f(x) = x^2$, $a = 1$ et $h = 0{,}1$. Pour tout entier $k \ge 1$, on pose
+$$t_k = \dfrac{f(a + kh) - f(a)}{kh}.$$
+Exprimer $t_k$ en fonction de $k$ sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "2+0.1*k", variable: "k" }, difficulty: 2 },
+    { title: r`Nombre d'itérations de la suite de Syracuse`, prompt: r`On applique l'algorithme de Syracuse au nombre entier $u = 6$ :
+[code]
+u = 6
+n = 0
+while u != 1:
+    if u % 2 == 0:
+        u = u // 2
+    else:
+        u = 3*u + 1
+    n = n + 1
+[/code]
+Combien de fois le corps de la boucle s'exécute-t-il, c'est-à-dire que vaut $n$ à la sortie ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 3 },
+    { title: r`Plus petite factorielle dépassant 1000`, prompt: r`Pour un entier $n \ge 2$, on calcule la factorielle $P = 1 \times 2 \times \cdots \times n$ avec le programme suivant :
+[code]
+P = 1
+for k in range(2, n + 1):
+    P = P * k
+[/code]
+Quelle est la plus petite valeur de $n$ pour laquelle $P > 1000$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
+    { title: r`Nombre d'itérations pour une dichotomie`, prompt: r`On applique l'algorithme de dichotomie à une fonction continue sur l'intervalle $[a\,;\,b] = [1\,;\,2]$. À chaque itération, la largeur de l'intervalle est divisée par $2$. Combien d'itérations au minimum faut-il pour que la largeur finale soit inférieure ou égale à $\varepsilon = 10^{-2}$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
+    { title: r`Qualité de la convergence de Newton`, prompt: r`Soit $f$ une fonction deux fois dérivable au voisinage d'une racine $r$ telle que $f(r) = 0$ et $f'(r) \ne 0$. La méthode de Newton, définie par $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$, converge localement vers $r$. Comment qualifie-t-on cette convergence ?`, type: "short", answer: { type: "short", accepted: ["quadratique", "convergence quadratique"] }, difficulty: 3 },
+    { title: r`Coûts des algorithmes classiques`, prompt: r`Parmi les affirmations suivantes sur le coût des algorithmes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour une liste de longueur $n = 1000$, le parcours qui cherche le maximum effectue environ $1000$ comparaisons, soit un coût $O(n)$.`, r`Pour $\varepsilon = 10^{-6}$ et un intervalle de largeur $1$, la dichotomie nécessite au moins $20$ itérations, ce qui est cohérent avec $O(\log_2(1/\varepsilon))$.`, r`La méthode de Newton converge pour tout point de départ $x_0$, même très loin d'une racine simple.`, r`Un parcours de liste est de coût $O(2^n)$, car il faut examiner toutes les paires d'éléments.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Initialisation fautive d'un maximum`, prompt: r`On exécute le programme Python suivant :
+[code]
+L = [-5, -2, -8]
+m = 0
+for x in L:
+    if x > m:
+        m = x
+[/code]
+Que vaut la variable $m$ à la fin de l'exécution ?`, type: "qcm", options: [r`$-2$`, r`$-8$`, r`$-5$`, r`$0$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Trace d'une dichotomie sur un intervalle`, prompt: r`On considère $f(x) = x^3 - x - 1$, continue sur $[1\,;\,2]$, avec $f(1) = -1$ et $f(2) = 5$. On exécute l'algorithme suivant :
+[code]
+a = 1
+b = 2
+while b - a > 0.1:
+    m = (a + b)/2
+    if f(a)*f(m) <= 0:
+        b = m
+    else:
+        a = m
+[/code]
+Quelle est la valeur de $b$ à la sortie de la boucle ?`, type: "numeric", answer: { type: "numeric", value: 1.375 }, difficulty: 4 },
+    { title: r`Sécantes d'une fonction cubique`, prompt: r`Soit $f(x) = x^3$, $a = 1$ et $h = 0{,}1$. Pour tout entier $k \ge 1$, on pose
+$$t_k = \dfrac{f(a + kh) - f(a)}{kh}.$$
+Exprimer $t_k$ en fonction de $k$ sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "3+0.3*k+0.01*k^2", variable: "k" }, difficulty: 4 },
+    { title: r`Itérations de Newton pour racine carrée de 2`, prompt: r`On considère $f(x) = x^2 - 2$ et on exécute le programme Python suivant :
+[code]
+x = 2
+n = 0
+while abs(x*x - 2) > 10**(-6):
+    x = x - (x*x - 2)/(2*x)
+    n = n + 1
+[/code]
+Combien de fois l'instruction qui modifie $x$ est-elle exécutée ? Autrement dit, que vaut $n$ à la sortie de la boucle ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Erreur et positivité de la suite de Newton`, prompt: r`On applique la méthode de Newton à $f(x) = x^2 - 2$ en partant de $x_0 = 2$. Pour tout $n \ge 0$ tel que $f'(x_n) \ne 0$, on pose $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout entier $n$, $x_n > \sqrt{2}$.`, r`$x_{n+1} - \sqrt{2} = \dfrac{(x_n - \sqrt{2})^2}{2x_n}$.`, r`Chaque itération double le nombre de décimales exactes, ce qui traduit une convergence linéaire.`, r`Le test d'arrêt $\lvert f(x_n) \rvert \le \varepsilon$ ne peut jamais être atteint, car $f$ ne s'annule pas sur $\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 5 },
+    { title: r`Convergence de Newton pour x au cube`, prompt: r`On applique la méthode de Newton à $f(x) = x^3$ en partant de $x_0 = 1$, avec $x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}$. La suite $(x_n)$ converge vers $0$. Sa convergence vers $0$ est-elle quadratique ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 6 },
+    { title: r`Synthèse : suite, boucle while et seuil`, prompt: r`On considère la suite $(u_n)$ définie par $u_0 = 5$ et $u_{n+1} = \dfrac{u_n + 3}{2}$. On exécute le programme suivant :
+[code]
+u = 5
+n = 0
+while u - 3 > 0.1:
+    u = (u + 3)/2
+    n = n + 1
+[/code]
+Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$u_n = 3 + 2^{1-n}$ pour tout entier $n \ge 0$.`, r`À la sortie de la boucle, on a $n = 4$.`, r`À la sortie de la boucle, on a $u = 3.0625$.`, r`La boucle s'arrête dès que $u - 3 \le 0.1$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+  ],
 };
 
 export const solutions: Record<string, string[]> = {
@@ -9017,5 +9333,680 @@ $D = A[:]$ partage les lignes de $A$. $D.sort()$ compare $[4, 3, 7]$ et $[1, 2]$
 $$S = A[0][2] + C[1][2] + D[1][0] + D[0][1] = 7 + 8 + 4 + 2 = 21.$$
 
 > **Conclusion.** On obtient $\boxed{21}$.`,
+  ],
+  "1re-python-p6-s3": [
+    r`**Étape 1 — Appliquer la division entière.**
+En Python, $17 // 5$ donne le quotient entier de la division euclidienne de $17$ par $5$. Or
+$$17 = 5 \times 3 + 2 \qquad \text{avec} \qquad 0 \le 2 < 5.$$
+Le quotient entier est donc $3$.
+
+**Étape 2 — Écarter les distracteurs.**
+La division habituelle $17 / 5$ vaudrait $3.4$ (proposition B). Le reste vaut $2$ (proposition C) et $4$ correspondrait au quotient de $17$ par $4$ (proposition D). Aucune de ces valeurs n'est le quotient entier de $17$ par $5$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $3$ ».`,
+    r`**Étape 1 — Écrire la division euclidienne avec reste positif.**
+Pour $b = 5 > 0$, le reste $r = (-17) \% 5$ doit vérifier $0 \le r < 5$. On cherche donc l'entier $q$ tel que $-17 = 5q + r$ avec cette condition.
+
+**Étape 2 — Trouver le quotient et le reste.**
+On a $5 \times (-4) = -20$, donc
+$$-17 = 5 \times (-4) + 3.$$
+Ainsi $(-17) // 5 = -4$ et $(-17) \% 5 = 3$.
+
+**Étape 3 — Vérifier.**
+Le reste $3$ est bien compris entre $0$ et $5$ : la condition $0 \le r < b$ est respectée. L'erreur fréquente consistait à prendre $-2$ comme reste, ce qui donnerait $5 \times (-3) - 2 = -17$ mais un reste négatif, interdit lorsque le diviseur est positif.
+
+> **Conclusion.** Le reste vaut $\boxed{3}$.`,
+    r`**Étape 1 — Interpréter l'opération.**
+L'expression $5 // 0$ demande la division entière de $5$ par $0$. Or aucun entier $q$ ne vérifie $5 = 0 \times q + r$ : la division par zéro n'est pas définie.
+
+**Étape 2 — Nommer l'erreur Python.**
+Python signale cette impossibilité en levant une exception. Pour $//$ comme pour $/$ et $\%$, l'exception levée est toujours la même : ZeroDivisionError.
+
+**Étape 3 — Vérifier le nom exact.**
+Le nom s'écrit sans espace, avec une majuscule au début de chaque mot : ZeroDivisionError. Une erreur de frappe ou l'oubli d'une majuscule ne serait pas accepté par l'interpréteur.
+
+> **Conclusion.** L'erreur levée est « ZeroDivisionError ».`,
+    r`**Étape 1 — Se souvenir de divmod.**
+En Python, divmod(a, b) renvoie le couple $(a // b, a \% b)$ : d'abord le quotient entier, puis le reste.
+
+**Étape 2 — Effectuer la division euclidienne de 200 par 45.**
+On a $45 \times 4 = 180 \le 200$ et $45 \times 5 = 225 > 200$. Donc
+$$200 = 45 \times 4 + 20, \qquad 0 \le 20 < 45.$$
+Le quotient est $4$ et le reste est $20$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A inverse quotient et reste. C donne le quotient de la division habituelle $200 / 45 \approx 4.44$, qui n'est pas un entier. D propose $5 \times 45 - 25 = 200$, mais le reste $-25$ est négatif alors que le diviseur est positif : Python n'utilise jamais un reste négatif avec un diviseur positif.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(4, 20)$ ».`,
+    r`**Étape 1 — Rappeler la règle du quotient avec un négatif.**
+Pour $b \ne 0$, Python calcule $a // b$ en arrondissant le quotient exact vers le bas, c'est-à-dire vers $-\infty$. Ici $b = 4 > 0$.
+
+**Étape 2 — Calculer le quotient exact puis l'arrondir.**
+On a
+$$\frac{-17}{4} = -4.25.$$
+L'entier immédiatement inférieur ou égal à $-4.25$ est $-5$ (et non $-4$, qui serait l'arrondi vers zéro).
+
+**Étape 3 — Vérifier avec la division euclidienne.**
+On a $4 \times (-5) = -20$, donc
+$$-17 = 4 \times (-5) + 3, \qquad 0 \le 3 < 4.$$
+Le reste $3$ est bien dans $[0\,;\,4[$, ce qui confirme $(-17) // 4 = -5$.
+
+> **Conclusion.** L'expression vaut $\boxed{-5}$.`,
+    r`**Étape 1 — Identifier le signe du diviseur.**
+Ici $b = -3 < 0$. En Python, le reste $r = a \% b$ a le signe de $b$ (ou est nul) et vérifie $\lvert r \rvert < \lvert b \rvert = 3$. Le reste est donc négatif ou nul.
+
+**Étape 2 — Trouver le quotient.**
+Le quotient exact est $\frac{7}{-3} = -2.333\ldots$ Son arrondi vers le bas est $-3$. Donc $7 // (-3) = -3$.
+
+**Étape 3 — Calculer puis vérifier le reste.**
+On a
+$$7 = (-3) \times (-3) + r = 9 + r,$$
+donc $r = 7 - 9 = -2$. On vérifie que $\lvert -2 \rvert = 2 < 3$ et que le reste $-2$ a bien le signe de $-3$.
+
+> **Conclusion.** L'expression vaut $\boxed{-2}$.`,
+    r`**Étape 1 — Écrire la division euclidienne de -12 par 5.**
+Comme $b = 5 > 0$, on cherche $q$ et $r$ tels que
+$$-12 = 5q + r \qquad \text{avec} \qquad 0 \le r < 5.$$
+Le quotient exact est $-12/5 = -2.4$ ; son arrondi vers le bas est $-3$. Donc $a // b = -3$.
+
+**Étape 2 — Calculer le reste.**
+On a $5 \times (-3) = -15$, donc
+$$-12 = 5 \times (-3) + 3.$$
+Le reste vaut $a \% b = 3$, qui est bien compris entre $0$ et $5$.
+
+**Étape 3 — Bilan des propositions.**
+A et B sont vraies. C est fausse : $-2$ serait le quotient tronqué vers zéro. D est fausse : le reste d'une division par $5$ positif ne peut pas être négatif.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $a // b$ vaut $-3$. » et la proposition B : « $a \% b$ vaut $3$. ».`,
+    r`**Étape 1 — Se placer dans le cas d'un dividende négatif.**
+On étudie $n \% 2$ avec $n = -7$. Le diviseur est $b = 2 > 0$, donc le reste doit vérifier $0 \le r < 2$ : il ne peut valoir que $0$ ou $1$.
+
+**Étape 2 — Calculer le reste.**
+Le quotient exact de $-7$ par $2$ est $-3.5$ ; son arrondi vers le bas est $-4$. Ainsi
+$$-7 = 2 \times (-4) + 1,$$
+donc $(-7) \% 2 = 1$.
+
+**Étape 3 — Conclure sur la parité.**
+Un entier est pair si son reste modulo $2$ vaut $0$, impair s'il vaut $1$. Comme le reste vaut $1$, $-7$ est bien impair : le test $n \% 2 == 0$ reste fiable pour les entiers négatifs. L'affirmation est vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Calculer le quotient.**
+On a $a = -7$ et $b = -2$. Le quotient exact est
+$$\frac{-7}{-2} = 3.5.$$
+Python arrondit vers le bas, donc $(-7) // (-2) = 3$.
+
+**Étape 2 — Calculer le reste.**
+On repart de $a = bq + r$ avec $q = 3$ :
+$$-7 = (-2) \times 3 + r = -6 + r,$$
+donc $r = -7 + 6 = -1$. On vérifie que $\lvert r \rvert = 1 < \lvert b \rvert = 2$ et que $r$ est nul ou du signe de $b$ : c'est cohérent.
+
+**Étape 3 — Conclure et éliminer les distracteurs.**
+Le couple renvoyé est $(3, -1)$. A propose $(4, 1)$ : un quotient de $4$ donnerait $(-2) \times 4 = -8$, trop petit. B propose $(3, 1)$ : le reste positif est faux, car le diviseur est négatif. C inverse quotient et reste.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(3, -1)$ ».`,
+    r`**Étape 1 — Comprendre le rôle de chaque ligne.**
+À chaque tour de boucle, $n \% 10$ donne le chiffre des unités de $n$, que l'on ajoute à $s$, puis $n // 10$ supprime ce chiffre des unités. La boucle s'arrête quand $n$ vaut $0$.
+
+**Étape 2 — Dérouler les itérations pour n = 4073.**
+Premier tour : $s = 0 + 3 = 3$ et $n = 4073 // 10 = 407$.
+Deuxième tour : $s = 3 + 7 = 10$ et $n = 40$.
+Troisième tour : $s = 10 + 0 = 10$ et $n = 4$.
+Quatrième tour : $s = 10 + 4 = 14$ et $n = 0$.
+
+**Étape 3 — Vérifier.**
+La condition $n > 0$ est alors fausse, la boucle s'arrête et la fonction renvoie $s = 14$. On contrôle que la somme des chiffres de $4073$ est bien $4 + 0 + 7 + 3 = 14$.
+
+> **Conclusion.** La fonction renvoie $\boxed{14}$.`,
+    r`**Étape 1 — Valider A.**
+Pour $b > 0$, la division euclidienne s'écrit $a = bq + r$ avec $0 \le r < b$. Le reste est toujours positif ou nul et strictement inférieur au diviseur : A est vraie.
+
+**Étape 2 — Réfuter B.**
+Python n'arrondit pas le quotient vers zéro mais vers le bas, c'est-à-dire vers $-\infty$. Par exemple $-7 // 2 = -4$ et non $-3$. B est donc fausse.
+
+**Étape 3 — Valider C et D.**
+Pour $b < 0$, le reste a le signe de $b$ ou est nul : il est donc négatif ou nul, avec $\lvert r \rvert < \lvert b \rvert$. C est vraie. Enfin, la division entière et le modulo sont définis par la relation $a = b \times (a // b) + a \% b$ pour tous entiers $a$ et $b \ne 0$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $b > 0$, le reste $r = a \% b$ vérifie $0 \le r < b$. », la proposition C : « Pour $b < 0$, le reste $r = a \% b$ est négatif ou nul. » et la proposition D : « Pour tous entiers $a$ et $b \ne 0$, $a = b \times (a // b) + a \% b$. ».`,
+    r`**Étape 1 — Interpréter divmod(500, 60).**
+divmod(500, 60) renvoie le couple $(500 // 60, 500 \% 60)$ : le nombre d'heures entières puis le nombre de minutes restantes.
+
+**Étape 2 — Effectuer la division euclidienne.**
+On a $60 \times 8 = 480$ et $60 \times 9 = 540$, donc
+$$500 = 60 \times 8 + 20, \qquad 0 \le 20 < 60.$$
+
+**Étape 3 — Conclure.**
+Le quotient vaut $8$ et le reste vaut $20$. Ainsi divmod(500, 60) vaut $(8, 20)$ : le film dure $8$ heures et $20$ minutes, et il reste $20$ minutes après extraction des heures entières.
+
+> **Conclusion.** Il reste $\boxed{20}$ minutes.`,
+    r`**Étape 1 — Rappeler que // arrondit vers le bas.**
+Pour un diviseur positif, $a // 2$ est l'entier pair immédiatement inférieur ou égal à $a$. En particulier, pour un entier négatif impair, on descend encore d'une unité vers $-\infty$.
+
+**Étape 2 — Calculer les premiers termes.**
+$u_0 = -31$.
+$u_1 = -31 // 2 = -16$ (car $-31/2 = -15.5$).
+$u_2 = -16 // 2 = -8$.
+$u_3 = -8 // 2 = -4$.
+$u_4 = -4 // 2 = -2$.
+$u_5 = -2 // 2 = -1$.
+
+**Étape 3 — Vérifier.**
+On peut écrire $-31 = 2 \times (-16) + 1$, ce qui confirme le premier terme. La suite se stabilise ensuite à $-1$, car $-1 // 2 = -1$. Le cinquième terme est bien $-1$.
+
+> **Conclusion.** On a $u_5 = \boxed{-1}$.`,
+    r`**Étape 1 — Comprendre la boucle.**
+La fonction compte combien de divisions entières par $10$ sont nécessaires pour que $n$ devienne strictement inférieur à $10$. Chaque division par $10$ retire un chiffre à l'écriture décimale de $n$.
+
+**Étape 2 — Dérouler sur un petit exemple.**
+Avec $n = 100$, on obtient $n = 10$ puis $c = 1$, puis $n = 1$ et $c = 2$ : la boucle s'arrête car $1 < 10$. Le nombre de divisions vaut donc le nombre de chiffres moins un.
+
+**Étape 3 — Appliquer à n = 10^2026.**
+Le nombre $10^{2026}$ s'écrit avec un $1$ suivi de $2026$ zéros, soit $2027$ chiffres. Il faut donc $2027 - 1 = 2026$ divisions par $10$ pour atteindre $1$. La fonction renvoie $2026$.
+
+> **Conclusion.** La fonction renvoie $\boxed{2026}$.`,
+    r`**Étape 1 — Étudier le cas positif.**
+Si $n > 0$, la division entière par $2$ diminue $n$ jusqu'à atteindre $0$ : la boucle se termine. C'est le comportement attendu d'une division par $2$.
+
+**Étape 2 — Dérouler avec n = -25.**
+Les valeurs successives de $n$ sont :
+$$-25 \to -13 \to -7 \to -4 \to -2 \to -1 \to -1 \to \cdots$$
+En effet $-1 // 2 = -1$, car l'arrondi vers le bas de $-0.5$ est $-1$.
+
+**Étape 3 — Conclure.**
+La condition $n \ne 0$ reste toujours vraie une fois $n = -1$ atteint : la boucle ne s'arrête jamais. Aucune division par zéro n'a lieu, et la fonction ne renvoie donc ni $5$ ni $6$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « La fonction ne s'arrête jamais (boucle infinie). ».`,
+    r`**Étape 1 — Calculer f(17, 5).**
+divmod(17, 5) donne $(3, 2)$ car $17 = 5 \times 3 + 2$. Ainsi $f(17, 5) = 3 + 2 = 5$ : A est vraie.
+
+**Étape 2 — Calculer f(-17, 5).**
+On a $-17 = 5 \times (-4) + 3$, donc divmod(-17, 5) donne $(-4, 3)$ et
+$$f(-17, 5) = -4 + 3 = -1.$$
+C est vraie et B est fausse : $-5$ correspondrait à un quotient tronqué $-3$ et un reste $-2$, ce que Python ne fait pas.
+
+**Étape 3 — Calculer f(17, -5).**
+On a $17 = (-5) \times (-4) + (-3)$, avec un reste $-3$ du signe du diviseur. Donc $f(17, -5) = -4 + (-3) = -7$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $f(17, 5) = 5$ », la proposition C : « $f(-17, 5) = -1$ » et la proposition D : « $f(17, -5) = -7$ ».`,
+    r`**Étape 1 — Utiliser les congruences modulo 7.**
+On a $10 \equiv 3 \pmod{7}$. Les puissances de $10$ modulo $7$ suivent donc le cycle des puissances de $3$ : $1, 3, 2, 6, 4, 5$, puis à nouveau $1$. La période est $6$.
+
+**Étape 2 — Regrouper les termes par paquets de 6.**
+La somme d'un paquet complet vaut $1 + 3 + 2 + 6 + 4 + 5 = 21 \equiv 0 \pmod{7}$. Or $2026 = 6 \times 337 + 4$ : il reste $4$ termes, correspondant aux exposants $0, 1, 2, 3$.
+
+**Étape 3 — Calculer le reste.**
+La somme des quatre premiers termes vaut $1 + 3 + 2 + 6 = 12 \equiv 5 \pmod{7}$. Ainsi $N \equiv 5 \pmod{7}$. Comme $0 \le 5 < 7$, l'opération $N \% 7$ en Python donne bien $5$.
+
+> **Conclusion.** On obtient $\boxed{5}$.`,
+    r`**Étape 1 — Comprendre l'origine de l'erreur.**
+Les nombres $0.1$ et $0.2$ n'ont pas d'écriture binaire exacte en machine. Leur somme est donc arrondie et vaut $0.30000000000000004$. Ainsi $0.1 + 0.2 == 0.3$ vaut False : A est fausse et B est vraie.
+
+**Étape 2 — Vérifier les deux autres propositions.**
+Lorsque l'un des opérandes de $//$ est un flottant, Python renvoie un flottant : $7.0 // 2$ vaut $3.0$, donc C est vraie. Pour comparer deux flottants, on n'utilise pas l'égalité stricte mais une tolérance, par exemple $\lvert x - 0.3 \rvert < 10^{-9}$ : D est vraie.
+
+**Étape 3 — Conclure.**
+Les affirmations correctes sont B, C et D. L'égalité $==$ entre flottants est trop fragile à cause des erreurs d'arrondi.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $0.1 + 0.2$ vaut $0.30000000000000004$. », la proposition C : « $7.0 // 2$ vaut $3.0$. » et la proposition D : « Pour tester si un flottant $x$ vaut $0.3$, on peut utiliser $\lvert x - 0.3 \rvert < 10^{-9}$. ».`,
+    r`**Étape 1 — Calculer le quotient q.**
+On a $a = -47$ et $b = 6 > 0$. Le quotient exact est $-47/6 = -7.833\ldots$ ; son arrondi vers le bas est $-8$. Donc $q = -47 // 6 = -8$.
+
+**Étape 2 — Calculer le reste r.**
+On utilise $-47 = 6 \times (-8) + r$, soit $-47 = -48 + r$. Ainsi $r = 1$, et l'on vérifie $0 \le 1 < 6$.
+
+**Étape 3 — Évaluer le résultat.**
+La fonction renvoie $2r - q = 2 \times 1 - (-8) = 2 + 8 = 10$. L'erreur classique consiste à prendre $q = -7$ et $r = -5$ (troncature vers zéro), ce qui donnerait $2 \times (-5) - (-7) = -3$, la proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $10$ ».`,
+    r`**Étape 1 — Interpréter la fonction.**
+La fonction compte combien de fois le chiffre $7$ apparaît dans l'écriture décimale de $n$ : chaque $n \% 10$ lit le chiffre des unités, puis $n // 10$ le retire. On cherche donc les entiers de $1$ à $2026$ contenant exactement deux chiffres $7$.
+
+**Étape 2 — Compter entre 1 et 1999.**
+De $0$ à $999$, on complète à trois chiffres (par exemple $077$ pour $77$). Pour avoir exactement deux $7$, on choisit la position du chiffre différent de $7$ ($3$ choix), puis ce chiffre parmi les $9$ autres ($9$ choix) : $3 \times 9 = 27$ nombres. De $1000$ à $1999$, le premier chiffre est $1$, et les trois derniers doivent contenir exactement deux $7$ : à nouveau $27$ nombres. Total : $54$.
+
+**Étape 3 — Vérifier la fin de l'intervalle.**
+Entre $2000$ et $2026$, les chiffres des milliers, des centaines et des dizaines sont $2$, $0$ puis $0$, $1$ ou $2$ : aucun $7$ à ces positions. Il est donc impossible d'obtenir deux chiffres $7$ dans cette zone. Le total reste $54$.
+
+> **Conclusion.** Il y a $\boxed{54}$ entiers qui conviennent.`,
+  ],
+  "1re-python-formulaire-s0": [
+    r`**Étape 1 — Repérer les indices.**
+La liste $L = [12, 15, 9, 21]$ a pour longueur $4$. L'indice $1$ désigne le deuxième élément : $L[1] = 15$.
+
+**Étape 2 — Utiliser l'indice négatif.**
+Pour une liste de longueur $n = 4$, on a $L[-1] = L[4 - 1] = L[3] = 21$.
+
+**Étape 3 — Additionner et éliminer les distracteurs.**
+$$L[1] + L[-1] = 15 + 21 = 36.$$
+L'option A ($27$) vient de $L[0] + L[1]$, l'option C ($30$) de $L[2] + L[-1]$ et l'option D ($33$) de $L[0] + L[-1]$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $36$ ».`,
+    r`**Étape 1 — Appliquer append.**
+La méthode append ajoute un élément en fin de liste. Après L.append(16), on obtient :
+$$L = [4, 8, 15, 16].$$
+
+**Étape 2 — Appliquer insert.**
+La méthode insert(1, 23) insère la valeur $23$ avant l'indice $1$. L'ancien élément d'indice $1$, qui vaut $8$, est donc décalé à l'indice $2$ :
+$$L = [4, 23, 8, 15, 16].$$
+
+**Étape 3 — Lire l'élément demandé.**
+On lit alors $L[2] = 8$.
+
+> **Conclusion.** La valeur de $L[2]$ est $\boxed{8}$.`,
+    r`**Étape 1 — Relire l'effet des méthodes de suppression.**
+La méthode pop() supprime le dernier élément d'une liste et le renvoie. La méthode pop(i) fait de même avec l'élément d'indice $i$.
+
+**Étape 2 — Comparer avec les autres méthodes.**
+La méthode remove(x) supprime la première occurrence de la valeur $x$ sans la renvoyer, et l'instruction del L[i] supprime l'élément d'indice $i$ sans rien renvoyer. Seule pop() correspond à la définition demandée.
+
+**Étape 3 — Vérifier sur un exemple.**
+Sur $L = [3, 5, 7]$, l'appel L.pop() renvoie $7$ et laisse $L = [3, 5]$.
+
+> **Conclusion.** La méthode demandée est « pop ».`,
+    r`**Étape 1 — Étudier la liste vide.**
+Une liste vide s'écrit [] et sa longueur est len([]) = 0 : l'affirmation A est vraie.
+
+**Étape 2 — Étudier sum et min sur la liste vide.**
+Par convention, la somme des éléments de la liste vide vaut $0$, donc sum([]) ne lève pas d'erreur : B est fausse. En revanche, min([]) et max([]) lèvent une ValueError car aucun élément ne permet de définir un minimum : C est vraie.
+
+**Étape 3 — Étudier la tranche hors bornes.**
+Une tranche ne lève jamais d'IndexError : seuls les accès L[i] hors des indices valides en lèvent une. Pour $L = [1, 2, 3]$, la tranche L[10:15] est simplement la liste vide []. D est donc fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La longueur de la liste vide est len([]) = 0. » et la proposition C : « L'appel min([]) lève une erreur ValueError. ».`,
+    r`**Étape 1 — Traduire les indices négatifs.**
+La liste a pour longueur $n = 6$. Ainsi $L[-3] = L[6 - 3] = L[3] = 4$ et $L[-1] = L[6 - 1] = L[5] = 6$.
+
+**Étape 2 — Appliquer la règle de la tranche.**
+La tranche $L[i:j]$ contient les éléments d'indices $i$ à $j - 1$, la borne droite étant exclue. Ici $L[-3:-1]$ contient donc les éléments d'indices $3$ et $4$, soit $4$ et $5$ :
+$$L[-3:-1] = [4, 5].$$
+
+**Étape 3 — Éliminer les autres propositions.**
+A oublie le décalage dû à l'indice négatif, B inclut à tort l'élément d'indice $-1$ (la borne droite est exclue) et C confond la tranche avec les deux derniers éléments.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $[4, 5]$ ».`,
+    r`**Étape 1 — Appliquer remove.**
+La méthode remove(4) supprime la première occurrence de $4$, c'est-à-dire celle d'indice $0$ :
+$$L = [7, 4, 9, 4, 7, 4].$$
+
+**Étape 2 — Calculer count et index.**
+Dans cette nouvelle liste, la valeur $4$ apparaît aux indices $1$, $3$ et $5$, donc L.count(4) = 3. La valeur $9$ apparaît pour la première fois à l'indice $2$, donc L.index(9) = 2.
+
+**Étape 3 — Additionner.**
+$$L.\text{count}(4) + L.\text{index}(9) = 3 + 2 = 5.$$
+
+> **Conclusion.** La valeur demandée est $\boxed{5}$.`,
+    r`**Étape 1 — Étudier append.**
+La méthode append(x) ajoute l'élément $x$ à la fin de la liste et modifie la liste elle-même : A est vraie.
+
+**Étape 2 — Distinguer sorted et sort.**
+sorted(L) construit une nouvelle liste triée et laisse $L$ intacte : B est vraie. En revanche, L.sort() trie $L$ en place et renvoie None : C est fausse.
+
+**Étape 3 — Distinguer concaténation et extend.**
+L'opérateur $L + M$ crée une nouvelle liste sans modifier $L$ ni $M$. C'est L.extend(M) qui ajoute les éléments de $M$ à la fin de $L$ en place : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « L.append(x) ajoute x en fin de liste et modifie L en place. » et la proposition B : « sorted(L) renvoie une nouvelle liste triée sans modifier L. ».`,
+    r`**Étape 1 — Interpréter la copie M = L[:].**
+La tranche L[:] crée une copie superficielle de $L$. La liste $M$ est donc indépendante de $L$ : modifier $M$ ne modifie pas $L$, et réciproquement.
+
+**Étape 2 — Calculer la somme de L.**
+Après M.append(11), la liste $M$ vaut $[2, 5, 8, 11]$, tandis que $L$ reste $[2, 5, 8]$. Puis L[0] = 0 remplace le premier élément de $L$ :
+$$L = [0, 5, 8], \qquad \operatorname{sum}(L) = 0 + 5 + 8 = 13.$$
+
+**Étape 3 — Calculer la somme de M et conclure.**
+La modification de $L$ n'affecte pas $M$ :
+$$\operatorname{sum}(M) = 2 + 5 + 8 + 11 = 26.$$
+Ainsi $\operatorname{sum}(L) + \operatorname{sum}(M) = 13 + 26 = 39$.
+
+> **Conclusion.** On obtient $\boxed{39}$.`,
+    r`**Étape 1 — Exécuter pop et insert.**
+L.pop(1) supprime l'élément d'indice $1$, qui vaut $2$, et le renvoie dans $x$ : $L = [5, 8, 2, 9]$. Puis L.insert(2, 7) insère $7$ avant l'élément d'indice $2$ : $L = [5, 8, 7, 2, 9]$.
+
+**Étape 2 — Exécuter del et append.**
+del L[0] supprime le premier élément, qui vaut $5$ : $L = [8, 7, 2, 9]$. Enfin L.append(x) ajoute la valeur $x = 2$ en fin de liste : $L = [8, 7, 2, 9, 2]$.
+
+**Étape 3 — Éliminer les distracteurs.**
+B oublie l'ajout final de $x$, C place $7$ et $2$ dans le mauvais ordre et D oublie la suppression de l'élément d'indice $0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $[8, 7, 2, 9, 2]$ ».`,
+    r`**Étape 1 — Exécuter pop(1).**
+La liste de départ est $[x, 2x + 1, x - 3, 5]$. L.pop(1) supprime l'élément d'indice $1$, c'est-à-dire $2x + 1$. La liste devient :
+$$[x, x - 3, 5].$$
+
+**Étape 2 — Exécuter append(3x).**
+La méthode append ajoute $3x$ en fin de liste, qui devient $[x, x - 3, 5, 3x]$.
+
+**Étape 3 — Additionner les éléments.**
+$$\operatorname{sum}(L) = x + (x - 3) + 5 + 3x = (1 + 1 + 3)x + (-3 + 5) = 5x + 2.$$
+
+> **Conclusion.** La somme demandée est $\boxed{5x + 2}$.`,
+    r`**Étape 1 — Calculer la longueur de la liste.**
+La liste $L = [2, 4, 6]$ possède $3$ éléments, donc ses indices valides sont $0$, $1$ et $2$.
+
+**Étape 2 — Tester L[3].**
+L'indice $3$ est hors de l'intervalle $[0\,;\,2]$ des indices valides : l'accès $L[3]$ lève donc une IndexError.
+
+**Étape 3 — Tester la tranche L[1:9].**
+Une tranche ne lève jamais d'IndexError : les bornes hors limites sont simplement tronquées. Ici $L[1:9]$ contient les éléments d'indices $1$ et $2$, soit la liste $[4, 6]$, sans erreur.
+
+> **Conclusion.** Seule la première expression lève une erreur : la réponse est « la première ».`,
+    r`**Étape 1 — Exécuter les deux pop.**
+La liste est $[6, 2, 9, 4, 7]$. L.pop() supprime et renvoie le dernier élément : $a = 7$, et $L = [6, 2, 9, 4]$. Ensuite L.pop(1) supprime et renvoie l'élément d'indice $1$ : $b = 2$, et $L = [6, 9, 4]$.
+
+**Étape 2 — Exécuter insert et remove.**
+L.insert(0, a) place $7$ en tête : $L = [7, 6, 9, 4]$. Puis L.remove(9) supprime la première occurrence de $9$ : $L = [7, 6, 4]$.
+
+**Étape 3 — Calculer la somme demandée.**
+$$\operatorname{sum}(L) = 7 + 6 + 4 = 17, \qquad a + b + \operatorname{sum}(L) = 7 + 2 + 17 = 26.$$
+
+> **Conclusion.** La valeur demandée est $\boxed{26}$.`,
+    r`**Étape 1 — Comprendre les trois noms.**
+Après M = L, les deux noms désignent la même liste : modifier $M$ modifie $L$. Après N = L[:], $N$ est une copie indépendante de $L$.
+
+**Étape 2 — Suivre les opérations.**
+M.sort() trie la liste partagée par $L$ et $M$ en place : $L = M = [1, 2, 3, 4]$. N.append(0) ajoute $0$ à la copie : $N = [4, 1, 3, 2, 0]$. Enfin L.reverse() renverse $L$ et donc $M$, mais pas $N$ : $L = M = [4, 3, 2, 1]$.
+
+**Étape 3 — Éliminer les distracteurs.**
+B correspondrait à une copie renversée avec $0$ à la fin, D à une copie triée et A à une copie triée avec $0$ en tête. Seule C correspond à $N$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $[4, 1, 3, 2, 0]$ ».`,
+    r`**Étape 1 — Suivre l'alias M = L.**
+$L$ et $M$ désignent la même liste. M.remove(5) supprime la première occurrence de $5$ dans cette liste partagée : $L = M = [2, 1, 5]$. Ensuite L.insert(0, 5) ajoute $5$ en tête : $L = M = [5, 2, 1, 5]$. A est vraie et B est fausse.
+
+**Étape 2 — Suivre la copie N.**
+$N$ a été créée par L.copy() avant les modifications : $N = [2, 5, 1, 5]$. Puis N.extend([3, 2]) ajoute $3$ et $2$ : $N = [2, 5, 1, 5, 3, 2]$.
+
+**Étape 3 — Vérifier les deux dernières affirmations.**
+Dans $N$, la valeur $2$ apparaît aux indices $0$ et $5$, donc N.count(2) = 2 : C est vraie. La liste $N$ contient $6$ éléments et non $4$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La liste L vaut [5, 2, 1, 5] à la fin. » et la proposition C : « N.count(2) vaut 2 à la fin. ».`,
+    r`**Étape 1 — Déplacer $1$ de la tête vers la fin.**
+L.pop(0) retire $1$ (donc $a = 1$) : $L = [2, 3, 4, 5, 6]$. Puis L.append(a) le replace à la fin : $L = [2, 3, 4, 5, 6, 1]$.
+
+**Étape 2 — Déplacer $6$ à l'indice $2$.**
+L.pop(-2) retire l'avant-dernier élément, donc $b = 6$ : $L = [2, 3, 4, 5, 1]$. L.insert(2, b) place $6$ avant l'élément d'indice $2$ : $L = [2, 3, 6, 4, 5, 1]$.
+
+**Étape 3 — Retirer $a$ puis étendre la liste.**
+L.remove(a) supprime le $1$ final : $L = [2, 3, 6, 4, 5]$. Alors $c = L[-1] = 5$ et L.extend([c, a]) ajoute $5$ puis $1$ : $L = [2, 3, 6, 4, 5, 5, 1]$.
+
+**Étape 4 — Calculer la somme.**
+$$\operatorname{sum}(L) = 2 + 3 + 6 + 4 + 5 + 5 + 1 = 26.$$
+
+> **Conclusion.** La somme finale vaut $\boxed{26}$.`,
+    r`**Étape 1 — Extraire la tranche L[-2:].**
+La tranche $L[-2:]$ contient les deux derniers éléments de $L$, soit $x + 4$ et $3x - 1$ :
+$$M = [x + 4, 3x - 1].$$
+
+**Étape 2 — Étendre L puis supprimer l'élément d'indice $1$.**
+La méthode extend ajoute les éléments de $M$ à la fin de $L$ :
+$$L = [x, 2x, x + 4, 3x - 1, x + 4, 3x - 1].$$
+Puis L.pop(1) supprime $2x$ :
+$$L = [x, x + 4, 3x - 1, x + 4, 3x - 1].$$
+
+**Étape 3 — Additionner les termes.**
+$$\operatorname{sum}(L) = x + (x + 4) + (3x - 1) + (x + 4) + (3x - 1).$$
+En regroupant les termes en $x$ et les constantes : $(1 + 1 + 3 + 1 + 3)x + (4 - 1 + 4 - 1) = 9x + 6$.
+
+> **Conclusion.** La somme demandée est $\boxed{9x + 6}$.`,
+    r`**Étape 1 — Analyser l'instruction a = L.sort().**
+La méthode sort() trie la liste en place et renvoie None. Après cette instruction, $L = [1, 3, 5, 8]$ et la variable $a$ vaut None.
+
+**Étape 2 — Exécuter append puis insert.**
+L.append(a) ajoute None à la fin de la liste : $L = [1, 3, 5, 8, \text{None}]$. Puis L.insert(0, 10) place $10$ en tête : $L = [10, 1, 3, 5, 8, \text{None}]$.
+
+**Étape 3 — Lire le dernier élément.**
+Le dernier élément de la liste est celui d'indice $-1$ : c'est la valeur None ajoutée à l'étape précédente, et non un nombre.
+
+> **Conclusion.** La valeur finale de $L[-1]$ est « None ».`,
+    r`**Étape 1 — Utiliser les valeurs renvoyées par pop.**
+La liste de départ est $[6, 3, 8, 1, 5, 2]$. L.pop(1) retire $3$ (donc $a = 3$) : $L = [6, 8, 1, 5, 2]$. L.insert(2, a) replace $3$ à l'indice $2$ : $L = [6, 8, 3, 1, 5, 2]$. Puis L.pop() retire le dernier élément, $b = 2$ : $L = [6, 8, 3, 1, 5]$.
+
+**Étape 2 — Étendre avec la tranche L[-2:].**
+La tranche $L[-2:]$ vaut $[1, 5]$. La méthode extend ajoute ces deux éléments : $L = [6, 8, 3, 1, 5, 1, 5]$.
+
+**Étape 3 — Supprimer $3$ puis renverser.**
+L.remove(3) retire la première occurrence de $3$ : $L = [6, 8, 1, 5, 1, 5]$. L.reverse() renverse la liste en place : $L = [5, 1, 5, 1, 8, 6]$.
+
+**Étape 4 — Calculer index et count.**
+Dans cette liste, $8$ est à l'indice $4$ et $1$ apparaît deux fois : $L.\text{index}(8) + L.\text{count}(1) = 4 + 2 = 6$.
+
+> **Conclusion.** La valeur demandée est $\boxed{6}$.`,
+    r`**Étape 1 — Suivre la copie M et son alias N.**
+$M$ est une copie de $L$ : $M = [3, 8, 1, 8, 5, 2]$. Comme $N = M$, les noms $M$ et $N$ désignent la même liste. M.remove(8) supprime le premier $8$ : $M = N = [3, 1, 8, 5, 2]$. Puis M.append(7) et N.insert(0, 2) donnent $M = N = [2, 3, 1, 8, 5, 2, 7]$.
+
+**Étape 2 — Modifier L avec extend.**
+La liste $L$ est restée égale à $[3, 8, 1, 8, 5, 2]$. La tranche $M[-2:]$ vaut $[2, 7]$, donc L.extend(M[-2:]) donne $L = [3, 8, 1, 8, 5, 2, 2, 7]$.
+
+**Étape 3 — Exécuter pop(3) et éliminer les distracteurs.**
+L.pop(3) supprime l'élément d'indice $3$, qui est le second $8$ : $L = [3, 8, 1, 5, 2, 2, 7]$. A est la liste $M$, B oublie le pop(3) et C suppose que remove(8) a été appliqué à $L$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $[3, 8, 1, 5, 2, 2, 7]$ ».`,
+    r`**Étape 1 — Trier la copie M.**
+$M = L[:]$ est une copie indépendante de $L = [4, 2, 7, 2, 9]$. M.sort() trie $M$ en place : $M = [2, 2, 4, 7, 9]$. La liste $L$ n'est pas modifiée. B est vraie.
+
+**Étape 2 — Suivre l'alias N = L.**
+Les noms $L$ et $N$ désignent la même liste, donc C est fausse. L.append(M[0]) ajoute $2$ à la fin : $L = N = [4, 2, 7, 2, 9, 2]$. Puis N.pop(3) supprime l'élément d'indice $3$, qui vaut $2$ : $L = N = [4, 2, 7, 9, 2]$. A est vraie.
+
+**Étape 3 — Vérifier l'indice de 9.**
+Dans $N = [4, 2, 7, 9, 2]$, la valeur $9$ occupe l'indice $3$, donc N.index(9) = 3 : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La liste L vaut [4, 2, 7, 9, 2] à la fin. », la proposition B : « La liste M vaut [2, 2, 4, 7, 9] à la fin. » et la proposition D : « À la fin, N.index(9) vaut 3. ».`,
+  ],
+  "1re-python-formulaire-s2": [
+    r`**Étape 1 — Comprendre la boucle de compréhension.**
+La fonction range(5) engendre les entiers $0, 1, 2, 3, 4$ : il y a $5$ valeurs, donc la liste aura une longueur de $N + 1 = 5$ pour $N = 4$. Pour chaque valeur de $n$, on calcule $u_n = 3n - 1$.
+
+**Étape 2 — Calculer chaque terme.**
+Pour $n = 0$ : $u_0 = 3 \times 0 - 1 = -1$. Pour $n = 1$ : $u_1 = 2$. Pour $n = 2$ : $u_2 = 5$. Pour $n = 3$ : $u_3 = 8$. Pour $n = 4$ : $u_4 = 11$.
+
+**Étape 3 — Éliminer les autres propositions.**
+La liste obtenue est $[-1, 2, 5, 8, 11]$, ce qui correspond à A. B comporte un terme de trop, car range(5) s'arrête à $4$. C oublie $u_0 = -1$ et commence à $u_1$. D correspond à $3n$ et non à $3n - 1$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $[-1, 2, 5, 8, 11]$ ».`,
+    r`**Étape 1 — Identifier le rôle de la boucle.**
+La liste est initialisée avec $u_0 = 3$. La boucle range(4) effectue $4$ tours et ajoute donc $4$ termes : la liste finale a une longueur de $5$, avec les indices $0$ à $4$.
+
+**Étape 2 — Calculer les termes successifs.**
+À chaque tour, le nouveau terme vaut $2u_k - 1$ si $u_k$ est le dernier terme de la liste. Pour $k = 0$ : $u_1 = 2 \times 3 - 1 = 5$. Pour $k = 1$ : $u_2 = 2 \times 5 - 1 = 9$. Pour $k = 2$ : $u_3 = 2 \times 9 - 1 = 17$. Pour $k = 3$ : $u_4 = 2 \times 17 - 1 = 33$.
+
+**Étape 3 — Vérifier.**
+La liste finale est $[3, 5, 9, 17, 33]$ : son dernier élément est bien $u_4 = 33$.
+
+> **Conclusion.** La valeur de $u_4$ est $\boxed{33}$.`,
+    r`**Étape 1 — Comprendre l'affectation simultanée.**
+L'instruction a, b = b, a + b calcule d'abord les deux valeurs à droite avec les anciennes valeurs, puis les affecte en même temps : le nouveau $a$ est l'ancien $b$, et le nouveau $b$ est l'ancienne somme $a + b$.
+
+**Étape 2 — Dérouler les 5 tours.**
+Départ : $a = 0$, $b = 1$. Tour 1 : $a = 1$, $b = 1$. Tour 2 : $a = 1$, $b = 2$. Tour 3 : $a = 2$, $b = 3$. Tour 4 : $a = 3$, $b = 5$. Tour 5 : $a = 5$, $b = 8$.
+
+**Étape 3 — Conclure et écarter les autres valeurs.**
+Après les $5$ tours, $a = 5$, ce qui correspond à B. La valeur $3$ (A) est celle de $a$ après seulement $4$ tours, $8$ (C) est la valeur de $b$ à la fin et $13$ (D) est la valeur suivante de $b$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $5$ ».`,
+    r`**Étape 1 — Identifier ce que somme S.**
+La variable S est initialisée à $0$. Dans chaque tour, on calcule d'abord le terme suivant avec $u = 3u$, puis on l'ajoute à S. Ainsi, à la fin des $4$ tours, $S = u_1 + u_2 + u_3 + u_4$ (et non $u_0$).
+
+**Étape 2 — Dérouler les calculs.**
+Tour 1 : $u = 3$, $S = 3$. Tour 2 : $u = 9$, $S = 3 + 9 = 12$. Tour 3 : $u = 27$, $S = 12 + 27 = 39$. Tour 4 : $u = 81$, $S = 39 + 81 = 120$.
+
+**Étape 3 — Vérifier par la somme géométrique.**
+On a $u_n = 3^n$, donc $S = 3 + 9 + 27 + 81 = 3 \times \dfrac{1 - 3^4}{1 - 3} = 3 \times \dfrac{1 - 81}{-2} = 3 \times 40 = 120$. Le résultat est cohérent.
+
+> **Conclusion.** La valeur de $S$ à la fin de la boucle est $\boxed{120}$.`,
+    r`**Étape 1 — Comprendre la condition d'arrêt.**
+Tant que $u < 100$, on calcule le terme suivant $u = 2u + 1$ puis on augmente $n$ de $1$. À la sortie, $n$ est le premier indice tel que $u_n \ge 100$.
+
+**Étape 2 — Calculer les termes successifs.**
+$u_0 = 1$, $u_1 = 2 \times 1 + 1 = 3$, $u_2 = 7$, $u_3 = 15$, $u_4 = 31$, $u_5 = 63$, $u_6 = 127$. On constate que $u_5 = 63 < 100$ et $u_6 = 127 \ge 100$.
+
+**Étape 3 — Compter les tours.**
+La boucle s'exécute donc $6$ fois : elle s'arrête dès que $u$ vaut $127$, avec $n = 6$. La formule explicite $u_n = 2^{n+1} - 1$ le confirme : $2^7 - 1 = 127 \ge 100$ alors que $2^6 - 1 = 63 < 100$.
+
+> **Conclusion.** La valeur de $n$ à la sortie de la boucle est $\boxed{6}$.`,
+    r`**Étape 1 — Analyser l'initialisation.**
+Le maximum $m$ est initialisé avec le premier élément $L[0] = 4$ et l'indice $i$ avec $0$. La boucle parcourt ensuite les indices de $1$ à $4$ : chaque élément est comparé au maximum courant.
+
+**Étape 2 — Dérouler le parcours.**
+$k = 1$ : $L[1] = 6 > 4$, donc $m = 6$ et $i = 1$. $k = 2$ : $L[2] = 2 \le 6$, rien ne change. $k = 3$ : $L[3] = 9 > 6$, donc $m = 9$ et $i = 3$. $k = 4$ : $L[4] = 5 \le 9$, rien ne change.
+
+**Étape 3 — Interpréter et écarter les autres indices.**
+À la fin, $m = 9$ et $i = 3$, ce qui correspond à C. L'indice $0$ (A) est l'initialisation, $1$ (B) est l'indice du maximum provisoire $6$, et $4$ (D) est le dernier indice de la liste, qui n'est pas le maximum.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $3$ ».`,
+    r`**Étape 1 — Justifier l'initialisation.**
+La liste est non vide : le maximum existe et appartient à la liste. Pour parcourir la liste une seule fois, on initialise $m$ avec le premier élément $L[0]$ et l'indice à $0$. Une initialisation arbitraire comme $m = 0$ fausserait le résultat sur une liste entièrement négative. L'affirmation A est vraie.
+
+**Étape 2 — Comparer test strict et test large.**
+Avec un test strict $L[k] > m$, on ne remplace $m$ que si l'élément est strictement plus grand : si une valeur égale au maximum réapparaît, l'indice n'est pas modifié, donc on garde la première occurrence. Avec un test large $L[k] \ge m$, on remplace aussi en cas d'égalité, donc on garde la dernière occurrence. B est fausse et C est vraie.
+
+**Étape 3 — Conclure sur le tri.**
+Le parcours compare chaque élément au maximum courant : il examine chaque élément une seule fois, sans aucun tri. D est donc fausse. Les seules affirmations vraies sont A et C.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « On initialise le maximum avec le premier élément de la liste. » et la proposition C : « Avec un test large, on obtient l'indice de la dernière occurrence du maximum. ».`,
+    r`**Étape 1 — Calculer $f(a + kh)$.**
+Ici $a + kh = 1 + 0{,}1k$. Donc
+$$f(a + kh) = (1 + 0{,}1k)^2 = 1 + 0{,}2k + 0{,}01k^2.$$
+Comme $f(a) = f(1) = 1$, on obtient $f(a + kh) - f(a) = 0{,}2k + 0{,}01k^2$.
+
+**Étape 2 — Diviser par $kh$.**
+Le dénominateur vaut $kh = 0{,}1k$, qui est non nul car $k \ge 1$. Ainsi
+$$t_k = \frac{0{,}2k + 0{,}01k^2}{0{,}1k} = \frac{0{,}2k}{0{,}1k} + \frac{0{,}01k^2}{0{,}1k} = 2 + 0{,}1k.$$
+
+**Étape 3 — Vérifier et interpréter.**
+Pour $k = 1$, la formule donne $2{,}1$. Directement : $\dfrac{f(1{,}1) - f(1)}{0{,}1} = \dfrac{1{,}21 - 1}{0{,}1} = 2{,}1$. Quand $h$ tend vers $0$, $t_k$ tend vers $f'(1) = 2$, ce qui est cohérent. La forme réduite est $2 + 0{,}1k$.
+
+> **Conclusion.** L'expression demandée est $\boxed{2+0.1k}$.`,
+    r`**Étape 1 — Comprendre les deux cas.**
+Tant que $u \ne 1$, on teste la parité : si $u$ est pair, on le remplace par $u // 2$ (division euclidienne par $2$) ; s'il est impair, on le remplace par $3u + 1$. Chaque transformation augmente $n$ de $1$.
+
+**Étape 2 — Dérouler les itérations.**
+$u_0 = 6 \to 3$ (tour 1), $3 \to 10$ (tour 2), $10 \to 5$ (tour 3), $5 \to 16$ (tour 4), $16 \to 8$ (tour 5), $8 \to 4$ (tour 6), $4 \to 2$ (tour 7), $2 \to 1$ (tour 8). La suite atteint $1$ après $8$ transformations.
+
+**Étape 3 — Vérifier l'arrêt.**
+Quand $u = 1$, la condition $u \ne 1$ est fausse : la boucle s'arrête et $n = 8$. Le maximum atteint est $16$, mais on ne le demande pas ici.
+
+> **Conclusion.** La valeur de $n$ à la sortie est $\boxed{8}$.`,
+    r`**Étape 1 — Comprendre la boucle.**
+La variable $P$ est initialisée à $1$. La boucle range(2, n + 1) parcourt les entiers de $2$ à $n$ inclus et multiplie $P$ par chacun d'eux : à la fin, $P = n!$.
+
+**Étape 2 — Calculer les factorielles successives.**
+$5! = 120$, $6! = 6 \times 120 = 720$, $7! = 7 \times 720 = 5040$. On a donc $P = 720 \le 1000$ pour $n = 6$, puis $P = 5040 > 1000$ pour $n = 7$.
+
+**Étape 3 — Conclure.**
+La suite $n!$ est croissante pour $n \ge 2$, donc toutes les valeurs supérieures à $6$ donnent $P > 1000$ et la plus petite est $n = 7$.
+
+> **Conclusion.** La plus petite valeur de $n$ est $\boxed{7}$.`,
+    r`**Étape 1 — Établir l'inégalité sur la largeur.**
+Après $n$ itérations de dichotomie, la largeur de l'intervalle est $\dfrac{b - a}{2^n} = \dfrac{1}{2^n}$. On veut
+$$\frac{1}{2^n} \le 10^{-2}, \quad \text{soit} \quad 2^n \ge 100.$$
+
+**Étape 2 — Encadrer 100 par des puissances de 2.**
+On a $2^6 = 64$ et $2^7 = 128$. Comme $64 < 100 \le 128$, l'entier $n$ doit vérifier $n \ge 7$. En passant au logarithme : $n \ge \left\lceil \log_2(100) \right\rceil = 7$.
+
+**Étape 3 — Vérifier.**
+Pour $n = 6$, la largeur vaut $\dfrac{1}{64} = 0{,}015625 > 0{,}01$ : ce n'est pas assez précis. Pour $n = 7$, elle vaut $\dfrac{1}{128} = 0{,}0078125 \le 0{,}01$. Le minimum est donc $7$.
+
+> **Conclusion.** Le nombre minimal d'itérations est $\boxed{7}$.`,
+    r`**Étape 1 — Rappeler la formule de Newton.**
+Pour une racine simple $r$, on a $f(r) = 0$ et $f'(r) \ne 0$. Au voisinage de $r$, $x_n$ reste proche de $r$ et $f'(x_n) \ne 0$, donc la suite est bien définie et converge vers $r$.
+
+**Étape 2 — Étudier l'erreur.**
+En notant $e_n = x_n - r$ et en développant $f$ au voisinage de $r$, on obtient une relation de la forme $e_{n+1} = C e_n^2$ avec $C = \dfrac{f''(r)}{2f'(r)}$. L'erreur à l'étape suivante est donc proportionnelle au carré de l'erreur courante.
+
+**Étape 3 — Conclure sur la vitesse.**
+Quand $e_n$ devient petit, $e_n^2$ devient beaucoup plus petit que $e_n$ : le nombre de décimales exactes double à chaque itération, ce qui caractérise une convergence quadratique (et non linéaire). On parle de convergence quadratique locale, car ce comportement n'est garanti que près de $r$.
+
+> **Conclusion.** La convergence de la méthode de Newton est dite « quadratique ».`,
+    r`**Étape 1 — Évaluer le coût du parcours (A).**
+Rechercher le maximum d'une liste non triée se fait en un seul parcours : on compare chaque élément au maximum courant. Pour $n = 1000$, il y a environ $1000$ comparaisons, donc un coût linéaire $O(n)$. A est vraie.
+
+**Étape 2 — Évaluer le coût de la dichotomie (B).**
+La largeur finale vaut $\dfrac{1}{2^n}$. Il faut $\dfrac{1}{2^n} \le 10^{-6}$, donc $2^n \ge 10^6$. Or $2^{19} = 524288 < 10^6$ et $2^{20} = 1048576 \ge 10^6$ : il faut au moins $20$ itérations. Cela correspond à $O(\log_2(1/\varepsilon))$. B est vraie.
+
+**Étape 3 — Réfuter C et D.**
+La convergence quadratique de Newton n'est que locale, près d'une racine simple où $f'(r) \ne 0$ : aucun résultat ne garantit la convergence pour tout $x_0$, donc C est fausse. Un parcours examine chaque élément une seule fois, sans étudier les paires : son coût est $O(n)$ et non $O(2^n)$, donc D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour une liste de longueur $n = 1000$, le parcours qui cherche le maximum effectue environ $1000$ comparaisons, soit un coût $O(n)$. » et la proposition B : « Pour $\varepsilon = 10^{-6}$ et un intervalle de largeur $1$, la dichotomie nécessite au moins $20$ itérations, ce qui est cohérent avec $O(\log_2(1/\varepsilon))$. ».`,
+    r`**Étape 1 — Repérer l'initialisation.**
+Le maximum $m$ est initialisé à $0$ au lieu du premier élément de la liste. Or tous les éléments de $L$ sont négatifs : $-5$, $-2$ et $-8$ sont strictement inférieurs à $0$.
+
+**Étape 2 — Dérouler la boucle.**
+Pour $x = -5$ : $-5 > 0$ est faux, $m$ reste $0$. Pour $x = -2$ : $-2 > 0$ est faux, $m$ reste $0$. Pour $x = -8$ : $-8 > 0$ est faux, $m$ reste $0$. La condition n'est jamais remplie.
+
+**Étape 3 — Interpréter et écarter les autres valeurs.**
+À la fin, $m = 0$, ce qui correspond à D. La valeur $-2$ (A) est le vrai maximum de la liste, $-8$ (B) est le minimum et $-5$ (C) est le premier élément : aucun de ces trois nombres n'est affecté à $m$. Pour corriger l'algorithme, il faudrait initialiser $m$ avec $L[0] = -5$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0$ ».`,
+    r`**Étape 1 — Premier tour.**
+On a $b - a = 1 > 0{,}1$. Le milieu est $m = 1{,}5$ et $f(1{,}5) = 1{,}5^3 - 1{,}5 - 1 = 0{,}875$. Comme $f(1) \times f(1{,}5) = -0{,}875 \le 0$, la racine est dans $[1\,;\,1{,}5]$ : on pose $b = 1{,}5$.
+
+**Étape 2 — Deuxième et troisième tours.**
+$m = 1{,}25$ et $f(1{,}25) = -0{,}296875$. Alors $f(a)f(m) > 0$, donc $a = 1{,}25$. L'intervalle devient $[1{,}25\,;\,1{,}5]$. Ensuite $m = 1{,}375$ et $f(1{,}375) = 0{,}224609375 > 0$. Comme $f(1{,}25) < 0$, le produit est négatif : on pose $b = 1{,}375$.
+
+**Étape 3 — Quatrième tour et arrêt.**
+L'intervalle est $[1{,}25\,;\,1{,}375]$, de largeur $0{,}125 > 0{,}1$. Alors $m = 1{,}3125$ et $f(1{,}3125) \approx -0{,}0515 < 0$. Le produit $f(1{,}25)f(1{,}3125)$ est positif, donc $a = 1{,}3125$. La largeur vaut alors $1{,}375 - 1{,}3125 = 0{,}0625 \le 0{,}1$ : la boucle s'arrête avec $b = 1{,}375$.
+
+> **Conclusion.** La valeur de $b$ à la sortie est $\boxed{1.375}$.`,
+    r`**Étape 1 — Développer $f(a + kh)$.**
+On a $a + kh = 1 + 0{,}1k$, donc
+$$(1 + 0{,}1k)^3 = 1 + 3 \times 0{,}1k + 3 \times (0{,}1k)^2 + (0{,}1k)^3 = 1 + 0{,}3k + 0{,}03k^2 + 0{,}001k^3.$$
+Comme $f(a) = 1^3 = 1$, la différence vaut $0{,}3k + 0{,}03k^2 + 0{,}001k^3$.
+
+**Étape 2 — Diviser par $kh$.**
+Le dénominateur est $kh = 0{,}1k \ne 0$. En divisant chaque terme par $0{,}1k$ :
+$$t_k = \frac{0{,}3k}{0{,}1k} + \frac{0{,}03k^2}{0{,}1k} + \frac{0{,}001k^3}{0{,}1k} = 3 + 0{,}3k + 0{,}01k^2.$$
+
+**Étape 3 — Vérifier.**
+Pour $k = 1$, la formule donne $3 + 0{,}3 + 0{,}01 = 3{,}31$. Directement : $\dfrac{f(1{,}1) - f(1)}{0{,}1} = \dfrac{1{,}331 - 1}{0{,}1} = 3{,}31$. Quand $h$ tend vers $0$, $t_k$ tend vers $f'(1) = 3$.
+
+> **Conclusion.** L'expression demandée est $\boxed{3+0.3k+0.01k^2}$.`,
+    r`**Étape 1 — Première et deuxième itérations.**
+Pour $x_0 = 2$, $|f(2)| = 2 > 10^{-6}$. Première itération : $x_1 = 2 - \dfrac{2}{4} = \dfrac{3}{2}$, et $f(x_1) = \dfrac{9}{4} - 2 = \dfrac{1}{4}$. Deuxième itération : $x_2 = \dfrac{3}{2} - \dfrac{1/4}{3} = \dfrac{3}{2} - \dfrac{1}{12} = \dfrac{17}{12}$, et $f(x_2) = \dfrac{289}{144} - 2 = \dfrac{1}{144} \approx 6{,}94 \times 10^{-3}$.
+
+**Étape 2 — Troisième et quatrième itérations.**
+$x_3 = \dfrac{17}{12} - \dfrac{1/144}{17/6} = \dfrac{17}{12} - \dfrac{1}{408} = \dfrac{577}{408}$. Alors $f(x_3) = \dfrac{577^2 - 2 \times 408^2}{408^2} = \dfrac{1}{166464} \approx 6{,}01 \times 10^{-6} > 10^{-6}$. Quatrième itération : $x_4 = \dfrac{577}{408} - \dfrac{1/166464}{577/204} = \dfrac{577}{408} - \dfrac{1}{470832} = \dfrac{665857}{470832}$, et $f(x_4) = \dfrac{1}{470832^2} \approx 4{,}51 \times 10^{-12} \le 10^{-6}$.
+
+**Étape 3 — Compter les itérations.**
+Les valeurs de $|f(x_n)|$ pour $n = 0, 1, 2, 3$ sont toutes strictement supérieures à $10^{-6}$. La condition devient fausse pour la première fois après la quatrième modification : la boucle s'arrête avec $n = 4$.
+
+> **Conclusion.** La valeur de $n$ à la sortie est $\boxed{4}$.`,
+    r`**Étape 1 — Simplifier l'itération de Newton.**
+Ici $f'(x) = 2x$, donc pour $x_n \ne 0$ :
+$$x_{n+1} = x_n - \frac{x_n^2 - 2}{2x_n} = \frac{2x_n^2 - x_n^2 + 2}{2x_n} = \frac{x_n^2 + 2}{2x_n} = \frac{x_n}{2} + \frac{1}{x_n}.$$
+Comme $x_0 = 2 > 0$, tous les termes restent strictement positifs.
+
+**Étape 2 — Établir la relation sur l'erreur (B).**
+En posant $r = \sqrt{2}$, on a $r^2 = 2$ et
+$$x_{n+1} - r = \frac{x_n^2 + 2 - 2rx_n}{2x_n} = \frac{x_n^2 - 2rx_n + r^2}{2x_n} = \frac{(x_n - r)^2}{2x_n}.$$
+L'affirmation B est vraie.
+
+**Étape 3 — En déduire la positivité (A) et réfuter C, D.**
+Le quotient $\dfrac{(x_n - r)^2}{2x_n}$ est positif ou nul, donc $x_{n+1} \ge r$, avec égalité seulement si $x_n = r$. Partant de $x_0 = 2 > r$, on obtient $x_n > r$ pour tout $n$ : A est vraie. La relation $e_{n+1} = \dfrac{e_n^2}{2x_n}$ montre que l'erreur est du second degré : la convergence est quadratique, pas linéaire, donc C est fausse. Enfin $f(\sqrt{2}) = 0$ et $\lvert f(x_n) \rvert \to 0$, donc le test d'arrêt est atteint : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout entier $n$, $x_n > \sqrt{2}$. » et la proposition B : « $x_{n+1} - \sqrt{2} = \dfrac{(x_n - \sqrt{2})^2}{2x_n}$. ».`,
+    r`**Étape 1 — Calculer l'itération de Newton.**
+On a $f(x) = x^3$ et $f'(x) = 3x^2$. Pour $x_n \ne 0$ :
+$$x_{n+1} = x_n - \frac{x_n^3}{3x_n^2} = x_n - \frac{x_n}{3} = \frac{2}{3}x_n.$$
+Comme $x_0 = 1 \ne 0$, la suite est bien définie et $x_n = \left(\dfrac{2}{3}\right)^n$.
+
+**Étape 2 — Déterminer la vitesse de convergence.**
+La suite tend vers $0$ car $0 < \dfrac{2}{3} < 1$. Pour l'erreur $e_n = x_n - 0 = x_n$, on a
+$$\frac{\lvert e_{n+1} \rvert}{\lvert e_n \rvert} = \frac{2}{3}.$$
+Ce rapport est une constante strictement positive et inférieure à $1$ : la convergence est linéaire (géométrique), pas quadratique.
+
+**Étape 3 — Expliquer l'échec de la convergence quadratique.**
+La racine $r = 0$ n'est pas simple : $f'(0) = 0$. L'hypothèse $f'(r) \ne 0$ du théorème de convergence quadratique n'est donc pas vérifiée, et on ne peut pas conclure à une convergence quadratique.
+
+> **Conclusion.** La convergence n'est pas quadratique : la réponse est « non ».`,
+    r`**Étape 1 — Vérifier la formule explicite (A).**
+Pour $n = 0$, $3 + 2^{1} = 5 = u_0$. Si $u_n = 3 + 2^{1-n}$, alors
+$$u_{n+1} = \frac{3 + 2^{1-n} + 3}{2} = 3 + 2^{-n} = 3 + 2^{1-(n+1)}.$$
+La formule est donc vraie pour tout $n \ge 0$ : A est vraie.
+
+**Étape 2 — Dérouler la boucle.**
+Départ : $u = 5$, $n = 0$, et $u - 3 = 2 > 0{,}1$. Tour 1 : $u = 4$, $n = 1$. Tour 2 : $u = 3{,}5$, $n = 2$. Tour 3 : $u = 3{,}25$, $n = 3$. Tour 4 : $u = 3{,}125$, $n = 4$. Ici $u - 3 = 0{,}125 > 0{,}1$, donc un cinquième tour a lieu : $u = 3{,}0625$, $n = 5$. Alors $u - 3 = 0{,}0625 \le 0{,}1$ et la boucle s'arrête.
+
+**Étape 3 — Conclure sur B, C, D.**
+À la sortie, $n = 5$ et non $4$ : B est fausse. En revanche $u = 3{,}0625$ : C est vraie. La condition de poursuite est $u - 3 > 0{,}1$, donc l'arrêt se produit exactement lorsque $u - 3 \le 0{,}1$ : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $u_n = 3 + 2^{1-n}$ pour tout entier $n \ge 0$. », la proposition C : « À la sortie de la boucle, on a $u = 3.0625$. » et la proposition D : « La boucle s'arrête dès que $u - 3 \le 0.1$. ».`,
   ],
 };

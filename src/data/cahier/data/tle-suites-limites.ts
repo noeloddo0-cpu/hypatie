@@ -642,6 +642,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Théorème des gendarmes`, prompt: r`Pour tout entier $n\ge1$, on a $2-\frac1n\le u_n\le2+\frac1n$. Que vaut la limite de $(u_n)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 6 },
     { title: r`Règles de limite et hypothèses`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`Si $u_n$ tend vers $L$ et si $u_n\le3$ pour tout $n$, alors $L\le3$.`, r`L'équation $L=f(L)$ suffit à prouver que la suite définie par $u_{n+1}=f(u_n)$ converge.`, r`Une suite croissante et non majorée diverge vers $+\infty$.`, r`Si $a_n\le u_n\le b_n$ avec $a_n\to0$ et $b_n\to1$, alors $(u_n)$ converge.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
   ],
+  "tle-suites-limites-methodes-s0": [
+    { title: r`Limite d'une suite polynomiale de degré 3`, prompt: r`Déterminer la limite de la suite $(u_n)$ définie pour tout $n \ge 0$ par $u_n = -2n^3 + 4n^2 + 1$.`, type: "qcm", options: [r`$+\infty$`, r`$-2$`, r`$-\infty$`, r`$0$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Limite d'une fraction rationnelle de même degré`, prompt: r`Déterminer la limite de la suite $(u_n)$ définie pour tout $n \ge 1$ par $u_n = \dfrac{5n^2 - 3n + 1}{2n^2 + n - 4}$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 1 },
+    { title: r`Limite nulle d'un quotient de degrés différents`, prompt: r`Déterminer la limite de la suite $(u_n)$ définie pour tout $n \ge 2$ par $u_n = \dfrac{4n + 3}{n^2 - 1}$.`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 1 },
+    { title: r`Limite infinie d'un quotient de polynômes`, prompt: r`Déterminer la limite de la suite $(u_n)$ définie pour tout $n \ge 1$ par $u_n = \dfrac{2n^3 + 1}{n^2 + n}$.`, type: "qcm", options: [r`$0$`, r`$+\infty$`, r`$2$`, r`$-\infty$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Quatre suites, limite nulle`, prompt: r`Parmi les suites suivantes, lesquelles ont pour limite $0$ lorsque $n$ tend vers $+\infty$ ?`, type: "multi", options: [r`$u_n = \dfrac{3n+1}{n^2+2}$`, r`$v_n = \dfrac{2n+1}{3n+5}$`, r`$t_n = \dfrac{n^3}{n^2+1}$`, r`$w_n = \dfrac{n^2+1}{n^3+2}$`], answer: { type: "multi", correct: [0, 3] }, difficulty: 2 },
+    { title: r`Quotient de polynômes de degré 3`, prompt: r`Déterminer la limite de la suite $(u_n)$ définie pour tout $n \ge 1$ par $u_n = \dfrac{2n^3 - n}{4n^3 + 3n^2 - 1}$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 2 },
+    { title: r`Limite d'un quotient avec numérateur de degré supérieur`, prompt: r`Déterminer la limite de la suite $(u_n)$ définie pour tout $n \ge 1$ par $u_n = \dfrac{3n^2 - n}{2 - 5n}$.`, type: "qcm", options: [r`$+\infty$`, r`$0$`, r`$-\dfrac{3}{5}$`, r`$-\infty$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Vrai ou faux sur une limite de quotient`, prompt: r`Vrai ou faux : la suite $(u_n)$ définie pour tout $n \ge 1$ par $u_n = \dfrac{4n^2 - n}{2n^2 + 5}$ admet pour limite $2$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Limite d'une différence de puissances`, prompt: r`Déterminer la limite de la suite $(u_n)$ définie pour tout $n \ge 0$ par $u_n = 3^n - 2 \times 5^n$.`, type: "qcm", options: [r`$-\infty$`, r`$+\infty$`, r`$0$`, r`$-2$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Limite d'un quotient avec racine carrée`, prompt: r`Déterminer la limite de la suite $(u_n)$ définie pour tout $n \ge 1$ par $u_n = \dfrac{3n + 2}{\sqrt{4n^2 + 1}}$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 3 },
+    { title: r`Suites à limite finie`, prompt: r`Parmi les suites suivantes, lesquelles ont une limite finie lorsque $n$ tend vers $+\infty$ ?`, type: "multi", options: [r`$u_n = \dfrac{n^3+2}{3n^2-1}$`, r`$v_n = \dfrac{5n^2-2n}{4n^2+7}$`, r`$w_n = \dfrac{n^4+1}{n^3+n}$`, r`$t_n = \dfrac{2n^2+1}{n^3+5}$`], answer: { type: "multi", correct: [1, 3] }, difficulty: 3 },
+    { title: r`Limite d'un quotient mêlant puissances`, prompt: r`Déterminer la limite de la suite $(u_n)$ définie pour tout $n \ge 0$ par $u_n = \dfrac{(-2)^n + 3^n}{3^n}$.`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 3 },
+    { title: r`Paramètre pour imposer une limite`, prompt: r`Soit $m$ un réel et $(u_n)$ la suite définie pour tout $n \ge 1$ par $u_n = \dfrac{(m-1)n^2 + 3n + 2}{2n^2 - n + 1}$. Déterminer la valeur de $m$ pour laquelle $\lim_{n\to+\infty} u_n = 3$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 4 },
+    { title: r`Analyse d'une suite rationnelle`, prompt: r`Soit $(u_n)$ définie pour tout $n \ge 1$ par $u_n = \dfrac{2n^2 - 3n + 1}{n^2 + n}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\lim_{n\to+\infty} u_n = 0$`, r`Pour tout $n \ge 1$, $u_n = \dfrac{2 - \frac{3}{n} + \frac{1}{n^2}}{1 + \frac{1}{n}}$.`, r`Pour tout $n \ge 1$, $u_n \ge 2$.`, r`$\lim_{n\to+\infty} u_n = 2$.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 4 },
+    { title: r`Écrire le quotient comme une somme`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n \ge 0$ par $u_n = \dfrac{3n+5}{n+1}$. Montrer que $u_n = 3 + \dfrac{2}{n+1}$, puis donner l'expression de $u_n - 3$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "2/(n+1)", variable: "n" }, difficulty: 4 },
+    { title: r`Quotient de puissances de 3 et de 2`, prompt: r`Déterminer la limite de la suite $(u_n)$ définie pour tout $n \ge 1$ par $u_n = \dfrac{3^{n+1} + 2^n}{3^n - 2^n}$.`, type: "qcm", options: [r`$1$`, r`$3$`, r`$+\infty$`, r`$0$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Paramètre sous une racine carrée`, prompt: r`Soit $a$ un réel. Pour tout $n \ge 1$, on pose $u_n = \dfrac{\sqrt{a n^2 + 3n + 1}}{2n - 1}$. Déterminer la valeur de $a$ pour laquelle $\lim_{n\to+\infty} u_n = 1$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Simplifier une racine avant la limite`, prompt: r`Pour tout $n \ge 1$, on pose $u_n = \dfrac{\sqrt{9n^2 + 6n + 1}}{2n + 1}$. Simplifier l'écriture de $u_n$ sous la forme d'un quotient de deux polynômes en $n$, sans racine carrée.`, type: "expression", answer: { type: "expression", expected: "(3*n+1)/(2*n+1)", variable: "n" }, difficulty: 5 },
+    { title: r`Synthèse : deux paramètres et deux conditions`, prompt: r`On considère la suite $(u_n)$ définie pour tout $n \ge 1$ par $u_n = \dfrac{a n^2 + 3n + b}{n^2 + n + 1}$, où $a$ et $b$ sont deux réels. On sait que $\lim_{n\to+\infty} u_n = 2$ et que $u_1 = 1$. Quelle est la valeur de $b$ ?`, type: "qcm", options: [r`$-2$`, r`$-1$`, r`$0$`, r`$2$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Synthèse : paramètre dans un quotient de puissances`, prompt: r`Soit $a$ un réel. Pour tout $n \ge 0$, on pose $u_n = \dfrac{2^n + a \times 3^n}{2 \times 3^n - 2^n}$. Déterminer la valeur de $a$ pour que $\lim_{n\to+\infty} u_n = -3$.`, type: "numeric", answer: { type: "numeric", value: -6 }, difficulty: 6 },
+  ],
   "tle-suites-limites-p10-s0": [
     { title: r`Négation de la convergence vers L`, prompt: r`Soient $(u_n)$ une suite réelle et $L$ un réel. La négation de « $\lim u_n=L$ » est :`, type: "qcm", options: [r`$\exists\varepsilon>0,\ \forall N\in\mathbb{N},\ \exists n\ge N,\ \lvert u_n-L\rvert\ge\varepsilon$`, r`$\forall\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\ \lvert u_n-L\rvert\ge\varepsilon$`, r`$\exists\varepsilon>0,\ \exists N\in\mathbb{N},\ \forall n\ge N,\ \lvert u_n-L\rvert\ge\varepsilon$`, r`$\forall\varepsilon>0,\ \forall N\in\mathbb{N},\ \exists n\ge N,\ \lvert u_n-L\rvert<\varepsilon$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Rang à partir duquel la suite est proche de 0`, prompt: r`Soit $(u_n)$ la suite définie pour tout entier $n\ge 1$ par $u_n=\frac1n$. Quel est le plus petit entier $N$ tel que, pour tout $n\ge N$, $\lvert u_n\rvert<0{,}01$ ?`, type: "numeric", answer: { type: "numeric", value: 101 }, difficulty: 1 },
@@ -7526,6 +7548,192 @@ L'équation $L=f(L)$ ne donne un candidat limite que si l'on a déjà prouvé qu
 Si une suite est croissante et non majorée, elle ne peut pas converger vers une limite finie (sinon elle serait majorée par cette limite), donc elle tend vers $+\infty$ : C est vraie. Enfin, pour le théorème des gendarmes, les deux bornes doivent avoir la même limite : avec $a_n\to0$ et $b_n\to1$, on ne peut rien conclure. Par exemple $u_n=\frac{1+(-1)^n}{2}$ vérifie $0\le u_n\le1$ et oscille entre $0$ et $1$. La proposition D est fausse.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Si $u_n$ tend vers $L$ et si $u_n\le3$ pour tout $n$, alors $L\le3$. » et la proposition C : « Une suite croissante et non majorée diverge vers $+\infty$. ».`,
+  ],
+  "tle-suites-limites-methodes-s0": [
+    r`**Étape 1 — Factoriser par le terme de plus haut degré.**
+Pour $n \ge 1$, on met $n^3$ en facteur :
+$$u_n = n^3\left(-2 + \frac{4}{n} + \frac{1}{n^3}\right).$$
+**Étape 2 — Déterminer la limite de chaque facteur.**
+On sait que $\lim_{n\to+\infty} \frac{1}{n} = 0$ et $\lim_{n\to+\infty} \frac{1}{n^3} = 0$, donc la parenthèse tend vers $-2$. Comme $\lim_{n\to+\infty} n^3 = +\infty$, la règle du produit donne $\lim_{n\to+\infty} u_n = -\infty$.
+**Étape 3 — Écarter les autres propositions.**
+B confond la limite avec le coefficient dominant $-2$ ; D oublie que $n^3$ tend vers $+\infty$ ; A se trompe sur le signe du produit. Seule C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $-\infty$ ».`,
+    r`**Étape 1 — Factoriser numérateur et dénominateur par $n^2$.**
+Pour $n \ge 1$ :
+$$u_n = \frac{n^2\left(5 - \frac{3}{n} + \frac{1}{n^2}\right)}{n^2\left(2 + \frac{1}{n} - \frac{4}{n^2}\right)} = \frac{5 - \frac{3}{n} + \frac{1}{n^2}}{2 + \frac{1}{n} - \frac{4}{n^2}}.$$
+**Étape 2 — Faire tendre $n$ vers $+\infty$.**
+Les quotients $\frac{3}{n}$, $\frac{1}{n^2}$, $\frac{1}{n}$ et $\frac{4}{n^2}$ tendent vers $0$. Le numérateur tend donc vers $5$ et le dénominateur vers $2$, d'où $\lim_{n\to+\infty} u_n = \frac{5}{2} = 2.5$.
+**Étape 3 — Interpréter.**
+Les deux polynômes ont le même degré $2$ : la limite est le rapport des coefficients dominants, ce qui confirme le résultat.
+
+> **Conclusion.** La limite de la suite est $\boxed{2.5}$.`,
+    r`**Étape 1 — Mettre en évidence le terme dominant.**
+Pour $n \ge 2$, factorisons par $n$ au numérateur et par $n^2$ au dénominateur :
+$$u_n = \frac{n\left(4 + \frac{3}{n}\right)}{n^2\left(1 - \frac{1}{n^2}\right)} = \frac{1}{n} \times \frac{4 + \frac{3}{n}}{1 - \frac{1}{n^2}}.$$
+**Étape 2 — Calculer la limite.**
+On a $\frac{3}{n} \to 0$, $\frac{1}{n^2} \to 0$ et $\frac{1}{n} \to 0$, donc le second quotient tend vers $4$ et $u_n$ tend vers $0 \times 4 = 0$.
+**Étape 3 — Vérifier avec les degrés.**
+Le numérateur est de degré $1$ et le dénominateur de degré $2$. Comme $1 < 2$, la limite est bien $0$.
+
+> **Conclusion.** La limite de la suite est « 0 ».`,
+    r`**Étape 1 — Factoriser par les termes dominants.**
+Pour $n \ge 1$ :
+$$u_n = \frac{n^3\left(2 + \frac{1}{n^3}\right)}{n^2\left(1 + \frac{1}{n}\right)} = n \times \frac{2 + \frac{1}{n^3}}{1 + \frac{1}{n}}.$$
+**Étape 2 — Déterminer la limite.**
+Comme $\frac{1}{n^3} \to 0$ et $\frac{1}{n} \to 0$, le quotient tend vers $\frac{2}{1} = 2$. Or $n \to +\infty$, donc $u_n \to +\infty$.
+**Étape 3 — Écarter les autres propositions.**
+A correspondrait à un numérateur de degré inférieur ou égal ; C est le rapport des coefficients dominants alors que le degré du numérateur dépasse celui du dénominateur ; D se trompe sur le signe. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $+\infty$ ».`,
+    r`**Étape 1 — Comparer les degrés pour $u_n$.**
+Pour $u_n = \frac{3n+1}{n^2+2}$, le numérateur est de degré $1$ et le dénominateur de degré $2$. Comme $1 < 2$, on a $\lim_{n\to+\infty} u_n = 0$ : la proposition A est vraie.
+**Étape 2 — Étudier $v_n$ et $t_n$.**
+Pour $v_n = \frac{2n+1}{3n+5}$, les degrés sont égaux : la limite vaut $\frac{2}{3}$, donc B est fausse. Pour $t_n = \frac{n^3}{n^2+1}$, le degré $3$ dépasse le degré $2$ et les coefficients dominants sont positifs : la limite est $+\infty$, donc C est fausse.
+**Étape 3 — Conclure pour $w_n$.**
+Pour $w_n = \frac{n^2+1}{n^3+2}$, le degré $2$ est inférieur au degré $3$, donc $\lim_{n\to+\infty} w_n = 0$ : la proposition D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $u_n = \dfrac{3n+1}{n^2+2}$ » et la proposition D : « $w_n = \dfrac{n^2+1}{n^3+2}$ ».`,
+    r`**Étape 1 — Factoriser par $n^3$.**
+Pour $n \ge 1$ :
+$$u_n = \frac{n^3\left(2 - \frac{1}{n^2}\right)}{n^3\left(4 + \frac{3}{n} - \frac{1}{n^3}\right)} = \frac{2 - \frac{1}{n^2}}{4 + \frac{3}{n} - \frac{1}{n^3}}.$$
+**Étape 2 — Passer à la limite.**
+Les termes en $\frac{1}{n}$, $\frac{1}{n^2}$ et $\frac{1}{n^3}$ tendent vers $0$. Le numérateur tend vers $2$ et le dénominateur vers $4$, donc
+$$\lim_{n\to+\infty} u_n = \frac{2}{4} = \frac{1}{2} = 0.5.$$
+**Étape 3 — Vérifier.**
+Les deux polynômes sont de degré $3$ : la limite est le rapport des coefficients dominants $\frac{2}{4}$, ce qui confirme le calcul.
+
+> **Conclusion.** La limite de la suite est $\boxed{0.5}$.`,
+    r`**Étape 1 — Mettre en évidence les termes dominants.**
+Pour $n \ge 1$ :
+$$u_n = \frac{n^2\left(3 - \frac{1}{n}\right)}{n\left(\frac{2}{n} - 5\right)} = n \times \frac{3 - \frac{1}{n}}{\frac{2}{n} - 5}.$$
+**Étape 2 — Déterminer la limite.**
+On a $\frac{1}{n} \to 0$ et $\frac{2}{n} \to 0$, donc le quotient tend vers $\frac{3}{-5} = -\frac{3}{5}$, qui est négatif. Comme $n \to +\infty$, leur produit tend vers $-\infty$.
+**Étape 3 — Écarter les autres propositions.**
+A se trompe sur le signe ; B correspondrait à un numérateur de degré inférieur ; C est la limite du quotient des coefficients dominants, qui ne s'applique pas ici car les degrés diffèrent. Seule D est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\infty$ ».`,
+    r`**Étape 1 — Factoriser par $n^2$.**
+Pour $n \ge 1$ :
+$$u_n = \frac{n^2\left(4 - \frac{1}{n}\right)}{n^2\left(2 + \frac{5}{n^2}\right)} = \frac{4 - \frac{1}{n}}{2 + \frac{5}{n^2}}.$$
+**Étape 2 — Calculer la limite.**
+Comme $\frac{1}{n} \to 0$ et $\frac{5}{n^2} \to 0$, le numérateur tend vers $4$ et le dénominateur vers $2$. Ainsi $\lim_{n\to+\infty} u_n = \frac{4}{2} = 2$.
+**Étape 3 — Conclure sur l'affirmation.**
+La limite est bien égale à $2$ : l'affirmation proposée est donc vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Factoriser par le terme dominant $5^n$.**
+Pour $n \ge 0$ :
+$$u_n = 5^n\left(\left(\frac{3}{5}\right)^n - 2\right).$$
+**Étape 2 — Déterminer la limite.**
+Comme $0 < \frac{3}{5} < 1$, on a $\lim_{n\to+\infty}\left(\frac{3}{5}\right)^n = 0$. La parenthèse tend donc vers $-2$. Comme $5^n \to +\infty$, le produit tend vers $-\infty$.
+**Étape 3 — Écarter les autres propositions.**
+B se trompe sur le signe ; C confond la limite avec celle de $\left(\frac{3}{5}\right)^n$ ; D oublie que le facteur $5^n$ tend vers $+\infty$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\infty$ ».`,
+    r`**Étape 1 — Factoriser sous la racine par $n^2$.**
+Pour $n \ge 1$, on a $n > 0$, donc $\sqrt{n^2} = n$ et :
+$$\sqrt{4n^2+1} = n\sqrt{4 + \frac{1}{n^2}}.$$
+**Étape 2 — Mettre $n$ en facteur au numérateur.**
+$$u_n = \frac{n\left(3 + \frac{2}{n}\right)}{n\sqrt{4 + \frac{1}{n^2}}} = \frac{3 + \frac{2}{n}}{\sqrt{4 + \frac{1}{n^2}}}.$$
+**Étape 3 — Calculer la limite.**
+Comme $\frac{2}{n} \to 0$ et $\frac{1}{n^2} \to 0$, le numérateur tend vers $3$ et le dénominateur vers $\sqrt{4} = 2$. On obtient $\lim_{n\to+\infty} u_n = \frac{3}{2} = 1.5$.
+
+> **Conclusion.** La limite de la suite est $\boxed{1.5}$.`,
+    r`**Étape 1 — Comparer les degrés de $u_n$ et $v_n$.**
+Pour $u_n = \frac{n^3+2}{3n^2-1}$, le numérateur est de degré $3$ et le dénominateur de degré $2$, donc $\lim_{n\to+\infty} u_n = +\infty$ : la proposition A est fausse. Pour $v_n = \frac{5n^2-2n}{4n^2+7}$, les degrés sont égaux et la limite vaut $\frac{5}{4}$, qui est finie : la proposition B est vraie.
+**Étape 2 — Étudier $w_n$.**
+Pour $w_n = \frac{n^4+1}{n^3+n}$, le degré $4$ dépasse le degré $3$ et les coefficients dominants sont positifs, donc $\lim_{n\to+\infty} w_n = +\infty$ : la proposition C est fausse.
+**Étape 3 — Étudier $t_n$.**
+Pour $t_n = \frac{2n^2+1}{n^3+5}$, le degré $2$ est inférieur au degré $3$, donc $\lim_{n\to+\infty} t_n = 0$, qui est finie : la proposition D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « $v_n = \dfrac{5n^2-2n}{4n^2+7}$ » et la proposition D : « $t_n = \dfrac{2n^2+1}{n^3+5}$ ».`,
+    r`**Étape 1 — Séparer les deux termes.**
+Pour $n \ge 0$ :
+$$u_n = \frac{(-2)^n}{3^n} + \frac{3^n}{3^n} = \left(-\frac{2}{3}\right)^n + 1.$$
+**Étape 2 — Calculer la limite.**
+On a $-1 < -\frac{2}{3} < 1$, donc $\lim_{n\to+\infty}\left(-\frac{2}{3}\right)^n = 0$. Par conséquent, $u_n$ tend vers $0 + 1 = 1$.
+**Étape 3 — Vérifier.**
+Le terme dominant est $3^n$ : en factorisant par $3^n$, on obtient $u_n = \frac{\left(-\frac{2}{3}\right)^n + 1}{1}$, ce qui redonne la limite $1$.
+
+> **Conclusion.** La limite de la suite est « 1 ».`,
+    r`**Étape 1 — Identifier les termes dominants.**
+Pour $n \ge 1$, le numérateur a pour terme dominant $(m-1)n^2$ et le dénominateur $2n^2$. Si $m \ne 1$, en factorisant par $n^2$ :
+$$u_n = \frac{(m-1) + \frac{3}{n} + \frac{2}{n^2}}{2 - \frac{1}{n} + \frac{1}{n^2}}.$$
+**Étape 2 — Exprimer la limite en fonction de $m$.**
+Les termes en $\frac{1}{n}$ et $\frac{1}{n^2}$ tendent vers $0$, donc $\lim_{n\to+\infty} u_n = \frac{m-1}{2}$ lorsque $m \ne 1$. Si $m = 1$, le numérateur est de degré $1$ et la limite vaut $0$, ce qui ne convient pas.
+**Étape 3 — Résoudre l'équation.**
+On veut $\frac{m-1}{2} = 3$, soit $m - 1 = 6$, donc $m = 7$. Vérification : pour $m = 7$, $u_n = \frac{6n^2+3n+2}{2n^2-n+1}$ et la limite vaut bien $\frac{6}{2} = 3$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{7}$.`,
+    r`**Étape 1 — Factoriser par $n^2$.**
+Pour $n \ge 1$ :
+$$u_n = \frac{n^2\left(2 - \frac{3}{n} + \frac{1}{n^2}\right)}{n^2\left(1 + \frac{1}{n}\right)} = \frac{2 - \frac{3}{n} + \frac{1}{n^2}}{1 + \frac{1}{n}}.$$
+La proposition B est donc vraie.
+**Étape 2 — Calculer la limite.**
+Les quotients en $\frac{1}{n}$ et $\frac{1}{n^2}$ tendent vers $0$, donc le numérateur tend vers $2$ et le dénominateur vers $1$. Ainsi $\lim_{n\to+\infty} u_n = 2$ : la proposition D est vraie et la proposition A est fausse.
+**Étape 3 — Étudier l'inégalité.**
+$$u_n - 2 = \frac{2n^2-3n+1-2n^2-2n}{n^2+n} = \frac{-5n+1}{n^2+n}.$$
+Pour $n \ge 1$, on a $-5n+1 \le -4 < 0$ et $n^2+n > 0$, donc $u_n < 2$. La proposition C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition B : « Pour tout $n \ge 1$, $u_n = \dfrac{2 - \frac{3}{n} + \frac{1}{n^2}}{1 + \frac{1}{n}}$. » et la proposition D : « $\lim_{n\to+\infty} u_n = 2$. ».`,
+    r`**Étape 1 — Faire apparaître $n+1$ au numérateur.**
+On écrit $3n + 5 = 3(n+1) + 2$. Donc, pour tout $n \ge 0$ :
+$$u_n = \frac{3(n+1) + 2}{n+1} = 3 + \frac{2}{n+1}.$$
+**Étape 2 — Isoler l'expression demandée.**
+En retranchant $3$ aux deux membres, on obtient, pour tout $n \ge 0$ :
+$$u_n - 3 = \frac{2}{n+1}.$$
+**Étape 3 — Vérifier et entrevoir la limite.**
+Pour $n = 0$, $u_0 = 5$ et $3 + \frac{2}{1} = 5$. Comme $\frac{2}{n+1}$ tend vers $0$, on retrouve $\lim_{n\to+\infty} u_n = 3$, ce qui est cohérent avec le quotient des coefficients dominants.
+
+> **Conclusion.** Pour tout $n \ge 0$, on a $u_n - 3 = \boxed{2/(n+1)}$.`,
+    r`**Étape 1 — Réécrire le numérateur.**
+Pour $n \ge 1$, on a $3^{n+1} = 3 \times 3^n$. Donc
+$$u_n = \frac{3 \times 3^n + 2^n}{3^n - 2^n}.$$
+**Étape 2 — Factoriser par $3^n$.**
+$$u_n = \frac{3^n\left(3 + \left(\frac{2}{3}\right)^n\right)}{3^n\left(1 - \left(\frac{2}{3}\right)^n\right)} = \frac{3 + \left(\frac{2}{3}\right)^n}{1 - \left(\frac{2}{3}\right)^n}.$$
+**Étape 3 — Calculer la limite.**
+Comme $0 < \frac{2}{3} < 1$, on a $\left(\frac{2}{3}\right)^n \to 0$. Le numérateur tend vers $3$ et le dénominateur vers $1$, donc $\lim_{n\to+\infty} u_n = 3$. Les propositions A et D sont fausses car la limite n'est ni $1$ ni $0$, et C est fausse car le quotient admet une limite finie. La proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $3$ ».`,
+    r`**Étape 1 — Factoriser sous la racine par $n^2$.**
+Pour $n \ge 1$, on a $n > 0$ et $\sqrt{n^2} = n$. Donc
+$$\sqrt{a n^2 + 3n + 1} = n\sqrt{a + \frac{3}{n} + \frac{1}{n^2}}.$$
+**Étape 2 — Simplifier le quotient.**
+En mettant $n$ en facteur au dénominateur, $2n - 1 = n\left(2 - \frac{1}{n}\right)$, d'où
+$$u_n = \frac{\sqrt{a + \frac{3}{n} + \frac{1}{n^2}}}{2 - \frac{1}{n}}.$$
+**Étape 3 — Calculer la limite et résoudre.**
+Comme $\frac{3}{n} \to 0$, $\frac{1}{n^2} \to 0$ et $\frac{1}{n} \to 0$, on obtient $\lim_{n\to+\infty} u_n = \frac{\sqrt{a}}{2}$ pour $a > 0$. On veut $\frac{\sqrt{a}}{2} = 1$, soit $\sqrt{a} = 2$, donc $a = 4$. Vérification : pour $a = 4$, $u_n = \frac{\sqrt{4n^2+3n+1}}{2n-1}$ tend bien vers $\frac{2}{2} = 1$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{4}$.`,
+    r`**Étape 1 — Reconnaître un carré parfait.**
+Pour tout $n \ge 1$, on développe $(3n+1)^2 = 9n^2 + 6n + 1$ : l'expression sous la racine est donc un carré.
+**Étape 2 — Simplifier la racine.**
+Comme $n \ge 1$, on a $3n + 1 > 0$, donc $\sqrt{9n^2+6n+1} = \sqrt{(3n+1)^2} = 3n + 1$. Ainsi, pour tout $n \ge 1$,
+$$u_n = \frac{3n+1}{2n+1}.$$
+**Étape 3 — Vérifier la cohérence.**
+Le dénominateur $2n+1$ est strictement positif pour $n \ge 1$. La forme obtenue est bien un quotient de deux polynômes ; sa limite vaut $\frac{3}{2}$, ce qui est cohérent avec la forme initiale où les termes dominants donnent $\frac{\sqrt{9n^2}}{2n} = \frac{3n}{2n}$.
+
+> **Conclusion.** Pour tout $n \ge 1$, $u_n = \boxed{(3n+1)/(2n+1)}$.`,
+    r`**Étape 1 — Utiliser la limite pour trouver $a$.**
+Pour $n \ge 1$, on factorise par $n^2$ :
+$$u_n = \frac{a + \frac{3}{n} + \frac{b}{n^2}}{1 + \frac{1}{n} + \frac{1}{n^2}}.$$
+Les termes en $\frac{1}{n}$ et $\frac{1}{n^2}$ tendent vers $0$, donc $\lim_{n\to+\infty} u_n = a$. La condition $\lim_{n\to+\infty} u_n = 2$ impose $a = 2$.
+**Étape 2 — Utiliser la condition $u_1 = 1$ pour trouver $b$.**
+Pour $n = 1$, $u_1 = \frac{a + 3 + b}{1 + 1 + 1} = \frac{2 + 3 + b}{3} = \frac{5+b}{3}$. On veut $u_1 = 1$, donc $5 + b = 3$, soit $b = -2$.
+**Étape 3 — Vérifier et écarter les autres propositions.**
+Avec $a = 2$ et $b = -2$, $u_n = \frac{2n^2+3n-2}{n^2+n+1}$ donne bien $u_1 = \frac{3}{3} = 1$ et une limite égale à $2$. Les valeurs $-1$, $0$ et $2$ ne conviennent pas. Seule la proposition A est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-2$ ».`,
+    r`**Étape 1 — Factoriser par $3^n$.**
+Pour $n \ge 0$, on écrit $2^n + a \times 3^n = 3^n\left(\left(\frac{2}{3}\right)^n + a\right)$ et $2 \times 3^n - 2^n = 3^n\left(2 - \left(\frac{2}{3}\right)^n\right)$. Ainsi
+$$u_n = \frac{\left(\frac{2}{3}\right)^n + a}{2 - \left(\frac{2}{3}\right)^n}.$$
+**Étape 2 — Calculer la limite en fonction de $a$.**
+Comme $0 < \frac{2}{3} < 1$, on a $\lim_{n\to+\infty}\left(\frac{2}{3}\right)^n = 0$. Le quotient tend donc vers $\frac{a}{2}$.
+**Étape 3 — Résoudre l'équation.**
+On veut $\frac{a}{2} = -3$, ce qui donne $a = -6$. Vérification : pour $a = -6$, $u_n = \frac{2^n - 6 \times 3^n}{2 \times 3^n - 2^n}$ et la limite vaut bien $\frac{-6}{2} = -3$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{-6}$.`,
   ],
   "tle-suites-limites-p10-s0": [
     r`**Étape 1 — Réciter la définition de la convergence.**
