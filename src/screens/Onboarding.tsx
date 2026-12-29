@@ -6,11 +6,12 @@ import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/
 import { useApp } from "../state/AppContext";
 import { LogoMark, Wordmark } from "../components/Logo";
 import { Button } from "../components/ui";
-import { allExercises, exams } from "../data";
+import { allExercises, exams, levels } from "../data";
 import { cn } from "../lib/utils";
 
+const chapterCount = levels.reduce((n, level) => n + level.chapters.length, 0);
 const FEATURES = [
-  { icon: BookOpenText, title: "Tout le parcours", text: `34 chapitres, ${allExercises.length} exercices corrigés et ${exams.length} sujets d'examen, dont 10 devoirs types LLG / Henry-IV, de la Seconde aux Maths expertes.` },
+  { icon: BookOpenText, title: "Tout le parcours", text: `${chapterCount} chapitres, ${allExercises.length} exercices corrigés et ${exams.length} sujets d'examen, dont 10 devoirs types LLG / Henry-IV, de la Seconde aux Maths expertes.` },
   { icon: Timer, title: "DS chronométrés", text: "Des copies blanches au format des grands lycées : 2 h sans calculatrice pour l'épreuve anticipée." },
   { icon: RefreshCw, title: "Mémoire de ce que tu as appris", text: "Révisions espacées, séries de travail et statistiques fines par chapitre." },
 ];

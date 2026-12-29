@@ -510,6 +510,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Racine malgré un produit positif`, prompt: r`La fonction $f(x)=x^2$ sur $[-1,2]$ vérifie $f(-1)f(2)=4>0$ et s'annule en $0$. L'équation $f(x)=0$ admet-elle une solution dans $[-1,2]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 6 },
     { title: r`Pièges de rédaction`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour conclure à l'unicité d'une solution de $f(x)=0$, il faut démontrer la stricte monotonie de $f$ sur l'intervalle considéré.`, r`La fonction $f(x)=x^2$ n'est pas strictement monotone sur $\mathbb{R}$ et n'y est pas injective.`, r`La fonction $f(x)=\frac{1}{x}$ est strictement décroissante sur $\mathbb{R}^*$.`, r`Pour prolonger par continuité $f(x)=x\ln x$ en $0$, il faut justifier que $\lim_{x\to0^+}x\ln x=0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
   ],
+  "tle-limites-fonctions-methodes-s0": [
+    { title: r`Limite d'un polynôme en plus l'infini`, prompt: r`La limite en $+\infty$ de $3x^2-5x+2$ est :`, type: "qcm", options: [r`$0$`, r`$3$`, r`$+\infty$`, r`$-\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Limite d'une fraction rationnelle en plus l'infini`, prompt: r`Calculer $\lim_{x\to+\infty}\frac{2x+1}{x-3}$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Limite d'une fraction rationnelle`, prompt: r`Vrai ou faux : $\lim_{x\to+\infty}\frac{3x^2-x+1}{2x^2+5x}=\frac{3}{2}$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Limite en moins l'infini`, prompt: r`Calculer $\lim_{x\to-\infty}\frac{5x^3-x}{x^3+2x^2}$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Racine carrée et signe en moins l'infini`, prompt: r`La limite en $-\infty$ de $\frac{2x+1}{\sqrt{x^2+3}}$ est :`, type: "qcm", options: [r`$2$`, r`$0$`, r`$-\frac{1}{2}$`, r`$-2$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Terme dominant d'une fraction`, prompt: r`Calculer $\lim_{x\to+\infty}\frac{3x^2+x-1}{x^2-4}$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Formes indéterminées`, prompt: r`Parmi les expressions suivantes, lesquelles sont des formes indéterminées classiques ?`, type: "multi", options: [r`$\frac{\infty}{\infty}$`, r`$\infty-\infty$`, r`$0\times\infty$`, r`$\infty+\infty$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Limite d'une racine carrée`, prompt: r`Vrai ou faux : $\lim_{x\to+\infty}\frac{\sqrt{x^2+x}}{x}=2$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 2 },
+    { title: r`Racine carrée en moins l'infini`, prompt: r`Calculer $\lim_{x\to-\infty}\frac{3x-2}{\sqrt{4x^2+1}}$.`, type: "numeric", answer: { type: "numeric", value: -1.5 }, difficulty: 3 },
+    { title: r`Comparaison des degrés`, prompt: r`La limite en $+\infty$ de $\frac{x^2+3x-4}{2x+1}$ est :`, type: "qcm", options: [r`$\frac{1}{2}$`, r`$+\infty$`, r`$2$`, r`$-\infty$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Fraction rationnelle en moins l'infini`, prompt: r`Calculer $\lim_{x\to-\infty}\frac{x^2-2x+3}{1-2x^2}$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 3 },
+    { title: r`Expression conjuguée`, prompt: r`Vrai ou faux : $\lim_{x\to+\infty}\left(\sqrt{x^2+2x}-x\right)=1$. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 3 },
+    { title: r`Développement asymptotique d'une racine`, prompt: r`Calculer $\lim_{x\to+\infty}\left(\sqrt{4x^2+x}-2x\right)$.`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 4 },
+    { title: r`Racine carrée en moins l'infini`, prompt: r`La limite en $-\infty$ de $\sqrt{x^2+x+1}+x$ est :`, type: "qcm", options: [r`$-\frac{1}{2}$`, r`$\frac{1}{2}$`, r`$0$`, r`$-\infty$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Asymptote horizontale`, prompt: r`Soit $f(x)=\frac{3x^2-x+1}{2x^2+5x}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\lim_{x\to+\infty}f(x)=\frac{3}{2}$`, r`$\lim_{x\to-\infty}f(x)=\frac{3}{2}$`, r`La droite d'équation $y=\frac{3}{2}$ est asymptote horizontale à la courbe de $f$ en $+\infty$ et en $-\infty$.`, r`$\lim_{x\to+\infty}f(x)=+\infty$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Racine carrée et signe`, prompt: r`Calculer $\lim_{x\to-\infty}\frac{2x+3}{\sqrt{x^2-x}}$.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 4 },
+    { title: r`Différence de deux racines`, prompt: r`Calculer $\lim_{x\to+\infty}\left(\sqrt{x^2+3x}-\sqrt{x^2-x}\right)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Analyse d'une fraction rationnelle`, prompt: r`Soit $g(x)=\frac{2x^3-x+1}{x^3+4}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\lim_{x\to+\infty}g(x)=2$`, r`$\lim_{x\to-\infty}g(x)=2$`, r`$\lim_{x\to+\infty}g(x)=+\infty$`, r`Pour $x\neq 0$, $g(x)=\frac{2-\frac{1}{x^2}+\frac{1}{x^3}}{1+\frac{4}{x^3}}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Racine carrée et terme dominant`, prompt: r`Calculer $\lim_{x\to+\infty}\left(\sqrt{9x^2+6x+2}-3x\right)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+    { title: r`Synthèse : racine carrée et quotient`, prompt: r`La limite en $-\infty$ de $\frac{\sqrt{4x^2+x+1}}{x-2}$ est :`, type: "qcm", options: [r`$2$`, r`$0$`, r`$-1$`, r`$-2$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+  ],
   "tle-continuite-p10-s0": [
     { title: r`Négation d'une limite finie`, prompt: r`Soit $f$ une fonction définie sur une partie $D$ de $\mathbb{R}$ et $a$ adhérent à $D$. Quelle écriture est la négation exacte de $\lim_{x\to a}f(x)=L$ ?`, type: "qcm", options: [r`$\forall \varepsilon>0,\ \forall \delta>0,\ \exists x\in D,\ 0<\lvert x-a\rvert<\delta \text{ et } \lvert f(x)-L\rvert\ge\varepsilon$`, r`$\exists \varepsilon>0,\ \forall \delta>0,\ \exists x\in D,\ 0<\lvert x-a\rvert<\delta \text{ et } \lvert f(x)-L\rvert\ge\varepsilon$`, r`$\exists \varepsilon>0,\ \exists \delta>0,\ \forall x\in D,\ 0<\lvert x-a\rvert<\delta \text{ et } \lvert f(x)-L\rvert\ge\varepsilon$`, r`$\exists \varepsilon>0,\ \forall \delta>0,\ \forall x\in D,\ 0<\lvert x-a\rvert<\delta \implies \lvert f(x)-L\rvert\ge\varepsilon$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Limite de $\sqrt{x^2+x}-x$ en $+\infty$`, prompt: r`Déterminer $\lim_{x\to+\infty}\left(\sqrt{x^2+x}-x\right)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
@@ -5274,6 +5296,169 @@ $x\mapsto x^2$ décroît sur $]-\infty,0]$ et croît sur $[0,+\infty[$ : elle n'
 Pour prolonger $f(x)=x\ln x$ par continuité en $0$, il faut justifier que $\lim_{x\to0^+}x\ln x=0$ : D est vraie.
 
 > **Conclusion.** Les bonnes réponses sont les propositions A : « Pour conclure à l'unicité d'une solution de $f(x)=0$, il faut démontrer la stricte monotonie de $f$ sur l'intervalle considéré. », B : « La fonction $f(x)=x^2$ n'est pas strictement monotone sur $\mathbb{R}$ et n'y est pas injective. » et D : « Pour prolonger par continuité $f(x)=x\ln x$ en $0$, il faut justifier que $\lim_{x\to0^+}x\ln x=0$. ».`,
+  ],
+  "tle-limites-fonctions-methodes-s0": [
+    r`**Étape 1 — Repérer le terme de plus haut degré.**
+Dans le polynôme $3x^2-5x+2$, le terme de plus haut degré est $3x^2$. En $+\infty$, un polynôme a la même limite que son terme de plus haut degré.
+**Étape 2 — Conclure sur la limite.**
+Comme $x^2\to+\infty$ et $3>0$, on a $3x^2\to+\infty$. Les termes $-5x+2$ sont négligeables devant $3x^2$ au voisinage de $+\infty$. Ainsi $\lim_{x\to+\infty}(3x^2-5x+2)=+\infty$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $+\infty$ ».`,
+    r`**Étape 1 — Mettre en évidence le terme dominant.**
+Pour $x\neq 3$, on factorise par $x$ au numérateur et au dénominateur :
+$$\frac{2x+1}{x-3}=\frac{x\left(2+\frac{1}{x}\right)}{x\left(1-\frac{3}{x}\right)}=\frac{2+\frac{1}{x}}{1-\frac{3}{x}}.$$
+**Étape 2 — Passer à la limite.**
+Quand $x\to+\infty$, on a $\frac{1}{x}\to0$ et $\frac{3}{x}\to0$. Le quotient tend donc vers $\frac{2+0}{1-0}=2$.
+
+> **Conclusion.** La limite vaut $\boxed{2}$.`,
+    r`**Étape 1 — Factoriser par $x^2$.**
+Pour $x\neq 0$, on écrit :
+$$\frac{3x^2-x+1}{2x^2+5x}=\frac{x^2\left(3-\frac{1}{x}+\frac{1}{x^2}\right)}{x^2\left(2+\frac{5}{x}\right)}=\frac{3-\frac{1}{x}+\frac{1}{x^2}}{2+\frac{5}{x}}.$$
+**Étape 2 — Calculer la limite.**
+En $+\infty$, les termes $\frac{1}{x}$, $\frac{1}{x^2}$ et $\frac{5}{x}$ tendent vers $0$. Le quotient tend donc vers $\frac{3}{2}$.
+**Étape 3 — Comparer à l'affirmation.**
+La limite annoncée est bien $\frac{3}{2}$ : l'affirmation est vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Factoriser par le terme dominant.**
+Le numérateur et le dénominateur sont de degré $3$. Pour $x\neq 0$ :
+$$\frac{5x^3-x}{x^3+2x^2}=\frac{x^3\left(5-\frac{1}{x^2}\right)}{x^3\left(1+\frac{2}{x}\right)}=\frac{5-\frac{1}{x^2}}{1+\frac{2}{x}}.$$
+**Étape 2 — Passer à la limite en $-\infty$.**
+Quand $x\to-\infty$, $\frac{1}{x^2}\to0$ et $\frac{2}{x}\to0$. Le quotient tend donc vers $\frac{5}{1}=5$. Le signe de $x$ n'intervient pas ici puisque le terme dominant est le même à gauche et à droite.
+
+> **Conclusion.** La limite vaut $\boxed{5}$.`,
+    r`**Étape 1 — Factoriser avec la racine carrée.**
+Pour $x<0$, on a $x^2=|x|^2$ et $\sqrt{x^2+3}=\lvert x\rvert\sqrt{1+\frac{3}{x^2}}=-x\sqrt{1+\frac{3}{x^2}}$. Ainsi :
+$$\frac{2x+1}{\sqrt{x^2+3}}=\frac{x\left(2+\frac{1}{x}\right)}{-x\sqrt{1+\frac{3}{x^2}}}=-\frac{2+\frac{1}{x}}{\sqrt{1+\frac{3}{x^2}}}.$$
+**Étape 2 — Calculer la limite.**
+En $-\infty$, $\frac{1}{x}\to0$ et $\frac{3}{x^2}\to0$, donc le quotient tend vers $-\frac{2+0}{\sqrt{1+0}}=-2$. Le signe moins vient de $\sqrt{x^2}=-x$ lorsque $x<0$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-2$ ».`,
+    r`**Étape 1 — Diviser par le terme dominant.**
+Pour $x\neq 0$, on factorise par $x^2$ :
+$$\frac{3x^2+x-1}{x^2-4}=\frac{x^2\left(3+\frac{1}{x}-\frac{1}{x^2}\right)}{x^2\left(1-\frac{4}{x^2}\right)}=\frac{3+\frac{1}{x}-\frac{1}{x^2}}{1-\frac{4}{x^2}}.$$
+**Étape 2 — Passage à la limite.**
+Quand $x\to+\infty$, les quotités $\frac{1}{x}$, $\frac{1}{x^2}$ et $\frac{4}{x^2}$ tendent vers $0$. Le quotient tend donc vers $\frac{3}{1}=3$.
+
+> **Conclusion.** La limite vaut $\boxed{3}$.`,
+    r`**Étape 1 — Distinguer les formes indéterminées.**
+Une forme indéterminée est une opération sur les limites qui ne permet pas de conclure directement : $\frac{\infty}{\infty}$, $\infty-\infty$ et $0\times\infty$ en font partie.
+**Étape 2 — Examiner chaque proposition.**
+La proposition A est une forme indéterminée classique, la proposition B aussi, et la proposition C également. En revanche, $\infty+\infty=+\infty$ est une forme déterminée : la somme de deux quantités qui tendent vers $+\infty$ tend vers $+\infty$.
+**Étape 3 — Conclure.**
+Seules les trois premières propositions sont des formes indéterminées.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Simplifier pour $x>0$.**
+Pour $x>0$, on a $\sqrt{x^2+x}=x\sqrt{1+\frac{1}{x}}$, donc :
+$$\frac{\sqrt{x^2+x}}{x}=\frac{x\sqrt{1+\frac{1}{x}}}{x}=\sqrt{1+\frac{1}{x}}.$$
+**Étape 2 — Calculer la limite.**
+Quand $x\to+\infty$, $\frac{1}{x}\to0$, donc $\sqrt{1+\frac{1}{x}}\to\sqrt{1}=1$.
+**Étape 3 — Comparer à l'affirmation.**
+La limite réelle vaut $1$ et non $2$ : l'affirmation proposée est donc fausse.
+
+> **Conclusion.** L'affirmation est fausse : la réponse est « faux ».`,
+    r`**Étape 1 — Tenir compte du signe de $x$.**
+Comme $x\to-\infty$, on a $x<0$ et $\sqrt{4x^2+1}=\lvert x\rvert\sqrt{4+\frac{1}{x^2}}=-x\sqrt{4+\frac{1}{x^2}}$. Alors :
+$$\frac{3x-2}{\sqrt{4x^2+1}}=\frac{x\left(3-\frac{2}{x}\right)}{-x\sqrt{4+\frac{1}{x^2}}}=-\frac{3-\frac{2}{x}}{\sqrt{4+\frac{1}{x^2}}}.$$
+**Étape 2 — Calculer la limite.**
+En $-\infty$, $\frac{2}{x}\to0$ et $\frac{1}{x^2}\to0$, donc le quotient tend vers $-\frac{3}{\sqrt{4}}=-\frac{3}{2}$.
+
+> **Conclusion.** La limite vaut $\boxed{\dfrac{-3}{2}}$.`,
+    r`**Étape 1 — Comparer les degrés.**
+Le numérateur $x^2+3x-4$ est de degré $2$ et le dénominateur $2x+1$ est de degré $1$. Pour $x>0$ :
+$$\frac{x^2+3x-4}{2x+1}=\frac{x^2\left(1+\frac{3}{x}-\frac{4}{x^2}\right)}{x\left(2+\frac{1}{x}\right)}=x\cdot\frac{1+\frac{3}{x}-\frac{4}{x^2}}{2+\frac{1}{x}}.$$
+**Étape 2 — Conclure.**
+Le quotient entre parenthèses tend vers $\frac{1}{2}$, tandis que $x\to+\infty$. Le produit tend donc vers $+\infty$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $+\infty$ ».`,
+    r`**Étape 1 — Factoriser par $x^2$.**
+Pour $x\neq 0$ :
+$$\frac{x^2-2x+3}{1-2x^2}=\frac{x^2\left(1-\frac{2}{x}+\frac{3}{x^2}\right)}{x^2\left(\frac{1}{x^2}-2\right)}=\frac{1-\frac{2}{x}+\frac{3}{x^2}}{\frac{1}{x^2}-2}.$$
+**Étape 2 — Passer à la limite.**
+En $-\infty$, $\frac{2}{x}\to0$, $\frac{3}{x^2}\to0$ et $\frac{1}{x^2}\to0$. Le quotient tend donc vers $\frac{1}{-2}=-\frac{1}{2}$.
+
+> **Conclusion.** La limite vaut $\boxed{\dfrac{-1}{2}}$.`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $x>0$ :
+$$\sqrt{x^2+2x}-x=\frac{\left(\sqrt{x^2+2x}-x\right)\left(\sqrt{x^2+2x}+x\right)}{\sqrt{x^2+2x}+x}=\frac{x^2+2x-x^2}{\sqrt{x^2+2x}+x}=\frac{2x}{\sqrt{x^2+2x}+x}.$$
+**Étape 2 — Factoriser par $x$.**
+Comme $x>0$, $\sqrt{x^2+2x}=x\sqrt{1+\frac{2}{x}}$, donc l'expression vaut $\frac{2}{\sqrt{1+\frac{2}{x}}+1}$.
+**Étape 3 — Conclure.**
+En $+\infty$, $\frac{2}{x}\to0$, le quotient tend vers $\frac{2}{1+1}=1$. L'affirmation est donc vraie.
+
+> **Conclusion.** L'affirmation est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Reconnaître une forme indéterminée.**
+Quand $x\to+\infty$, $\sqrt{4x^2+x}\sim2x$, donc la différence $\sqrt{4x^2+x}-2x$ est de la forme $\infty-\infty$. On multiplie par l'expression conjuguée :
+$$\sqrt{4x^2+x}-2x=\frac{4x^2+x-4x^2}{\sqrt{4x^2+x}+2x}=\frac{x}{\sqrt{4x^2+x}+2x}.$$
+**Étape 2 — Factoriser par $x>0$.**
+Le dénominateur vaut $x\left(\sqrt{4+\frac{1}{x}}+2\right)$, donc l'expression se simplifie en $\frac{1}{\sqrt{4+\frac{1}{x}}+2}$.
+**Étape 3 — Calculer la limite.**
+En $+\infty$, $\frac{1}{x}\to0$, d'où la limite $\frac{1}{\sqrt{4}+2}=\frac{1}{4}$.
+
+> **Conclusion.** La limite vaut $\boxed{\dfrac{1}{4}}$.`,
+    r`**Étape 1 — Changer de variable pour lever la confusion.**
+Posons $t=-x$, de sorte que $t\to+\infty$ lorsque $x\to-\infty$. Alors $\sqrt{x^2+x+1}+x=\sqrt{t^2-t+1}-t$.
+**Étape 2 — Multiplier par l'expression conjuguée.**
+$$\sqrt{t^2-t+1}-t=\frac{(t^2-t+1)-t^2}{\sqrt{t^2-t+1}+t}=\frac{-t+1}{t\left(\sqrt{1-\frac{1}{t}+\frac{1}{t^2}}+1\right)}.$$
+**Étape 3 — Passer à la limite.**
+En $+\infty$, le quotient tend vers $\frac{-1}{1+1}=-\frac{1}{2}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\frac{1}{2}$ ».`,
+    r`**Étape 1 — Calculer la limite en $+\infty$ et en $-\infty$.**
+Pour $x\neq0$ et $x\neq-\frac{5}{2}$ :
+$$f(x)=\frac{x^2\left(3-\frac{1}{x}+\frac{1}{x^2}\right)}{x^2\left(2+\frac{5}{x}\right)}=\frac{3-\frac{1}{x}+\frac{1}{x^2}}{2+\frac{5}{x}}.$$
+En $+\infty$ comme en $-\infty$, les termes en $\frac{1}{x}$ tendent vers $0$, donc $\lim_{x\to\pm\infty}f(x)=\frac{3}{2}$. Les propositions A et B sont vraies, la proposition D est fausse.
+**Étape 2 — Interpréter graphiquement.**
+La droite d'équation $y=\frac{3}{2}$ est asymptote horizontale à la courbe de $f$ en $+\infty$ et en $-\infty$ : la proposition C est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie, la proposition C est vraie et la proposition D est fausse.`,
+    r`**Étape 1 — Exploiter le signe de $x$.**
+Comme $x\to-\infty$, on a $x<0$, donc $\sqrt{x^2-x}=\lvert x\rvert\sqrt{1-\frac{1}{x}}=-x\sqrt{1-\frac{1}{x}}$. Le numérateur s'écrit $2x+3=x\left(2+\frac{3}{x}\right)$.
+**Étape 2 — Simplifier le quotient.**
+$$\frac{2x+3}{\sqrt{x^2-x}}=\frac{x\left(2+\frac{3}{x}\right)}{-x\sqrt{1-\frac{1}{x}}}=-\frac{2+\frac{3}{x}}{\sqrt{1-\frac{1}{x}}}.$$
+**Étape 3 — Passer à la limite.**
+En $-\infty$, $\frac{3}{x}\to0$ et $\frac{1}{x}\to0$, donc le quotient tend vers $-\frac{2+0}{\sqrt{1-0}}=-2$.
+
+> **Conclusion.** La limite vaut $\boxed{-2}$.`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $x>0$ :
+$$\sqrt{x^2+3x}-\sqrt{x^2-x}=\frac{(x^2+3x)-(x^2-x)}{\sqrt{x^2+3x}+\sqrt{x^2-x}}=\frac{4x}{\sqrt{x^2+3x}+\sqrt{x^2-x}}.$$
+**Étape 2 — Factoriser par $x$ au dénominateur.**
+Comme $x>0$, $\sqrt{x^2+3x}=x\sqrt{1+\frac{3}{x}}$ et $\sqrt{x^2-x}=x\sqrt{1-\frac{1}{x}}$. L'expression devient :
+$$\frac{4x}{x\left(\sqrt{1+\frac{3}{x}}+\sqrt{1-\frac{1}{x}}\right)}=\frac{4}{\sqrt{1+\frac{3}{x}}+\sqrt{1-\frac{1}{x}}}.$$
+**Étape 3 — Calculer la limite.**
+En $+\infty$, les deux racines tendent vers $1$, donc la limite vaut $\frac{4}{1+1}=2$.
+
+> **Conclusion.** La limite vaut $\boxed{2}$.`,
+    r`**Étape 1 — Étudier les limites en $\pm\infty$.**
+Pour $x\neq0$, on factorise par $x^3$ :
+$$g(x)=\frac{x^3\left(2-\frac{1}{x^2}+\frac{1}{x^3}\right)}{x^3\left(1+\frac{4}{x^3}\right)}=\frac{2-\frac{1}{x^2}+\frac{1}{x^3}}{1+\frac{4}{x^3}}.$$
+Ainsi $\lim_{x\to+\infty}g(x)=2$ et $\lim_{x\to-\infty}g(x)=2$ : les propositions A et B sont vraies, la proposition C est fausse.
+**Étape 2 — Vérifier la formule de la proposition D.**
+La factorisation par $x^3$ donne exactement l'écriture proposée en D, valable pour $x\neq0$. La proposition D est donc vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie, la proposition D est vraie et la proposition C est fausse.`,
+    r`**Étape 1 — Reconnaître la forme indéterminée.**
+En $+\infty$, $\sqrt{9x^2+6x+2}\sim3x$, donc $\sqrt{9x^2+6x+2}-3x$ est de la forme $\infty-\infty$. Multiplions par l'expression conjuguée :
+$$\sqrt{9x^2+6x+2}-3x=\frac{(9x^2+6x+2)-9x^2}{\sqrt{9x^2+6x+2}+3x}=\frac{6x+2}{\sqrt{9x^2+6x+2}+3x}.$$
+**Étape 2 — Factoriser par $x>0$.**
+Le dénominateur vaut $x\left(\sqrt{9+\frac{6}{x}+\frac{2}{x^2}}+3\right)$ et le numérateur $x\left(6+\frac{2}{x}\right)$. Le quotient devient :
+$$\frac{6+\frac{2}{x}}{\sqrt{9+\frac{6}{x}+\frac{2}{x^2}}+3}.$$
+**Étape 3 — Calculer la limite.**
+En $+\infty$, tous les termes en $\frac{1}{x}$ tendent vers $0$, donc la limite vaut $\frac{6}{\sqrt{9}+3}=\frac{6}{6}=1$.
+
+> **Conclusion.** La limite vaut $\boxed{1}$.`,
+    r`**Étape 1 — Gérer le signe de $x$ dans la racine.**
+Comme $x\to-\infty$, on a $x<0$ et :
+$$\sqrt{4x^2+x+1}=\lvert x\rvert\sqrt{4+\frac{1}{x}+\frac{1}{x^2}}=-x\sqrt{4+\frac{1}{x}+\frac{1}{x^2}}.$$
+**Étape 2 — Factoriser le dénominateur.**
+On écrit $x-2=x\left(1-\frac{2}{x}\right)$. Le quotient devient :
+$$\frac{\sqrt{4x^2+x+1}}{x-2}=\frac{-x\sqrt{4+\frac{1}{x}+\frac{1}{x^2}}}{x\left(1-\frac{2}{x}\right)}=-\frac{\sqrt{4+\frac{1}{x}+\frac{1}{x^2}}}{1-\frac{2}{x}}.$$
+**Étape 3 — Passer à la limite.**
+En $-\infty$, $\frac{1}{x}\to0$, $\frac{1}{x^2}\to0$ et $\frac{2}{x}\to0$, donc la limite vaut $-\frac{\sqrt{4}}{1}=-2$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-2$ ».`,
   ],
   "tle-continuite-p10-s0": [
     r`**Étape 1 — Écrire la définition quantifiée.**
