@@ -532,6 +532,50 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Racine carrée et terme dominant`, prompt: r`Calculer $\lim_{x\to+\infty}\left(\sqrt{9x^2+6x+2}-3x\right)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
     { title: r`Synthèse : racine carrée et quotient`, prompt: r`La limite en $-\infty$ de $\frac{\sqrt{4x^2+x+1}}{x-2}$ est :`, type: "qcm", options: [r`$2$`, r`$0$`, r`$-1$`, r`$-2$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
   ],
+  "tle-limites-fonctions-methodes-s2": [
+    { title: r`Limite d'un quotient logarithme puissance`, prompt: r`Déterminer $\lim_{x\to+\infty} \dfrac{\ln x}{x^4}$.`, type: "qcm", options: [r`$+\infty$`, r`$0$`, r`$1$`, r`$4$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Limite d'une composée avec le logarithme`, prompt: r`Déterminer $\lim_{x\to+\infty} \ln\left(1+\dfrac{1}{x}\right)$.`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
+    { title: r`Croissances comparées en zéro`, prompt: r`Déterminer $\lim_{x\to 0^+} x^3\ln x$.`, type: "qcm", options: [r`$0$`, r`$-\infty$`, r`$+\infty$`, r`$3$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Quatre limites à identifier`, prompt: r`Parmi les quatre limites suivantes, lesquelles sont égales à $0$ ?`, type: "multi", options: [r`$\lim_{x\to+\infty} \dfrac{\mathrm{e}^x}{x^2}$`, r`$\lim_{x\to+\infty} \dfrac{\ln x}{x}$`, r`$\lim_{x\to 0^+} x\ln x$`, r`$\lim_{x\to+\infty} \dfrac{x^5}{\mathrm{e}^x}$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 1 },
+    { title: r`Limite d'une exponentielle composée`, prompt: r`Déterminer $\lim_{x\to 0^+} \mathrm{e}^{x\ln x}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Terme dominant dans un quotient`, prompt: r`Déterminer $\lim_{x\to+\infty} \dfrac{x+\ln x}{x}$.`, type: "qcm", options: [r`$0$`, r`$+\infty$`, r`$1$`, r`$2$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Vrai ou faux sur un quotient de logarithme`, prompt: r`L'égalité $\lim_{x\to+\infty} \dfrac{(\ln x)^2}{x}=0$ est-elle vraie ? Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 2 },
+    { title: r`Limite d'un quotient avec logarithme`, prompt: r`Déterminer $\lim_{x\to+\infty} \dfrac{\ln x-x}{x}$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 2 },
+    { title: r`Exponentielle contre puissance`, prompt: r`Déterminer $\lim_{x\to+\infty} \dfrac{\mathrm{e}^x-x^3}{x^2}$.`, type: "qcm", options: [r`$0$`, r`$1$`, r`$-\infty$`, r`$+\infty$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Simplifier une exponentielle de logarithme`, prompt: r`Pour $x>0$, simplifier l'expression $f(x)=\mathrm{e}^{\ln x-\ln(x+1)}$.`, type: "expression", answer: { type: "expression", expected: "x/(x+1)", variable: "x" }, difficulty: 3 },
+    { title: r`Affirmations sur des croissances comparées`, prompt: r`Lesquelles des quatre affirmations suivantes sont vraies ?`, type: "multi", options: [r`$\lim_{x\to+\infty} \dfrac{(\ln x)^2}{x}=0$`, r`$\lim_{x\to+\infty} \dfrac{\mathrm{e}^x}{x^3}=0$`, r`$\lim_{x\to 0^+} \sqrt{x}\,\ln x=0$`, r`$\lim_{x\to+\infty} \mathrm{e}^{-x}\ln x=0$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Limite finie en zéro d'une composée`, prompt: r`La fonction $f$ définie sur $]0\,;\,+\infty[$ par $f(x)=\mathrm{e}^{1/x}$ admet-elle une limite finie quand $x$ tend vers $0^+$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
+    { title: r`Limite d'un quotient mêlant exponentielle et polynôme`, prompt: r`Déterminer $\lim_{x\to+\infty} \dfrac{2\mathrm{e}^x+3x^2}{\mathrm{e}^x-x}$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Paramètre devant une puissance`, prompt: r`Parmi les valeurs suivantes de $a$, lesquelles vérifient $\lim_{x\to+\infty} \dfrac{(\ln x)^2}{x^a}=0$ ?`, type: "multi", options: [r`$a=1$`, r`$a=\dfrac{1}{2}$`, r`$a=\dfrac{1}{3}$`, r`$a=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Produit de deux quotients divergents`, prompt: r`Déterminer $\lim_{x\to+\infty} \dfrac{\mathrm{e}^x}{x^2\ln x}$.`, type: "qcm", options: [r`$+\infty$`, r`$0$`, r`$1$`, r`$\mathrm{e}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Exponentielle d'un logarithme négatif`, prompt: r`Pour tout réel $x$, simplifier l'expression $f(x)=\mathrm{e}^{-\ln(1+x^2)}$.`, type: "expression", answer: { type: "expression", expected: "1/(1+x^2)", variable: "x" }, difficulty: 4 },
+    { title: r`Puissance de logarithme dans une exponentielle`, prompt: r`Pour $x>1$, on pose $f(x)=\dfrac{\mathrm{e}^x}{x^{\ln x}}$. Déterminer $\lim_{x\to+\infty} f(x)$.`, type: "qcm", options: [r`$0$`, r`$1$`, r`$+\infty$`, r`$\mathrm{e}$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Comparaison de deux logarithmes`, prompt: r`Déterminer $\lim_{x\to+\infty} \dfrac{\ln(x^2+3x+1)}{\ln(x^3+1)}$.`, type: "numeric", answer: { type: "numeric", value: 0.6666666666666666 }, difficulty: 5 },
+    { title: r`Étude complète d'une fonction exponentielle rationnelle`, prompt: r`Soit $f$ la fonction définie sur $]0\,;\,+\infty[$ par $f(x)=\dfrac{\mathrm{e}^x}{x^2}$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$\lim_{x\to 0^+} f(x)=+\infty$`, r`$\lim_{x\to+\infty} f(x)=0$`, r`$\lim_{x\to+\infty} \dfrac{f(x)}{x}=+\infty$`, r`$\lim_{x\to+\infty} f(x)\,\mathrm{e}^{-x}=1$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
+    { title: r`Asymptote horizontale en plus l'infini`, prompt: r`Soit $F$ la fonction définie sur $\mathbb{R}$ par $F(x)=\dfrac{\mathrm{e}^x}{\mathrm{e}^x+x^2}$. La droite d'équation $y=1$ est-elle asymptote à la courbe de $F$ en $+\infty$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 6 },
+  ],
+  "tle-limites-fonctions-methodes-s3": [
+    { title: r`Théorème de comparaison en plus l'infini`, prompt: r`Soient $f$ et $g$ deux fonctions définies au voisinage de $+\infty$. Si $f(x) \ge g(x)$ pour tout $x$ assez grand et si $\lim_{x\to+\infty} g(x) = +\infty$, alors :`, type: "qcm", options: [r`$\lim_{x\to+\infty} f(x) = -\infty$`, r`$\lim_{x\to+\infty} f(x) = +\infty$`, r`on ne peut rien conclure sur la limite de $f$ en $+\infty$`, r`$\lim_{x\to+\infty} f(x) = 0$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Gendarmes avec un encadrement explicite`, prompt: r`Soit $f$ une fonction définie sur $]0\,;\,+\infty[$ telle que, pour tout $x > 0$, $1 - \dfrac{1}{x} \le f(x) \le 1 + \dfrac{1}{x}$. Déterminer $\lim_{x\to+\infty} f(x)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Asymptote horizontale d'une fonction homographique`, prompt: r`La courbe de la fonction $f$ définie sur $\mathbb{R}\setminus\{-2\}$ par $f(x) = \dfrac{3x - 1}{x + 2}$ admet en $+\infty$ une asymptote horizontale. Quelle est son équation ?`, type: "qcm", options: [r`$y = 0$`, r`$y = -2$`, r`$y = 3$`, r`$y = -\dfrac{1}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Limite par encadrement de l'écart`, prompt: r`Soit $f$ une fonction définie sur $]0\,;\,+\infty[$ telle que, pour tout $x > 0$, $\left\lvert f(x) - 3 \right\rvert \le \dfrac{1}{x^2}$. Déterminer $\lim_{x\to+\infty} f(x)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Asymptote oblique et reste d'une division`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}\setminus\{2\}$ par $f(x) = \dfrac{2x^2 - 3x + 5}{x - 2}$. Montrer que la droite $\Delta : y = 2x + 1$ est asymptote à la courbe de $f$ en $+\infty$ et en $-\infty$, puis donner l'expression de $f(x) - (2x + 1)$.`, type: "expression", answer: { type: "expression", expected: "7/(x-2)", variable: "x" }, difficulty: 2 },
+    { title: r`Position d'une courbe par rapport à son asymptote`, prompt: r`Soit $f(x) = 2x + 3 + \dfrac{1}{x - 1}$ définie sur $]1\,;\,+\infty[$. La droite $\Delta : y = 2x + 3$ est asymptote à la courbe de $f$ en $+\infty$. Pour $x > 1$, la courbe de $f$ est-elle située au-dessus ou en dessous de $\Delta$ ? Répondre par « au-dessus » ou par « en dessous ».`, type: "short", answer: { type: "short", accepted: ["au-dessus", "au dessus"] }, difficulty: 2 },
+    { title: r`Gendarmes avec la fonction cosinus`, prompt: r`Déterminer $\lim_{x\to+\infty} \dfrac{\cos x}{x + 1}$.`, type: "qcm", options: [r`$1$`, r`$+\infty$`, r`cette limite n'existe pas`, r`$0$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Racine carrée et signe de la variable`, prompt: r`Déterminer $\lim_{x\to-\infty} \dfrac{\sqrt{x^2 + 1}}{x}$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 2 },
+    { title: r`Asymptote en moins l'infini d'une racine`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = x + \sqrt{x^2 + 1}$. Quelle est l'asymptote à la courbe de $f$ en $-\infty$ ?`, type: "qcm", options: [r`la droite $y = 0$`, r`la droite $y = 2x$`, r`la droite $y = -2x$`, r`la courbe n'admet aucune asymptote en $-\infty$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Quatre limites à trancher par comparaison`, prompt: r`Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$\lim_{x\to+\infty} \dfrac{\sin x}{x} = 0$`, r`$\lim_{x\to+\infty} \dfrac{x + \cos x}{x} = 1$`, r`$\lim_{x\to+\infty} (x + \sin x) = +\infty$`, r`$\lim_{x\to+\infty} \dfrac{\cos x}{x} = 1$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Ordonnée à l'origine d'une asymptote oblique`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}\setminus\{-1\}$ par $f(x) = \dfrac{2x^2 + 5x - 3}{x + 1}$. La courbe de $f$ admet en $+\infty$ une asymptote oblique $\Delta$. Déterminer l'ordonnée à l'origine de $\Delta$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Asymptote oblique d'une fraction cubique`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \dfrac{x^3 + 4x^2 - 2x + 1}{x^2 + 1}$. Montrer que la courbe de $f$ admet en $+\infty$ et en $-\infty$ une asymptote oblique $\Delta$, puis donner l'expression de $f(x) - (x + 4)$.`, type: "expression", answer: { type: "expression", expected: "(-3*x-3)/(x^2+1)", variable: "x" }, difficulty: 3 },
+    { title: r`Asymptotes d'une racine aux deux infinis`, prompt: r`Soit $f$ la fonction définie sur $]-\infty\,;\,-1] \cup [0\,;\,+\infty[$ par $f(x) = \sqrt{x^2 + x} - x$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`la droite $y = 0$ est asymptote en $+\infty$`, r`la droite $y = -2x - \dfrac{1}{2}$ est asymptote en $+\infty$`, r`la droite $y = \dfrac{1}{2}$ est asymptote en $+\infty$ et la droite $y = -2x - \dfrac{1}{2}$ est asymptote en $-\infty$`, r`la droite $y = -2x - \dfrac{1}{2}$ est asymptote en $+\infty$ et la droite $y = \dfrac{1}{2}$ est asymptote en $-\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Étude complète d'une fraction rationnelle`, prompt: r`Soit $f$ la fonction définie sur $]1\,;\,+\infty[$ par $f(x) = \dfrac{x^2 + x - 3}{x - 1}$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$\lim_{x\to1^+} f(x) = -\infty$`, r`la droite d'équation $y = x + 2$ est asymptote à la courbe de $f$ en $+\infty$`, r`pour tout $x > 1$, la courbe de $f$ est située au-dessus de la droite d'équation $y = x + 2$`, r`$\lim_{x\to+\infty} \dfrac{f(x)}{x} = 1$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Intersection d'une courbe et de son asymptote`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \dfrac{x^3 - 2x^2 + 4x - 5}{x^2 + 1}$. La courbe de $f$ admet en $+\infty$ une asymptote oblique $\Delta$. Déterminer l'abscisse du point d'intersection de la courbe de $f$ et de la droite $\Delta$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Comparer deux courbes et l'asymptote y = x`, prompt: r`Soit $f$ et $g$ les fonctions définies sur $]0\,;\,+\infty[$ par $f(x) = x + \sin x$ et $g(x) = x + \dfrac{\sin x}{x}$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`les courbes de $f$ et de $g$ admettent toutes les deux la droite $y = x$ pour asymptote en $+\infty$`, r`seule la courbe de $g$ admet la droite $y = x$ pour asymptote en $+\infty$`, r`seule la courbe de $f$ admet la droite $y = x$ pour asymptote en $+\infty$`, r`aucune des deux courbes n'admet la droite $y = x$ pour asymptote en $+\infty$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Paramètres d'une racine et asymptote`, prompt: r`Soit $a$ et $b$ deux réels et $f$ la fonction définie par $f(x) = \sqrt{x^2 + ax + b}$. On sait que la courbe de $f$ admet en $+\infty$ la droite d'équation $y = x + 3$ pour asymptote et que $f(0) = 2$. Déterminer $\lim_{x\to-\infty} (f(x) + x)$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 5 },
+    { title: r`Asymptote oblique et signe d'une fraction cubique`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \dfrac{2x^3 - x^2 + 3x - 4}{x^2 + 1}$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$\lim_{x\to+\infty} f(x) = +\infty$`, r`la droite d'équation $y = 2x - 1$ est asymptote à la courbe de $f$ en $+\infty$ et en $-\infty$`, r`pour tout réel $x < 3$, la courbe de $f$ est située au-dessus de la droite d'équation $y = 2x - 1$`, r`la courbe de $f$ coupe la droite d'équation $y = 2x - 1$ au point d'abscisse $3$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Asymptotes concourantes et paramètre`, prompt: r`Soit $a$ un réel et $f$ la fonction définie sur $\mathbb{R}\setminus\{-2\}$ par $f(x) = \dfrac{2x^2 + ax + 1}{x + 2}$. On note $\mathcal{C}$ sa courbe dans un repère du plan. Les deux asymptotes à $\mathcal{C}$ se coupent au point $A(-2\,;\,3)$. Déterminer la valeur de $a$.`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 6 },
+    { title: r`Synthèse : asymptotes d'une racine décalée`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x) = \sqrt{x^2 + 2x + 2} - x$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$\lim_{x\to+\infty} f(x) = 0$`, r`en $+\infty$, la courbe de $f$ admet la droite d'équation $y = 1$ pour asymptote horizontale`, r`en $-\infty$, la courbe de $f$ admet la droite d'équation $y = -2x - 1$ pour asymptote oblique`, r`au voisinage de $-\infty$, la courbe de $f$ est située au-dessus de la droite d'équation $y = -2x - 1$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 6 },
+  ],
   "tle-continuite-p10-s0": [
     { title: r`Négation d'une limite finie`, prompt: r`Soit $f$ une fonction définie sur une partie $D$ de $\mathbb{R}$ et $a$ adhérent à $D$. Quelle écriture est la négation exacte de $\lim_{x\to a}f(x)=L$ ?`, type: "qcm", options: [r`$\forall \varepsilon>0,\ \forall \delta>0,\ \exists x\in D,\ 0<\lvert x-a\rvert<\delta \text{ et } \lvert f(x)-L\rvert\ge\varepsilon$`, r`$\exists \varepsilon>0,\ \forall \delta>0,\ \exists x\in D,\ 0<\lvert x-a\rvert<\delta \text{ et } \lvert f(x)-L\rvert\ge\varepsilon$`, r`$\exists \varepsilon>0,\ \exists \delta>0,\ \forall x\in D,\ 0<\lvert x-a\rvert<\delta \text{ et } \lvert f(x)-L\rvert\ge\varepsilon$`, r`$\exists \varepsilon>0,\ \forall \delta>0,\ \forall x\in D,\ 0<\lvert x-a\rvert<\delta \implies \lvert f(x)-L\rvert\ge\varepsilon$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Limite de $\sqrt{x^2+x}-x$ en $+\infty$`, prompt: r`Déterminer $\lim_{x\to+\infty}\left(\sqrt{x^2+x}-x\right)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
@@ -5459,6 +5503,363 @@ $$\frac{\sqrt{4x^2+x+1}}{x-2}=\frac{-x\sqrt{4+\frac{1}{x}+\frac{1}{x^2}}}{x\left
 En $-\infty$, $\frac{1}{x}\to0$, $\frac{1}{x^2}\to0$ et $\frac{2}{x}\to0$, donc la limite vaut $-\frac{\sqrt{4}}{1}=-2$.
 
 > **Conclusion.** La bonne réponse est la proposition D : « $-2$ ».`,
+  ],
+  "tle-limites-fonctions-methodes-s2": [
+    r`**Étape 1 — Reconnaître la forme.**
+Quand $x$ tend vers $+\infty$, $\ln x$ et $x^4$ tendent tous deux vers $+\infty$ : la limite est indéterminée. Or, pour tout réel $a>0$, les croissances comparées donnent $\lim_{x\to+\infty}\frac{\ln x}{x^a}=0$. Ici $a=4>0$.
+
+**Étape 2 — Écarter les autres propositions.**
+A est faux : le logarithme croît plus lentement que toute puissance, le quotient ne diverge pas. C et D confondent la limite avec la valeur de l'exposant $a$ : $4$ n'est qu'un paramètre, pas le résultat.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0$ ».`,
+    r`**Étape 1 — Identifier la composée.**
+On pose $u(x)=1+\frac{1}{x}$. Quand $x$ tend vers $+\infty$, $\frac{1}{x}$ tend vers $0$, donc $u(x)$ tend vers $1$ par valeurs supérieures à $1$. La fonction $x\mapsto\ln x$ est continue en $1$ et $\ln 1=0$.
+
+**Étape 2 — Appliquer le théorème de composition.**
+Par composition des limites, $\lim_{x\to+\infty}\ln\left(1+\frac{1}{x}\right)=\ln 1=0$. La condition de continuité du logarithme en $1$ permet bien de passer à la limite.
+
+> **Conclusion.** La limite cherchée est $\boxed{0}$.`,
+    r`**Étape 1 — Reconnaître des croissances comparées en zéro.**
+Quand $x$ tend vers $0^+$, $x^3$ tend vers $0$ et $\ln x$ vers $-\infty$ : forme indéterminée $0\times(-\infty)$. Pour tout réel $a>0$, $\lim_{x\to 0^+}x^a\ln x=0$. Ici $a=3>0$.
+
+**Étape 2 — Écarter les autres propositions.**
+B est faux : $\ln x$ tend vers $-\infty$, mais la puissance $x^3$ impose que le produit s'approche de $0$, par valeurs négatives. C est faux pour la même raison. D confond la limite et la valeur de l'exposant $a=3$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0$ ».`,
+    r`**Étape 1 — Évaluer chaque limite.**
+A : $\lim_{x\to+\infty}\frac{\mathrm{e}^x}{x^2}=+\infty$ par croissances comparées, ce n'est pas $0$. B : $\lim_{x\to+\infty}\frac{\ln x}{x}=0$. C : $\lim_{x\to 0^+}x\ln x=0$ avec $a=1$. D : comme $\frac{\mathrm{e}^x}{x^5}\to+\infty$, son inverse $\frac{x^5}{\mathrm{e}^x}$ tend vers $0$.
+
+**Étape 2 — Sélectionner les bonnes propositions.**
+Les limites égales à $0$ sont celles des propositions B, C et D ; A est la seule à ne pas valoir $0$.
+
+> **Conclusion.** La proposition B est vraie, la proposition C est vraie et la proposition D est vraie : les réponses sont B « $\lim_{x\to+\infty} \dfrac{\ln x}{x}$ », C « $\lim_{x\to 0^+} x\ln x$ » et D « $\lim_{x\to+\infty} \dfrac{x^5}{\mathrm{e}^x}$ ».`,
+    r`**Étape 1 — Traiter d'abord l'exposant.**
+Posons $u(x)=x\ln x$. Par croissances comparées, $\lim_{x\to 0^+}x\ln x=0$. Donc $u(x)$ tend vers $0$ quand $x$ tend vers $0^+$.
+
+**Étape 2 — Composer avec l'exponentielle.**
+La fonction exponentielle est continue en $0$ et $\mathrm{e}^0=1$. Par composition,
+$$\lim_{x\to 0^+}\mathrm{e}^{x\ln x}=\mathrm{e}^0=1.$$
+On invoque bien la continuité de l'exponentielle en $0$ pour passer à la limite dans l'exposant.
+
+> **Conclusion.** La limite cherchée est $\boxed{1}$.`,
+    r`**Étape 1 — Décomposer le quotient.**
+Pour $x>0$, $\frac{x+\ln x}{x}=1+\frac{\ln x}{x}$. Par croissances comparées, $\lim_{x\to+\infty}\frac{\ln x}{x}=0$.
+
+**Étape 2 — Conclure et éliminer les distracteurs.**
+On obtient donc $1+0=1$. A correspondrait à un quotient tendant vers $0$, B à une divergence, et D oublie que $\frac{\ln x}{x}$ tend vers $0$ et non vers $1$ : la limite n'est pas $2$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $1$ ».`,
+    r`**Étape 1 — Se ramener à une croissance comparée connue.**
+Pour $x>0$, $\frac{(\ln x)^2}{x}=\left(\frac{\ln x}{\sqrt{x}}\right)^2$, car $\left(\sqrt{x}\right)^2=x$. Or $\lim_{x\to+\infty}\frac{\ln x}{x^{1/2}}=0$ : c'est la croissance comparée avec $a=\frac{1}{2}>0$.
+
+**Étape 2 — Conclure.**
+Le carré d'une quantité qui tend vers $0$ tend vers $0$, donc $\lim_{x\to+\infty}\frac{(\ln x)^2}{x}=0$. L'égalité annoncée est donc vraie.
+
+> **Conclusion.** L'égalité est vraie : la réponse est « vrai ».`,
+    r`**Étape 1 — Séparer les deux termes.**
+Pour $x>0$, $\frac{\ln x-x}{x}=\frac{\ln x}{x}-\frac{x}{x}=\frac{\ln x}{x}-1$.
+
+**Étape 2 — Passer à la limite.**
+Par croissances comparées, $\lim_{x\to+\infty}\frac{\ln x}{x}=0$. Le second terme est la constante $-1$. Par différence des limites, on obtient $\lim_{x\to+\infty}\left(\frac{\ln x}{x}-1\right)=0-1=-1$. Le terme linéaire $-x$ l'emporte donc sur $\ln x$ dans le quotient.
+
+**Étape 3 — Contrôle.**
+Pour $x=10^4$, $\frac{\ln x}{x}-1\approx 0{,}00092-1\approx -1$, ce qui confirme la limite trouvée.
+
+> **Conclusion.** La limite cherchée est $\boxed{-1}$.`,
+    r`**Étape 1 — Factoriser par le terme dominant.**
+Pour $x>0$, $\frac{\mathrm{e}^x-x^3}{x^2}=\frac{\mathrm{e}^x}{x^2}\left(1-\frac{x^3}{\mathrm{e}^x}\right)$.
+
+**Étape 2 — Étudier chaque facteur.**
+Par croissances comparées, $\lim_{x\to+\infty}\frac{\mathrm{e}^x}{x^2}=+\infty$. De plus $\frac{x^3}{\mathrm{e}^x}=\frac{1}{\mathrm{e}^x/x^3}$ tend vers $0$, donc $1-\frac{x^3}{\mathrm{e}^x}$ tend vers $1$. Par produit, la limite est $+\infty\times 1=+\infty$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A, B et C sont fausses : le quotient ne tend ni vers $0$, ni vers $1$, ni vers $-\infty$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $+\infty$ ».`,
+    r`**Étape 1 — Réduire l'exposant au même dénominateur.**
+Pour $x>0$, $\ln x-\ln(x+1)=\ln\left(\frac{x}{x+1}\right)$ d'après la relation $\ln a-\ln b=\ln\frac{a}{b}$.
+
+**Étape 2 — Composer avec l'exponentielle.**
+Ainsi $f(x)=\mathrm{e}^{\ln\left(\frac{x}{x+1}\right)}$. Comme $x>0$, le quotient $\frac{x}{x+1}$ est strictement positif et le logarithme est bien défini. Or $\mathrm{e}^{\ln t}=t$ pour tout $t>0$, donc avec $t=\frac{x}{x+1}$ on obtient $f(x)=\frac{x}{x+1}$.
+
+> **Conclusion.** La forme simplifiée est $f(x)=\boxed{x/(x+1)}$.`,
+    r`**Étape 1 — Examiner chaque affirmation.**
+A : $\frac{(\ln x)^2}{x}$ tend vers $0$ (croissances comparées avec $a=\frac{1}{2}$, puis carré). B : $\frac{\mathrm{e}^x}{x^3}$ tend vers $+\infty$, donc B est fausse. C : $\sqrt{x}\ln x=x^{1/2}\ln x$ tend vers $0$ avec $a=\frac{1}{2}>0$. D : $\mathrm{e}^{-x}\ln x=\frac{\ln x}{x}\cdot\frac{x}{\mathrm{e}^x}$ tend vers $0\times 0=0$.
+
+**Étape 2 — Sélectionner.**
+A, C et D sont vraies ; B est la seule affirmation fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie : les réponses sont A « $\lim_{x\to+\infty} \dfrac{(\ln x)^2}{x}=0$ », C « $\lim_{x\to 0^+} \sqrt{x}\,\ln x=0$ » et D « $\lim_{x\to+\infty} \mathrm{e}^{-x}\ln x=0$ ».`,
+    r`**Étape 1 — Étudier le comportement de l'exposant.**
+Quand $x$ tend vers $0^+$, $\frac{1}{x}$ tend vers $+\infty$. On est donc dans le cas d'une composition avec une limite infinie.
+
+**Étape 2 — Composer avec l'exponentielle.**
+Comme $\lim_{t\to+\infty}\mathrm{e}^t=+\infty$, on obtient $\lim_{x\to 0^+}\mathrm{e}^{1/x}=+\infty$. La fonction $f$ n'admet pas de limite finie en $0^+$ : sa courbe possède une asymptote verticale d'équation $x=0$.
+
+> **Conclusion.** La réponse est « non ».`,
+    r`**Étape 1 — Diviser par le terme dominant.**
+Pour $x>0$, on factorise par $\mathrm{e}^x$ au numérateur et au dénominateur :
+$$\frac{2\mathrm{e}^x+3x^2}{\mathrm{e}^x-x}=\frac{2+3\frac{x^2}{\mathrm{e}^x}}{1-\frac{x}{\mathrm{e}^x}}.$$
+
+**Étape 2 — Passer à la limite.**
+Par croissances comparées, $\frac{x^2}{\mathrm{e}^x}$ et $\frac{x}{\mathrm{e}^x}$ tendent vers $0$. Le quotient admet donc la limite $\frac{2+3\times 0}{1-0}=2$.
+
+> **Conclusion.** La limite cherchée est $\boxed{2}$.`,
+    r`**Étape 1 — Utiliser les croissances comparées.**
+Pour $a>0$, on écrit $\frac{(\ln x)^2}{x^a}=\left(\frac{\ln x}{x^{a/2}}\right)^2$, car $\left(x^{a/2}\right)^2=x^a$. Or $\frac{\ln x}{x^{a/2}}$ tend vers $0$ puisque $\frac{a}{2}>0$. Le carré tend donc vers $0$ : toutes les valeurs strictement positives de $a$ conviennent.
+
+**Étape 2 — Tester les quatre valeurs.**
+$a=1$, $a=\frac{1}{2}$ et $a=\frac{1}{3}$ sont strictement positifs : les propositions A, B et C sont vraies. Pour $a=0$, $\frac{(\ln x)^2}{x^0}=(\ln x)^2$ tend vers $+\infty$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie : les réponses sont A « $a=1$ », B « $a=\dfrac{1}{2}$ » et C « $a=\dfrac{1}{3}$ ».`,
+    r`**Étape 1 — Réécrire le quotient.**
+Pour $x>1$, $\frac{\mathrm{e}^x}{x^2\ln x}=\frac{\mathrm{e}^x}{x^3}\cdot\frac{x}{\ln x}$.
+
+**Étape 2 — Évaluer les deux facteurs.**
+Par croissances comparées, $\frac{\mathrm{e}^x}{x^3}$ tend vers $+\infty$ (avec $a=3$). De plus $\frac{\ln x}{x}$ tend vers $0$ par valeurs positives, donc son inverse $\frac{x}{\ln x}$ tend vers $+\infty$.
+
+**Étape 3 — Conclure et éliminer.**
+Par produit de limites infinies positives, la limite est $+\infty$. B, C et D sont fausses : le numérateur exponentiel l'emporte sur le produit $x^2\ln x$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $+\infty$ ».`,
+    r`**Étape 1 — Transformer l'exposant.**
+Pour tout réel $x$, on a $1+x^2\ge 1>0$, donc le logarithme $\ln(1+x^2)$ existe et $-\ln(1+x^2)=\ln\left(\frac{1}{1+x^2}\right)$.
+
+**Étape 2 — Composer avec l'exponentielle.**
+On a alors $f(x)=\mathrm{e}^{\ln\left(\frac{1}{1+x^2}\right)}$. Comme $\frac{1}{1+x^2}>0$, la relation $\mathrm{e}^{\ln t}=t$ s'applique et donne $f(x)=\frac{1}{1+x^2}$. Cette expression est définie et strictement positive sur $\mathbb{R}$ tout entier.
+
+> **Conclusion.** La forme simplifiée est $f(x)=\boxed{1/(1+x^2)}$.`,
+    r`**Étape 1 — Écrire la puissance comme une exponentielle.**
+Pour $x>1$, $x^{\ln x}=\mathrm{e}^{\ln x\cdot\ln x}=\mathrm{e}^{(\ln x)^2}$. Ainsi
+$$f(x)=\frac{\mathrm{e}^x}{\mathrm{e}^{(\ln x)^2}}=\mathrm{e}^{x-(\ln x)^2}=\mathrm{e}^{x\left(1-\frac{(\ln x)^2}{x}\right)}.$$
+
+**Étape 2 — Étudier l'exposant.**
+Par croissances comparées, $\frac{(\ln x)^2}{x}$ tend vers $0$ (on écrit $\frac{(\ln x)^2}{x}=\left(\frac{\ln x}{\sqrt{x}}\right)^2$). Donc $1-\frac{(\ln x)^2}{x}$ tend vers $1$, et $x\left(1-\frac{(\ln x)^2}{x}\right)$ tend vers $+\infty$.
+
+**Étape 3 — Conclure.**
+Comme $\lim_{t\to+\infty}\mathrm{e}^t=+\infty$, on obtient $\lim_{x\to+\infty}f(x)=+\infty$. Les propositions A, B et D sont fausses.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $+\infty$ ».`,
+    r`**Étape 1 — Factoriser dans chaque logarithme.**
+Pour $x>0$, $\ln(x^2+3x+1)=\ln\left(x^2\left(1+\frac{3}{x}+\frac{1}{x^2}\right)\right)=2\ln x+\ln\left(1+\frac{3}{x}+\frac{1}{x^2}\right)$. De même, $\ln(x^3+1)=3\ln x+\ln\left(1+\frac{1}{x^3}\right)$.
+
+**Étape 2 — Passer à la limite.**
+Les deux termes correctifs tendent vers $\ln 1=0$. En divisant numérateur et dénominateur par $\ln x$, qui tend vers $+\infty$, le quotient tend vers $\frac{2}{3}$.
+
+> **Conclusion.** La limite cherchée est $\boxed{\dfrac{2}{3}}$.`,
+    r`**Étape 1 — Étudier la limite en $0^+$.**
+Quand $x$ tend vers $0^+$, $\mathrm{e}^x$ tend vers $1$ et $x^2$ vers $0^+$ par valeurs positives, donc $\frac{\mathrm{e}^x}{x^2}$ tend vers $+\infty$ : la proposition A est vraie.
+
+**Étape 2 — Étudier la limite en $+\infty$.**
+Par croissances comparées, $\frac{\mathrm{e}^x}{x^2}$ tend vers $+\infty$ : la proposition B est fausse. Ensuite $\frac{f(x)}{x}=\frac{\mathrm{e}^x}{x^3}$ tend vers $+\infty$ par croissances comparées, donc C est vraie.
+
+**Étape 3 — Tester la dernière proposition.**
+$f(x)\mathrm{e}^{-x}=\frac{\mathrm{e}^x}{x^2}\mathrm{e}^{-x}=\frac{1}{x^2}$, qui tend vers $0$ et non vers $1$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition C est vraie : les réponses sont A « $\lim_{x\to 0^+} f(x)=+\infty$ » et C « $\lim_{x\to+\infty} \dfrac{f(x)}{x}=+\infty$ ».`,
+    r`**Étape 1 — Lever l'indétermination.**
+Quand $x$ tend vers $+\infty$, $\mathrm{e}^x$ et $x^2$ tendent vers $+\infty$ : on factorise par $\mathrm{e}^x$. Pour tout réel $x$,
+$$F(x)=\frac{\mathrm{e}^x}{\mathrm{e}^x\left(1+x^2\mathrm{e}^{-x}\right)}=\frac{1}{1+x^2\mathrm{e}^{-x}}.$$
+
+**Étape 2 — Passer à la limite.**
+Par croissances comparées, $\frac{x^2}{\mathrm{e}^x}=x^2\mathrm{e}^{-x}$ tend vers $0$. Donc $F(x)$ tend vers $\frac{1}{1+0}=1$. La droite d'équation $y=1$ est bien asymptote horizontale à la courbe de $F$ en $+\infty$.
+
+> **Conclusion.** La réponse est « oui ».`,
+  ],
+  "tle-limites-fonctions-methodes-s3": [
+    r`**Étape 1 — Appliquer le théorème de comparaison.**
+Si $f(x) \ge g(x)$ au voisinage de $+\infty$ et si $\lim_{x\to+\infty} g(x) = +\infty$, alors $f$ est minorée par une fonction qui devient arbitrairement grande : pour tout réel $M$, on a $f(x) \ge g(x) \ge M$ pour $x$ assez grand. Donc $\lim_{x\to+\infty} f(x) = +\infty$.
+
+**Étape 2 — Écarter les autres propositions.**
+La proposition A donne le signe opposé : elle correspondrait à l'hypothèse $f(x) \le g(x)$ avec $\lim_{x\to+\infty} g(x) = -\infty$. La proposition C oublie que le théorème de comparaison permet précisément de conclure. La proposition D est impossible ici, puisque $f(x) \ge g(x)$ devient arbitrairement grand.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\lim_{x\to+\infty} f(x) = +\infty$ ».`,
+    r`**Étape 1 — Calculer la limite des deux bornes.**
+Pour $x > 0$, on a $\lim_{x\to+\infty} \dfrac{1}{x} = 0$. Par somme avec la constante $1$, on obtient :
+$$\lim_{x\to+\infty} \left(1 - \dfrac{1}{x}\right) = 1 \qquad\text{et}\qquad \lim_{x\to+\infty} \left(1 + \dfrac{1}{x}\right) = 1.$$
+
+**Étape 2 — Appliquer le théorème des gendarmes.**
+Pour tout $x > 0$, la fonction $f$ est encadrée par deux fonctions qui tendent toutes les deux vers $1$ en $+\infty$. Le théorème des gendarmes permet donc de conclure que $f$ admet une limite en $+\infty$ et que cette limite vaut $1$.
+
+> **Conclusion.** On obtient $\lim_{x\to+\infty} f(x) = \boxed{1}$.`,
+    r`**Étape 1 — Lever l'indétermination en factorisant.**
+Pour $x \ne -2$, on écrit :
+$$f(x) = \dfrac{3x - 1}{x + 2} = \dfrac{x\left(3 - \frac{1}{x}\right)}{x\left(1 + \frac{2}{x}\right)} = \dfrac{3 - \frac{1}{x}}{1 + \frac{2}{x}}.$$
+Comme $\lim_{x\to+\infty} \dfrac{1}{x} = 0$, on obtient $\lim_{x\to+\infty} f(x) = \dfrac{3}{1} = 3$.
+
+**Étape 2 — Interpréter et écarter les distracteurs.**
+La droite $y = 3$ est asymptote horizontale à la courbe en $+\infty$. La proposition A confond la limite de $f$ avec celle de $\frac{1}{x}$ ; la proposition B est l'équation de l'asymptote verticale $x = -2$ ; la proposition D est le quotient des termes constants $-1$ et $2$, sans signification ici.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $y = 3$ ».`,
+    r`**Étape 1 — Traduire la valeur absolue en encadrement.**
+Pour tout $x > 0$, l'inégalité $\lvert f(x) - 3 \rvert \le \dfrac{1}{x^2}$ équivaut à :
+$$3 - \dfrac{1}{x^2} \le f(x) \le 3 + \dfrac{1}{x^2}.$$
+
+**Étape 2 — Appliquer le théorème des gendarmes.**
+Comme $\lim_{x\to+\infty} \dfrac{1}{x^2} = 0$, les deux bornes $3 - \dfrac{1}{x^2}$ et $3 + \dfrac{1}{x^2}$ tendent vers $3$. La fonction $f$ est encadrée par deux fonctions de même limite $3$, donc d'après le théorème des gendarmes, $\lim_{x\to+\infty} f(x) = 3$. On retrouve aussi le critère $\lvert f(x) - \ell \rvert \le \varphi(x)$ avec $\varphi(x) = \frac{1}{x^2}$ et $\ell = 3$.
+
+> **Conclusion.** La limite cherchée est $\boxed{3}$.`,
+    r`**Étape 1 — Effectuer la division euclidienne.**
+On cherche $a$, $b$ et $c$ tels que $2x^2 - 3x + 5 = (x - 2)(ax + b) + c$. En développant, on obtient $ax^2 + (b - 2a)x + c - 2b$. Par identification, $a = 2$, $b - 4 = -3$ donc $b = 1$, et $c - 2 = 5$ donc $c = 7$. Vérification : $(x - 2)(2x + 1) + 7 = 2x^2 - 3x - 2 + 7 = 2x^2 - 3x + 5$.
+
+**Étape 2 — Conclure sur l'asymptote.**
+Ainsi, pour tout $x \ne 2$, $f(x) = 2x + 1 + \dfrac{7}{x - 2}$, d'où $f(x) - (2x + 1) = \dfrac{7}{x - 2}$. Comme $\lim_{x\to\pm\infty} \dfrac{7}{x - 2} = 0$, la droite $\Delta : y = 2x + 1$ est asymptote à la courbe en $+\infty$ et en $-\infty$.
+
+> **Conclusion.** On obtient $f(x) - (2x + 1) = \boxed{\dfrac{7}{x - 2}}$, soit l'expression 7/(x-2).`,
+    r`**Étape 1 — Calculer la différence avec l'asymptote.**
+Pour $x > 1$, on a $f(x) - (2x + 3) = \dfrac{1}{x - 1}$.
+
+**Étape 2 — Étudier le signe de cette différence.**
+Comme $x > 1$, on a $x - 1 > 0$, donc $\dfrac{1}{x - 1} > 0$ et $f(x) - (2x + 3) > 0$. La courbe de $f$ est donc située au-dessus de la droite $\Delta$ pour tout $x > 1$.
+
+**Étape 3 — Interpréter graphiquement.**
+Comme $\lim_{x\to+\infty} \dfrac{1}{x - 1} = 0$, la droite $\Delta$ est bien asymptote en $+\infty$ ; le signe positif de l'écart indique que la courbe approche l'asymptote par le dessus.
+
+> **Conclusion.** Pour $x > 1$, la courbe de $f$ est située au-dessus de $\Delta$ : la réponse est « au-dessus ».`,
+    r`**Étape 1 — Encadrer la fonction cosinus.**
+Pour tout réel $x$, on a $-1 \le \cos x \le 1$. Comme $x + 1 > 0$ pour $x > -1$, la division par $x + 1$ conserve l'ordre :
+$$-\dfrac{1}{x + 1} \le \dfrac{\cos x}{x + 1} \le \dfrac{1}{x + 1}.$$
+
+**Étape 2 — Appliquer le théorème des gendarmes.**
+Or $\lim_{x\to+\infty} \dfrac{1}{x + 1} = 0$, donc $\lim_{x\to+\infty} \left(-\dfrac{1}{x + 1}\right) = 0$. Les deux bornes tendent vers $0$ : par le théorème des gendarmes, $\lim_{x\to+\infty} \dfrac{\cos x}{x + 1} = 0$.
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition A confond le fait que $\cos x$ soit borné par $1$ avec la limite du quotient ; la proposition B est fausse car le quotient est borné en valeur absolue par $\frac{1}{x+1}$ ; la proposition C est fausse car l'encadrement prouve l'existence de la limite.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0$ ».`,
+    r`**Étape 1 — Faire apparaître $x^2$ sous la racine.**
+Pour $x < 0$, on écrit $x^2 + 1 = x^2\left(1 + \dfrac{1}{x^2}\right)$, d'où :
+$$\sqrt{x^2 + 1} = \sqrt{x^2} \times \sqrt{1 + \dfrac{1}{x^2}} = \lvert x \rvert \sqrt{1 + \dfrac{1}{x^2}} = -x\sqrt{1 + \dfrac{1}{x^2}},$$
+car $\lvert x \rvert = -x$ lorsque $x < 0$.
+
+**Étape 2 — Simplifier puis passer à la limite.**
+Ainsi, pour $x < 0$, $\dfrac{\sqrt{x^2 + 1}}{x} = -\sqrt{1 + \dfrac{1}{x^2}}$. Comme $\lim_{x\to-\infty} \dfrac{1}{x^2} = 0$, on obtient $\lim_{x\to-\infty} \dfrac{\sqrt{x^2 + 1}}{x} = -\sqrt{1 + 0} = -1$.
+
+**Étape 3 — Vérifier.**
+Avec $x = -10$, le quotient vaut environ $-1{,}005$, proche de $-1$. L'erreur fréquente consiste à écrire $\sqrt{x^2} = x$, ce qui donne $1$ au lieu de $-1$.
+
+> **Conclusion.** La limite cherchée est $\boxed{-1}$.`,
+    r`**Étape 1 — Étudier le comportement en $-\infty$.**
+Pour $x < 0$, $\sqrt{x^2 + 1} = \lvert x \rvert \sqrt{1 + \frac{1}{x^2}} = -x\sqrt{1 + \frac{1}{x^2}}$, donc :
+$$f(x) = x\left(1 - \sqrt{1 + \dfrac{1}{x^2}}\right).$$
+
+**Étape 2 — Calculer la limite.**
+En multipliant par l'expression conjuguée, $f(x) = \dfrac{-\frac{1}{x}}{1 + \sqrt{1 + \frac{1}{x^2}}}$. Quand $x \to -\infty$, le numérateur tend vers $0$ et le dénominateur vers $2$, donc $f(x) \to 0$. La droite $y = 0$ est asymptote horizontale en $-\infty$.
+
+**Étape 3 — Écarter les distracteurs.**
+En $+\infty$, $f(x) - 2x = \sqrt{x^2 + 1} - x = \dfrac{1}{\sqrt{x^2 + 1} + x} \to 0$ : la droite $y = 2x$ est asymptote en $+\infty$, pas en $-\infty$. Les propositions B et C sont donc fausses en $-\infty$, et D est fausse puisque $y = 0$ est bien une asymptote.
+
+> **Conclusion.** La bonne réponse est la proposition A : « la droite $y = 0$ ».`,
+    r`**Étape 1 — Valider les propositions A et B.**
+Pour A : comme $\lvert \sin x \rvert \le 1$, on a $\left\lvert \frac{\sin x}{x} \right\rvert \le \frac{1}{x}$ pour $x > 0$ ; par gendarmes, $\lim_{x\to+\infty} \frac{\sin x}{x} = 0$. Pour B : $\frac{x + \cos x}{x} = 1 + \frac{\cos x}{x}$ et $\frac{\cos x}{x} \to 0$ par gendarmes, donc la limite vaut $1$. A et B sont vraies.
+
+**Étape 2 — Valider C et réfuter D.**
+Pour C : $\sin x \ge -1$, donc $x + \sin x \ge x - 1$ ; comme $\lim_{x\to+\infty} (x - 1) = +\infty$, le théorème de comparaison donne $\lim_{x\to+\infty} (x + \sin x) = +\infty$. C est vraie. Pour D : $\left\lvert \frac{\cos x}{x} \right\rvert \le \frac{1}{x}$ donc $\frac{\cos x}{x} \to 0 \ne 1$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Effectuer la division euclidienne.**
+On écrit $2x^2 + 5x - 3 = (x + 1)(ax + b) + c$. En développant, on obtient $ax^2 + (a + b)x + b + c$. Par identification : $a = 2$, $a + b = 5$ donc $b = 3$, et $b + c = -3$ donc $c = -6$. Vérification : $(x + 1)(2x + 3) - 6 = 2x^2 + 5x + 3 - 6 = 2x^2 + 5x - 3$.
+
+**Étape 2 — Identifier l'asymptote oblique.**
+Pour $x \ne -1$, $f(x) = 2x + 3 - \dfrac{6}{x + 1}$, donc $f(x) - (2x + 3) = -\dfrac{6}{x + 1}$. Comme $\lim_{x\to+\infty} \dfrac{-6}{x + 1} = 0$, la droite $\Delta : y = 2x + 3$ est asymptote à la courbe en $+\infty$.
+
+**Étape 3 — Lire l'ordonnée à l'origine.**
+L'ordonnée à l'origine de $\Delta$ est la valeur de $y$ pour $x = 0$, soit $2 \times 0 + 3 = 3$.
+
+> **Conclusion.** L'ordonnée à l'origine de l'asymptote est $\boxed{3}$.`,
+    r`**Étape 1 — Effectuer la division euclidienne.**
+On développe $(x + 4)(x^2 + 1) = x^3 + 4x^2 + x + 4$, puis on soustrait :
+$$x^3 + 4x^2 - 2x + 1 - (x^3 + 4x^2 + x + 4) = -3x - 3.$$
+Donc $x^3 + 4x^2 - 2x + 1 = (x + 4)(x^2 + 1) + (-3x - 3)$, et pour tout réel $x$, $f(x) = x + 4 + \dfrac{-3x - 3}{x^2 + 1}$.
+
+**Étape 2 — Étudier l'écart avec la droite $\Delta : y = x + 4$.**
+On a $f(x) - (x + 4) = \dfrac{-3x - 3}{x^2 + 1}$. Le numérateur est de degré $1$ et le dénominateur de degré $2$, donc $\lim_{x\to+\infty} \left(f(x) - (x + 4)\right) = 0$ et $\lim_{x\to-\infty} \left(f(x) - (x + 4)\right) = 0$. La droite $\Delta$ est asymptote en $+\infty$ et en $-\infty$.
+
+> **Conclusion.** On obtient $f(x) - (x + 4) = \boxed{\dfrac{-3x - 3}{x^2 + 1}}$, soit l'expression (-3x-3)/(x^2+1).`,
+    r`**Étape 1 — Limite en $+\infty$.**
+Pour $x > 0$, $\sqrt{x^2 + x} = x\sqrt{1 + \frac{1}{x}}$, donc en multipliant par le conjugué, $f(x) = \dfrac{1}{\sqrt{1 + \frac{1}{x}} + 1} \to \dfrac{1}{2}$. Ainsi $y = \dfrac{1}{2}$ est asymptote horizontale en $+\infty$.
+
+**Étape 2 — Limite en $-\infty$ et choix de la proposition.**
+Pour $x \le -1$, $\sqrt{x^2 + x} = -x\sqrt{1 + \frac{1}{x}}$ car $\sqrt{x^2} = -x$. Alors $f(x) - \left(-2x - \frac{1}{2}\right) = x\left(1 - \sqrt{1 + \frac{1}{x}}\right) + \frac{1}{2} = \dfrac{-1}{1 + \sqrt{1 + \frac{1}{x}}} + \frac{1}{2} \to 0$ : la droite $y = -2x - \frac{1}{2}$ est asymptote oblique en $-\infty$. Seule C est exacte ; D échange les deux infinis, A et B sont fausses en $+\infty$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « la droite $y = \dfrac{1}{2}$ est asymptote en $+\infty$ et la droite $y = -2x - \dfrac{1}{2}$ est asymptote en $-\infty$ ».`,
+    r`**Étape 1 — Division et limite en $1$.**
+On a $(x - 1)(x + 2) = x^2 + x - 2$, donc $x^2 + x - 3 = (x - 1)(x + 2) - 1$ et $f(x) = x + 2 - \dfrac{1}{x - 1}$. Quand $x \to 1^+$, $x + 2 \to 3$ et $\dfrac{1}{x - 1} \to +\infty$, donc $f(x) \to -\infty$ : la proposition A est vraie.
+
+**Étape 2 — Asymptote et position.**
+Comme $\lim_{x\to+\infty} \dfrac{-1}{x - 1} = 0$, la droite $y = x + 2$ est asymptote en $+\infty$ : B est vraie. Pour $x > 1$, $\dfrac{-1}{x - 1} < 0$, donc $f(x) < x + 2$ : la courbe est en dessous de l'asymptote, C est fausse.
+
+**Étape 3 — Limite du quotient.**
+Pour $x > 1$, $\dfrac{f(x)}{x} = 1 + \dfrac{2}{x} - \dfrac{1}{x(x - 1)}$, donc $\lim_{x\to+\infty} \dfrac{f(x)}{x} = 1$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Division euclidienne.**
+On développe $(x - 2)(x^2 + 1) = x^3 - 2x^2 + x - 2$. En soustrayant du numérateur :
+$$x^3 - 2x^2 + 4x - 5 - (x^3 - 2x^2 + x - 2) = 3x - 3.$$
+Ainsi $f(x) = x - 2 + \dfrac{3x - 3}{x^2 + 1}$ et $\Delta : y = x - 2$ est asymptote en $+\infty$ car $\dfrac{3x - 3}{x^2 + 1} \to 0$.
+
+**Étape 2 — Résoudre l'équation d'intersection.**
+Un point de la courbe appartient à $\Delta$ si et seulement si $f(x) = x - 2$, soit $\dfrac{3x - 3}{x^2 + 1} = 0$. Comme $x^2 + 1 > 0$ pour tout réel $x$, cette équation équivaut à $3x - 3 = 0$, d'où $x = 1$.
+
+**Étape 3 — Vérifier.**
+$f(1) = \dfrac{1 - 2 + 4 - 5}{2} = -1$ et $1 - 2 = -1$ : le point $(1\,;\,-1)$ appartient bien aux deux courbes.
+
+> **Conclusion.** L'abscisse du point d'intersection est $\boxed{1}$.`,
+    r`**Étape 1 — Tester l'asymptote pour $f$.**
+On a $f(x) - x = \sin x$. Or $\sin x$ oscille entre $-1$ et $1$ sans admettre de limite en $+\infty$ : $f(x) - x$ ne tend pas vers $0$, donc $y = x$ n'est pas asymptote à la courbe de $f$.
+
+**Étape 2 — Tester l'asymptote pour $g$.**
+On a $g(x) - x = \dfrac{\sin x}{x}$. Pour $x > 0$, $\left\lvert \dfrac{\sin x}{x} \right\rvert \le \dfrac{1}{x}$ et $\dfrac{1}{x} \to 0$, donc par gendarmes $\lim_{x\to+\infty} (g(x) - x) = 0$ : la droite $y = x$ est asymptote à la courbe de $g$ en $+\infty$.
+
+**Étape 3 — Conclure sur les propositions.**
+Seule $g$ admet $y = x$ pour asymptote : B est vraie. A est fausse à cause de $f$, C est fausse car $g$ la vérifie et D est fausse car $g$ admet cette asymptote.
+
+> **Conclusion.** La bonne réponse est la proposition B : « seule la courbe de $g$ admet la droite $y = x$ pour asymptote en $+\infty$ ».`,
+    r`**Étape 1 — Exploiter l'asymptote en $+\infty$.**
+La condition $\lim_{x\to+\infty} \left(\sqrt{x^2 + ax + b} - (x + 3)\right) = 0$ donne, par multiplication par le conjugué :
+$$\sqrt{x^2 + ax + b} - (x + 3) = \frac{(a - 6)x + (b - 9)}{\sqrt{x^2 + ax + b} + x + 3}.$$
+Le dénominateur équivaut à $2x$, donc la limite vaut $\dfrac{a - 6}{2}$. Elle est nulle si et seulement si $a = 6$ ; avec $a = 6$, la fraction tend bien vers $0$.
+
+**Étape 2 — Déterminer $b$ puis la limite en $-\infty$.**
+On a $f(0) = \sqrt{b} = 2$, donc $b = 4$ et $f(x) = \sqrt{x^2 + 6x + 4}$. Pour $x < 0$, en multipliant par le conjugué :
+$$f(x) + x = \frac{6x + 4}{\sqrt{x^2 + 6x + 4} - x}.$$
+Le numérateur équivaut à $6x$ et le dénominateur à $-2x$, donc la limite vaut $\dfrac{6}{-2} = -3$.
+
+> **Conclusion.** On obtient $\lim_{x\to-\infty} (f(x) + x) = \boxed{-3}$.`,
+    r`**Étape 1 — Division euclidienne.**
+On développe $(2x - 1)(x^2 + 1) = 2x^3 - x^2 + 2x - 1$. En soustrayant :
+$$2x^3 - x^2 + 3x - 4 - (2x^3 - x^2 + 2x - 1) = x - 3.$$
+Donc $f(x) = 2x - 1 + \dfrac{x - 3}{x^2 + 1}$.
+
+**Étape 2 — Valider A et B.**
+Comme $\dfrac{x - 3}{x^2 + 1} \to 0$ en $\pm\infty$, la droite $y = 2x - 1$ est asymptote en $+\infty$ et en $-\infty$ : B est vraie. De plus $f(x)$ se comporte comme $2x$ en $+\infty$, donc $f(x) \to +\infty$ : A est vraie.
+
+**Étape 3 — Position et intersection.**
+Le signe de $f(x) - (2x - 1) = \dfrac{x - 3}{x^2 + 1}$ est celui de $x - 3$. Pour $x < 3$, la différence est négative : la courbe est sous l'asymptote, donc C est fausse. Pour $x = 3$, elle est nulle : la courbe coupe l'asymptote au point d'abscisse $3$, donc D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Identifier les deux asymptotes.**
+On divise : $2x^2 + ax + 1 = (x + 2)(2x + a - 4) + (9 - 2a)$. Donc $f(x) = 2x + a - 4 + \dfrac{9 - 2a}{x + 2}$. La droite $x = -2$ est asymptote verticale (le numérateur en $-2$ vaut $9 - 2a$, non nul pour la valeur trouvée) et la droite $y = 2x + a - 4$ est asymptote oblique en $+\infty$ et en $-\infty$.
+
+**Étape 2 — Écrire l'intersection.**
+Le point d'intersection des deux asymptotes a pour abscisse $-2$ et pour ordonnée $2 \times (-2) + a - 4 = a - 8$.
+
+**Étape 3 — Résoudre et vérifier.**
+L'énoncé impose $a - 8 = 3$, donc $a = 11$. Alors $9 - 2a = -13 \ne 0$ : l'asymptote verticale $x = -2$ est bien confirmée, et l'asymptote oblique $y = 2x + 7$ passe par $A(-2\,;\,3)$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{11}$.`,
+    r`**Étape 1 — Écrire $f(x)$ sous forme de racine décalée.**
+On remarque que $x^2 + 2x + 2 = (x + 1)^2 + 1$, donc $f(x) = \sqrt{(x + 1)^2 + 1} - x$.
+
+**Étape 2 — Comportement en $+\infty$.**
+En multipliant par le conjugué, pour $x + 1 > 0$ :
+$$f(x) - 1 = \sqrt{(x + 1)^2 + 1} - (x + 1) = \frac{1}{\sqrt{(x + 1)^2 + 1} + x + 1} \to 0.$$
+Donc $f(x) \to 1$ : A est fausse, et $y = 1$ est asymptote horizontale en $+\infty$, donc B est vraie.
+
+**Étape 3 — Comportement en $-\infty$.**
+Posons $u = x + 1 \to -\infty$. Alors $f(x) - (-2x - 1) = \sqrt{u^2 + 1} + u = \dfrac{1}{\sqrt{u^2 + 1} - u} \to 0$, différence strictement positive. Ainsi $y = -2x - 1$ est asymptote oblique en $-\infty$ et la courbe est au-dessus : C et D sont vraies.
+
+> **Conclusion.** La proposition B est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition A est fausse.`,
   ],
   "tle-continuite-p10-s0": [
     r`**Étape 1 — Écrire la définition quantifiée.**

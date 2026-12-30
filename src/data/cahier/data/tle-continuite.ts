@@ -290,6 +290,50 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Antécédent d'une valeur interdite`, prompt: r`Soit $f$ définie sur $[0,2]$ par $f(x)=x$ si $0\le x<1$ et $f(x)=x+1$ si $1\le x\le2$. Le réel $1.5$ admet-il un antécédent dans $[0,2]$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 6 },
     { title: r`Rôle des hypothèses du théorème`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La continuité est indispensable pour que l'image d'un intervalle soit un intervalle.`, r`La fonction $f(x)=\frac{1}{x}$ est continue et strictement décroissante sur chacun des intervalles $]-\infty,0[$ et $]0,+\infty[$.`, r`La fonction $f(x)=\frac{1}{x}$ est strictement décroissante sur $\mathbb{R}^*$.`, r`Travailler sur un intervalle est indispensable pour appliquer le théorème de la bijection.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
   ],
+  "tle-continuite-methodes-s0": [
+    { title: r`Caractériser la continuité en un point`, prompt: r`Soit $f$ une fonction définie sur un intervalle ouvert contenant $a$. Laquelle des affirmations suivantes caractérise la continuité de $f$ en $a$ ?`, type: "qcm", options: [r`$f(a)$ existe et $f$ est croissante au voisinage de $a$`, r`$f(a)$ existe et $\lim_{x\to a} f(x)$ existe`, r`$f$ est définie en $a$ et $f(a)=0$`, r`$\lim_{x\to a} f(x)=f(a)$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Continuité d'une fonction polynôme`, prompt: r`Soit $f$ la fonction définie par $f(x)=3x^4-5x^2+7x-2$. Sur quel ensemble $f$ est-elle continue ? Répondre par la lettre usuelle de cet ensemble (par exemple R, Q ou N).`, type: "short", answer: { type: "short", accepted: ["R"] }, difficulty: 1 },
+    { title: r`Prolongement par continuité d'un quotient`, prompt: r`Soit $f(x)=\dfrac{x^2-9}{x-3}$, définie sur $\mathbb{R}\setminus\{3\}$. Quelle valeur faut-il donner à $f(3)$ pour prolonger $f$ par continuité en $3$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 1 },
+    { title: r`Continuité sur R d'une fonction`, prompt: r`Parmi les fonctions suivantes, laquelle n'est pas continue sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$x\mapsto \dfrac{1}{x^2-1}$`, r`$x\mapsto \dfrac{x}{x^2+1}$`, r`$x\mapsto \sqrt{x^2+1}$`, r`$x\mapsto \cos(2x)+x^2$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Fonctions continues sur R`, prompt: r`Lesquelles des fonctions suivantes sont continues sur $\mathbb{R}$ ?`, type: "multi", options: [r`$x\mapsto \dfrac{2x+1}{x^2+4}$`, r`$x\mapsto \sqrt{x-3}$`, r`$x\mapsto (x^2+1)\sqrt{x^2+3}$`, r`$x\mapsto \dfrac{\lvert x-1 \rvert}{x-1}$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Prolongement par l'expression conjuguée`, prompt: r`Soit $f(x)=\dfrac{\sqrt{x+7}-3}{x-2}$, définie sur $[-7\,;\,+\infty[\setminus\{2\}$. Quelle valeur faut-il donner à $f(2)$ pour prolonger $f$ par continuité en $2$ ?`, type: "numeric", answer: { type: "numeric", value: 0.16666666666666666 }, difficulty: 2 },
+    { title: r`Simplifier un quotient de polynômes`, prompt: r`Soit $f(x)=\dfrac{x^3-8}{x-2}$, définie sur $\mathbb{R}\setminus\{2\}$. Pour $x\neq 2$, l'expression simplifiée de $f(x)$ est un polynôme $P(x)$. Donner l'expression développée et réduite de $P(x)$.`, type: "expression", answer: { type: "expression", expected: "x^2+2*x+4", variable: "x" }, difficulty: 2 },
+    { title: r`Limites à droite et à gauche en 2`, prompt: r`Soit $f(x)=\dfrac{\lvert x-2 \rvert}{x-2}$, définie sur $\mathbb{R}\setminus\{2\}$. Que peut-on dire de $f$ en $2$ ?`, type: "qcm", options: [r`$f$ est prolongeable par continuité en $2$ en posant $f(2)=1$`, r`$f$ n'est pas prolongeable par continuité en $2$, car ses limites à droite et à gauche sont différentes : $1$ et $-1$`, r`$f$ est déjà continue en $2$`, r`$f$ n'est pas prolongeable par continuité en $2$, car $f$ n'a ni limite à droite ni limite à gauche en $2$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Continuité d'une fonction définie par morceaux`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2$ si $x\le 1$ et $f(x)=2x-1$ si $x>1$. La fonction $f$ est-elle continue en $1$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
+    { title: r`Domaine de continuité d'une racine carrée`, prompt: r`Soit $f(x)=\sqrt{x^2-4}$. Sur lequel des ensembles suivants $f$ est-elle définie et continue ?`, type: "qcm", options: [r`$[-2\,;\,2]$`, r`$]-\infty\,;\,-2[\,\cup\,]2\,;\,+\infty[$`, r`$]-\infty\,;\,-2]\,\cup\,[2\,;\,+\infty[$`, r`$\mathbb{R}\setminus\{-2\,;\,2\}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Paramètre pour un prolongement par continuité`, prompt: r`Soit $a$ un réel et $f$ la fonction définie sur $\mathbb{R}\setminus\{1\}$ par $f(x)=\dfrac{x^2+ax-3}{x-1}$. Pour quelle valeur de $a$ la fonction $f$ admet-elle un prolongement par continuité en $1$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Expression d'une composée`, prompt: r`Soit $f(x)=x^2-2x$ et $g(x)=3x+1$. Donner l'expression développée et réduite de $(f\circ g)(x)=f(g(x))$.`, type: "expression", answer: { type: "expression", expected: "9*x^2-1", variable: "x" }, difficulty: 3 },
+    { title: r`Reconnaître des fonctions continues`, prompt: r`Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$f:x\mapsto \dfrac{\sqrt{x+1}}{x}$ est continue sur $]-1\,;\,0[\,\cup\,]0\,;\,+\infty[$`, r`$g:x\mapsto \sqrt{x^2-6x+10}$ est continue sur $\mathbb{R}$`, r`$h:x\mapsto \dfrac{\lvert x \rvert}{x}$ est prolongeable par continuité en $0$`, r`$k:x\mapsto \cos\left(\dfrac{1}{x}\right)$ est continue en $0$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Prolongement de cosinus moins un sur x carré`, prompt: r`Soit $f(x)=\dfrac{\cos x-1}{x^2}$, définie sur $\mathbb{R}^*$. Quelle valeur faut-il donner à $f(0)$ pour que $f$ soit prolongée par continuité en $0$ ?`, type: "qcm", options: [r`$0$`, r`$-\dfrac{1}{4}$`, r`$\dfrac{1}{2}$`, r`$-\dfrac{1}{2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Somme de paramètres pour une fonction continue`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2+ax+b$ si $x\le 1$ et $f(x)=\dfrac{x^2+2x-3}{x-1}$ si $x>1$, où $a$ et $b$ sont des réels. Déterminer la valeur de $a+b$ pour que $f$ soit continue sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Propriétés stables par continuité`, prompt: r`Soit $f$ une fonction définie sur $\mathbb{R}$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`Si $f$ est continue sur $\mathbb{R}$, alors $x\mapsto \sqrt{f(x)}$ est continue sur $\mathbb{R}$`, r`Si $f$ est continue sur $\mathbb{R}$ et ne s'annule jamais, alors $x\mapsto \dfrac{1}{f(x)}$ est continue sur $\mathbb{R}$`, r`Si $f$ est continue sur $\mathbb{R}$, alors $x\mapsto \lvert f(x) \rvert$ n'est pas nécessairement continue sur $\mathbb{R}$`, r`Si $f$ et $g$ sont continues sur $\mathbb{R}$, alors $x\mapsto \dfrac{f(x)}{g(x)}$ est continue sur $\mathbb{R}$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Factorisation et grand quotient`, prompt: r`Soit $f(x)=\dfrac{(x^2-1)^3-(x-1)^3}{(x-1)^3}$, définie sur $\mathbb{R}\setminus\{1\}$. Pour $x\neq 1$, $f(x)$ est égal à un polynôme $P(x)$. Donner l'expression développée et réduite de $P(x)$.`, type: "expression", answer: { type: "expression", expected: "x^3+3*x^2+3*x", variable: "x" }, difficulty: 5 },
+    { title: r`Continuité en zéro de x sinus de un sur x`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x\sin\left(\dfrac{1}{x}\right)$ si $x\neq 0$ et $f(0)=0$. La fonction $f$ est-elle continue en $0$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Fonction continue sur R en trois morceaux`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=\dfrac{x^2-1}{x+1}$ si $x<-1$, $f(x)=ax^2+bx$ si $-1\le x\le 1$ et $f(x)=\dfrac{\sqrt{x+3}-2}{x-1}$ si $x>1$, où $a$ et $b$ sont des réels. Déterminer la valeur de $a$ pour que $f$ soit continue sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: -0.875 }, difficulty: 6 },
+    { title: r`Continuité et paramètres dans une fonction par morceaux`, prompt: r`Soit $a$ et $b$ deux réels et $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^2+ax+b$ si $x\le 1$ et $f(x)=\dfrac{x^2-1}{x-1}$ si $x>1$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$f$ est continue en $1$ si et seulement si $a+b=1$`, r`$f$ est continue en $1$ si et seulement si $a=1$ et $b=0$`, r`Pour $a=3$ et $b=-2$, $f$ est continue sur $\mathbb{R}$`, r`Si $a+b\neq 1$, alors $f$ n'est pas continue en $1$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+  ],
+  "tle-continuite-methodes-s1": [
+    { title: r`Hypothèses et conclusion du théorème des valeurs intermédiaires`, prompt: r`Soit $f$ une fonction continue sur un intervalle fermé borné $[a\,;\,b]$, et soit $k$ un réel compris entre $f(a)$ et $f(b)$. Quelle conclusion le théorème des valeurs intermédiaires permet-il d'obtenir ?`, type: "qcm", options: [r`$f$ est strictement monotone sur $[a\,;\,b]$`, r`il existe au moins un réel $c\in[a\,;\,b]$ tel que $f(c)=k$`, r`il existe un unique réel $c\in[a\,;\,b]$ tel que $f(c)=k$, car $f$ est continue sur $[a\,;\,b]$`, r`pour tout réel $c\in[a\,;\,b]$, on a $f(c)=k$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Solution positive de l'équation x² - 2 = 0`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,2]$ par $f(x)=x^2-2$. On a $f(0)=-2<0$ et $f(2)=2>0$, donc le théorème des valeurs intermédiaires garantit que l'équation $f(x)=0$ admet au moins une solution dans $]0\,;\,2[$. Donner la valeur exacte de cette solution positive, puis son arrondi au centième.`, type: "numeric", answer: { type: "numeric", value: 1.41, tolerance: 0.005 }, difficulty: 1 },
+    { title: r`Signes contraires sans continuité`, prompt: r`Soit $f$ la fonction définie sur $[-1\,;\,1]$ par $f(x)=x-3$ si $x\le0$ et $f(x)=x+3$ si $x>0$. On a $f(-1)=-4<0$ et $f(1)=4>0$. L'équation $f(x)=0$ admet-elle une solution dans $[-1\,;\,1]$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Prolongement par continuité en 2`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}\setminus\{2\}$ par $f(x)=\dfrac{x^2-4}{x-2}$. Pour $x\neq2$, donner l'expression simplifiée de $f(x)$.`, type: "expression", answer: { type: "expression", expected: "x+2", variable: "x" }, difficulty: 1 },
+    { title: r`Quand k sort de l'intervalle des valeurs aux bornes`, prompt: r`Soit $f$ une fonction continue sur $[0\,;\,3]$, avec $f(0)=1$ et $f(3)=5$. Que peut-on affirmer au sujet de l'équation $f(x)=7$ ?`, type: "qcm", options: [r`Elle admet certainement au moins une solution dans $]0\,;\,3[$`, r`Elle admet exactement une solution dans $]0\,;\,3[$`, r`Le théorème des valeurs intermédiaires ne permet pas de conclure, car $7$ n'est pas compris entre $f(0)=1$ et $f(3)=5$`, r`Elle n'admet aucune solution dans $[0\,;\,3]$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Fonctions continues sur un segment`, prompt: r`Lesquelles des fonctions suivantes sont continues sur l'intervalle fermé borné indiqué ?`, type: "multi", options: [r`$x\mapsto \dfrac{1}{x}$ sur $[-1\,;\,1]$`, r`$x\mapsto \sqrt{x+1}$ sur $[0\,;\,3]$`, r`$x\mapsto \dfrac{x^2-9}{x-3}$ sur $[2\,;\,4]$`, r`$x\mapsto x^3-2x+1$ sur $[-2\,;\,2]$`], answer: { type: "multi", correct: [1, 3] }, difficulty: 2 },
+    { title: r`Encadrement d'une racine de x³ + 2x - 5`, prompt: r`Soit $f$ la fonction définie sur $[1\,;\,2]$ par $f(x)=x^3+2x-5$. On admet que $f(1{,}325)\approx-0{,}024$ et $f(1{,}33)\approx0{,}01$. Justifier que l'équation $f(x)=0$ admet une solution $\alpha$ dans $]1{,}325\,;\,1{,}33[$, puis donner l'arrondi de $\alpha$ au centième.`, type: "numeric", answer: { type: "numeric", value: 1.33, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Existence garantie pour une valeur intermédiaire`, prompt: r`Soit $f$ une fonction continue sur $[-2\,;\,3]$ telle que $f(-2)=4$ et $f(3)=-1$. L'équation $f(x)=2$ admet-elle au moins une solution dans $[-2\,;\,3]$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 2 },
+    { title: r`Rédiger une preuve d'existence et d'unicité`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,2]$ par $f(x)=x^3+2x$. On veut montrer que l'équation $f(x)=2$ admet une unique solution dans $[0\,;\,2]$. Quelle rédaction est correcte ?`, type: "qcm", options: [r`$f$ est continue sur $[0\,;\,2]$ avec $f(0)=0$ et $f(2)=12$, donc le théorème des valeurs intermédiaires donne directement l'existence et l'unicité de la solution.`, r`$f$ est strictement croissante sur $[0\,;\,2]$ : l'équation $f(x)=2$ admet donc une unique solution, sans avoir besoin de la continuité.`, r`Comme $f(0)=0<2<12=f(2)$, l'équation $f(x)=2$ admet exactement deux solutions dans $[0\,;\,2]$.`, r`$f$ est polynomiale, donc continue sur $[0\,;\,2]$, avec $f(0)=0<2<12=f(2)$ : le théorème des valeurs intermédiaires donne l'existence, et la stricte croissance de $f$ donne l'unicité.`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Analyse d'une fonction discontinue`, prompt: r`Soit $f$ la fonction définie sur $[-1\,;\,1]$ par $f(x)=x-1$ si $x\le0$ et $f(x)=x+1$ si $x>0$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$f(-1)=-2$ et $f(1)=2$`, r`$f$ est continue en $0$`, r`L'équation $f(x)=0$ admet une solution dans $]-1\,;\,1[$`, r`Le théorème des valeurs intermédiaires ne s'applique pas sur $[-1\,;\,1]$ car $f$ n'est pas continue sur $[-1\,;\,1]$`], answer: { type: "multi", correct: [0, 3] }, difficulty: 3 },
+    { title: r`Paramètre pour un prolongement continu en 1`, prompt: r`Soit $a$ un réel et $f$ la fonction définie sur $\mathbb{R}\setminus\{1\}$ par $f(x)=\dfrac{x^2+ax-3}{x-1}$. Déterminer la valeur de $a$ pour laquelle $f$ admet un prolongement par continuité en $1$, c'est-à-dire une valeur $L$ telle que la fonction prolongée par $f(1)=L$ soit continue en $1$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Nombre de solutions d'une équation f(x) = 1`, prompt: r`Soit $f$ une fonction continue et strictement croissante sur $[0\,;\,3]$, telle que $f(0)=-2$ et $f(3)=4$. Combien de solutions l'équation $f(x)=1$ admet-elle dans $[0\,;\,3]$ ? Donner ce nombre.`, type: "short", answer: { type: "short", accepted: ["1", "une"] }, difficulty: 3 },
+    { title: r`Point fixe d'une fonction à valeurs dans [0,1]`, prompt: r`Soit $f$ une fonction continue sur $[0\,;\,1]$ telle que $0\le f(x)\le1$ pour tout $x\in[0\,;\,1]$. On veut montrer que l'équation $f(x)=x$ admet au moins une solution dans $[0\,;\,1]$. Quelle rédaction est correcte ?`, type: "qcm", options: [r`On pose $g(x)=f(x)-x$, continue sur $[0\,;\,1]$, avec $g(0)=f(0)\ge0$ et $g(1)=f(1)-1\le0$. Si $g(0)=0$ ou $g(1)=0$, c'est fini ; sinon $g(0)>0>g(1)$ et le TVI donne $c\in]0\,;\,1[$ tel que $g(c)=0$, donc $f(c)=c$.`, r`On pose $g(x)=f(x)-x$. Alors $g(0)=f(0)>0$ et $g(1)=f(1)-1<0$ : le théorème des valeurs intermédiaires s'applique directement.`, r`Il suffit d'appliquer le théorème des valeurs intermédiaires à $f$ sur $[0\,;\,1]$ avec $k=0$ : il existe $c\in[0\,;\,1]$ tel que $f(c)=0$, donc $f(c)=c$.`, r`Le théorème des valeurs intermédiaires ne s'applique pas, car on ne connaît pas les valeurs exactes de $f(0)$ et $f(1)$.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Nombre de zéros d'un polynôme de degré 3`, prompt: r`Soit $f$ la fonction définie sur $[-2\,;\,2]$ par $f(x)=x^3-3x+1$. Déterminer le nombre de solutions de l'équation $f(x)=0$ dans $[-2\,;\,2]$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Vrai ou faux sur le signe aux bornes`, prompt: r`Soit $f$ une fonction continue sur un segment $[a\,;\,b]$ avec $a<b$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Si $f(a)$ et $f(b)$ sont de signes contraires, alors l'équation $f(x)=0$ admet au moins une solution dans $]a\,;\,b[$`, r`Si $f(a)f(b)>0$, alors l'équation $f(x)=0$ n'admet aucune solution dans $[a\,;\,b]$`, r`Si $f(a)$ et $f(b)$ sont de même signe, l'équation $f(x)=0$ peut tout de même avoir des solutions dans $]a\,;\,b[$`, r`Si $f$ n'est pas continue sur $[a\,;\,b]$, alors l'équation $f(x)=0$ n'admet aucune solution dans $]a\,;\,b[$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Point fixe non garanti par le TVI`, prompt: r`Soit $f$ une fonction continue sur $[0\,;\,2]$ telle que $f(0)=-1$ et $f(2)=1$. L'équation $f(x)=x$ admet-elle nécessairement une solution dans $[0\,;\,2]$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 4 },
+    { title: r`Existence de deux points distants de 1 au même niveau`, prompt: r`Soit $f$ une fonction continue sur $[0\,;\,2]$ telle que $f(0)=f(2)$. On veut montrer qu'il existe un réel $c\in[0\,;\,1]$ tel que $f(c)=f(c+1)$. Quelle démonstration est correcte ?`, type: "qcm", options: [r`On applique le théorème des valeurs intermédiaires à $f$ sur $[0\,;\,2]$ avec $k=f(0)$ : il existe $c\in[0\,;\,2]$ tel que $f(c)=f(0)=f(2)$, ce qui donne $f(c)=f(c+1)$.`, r`On pose $g(x)=f(x+1)-f(x)$. On a $g(0)<0$ et $g(1)>0$, donc le théorème des valeurs intermédiaires donne $c\in]0\,;\,1[$ tel que $g(c)=0$.`, r`On pose $g(x)=f(x+1)-f(x)$, continue sur $[0\,;\,1]$. Si $g(0)=0$, $c=0$ convient ; sinon $g(1)=f(0)-f(1)=-g(0)$, donc $g(0)$ et $g(1)$ sont de signes contraires et le théorème des valeurs intermédiaires donne $c\in]0\,;\,1[$ tel que $g(c)=0$.`, r`On pose $g(x)=f(x+1)-f(x)$. Comme $g(0)=g(1)$, la fonction $g$ s'annule nécessairement dans $[0\,;\,1]$.`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Simplification par l'expression conjuguée`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[\setminus\{1\}$ par $f(x)=\dfrac{\sqrt{x+3}-2}{x-1}$. En multipliant le numérateur et le dénominateur par l'expression conjuguée $\sqrt{x+3}+2$, donner l'expression simplifiée de $f(x)$ pour $x\neq1$.`, type: "expression", answer: { type: "expression", expected: "1/(sqrt(x+3)+2)", variable: "x" }, difficulty: 5 },
+    { title: r`Nombre de solutions de f(x) = k selon l'entier k`, prompt: r`Soit $f$ la fonction définie sur $[-1\,;\,4]$ par $f(x)=x^3-3x^2+1$. On admet que $f'(x)=3x(x-2)$. Déterminer la somme des nombres entiers $k$ pour lesquels l'équation $f(x)=k$ admet exactement trois solutions distinctes dans $[-1\,;\,4]$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 6 },
+    { title: r`Point fixe d'une fonction homographique`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,2]$ par $f(x)=\dfrac{2x+3}{x+2}$. 1. Montrer que $f([0\,;\,2])\subset[0\,;\,2]$. 2. Montrer que l'équation $f(x)=x$ admet une unique solution $\alpha$ dans $[0\,;\,2]$. 3. Donner la valeur exacte de $\alpha^2$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
+  ],
   "tle-continuite-p10-s5": [
     { title: r`Caractérisation séquentielle de la continuité`, prompt: r`Soit $f$ définie sur un intervalle contenant $a$. Quelle affirmation caractérise la continuité de $f$ en $a$ ?`, type: "qcm", options: [r`Pour toute suite $(x_n)$ telle que $x_n\to a$, on a $f(x_n)\to0$.`, r`Il existe une suite $(x_n)$ telle que $x_n\to a$ et $f(x_n)\to f(a)$.`, r`Pour toute suite $(x_n)$ telle que $x_n\to a$, on a $f(x_n)\to f(a)$.`, r`Pour toute suite $(x_n)$ telle que $f(x_n)\to f(a)$, on a $x_n\to a$.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Continuité d'un polynôme en $2$`, prompt: r`On pose $f(x)=3x^2-2x+1$. En utilisant la continuité des polynômes, déterminer $f(2)$, qui est aussi $\lim_{x\to2}f(x)$.`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 1 },
@@ -3348,6 +3392,392 @@ Sur chacun des intervalles $]-\infty,0[$ et $]0,+\infty[$, $f(x)=\frac{1}{x}$ es
 Le théorème de la bijection s'applique sur un intervalle : sur $\mathbb{R}^*$, qui n'est pas un intervalle, $f(x)=\frac{1}{x}$ n'est pas strictement monotone. Travailler sur un intervalle est donc indispensable : D est vraie.
 
 > **Conclusion.** Les bonnes réponses sont les propositions A : « La continuité est indispensable pour que l'image d'un intervalle soit un intervalle. », B : « La fonction $f(x)=\frac{1}{x}$ est continue et strictement décroissante sur chacun des intervalles $]-\infty,0[$ et $]0,+\infty[$. » et D : « Travailler sur un intervalle est indispensable pour appliquer le théorème de la bijection. ».`,
+  ],
+  "tle-continuite-methodes-s0": [
+    r`**Étape 1 — Rappeler la définition.**
+$f$ est continue en $a$ lorsque $f$ est définie au voisinage de $a$ et que $\lim_{x\to a} f(x)=f(a)$. L'existence séparée de $f(a)$ et de la limite ne suffit pas : il faut leur égalité.
+**Étape 2 — Éliminer les autres propositions.**
+A impose une condition de monotonie qui n'a rien à voir avec la continuité : une fonction croissante peut être discontinue. B omet l'égalité $\lim_{x\to a} f(x)=f(a)$ ; par exemple, la fonction qui vaut $1$ pour $x\neq 0$ et $0$ en $0$ admet une limite en $0$ sans être continue. C impose $f(a)=0$, ce qui n'est pas exigé.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\lim_{x\to a} f(x)=f(a)$ ».`,
+    r`**Étape 1 — Identifier la nature de $f$.**
+$f(x)=3x^4-5x^2+7x-2$ est une fonction polynôme du quatrième degré : c'est la somme des fonctions monômes $x\mapsto 3x^4$, $x\mapsto -5x^2$, $x\mapsto 7x$ et de la fonction constante $-2$.
+**Étape 2 — Appliquer la règle de cours.**
+Toute fonction polynôme est continue sur $\mathbb{R}$ : elle est définie sur $\mathbb{R}$ et, pour tout réel $a$, $\lim_{x\to a} f(x)=f(a)$. En effet, les monômes sont continus sur $\mathbb{R}$ et la somme de fonctions continues l'est aussi.
+**Étape 3 — Conclure.**
+$f$ est donc continue en tout réel : l'ensemble demandé est $\mathbb{R}$, dont la lettre usuelle est R.
+
+> **Conclusion.** La fonction $f$ est continue sur $\mathbb{R}$ : la réponse est « R ».`,
+    r`**Étape 1 — Lever l'indétermination.**
+Pour $x\neq3$, on factorise le numérateur : $x^2-9=(x-3)(x+3)$. Comme $x-3\neq0$, on simplifie :
+$$f(x)=\frac{(x-3)(x+3)}{x-3}=x+3.$$
+**Étape 2 — Calculer la limite en $3$.**
+La fonction affine $x\mapsto x+3$ est continue sur $\mathbb{R}$, donc $\lim_{x\to3} f(x)=\lim_{x\to3}(x+3)=3+3=6$.
+**Étape 3 — Définir le prolongement.**
+En posant $f(3)=6=\lim_{x\to3} f(x)$, la fonction prolongée coïncide avec $x\mapsto x+3$ sur $\mathbb{R}$ tout entier : elle est continue en $3$.
+
+> **Conclusion.** Pour prolonger $f$ par continuité en $3$, il faut poser $f(3)=\boxed{6}$.`,
+    r`**Étape 1 — Étudier la proposition A.**
+Pour $x=1$ et pour $x=-1$, le dénominateur $x^2-1$ s'annule. La fonction $x\mapsto \dfrac{1}{x^2-1}$ n'est donc pas définie en $1$ : elle n'est pas continue sur $\mathbb{R}$.
+**Étape 2 — Vérifier que B, C et D sont continues sur $\mathbb{R}$.**
+Pour B, $x^2+1\ge 1>0$ pour tout réel $x$ : le dénominateur ne s'annule jamais et le quotient de fonctions continues est continu sur $\mathbb{R}$. Pour C, $x^2+1\ge 1>0$ : la racine carrée d'une fonction continue et positive est continue sur $\mathbb{R}$. Pour D, $\cos(2x)$ est une composée de fonctions continues et $x^2$ est continue, donc leur somme est continue sur $\mathbb{R}$.
+**Étape 3 — Conclure.**
+Seule la fonction de la proposition A n'est pas définie, donc pas continue, sur $\mathbb{R}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\mapsto \dfrac{1}{x^2-1}$ ».`,
+    r`**Étape 1 — Valider la proposition A.**
+Pour tout réel $x$, $x^2+4\ge 4>0$. Le numérateur $2x+1$ est une fonction polynôme continue et le dénominateur ne s'annule jamais : le quotient $x\mapsto \dfrac{2x+1}{x^2+4}$ est continu sur $\mathbb{R}$.
+**Étape 2 — Valider C et éliminer B.**
+La fonction $x\mapsto x^2+3$ est continue et strictement positive sur $\mathbb{R}$ ; la racine carrée étant continue sur $\mathbb{R}_+$, la composée $x\mapsto \sqrt{x^2+3}$ est continue sur $\mathbb{R}$, de même que le produit avec $x^2+1$. En revanche, $x-3<0$ pour $x<3$, donc $\sqrt{x-3}$ n'est pas défini sur $\mathbb{R}$ : B est fausse.
+**Étape 3 — Éliminer D.**
+La fonction de D n'est pas définie en $1$, où son dénominateur s'annule : elle n'est pas continue sur $\mathbb{R}$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie : « $x\mapsto \dfrac{2x+1}{x^2+4}$ ». La proposition C est vraie : « $x\mapsto (x^2+1)\sqrt{x^2+3}$ ». Les propositions B et D sont fausses.`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $x\neq2$ et $x\ge -7$, on écrit :
+$$\frac{\sqrt{x+7}-3}{x-2}=\frac{(\sqrt{x+7}-3)(\sqrt{x+7}+3)}{(x-2)(\sqrt{x+7}+3)}=\frac{x+7-9}{(x-2)(\sqrt{x+7}+3)}.$$
+**Étape 2 — Simplifier.**
+Le numérateur vaut $x-2$, d'où, pour $x\neq2$,
+$$f(x)=\frac{x-2}{(x-2)(\sqrt{x+7}+3)}=\frac{1}{\sqrt{x+7}+3}.$$
+**Étape 3 — Calculer la limite.**
+En $2$, $\sqrt{x+7}$ tend vers $\sqrt9=3$, donc $f(x)$ tend vers $\dfrac{1}{3+3}=\dfrac16$. En posant $f(2)=\dfrac16$, on obtient un prolongement par continuité de $f$ en $2$.
+
+> **Conclusion.** Pour prolonger $f$ par continuité en $2$, il faut poser $f(2)=\boxed{\dfrac{1}{6}}$.`,
+    r`**Étape 1 — Reconnaître une identité remarquable.**
+On sait que $a^3-b^3=(a-b)(a^2+ab+b^2)$. Avec $a=x$ et $b=2$, on obtient $x^3-8=x^3-2^3=(x-2)(x^2+2x+4)$.
+**Étape 2 — Simplifier pour $x\neq2$.**
+Comme $x-2\neq0$, on peut diviser par $x-2$ :
+$$f(x)=\frac{(x-2)(x^2+2x+4)}{x-2}=x^2+2x+4.$$
+**Étape 3 — Vérifier et interpréter.**
+En développant $(x-2)(x^2+2x+4)$, on retrouve $x^3+2x^2+4x-2x^2-4x-8=x^3-8$. Le polynôme $P(x)=x^2+2x+4$ est continu sur $\mathbb{R}$ et $P(2)=4+4+4=12$ : en posant $f(2)=12$, on prolonge $f$ par continuité en $2$.
+
+> **Conclusion.** L'expression simplifiée est $\boxed{x^2+2x+4}$.`,
+    r`**Étape 1 — Calculer la limite à droite en $2$.**
+Si $x>2$, alors $x-2>0$, donc $\lvert x-2 \rvert=x-2$ et $f(x)=\dfrac{x-2}{x-2}=1$. Ainsi $\lim_{x\to2^+}f(x)=1$.
+**Étape 2 — Calculer la limite à gauche en $2$.**
+Si $x<2$, alors $x-2<0$, donc $\lvert x-2 \rvert=-(x-2)$ et $f(x)=\dfrac{-(x-2)}{x-2}=-1$. Ainsi $\lim_{x\to2^-}f(x)=-1$.
+**Étape 3 — Conclure et éliminer les distracteurs.**
+Les limites à droite et à gauche sont finies mais différentes : $1\neq -1$. Donc $f$ n'a pas de limite en $2$ et n'est pas prolongeable par continuité en $2$. A est faux car la limite à gauche vaut $-1$ ; C est faux car $f$ n'est pas définie en $2$ ; D est faux car les deux limites à droite et à gauche existent.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ n'est pas prolongeable par continuité en $2$, car ses limites à droite et à gauche sont différentes : $1$ et $-1$ ».`,
+    r`**Étape 1 — Calculer la limite à gauche en $1$.**
+Pour $x<1$, $f(x)=x^2$. La fonction carré est continue, donc $\lim_{x\to1^-}f(x)=1^2=1$. De plus, $f(1)=1^2=1$ par la première formule.
+**Étape 2 — Calculer la limite à droite en $1$.**
+Pour $x>1$, $f(x)=2x-1$, qui est une fonction affine continue. Donc $\lim_{x\to1^+}f(x)=2\times1-1=1$.
+**Étape 3 — Comparer et conclure.**
+Les limites à gauche et à droite en $1$ sont toutes deux égales à $1$, et $f(1)=1$. On a donc $\lim_{x\to1}f(x)=f(1)$ : la fonction $f$ est continue en $1$. Le changement de formule en $1$ ne crée pas de saut.
+
+> **Conclusion.** La fonction $f$ est continue en $1$ : la réponse est « oui ».`,
+    r`**Étape 1 — Déterminer l'ensemble de définition.**
+$f(x)$ existe lorsque $x^2-4\ge0$, c'est-à-dire $(x-2)(x+2)\ge0$. Le trinôme est positif sur $]-\infty\,;\,-2]\cup[2\,;\,+\infty[$ et négatif sur $]-2\,;\,2[$. La fonction est donc définie sur $]-\infty\,;\,-2]\cup[2\,;\,+\infty[$.
+**Étape 2 — Justifier la continuité.**
+La fonction polynôme $x\mapsto x^2-4$ est continue sur $\mathbb{R}$ et positive sur cet ensemble. La racine carrée étant continue sur $\mathbb{R}_+$, la composée $f$ est continue sur $]-\infty\,;\,-2]\cup[2\,;\,+\infty[$ tout entier.
+**Étape 3 — Éliminer les autres propositions.**
+A est l'intervalle où $x^2-4\le0$, où $f$ n'est pas définie. B exclut les bornes $-2$ et $2$, où $f$ est pourtant définie et continue ($f(-2)=f(2)=0$). D est le domaine d'une fonction quotient, pas celui d'une racine.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $]-\infty\,;\,-2]\,\cup\,[2\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Condition d'existence d'une limite finie.**
+Pour $x\neq1$, le dénominateur $x-1$ tend vers $0$ quand $x$ tend vers $1$, tandis que le numérateur $x^2+ax-3$ tend vers $1+a-3=a-2$.
+**Étape 2 — Analyser les deux cas.**
+Si $a\neq2$, le numérateur tend vers un réel non nul et le dénominateur vers $0$ : le quotient tend vers $\pm\infty$ et $f$ n'a pas de limite finie en $1$, donc pas de prolongement par continuité. Si $a=2$, alors $x^2+2x-3=(x-1)(x+3)$, donc pour $x\neq1$, $f(x)=x+3$ et $\lim_{x\to1}f(x)=1+3=4$.
+**Étape 3 — Conclure.**
+Le prolongement par continuité existe si et seulement si $a=2$ ; on pose alors $f(1)=4$.
+
+> **Conclusion.** La fonction $f$ admet un prolongement par continuité en $1$ pour $a=\boxed{2}$.`,
+    r`**Étape 1 — Remplacer $x$ par $g(x)$.**
+Par définition de la composée, $(f\circ g)(x)=f(g(x))=(3x+1)^2-2(3x+1)$.
+**Étape 2 — Développer et réduire.**
+D'une part, $(3x+1)^2=9x^2+6x+1$. D'autre part, $-2(3x+1)=-6x-2$. En additionnant :
+$$(f\circ g)(x)=9x^2+6x+1-6x-2=9x^2-1.$$
+**Étape 3 — Vérifier et justifier la continuité.**
+Pour $x=1$, $g(1)=4$ et $f(4)=16-8=8$, tandis que $9\times1^2-1=8$. Les fonctions $f$ et $g$ sont des polynômes, donc continues sur $\mathbb{R}$ ; leur composée $f\circ g$ est donc continue sur $\mathbb{R}$.
+
+> **Conclusion.** On obtient $(f\circ g)(x)=\boxed{9x^2-1}$.`,
+    r`**Étape 1 — Valider la proposition A.**
+Sur $]-1\,;\,0[$ comme sur $]0\,;\,+\infty[$, la fonction $x\mapsto x+1$ est strictement positive et continue, donc $x\mapsto\sqrt{x+1}$ est continue ; le dénominateur $x$ ne s'y annule pas. Par quotient de fonctions continues, $f$ est continue sur chacun de ces intervalles, donc sur leur réunion. A est vraie.
+**Étape 2 — Valider la proposition B.**
+On écrit $x^2-6x+10=(x-3)^2+1\ge1>0$. La fonction $x\mapsto x^2-6x+10$ est un polynôme continu et strictement positif : la racine carrée d'une fonction continue positive est continue, ici sur $\mathbb{R}$. B est vraie.
+**Étape 3 — Éliminer C et D.**
+Pour $x>0$, $h(x)=1$ ; pour $x<0$, $h(x)=-1$. Les limites à droite et à gauche en $0$ diffèrent : $h$ n'est pas prolongeable par continuité en $0$. C est fausse. Enfin $k$ n'est pas définie en $0$, donc elle ne peut pas être continue en $0$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie : « $f:x\mapsto \dfrac{\sqrt{x+1}}{x}$ est continue sur $]-1\,;\,0[\,\cup\,]0\,;\,+\infty[$ ». La proposition B est vraie : « $g:x\mapsto \sqrt{x^2-6x+10}$ est continue sur $\mathbb{R}$ ». Les propositions C et D sont fausses.`,
+    r`**Étape 1 — Transformer le numérateur.**
+Pour tout réel $x$, on dispose de l'identité $\cos x-1=-2\sin^2\left(\dfrac{x}{2}\right)$.
+**Étape 2 — Simplifier pour $x\neq0$.**
+En divisant par $x^2$, on obtient
+$$f(x)=\frac{-2\sin^2\left(\frac{x}{2}\right)}{x^2}=-\frac12\left(\frac{\sin\left(\frac{x}{2}\right)}{\frac{x}{2}}\right)^2.$$
+**Étape 3 — Passer à la limite en $0$.**
+Quand $x$ tend vers $0$, le réel $u=\dfrac{x}{2}$ tend vers $0$ et $\dfrac{\sin u}{u}$ tend vers $1$. Donc $f(x)$ tend vers $-\dfrac12\times1^2=-\dfrac12$. En posant $f(0)=-\dfrac12$, on prolonge $f$ par continuité en $0$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Étudier la branche de droite.**
+Pour $x>1$, on a $x\neq1$ et $x^2+2x-3=(x-1)(x+3)$, donc $f(x)=\dfrac{(x-1)(x+3)}{x-1}=x+3$. Ainsi $\lim_{x\to1^+}f(x)=1+3=4$.
+**Étape 2 — Étudier la branche de gauche.**
+Pour $x\le1$, $f(x)=x^2+ax+b$ est une fonction polynôme continue, donc $\lim_{x\to1^-}f(x)=f(1)=1+a+b$.
+**Étape 3 — Traduire la continuité sur $\mathbb{R}$.**
+La fonction est continue sur $]-\infty\,;\,1]$ et sur $]1\,;\,+\infty[$ (quotient dont le dénominateur ne s'annule pas). Elle est donc continue sur $\mathbb{R}$ si et seulement si elle est continue en $1$, c'est-à-dire $1+a+b=4$, soit $a+b=3$.
+
+> **Conclusion.** Pour que $f$ soit continue sur $\mathbb{R}$, on doit avoir $a+b=\boxed{3}$.`,
+    r`**Étape 1 — Valider la proposition B.**
+Si $f$ est continue sur $\mathbb{R}$ et ne s'annule jamais, alors $f(x)\neq0$ pour tout réel $x$. La fonction $x\mapsto\dfrac{1}{f(x)}$ est définie sur $\mathbb{R}$ et c'est le quotient de deux fonctions continues dont le dénominateur ne s'annule pas : elle est continue sur $\mathbb{R}$. B est vraie.
+**Étape 2 — Réfuter A et C.**
+A est fausse : avec $f(x)=x$, continue sur $\mathbb{R}$, la fonction $x\mapsto\sqrt{x}$ n'est pas définie sur $\mathbb{R}$. C est fausse : la fonction valeur absolue est continue sur $\mathbb{R}$, donc par composition $x\mapsto\lvert f(x)\rvert$ est continue sur $\mathbb{R}$.
+**Étape 3 — Réfuter D.**
+D est fausse : si $f(x)=1$ et $g(x)=x$, toutes deux continues sur $\mathbb{R}$, alors $x\mapsto\dfrac1x$ n'est pas définie en $0$, donc pas continue sur $\mathbb{R}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Si $f$ est continue sur $\mathbb{R}$ et ne s'annule jamais, alors $x\mapsto \dfrac{1}{f(x)}$ est continue sur $\mathbb{R}$ ».`,
+    r`**Étape 1 — Factoriser le numérateur.**
+On remarque que $x^2-1=(x-1)(x+1)$ pour tout réel $x$. En élevant au cube :
+$$(x^2-1)^3=(x-1)^3(x+1)^3.$$
+**Étape 2 — Simplifier par $(x-1)^3$.**
+Pour $x\neq1$, on a $(x-1)^3\neq0$, donc
+$$f(x)=\frac{(x-1)^3(x+1)^3-(x-1)^3}{(x-1)^3}=\frac{(x-1)^3\left[(x+1)^3-1\right]}{(x-1)^3}=(x+1)^3-1.$$
+**Étape 3 — Développer et conclure.**
+Or $(x+1)^3=x^3+3x^2+3x+1$, donc $P(x)=x^3+3x^2+3x$. Ce polynôme est continu sur $\mathbb{R}$ et $P(1)=1+3+3=7$ : en posant $f(1)=7$, on prolonge $f$ par continuité en $1$.
+
+> **Conclusion.** L'expression développée et réduite est $\boxed{x^3+3x^2+3x}$.`,
+    r`**Étape 1 — Justifier la continuité hors de $0$.**
+Pour $x\neq0$, la fonction $x\mapsto\dfrac1x$ est continue sur $\mathbb{R}^*$ et la fonction sinus est continue sur $\mathbb{R}$ ; par composition, $x\mapsto\sin\left(\dfrac1x\right)$ est continue sur $\mathbb{R}^*$. En multipliant par $x$, continue sur $\mathbb{R}$, on obtient que $f$ est continue sur $\mathbb{R}^*$.
+**Étape 2 — Encadrer $f(x)$ au voisinage de $0$.**
+Pour tout $x\neq0$, on a $\left\lvert\sin\left(\dfrac1x\right)\right\rvert\le1$, donc $\lvert f(x)\rvert=\lvert x\rvert\left\lvert\sin\left(\dfrac1x\right)\right\rvert\le\lvert x\rvert$. Ainsi $-\lvert x\rvert\le f(x)\le\lvert x\rvert$.
+**Étape 3 — Passer à la limite.**
+Quand $x$ tend vers $0$, $\lvert x\rvert$ tend vers $0$. Par le théorème des gendarmes, $\lim_{x\to0}f(x)=0$. Or $f(0)=0$ par définition, donc $\lim_{x\to0}f(x)=f(0)$ : la fonction $f$ est continue en $0$.
+
+> **Conclusion.** La fonction $f$ est continue en $0$ : la réponse est « oui ».`,
+    r`**Étape 1 — Étudier les branches extrêmes.**
+Pour $x<-1$, $x^2-1=(x-1)(x+1)$ et $x+1\neq0$, donc $f(x)=x-1$, continue sur $]-\infty\,;\,-1[$ et $\lim_{x\to-1^-}f(x)=-2$. Pour $x>1$, en multipliant par l'expression conjuguée :
+$$f(x)=\frac{(\sqrt{x+3}-2)(\sqrt{x+3}+2)}{(x-1)(\sqrt{x+3}+2)}=\frac{x-1}{(x-1)(\sqrt{x+3}+2)}=\frac{1}{\sqrt{x+3}+2},$$
+donc $\lim_{x\to1^+}f(x)=\dfrac{1}{2+2}=\dfrac14$.
+**Étape 2 — Imposer la continuité en $-1$ et en $1$.**
+Sur $[-1\,;\,1]$, $f(x)=ax^2+bx$ est continue. La continuité en $-1$ impose $f(-1)=a-b=\lim_{x\to-1^-}f(x)=-2$. La continuité en $1$ impose $f(1)=a+b=\lim_{x\to1^+}f(x)=\dfrac14$.
+**Étape 3 — Résoudre le système.**
+En additionnant : $2a=-2+\dfrac14=-\dfrac74$, d'où $a=-\dfrac78=-0{,}875$. On vérifie : $b=\dfrac14-a=\dfrac14+\dfrac78=\dfrac98$, et $a-b=-\dfrac78-\dfrac98=-2$.
+
+> **Conclusion.** La valeur cherchée est $a=\boxed{-0.875}$.`,
+    r`**Étape 1 — Calculer la limite à droite en $1$.**
+Pour $x>1$, on a $x\neq1$ et $x^2-1=(x-1)(x+1)$, donc $f(x)=\dfrac{(x-1)(x+1)}{x-1}=x+1$. Ainsi $\lim_{x\to1^+}f(x)=1+1=2$.
+**Étape 2 — Calculer la limite à gauche et la valeur en $1$.**
+Pour $x\le1$, $f(x)=x^2+ax+b$ est un polynôme continu, donc $\lim_{x\to1^-}f(x)=f(1)=1+a+b$. La continuité en $1$ équivaut donc à $1+a+b=2$, c'est-à-dire $a+b=1$.
+**Étape 3 — Analyser les propositions.**
+$f$ est continue sur $]-\infty\,;\,1]$ et sur $]1\,;\,+\infty[$, donc continue sur $\mathbb{R}$ exactement lorsque $a+b=1$. A est vraie, et D aussi par contraposée. B est fausse : $a=1$, $b=0$ convient, mais $a=3$, $b=-2$ aussi, donc la condition n'est pas nécessaire. C est vraie car $a+b=3-2=1$.
+
+> **Conclusion.** La proposition A est vraie : « $f$ est continue en $1$ si et seulement si $a+b=1$ ». La proposition C est vraie : « Pour $a=3$ et $b=-2$, $f$ est continue sur $\mathbb{R}$ ». La proposition D est vraie : « Si $a+b\neq 1$, alors $f$ n'est pas continue en $1$ ». La proposition B est fausse.`,
+  ],
+  "tle-continuite-methodes-s1": [
+    r`**Étape 1 — Vérifier les hypothèses.**
+$f$ est continue sur le segment $[a\,;\,b]$ et $k$ est compris entre $f(a)$ et $f(b)$ : les hypothèses du théorème des valeurs intermédiaires sont réunies.
+
+**Étape 2 — Énoncer la conclusion.**
+Le théorème affirme qu'il existe au moins un réel $c\in[a\,;\,b]$ tel que $f(c)=k$. L'existence est assurée, mais la présence d'autres solutions n'est pas exclue.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse : la continuité n'entraîne pas la monotonie (penser à $x\mapsto x^2$ sur $[-1\,;\,1]$). C est fausse : l'unicité exige la stricte monotonie, pas seulement la continuité. D est fausse : une fonction continue non constante ne vaut pas $k$ partout.
+
+> **Conclusion.** La bonne réponse est la proposition B : « il existe au moins un réel $c\in[a\,;\,b]$ tel que $f(c)=k$ ».`,
+    r`**Étape 1 — Résoudre l'équation.**
+L'équation $x^2-2=0$ équivaut à $x^2=2$, donc $x=\sqrt2$ ou $x=-\sqrt2$. La seule solution appartenant à $[0\,;\,2]$ est $\sqrt2$ : c'est la solution positive annoncée par le théorème des valeurs intermédiaires.
+
+**Étape 2 — Encadrer la solution.**
+On calcule $1{,}41^2=1{,}9881<2$ et $1{,}415^2=2{,}002225>2$. Ainsi $1{,}41<\sqrt2<1{,}415$ : le réel $\sqrt2$ est compris entre $1{,}41$ et $1{,}415$, donc son arrondi au centième est $1{,}41$.
+
+**Étape 3 — Vérifier la cohérence.**
+On a $f(1{,}41)=1{,}9881-2=-0{,}0119<0$ et $f(1{,}415)=0{,}002225>0$ : la racine est encadrée par deux valeurs de signes contraires, conformément au théorème.
+
+> **Conclusion.** La solution positive est $\sqrt2$, dont l'arrondi au centième est $\boxed{1.41}$.`,
+    r`**Étape 1 — Étudier $f$ sur $[-1\,;\,0]$.**
+Pour $x\le0$, on a $f(x)=x-3$. Comme $x\le0$, il vient $f(x)\le-3<0$ : la fonction ne s'annule pas sur $[-1\,;\,0]$.
+
+**Étape 2 — Étudier $f$ sur $]0\,;\,1]$.**
+Pour $x>0$, on a $f(x)=x+3>3>0$ : la fonction ne s'annule pas non plus sur $]0\,;\,1]$. Finalement, $f(x)\neq0$ pour tout $x\in[-1\,;\,1]$.
+
+**Étape 3 — Expliquer l'échec du théorème.**
+Les valeurs aux bornes sont de signes contraires, mais $f$ n'est pas continue en $0$ : la limite à gauche vaut $-3=f(0)$ et la limite à droite vaut $3$. L'hypothèse de continuité sur tout le segment est donc indispensable.
+
+> **Conclusion.** L'équation $f(x)=0$ n'admet aucune solution dans $[-1\,;\,1]$ : la réponse est « non ».`,
+    r`**Étape 1 — Factoriser le numérateur.**
+On reconnaît une différence de deux carrés : $x^2-4=(x-2)(x+2)$ pour tout réel $x$.
+
+**Étape 2 — Simplifier pour $x\neq2$.**
+Comme $x\neq2$, on peut diviser le numérateur et le dénominateur par $x-2\neq0$ :
+$$f(x)=\frac{(x-2)(x+2)}{x-2}=x+2.$$
+
+**Étape 3 — Interpréter le prolongement.**
+La fonction $x\mapsto x+2$ est polynomiale, donc continue sur $\mathbb{R}$. En posant $f(2)=4$, on prolonge $f$ par continuité en $2$ : la valeur interdite $2$ est ainsi comblée.
+
+> **Conclusion.** Pour $x\neq2$, $f(x)=\boxed{x+2}$.`,
+    r`**Étape 1 — Vérifier la condition sur $k$.**
+Ici $f(0)=1$ et $f(3)=5$. La valeur $k=7$ n'est pas comprise entre $1$ et $5$ : la condition du théorème sur $k$ n'est pas satisfaite.
+
+**Étape 2 — Distinguer « ne pas conclure » et « impossible ».**
+Le théorème ne permet pas d'affirmer l'existence d'une solution, mais il ne permet pas non plus de la nier : $f$ pourrait dépasser $7$ puis redescendre à $5$ en $3$.
+
+**Étape 3 — Éliminer les autres propositions.**
+A et B sont fausses : le théorème ne s'applique pas. D est fausse : l'absence de solution n'est pas garantie. Seule C traduit correctement la situation.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Le théorème des valeurs intermédiaires ne permet pas de conclure, car $7$ n'est pas compris entre $f(0)=1$ et $f(3)=5$ ».`,
+    r`**Étape 1 — Tester la proposition A.**
+La fonction $x\mapsto\dfrac{1}{x}$ n'est pas définie en $0$, or $0\in[-1\,;\,1]$ : elle n'est donc pas continue sur ce segment. A est fausse.
+
+**Étape 2 — Tester la proposition B.**
+Sur $[0\,;\,3]$, $x+1\ge1>0$. La fonction $x\mapsto\sqrt{x+1}$ est composée de deux fonctions continues, donc continue sur $[0\,;\,3]$. B est vraie.
+
+**Étape 3 — Tester les propositions C et D.**
+Pour C, le dénominateur $x-3$ s'annule en $3\in[2\,;\,4]$ : la fonction n'y est pas définie, donc pas continue sur $[2\,;\,4]$. C est fausse. Pour D, $x\mapsto x^3-2x+1$ est polynomiale, donc continue sur $\mathbb{R}$, en particulier sur $[-2\,;\,2]$. D est vraie.
+
+> **Conclusion.** Les propositions B et D sont vraies : « $x\mapsto \sqrt{x+1}$ sur $[0\,;\,3]$ » et « $x\mapsto x^3-2x+1$ sur $[-2\,;\,2]$ ».`,
+    r`**Étape 1 — Appliquer le théorème des valeurs intermédiaires.**
+La fonction $f$ est polynomiale, donc continue sur le segment $[1{,}325\,;\,1{,}33]$. Or $f(1{,}325)\approx-0{,}024<0$ et $f(1{,}33)\approx0{,}01>0$. Comme $0$ est compris entre ces deux valeurs, le théorème des valeurs intermédiaires donne l'existence d'un réel $\alpha\in]1{,}325\,;\,1{,}33[$ tel que $f(\alpha)=0$.
+
+**Étape 2 — Arrondir au centième.**
+Tout réel $\alpha$ vérifiant $1{,}325<\alpha<1{,}33$ est plus proche de $1{,}33$ que de $1{,}32$ : en effet, $1{,}325$ est le milieu de $[1{,}32\,;\,1{,}33]$. Son arrondi au centième est donc $1{,}33$.
+
+**Étape 3 — Vérification numérique.**
+En calculant, $\alpha\approx1{,}3283$ : on a bien $f(1{,}328)\approx-0{,}002<0$ et $f(1{,}33)\approx0{,}0126>0$, ce qui confirme l'encadrement et l'arrondi.
+
+> **Conclusion.** L'arrondi au centième de $\alpha$ est $\boxed{1.33}$.`,
+    r`**Étape 1 — Vérifier les hypothèses.**
+La fonction $f$ est continue sur le segment $[-2\,;\,3]$, qui est fermé et borné. Les valeurs aux bornes sont $f(-2)=4$ et $f(3)=-1$.
+
+**Étape 2 — Situer $k=2$ entre les valeurs aux bornes.**
+On a $-1<2<4$, c'est-à-dire $f(3)<2<f(-2)$. La valeur $k=2$ est bien comprise entre $f(-2)$ et $f(3)$.
+
+**Étape 3 — Conclure par le théorème des valeurs intermédiaires.**
+Le théorème garantit l'existence d'au moins un réel $c\in[-2\,;\,3]$ tel que $f(c)=2$. L'énoncé ne donne pas la monotonie de $f$ : le théorème n'assure pas l'unicité d'une telle solution.
+
+> **Conclusion.** L'équation $f(x)=2$ admet au moins une solution dans $[-2\,;\,3]$ : la réponse est « oui ».`,
+    r`**Étape 1 — Établir l'existence.**
+$f$ est polynomiale, donc continue sur $[0\,;\,2]$. On a $f(0)=0$ et $f(2)=8+4=12$. Comme $0<2<12$, le TVI donne une solution $c\in]0\,;\,2[$ à $f(x)=2$.
+
+**Étape 2 — Établir l'unicité.**
+Pour tout $x\in[0\,;\,2]$, $f'(x)=3x^2+2>0$ : $f$ est strictement croissante. Ainsi l'équation $f(x)=2$ admet au plus une solution.
+
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse : le théorème donne l'existence, pas l'unicité. B est fausse : sans continuité, la monotonie ne garantit pas l'existence. C est fausse : le théorème n'annonce qu'au moins une solution.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f$ est polynomiale, donc continue sur $[0\,;\,2]$, avec $f(0)=0<2<12=f(2)$ : le théorème des valeurs intermédiaires donne l'existence, et la stricte croissance de $f$ donne l'unicité. »`,
+    r`**Étape 1 — Valider la proposition A.**
+Pour $x=-1\le0$, on a $f(-1)=-1-1=-2$. Pour $x=1>0$, on a $f(1)=1+1=2$. La proposition A est vraie.
+
+**Étape 2 — Étudier la continuité en $0$ et réfuter B.**
+À gauche de $0$, $f(x)=x-1$ tend vers $-1=f(0)$ ; à droite, $f(x)=x+1$ tend vers $1$. Les limites à gauche et à droite diffèrent : $f$ n'est pas continue en $0$. B est fausse.
+
+**Étape 3 — Réfuter C et valider D.**
+Pour $x\le0$, $f(x)=x-1\le-1<0$ ; pour $x>0$, $f(x)=x+1>1>0$ : aucune valeur n'annule $f$, donc C est fausse. $f$ n'étant pas continue sur $[-1\,;\,1]$, le théorème des valeurs intermédiaires ne s'applique pas : D est vraie.
+
+> **Conclusion.** Les propositions A et D sont vraies : « $f(-1)=-2$ et $f(1)=2$ » et « Le théorème des valeurs intermédiaires ne s'applique pas sur $[-1\,;\,1]$ car $f$ n'est pas continue sur $[-1\,;\,1]$ ».`,
+    r`**Étape 1 — Condition nécessaire sur le numérateur.**
+Si $f$ admet une limite finie $L$ quand $x$ tend vers $1$, alors $(x-1)f(x)=x^2+ax-3$ tend vers $0\times L=0$. En remplaçant $x$ par $1$, on obtient $1+a-3=0$, soit $a=2$.
+
+**Étape 2 — Vérifier que $a=2$ convient.**
+Pour $a=2$, le numérateur se factorise : $x^2+2x-3=(x-1)(x+3)$. Pour $x\neq1$,
+$$f(x)=\frac{(x-1)(x+3)}{x-1}=x+3,$$
+donc $\lim_{x\to1}f(x)=4$. En posant $f(1)=4$, la fonction prolongée est continue en $1$.
+
+**Étape 3 — Justifier l'unicité du paramètre.**
+Si $a\neq2$, le numérateur tend vers $a-2\neq0$ tandis que $x-1$ tend vers $0$ : le quotient n'admet pas de limite finie en $1$. Seule la valeur $a=2$ convient.
+
+> **Conclusion.** La valeur du paramètre est $\boxed{2}$.`,
+    r`**Étape 1 — Prouver l'existence.**
+$f$ est continue sur le segment $[0\,;\,3]$. Or $f(0)=-2<1<4=f(3)$ : la valeur $k=1$ est comprise entre les valeurs aux bornes. Le théorème des valeurs intermédiaires garantit donc l'existence d'au moins un réel $c\in]0\,;\,3[$ tel que $f(c)=1$.
+
+**Étape 2 — Prouver l'unicité.**
+$f$ est strictement croissante sur $[0\,;\,3]$. Si $x<c$, alors $f(x)<f(c)=1$ ; si $x>c$, alors $f(x)>f(c)=1$. Aucun réel autre que $c$ ne peut donc être solution de $f(x)=1$.
+
+**Étape 3 — Conclure.**
+L'équation $f(x)=1$ admet une solution et une seule dans $[0\,;\,3]$.
+
+> **Conclusion.** La réponse est « 1 » : l'équation admet exactement une solution dans $[0\,;\,3]$.`,
+    r`**Étape 1 — Fonction auxiliaire.**
+On pose $g(x)=f(x)-x$, continue sur $[0\,;\,1]$ ; $f(x)=x$ équivaut à $g(x)=0$.
+
+**Étape 2 — Calculer les valeurs aux bornes.**
+Comme $0\le f(x)\le1$, on a $g(0)=f(0)\ge0$ et $g(1)=f(1)-1\le0$.
+
+**Étape 3 — Appliquer le théorème.**
+Si $g(0)=0$ ou $g(1)=0$, c'est fini. Sinon $g(0)>0>g(1)$ et le TVI donne $c\in]0\,;\,1[$ tel que $g(c)=0$, soit $f(c)=c$.
+
+**Étape 4 — Autres propositions.**
+B est fausse : $g(0)$ ou $g(1)$ peut être nul. C est fausse : le TVI appliqué à $f$ donnerait $f(c)=0$, pas $f(c)=c$. D est fausse : les signes de $g$ aux bornes sont connus.
+
+> **Conclusion.** La bonne réponse est la proposition A : « On pose $g(x)=f(x)-x$, continue sur $[0\,;\,1]$, avec $g(0)=f(0)\ge0$ et $g(1)=f(1)-1\le0$. Si $g(0)=0$ ou $g(1)=0$, c'est fini ; sinon $g(0)>0>g(1)$ et le TVI donne $c\in]0\,;\,1[$ tel que $g(c)=0$, donc $f(c)=c$. »`,
+    r`**Étape 1 — Calculer les valeurs utiles.**
+On a $f(-2)=-8+6+1=-1$, $f(-1)=-1+3+1=3$, $f(0)=1$, $f(1)=1-3+1=-1$ et $f(2)=8-6+1=3$.
+
+**Étape 2 — Prouver l'existence de trois zéros.**
+$f$ est polynomiale, donc continue. Sur $[-2\,;\,-1]$, $f(-2)<0<f(-1)$ donne un zéro $c_1\in]-2\,;\,-1[$. De même, $f(0)>0>f(1)$ donne $c_2\in]0\,;\,1[$ et $f(1)<0<f(2)$ donne $c_3\in]1\,;\,2[$. Ces trois zéros sont distincts.
+
+**Étape 3 — Prouver qu'il n'y en a pas d'autres.**
+On a $f'(x)=3x^2-3=3(x-1)(x+1)$. Ainsi $f$ est strictement croissante sur $[-2\,;\,-1]$, strictement décroissante sur $[-1\,;\,1]$ et strictement croissante sur $[1\,;\,2]$. Sur chacun de ces trois intervalles, $f$ est strictement monotone, donc l'équation $f(x)=0$ y admet au plus une solution. Au total, il y a exactement trois solutions.
+
+> **Conclusion.** L'équation $f(x)=0$ admet exactement $\boxed{3}$ solutions dans $[-2\,;\,2]$.`,
+    r`**Étape 1 — Valider la proposition A.**
+Si $f(a)$ et $f(b)$ sont de signes contraires, $0$ est compris entre $f(a)$ et $f(b)$. Le TVI donne $c\in[a\,;\,b]$ tel que $f(c)=0$ ; comme $f(a)$ et $f(b)$ sont non nuls, $c\in]a\,;\,b[$. A est vraie.
+
+**Étape 2 — Réfuter B et valider C.**
+Avec $f(x)=x^2-1$ sur $[-2\,;\,2]$ : $f(-2)=f(2)=3$, donc $f(-2)f(2)>0$, pourtant $f(1)=f(-1)=0$. B est fausse et C est vraie.
+
+**Étape 3 — Réfuter la proposition D.**
+La non-continuité n'empêche pas un zéro : la fonction $f(0)=0$ et $f(x)=1$ pour $x\neq0$ sur $[-1\,;\,1]$ est discontinue en $0$ et s'annule en $0$. D est fausse.
+
+> **Conclusion.** Les propositions A et C sont vraies : « Si $f(a)$ et $f(b)$ sont de signes contraires, alors l'équation $f(x)=0$ admet au moins une solution dans $]a\,;\,b[$ » et « Si $f(a)$ et $f(b)$ sont de même signe, l'équation $f(x)=0$ peut tout de même avoir des solutions dans $]a\,;\,b[$ ».`,
+    r`**Étape 1 — Ce que le théorème permet d'affirmer.**
+$f$ est continue sur $[0\,;\,2]$ et $f(0)=-1<0<1=f(2)$ : le théorème des valeurs intermédiaires garantit l'existence d'une solution à $f(x)=0$. Cela ne dit rien sur l'équation $f(x)=x$.
+
+**Étape 2 — Étudier la fonction auxiliaire.**
+Posons $g(x)=f(x)-x$, continue sur $[0\,;\,2]$. On a $g(0)=f(0)-0=-1<0$ et $g(2)=f(2)-2=1-2=-1<0$. Les deux valeurs aux bornes sont négatives : le théorème des valeurs intermédiaires ne donne aucune solution à $g(x)=0$.
+
+**Étape 3 — Donner un contre-exemple.**
+La fonction $f(x)=x-1$ est continue sur $[0\,;\,2]$, avec $f(0)=-1$ et $f(2)=1$. Or $f(x)=x$ équivaut à $x-1=x$, soit $-1=0$, ce qui est impossible. L'existence n'est donc pas garantie.
+
+> **Conclusion.** L'équation $f(x)=x$ n'admet pas nécessairement de solution dans $[0\,;\,2]$ : la réponse est « non ».`,
+    r`**Étape 1 — Construire $g$.**
+$g(x)=f(x+1)-f(x)$ est définie et continue sur $[0\,;\,1]$, et $g(x)=0$ équivaut à $f(x+1)=f(x)$.
+
+**Étape 2 — Calculer aux bornes.**
+$g(0)=f(1)-f(0)$ et $g(1)=f(2)-f(1)=f(0)-f(1)=-g(0)$ puisque $f(2)=f(0)$.
+
+**Étape 3 — Discuter.**
+Si $g(0)=0$, $c=0$ convient. Sinon $g(1)=-g(0)$ est de signe opposé à $g(0)$ : le TVI donne $c\in]0\,;\,1[$ tel que $g(c)=0$, soit $f(c)=f(c+1)$.
+
+**Étape 4 — Écarter A, B et D.**
+A ne relie pas $c$ à $c+1$. B suppose à tort $g(0)<0<g(1)$, alors que $g(0)$ peut être nul ou positif. D utilise l'égalité fausse $g(0)=g(1)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « On pose $g(x)=f(x+1)-f(x)$, continue sur $[0\,;\,1]$. Si $g(0)=0$, $c=0$ convient ; sinon $g(1)=f(0)-f(1)=-g(0)$, donc $g(0)$ et $g(1)$ sont de signes contraires et le théorème des valeurs intermédiaires donne $c\in]0\,;\,1[$ tel que $g(c)=0$. »`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $x\neq1$ et $x\ge0$,
+$$f(x)=\frac{(\sqrt{x+3}-2)(\sqrt{x+3}+2)}{(x-1)(\sqrt{x+3}+2)}.$$
+Au numérateur, on utilise $(a-b)(a+b)=a^2-b^2$ :
+$$(\sqrt{x+3})^2-2^2=(x+3)-4=x-1.$$
+
+**Étape 2 — Simplifier par $x-1$.**
+Ainsi, pour $x\neq1$,
+$$f(x)=\frac{x-1}{(x-1)(\sqrt{x+3}+2)}=\frac{1}{\sqrt{x+3}+2}.$$
+Le dénominateur $\sqrt{x+3}+2$ est strictement positif, donc l'expression est bien définie.
+
+**Étape 3 — Interpréter par la continuité.**
+Quand $x$ tend vers $1$, l'expression simplifiée tend vers $\dfrac{1}{\sqrt4+2}=\dfrac14$. En posant $f(1)=\dfrac14$, on prolonge $f$ par continuité en $1$ : la fonction obtenue est continue sur $[0\,;\,+\infty[$.
+
+> **Conclusion.** Pour $x\neq1$, $f(x)=\boxed{1/(\sqrt{x+3}+2)}$.`,
+    r`**Étape 1 — Dresser le tableau de variations.**
+$f'(x)=3x(x-2)$ s'annule en $0$ et $2$. Le signe de $f'$ donne : $f$ strictement croissante sur $[-1\,;\,0]$, strictement décroissante sur $[0\,;\,2]$, strictement croissante sur $[2\,;\,4]$. De plus $f(-1)=-3$, $f(0)=1$, $f(2)=-3$ et $f(4)=17$.
+
+**Étape 2 — Dénombrer les solutions selon $k$.**
+Sur chaque intervalle de stricte monotonie, le théorème des valeurs intermédiaires donne une unique solution pour $k$ compris entre les valeurs aux bornes. Ici, trois solutions distinctes correspondent exactement à $-3<k<1$ (une par intervalle $]-1\,;\,0[$, $]0\,;\,2[$, $]2\,;\,4[$). Pour $k=-3$ ou $k=1$, il n'y en a que deux ; pour $1<k\le17$, une seule ; au-delà, aucune.
+
+**Étape 3 — Somme des entiers.**
+Les entiers $k$ tels que $-3<k<1$ sont $-2$, $-1$ et $0$. Leur somme vaut $-2+(-1)+0=-3$.
+
+> **Conclusion.** La somme cherchée est $\boxed{-3}$.`,
+    r`**Étape 1 — Déterminer l'image de $[0\,;\,2]$.**
+$f$ est dérivable sur $[0\,;\,2]$ et $f'(x)=\dfrac{1}{(x+2)^2}>0$ (après réduction au même dénominateur). Donc $f$ est strictement croissante, avec $f(0)=\dfrac32$ et $f(2)=\dfrac74$. Ainsi $f([0\,;\,2])=\left[\dfrac32\,;\,\dfrac74\right]\subset[0\,;\,2]$.
+
+**Étape 2 — Existence du point fixe.**
+Posons $g(x)=f(x)-x=\dfrac{3-x^2}{x+2}$. $g$ est continue sur $[0\,;\,2]$, $g(0)=\dfrac32>0$ et $g(2)=-\dfrac14<0$. Le TVI donne $\alpha\in]0\,;\,2[$ tel que $g(\alpha)=0$, soit $f(\alpha)=\alpha$.
+
+**Étape 3 — Unicité et valeur de $\alpha$.**
+On a $g'(x)=-1+\dfrac{1}{(x+2)^2}<0$ sur $[0\,;\,2]$ car $(x+2)^2\ge4$. Donc $g$ est strictement décroissante : $\alpha$ est unique. Enfin $g(\alpha)=0$ équivaut à $3-\alpha^2=0$, donc $\alpha=\sqrt3$ (car $\alpha>0$) et $\alpha^2=3$.
+
+> **Conclusion.** On obtient $\alpha^2=\boxed{3}$.`,
   ],
   "tle-continuite-p10-s5": [
     r`**Étape 1 — Énoncer la caractérisation séquentielle.**

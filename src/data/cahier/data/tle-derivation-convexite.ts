@@ -686,6 +686,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Paramètre pour un point d'inflexion en $1$`, prompt: r`La courbe de la fonction définie par $f(x)=x^3+ax^2+3x$ admet un point d'inflexion d'abscisse $1$. Déterminer $a$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 6 },
     { title: r`Pièges sur les domaines et les inégalités`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La fonction $f(x)=\lvert x\rvert$ est dérivable en $0$ car $\sqrt{x^2}=x$.`, r`L'inégalité $\sin x\le x$ est vraie pour tout $x\in[0,\pi]$ et fausse en $x=-\dfrac{\pi}{2}$.`, r`L'inégalité $\ln(1+x)\ge x-\dfrac{x^2}{2}$ est vraie pour tout $x\in]-1,0[$.`, r`La fonction $f(x)=x^3$ vérifie $f''(0)=0$ et sa courbe admet un point d'inflexion en $0$.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 6 },
   ],
+  "tle-derivation-convexite-methodes-s0": [
+    { title: r`Dérivée de la racine carrée d'un polynôme`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=\sqrt{x^2+1}$. Quelle est l'expression de $f'(x)$ ?`, type: "qcm", options: [r`$\dfrac{1}{2\sqrt{x^2+1}}$`, r`$\dfrac{x}{\sqrt{x^2+1}}$`, r`$\dfrac{2x}{\sqrt{x^2+1}}$`, r`$\dfrac{x}{2\sqrt{x^2+1}}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Dérivée en 1 d'une puissance d'une fonction affine`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=(2x+1)^3$. Calculer $f'(1)$.`, type: "numeric", answer: { type: "numeric", value: 54 }, difficulty: 1 },
+    { title: r`Coefficient de la dérivée de cos(2x)`, prompt: r`La fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\cos(2x)$ a pour dérivée $f'(x)=a\sin(2x)$. Que vaut le réel $a$ ? Répondre par un entier.`, type: "short", answer: { type: "short", accepted: ["-2"] }, difficulty: 1 },
+    { title: r`Dérivée factorisée d'une puissance quatrième`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=(x^2+1)^4$. Exprimer $f'(x)$ sous forme factorisée.`, type: "expression", answer: { type: "expression", expected: "8*x*(x^2+1)^3", variable: "x" }, difficulty: 1 },
+    { title: r`Dérivée de l'exponentielle d'un carré`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=e^{x^2}$. Quelle est l'expression de $f'(x)$ ?`, type: "qcm", options: [r`$e^{x^2}$`, r`$2e^{x^2}$`, r`$2x\,e^{x^2}$`, r`$x^2e^{x^2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Dérivée en 5 d'une racine carrée affine`, prompt: r`La fonction $f$ est définie sur $]-\frac13\,;\,+\infty[$ par $f(x)=\sqrt{3x+1}$. Calculer $f'(5)$.`, type: "numeric", answer: { type: "numeric", value: 0.375 }, difficulty: 2 },
+    { title: r`Quatre dérivées de composées à vérifier`, prompt: r`Parmi les égalités suivantes portant sur des dérivées de fonctions composées, lesquelles sont exactes ?`, type: "multi", options: [r`$(\cos(3x))'=-3\sin(3x)$`, r`$(e^{-x})'=e^{-x}$`, r`$((2x+1)^5)'=10(2x+1)^4$`, r`$(\sqrt{x^2+4})'=\dfrac{2x}{\sqrt{x^2+4}}$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Dérivée en zéro d'une puissance quatrième`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=(3-2x)^4$. Que vaut $f'(0)$ ? Répondre par un entier.`, type: "short", answer: { type: "short", accepted: ["-216"] }, difficulty: 2 },
+    { title: r`Dérivée en 2 d'un cube de trinôme`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=(x^2-3x+1)^3$. Calculer $f'(2)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Dérivée du cosinus d'un carré`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\cos(x^2)$. Exprimer $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "-2*x*sin(x^2)", variable: "x" }, difficulty: 3 },
+    { title: r`Dérivée de l'inverse d'une racine carrée`, prompt: r`La fonction $f$ est définie sur $]-\frac12\,;\,+\infty[$ par $f(x)=\dfrac{1}{\sqrt{2x+1}}$. Quelle est l'expression de $f'(x)$ ?`, type: "qcm", options: [r`$\dfrac{1}{2(2x+1)\sqrt{2x+1}}$`, r`$-\dfrac{1}{(2x+1)\sqrt{2x+1}}$`, r`$-\dfrac{1}{2\sqrt{2x+1}}$`, r`$\dfrac{2}{(2x+1)\sqrt{2x+1}}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Propriétés de la dérivation d'une racine carrée`, prompt: r`Parmi les affirmations suivantes sur la dérivation de $\sqrt{u}$ et de la fonction racine carrée, lesquelles sont vraies ?`, type: "multi", options: [r`Si $u$ est dérivable et strictement positive sur $I$, alors $\sqrt{u}$ est dérivable sur $I$ et $(\sqrt{u})'=\dfrac{u'}{2\sqrt{u}}$.`, r`Pour $f(x)=\sqrt{x^2+1}$ sur $\mathbb{R}$, on a $f'(x)=\dfrac{x}{\sqrt{x^2+1}}$.`, r`Pour $f(x)=\sqrt{x^2+1}$ sur $\mathbb{R}$, on a $f'(x)=\dfrac{2x}{\sqrt{x^2+1}}$.`, r`La fonction $x\mapsto\sqrt{x}$ est dérivable en $0$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Dérivée d'une puissance négative de fonction affine`, prompt: r`La fonction $f$ est définie pour $x\ne-\frac23$ par $f(x)=\dfrac{1}{(3x+2)^2}$. Exprimer $f'(x)$ sous la forme d'un quotient.`, type: "expression", answer: { type: "expression", expected: "-6/(3*x+2)^3", variable: "x" }, difficulty: 4 },
+    { title: r`Dérivée en 2 d'une puissance quatrième`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=(x^3-3x)^4$. Calculer $f'(2)$.`, type: "numeric", answer: { type: "numeric", value: 288 }, difficulty: 4 },
+    { title: r`Dérivée du carré d'une fonction homographique`, prompt: r`La fonction $f$ est définie pour $x\ne1$ par $f(x)=\left(\dfrac{x+1}{x-1}\right)^2$. Quelle est l'expression de $f'(x)$ ?`, type: "qcm", options: [r`$\dfrac{-4(x+1)}{(x-1)^3}$`, r`$\dfrac{-4(x+1)}{(x-1)^2}$`, r`$\dfrac{2(x+1)}{(x-1)^3}$`, r`$\dfrac{-2(x+1)}{(x-1)^3}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Dérivée d'une racine carrée de trinôme`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\sqrt{x^2+x+1}$. Exprimer $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "(2*x+1)/(2*sqrt(x^2+x+1))", variable: "x" }, difficulty: 4 },
+    { title: r`Dérivée en 1 d'une puissance cinquième`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=(x^2+3x+1)^5$. Calculer $f'(1)$.`, type: "numeric", answer: { type: "numeric", value: 15625 }, difficulty: 5 },
+    { title: r`Domaine de dérivabilité d'une racine carrée`, prompt: r`On considère la fonction $f$ définie par $f(x)=\sqrt{x^2-3x+2}$. Sur quel ensemble $f$ est-elle dérivable ?`, type: "qcm", options: [r`$\mathbb{R}$`, r`$]-\infty\,;\,1[\cup]2\,;\,+\infty[$`, r`$[1\,;\,2]$`, r`$]1\,;\,2[$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Dérivée en 2 d'un cube de quotient`, prompt: r`On considère la fonction $f$ définie pour $x\ne0$ par $f(x)=\left(\dfrac{x^2+1}{x}\right)^3$. Calculer $f'(2)$.`, type: "numeric", answer: { type: "numeric", value: 14.0625 }, difficulty: 6 },
+    { title: r`Dérivée d'un produit exponentielle-cosinus`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=e^{x}\cos(2x)$. Quelle est l'expression de $f'(x)$ ?`, type: "qcm", options: [r`$e^x(\cos(2x)-2\sin(2x))$`, r`$e^x(\cos(2x)+2\sin(2x))$`, r`$-2e^x\sin(2x)$`, r`$e^x\cos(2x)-e^x\sin(2x)$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
   "tle-derivation-convexite-p11-s0": [
     { title: r`Formule de la réciproque`, prompt: r`Si $f$ est dérivable, strictement monotone et $f'\neq0$ sur un intervalle $I$, que vaut $(f^{-1})'(y)$ pour $y\in f(I)$ ?`, type: "qcm", options: [r`$f'\big(f^{-1}(y)\big)$`, r`$\dfrac{1}{f'\big(f^{-1}(y)\big)}$`, r`$-\dfrac{1}{f'\big(f^{-1}(y)\big)}$`, r`$\dfrac{1}{f'(y)}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Dérivée de la racine en 4`, prompt: r`Quelle est la valeur de la dérivée de $y\mapsto\sqrt{y}$ en $y=4$ ?`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 1 },
@@ -7435,6 +7457,174 @@ Sur $[0,\pi]$, la fonction $\sin$ est concave et sa tangente en $0$ a pour équa
 Pour $x=-\dfrac12\in]-1,0[$, $\ln(1+x)=\ln\dfrac12\approx-0{,}693$ tandis que $x-\dfrac{x^2}{2}=-\dfrac12-\dfrac18=-0{,}625$ : l'inégalité $\ln(1+x)\ge x-\dfrac{x^2}{2}$ est fausse. La proposition C est fausse. Pour $f(x)=x^3$, $f''(x)=6x$ s'annule en $0$ en changeant de signe : la courbe admet un point d'inflexion en $0$. La proposition D est vraie. Les affirmations vraies sont B et D.
 
 > **Conclusion.** Les bonnes réponses sont la proposition B : « L'inégalité $\sin x\le x$ est vraie pour tout $x\in[0,\pi]$ et fausse en $x=-\dfrac{\pi}{2}$. » et la proposition D : « La fonction $f(x)=x^3$ vérifie $f''(0)=0$ et sa courbe admet un point d'inflexion en $0$. ».`,
+  ],
+  "tle-derivation-convexite-methodes-s0": [
+    r`**Étape 1 — Identifier la forme composée.**
+La fonction s'écrit $f=v\circ u$ avec $u(x)=x^2+1$ et $v(t)=\sqrt t$. On a $u'(x)=2x$ et $v'(t)=\frac{1}{2\sqrt t}$.
+**Étape 2 — Appliquer la formule de dérivation.**
+$f'(x)=u'(x)\times v'(u(x))=2x\times\frac{1}{2\sqrt{x^2+1}}=\frac{x}{\sqrt{x^2+1}}$.
+**Étape 3 — Écarter les autres propositions.**
+Les propositions A et D oublient le facteur $2x$ ou divisent par $2$ à tort, la proposition C oublie le facteur $2$ du dénominateur.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{x}{\sqrt{x^2+1}}$ ».`,
+    r`**Étape 1 — Identifier la fonction intérieure.**
+$f(x)=(2x+1)^3$ est de la forme $u(x)^3$ avec $u(x)=2x+1$, donc $u'(x)=2$.
+**Étape 2 — Dériver.**
+$(u^3)'=3u^2u'$, d'où $f'(x)=3(2x+1)^2\times2=6(2x+1)^2$.
+**Étape 3 — Évaluer en $1$.**
+$f'(1)=6(2\times1+1)^2=6\times3^2=6\times9=54$.
+**Étape 4 — Vérifier par développement.**
+En développant, $(2x+1)^3=8x^3+12x^2+6x+1$, de dérivée $24x^2+24x+6$. En $x=1$, on retrouve $24+24+6=54$, ce qui confirme le résultat.
+
+> **Conclusion.** On obtient $f'(1)=\boxed{54}$.`,
+    r`**Étape 1 — Identifier la fonction intérieure.**
+$f(x)=\cos(2x)$ est de la forme $\cos(u(x))$ avec $u(x)=2x$, donc $u'(x)=2$.
+**Étape 2 — Appliquer la formule de la composée.**
+On sait que $(\cos u)'=-u'\sin u$. Ainsi $f'(x)=-2\sin(2x)$.
+**Étape 3 — Lire le coefficient.**
+En comparant avec $f'(x)=a\sin(2x)$, on obtient $a=-2$. Le signe négatif vient de la dérivée du cosinus.
+
+> **Conclusion.** On obtient $a=\boxed{-2}$, soit la réponse « -2 ».`,
+    r`**Étape 1 — Reconnaître la puissance composée.**
+$f(x)=(x^2+1)^4$ est de la forme $u(x)^4$ avec $u(x)=x^2+1$, d'où $u'(x)=2x$.
+**Étape 2 — Utiliser la formule $(u^n)'=nu^{n-1}u'$.**
+$f'(x)=4(x^2+1)^3\times 2x=8x(x^2+1)^3$.
+**Étape 3 — Vérifier la forme factorisée.**
+Le facteur $(x^2+1)^3$ est toujours strictement positif, et $f'$ s'annule en $x=0$ en changeant de signe : $f$ admet un minimum en $0$, ce qui est cohérent avec $f(x)\ge1$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{8x(x^2+1)^3}$.`,
+    r`**Étape 1 — Reconnaître l'exponentielle composée.**
+$f(x)=e^{x^2}$ est de la forme $e^{u(x)}$ avec $u(x)=x^2$, donc $u'(x)=2x$.
+**Étape 2 — Appliquer la formule $(e^u)'=u'e^u$.**
+$f'(x)=2x\,e^{x^2}$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A oublie le facteur $u'=2x$, la proposition B remplace $u'$ par $2$ sans le facteur $x$, et la proposition D donne $u'e^u$ avec $u$ au lieu de $u'$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2x\,e^{x^2}$ ».`,
+    r`**Étape 1 — Écrire la dérivée de la racine composée.**
+$f(x)=\sqrt{3x+1}$ est de la forme $\sqrt{u}$ avec $u(x)=3x+1$ et $u'(x)=3$. Donc $f'(x)=\dfrac{u'}{2\sqrt u}=\dfrac{3}{2\sqrt{3x+1}}$.
+**Étape 2 — Évaluer en $x=5$.**
+On a $3\times5+1=16$, donc $\sqrt{16}=4$. Ainsi $f'(5)=\dfrac{3}{2\times4}=\dfrac38$.
+**Étape 3 — Passer à l'écriture décimale.**
+$\dfrac38=0{,}375$. Le résultat est bien positif, ce qui est cohérent avec la croissance de $f$ sur son domaine.
+
+> **Conclusion.** On obtient $f'(5)=\boxed{0.375}$.`,
+    r`**Étape 1 — Dériver les cosinus composés.**
+$(\cos(3x))'=-3\sin(3x)$ : la proposition A est exacte.
+**Étape 2 — Dériver les exponentielles composées.**
+$(e^{-x})'=-e^{-x}$ et non $e^{-x}$ : la proposition B est fausse.
+**Étape 3 — Dériver les puissances et les racines.**
+$((2x+1)^5)'=5(2x+1)^4\times2=10(2x+1)^4$ : la proposition C est exacte. Enfin $(\sqrt{x^2+4})'=\dfrac{2x}{2\sqrt{x^2+4}}=\dfrac{x}{\sqrt{x^2+4}}$, différent de $\dfrac{2x}{\sqrt{x^2+4}}$ : la proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie ; la proposition B est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Différencier la puissance.**
+$f(x)=(3-2x)^4$ est de la forme $u^4$ avec $u(x)=3-2x$ et $u'(x)=-2$. Donc $f'(x)=4u^3u'=4(3-2x)^3\times(-2)=-8(3-2x)^3$.
+**Étape 2 — Évaluer en $x=0$.**
+$f'(0)=-8\times(3-0)^3=-8\times27=-216$.
+**Étape 3 — Contrôler le signe.**
+La fonction $x\mapsto3-2x$ est décroissante, et la puissance quatrième est croissante sur les réels positifs, donc $f$ est décroissante au voisinage de $0$ : une dérivée négative est cohérente.
+
+> **Conclusion.** On obtient $f'(0)=\boxed{-216}$, soit la réponse « -216 ».`,
+    r`**Étape 1 — Dériver le cube du trinôme.**
+$f(x)=(x^2-3x+1)^3$ est de la forme $u^3$ avec $u(x)=x^2-3x+1$, donc $u'(x)=2x-3$. Ainsi $f'(x)=3u^2u'=3(x^2-3x+1)^2(2x-3)$.
+**Étape 2 — Évaluer les facteurs en $x=2$.**
+On a $u(2)=4-6+1=-1$, donc $u(2)^2=1$, et $u'(2)=4-3=1$.
+**Étape 3 — Conclure.**
+$f'(2)=3\times1\times1=3$. Le signe est positif, cohérent avec la croissance locale de $f$ en $2$.
+
+> **Conclusion.** On obtient $f'(2)=\boxed{3}$.`,
+    r`**Étape 1 — Reconnaître le cosinus d'une fonction intérieure.**
+$f(x)=\cos(x^2)$ est de la forme $\cos(u(x))$ avec $u(x)=x^2$ et $u'(x)=2x$.
+**Étape 2 — Appliquer la formule $(\cos u)'=-u'\sin u$.**
+$f'(x)=-2x\sin(x^2)$.
+**Étape 3 — Vérifier la parité.**
+La fonction $f$ est paire, donc sa dérivée est impaire : l'expression $-2x\sin(x^2)$ change bien de signe quand $x$ devient $-x$, ce qui confirme le résultat.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{-2x\,\mathrm{sin}(x^2)}$.`,
+    r`**Étape 1 — Écrire l'inverse comme une puissance.**
+$f(x)=\dfrac{1}{\sqrt{2x+1}}=(2x+1)^{-1/2}$. Avec $u(x)=2x+1$ et $u'(x)=2$, on a $f'(x)=-\dfrac12 u^{-3/2}\times2=-u^{-3/2}$.
+**Étape 2 — Revenir à l'écriture avec racine.**
+$u^{3/2}=u\sqrt u=(2x+1)\sqrt{2x+1}$. Donc $f'(x)=-\dfrac{1}{(2x+1)\sqrt{2x+1}}$.
+**Étape 3 — Écarter les autres propositions.**
+Les propositions A et D se trompent sur le facteur numérique, la proposition C oublie la puissance $3/2$ au dénominateur.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-\dfrac{1}{(2x+1)\sqrt{2x+1}}$ ».`,
+    r`**Étape 1 — Énoncer la formule de dérivation de la racine composée.**
+Si $u$ est dérivable et strictement positive sur $I$, alors $\sqrt u$ est dérivable sur $I$ et $(\sqrt u)'=\dfrac{u'}{2\sqrt u}$ : la proposition A est vraie.
+**Étape 2 — Appliquer à $f(x)=\sqrt{x^2+1}$.**
+Ici $u(x)=x^2+1>0$ et $u'(x)=2x$, donc $f'(x)=\dfrac{2x}{2\sqrt{x^2+1}}=\dfrac{x}{\sqrt{x^2+1}}$ : la proposition B est vraie et la proposition C est fausse.
+**Étape 3 — Examiner la dérivabilité en $0$.**
+Pour $h>0$, $\dfrac{\sqrt h-\sqrt0}{h}=\dfrac{1}{\sqrt h}$ tend vers $+\infty$ : la fonction racine n'est pas dérivable en $0$, la proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Dériver la puissance négative.**
+$f(x)=(3x+2)^{-2}$. Avec $u(x)=3x+2$ et $u'(x)=3$, on a $f'(x)=-2u^{-3}\times3=-6u^{-3}$.
+**Étape 2 — Revenir à un quotient.**
+$u^{-3}=\dfrac{1}{(3x+2)^3}$, donc $f'(x)=\dfrac{-6}{(3x+2)^3}=-\dfrac{6}{(3x+2)^3}$.
+**Étape 3 — Contrôler.**
+Sur chaque intervalle du domaine, $f$ est de la forme « inverse d'un carré positif » : sa dérivée est du signe opposé à celui de $(3x+2)^3$, ce que traduit bien le résultat.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{-6/(3x+2)^3}$.`,
+    r`**Étape 1 — Dériver la puissance quatrième.**
+$f(x)=(x^3-3x)^4$ est de la forme $u^4$ avec $u(x)=x^3-3x$, donc $u'(x)=3x^2-3$. Ainsi $f'(x)=4u^3u'=4(x^3-3x)^3(3x^2-3)$.
+**Étape 2 — Évaluer en $x=2$.**
+$u(2)=8-6=2$, donc $u(2)^3=8$, et $u'(2)=12-3=9$.
+**Étape 3 — Conclure.**
+$f'(2)=4\times8\times9=32\times9=288$.
+**Étape 4 — Contrôler le signe localement.**
+En $x=2$, on a $u(2)=2>0$ et $u'(2)=9>0$. Comme $u(x)=x^3-3x$ est strictement croissante au voisinage de $2$ et positive en $2$, la fonction $x\mapsto u(x)^4$ y est strictement croissante : une dérivée positive est cohérente.
+
+> **Conclusion.** On obtient $f'(2)=\boxed{288}$.`,
+    r`**Étape 1 — Poser $u$ et calculer $u'$.**
+Soit $u(x)=\dfrac{x+1}{x-1}$. Alors $u'(x)=\dfrac{(x-1)-(x+1)}{(x-1)^2}=\dfrac{-2}{(x-1)^2}$.
+**Étape 2 — Dériver le carré.**
+$f(x)=u(x)^2$, donc $f'(x)=2u(x)u'(x)=2\times\dfrac{x+1}{x-1}\times\dfrac{-2}{(x-1)^2}=\dfrac{-4(x+1)}{(x-1)^3}$.
+**Étape 3 — Écarter les autres propositions.**
+Les propositions B et D oublient un facteur $2$ ou un signe, la proposition C a un signe positif erroné : sur $]1;+\infty[$, $f$ est décroissante, donc $f'<0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{-4(x+1)}{(x-1)^3}$ ».`,
+    r`**Étape 1 — Identifier la racine composée.**
+$f(x)=\sqrt{x^2+x+1}$ est de la forme $\sqrt u$ avec $u(x)=x^2+x+1$. Le discriminant de $u$ vaut $1-4=-3<0$, donc $u(x)>0$ pour tout réel $x$ : $f$ est dérivable sur $\mathbb{R}$.
+**Étape 2 — Appliquer la formule.**
+$u'(x)=2x+1$, donc $f'(x)=\dfrac{u'(x)}{2\sqrt{u(x)}}=\dfrac{2x+1}{2\sqrt{x^2+x+1}}$.
+**Étape 3 — Vérifier.**
+$f'$ s'annule en $x=-\dfrac12$, où $u$ atteint son minimum : c'est cohérent avec le sens de variation de $f$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{(2x+1)/(2\sqrt{x^2+x+1})}$.`,
+    r`**Étape 1 — Dériver la puissance cinquième.**
+$f(x)=(x^2+3x+1)^5$ est de la forme $u^5$ avec $u(x)=x^2+3x+1$ et $u'(x)=2x+3$. Donc $f'(x)=5u(x)^4u'(x)=5(x^2+3x+1)^4(2x+3)$.
+**Étape 2 — Évaluer les facteurs en $x=1$.**
+$u(1)=1+3+1=5$, donc $u(1)^4=5^4=625$, et $u'(1)=2+3=5$.
+**Étape 3 — Calculer le produit.**
+$f'(1)=5\times625\times5=25\times625=15\,625$.
+**Étape 4 — Vérifier l'ordre de grandeur.**
+On a $u(1)=5$ et $u'(1)=5$, donc $f'(1)=5\times u(1)^4\times u'(1)$. Le résultat est bien positif et très grand, cohérent avec la croissance rapide de la puissance cinquième d'une fonction croissante en $x=1$.
+
+> **Conclusion.** On obtient $f'(1)=\boxed{15625}$.`,
+    r`**Étape 1 — Déterminer le domaine de définition.**
+$f(x)=\sqrt{x^2-3x+2}$ est définie lorsque $x^2-3x+2\ge0$. Or $x^2-3x+2=(x-1)(x-2)$, donc $f$ est définie sur $]-\infty\,;\,1]\cup[2\,;\,+\infty[$.
+**Étape 2 — Appliquer la formule de dérivation.**
+Sur l'intérieur du domaine de définition, où $u(x)=x^2-3x+2>0$, on a $f'(x)=\dfrac{2x-3}{2\sqrt{x^2-3x+2}}$.
+**Étape 3 — Exclure les bornes.**
+En $x=1$ et $x=2$, la fonction $f$ s'annule et le taux d'accroissement tend vers l'infini : $f$ n'est pas dérivable en ces points. Le domaine de dérivabilité est donc $]-\infty\,;\,1[\cup]2\,;\,+\infty[$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $]-\infty\,;\,1[\cup]2\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Simplifier la fonction intérieure.**
+Pour $x\ne0$, $\dfrac{x^2+1}{x}=x+\dfrac1x$. Posons $u(x)=x+\dfrac1x$, alors $u'(x)=1-\dfrac{1}{x^2}$.
+**Étape 2 — Dériver le cube.**
+$f(x)=u(x)^3$, donc $f'(x)=3u(x)^2u'(x)$. En $x=2$, on a $u(2)=2+\dfrac12=\dfrac52$ et $u'(2)=1-\dfrac14=\dfrac34$.
+**Étape 3 — Calculer.**
+$f'(2)=3\times\left(\dfrac52\right)^2\times\dfrac34=3\times\dfrac{25}{4}\times\dfrac34=\dfrac{225}{16}=14{,}0625$.
+
+> **Conclusion.** On obtient $f'(2)=\boxed{14.0625}$.`,
+    r`**Étape 1 — Appliquer la dérivée d'un produit.**
+$f(x)=e^x\cos(2x)$. Avec $u(x)=e^x$ et $v(x)=\cos(2x)$, on a $u'(x)=e^x$ et $v'(x)=-2\sin(2x)$.
+**Étape 2 — Assembler.**
+$f'(x)=u'v+uv'=e^x\cos(2x)+e^x(-2\sin(2x))=e^x(\cos(2x)-2\sin(2x))$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition B garde un signe plus devant le sinus, la proposition C oublie la dérivée de $e^x$, la proposition D oublie le facteur $2$ dans la dérivée de $\cos(2x)$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $e^x(\cos(2x)-2\sin(2x))$ ».`,
   ],
   "tle-derivation-convexite-p11-s0": [
     r`**Étape 1 — Poser le changement de variable.**
