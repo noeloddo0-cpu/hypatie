@@ -730,6 +730,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Écart à l'additivité avec $p=0,8$`, prompt: r`Soit $X\sim\mathcal B(1\,;\,0,8)$ et $Y=1-X$. Que vaut $V(X)+V(Y)-V(X+Y)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.32 }, difficulty: 6 },
     { title: r`Bilan sur le contre-exemple`, prompt: r`Soit $X\sim\mathcal B(1\,;\,p)$ et $Y=1-X$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $0<p<1$, $V(X+Y)=0$.`, r`Pour $0<p<1$, $E(X+Y)=1$.`, r`$V(X)=p(1-p)$ et $V(Y)=p(1-p)$.`, r`$V(X-Y)=0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
+  "tle-binomiale-methodes-s0": [
+    { title: r`Loi du nombre de 6 en six lancers`, prompt: r`On lance $6$ fois un dé équilibré et on note $X$ le nombre de fois où l'on obtient un $6$. Quelle loi suit $X$ ?`, type: "qcm", options: [r`$\mathcal B\left(6\,;\,\dfrac{1}{6}\right)$`, r`$\mathcal B\left(6\,;\,\dfrac{5}{6}\right)$`, r`$\mathcal B\left(1\,;\,\dfrac{1}{6}\right)$`, r`$\mathcal B\left(6\,;\,\dfrac{1}{2}\right)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Paramètre p d'une pièce truquée`, prompt: r`On lance $8$ fois une pièce truquée qui donne face avec la probabilité $0{,}3$. On note $X$ le nombre de faces obtenues. Quel est le paramètre $p$ de la loi binomiale suivie par $X$ ?`, type: "numeric", answer: { type: "numeric", value: 0.3 }, difficulty: 1 },
+    { title: r`Probabilité d'un échec`, prompt: r`Dans un schéma de Bernoulli de paramètres $n=10$ et $p=0{,}25$, quelle est la probabilité d'un échec ?`, type: "short", answer: { type: "short", accepted: ["0.75"] }, difficulty: 1 },
+    { title: r`Probabilité d'aucun succès`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{3}\right)$ avec $n\ge1$. Exprimer $P(X=0)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "(2/3)^n", variable: "n" }, difficulty: 1 },
+    { title: r`Tirage sans remise dans une urne`, prompt: r`Une urne contient $5$ boules rouges et $3$ boules blanches. On tire $3$ boules sans remise et on note le nombre de boules rouges obtenues. Peut-on modéliser ce nombre par une loi binomiale ?`, type: "qcm", options: [r`Oui, car chaque tirage n'a que deux issues et les tirages sont indépendants.`, r`Non, car la probabilité de succès change d'une épreuve à l'autre.`, r`Oui, de paramètres $n=3$ et $p=\dfrac{5}{7}$.`, r`Non, car il faudrait que $p=\dfrac{1}{2}$.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Espérance du nombre de pièces défectueuses`, prompt: r`Une machine produit des pièces défectueuses avec la probabilité $0{,}02$, indépendamment les unes des autres. On prélève $500$ pièces et on note $X$ le nombre de pièces défectueuses. Quelle est l'espérance $E(X)$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
+    { title: r`Conditions d'un schéma de Bernoulli`, prompt: r`Quelles affirmations caractérisent un schéma de Bernoulli ?`, type: "multi", options: [r`Chaque épreuve élémentaire possède deux issues : le succès et l'échec.`, r`L'épreuve de Bernoulli est répétée $n$ fois dans des conditions identiques.`, r`Les épreuves sont indépendantes les unes des autres.`, r`Le nombre de succès est toujours égal à $np$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Probabilité d'un échec en fonction de p`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(n\,;\,p)$. Exprimer la probabilité d'un échec à une épreuve en fonction de $p$.`, type: "expression", answer: { type: "expression", expected: "1-p", variable: "p" }, difficulty: 2 },
+    { title: r`Nombre de rois en quatre tirages avec remise`, prompt: r`On tire $4$ cartes successivement avec remise d'un jeu de $32$ cartes contenant $4$ rois. On note $X$ le nombre de rois obtenus. Quelle loi suit $X$ ?`, type: "qcm", options: [r`$\mathcal B\left(4\,;\,\dfrac{7}{8}\right)$`, r`$\mathcal B\left(32\,;\,\dfrac{1}{8}\right)$`, r`$\mathcal B\left(4\,;\,\dfrac{1}{8}\right)$`, r`$\mathcal B\left(4\,;\,\dfrac{1}{32}\right)$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Aucun 6 en cinq lancers`, prompt: r`On lance $5$ fois un dé équilibré et on note $X$ le nombre de $6$ obtenus. Quelle est la probabilité $P(X=0)$, arrondie à $10^{-3}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.402, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Variance d'une loi binomiale`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(20\,;\,0{,}4)$. Quelle est la variance $V(X)$ ?`, type: "short", answer: { type: "short", accepted: ["4.8"] }, difficulty: 3 },
+    { title: r`Espérance, variance et écart type`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(10\,;\,0{,}3)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$E(X)=3$`, r`$V(X)=2{,}1$`, r`$\sigma(X)=2{,}1$`, r`$P(X=0)=0{,}7^{10}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Exactement deux gains en douze parties`, prompt: r`On joue $12$ fois à un jeu où la probabilité de gagner est $\dfrac{1}{3}$, de façon indépendante. On note $X$ le nombre de parties gagnées. Quelle est la probabilité $P(X=2)$ ?`, type: "qcm", options: [r`$0{,}023$`, r`$0{,}212$`, r`$0{,}191$`, r`$0{,}127$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Probabilité de trois succès`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(8\,;\,0{,}4)$. Quelle est la probabilité $P(X=3)$, arrondie à $10^{-3}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.279, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Reconnaître un schéma de Bernoulli`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Tirer sans remise dans une urne dont la composition change à chaque tirage ne relève pas d'un schéma de Bernoulli.`, r`Dans un schéma de Bernoulli, la probabilité $p$ de succès peut changer d'une épreuve à l'autre.`, r`Si $X$ suit $\mathcal B(n\,;\,p)$, alors $P(X=k)=\binom{n}{k}p^k(1-p)^{n-k}$ pour tout $k\in\{0,\dots,n\}$.`, r`Si $X$ compte le nombre d'échecs dans un schéma de Bernoulli de $n$ épreuves de paramètre $p$, alors $X$ suit $\mathcal B(n\,;\,1-p)$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Variance en fonction de n (p = 1/4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{4}\right)$ avec $n\ge1$. Exprimer la variance $V(X)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3*n/16", variable: "n" }, difficulty: 4 },
+    { title: r`QCM : exactement cinq bonnes réponses`, prompt: r`Un QCM comporte $10$ questions, chacune avec $4$ choix dont un seul correct. Un élève répond au hasard, indépendamment pour chaque question. On note $X$ le nombre de bonnes réponses. Quelle est la probabilité $P(X=5)$ ?`, type: "qcm", options: [r`$0{,}0002$`, r`$0{,}0584$`, r`$0{,}146$`, r`$0{,}0779$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Nombre de lancers pour dépasser 0,99`, prompt: r`Combien de fois faut-il lancer un dé équilibré pour que la probabilité d'obtenir au moins un $6$ dépasse $0{,}99$ ?`, type: "numeric", answer: { type: "numeric", value: 26 }, difficulty: 5 },
+    { title: r`Variance d'une transformation affine`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{5}\right)$ avec $n\ge1$, et $Y=2X+1$. Exprimer $V(Y)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "16*n/25", variable: "n" }, difficulty: 6 },
+    { title: r`Espérance et variance d'une pièce truquée`, prompt: r`On lance $6$ fois une pièce truquée donnant face avec la probabilité $\dfrac{1}{3}$ et on note $X$ le nombre de faces obtenues. Laquelle de ces affirmations est vraie ?`, type: "qcm", options: [r`$E(X)=2$ et $V(X)=\dfrac{4}{3}$`, r`$E(X)=\dfrac{1}{3}$ et $V(X)=\dfrac{2}{9}$`, r`$E(X)=2$ et $V(X)=\dfrac{2}{3}$`, r`$E(X)=4$ et $V(X)=\dfrac{4}{3}$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
+  "tle-binomiale-methodes-s1": [
+    { title: r`Probabilité de deux succès pour B(5 ; 0,3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(5\,;\,0{,}3)$. Quelle est la valeur de $P(X=2)$ ?`, type: "qcm", options: [r`$0{,}0309$`, r`$0{,}1323$`, r`$0{,}3087$`, r`$0{,}441$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Probabilité de deux succès pour B(4 ; 0,5)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(4\,;\,0{,}5)$. Quelle est la valeur de $P(X=2)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.375 }, difficulty: 1 },
+    { title: r`Probabilité d'aucun succès pour B(3 ; 0,2)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(3\,;\,0{,}2)$. Quelle est la valeur de $P(X=0)$ ?`, type: "short", answer: { type: "short", accepted: ["0.512"] }, difficulty: 1 },
+    { title: r`Probabilité d'aucun succès pour B(n ; 1/2)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{2}\right)$ avec $n\ge1$. Exprimer $P(X=0)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "(1/2)^n", variable: "n" }, difficulty: 1 },
+    { title: r`Probabilité d'au moins un succès pour B(5 ; 0,3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(5\,;\,0{,}3)$. Quelle est la valeur de $P(X\ge1)$ ?`, type: "qcm", options: [r`$0{,}16807$`, r`$0{,}83193$`, r`$0{,}47178$`, r`$0{,}36015$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Probabilité d'au plus un succès pour B(5 ; 0,3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(5\,;\,0{,}3)$. Quelle est la valeur de $P(X\le1)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5282, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Formules de sommation et complément`, prompt: r`Soit $X\sim\mathcal B(n\,;\,p)$ et $q=1-p$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$P(X\le k)=\sum_{j=0}^{k}\binom{n}{j}p^j q^{n-j}$`, r`$P(X\ge a)=1-\sum_{j=0}^{a-1}\binom{n}{j}p^j q^{n-j}$`, r`$P(a\le X\le b)=P(X\le b)-P(X\le a-1)$`, r`$P(X\ge a)=1-P(X\le a)$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Probabilité d'aucun succès pour B(4 ; p)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(4\,;\,p)$. Exprimer $P(X=0)$ en fonction de $p$.`, type: "expression", answer: { type: "expression", expected: "(1-p)^4", variable: "p" }, difficulty: 2 },
+    { title: r`Probabilité d'au moins trois succès pour B(5 ; 0,3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(5\,;\,0{,}3)$. Quelle est la valeur de $P(X\ge3)$ ?`, type: "qcm", options: [r`$0{,}16308$`, r`$0{,}1323$`, r`$0{,}52822$`, r`$0{,}83692$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Probabilité de trois succès pour B(6 ; 0,4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(6\,;\,0{,}4)$. Quelle est la valeur de $P(X=3)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.2765, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Probabilité d'au moins un succès pour B(4 ; 0,3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(4\,;\,0{,}3)$. Quelle est la valeur de $P(X\ge1)$ ?`, type: "short", answer: { type: "short", accepted: ["0.7599"] }, difficulty: 3 },
+    { title: r`Vérifier les probabilités de B(5 ; 0,3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(5\,;\,0{,}3)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$P(X=0)=0{,}16807$`, r`$P(X\ge1)=0{,}83193$`, r`$P(X\le1)=0{,}52822$`, r`$P(X\ge3)=0{,}83692$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Probabilité d'au moins deux succès pour B(8 ; 1/3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(8\,;\,\dfrac{1}{3}\right)$. Quelle est la valeur de $P(X\ge2)$, arrondie à $10^{-3}$ ?`, type: "qcm", options: [r`$0{,}195$`, r`$0{,}156$`, r`$0{,}039$`, r`$0{,}805$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Probabilité que X soit entre 2 et 4 pour B(10 ; 0,3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(10\,;\,0{,}3)$. Quelle est la valeur de $P(2\le X\le4)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.7004, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Passage au complément et encadrements`, prompt: r`Soit $X\sim\mathcal B(n\,;\,p)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$P(X\ge a)=1-P(X\le a-1)$`, r`$P(X<a)=1-P(X\ge a)$`, r`$P(X\ge1)=1-P(X=0)$`, r`$P(a\le X\le b)=P(X\le b)+P(X\le a-1)$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Probabilité de quatre succès pour B(4 ; p)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(4\,;\,p)$. Exprimer $P(X=4)$ en fonction de $p$.`, type: "expression", answer: { type: "expression", expected: "p^4", variable: "p" }, difficulty: 4 },
+    { title: r`QCM : au moins une bonne réponse en douze questions`, prompt: r`Un QCM comporte $12$ questions, chacune avec $4$ choix dont un seul correct. Un élève répond au hasard, indépendamment pour chaque question. On note $X$ le nombre de bonnes réponses. Quelle est la probabilité qu'il obtienne au moins une bonne réponse ?`, type: "qcm", options: [r`$0{,}0317$`, r`$0{,}8416$`, r`$0{,}9683$`, r`$0{,}75$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Probabilité d'au moins trois succès pour B(10 ; 0,2)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(10\,;\,0{,}2)$. Quelle est la valeur de $P(X\ge3)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.3222, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Probabilité d'au moins un succès pour B(n ; 2/5)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{2}{5}\right)$ avec $n\ge1$. Exprimer $P(X\ge1)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "1-(3/5)^n", variable: "n" }, difficulty: 6 },
+    { title: r`Au moins trois foyers ayant un chien parmi huit`, prompt: r`Dans une ville, $30\,\%$ des foyers possèdent un chien. On interroge $8$ foyers choisis au hasard, de façon indépendante, et on note $X$ le nombre de foyers ayant un chien. Quelle est la probabilité que $X\ge3$, arrondie à $10^{-3}$ ?`, type: "qcm", options: [r`$0{,}4482$`, r`$0{,}5518$`, r`$0{,}2965$`, r`$0{,}2541$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
+  "tle-binomiale-methodes-s2": [
+    { title: r`Espérance de B(20 ; 0,3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(20\,;\,0{,}3)$. Quelle est la valeur de $E(X)$ ?`, type: "qcm", options: [r`$6$`, r`$0{,}3$`, r`$4{,}2$`, r`$20$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Espérance de B(50 ; 0,4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(50\,;\,0{,}4)$. Quelle est la valeur de $E(X)$ ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 1 },
+    { title: r`Variance de B(10 ; 0,5)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(10\,;\,0{,}5)$. Quelle est la valeur de $V(X)$ ?`, type: "short", answer: { type: "short", accepted: ["2.5"] }, difficulty: 1 },
+    { title: r`Espérance de B(n ; 1/3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{3}\right)$. Exprimer $E(X)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n/3", variable: "n" }, difficulty: 1 },
+    { title: r`Écart type de B(400 ; 0,02)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(400\,;\,0{,}02)$. Quelle est la valeur de l'écart type $\sigma(X)$ ?`, type: "qcm", options: [r`$7{,}84$`, r`$2{,}8$`, r`$8$`, r`$0{,}28$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Espérance de Y = 2X - 5`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(10\,;\,0{,}6)$ et $Y=2X-5$. Quelle est la valeur de $E(Y)$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 2 },
+    { title: r`Espérance, variance et transformation affine`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(n\,;\,p)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$E(X)=np$`, r`$V(X)=np(1-p)$`, r`Pour tous réels $a$ et $b$, $V(aX+b)=a^2V(X)$.`, r`Pour tous réels $a$ et $b$, $E(aX+b)=aE(X)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Espérance de B(n ; 2/5)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{2}{5}\right)$. Exprimer $E(X)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "2*n/5", variable: "n" }, difficulty: 2 },
+    { title: r`Écart type de B(500 ; 0,02)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(500\,;\,0{,}02)$. Quelle est la valeur de l'écart type $\sigma(X)$, arrondie à $0{,}01$ ?`, type: "qcm", options: [r`$3{,}13$`, r`$9{,}8$`, r`$10$`, r`$0{,}14$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Écart type de B(100 ; 0,35)`, prompt: r`Soit $Y$ une variable aléatoire de loi binomiale $\mathcal B(100\,;\,0{,}35)$. Quelle est la valeur de $\sigma(Y)$, arrondie à $0{,}01$ ?`, type: "numeric", answer: { type: "numeric", value: 4.77, tolerance: 0.01 }, difficulty: 3 },
+    { title: r`Variance de Y = 3X + 1`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(10\,;\,0{,}4)$ et $Y=3X+1$. Quelle est la valeur de $V(Y)$ ?`, type: "short", answer: { type: "short", accepted: ["21.6"] }, difficulty: 3 },
+    { title: r`Gain algébrique G = Y - 5`, prompt: r`Soit $Y$ une variable aléatoire de loi binomiale $\mathcal B(10\,;\,0{,}6)$ et $G=Y-5$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$E(Y)=6$`, r`$V(Y)=2{,}4$`, r`$E(G)=1$`, r`$V(G)=V(Y)-25$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Variance maximale d'une loi binomiale`, prompt: r`Pour une loi binomiale $\mathcal B(n\,;\,p)$ avec $n$ fixé, la variance $V(X)=np(1-p)$ est maximale lorsque :`, type: "qcm", options: [r`$p=0$`, r`$p=1$`, r`$p=\dfrac{1}{2}$`, r`$p=\dfrac{1}{n}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Gain moyen à un jeu de dés`, prompt: r`On lance $20$ fois un dé équilibré. Chaque résultat égal à $6$ rapporte $3$ euros ; les autres résultats ne rapportent rien. On paie $5$ euros pour jouer. Soit $G$ le gain algébrique du joueur. Quelle est la valeur de $E(G)$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Identité p(1-p) et variance`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(n\,;\,p)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$p(1-p)=\dfrac{1}{4}-\left(p-\dfrac{1}{2}\right)^2$`, r`Pour $n$ fixé, $V(X)$ est maximale lorsque $p=\dfrac{1}{2}$.`, r`$V(2X+3)=4V(X)$`, r`$V(2X+3)=2V(X)+3$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Variance de Y = 3X - 2`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{3}\right)$ et $Y=3X-2$. Exprimer $V(Y)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "2*n", variable: "n" }, difficulty: 4 },
+    { title: r`Coût moyen de retraitement d'un lot`, prompt: r`Une entreprise fabrique des pièces avec un taux de défaut de $2\,\%$, de façon indépendante. Sur un lot de $500$ pièces, chaque pièce défectueuse coûte $12$ euros de retraitement et le lot supporte un forfait fixe de $20$ euros. Soit $C$ le coût total de retraitement du lot. Quelle est la valeur de $E(C)$ ?`, type: "qcm", options: [r`$120$`, r`$10$`, r`$20$`, r`$140$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Variance de Y = -2X + 50`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(100\,;\,0{,}3)$ et $Y=-2X+50$. Quelle est la valeur de $V(Y)$ ?`, type: "numeric", answer: { type: "numeric", value: 84 }, difficulty: 5 },
+    { title: r`Espérance et variance d'un QCM à 20 questions`, prompt: r`Un QCM comporte $20$ questions, chacune avec $5$ choix dont un seul correct. Un élève répond au hasard, indépendamment pour chaque question. On note $X$ le nombre de bonnes réponses. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$E(X)=4$ et $V(X)=3{,}2$`, r`$E(X)=0{,}2$ et $V(X)=0{,}16$`, r`$E(X)=4$ et $V(X)=1{,}6$`, r`$E(X)=5$ et $V(X)=3{,}2$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Variance de G = 4X - n`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{2}\right)$ et $G=4X-n$. Exprimer $V(G)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "4*n", variable: "n" }, difficulty: 6 },
+  ],
+  "tle-binomiale-methodes-s3": [
+    { title: r`Au moins une face en dix lancers`, prompt: r`On lance $10$ fois une pièce équilibrée et on note $X$ le nombre de faces obtenues. Quelle est la probabilité d'obtenir au moins une face ?`, type: "qcm", options: [r`$\dfrac{1\,023}{1\,024}$`, r`$\dfrac{1}{1\,024}$`, r`$\dfrac{1}{2}$`, r`$\dfrac{10}{1\,024}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Aucun 6 en quatre lancers`, prompt: r`On lance $4$ fois un dé équilibré et on note $X$ le nombre de $6$ obtenus. Quelle est la probabilité $P(X=0)$, arrondie à $10^{-3}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.482, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Trois faces en trois lancers`, prompt: r`On lance $3$ fois une pièce truquée donnant face avec la probabilité $0{,}6$, de façon indépendante. On note $X$ le nombre de faces obtenues. Quelle est la probabilité $P(X=3)$ ?`, type: "short", answer: { type: "short", accepted: ["0.216"] }, difficulty: 1 },
+    { title: r`Probabilité d'au moins un succès pour B(n ; 1/4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{4}\right)$ avec $n\ge1$. Exprimer $P(X\ge1)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "1-(3/4)^n", variable: "n" }, difficulty: 1 },
+    { title: r`Nombre de lancers pour dépasser 0,9`, prompt: r`Combien de fois faut-il lancer un dé équilibré pour que la probabilité d'obtenir au moins un $6$ dépasse $0{,}9$ ?`, type: "qcm", options: [r`$12$`, r`$13$`, r`$14$`, r`$26$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Nombre de lancers pour atteindre 0,95`, prompt: r`Combien de fois faut-il lancer un dé équilibré pour que la probabilité d'obtenir au moins un $6$ atteigne $0{,}95$ ?`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 2 },
+    { title: r`Les quatre points d'une résolution complète`, prompt: r`Quelles affirmations sont vraies pour rédiger une résolution complète sur la loi binomiale ?`, type: "multi", options: [r`Pour calculer $P(X\ge1)$, on passe par le complément $1-P(X=0)$.`, r`Pour $X\sim\mathcal B(n\,;\,p)$, on a $P(X\ge a)=1-P(X\le a-1)$.`, r`Avant tout calcul, on justifie que $X$ suit une loi binomiale par les quatre points du schéma de Bernoulli.`, r`Tirer sans remise dans une urne dont la composition change relève d'une loi binomiale.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Probabilité d'aucun succès pour B(n ; 1/6)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{6}\right)$ avec $n\ge1$. Exprimer $P(X=0)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "(5/6)^n", variable: "n" }, difficulty: 2 },
+    { title: r`Gagner au moins une partie sur six`, prompt: r`Un joueur affronte $6$ fois de suite le même adversaire ; à chaque partie, la probabilité de gagner est $0{,}3$, indépendamment des autres parties. On note $X$ le nombre de parties gagnées. Quelle est la probabilité de gagner au moins une partie, arrondie à $10^{-3}$ ?`, type: "qcm", options: [r`$0{,}118$`, r`$0{,}882$`, r`$0{,}303$`, r`$0{,}999$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Au moins une boule rouge en quatre tirages`, prompt: r`Une urne contient $12$ boules dont $5$ rouges. On tire $4$ fois une boule avec remise et on note $X$ le nombre de boules rouges obtenues. Quelle est la probabilité $P(X\ge1)$, arrondie à $10^{-3}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.884, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Au moins un succès pour B(8 ; 0,25)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(8\,;\,0{,}25)$. Quelle est la valeur de $P(X\ge1)$ ?`, type: "short", answer: { type: "short", accepted: ["0.8999"] }, difficulty: 3 },
+    { title: r`Boules rouges avec remise : vérifier quatre affirmations`, prompt: r`Un sac contient $20\,\%$ de boules rouges. On tire $5$ boules avec remise et on note $X$ le nombre de boules rouges obtenues. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$X$ suit la loi binomiale $\mathcal B(5\,;\,0{,}2)$.`, r`$P(X=0)=0{,}8^5=0{,}32768$`, r`$P(X\ge1)\approx0{,}67232$`, r`$E(X)=20$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Au moins une bonne réponse en vingt questions`, prompt: r`Un QCM comporte $20$ questions, chacune avec $4$ choix dont un seul correct. Un élève répond au hasard, indépendamment pour chaque question. On note $X$ le nombre de bonnes réponses. Quelle est la probabilité qu'il obtienne au moins une bonne réponse ?`, type: "qcm", options: [r`$0{,}0032$`, r`$0{,}25$`, r`$0{,}9968$`, r`$0{,}976$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Au moins deux 6 en douze lancers`, prompt: r`On lance $12$ fois un dé équilibré et on note $X$ le nombre de $6$ obtenus. Quelle est la probabilité $P(X\ge2)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.6187, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Rédaction d'une résolution complète`, prompt: r`Quelles affirmations sont vraies pour mener une résolution complète sur la loi binomiale ?`, type: "multi", options: [r`Pour $X\sim\mathcal B(n\,;\,p)$, on a $E(X)=np$ et $V(X)=np(1-p)$.`, r`Pour $X\sim\mathcal B(10\,;\,0{,}5)$, on a $P(X\ge1)=1-0{,}5^{10}$.`, r`Si $X\sim\mathcal B(n\,;\,p)$, alors $P(X\ge a)=1-P(X\le a)$.`, r`On conclut par une phrase en français précisant l'événement dont on a calculé la probabilité.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Probabilité d'au moins un succès pour B(n ; 1/5)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{5}\right)$ avec $n\ge1$. Exprimer $P(X\ge1)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "1-(4/5)^n", variable: "n" }, difficulty: 4 },
+    { title: r`Au moins un appareil en panne parmi dix`, prompt: r`Un fabricant affirme que $90\,\%$ de ses appareils fonctionnent plus de $5$ ans. On teste $10$ appareils prélevés au hasard, de façon indépendante. On note $X$ le nombre d'appareils tombant en panne avant $5$ ans. Quelle est la probabilité $P(X\ge1)$ ?`, type: "qcm", options: [r`$0{,}3487$`, r`$0{,}3874$`, r`$0{,}9$`, r`$0{,}6513$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Nombre de lancers pour dépasser 0,99 (pièce truquée)`, prompt: r`Combien de fois faut-il lancer une pièce truquée donnant face avec la probabilité $\dfrac{1}{3}$ pour que la probabilité d'obtenir au moins un face dépasse $0{,}99$ ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 5 },
+    { title: r`Contrôle qualité : entre un et trois défauts`, prompt: r`Une entreprise produit des pièces dont $5\,\%$ sont défectueuses, indépendamment les unes des autres. On prélève $40$ pièces et on note $X$ le nombre de pièces défectueuses. Quelle est la probabilité $P(1\le X\le3)$, arrondie à $10^{-3}$ ?`, type: "qcm", options: [r`$0{,}733$`, r`$0{,}862$`, r`$0{,}872$`, r`$0{,}185$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Probabilité d'au moins une face pour B(n ; 1/2)`, prompt: r`Pour $n\ge1$, on lance $n$ fois une pièce équilibrée et on note $X_n$ le nombre de faces obtenues. Exprimer $P(X_n\ge1)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "1-(1/2)^n", variable: "n" }, difficulty: 6 },
+  ],
   "tle-probabilites-p10-s8": [
     { title: r`Formule de la loi binomiale`, prompt: r`Soit $X$ la variable aléatoire comptant le nombre de succès dans un schéma de Bernoulli de paramètres $n$ et $p$. Pour $0\le k\le n$, la probabilité $P(X=k)$ est égale à :`, type: "qcm", options: [r`$\binom{n}{k}p^{n-k}(1-p)^{k}$`, r`$\binom{n}{k}p^{k}(1-p)^{n-k}$`, r`$np^{k}(1-p)^{n-k}$`, r`$\binom{k}{n}p^{k}(1-p)^{n-k}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Calcul pour $\mathcal B(3\,;\,0{,}5)$`, prompt: r`Soit $X\sim\mathcal B(3\,;\,0{,}5)$. Que vaut $P(X=2)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.375 }, difficulty: 1 },
@@ -773,6 +861,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Monotonie de la suite des probabilités`, prompt: r`Vrai ou faux : si $X\sim\mathcal B(n\,;\,p)$ avec $(n+1)p$ non entier et $k_0=\lfloor (n+1)p\rfloor$, alors $P(X=k)$ est strictement croissante pour $0\le k\le k_0$ et strictement décroissante pour $k_0\le k\le n$. Répondre par « vrai » ou « faux ».`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 5 },
     { title: r`Premier $n$ donnant le mode $8$`, prompt: r`Soit $X\sim\mathcal B(n\,;\,0{,}45)$. Quelle est la plus petite valeur de $n$ pour laquelle le mode est $8$ ?`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 6 },
     { title: r`Quand $(n+1)p=6$`, prompt: r`Soit $X\sim\mathcal B(n\,;\,p)$ avec $0<p<1$ et $(n+1)p=6$. Lesquelles des affirmations suivantes sont vraies ? Cocher toutes les bonnes réponses.`, type: "multi", options: [r`Les modes sont $k=5$ et $k=6$.`, r`$P(X=5)=P(X=6)$.`, r`$P(X=6)>P(X=7)$.`, r`$P(X=4)=P(X=5)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
+  "tle-binomiale-approf-problemes-s0": [
+    { title: r`Nombre d'issues élémentaires pour n = 4`, prompt: r`Dans un schéma de Bernoulli de paramètres $n=4$ et $p$, combien d'issues élémentaires (suites de succès S et d'échecs E) l'expérience comporte-t-elle ?`, type: "qcm", options: [r`$8$`, r`$16$`, r`$4$`, r`$24$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Nombre d'issues réalisant X = 2 pour n = 5`, prompt: r`Dans un schéma de Bernoulli de paramètres $n=5$ et $p$, combien d'issues élémentaires comportent exactement $2$ succès ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
+    { title: r`Probabilité de l'issue SEE`, prompt: r`Dans un schéma de Bernoulli de paramètres $n=3$ et $p=0{,}5$, quelle est la probabilité d'une issue élémentaire comportant exactement un succès ?`, type: "short", answer: { type: "short", accepted: ["0.125"] }, difficulty: 1 },
+    { title: r`Probabilité d'une issue à deux succès`, prompt: r`Dans un schéma de Bernoulli, une issue élémentaire comporte $2$ succès et $1$ échec. Exprimer sa probabilité en fonction de $p$.`, type: "expression", answer: { type: "expression", expected: "p^2*(1-p)", variable: "p" }, difficulty: 1 },
+    { title: r`Probabilité P(X = 1) pour B(4 ; 0,5)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(4\,;\,0{,}5)$. En décomposant l'événement $(X=1)$ en issues élémentaires, quelle est la valeur de $P(X=1)$ ?`, type: "qcm", options: [r`$0{,}0625$`, r`$0{,}25$`, r`$0{,}375$`, r`$0{,}5$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Nombre d'issues réalisant X = 3 pour n = 6`, prompt: r`Dans un schéma de Bernoulli de paramètres $n=6$ et $p$, combien d'issues élémentaires comportent exactement $3$ succès ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 2 },
+    { title: r`Décomposition de l'événement (X = k)`, prompt: r`Dans un schéma de Bernoulli de paramètres $n$ et $p$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Une issue élémentaire est une suite de $n$ lettres S ou E.`, r`Deux issues élémentaires distinctes réalisant $(X=k)$ sont incompatibles.`, r`Par indépendance, une issue comportant $k$ succès a pour probabilité $p^k(1-p)^{n-k}$.`, r`Le nombre d'issues réalisant $(X=k)$ vaut $k!$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Probabilité d'une issue à un succès et trois échecs`, prompt: r`Dans un schéma de Bernoulli, une issue élémentaire comporte $1$ succès et $3$ échecs. Exprimer sa probabilité en fonction de $p$.`, type: "expression", answer: { type: "expression", expected: "p*(1-p)^3", variable: "p" }, difficulty: 2 },
+    { title: r`Expression de P(X = 1) pour n = 3`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(3\,;\,p)$. Quelle est l'expression de $P(X=1)$ en fonction de $p$ ?`, type: "qcm", options: [r`$3p(1-p)^2$`, r`$p(1-p)^2$`, r`$3p^2(1-p)$`, r`$p^3$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Probabilité P(X = 1) pour B(4 ; 0,2)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(4\,;\,0{,}2)$. Quelle est la valeur de $P(X=1)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.4096 }, difficulty: 3 },
+    { title: r`Probabilité P(X = 1) pour B(3 ; 0,5)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(3\,;\,0{,}5)$. Quelle est la valeur de $P(X=1)$ ?`, type: "short", answer: { type: "short", accepted: ["0.375"] }, difficulty: 3 },
+    { title: r`Contrôle par la formule du binôme`, prompt: r`Soit $X\sim\mathcal B(n\,;\,p)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\sum_{k=0}^{n}P(X=k)=(p+1-p)^n=1$`, r`$\sum_{k=0}^{n}\binom{n}{k}p^k(1-p)^{n-k}=1$`, r`Pour $n=3$, $P(X=0)+P(X=1)+P(X=2)+P(X=3)=1$.`, r`La somme des probabilités vaut $np$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Probabilité P(X = 2) pour B(6 ; 1/3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(6\,;\,\dfrac{1}{3}\right)$. Quelle est la valeur exacte de $P(X=2)$ ?`, type: "qcm", options: [r`$\dfrac{16}{729}$`, r`$\dfrac{32}{243}$`, r`$\dfrac{80}{243}$`, r`$\dfrac{40}{243}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Probabilité P(X = 2) pour B(5 ; 1/4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(5\,;\,\dfrac{1}{4}\right)$. Quelle est la valeur de $P(X=2)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.2637, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Compter les issues par les rangs des succès`, prompt: r`Dans la démonstration de la formule de la loi binomiale, quelles affirmations sont vraies ?`, type: "multi", options: [r`Le nombre d'issues réalisant $(X=k)$ est $\binom{n}{k}$.`, r`Choisir les rangs des $k$ succès parmi $n$ revient à choisir un ensemble de $k$ rangs, d'où $\binom{n}{k}$.`, r`Pour $n=3$, l'événement $(X=1)$ réunit $SEE$, $ESE$ et $EES$.`, r`Les issues $SEE$, $ESE$ et $EES$ ont des probabilités différentes.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Probabilité d'une issue à deux succès et trois échecs`, prompt: r`Dans un schéma de Bernoulli, une issue élémentaire comporte $2$ succès et $3$ échecs. Exprimer sa probabilité en fonction de $p$.`, type: "expression", answer: { type: "expression", expected: "p^2*(1-p)^3", variable: "p" }, difficulty: 4 },
+    { title: r`Probabilité P(X = 3) pour B(7 ; 0,4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(7\,;\,0{,}4)$. Quelle est la valeur de $P(X=3)$, arrondie à $10^{-3}$ ?`, type: "qcm", options: [r`$0{,}008$`, r`$0{,}058$`, r`$0{,}194$`, r`$0{,}290$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Probabilité P(X = 2) pour B(10 ; 0,1)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(10\,;\,0{,}1)$. Quelle est la valeur de $P(X=2)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.1937, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Nombre de succès pair pour B(4 ; 1/4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(4\,;\,\dfrac{1}{4}\right)$. Quelle est la probabilité que $X$ soit pair (c'est-à-dire $X=0$, $X=2$ ou $X=4$) ?`, type: "qcm", options: [r`$\dfrac{81}{256}$`, r`$\dfrac{27}{128}$`, r`$\dfrac{17}{32}$`, r`$\dfrac{1}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Expression de P(X = 1) pour B(3 ; p)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(3\,;\,p)$. Exprimer $P(X=1)$ en fonction de $p$.`, type: "expression", answer: { type: "expression", expected: "3*p*(1-p)^2", variable: "p" }, difficulty: 6 },
+  ],
+  "tle-binomiale-approf-problemes-s1": [
+    { title: r`Espérance de X = X1 + ... + Xn`, prompt: r`On écrit $X=X_1+\cdots+X_n$ où chaque $X_i$ suit une loi de Bernoulli de paramètre $p$. Quelle est la valeur de $E(X)$ ?`, type: "qcm", options: [r`$np$`, r`$p$`, r`$n$`, r`$np(1-p)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Espérance du carré d'une variable de Bernoulli`, prompt: r`Soit $X_i$ une variable aléatoire de Bernoulli de paramètre $p=0{,}3$. Quelle est la valeur de $E(X_i^2)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.3 }, difficulty: 1 },
+    { title: r`Variance du carré d'une variable de Bernoulli`, prompt: r`Soit $X_i$ une variable aléatoire de Bernoulli de paramètre $p=0{,}4$. Quelle est la valeur de $V(X_i)$ ?`, type: "short", answer: { type: "short", accepted: ["0.24"] }, difficulty: 1 },
+    { title: r`Espérance de B(n ; 1/3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{3}\right)$. Exprimer $E(X)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n/3", variable: "n" }, difficulty: 1 },
+    { title: r`Identité de calcul pour k fois le coefficient binomial`, prompt: r`Dans le calcul direct de $E(X)$ pour $X\sim\mathcal B(n\,;\,p)$, laquelle de ces identités utilise-t-on pour $k\ge1$ ?`, type: "qcm", options: [r`$k\binom{n}{k}=\binom{n-1}{k-1}$`, r`$k\binom{n}{k}=n\binom{n-1}{k-1}$`, r`$k\binom{n}{k}=n\binom{n}{k-1}$`, r`$k\binom{n}{k}=(n-1)\binom{n-1}{k-1}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Calcul de E(X(X-1)) pour B(10 ; 0,2)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(10\,;\,0{,}2)$. Quelle est la valeur de $E(X(X-1))$ ?`, type: "numeric", answer: { type: "numeric", value: 3.6 }, difficulty: 2 },
+    { title: r`Décomposition en variables de Bernoulli`, prompt: r`Soit $X=X_1+\cdots+X_n$ la somme de $n$ variables de Bernoulli indépendantes de même paramètre $p$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout $i$, $X_i^2=X_i$ car $X_i$ prend les valeurs $0$ et $1$.`, r`$E(X_i)=p$ et $V(X_i)=p(1-p)$.`, r`$E(X)=E(X_1)+\cdots+E(X_n)=np$ par linéarité de l'espérance.`, r`$V(X)=V(X_1)\times\cdots\times V(X_n)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Variance de B(n ; 1/2)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{2}\right)$. Exprimer $V(X)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n/4", variable: "n" }, difficulty: 2 },
+    { title: r`Formule de E(X(X-1)) par calcul direct`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(n\,;\,p)$ avec $n\ge2$. Quelle est l'expression de $E(X(X-1))$ ?`, type: "qcm", options: [r`$n(n-1)p^2$`, r`$n^2p^2$`, r`$n(n-1)p(1-p)$`, r`$np(1-p)$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Calcul de E(X^2) pour B(5 ; 0,4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(5\,;\,0{,}4)$. Quelle est la valeur de $E(X^2)$ ?`, type: "numeric", answer: { type: "numeric", value: 5.2 }, difficulty: 3 },
+    { title: r`Variance pour n = 1`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(1\,;\,0{,}7)$. Quelle est la valeur de $V(X)$ ?`, type: "short", answer: { type: "short", accepted: ["0.21"] }, difficulty: 3 },
+    { title: r`Indépendance et additivité des variances`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La linéarité de l'espérance ne nécessite pas l'indépendance des variables.`, r`Si $X_1,\dots,X_n$ sont indépendantes, alors $V(X_1+\cdots+X_n)=V(X_1)+\cdots+V(X_n)$.`, r`Pour une variable de Bernoulli de paramètre $p$, $V(X_i)=p(1-p)$.`, r`L'additivité des variances reste vraie sans aucune hypothèse d'indépendance.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Calcul de E(X^2) pour B(3 ; 0,5)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(3\,;\,0{,}5)$. Quelle est la valeur de $E(X^2)$ ?`, type: "qcm", options: [r`$0{,}75$`, r`$2{,}25$`, r`$1{,}5$`, r`$3$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Calcul de E(X(X-1)) pour B(8 ; 0,25)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(8\,;\,0{,}25)$. Quelle est la valeur de $E(X(X-1))$ ?`, type: "numeric", answer: { type: "numeric", value: 3.5 }, difficulty: 4 },
+    { title: r`Expression de E(X(X-1)) pour B(n ; 1/2)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{2}\right)$. Exprimer $E(X(X-1))$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n*(n-1)/4", variable: "n" }, difficulty: 4 },
+    { title: r`Moment d'ordre deux et variance`, prompt: r`Soit $X$ une variable aléatoire admettant une espérance et une variance. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$E(X^2)=E(X)^2$ pour toute variable aléatoire $X$.`, r`$E(X^2)=V(X)+E(X)^2$.`, r`$V(X)=E(X^2)-E(X)^2$.`, r`$E(X(X-1))=E(X^2)-E(X)$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
+    { title: r`Justification de la variance par calcul direct`, prompt: r`Dans la démonstration directe de $V(X)=np(1-p)$ pour $X\sim\mathcal B(n\,;\,p)$, quelle affirmation est correcte ?`, type: "qcm", options: [r`On obtient $E(X(X-1))=n^2p^2$, puis $V(X)=n^2p^2+np-n^2p^2=np$`, r`On obtient $E(X(X-1))=np(1-p)$, donc $V(X)=np(1-p)$`, r`On obtient $E(X(X-1))=n(n-1)p^2$, puis $V(X)=n(n-1)p^2+np-n^2p^2=np(1-p)$`, r`On obtient $E(X(X-1))=n(n-1)p(1-p)$, puis $V(X)=n(n-1)p(1-p)+np-n^2p^2$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Calcul de E(X^2) pour B(20 ; 0,3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(20\,;\,0{,}3)$. Quelle est la valeur de $E(X^2)$ ?`, type: "numeric", answer: { type: "numeric", value: 40.2 }, difficulty: 5 },
+    { title: r`Calcul de E((X-2)^2) pour B(10 ; 0,4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(10\,;\,0{,}4)$. Quelle est la valeur de $E\big((X-2)^2\big)$ ?`, type: "qcm", options: [r`$2{,}4$`, r`$6{,}4$`, r`$4{,}8$`, r`$18{,}4$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Variance de B(n ; 1/4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{4}\right)$. Exprimer $V(X)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3*n/16", variable: "n" }, difficulty: 6 },
+  ],
+  "tle-binomiale-approf-problemes-s2": [
+    { title: r`Résolution de q^n <= alpha`, prompt: r`Soient $q\in]0\,;\,1[$ et $\alpha\in]0\,;\,1[$. À quelle condition sur l'entier $n$ a-t-on $q^n\le\alpha$ ?`, type: "qcm", options: [r`$n\ge\dfrac{\ln\alpha}{\ln q}$`, r`$n\le\dfrac{\ln\alpha}{\ln q}$`, r`$n\ge\dfrac{\ln q}{\ln\alpha}$`, r`$n\ge\alpha\ln q$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Majoration de Markov avec E(Y) = 6`, prompt: r`Soit $Y$ une variable aléatoire positive d'espérance $E(Y)=6$. Quelle est la majoration de $P(Y\ge10)$ donnée par l'inégalité de Markov ?`, type: "numeric", answer: { type: "numeric", value: 0.6 }, difficulty: 1 },
+    { title: r`Majoration de Markov avec E(Y) = 3`, prompt: r`Soit $Y$ une variable aléatoire positive d'espérance $E(Y)=3$. Quelle est la majoration de $P(Y\ge4)$ donnée par l'inégalité de Markov ?`, type: "short", answer: { type: "short", accepted: ["0.75"] }, difficulty: 1 },
+    { title: r`Majoration pour une fréquence avec p = 1/2`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{2}\right)$ et $F=\dfrac{X}{n}$. En utilisant $P(\lvert F-p\rvert\ge\varepsilon)\le\dfrac{1}{4n\varepsilon^2}$ avec $\varepsilon=0{,}1$, exprimer la majoration obtenue en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "25/n", variable: "n" }, difficulty: 1 },
+    { title: r`Énoncé de l'inégalité de Markov`, prompt: r`Soit $Y$ une variable aléatoire telle que $Y\ge0$ et $a>0$. Quelle inégalité est vraie ?`, type: "qcm", options: [r`$P(Y\ge a)\le\dfrac{a}{E(Y)}$`, r`$P(Y\ge a)\le\dfrac{E(Y)}{a}$`, r`$P(Y\ge a)\ge\dfrac{E(Y)}{a}$`, r`$P(Y\ge a)\le E(Y)\times a$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Majoration de Tchebychev pour B(100 ; 0,3)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(100\,;\,0{,}3)$. Quelle est la majoration de $P(\lvert X-30\rvert\ge10)$ donnée par l'inégalité $P(\lvert X-np\rvert\ge\delta)\le\dfrac{np(1-p)}{\delta^2}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.21 }, difficulty: 2 },
+    { title: r`Markov, Tchebychev et p(1-p) <= 1/4`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour $Y\ge0$ et $a>0$, $P(Y\ge a)\le\dfrac{E(Y)}{a}$.`, r`Pour $X\sim\mathcal B(n\,;\,p)$ et $\delta>0$, $P(\lvert X-np\rvert\ge\delta)\le\dfrac{np(1-p)}{\delta^2}$.`, r`Pour tout $p\in[0\,;\,1]$, $p(1-p)\le\dfrac{1}{4}$.`, r`Pour $F=\dfrac{X}{n}$, $P(\lvert F-p\rvert\ge\varepsilon)\le\dfrac{1}{4n\varepsilon}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Variance d'une loi binomiale B(n ; 1/4)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{4}\right)$. Exprimer $np(1-p)$, la variance de $X$, en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3*n/16", variable: "n" }, difficulty: 2 },
+    { title: r`Seuil pour (1/2)^n <= 0,01`, prompt: r`Quel est le plus petit entier $n$ tel que $\left(\dfrac{1}{2}\right)^n\le0{,}01$ ?`, type: "qcm", options: [r`$6$`, r`$7$`, r`$5$`, r`$64$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Seuil pour 1 - (5/6)^n >= 0,95`, prompt: r`Quel est le plus petit entier $n$ tel que $1-\left(\dfrac{5}{6}\right)^n\ge0{,}95$ ?`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 3 },
+    { title: r`Majoration de Markov avec E(Y) = 2,5`, prompt: r`Soit $Y$ une variable aléatoire positive d'espérance $E(Y)=2{,}5$. Quelle est la majoration de $P(Y\ge10)$ donnée par l'inégalité de Markov ?`, type: "short", answer: { type: "short", accepted: ["0.25"] }, difficulty: 3 },
+    { title: r`Résolution de q^n <= alpha`, prompt: r`Soient $q\in]0\,;\,1[$ et $\alpha\in]0\,;\,1[$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'inéquation $q^n\le\alpha$ équivaut à $n\ge\dfrac{\ln\alpha}{\ln q}$.`, r`Comme $\ln q<0$, diviser par $\ln q$ renverse l'inégalité.`, r`La suite $n\mapsto q^n$ est décroissante.`, r`L'inéquation $q^n\le\alpha$ équivaut à $n\le\dfrac{\ln\alpha}{\ln q}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Seuil avec epsilon = 0,1 et majoration 0,01`, prompt: r`Quel est le plus petit entier $n$ tel que $\dfrac{1}{4n\varepsilon^2}\le0{,}01$ pour $\varepsilon=0{,}1$ ?`, type: "qcm", options: [r`$250$`, r`$25$`, r`$100$`, r`$2\,500$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Majoration de Tchebychev pour B(200 ; 0,2)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(200\,;\,0{,}2)$. Quelle est la majoration de $P(\lvert X-40\rvert\ge10)$ donnée par l'inégalité $P(\lvert X-np\rvert\ge\delta)\le\dfrac{np(1-p)}{\delta^2}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.32 }, difficulty: 4 },
+    { title: r`Majoration pour une fréquence avec epsilon = 0,05`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(n\,;\,p)$ et $F=\dfrac{X}{n}$. En utilisant l'inégalité $P(\lvert F-p\rvert\ge\varepsilon)\le\dfrac{1}{4n\varepsilon^2}$ avec $\varepsilon=0{,}05$, exprimer la majoration obtenue en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "100/n", variable: "n" }, difficulty: 4 },
+    { title: r`Contrôle de la majoration uniforme en p`, prompt: r`Pour $F=\dfrac{X}{n}$ où $X\sim\mathcal B(n\,;\,p)$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour $\varepsilon=0{,}05$, $\dfrac{1}{4n\varepsilon^2}=\dfrac{100}{n}$.`, r`La condition $\dfrac{100}{n}\le0{,}05$ donne $n\ge2\,000$.`, r`Pour $n\ge2\,000$, $P(\lvert F-p\rvert\ge0{,}05)\le0{,}05$ pour toute valeur de $p$.`, r`La majoration $\dfrac{1}{4n\varepsilon^2}$ dépend de $p$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Seuil pour (1/3)^n <= 0,001`, prompt: r`Quel est le plus petit entier $n$ tel que $\left(\dfrac{1}{3}\right)^n\le0{,}001$ ?`, type: "qcm", options: [r`$6$`, r`$8$`, r`$7$`, r`$5$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Seuil pour 0,95^n <= 0,05`, prompt: r`Quel est le plus petit entier $n$ tel que $(0{,}95)^n\le0{,}05$ ?`, type: "numeric", answer: { type: "numeric", value: 59 }, difficulty: 5 },
+    { title: r`Taille d'échantillon pour epsilon = 0,02 et seuil 0,01`, prompt: r`On veut que $P(\lvert F-p\rvert\ge0{,}02)\le0{,}01$ pour toute valeur de $p$. Quel est le plus petit entier $n$ tel que la majoration $\dfrac{1}{4n\varepsilon^2}\le0{,}01$ avec $\varepsilon=0{,}02$ soit vérifiée ?`, type: "qcm", options: [r`$6\,250$`, r`$625$`, r`$62\,500$`, r`$250\,000$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Majoration pour B(n ; 1/2) avec epsilon = 1/4`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{2}\right)$ et $F=\dfrac{X}{n}$. En utilisant l'inégalité $P(\lvert F-p\rvert\ge\varepsilon)\le\dfrac{p(1-p)}{n\varepsilon^2}$ avec $\varepsilon=\dfrac{1}{4}$, exprimer la majoration obtenue en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "4/n", variable: "n" }, difficulty: 6 },
+  ],
+  "tle-binomiale-approf-problemes-s3": [
+    { title: r`Loi suivie par le nombre de pièces défectueuses`, prompt: r`Un atelier fabrique des pièces avec un taux de défaut $p=0{,}05$, les défauts étant indépendants. On prélève $40$ pièces et on note $X$ le nombre de pièces défectueuses. Quelle est la loi de $X$ ?`, type: "qcm", options: [r`$\mathcal B(40\,;\,0{,}05)$`, r`$\mathcal B(40\,;\,0{,}95)$`, r`$\mathcal B(0{,}05\,;\,40)$`, r`la loi de Bernoulli de paramètre $0{,}05$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Espérance du nombre de pièces défectueuses`, prompt: r`Dans le contrôle qualité précédent, $X$ suit la loi binomiale $\mathcal B(40\,;\,0{,}05)$. Quelle est la valeur de $E(X)$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Variance du nombre de pièces défectueuses`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(40\,;\,0{,}05)$. Quelle est la valeur exacte de $V(X)$ ?`, type: "short", answer: { type: "short", accepted: ["1.9"] }, difficulty: 1 },
+    { title: r`Probabilité qu'aucune pièce ne soit défectueuse`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{20}\right)$. Exprimer $P(X=0)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "(19/20)^n", variable: "n" }, difficulty: 1 },
+    { title: r`Écart type du nombre de pièces défectueuses`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(40\,;\,0{,}05)$. Quelle est la valeur de l'écart type $\sigma(X)$, arrondie à $0{,}01$ ?`, type: "qcm", options: [r`$1{,}9$`, r`$1{,}38$`, r`$2$`, r`$0{,}95$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Probabilité d'aucune pièce défectueuse sur 40`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(40\,;\,0{,}05)$. Quelle est la valeur de $P(X=0)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.1285, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Modélisation d'un contrôle qualité`, prompt: r`Un atelier fabrique des pièces avec un taux de défaut $p=0{,}05$, les défauts étant indépendants. On prélève $40$ pièces et on note $X$ le nombre de pièces défectueuses. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Chaque pièce prélevée donne une épreuve de Bernoulli à deux issues.`, r`Les $40$ épreuves sont identiques et indépendantes, donc $X\sim\mathcal B(40\,;\,0{,}05)$.`, r`$E(X)=2$ et $V(X)=1{,}9$.`, r`$P(X=0)=(0{,}05)^{40}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Variance d'une loi binomiale B(n ; 1/5)`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{5}\right)$. Exprimer $V(X)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "4*n/25", variable: "n" }, difficulty: 2 },
+    { title: r`Probabilité d'au plus deux pièces défectueuses`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(40\,;\,0{,}05)$. Quelle est la valeur de $P(X\le2)$, arrondie à $10^{-4}$ ?`, type: "qcm", options: [r`$0{,}1285$`, r`$0{,}3991$`, r`$0{,}6767$`, r`$0{,}8715$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Probabilité de détecter au moins un défaut`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(40\,;\,0{,}05)$. Quelle est la valeur de $P(X\ge1)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.8715, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Majoration de Tchebychev avec delta = 2`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(40\,;\,0{,}05)$. Quelle est la majoration de $P(\lvert X-2\rvert\ge2)$ donnée par l'inégalité de Bienaymé-Tchebychev ?`, type: "short", answer: { type: "short", accepted: ["0.475"] }, difficulty: 3 },
+    { title: r`Majorations et pièges du contrôle qualité`, prompt: r`À propos des majorations de probabilités dans un contrôle qualité, quelles affirmations sont vraies ?`, type: "multi", options: [r`Une majoration grossière n'est pas fausse pour autant.`, r`Pour un seuil, $n$ doit être un entier et on arrondit par excès.`, r`La majoration de Tchebychev exige l'indépendance, sans laquelle $V(X)\ne np(1-p)$.`, r`Une majoration de Tchebychev donne la valeur exacte de la probabilité.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Valeur exacte de $P(\lvert X-2\rvert\ge3)$`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(40\,;\,0{,}05)$. Quelle est la valeur exacte de $P(\lvert X-2\rvert\ge3)$, arrondie à $10^{-3}$ ?`, type: "qcm", options: [r`$0{,}211$`, r`$0{,}323$`, r`$0{,}1285$`, r`$0{,}048$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Probabilité d'exactement une pièce défectueuse`, prompt: r`Un atelier a un taux de défaut $p=0{,}05$. On prélève $40$ pièces de façon indépendante et on note $X$ le nombre de pièces défectueuses. Quelle est la probabilité $P(X=1)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.2706, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Probabilité de détecter au moins un défaut en fonction de n`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{20}\right)$. Exprimer $P(X\ge1)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "1-(19/20)^n", variable: "n" }, difficulty: 4 },
+    { title: r`Comparaison de la majoration et de la valeur exacte`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B(40\,;\,0{,}05)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$P(\lvert X-2\rvert\ge3)=P(X\ge5)$.`, r`La majoration de Tchebychev donne $P(\lvert X-2\rvert\ge3)\le\dfrac{1{,}9}{9}\approx0{,}211$.`, r`La valeur exacte $P(X\ge5)\approx0{,}048$ est inférieure à la majoration $0{,}211$.`, r`La majoration est fausse puisque $0{,}211\ne0{,}048$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Seuil de détection à 0,99 pour p = 0,05`, prompt: r`Un atelier a un taux de défaut $p=0{,}05$. Quel est le plus petit nombre de pièces $n$ à prélever pour que la probabilité de détecter au moins un défaut dépasse $0{,}99$ ?`, type: "qcm", options: [r`$90$`, r`$89$`, r`$100$`, r`$81$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Seuil de détection à 0,95 pour p = 0,04`, prompt: r`Un atelier a un taux de défaut $p=0{,}04$. Quel est le plus petit nombre de pièces $n$ à prélever pour que la probabilité de détecter au moins un défaut soit supérieure ou égale à $0{,}95$ ?`, type: "numeric", answer: { type: "numeric", value: 74 }, difficulty: 5 },
+    { title: r`Probabilité d'au plus deux défauts sur 60 pièces`, prompt: r`Un atelier a un taux de défaut $p=0{,}05$ et on prélève $60$ pièces de façon indépendante. On note $X$ le nombre de pièces défectueuses. Quelle est la valeur de $P(X\le2)$, arrondie à $10^{-4}$ ?`, type: "qcm", options: [r`$0{,}1916$`, r`$0{,}6473$`, r`$0{,}4174$`, r`$0{,}2259$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Majoration de Tchebychev avec delta = 1`, prompt: r`Soit $X$ une variable aléatoire de loi binomiale $\mathcal B\left(n\,;\,\dfrac{1}{20}\right)$. En utilisant $P(\lvert X-np\rvert\ge\delta)\le\dfrac{np(1-p)}{\delta^2}$ avec $\delta=1$, exprimer la majoration obtenue en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "19*n/400", variable: "n" }, difficulty: 6 },
   ],
   "tle-probabilites-p11-s3": [
     { title: r`Espérance d'une loi binomiale`, prompt: r`La variable aléatoire $X$ suit la loi binomiale $\mathcal B(10\,;\,0{,}3)$. Que vaut $E(X)$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
@@ -7664,6 +7840,622 @@ D : $X-Y=X-(1-X)=2X-1$, donc $V(X-Y)=2^2V(X)=4p(1-p)$. Pour $0<p<1$, ce nombre e
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Pour $0<p<1$, $V(X+Y)=0$. », la proposition B : « Pour $0<p<1$, $E(X+Y)=1$. » et la proposition C : « $V(X)=p(1-p)$ et $V(Y)=p(1-p)$. ».`,
   ],
+  "tle-binomiale-methodes-s0": [
+    r`**Étape 1 — Vérifier les quatre points du schéma de Bernoulli.**
+Chaque lancer a deux issues : « obtenir un $6$ » (succès de probabilité $p=\frac{1}{6}$) et « ne pas obtenir de $6$ » (échec de probabilité $\frac{5}{6}$). L'épreuve est répétée $n=6$ fois, toujours dans les mêmes conditions, et les lancers sont indépendants.
+**Étape 2 — Conclure et écarter les distracteurs.**
+Le nombre de succès suit donc $\mathcal B\left(6\,;\,\frac{1}{6}\right)$, proposition A. La proposition B échange succès et échec ; la proposition C ne tient compte que d'un seul lancer ; la proposition D donne une probabilité sans rapport avec le dé.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\mathcal B\left(6\,;\,\dfrac{1}{6}\right)$ ».`,
+    r`**Étape 1 — Identifier le succès.**
+Le succès est l'issue « la pièce donne face », dont la probabilité vaut $0{,}3$. Le paramètre $p$ d'une loi binomiale est la probabilité du succès à chaque épreuve.
+**Étape 2 — Lire les paramètres.**
+L'épreuve est répétée $n=8$ fois de façon indépendante : $X$ suit $\mathcal B(8\,;\,0{,}3)$. Le paramètre $p$ est donc $0{,}3$. On vérifie que $0\le p\le1$.
+
+> **Conclusion.** Le paramètre est $p=\boxed{0.3}$.`,
+    r`**Étape 1 — Utiliser la formule de l'échec.**
+À chaque épreuve de Bernoulli de paramètre $p$, il n'y a que deux issues : le succès, de probabilité $p$, et l'échec, de probabilité $1-p$. Les deux probabilités doivent avoir pour somme $1$.
+**Étape 2 — Calculer.**
+Ici $p=0{,}25$, donc la probabilité d'un échec vaut $1-0{,}25=0{,}75$. On vérifie que $0{,}25+0{,}75=1$ : la somme des probabilités des deux issues vaut bien $1$. Les paramètres $n=10$ et $p=0{,}25$ ne modifient pas cette probabilité, qui est la même à chaque épreuve du schéma de Bernoulli.
+
+> **Conclusion.** La probabilité d'un échec est $\boxed{0{,}75}$, donc la réponse est « 0.75 ».`,
+    r`**Étape 1 — Appliquer la formule de la loi binomiale.**
+Pour $k=0$ : $P(X=0)=\binom{n}{0}\left(\frac{1}{3}\right)^0\left(1-\frac{1}{3}\right)^n$.
+**Étape 2 — Simplifier.**
+On sait que $\binom{n}{0}=1$ et que $\left(\frac{1}{3}\right)^0=1$, tandis que $1-\frac{1}{3}=\frac{2}{3}$. Ainsi $P(X=0)=\left(\frac{2}{3}\right)^n$.
+**Étape 3 — Contrôler.**
+Pour $n=2$, on obtient $\left(\frac{2}{3}\right)^2=\frac{4}{9}$ : ne faire aucun succès en deux épreuves a pour probabilité $\frac{2}{3}\times\frac{2}{3}=\frac{4}{9}$.
+
+> **Conclusion.** On obtient $P(X=0)=\boxed{\left(\dfrac{2}{3}\right)^n}$, soit [code](2/3)^n[/code].`,
+    r`**Étape 1 — Vérifier l'indépendance.**
+Dans un tirage sans remise, la composition de l'urne change après chaque tirage : $P(R_1)=\frac{5}{8}$ mais $P(R_2\mid R_1)=\frac{4}{7}\ne\frac{5}{8}$. Les épreuves ne sont donc ni identiques ni indépendantes.
+**Étape 2 — Écarter les distracteurs.**
+La proposition A affirme à tort que les tirages sont indépendants ; la proposition C propose $p=\frac{5}{7}$, qui n'est même pas la probabilité d'un tirage donné ; la proposition D donne une condition arbitraire. Seule la proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Non, car la probabilité de succès change d'une épreuve à l'autre. ».`,
+    r`**Étape 1 — Justifier le modèle.**
+Chaque pièce prélevée donne lieu à une épreuve de Bernoulli : elle est défectueuse (succès) avec la probabilité $p=0{,}02$, ou conforme avec la probabilité $0{,}98$. Les pièces sont indépendantes et il y a $n=500$ pièces prélevées : $X$ suit donc $\mathcal B(500\,;\,0{,}02)$.
+**Étape 2 — Calculer l'espérance.**
+Pour une loi binomiale, $E(X)=np=500\times0{,}02=10$. En moyenne, un lot de $500$ pièces contient $10$ pièces défectueuses. Il s'agit d'une valeur moyenne sur un grand nombre de lots, et non d'une valeur certaine pour un lot donné.
+
+> **Conclusion.** L'espérance vaut $E(X)=\boxed{10}$.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : chaque épreuve de Bernoulli n'a que deux issues, le succès et l'échec : A est vraie. Pour B : l'épreuve est répétée $n$ fois dans des conditions identiques : B est vraie. Pour C : les épreuves sont indépendantes les unes des autres : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+$E(X)=np$ est une espérance, c'est-à-dire une valeur moyenne, et non une valeur certaine : le nombre de succès n'est pas toujours égal à $np$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Relier succès et échec.**
+À chaque épreuve de Bernoulli de paramètre $p$, il y a deux issues : le succès de probabilité $p$ et l'échec de probabilité $1-p$. Les événements « succès » et « échec » sont contraires, donc la somme de leurs probabilités vaut $1$.
+**Étape 2 — Conclure.**
+La probabilité d'un échec est donc $1-p$. On vérifie que pour $p=0{,}3$, on obtient $0{,}7$, et que $0{,}3+0{,}7=1$. Pour $p=1$, la formule donne $0$ : l'échec est impossible, ce qui est cohérent. Pour $p=0$, elle donne $1$ : l'échec est certain.
+
+> **Conclusion.** La probabilité d'un échec vaut $\boxed{1-p}$, soit [code]1-p[/code].`,
+    r`**Étape 1 — Identifier le succès et sa probabilité.**
+Le succès est « tirer un roi ». Le jeu compte $32$ cartes dont $4$ rois, et le tirage se fait avec remise, donc la composition du jeu reste identique : $p=\frac{4}{32}=\frac{1}{8}$ à chaque tirage.
+**Étape 2 — Identifier n et conclure.**
+On effectue $n=4$ tirages indépendants : $X\sim\mathcal B\left(4\,;\,\frac{1}{8}\right)$, proposition C. La proposition A donne la probabilité de l'échec ; la proposition B confond $n$ avec le nombre de cartes ; la proposition D donne $p=\frac{1}{32}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\mathcal B\left(4\,;\,\dfrac{1}{8}\right)$ ».`,
+    r`**Étape 1 — Reconnaître la loi.**
+Les $5$ lancers sont indépendants et identiques ; à chaque lancer, la probabilité de ne pas obtenir de $6$ est $\frac{5}{6}$. Donc $X\sim\mathcal B\left(5\,;\,\frac{1}{6}\right)$.
+**Étape 2 — Calculer P(X=0).**
+$P(X=0)=\left(\frac{5}{6}\right)^5=\frac{3\,125}{7\,776}\approx0{,}4019$.
+**Étape 3 — Arrondir.**
+À $10^{-3}$ près, on obtient $0{,}402$. On vérifie que ce nombre est cohérent : en cinq lancers, il est un peu plus probable de n'obtenir aucun $6$ que d'en obtenir au moins un.
+
+> **Conclusion.** On obtient $P(X=0)\approx\boxed{0.402}$.`,
+    r`**Étape 1 — Identifier les paramètres.**
+$X$ suit la loi binomiale $\mathcal B(n\,;\,p)$ avec $n=20$ et $p=0{,}4$.
+**Étape 2 — Appliquer la formule de la variance.**
+$V(X)=np(1-p)=20\times0{,}4\times0{,}6$.
+**Étape 3 — Calculer.**
+$20\times0{,}4=8$ et $8\times0{,}6=4{,}8$. La variance vaut donc $4{,}8$ (et l'écart type vaut $\sqrt{4{,}8}\approx2{,}19$).
+
+> **Conclusion.** La variance vaut $V(X)=\boxed{4{,}8}$, donc la réponse est « 4.8 ».`,
+    r`**Étape 1 — Calculer l'espérance et la variance.**
+$E(X)=np=10\times0{,}3=3$ : la proposition A est vraie. $V(X)=np(1-p)=10\times0{,}3\times0{,}7=2{,}1$ : la proposition B est vraie.
+**Étape 2 — Vérifier l'écart type.**
+$\sigma(X)=\sqrt{V(X)}=\sqrt{2{,}1}\approx1{,}45\ne2{,}1$ : la proposition C est fausse, elle confond variance et écart type.
+**Étape 3 — Vérifier P(X=0).**
+$P(X=0)=\binom{10}{0}(0{,}3)^0(0{,}7)^{10}=0{,}7^{10}$ : la proposition D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Identifier la loi.**
+Les $12$ parties sont indépendantes et identiques, avec succès « gagner » de probabilité $p=\frac{1}{3}$ : $X\sim\mathcal B\left(12\,;\,\frac{1}{3}\right)$.
+**Étape 2 — Appliquer la formule.**
+$P(X=2)=\binom{12}{2}\left(\frac{1}{3}\right)^2\left(\frac{2}{3}\right)^{10}=66\times\frac{1}{9}\times\frac{1\,024}{59\,049}=\frac{67\,584}{531\,441}\approx0{,}127$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A correspond à $12\times\left(\frac{1}{3}\right)^2\times\left(\frac{2}{3}\right)^{10}\approx0{,}023$ (coefficient binomial remplacé par $12$) ; la proposition B est $P(X=3)\approx0{,}212$ ; la proposition C correspond à l'exposant $9$ au lieu de $10$. Seule la proposition D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0{,}127$ ».`,
+    r`**Étape 1 — Écrire la formule.**
+Pour $X\sim\mathcal B(8\,;\,0{,}4)$ et $k=3$ : $P(X=3)=\binom{8}{3}(0{,}4)^3(0{,}6)^5$.
+**Étape 2 — Calculer chaque facteur.**
+$\binom{8}{3}=56$, $(0{,}4)^3=0{,}064$ et $(0{,}6)^5=0{,}077\,76$.
+**Étape 3 — Multiplier et arrondir.**
+$56\times0{,}064=3{,}584$ puis $3{,}584\times0{,}077\,76=0{,}278\,691\,84$. À $10^{-3}$ près, on obtient $0{,}279$.
+
+> **Conclusion.** On obtient $P(X=3)\approx\boxed{0.279}$.`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+Pour A : sans remise, la probabilité de succès change à chaque tirage et les épreuves ne sont pas indépendantes, donc le schéma de Bernoulli n'est pas respecté : A est vraie. Pour C : c'est la formule de la loi binomiale, valable pour tout $k\in\{0,\dots,n\}$ : C est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Dans un schéma de Bernoulli, la probabilité $p$ de succès est la même à chaque épreuve : B est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Compter les échecs revient à échanger succès et échec : la probabilité d'un échec vaut $1-p$, donc $X$ suit $\mathcal B(n\,;\,1-p)$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Appliquer la formule de la variance.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{4}\right)$ : $V(X)=np(1-p)=n\times\frac{1}{4}\times\frac{3}{4}$.
+**Étape 2 — Simplifier.**
+$V(X)=\frac{3n}{16}$.
+**Étape 3 — Contrôler.**
+Pour $n=4$ : $V(X)=4\times\frac{1}{4}\times\frac{3}{4}=\frac{3}{4}$ et $\frac{3\times4}{16}=\frac{3}{4}$. Pour $n=8$ : $V(X)=\frac{3}{2}$ et $\frac{24}{16}=\frac{3}{2}$.
+
+> **Conclusion.** On obtient $V(X)=\boxed{\dfrac{3n}{16}}$, soit [code]3*n/16[/code].`,
+    r`**Étape 1 — Identifier la loi.**
+Chaque question est une épreuve de Bernoulli indépendante de probabilité de succès $p=\frac{1}{4}$ (un seul choix correct sur quatre). Donc $X\sim\mathcal B\left(10\,;\,\frac{1}{4}\right)$.
+**Étape 2 — Calculer P(X=5).**
+$P(X=5)=\binom{10}{5}\left(\frac{1}{4}\right)^5\left(\frac{3}{4}\right)^5=\frac{252\times243}{4^{10}}=\frac{61\,236}{1\,048\,576}\approx0{,}0584$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie le coefficient binomial ($\left(\frac{1}{4}\right)^5\left(\frac{3}{4}\right)^5\approx0{,}0002$) ; la proposition C est $P(X=4)\approx0{,}146$ ; la proposition D remplace l'exposant $5$ par $4$ sur $\frac{3}{4}$ ($\approx0{,}0779$). Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0{,}0584$ ».`,
+    r`**Étape 1 — Exprimer la probabilité cherchée.**
+Si $X_n$ est le nombre de $6$ obtenus en $n$ lancers, $X_n\sim\mathcal B\left(n\,;\,\frac{1}{6}\right)$ et $P(X_n\ge1)=1-P(X_n=0)=1-\left(\frac{5}{6}\right)^n$.
+**Étape 2 — Résoudre l'inéquation.**
+La condition $P(X_n\ge1)>0{,}99$ équivaut à $\left(\frac{5}{6}\right)^n<0{,}01$. Comme $\ln\frac{5}{6}<0$, on obtient $n>\frac{\ln0{,}01}{\ln(5/6)}\approx25{,}26$.
+**Étape 3 — Prendre le plus petit entier.**
+Le plus petit entier convenable est donc $n=26$. On vérifie : $\left(\frac{5}{6}\right)^{25}\approx0{,}0105>0{,}01$ et $\left(\frac{5}{6}\right)^{26}\approx0{,}0087<0{,}01$.
+
+> **Conclusion.** Il faut lancer le dé au moins $\boxed{26}$ fois.`,
+    r`**Étape 1 — Calculer la variance de X.**
+$V(X)=np(1-p)=n\times\frac{1}{5}\times\frac{4}{5}=\frac{4n}{25}$.
+**Étape 2 — Utiliser la variance d'une transformation affine.**
+Pour $Y=2X+1$, on a $V(Y)=2^2\,V(X)=4V(X)=4\times\frac{4n}{25}=\frac{16n}{25}$.
+**Étape 3 — Contrôler.**
+Pour $n=5$ : $V(X)=5\times\frac{1}{5}\times\frac{4}{5}=\frac{4}{5}=0{,}8$ et $V(Y)=4\times0{,}8=3{,}2$, ce qui correspond à $\frac{16\times5}{25}=\frac{80}{25}=3{,}2$.
+
+> **Conclusion.** On obtient $V(Y)=\boxed{\dfrac{16n}{25}}$, soit [code]16*n/25[/code].`,
+    r`**Étape 1 — Calculer l'espérance et la variance.**
+Ici $n=6$ et $p=\frac{1}{3}$. Donc $E(X)=np=6\times\frac{1}{3}=2$ et $V(X)=np(1-p)=6\times\frac{1}{3}\times\frac{2}{3}=\frac{4}{3}$.
+**Étape 2 — Écarter les distracteurs.**
+La proposition A donne bien $E(X)=2$ et $V(X)=\frac{4}{3}$ : elle est vraie. La proposition B inverse $E(X)$ et $p$ ; la proposition C oublie un facteur $\frac{2}{3}$ dans la variance ; la proposition D prend $E(X)=1-p$ au lieu de $np$. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $E(X)=2$ et $V(X)=\dfrac{4}{3}$ ».`,
+  ],
+  "tle-binomiale-methodes-s1": [
+    r`**Étape 1 — Écrire la formule.**
+Pour $X\sim\mathcal B(5\,;\,0{,}3)$ et $k=2$ : $P(X=2)=\binom{5}{2}(0{,}3)^2(0{,}7)^3$.
+**Étape 2 — Calculer chaque facteur.**
+$\binom{5}{2}=10$, $(0{,}3)^2=0{,}09$ et $(0{,}7)^3=0{,}343$.
+**Étape 3 — Multiplier et écarter les distracteurs.**
+$10\times0{,}09\times0{,}343=0{,}9\times0{,}343=0{,}3087$, proposition C. La proposition A oublie le coefficient binomial ($0{,}09\times0{,}343\approx0{,}0309$) ; la proposition B utilise l'exposant $3$ pour $0{,}3$ ; la proposition D utilise l'exposant $2$ pour $0{,}7$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $0{,}3087$ ».`,
+    r`**Étape 1 — Appliquer la formule de la loi binomiale.**
+$P(X=2)=\binom{4}{2}(0{,}5)^2(0{,}5)^2$.
+**Étape 2 — Calculer.**
+$\binom{4}{2}=6$ et $(0{,}5)^2(0{,}5)^2=(0{,}5)^4=\frac{1}{16}$. Donc $P(X=2)=\frac{6}{16}=0{,}375$.
+**Étape 3 — Contrôler.**
+Pour $X\sim\mathcal B(4\,;\,0{,}5)$, les probabilités valent $\frac{1}{16},\frac{4}{16},\frac{6}{16},\frac{4}{16},\frac{1}{16}$ et leur somme vaut $1$. La valeur $0{,}375$ est cohérente.
+
+> **Conclusion.** On obtient $P(X=2)=\boxed{0.375}$.`,
+    r`**Étape 1 — Écrire la formule.**
+$P(X=0)=\binom{3}{0}(0{,}2)^0(0{,}8)^3$.
+**Étape 2 — Simplifier et calculer.**
+Comme $\binom{3}{0}=1$ et $(0{,}2)^0=1$, il reste $P(X=0)=(0{,}8)^3=0{,}8\times0{,}8\times0{,}8=0{,}512$.
+**Étape 3 — Contrôler.**
+Obtenir zéro succès en trois épreuves signifie enchaîner trois échecs de probabilité $0{,}8$ : la probabilité est bien $(0{,}8)^3=0{,}512$.
+
+> **Conclusion.** On obtient $P(X=0)=\boxed{0{,}512}$, donc la réponse est « 0.512 ».`,
+    r`**Étape 1 — Appliquer la formule.**
+Pour $k=0$ : $P(X=0)=\binom{n}{0}\left(\frac{1}{2}\right)^0\left(1-\frac{1}{2}\right)^n$.
+**Étape 2 — Simplifier.**
+On a $\binom{n}{0}=1$, $\left(\frac{1}{2}\right)^0=1$ et $1-\frac{1}{2}=\frac{1}{2}$, donc $P(X=0)=\left(\frac{1}{2}\right)^n$.
+**Étape 3 — Contrôler.**
+Pour $n=3$, on obtient $\left(\frac{1}{2}\right)^3=\frac{1}{8}=0{,}125$ : trois échecs consécutifs de probabilité $\frac{1}{2}$ ont bien pour probabilité $\frac{1}{8}$.
+
+> **Conclusion.** On obtient $P(X=0)=\boxed{\left(\dfrac{1}{2}\right)^n}$, soit [code](1/2)^n[/code].`,
+    r`**Étape 1 — Passer au complément.**
+L'événement $(X\ge1)$ est le contraire de $(X=0)$. Donc $P(X\ge1)=1-P(X=0)=1-(0{,}7)^5$.
+**Étape 2 — Calculer.**
+$(0{,}7)^5=0{,}16807$, donc $P(X\ge1)=1-0{,}16807=0{,}83193$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $P(X=0)$ ; la proposition D est $P(X=1)=5\times0{,}3\times(0{,}7)^4=0{,}36015$ ; la proposition C est $1-P(X\le1)=P(X\ge2)$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0{,}83193$ ».`,
+    r`**Étape 1 — Décomposer l'événement.**
+L'événement $(X\le1)$ est la réunion disjointe de $(X=0)$ et $(X=1)$ : $P(X\le1)=P(X=0)+P(X=1)$.
+**Étape 2 — Calculer chaque terme.**
+$P(X=0)=(0{,}7)^5=0{,}16807$ et $P(X=1)=\binom{5}{1}(0{,}3)(0{,}7)^4=5\times0{,}3\times0{,}2401=0{,}36015$.
+**Étape 3 — Additionner et arrondir.**
+$P(X\le1)=0{,}16807+0{,}36015=0{,}52822$, soit $0{,}5282$ à $10^{-4}$ près.
+
+> **Conclusion.** On obtient $P(X\le1)\approx\boxed{0.5282}$.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : $P(X\le k)$ est la somme des probabilités $P(X=j)=\binom{n}{j}p^j q^{n-j}$ pour $j$ allant de $0$ à $k$ : A est vraie. Pour B : $(X\ge a)$ est le contraire de $(X\le a-1)$, donc $P(X\ge a)=1-P(X\le a-1)$, ce qui donne la formule par somme : B est vraie. Pour C : $(X\le b)$ est la réunion disjointe de $(X\le a-1)$ et de $(a\le X\le b)$, donc $P(a\le X\le b)=P(X\le b)-P(X\le a-1)$ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+Le contraire de $(X\ge a)$ est $(X\le a-1)$ et non $(X\le a)$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Appliquer la formule.**
+Pour $k=0$ : $P(X=0)=\binom{4}{0}p^0(1-p)^4$.
+**Étape 2 — Simplifier.**
+Comme $\binom{4}{0}=1$ et $p^0=1$, on obtient $P(X=0)=(1-p)^4$.
+**Étape 3 — Contrôler.**
+Pour $p=0{,}2$, la formule donne $(0{,}8)^4=0{,}4096$. Directement, $P(X=0)=\binom{4}{0}(0{,}2)^0(0{,}8)^4=0{,}4096$. Les deux calculs concordent.
+
+> **Conclusion.** On obtient $P(X=0)=\boxed{(1-p)^4}$, soit [code](1-p)^4[/code].`,
+    r`**Étape 1 — Choisir la méthode.**
+L'événement $(X\ge3)$ réunit $(X=3)$, $(X=4)$ et $(X=5)$ : on peut additionner ces trois probabilités ou passer au complément $1-P(X\le2)$.
+**Étape 2 — Calculer par les cas directs.**
+$P(X=3)=\binom{5}{3}(0{,}3)^3(0{,}7)^2=10\times0{,}027\times0{,}49=0{,}1323$ ; $P(X=4)=5\times0{,}0081\times0{,}7=0{,}02835$ ; $P(X=5)=0{,}00243$.
+**Étape 3 — Additionner et écarter les distracteurs.**
+$0{,}1323+0{,}02835+0{,}00243=0{,}16308$, proposition A. La proposition B est $P(X=3)$ seul ; la proposition C est $P(X\le1)$ ; la proposition D est $P(X\le2)$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0{,}16308$ ».`,
+    r`**Étape 1 — Écrire la formule.**
+Pour $X\sim\mathcal B(6\,;\,0{,}4)$ et $k=3$ : $P(X=3)=\binom{6}{3}(0{,}4)^3(0{,}6)^3$.
+**Étape 2 — Calculer chaque facteur.**
+$\binom{6}{3}=20$, $(0{,}4)^3=0{,}064$ et $(0{,}6)^3=0{,}216$.
+**Étape 3 — Multiplier et arrondir.**
+$20\times0{,}064=1{,}28$ puis $1{,}28\times0{,}216=0{,}27648$. À $10^{-4}$ près, on obtient $0{,}2765$.
+
+> **Conclusion.** On obtient $P(X=3)\approx\boxed{0.2765}$.`,
+    r`**Étape 1 — Passer au complément.**
+Pour $X\sim\mathcal B(4\,;\,0{,}3)$, l'événement $(X\ge1)$ est le contraire de $(X=0)$, donc $P(X\ge1)=1-P(X=0)=1-(0{,}7)^4$.
+**Étape 2 — Calculer.**
+$(0{,}7)^4=0{,}7\times0{,}7\times0{,}7\times0{,}7=0{,}2401$, donc $P(X\ge1)=1-0{,}2401=0{,}7599$.
+**Étape 3 — Contrôler.**
+On vérifie que $0{,}7599$ est compris entre $0$ et $1$ et que $P(X=0)+P(X\ge1)=0{,}2401+0{,}7599=1$. Le complément est donc correctement calculé.
+
+> **Conclusion.** On obtient $P(X\ge1)=\boxed{0{,}7599}$, donc la réponse est « 0.7599 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $P(X=0)=(0{,}7)^5=0{,}16807$ : A est vraie. Pour B : $P(X\ge1)=1-P(X=0)=1-0{,}16807=0{,}83193$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$P(X\le1)=P(X=0)+P(X=1)=0{,}16807+5\times0{,}3\times(0{,}7)^4=0{,}16807+0{,}36015=0{,}52822$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$P(X\ge3)=0{,}16308$, donc $0{,}83692=1-0{,}16308=P(X\le2)$ et non $P(X\ge3)$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Passer au complément.**
+L'événement $(X\ge2)$ est le contraire de $(X\le1)$, donc $P(X\ge2)=1-P(X=0)-P(X=1)$.
+**Étape 2 — Calculer les deux termes.**
+$P(X=0)=\left(\frac{2}{3}\right)^8=\frac{256}{6\,561}\approx0{,}0390$ et $P(X=1)=8\times\frac{1}{3}\times\left(\frac{2}{3}\right)^7=\frac{1\,024}{6\,561}\approx0{,}1561$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$P(X\ge2)=1-\frac{1\,280}{6\,561}=\frac{5\,281}{6\,561}\approx0{,}805$, proposition D. La proposition A est $P(X\le1)$ ; la proposition B est $P(X=1)$ ; la proposition C est $P(X=0)$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0{,}805$ ».`,
+    r`**Étape 1 — Traduire l'encadrement.**
+Pour $X\sim\mathcal B(10\,;\,0{,}3)$, on a $P(2\le X\le4)=P(X=2)+P(X=3)+P(X=4)$, ou encore $P(X\le4)-P(X\le1)$.
+**Étape 2 — Calculer chaque terme.**
+$P(X=2)=45\times0{,}09\times(0{,}7)^8\approx0{,}23347$ ; $P(X=3)=120\times0{,}027\times(0{,}7)^7\approx0{,}26683$ ; $P(X=4)=210\times0{,}0081\times(0{,}7)^6\approx0{,}20012$.
+**Étape 3 — Additionner et arrondir.**
+$0{,}23347+0{,}26683+0{,}20012=0{,}70042$, soit $0{,}7004$ à $10^{-4}$ près. On vérifie que ce nombre est inférieur à $1$.
+
+> **Conclusion.** On obtient $P(2\le X\le4)\approx\boxed{0.7004}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : l'événement $(X\ge a)$ est le contraire de $(X\le a-1)$, donc $P(X\ge a)=1-P(X\le a-1)$ : A est vraie. Pour B : $(X<a)$ et $(X\ge a)$ sont deux événements contraires, donc $P(X<a)=1-P(X\ge a)$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour C : $(X\ge1)$ est le contraire de $(X=0)$, donc $P(X\ge1)=1-P(X=0)$ : C est vraie. Pour D : $(X\le b)$ se partage en $(X\le a-1)$ et $(a\le X\le b)$, donc $P(a\le X\le b)=P(X\le b)-P(X\le a-1)$ et non une somme : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Appliquer la formule pour k = 4.**
+Pour $X\sim\mathcal B(4\,;\,p)$ : $P(X=4)=\binom{4}{4}p^4(1-p)^{4-4}$.
+**Étape 2 — Simplifier.**
+On sait que $\binom{4}{4}=1$ et $(1-p)^0=1$, donc $P(X=4)=p^4$.
+**Étape 3 — Contrôler.**
+Pour $p=0{,}5$, la formule donne $(0{,}5)^4=0{,}0625$ : obtenir quatre succès en quatre épreuves indépendantes a bien pour probabilité $0{,}5\times0{,}5\times0{,}5\times0{,}5=0{,}0625$.
+
+> **Conclusion.** On obtient $P(X=4)=\boxed{p^4}$, soit [code]p^4[/code].`,
+    r`**Étape 1 — Identifier la loi.**
+Chaque question est une épreuve de Bernoulli indépendante de probabilité de succès $p=\frac{1}{4}$ (un seul choix correct sur quatre) et il y a $n=12$ questions : $X\sim\mathcal B\left(12\,;\,\frac{1}{4}\right)$.
+**Étape 2 — Passer au complément.**
+$P(X\ge1)=1-P(X=0)=1-\left(\frac{3}{4}\right)^{12}=1-\frac{531\,441}{16\,777\,216}\approx1-0{,}0317=0{,}9683$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $P(X=0)$ ; la proposition B est $P(X\ge2)$ ; la proposition D est la probabilité d'échec à une question. Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $0{,}9683$ ».`,
+    r`**Étape 1 — Passer au complément.**
+Pour $X\sim\mathcal B(10\,;\,0{,}2)$ : $P(X\ge3)=1-P(X=0)-P(X=1)-P(X=2)$.
+**Étape 2 — Calculer les trois termes.**
+$P(X=0)=(0{,}8)^{10}\approx0{,}10737$ ; $P(X=1)=10\times0{,}2\times(0{,}8)^9\approx0{,}26844$ ; $P(X=2)=45\times0{,}04\times(0{,}8)^8\approx0{,}30199$.
+**Étape 3 — Soustraire et arrondir.**
+La somme des trois termes vaut $\approx0{,}67780$, donc $P(X\ge3)\approx1-0{,}67780=0{,}32220$, soit $0{,}3222$ à $10^{-4}$ près.
+
+> **Conclusion.** On obtient $P(X\ge3)\approx\boxed{0.3222}$.`,
+    r`**Étape 1 — Passer au complément.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{2}{5}\right)$, on a $P(X\ge1)=1-P(X=0)$.
+**Étape 2 — Calculer P(X=0).**
+$P(X=0)=\binom{n}{0}\left(\frac{2}{5}\right)^0\left(\frac{3}{5}\right)^n=\left(\frac{3}{5}\right)^n$.
+**Étape 3 — Conclure et contrôler.**
+Ainsi $P(X\ge1)=1-\left(\frac{3}{5}\right)^n$. Pour $n=1$, on obtient $1-\frac{3}{5}=\frac{2}{5}$, ce qui est bien la probabilité d'un succès à l'unique épreuve. Pour $n=2$, $1-\frac{9}{25}=\frac{16}{25}=0{,}64$, cohérent avec $1-(0{,}6)^2$.
+
+> **Conclusion.** On obtient $P(X\ge1)=\boxed{1-\left(\dfrac{3}{5}\right)^n}$, soit [code]1-(3/5)^n[/code].`,
+    r`**Étape 1 — Identifier la loi.**
+Chaque foyer interrogé possède un chien avec la probabilité $p=0{,}3$, indépendamment des autres ; il y a $n=8$ foyers : $X\sim\mathcal B(8\,;\,0{,}3)$.
+**Étape 2 — Passer au complément.**
+$P(X\ge3)=1-P(X\le2)=1-P(X=0)-P(X=1)-P(X=2)$.
+**Étape 3 — Calculer et écarter les distracteurs.**
+$P(X=0)=(0{,}7)^8\approx0{,}0576$ ; $P(X=1)=8\times0{,}3\times(0{,}7)^7\approx0{,}1977$ ; $P(X=2)=28\times0{,}09\times(0{,}7)^6\approx0{,}2965$. Leur somme vaut $\approx0{,}5518$, donc $P(X\ge3)\approx0{,}4482$, proposition A. La proposition B est $P(X\le2)$, la proposition C est $P(X=2)$ et la proposition D est $P(X=3)$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0{,}4482$ ».`,
+  ],
+  "tle-binomiale-methodes-s2": [
+    r`**Étape 1 — Appliquer la formule de l'espérance.**
+Pour $X\sim\mathcal B(n\,;\,p)$, on a $E(X)=np$.
+**Étape 2 — Calculer.**
+Ici $n=20$ et $p=0{,}3$, donc $E(X)=20\times0{,}3=6$, proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est la valeur de $p$ ; la proposition C est la variance $V(X)=20\times0{,}3\times0{,}7=4{,}2$ ; la proposition D est le nombre d'épreuves $n$. Seule A donne l'espérance.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $6$ ».`,
+    r`**Étape 1 — Identifier les paramètres.**
+$X$ suit la loi binomiale $\mathcal B(n\,;\,p)$ avec $n=50$ et $p=0{,}4$.
+**Étape 2 — Appliquer la formule.**
+$E(X)=np=50\times0{,}4=20$.
+**Étape 3 — Contrôler.**
+Sur un grand nombre de répétitions de l'expérience, le nombre moyen de succès est $20$, ce qui représente $40\,\%$ des $50$ épreuves, comme attendu puisque $p=0{,}4$.
+
+> **Conclusion.** L'espérance vaut $E(X)=\boxed{20}$.`,
+    r`**Étape 1 — Appliquer la formule de la variance.**
+Pour $X\sim\mathcal B(n\,;\,p)$ : $V(X)=np(1-p)$.
+**Étape 2 — Calculer.**
+Ici $n=10$ et $p=0{,}5$, donc $1-p=0{,}5$ et $V(X)=10\times0{,}5\times0{,}5=2{,}5$.
+**Étape 3 — Contrôler.**
+L'écart type vaut $\sqrt{2{,}5}\approx1{,}58$, du même ordre que le nombre moyen de succès $E(X)=5$, ce qui est cohérent.
+
+> **Conclusion.** La variance vaut $V(X)=\boxed{2{,}5}$, donc la réponse est « 2.5 ».`,
+    r`**Étape 1 — Appliquer la formule de l'espérance.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{3}\right)$ : $E(X)=np=n\times\frac{1}{3}$.
+**Étape 2 — Simplifier.**
+$E(X)=\frac{n}{3}$.
+**Étape 3 — Contrôler.**
+Pour $n=6$, on obtient $\frac{6}{3}=2$ succès en moyenne, ce qui est cohérent avec une proportion de succès égale à $\frac{1}{3}$ sur $6$ épreuves.
+
+> **Conclusion.** On obtient $E(X)=\boxed{\dfrac{n}{3}}$, soit [code]n/3[/code].`,
+    r`**Étape 1 — Calculer la variance.**
+Pour $X\sim\mathcal B(400\,;\,0{,}02)$ : $V(X)=np(1-p)=400\times0{,}02\times0{,}98=7{,}84$.
+**Étape 2 — Prendre la racine carrée.**
+L'écart type est $\sigma(X)=\sqrt{V(X)}=\sqrt{7{,}84}=2{,}8$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est la variance ; la proposition C est l'espérance $E(X)=400\times0{,}02=8$ ; la proposition D est $\frac{2{,}8}{10}$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $2{,}8$ ».`,
+    r`**Étape 1 — Calculer l'espérance de X.**
+$X$ suit $\mathcal B(10\,;\,0{,}6)$, donc $E(X)=np=10\times0{,}6=6$ : en moyenne, on obtient $6$ succès sur $10$ épreuves.
+**Étape 2 — Appliquer la linéarité de l'espérance.**
+$E(Y)=E(2X-5)=2E(X)-5=2\times6-5=12-5=7$.
+**Étape 3 — Contrôler.**
+Doubler chaque succès revient à doubler l'espérance, et retirer $5$ abaisse le résultat de $5$ : $12-5=7$. La valeur obtenue est bien comprise entre $-5$ (si $X=0$) et $15$ (si $X=10$), les valeurs extrêmes possibles de $Y$.
+
+> **Conclusion.** On obtient $E(Y)=\boxed{7}$.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : l'espérance d'une loi binomiale est $E(X)=np$ : A est vraie. Pour B : la variance vaut $V(X)=np(1-p)$ : B est vraie. Pour C : la variance est invariante par translation et multipliée par $a^2$ par dilatation, donc $V(aX+b)=a^2V(X)$ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+L'espérance est linéaire : $E(aX+b)=aE(X)+b$, et non $aE(X)$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Appliquer la formule de l'espérance.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{2}{5}\right)$ : $E(X)=np=n\times\frac{2}{5}$.
+**Étape 2 — Simplifier.**
+$E(X)=\frac{2n}{5}$.
+**Étape 3 — Contrôler.**
+Pour $n=10$, on obtient $\frac{20}{5}=4$ succès en moyenne, ce qui correspond bien à $40\,\%$ de $10$ épreuves. Pour $n=5$, la formule donne $2$ succès en moyenne, soit $\frac{2}{5}$ de $5$. L'expression est cohérente avec la proportion de succès $p=\frac{2}{5}$.
+
+> **Conclusion.** On obtient $E(X)=\boxed{\dfrac{2n}{5}}$, soit [code]2*n/5[/code].`,
+    r`**Étape 1 — Calculer la variance.**
+$V(X)=np(1-p)=500\times0{,}02\times0{,}98=10\times0{,}98=9{,}8$.
+**Étape 2 — Prendre la racine carrée.**
+$\sigma(X)=\sqrt{9{,}8}\approx3{,}1305$, soit $3{,}13$ à $0{,}01$ près, proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est la variance $9{,}8$ ; la proposition C est l'espérance $E(X)=10$ ; la proposition D est $\frac{\sigma(X)}{22}$ environ. Seule A donne l'écart type.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $3{,}13$ ».`,
+    r`**Étape 1 — Calculer la variance.**
+Pour $Y\sim\mathcal B(100\,;\,0{,}35)$ : $V(Y)=np(1-p)=100\times0{,}35\times0{,}65=35\times0{,}65=22{,}75$.
+**Étape 2 — Prendre la racine carrée.**
+$\sigma(Y)=\sqrt{V(Y)}=\sqrt{22{,}75}\approx4{,}7697$.
+**Étape 3 — Arrondir et contrôler.**
+À $0{,}01$ près, l'écart type vaut $4{,}77$. On vérifie que $4{,}77^2=22{,}7529\approx22{,}75$ et que $4{,}76^2=22{,}6576$ : l'arrondi $4{,}77$ est le bon. L'espérance vaut $100\times0{,}35=35$, l'écart type est bien plus petit.
+
+> **Conclusion.** On obtient $\sigma(Y)\approx\boxed{4.77}$.`,
+    r`**Étape 1 — Calculer la variance de X.**
+Pour $X\sim\mathcal B(10\,;\,0{,}4)$ : $V(X)=10\times0{,}4\times0{,}6=2{,}4$.
+**Étape 2 — Appliquer la formule de la variance d'une transformation affine.**
+$V(Y)=V(3X+1)=3^2V(X)=9\times2{,}4=21{,}6$.
+**Étape 3 — Contrôler.**
+L'écart type de $X$ vaut $\sqrt{2{,}4}\approx1{,}55$ ; celui de $Y$ vaut $3\times1{,}55\approx4{,}65$, et $4{,}65^2\approx21{,}6$.
+
+> **Conclusion.** On obtient $V(Y)=\boxed{21{,}6}$, donc la réponse est « 21.6 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $E(Y)=np=10\times0{,}6=6$ : A est vraie. Pour B : $V(Y)=10\times0{,}6\times0{,}4=2{,}4$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$E(G)=E(Y-5)=E(Y)-5=6-5=1$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Soustraire une constante ne change pas la variance : $V(G)=V(Y-5)=V(Y)=2{,}4$, et non $V(Y)-25$ qui serait négatif, ce qui est impossible pour une variance. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Étudier p(1-p).**
+On complète le carré : $p(1-p)=p-p^2=\frac{1}{4}-\left(p-\frac{1}{2}\right)^2$.
+**Étape 2 — En déduire le maximum.**
+Comme $\left(p-\frac{1}{2}\right)^2\ge0$, on a $p(1-p)\le\frac{1}{4}$, avec égalité si et seulement si $p=\frac{1}{2}$. Pour $n$ fixé, multiplier par $n>0$ ne change pas l'endroit où le maximum est atteint : $V(X)$ est maximale pour $p=\frac{1}{2}$, proposition C.
+**Étape 3 — Écarter les distracteurs.**
+Pour $p=0$ ou $p=1$, la variance est nulle : c'est un minimum. La proposition D ne correspond pas au maximum en général.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $p=\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Modéliser le nombre de 6.**
+Les $20$ lancers sont indépendants et identiques ; à chaque lancer, la probabilité d'obtenir un $6$ est $\frac{1}{6}$. Donc $X\sim\mathcal B\left(20\,;\,\frac{1}{6}\right)$.
+**Étape 2 — Calculer l'espérance de X.**
+$E(X)=20\times\frac{1}{6}=\frac{10}{3}$.
+**Étape 3 — Exprimer le gain et calculer son espérance.**
+Le gain algébrique est $G=3X-5$ (trois euros par $6$, moins la mise de $5$ euros). Donc $E(G)=3E(X)-5=3\times\frac{10}{3}-5=10-5=5$.
+
+> **Conclusion.** L'espérance du gain vaut $E(G)=\boxed{5}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : en développant $\left(p-\frac{1}{2}\right)^2=p^2-p+\frac{1}{4}$, on obtient $\frac{1}{4}-\left(p-\frac{1}{2}\right)^2=p-p^2=p(1-p)$ : A est vraie. Pour B : $V(X)=np(1-p)$ est maximale quand $p(1-p)$ l'est, c'est-à-dire pour $p=\frac{1}{2}$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+$V(2X+3)=2^2V(X)=4V(X)$ : C est vraie. La variance n'est pas linéaire et ajouter $3$ ne modifie pas la variance : $V(2X+3)=4V(X)\ne2V(X)+3$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer la variance de X.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{3}\right)$ : $V(X)=np(1-p)=n\times\frac{1}{3}\times\frac{2}{3}=\frac{2n}{9}$.
+**Étape 2 — Appliquer la formule de la variance d'une transformation affine.**
+$V(Y)=V(3X-2)=3^2V(X)=9\times\frac{2n}{9}=2n$.
+**Étape 3 — Contrôler.**
+Pour $n=3$ : $V(X)=\frac{2}{3}$ et $V(Y)=9\times\frac{2}{3}=6$, ce qui correspond à $2n=2\times3=6$.
+
+> **Conclusion.** On obtient $V(Y)=\boxed{2n}$, soit [code]2*n[/code].`,
+    r`**Étape 1 — Modéliser le nombre de pièces défectueuses.**
+Chaque pièce est défectueuse avec la probabilité $p=0{,}02$, indépendamment des autres, et le lot compte $n=500$ pièces : $X\sim\mathcal B(500\,;\,0{,}02)$.
+**Étape 2 — Calculer l'espérance de X.**
+$E(X)=np=500\times0{,}02=10$ : en moyenne, $10$ pièces sont défectueuses par lot.
+**Étape 3 — Exprimer le coût et écarter les distracteurs.**
+Le coût total est $C=12X+20$, donc $E(C)=12E(X)+20=12\times10+20=140$, proposition D. La proposition A oublie le forfait fixe ; la proposition B est $E(X)$ ; la proposition C est le forfait seul. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $140$ ».`,
+    r`**Étape 1 — Calculer la variance de X.**
+Pour $X\sim\mathcal B(100\,;\,0{,}3)$ : $V(X)=np(1-p)=100\times0{,}3\times0{,}7=21$.
+**Étape 2 — Appliquer la formule pour Y.**
+$V(Y)=V(-2X+50)=(-2)^2V(X)=4\times21=84$.
+**Étape 3 — Contrôler.**
+Le signe de $-2$ n'influe pas sur la variance, qui ne dépend que du carré du coefficient. L'écart type de $Y$ vaut $\sqrt{84}\approx9{,}17$, soit $2$ fois l'écart type de $X$ ($\sqrt{21}\approx4{,}58$).
+
+> **Conclusion.** On obtient $V(Y)=\boxed{84}$.`,
+    r`**Étape 1 — Identifier la loi.**
+Chaque question est une épreuve de Bernoulli indépendante de probabilité de succès $p=\frac{1}{5}$ (un seul choix correct sur cinq) et il y a $n=20$ questions : $X\sim\mathcal B\left(20\,;\,\frac{1}{5}\right)$.
+**Étape 2 — Calculer espérance et variance.**
+$E(X)=np=20\times\frac{1}{5}=4$ et $V(X)=np(1-p)=20\times\frac{1}{5}\times\frac{4}{5}=3{,}2$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A donne bien ces deux valeurs : elle est vraie. La proposition B confond espérance avec $p$ ; la proposition C divise la variance par $2$ ; la proposition D prend $E(X)=5$. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $E(X)=4$ et $V(X)=3{,}2$ ».`,
+    r`**Étape 1 — Calculer la variance de X.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{2}\right)$ : $V(X)=n\times\frac{1}{2}\times\frac{1}{2}=\frac{n}{4}$.
+**Étape 2 — Appliquer la formule pour G.**
+$V(G)=V(4X-n)=4^2V(X)=16\times\frac{n}{4}=4n$.
+**Étape 3 — Contrôler.**
+Pour $n=8$ : $V(X)=2$ et $V(G)=16\times2=32$, ce qui correspond à $4n=4\times8=32$. La valeur $4n$ est bien positive.
+
+> **Conclusion.** On obtient $V(G)=\boxed{4n}$, soit [code]4*n[/code].`,
+  ],
+  "tle-binomiale-methodes-s3": [
+    r`**Étape 1 — Identifier la loi.**
+Les $10$ lancers sont identiques et indépendants, avec succès « obtenir face » de probabilité $p=\frac{1}{2}$ : $X\sim\mathcal B\left(10\,;\,\frac{1}{2}\right)$.
+**Étape 2 — Passer au complément.**
+$(X\ge1)$ est le contraire de $(X=0)$, donc $P(X\ge1)=1-P(X=0)=1-\left(\frac{1}{2}\right)^{10}=1-\frac{1}{1\,024}=\frac{1\,023}{1\,024}$, proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est $P(X=0)$ ; la proposition C est la probabilité d'une issue d'un seul lancer ; la proposition D est $10\times\frac{1}{1\,024}$, un calcul erroné. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{1\,023}{1\,024}$ ».`,
+    r`**Étape 1 — Justifier le modèle.**
+Chaque lancer donne un succès « obtenir un $6$ » de probabilité $\frac{1}{6}$ ou un échec de probabilité $\frac{5}{6}$ ; les $4$ lancers sont identiques et indépendants, donc $X\sim\mathcal B\left(4\,;\,\frac{1}{6}\right)$.
+**Étape 2 — Calculer P(X=0).**
+$P(X=0)=\binom{4}{0}\left(\frac{1}{6}\right)^0\left(\frac{5}{6}\right)^4=\frac{625}{1\,296}\approx0{,}482\,25$.
+**Étape 3 — Arrondir.**
+À $10^{-3}$ près, on obtient $0{,}482$.
+
+> **Conclusion.** On obtient $P(X=0)\approx\boxed{0.482}$.`,
+    r`**Étape 1 — Identifier la loi.**
+Les $3$ lancers sont indépendants et la probabilité d'obtenir face est $p=0{,}6$ à chaque lancer : $X\sim\mathcal B(3\,;\,0{,}6)$.
+**Étape 2 — Calculer P(X=3).**
+$P(X=3)=\binom{3}{3}(0{,}6)^3(0{,}4)^0=(0{,}6)^3=0{,}216$.
+**Étape 3 — Contrôler.**
+Obtenir trois faces signifie enchaîner trois fois face : $0{,}6\times0{,}6\times0{,}6=0{,}216$. Le résultat est bien compris entre $0$ et $1$.
+
+> **Conclusion.** On obtient $P(X=3)=\boxed{0{,}216}$, donc la réponse est « 0.216 ».`,
+    r`**Étape 1 — Passer au complément.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{4}\right)$ : $P(X\ge1)=1-P(X=0)$.
+**Étape 2 — Calculer P(X=0).**
+$P(X=0)=\left(1-\frac{1}{4}\right)^n=\left(\frac{3}{4}\right)^n$.
+**Étape 3 — Conclure et contrôler.**
+Ainsi $P(X\ge1)=1-\left(\frac{3}{4}\right)^n$. Pour $n=1$, on obtient $1-\frac{3}{4}=\frac{1}{4}$, la probabilité d'un succès à l'unique épreuve. Pour $n=2$, $1-\frac{9}{16}=\frac{7}{16}=0{,}4375$.
+
+> **Conclusion.** On obtient $P(X\ge1)=\boxed{1-\left(\dfrac{3}{4}\right)^n}$, soit [code]1-(3/4)^n[/code].`,
+    r`**Étape 1 — Exprimer la probabilité.**
+Si $X_n$ est le nombre de $6$ en $n$ lancers, $X_n\sim\mathcal B\left(n\,;\,\frac{1}{6}\right)$ et $P(X_n\ge1)=1-\left(\frac{5}{6}\right)^n$.
+**Étape 2 — Résoudre l'inéquation.**
+La condition $1-\left(\frac{5}{6}\right)^n>0{,}9$ équivaut à $\left(\frac{5}{6}\right)^n<0{,}1$. Comme $\ln\frac{5}{6}<0$, on obtient $n>\frac{\ln0{,}1}{\ln(5/6)}\approx12{,}63$.
+**Étape 3 — Prendre le plus petit entier et écarter les distracteurs.**
+Le plus petit entier strictement supérieur à $12{,}63$ est $n=13$, proposition B. On vérifie : $1-\left(\frac{5}{6}\right)^{12}\approx0{,}888<0{,}9$ et $1-\left(\frac{5}{6}\right)^{13}\approx0{,}907>0{,}9$. La proposition A arrondit par défaut, la proposition D correspond au seuil $0{,}99$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $13$ ».`,
+    r`**Étape 1 — Exprimer la probabilité.**
+Si $X_n$ est le nombre de $6$ en $n$ lancers, $X_n\sim\mathcal B\left(n\,;\,\frac{1}{6}\right)$ et $P(X_n\ge1)=1-\left(\frac{5}{6}\right)^n$.
+**Étape 2 — Résoudre l'inéquation.**
+La condition $P(X_n\ge1)\ge0{,}95$ équivaut à $\left(\frac{5}{6}\right)^n\le0{,}05$. Comme $\ln\frac{5}{6}<0$, on obtient $n\ge\frac{\ln0{,}05}{\ln(5/6)}\approx16{,}43$.
+**Étape 3 — Prendre le plus petit entier.**
+Le plus petit entier convenable est donc $n=17$. On vérifie : $\left(\frac{5}{6}\right)^{16}\approx0{,}0541>0{,}05$ et $\left(\frac{5}{6}\right)^{17}\approx0{,}0451\le0{,}05$.
+
+> **Conclusion.** Il faut lancer le dé au moins $\boxed{17}$ fois.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : $(X\ge1)$ est le contraire de $(X=0)$, donc $P(X\ge1)=1-P(X=0)$ : A est vraie. Pour B : $(X\ge a)$ est le contraire de $(X\le a-1)$, donc $P(X\ge a)=1-P(X\le a-1)$ : B est vraie. Pour C : justifier les quatre points du schéma de Bernoulli (deux issues, répétition, identité de $p$, indépendance) est la première étape de la rédaction : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+Sans remise, la probabilité de succès change à chaque tirage : le schéma de Bernoulli n'est pas respecté. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Appliquer la formule.**
+Pour $k=0$ : $P(X=0)=\binom{n}{0}\left(\frac{1}{6}\right)^0\left(1-\frac{1}{6}\right)^n$.
+**Étape 2 — Simplifier.**
+On a $\binom{n}{0}=1$, $\left(\frac{1}{6}\right)^0=1$ et $1-\frac{1}{6}=\frac{5}{6}$, donc $P(X=0)=\left(\frac{5}{6}\right)^n$.
+**Étape 3 — Contrôler.**
+Pour $n=4$, on obtient $\left(\frac{5}{6}\right)^4=\frac{625}{1\,296}\approx0{,}482$ : aucun $6$ en quatre lancers a bien cette probabilité.
+
+> **Conclusion.** On obtient $P(X=0)=\boxed{\left(\dfrac{5}{6}\right)^n}$, soit [code](5/6)^n[/code].`,
+    r`**Étape 1 — Identifier la loi.**
+Les $6$ parties sont indépendantes et identiques, avec succès « gagner » de probabilité $p=0{,}3$ : $X\sim\mathcal B(6\,;\,0{,}3)$.
+**Étape 2 — Passer au complément.**
+$P(X\ge1)=1-P(X=0)=1-(0{,}7)^6$.
+**Étape 3 — Calculer et écarter les distracteurs.**
+$(0{,}7)^6=0{,}117\,649$, donc $P(X\ge1)=1-0{,}117\,649=0{,}882\,351\approx0{,}882$, proposition B. La proposition A est $P(X=0)$ ; la proposition C est $P(X=1)=6\times0{,}3\times(0{,}7)^5\approx0{,}303$ ; la proposition D vient de $1-(0{,}3)^6$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0{,}882$ ».`,
+    r`**Étape 1 — Identifier la loi.**
+Chaque tirage avec remise donne une boule rouge avec la probabilité $p=\frac{5}{12}$, indépendamment des autres ; il y a $n=4$ tirages : $X\sim\mathcal B\left(4\,;\,\frac{5}{12}\right)$.
+**Étape 2 — Passer au complément.**
+$P(X\ge1)=1-P(X=0)=1-\left(\frac{7}{12}\right)^4=1-\frac{2\,401}{20\,736}=\frac{18\,335}{20\,736}$.
+**Étape 3 — Arrondir.**
+$\frac{18\,335}{20\,736}\approx0{,}884\,21$, soit $0{,}884$ à $10^{-3}$ près.
+
+> **Conclusion.** On obtient $P(X\ge1)\approx\boxed{0.884}$.`,
+    r`**Étape 1 — Identifier la loi et passer au complément.**
+$X$ suit la loi binomiale $\mathcal B(8\,;\,0{,}25)$. L'événement $(X\ge1)$ est le contraire de $(X=0)$, donc $P(X\ge1)=1-P(X=0)$.
+**Étape 2 — Calculer P(X=0).**
+$P(X=0)=\binom{8}{0}(0{,}25)^0(0{,}75)^8=(1-0{,}25)^8=(0{,}75)^8\approx0{,}100\,113$.
+**Étape 3 — Soustraire et contrôler.**
+$P(X\ge1)\approx1-0{,}100\,113=0{,}899\,887$, soit $0{,}8999$ à $10^{-4}$ près. On vérifie la cohérence : $0{,}100\,113+0{,}899\,887=1$ et le résultat est proche de $1$, car la probabilité d'obtenir au moins un succès en huit épreuves est grande.
+
+> **Conclusion.** On obtient $P(X\ge1)\approx\boxed{0{,}8999}$, donc la réponse est « 0.8999 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : le tirage se fait avec remise, donc la probabilité de tirer une boule rouge reste $p=0{,}2$ à chaque tirage et les tirages sont indépendants : $X\sim\mathcal B(5\,;\,0{,}2)$, A est vraie. Pour B : $P(X=0)=\binom{5}{0}(0{,}2)^0(0{,}8)^5=0{,}32768$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour C : $P(X\ge1)=1-P(X=0)=1-0{,}32768=0{,}67232$ : C est vraie. Pour D : $E(X)=np=5\times0{,}2=1$, et non $20$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Identifier la loi.**
+Chaque question est une épreuve de Bernoulli indépendante de probabilité de succès $p=\frac{1}{4}$ (un seul choix correct sur quatre) et il y a $n=20$ questions : $X\sim\mathcal B\left(20\,;\,\frac{1}{4}\right)$.
+**Étape 2 — Passer au complément.**
+$P(X\ge1)=1-P(X=0)=1-\left(\frac{3}{4}\right)^{20}\approx1-0{,}003\,17=0{,}996\,83$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $P(X=0)$ ; la proposition B est $\frac{1}{4}$ ; la proposition D est $P(X\ge2)\approx0{,}976$. Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $0{,}9968$ ».`,
+    r`**Étape 1 — Identifier la loi et passer au complément.**
+$X\sim\mathcal B\left(12\,;\,\frac{1}{6}\right)$ et $P(X\ge2)=1-P(X=0)-P(X=1)$.
+**Étape 2 — Calculer les deux termes.**
+$P(X=0)=\left(\frac{5}{6}\right)^{12}\approx0{,}112\,157$ et $P(X=1)=12\times\frac{1}{6}\times\left(\frac{5}{6}\right)^{11}=2\times\left(\frac{5}{6}\right)^{11}\approx0{,}269\,176$.
+**Étape 3 — Soustraire et arrondir.**
+$P(X\ge2)\approx1-0{,}112\,157-0{,}269\,176=0{,}618\,667$, soit $0{,}6187$ à $10^{-4}$ près.
+
+> **Conclusion.** On obtient $P(X\ge2)\approx\boxed{0.6187}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : ce sont les formules de l'espérance et de la variance d'une loi binomiale : A est vraie. Pour B : $(X\ge1)$ est le contraire de $(X=0)$ et $P(X=0)=\left(\frac{1}{2}\right)^{10}=0{,}5^{10}$, donc $P(X\ge1)=1-0{,}5^{10}$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour C : le contraire de $(X\ge a)$ est $(X\le a-1)$, donc $P(X\ge a)=1-P(X\le a-1)$ et non $1-P(X\le a)$ : C est fausse. Pour D : une résolution complète se termine par une phrase en français précisant l'événement, c'est la bonne pratique de rédaction : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Passer au complément.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{5}\right)$ : $P(X\ge1)=1-P(X=0)$.
+**Étape 2 — Calculer P(X=0).**
+$P(X=0)=\binom{n}{0}\left(\frac{1}{5}\right)^0\left(\frac{4}{5}\right)^n=\left(\frac{4}{5}\right)^n$.
+**Étape 3 — Conclure et contrôler.**
+Ainsi $P(X\ge1)=1-\left(\frac{4}{5}\right)^n$. Pour $n=1$, on obtient $1-\frac{4}{5}=\frac{1}{5}$, la probabilité d'un succès à l'unique épreuve. Pour $n=2$, $1-\frac{16}{25}=\frac{9}{25}=0{,}36$.
+
+> **Conclusion.** On obtient $P(X\ge1)=\boxed{1-\left(\dfrac{4}{5}\right)^n}$, soit [code]1-(4/5)^n[/code].`,
+    r`**Étape 1 — Identifier la loi.**
+Chaque appareil tombe en panne avec la probabilité $p=0{,}1$ (puisque $90\,\%$ fonctionnent), indépendamment des autres, et on teste $n=10$ appareils : $X\sim\mathcal B(10\,;\,0{,}1)$.
+**Étape 2 — Passer au complément.**
+$P(X\ge1)=1-P(X=0)=1-(0{,}9)^{10}=1-0{,}348\,678\,44=0{,}651\,321\,56$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition D donne $0{,}6513$ à $10^{-4}$ près : c'est la réponse. La proposition A est $P(X=0)$ ; la proposition B est $P(X=1)=10\times0{,}1\times(0{,}9)^9\approx0{,}3874$ ; la proposition C est la probabilité qu'un appareil fonctionne. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0{,}6513$ ».`,
+    r`**Étape 1 — Exprimer la probabilité.**
+Si $X_n$ est le nombre de faces en $n$ lancers, $X_n\sim\mathcal B\left(n\,;\,\frac{1}{3}\right)$ et $P(X_n\ge1)=1-\left(\frac{2}{3}\right)^n$.
+**Étape 2 — Résoudre l'inéquation.**
+La condition $P(X_n\ge1)>0{,}99$ équivaut à $\left(\frac{2}{3}\right)^n<0{,}01$. Comme $\ln\frac{2}{3}<0$, on obtient $n>\frac{\ln0{,}01}{\ln(2/3)}\approx11{,}36$.
+**Étape 3 — Prendre le plus petit entier.**
+Le plus petit entier convenable est donc $n=12$. On vérifie : $\left(\frac{2}{3}\right)^{11}\approx0{,}0116>0{,}01$ et $\left(\frac{2}{3}\right)^{12}\approx0{,}0077<0{,}01$.
+
+> **Conclusion.** Il faut lancer la pièce au moins $\boxed{12}$ fois.`,
+    r`**Étape 1 — Identifier la loi et l'événement.**
+Chaque pièce est défectueuse avec la probabilité $p=0{,}05$, indépendamment des autres, sur $n=40$ pièces : $X\sim\mathcal B(40\,;\,0{,}05)$. On cherche $P(1\le X\le3)=P(X=1)+P(X=2)+P(X=3)$.
+**Étape 2 — Calculer chaque terme.**
+$P(X=0)=(0{,}95)^{40}\approx0{,}128\,49$ ; $P(X=1)=40\times0{,}05\times(0{,}95)^{39}\approx0{,}270\,51$ ; $P(X=2)=780\times0{,}0025\times(0{,}95)^{38}\approx0{,}277\,62$ ; $P(X=3)=9\,880\times0{,}000\,125\times(0{,}95)^{37}\approx0{,}185\,08$.
+**Étape 3 — Additionner et écarter les distracteurs.**
+$0{,}270\,51+0{,}277\,62+0{,}185\,08=0{,}733\,21$, soit $0{,}733$ à $10^{-3}$ près, proposition A. La proposition B est $P(X\le3)\approx0{,}862$ ; la proposition C est $P(X\ge1)\approx0{,}872$ ; la proposition D est $P(X=3)$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0{,}733$ ».`,
+    r`**Étape 1 — Identifier la loi.**
+Les $n$ lancers sont indépendants et identiques, avec succès « obtenir face » de probabilité $p=\frac{1}{2}$ : $X_n\sim\mathcal B\left(n\,;\,\frac{1}{2}\right)$.
+**Étape 2 — Passer au complément.**
+$P(X_n\ge1)=1-P(X_n=0)=1-\left(1-\frac{1}{2}\right)^n=1-\left(\frac{1}{2}\right)^n$.
+**Étape 3 — Contrôler.**
+Pour $n=1$, on obtient $1-\frac{1}{2}=\frac{1}{2}$, ce qui est bien la probabilité d'obtenir face. Pour $n=3$, $1-\frac{1}{8}=\frac{7}{8}=0{,}875$. Quand $n$ augmente, $\left(\frac{1}{2}\right)^n$ tend vers $0$ et la probabilité tend vers $1$.
+
+> **Conclusion.** On obtient $P(X_n\ge1)=\boxed{1-\left(\dfrac{1}{2}\right)^n}$, soit [code]1-(1/2)^n[/code].`,
+  ],
   "tle-probabilites-p10-s8": [
     r`**Étape 1 — Énoncer la loi binomiale.**
 Si $X$ compte les succès dans $n$ épreuves de Bernoulli indépendantes de paramètre $p$, alors pour tout entier $k$ compris entre $0$ et $n$,
@@ -8105,6 +8897,632 @@ L'égalité du rapport pour $k=5$ donne $P(X=6)=P(X=5)$, et la suite croît avan
 Pour $k=6$, on a $k+1=7>6$, donc le rapport est inférieur à $1$ et $P(X=7)<P(X=6)$ : la proposition C est vraie. Pour $k=4$, on a $k+1=5<6$, donc $P(X=5)>P(X=4)$ et non l'égalité : la proposition D est fausse.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Les modes sont $k=5$ et $k=6$. », la proposition B : « $P(X=5)=P(X=6)$. » et la proposition C : « $P(X=6)>P(X=7)$. ».`,
+  ],
+  "tle-binomiale-approf-problemes-s0": [
+    r`**Étape 1 — Décrire une issue élémentaire.**
+Une issue élémentaire est une suite de $n=4$ lettres, chacune valant S ou E. Il y a donc $2$ choix pour la première lettre, $2$ pour la deuxième, $2$ pour la troisième et $2$ pour la quatrième.
+**Étape 2 — Calculer et écarter les distracteurs.**
+Le nombre d'issues est $2^4=16$, proposition B. La proposition A est $2^3$ ; la proposition C est $n$ ; la proposition D est $4!$, qui serait le nombre de permutations de $4$ objets distincts. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $16$ ».`,
+    r`**Étape 1 — Choisir les rangs des succès.**
+Une issue comportant exactement $2$ succès est déterminée par le choix des $2$ rangs occupés par les succès parmi les $5$ rangs disponibles ; les autres rangs sont des échecs.
+**Étape 2 — Calculer le coefficient binomial.**
+Le nombre d'issues est $\binom{5}{2}=\dfrac{5\times4}{2}=10$.
+**Étape 3 — Contrôler.**
+On peut lister ces issues par la position des deux S : $(1,2)$, $(1,3)$, $(1,4)$, $(1,5)$, $(2,3)$, $(2,4)$, $(2,5)$, $(3,4)$, $(3,5)$, $(4,5)$, soit bien $10$ issues.
+
+> **Conclusion.** Il y a $\boxed{10}$ issues comportant exactement $2$ succès.`,
+    r`**Étape 1 — Identifier l'issue.**
+Une issue comportant exactement un succès est par exemple $SEE$ : elle comporte un succès et deux échecs.
+**Étape 2 — Calculer sa probabilité.**
+Par indépendance, sa probabilité vaut $p(1-p)^2$. Ici $p=0{,}5$, donc $0{,}5\times(0{,}5)^2=(0{,}5)^3=0{,}125$.
+**Étape 3 — Contrôler.**
+Toutes les issues de l'univers pour $n=3$ ont la même probabilité $0{,}125$ et il y en a $2^3=8$ : la somme vaut $8\times0{,}125=1$, ce qui est cohérent.
+
+> **Conclusion.** La probabilité vaut $\boxed{0{,}125}$, donc la réponse est « 0.125 ».`,
+    r`**Étape 1 — Décomposer l'issue.**
+L'issue comporte $2$ succès et $1$ échec : sa probabilité est le produit de $2$ facteurs $p$ et de $1$ facteur $1-p$.
+**Étape 2 — Écrire la probabilité.**
+Par indépendance des épreuves, la probabilité vaut $p\times p\times(1-p)=p^2(1-p)$.
+**Étape 3 — Contrôler.**
+Pour $p=0{,}5$, on obtient $(0{,}5)^2\times0{,}5=0{,}125$. Pour $p=0{,}3$, on obtient $0{,}09\times0{,}7=0{,}063$.
+
+> **Conclusion.** La probabilité vaut $\boxed{p^2(1-p)}$, soit [code]p^2*(1-p)[/code].`,
+    r`**Étape 1 — Dénombrer les issues réalisant (X = 1).**
+L'événement $(X=1)$ réunit les issues comportant un seul succès : $SEE$, $ESE$ et $EES$, soit $\binom{4}{1}=4$ issues.
+**Étape 2 — Calculer la probabilité de chacune.**
+Pour $p=0{,}5$, chaque issue a pour probabilité $p(1-p)^3=(0{,}5)\times(0{,}5)^3=(0{,}5)^4=0{,}0625$.
+**Étape 3 — Additionner et écarter les distracteurs.**
+$P(X=1)=4\times0{,}0625=0{,}25$, proposition B. La proposition A est la probabilité d'une seule issue ; la proposition C est $P(X=2)=\binom{4}{2}(0{,}5)^4=0{,}375$ ; la proposition D est $p$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0{,}25$ ».`,
+    r`**Étape 1 — Choisir les rangs des succès.**
+Une issue comportant exactement $3$ succès parmi $6$ épreuves est déterminée par le choix des $3$ rangs des succès parmi les $6$ rangs ; les $3$ autres rangs sont des échecs.
+**Étape 2 — Calculer.**
+Le nombre d'issues est $\binom{6}{3}=\dfrac{6\times5\times4}{3!}=\dfrac{120}{6}=20$.
+**Étape 3 — Contrôler.**
+On a $\binom{6}{3}=\binom{6}{3}$ par symétrie et $\binom{6}{0}+\cdots+\binom{6}{6}=2^6=64$ : $1+6+15+20+15+6+1=64$.
+
+> **Conclusion.** Il y a $\boxed{20}$ issues comportant exactement $3$ succès.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : chaque issue élémentaire est une suite de $n$ lettres S ou E : A est vraie. Pour B : deux issues distinctes diffèrent par au moins une lettre, elles ne peuvent pas se réaliser simultanément : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour C : par indépendance, on multiplie les $k$ probabilités $p$ des succès et les $n-k$ probabilités $1-p$ des échecs, soit $p^k(1-p)^{n-k}$ : C est vraie. Pour D : le nombre d'issues est $\binom{n}{k}$, qui compte les choix des rangs des succès, et non $k!$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Décomposer l'issue.**
+L'issue comporte $1$ succès et $3$ échecs : sa probabilité est le produit d'un facteur $p$ et de $3$ facteurs $1-p$.
+**Étape 2 — Écrire la probabilité.**
+Par indépendance des épreuves, la probabilité vaut $p\times(1-p)\times(1-p)\times(1-p)=p(1-p)^3$.
+**Étape 3 — Contrôler.**
+Pour $p=0{,}5$, on obtient $0{,}5\times(0{,}5)^3=0{,}0625$. Pour $p=0{,}2$, on obtient $0{,}2\times(0{,}8)^3=0{,}1024$.
+
+> **Conclusion.** La probabilité vaut $\boxed{p(1-p)^3}$, soit [code]p*(1-p)^3[/code].`,
+    r`**Étape 1 — Dénombrer les issues.**
+Pour $n=3$, l'événement $(X=1)$ réunit $SEE$, $ESE$ et $EES$, soit $\binom{3}{1}=3$ issues.
+**Étape 2 — Calculer la probabilité de chacune.**
+Par indépendance, chaque issue comportant un succès et deux échecs a pour probabilité $p(1-p)^2$.
+**Étape 3 — Additionner et écarter les distracteurs.**
+$P(X=1)=3p(1-p)^2$, proposition A. La proposition B oublie le coefficient $\binom{3}{1}=3$ ; la proposition C est $P(X=2)=3p^2(1-p)$ ; la proposition D est $P(X=3)$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $3p(1-p)^2$ ».`,
+    r`**Étape 1 — Écrire la formule.**
+Pour $X\sim\mathcal B(4\,;\,0{,}2)$ et $k=1$ : $P(X=1)=\binom{4}{1}(0{,}2)^1(0{,}8)^3$.
+**Étape 2 — Calculer chaque facteur.**
+$\binom{4}{1}=4$, $(0{,}2)^1=0{,}2$ et $(0{,}8)^3=0{,}512$.
+**Étape 3 — Multiplier et contrôler.**
+$P(X=1)=4\times0{,}2\times0{,}512=0{,}8\times0{,}512=0{,}4096$. On peut vérifier par les issues : il y a $4$ issues comportant un succès et trois échecs, chacune de probabilité $0{,}2\times(0{,}8)^3=0{,}1024$, et $4\times0{,}1024=0{,}4096$. Le résultat est bien compris entre $0$ et $1$.
+
+> **Conclusion.** On obtient $P(X=1)=\boxed{0.4096}$.`,
+    r`**Étape 1 — Dénombrer les issues.**
+Pour $X\sim\mathcal B(3\,;\,0{,}5)$, l'événement $(X=1)$ réunit $\binom{3}{1}=3$ issues, chacune de probabilité $p(1-p)^2$.
+**Étape 2 — Calculer.**
+$p(1-p)^2=0{,}5\times(0{,}5)^2=0{,}125$, donc $P(X=1)=3\times0{,}125=0{,}375$.
+**Étape 3 — Contrôler.**
+Pour $n=3$ et $p=0{,}5$, les probabilités sont $P(X=0)=0{,}125$, $P(X=1)=0{,}375$, $P(X=2)=0{,}375$ et $P(X=3)=0{,}125$ ; leur somme vaut $1$.
+
+> **Conclusion.** On obtient $P(X=1)=\boxed{0{,}375}$, donc la réponse est « 0.375 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : en sommant la formule de la loi binomiale et en utilisant la formule du binôme, $\sum_{k=0}^{n}\binom{n}{k}p^k(1-p)^{n-k}=(p+1-p)^n=1$ : A est vraie. Pour B : c'est la même identité écrite avec les probabilités $P(X=k)$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour C : les événements $(X=0)$, $(X=1)$, $(X=2)$, $(X=3)$ partitionnent l'univers, la somme de leurs probabilités vaut donc $1$ : C est vraie. Pour D : la somme des probabilités vaut toujours $1$, tandis que $np$ est l'espérance $E(X)$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire la formule.**
+$P(X=2)=\binom{6}{2}\left(\frac{1}{3}\right)^2\left(\frac{2}{3}\right)^4$.
+**Étape 2 — Calculer.**
+$\binom{6}{2}=15$, $\left(\frac{1}{3}\right)^2=\frac{1}{9}$ et $\left(\frac{2}{3}\right)^4=\frac{16}{81}$. Donc $P(X=2)=15\times\frac{1}{9}\times\frac{16}{81}=\frac{240}{729}=\frac{80}{243}$, proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $\frac{1}{9}\times\frac{16}{81}$, sans le coefficient binomial ; la proposition B utilise le coefficient $6$ au lieu de $15$ ; la proposition D utilise l'exposant $3$ sur $\frac{1}{3}$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{80}{243}$ ».`,
+    r`**Étape 1 — Appliquer la formule.**
+Pour $X\sim\mathcal B\left(5\,;\,\frac{1}{4}\right)$ et $k=2$ : $P(X=2)=\binom{5}{2}\left(\frac{1}{4}\right)^2\left(\frac{3}{4}\right)^3$.
+**Étape 2 — Calculer exactement.**
+$\binom{5}{2}=10$, $\left(\frac{1}{4}\right)^2=\frac{1}{16}$ et $\left(\frac{3}{4}\right)^3=\frac{27}{64}$. Ainsi $P(X=2)=\frac{10\times27}{1\,024}=\frac{270}{1\,024}=\frac{135}{512}$.
+**Étape 3 — Arrondir.**
+$\frac{135}{512}=0{,}263\,671\,875$, soit $0{,}2637$ à $10^{-4}$ près.
+
+> **Conclusion.** On obtient $P(X=2)\approx\boxed{0.2637}$.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : l'événement $(X=k)$ est la réunion des issues comportant $k$ succès, qui sont au nombre de $\binom{n}{k}$ : A est vraie. Pour B : une issue est entièrement déterminée par l'ensemble des rangs où se trouvent les succès, d'où le choix de $k$ rangs parmi $n$ : B est vraie. Pour C : pour $n=3$, les trois issues $SEE$, $ESE$ et $EES$ comportent un seul succès : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+Ces trois issues comportent chacune un succès et deux échecs, elles ont donc la même probabilité $p(1-p)^2$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Décomposer l'issue.**
+L'issue comporte $2$ succès et $3$ échecs : sa probabilité est le produit de $2$ facteurs $p$ et de $3$ facteurs $1-p$.
+**Étape 2 — Écrire la probabilité.**
+Par indépendance des épreuves, la probabilité vaut $p\times p\times(1-p)\times(1-p)\times(1-p)=p^2(1-p)^3$.
+**Étape 3 — Contrôler.**
+Pour $p=0{,}5$, on obtient $(0{,}5)^5=0{,}03125$. Pour $p=0{,}2$, on obtient $0{,}04\times(0{,}8)^3=0{,}04\times0{,}512=0{,}02048$.
+
+> **Conclusion.** La probabilité vaut $\boxed{p^2(1-p)^3}$, soit [code]p^2*(1-p)^3[/code].`,
+    r`**Étape 1 — Écrire la formule.**
+Pour $X\sim\mathcal B(7\,;\,0{,}4)$ et $k=3$ : $P(X=3)=\binom{7}{3}(0{,}4)^3(0{,}6)^4$.
+**Étape 2 — Calculer.**
+$\binom{7}{3}=35$, $(0{,}4)^3=0{,}064$ et $(0{,}6)^4=0{,}1296$. Donc $P(X=3)=35\times0{,}064\times0{,}1296=35\times0{,}008\,294\,4=0{,}290\,304$.
+**Étape 3 — Arrondir et écarter les distracteurs.**
+À $10^{-3}$ près, on obtient $0{,}290$, proposition D. La proposition C correspond à $P(X=4)$ ; la proposition B oublie le coefficient binomial ; la proposition A oublie à la fois le coefficient et l'exposant. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0{,}290$ ».`,
+    r`**Étape 1 — Écrire la formule.**
+Pour $X\sim\mathcal B(10\,;\,0{,}1)$ et $k=2$ : $P(X=2)=\binom{10}{2}(0{,}1)^2(0{,}9)^8$.
+**Étape 2 — Calculer.**
+$\binom{10}{2}=45$, $(0{,}1)^2=0{,}01$ et $(0{,}9)^8\approx0{,}430\,467$. Donc $P(X=2)\approx45\times0{,}01\times0{,}430\,467=0{,}45\times0{,}430\,467\approx0{,}193\,710$.
+**Étape 3 — Arrondir.**
+À $10^{-4}$ près, on obtient $0{,}1937$.
+
+> **Conclusion.** On obtient $P(X=2)\approx\boxed{0.1937}$.`,
+    r`**Étape 1 — Traduire « X pair ».**
+Pour $X\sim\mathcal B\left(4\,;\,\frac{1}{4}\right)$, les valeurs paires possibles sont $X=0$, $X=2$ et $X=4$ : ces trois cas sont disjoints, donc $P(X\text{ pair})=P(X=0)+P(X=2)+P(X=4)$.
+**Étape 2 — Calculer chaque terme.**
+$P(X=0)=\left(\frac{3}{4}\right)^4=\frac{81}{256}$ ; $P(X=2)=\binom{4}{2}\left(\frac{1}{4}\right)^2\left(\frac{3}{4}\right)^2=6\times\frac{9}{256}=\frac{54}{256}=\frac{27}{128}$ ; $P(X=4)=\left(\frac{1}{4}\right)^4=\frac{1}{256}$.
+**Étape 3 — Additionner et écarter les distracteurs.**
+$\frac{81}{256}+\frac{54}{256}+\frac{1}{256}=\frac{136}{256}=\frac{17}{32}$, proposition C. La proposition A est $P(X=0)$ ; la proposition B est $P(X=2)$ ; la proposition D suppose à tort que les deux parités sont équiprobables. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{17}{32}$ ».`,
+    r`**Étape 1 — Dénombrer les issues.**
+L'événement $(X=1)$ est réalisé par les $\binom{3}{1}=3$ issues comportant un succès et deux échecs : $SEE$, $ESE$ et $EES$.
+**Étape 2 — Calculer la probabilité de chacune.**
+Chaque issue a pour probabilité $p(1-p)^2$ par indépendance des épreuves.
+**Étape 3 — Conclure et contrôler.**
+Ainsi $P(X=1)=3p(1-p)^2$. Pour $p=0{,}5$, on obtient $3\times0{,}5\times0{,}125=0{,}1875$, et pour $p=1$, on obtient $0$ (aucun échec possible).
+
+> **Conclusion.** On obtient $P(X=1)=\boxed{3p(1-p)^2}$, soit [code]3*p*(1-p)^2[/code].`,
+  ],
+  "tle-binomiale-approf-problemes-s1": [
+    r`**Étape 1 — Appliquer la linéarité de l'espérance.**
+Pour $X=X_1+\cdots+X_n$, la linéarité de l'espérance donne $E(X)=E(X_1)+\cdots+E(X_n)$ sans hypothèse d'indépendance.
+**Étape 2 — Calculer chaque terme.**
+Chaque $X_i$ suit la loi de Bernoulli de paramètre $p$, donc $E(X_i)=p$. Ainsi $E(X)=n\times p=np$, proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est $E(X_i)$ ; la proposition C est le nombre d'épreuves $n$ ; la proposition D est la variance $V(X)=np(1-p)$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $np$ ».`,
+    r`**Étape 1 — Utiliser les valeurs prises par X_i.**
+La variable $X_i$ de Bernoulli de paramètre $p$ prend la valeur $1$ avec la probabilité $p$ et la valeur $0$ avec la probabilité $1-p$.
+**Étape 2 — Simplifier X_i au carré.**
+Comme $1^2=1$ et $0^2=0$, on a $X_i^2=X_i$. Donc $E(X_i^2)=E(X_i)=p$.
+**Étape 3 — Conclure pour p = 0,3.**
+Avec $p=0{,}3$, on obtient $E(X_i^2)=0{,}3$. On peut aussi calculer directement : $E(X_i^2)=1^2\times0{,}3+0^2\times0{,}7=0{,}3$.
+
+> **Conclusion.** On obtient $E(X_i^2)=\boxed{0.3}$.`,
+    r`**Étape 1 — Calculer l'espérance.**
+Pour $X_i$ de Bernoulli de paramètre $p=0{,}4$, on a $E(X_i)=p=0{,}4$ et $E(X_i^2)=E(X_i)=0{,}4$ puisque $X_i^2=X_i$.
+**Étape 2 — Appliquer la formule de la variance.**
+$V(X_i)=E(X_i^2)-E(X_i)^2=0{,}4-(0{,}4)^2=0{,}4-0{,}16=0{,}24$.
+**Étape 3 — Contrôler.**
+On retrouve la formule $V(X_i)=p(1-p)=0{,}4\times0{,}6=0{,}24$. La variance est bien positive et inférieure à $E(X_i)=0{,}4$.
+
+> **Conclusion.** On obtient $V(X_i)=\boxed{0{,}24}$, donc la réponse est « 0.24 ».`,
+    r`**Étape 1 — Décomposer X.**
+On écrit $X=X_1+\cdots+X_n$ où les $X_i$ sont des variables de Bernoulli indépendantes de paramètre $p=\frac{1}{3}$.
+**Étape 2 — Appliquer la linéarité de l'espérance.**
+$E(X)=E(X_1)+\cdots+E(X_n)=n\times\frac{1}{3}=\frac{n}{3}$.
+**Étape 3 — Contrôler.**
+Pour $n=6$, la formule donne $\frac{6}{3}=2$ succès en moyenne, ce qui correspond à un tiers des $6$ épreuves. Pour $n=3$, on obtient $1$.
+
+> **Conclusion.** On obtient $E(X)=\boxed{\dfrac{n}{3}}$, soit [code]n/3[/code].`,
+    r`**Étape 1 — Écrire l'identité utilisée.**
+Dans le calcul direct de $E(X)$, on transforme $k\binom{n}{k}$ pour $k\ge1$ grâce à l'identité $k\binom{n}{k}=n\binom{n-1}{k-1}$ : c'est la proposition B.
+**Étape 2 — Vérifier sur un exemple.**
+Pour $n=5$ et $k=2$ : $k\binom{n}{k}=2\times10=20$ et $n\binom{n-1}{k-1}=5\times\binom{4}{1}=5\times4=20$. L'égalité est vérifiée.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie le facteur $n$ ; la proposition C garde $\binom{n}{k-1}$ avec le mauvais coefficient ; la proposition D remplace $n$ par $n-1$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $k\binom{n}{k}=n\binom{n-1}{k-1}$ ».`,
+    r`**Étape 1 — Utiliser la formule de E(X(X-1)).**
+Dans le calcul direct, on établit $E(X(X-1))=n(n-1)p^2$ pour $X\sim\mathcal B(n\,;\,p)$.
+**Étape 2 — Calculer chaque facteur.**
+Ici $n=10$ et $p=0{,}2$, donc $n(n-1)=10\times9=90$ et $p^2=0{,}04$.
+**Étape 3 — Multiplier et contrôler.**
+$E(X(X-1))=90\times0{,}04=3{,}6$. On peut vérifier que $E(X(X-1))\ge0$ et que $E(X(X-1))=E(X^2)-E(X)$ avec $E(X)=2$ et $V(X)=1{,}6$, soit $E(X^2)=5{,}6$ et $5{,}6-2=3{,}6$.
+
+> **Conclusion.** On obtient $E(X(X-1))=\boxed{3.6}$.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : $X_i$ prend les valeurs $0$ et $1$, donc $X_i^2=X_i$ : A est vraie. Pour B : $E(X_i)=p$ et $V(X_i)=E(X_i^2)-E(X_i)^2=p-p^2=p(1-p)$ : B est vraie. Pour C : la linéarité de l'espérance donne $E(X)=nE(X_i)=np$ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+Les variances de variables indépendantes s'additionnent et ne se multiplient pas : $V(X)=V(X_1)+\cdots+V(X_n)=np(1-p)$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Appliquer la formule de la variance.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{2}\right)$ : $V(X)=np(1-p)$.
+**Étape 2 — Calculer.**
+$V(X)=n\times\frac{1}{2}\times\frac{1}{2}=\frac{n}{4}$.
+**Étape 3 — Contrôler.**
+Pour $n=4$, on obtient $V(X)=1$, ce qui correspond à $4\times0{,}25$. Pour $n=8$, $V(X)=2$ et l'écart type vaut $\sqrt{2}\approx1{,}41$, ce qui est cohérent avec $E(X)=4$.
+
+> **Conclusion.** On obtient $V(X)=\boxed{\dfrac{n}{4}}$, soit [code]n/4[/code].`,
+    r`**Étape 1 — Utiliser l'identité k(k-1)C(n,k).**
+Pour $k\ge2$, on a $k(k-1)\binom{n}{k}=n(n-1)\binom{n-2}{k-2}$. En sommant sur $k$ et en appliquant la formule du binôme, on obtient $E(X(X-1))=n(n-1)p^2$ : c'est la proposition A.
+**Étape 2 — Comparer les distracteurs.**
+La proposition B est $E(X)^2=n^2p^2$ ; la proposition C mélange avec $p(1-p)$ ; la proposition D est la variance $V(X)=np(1-p)$. Seule A donne $E(X(X-1))$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $n(n-1)p^2$ ».`,
+    r`**Étape 1 — Calculer E(X) et V(X).**
+Pour $X\sim\mathcal B(5\,;\,0{,}4)$ : $E(X)=np=5\times0{,}4=2$ et $V(X)=np(1-p)=5\times0{,}4\times0{,}6=1{,}2$.
+**Étape 2 — Utiliser E(X^2) = V(X) + E(X)^2.**
+$E(X^2)=1{,}2+2^2=1{,}2+4=5{,}2$.
+**Étape 3 — Contrôler.**
+On peut aussi écrire $E(X^2)=E(X(X-1))+E(X)=5\times4\times0{,}16+2=3{,}2+2=5{,}2$. Les deux méthodes concordent : le moment d'ordre deux est bien supérieur au carré de l'espérance $E(X)^2=4$, ce qui est cohérent avec une variance strictement positive.
+
+> **Conclusion.** On obtient $E(X^2)=\boxed{5.2}$.`,
+    r`**Étape 1 — Identifier la loi.**
+Pour $n=1$, la loi binomiale $\mathcal B(1\,;\,0{,}7)$ est la loi de Bernoulli de paramètre $p=0{,}7$.
+**Étape 2 — Appliquer la formule de la variance.**
+$V(X)=np(1-p)=1\times0{,}7\times0{,}3=0{,}21$.
+**Étape 3 — Contrôler.**
+$E(X)=0{,}7$, $E(X^2)=0{,}7$ et $V(X)=0{,}7-(0{,}7)^2=0{,}7-0{,}49=0{,}21$. La variance est bien positive.
+
+> **Conclusion.** On obtient $V(X)=\boxed{0{,}21}$, donc la réponse est « 0.21 ».`,
+    r`**Étape 1 — Vérifier les deux premières propositions.**
+La linéarité de l'espérance $E(X+Y)=E(X)+E(Y)$ est vraie sans hypothèse d'indépendance : A est vraie. En revanche, l'additivité des variances exige l'indépendance : B est vraie et D est fausse.
+**Étape 2 — Vérifier la proposition C.**
+Pour $X_i$ de Bernoulli de paramètre $p$ : $E(X_i^2)=E(X_i)=p$ donc $V(X_i)=p-p^2=p(1-p)$ : C est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer E(X) et V(X).**
+Pour $X\sim\mathcal B(3\,;\,0{,}5)$ : $E(X)=3\times0{,}5=1{,}5$ et $V(X)=3\times0{,}5\times0{,}5=0{,}75$.
+**Étape 2 — En déduire E(X^2).**
+La relation $V(X)=E(X^2)-E(X)^2$ donne $E(X^2)=V(X)+E(X)^2=0{,}75+(1{,}5)^2=0{,}75+2{,}25=3$, proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $V(X)$ ; la proposition B est $E(X)^2$ ; la proposition C est $E(X)$. Seule D donne le moment d'ordre deux.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $3$ ».`,
+    r`**Étape 1 — Utiliser la formule de E(X(X-1)).**
+Pour $X\sim\mathcal B(n\,;\,p)$ : $E(X(X-1))=n(n-1)p^2$.
+**Étape 2 — Calculer chaque facteur.**
+Ici $n=8$ et $p=0{,}25$, donc $n(n-1)=8\times7=56$ et $p^2=0{,}0625$.
+**Étape 3 — Multiplier et contrôler.**
+$E(X(X-1))=56\times0{,}0625=3{,}5$. On vérifie : $E(X)=2$, $V(X)=8\times0{,}25\times0{,}75=1{,}5$, donc $E(X^2)=1{,}5+4=5{,}5$ et $E(X^2)-E(X)=5{,}5-2=3{,}5$.
+
+> **Conclusion.** On obtient $E(X(X-1))=\boxed{3.5}$.`,
+    r`**Étape 1 — Appliquer la formule du moment factoriel.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{2}\right)$, on sait que $E(X(X-1))=n(n-1)p^2$.
+**Étape 2 — Remplacer p par 1/2.**
+$E(X(X-1))=n(n-1)\times\left(\frac{1}{2}\right)^2=\frac{n(n-1)}{4}$.
+**Étape 3 — Contrôler.**
+Pour $n=2$, on obtient $\frac{2\times1}{4}=\frac{1}{2}$. Directement, $X\sim\mathcal B\left(2\,;\,\frac{1}{2}\right)$ : $E(X)=1$, $V(X)=\frac{1}{2}$, $E(X^2)=\frac{3}{2}$ et $E(X(X-1))=\frac{3}{2}-1=\frac{1}{2}$.
+
+> **Conclusion.** On obtient $E(X(X-1))=\boxed{\dfrac{n(n-1)}{4}}$, soit [code]n*(n-1)/4[/code].`,
+    r`**Étape 1 — Vérifier la proposition A.**
+En général $E(X^2)\ne E(X)^2$ : par exemple pour $X\sim\mathcal B(1\,;\,0{,}5)$, $E(X^2)=0{,}5$ tandis que $E(X)^2=0{,}25$. A est fausse.
+**Étape 2 — Vérifier les propositions B et C.**
+Par définition de la variance, $V(X)=E(X^2)-E(X)^2$, ce qui équivaut à $E(X^2)=V(X)+E(X)^2$ : B et C sont vraies.
+**Étape 3 — Vérifier la proposition D.**
+En développant $X(X-1)=X^2-X$ et par linéarité de l'espérance, $E(X(X-1))=E(X^2)-E(X)$ : D est vraie.
+
+> **Conclusion.** La proposition B est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition A est fausse.`,
+    r`**Étape 1 — Calculer E(X(X-1)).**
+Par l'identité $k(k-1)\binom{n}{k}=n(n-1)\binom{n-2}{k-2}$ et la formule du binôme, on obtient $E(X(X-1))=n(n-1)p^2$.
+**Étape 2 — Exprimer la variance.**
+Comme $E(X^2)=E(X(X-1))+E(X)=n(n-1)p^2+np$ et $V(X)=E(X^2)-E(X)^2$, il vient $V(X)=n(n-1)p^2+np-n^2p^2=np(1-p)$. C'est la proposition C.
+**Étape 3 — Écarter les distracteurs.**
+A aboutit à $V(X)=np$ ; B obtient le mauvais moment factoriel ; D utilise $n(n-1)p(1-p)$ qui ne donne pas $np(1-p)$ en général. Seule C est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « On obtient $E(X(X-1))=n(n-1)p^2$, puis $V(X)=n(n-1)p^2+np-n^2p^2=np(1-p)$ ».`,
+    r`**Étape 1 — Calculer E(X) et V(X).**
+Pour $X\sim\mathcal B(20\,;\,0{,}3)$ : $E(X)=20\times0{,}3=6$ et $V(X)=20\times0{,}3\times0{,}7=4{,}2$.
+**Étape 2 — En déduire E(X^2).**
+$E(X^2)=V(X)+E(X)^2=4{,}2+6^2=4{,}2+36=40{,}2$.
+**Étape 3 — Contrôler.**
+On a $E(X(X-1))=20\times19\times0{,}09=34{,}2$ et $E(X^2)=34{,}2+E(X)=34{,}2+6=40{,}2$. Les deux calculs donnent le même résultat.
+
+> **Conclusion.** On obtient $E(X^2)=\boxed{40.2}$.`,
+    r`**Étape 1 — Développer le carré.**
+$(X-2)^2=X^2-4X+4$, donc par linéarité de l'espérance $E\big((X-2)^2\big)=E(X^2)-4E(X)+4$.
+**Étape 2 — Calculer E(X) et E(X^2).**
+Pour $X\sim\mathcal B(10\,;\,0{,}4)$ : $E(X)=4$, $V(X)=10\times0{,}4\times0{,}6=2{,}4$ et $E(X^2)=2{,}4+16=18{,}4$.
+**Étape 3 — Conclure et écarter les distracteurs.**
+$E\big((X-2)^2\big)=18{,}4-4\times4+4=18{,}4-16+4=6{,}4$, proposition B. La proposition A est $V(X)$ ; la proposition D est $E(X^2)$ ; la proposition C est $E(X^2)-4E(X)+2$, erreur sur le dernier terme. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $6{,}4$ ».`,
+    r`**Étape 1 — Appliquer la formule de la variance.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{4}\right)$ : $V(X)=np(1-p)$.
+**Étape 2 — Calculer.**
+$V(X)=n\times\frac{1}{4}\times\frac{3}{4}=\frac{3n}{16}$.
+**Étape 3 — Contrôler.**
+Pour $n=16$, on obtient $V(X)=3$, ce qui correspond à $16\times\frac{1}{4}\times\frac{3}{4}=3$. Pour $n=4$, $V(X)=\frac{3}{4}=0{,}75$, cohérent avec $E(X)=1$.
+
+> **Conclusion.** On obtient $V(X)=\boxed{\dfrac{3n}{16}}$, soit [code]3*n/16[/code].`,
+  ],
+  "tle-binomiale-approf-problemes-s2": [
+    r`**Étape 1 — Traduire l'inéquation avec les logarithmes.**
+Pour $0<q<1$ et $\alpha>0$, l'inéquation $q^n\le\alpha$ équivaut à $\ln(q^n)\le\ln\alpha$, soit $n\ln q\le\ln\alpha$ car la fonction $\ln$ est croissante sur $]0\,;\,+\infty[$.
+**Étape 2 — Diviser par ln q.**
+Comme $0<q<1$, on a $\ln q<0$ : diviser les deux membres par $\ln q$ renverse l'inégalité. On obtient $n\ge\dfrac{\ln\alpha}{\ln q}$, proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B oublie le renversement de l'inégalité ; la proposition C inverse le quotient des logarithmes ; la proposition D ne fait pas intervenir de logarithme et donne une condition fausse en général. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $n\ge\dfrac{\ln\alpha}{\ln q}$ ».`,
+    r`**Étape 1 — Identifier les données.**
+On a une variable aléatoire $Y$ positive d'espérance $E(Y)=6$, et on veut majorer la probabilité de l'événement $(Y\ge10)$.
+**Étape 2 — Appliquer l'inégalité de Markov.**
+Pour $a=10>0$ et $Y\ge0$ : $P(Y\ge10)\le\dfrac{E(Y)}{10}=\dfrac{6}{10}=0{,}6$.
+**Étape 3 — Conclure.**
+La probabilité $P(Y\ge10)$ est donc majorée par $0{,}6$. Cette majoration est grossière mais ne demande que la connaissance de l'espérance $E(Y)$.
+
+> **Conclusion.** On obtient $P(Y\ge10)\le\boxed{0.6}$.`,
+    r`**Étape 1 — Appliquer l'inégalité de Markov.**
+Pour une variable aléatoire $Y\ge0$ et $a=4>0$, l'inégalité de Markov donne $P(Y\ge4)\le\dfrac{E(Y)}{4}$.
+**Étape 2 — Calculer la majoration.**
+Avec $E(Y)=3$, on obtient $P(Y\ge4)\le\dfrac{3}{4}=0{,}75$ : la probabilité que $Y$ atteigne $4$ ne dépasse pas $0{,}75$.
+**Étape 3 — Contrôler.**
+La majoration vaut $0{,}75$, ce qui est bien compris entre $0$ et $1$. Si $Y$ ne prend que les valeurs $0$ et $4$, avec $E(Y)=3$, alors $P(Y=4)=\frac{3}{4}=0{,}75$ : la borne est atteignable.
+
+> **Conclusion.** On obtient $P(Y\ge4)\le\boxed{0{,}75}$, donc la réponse est « 0.75 ».`,
+    r`**Étape 1 — Remplacer les paramètres dans la majoration.**
+Pour $p=\frac{1}{2}$ et $\varepsilon=0{,}1$ : $\dfrac{1}{4n\varepsilon^2}=\dfrac{1}{4n\times(0{,}1)^2}=\dfrac{1}{4n\times0{,}01}$.
+**Étape 2 — Simplifier l'expression.**
+Le dénominateur vaut $0{,}04n$, donc $\dfrac{1}{4n\varepsilon^2}=\dfrac{1}{0{,}04n}=\dfrac{25}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=50$, la majoration vaut $\frac{25}{50}=0{,}5$. Pour $n=100$, elle vaut $0{,}25$. Elle décroît bien vers $0$ quand $n$ augmente, et l'inégalité $P(\lvert F-p\rvert\ge0{,}1)\le\frac{25}{n}$ est cohérente.
+
+> **Conclusion.** On obtient $P(\lvert F-p\rvert\ge0{,}1)\le\boxed{\dfrac{25}{n}}$, soit [code]25/n[/code].`,
+    r`**Étape 1 — Énoncer l'inégalité de Markov.**
+Pour une variable aléatoire $Y\ge0$ et un réel $a>0$, l'inégalité de Markov s'écrit $P(Y\ge a)\le\dfrac{E(Y)}{a}$ : c'est la proposition B.
+**Étape 2 — Vérifier sur un exemple.**
+Si $Y$ suit la loi binomiale $\mathcal B(10\,;\,0{,}2)$, alors $E(Y)=2$ et $P(Y\ge10)=(0{,}2)^{10}\approx1{,}02\times10^{-7}$, ce qui est bien inférieur à $\frac{2}{10}=0{,}2$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A inverse le quotient ; la proposition C donne une minoration alors que Markov fournit une majoration ; la proposition D multiplie par $a$ au lieu de diviser. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $P(Y\ge a)\le\dfrac{E(Y)}{a}$ ».`,
+    r`**Étape 1 — Calculer la variance de X.**
+Pour $X\sim\mathcal B(100\,;\,0{,}3)$ : $np(1-p)=100\times0{,}3\times0{,}7=21$.
+**Étape 2 — Appliquer l'inégalité de Tchebychev.**
+Ici $np=30$ et $\delta=10$, donc $P(\lvert X-30\rvert\ge10)\le\dfrac{21}{10^2}=\dfrac{21}{100}=0{,}21$.
+**Étape 3 — Contrôler.**
+La majoration $0{,}21$ est positive et inférieure à $1$, ce qui est cohérent avec une probabilité. Le calcul direct de $P(\lvert X-30\rvert\ge10)$ donnerait une valeur bien plus petite : la majoration est volontairement large.
+
+> **Conclusion.** On obtient $P(\lvert X-30\rvert\ge10)\le\boxed{0.21}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : c'est l'inégalité de Markov pour $Y\ge0$ et $a>0$ : A est vraie. Pour B : c'est l'inégalité de Bienaymé-Tchebychev appliquée à $X\sim\mathcal B(n\,;\,p)$, de variance $np(1-p)$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour C : on a $p(1-p)=\frac{1}{4}-\left(p-\frac{1}{2}\right)^2\le\frac{1}{4}$ : C est vraie. Pour D : en divisant par $n^2$, $P(\lvert F-p\rvert\ge\varepsilon)\le\frac{p(1-p)}{n\varepsilon^2}\le\frac{1}{4n\varepsilon^2}$ : il manque le carré à $\varepsilon$ dans la proposition D, qui est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire la variance de X.**
+Pour $X\sim\mathcal B(n\,;\,p)$, on a $V(X)=np(1-p)$.
+**Étape 2 — Remplacer p par 1/4.**
+Avec $p=\frac{1}{4}$, on a $1-p=\frac{3}{4}$, donc $V(X)=n\times\frac{1}{4}\times\frac{3}{4}=\frac{3n}{16}$.
+**Étape 3 — Contrôler.**
+Pour $n=16$, on obtient $\frac{48}{16}=3$, ce qui correspond à $16\times\frac{1}{4}\times\frac{3}{4}=3$. Pour $n=4$, $V(X)=\frac{3}{4}=0{,}75$, cohérent avec $E(X)=1$.
+
+> **Conclusion.** On obtient $V(X)=\boxed{\dfrac{3n}{16}}$, soit [code]3*n/16[/code].`,
+    r`**Étape 1 — Résoudre l'inéquation avec les logarithmes.**
+$\left(\frac{1}{2}\right)^n\le0{,}01$ équivaut à $n\ln\frac{1}{2}\le\ln0{,}01$. Comme $\ln\frac{1}{2}<0$, on obtient $n\ge\dfrac{\ln0{,}01}{\ln(1/2)}\approx\dfrac{-4{,}605}{-0{,}693}\approx6{,}64$.
+**Étape 2 — Prendre le plus petit entier.**
+Le plus petit entier supérieur ou égal à $6{,}64$ est $n=7$, proposition B.
+**Étape 3 — Vérifier et écarter les distracteurs.**
+$\left(\frac{1}{2}\right)^6=\frac{1}{64}=0{,}015\,625>0{,}01$ et $\left(\frac{1}{2}\right)^7=\frac{1}{128}\approx0{,}0078\le0{,}01$. La proposition A est trop petite, C encore plus, D est $2^6$ et provient d'une confusion. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $7$ ».`,
+    r`**Étape 1 — Isoler la puissance.**
+L'inéquation $1-\left(\frac{5}{6}\right)^n\ge0{,}95$ équivaut à $\left(\frac{5}{6}\right)^n\le0{,}05$.
+**Étape 2 — Appliquer les logarithmes.**
+Comme $0<\frac{5}{6}<1$, on a $\ln\frac{5}{6}<0$ et $n\ge\dfrac{\ln0{,}05}{\ln(5/6)}\approx\dfrac{-2{,}996}{-0{,}182}\approx16{,}43$.
+**Étape 3 — Prendre le plus petit entier et vérifier.**
+Le plus petit entier convenable est $n=17$. En effet, $\left(\frac{5}{6}\right)^{16}\approx0{,}054>0{,}05$ et $\left(\frac{5}{6}\right)^{17}\approx0{,}045\le0{,}05$.
+
+> **Conclusion.** Il faut prendre $n=\boxed{17}$.`,
+    r`**Étape 1 — Appliquer l'inégalité de Markov.**
+Pour $Y\ge0$ et $a=10>0$ : $P(Y\ge10)\le\dfrac{E(Y)}{10}$.
+**Étape 2 — Calculer.**
+Avec $E(Y)=2{,}5$, on obtient $P(Y\ge10)\le\dfrac{2{,}5}{10}=0{,}25$.
+**Étape 3 — Contrôler.**
+La valeur $0{,}25$ est bien une probabilité. On note que la majoration est d'autant plus petite que $E(Y)$ est petit devant $a$ : c'est le comportement attendu de l'inégalité de Markov.
+
+> **Conclusion.** On obtient $P(Y\ge10)\le\boxed{0{,}25}$, donc la réponse est « 0.25 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : en prenant le logarithme (croissant) de $q^n\le\alpha$, on obtient $n\ln q\le\ln\alpha$ : A est vraie. Pour B : comme $0<q<1$, $\ln q<0$, et diviser par un nombre négatif renverse l'inégalité : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour C : pour $0<q<1$, $q^{n+1}=q\times q^n<q^n$, la suite est bien décroissante : C est vraie. Pour D : après division par $\ln q<0$, l'inégalité est $n\ge\frac{\ln\alpha}{\ln q}$ et non $n\le\frac{\ln\alpha}{\ln q}$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Remplacer epsilon.**
+Pour $\varepsilon=0{,}1$, on a $\varepsilon^2=0{,}01$ et $\dfrac{1}{4n\varepsilon^2}=\dfrac{1}{4n\times0{,}01}=\dfrac{25}{n}$.
+**Étape 2 — Résoudre l'inéquation.**
+La condition $\dfrac{25}{n}\le0{,}01$ équivaut à $n\ge\dfrac{25}{0{,}01}=2\,500$, proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie un facteur $10$ ; la proposition B oublie le facteur $4$ ; la proposition C correspond à $\varepsilon=0{,}5$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $2\,500$ ».`,
+    r`**Étape 1 — Calculer la variance de X.**
+Pour $X\sim\mathcal B(200\,;\,0{,}2)$ : $np(1-p)=200\times0{,}2\times0{,}8=200\times0{,}16=32$.
+**Étape 2 — Appliquer l'inégalité de Tchebychev.**
+Ici $np=40$ et $\delta=10$, donc $P(\lvert X-40\rvert\ge10)\le\dfrac{32}{10^2}=\dfrac{32}{100}=0{,}32$.
+**Étape 3 — Contrôler.**
+La majoration $0{,}32$ est bien comprise entre $0$ et $1$. Elle s'améliore quand $\delta$ augmente, puisque le dénominateur $\delta^2$ croît.
+
+> **Conclusion.** On obtient $P(\lvert X-40\rvert\ge10)\le\boxed{0.32}$.`,
+    r`**Étape 1 — Remplacer epsilon dans la majoration.**
+Pour $\varepsilon=0{,}05$, on a $\varepsilon^2=0{,}0025$ et $\dfrac{1}{4n\varepsilon^2}=\dfrac{1}{4n\times0{,}0025}=\dfrac{1}{0{,}01n}$.
+**Étape 2 — Simplifier.**
+$\dfrac{1}{0{,}01n}=\dfrac{100}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=2\,000$, la majoration vaut $\frac{100}{2\,000}=0{,}05$. Pour $n=4\,000$, elle vaut $0{,}025$. La majoration décroît bien vers $0$ lorsque $n$ augmente, ce qui traduit la loi des grands nombres.
+
+> **Conclusion.** On obtient $P(\lvert F-p\rvert\ge0{,}05)\le\boxed{\dfrac{100}{n}}$, soit [code]100/n[/code].`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour $\varepsilon=0{,}05$, $\varepsilon^2=0{,}0025$ et $4\varepsilon^2=0{,}01$, donc $\dfrac{1}{4n\varepsilon^2}=\dfrac{100}{n}$ : A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+La condition $\dfrac{100}{n}\le0{,}05$ équivaut à $n\ge\dfrac{100}{0{,}05}=2\,000$ : B est vraie. Alors, pour tout $p\in[0\,;\,1]$, $P(\lvert F-p\rvert\ge0{,}05)\le\frac{1}{4n\varepsilon^2}=\frac{100}{n}\le0{,}05$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La majoration $\frac{1}{4n\varepsilon^2}$ utilise seulement $p(1-p)\le\frac{1}{4}$ et ne dépend pas de $p$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Résoudre l'inéquation avec les logarithmes.**
+$\left(\frac{1}{3}\right)^n\le0{,}001$ équivaut à $n\ln\frac{1}{3}\le\ln0{,}001$. Comme $\ln\frac{1}{3}<0$, on obtient $n\ge\dfrac{\ln0{,}001}{\ln(1/3)}\approx\dfrac{-6{,}908}{-1{,}099}\approx6{,}29$.
+**Étape 2 — Prendre le plus petit entier.**
+Le plus petit entier convenable est $n=7$, proposition C.
+**Étape 3 — Vérifier et écarter les distracteurs.**
+$\left(\frac{1}{3}\right)^6=\frac{1}{729}\approx0{,}001\,37>0{,}001$ et $\left(\frac{1}{3}\right)^7=\frac{1}{2\,187}\approx0{,}000\,46\le0{,}001$. La proposition A est trop petite, la proposition B est un entier trop grand (ce n'est pas le plus petit), la proposition D est trop petite. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $7$ ».`,
+    r`**Étape 1 — Passer au logarithme.**
+Comme $0<0{,}95<1$, $\ln0{,}95<0$. L'inéquation $(0{,}95)^n\le0{,}05$ équivaut à $n\ln0{,}95\le\ln0{,}05$, donc $n\ge\dfrac{\ln0{,}05}{\ln0{,}95}$.
+**Étape 2 — Calculer le quotient.**
+$\ln0{,}05\approx-2{,}9957$ et $\ln0{,}95\approx-0{,}0513$, donc $\dfrac{\ln0{,}05}{\ln0{,}95}\approx58{,}4$.
+**Étape 3 — Prendre le plus petit entier et vérifier.**
+Le plus petit entier convenable est $n=59$. On vérifie : $(0{,}95)^{58}\approx0{,}0510>0{,}05$ et $(0{,}95)^{59}\approx0{,}0485\le0{,}05$.
+
+> **Conclusion.** Le plus petit entier est $n=\boxed{59}$.`,
+    r`**Étape 1 — Remplacer epsilon dans la majoration.**
+Pour $\varepsilon=0{,}02$, on a $\varepsilon^2=0{,}0004$ et $\dfrac{1}{4n\varepsilon^2}=\dfrac{1}{4n\times0{,}0004}=\dfrac{1}{0{,}0016n}$.
+**Étape 2 — Résoudre l'inéquation.**
+$\dfrac{1}{0{,}0016n}=\dfrac{625}{n}$, donc $\dfrac{625}{n}\le0{,}01$ équivaut à $n\ge\dfrac{625}{0{,}01}=62\,500$, proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie un facteur $10$ ; la proposition B oublie deux facteurs $10$ ; la proposition D est le double de la bonne valeur. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $62\,500$ ».`,
+    r`**Étape 1 — Remplacer p et epsilon dans la majoration.**
+Pour $p=\frac{1}{2}$, on a $p(1-p)=\frac{1}{4}$. Pour $\varepsilon=\frac{1}{4}$, on a $\varepsilon^2=\frac{1}{16}$. Donc $\dfrac{p(1-p)}{n\varepsilon^2}=\dfrac{1/4}{n/16}$.
+**Étape 2 — Simplifier.**
+$\dfrac{1/4}{n/16}=\dfrac{1}{4}\times\dfrac{16}{n}=\dfrac{4}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=4$, la majoration vaut $1$ ; pour $n=40$, elle vaut $0{,}1$ ; pour $n=400$, elle vaut $0{,}01$. La majoration $\frac{4}{n}$ décroît bien vers $0$ quand $n$ augmente, ce qui est cohérent.
+
+> **Conclusion.** On obtient $P\left(\lvert F-p\rvert\ge\frac{1}{4}\right)\le\boxed{\dfrac{4}{n}}$, soit [code]4/n[/code].`,
+  ],
+  "tle-binomiale-approf-problemes-s3": [
+    r`**Étape 1 — Identifier les deux issues.**
+Chaque pièce prélevée est soit défectueuse avec la probabilité $p=0{,}05$, soit conforme avec la probabilité $1-p=0{,}95$ : c'est une épreuve de Bernoulli.
+**Étape 2 — Vérifier les hypothèses.**
+Les défauts sont indépendants et les $40$ épreuves sont identiques : $X$ compte le nombre de succès « pièce défectueuse » parmi $n=40$ épreuves.
+**Étape 3 — Conclure et écarter les distracteurs.**
+Donc $X\sim\mathcal B(40\,;\,0{,}05)$, proposition A. La proposition B échange $p$ et $1-p$ ; la proposition C échange $n$ et $p$ ; la proposition D confond avec une seule épreuve de Bernoulli. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\mathcal B(40\,;\,0{,}05)$ ».`,
+    r`**Étape 1 — Appliquer la formule de l'espérance.**
+Pour $X\sim\mathcal B(n\,;\,p)$, on a $E(X)=np$.
+**Étape 2 — Calculer.**
+Ici $n=40$ et $p=0{,}05$, donc $E(X)=40\times0{,}05=2$ : en moyenne, un prélèvement de $40$ pièces contient $2$ pièces défectueuses.
+**Étape 3 — Contrôler.**
+Le taux de défaut est de $5\,\%$ ; $5\,\%$ de $40$ vaut $\frac{5}{100}\times40=2$, ce qui confirme le résultat.
+
+> **Conclusion.** On obtient $E(X)=\boxed{2}$.`,
+    r`**Étape 1 — Appliquer la formule de la variance.**
+Pour $X\sim\mathcal B(n\,;\,p)$, on a $V(X)=np(1-p)$.
+**Étape 2 — Calculer.**
+Ici $n=40$ et $p=0{,}05$, donc $1-p=0{,}95$ et $V(X)=40\times0{,}05\times0{,}95=2\times0{,}95=1{,}9$.
+**Étape 3 — Contrôler.**
+L'écart type vaut $\sigma(X)=\sqrt{1{,}9}\approx1{,}38$, du même ordre que l'espérance $E(X)=2$ : la variance $1{,}9$ est cohérente avec une dispersion modérée du nombre de pièces défectueuses.
+
+> **Conclusion.** On obtient $V(X)=\boxed{1{,}9}$, donc la réponse est « 1.9 ».`,
+    r`**Étape 1 — Appliquer la formule pour k = 0.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{20}\right)$ : $P(X=0)=\binom{n}{0}\left(\frac{1}{20}\right)^0\left(1-\frac{1}{20}\right)^n$.
+**Étape 2 — Simplifier.**
+Comme $\binom{n}{0}=1$ et $\left(\frac{1}{20}\right)^0=1$, il reste $P(X=0)=\left(\frac{19}{20}\right)^n$.
+**Étape 3 — Contrôler.**
+Pour $n=40$, on obtient $\left(\frac{19}{20}\right)^{40}\approx0{,}1285$. Pour $n=1$, on obtient $\frac{19}{20}=0{,}95$, la probabilité qu'une pièce soit conforme.
+
+> **Conclusion.** On obtient $P(X=0)=\boxed{\left(\dfrac{19}{20}\right)^n}$, soit [code](19/20)^n[/code].`,
+    r`**Étape 1 — Calculer la variance.**
+Pour $X\sim\mathcal B(40\,;\,0{,}05)$ : $V(X)=40\times0{,}05\times0{,}95=1{,}9$.
+**Étape 2 — Prendre la racine carrée.**
+$\sigma(X)=\sqrt{V(X)}=\sqrt{1{,}9}\approx1{,}378$, soit $1{,}38$ à $0{,}01$ près, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est la variance $1{,}9$ ; la proposition C est l'espérance $E(X)=2$ ; la proposition D est la probabilité qu'une pièce soit conforme. Seule B donne l'écart type.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1{,}38$ ».`,
+    r`**Étape 1 — Appliquer la formule pour k = 0.**
+Pour $X\sim\mathcal B(40\,;\,0{,}05)$ : $P(X=0)=\binom{40}{0}(0{,}05)^0(0{,}95)^{40}=(0{,}95)^{40}$.
+**Étape 2 — Calculer.**
+$(0{,}95)^{40}\approx0{,}128\,512\,2$.
+**Étape 3 — Arrondir et contrôler.**
+À $10^{-4}$ près, on obtient $0{,}1285$. Ce résultat signifie qu'environ $12{,}85\,\%$ des lots de $40$ pièces ne contiennent aucune pièce défectueuse, ce qui est cohérent avec un taux de défaut de $5\,\%$.
+
+> **Conclusion.** On obtient $P(X=0)\approx\boxed{0.1285}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : chaque pièce prélevée donne deux issues, défectueuse avec la probabilité $0{,}05$ ou conforme avec la probabilité $0{,}95$ : A est vraie. Pour B : les défauts étant indépendants, les $40$ épreuves sont identiques et indépendantes, donc $X$ suit la loi binomiale $\mathcal B(40\,;\,0{,}05)$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour C : $E(X)=40\times0{,}05=2$ et $V(X)=40\times0{,}05\times0{,}95=1{,}9$ : C est vraie. Pour D : $P(X=0)=\binom{40}{0}(0{,}05)^0(0{,}95)^{40}=(0{,}95)^{40}$ et non $(0{,}05)^{40}$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Appliquer la formule de la variance.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{5}\right)$ : $V(X)=np(1-p)$.
+**Étape 2 — Calculer.**
+$V(X)=n\times\frac{1}{5}\times\frac{4}{5}=\frac{4n}{25}$.
+**Étape 3 — Contrôler.**
+Pour $n=25$, on obtient $\frac{100}{25}=4$, ce qui correspond à $25\times0{,}2\times0{,}8=4$. Pour $n=5$, $V(X)=\frac{20}{25}=0{,}8$, cohérent avec $E(X)=1$.
+
+> **Conclusion.** On obtient $V(X)=\boxed{\dfrac{4n}{25}}$, soit [code]4*n/25[/code].`,
+    r`**Étape 1 — Décomposer l'événement.**
+Pour $X\sim\mathcal B(40\,;\,0{,}05)$, l'événement $(X\le2)$ est la réunion disjointe de $(X=0)$, $(X=1)$ et $(X=2)$, donc $P(X\le2)=P(X=0)+P(X=1)+P(X=2)$.
+**Étape 2 — Calculer chaque terme.**
+$P(X=0)=(0{,}95)^{40}\approx0{,}128\,51$ ; $P(X=1)=40\times0{,}05\times(0{,}95)^{39}\approx0{,}270\,55$ ; $P(X=2)=780\times(0{,}05)^2\times(0{,}95)^{38}\approx0{,}277\,67$.
+**Étape 3 — Additionner et écarter les distracteurs.**
+$P(X\le2)\approx0{,}128\,51+0{,}270\,55+0{,}277\,67=0{,}676\,74$, soit $0{,}6767$ à $10^{-4}$ près, proposition C. La proposition A est $P(X=0)$ ; la proposition B est $P(X\le1)$ ; la proposition D est $P(X\ge1)$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $0{,}6767$ ».`,
+    r`**Étape 1 — Passer au complément.**
+L'événement $(X\ge1)$ est le contraire de $(X=0)$, donc $P(X\ge1)=1-P(X=0)=1-(0{,}95)^{40}$.
+**Étape 2 — Calculer.**
+$(0{,}95)^{40}\approx0{,}128\,512$, donc $P(X\ge1)\approx1-0{,}128\,512=0{,}871\,488$.
+**Étape 3 — Arrondir et contrôler.**
+À $10^{-4}$ près, on obtient $0{,}8715$. On vérifie que $P(X=0)+P(X\ge1)\approx0{,}1285+0{,}8715=1$ : la probabilité de détecter au moins un défaut dans un lot de $40$ pièces est d'environ $87{,}15\,\%$.
+
+> **Conclusion.** On obtient $P(X\ge1)\approx\boxed{0.8715}$.`,
+    r`**Étape 1 — Identifier les paramètres de la majoration.**
+Pour $X\sim\mathcal B(40\,;\,0{,}05)$, on a $E(X)=2$ et $V(X)=40\times0{,}05\times0{,}95=1{,}9$.
+**Étape 2 — Appliquer l'inégalité de Bienaymé-Tchebychev.**
+Avec $\delta=2$ : $P(\lvert X-2\rvert\ge2)\le\dfrac{V(X)}{2^2}=\dfrac{1{,}9}{4}=0{,}475$.
+**Étape 3 — Contrôler.**
+La majoration $0{,}475$ est bien comprise entre $0$ et $1$. Le calcul exact donnerait $P(\lvert X-2\rvert\ge2)\approx0{,}267$, ce qui est inférieur à $0{,}475$ : la majoration est valide, mais grossière.
+
+> **Conclusion.** On obtient $P(\lvert X-2\rvert\ge2)\le\boxed{0{,}475}$, donc la réponse est « 0.475 ».`,
+    r`**Étape 1 — Vérifier les deux premières propositions.**
+Une majoration est une inégalité : elle reste vraie même si elle est très supérieure à la valeur exacte, donc A est vraie. Pour un seuil, on résout une inéquation en $n$ entier et on prend le plus petit entier convenable, c'est-à-dire l'arrondi par excès : B est vraie.
+**Étape 2 — Vérifier les deux dernières propositions.**
+L'inégalité de Tchebychev utilise $V(X)=np(1-p)$, qui n'est valable pour une somme de Bernoulli que sous l'hypothèse d'indépendance : C est vraie. Une majoration ne donne pas la valeur exacte (elle la borne seulement), donc D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Simplifier l'événement.**
+Pour $X\in\{0\,;\,1\,;\,\dots\,;\,40\}$, l'inégalité $\lvert X-2\rvert\ge3$ équivaut à $X-2\ge3$ ou $X-2\le-3$, c'est-à-dire $X\ge5$ ou $X\le-1$. La seconde éventualité est impossible, donc $P(\lvert X-2\rvert\ge3)=P(X\ge5)$.
+**Étape 2 — Passer au complément.**
+$P(X\ge5)=1-P(X\le4)$. Avec $X\sim\mathcal B(40\,;\,0{,}05)$, on trouve $P(X\le4)\approx0{,}951\,97$, donc $P(X\ge5)\approx0{,}048\,03$.
+**Étape 3 — Arrondir et écarter les distracteurs.**
+À $10^{-3}$ près, on obtient $0{,}048$, proposition D. La proposition A est la majoration $\frac{1{,}9}{9}\approx0{,}211$ ; la proposition B est $P(X\ge3)$ ; la proposition C est $P(X=0)$. Seule D donne la valeur exacte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0{,}048$ ».`,
+    r`**Étape 1 — Identifier la loi et la formule.**
+Le nombre de pièces défectueuses parmi $40$ pièces suit la loi binomiale $\mathcal B(40\,;\,0{,}05)$. Pour $k=1$ : $P(X=1)=\binom{40}{1}(0{,}05)^1(0{,}95)^{39}$.
+**Étape 2 — Calculer chaque facteur.**
+$\binom{40}{1}=40$ et $40\times0{,}05=2$, donc $P(X=1)=2\times(0{,}95)^{39}$. Or $(0{,}95)^{39}\approx0{,}135\,276$, d'où $P(X=1)\approx0{,}270\,552$.
+**Étape 3 — Arrondir et contrôler.**
+À $10^{-4}$ près, on obtient $0{,}2706$. On vérifie que $P(X=1)$ est inférieur à $1$ et du même ordre que $P(X=2)\approx0{,}2777$, ce qui est cohérent avec une loi binomiale d'espérance $E(X)=2$.
+
+> **Conclusion.** On obtient $P(X=1)\approx\boxed{0.2706}$.`,
+    r`**Étape 1 — Passer au complément.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{20}\right)$, l'événement $(X\ge1)$ est le contraire de $(X=0)$, donc $P(X\ge1)=1-P(X=0)$.
+**Étape 2 — Calculer P(X=0).**
+$P(X=0)=\binom{n}{0}\left(\frac{1}{20}\right)^0\left(\frac{19}{20}\right)^n=\left(\frac{19}{20}\right)^n$.
+**Étape 3 — Conclure et contrôler.**
+Ainsi $P(X\ge1)=1-\left(\frac{19}{20}\right)^n$. Pour $n=1$, on obtient $1-\frac{19}{20}=\frac{1}{20}=0{,}05$, la probabilité qu'une pièce soit défectueuse. Pour $n=40$, on retrouve $1-(0{,}95)^{40}\approx0{,}8715$.
+
+> **Conclusion.** On obtient $P(X\ge1)=\boxed{1-\left(\dfrac{19}{20}\right)^n}$, soit [code]1-(19/20)^n[/code].`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour $X$ entier compris entre $0$ et $40$, $\lvert X-2\rvert\ge3$ équivaut à $X\ge5$ (car $X\le-1$ est impossible). Donc $P(\lvert X-2\rvert\ge3)=P(X\ge5)$ : A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Avec $V(X)=1{,}9$ et $\delta=3$, Tchebychev donne $P(\lvert X-2\rvert\ge3)\le\frac{1{,}9}{3^2}=\frac{1{,}9}{9}\approx0{,}211$ : B est vraie. Le calcul exact donne $P(X\ge5)\approx0{,}048<0{,}211$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Une majoration n'a pas à être égale à la valeur exacte : $0{,}048\le0{,}211$ est précisément la forme d'une majoration valide. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Exprimer la probabilité cherchée.**
+Soit $X_n\sim\mathcal B(n\,;\,0{,}05)$. La probabilité de détecter au moins un défaut vaut $P(X_n\ge1)=1-(0{,}95)^n$, et on veut qu'elle dépasse $0{,}99$.
+**Étape 2 — Résoudre l'inéquation.**
+La condition équivaut à $(0{,}95)^n<0{,}01$. Comme $\ln0{,}95<0$, on obtient $n>\dfrac{\ln0{,}01}{\ln0{,}95}\approx89{,}78$. Le plus petit entier strictement supérieur à $89{,}78$ est $n=90$, proposition A.
+**Étape 3 — Vérifier et écarter les distracteurs.**
+$1-(0{,}95)^{89}\approx0{,}9896<0{,}99$ et $1-(0{,}95)^{90}\approx0{,}9901>0{,}99$. La proposition B est l'arrondi par défaut $89$ ; la proposition C est un entier trop grand (ce n'est pas le plus petit) ; la proposition D est trop petite. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $90$ ».`,
+    r`**Étape 1 — Exprimer la probabilité cherchée.**
+Soit $X_n\sim\mathcal B(n\,;\,0{,}04)$. La probabilité de détecter au moins un défaut vaut $P(X_n\ge1)=1-(0{,}96)^n$, et on veut qu'elle soit supérieure ou égale à $0{,}95$.
+**Étape 2 — Résoudre l'inéquation.**
+La condition équivaut à $(0{,}96)^n\le0{,}05$. Comme $\ln0{,}96<0$, on obtient $n\ge\dfrac{\ln0{,}05}{\ln0{,}96}\approx\dfrac{-2{,}996}{-0{,}0408}\approx73{,}39$.
+**Étape 3 — Prendre le plus petit entier et vérifier.**
+Le plus petit entier convenable est $n=74$. En effet, $1-(0{,}96)^{73}\approx0{,}949<0{,}95$ et $1-(0{,}96)^{74}\approx0{,}951\ge0{,}95$.
+
+> **Conclusion.** Il faut prélever au moins $n=\boxed{74}$ pièces.`,
+    r`**Étape 1 — Identifier la loi.**
+Pour $n=60$ pièces avec un taux de défaut $p=0{,}05$, les défauts étant indépendants, $X\sim\mathcal B(60\,;\,0{,}05)$. On cherche $P(X\le2)=P(X=0)+P(X=1)+P(X=2)$.
+**Étape 2 — Calculer chaque terme.**
+$P(X=0)=(0{,}95)^{60}\approx0{,}046\,07$ ; $P(X=1)=60\times0{,}05\times(0{,}95)^{59}\approx0{,}145\,46$ ; $P(X=2)=\binom{60}{2}(0{,}05)^2(0{,}95)^{58}=1\,770\times0{,}0025\times(0{,}95)^{58}\approx0{,}225\,88$.
+**Étape 3 — Additionner et écarter les distracteurs.**
+$P(X\le2)\approx0{,}046\,07+0{,}145\,46+0{,}225\,88=0{,}417\,41$, soit $0{,}4174$ à $10^{-4}$ près, proposition C. La proposition A est $P(X\le1)$ ; la proposition B est $P(X\le3)$ ; la proposition D est $P(X=2)$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $0{,}4174$ ».`,
+    r`**Étape 1 — Calculer la variance de X.**
+Pour $X\sim\mathcal B\left(n\,;\,\frac{1}{20}\right)$ : $V(X)=np(1-p)=n\times\frac{1}{20}\times\frac{19}{20}=\frac{19n}{400}$.
+**Étape 2 — Appliquer l'inégalité de Tchebychev.**
+Avec $\delta=1$ : $P(\lvert X-np\rvert\ge1)\le\dfrac{V(X)}{1^2}=\dfrac{19n}{400}$.
+**Étape 3 — Contrôler.**
+Pour $n=400$, la majoration vaut $\frac{19\times400}{400}=19$, valeur supérieure à $1$ : la majoration est alors triviale. Pour $n=20$, elle vaut $\frac{380}{400}=0{,}95$, ce qui est déjà informatif. L'expression $\frac{19n}{400}$ est bien cohérente avec le calcul de la variance.
+
+> **Conclusion.** On obtient $P(\lvert X-np\rvert\ge1)\le\boxed{\dfrac{19n}{400}}$, soit [code]19*n/400[/code].`,
   ],
   "tle-probabilites-p11-s3": [
     r`**Étape 1 — Identifier les paramètres.** La loi binomiale $\mathcal B(n\,;\,p)$ a pour espérance $E(X)=np$. Ici $n=10$ et $p=0{,}3$.
