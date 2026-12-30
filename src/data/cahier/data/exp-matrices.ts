@@ -576,6 +576,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Somme des coefficients de $M^0$`, prompt: r`Soit $M$ la matrice d'adjacence d'un graphe orienté à $5$ sommets. Quelle est la somme de tous les coefficients de $M^0$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 6 },
     { title: r`Bilan des pièges matriciels`, prompt: r`Parmi les affirmations suivantes, cocher celles qui sont vraies pour toutes matrices carrées de même taille (lorsque les inverses existent).`, type: "multi", options: [r`Si $AB = 0$, alors $A = 0$ ou $B = 0$.`, r`$(AB)^{-1} = B^{-1}A^{-1}$ lorsque $A$ et $B$ sont inversibles.`, r`Si $\det A = 0$, alors $A$ n'est pas inversible.`, r`De $AB = AC$ on peut toujours déduire $B = C$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 6 },
   ],
+  "exp-matrices-methodes-s0": [
+    { title: r`Taille du produit de deux matrices`, prompt: r`Soit $A$ une matrice de taille $2\times3$ et $B$ une matrice de taille $3\times4$. Quelle est la taille de la matrice $AB$ ?`, type: "qcm", options: [r`$3\times3$`, r`$4\times2$`, r`$2\times4$`, r`$2\times3$, car $A$ a deux lignes`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Coefficient (AB)_{11} de deux matrices 2 x 2`, prompt: r`On pose $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ et $B=\begin{pmatrix}0&1\\2&-1\end{pmatrix}$. Quelle est la valeur du coefficient $(AB)_{11}$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
+    { title: r`Coefficient (AB)_{22} de deux matrices 2 x 2`, prompt: r`On pose $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ et $B=\begin{pmatrix}0&1\\2&-1\end{pmatrix}$. Quelle est la valeur du coefficient $(AB)_{22}$ ?`, type: "short", answer: { type: "short", accepted: ["-1"] }, difficulty: 1 },
+    { title: r`Coefficient (AB)_{11} en fonction de a`, prompt: r`On pose $A=\begin{pmatrix}a&1\\0&2\end{pmatrix}$ et $B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$. Exprimer le coefficient $(AB)_{11}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a+1", variable: "a" }, difficulty: 1 },
+    { title: r`Reconnaître un produit défini`, prompt: r`Soit $A$ de taille $2\times3$, $B$ de taille $3\times4$ et $C$ de taille $2\times4$. Lequel des produits suivants est défini ?`, type: "qcm", options: [r`$BA$`, r`$AB$`, r`$AC$`, r`$CA$, car $C$ a autant de lignes que $A$ de colonnes`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Coefficient (AB)_{12} pour deux matrices 2 x 2`, prompt: r`On pose $A=\begin{pmatrix}2&-1\\0&3\end{pmatrix}$ et $B=\begin{pmatrix}1&4\\-2&0\end{pmatrix}$. Quelle est la valeur du coefficient $(AB)_{12}$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 2 },
+    { title: r`Propriétés du produit matriciel`, prompt: r`À propos du produit matriciel, quelles affirmations sont vraies ?`, type: "multi", options: [r`Le produit matriciel est associatif : $(AB)C=A(BC)$ quand les produits sont définis.`, r`Le produit matriciel est distributif sur l'addition.`, r`$AB=BA$ pour toutes matrices carrées $A$ et $B$ de même taille.`, r`$AI_p=I_nA=A$ pour toute matrice $A$ de taille $n\times p$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Première coordonnée de AB en fonction de a`, prompt: r`On pose $A=\begin{pmatrix}a&2\\1&0\end{pmatrix}$ et $B=\begin{pmatrix}1\\3\end{pmatrix}$. Exprimer la première coordonnée de la matrice colonne $AB$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a+6", variable: "a" }, difficulty: 2 },
+    { title: r`Non-commutativité du produit`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ et $B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$AB=BA$`, r`$AB$ n'est pas définie`, r`$AB=I_2$`, r`$AB\ne BA$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Coefficient (CD)_{12} pour des matrices 2 x 3 et 3 x 2`, prompt: r`On pose $C=\begin{pmatrix}2&-1&0\\1&3&2\end{pmatrix}$ et $D=\begin{pmatrix}1&2\\0&-1\\3&1\end{pmatrix}$. Quelle est la valeur du coefficient $(CD)_{12}$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Coefficient (M^2)_{12} d'une matrice carrée`, prompt: r`On pose $M=\begin{pmatrix}1&2\\3&4\end{pmatrix}$. Quelle est la valeur du coefficient $(M^2)_{12}$ ?`, type: "short", answer: { type: "short", accepted: ["10"] }, difficulty: 3 },
+    { title: r`Diviseurs de zéro en calcul matriciel`, prompt: r`On pose $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ et $B=\begin{pmatrix}2&-4\\-1&2\end{pmatrix}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$AB=0$, la matrice nulle.`, r`$A$ et $B$ sont non nulles.`, r`Le produit de deux matrices non nulles peut être nul.`, r`$BA=0$ également.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Coefficient (AB)_{21} de deux matrices 2 x 2`, prompt: r`On pose $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ et $B=\begin{pmatrix}2&0\\1&1\end{pmatrix}$. Quelle est la valeur du coefficient $(AB)_{21}$ ?`, type: "qcm", options: [r`$10$`, r`$6$`, r`$7$`, r`$4$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Coefficient (CD)_{21} pour des matrices 2 x 3 et 3 x 2`, prompt: r`On pose $C=\begin{pmatrix}2&-1&0\\1&3&2\end{pmatrix}$ et $D=\begin{pmatrix}1&2\\0&-1\\3&1\end{pmatrix}$. Quelle est la valeur du coefficient $(CD)_{21}$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 4 },
+    { title: r`Coefficient (AB)_{21} en fonction de a`, prompt: r`On pose $A=\begin{pmatrix}1&1\\ a&0\end{pmatrix}$ et $B=\begin{pmatrix}2&0\\1&1\end{pmatrix}$. Exprimer le coefficient $(AB)_{21}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "2*a", variable: "a" }, difficulty: 4 },
+    { title: r`Pièges du produit matriciel`, prompt: r`À propos des règles de calcul matriciel, quelles affirmations sont vraies ?`, type: "multi", options: [r`$AB$ et $BA$ n'ont pas toujours la même taille.`, r`$(A+B)^2=A^2+2AB+B^2$ pour toutes matrices carrées $A$ et $B$ de même taille.`, r`$AI_p=I_nA=A$ pour toute matrice $A$ de taille $n\times p$.`, r`La multiplication par un scalaire est distributive et commute avec le produit.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Coefficient (DC)_{23} pour des matrices 3 x 2 et 2 x 3`, prompt: r`On pose $D=\begin{pmatrix}1&2\\0&-1\\3&1\end{pmatrix}$ et $C=\begin{pmatrix}2&-1&0\\1&3&2\end{pmatrix}$. Quelle est la valeur du coefficient $(DC)_{23}$ ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 5 },
+    { title: r`Coefficient (AB + BA)_{11}`, prompt: r`On pose $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ et $B=\begin{pmatrix}0&1\\2&-1\end{pmatrix}$. Quelle est la valeur du coefficient $(AB+BA)_{11}$ ?`, type: "qcm", options: [r`$3$`, r`$8$`, r`$7$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Calculer AB - BA`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ et $B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$. Quelle est la matrice $AB-BA$ ?`, type: "qcm", options: [r`$\begin{pmatrix}0&0\\0&0\end{pmatrix}$`, r`$\begin{pmatrix}1&0\\0&-1\end{pmatrix}$`, r`$\begin{pmatrix}-1&0\\0&1\end{pmatrix}$`, r`$\begin{pmatrix}0&1\\1&0\end{pmatrix}$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Coefficient (BA)_{21} en fonction de a`, prompt: r`On pose $A=\begin{pmatrix}a&0\\1&2\end{pmatrix}$ et $B=\begin{pmatrix}1&1\\3&1\end{pmatrix}$. Exprimer le coefficient $(BA)_{21}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "3*a+1", variable: "a" }, difficulty: 6 },
+  ],
+  "exp-matrices-methodes-s1": [
+    { title: r`Puissance n-ième d'une matrice de Jordan $2\times2$`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Pour tout entier $n\ge0$, quelle est la matrice $A^n$ ?`, type: "qcm", options: [r`$\begin{pmatrix}1&n\\0&1\end{pmatrix}$`, r`$\begin{pmatrix}1&0\\ n&1\end{pmatrix}$`, r`$\begin{pmatrix}n&1\\0&n\end{pmatrix}$`, r`$\begin{pmatrix}1&n\\0&n\end{pmatrix}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Coefficient $(B^4)_{22}$ d'une matrice diagonale`, prompt: r`On pose $B=\begin{pmatrix}2&0\\0&3\end{pmatrix}$. Quelle est la valeur du coefficient $(B^4)_{22}$ ?`, type: "numeric", answer: { type: "numeric", value: 81 }, difficulty: 1 },
+    { title: r`Coefficient $(C^5)_{12}$ par la formule du binôme`, prompt: r`On pose $C=\begin{pmatrix}1&2\\0&1\end{pmatrix}$. Quelle est la valeur du coefficient $(C^5)_{12}$ ?`, type: "short", answer: { type: "short", accepted: ["10"] }, difficulty: 1 },
+    { title: r`Coefficient $(D^n)_{22}$ d'une matrice diagonale`, prompt: r`On pose $D=\begin{pmatrix}1&0\\0&2\end{pmatrix}$. Exprimer le coefficient $(D^n)_{22}$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "2^n", variable: "n" }, difficulty: 1 },
+    { title: r`Coefficient $(A^n)_{13}$ par le binôme de Newton`, prompt: r`On pose $A=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}$. Pour $n\ge1$, quelle expression donne le coefficient $(A^n)_{13}$ ?`, type: "qcm", options: [r`$n^2$`, r`$\dfrac{n(n+1)}{2}$`, r`$\dfrac{n(n-1)}{2}$`, r`$n$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Coefficient $(A^6)_{12}$ avec $A=I_2+N$`, prompt: r`On pose $A=\begin{pmatrix}1&3\\0&1\end{pmatrix}$. Quelle est la valeur du coefficient $(A^6)_{12}$ ?`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 2 },
+    { title: r`Méthodes de calcul des puissances`, prompt: r`À propos des puissances d'une matrice, quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $A=\alpha I+N$, alors $A^n=\sum_{k=0}^{n}\binom{n}{k}\alpha^{n-k}N^k$ pour tout $n\in\mathbb{N}$.`, r`Si $N$ est nilpotente ($N^r=0$ pour un certain entier $r$), alors dans la formule du binôme, seuls les termes avec $k<r$ sont non nuls.`, r`Si $A=PDP^{-1}$ avec $D$ diagonale, alors $A^n=P^nD^nP^{-n}$.`, r`$A^0$ n'est pas défini pour une matrice carrée $A$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Coefficient $(A^n)_{12}$ par diagonalisation`, prompt: r`On pose $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $D=\begin{pmatrix}2&0\\0&5\end{pmatrix}$ et $A=PDP^{-1}$. Exprimer le coefficient $(A^n)_{12}$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "5^n-2^n", variable: "n" }, difficulty: 2 },
+    { title: r`Puissance n-ième d'une matrice $I_2+N$`, prompt: r`On pose $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$. Pour tout entier $n\ge0$, quelle est la matrice $A^n$ ?`, type: "qcm", options: [r`$\begin{pmatrix}1&2^n\\0&1\end{pmatrix}$`, r`$\begin{pmatrix}1&2n\\0&1\end{pmatrix}$`, r`$\begin{pmatrix}1&2n\\0&2n\end{pmatrix}$`, r`$\begin{pmatrix}n&2n\\0&1\end{pmatrix}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Coefficient $(A^4)_{13}$ d'une matrice $3\times3$`, prompt: r`On pose $A=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}$. Quelle est la valeur du coefficient $(A^4)_{13}$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 3 },
+    { title: r`Coefficient $(A^2)_{12}$ par calcul direct`, prompt: r`On pose $A=\begin{pmatrix}-1&2\\-4&5\end{pmatrix}$. Quelle est la valeur du coefficient $(A^2)_{12}$ ?`, type: "short", answer: { type: "short", accepted: ["8"] }, difficulty: 3 },
+    { title: r`Coefficient $(A^n)_{12}$ pour une matrice diagonalisable`, prompt: r`On pose $A=\begin{pmatrix}-1&2\\-4&5\end{pmatrix}$. On vérifie que $A=PDP^{-1}$ avec $P=\begin{pmatrix}1&1\\1&2\end{pmatrix}$ et $D=\begin{pmatrix}1&0\\0&3\end{pmatrix}$. Exprimer le coefficient $(A^n)_{12}$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3^n-1", variable: "n" }, difficulty: 3 },
+    { title: r`Somme $M^n+M^{-n}$`, prompt: r`On pose $M=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Pour $n\in\mathbb{N}$, quelle est la matrice $M^n+M^{-n}$ ?`, type: "qcm", options: [r`$2I_2$`, r`$I_2$`, r`$\begin{pmatrix}2&2n\\0&2\end{pmatrix}$`, r`$\begin{pmatrix}2&-2n\\0&2\end{pmatrix}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Coefficient $(A^3)_{12}$ avec $A=3I_2+N$`, prompt: r`On pose $A=\begin{pmatrix}3&1\\0&3\end{pmatrix}$. Quelle est la valeur du coefficient $(A^3)_{12}$ ?`, type: "numeric", answer: { type: "numeric", value: 27 }, difficulty: 4 },
+    { title: r`Propriétés des puissances de matrices`, prompt: r`À propos des puissances de matrices, quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $A=PDP^{-1}$ avec $D$ diagonale, alors $A^n=PD^nP^{-1}$ pour tout $n\in\mathbb{N}$.`, r`Pour $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$, on a $A^n=\begin{pmatrix}2^n&n\,2^{n-1}\\0&2^n\end{pmatrix}$ pour tout $n\ge1$.`, r`$(AB)^n=A^nB^n$ pour toutes matrices carrées $A$ et $B$ de même taille et tout $n\in\mathbb{N}$.`, r`Si $A^2=I_2$, alors $A^{2k}=I_2$ pour tout $k\in\mathbb{N}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Coefficient $(A^n)_{12}$ pour $A=2I_2+N$`, prompt: r`On pose $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$. Exprimer le coefficient $(A^n)_{12}$ en fonction de $n$ (pour $n\ge1$).`, type: "expression", answer: { type: "expression", expected: "n*2^(n-1)", variable: "n" }, difficulty: 4 },
+    { title: r`Coefficient $(A^n)_{13}$ avec $A=2I_3+N$`, prompt: r`On pose $A=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}$. Pour $n\ge1$, quelle expression donne le coefficient $(A^n)_{13}$ ?`, type: "qcm", options: [r`$n(n-1)2^{n-2}$`, r`$\dfrac{n(n-1)}{2}2^{n}$`, r`$\dfrac{n(n-1)}{2}2^{n-2}$`, r`$\dfrac{n(n-1)}{2}2^{n-3}$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Synthèse sur les puissances`, prompt: r`À propos du calcul des puissances d'une matrice, quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $N$ est nilpotente ($N^r=0$), alors pour $A=I+N$ on a $A^n=\sum_{k=0}^{r-1}\binom{n}{k}N^k$.`, r`Si $A=PDP^{-1}$ avec $D$ diagonale, alors $D^n$ s'obtient en élevant chaque coefficient diagonal de $D$ à la puissance $n$.`, r`Pour $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ et $n\ge1$, on a $A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$, ce qui se démontre par récurrence.`, r`Pour toute matrice carrée $A$ et tout entier $n\ge1$, la matrice $A^n$ est inversible.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Somme des puissances $I_2+A+\cdots+A^{n-1}$`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$. Pour $n\ge1$, quelle est la matrice $S_n=I_2+A+A^2+\cdots+A^{n-1}$ ?`, type: "qcm", options: [r`$\begin{pmatrix}n&\frac{n(n+1)}{2}\\0&n\end{pmatrix}$`, r`$\begin{pmatrix}n&n^2\\0&n\end{pmatrix}$`, r`$\begin{pmatrix}n&\frac{n(n-1)}{2}\\0&1\end{pmatrix}$`, r`$\begin{pmatrix}n&\frac{n(n-1)}{2}\\0&n\end{pmatrix}$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Coefficient $(A^{10})_{11}$ par diagonalisation`, prompt: r`On pose $A=\begin{pmatrix}3&-1\\2&0\end{pmatrix}$. On vérifie que $A=PDP^{-1}$ avec $P=\begin{pmatrix}1&1\\2&1\end{pmatrix}$ et $D=\begin{pmatrix}1&0\\0&2\end{pmatrix}$. Quelle est la valeur du coefficient $(A^{10})_{11}$ ?`, type: "numeric", answer: { type: "numeric", value: 2047 }, difficulty: 6 },
+  ],
+  "exp-matrices-methodes-s2": [
+    { title: r`Inverse d'une matrice $2\times2$ de déterminant $1$`, prompt: r`On pose $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$. Quelle est la matrice $A^{-1}$ ?`, type: "qcm", options: [r`$\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$`, r`$\begin{pmatrix}2&-1\\-5&3\end{pmatrix}$`, r`$\begin{pmatrix}3&-5\\-1&2\end{pmatrix}$`, r`$\begin{pmatrix}-3&1\\5&-2\end{pmatrix}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Déterminant d'une matrice $2\times2$`, prompt: r`On pose $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$. Quelle est la valeur de $\det(A)$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
+    { title: r`Coefficient $(A^{-1})_{22}$ d'une matrice diagonale`, prompt: r`On pose $A=\begin{pmatrix}2&0\\0&5\end{pmatrix}$. Quelle est la valeur du coefficient $(A^{-1})_{22}$ ?`, type: "short", answer: { type: "short", accepted: ["0.2"] }, difficulty: 1 },
+    { title: r`Inverse d'une matrice triangulaire à paramètre`, prompt: r`On pose $A=\begin{pmatrix}a&1\\0&1\end{pmatrix}$ avec $a\ne0$. Exprimer le coefficient $(A^{-1})_{11}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "1/a", variable: "a" }, difficulty: 1 },
+    { title: r`Résoudre un système par la matrice inverse`, prompt: r`Quel couple $(x\ ;\ y)$ est solution du système $2x+y=5$ et $x+3y=5$ ?`, type: "qcm", options: [r`$(1\ ;\ 2)$`, r`$(2\ ;\ 2)$`, r`$(2\ ;\ 1)$`, r`$(3\ ;\ 1)$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Coefficient $(A^{-1})_{12}$ par la formule`, prompt: r`On pose $A=\begin{pmatrix}2&3\\1&2\end{pmatrix}$. Quelle est la valeur du coefficient $(A^{-1})_{12}$ ?`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 2 },
+    { title: r`Propriétés du déterminant et de l'inverse`, prompt: r`À propos des matrices $2\times2$ et de leur inverse, quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $\det(A)\ne0$, alors $A$ est inversible et $A^{-1}=\dfrac{1}{\det(A)}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ pour $A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$.`, r`$(AB)^{-1}=A^{-1}B^{-1}$ lorsque $A$ et $B$ sont inversibles.`, r`Si $A$ est inversible, alors $\det(A^{-1})=\dfrac{1}{\det(A)}$.`, r`$\det(A+B)=\det(A)+\det(B)$ pour toutes matrices $2\times2$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Coefficient $(A^{-1})_{12}$ d'une matrice triangulaire`, prompt: r`On pose $A=\begin{pmatrix}a&2\\0&3\end{pmatrix}$ avec $a\ne0$. Exprimer le coefficient $(A^{-1})_{12}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "-2/(3*a)", variable: "a" }, difficulty: 2 },
+    { title: r`Système singulier : existence des solutions`, prompt: r`Que peut-on dire du système $x+2y=3$ et $2x+4y=7$ ?`, type: "qcm", options: [r`une unique solution`, r`aucune solution`, r`une infinité de solutions`, r`exactement deux solutions`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Coefficient $(A^{-1})_{21}$ par la formule`, prompt: r`On pose $A=\begin{pmatrix}3&1\\2&1\end{pmatrix}$. Quelle est la valeur du coefficient $(A^{-1})_{21}$ ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 3 },
+    { title: r`Coefficient $(A^{-1})_{11}$ d'une matrice inversible`, prompt: r`On pose $A=\begin{pmatrix}4&1\\2&1\end{pmatrix}$. Quelle est la valeur du coefficient $(A^{-1})_{11}$ ?`, type: "short", answer: { type: "short", accepted: ["0.5"] }, difficulty: 3 },
+    { title: r`Inverse d'une matrice $2\times2$ à paramètre`, prompt: r`On pose $A=\begin{pmatrix}a&1\\2&3\end{pmatrix}$ avec $a\ne\frac{2}{3}$. Exprimer le coefficient $(A^{-1})_{11}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "3/(3*a-2)", variable: "a" }, difficulty: 3 },
+    { title: r`Inverse d'un produit de matrices`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ et $B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$. Quelle est la matrice $(AB)^{-1}$ ?`, type: "qcm", options: [r`$\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$`, r`$\begin{pmatrix}2&1\\1&1\end{pmatrix}$`, r`$\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$`, r`$\begin{pmatrix}1&1\\1&2\end{pmatrix}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Coefficient $(A^{-1})_{22}$ avec un déterminant négatif`, prompt: r`On pose $A=\begin{pmatrix}5&2\\3&1\end{pmatrix}$. Quelle est la valeur du coefficient $(A^{-1})_{22}$ ?`, type: "numeric", answer: { type: "numeric", value: -5 }, difficulty: 4 },
+    { title: r`Systèmes et matrices inversibles`, prompt: r`À propos du système $AX=B$ et de la matrice $A$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour $A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$, si $ad-bc=0$, le système $AX=B$ peut n'avoir aucune solution ou en avoir une infinité.`, r`Si $A$ est inversible, le système $AX=B$ admet l'unique solution $X=A^{-1}B$.`, r`Si $A$ et $B$ sont inversibles, alors $(AB)^{-1}=B^{-1}A^{-1}$.`, r`On a toujours $A^{-1}=\dfrac{1}{\det(A)}A$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Inverse d'une matrice symétrique à paramètre`, prompt: r`On pose $A=\begin{pmatrix}a&1\\1&a\end{pmatrix}$ avec $a\ne1$ et $a\ne-1$. Exprimer le coefficient $(A^{-1})_{11}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a/(a^2-1)", variable: "a" }, difficulty: 4 },
+    { title: r`Système paramétrique : unique solution`, prompt: r`Soit $m\in\mathbb{R}$. Le système $mx+y=1$ et $x+my=2$ admet une unique solution si et seulement si :`, type: "qcm", options: [r`$m\ne1$`, r`$m\ne-1$`, r`$m\ne1$ et $m\ne-1$`, r`$m\ne0$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Synthèse sur l'inversion et les systèmes`, prompt: r`À propos de l'inversion et des systèmes linéaires, quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $\det(A)=0$ et $B$ est une colonne non nulle, le système $AX=B$ n'a jamais de solution.`, r`Si $\det(A)=0$, le système $AX=B$ a soit aucune solution, soit une infinité de solutions.`, r`$A=\begin{pmatrix}2&4\\1&2\end{pmatrix}$ n'est pas inversible car son déterminant est nul.`, r`Si $A$ et $B$ sont inversibles, alors $AB$ est inversible et $\det(AB)=\det(A)\det(B)$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 5 },
+    { title: r`Système paramétrique : infinité de solutions`, prompt: r`Soit $m\in\mathbb{R}$. Le système $x+my=1$ et $mx+y=1$ admet une infinité de solutions si et seulement si :`, type: "qcm", options: [r`$m=-1$`, r`$m=0$`, r`$m=1$ ou $m=-1$, car le déterminant s'annule`, r`$m=1$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Problème de production et système linéaire`, prompt: r`Une entreprise fabrique deux produits A et B. Chaque produit A utilise $3$ heures sur la machine M1 et $1$ heure sur M2 ; chaque produit B utilise $1$ heure sur M1 et $2$ heures sur M2. La machine M1 est disponible $100$ heures et M2 $80$ heures, et toutes les heures sont utilisées. Combien de produits A l'entreprise fabrique-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 6 },
+  ],
+  "exp-matrices-methodes-s3": [
+    { title: r`Premier terme d'une suite matricielle`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, $U_0=\begin{pmatrix}0\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. Quelle est la matrice $U_1$ ?`, type: "qcm", options: [r`$\begin{pmatrix}1\\2\end{pmatrix}$`, r`$\begin{pmatrix}2\\1\end{pmatrix}$`, r`$\begin{pmatrix}1\\1\end{pmatrix}$`, r`$\begin{pmatrix}0\\2\end{pmatrix}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Première coordonnée de $U_2$`, prompt: r`On pose $A=\begin{pmatrix}2&1\\0&1\end{pmatrix}$, $U_0=\begin{pmatrix}1\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. Quelle est la valeur de la première coordonnée de $U_2$ ?`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 1 },
+    { title: r`Terme $a_3$ par itération`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, $U_0=\begin{pmatrix}0\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Quelle est la valeur de $a_3$ ?`, type: "short", answer: { type: "short", accepted: ["7"] }, difficulty: 1 },
+    { title: r`Terme $a_n$ pour $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $U_0=\begin{pmatrix}0\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Exprimer $a_n$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n", variable: "n" }, difficulty: 1 },
+    { title: r`Suite définie par une matrice diagonale`, prompt: r`On pose $A=\begin{pmatrix}2&0\\0&3\end{pmatrix}$, $U_0=\begin{pmatrix}1\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Quelle est la valeur de $a_n$ ?`, type: "qcm", options: [r`$2n$`, r`$2^n$`, r`$n^2$`, r`$3^n$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Terme $a_4$ pour $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, $U_0=\begin{pmatrix}0\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Quelle est la valeur de $a_4$ ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 2 },
+    { title: r`Formules de récurrence des suites $U_n$ et $V_n$`, prompt: r`À propos des suites de matrices colonnes $U_{n+1}=AU_n$ et de matrices lignes $V_{n+1}=V_nA$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout $n\in\mathbb{N}$, $U_n=A^nU_0$.`, r`Si $V_{n+1}=V_nA$, alors $V_n=V_0A^n$ pour tout $n\in\mathbb{N}$.`, r`Si $U_{n+1}=AU_n$, alors $U_{n+1}=U_nA$ pour tout $n$.`, r`La relation $U_{n+1}=AU_n$ équivaut à un système couplé donnant $a_{n+1}$ et $b_{n+1}$ en fonction de $a_n$ et $b_n$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Terme $a_n$ pour $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, $U_0=\begin{pmatrix}0\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Exprimer $a_n$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "2^n-1", variable: "n" }, difficulty: 2 },
+    { title: r`Suite associée à $A=I_2+N$`, prompt: r`On pose $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, $U_0=\begin{pmatrix}0\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Quelle est la valeur de $a_n$ ?`, type: "qcm", options: [r`$2^n$`, r`$n$`, r`$2n$`, r`$2n+1$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Terme $a_4$ pour $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$`, prompt: r`On pose $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$, $U_0=\begin{pmatrix}0\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Quelle est la valeur de $a_4$ ?`, type: "numeric", answer: { type: "numeric", value: 32 }, difficulty: 3 },
+    { title: r`Terme $a_2$ pour une matrice diagonale`, prompt: r`On pose $A=\begin{pmatrix}3&0\\0&1\end{pmatrix}$, $U_0=\begin{pmatrix}2\\5\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Quelle est la valeur de $a_2$ ?`, type: "short", answer: { type: "short", accepted: ["18"] }, difficulty: 3 },
+    { title: r`Terme $a_n$ pour $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$`, prompt: r`On pose $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, $U_0=\begin{pmatrix}1\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Exprimer $a_n$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "2*n+1", variable: "n" }, difficulty: 3 },
+    { title: r`Suite associée à $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$`, prompt: r`On pose $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$, $U_0=\begin{pmatrix}1\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Quelle est l'expression de $a_n$ ?`, type: "qcm", options: [r`$2^n+n2^n$`, r`$2^n+n2^{n-2}$`, r`$n2^{n-1}$`, r`$2^n+n2^{n-1}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Terme $a_4$ pour $A=\begin{pmatrix}2&1\\0&1\end{pmatrix}$`, prompt: r`On pose $A=\begin{pmatrix}2&1\\0&1\end{pmatrix}$, $U_0=\begin{pmatrix}1\\2\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Quelle est la valeur de $a_4$ ?`, type: "numeric", answer: { type: "numeric", value: 46 }, difficulty: 4 },
+    { title: r`Somme des puissances et suite $U_n$`, prompt: r`À propos de l'identité télescopique et des suites de matrices, quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour toute matrice carrée $A$ et tout $n\ge1$, $(I-A)(I+A+\cdots+A^{n-1})=I-A^n$.`, r`Si $I-A$ est inversible, alors $I+A+\cdots+A^{n-1}=(I-A)^{-1}(I-A^n)$.`, r`Si $U_{n+1}=AU_n$, alors $U_n=A^nU_0$ pour tout $n\in\mathbb{N}$.`, r`Si $V_{n+1}=V_nA$ pour une matrice ligne $V_n$, alors $V_n=A^nV_0$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Terme $a_n$ pour $U_0=\begin{pmatrix}0\\2\end{pmatrix}$`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, $U_0=\begin{pmatrix}0\\2\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Exprimer $a_n$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "2^(n+1)-2", variable: "n" }, difficulty: 4 },
+    { title: r`Somme des premiers termes de $(a_n)$`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, $U_0=\begin{pmatrix}0\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Pour $n\ge1$, quelle est la valeur de $S_n=a_0+a_1+\cdots+a_{n-1}$ ?`, type: "qcm", options: [r`$2^n-1$`, r`$2^n-n$`, r`$2^{n+1}-1-n$`, r`$2^n-1-n$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Synthèse sur les suites de matrices`, prompt: r`À propos des suites définies par $U_{n+1}=AU_n$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ et $U_0=\begin{pmatrix}0\\1\end{pmatrix}$, on a $a_n=2^n-1$ et $b_n=2^n$.`, r`Pour $U_{n+1}=AU_n$, on a $U_n=U_0A^n$ pour tout $n\in\mathbb{N}$.`, r`Si $A=\begin{pmatrix}2&0\\0&3\end{pmatrix}$ et $U_0=\begin{pmatrix}1\\1\end{pmatrix}$, alors la première coordonnée de $U_n$ vaut $2^n$ et la seconde vaut $3^n$.`, r`Si $V_{n+1}=V_nA$, alors $V_n=V_0A^n$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 5 },
+    { title: r`Suite initialisée dans une direction propre`, prompt: r`On pose $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, $U_0=\begin{pmatrix}1\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. Quelle est la matrice $U_n$ ?`, type: "qcm", options: [r`$\begin{pmatrix}2^n\\2^n\end{pmatrix}$`, r`$\begin{pmatrix}2^n-1\\2^n\end{pmatrix}$`, r`$\begin{pmatrix}2^n+1\\2^n\end{pmatrix}$`, r`$\begin{pmatrix}2^{n-1}\\2^n\end{pmatrix}$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Somme des termes $a_0$ à $a_5$`, prompt: r`On pose $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, $U_0=\begin{pmatrix}1\\1\end{pmatrix}$ et $U_{n+1}=AU_n$. On note $a_n$ la première coordonnée de $U_n$. Quelle est la valeur de la somme $a_0+a_1+\cdots+a_5$ ?`, type: "numeric", answer: { type: "numeric", value: 36 }, difficulty: 6 },
+  ],
   "exp-matrices-p10-s0": [
     { title: r`Lire un coefficient de la transposée`, prompt: r`Soit $A = \begin{pmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \end{pmatrix}$. Donner le coefficient situé en ligne 2, colonne 3 de la matrice $A^{\mathsf{T}}$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 1 },
     { title: r`Transposée d'un produit`, prompt: r`Lorsque le produit $AB$ est défini, à quoi est égale la matrice $(AB)^{\mathsf{T}}$ ?`, type: "qcm", options: [r`$A^{\mathsf{T}} B^{\mathsf{T}}$`, r`$B^{\mathsf{T}} A^{\mathsf{T}}$`, r`$(BA)^{\mathsf{T}}$`, r`$B A^{\mathsf{T}}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -6563,6 +6651,674 @@ A est fausse : avec $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ et $B = \
 D est fausse : reprenons $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ (non inversible), $B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$ et $C = \begin{pmatrix} 0 & 0 \\ 0 & 2 \end{pmatrix}$. Alors $AB = AC = 0$ mais $B \ne C$. On ne peut simplifier par $A$ que si $A$ est inversible.
 
 > **Conclusion.** Les bonnes réponses sont la proposition B : « $(AB)^{-1} = B^{-1}A^{-1}$ lorsque $A$ et $B$ sont inversibles. » et la proposition C : « Si $\det A = 0$, alors $A$ n'est pas inversible. ».`,
+  ],
+  "exp-matrices-methodes-s0": [
+    r`**Étape 1 — Vérifier la condition de compatibilité.**
+Le nombre de colonnes de $A$ vaut $3$ et le nombre de lignes de $B$ vaut $3$ : le produit $AB$ est donc défini.
+**Étape 2 — Déterminer la taille du produit.**
+Le produit prend le nombre de lignes de $A$ et le nombre de colonnes de $B$ : $AB$ est de taille $2\times4$, proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A inverse les rôles ; la proposition B est la taille de $BA$ (non défini ici) ; la proposition D oublie les colonnes de $B$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2\times4$ ».`,
+    r`**Étape 1 — Écrire la formule du coefficient.**
+$(AB)_{11}$ est le produit de la ligne $1$ de $A$ par la colonne $1$ de $B$ : $(AB)_{11}=a_{11}b_{11}+a_{12}b_{21}$.
+**Étape 2 — Calculer.**
+Ici $a_{11}=1$, $a_{12}=2$, $b_{11}=0$, $b_{21}=2$, donc $(AB)_{11}=1\times0+2\times2=4$.
+**Étape 3 — Contrôler par le produit complet.**
+$AB=\begin{pmatrix}1\times0+2\times2&1\times1+2\times(-1)\\3\times0+4\times2&3\times1+4\times(-1)\end{pmatrix}=\begin{pmatrix}4&-1\\8&-1\end{pmatrix}$. Le coefficient $(1,1)$ est bien $4$.
+
+> **Conclusion.** On obtient $(AB)_{11}=\boxed{4}$.`,
+    r`**Étape 1 — Repérer la ligne et la colonne.**
+$(AB)_{22}$ est le produit de la ligne $2$ de $A$ par la colonne $2$ de $B$ : $(AB)_{22}=a_{21}b_{12}+a_{22}b_{22}$.
+**Étape 2 — Calculer.**
+Ici $a_{21}=3$, $a_{22}=4$, $b_{12}=1$, $b_{22}=-1$, donc $(AB)_{22}=3\times1+4\times(-1)=3-4=-1$.
+**Étape 3 — Contrôler.**
+Le produit complet vaut $AB=\begin{pmatrix}4&-1\\8&-1\end{pmatrix}$ : le coefficient $(2,2)$ est bien $-1$, ce qui est cohérent.
+
+> **Conclusion.** On obtient $(AB)_{22}=\boxed{-1}$, donc la réponse est « -1 ».`,
+    r`**Étape 1 — Écrire le coefficient comme un produit ligne-colonne.**
+$(AB)_{11}$ est le produit de la première ligne de $A$, égale à $(a\ ;\ 1)$, par la première colonne de $B$, égale à $\begin{pmatrix}1\\1\end{pmatrix}$.
+**Étape 2 — Calculer.**
+$(AB)_{11}=a\times1+1\times1=a+1$.
+**Étape 3 — Contrôler.**
+Pour $a=2$, on obtient $3$ ; or avec $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$ et $B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$, le produit $AB$ vaut $\begin{pmatrix}3&1\\2&2\end{pmatrix}$ : le coefficient $(1,1)$ est bien $3$.
+
+> **Conclusion.** On obtient $(AB)_{11}=\boxed{a+1}$, soit [code]a+1[/code].`,
+    r`**Étape 1 — Tester la compatibilité de chaque produit.**
+Un produit $MN$ est défini si le nombre de colonnes de $M$ égale le nombre de lignes de $N$. Pour $AB$ : $A$ a $3$ colonnes et $B$ a $3$ lignes, donc $AB$ est défini. Pour $BA$ : $B$ a $4$ colonnes et $A$ a $2$ lignes, donc $BA$ n'est pas défini.
+**Étape 2 — Vérifier les deux autres produits.**
+Pour $AC$ : $A$ a $3$ colonnes et $C$ a $2$ lignes, donc $AC$ n'est pas défini. Pour $CA$ : $C$ a $4$ colonnes et $A$ a $2$ lignes, donc $CA$ n'est pas défini. Seul $AB$ convient, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition D est fausse car $C$ a $2$ lignes et $A$ a $3$ colonnes ; les propositions A et C échouent sur la compatibilité des dimensions.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $AB$ ».`,
+    r`**Étape 1 — Écrire le coefficient.**
+$(AB)_{12}$ est le produit de la ligne $1$ de $A$ par la colonne $2$ de $B$ : $(AB)_{12}=a_{11}b_{12}+a_{12}b_{22}$.
+**Étape 2 — Calculer.**
+Avec $a_{11}=2$, $a_{12}=-1$, $b_{12}=4$ et $b_{22}=0$ : $(AB)_{12}=2\times4+(-1)\times0=8$.
+**Étape 3 — Contrôler.**
+Le produit complet vaut $AB=\begin{pmatrix}2\times1+(-1)\times(-2)&2\times4+(-1)\times0\\0\times1+3\times(-2)&0\times4+3\times0\end{pmatrix}=\begin{pmatrix}4&8\\-6&0\end{pmatrix}$ : le coefficient $(1,2)$ est bien $8$.
+
+> **Conclusion.** On obtient $(AB)_{12}=\boxed{8}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+L'associativité $(AB)C=A(BC)$ est une propriété du produit matriciel lorsque les tailles le permettent : A est vraie. Le produit est distributif sur l'addition : $A(B+C)=AB+AC$ et $(A+B)C=AC+BC$, donc B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Le produit n'est pas commutatif en général : par exemple $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ et $B=\begin{pmatrix}1&0\\1&1\end{pmatrix}$ donnent $AB\ne BA$, donc C est fausse. Pour $A$ de taille $n\times p$, $AI_p=A$ et $I_nA=A$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Calculer la matrice colonne AB.**
+$A$ est de taille $2\times2$, $B$ de taille $2\times1$, donc $AB$ est une colonne à $2$ lignes. Sa première coordonnée est le produit de la ligne $1$ de $A$, $(a\ ;\ 2)$, par la colonne $B=\begin{pmatrix}1\\3\end{pmatrix}$.
+**Étape 2 — Calculer.**
+La première coordonnée vaut $a\times1+2\times3=a+6$.
+**Étape 3 — Contrôler.**
+La seconde coordonnée vaut $1\times1+0\times3=1$. Pour $a=4$, on obtient $AB=\begin{pmatrix}10\\1\end{pmatrix}$, ce qui correspond bien à $a+6=10$.
+
+> **Conclusion.** On obtient la première coordonnée $\boxed{a+6}$, soit [code]a+6[/code].`,
+    r`**Étape 1 — Calculer AB.**
+$AB=\begin{pmatrix}1\times1+1\times1&1\times0+1\times1\\0\times1+1\times1&0\times0+1\times1\end{pmatrix}=\begin{pmatrix}2&1\\1&1\end{pmatrix}$.
+**Étape 2 — Calculer BA.**
+$BA=\begin{pmatrix}1\times1+0\times0&1\times1+0\times1\\1\times1+1\times0&1\times1+1\times1\end{pmatrix}=\begin{pmatrix}1&1\\1&2\end{pmatrix}$.
+**Étape 3 — Comparer et écarter les distracteurs.**
+Comme $\begin{pmatrix}2&1\\1&1\end{pmatrix}\ne\begin{pmatrix}1&1\\1&2\end{pmatrix}$, on a $AB\ne BA$, proposition D. Les deux produits sont définis et différents de $I_2$, donc A, B et C sont fausses.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $AB\ne BA$ ».`,
+    r`**Étape 1 — Repérer le coefficient dans le produit.**
+$C$ est de taille $2\times3$ et $D$ de taille $3\times2$, donc $CD$ est de taille $2\times2$. Le coefficient $(CD)_{12}$ est le produit de la ligne $1$ de $C$ par la colonne $2$ de $D$.
+**Étape 2 — Calculer.**
+$(CD)_{12}=2\times2+(-1)\times(-1)+0\times1=4+1+0=5$.
+**Étape 3 — Contrôler par le produit complet.**
+$CD=\begin{pmatrix}2\times1+(-1)\times0+0\times3&2\times2+(-1)\times(-1)+0\times1\\1\times1+3\times0+2\times3&1\times2+3\times(-1)+2\times1\end{pmatrix}=\begin{pmatrix}2&5\\7&1\end{pmatrix}$. Le coefficient $(1,2)$ est bien $5$.
+
+> **Conclusion.** On obtient $(CD)_{12}=\boxed{5}$.`,
+    r`**Étape 1 — Écrire M^2.**
+$M^2=M\times M$, donc le coefficient $(M^2)_{12}$ est le produit de la ligne $1$ de $M$, $(1\ ;\ 2)$, par la colonne $2$ de $M$, $\begin{pmatrix}2\\4\end{pmatrix}$.
+**Étape 2 — Calculer.**
+$(M^2)_{12}=1\times2+2\times4=2+8=10$.
+**Étape 3 — Contrôler par le produit complet.**
+$M^2=\begin{pmatrix}1\times1+2\times3&1\times2+2\times4\\3\times1+4\times3&3\times2+4\times4\end{pmatrix}=\begin{pmatrix}7&10\\15&22\end{pmatrix}$ : le coefficient $(1,2)$ est bien $10$.
+
+> **Conclusion.** On obtient $(M^2)_{12}=\boxed{10}$, donc la réponse est « 10 ».`,
+    r`**Étape 1 — Calculer AB.**
+$AB=\begin{pmatrix}1\times2+2\times(-1)&1\times(-4)+2\times2\\2\times2+4\times(-1)&2\times(-4)+4\times2\end{pmatrix}=\begin{pmatrix}0&0\\0&0\end{pmatrix}$ : A est vraie.
+**Étape 2 — Vérifier B et C.**
+$A$ et $B$ ont des coefficients non nuls ($1$ et $2$ par exemple), donc elles sont non nulles : B est vraie. On vient de trouver deux matrices non nulles dont le produit est nul : C est vraie.
+**Étape 3 — Vérifier D.**
+$BA=\begin{pmatrix}2\times1+(-4)\times2&2\times2+(-4)\times4\\-1\times1+2\times2&-1\times2+2\times4\end{pmatrix}=\begin{pmatrix}-6&-12\\3&6\end{pmatrix}\ne0$, donc D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Repérer ligne et colonne.**
+$(AB)_{21}$ est le produit de la ligne $2$ de $A$, $(3\ ;\ 4)$, par la colonne $1$ de $B$, $\begin{pmatrix}2\\1\end{pmatrix}$.
+**Étape 2 — Calculer.**
+$(AB)_{21}=3\times2+4\times1=6+4=10$, proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est $(AB)_{11}=1\times2+2\times1=4$ ou un mélange des lignes ; la proposition C est $(AB)_{22}=3\times0+4\times1=4$ ; la proposition D est $2\times2$. Seule A donne le bon coefficient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $10$ ».`,
+    r`**Étape 1 — Repérer ligne et colonne.**
+$(CD)_{21}$ est le produit de la ligne $2$ de $C$, $(1\ ;\ 3\ ;\ 2)$, par la colonne $1$ de $D$, $\begin{pmatrix}1\\0\\3\end{pmatrix}$.
+**Étape 2 — Calculer.**
+$(CD)_{21}=1\times1+3\times0+2\times3=1+0+6=7$.
+**Étape 3 — Contrôler.**
+Le produit complet $CD$ vaut $\begin{pmatrix}2&5\\7&1\end{pmatrix}$ : le coefficient $(2,1)$ est bien $7$. On vérifie aussi que $(CD)_{11}=2\times1+(-1)\times0+0\times3=2$.
+
+> **Conclusion.** On obtient $(CD)_{21}=\boxed{7}$.`,
+    r`**Étape 1 — Repérer ligne et colonne.**
+$(AB)_{21}$ est le produit de la ligne $2$ de $A$, $(a\ ;\ 0)$, par la colonne $1$ de $B$, $\begin{pmatrix}2\\1\end{pmatrix}$.
+**Étape 2 — Calculer.**
+$(AB)_{21}=a\times2+0\times1=2a$.
+**Étape 3 — Contrôler.**
+Pour $a=3$, on obtient $6$. En effet $A=\begin{pmatrix}1&1\\3&0\end{pmatrix}$ et $B=\begin{pmatrix}2&0\\1&1\end{pmatrix}$ donnent $AB=\begin{pmatrix}3&1\\6&0\end{pmatrix}$, dont le coefficient $(2,1)$ vaut bien $6$.
+
+> **Conclusion.** On obtient $(AB)_{21}=\boxed{2a}$, soit [code]2*a[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+Si $A$ est de taille $n\times p$ et $B$ de taille $p\times q$, $AB$ est de taille $n\times q$ tandis que $BA$ n'est défini que si $q=n$ : les deux produits n'ont pas toujours la même taille, A est vraie. Pour $A$ de taille $n\times p$, $AI_p=A$ et $I_nA=A$, C est vraie.
+**Étape 2 — Vérifier les propositions B et D.**
+$(A+B)^2=A^2+AB+BA+B^2$ : cette expression ne se réduit à $A^2+2AB+B^2$ que si $AB=BA$, ce qui n'est pas vrai en général. B est fausse. La multiplication par un scalaire est distributive et $\lambda(AB)=(\lambda A)B=A(\lambda B)$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Repérer ligne et colonne.**
+$D$ est de taille $3\times2$ et $C$ de taille $2\times3$, donc $DC$ est de taille $3\times3$. Le coefficient $(DC)_{23}$ est le produit de la ligne $2$ de $D$, $(0\ ;\ -1)$, par la colonne $3$ de $C$, $\begin{pmatrix}0\\2\end{pmatrix}$.
+**Étape 2 — Calculer.**
+$(DC)_{23}=0\times0+(-1)\times2=-2$.
+**Étape 3 — Contrôler par le produit complet.**
+$DC=\begin{pmatrix}1\times2+2\times1&1\times(-1)+2\times3&1\times0+2\times2\\0\times2+(-1)\times1&0\times(-1)+(-1)\times3&0\times0+(-1)\times2\\3\times2+1\times1&3\times(-1)+1\times3&3\times0+1\times2\end{pmatrix}=\begin{pmatrix}4&5&4\\-1&-3&-2\\7&0&2\end{pmatrix}$. Le coefficient $(2,3)$ est bien $-2$.
+
+> **Conclusion.** On obtient $(DC)_{23}=\boxed{-2}$.`,
+    r`**Étape 1 — Calculer AB.**
+$AB=\begin{pmatrix}1\times0+2\times2&1\times1+2\times(-1)\\3\times0+4\times2&3\times1+4\times(-1)\end{pmatrix}=\begin{pmatrix}4&-1\\8&-1\end{pmatrix}$.
+**Étape 2 — Calculer BA.**
+$BA=\begin{pmatrix}0\times1+1\times3&0\times2+1\times4\\2\times1+(-1)\times3&2\times2+(-1)\times4\end{pmatrix}=\begin{pmatrix}3&4\\-1&0\end{pmatrix}$.
+**Étape 3 — Additionner et conclure.**
+$AB+BA=\begin{pmatrix}4+3&-1+4\\8-1&-1+0\end{pmatrix}=\begin{pmatrix}7&3\\7&-1\end{pmatrix}$ : le coefficient $(1,1)$ vaut $7$, proposition C. Les propositions A, B et D correspondent à d'autres coefficients ou à un oubli de $BA$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $7$ ».`,
+    r`**Étape 1 — Calculer AB.**
+$AB=\begin{pmatrix}1\times1+1\times1&1\times0+1\times1\\0\times1+1\times1&0\times0+1\times1\end{pmatrix}=\begin{pmatrix}2&1\\1&1\end{pmatrix}$.
+**Étape 2 — Calculer BA.**
+$BA=\begin{pmatrix}1\times1+0\times0&1\times1+0\times1\\1\times1+1\times0&1\times1+1\times1\end{pmatrix}=\begin{pmatrix}1&1\\1&2\end{pmatrix}$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$AB-BA=\begin{pmatrix}2-1&1-1\\1-1&1-2\end{pmatrix}=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, proposition B. La proposition A est la matrice nulle (ce qui supposerait $AB=BA$), la proposition C est son opposée et la proposition D est une autre matrice. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ ».`,
+    r`**Étape 1 — Repérer ligne et colonne.**
+$(BA)_{21}$ est le produit de la ligne $2$ de $B$, $(3\ ;\ 1)$, par la colonne $1$ de $A$, $\begin{pmatrix}a\\1\end{pmatrix}$.
+**Étape 2 — Calculer.**
+$(BA)_{21}=3\times a+1\times1=3a+1$.
+**Étape 3 — Contrôler.**
+Pour $a=2$, on obtient $7$. En effet $A=\begin{pmatrix}2&0\\1&2\end{pmatrix}$ et $B=\begin{pmatrix}1&1\\3&1\end{pmatrix}$ donnent $BA=\begin{pmatrix}3&2\\7&2\end{pmatrix}$, dont le coefficient $(2,1)$ vaut bien $7$.
+
+> **Conclusion.** On obtient $(BA)_{21}=\boxed{3a+1}$, soit [code]3*a+1[/code].`,
+  ],
+  "exp-matrices-methodes-s1": [
+    r`**Étape 1 — Calculer les premières puissances.**
+$A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, $A^2=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ et $A^3=\begin{pmatrix}1&3\\0&1\end{pmatrix}$.
+**Étape 2 — Conjecturer puis démontrer par récurrence.**
+On conjecture $A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$ pour tout $n\ge0$. Initialisation : $A^0=I_2$ convient. Hérédité : si $A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$, alors $A^{n+1}=A^nA=\begin{pmatrix}1&n\\0&1\end{pmatrix}\begin{pmatrix}1&1\\0&1\end{pmatrix}=\begin{pmatrix}1&n+1\\0&1\end{pmatrix}$.
+**Étape 3 — Écarter les distracteurs.**
+Pour $n=2$, la proposition B donne $\begin{pmatrix}1&0\\2&1\end{pmatrix}$, la C donne $\begin{pmatrix}2&1\\0&2\end{pmatrix}$ et la D donne $\begin{pmatrix}1&2\\0&2\end{pmatrix}$, toutes différentes de $A^2$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\begin{pmatrix}1&n\\0&1\end{pmatrix}$ ».`,
+    r`**Étape 1 — Calculer B^2 puis B^4.**
+$B=\begin{pmatrix}2&0\\0&3\end{pmatrix}$, donc $B^2=\begin{pmatrix}4&0\\0&9\end{pmatrix}$ et $B^4=(B^2)^2=\begin{pmatrix}16&0\\0&81\end{pmatrix}$.
+**Étape 2 — Lire le coefficient demandé.**
+Le coefficient situé ligne $2$, colonne $2$ vaut $81$.
+**Étape 3 — Contrôler par la règle des matrices diagonales.**
+Pour une matrice diagonale, on élève chaque coefficient diagonal à la puissance $4$ : $2^4=16$ et $3^4=81$. On retrouve bien le résultat, et la matrice $B^4$ est encore diagonale.
+
+> **Conclusion.** On obtient $(B^4)_{22}=\boxed{81}$.`,
+    r`**Étape 1 — Calculer C^2.**
+$C=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, donc $C^2=\begin{pmatrix}1&4\\0&1\end{pmatrix}$.
+**Étape 2 — Reconnaître la formule du binôme.**
+On écrit $C=I_2+N$ avec $N=\begin{pmatrix}0&2\\0&0\end{pmatrix}$. Comme $N^2=0$, la formule du binôme donne $C^n=I_2+nN=\begin{pmatrix}1&2n\\0&1\end{pmatrix}$.
+**Étape 3 — Appliquer à n = 5.**
+$(C^5)_{12}=2\times5=10$.
+**Étape 4 — Contrôler par récurrence.**
+Si $C^n=\begin{pmatrix}1&2n\\0&1\end{pmatrix}$, alors $C^{n+1}=\begin{pmatrix}1&2n\\0&1\end{pmatrix}\begin{pmatrix}1&2\\0&1\end{pmatrix}=\begin{pmatrix}1&2n+2\\0&1\end{pmatrix}$. Pour $n=5$, on obtient bien $10$.
+
+> **Conclusion.** On obtient $(C^5)_{12}=\boxed{10}$, donc la réponse est « 10 ».`,
+    r`**Étape 1 — Identifier une matrice diagonale.**
+$D=\begin{pmatrix}1&0\\0&2\end{pmatrix}$ est diagonale, donc $D^n=\begin{pmatrix}1^n&0\\0&2^n\end{pmatrix}=\begin{pmatrix}1&0\\0&2^n\end{pmatrix}$.
+**Étape 2 — Lire le coefficient demandé.**
+Le coefficient ligne $2$, colonne $2$ vaut $2^n$.
+**Étape 3 — Contrôler sur les premiers entiers.**
+Pour $n=1$, on retrouve $D_{22}=2$ ; pour $n=3$, $D^3=\begin{pmatrix}1&0\\0&8\end{pmatrix}$ et $2^3=8$. La formule vaut aussi pour $n=0$ car $2^0=1$ et $D^0=I_2$.
+
+> **Conclusion.** On obtient $(D^n)_{22}=\boxed{2^n}$, soit [code]2^n[/code].`,
+    r`**Étape 1 — Décomposer A en I_3 + N.**
+$A=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}=I_3+N$ avec $N=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$. On calcule $N^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}$ et $N^3=0$.
+**Étape 2 — Appliquer le binôme de Newton.**
+Comme $I_3$ et $N$ commutent, $A^n=I_3+nN+\binom{n}{2}N^2$. Le coefficient $(A^n)_{13}$ ne reçoit de contribution que du terme $\binom{n}{2}N^2$, donc $(A^n)_{13}=\binom{n}{2}=\dfrac{n(n-1)}{2}$.
+**Étape 3 — Écarter les distracteurs.**
+Pour $n=2$, $A^2=\begin{pmatrix}1&2&1\\0&1&2\\0&0&1\end{pmatrix}$, donc $(A^2)_{13}=1$. La proposition A donne $4$, la B donne $3$, la D donne $2$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{n(n-1)}{2}$ ».`,
+    r`**Étape 1 — Écrire A comme binôme.**
+$A=\begin{pmatrix}1&3\\0&1\end{pmatrix}=I_2+N$ avec $N=\begin{pmatrix}0&3\\0&0\end{pmatrix}$. Comme $N^2=0$, $A^n=I_2+nN=\begin{pmatrix}1&3n\\0&1\end{pmatrix}$.
+**Étape 2 — Appliquer à n = 6.**
+$(A^6)_{12}=3\times6=18$.
+**Étape 3 — Contrôler par récurrence.**
+Pour $n=1$, $A=\begin{pmatrix}1&3\\0&1\end{pmatrix}$. Si $A^n=\begin{pmatrix}1&3n\\0&1\end{pmatrix}$, alors $A^{n+1}=\begin{pmatrix}1&3n\\0&1\end{pmatrix}\begin{pmatrix}1&3\\0&1\end{pmatrix}=\begin{pmatrix}1&3(n+1)\\0&1\end{pmatrix}$. Pour $n=6$, on obtient bien $18$.
+
+> **Conclusion.** On obtient $(A^6)_{12}=\boxed{18}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Si $A=\alpha I+N$, alors $\alpha I$ et $N$ commutent et la formule du binôme s'applique : $A^n=\sum_{k=0}^{n}\binom{n}{k}\alpha^{n-k}N^k$. La proposition A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Si $N^r=0$, alors $N^k=0$ pour tout $k\ge r$, donc seuls les termes $k<r$ restent non nuls : B est vraie. Si $A=PDP^{-1}$ avec $D$ diagonale, alors $A^n=PD^nP^{-1}$ et non $P^nD^nP^{-n}$ : C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Par convention, $A^0=I$ pour toute matrice carrée $A$, donc D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer P^{-1}.**
+$P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ a pour déterminant $1$, donc $P^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$.
+**Étape 2 — Calculer A^n = P D^n P^{-1}.**
+$D^n=\begin{pmatrix}2^n&0\\0&5^n\end{pmatrix}$, donc $PD^n=\begin{pmatrix}2^n&5^n\\0&5^n\end{pmatrix}$, puis $A^n=\begin{pmatrix}2^n&5^n\\0&5^n\end{pmatrix}\begin{pmatrix}1&-1\\0&1\end{pmatrix}=\begin{pmatrix}2^n&5^n-2^n\\0&5^n\end{pmatrix}$.
+**Étape 3 — Lire le coefficient.**
+$(A^n)_{12}=5^n-2^n$.
+**Étape 4 — Contrôler pour n = 1.**
+On trouve $5-2=3$, et $A=PDP^{-1}=\begin{pmatrix}2&3\\0&5\end{pmatrix}$ a bien pour coefficient $(1,2)$ la valeur $3$.
+
+> **Conclusion.** On obtient $(A^n)_{12}=\boxed{5^n-2^n}$, soit [code]5^n-2^n[/code].`,
+    r`**Étape 1 — Calculer A^2.**
+$A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$, donc $A^2=\begin{pmatrix}1&4\\0&1\end{pmatrix}$.
+**Étape 2 — Conjecturer et démontrer.**
+On conjecture $A^n=\begin{pmatrix}1&2n\\0&1\end{pmatrix}$ pour tout $n\ge0$. Initialisation : $A^0=I_2$ convient. Hérédité : $A^{n+1}=\begin{pmatrix}1&2n\\0&1\end{pmatrix}\begin{pmatrix}1&2\\0&1\end{pmatrix}=\begin{pmatrix}1&2n+2\\0&1\end{pmatrix}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A confond $2n$ et $2^n$. La proposition C donne $(2,2)$ égal à $2n$ au lieu de $1$. La proposition D donne $(1,1)$ égal à $n$ au lieu de $1$ dès que $n\ge2$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\begin{pmatrix}1&2n\\0&1\end{pmatrix}$ ».`,
+    r`**Étape 1 — Décomposer A en I_3 + N.**
+$A=\begin{pmatrix}1&1&0\\0&1&1\\0&0&1\end{pmatrix}=I_3+N$ avec $N=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$. On calcule $N^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}$ et $N^3=0$.
+**Étape 2 — Appliquer le binôme de Newton.**
+$A^4=I_3+4N+\binom{4}{2}N^2=I_3+4N+6N^2$.
+**Étape 3 — Lire le coefficient.**
+Seul le terme $6N^2$ possède un coefficient non nul en position $(1,3)$, donc $(A^4)_{13}=6$.
+**Étape 4 — Contrôler.**
+$A^2=\begin{pmatrix}1&2&1\\0&1&2\\0&0&1\end{pmatrix}$, $A^3=\begin{pmatrix}1&3&3\\0&1&3\\0&0&1\end{pmatrix}$ et $A^4=\begin{pmatrix}1&4&6\\0&1&4\\0&0&1\end{pmatrix}$ : on retrouve bien $6$.
+
+> **Conclusion.** On obtient $(A^4)_{13}=\boxed{6}$.`,
+    r`**Étape 1 — Calculer A^2 directement.**
+$A=\begin{pmatrix}-1&2\\-4&5\end{pmatrix}$, donc $A^2=\begin{pmatrix}(-1)^2+2\times(-4)&(-1)\times2+2\times5\\(-4)\times(-1)+5\times(-4)&(-4)\times2+5\times5\end{pmatrix}=\begin{pmatrix}-7&8\\-16&17\end{pmatrix}$.
+**Étape 2 — Lire le coefficient.**
+$(A^2)_{12}=8$.
+**Étape 3 — Contrôler par la diagonalisation.**
+Avec $A=PDP^{-1}$, $D=\begin{pmatrix}1&0\\0&3\end{pmatrix}$ et $P=\begin{pmatrix}1&1\\1&2\end{pmatrix}$, on obtient $A^n=\begin{pmatrix}2-3^n&3^n-1\\2-2\times3^n&2\times3^n-1\end{pmatrix}$, d'où $(A^2)_{12}=3^2-1=8$.
+
+> **Conclusion.** On obtient $(A^2)_{12}=\boxed{8}$, donc la réponse est « 8 ».`,
+    r`**Étape 1 — Calculer P^{-1}.**
+$P=\begin{pmatrix}1&1\\1&2\end{pmatrix}$ a pour déterminant $1\times2-1\times1=1$, donc $P^{-1}=\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$.
+**Étape 2 — Calculer A^n = P D^n P^{-1}.**
+$D^n=\begin{pmatrix}1&0\\0&3^n\end{pmatrix}$, donc $PD^n=\begin{pmatrix}1&3^n\\1&2\times3^n\end{pmatrix}$ et $A^n=\begin{pmatrix}1&3^n\\1&2\times3^n\end{pmatrix}\begin{pmatrix}2&-1\\-1&1\end{pmatrix}=\begin{pmatrix}2-3^n&3^n-1\\2-2\times3^n&2\times3^n-1\end{pmatrix}$.
+**Étape 3 — Lire le coefficient.**
+$(A^n)_{12}=3^n-1$.
+**Étape 4 — Contrôler pour n = 1.**
+On trouve $3-1=2$, et le coefficient $(1,2)$ de $A$ vaut bien $2$.
+
+> **Conclusion.** On obtient $(A^n)_{12}=\boxed{3^n-1}$, soit [code]3^n-1[/code].`,
+    r`**Étape 1 — Calculer M^n.**
+$M=\begin{pmatrix}1&1\\0&1\end{pmatrix}=I_2+N$ avec $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ et $N^2=0$, donc $M^n=I_2+nN=\begin{pmatrix}1&n\\0&1\end{pmatrix}$.
+**Étape 2 — Calculer M^{-n}.**
+$M$ est inversible car son déterminant vaut $1$, et $M^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}=I_2-N$. Donc $M^{-n}=(M^{-1})^n=I_2-nN=\begin{pmatrix}1&-n\\0&1\end{pmatrix}$.
+**Étape 3 — Additionner et écarter les distracteurs.**
+$M^n+M^{-n}=\begin{pmatrix}2&0\\0&2\end{pmatrix}=2I_2$ : proposition A. Les propositions C et D oublient que les termes en $n$ s'annulent, et la proposition B est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2I_2$ ».`,
+    r`**Étape 1 — Décomposer A.**
+$A=\begin{pmatrix}3&1\\0&3\end{pmatrix}=3I_2+N$ avec $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ et $N^2=0$.
+**Étape 2 — Appliquer le binôme de Newton.**
+Comme $3I_2$ et $N$ commutent, $A^n=3^nI_2+n\,3^{n-1}N=\begin{pmatrix}3^n&n\,3^{n-1}\\0&3^n\end{pmatrix}$.
+**Étape 3 — Appliquer à n = 3.**
+$(A^3)_{12}=3\times3^2=27$.
+**Étape 4 — Contrôler.**
+$A^2=\begin{pmatrix}9&6\\0&9\end{pmatrix}$ et $A^3=A^2A=\begin{pmatrix}27&27\\0&27\end{pmatrix}$ : on retrouve bien $(A^3)_{12}=27$.
+
+> **Conclusion.** On obtient $(A^3)_{12}=\boxed{27}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Si $A=PDP^{-1}$, alors $A^n=PD^nP^{-1}$ car les $P^{-1}P$ intermédiaires se simplifient : A est vraie. Pour $A=\begin{pmatrix}2&1\\0&2\end{pmatrix}=2I_2+N$ avec $N^2=0$, le binôme donne $A^n=2^nI_2+n\,2^{n-1}N=\begin{pmatrix}2^n&n\,2^{n-1}\\0&2^n\end{pmatrix}$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+$(AB)^2=ABAB$ n'est égal à $A^2B^2$ que si $AB=BA$ : C est fausse en général. Si $A^2=I_2$, alors $A^{2k}=(A^2)^k=I_2$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Décomposer A.**
+$A=\begin{pmatrix}2&1\\0&2\end{pmatrix}=2I_2+N$ avec $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ et $N^2=0$.
+**Étape 2 — Appliquer le binôme de Newton.**
+Comme $2I_2$ et $N$ commutent, $A^n=(2I_2)^n+n(2I_2)^{n-1}N=2^nI_2+n\,2^{n-1}N=\begin{pmatrix}2^n&n\,2^{n-1}\\0&2^n\end{pmatrix}$ pour $n\ge1$.
+**Étape 3 — Lire le coefficient.**
+$(A^n)_{12}=n\,2^{n-1}$.
+**Étape 4 — Contrôler.**
+Pour $n=1$ : $1\times2^0=1$, ce qui est le coefficient $(1,2)$ de $A$. Pour $n=3$ : $3\times2^2=12$ et $A^3=\begin{pmatrix}8&12\\0&8\end{pmatrix}$.
+
+> **Conclusion.** On obtient $(A^n)_{12}=\boxed{n\,2^{n-1}}$, soit [code]n*2^(n-1)[/code].`,
+    r`**Étape 1 — Écrire A = 2I_3 + N.**
+$A=\begin{pmatrix}2&1&0\\0&2&1\\0&0&2\end{pmatrix}=2I_3+N$ avec $N=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$, $N^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix}$ et $N^3=0$.
+**Étape 2 — Développer par le binôme.**
+$A^n=2^nI_3+n\,2^{n-1}N+\binom{n}{2}2^{n-2}N^2$, donc $(A^n)_{13}=\binom{n}{2}2^{n-2}=\dfrac{n(n-1)}{2}2^{n-2}$.
+**Étape 3 — Écarter les distracteurs.**
+Pour $n=2$, $A^2=\begin{pmatrix}4&4&1\\0&4&4\\0&0&4\end{pmatrix}$, donc $(A^2)_{13}=1$. La proposition A donne $2$, la B donne $4$, la D donne $\frac{1}{2}$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{n(n-1)}{2}2^{n-2}$ ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Si $N^r=0$, alors $N^k=0$ pour $k\ge r$. Dans $A^n=(I+N)^n=\sum_{k=0}^{n}\binom{n}{k}N^k$, seuls les termes $k\le r-1$ subsistent : A est vraie. Pour $D$ diagonale, $D^n$ s'obtient en élevant chaque coefficient diagonal à la puissance $n$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Pour $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, on a $A^n=\begin{pmatrix}1&n\\0&1\end{pmatrix}$ : initialisation $A^0=I_2$, hérédité $A^{n+1}=A^nA=\begin{pmatrix}1&n+1\\0&1\end{pmatrix}$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La matrice nulle vérifie $0^n=0$, or elle n'est pas inversible : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Exprimer chaque terme de la somme.**
+$A=I_2+N$ avec $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ et $N^2=0$, donc $A^k=I_2+kN=\begin{pmatrix}1&k\\0&1\end{pmatrix}$ pour tout $k\ge0$.
+**Étape 2 — Sommer.**
+$S_n=\sum_{k=0}^{n-1}A^k=\sum_{k=0}^{n-1}(I_2+kN)=nI_2+\left(\sum_{k=0}^{n-1}k\right)N=nI_2+\dfrac{n(n-1)}{2}N=\begin{pmatrix}n&\frac{n(n-1)}{2}\\0&n\end{pmatrix}$.
+**Étape 3 — Écarter les distracteurs.**
+Pour $n=2$, $S_2=I_2+A=\begin{pmatrix}2&1\\0&2\end{pmatrix}$. La proposition A donne $(1,2)=3$, la B donne $4$ et la C donne un coefficient $(2,2)$ égal à $1$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\begin{pmatrix}n&\frac{n(n-1)}{2}\\0&n\end{pmatrix}$ ».`,
+    r`**Étape 1 — Préparer la diagonalisation.**
+$P=\begin{pmatrix}1&1\\2&1\end{pmatrix}$ a pour déterminant $1-2=-1$, donc $P^{-1}=\begin{pmatrix}-1&1\\2&-1\end{pmatrix}$. On vérifie $PDP^{-1}=\begin{pmatrix}1&2\\2&2\end{pmatrix}\begin{pmatrix}-1&1\\2&-1\end{pmatrix}=\begin{pmatrix}3&-1\\2&0\end{pmatrix}=A$.
+**Étape 2 — Calculer A^{10}.**
+$A^{10}=PD^{10}P^{-1}$ avec $D^{10}=\begin{pmatrix}1&0\\0&2^{10}\end{pmatrix}$, donc $PD^{10}=\begin{pmatrix}1&2^{10}\\2&2^{10}\end{pmatrix}$ et $A^{10}=\begin{pmatrix}1&1024\\2&1024\end{pmatrix}\begin{pmatrix}-1&1\\2&-1\end{pmatrix}=\begin{pmatrix}2047&-1023\\2046&-1022\end{pmatrix}$.
+**Étape 3 — Lire le coefficient.**
+$(A^{10})_{11}=2^{11}-1=2048-1=2047$.
+**Étape 4 — Contrôler.**
+Sur la première ligne : $1\times(-1)+1024\times2=2047$. Pour $n=1$, la formule $2^{n+1}-1$ redonne bien $3=A_{11}$.
+
+> **Conclusion.** On obtient $(A^{10})_{11}=\boxed{2047}$.`,
+  ],
+  "exp-matrices-methodes-s2": [
+    r`**Étape 1 — Calculer le déterminant.**
+Pour $A=\begin{pmatrix}2&1\\5&3\end{pmatrix}$, $\det(A)=2\times3-1\times5=6-5=1$.
+**Étape 2 — Appliquer la formule de l'inverse.**
+Comme $\det(A)\ne0$, $A$ est inversible et $A^{-1}=\dfrac{1}{1}\begin{pmatrix}3&-1\\-5&2\end{pmatrix}=\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$ : proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B n'échange pas $a$ et $d$ ; la proposition C échange les coefficients $-1$ et $-5$ ; la proposition D est l'opposée de $A^{-1}$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\begin{pmatrix}3&-1\\-5&2\end{pmatrix}$ ».`,
+    r`**Étape 1 — Identifier les coefficients.**
+Pour $A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$, on a $a=4$, $b=1$, $c=2$ et $d=3$.
+**Étape 2 — Calculer le déterminant.**
+$\det(A)=ad-bc=4\times3-1\times2=12-2=10$.
+**Étape 3 — Contrôler.**
+Le déterminant est non nul, donc $A$ est inversible. La formule donne $A^{-1}=\dfrac{1}{10}\begin{pmatrix}3&-1\\-2&4\end{pmatrix}$, et le produit $AA^{-1}$ redonne bien $I_2$.
+
+> **Conclusion.** On obtient $\det(A)=\boxed{10}$.`,
+    r`**Étape 1 — Reconnaître une matrice diagonale.**
+$A=\begin{pmatrix}2&0\\0&5\end{pmatrix}$ est diagonale et ses coefficients diagonaux $2$ et $5$ sont non nuls, donc $A$ est inversible avec $\det(A)=2\times5=10$.
+**Étape 2 — Calculer A^{-1}.**
+En inversant chaque coefficient diagonal : $A^{-1}=\begin{pmatrix}\frac{1}{2}&0\\0&\frac{1}{5}\end{pmatrix}$.
+**Étape 3 — Lire le coefficient demandé.**
+$(A^{-1})_{22}=\frac{1}{5}=0{,}2$.
+**Étape 4 — Contrôler.**
+$AA^{-1}=\begin{pmatrix}2\times\frac{1}{2}&0\\0&5\times\frac{1}{5}\end{pmatrix}=I_2$, ce qui confirme le résultat.
+
+> **Conclusion.** On obtient $(A^{-1})_{22}=\boxed{0.2}$, donc la réponse est « 0.2 ».`,
+    r`**Étape 1 — Calculer le déterminant.**
+Pour $A=\begin{pmatrix}a&1\\0&1\end{pmatrix}$, $\det(A)=a\times1-1\times0=a$. Comme $a\ne0$, $A$ est inversible.
+**Étape 2 — Appliquer la formule.**
+$A^{-1}=\dfrac{1}{a}\begin{pmatrix}1&-1\\0&a\end{pmatrix}=\begin{pmatrix}\frac{1}{a}&-\frac{1}{a}\\0&1\end{pmatrix}$.
+**Étape 3 — Lire le coefficient.**
+$(A^{-1})_{11}=\frac{1}{a}$.
+**Étape 4 — Contrôler.**
+Le produit $AA^{-1}$ a pour coefficient $(1,1)$ : $a\times\frac{1}{a}+1\times0=1$, et pour coefficient $(1,2)$ : $a\times\left(-\frac{1}{a}\right)+1\times1=0$. Pour $a=2$, on retrouve $\frac{1}{2}$.
+
+> **Conclusion.** On obtient $(A^{-1})_{11}=\boxed{\dfrac{1}{a}}$, soit [code]1/a[/code].`,
+    r`**Étape 1 — Écrire le système sous forme matricielle.**
+Le système $2x+y=5$ et $x+3y=5$ s'écrit $AX=B$ avec $A=\begin{pmatrix}2&1\\1&3\end{pmatrix}$ et $B=\begin{pmatrix}5\\5\end{pmatrix}$.
+**Étape 2 — Calculer A^{-1}.**
+$\det(A)=2\times3-1\times1=5$, donc $A^{-1}=\dfrac{1}{5}\begin{pmatrix}3&-1\\-1&2\end{pmatrix}$.
+**Étape 3 — Résoudre et écarter les distracteurs.**
+$X=A^{-1}B=\dfrac{1}{5}\begin{pmatrix}3&-1\\-1&2\end{pmatrix}\begin{pmatrix}5\\5\end{pmatrix}=\dfrac{1}{5}\begin{pmatrix}10\\5\end{pmatrix}=\begin{pmatrix}2\\1\end{pmatrix}$ : proposition C. Les autres couples ne vérifient pas les deux équations.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(2\ ;\ 1)$ ».`,
+    r`**Étape 1 — Calculer le déterminant.**
+Pour $A=\begin{pmatrix}2&3\\1&2\end{pmatrix}$, $\det(A)=2\times2-3\times1=4-3=1$.
+**Étape 2 — Calculer A^{-1}.**
+$A^{-1}=\dfrac{1}{1}\begin{pmatrix}2&-3\\-1&2\end{pmatrix}=\begin{pmatrix}2&-3\\-1&2\end{pmatrix}$.
+**Étape 3 — Lire le coefficient.**
+$(A^{-1})_{12}=-3$.
+**Étape 4 — Contrôler.**
+$(AA^{-1})_{12}=2\times(-3)+3\times2=0$ et $(A^{-1}A)_{11}=2\times2+(-3)\times1=4-3=1$ : les produits valent bien $I_2$.
+
+> **Conclusion.** On obtient $(A^{-1})_{12}=\boxed{-3}$.`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+Pour $A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ de déterminant $ad-bc\ne0$, la formule $A^{-1}=\dfrac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$ est exacte : A est vraie. En prenant le déterminant de $AA^{-1}=I_2$, on obtient $\det(A)\det(A^{-1})=1$, donc $\det(A^{-1})=\frac{1}{\det(A)}$ : C est vraie.
+**Étape 2 — Vérifier les propositions B et D.**
+L'égalité correcte est $(AB)^{-1}=B^{-1}A^{-1}$, et non $A^{-1}B^{-1}$ : B est fausse. Le déterminant n'est pas additif ; par exemple $\det(I_2+I_2)=\det(2I_2)=4$ alors que $\det(I_2)+\det(I_2)=2$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition C est vraie ; la proposition B est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Calculer le déterminant.**
+Pour $A=\begin{pmatrix}a&2\\0&3\end{pmatrix}$ avec $a\ne0$, $\det(A)=a\times3-2\times0=3a\ne0$, donc $A$ est inversible.
+**Étape 2 — Appliquer la formule de l'inverse.**
+$A^{-1}=\dfrac{1}{3a}\begin{pmatrix}3&-2\\0&a\end{pmatrix}=\begin{pmatrix}\frac{1}{a}&-\frac{2}{3a}\\0&\frac{1}{3}\end{pmatrix}$.
+**Étape 3 — Lire le coefficient.**
+$(A^{-1})_{12}=-\dfrac{2}{3a}$.
+**Étape 4 — Contrôler.**
+$(AA^{-1})_{12}=a\times\left(-\frac{2}{3a}\right)+2\times\frac{1}{3}=-\frac{2}{3}+\frac{2}{3}=0$. Pour $a=2$, on obtient $-\frac{2}{6}=-\frac{1}{3}$.
+
+> **Conclusion.** On obtient $(A^{-1})_{12}=\boxed{-\dfrac{2}{3a}}$, soit [code]-2/(3*a)[/code].`,
+    r`**Étape 1 — Calculer le déterminant de la matrice des coefficients.**
+Le système $x+2y=3$ et $2x+4y=7$ a pour matrice $A=\begin{pmatrix}1&2\\2&4\end{pmatrix}$, de déterminant $1\times4-2\times2=0$.
+**Étape 2 — Interpréter.**
+Comme $\det(A)=0$, $A$ n'est pas inversible : le système n'a soit aucune solution, soit une infinité de solutions.
+**Étape 3 — Trancher par combinaison.**
+En multipliant la première équation par $2$, on obtient $2x+4y=6$, ce qui contredit la seconde $2x+4y=7$. Le système n'a donc aucune solution : proposition B. Les propositions A et D sont exclues par $\det(A)=0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « aucune solution ».`,
+    r`**Étape 1 — Calculer le déterminant.**
+Pour $A=\begin{pmatrix}3&1\\2&1\end{pmatrix}$, $\det(A)=3\times1-1\times2=3-2=1$.
+**Étape 2 — Calculer A^{-1}.**
+$A^{-1}=\dfrac{1}{1}\begin{pmatrix}1&-1\\-2&3\end{pmatrix}=\begin{pmatrix}1&-1\\-2&3\end{pmatrix}$.
+**Étape 3 — Lire le coefficient demandé.**
+Le coefficient ligne $2$, colonne $1$ vaut $(A^{-1})_{21}=-2$.
+**Étape 4 — Contrôler.**
+$(AA^{-1})_{21}=2\times1+1\times(-2)=0$ et $(AA^{-1})_{22}=2\times(-1)+1\times3=1$ : la deuxième ligne du produit vaut bien $(0\ ;\ 1)$.
+
+> **Conclusion.** On obtient $(A^{-1})_{21}=\boxed{-2}$.`,
+    r`**Étape 1 — Calculer le déterminant.**
+Pour $A=\begin{pmatrix}4&1\\2&1\end{pmatrix}$, $\det(A)=4\times1-1\times2=2\ne0$ : $A$ est inversible.
+**Étape 2 — Appliquer la formule.**
+$A^{-1}=\dfrac{1}{2}\begin{pmatrix}1&-1\\-2&4\end{pmatrix}=\begin{pmatrix}0{,}5&-0{,}5\\-1&2\end{pmatrix}$.
+**Étape 3 — Lire le coefficient.**
+$(A^{-1})_{11}=0{,}5$.
+**Étape 4 — Contrôler.**
+$4\times0{,}5+1\times(-1)=2-1=1$ et $2\times0{,}5+1\times(-1)=0$ : les produits redonnent bien la première colonne de $I_2$.
+
+> **Conclusion.** On obtient $(A^{-1})_{11}=\boxed{0.5}$, donc la réponse est « 0.5 ».`,
+    r`**Étape 1 — Calculer le déterminant.**
+Pour $A=\begin{pmatrix}a&1\\2&3\end{pmatrix}$, $\det(A)=3a-2$. La matrice est inversible si et seulement si $a\ne\frac{2}{3}$.
+**Étape 2 — Appliquer la formule.**
+$A^{-1}=\dfrac{1}{3a-2}\begin{pmatrix}3&-1\\-2&a\end{pmatrix}=\begin{pmatrix}\frac{3}{3a-2}&-\frac{1}{3a-2}\\-\frac{2}{3a-2}&\frac{a}{3a-2}\end{pmatrix}$.
+**Étape 3 — Lire le coefficient.**
+$(A^{-1})_{11}=\dfrac{3}{3a-2}$.
+**Étape 4 — Contrôler.**
+$(AA^{-1})_{11}=a\times\frac{3}{3a-2}+1\times\left(-\frac{2}{3a-2}\right)=\frac{3a-2}{3a-2}=1$. Pour $a=1$, on obtient $\frac{3}{1}=3$.
+
+> **Conclusion.** On obtient $(A^{-1})_{11}=\boxed{\dfrac{3}{3a-2}}$, soit [code]3/(3*a-2)[/code].`,
+    r`**Étape 1 — Calculer AB.**
+$AB=\begin{pmatrix}1&1\\0&1\end{pmatrix}\begin{pmatrix}1&0\\1&1\end{pmatrix}=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, de déterminant $2\times1-1\times1=1$.
+**Étape 2 — Inverser AB.**
+$(AB)^{-1}=\dfrac{1}{1}\begin{pmatrix}1&-1\\-1&2\end{pmatrix}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$ : proposition C.
+**Étape 3 — Retrouver par l'ordre correct et écarter les distracteurs.**
+$(AB)^{-1}=B^{-1}A^{-1}=\begin{pmatrix}1&0\\-1&1\end{pmatrix}\begin{pmatrix}1&-1\\0&1\end{pmatrix}=\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$. La proposition A est $A^{-1}B^{-1}$, ordre incorrect ; B est $AB$ et D est $BA$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$ ».`,
+    r`**Étape 1 — Calculer le déterminant.**
+Pour $A=\begin{pmatrix}5&2\\3&1\end{pmatrix}$, $\det(A)=5\times1-2\times3=5-6=-1\ne0$, donc $A$ est inversible.
+**Étape 2 — Appliquer la formule.**
+$A^{-1}=\dfrac{1}{-1}\begin{pmatrix}1&-2\\-3&5\end{pmatrix}=\begin{pmatrix}-1&2\\3&-5\end{pmatrix}$.
+**Étape 3 — Lire le coefficient.**
+$(A^{-1})_{22}=-5$.
+**Étape 4 — Contrôler.**
+$(AA^{-1})_{11}=5\times(-1)+2\times3=1$ et $(AA^{-1})_{12}=5\times2+2\times(-5)=0$ : la première ligne du produit vaut bien $(1\ ;\ 0)$.
+
+> **Conclusion.** On obtient $(A^{-1})_{22}=\boxed{-5}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Si $ad-bc=0$, la matrice $A$ n'est pas inversible : le système $AX=B$ n'a soit aucune solution, soit une infinité de solutions (droites parallèles distinctes ou confondues) : A est vraie. Si $A$ est inversible, en multipliant $AX=B$ par $A^{-1}$ à gauche, on obtient l'unique solution $X=A^{-1}B$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour $A$ et $B$ inversibles, $(AB)^{-1}=B^{-1}A^{-1}$ : C est vraie. La formule correcte échange $a$ et $d$ et change les signes de $b$ et $c$, donc $A^{-1}\ne\frac{1}{\det(A)}A$ en général : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer le déterminant.**
+Pour $A=\begin{pmatrix}a&1\\1&a\end{pmatrix}$, $\det(A)=a^2-1$. La matrice est inversible si et seulement si $a\ne1$ et $a\ne-1$.
+**Étape 2 — Appliquer la formule.**
+$A^{-1}=\dfrac{1}{a^2-1}\begin{pmatrix}a&-1\\-1&a\end{pmatrix}$.
+**Étape 3 — Lire le coefficient.**
+$(A^{-1})_{11}=\dfrac{a}{a^2-1}$.
+**Étape 4 — Contrôler.**
+$(AA^{-1})_{11}=a\times\frac{a}{a^2-1}+1\times\left(-\frac{1}{a^2-1}\right)=\frac{a^2-1}{a^2-1}=1$. Pour $a=2$, on obtient $\frac{2}{3}$.
+
+> **Conclusion.** On obtient $(A^{-1})_{11}=\boxed{\dfrac{a}{a^2-1}}$, soit [code]a/(a^2-1)[/code].`,
+    r`**Étape 1 — Écrire la matrice du système.**
+Le système $mx+y=1$ et $x+my=2$ a pour matrice $A=\begin{pmatrix}m&1\\1&m\end{pmatrix}$.
+**Étape 2 — Calculer le déterminant.**
+$\det(A)=m\times m-1\times1=m^2-1=(m-1)(m+1)$.
+**Étape 3 — Conclure et écarter les distracteurs.**
+Le système admet une unique solution si et seulement si $A$ est inversible, c'est-à-dire $\det(A)\ne0$, soit $m\ne1$ et $m\ne-1$ : proposition C. Les propositions A et B n'excluent qu'une seule valeur, la proposition D oublie que $m=1$ et $m=-1$ sont à exclure.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $m\ne1$ et $m\ne-1$ ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Si $\det(A)=0$, le système $AX=B$ n'a jamais une solution unique : il peut avoir une infinité de solutions lorsque les équations sont compatibles, donc A est fausse et B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour $A=\begin{pmatrix}2&4\\1&2\end{pmatrix}$, $\det(A)=2\times2-4\times1=0$ : $A$ n'est pas inversible, C est vraie. Si $A$ et $B$ sont inversibles, $(AB)(B^{-1}A^{-1})=I_2$ et $\det(AB)=\det(A)\det(B)\ne0$, donc $AB$ est inversible : D est vraie.
+
+> **Conclusion.** La proposition B est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition A est fausse.`,
+    r`**Étape 1 — Calculer le déterminant.**
+Le système $x+my=1$ et $mx+y=1$ a pour matrice $A=\begin{pmatrix}1&m\\ m&1\end{pmatrix}$, de déterminant $1-m^2$.
+**Étape 2 — Étudier les cas où le déterminant s'annule.**
+Pour $m=1$, les deux équations sont $x+y=1$ : le système admet une infinité de solutions. Pour $m=-1$, les équations sont $x-y=1$ et $-x+y=1$, soit $x-y=1$ et $x-y=-1$ : elles sont incompatibles, donc aucune solution.
+**Étape 3 — Conclure et écarter les distracteurs.**
+L'infinité de solutions n'arrive que pour $m=1$, proposition D. La proposition A donne le cas incompatible, la B le cas inversible et la C oublie que $m=-1$ ne convient pas.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $m=1$ ».`,
+    r`**Étape 1 — Mettre le problème en équations.**
+Soit $a$ le nombre de produits A et $b$ le nombre de produits B. Les heures utilisées donnent $3a+b=100$ sur la machine M1 et $a+2b=80$ sur la machine M2.
+**Étape 2 — Résoudre par la matrice inverse.**
+La matrice du système est $A=\begin{pmatrix}3&1\\1&2\end{pmatrix}$, de déterminant $3\times2-1\times1=5$, donc $A^{-1}=\dfrac{1}{5}\begin{pmatrix}2&-1\\-1&3\end{pmatrix}$. Ainsi $\begin{pmatrix}a\\ b\end{pmatrix}=A^{-1}\begin{pmatrix}100\\80\end{pmatrix}=\dfrac{1}{5}\begin{pmatrix}200-80\\-100+240\end{pmatrix}=\begin{pmatrix}24\\28\end{pmatrix}$.
+**Étape 3 — Vérifier et conclure.**
+$3\times24+28=100$ et $24+2\times28=80$ : les deux contraintes sont saturées. L'entreprise fabrique $24$ produits A.
+
+> **Conclusion.** On obtient $a=\boxed{24}$.`,
+  ],
+  "exp-matrices-methodes-s3": [
+    r`**Étape 1 — Écrire le système couplé.**
+Avec $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, la relation $U_{n+1}=AU_n$ donne $a_{n+1}=a_n+b_n$ et $b_{n+1}=2b_n$.
+**Étape 2 — Calculer U_1.**
+$U_0=\begin{pmatrix}0\\1\end{pmatrix}$, donc $U_1=\begin{pmatrix}1&1\\0&2\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}0+1\\0+2\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$ : proposition A.
+**Étape 3 — Écarter les distracteurs.**
+Les propositions B, C et D ne vérifient pas $b_1=2b_0=2$ ou $a_1=a_0+b_0=1$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\begin{pmatrix}1\\2\end{pmatrix}$ ».`,
+    r`**Étape 1 — Calculer U_1.**
+$U_1=AU_0=\begin{pmatrix}2&1\\0&1\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}2\times1+1\times1\\0\times1+1\times1\end{pmatrix}=\begin{pmatrix}3\\1\end{pmatrix}$.
+**Étape 2 — Calculer U_2.**
+$U_2=AU_1=\begin{pmatrix}2&1\\0&1\end{pmatrix}\begin{pmatrix}3\\1\end{pmatrix}=\begin{pmatrix}6+1\\1\end{pmatrix}=\begin{pmatrix}7\\1\end{pmatrix}$.
+**Étape 3 — Lire et contrôler.**
+La première coordonnée de $U_2$ vaut $7$. On contrôle avec le système couplé $b_n=1$ et $a_{n+1}=2a_n+1$ : $a_0=1$, $a_1=3$, $a_2=7$.
+
+> **Conclusion.** On obtient $a_2=\boxed{7}$.`,
+    r`**Étape 1 — Écrire les deux récurrences.**
+$U_{n+1}=AU_n$ donne $a_{n+1}=a_n+b_n$ et $b_{n+1}=2b_n$, avec $a_0=0$ et $b_0=1$.
+**Étape 2 — Calculer les premiers termes.**
+$b_n=2^n$, donc $U_1=\begin{pmatrix}1\\2\end{pmatrix}$, $U_2=\begin{pmatrix}1+2\\4\end{pmatrix}=\begin{pmatrix}3\\4\end{pmatrix}$ et $U_3=\begin{pmatrix}3+4\\8\end{pmatrix}=\begin{pmatrix}7\\8\end{pmatrix}$.
+**Étape 3 — Lire la première coordonnée.**
+$a_3=7$, ce qui est cohérent avec la formule $a_n=2^n-1$ : $2^3-1=7$.
+
+> **Conclusion.** On obtient $a_3=\boxed{7}$, donc la réponse est « 7 ».`,
+    r`**Étape 1 — Calculer A^n.**
+$A=\begin{pmatrix}1&1\\0&1\end{pmatrix}=I_2+N$ avec $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ et $N^2=0$, donc $A^n=I_2+nN=\begin{pmatrix}1&n\\0&1\end{pmatrix}$.
+**Étape 2 — Appliquer à U_0.**
+$U_n=A^nU_0=\begin{pmatrix}1&n\\0&1\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}n\\1\end{pmatrix}$.
+**Étape 3 — Lire la première coordonnée.**
+$a_n=n$. Pour $n=1$, on retrouve $U_1=\begin{pmatrix}1\\1\end{pmatrix}$ ; pour $n=2$, $U_2=\begin{pmatrix}2\\1\end{pmatrix}$.
+
+> **Conclusion.** On obtient $a_n=\boxed{n}$, soit [code]n[/code].`,
+    r`**Étape 1 — Calculer A^n.**
+$A=\begin{pmatrix}2&0\\0&3\end{pmatrix}$ est diagonale, donc $A^n=\begin{pmatrix}2^n&0\\0&3^n\end{pmatrix}$.
+**Étape 2 — Calculer U_n.**
+$U_n=A^nU_0=\begin{pmatrix}2^n&0\\0&3^n\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}2^n\\3^n\end{pmatrix}$.
+**Étape 3 — Conclure et écarter les distracteurs.**
+La première coordonnée vaut $a_n=2^n$ : proposition B. La proposition A confond $2^n$ et $2n$, la C donne $n^2$ et la D donne la seconde coordonnée $3^n$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $2^n$ ».`,
+    r`**Étape 1 — Justifier la formule de A^n.**
+Pour $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, on vérifie par récurrence que $A^n=\begin{pmatrix}1&2^n-1\\0&2^n\end{pmatrix}$ : c'est vrai pour $n=0$, et $A^{n+1}=\begin{pmatrix}1&2^n-1\\0&2^n\end{pmatrix}\begin{pmatrix}1&1\\0&2\end{pmatrix}=\begin{pmatrix}1&2^{n+1}-1\\0&2^{n+1}\end{pmatrix}$.
+**Étape 2 — Calculer U_n.**
+$U_n=A^nU_0=\begin{pmatrix}1&2^n-1\\0&2^n\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}2^n-1\\2^n\end{pmatrix}$.
+**Étape 3 — Appliquer à n = 4.**
+$a_4=2^4-1=15$.
+
+> **Conclusion.** On obtient $a_4=\boxed{15}$.`,
+    r`**Étape 1 — Vérifier les propositions A et D.**
+Par récurrence, $U_n=A^nU_0$ pour tout $n\in\mathbb{N}$ : A est vraie. Pour $A=\begin{pmatrix}\alpha&\beta\\ \gamma&\delta\end{pmatrix}$ et $U_n=\begin{pmatrix}a_n\\ b_n\end{pmatrix}$, la relation $U_{n+1}=AU_n$ donne $a_{n+1}=\alpha a_n+\beta b_n$ et $b_{n+1}=\gamma a_n+\delta b_n$ : D est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Pour une matrice ligne $V_n$, $V_{n+1}=V_nA$ conduit par récurrence à $V_n=V_0A^n$ : B est vraie. En revanche, $U_nA$ n'est pas défini en général (matrice $2\times1$ fois matrice $2\times2$) et $A$ se place à gauche : C est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Résoudre la récurrence de b_n.**
+$b_{n+1}=2b_n$ avec $b_0=1$ donne $b_n=2^n$.
+**Étape 2 — Sommer pour a_n.**
+$a_{n+1}-a_n=b_n=2^n$ avec $a_0=0$, donc $a_n=\sum_{k=0}^{n-1}2^k=2^n-1$.
+**Étape 3 — Contrôler.**
+Pour $n=1$ : $a_1=1$ ; pour $n=2$ : $a_2=3$ ; pour $n=3$ : $a_3=7$, ce qui correspond aux calculs directs $U_1=\begin{pmatrix}1\\2\end{pmatrix}$, $U_2=\begin{pmatrix}3\\4\end{pmatrix}$ et $U_3=\begin{pmatrix}7\\8\end{pmatrix}$.
+
+> **Conclusion.** On obtient $a_n=\boxed{2^n-1}$, soit [code]2^n-1[/code].`,
+    r`**Étape 1 — Calculer A^n.**
+$A=\begin{pmatrix}1&2\\0&1\end{pmatrix}=I_2+N$ avec $N=\begin{pmatrix}0&2\\0&0\end{pmatrix}$ et $N^2=0$, donc $A^n=I_2+nN=\begin{pmatrix}1&2n\\0&1\end{pmatrix}$.
+**Étape 2 — Calculer U_n.**
+$U_n=A^nU_0=\begin{pmatrix}1&2n\\0&1\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}2n\\1\end{pmatrix}$.
+**Étape 3 — Écarter les distracteurs.**
+La première coordonnée vaut $a_n=2n$ : proposition C. La proposition A confond $2n$ et $2^n$, la B oublie le facteur $2$ et la D ajoute $1$ à tort.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2n$ ».`,
+    r`**Étape 1 — Calculer A^n.**
+$A=\begin{pmatrix}2&1\\0&2\end{pmatrix}=2I_2+N$ avec $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ et $N^2=0$, donc $A^n=2^nI_2+n\,2^{n-1}N=\begin{pmatrix}2^n&n\,2^{n-1}\\0&2^n\end{pmatrix}$.
+**Étape 2 — Calculer U_n.**
+$U_n=A^nU_0=\begin{pmatrix}2^n&n\,2^{n-1}\\0&2^n\end{pmatrix}\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}n\,2^{n-1}\\2^n\end{pmatrix}$.
+**Étape 3 — Appliquer à n = 4.**
+$a_4=4\times2^3=32$.
+**Étape 4 — Contrôler par itération.**
+$U_1=\begin{pmatrix}1\\2\end{pmatrix}$, $U_2=\begin{pmatrix}4\\4\end{pmatrix}$, $U_3=\begin{pmatrix}12\\8\end{pmatrix}$ et $U_4=\begin{pmatrix}32\\16\end{pmatrix}$ : on retrouve bien $32$.
+
+> **Conclusion.** On obtient $a_4=\boxed{32}$.`,
+    r`**Étape 1 — Calculer A^n.**
+$A=\begin{pmatrix}3&0\\0&1\end{pmatrix}$ est diagonale, donc $A^n=\begin{pmatrix}3^n&0\\0&1\end{pmatrix}$.
+**Étape 2 — Calculer U_n.**
+$U_n=A^nU_0=\begin{pmatrix}3^n&0\\0&1\end{pmatrix}\begin{pmatrix}2\\5\end{pmatrix}=\begin{pmatrix}2\times3^n\\5\end{pmatrix}$.
+**Étape 3 — Appliquer à n = 2.**
+$a_2=2\times3^2=18$.
+**Étape 4 — Contrôler.**
+$U_1=\begin{pmatrix}6\\5\end{pmatrix}$ et $U_2=\begin{pmatrix}18\\5\end{pmatrix}$ : la seconde coordonnée reste égale à $5$ et la première est multipliée par $3$.
+
+> **Conclusion.** On obtient $a_2=\boxed{18}$, donc la réponse est « 18 ».`,
+    r`**Étape 1 — Calculer A^n.**
+$A=\begin{pmatrix}1&2\\0&1\end{pmatrix}=I_2+N$ avec $N^2=0$, donc $A^n=\begin{pmatrix}1&2n\\0&1\end{pmatrix}$.
+**Étape 2 — Calculer U_n.**
+$U_n=A^nU_0=\begin{pmatrix}1&2n\\0&1\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}1+2n\\1\end{pmatrix}$.
+**Étape 3 — Lire et contrôler.**
+La première coordonnée vaut $a_n=2n+1$. Pour $n=0$, on retrouve $a_0=1$ ; pour $n=1$, $a_1=3$, ce qui correspond à $U_1=AU_0=\begin{pmatrix}3\\1\end{pmatrix}$.
+
+> **Conclusion.** On obtient $a_n=\boxed{2n+1}$, soit [code]2*n+1[/code].`,
+    r`**Étape 1 — Calculer A^n.**
+$A=\begin{pmatrix}2&1\\0&2\end{pmatrix}=2I_2+N$ avec $N^2=0$, donc $A^n=\begin{pmatrix}2^n&n\,2^{n-1}\\0&2^n\end{pmatrix}$.
+**Étape 2 — Calculer U_n.**
+$U_n=A^nU_0=\begin{pmatrix}2^n&n\,2^{n-1}\\0&2^n\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}2^n+n\,2^{n-1}\\2^n\end{pmatrix}$. La première coordonnée vaut $a_n=2^n+n\,2^{n-1}$ : proposition D.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+Pour $n=1$, $a_1=2+1=3$ et $U_1=\begin{pmatrix}3\\2\end{pmatrix}$. La proposition A donne $4$ pour $n=1$, la B donne $2+\frac{1}{2}$, la C oublie le terme $2^n$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $2^n+n2^{n-1}$ ».`,
+    r`**Étape 1 — Écrire le système couplé.**
+$A=\begin{pmatrix}2&1\\0&1\end{pmatrix}$ donne $a_{n+1}=2a_n+b_n$ et $b_{n+1}=b_n$. Avec $b_0=2$, on a $b_n=2$ pour tout $n$.
+**Étape 2 — Résoudre la récurrence de a_n.**
+$a_{n+1}=2a_n+2$ avec $a_0=1$. En posant $c_n=a_n+2$, on obtient $c_{n+1}=2c_n$ et $c_0=3$, donc $c_n=3\times2^n$ et $a_n=3\times2^n-2$.
+**Étape 3 — Appliquer à n = 4.**
+$a_4=3\times16-2=46$.
+**Étape 4 — Contrôler par itération.**
+$a_0=1$, $a_1=4$, $a_2=10$, $a_3=22$ et $a_4=46$ : on retrouve bien $46$.
+
+> **Conclusion.** On obtient $a_4=\boxed{46}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+En développant, $(I-A)(I+A+\cdots+A^{n-1})=I-A^n$ : les termes $A^k$ s'éliminent deux à deux par télescopage : A est vraie. Si $I-A$ est inversible, on multiplie à gauche par $(I-A)^{-1}$, d'où $I+A+\cdots+A^{n-1}=(I-A)^{-1}(I-A^n)$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+$U_n=A^nU_0$ par récurrence : C est vraie. Pour une matrice ligne, la relation $V_{n+1}=V_nA$ donne $V_n=V_0A^n$ et non $A^nV_0$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer A^n.**
+Pour $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$, on vérifie par récurrence que $A^n=\begin{pmatrix}1&2^n-1\\0&2^n\end{pmatrix}$.
+**Étape 2 — Calculer U_n.**
+$U_n=A^nU_0=\begin{pmatrix}1&2^n-1\\0&2^n\end{pmatrix}\begin{pmatrix}0\\2\end{pmatrix}=\begin{pmatrix}2(2^n-1)\\2\times2^n\end{pmatrix}=\begin{pmatrix}2^{n+1}-2\\2^{n+1}\end{pmatrix}$.
+**Étape 3 — Lire et contrôler.**
+La première coordonnée vaut $a_n=2^{n+1}-2$. Pour $n=0$, on retrouve $a_0=0$ ; pour $n=1$, $a_1=2$ ; pour $n=2$, $a_2=6$, ce qui correspond à $U_1=\begin{pmatrix}2\\4\end{pmatrix}$ et $U_2=\begin{pmatrix}6\\8\end{pmatrix}$.
+
+> **Conclusion.** On obtient $a_n=\boxed{2^{n+1}-2}$, soit [code]2^(n+1)-2[/code].`,
+    r`**Étape 1 — Exprimer a_k.**
+Pour $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ et $U_0=\begin{pmatrix}0\\1\end{pmatrix}$, on a $U_k=\begin{pmatrix}2^k-1\\2^k\end{pmatrix}$, donc $a_k=2^k-1$.
+**Étape 2 — Sommer les termes.**
+$a_0+a_1+\cdots+a_{n-1}=\sum_{k=0}^{n-1}(2^k-1)=\sum_{k=0}^{n-1}2^k-\sum_{k=0}^{n-1}1=(2^n-1)-n$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+Pour $n=3$, la somme vaut $0+1+3=4$ et la proposition D donne $8-1-3=4$. La proposition A oublie de soustraire $n$, la B oublie le $-1$ du terme $2^n-1$ et la C utilise $2^{n+1}$ au lieu de $2^n$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $2^n-1-n$ ».`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+Pour $A=\begin{pmatrix}1&1\\0&2\end{pmatrix}$ et $U_0=\begin{pmatrix}0\\1\end{pmatrix}$, $A^n=\begin{pmatrix}1&2^n-1\\0&2^n\end{pmatrix}$ donne $U_n=\begin{pmatrix}2^n-1\\2^n\end{pmatrix}$ : A est vraie. Pour $A=\begin{pmatrix}2&0\\0&3\end{pmatrix}$ et $U_0=\begin{pmatrix}1\\1\end{pmatrix}$, $U_n=\begin{pmatrix}2^n\\3^n\end{pmatrix}$ : C est vraie.
+**Étape 2 — Vérifier les propositions B et D.**
+Pour une colonne, $A$ se place à gauche : $U_n=A^nU_0$, donc $U_n=U_0A^n$ est faux (produit non défini en général) : B est fausse. Pour une matrice ligne, $V_{n+1}=V_nA$ donne $V_n=V_0A^n$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Reconnaître un vecteur propre.**
+$U_0=\begin{pmatrix}1\\1\end{pmatrix}$ et $AU_0=\begin{pmatrix}1&1\\0&2\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}2\\2\end{pmatrix}=2U_0$.
+**Étape 2 — En déduire U_n.**
+Comme $AU_0=2U_0$, on a $U_1=2U_0$, puis $U_2=A(2U_0)=2AU_0=4U_0$, et par récurrence $U_n=2^nU_0=\begin{pmatrix}2^n\\2^n\end{pmatrix}$ : proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est la formule obtenue avec $U_0=\begin{pmatrix}0\\1\end{pmatrix}$ ; les propositions C et D ne vérifient pas $U_1=\begin{pmatrix}2\\2\end{pmatrix}$ pour $n=1$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\begin{pmatrix}2^n\\2^n\end{pmatrix}$ ».`,
+    r`**Étape 1 — Calculer A^k.**
+$A=\begin{pmatrix}1&2\\0&1\end{pmatrix}=I_2+N$ avec $N=\begin{pmatrix}0&2\\0&0\end{pmatrix}$ et $N^2=0$, donc $A^k=\begin{pmatrix}1&2k\\0&1\end{pmatrix}$.
+**Étape 2 — Exprimer a_k.**
+$U_k=A^kU_0=\begin{pmatrix}1&2k\\0&1\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}1+2k\\1\end{pmatrix}$, donc $a_k=1+2k$.
+**Étape 3 — Sommer pour k de 0 à 5.**
+$a_0+a_1+\cdots+a_5=\sum_{k=0}^{5}(1+2k)=6+2\times\frac{5\times6}{2}=6+30=36$.
+
+> **Conclusion.** On obtient $a_0+a_1+\cdots+a_5=\boxed{36}$.`,
   ],
   "exp-matrices-p10-s0": [
     r`**Étape 1 — Appliquer la définition de la transposée.**
