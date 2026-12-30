@@ -2685,6 +2685,125 @@ def nb_sept(n):
 [/code]
 Combien d'entiers $n$ tels que $1 \le n \le 2026$ donnent à cette fonction la valeur $2$ ?`, type: "numeric", answer: { type: "numeric", value: 54 }, difficulty: 6 },
   ],
+  "1re-python-p6-s4": [
+    { title: r`Reconnaître une boucle while sans terminaison`, prompt: r`On considère quatre boucles while écrites en Python, où $i$, $n$ et $k$ sont des entiers. Laquelle ne s'arrête jamais ?`, type: "qcm", options: [r`$i$ part de $0$, condition $i<5$, corps $i=i+1$.`, r`$i$ part de $0$, condition $i<5$, corps $i=i-1$.`, r`$n$ part de $5$, condition $n\ne1$, corps $n=n-2$.`, r`$k$ part de $0$, condition $k<3$, corps $k=k+1$.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Nombre de tours d'une boucle qui descend de 2 en 2`, prompt: r`On exécute le script Python suivant, où $n$ est un entier :
+[code]
+n = 5
+while n != 1:
+    n = n - 2
+[/code]
+Combien de tours la boucle effectue-t-elle ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Boucle qui saute la valeur d'arrêt`, prompt: r`On exécute le script Python suivant, où $n$ est un entier qui part de la valeur $4$ :
+[code]
+n = 4
+while n != 1:
+    n = n - 2
+[/code]
+La boucle s'arrête-t-elle ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Condition sûre pour parcourir une liste par indice`, prompt: r`On parcourt une liste $L$ par indice avec une boucle while et on veut éviter toute erreur d'indice. Quelle condition de poursuite est sûre ?`, type: "qcm", options: [r`$i \le \text{len}(L)$`, r`$i > 0$`, r`$i < \text{len}(L)$`, r`$L[i] \ne 0$ and $i < \text{len}(L)$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Valeur finale d'une variable après dépassement du seuil`, prompt: r`On exécute le script Python suivant, où $n$ est un entier :
+[code]
+n = 10
+while n > 0:
+    n = n - 3
+[/code]
+Que vaut $n$ à la sortie de la boucle ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 2 },
+    { title: r`Diagnostic d'une boucle qui saute sa valeur d'arrêt`, prompt: r`On exécute le script Python suivant, où $n$ est un entier :
+[code]
+n = 4
+while n != 1:
+    n = n - 2
+[/code]
+Que se passe-t-il ?`, type: "qcm", options: [r`La boucle s'arrête après 2 tours avec $n=1$.`, r`La boucle s'arrête après 3 tours avec $n=-2$.`, r`La boucle s'arrête avec $n=0$.`, r`La boucle ne s'arrête jamais : $n$ prend les valeurs $4, 2, 0, -2, \ldots$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Quotient entier de moins sept par deux`, prompt: r`En Python, que vaut l'expression $-7 // 2$ ? Répondre par un entier.`, type: "short", answer: { type: "short", accepted: ["-4"] }, difficulty: 2 },
+    { title: r`Effet du compteur de sécurité sur une suite géométrique`, prompt: r`On exécute le script Python suivant, où $u$ est un réel positif et $k$ un entier :
+[code]
+u = 10
+k = 0
+while u < 100 and k < 5:
+    u = 2 * u
+    k = k + 1
+[/code]
+Que vaut $k$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Pourquoi une condition sur un flottant ne devient jamais fausse`, prompt: r`On exécute le script Python suivant, où $x$ est un flottant :
+[code]
+x = 1.0
+while x != 0:
+    x = x - 0.1
+[/code]
+Pourquoi cette boucle ne s'arrête-t-elle jamais ?`, type: "qcm", options: [r`Parce que $x$ n'est jamais modifié dans le corps de la boucle.`, r`Parce que $0{,}1$ n'a pas de représentation binaire exacte : les arrondis successifs empêchent $x$ d'atteindre exactement $0$.`, r`Parce que $x$ devient négatif dès le premier tour.`, r`Parce que la condition $x\ne0$ n'est jamais évaluée.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Arrêt d'un parcours de liste sur un zéro`, prompt: r`On exécute le script Python suivant, où $L$ est une liste d'entiers :
+[code]
+L = [4, 7, 0, 9, 2]
+i = 0
+while i < len(L) and L[i] != 0:
+    i = i + 1
+[/code]
+Que vaut $i$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Valeur renvoyée par la méthode sort`, prompt: r`En Python, que renvoie l'appel $L.\text{sort}()$ sur une liste $L$ non vide ? Répondre par le mot-clé correspondant.`, type: "short", answer: { type: "short", accepted: ["None"] }, difficulty: 3 },
+    { title: r`Boucles while qui s'arrêtent ou non`, prompt: r`Parmi les boucles while suivantes, lesquelles s'arrêtent lorsqu'elles sont exécutées avec les valeurs initiales indiquées ?`, type: "multi", options: [r`$i=0$ ; while $i<10$ : $i=i-1$.`, r`$n=5$ ; while $n\ne1$ : $n=n-2$.`, r`$x=1{,}0$ ; while $x\ne0$ : $x=x-0{,}1$.`, r`$n=12$ ; while $n>0$ : $n=n-5$.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 3 },
+    { title: r`Mauvaise variable modifiée dans le corps de la boucle`, prompt: r`On exécute le script Python suivant, où $i$ et $j$ sont des entiers :
+[code]
+i = 0
+j = 0
+while i < 5:
+    j = j + 1
+[/code]
+Que se passe-t-il ?`, type: "qcm", options: [r`La boucle s'arrête après 5 tours.`, r`La boucle ne s'arrête jamais car $i$ n'est jamais modifié.`, r`La boucle ne s'arrête jamais car $j$ n'est jamais modifié.`, r`La boucle s'arrête après 1 tour car $j$ dépasse $i$.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Comptage des divisions successives par 10`, prompt: r`On exécute le script Python suivant, où $n$ est un entier strictement positif :
+[code]
+n = 2027
+c = 0
+while n > 0:
+    n = n // 10
+    c = c + 1
+[/code]
+Que vaut $c$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 4 },
+    { title: r`Arrêt par le garde-fou avant le seuil`, prompt: r`On exécute le script Python suivant, où $u$ est un réel positif et $k$ un entier :
+[code]
+u = 1
+k = 0
+while u < 1000 and k < 3:
+    u = 3 * u
+    k = k + 1
+[/code]
+Que vaut $u$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 27 }, difficulty: 4 },
+    { title: r`Ordre des conditions et erreur d'indice`, prompt: r`On parcourt une liste non vide $L$ avec le code suivant, où $i$ est un entier initialisé à $0$ :
+[code]
+while L[i] != 0 and i < len(L):
+    i = i + 1
+[/code]
+Que se passe-t-il si tous les éléments de $L$ sont non nuls ?`, type: "qcm", options: [r`La boucle s'arrête normalement dès que $i=\text{len}(L)$.`, r`La boucle s'arrête à $i=\text{len}(L)-1$.`, r`L'accès $L[i]$ est évalué avant le test $i<\text{len}(L)$ : une IndexError survient quand $i=\text{len}(L)$.`, r`Une boucle infinie se produit car $i$ n'est jamais modifié.`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Somme des entiers impairs dans une boucle while`, prompt: r`On exécute le script Python suivant, où $n$ est un entier naturel non nul :
+[code]
+s = 0
+i = 0
+while i < n:
+    s = s + (2 * i + 1)
+    i = i + 1
+[/code]
+Exprimer la valeur finale de $s$ en fonction de $n$, sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "n^2", variable: "n" }, difficulty: 5 },
+    { title: r`Propriétés de terminaison des boucles while`, prompt: r`Parmi les affirmations suivantes sur la terminaison d'une boucle while et son compteur $k$, lesquelles sont vraies ?`, type: "multi", options: [r`La boucle $i=0$ ; while $i<5$ : $i=i-1$ s'arrête après $5$ tours.`, r`Ajouter un compteur de sécurité avec while condition and $k<n_{\max}$ et $k=k+1$ dans le corps garantit l'arrêt en au plus $n_{\max}$ tours.`, r`Dans while $i<\text{len}(L)$ and $L[i]\ne0$, échanger les deux conditions ne change pas le comportement.`, r`La boucle $n=4$ ; while $n\ne1$ : $n=n-2$ ne s'arrête jamais.`], answer: { type: "multi", correct: [1, 3] }, difficulty: 5 },
+    { title: r`Somme des chiffres d'un entier par boucle while`, prompt: r`On exécute le script Python suivant, où $n$ est un entier strictement positif :
+[code]
+n = 2027
+s = 0
+while n > 0:
+    s = s + n % 10
+    n = n // 10
+[/code]
+Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 6 },
+    { title: r`Deux variables qui se rapprochent jusqu'à l'arrêt`, prompt: r`On exécute le script Python suivant, où $i$ et $j$ sont des entiers :
+[code]
+i = 0
+j = 10
+while i < j:
+    i = i + 1
+    j = j - 1
+[/code]
+Que valent $i$ et $j$ à la sortie de la boucle ?`, type: "qcm", options: [r`$i=5$ et $j=5$`, r`$i=6$ et $j=4$`, r`$i=4$ et $j=6$`, r`$i=10$ et $j=0$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
   "1re-python-formulaire-s0": [
     { title: r`Accès par indice positif et indice négatif`, prompt: r`On considère la liste $L = [12, 15, 9, 21]$. Quelle est la valeur de $L[1] + L[-1]$ ?`, type: "qcm", options: [r`$27$`, r`$36$`, r`$30$`, r`$33$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Effet de append puis insert sur les indices`, prompt: r`On considère la liste $L = [4, 8, 15]$. On exécute successivement L.append(16) puis L.insert(1, 23). Quelle est la valeur de $L[2]$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 1 },
@@ -2809,6 +2928,128 @@ N.pop(3)
 [/code]
 Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`La liste L vaut [4, 2, 7, 9, 2] à la fin.`, r`La liste M vaut [2, 2, 4, 7, 9] à la fin.`, r`Les listes L et N sont deux listes distinctes.`, r`À la fin, N.index(9) vaut 3.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
   ],
+  "1re-python-formulaire-s1": [
+    { title: r`Valeur de la compréhension k fois k pour k dans range de 4`, prompt: r`En Python, que vaut la liste en compréhension suivante ?
+[code]
+[k*k for k in range(4)]
+[/code]`, type: "qcm", options: [r`$[0, 1, 4, 9, 16]$`, r`$[0, 1, 4, 9]$`, r`$[1, 4, 9, 16]$`, r`$[0, 1, 2, 3]$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Somme des entiers engendrés par range pas de 3`, prompt: r`On exécute le script Python suivant :
+[code]
+s = 0
+for k in range(1, 11, 3):
+    s = s + k
+[/code]
+Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 1 },
+    { title: r`Valeur renvoyée par une fonction sans return`, prompt: r`On considère la fonction Python $f$ suivante :
+[code]
+def f(x):
+    x + 2
+[/code]
+Que renvoie l'appel $f(5)$ ? Répondre par le mot-clé Python correspondant.`, type: "short", answer: { type: "short", accepted: ["None"] }, difficulty: 1 },
+    { title: r`Quotient entier et reste de 17 par 5`, prompt: r`En Python, que vaut le couple (17 // 5, 17 % 5) ?`, type: "qcm", options: [r`$(2, 3)$`, r`$(3, 0)$`, r`$(3, 2)$`, r`$(3.4, 2)$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Somme d'une liste en compréhension filtrée`, prompt: r`On exécute le script Python suivant :
+[code]
+L = [2*x for x in range(1, 6) if x % 2 == 1]
+s = sum(L)
+[/code]
+Que vaut $s$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 2 },
+    { title: r`Mot-clé pour passer au tour suivant`, prompt: r`Dans une boucle Python qui parcourt des entiers $k$, quelle instruction permet de passer immédiatement au tour suivant sans exécuter la suite du corps de la boucle ? Répondre par le mot-clé, sans parenthèses.`, type: "short", answer: { type: "short", accepted: ["continue"] }, difficulty: 2 },
+    { title: r`Initialisation d'un accumulateur produit`, prompt: r`On veut calculer le produit des éléments d'une liste non vide $L$ à l'aide du script suivant, où $P$ est initialisé avant la boucle :
+[code]
+for x in L:
+    P = P * x
+[/code]
+Quelle valeur faut-il donner à $P$ avant la boucle ?`, type: "qcm", options: [r`$P = 0$`, r`$P = 1$`, r`$P = L[0]$`, r`$P = \text{len}(L)$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Produit des entiers de 1 à 4 par accumulateur`, prompt: r`On exécute le script Python suivant :
+[code]
+P = 1
+for k in range(1, 5):
+    P = P * k
+[/code]
+Que vaut $P$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 2 },
+    { title: r`Liste en compréhension avec choix conditionnel`, prompt: r`Que vaut la liste Python suivante ?
+[code]
+[x if x % 2 == 0 else -x for x in [1, 2, 3, 4]]
+[/code]`, type: "qcm", options: [r`$[1, -2, 3, -4]$`, r`$[2, 4]$`, r`$[-1, -2, -3, -4]$`, r`$[-1, 2, -3, 4]$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Somme des multiples de 3 dans une fonction`, prompt: r`On considère la fonction Python suivante, où $n$ désigne un entier naturel non nul :
+[code]
+def mystere(n):
+    s = 0
+    for k in range(1, n + 1):
+        if k % 3 == 0:
+            s = s + k
+    return s
+[/code]
+Que renvoie mystere(12) ?`, type: "numeric", answer: { type: "numeric", value: 30 }, difficulty: 3 },
+    { title: r`Visibilité d'une variable locale hors de la fonction`, prompt: r`On considère la fonction $f$ définie par def f(): x = 3. Après un appel de $f$, la variable $x$ existe-t-elle dans le programme principal ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
+    { title: r`Propriétés de range avec pas positif ou négatif`, prompt: r`Parmi les affirmations suivantes sur l'instruction range de Python, lesquelles sont vraies ?`, type: "multi", options: [r`range(0, 9, 2) engendre les entiers 0, 2, 4, 6, 8.`, r`range(9, 0, -2) engendre les entiers 9, 7, 5, 3, 1.`, r`range(8, 0, 2) engendre un itérable vide.`, r`range(0, 8, 2) engendre les entiers 0, 2, 4, 6, 8.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Effet de break dans une boucle while`, prompt: r`On exécute le script Python suivant :
+[code]
+i = 0
+s = 0
+while i < 10:
+    i = i + 2
+    if i == 6:
+        break
+    s = s + i
+[/code]
+Que vaut $s$ à la fin ?`, type: "qcm", options: [r`$6$`, r`$12$`, r`$2$`, r`$30$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Variable globale et paramètre local de même nom`, prompt: r`On exécute le script Python suivant :
+[code]
+x = 5
+def f(x):
+    x = x + 1
+    return x
+y = f(2)
+[/code]
+Que valent $x$ et $y$ à la fin ?`, type: "qcm", options: [r`$x = 3$ et $y = 3$`, r`$x = 5$ et $y = 6$`, r`$x = 5$ et $y = 3$`, r`$x = 6$ et $y = 6$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Expression de la somme des n premiers entiers impairs`, prompt: r`On considère la fonction Python suivante :
+[code]
+def S(n):
+    s = 0
+    for k in range(1, n + 1):
+        s = s + 2*k - 1
+    return s
+[/code]
+Pour $n\ge1$, donner l'expression de S(n) en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n^2", variable: "n" }, difficulty: 4 },
+    { title: r`Nombre d'itérations de la suite de Syracuse pour 6`, prompt: r`On exécute le script Python suivant :
+[code]
+a = 6
+c = 0
+while a > 1:
+    if a % 2 == 0:
+        a = a // 2
+    else:
+        a = 3 * a + 1
+    c = c + 1
+[/code]
+Que vaut $c$ à la fin ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
+    { title: r`Nombre de divisions entières par 2 pour atteindre 1`, prompt: r`On considère la fonction Python suivante, où $n$ est un entier strictement positif :
+[code]
+def f(n):
+    c = 0
+    while n > 1:
+        n = n // 2
+        c = c + 1
+    return c
+[/code]
+Que renvoie f(2027) ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 5 },
+    { title: r`Compréhensions, range et instruction break`, prompt: r`Parmi les affirmations suivantes sur les boucles et compréhensions en Python, lesquelles sont vraies ?`, type: "multi", options: [r`La liste en compréhension [x for x in range(3)] vaut [0, 1, 2].`, r`L'instruction range(5, 0, -2) engendre 5, 3, 1.`, r`L'instruction range(4, 1) engendre 4, 3, 2, 1.`, r`Dans une boucle for, l'instruction break interrompt immédiatement la boucle.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Compréhension avec filtre et choix conditionnel imbriqués`, prompt: r`Que vaut la liste Python suivante ?
+[code]
+[k if k % 2 == 0 else 10 - k for k in range(1, 6) if k != 3]
+[/code]`, type: "qcm", options: [r`$[1, 2, 4, 5]$`, r`$[9, 2, 7, 4, 5]$`, r`$[9, 2, 4, 5]$`, r`$[9, 2, 4, 5, 0]$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Comptage des itérations de deux boucles imbriquées`, prompt: r`On considère la fonction Python suivante, où $n$ est un entier naturel non nul :
+[code]
+def h(n):
+    c = 0
+    for i in range(1, n + 1):
+        for j in range(i, n + 1):
+            c = c + 1
+    return c
+[/code]
+Que renvoie h(5) ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 6 },
+  ],
   "1re-python-formulaire-s2": [
     { title: r`Liste des premiers termes par compréhension`, prompt: r`On considère la suite $(u_n)$ définie pour tout entier $n \ge 0$ par $u_n = 3n - 1$. On exécute en Python la compréhension suivante :
 [code]
@@ -2928,6 +3169,50 @@ while u - 3 > 0.1:
     n = n + 1
 [/code]
 Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$u_n = 3 + 2^{1-n}$ pour tout entier $n \ge 0$.`, r`À la sortie de la boucle, on a $n = 4$.`, r`À la sortie de la boucle, on a $u = 3.0625$.`, r`La boucle s'arrête dès que $u - 3 \le 0.1$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
+  ],
+  "1re-python-formulaire-s3": [
+    { title: r`Domaine de valeurs de random.randint(1, 6)`, prompt: r`En Python, l'appel random.randint(1, 6) renvoie un entier choisi uniformément parmi les valeurs de l'ensemble :`, type: "qcm", options: [r`$\{0;1;\dots;6\}$`, r`$\{1;2;\dots;6\}$`, r`$\{1;2;\dots;5\}$`, r`$[1;6[$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Deuxième itération d'Euler pour y' = y`, prompt: r`On applique la méthode d'Euler à l'équation $y'=y$ avec la condition initiale $y(0)=1$ et le pas $h=0{,}2$. On note $y_k$ la valeur approchée de $y(kh)$. Calculer $y_2$.`, type: "numeric", answer: { type: "numeric", value: 1.44 }, difficulty: 1 },
+    { title: r`Valeur 1 possible pour random.random()`, prompt: r`On tire un nombre $u$ avec l'instruction Python random.random(). Vrai ou faux : la valeur $u=1$ peut être obtenue exactement. Répondre par « vrai » ou par « faux ».`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 1 },
+    { title: r`Estimation de pi par la fréquence des points`, prompt: r`Dans la méthode de Monte-Carlo pour estimer $\pi$, on tire $n$ points $(X_i,Y_i)$ uniformément dans $[0;1]^2$ et on note $f$ la fréquence des points tels que $X_i^2+Y_i^2\le 1$. Exprimer l'estimation de $\pi$ en fonction de $f$.`, type: "expression", answer: { type: "expression", expected: "4*f", variable: "f" }, difficulty: 1 },
+    { title: r`Valeurs renvoyées par random.choice`, prompt: r`On considère la liste $L=[3,5,8,10]$ et l'instruction Python random.choice(L). Quelle affirmation est exacte ?`, type: "qcm", options: [r`random.choice(L) renvoie un réel uniforme sur $[3\,;\,10]$.`, r`random.choice(L) renvoie un entier uniforme sur $\{0\,;\,1\,;\,2\,;\,3\}$.`, r`random.choice(L) renvoie chacun des quatre éléments de $L$ avec la probabilité $\frac14$.`, r`random.choice(L) renvoie toujours le dernier élément $10$.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Deuxième itération d'Euler avec condition initiale 2`, prompt: r`On applique la méthode d'Euler à l'équation $y'=y$ avec la condition initiale $y(0)=2$ et le pas $h=0{,}1$. On note $y_k$ la valeur approchée de $y(kh)$. Calculer $y_2$.`, type: "numeric", answer: { type: "numeric", value: 2.42 }, difficulty: 2 },
+    { title: r`Nombre de valeurs distinctes de random.randint`, prompt: r`On note $N$ le nombre de valeurs distinctes que peut renvoyer l'appel Python random.randint(1, 20). Que vaut $N$ ? Répondre par un entier.`, type: "short", answer: { type: "short", accepted: ["20"] }, difficulty: 2 },
+    { title: r`Vrai ou faux sur les tirages aléatoires en Python`, prompt: r`Parmi les affirmations suivantes sur les tirages aléatoires avec $u=\text{random.random}()$, lesquelles sont vraies ?`, type: "multi", options: [r`random.random() peut renvoyer exactement la valeur $1$.`, r`random.randint(1, 6) peut renvoyer la valeur $6$.`, r`random.choice([2, 4, 6]) peut renvoyer la valeur $4$.`, r`random.random() renvoie un réel uniforme sur $[0\,;\,1[$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 2 },
+    { title: r`Espérance d'une variable simulée par seuils`, prompt: r`On simule une variable aléatoire $X$ à valeurs dans $\{2\,;\,5\,;\,9\}$ par le script suivant :
+[code]
+u = random.random()
+if u < 0.3:
+    x = 2
+elif u < 0.8:
+    x = 5
+else:
+    x = 9
+[/code]
+Calculer l'espérance $E(X)$.`, type: "numeric", answer: { type: "numeric", value: 4.9 }, difficulty: 3 },
+    { title: r`Espérance et comportement de la moyenne empirique`, prompt: r`On prélève un échantillon de taille $n$ d'une variable $X$ d'espérance $E(X)=12$ et d'écart type $\sigma=3$. On note $\bar{X}_n$ la moyenne empirique de l'échantillon. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$E(\bar{X}_n)$ augmente avec $n$.`, r`$\bar{X}_n$ est toujours égale à $12$, quelle que soit la taille de l'échantillon.`, r`$E(\bar{X}_n)=12$ pour tout $n\ge1$, et $\bar{X}_n$ se rapproche de $12$ quand $n$ grandit.`, r`Quand $n$ grandit, $\bar{X}_n$ s'éloigne de $12$.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Estimation de pi par Monte-Carlo sur 10 000 points`, prompt: r`Dans la méthode de Monte-Carlo pour estimer $\pi$, on tire $n=10\,000$ points dans $[0\,;\,1[^2$. Sur ces $10\,000$ points, $7\,850$ vérifient $x^2+y^2\le 1$. Donner l'estimation de $\pi$ obtenue.`, type: "numeric", answer: { type: "numeric", value: 3.14 }, difficulty: 3 },
+    { title: r`Propriétés de la méthode d'Euler pour y' = y`, prompt: r`On applique la méthode d'Euler à l'équation $y'=y$ avec $y(0)=1$, un pas $h=\frac{T}{N}$ et $N$ itérations sur $[0\,;\,T]$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$y_{k+1}=y_k+h\,y_k=(1+h)y_k$.`, r`$y_k=(1+h)^k$ pour tout entier $k$ compris entre $0$ et $N$.`, r`$y_N=\left(1+\frac{T}{N}\right)^N$ tend vers $e^T$ quand $N$ tend vers $+\infty$.`, r`La méthode d'Euler donne la solution exacte pour cette équation car $y'=y$ est linéaire.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Taille d'échantillon pour une fluctuation donnée`, prompt: r`On estime une probabilité $p$ par la fréquence $F_n$ observée sur un échantillon de taille $n$. L'écart type de $F_n$ vaut $\sigma=\frac{\sqrt{p(1-p)}}{\sqrt n}$. Pour $p=0{,}5$, quelle est la plus petite taille $n$, multiple de $100$, telle que $\sigma\le0{,}01$ ?`, type: "numeric", answer: { type: "numeric", value: 2500 }, difficulty: 4 },
+    { title: r`Intervalles de simulation d'une loi discrète`, prompt: r`On veut simuler une variable $X$ à valeurs dans $\{1\,;\,2\,;\,3\,;\,4\}$ de loi $(0{,}1\,;\,0{,}2\,;\,0{,}3\,;\,0{,}4)$ à partir de $u=\text{random.random}()$. Quelle découpe de $[0\,;\,1[$ simule correctement $X$ ?`, type: "qcm", options: [r`$[0\,;\,0{,}1[\to1$, $[0{,}1\,;\,0{,}3[\to2$, $[0{,}3\,;\,0{,}6[\to3$, $[0{,}6\,;\,1[\to4$`, r`$[0\,;\,0{,}1[\to1$, $[0{,}1\,;\,0{,}2[\to2$, $[0{,}2\,;\,0{,}3[\to3$, $[0{,}3\,;\,1[\to4$`, r`$[0\,;\,0{,}4[\to4$, $[0{,}4\,;\,0{,}7[\to3$, $[0{,}7\,;\,0{,}9[\to2$, $[0{,}9\,;\,1[\to1$`, r`$[0\,;\,0{,}1[\to1$, $[0{,}1\,;\,0{,}3[\to3$, $[0{,}3\,;\,0{,}6[\to2$, $[0{,}6\,;\,1[\to4$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Méthode d'Euler pour une équation non autonome`, prompt: r`On applique la méthode d'Euler avec le pas $h=0{,}5$ à l'équation $y'=x+y$ avec $y(0)=1$ sur $[0\,;\,1]$. On pose $x_k=kh$ et $y_{k+1}=y_k+h(x_k+y_k)$. Calculer $y_2$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 4 },
+    { title: r`Valeur approchée de e par Euler en n pas`, prompt: r`On applique la méthode d'Euler à $y'=y$ avec $y(0)=1$ sur $[0\,;\,1]$ en $n$ pas de longueur $h=\frac1n$. Exprimer la valeur approchée $y_n$ de $y(1)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "(1+1/n)^n", variable: "n" }, difficulty: 4 },
+    { title: r`Variance d'une variable simulée par seuils`, prompt: r`On simule une variable aléatoire $X$ à valeurs dans $\{0\,;\,1\,;\,2\,;\,3\}$ par le script suivant :
+[code]
+u = random.random()
+if u < 0.15:
+    x = 0
+elif u < 0.4:
+    x = 1
+elif u < 0.75:
+    x = 2
+else:
+    x = 3
+[/code]
+Calculer la variance $V(X)$.`, type: "numeric", answer: { type: "numeric", value: 1.01 }, difficulty: 5 },
+    { title: r`Comportement de l'approximation d'Euler de e`, prompt: r`On applique la méthode d'Euler à $y'=y$ avec $y(0)=1$ sur $[0\,;\,1]$ en $N$ pas de pas $h=\frac1N$. La valeur approchée de $e$ obtenue est $y_N=\left(1+\frac1N\right)^N$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Pour $N=100$, $y_N$ est exactement égal à $e$.`, r`$y_N$ est toujours supérieur à $e$ et converge vers $e$ quand $N$ tend vers $+\infty$.`, r`$y_N$ est toujours inférieur à $e$ et converge vers $e$ quand $N$ tend vers $+\infty$.`, r`$y_N$ converge vers $2$ quand $N$ tend vers $+\infty$.`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Fluctuation typique d'une moyenne Monte-Carlo`, prompt: r`On estime $I=\int_0^1 x^2\,dx$ par la méthode de Monte-Carlo en calculant la moyenne de $n=10\,000$ variables $U_k^2$, où les $U_k$ sont indépendantes et uniformes sur $[0\,;\,1[$. On admet que l'écart type de $U^2$ vaut $\sigma=0{,}298$. Donner la valeur exacte de la fluctuation typique $\frac{\sigma}{\sqrt n}$ de la moyenne obtenue.`, type: "numeric", answer: { type: "numeric", value: 0.00298 }, difficulty: 6 },
+    { title: r`Simulation d'une probabilité et loi des grands nombres`, prompt: r`Une variable $X$ à valeurs dans $\{1\,;\,2\,;\,3\,;\,4\}$ a pour loi $(0{,}15\,;\,0{,}35\,;\,0{,}3\,;\,0{,}2)$. On simule $n$ expériences indépendantes et on note $F_n$ la fréquence des fois où $X\ge3$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$F_n$ est exactement égale à $p=P(X\ge3)$ pour tout $n\ge1$.`, r`Une simulation avec un très grand nombre $n$ démontre rigoureusement que $p=0{,}5$.`, r`Quand $n$ augmente, $F_n$ s'éloigne de $p$ en probabilité.`, r`On a $p=P(X\ge3)=0{,}5$ et, quand $n$ grandit, $F_n$ se rapproche de $p$ selon la loi des grands nombres.`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
   ],
 };
 
@@ -9568,6 +9853,168 @@ Entre $2000$ et $2026$, les chiffres des milliers, des centaines et des dizaines
 
 > **Conclusion.** Il y a $\boxed{54}$ entiers qui conviennent.`,
   ],
+  "1re-python-p6-s4": [
+    r`**Étape 1 — Suivre la variable de chaque boucle.**
+Dans la première boucle, $i$ part de $0$ et augmente de $1$ : il atteint $5$ et la condition $i<5$ devient fausse. Dans la troisième, $n$ descend de $5$ à $3$, puis à $1$, valeur d'arrêt. Dans la quatrième, $k$ part de $0$ et atteint $3$.
+**Étape 2 — Repérer la boucle sans issue.**
+Dans la deuxième boucle, $i$ part de $0$ et diminue de $1$ à chaque tour : il prend les valeurs $0,-1,-2,\ldots$ et reste toujours strictement inférieur à $5$. La condition $i<5$ reste donc vraie indéfiniment.
+**Étape 3 — Conclure.**
+La variable testée s'éloigne de la valeur d'arrêt au lieu de s'en rapprocher : la boucle ne s'arrête jamais.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $i$ part de $0$, condition $i<5$, corps $i=i-1$. ».`,
+    r`**Étape 1 — Dérouler la boucle.**
+Au départ, $n=5$. La condition $n\ne1$ est vraie : premier tour, $n=5-2=3$. La condition $3\ne1$ est encore vraie : deuxième tour, $n=3-2=1$.
+**Étape 2 — Vérifier l'arrêt.**
+La condition $1\ne1$ est maintenant fausse : la boucle s'arrête après exactement deux passages dans le corps.
+**Étape 3 — Conclure.**
+La valeur d'arrêt $1$ est atteinte, car $5$ est impair comme $1$ et la différence $5-1=4$ est un multiple du pas $2$.
+
+> **Conclusion.** La boucle effectue $\boxed{2}$ tours.`,
+    r`**Étape 1 — Dérouler la boucle.**
+Au départ $n=4$. Premier tour : $n=4-2=2$. Deuxième tour : $n=2-2=0$. Troisième tour : $n=0-2=-2$, et ainsi de suite.
+**Étape 2 — Identifier les valeurs prises par $n$.**
+Les valeurs successives sont $4,2,0,-2,\ldots$ : elles sont paires et diminuent strictement. La valeur $1$, qui est impaire, n'est jamais atteinte.
+**Étape 3 — Conclure.**
+La condition $n\ne1$ reste toujours vraie, donc la boucle ne s'arrête jamais : c'est une boucle infinie.
+
+> **Conclusion.** La réponse est « non » : la boucle ne s'arrête pas.`,
+    r`**Étape 1 — Rappeler les indices valides.**
+Une liste $L$ de longueur $m=\text{len}(L)$ possède des indices allant de $0$ à $m-1$. Le dernier indice valide est donc $m-1$, et l'accès $L[m]$ provoque une IndexError.
+**Étape 2 — Examiner la condition.**
+Pour que les indices parcourus restent dans $[0\,;\,m-1]$, il faut s'arrêter dès que $i=m$ : la condition de poursuite est $i<m$, c'est-à-dire $i<\text{len}(L)$.
+**Étape 3 — Écarter les autres propositions.**
+La condition $i\le\text{len}(L)$ autorise $i=m$, donc un accès hors limites. La condition $i>0$ ne borne pas $i$ vers le haut. La dernière proposition évalue $L[i]$ avant de vérifier $i<\text{len}(L)$ : c'est précisément le piège que le court-circuit évite.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $i < \text{len}(L)$ ».`,
+    r`**Étape 1 — Dérouler la boucle.**
+$n$ part de $10$. Premier tour : $n=10-3=7$. Deuxième tour : $n=7-3=4$. Troisième tour : $n=4-3=1$.
+**Étape 2 — Vérifier le tour suivant.**
+La condition $n>0$ est encore vraie pour $n=1$ : quatrième tour, $n=1-3=-2$.
+**Étape 3 — S'arrêter.**
+La condition $-2>0$ est fausse : la boucle s'arrête. La variable a dépassé le seuil $0$ sans s'y arrêter exactement.
+
+> **Conclusion.** À la sortie de la boucle, $n=\boxed{-2}$.`,
+    r`**Étape 1 — Dérouler les premiers tours.**
+Au départ $n=4$. À chaque tour, $n$ diminue de $2$ : on obtient successivement $4-2=2$, puis $2-2=0$, puis $0-2=-2$.
+**Étape 2 — Choisir la bonne proposition.**
+Les valeurs prises par $n$ sont donc les entiers pairs $4,2,0,-2,-4,\ldots$, qui s'éloignent de $1$ au lieu de s'en rapprocher. La condition $n\ne1$ reste toujours vraie, la boucle ne s'arrête jamais.
+**Étape 3 — Pourquoi les autres échouent.**
+La proposition A confond cette boucle avec le départ $n=5$, qui donne $5\to3\to1$. Les propositions B et C supposent un arrêt par dépassement du seuil $0$, ce qui n'est jamais testé ici.
+
+> **Conclusion.** La bonne réponse est la proposition D : « La boucle ne s'arrête jamais : $n$ prend les valeurs $4, 2, 0, -2, \ldots$ ».`,
+    r`**Étape 1 — Rappeler la définition de //.**
+En Python, l'opérateur // donne le quotient entier de la division avec arrondi vers le bas, c'est-à-dire l'entier $q$ tel que $2q\le-7<2(q+1)$.
+**Étape 2 — Encadrer $-7$.**
+On a $2\times(-4)=-8\le-7<2\times(-3)=-6$. Le quotient entier est donc $q=-4$.
+**Étape 3 — Vérifier le reste.**
+Le reste vaut $r=-7-2\times(-4)=-7+8=1$, qui est bien compris entre $0$ et $1$. Contrairement à la division euclidienne scolaire qui tronque, Python descend vers $-\infty$ : $-7/2=-3{,}5$ s'arrondit à $-4$.
+
+> **Conclusion.** L'expression $-7 // 2$ vaut « -4 ».`,
+    r`**Étape 1 — Dérouler les tours.**
+$u$ part de $10$ et $k$ de $0$. Premier tour : $u=20$, $k=1$. Deuxième tour : $u=40$, $k=2$. Troisième tour : $u=80$, $k=3$.
+**Étape 2 — Identifier le seuil atteint.**
+Au quatrième tour, la condition $80<100$ est vraie : $u=160$ et $k=4$. La condition $160<100$ devient fausse : la boucle s'arrête avant que le compteur n'atteigne la borne $5$.
+**Étape 3 — Conclure.**
+C'est bien le seuil sur $u$, et non le garde-fou $k<5$, qui interrompt la boucle.
+
+> **Conclusion.** À la fin, $k=\boxed{4}$.`,
+    r`**Étape 1 — Analyser le type de $x$.**
+En Python, les flottants sont codés en binaire sur $64$ bits. Le nombre $0{,}1$ n'a pas d'écriture binaire exacte : sa représentation est légèrement supérieure ou inférieure à $0{,}1$.
+**Étape 2 — Suivre les soustractions.**
+En retranchant plusieurs fois cette valeur approchée à $1{,}0$, les erreurs d'arrondi s'accumulent. $x$ devient très proche de $0$, par exemple de l'ordre de $10^{-16}$, puis négatif, sans jamais valoir exactement $0$.
+**Étape 3 — Conclure.**
+Le test d'égalité $x\ne0$ reste donc toujours vrai : la boucle ne s'arrête jamais. Pour une boucle sûre, on teste une inégalité $x>0$ ou on remplace les flottants par des entiers.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Parce que $0{,}1$ n'a pas de représentation binaire exacte : les arrondis successifs empêchent $x$ d'atteindre exactement $0$. ».`,
+    r`**Étape 1 — Lire la condition dans l'ordre.**
+Tant que $i<\text{len}(L)$ et que $L[i]\ne0$, on incrémente $i$ de $1$. L'évaluation se fait de gauche à droite : le test sur l'indice protège l'accès à $L[i]$.
+**Étape 2 — Dérouler le parcours.**
+$i=0$ : $L[0]=4\ne0$, donc $i$ passe à $1$. $i=1$ : $L[1]=7\ne0$, donc $i$ passe à $2$. $i=2$ : $L[2]=0$, la seconde condition est fausse et la boucle s'arrête.
+**Étape 3 — Interpréter.**
+La boucle s'arrête sur le premier zéro de la liste, dont l'indice est $2$. Cet indice est bien la position de l'élément, pas le nombre d'éléments non nuls.
+
+> **Conclusion.** À la fin, $i=\boxed{2}$.`,
+    r`**Étape 1 — Distinguer méthode et fonction.**
+La méthode sort de liste trie la liste en place, c'est-à-dire qu'elle réorganise directement les éléments de $L$ sans créer de nouvelle liste.
+**Étape 2 — Observer la valeur de retour.**
+Comme la liste est modifiée sur place, la méthode ne renvoie rien d'utile : sa valeur de retour est le mot-clé None. Écrire M = L.sort() ferait donc de $M$ la valeur None, pas une liste triée.
+**Étape 3 — Comparer avec sorted.**
+La fonction sorted(L), elle, construit et renvoie une nouvelle liste triée. Pour récupérer une copie triée sans modifier $L$, on utilise sorted ; pour modifier $L$, on écrit L.sort() seul.
+
+> **Conclusion.** L'appel $L.\text{sort}()$ renvoie « None ».`,
+    r`**Étape 1 — Tester les deux premières boucles.**
+Dans la proposition A, $i$ part de $0$ et diminue : il devient $-1,-2,\ldots$, la condition $i<10$ reste vraie. La boucle ne s'arrête pas. Dans la proposition B, $n$ part de $5$, impair : $5\to3\to1$, la valeur d'arrêt $1$ est atteinte.
+**Étape 2 — Tester les deux dernières boucles.**
+Dans la proposition C, $x$ est un flottant : les erreurs d'arrondi empêchent $x$ d'atteindre exactement $0$, la boucle est infinie. Dans la proposition D, $n$ part de $12$ et diminue de $5$ : $12\to7\to2\to-3$, la condition $n>0$ devient fausse après $3$ tours.
+**Étape 3 — Conclure.**
+Seules les boucles B et D s'arrêtent.
+
+> **Conclusion.** La proposition B est vraie et la proposition D est vraie ; la proposition A est fausse et la proposition C est fausse.`,
+    r`**Étape 1 — Identifier la variable testée.**
+La condition de la boucle porte sur $i$ : while $i<5$. Or le corps de la boucle ne modifie que $j$, qui augmente de $1$ à chaque tour. La variable $i$ reste égale à $0$.
+**Étape 2 — Vérifier que la condition reste vraie.**
+Comme $i=0<5$ en permanence, la condition n'est jamais fausse, quel que soit le nombre de tours. Le programme ne s'arrête donc jamais, même si $j$ grandit indéfiniment.
+**Étape 3 — Corriger l'erreur.**
+Pour que la boucle s'arrête au bout de $5$ tours, il faut incrémenter la variable testée : remplacer $j=j+1$ par $i=i+1$, ou tester la condition sur $j$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « La boucle ne s'arrête jamais car $i$ n'est jamais modifié. ».`,
+    r`**Étape 1 — Dérouler les divisions entières.**
+$n$ part de $2027$. Premier tour : $2027//10=202$ et $c=1$. Deuxième tour : $202//10=20$ et $c=2$. Troisième tour : $20//10=2$ et $c=3$. Quatrième tour : $2//10=0$ et $c=4$.
+**Étape 2 — Vérifier la condition d'arrêt.**
+La condition $n>0$ est évaluée avant chaque tour. Dès que $n=0$, elle est fausse et la boucle s'arrête : il n'y a pas de cinquième tour.
+**Étape 3 — Interpréter.**
+Le compteur $c$ compte le nombre de divisions nécessaires pour ramener $n$ à $0$, c'est-à-dire le nombre de chiffres de l'écriture décimale de $2027$.
+
+> **Conclusion.** À la fin, $c=\boxed{4}$.`,
+    r`**Étape 1 — Dérouler les tours.**
+$u$ part de $1$ et $k$ de $0$. Premier tour : $u=3$ et $k=1$. Deuxième tour : $u=9$ et $k=2$. Troisième tour : $u=27$ et $k=3$.
+**Étape 2 — Identifier la condition qui arrête la boucle.**
+Après ce troisième tour, $u=27<1000$ est encore vrai, mais $k<3$ devient faux puisque $k=3$. C'est donc le compteur de sécurité qui interrompt la boucle, avant même que le seuil $1000$ ne soit atteint.
+**Étape 3 — Conclure.**
+La valeur finale de $u$ est celle obtenue au troisième tour, soit $3^3=27$.
+
+> **Conclusion.** À la fin, $u=\boxed{27}$.`,
+    r`**Étape 1 — Analyser l'ordre des conditions.**
+Le connecteur and évalue les conditions de gauche à droite et s'arrête dès qu'il rencontre une condition fausse. Ici, $L[i]\ne0$ est écrit avant $i<\text{len}(L)$ : c'est donc l'accès à l'élément qui est testé en premier.
+**Étape 2 — Dérouler jusqu'à la sortie du tableau.**
+Tant que $i$ reste un indice valide et que $L[i]\ne0$, la boucle continue et $i$ augmente. Si aucun élément n'est nul, $i$ atteint la valeur $\text{len}(L)$. L'expression $L[i]$ est alors évaluée avant le test sur $i$ : l'indice est hors limites.
+**Étape 3 — Corriger.**
+Il faut écrire while $i<\text{len}(L)$ and $L[i]\ne0$ : ainsi, quand $i=\text{len}(L)$, la première condition est fausse et l'accès à $L[i]$ n'a jamais lieu grâce au court-circuit.
+
+> **Conclusion.** La bonne réponse est la proposition C : « L'accès $L[i]$ est évalué avant le test $i<\text{len}(L)$ : une IndexError survient quand $i=\text{len}(L)$. ».`,
+    r`**Étape 1 — Comprendre ce qui est additionné.**
+À chaque tour, $i$ augmente de $1$ et on ajoute $2i+1$ à $s$. Pour $i=0,1,\ldots,n-1$, les nombres ajoutés sont les entiers impairs $1,3,5,\ldots,2n-1$. Ainsi $s=1+3+\cdots+(2n-1)$.
+**Étape 2 — Calculer la somme.**
+Vérifions sur les premiers cas : $1=1^2$, $1+3=4=2^2$, $1+3+5=9=3^2$. Plus généralement, $(k+1)^2-k^2=2k+1$, donc en sommant pour $k=0$ à $n-1$, on obtient $s=n^2$.
+**Étape 3 — Vérifier l'arrêt.**
+La boucle s'arrête quand $i=n$ car la condition $i<n$ devient fausse : il y a exactement $n$ tours, donc $n$ termes ajoutés, et le dernier indice utilisé est $n-1$.
+
+> **Conclusion.** La valeur finale est $s=\boxed{n^2}$.`,
+    r`**Étape 1 — Examiner les deux premières affirmations.**
+Dans la proposition A, $i$ part de $0$ et diminue de $1$ à chaque tour : il devient négatif et reste toujours inférieur à $5$, la boucle ne s'arrête jamais. La proposition B est le principe même du compteur de sécurité : en incrémentant $k$ à chaque tour, la condition $k<n_{\max}$ devient fausse au plus tard quand $k=n_{\max}$, donc en $n_{\max}$ tours.
+**Étape 2 — Examiner les deux dernières affirmations.**
+Dans la proposition C, l'ordre compte : avec $i<\text{len}(L)$ en premier, le court-circuit protège l'accès à $L[i]$ ; échangées, les conditions évaluent $L[i]$ dès que $i=\text{len}(L)$, ce qui provoque une IndexError. La proposition D est vraie : les valeurs $4,2,0,-2,\ldots$ sont paires et ne valent jamais $1$.
+**Étape 3 — Conclure.**
+Seules les propositions B et D sont vraies.
+
+> **Conclusion.** La proposition B est vraie et la proposition D est vraie ; la proposition A est fausse et la proposition C est fausse.`,
+    r`**Étape 1 — Analyser les deux instructions du corps.**
+L'instruction $s=s+n\%10$ ajoute à $s$ le dernier chiffre de $n$ (le reste de la division par $10$). L'instruction $n=n//10$ supprime ce dernier chiffre. Les deux opérations sont répétées tant que $n>0$.
+**Étape 2 — Dérouler sur 2027.**
+Premier tour : $2027\%10=7$, donc $s=7$, puis $n=202$. Deuxième tour : $202\%10=2$, donc $s=9$, puis $n=20$. Troisième tour : $20\%10=0$, donc $s=9$, puis $n=2$. Quatrième tour : $2\%10=2$, donc $s=11$, puis $n=0$.
+**Étape 3 — Vérifier l'arrêt et le résultat.**
+La condition $n>0$ devient fausse : la boucle s'arrête. On obtient $s=7+2+0+2=11$, la somme des chiffres de $2027$.
+
+> **Conclusion.** À la fin, $s=\boxed{11}$.`,
+    r`**Étape 1 — Suivre les deux variables.**
+Au départ $i=0$ et $j=10$. Chaque tour rapproche les deux variables : $i$ augmente de $1$, $j$ diminue de $1$, et la différence $j-i$ diminue de $2$. Après un tour : $i=1$, $j=9$ ; après deux tours : $i=2$, $j=8$.
+**Étape 2 — Compter jusqu'à l'arrêt.**
+La différence initiale vaut $10$, donc après $k$ tours elle vaut $10-2k$. La condition $i<j$ équivaut à $j-i>0$. Après $5$ tours, $i=5$ et $j=5$, la condition $5<5$ est fausse : la boucle s'arrête.
+**Étape 3 — Écarter les autres propositions.**
+Les couples $i=6$, $j=4$ et $i=4$, $j=6$ ne sont jamais atteints car la boucle s'arrête dès que les variables se rejoignent. Le couple $i=10$, $j=0$ correspondrait à un tour de trop.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $i=5$ et $j=5$ ».`,
+  ],
   "1re-python-formulaire-s0": [
     r`**Étape 1 — Repérer les indices.**
 La liste $L = [12, 15, 9, 21]$ a pour longueur $4$. L'indice $1$ désigne le deuxième élément : $L[1] = 15$.
@@ -9790,6 +10237,168 @@ Dans $N = [4, 2, 7, 9, 2]$, la valeur $9$ occupe l'indice $3$, donc N.index(9) =
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « La liste L vaut [4, 2, 7, 9, 2] à la fin. », la proposition B : « La liste M vaut [2, 2, 4, 7, 9] à la fin. » et la proposition D : « À la fin, N.index(9) vaut 3. ».`,
   ],
+  "1re-python-formulaire-s1": [
+    r`**Étape 1 — Comprendre la compréhension.**
+La liste en compréhension étudiée parcourt les valeurs de $k$ engendrées par range(4), c'est-à-dire $k=0,1,2,3$, et calcule $k^2$ pour chacune.
+**Étape 2 — Calculer les éléments.**
+On obtient successivement $0^2=0$, $1^2=1$, $2^2=4$, $3^2=9$. La liste est donc $[0,1,4,9]$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A va jusqu'à $k=4$ ($4^2=16$), ce qui correspondrait à range(5). La proposition C oublie $k=0$. La proposition D recopie les valeurs de $k$ au lieu de leur carré.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $[0, 1, 4, 9]$ ».`,
+    r`**Étape 1 — Déterminer les valeurs de $k$.**
+range(1, 11, 3) part de $1$, s'arrête avant $11$ et avance de $3$ : $k$ prend les valeurs $1, 4, 7, 10$.
+**Étape 2 — Additionner.**
+La variable $s$, initialisée à $0$, reçoit successivement $k$ : $s=0+1+4+7+10=22$.
+**Étape 3 — Vérifier.**
+Quatre passages dans la boucle sont cohérents : le terme suivant serait $10+3=13>11$, donc la boucle s'arrête bien.
+
+> **Conclusion.** À la fin, $s=\boxed{22}$.`,
+    r`**Étape 1 — Reconnaître l'absence de return.**
+La fonction f contient l'expression x + 2 mais aucune instruction return. Elle calcule donc cette expression puis s'achève sans renvoyer de valeur.
+**Étape 2 — Distinguer print et return.**
+print afficherait une valeur sans rien renvoyer ; ici il n'y a même pas de print. En Python, une fonction qui n'exécute pas de return renvoie le mot-clé None.
+**Étape 3 — Conclure.**
+L'appel f(5) calcule $5+2$ puis renvoie None.
+
+> **Conclusion.** L'appel f(5) renvoie « None ».`,
+    r`**Étape 1 — Calculer le quotient entier.**
+En Python, // est la division entière : $17 // 5 = 3$, car $5\times3=15\le17<5\times4=20$.
+**Étape 2 — Calculer le reste.**
+L'opérateur % donne le reste de la division euclidienne : $17 \% 5=17-5\times3=2$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A inverse quotient et reste. La proposition B annule le reste à tort. La proposition D utilise la division flottante $17/5=3{,}4$, qui n'est pas le quotient entier.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(3, 2)$ ».`,
+    r`**Étape 1 — Appliquer le filtre.**
+La liste parcourt les valeurs de range(1, 6), soit $1,2,3,4,5$. La condition x % 2 == 1 ne garde que les valeurs impaires : $1, 3, 5$ ; les valeurs $2$ et $4$ sont écartées.
+**Étape 2 — Calculer les termes de la liste.**
+Chaque valeur retenue est multipliée par $2$ : $2\times1=2$, $2\times3=6$, $2\times5=10$. La liste est donc $L=[2,6,10]$.
+**Étape 3 — Sommer.**
+La fonction sum additionne les éléments de $L$ : $s=2+6+10=18$.
+
+> **Conclusion.** On obtient $s=\boxed{18}$.`,
+    r`**Étape 1 — Distinguer les deux instructions.**
+Dans une boucle, break interrompt définitivement la boucle, tandis que continue passe immédiatement au tour suivant sans exécuter les instructions qui suivent dans le corps.
+**Étape 2 — Identifier l'instruction demandée.**
+On cherche l'instruction qui saute le reste du tour courant : c'est continue.
+**Étape 3 — Exemple.**
+Dans for k in range(4), si l'on écrit if k == 2 : continue avant un print(k), seuls $0$, $1$ et $3$ sont affichés.
+
+> **Conclusion.** L'instruction demandée est « continue ».`,
+    r`**Étape 1 — Rôle de l'accumulateur.**
+Le produit $P$ est mis à jour à chaque tour en multipliant sa valeur courante par l'élément $x$. Pour que le premier élément ne soit pas modifié, il faut que $P$ parte du neutre multiplicatif.
+**Étape 2 — Choisir la valeur.**
+Le neutre de la multiplication est $1$ : $1\times L[0]=L[0]$. La proposition B est correcte.
+**Étape 3 — Écarter les autres propositions.**
+Avec $P=0$ (proposition A), tous les produits valent $0$. Avec $P=L[0]$ (proposition C), le premier élément est multiplié deux fois puisque la boucle parcourt toute la liste. Avec $P=\text{len}(L)$ (proposition D), le résultat n'a aucun sens.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $P = 1$ ».`,
+    r`**Étape 1 — Lister les valeurs de $k$.**
+range(1, 5) part de $1$ et s'arrête avant $5$ : $k$ prend les valeurs $1, 2, 3, 4$. Il y a donc quatre tours de boucle.
+**Étape 2 — Dérouler la boucle.**
+L'accumulateur $P$ est initialisé à $1$, le neutre de la multiplication. Il est ensuite multiplié par chaque valeur de $k$ : $P=1\times1=1$, puis $1\times2=2$, puis $2\times3=6$, puis $6\times4=24$.
+**Étape 3 — Conclure.**
+À la fin de la boucle, l'accumulateur contient le produit des quatre entiers : $P=1\times2\times3\times4=24$.
+
+> **Conclusion.** À la fin, $P=\boxed{24}$.`,
+    r`**Étape 1 — Lire la compréhension conditionnelle.**
+L'expression x if x % 2 == 0 else -x vaut $x$ si $x$ est pair et $-x$ si $x$ est impair. Elle est évaluée pour chaque $x$ de la liste $[1,2,3,4]$.
+**Étape 2 — Traiter chaque élément.**
+Pour $x=1$, impair : $-1$. Pour $x=2$, pair : $2$. Pour $x=3$, impair : $-3$. Pour $x=4$, pair : $4$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A inverse pairs et impairs. La proposition B ne garde que les pairs, ce qui serait un filtre et non un choix. La proposition C oublie la condition et prend tous les opposés.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $[-1, 2, -3, 4]$ ».`,
+    r`**Étape 1 — Identifier la somme calculée.**
+La boucle parcourt tous les entiers $k$ de $1$ à $12$ inclus, car range(1, n + 1) s'arrête à $n$. L'accumulateur $s$, initialisé à $0$, n'ajoute $k$ que lorsque le reste de $k$ par $3$ vaut $0$.
+**Étape 2 — Lister les termes.**
+Les multiples de $3$ compris entre $1$ et $12$ sont $3, 6, 9, 12$ ; les autres valeurs de $k$ sont ignorées par le test.
+**Étape 3 — Additionner.**
+On obtient $s=3+6+9+12=30$. L'instruction return s renvoie cette valeur à l'appelant.
+
+> **Conclusion.** On obtient mystere(12) = $\boxed{30}$.`,
+    r`**Étape 1 — Rappeler la portée d'une variable locale.**
+Une variable affectée dans le corps d'une fonction, comme $x=3$ dans $f$, est locale : elle n'existe que pendant l'exécution de la fonction.
+**Étape 2 — Analyser après l'appel.**
+Une fois l'appel de $f$ terminé, la variable locale $x$ est détruite. Dans le programme principal, $x$ n'a jamais été définie : y faire référence provoquerait une NameError.
+**Étape 3 — Conclure.**
+La variable $x$ n'existe pas à l'extérieur de la fonction.
+
+> **Conclusion.** La réponse est « non ».`,
+    r`**Étape 1 — Vérifier la proposition A.**
+range(0, 9, 2) part de $0$, s'arrête avant $9$ et avance de $2$ : on obtient $0, 2, 4, 6, 8$. La proposition A est vraie.
+**Étape 2 — Vérifier B et C.**
+range(9, 0, -2) part de $9$ et recule de $2$ : $9, 7, 5, 3, 1$, puis $-1<0$ arrête la boucle. B est vraie. range(8, 0, 2) a un pas positif alors que le départ $8$ dépasse l'arrivée $0$ : l'itérable est vide. C est vraie.
+**Étape 3 — Réfuter D.**
+range(0, 8, 2) engendre $0, 2, 4, 6$ : la borne $8$ est exclue. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Dérouler la boucle pas à pas.**
+Départ : $i=0$, $s=0$. Premier tour : $i$ devient $2$, $2\ne6$ donc $s$ devient $2$. Deuxième tour : $i$ devient $4$, $4\ne6$ donc $s$ devient $2+4=6$.
+**Étape 2 — Identifier l'arrêt.**
+Troisième tour : $i$ devient $6$. La condition i == 6 est vraie : l'instruction break interrompt la boucle avant l'ajout s = s + i.
+**Étape 3 — Écarter les autres valeurs.**
+La valeur $12$ correspondrait à un tour supplémentaire, $2$ au seul premier tour et $30$ à la somme $2+4+6+8+10$ sans break.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $6$ ».`,
+    r`**Étape 1 — Analyser le paramètre de la fonction.**
+Dans def f(x), le nom x désigne le paramètre local. L'instruction x = x + 1 modifie cette variable locale, pas la variable globale x.
+**Étape 2 — Calculer l'appel.**
+f(2) : le paramètre local vaut $2$, puis $x=2+1=3$ et la fonction renvoie $3$. Donc $y=3$.
+**Étape 3 — Conclure sur la variable globale.**
+La variable globale x définie par x = 5 n'a pas été modifiée par l'appel : $x=5$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x = 5$ et $y = 3$ ».`,
+    r`**Étape 1 — Reconnaître la somme.**
+Pour $k$ allant de $1$ à $n$, la boucle ajoute $2k-1$ à $s$. Donc $S(n)=1+3+5+\cdots+(2n-1)$, la somme des $n$ premiers entiers impairs.
+**Étape 2 — Calculer par récurrence.**
+Pour $n=1$, $S(1)=1=1^2$. Si $S(n)=n^2$, alors $S(n+1)=n^2+2(n+1)-1=n^2+2n+1=(n+1)^2$.
+**Étape 3 — Conclure.**
+La fonction renvoie donc $n^2$ pour tout $n\ge1$.
+
+> **Conclusion.** L'expression cherchée est $\boxed{n^2}$.`,
+    r`**Étape 1 — Comprendre la règle.**
+Si $a$ est pair, on le remplace par $a//2$ ; s'il est impair, par $3a+1$. Le compteur $c$, initialisé à $0$, augmente d'une unité à chaque tour. La boucle while s'arrête dès que la condition $a>1$ devient fausse, c'est-à-dire quand $a=1$.
+**Étape 2 — Dérouler la suite.**
+On calcule les valeurs successives : $6$ (pair) donne $3$ ; $3$ (impair) donne $10$ ; $10$ donne $5$ ; $5$ donne $16$ ; puis $16\to8\to4\to2\to1$.
+**Étape 3 — Compter les étapes.**
+Il y a huit flèches, donc huit passages dans la boucle et $c=8$.
+
+> **Conclusion.** On obtient $c=\boxed{8}$.`,
+    r`**Étape 1 — Identifier l'effet de la boucle.**
+À chaque tour, $n$ est remplacé par $n//2$ et $c$ est augmenté de $1$. La boucle s'arrête dès que $n\le1$. Le compteur $c$ compte donc le nombre de divisions entières par $2$ nécessaires pour ramener $n$ à $1$.
+**Étape 2 — Dérouler pour 2027.**
+$2027\to1013\to506\to253\to126\to63\to31\to15\to7\to3\to1$.
+**Étape 3 — Vérifier le nombre de tours.**
+On compte dix flèches, donc dix divisions : $c=10$. On peut contrôler que $2^{10}=1024\le2027<2048=2^{11}$.
+
+> **Conclusion.** On obtient f(2027) = $\boxed{10}$.`,
+    r`**Étape 1 — Vérifier A et B.**
+range(3) engendre $0,1,2$, donc [x for x in range(3)] vaut $[0, 1, 2]$ : A est vraie. range(5, 0, -2) part de $5$ et recule de $2$ : $5, 3, 1$, puis $-1<0$ : B est vraie.
+**Étape 2 — Réfuter C.**
+range(4, 1) a un pas positif $1$ alors que le départ $4$ dépasse l'arrivée $1$ : l'itérable est vide. C est fausse.
+**Étape 3 — Vérifier D.**
+break quitte immédiatement la boucle for ou while qui le contient : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Appliquer le filtre.**
+range(1, 6) engendre $1, 2, 3, 4, 5$. La condition if k != 3 élimine $k=3$ : il reste $1, 2, 4, 5$.
+**Étape 2 — Appliquer le choix conditionnel.**
+Pour $k$ pair, on garde $k$ : $2$ et $4$. Pour $k$ impair, on calcule $10-k$ : pour $k=1$, $9$ ; pour $k=5$, $5$.
+**Étape 3 — Écarter les autres listes.**
+Dans l'ordre de parcours, la liste est $[9, 2, 4, 5]$. La proposition B correspondrait à l'oubli du filtre $k\ne3$. La proposition A n'applique pas $10-k$ aux impairs. La proposition D ajoute un $0$ injustifié.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $[9, 2, 4, 5]$ ».`,
+    r`**Étape 1 — Compter pour chaque valeur de $i$.**
+Pour $i=1$, $j$ parcourt $1,\dots,5$ : $5$ tours. Pour $i=2$, $j$ parcourt $2,\dots,5$ : $4$ tours. Pour $i=3$ : $3$ tours. Pour $i=4$ : $2$ tours. Pour $i=5$ : $1$ tour.
+**Étape 2 — Additionner.**
+On obtient $c=5+4+3+2+1=15$.
+**Étape 3 — Vérifier.**
+On pouvait aussi écrire $c=\sum_{i=1}^{5}(6-i)=\dfrac{5\times6}{2}=15$.
+
+> **Conclusion.** On obtient h(5) = $\boxed{15}$.`,
+  ],
   "1re-python-formulaire-s2": [
     r`**Étape 1 — Comprendre la boucle de compréhension.**
 La fonction range(5) engendre les entiers $0, 1, 2, 3, 4$ : il y a $5$ valeurs, donc la liste aura une longueur de $N + 1 = 5$ pour $N = 4$. Pour chaque valeur de $n$, on calcule $u_n = 3n - 1$.
@@ -10008,5 +10617,167 @@ Départ : $u = 5$, $n = 0$, et $u - 3 = 2 > 0{,}1$. Tour 1 : $u = 4$, $n = 1$. T
 À la sortie, $n = 5$ et non $4$ : B est fausse. En revanche $u = 3{,}0625$ : C est vraie. La condition de poursuite est $u - 3 > 0{,}1$, donc l'arrêt se produit exactement lorsque $u - 3 \le 0{,}1$ : D est vraie.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « $u_n = 3 + 2^{1-n}$ pour tout entier $n \ge 0$. », la proposition C : « À la sortie de la boucle, on a $u = 3.0625$. » et la proposition D : « La boucle s'arrête dès que $u - 3 \le 0.1$. ».`,
+  ],
+  "1re-python-formulaire-s3": [
+    r`**Étape 1 — Rappeler la borne supérieure incluse.**
+En Python, random.randint(a, b) renvoie un entier choisi uniformément parmi les entiers de $a$ à $b$, bornes comprises. Ici $a=1$ et $b=6$.
+**Étape 2 — Lister les valeurs possibles.**
+Les issues sont donc $1, 2, 3, 4, 5, 6$, chacune avec la probabilité $\frac16$. L'ensemble des valeurs est $\{1;2;\dots;6\}$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A inclut $0$, la proposition C oublie $6$ (confusion avec range(1, 6)), et la proposition D décrit un réel uniforme sur $[1;6[$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\{1;2;\dots;6\}$ ».`,
+    r`**Étape 1 — Écrire l'itération d'Euler.**
+Pour $y'=y$, la méthode d'Euler donne $y_{k+1}=y_k+h\,y_k=(1+h)y_k$. Avec $h=0{,}2$, on obtient $y_{k+1}=1{,}2\,y_k$.
+**Étape 2 — Calculer la première itération.**
+$y_0=y(0)=1$, donc $y_1=1{,}2\times1=1{,}2$.
+**Étape 3 — Calculer la deuxième itération.**
+$y_2=1{,}2\times y_1=1{,}2\times1{,}2=1{,}44$. On peut vérifier que la solution exacte est $e^{0{,}4}\approx1{,}492$, proche de $1{,}44$.
+
+> **Conclusion.** On obtient $y_2=\boxed{1.44}$.`,
+    r`**Étape 1 — Connaître l'intervalle de random.random().**
+La fonction random.random() renvoie un flottant tiré uniformément dans l'intervalle $[0\,;\,1[$, c'est-à-dire que $0\le u<1$.
+**Étape 2 — Examiner la borne $1$.**
+La borne $1$ est exclue de l'intervalle : la valeur $u=1$ ne peut jamais être obtenue exactement, même si des valeurs très proches de $1$ le peuvent.
+**Étape 3 — Conclure.**
+L'affirmation « la valeur $u=1$ peut être obtenue exactement » est donc fausse.
+
+> **Conclusion.** La réponse est « faux ».`,
+    r`**Étape 1 — Relier la fréquence à une probabilité.**
+Un point $(X,Y)$ tiré uniformément dans $[0\,;\,1]^2$ tombe dans le quart de disque $x^2+y^2\le1$ avec la probabilité égale à l'aire de ce quart de disque, soit $\frac{\pi}{4}$.
+**Étape 2 — Estimer cette probabilité.**
+Sur $n$ tirages indépendants, la fréquence $f$ des points situés dans le quart de disque est une estimation de $\frac{\pi}{4}$.
+**Étape 3 — Isoler $\pi$.**
+Comme $f\approx\frac{\pi}{4}$, on obtient $\pi\approx4f$. L'estimation de Monte-Carlo de $\pi$ est donc le quadruple de la fréquence observée.
+
+> **Conclusion.** L'estimation de $\pi$ est $\boxed{4*f}$.`,
+    r`**Étape 1 — Comprendre random.choice.**
+La fonction random.choice(L) choisit un élément de la liste $L$ de façon uniforme, c'est-à-dire que chaque élément de $L$ a la même probabilité d'être renvoyé.
+**Étape 2 — Appliquer à la liste donnée.**
+Ici $L=[3,5,8,10]$ contient quatre éléments. Chacun d'eux, et non un indice, est renvoyé avec la probabilité $\frac14$. Les valeurs possibles sont donc $3$, $5$, $8$ ou $10$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A décrit un tirage continu uniforme, la proposition B renvoie les indices au lieu des valeurs, et la proposition D est fausse car tous les éléments sont équiprobables.
+
+> **Conclusion.** La bonne réponse est la proposition C : « random.choice(L) renvoie chacun des quatre éléments de $L$ avec la probabilité $\frac14$. ».`,
+    r`**Étape 1 — Écrire l'itération d'Euler.**
+Pour $y'=y$, l'itération est $y_{k+1}=y_k+h\,y_k=(1+h)y_k$. Avec $h=0{,}1$, il vient $y_{k+1}=1{,}1\,y_k$.
+**Étape 2 — Calculer $y_1$.**
+La condition initiale est $y_0=y(0)=2$, donc $y_1=1{,}1\times2=2{,}2$.
+**Étape 3 — Calculer $y_2$.**
+$y_2=1{,}1\times y_1=1{,}1\times2{,}2=2{,}42$. La solution exacte vaut $y(0{,}2)=2e^{0{,}2}\approx2{,}443$, proche de $2{,}42$.
+
+> **Conclusion.** On obtient $y_2=\boxed{2.42}$.`,
+    r`**Étape 1 — Rappeler le domaine de random.randint.**
+L'appel random.randint(a, b) renvoie un entier uniforme compris entre $a$ et $b$, bornes incluses.
+**Étape 2 — Compter les valeurs.**
+Ici $a=1$ et $b=20$ : les valeurs possibles sont $1,2,\ldots,20$. Le nombre de valeurs distinctes est donc $20-1+1=20$.
+**Étape 3 — Vérifier.**
+Contrairement à range(1, 20), qui s'arrête à $19$ et ne contient que $19$ entiers, randint inclut la borne supérieure $20$.
+
+> **Conclusion.** On obtient $N=\boxed{20}$, soit la réponse « 20 ».`,
+    r`**Étape 1 — Vérifier les propositions sur random.random().**
+random.random() renvoie un réel uniforme sur $[0\,;\,1[$ : la valeur $1$ est exclue, donc la proposition A est fausse et la proposition D est vraie.
+**Étape 2 — Vérifier les propositions sur randint et choice.**
+random.randint(1, 6) renvoie un entier de $1$ à $6$, bornes incluses : la valeur $6$ est possible, la proposition B est vraie. random.choice([2, 4, 6]) choisit uniformément un élément de la liste : la valeur $4$ est possible, la proposition C est vraie.
+**Étape 3 — Conclure.**
+Les propositions B, C et D sont vraies ; seule la proposition A est fausse.
+
+> **Conclusion.** La proposition B est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition A est fausse.`,
+    r`**Étape 1 — Retrouver la loi de $X$ à partir des seuils.**
+$u$ est uniforme sur $[0\,;\,1[$. On a $X=2$ si $u<0{,}3$, donc $P(X=2)=0{,}3$. Ensuite $X=5$ si $0{,}3\le u<0{,}8$, donc $P(X=5)=0{,}8-0{,}3=0{,}5$. Enfin $X=9$ si $u\ge0{,}8$, donc $P(X=9)=1-0{,}8=0{,}2$.
+**Étape 2 — Calculer l'espérance.**
+$E(X)=2\times0{,}3+5\times0{,}5+9\times0{,}2=0{,}6+2{,}5+1{,}8=4{,}9$.
+**Étape 3 — Vérifier la cohérence.**
+La somme des probabilités vaut $0{,}3+0{,}5+0{,}2=1$, et $4{,}9$ est bien compris entre la plus petite valeur $2$ et la plus grande valeur $9$.
+
+> **Conclusion.** On obtient $E(X)=\boxed{4.9}$.`,
+    r`**Étape 1 — Utiliser la linéarité de l'espérance.**
+La moyenne empirique s'écrit $\bar{X}_n=\frac1n(X_1+\cdots+X_n)$ avec les $X_k$ de même loi que $X$. Par linéarité, $E(\bar{X}_n)=\frac1n\times n\,E(X)=E(X)=12$ pour tout $n\ge1$.
+**Étape 2 — Utiliser la loi des grands nombres.**
+Quand $n$ grandit, la moyenne empirique $\bar{X}_n$ se rapproche de l'espérance $E(X)=12$. En revanche, pour une taille $n$ fixée, $\bar{X}_n$ est aléatoire et n'est pas toujours égale à $12$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse car $E(\bar{X}_n)$ est constante. Les propositions B et D sont fausses car $\bar{X}_n$ fluctue autour de $12$ et s'en rapproche quand $n$ augmente.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $E(\bar{X}_n)=12$ pour tout $n\ge1$, et $\bar{X}_n$ se rapproche de $12$ quand $n$ grandit. ».`,
+    r`**Étape 1 — Relier la fréquence des points à $\pi$.**
+La probabilité qu'un point tiré uniformément dans $[0\,;\,1[^2$ vérifie $x^2+y^2\le1$ est l'aire du quart de disque unité, soit $\frac{\pi}{4}$.
+**Étape 2 — Calculer la fréquence observée.**
+Sur $10\,000$ points, $7\,850$ sont dans le quart de disque, donc la fréquence vaut $f=\frac{7\,850}{10\,000}=0{,}785$.
+**Étape 3 — Estimer $\pi$.**
+Comme $f\approx\frac{\pi}{4}$, on obtient $\pi\approx4f=4\times0{,}785=3{,}14$.
+
+> **Conclusion.** L'estimation de $\pi$ obtenue est $\boxed{3.14}$.`,
+    r`**Étape 1 — Établir la récurrence d'Euler.**
+Pour $y'=y$, on a $f(x,y)=y$ et $y_{k+1}=y_k+h\,y_k=(1+h)y_k$. La proposition A est vraie.
+**Étape 2 — Résoudre la récurrence.**
+De proche en proche, $y_1=(1+h)y_0$, $y_2=(1+h)^2y_0$, et comme $y_0=1$, $y_k=(1+h)^k$. La proposition B est vraie.
+**Étape 3 — Passer à la limite.**
+Avec $h=\frac{T}{N}$, on obtient $y_N=\left(1+\frac{T}{N}\right)^N$, qui tend vers $e^T$ quand $N$ tend vers $+\infty$ : la proposition C est vraie. En revanche, la méthode d'Euler est approchée, même pour une équation linéaire : la proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Remplacer $p$ par sa valeur.**
+Pour $p=0{,}5$, on a $p(1-p)=0{,}5\times0{,}5=0{,}25$, donc $\sigma=\frac{\sqrt{0{,}25}}{\sqrt n}=\frac{0{,}5}{\sqrt n}$.
+**Étape 2 — Résoudre l'inégalité.**
+On veut $\frac{0{,}5}{\sqrt n}\le0{,}01$, soit $\sqrt n\ge\frac{0{,}5}{0{,}01}=50$. En élevant au carré, $n\ge50^2=2\,500$.
+**Étape 3 — Conclure.**
+La plus petite taille multiple de $100$ qui convient est donc $n=2\,500$, pour laquelle $\sigma=0{,}01$ exactement.
+
+> **Conclusion.** La taille minimale est $n=\boxed{2500}$.`,
+    r`**Étape 1 — Associer probabilités et longueurs d'intervalles.**
+Comme $u$ est uniforme sur $[0\,;\,1[$, la probabilité que $u$ tombe dans un intervalle $[a\,;\,b[$ vaut $b-a$. Il faut donc des intervalles de longueurs $0{,}1$, $0{,}2$, $0{,}3$ et $0{,}4$ attribués respectivement à $1$, $2$, $3$ et $4$.
+**Étape 2 — Vérifier la proposition A.**
+Les intervalles $[0\,;\,0{,}1[$, $[0{,}1\,;\,0{,}3[$, $[0{,}3\,;\,0{,}6[$ et $[0{,}6\,;\,1[$ ont pour longueurs $0{,}1$, $0{,}2$, $0{,}3$ et $0{,}4$ : ils conviennent.
+**Étape 3 — Écarter les autres propositions.**
+La proposition B donne quatre intervalles de longueurs $0{,}1$, $0{,}1$, $0{,}1$ et $0{,}7$. La proposition C attribue les longueurs dans l'ordre inverse. La proposition D échange les valeurs $2$ et $3$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $[0\,;\,0{,}1[\to1$, $[0{,}1\,;\,0{,}3[\to2$, $[0{,}3\,;\,0{,}6[\to3$, $[0{,}6\,;\,1[\to4$ ».`,
+    r`**Étape 1 — Calculer $y_1$.**
+On a $x_0=0$ et $y_0=1$. Donc $y_1=y_0+h(x_0+y_0)=1+0{,}5\times(0+1)=1{,}5$.
+**Étape 2 — Calculer $y_2$.**
+Le point suivant est $x_1=h=0{,}5$. Ainsi $y_2=y_1+h(x_1+y_1)=1{,}5+0{,}5\times(0{,}5+1{,}5)=1{,}5+0{,}5\times2=2{,}5$.
+**Étape 3 — Vérifier.**
+On évalue bien $f(x_k,y_k)=x_k+y_k$ en utilisant $x_k$ à chaque étape, et non seulement $y_k$ : c'est ce qui distingue une équation non autonome. Ici $y_2$ est l'approximation de $y(1)$.
+
+> **Conclusion.** On obtient $y_2=\boxed{2.5}$.`,
+    r`**Étape 1 — Écrire l'itération d'Euler.**
+Pour $y'=y$, on a $y_{k+1}=(1+h)y_k$. Avec $h=\frac1n$ et $y_0=1$, la suite des valeurs approchées est géométrique de raison $1+\frac1n$.
+**Étape 2 — Exprimer $y_n$.**
+Après $n$ itérations, $y_n=\left(1+\frac1n\right)^n$. C'est la valeur approchée de $y(1)=e$ obtenue avec $n$ pas égaux.
+**Étape 3 — Interpréter.**
+Quand $n$ grandit, $y_n$ tend vers $e$ par la limite classique $\lim_{n\to+\infty}\left(1+\frac1n\right)^n=e$. L'erreur est d'autant plus petite que le pas $h=\frac1n$ est petit.
+
+> **Conclusion.** On obtient $y_n=\boxed{(1+1/n)^n}$.`,
+    r`**Étape 1 — Déterminer la loi de $X$.**
+$u$ est uniforme sur $[0\,;\,1[$ : $P(X=0)=0{,}15$, $P(X=1)=0{,}4-0{,}15=0{,}25$, $P(X=2)=0{,}75-0{,}4=0{,}35$ et $P(X=3)=1-0{,}75=0{,}25$.
+**Étape 2 — Calculer l'espérance et le moment d'ordre 2.**
+$E(X)=0\times0{,}15+1\times0{,}25+2\times0{,}35+3\times0{,}25=0{,}25+0{,}70+0{,}75=1{,}7$. De même $E(X^2)=0+1\times0{,}25+4\times0{,}35+9\times0{,}25=0{,}25+1{,}40+2{,}25=3{,}9$.
+**Étape 3 — Calculer la variance.**
+$V(X)=E(X^2)-E(X)^2=3{,}9-1{,}7^2=3{,}9-2{,}89=1{,}01$.
+
+> **Conclusion.** On obtient $V(X)=\boxed{1.01}$.`,
+    r`**Étape 1 — Interpréter $y_N$.**
+La méthode d'Euler appliquée à $y'=y$, $y(0)=1$ sur $[0\,;\,1]$ avec $N$ pas donne $y_N=\left(1+\frac1N\right)^N$. La limite de cette suite quand $N$ tend vers $+\infty$ est $e$.
+**Étape 2 — Comparer $y_N$ à $e$.**
+Pour tout réel $x>0$, on a $\ln(1+x)<x$. En posant $x=\frac1N$, on obtient $N\ln\left(1+\frac1N\right)<1$, donc $\left(1+\frac1N\right)^N<e$ : la suite est toujours inférieure à $e$.
+**Étape 3 — Conclure.**
+La suite $y_N$ est strictement croissante et tend vers $e$ sans jamais l'atteindre : la proposition C est la seule vraie.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $y_N$ est toujours inférieur à $e$ et converge vers $e$ quand $N$ tend vers $+\infty$. ».`,
+    r`**Étape 1 — Identifier la fluctuation d'une moyenne.**
+La moyenne $M=\frac1n\sum_{k=1}^n U_k^2$ fluctue d'un écart type égal à $\frac{\sigma}{\sqrt n}$, où $\sigma$ est l'écart type de $U^2$ et $n$ la taille de l'échantillon.
+**Étape 2 — Calculer $\sqrt n$.**
+Ici $n=10\,000$, donc $\sqrt n=\sqrt{10\,000}=100$.
+**Étape 3 — Calculer la fluctuation.**
+Avec $\sigma=0{,}298$, on obtient $\frac{\sigma}{\sqrt n}=\frac{0{,}298}{100}=0{,}00298$. L'erreur typique de l'estimation de $I$ est donc de l'ordre de $3\times10^{-3}$, ce qui illustre la convergence en $\frac{1}{\sqrt n}$ de la méthode de Monte-Carlo.
+
+> **Conclusion.** La fluctuation typique vaut $\boxed{0.00298}$.`,
+    r`**Étape 1 — Calculer $p=P(X\ge3)$.**
+Les valeurs supérieures ou égales à $3$ sont $3$ et $4$. Donc $p=P(X=3)+P(X=4)=0{,}3+0{,}2=0{,}5$.
+**Étape 2 — Interpréter la fréquence simulée.**
+La fréquence $F_n$ est une variable aléatoire : elle fluctue autour de $p$ et n'est pas exactement égale à $p$ en général. D'après la loi des grands nombres, quand $n$ grandit, $F_n$ se rapproche de $p=0{,}5$.
+**Étape 3 — Distinguer simulation et démonstration.**
+Une simulation ne démontre jamais rigoureusement une valeur exacte : elle ne fait que l'illustrer. La proposition D est la seule correcte.
+
+> **Conclusion.** La bonne réponse est la proposition D : « On a $p=P(X\ge3)=0{,}5$ et, quand $n$ grandit, $F_n$ se rapproche de $p$ selon la loi des grands nombres. ».`,
   ],
 };
