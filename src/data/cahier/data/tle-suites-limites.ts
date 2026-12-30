@@ -686,6 +686,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Comparer les vitesses de convergence`, prompt: r`Pour $n\ge 1$, on pose $u_n=\dfrac{\sqrt{n^2+n}-n}{\sqrt[3]{n^3+2}-n}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$\lim_{n\to+\infty}\left(\sqrt{n^2+n}-n\right)=\dfrac{1}{2}$`, r`$\lim_{n\to+\infty}\left(\sqrt[3]{n^3+2}-n\right)=0$`, r`$\lim_{n\to+\infty}u_n=+\infty$`, r`$\lim_{n\to+\infty}u_n=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Limite fine avec une racine cubique`, prompt: r`On pose $u_n=\sqrt[3]{n^3+6n^2}-n$ pour $n\ge 1$. Déterminer $\lim_{n\to+\infty}n(u_n-2)$.`, type: "qcm", options: [r`$-4$`, r`$-2$`, r`$0$`, r`$2$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
   ],
+  "tle-suites-limites-methodes-s2": [
+    { title: r`Comparaison avec une suite tendant vers plus l'infini`, prompt: r`Soit $(u_n)$ une suite telle que $u_n\ge n^2-4n$ pour tout $n\ge1$. Quelle est la limite de $(u_n)$ ?`, type: "qcm", options: [r`$-\infty$`, r`$0$`, r`$+\infty$`, r`on ne peut pas conclure`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Gendarmes avec une alternance`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\in\mathbb{N}$ par $u_n=\dfrac{(-1)^n}{n+1}$. En utilisant un encadrement, déterminer la limite de $(u_n)$.`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 1 },
+    { title: r`Encadrement d'un sinus`, prompt: r`Soit $(v_n)$ la suite définie pour tout $n\in\mathbb{N}$ par $v_n=3+\dfrac{2\sin n}{n+1}$. Déterminer la limite de $(v_n)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Majoration de l'écart à deux`, prompt: r`Soit $(u_n)$ une suite telle que $\lvert u_n-2\rvert\le\dfrac1n$ pour tout $n\ge1$. Que peut-on en déduire ?`, type: "qcm", options: [r`$(u_n)$ diverge vers $+\infty$`, r`$(u_n)$ converge vers $2$`, r`$(u_n)$ converge vers $0$`, r`on ne peut pas conclure`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Gendarmes avec un cosinus au numérateur`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=\dfrac{2n+3\cos n}{n+1}$. Quelle est la limite de $(u_n)$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$2$`, r`$+\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Écart majoré par une suite géométrique`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\in\mathbb{N}$ par $u_n=4+\dfrac{(-1)^n}{3^n}$. Déterminer la limite de $(u_n)$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Quatre suites de limite nulle ou non`, prompt: r`Lesquelles des suites suivantes, définies pour $n\ge1$, ont pour limite $0$ ?`, type: "multi", options: [r`$u_n=\dfrac{(-1)^n}{n}$`, r`$v_n=\dfrac{n!}{n^n}$`, r`$w_n=\dfrac{n+(-1)^n}{n+1}$`, r`$t_n=\dfrac1n-\dfrac1{\sqrt n}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Calculer l'écart à deux`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=\dfrac{2n^2+3}{n^2+1}$. Donner l'expression simplifiée de $u_n-2$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "1/(n^2+1)", variable: "n" }, difficulty: 2 },
+    { title: r`Comparaison avec une suite tendant vers moins l'infini`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=3-n+2\cos n$. Quelle est la limite de $(u_n)$ ?`, type: "qcm", options: [r`$+\infty$`, r`$0$`, r`$3$`, r`$-\infty$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Rang à partir duquel une majoration suffit`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=\dfrac{\sin n}{n}$. On utilise la majoration $\lvert u_n\rvert\le\dfrac1n$. Quel est le plus petit entier $N$ tel que $\dfrac1n\le10^{-2}$ pour tout $n\ge N$ ?`, type: "numeric", answer: { type: "numeric", value: 100 }, difficulty: 3 },
+    { title: r`Reconnaître les suites convergentes`, prompt: r`Lesquelles des suites suivantes, définies pour $n$ assez grand, convergent ?`, type: "multi", options: [r`$u_n=\dfrac{2^n+(-3)^n}{3^n}$`, r`$v_n=\dfrac{n+\cos n}{n-\sin n}$`, r`$w_n=\sqrt{n+1}-\sqrt n$`, r`$t_n=\dfrac{(-1)^n n}{n+1}$`], answer: { type: "multi", correct: [1, 2] }, difficulty: 3 },
+    { title: r`Limite avec deux termes tendant vers zéro`, prompt: r`Soit $(u_n)$ une suite telle que, pour tout $n\ge1$, $\lvert u_n-4\rvert\le 2\left(\dfrac56\right)^n+\dfrac1n$. Que vaut la limite de $(u_n)$ ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 3 },
+    { title: r`Majoration géométrique d'une factorielle`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=\dfrac{3^n}{n!}$. Laquelle des majorations suivantes, valable pour tout $n$ indiqué, permet de prouver que $\lim u_n=0$ par le théorème des gendarmes ?`, type: "qcm", options: [r`$0\le u_n\le 3\left(\dfrac34\right)^{n-1}$`, r`$0\le u_n\le \dfrac92\left(\dfrac34\right)^{n-3}$`, r`$0\le u_n\le \dfrac92\left(\dfrac43\right)^{n-3}$`, r`$0\le u_n\le \dfrac92\left(\dfrac34\right)^{n}$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Écart à trois d'une fraction rationnelle`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=\dfrac{3n^2+4n+5}{n^2+2}$. On pose $d_n=u_n-3$. Donner l'expression simplifiée de $d_n$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "(4*n-1)/(n^2+2)", variable: "n" }, difficulty: 4 },
+    { title: r`Limite d'une différence de racines`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=\sqrt{n^2+3n}-n$. Déterminer la limite de $(u_n)$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 4 },
+    { title: r`Encadrement, limite et monotonie`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=\dfrac{2n^2+n\cos n}{n^2+1}$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$u_n\le 3$ pour tout $n\ge1$`, r`$u_n\ge \dfrac32$ pour tout $n\ge1$`, r`$(u_n)$ converge vers $2$`, r`$(u_n)$ est croissante`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Puissance contre carré`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=2^n-n^2$. Quelle est la limite de $(u_n)$ ?`, type: "qcm", options: [r`$+\infty$`, r`$0$`, r`$-\infty$`, r`on ne peut pas conclure`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Moyenne de racines inverses`, prompt: r`Pour tout $n\ge1$, on pose $u_n=\dfrac{1}{\sqrt n}\sum_{k=1}^{n}\dfrac{1}{\sqrt k}$. Déterminer la limite de $(u_n)$ lorsque $n$ tend vers $+\infty$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Somme de termes d'ordres différents`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=\sum_{k=1}^{n}\dfrac{1}{n^2+k}$. Quelle est la limite de $(u_n)$ ?`, type: "qcm", options: [r`$+\infty$`, r`$1$`, r`$\dfrac12$`, r`$0$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Expression conjuguée d'une racine`, prompt: r`Soit $(u_n)$ la suite définie pour tout $n\ge1$ par $u_n=\sqrt{n^2+2n}-n$. En utilisant l'expression conjuguée, donner une nouvelle expression de $u_n$ en fonction de $n$, sans différence de racines.`, type: "expression", answer: { type: "expression", expected: "2*n/(sqrt(n^2+2*n)+n)", variable: "n" }, difficulty: 6 },
+  ],
   "tle-suites-limites-methodes-s3": [
     { title: r`Convergence d'une suite croissante majorée`, prompt: r`Soit $(u_n)$ une suite réelle croissante et majorée par $5$. Que peut-on affirmer ?`, type: "qcm", options: [r`elle diverge vers $+\infty$ ou n'a pas de limite`, r`elle converge vers $5$`, r`elle converge vers un réel $\ell \le 5$`, r`elle n'est pas nécessairement minorée`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Limite d'une suite récurrente affine`, prompt: r`Soit $(u_n)$ la suite définie par $u_0 = 2$ et $u_{n+1} = \dfrac{1}{4}u_n + 3$ pour tout $n \in \mathbb{N}$. On admet que $(u_n)$ converge vers un réel $\ell$. Déterminer $\ell$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
@@ -8036,6 +8058,172 @@ $$n(u_n-2)=\frac{-12-\frac{8}{n}}{\left(\frac{a}{n}\right)^2+\frac{a}{n}\left(1+
 Comme $\frac{a}{n}=\sqrt[3]{1+\frac{6}{n}}\to1$, le dénominateur tend vers $1+1+1=3$ et le numérateur vers $-12$. Donc $n(u_n-2)\to\frac{-12}{3}=-4$.
 
 > **Conclusion.** La bonne réponse est la proposition A : « $-4$ ».`,
+  ],
+  "tle-suites-limites-methodes-s2": [
+    r`**Étape 1 — Identifier la suite de comparaison.**
+On pose $v_n=n^2-4n=n(n-4)$. Pour tout $n\ge5$, on a $n-4\ge1$, donc $v_n\ge n$.
+**Étape 2 — Appliquer le théorème de comparaison.**
+Comme $v_n\ge n$ pour $n\ge5$ et $\lim n=+\infty$, on a $\lim v_n=+\infty$. Or $u_n\ge v_n$ pour tout $n\ge1$, donc $u_n\ge v_n\ge n$ pour $n\ge5$. Par comparaison, $\lim u_n=+\infty$.
+**Étape 3 — Écarter les autres propositions.**
+A et B sont fausses puisque $u_n$ devient arbitrairement grand. D est fausse : le théorème de comparaison s'applique dès que la suite minorante tend vers $+\infty$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $+\infty$ ».`,
+    r`**Étape 1 — Encadrer $(-1)^n$.**
+Pour tout $n\in\mathbb{N}$, on a $-1\le(-1)^n\le1$. Comme $n+1>0$, en divisant par $n+1$ on obtient $-\dfrac{1}{n+1}\le\dfrac{(-1)^n}{n+1}\le\dfrac{1}{n+1}$, soit $-\dfrac{1}{n+1}\le u_n\le\dfrac{1}{n+1}$.
+**Étape 2 — Calculer les limites des bornes.**
+On sait que $\lim\dfrac{1}{n+1}=0$, donc $\lim-\dfrac{1}{n+1}=0$. Les deux suites qui encadrent $u_n$ tendent vers $0$.
+**Étape 3 — Conclure par gendarmes.**
+L'encadrement est valable pour tout $n\in\mathbb{N}$ et les bornes ont la même limite $0$ : d'après le théorème des gendarmes, $\lim u_n=0$.
+
+> **Conclusion.** La limite de la suite $(u_n)$ est « 0 ».`,
+    r`**Étape 1 — Encadrer le sinus.**
+Pour tout $n\in\mathbb{N}$, on a $-1\le\sin n\le1$. En multipliant par $2>0$ puis en divisant par $n+1>0$ : $-\dfrac{2}{n+1}\le\dfrac{2\sin n}{n+1}\le\dfrac{2}{n+1}$.
+**Étape 2 — Ajouter trois à chaque membre.**
+On obtient l'encadrement $3-\dfrac{2}{n+1}\le v_n\le3+\dfrac{2}{n+1}$, valable pour tout $n\in\mathbb{N}$.
+**Étape 3 — Appliquer le théorème des gendarmes.**
+Comme $\lim\dfrac{2}{n+1}=0$, les deux bornes tendent vers $3$ : $\lim\left(3-\dfrac{2}{n+1}\right)=\lim\left(3+\dfrac{2}{n+1}\right)=3$. Le théorème des gendarmes donne donc $\lim v_n=3$.
+
+> **Conclusion.** La limite de la suite est $\boxed{3}$.`,
+    r`**Étape 1 — Traduire la valeur absolue.**
+Pour $n\ge1$, l'inégalité $\lvert u_n-2\rvert\le\dfrac1n$ équivaut à $-\dfrac1n\le u_n-2\le\dfrac1n$, soit $2-\dfrac1n\le u_n\le2+\dfrac1n$.
+**Étape 2 — Appliquer le théorème des gendarmes.**
+Les deux bornes $2-\dfrac1n$ et $2+\dfrac1n$ tendent vers $2$ lorsque $n$ tend vers $+\infty$, car $\dfrac1n\to0$. D'après le théorème des gendarmes, $\lim u_n=2$.
+**Étape 3 — Éliminer les autres propositions.**
+A est fausse : pour $n\ge1$, $u_n$ reste dans $[1\,;\,3]$, donc $(u_n)$ est bornée. C est fausse : on confond la limite de l'écart $u_n-2$, qui vaut $0$, avec celle de $u_n$. D est fausse : le critère $\lvert u_n-\ell\rvert\le v_n$ avec $v_n\to0$ permet bien de conclure.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(u_n)$ converge vers $2$ ».`,
+    r`**Étape 1 — Encadrer le cosinus.**
+Pour tout $n\ge1$, on a $-1\le\cos n\le1$, donc $2n-3\le2n+3\cos n\le2n+3$.
+**Étape 2 — Diviser par $n+1>0$.**
+On obtient $\dfrac{2n-3}{n+1}\le u_n\le\dfrac{2n+3}{n+1}$. Or $\dfrac{2n-3}{n+1}=2-\dfrac{5}{n+1}$ et $\dfrac{2n+3}{n+1}=2+\dfrac{1}{n+1}$.
+**Étape 3 — Conclure par gendarmes.**
+Les deux bornes tendent vers $2$ : $2-\dfrac{5}{n+1}\to2$ et $2+\dfrac{1}{n+1}\to2$. D'après le théorème des gendarmes, $\lim u_n=2$. Les propositions A, B et D sont donc fausses.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2$ ».`,
+    r`**Étape 1 — Isoler l'écart à quatre.**
+On a $u_n-4=\dfrac{(-1)^n}{3^n}=\left(-\dfrac13\right)^n$, donc $\lvert u_n-4\rvert=\left(\dfrac13\right)^n$.
+**Étape 2 — Utiliser la suite géométrique.**
+La suite $\left(\left(\dfrac13\right)^n\right)$ est géométrique de raison $\dfrac13$. Comme $\left\lvert\dfrac13\right\rvert<1$, elle converge vers $0$ : $\lim\left(\dfrac13\right)^n=0$.
+**Étape 3 — Conclure.**
+On a $0\le\lvert u_n-4\rvert\le\left(\dfrac13\right)^n$ et la suite majorante tend vers $0$, donc $\lvert u_n-4\rvert\to0$, c'est-à-dire $u_n\to4$. On peut aussi écrire $4-\left(\dfrac13\right)^n\le u_n\le4+\left(\dfrac13\right)^n$ et appliquer les gendarmes.
+
+> **Conclusion.** La limite de la suite est $\boxed{4}$.`,
+    r`**Étape 1 — Étudier A et B.**
+A : $\lvert u_n\rvert=\dfrac1n\to0$, donc $-\dfrac1n\le u_n\le\dfrac1n$ et $\lim u_n=0$ par gendarmes. B : $0<v_n=\dfrac1n\times\dfrac2n\times\cdots\times\dfrac nn\le\dfrac1n$ car chaque facteur est au plus $1$, donc $\lim v_n=0$. A et B sont vraies.
+**Étape 2 — Étudier C.**
+C : $w_n=1-\dfrac{1}{n+1}+\dfrac{(-1)^n}{n+1}$. Comme $\dfrac{1}{n+1}\to0$, on obtient $\lim w_n=1\ne0$. C est fausse.
+**Étape 3 — Étudier D.**
+D : $t_n=\dfrac1n-\dfrac1{\sqrt n}$. On a $\dfrac1n\to0$ et $\dfrac1{\sqrt n}=\sqrt{\dfrac1n}\to0$, donc $\lim t_n=0$. D est vraie.
+
+> **Conclusion.** La proposition A (« $u_n=\dfrac{(-1)^n}{n}$ ») est vraie, la proposition B (« $v_n=\dfrac{n!}{n^n}$ ») est vraie et la proposition D (« $t_n=\dfrac1n-\dfrac1{\sqrt n}$ ») est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Réduire au même dénominateur.**
+Pour $n\ge1$, $2=\dfrac{2(n^2+1)}{n^2+1}=\dfrac{2n^2+2}{n^2+1}$. Donc
+$$u_n-2=\frac{2n^2+3-2n^2-2}{n^2+1}=\frac{1}{n^2+1}.$$
+**Étape 2 — Majorer l'écart.**
+Pour $n\ge1$, on a $0<\dfrac{1}{n^2+1}\le\dfrac{1}{n^2}\le\dfrac1n$.
+**Étape 3 — Conclure sur la limite.**
+Comme $\dfrac1n\to0$, le théorème des gendarmes donne $\lvert u_n-2\rvert\to0$, donc $\lim u_n=2$. L'expression demandée de $u_n-2$ est $\dfrac{1}{n^2+1}$.
+
+> **Conclusion.** L'expression simplifiée de $u_n-2$ est $\boxed{1/(n^2+1)}$.`,
+    r`**Étape 1 — Majorer $u_n$.**
+Pour tout $n\ge1$, on a $\cos n\le1$, donc $2\cos n\le2$ et $u_n=3-n+2\cos n\le3-n+2=5-n$.
+**Étape 2 — Comparer à une suite tendant vers $-\infty$.**
+La suite $v_n=5-n$ est arithmétique de raison $-1$ : $\lim v_n=-\infty$. Comme $u_n\le v_n$ pour tout $n\ge1$, le théorème de comparaison donne $\lim u_n=-\infty$.
+**Étape 3 — Écarter les autres propositions.**
+A est fausse car $u_n\le5-n\le4$ pour $n\ge1$, ce qui interdit toute divergence vers $+\infty$. B et C sont fausses : $u_n\le5-n$ devient arbitrairement négatif, donc $u_n$ ne reste proche ni de $0$ ni de $3$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\infty$ ».`,
+    r`**Étape 1 — Utiliser la majoration.**
+Pour tout $n\ge1$, $\lvert u_n\rvert=\dfrac{\lvert\sin n\rvert}{n}\le\dfrac1n$.
+**Étape 2 — Résoudre l'inégalité.**
+Pour $n>0$, $\dfrac1n\le10^{-2}=\dfrac1{100}$ équivaut à $n\ge100$. Ainsi, pour tout $n\ge100$, on a $\dfrac1n\le10^{-2}$, donc $\lvert u_n\rvert\le10^{-2}$.
+**Étape 3 — Vérifier la minimalité de $N$.**
+Pour $n=99$, on a $\dfrac1{99}>\dfrac1{100}=10^{-2}$ : la majoration ne garantit pas l'inégalité dès le rang $99$. Le plus petit entier $N$ tel que $\dfrac1n\le10^{-2}$ pour tout $n\ge N$ est donc $100$.
+
+> **Conclusion.** Le plus petit rang demandé est $\boxed{100}$.`,
+    r`**Étape 1 — Étudier A et D.**
+A : $u_n=\left(\dfrac23\right)^n+(-1)^n$. Comme $\left(\dfrac23\right)^n\to0$, les termes d'indice pair tendent vers $1$ et ceux d'indice impair vers $-1$ : $(u_n)$ diverge. De même, $t_n=(-1)^n\dfrac{n}{n+1}$ a des termes pairs tendant vers $1$ et impairs vers $-1$ : $(t_n)$ diverge.
+**Étape 2 — Étudier B.**
+Pour $n\ge2$, $n-1\le n+\cos n\le n+1$ et $n-1\le n-\sin n\le n+1$, donc $\dfrac{n-1}{n+1}\le v_n\le\dfrac{n+1}{n-1}$. Par gendarmes, $\lim v_n=1$. B converge.
+**Étape 3 — Étudier C.**
+$w_n=\dfrac{1}{\sqrt{n+1}+\sqrt n}$. Comme $0\le w_n\le\dfrac{1}{2\sqrt n}$ et $\dfrac{1}{2\sqrt n}\to0$, on a $\lim w_n=0$. C converge.
+
+> **Conclusion.** La proposition B (« $v_n=\dfrac{n+\cos n}{n-\sin n}$ ») est vraie et la proposition C (« $w_n=\sqrt{n+1}-\sqrt n$ ») est vraie ; les propositions A et D sont fausses.`,
+    r`**Étape 1 — Encadrer $u_n$ autour de quatre.**
+Posons $v_n=2\left(\dfrac56\right)^n+\dfrac1n$. L'hypothèse $0\le\lvert u_n-4\rvert\le v_n$ équivaut à $4-v_n\le u_n\le4+v_n$.
+**Étape 2 — Montrer que $v_n$ tend vers zéro.**
+La suite $\left(\left(\dfrac56\right)^n\right)$ est géométrique de raison $\dfrac56$, avec $\left\lvert\dfrac56\right\rvert<1$, donc $\left(\dfrac56\right)^n\to0$ et $2\left(\dfrac56\right)^n\to0$. De plus $\dfrac1n\to0$. Par somme des limites, $\lim v_n=0+0=0$.
+**Étape 3 — Conclure par gendarmes.**
+Les bornes $4-v_n$ et $4+v_n$ tendent toutes deux vers $4$. D'après le théorème des gendarmes, $\lim u_n=4$.
+
+> **Conclusion.** La limite de la suite $(u_n)$ est « 4 ».`,
+    r`**Étape 1 — Écrire $u_n$ sous forme de produit.**
+Pour $n\ge3$, $u_n=\dfrac{3}{1}\times\dfrac{3}{2}\times\dfrac{3}{3}\times\dfrac{3}{4}\times\cdots\times\dfrac{3}{n}=\dfrac92\prod_{k=4}^{n}\dfrac{3}{k}$.
+**Étape 2 — Majorer chaque facteur.**
+Pour $k\ge4$, $\dfrac{3}{k}\le\dfrac34$, donc $0<u_n\le\dfrac92\left(\dfrac34\right)^{n-3}$ pour tout $n\ge3$.
+**Étape 3 — Conclure et éliminer les autres.**
+Comme $0<\dfrac34<1$, $\left(\dfrac34\right)^{n-3}\to0$, donc $\lim u_n=0$ par gendarmes : B convient. A est fausse dès $n=2$ car $u_2=\dfrac92>3\times\dfrac34$. C a un majorant de raison $\dfrac43>1$ tendant vers $+\infty$ : inutilisable. D est fausse dès $n=3$ car $\dfrac92>\dfrac92\left(\dfrac34\right)^3$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0\le u_n\le \dfrac92\left(\dfrac34\right)^{n-3}$ ».`,
+    r`**Étape 1 — Réduire au même dénominateur.**
+Pour $n\ge1$, $3=\dfrac{3(n^2+2)}{n^2+2}=\dfrac{3n^2+6}{n^2+2}$. Ainsi
+$$d_n=u_n-3=\frac{3n^2+4n+5-3n^2-6}{n^2+2}=\frac{4n-1}{n^2+2}.$$
+**Étape 2 — Majorer $d_n$.**
+Pour $n\ge1$, on a $4n-1\ge3>0$ et $4n-1<4n$, donc $0<d_n\le\dfrac{4n}{n^2+2}\le\dfrac{4n}{n^2}=\dfrac4n$.
+**Étape 3 — Retrouver la limite de $u_n$.**
+Comme $\dfrac4n\to0$, les gendarmes donnent $d_n\to0$, c'est-à-dire $\lvert u_n-3\rvert\to0$, donc $\lim u_n=3$. L'expression demandée de $d_n$ est $\dfrac{4n-1}{n^2+2}$.
+
+> **Conclusion.** L'expression simplifiée de $d_n$ est $\boxed{(4n-1)/(n^2+2)}$.`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $n\ge1$, $\sqrt{n^2+3n}+n>0$ et
+$$u_n=\frac{(\sqrt{n^2+3n}-n)(\sqrt{n^2+3n}+n)}{\sqrt{n^2+3n}+n}=\frac{n^2+3n-n^2}{\sqrt{n^2+3n}+n}=\frac{3n}{\sqrt{n^2+3n}+n}.$$
+**Étape 2 — Encadrer le dénominateur.**
+D'une part $\sqrt{n^2+3n}\ge n$, donc $\sqrt{n^2+3n}+n\ge2n$ et $u_n\le\dfrac{3n}{2n}=\dfrac32$. D'autre part $\sqrt{n^2+3n}\le n+\dfrac32$ car $\left(n+\dfrac32\right)^2=n^2+3n+\dfrac94$, donc $u_n\ge\dfrac{3n}{2n+\frac32}=\dfrac{3}{2+\frac{3}{2n}}$.
+**Étape 3 — Appliquer les gendarmes.**
+La borne inférieure tend vers $\dfrac32$ et la borne supérieure vaut $\dfrac32$. Donc $\lim u_n=\dfrac32=1{,}5$.
+
+> **Conclusion.** La limite de la suite est $\boxed{1.5}$.`,
+    r`**Étape 1 — Valider A.**
+Pour $n\ge1$, $\cos n\le1$ donne $u_n\le\dfrac{2n^2+n}{n^2+1}$. Or $3(n^2+1)-(2n^2+n)=n^2-n+3>0$ (discriminant $-11$), donc $\dfrac{2n^2+n}{n^2+1}<3$ et $u_n\le3$. A est vraie.
+**Étape 2 — Réfuter B, valider C.**
+$u_1=1+\dfrac{\cos1}{2}<\dfrac32$ car $\cos1<1$, donc B est fausse. Par ailleurs $2n^2-n\le2n^2+n\cos n\le2n^2+n$ donne $2-\dfrac{n+2}{n^2+1}\le u_n\le2+\dfrac{n-2}{n^2+1}$. Les deux bornes tendent vers $2$, donc $\lim u_n=2$ par gendarmes. C est vraie.
+**Étape 3 — Réfuter D.**
+Si $(u_n)$ était croissante et convergeait vers $2$, on aurait $u_n\le2$ pour tout $n$. Or $u_6=\dfrac{72+6\cos6}{37}\approx2{,}102>2$ (car $\cos6\approx0{,}960$). Donc $(u_n)$ n'est pas croissante : D est fausse.
+
+> **Conclusion.** La proposition A (« $u_n\le 3$ pour tout $n\ge1$ ») est vraie et la proposition C (« $(u_n)$ converge vers $2$ ») est vraie ; les propositions B et D sont fausses.`,
+    r`**Étape 1 — Comparer $n^2$ et $2^{n-1}$.**
+Montrons par récurrence que $n^2\le2^{n-1}$ pour tout $n\ge7$. Pour $n=7$ : $49\le64$. Si $n^2\le2^{n-1}$, alors $(n+1)^2=n^2\left(1+\dfrac1n\right)^2\le n^2\times\left(\dfrac87\right)^2<2\times2^{n-1}=2^n$, car $\left(\dfrac87\right)^2=\dfrac{64}{49}<2$. L'hérédité est établie.
+**Étape 2 — Minorer $u_n$.**
+Pour tout $n\ge7$, on a donc $n^2\le2^{n-1}$, d'où $u_n=2^n-n^2\ge2^n-2^{n-1}=2^{n-1}$.
+**Étape 3 — Conclure par comparaison.**
+La suite $(2^{n-1})$ est géométrique de raison $2>1$, donc $\lim 2^{n-1}=+\infty$. Comme $u_n\ge2^{n-1}$ pour tout $n\ge7$, le théorème de comparaison donne $\lim u_n=+\infty$. Les propositions B, C et D sont fausses.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $+\infty$ ».`,
+    r`**Étape 1 — Majorer la somme.**
+Pour $k\ge2$, on a $\sqrt k+\sqrt{k-1}\le2\sqrt k$, donc $\dfrac1{\sqrt k}\le\dfrac{2}{\sqrt k+\sqrt{k-1}}=2(\sqrt k-\sqrt{k-1})$. En sommant pour $k=2$ à $n$ : $\sum_{k=1}^n\dfrac1{\sqrt k}\le1+2(\sqrt n-1)=2\sqrt n-1$.
+**Étape 2 — Minorer la somme.**
+Pour $k\ge1$, on a $\sqrt{k+1}+\sqrt k\ge2\sqrt k$, donc $\dfrac1{\sqrt k}\ge\dfrac{2}{\sqrt{k+1}+\sqrt k}=2(\sqrt{k+1}-\sqrt k)$. En sommant : $\sum_{k=1}^n\dfrac1{\sqrt k}\ge2(\sqrt{n+1}-1)$.
+**Étape 3 — Encadrer $u_n$ et conclure.**
+En divisant par $\sqrt n>0$ : $\dfrac{2(\sqrt{n+1}-1)}{\sqrt n}\le u_n\le\dfrac{2\sqrt n-1}{\sqrt n}$, soit $\dfrac{2\sqrt{n+1}}{\sqrt n}-\dfrac2{\sqrt n}\le u_n\le2-\dfrac1{\sqrt n}$. La borne inférieure tend vers $2$ et la borne supérieure vers $2$. Par gendarmes, $\lim u_n=2$.
+
+> **Conclusion.** La limite de la suite est $\boxed{2}$.`,
+    r`**Étape 1 — Encadrer chaque terme.**
+Pour $1\le k\le n$, on a $n^2+1\le n^2+k\le n^2+n$, donc $\dfrac{1}{n^2+n}\le\dfrac{1}{n^2+k}\le\dfrac{1}{n^2+1}$.
+**Étape 2 — Sommer $n$ inégalités.**
+En additionnant ces $n$ inégalités pour $k=1,\ldots,n$ : $\dfrac{n}{n^2+n}\le u_n\le\dfrac{n}{n^2+1}$, c'est-à-dire $\dfrac{1}{n+1}\le u_n\le\dfrac{n}{n^2+1}$.
+**Étape 3 — Conclure par gendarmes.**
+On a $\dfrac{1}{n+1}\to0$. De plus, pour $n\ge1$, $0\le\dfrac{n}{n^2+1}\le\dfrac{n}{n^2}=\dfrac1n$, donc $\dfrac{n}{n^2+1}\to0$ par gendarmes. Les deux bornes de $u_n$ tendent vers $0$, donc $\lim u_n=0$. Les propositions A, B et C sont fausses.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0$ ».`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $n\ge1$, $\sqrt{n^2+2n}+n>0$ et
+$$u_n=\frac{(\sqrt{n^2+2n}-n)(\sqrt{n^2+2n}+n)}{\sqrt{n^2+2n}+n}=\frac{n^2+2n-n^2}{\sqrt{n^2+2n}+n}=\frac{2n}{\sqrt{n^2+2n}+n}.$$
+**Étape 2 — Encadrer cette expression.**
+Comme $n\le\sqrt{n^2+2n}\le n+1$ (car $(n+1)^2=n^2+2n+1$), on a $2n\le\sqrt{n^2+2n}+n\le2n+1$, donc $\dfrac{2n}{2n+1}\le u_n\le1$.
+**Étape 3 — Conclure sur la limite.**
+Les deux bornes tendent vers $1$ : $\dfrac{2n}{2n+1}=\dfrac{2}{2+\frac1n}\to1$. Par gendarmes, $\lim u_n=1$. L'expression obtenue est $\dfrac{2n}{\sqrt{n^2+2n}+n}$.
+
+> **Conclusion.** L'expression de $u_n$ est $\boxed{2n/(\sqrt{n^2+2n}+n)}$.`,
   ],
   "tle-suites-limites-methodes-s3": [
     r`**Étape 1 — Appliquer le théorème de convergence monotone.**
