@@ -334,6 +334,138 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Nombre de solutions de f(x) = k selon l'entier k`, prompt: r`Soit $f$ la fonction définie sur $[-1\,;\,4]$ par $f(x)=x^3-3x^2+1$. On admet que $f'(x)=3x(x-2)$. Déterminer la somme des nombres entiers $k$ pour lesquels l'équation $f(x)=k$ admet exactement trois solutions distinctes dans $[-1\,;\,4]$.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 6 },
     { title: r`Point fixe d'une fonction homographique`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,2]$ par $f(x)=\dfrac{2x+3}{x+2}$. 1. Montrer que $f([0\,;\,2])\subset[0\,;\,2]$. 2. Montrer que l'équation $f(x)=x$ admet une unique solution $\alpha$ dans $[0\,;\,2]$. 3. Donner la valeur exacte de $\alpha^2$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
   ],
+  "tle-continuite-methodes-s2": [
+    { title: r`Nombre de solutions d'une équation sur un intervalle`, prompt: r`Soit $f$ une fonction continue et strictement croissante sur $[0\,;\,2]$, telle que $f(0)=-1$ et $f(2)=3$. Combien l'équation $f(x)=1$ admet-elle de solutions dans $[0\,;\,2]$ ?`, type: "qcm", options: [r`Aucune solution`, r`Deux solutions`, r`Une unique solution`, r`Impossible à déterminer`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Localiser une solution entre deux entiers`, prompt: r`Soit $f$ une fonction continue et strictement croissante sur $[0\,;\,4]$, telle que $f(1)=2$, $f(2)=4{,}5$ et $f(3)=8$. L'équation $f(x)=5$ admet une unique solution $\alpha$ dans $[0\,;\,4]$. Déterminer l'entier $n$ tel que $n<\alpha<n+1$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Propriété d'unicité à compléter`, prompt: r`Si $f$ est continue et strictement monotone sur un intervalle $I$, alors pour toute valeur $k$ comprise entre les valeurs de $f$ aux bornes de $I$, l'équation $f(x)=k$ admet ... solution dans $I$. Compléter la propriété par l'expression qui convient.`, type: "short", answer: { type: "short", accepted: ["une unique"] }, difficulty: 1 },
+    { title: r`Dérivée d'un trinôme cubique`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+2x-5$. Pour montrer que $f$ est strictement croissante sur $\mathbb{R}$, donner l'expression de $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "3*x^2+2", variable: "x" }, difficulty: 1 },
+    { title: r`Équation x carré moins 2 sur les positifs`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=x^2-2$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`L'équation $f(x)=0$ n'a pas de solution dans $[0\,;\,+\infty[$.`, r`La fonction $f$ est strictement décroissante sur $[0\,;\,+\infty[$.`, r`L'équation $f(x)=0$ admet deux solutions dans $[0\,;\,+\infty[$.`, r`La fonction $f$ est strictement croissante sur $[0\,;\,+\infty[$, donc l'équation $f(x)=0$ admet une unique solution dans $[0\,;\,+\infty[$.`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Solution entière d'une équation cubique`, prompt: r`Soit $g$ la fonction définie sur $\mathbb{R}$ par $g(x)=x^3+x-10$. Montrer que $g$ est strictement croissante sur $\mathbb{R}$, puis déterminer l'unique solution de l'équation $g(x)=0$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Fonctions strictement monotones`, prompt: r`Parmi les fonctions suivantes, lesquelles sont strictement monotones sur l'intervalle indiqué ?`, type: "multi", options: [r`$f(x)=x^2$ sur $[0\,;\,+\infty[$`, r`$f(x)=x^3$ sur $\mathbb{R}$`, r`$f(x)=\dfrac1x$ sur $]0\,;\,+\infty[$`, r`$f(x)=x^2$ sur $[-1\,;\,1]$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Dérivée d'un polynôme sur un intervalle`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,1]$ par $f(x)=-2x^3+3x^2+1$. Pour montrer que $f$ est strictement croissante sur $[0\,;\,1]$, donner l'expression de $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "-6*x^2+6*x", variable: "x" }, difficulty: 2 },
+    { title: r`Arrondi au centième d'une racine cubique`, prompt: r`L'équation $x^3+x-3=0$ admet une unique solution $\alpha$ dans $\mathbb{R}$. Donner la valeur de $\alpha$ arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 1.21, tolerance: 0.005 }, difficulty: 3 },
+    { title: r`Étude de x cube plus 3x plus 1`, prompt: r`Soit $h$ la fonction définie sur $\mathbb{R}$ par $h(x)=x^3+3x+1$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$h'(x)=3x^2+3>0$, $h$ strictement croissante sur $\mathbb{R}$ ; les limites aux bornes sont $-\infty$ et $+\infty$, donc $h(x)=0$ admet une unique solution dans $\mathbb{R}$.`, r`$h$ est strictement décroissante sur $\mathbb{R}$ car $h'(x)=3x^2+3>0$.`, r`$h'(x)=3x^2+3>0$ et $h$ strictement croissante ; par continuité, $h(x)=0$ admet au moins une solution mais pas forcément unique.`, r`$h(x)=0$ admet exactement deux solutions réelles.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Conséquences de la stricte croissance sur un intervalle`, prompt: r`Soit $f$ une fonction continue et strictement croissante sur $[0\,;\,2]$, telle que $f(0)=-2$ et $f(2)=5$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Pour tout $k\in]-2\,;\,5[$, l'équation $f(x)=k$ admet une unique solution dans $[0\,;\,2]$.`, r`L'équation $f(x)=5$ admet une unique solution dans $[0\,;\,2]$, qui est $x=2$.`, r`L'équation $f(x)=-3$ admet une solution dans $[0\,;\,2]$.`, r`L'équation $f(x)=1$ admet exactement deux solutions dans $[0\,;\,2]$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Dérivée d'un cube développé`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3-3x^2+3x$. Pour montrer que $f$ est strictement croissante sur $\mathbb{R}$, donner l'expression développée de $f'(x)$.`, type: "expression", answer: { type: "expression", expected: "3*x^2-6*x+3", variable: "x" }, difficulty: 3 },
+    { title: r`Encadrement de la racine de x cube moins x moins 1`, prompt: r`L'équation $x^3-x-1=0$ admet une unique solution $\alpha$ dans $[1\,;\,2]$. Donner la valeur de $\alpha$ arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 1.32, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Hypothèse de stricte monotonie mise en défaut`, prompt: r`La fonction $f(x)=\cos x$ est continue sur $[0\,;\,3\pi]$ et l'équation $f(x)=0$ admet trois solutions dans cet intervalle. Pourquoi le théorème « continue et strictement monotone donne une solution unique » ne s'applique-t-il pas ici ?`, type: "qcm", options: [r`Parce que $f$ n'est pas continue sur $[0\,;\,3\pi]$.`, r`Parce que $f$ n'est pas strictement monotone sur $[0\,;\,3\pi]$ : elle change de sens de variation.`, r`Parce que $0$ n'est pas compris entre $f(0)$ et $f(3\pi)$.`, r`Parce que l'équation $f(x)=0$ n'admet en réalité qu'une seule solution dans cet intervalle.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Étude complète de x cube plus x plus 1`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+x+1$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$f'(x)=3x^2+1>0$ pour tout réel $x$.`, r`$f$ est strictement croissante sur $\mathbb{R}$.`, r`L'équation $f(x)=0$ admet exactement une solution réelle.`, r`L'équation $f(x)=0$ admet deux solutions réelles distinctes.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Équation x plus un sur x égale cinq demis`, prompt: r`Soit $f$ la fonction définie sur $]0\,;\,+\infty[$ par $f(x)=x+\dfrac1x$. On admet que $f$ est strictement croissante sur $[1\,;\,+\infty[$. Résoudre l'équation $f(x)=\dfrac52$, puis donner l'unique solution de cette équation dans $[1\,;\,+\infty[$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Plus petit paramètre rendant un polynôme croissant`, prompt: r`Soit $m$ un réel et $f_m$ la fonction définie sur $\mathbb{R}$ par $f_m(x)=x^3+mx+1$. Déterminer le plus petit réel $m$ tel que $f_m$ soit strictement croissante sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 5 },
+    { title: r`La stricte monotonie ne donne pas la valeur de la solution`, prompt: r`Soit $f$ une fonction continue et strictement croissante sur $[0\,;\,4]$, telle que $f(0)=1$ et $f(4)=9$. L'équation $f(x)=5$ admet une unique solution $\alpha$ dans $[0\,;\,4]$. Peut-on affirmer que $\alpha=2$ ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
+    { title: r`Encadrement de la racine de x cube plus x moins 1`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+x-1$. On note $\alpha$ son unique racine réelle. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f$ n'est pas strictement monotone sur $\mathbb{R}$, donc $\alpha$ n'est pas unique.`, r`L'équation $f(x)=0$ admet trois solutions réelles.`, r`$f$ est strictement croissante sur $\mathbb{R}$ et $0{,}69<\alpha<0{,}70$.`, r`$f$ est strictement croissante sur $\mathbb{R}$ et $0{,}68<\alpha<0{,}69$.`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Unique racine réelle d'un polynôme de degré 3`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+x^2+x+1$. Montrer que $f$ est strictement croissante sur $\mathbb{R}$, puis déterminer l'unique solution réelle de l'équation $f(x)=0$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 6 },
+  ],
+  "tle-continuite-methodes-s3": [
+    { title: r`Principe de la méthode de dichotomie`, prompt: r`Dans la méthode de dichotomie appliquée à une fonction $f$ continue sur $[a\,;\,b]$ telle que $f(a)$ et $f(b)$ soient de signes contraires, que fait-on à chaque étape ?`, type: "qcm", options: [r`On calcule $f(a)+f(b)$ puis on divise par $2$.`, r`On partage l'intervalle en deux en son milieu et on conserve le demi-intervalle où $f$ change de signe.`, r`On calcule la dérivée $f'$ pour déterminer le signe de $f$.`, r`On conserve toujours le demi-intervalle de droite.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Premier milieu en dichotomie`, prompt: r`On applique la méthode de dichotomie à la fonction $f$ définie sur $[0\,;\,1]$ par $f(x)=x^3+x-1$. Quelle valeur de $m$ calcule-t-on à la première étape ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
+    { title: r`Choix du demi-intervalle`, prompt: r`Soit $f$ une fonction continue sur $[0\,;\,4]$, telle que $f(0)=-1$ et $f(4)=5$. Après une première étape de dichotomie, on calcule $m=2$ et $f(2)=3$. Le nouveau intervalle contenant la solution est-il $[2\,;\,4]$ ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Longueur de l'intervalle après n étapes`, prompt: r`Soit $f$ une fonction continue sur $[a\,;\,b]$ telle que $f(a)$ et $f(b)$ soient de signes contraires. Après $n$ étapes de dichotomie, l'intervalle obtenu a pour longueur $\dfrac{b-a}{2^n}$. Pour $[a\,;\,b]=[0\,;\,1]$, exprimer cette longueur en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "1/2^n", variable: "n" }, difficulty: 1 },
+    { title: r`Nouvel intervalle après une étape`, prompt: r`On applique la méthode de dichotomie à la fonction $f$ définie sur $[1\,;\,2]$ par $f(x)=x^2-2$. On calcule $m=1{,}5$ et $f(1{,}5)=0{,}25>0$, tandis que $f(1)=-1<0$. Quel est le nouvel intervalle contenant la solution ?`, type: "qcm", options: [r`$[1\,;\,1{,}5]$`, r`$[1{,}5\,;\,2]$`, r`$[1\,;\,2]$`, r`$[1{,}25\,;\,1{,}75]$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Deuxième milieu en dichotomie`, prompt: r`On applique la méthode de dichotomie à la fonction $f$ définie sur $[0\,;\,1]$ par $f(x)=x^3+x-1$. Après la première étape, on a $m=0{,}5$ et $f(0{,}5)=-0{,}375<0$, donc le nouvel intervalle est $[0{,}5\,;\,1]$. Quelle valeur de $m$ calcule-t-on à la deuxième étape ?`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 2 },
+    { title: r`Propriétés de la méthode de dichotomie`, prompt: r`Parmi les affirmations suivantes sur la méthode de dichotomie appliquée à une fonction $f$ continue sur $[a\,;\,b]$ avec $f(a)$ et $f(b)$ de signes contraires, lesquelles sont vraies ?`, type: "multi", options: [r`Elle nécessite que $f$ soit continue sur $[a\,;\,b]$ et que $f(a)$ et $f(b)$ soient de signes contraires.`, r`À chaque étape, on divise la longueur de l'intervalle par $2$.`, r`Après $n$ étapes, la longueur de l'intervalle est $\dfrac{b-a}{n}$.`, r`Si $f(m)=0$ au milieu $m$ d'une étape, alors $m$ est une solution exacte et on peut s'arrêter.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Milieu de la deuxième étape`, prompt: r`On applique la méthode de dichotomie à la fonction $f$ définie sur $[1\,;\,2]$ par $f(x)=x^2-2$. Après une première étape, l'intervalle obtenu est $[1\,;\,1{,}5]$. Exprimer le milieu $m$ calculé à la deuxième étape sous forme de fraction irréductible.`, type: "expression", answer: { type: "expression", expected: "5/4", variable: "x" }, difficulty: 2 },
+    { title: r`Borne inférieure après trois étapes`, prompt: r`On applique la méthode de dichotomie à la fonction $f$ définie sur $[0\,;\,1]$ par $f(x)=x^3+x-1$. Après trois étapes, l'intervalle obtenu est $[0{,}625\,;\,0{,}75]$. Donner la borne inférieure de cet intervalle.`, type: "numeric", answer: { type: "numeric", value: 0.625 }, difficulty: 3 },
+    { title: r`Nombre d'étapes pour une précision de 10⁻²`, prompt: r`Pour garantir une précision de $10^{-2}$ sur $[0\,;\,1]$, combien d'étapes au minimum faut-il choisir dans la méthode de dichotomie ?`, type: "qcm", options: [r`$6$ étapes, car $2^6=64$`, r`$7$ étapes, car $2^6=64<100\le128=2^7$`, r`$9$ étapes, car $2^9=512$`, r`$100$ étapes, car il faut diviser la longueur de l'intervalle par $100$ une étape à la fois.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Lecture de l'intervalle obtenu`, prompt: r`On applique la méthode de dichotomie à la fonction $f$ définie sur $[0\,;\,1]$ par $f(x)=x^3+x-1$, dont l'équation $f(x)=0$ admet une unique solution $\alpha$. Après trois étapes, l'intervalle obtenu est $[0{,}625\,;\,0{,}75]$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La solution $\alpha$ appartient à $[0{,}625\,;\,0{,}75]$.`, r`La longueur de cet intervalle est $\dfrac18$.`, r`On a $f(0{,}625)<0$ et $f(0{,}75)>0$.`, r`La solution $\alpha$ est nécessairement égale au milieu $0{,}6875$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Milieu de la troisième étape`, prompt: r`On applique la méthode de dichotomie à la fonction $f$ définie sur $[0\,;\,1]$ par $f(x)=x^3+x-1$. Après une étape, l'intervalle est $[0{,}5\,;\,1]$ ; après deux étapes, il est $[0{,}5\,;\,0{,}75]$. Exprimer le milieu calculé à la troisième étape sous forme de fraction irréductible.`, type: "expression", answer: { type: "expression", expected: "5/8", variable: "x" }, difficulty: 3 },
+    { title: r`Borne supérieure après quatre étapes`, prompt: r`On applique la méthode de dichotomie à la fonction $f$ définie sur $[0\,;\,1]$ par $f(x)=x^3+x-1$. Après quatre étapes, on obtient l'intervalle $[0{,}625\,;\,0{,}6875]$. Donner la borne supérieure de cet intervalle.`, type: "numeric", answer: { type: "numeric", value: 0.6875 }, difficulty: 4 },
+    { title: r`Précision de 10⁻² par dichotomie`, prompt: r`On souhaite encadrer la solution $\alpha$ de l'équation $x^3+x-1=0$ dans $[0\,;\,1]$ par la méthode de dichotomie, avec une amplitude finale inférieure ou égale à $10^{-2}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Il suffit de $6$ étapes car $2^6=64$ et $64<100$.`, r`Il faut exactement $100$ étapes car la longueur initiale de l'intervalle est $1$.`, r`Il faut au moins $8$ étapes car $2^7=128$ ne suffit pas.`, r`Il faut $7$ étapes car après $n$ étapes la longueur vaut $\dfrac{1}{2^n}$ et $2^6=64<100\le128=2^7$.`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Suivi de la racine dans les demi-intervalles`, prompt: r`Soit $f$ une fonction continue et strictement croissante sur $[0\,;\,1]$, telle que $f(0)=-2$ et $f(1)=3$. On note $\alpha$ l'unique solution de $f(x)=0$ dans $[0\,;\,1]$ et on l'approche par dichotomie. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\alpha\in]0\,;\,1[$.`, r`Après une étape, le milieu testé est $m=0{,}5$.`, r`Si $f(0{,}5)>0$, alors $\alpha\in]0\,;\,0{,}5[$.`, r`Après $n$ étapes, l'intervalle obtenu a pour longueur $\dfrac{1}{n}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Nombre d'étapes pour une précision de 10⁻⁶`, prompt: r`On encadre par dichotomie une racine située dans $[0\,;\,1]$ et on veut obtenir un intervalle de largeur inférieure ou égale à $10^{-6}$. Combien d'étapes au minimum faut-il prévoir ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 4 },
+    { title: r`Majoration de l'erreur au milieu de l'intervalle`, prompt: r`Soit $f$ continue et strictement croissante sur $[0\,;\,1]$, avec $f(0)<0<f(1)$. On note $\alpha$ l'unique solution de $f(x)=0$ dans $[0\,;\,1]$. Après $n$ étapes de dichotomie, l'intervalle obtenu est $[a_n\,;\,b_n]$ et on pose $m_n=\dfrac{a_n+b_n}{2}$. Quelle inégalité est toujours vraie ?`, type: "qcm", options: [r`$|\alpha-m_n|=\dfrac{1}{2^{n+1}}$ pour tout $n$.`, r`$|\alpha-m_n|\le\dfrac{1}{2^{n+1}}$.`, r`$|\alpha-m_n|\le\dfrac{1}{n}$.`, r`$|\alpha-m_n|\ge\dfrac{1}{2^{n+1}}$ pour tout $n$.`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Sens du changement de signe`, prompt: r`Soit $f$ une fonction continue et strictement croissante sur $[0\,;\,1]$, telle que $f(0)=-1$ et $f(1)=2$. Après une étape de dichotomie, on calcule $f(0{,}5)=-0{,}2$. Le nouvel intervalle contenant la solution est-il $[0{,}5\,;\,1]$ ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Synthèse : localisation de la racine de x cube plus 3x moins 1`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+3x-1$. On admet que l'équation $f(x)=0$ admet une unique solution $\alpha$ dans $\mathbb{R}$. On applique la méthode de dichotomie sur $[0\,;\,1]$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f$ est strictement décroissante sur $\mathbb{R}$ et $0{,}3<\alpha<0{,}4$.`, r`$f$ est strictement croissante sur $\mathbb{R}$ et $0{,}2<\alpha<0{,}3$.`, r`$f$ est strictement croissante sur $\mathbb{R}$ et $0{,}3<\alpha<0{,}4$.`, r`$f$ est strictement croissante sur $\mathbb{R}$ et $0{,}4<\alpha<0{,}5$.`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Borne supérieure après quatre étapes pour x cube plus 3x moins 1`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+3x-1$. On applique la méthode de dichotomie sur $[0\,;\,1]$ pour approcher l'unique solution $\alpha$ de $f(x)=0$. Après quatre étapes, on obtient un intervalle $[a\,;\,b]$. Donner la valeur de $b$.`, type: "numeric", answer: { type: "numeric", value: 0.375 }, difficulty: 6 },
+  ],
+  "tle-continuite-newton-s0": [
+    { title: r`Courbe remplacée par sa tangente`, prompt: r`Dans la méthode de Newton, pour approcher une solution de $f(x)=0$, on remplace localement la courbe de $f$ au voisinage de $x_n$ par :`, type: "qcm", options: [r`la tangente à la courbe au point d'abscisse $x_n$`, r`la sécante passant par les deux points d'abscisses $x_{n-1}$ et $x_n$`, r`la droite verticale d'équation $x=x_n$`, r`la droite horizontale d'équation $y=f(x_n)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Première itération de Newton pour x carré moins 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$ et $x_0=1$. En appliquant la formule de Newton $x_1=x_0-\dfrac{f(x_0)}{f'(x_0)}$, calculer $x_1$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 1 },
+    { title: r`Tangente horizontale`, prompt: r`Dans la méthode de Newton, si $f'(x_n)=0$, la tangente à la courbe au point d'abscisse $x_n$ est horizontale. Cette tangente coupe-t-elle l'axe des abscisses ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Formule de Newton pour x carré moins 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$. En utilisant la formule de Newton, exprimer $x_{n+1}$ en fonction de $x_n$ (on notera $x$ la valeur de $x_n$ dans l'expression demandée).`, type: "expression", answer: { type: "expression", expected: "x-(x^2-2)/(2*x)", variable: "x" }, difficulty: 1 },
+    { title: r`Équation de la tangente en x zéro égale 1`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$. Quelle est l'équation de la tangente à la courbe de $f$ au point d'abscisse $x_0=1$ ?`, type: "qcm", options: [r`$y=x-2$`, r`$y=2x-1$`, r`$y=2x-3$`, r`$y=-2x+1$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Itération depuis x zéro égale 1,5`, prompt: r`On reprend $f(x)=x^2-2$ et on choisit cette fois $x_0=1{,}5$. En appliquant la formule de Newton, donner $x_1$ arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.417, tolerance: 0.0005 }, difficulty: 2 },
+    { title: r`Deux premières itérations pour x carré moins 2`, prompt: r`On applique la méthode de Newton à $f(x)=x^2-2$ avec $x_0=1$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$x_1=\dfrac32$`, r`$x_2=\dfrac{17}{12}$`, r`$x_1=1$`, r`$x_2=\dfrac32$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Intersection de la tangente avec l'axe des abscisses`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-5$. On choisit $x_0=2$. La tangente à la courbe de $f$ au point d'abscisse $2$ coupe l'axe des abscisses au point d'abscisse $x_1$. Donner la valeur exacte de $x_1$ sous forme de fraction irréductible.`, type: "expression", answer: { type: "expression", expected: "9/4", variable: "x" }, difficulty: 2 },
+    { title: r`Deux itérations pour x cube moins 2`, prompt: r`On applique la méthode de Newton à $f(x)=x^3-2$ avec $x_0=2$. Calculer $x_1$, puis $x_2$. Donner $x_2$ arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.296, tolerance: 0.0005 }, difficulty: 3 },
+    { title: r`Retrouver la formule de Newton`, prompt: r`La tangente à la courbe de $f$ au point $A_n\bigl(x_n\,;\,f(x_n)\bigr)$ a pour équation $y=f(x_n)+f'(x_n)(x-x_n)$, avec $f'(x_n)\ne0$. En résolvant $y=0$, quelle expression obtient-on pour $x_{n+1}$ ?`, type: "qcm", options: [r`$x_{n+1}=x_n+\dfrac{f(x_n)}{f'(x_n)}$`, r`$x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$`, r`$x_{n+1}=\dfrac{f(x_n)}{f'(x_n)}$`, r`$x_{n+1}=x_n-\dfrac{f'(x_n)}{f(x_n)}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Tangentes et itérations pour x carré moins 2`, prompt: r`On considère $f(x)=x^2-2$ et la méthode de Newton. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Avec $x_0=2$, on a $x_1=\dfrac32$.`, r`Avec $x_0=1$, on a $x_1=\dfrac32$.`, r`La tangente en $x_0=2$ a pour équation $y=4x-6$.`, r`Quel que soit $x_0\ne0$, la suite $(x_n)$ converge vers $\sqrt2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Équation de la tangente en x zéro égale 3`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$. Donner l'expression de l'équation de la tangente à la courbe de $f$ au point d'abscisse $x_0=3$, sous la forme $y=ax+b$ ; on donnera l'expression de $y$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "6*x-11", variable: "x" }, difficulty: 3 },
+    { title: r`Troisième itération pour x cube moins 2`, prompt: r`On applique la méthode de Newton à $f(x)=x^3-2$ avec $x_0=1{,}5$. Donner $x_2$ arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.261, tolerance: 0.0005 }, difficulty: 4 },
+    { title: r`Vitesse de convergence de la suite de Newton`, prompt: r`On considère $f(x)=x^2-2$ et la suite de Newton définie par $x_0=1$ et $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$x_1=\dfrac32$ et $x_2=\dfrac{17}{12}$, avec $x_0<\sqrt2<x_2<x_1$.`, r`$x_1=\dfrac32$ et $x_2=\dfrac{17}{12}$, avec $x_0<x_1<x_2<\sqrt2$.`, r`$x_1=\dfrac{17}{12}$ et $x_2=\dfrac32$, avec $x_0<\sqrt2<x_2<x_1$.`, r`La suite $(x_n)$ ne converge pas car $f(1)\ne0$.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Point de départ x zéro égale 2`, prompt: r`On considère $f(x)=x^2-2$ et la suite de Newton de terme initial $x_0=2$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$x_1=\dfrac32$.`, r`La tangente en $A_0$ a pour équation $y=4x-6$.`, r`$x_2=\dfrac{17}{12}$.`, r`La suite $(x_n)$ est croissante.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Position de x deux par rapport à racine de 2`, prompt: r`En partant de $x_0=3$, la méthode de Newton appliquée à $f(x)=x^2-2$ donne $x_2=\dfrac{193}{132}$. Comparer $x_2$ et $\sqrt2$ : la valeur $x_2$ est-elle supérieure ou inférieure à $\sqrt2$ ?`, type: "short", answer: { type: "short", accepted: ["superieur"] }, difficulty: 4 },
+    { title: r`Newton pour x cube plus x moins 1`, prompt: r`On applique la méthode de Newton à $f(x)=x^3+x-1$ avec $x_0=1$. Donner $x_2$ arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.686, tolerance: 0.0005 }, difficulty: 5 },
+    { title: r`Estimation de l'erreur par convergence quadratique`, prompt: r`Soit $f(x)=x^2-2$ et $x_0=1$. On note $e_n=\lvert x_n-\sqrt2\rvert$. On donne $e_2\approx2{,}5\times10^{-3}$ et on admet que $e_{n+1}\approx0{,}35\,e_n^2$ pour $n$ assez grand. Quelle valeur approche le mieux $e_3$ ?`, type: "qcm", options: [r`$8{,}8\times10^{-4}$`, r`$2{,}2\times10^{-3}$`, r`$2{,}2\times10^{-6}$`, r`$6{,}3\times10^{-6}$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Tangente en A un pour x carré moins 2`, prompt: r`Soit $f(x)=x^2-2$ et $x_0=1$. La tangente à la courbe au point $A_1$ d'abscisse $x_1=\dfrac32$ a pour équation $y=3x-\dfrac{17}{4}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Elle coupe l'axe des abscisses en $x_2=\dfrac{17}{12}$ et $x_2<\sqrt2$.`, r`Elle coupe l'axe des abscisses en $x_2=\dfrac{17}{12}$ et $x_2>\sqrt2$.`, r`Elle coupe l'axe des abscisses en $x_2=\dfrac43$.`, r`Elle ne coupe pas l'axe des abscisses car $f'\left(\dfrac32\right)\ne0$.`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Nombre d'itérations pour atteindre 10 puissance moins 6`, prompt: r`On considère $f(x)=x^2-2$ et la suite de Newton définie par $x_0=1$ et $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$. Combien d'itérations au minimum faut-il pour que $\lvert x_n-\sqrt2\rvert<10^{-6}$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
+  ],
+  "tle-continuite-newton-s1": [
+    { title: r`Dérivée de la fonction d'itération en la racine`, prompt: r`Soit $f$ deux fois dérivable sur un intervalle $I$ et $\alpha$ une racine simple de $f$ ($f(\alpha)=0$ et $f'(\alpha)\ne0$). On pose $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. Que vaut $\varphi'(\alpha)$ ?`, type: "qcm", options: [r`$\varphi'(\alpha)=1$`, r`$\varphi'(\alpha)=0$`, r`$\varphi'(\alpha)=f'(\alpha)$`, r`$\varphi'(\alpha)=-1$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Coefficient de convergence pour racine de 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$ et $\alpha=\sqrt2$. Calculer le coefficient $C=\dfrac{f''(\alpha)}{2f'(\alpha)}$ et donner sa valeur arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.354, tolerance: 0.0005 }, difficulty: 1 },
+    { title: r`Convergence lorsque phi prime s'annule`, prompt: r`Soit $\varphi$ une fonction dérivable et $\alpha$ un point fixe tel que $\varphi'(\alpha)=0$. La convergence de la suite définie par $x_{n+1}=\varphi(x_n)$ est alors dite ... (donner l'adjectif).`, type: "short", answer: { type: "short", accepted: ["quadratique"] }, difficulty: 1 },
+    { title: r`Fonction d'itération pour x cube moins 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^3-2$. On pose $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. Exprimer $\varphi(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x-(x^3-2)/(3*x^2)", variable: "x" }, difficulty: 1 },
+    { title: r`Forme simplifiée de la fonction d'itération`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$ et $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. Quelle est l'expression simplifiée de $\varphi(x)$ pour $x\ne0$ ?`, type: "qcm", options: [r`$\dfrac{1}{2}\left(x-\dfrac{2}{x}\right)$`, r`$x+\dfrac{2}{x}$`, r`$\dfrac{1}{2}\left(x+\dfrac{2}{x}\right)$`, r`$\dfrac{x^2+2}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Valeur de phi prime en 1`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$ et $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. Calculer $\varphi'(1)$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 2 },
+    { title: r`Propriétés de la fonction d'itération de Newton`, prompt: r`Soit $f$ deux fois dérivable sur un intervalle $I$, $\alpha$ une racine simple de $f$, et $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\varphi(\alpha)=\alpha$.`, r`$\varphi'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}$.`, r`$\varphi'(\alpha)=0$.`, r`$\varphi'(x)=\dfrac{f'(x)f''(x)}{(f(x))^2}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Dérivée de phi pour x cube moins 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^3-2$ et $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. En utilisant la formule $\varphi'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}$, donner l'expression simplifiée de $\varphi'(x)$.`, type: "expression", answer: { type: "expression", expected: "2*(x^3-2)/(3*x^3)", variable: "x" }, difficulty: 2 },
+    { title: r`Estimation de l'erreur suivante`, prompt: r`Pour $f(x)=x^2-2$ et $\alpha=\sqrt2$, on a $e_{n+1}\approx C\,e_n^2$ avec $C=\dfrac{1}{2\sqrt2}$. Si $e_n=10^{-2}$, alors $e_{n+1}\approx k\times10^{-5}$ : donner la valeur de $k$ arrondie à $10^{-1}$ près.`, type: "numeric", answer: { type: "numeric", value: 3.5, tolerance: 0.05 }, difficulty: 3 },
+    { title: r`Rapport entre deux erreurs successives`, prompt: r`On applique la méthode de Newton à $f(x)=x^2-2$ avec $x_0=1$. On note $e_n=\lvert x_n-\sqrt2\rvert$ ; on a $e_1\approx8{,}6\times10^{-2}$ et $e_2\approx2{,}5\times10^{-3}$. Que vaut environ le rapport $\dfrac{e_2}{e_1^2}$ ?`, type: "qcm", options: [r`$3{,}5$`, r`$0{,}035$`, r`$0{,}35$`, r`$1{,}15$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Convergence quadratique de la méthode de Newton`, prompt: r`Soit $f$ deux fois dérivable sur un intervalle $I$, $\alpha\in I$ une racine simple de $f$, et $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\varphi(\alpha)=\alpha$.`, r`$\varphi'(\alpha)=0$.`, r`La convergence de $x_{n+1}=\varphi(x_n)$ est quadratique quand $x_n$ est proche de $\alpha$.`, r`L'erreur vérifie $e_{n+1}\approx C\,e_n$ avec $C=\dfrac{f''(\alpha)}{2f'(\alpha)}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Coefficient exact pour racine de 2`, prompt: r`Pour $f(x)=x^2-2$ et $\alpha=\sqrt2$, calculer $f'(\alpha)$ et $f''(\alpha)$, puis donner la valeur exacte du coefficient $C=\dfrac{f''(\alpha)}{2f'(\alpha)}$.`, type: "expression", answer: { type: "expression", expected: "sqrt(2)/4", variable: "x" }, difficulty: 3 },
+    { title: r`Coefficient de convergence pour racine cubique de 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^3-2$ et $\alpha=\sqrt[3]{2}$ la racine réelle de $f$. Calculer le coefficient $C=\dfrac{f''(\alpha)}{2f'(\alpha)}$ et donner sa valeur arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.794, tolerance: 0.0005 }, difficulty: 4 },
+    { title: r`Évolution des erreurs de Newton`, prompt: r`On considère $f(x)=x^2-2$ et la suite de Newton partant de $x_0=1$. On note $e_n=\lvert x_n-\sqrt2\rvert$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$e_2\approx2{,}5\times10^{-3}$ et $e_3\approx2{,}1\times10^{-6}$.`, r`$e_2\approx2{,}5\times10^{-3}$ et $e_3\approx1{,}2\times10^{-3}$.`, r`$e_2\approx8{,}6\times10^{-2}$ et $e_3\approx2{,}5\times10^{-3}$.`, r`$e_2\approx2{,}1\times10^{-6}$ et $e_3\approx4\times10^{-12}$.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Développement asymptotique de l'erreur`, prompt: r`Soit $f$ deux fois dérivable sur un intervalle $I$ contenant $\alpha$, racine simple de $f$, et $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\varphi'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}$.`, r`$\varphi'(\alpha)=0$.`, r`Au voisinage de $\alpha$, $x_{n+1}-\alpha\approx\dfrac{f''(\alpha)}{2f'(\alpha)}(x_n-\alpha)^2$.`, r`La convergence quadratique est valable pour tout choix de $x_0$ dans $I$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Coefficient de convergence pour x cube moins x moins 1`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^3-x-1$ et $\alpha$ son unique racine réelle ($\alpha\approx1{,}3247$). Calculer $C=\dfrac{f''(\alpha)}{2f'(\alpha)}$ et donner sa valeur arrondie au centième.`, type: "numeric", answer: { type: "numeric", value: 0.93, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Prévision de l'erreur suivante`, prompt: r`On approche $\sqrt2$ par la méthode de Newton avec $x_0=1$. Après trois itérations, l'erreur vaut $e_3\approx2{,}1\times10^{-6}$ et l'on admet que $e_{n+1}\approx0{,}354\,e_n^2$. Quelle valeur approche le mieux $e_4$ ?`, type: "qcm", options: [r`$1{,}6\times10^{-12}$`, r`$7{,}4\times10^{-13}$`, r`$4{,}4\times10^{-12}$`, r`$1{,}6\times10^{-9}$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Une itération supplémentaire suffit-elle ?`, prompt: r`On approche $\sqrt2$ par la méthode de Newton avec $x_0=1$. Après quatre itérations, l'erreur vaut $e_4\approx1{,}6\times10^{-12}$ et l'on admet que $e_{n+1}\approx0{,}354\,e_n^2$. L'erreur $e_5$ est-elle inférieure à $10^{-15}$ ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
+    { title: r`Synthèse sur la convergence quadratique`, prompt: r`Soit $f$ deux fois dérivable sur un intervalle $I$, $\alpha$ une racine simple de $f$, et $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. On note $e_n=x_n-\alpha$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$\varphi'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}$ et $e_{n+1}\approx\dfrac{f''(\alpha)}{2f'(\alpha)}e_n$.`, r`$\varphi'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}$ et $e_{n+1}\approx\dfrac{f''(\alpha)}{2f'(\alpha)}e_n^2$.`, r`$\varphi'(x)=\dfrac{f'(x)f''(x)}{(f(x))^2}$ et $e_{n+1}\approx\dfrac{f''(\alpha)}{2f'(\alpha)}e_n^2$.`, r`$\varphi'(\alpha)=1$ et la convergence est linéaire.`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Deux itérations pour x cube moins 2x moins 5`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^3-2x-5$. On applique la méthode de Newton avec $x_0=2$. Donner $x_2$ arrondi à $10^{-4}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.0946, tolerance: 0.00005 }, difficulty: 6 },
+  ],
+  "tle-continuite-newton-s2": [
+    { title: r`Remplacement de la tangente par une sécante`, prompt: r`Dans la méthode de la sécante, on remplace la tangente utilisée par Newton par :`, type: "qcm", options: [r`la sécante passant par les deux points précédents de la courbe`, r`la tangente au point d'abscisse $x_{n-1}$`, r`la droite verticale d'équation $x=x_n$`, r`la droite horizontale d'équation $y=f(x_n)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Deuxième itéré de la sécante pour x carré moins 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$. On applique la méthode de la sécante avec $x_0=1$ et $x_1=2$. Calculer $x_2$ et donner sa valeur arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.333, tolerance: 0.0005 }, difficulty: 1 },
+    { title: r`Utilisation de la dérivée par la sécante`, prompt: r`La méthode de la sécante nécessite-t-elle de connaître l'expression de $f'$, la dérivée de $f$ ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Équation de la sécante passant par deux points`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$. Donner l'équation de la sécante à la courbe de $f$ passant par les points d'abscisses $1$ et $2$, sous la forme $y=ax+b$ ; on donnera l'expression de $y$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "3*x-4", variable: "x" }, difficulty: 1 },
+    { title: r`Formule de récurrence de la méthode de la sécante`, prompt: r`Pour deux valeurs initiales distinctes $x_0$ et $x_1$ telles que $f(x_0)\ne f(x_1)$, quelle est la formule de récurrence de la méthode de la sécante ?`, type: "qcm", options: [r`$x_{n+1}=x_n+\dfrac{f(x_n)(x_n-x_{n-1})}{f(x_n)-f(x_{n-1})}$`, r`$x_{n+1}=x_n-\dfrac{f(x_n)(x_n-x_{n-1})}{f(x_n)-f(x_{n-1})}$`, r`$x_{n+1}=x_n-\dfrac{f'(x_n)(x_n-x_{n-1})}{f(x_n)-f(x_{n-1})}$`, r`$x_{n+1}=x_{n-1}-\dfrac{f(x_n)(x_n-x_{n-1})}{f(x_n)-f(x_{n-1})}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Troisième itéré de la sécante pour x carré moins 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$ et la suite de la sécante définie par $x_0=1$ et $x_1=2$. Calculer $x_3$.`, type: "numeric", answer: { type: "numeric", value: 1.4 }, difficulty: 2 },
+    { title: r`Quatrième itéré de la sécante pour x carré moins 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$ et la suite de la sécante définie par $x_0=1$ et $x_1=2$. Calculer $x_4$ et donner sa valeur arrondie à $10^{-4}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.4146, tolerance: 0.00005 }, difficulty: 2 },
+    { title: r`Propriétés de la méthode de la sécante`, prompt: r`Concernant la méthode de la sécante, quelles affirmations sont vraies ?`, type: "multi", options: [r`Elle nécessite deux valeurs initiales distinctes.`, r`Elle remplace $f'(x_n)$ par le taux d'accroissement $\dfrac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}$.`, r`Elle exige de connaître l'expression de $f'$.`, r`Si $f(x_n)=f(x_{n-1})$, la formule usuelle ne s'applique pas car le dénominateur est nul.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Sécante pour x cube moins 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^3-2$. On applique la méthode de la sécante avec $x_0=1$ et $x_1=2$. Calculer $x_2$ et donner sa valeur arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.143, tolerance: 0.0005 }, difficulty: 3 },
+    { title: r`Ordre de convergence de la méthode de la sécante`, prompt: r`Lorsqu'elle converge, la méthode de la sécante a un ordre de convergence égal à :`, type: "qcm", options: [r`$1$`, r`$\dfrac32$`, r`$\dfrac{1+\sqrt5}{2}\approx1{,}618$`, r`$2$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Comparaison de Newton et de la sécante`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Lorsqu'elle converge, la méthode de Newton est d'ordre $2$.`, r`La méthode de la sécante n'utilise pas l'expression de $f'$.`, r`La méthode de la sécante converge pour tout choix de deux points de départ distincts.`, r`Lorsqu'elle converge, la méthode de la sécante est plus rapide que la dichotomie.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Deuxième itéré de la sécante pour x carré moins 5`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-5$. On applique la méthode de la sécante avec $x_0=2$ et $x_1=3$. Calculer $x_2$ et donner sa valeur exacte sous forme de fraction irréductible.`, type: "expression", answer: { type: "expression", expected: "11/5", variable: "x" }, difficulty: 3 },
+    { title: r`Itérés successifs de la sécante pour racine de 2`, prompt: r`On applique la méthode de la sécante à $f(x)=x^2-2$ avec $x_0=1$ et $x_1=2$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$x_3=\dfrac75$, $x_4=\dfrac{58}{41}$ et $x_4>\sqrt2$.`, r`$x_3=\dfrac75$, $x_4=\dfrac{58}{41}$ et $x_3>\sqrt2$.`, r`$x_3=\dfrac75$, $x_4=\dfrac{17}{12}$ et $x_4>\sqrt2$.`, r`$x_3=\dfrac{10}{7}$, $x_4=\dfrac{58}{41}$ et $x_4>\sqrt2$.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Trois itérations de la sécante pour x carré moins 3`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-3$. On applique la méthode de la sécante avec $x_0=1$ et $x_1=2$. Calculer $x_3$ et donner sa valeur arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.727, tolerance: 0.0005 }, difficulty: 4 },
+    { title: r`Limites de la méthode de la sécante`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $f(x_n)=f(x_{n-1})$, la formule de la sécante fait intervenir une division par zéro.`, r`La méthode de la sécante peut diverger.`, r`La convergence de la sécante est garantie dès que $f$ change de signe sur $[x_0\,;\,x_1]$.`, r`La méthode de la sécante est une approximation de Newton où $f'(x_n)$ est remplacé par un taux d'accroissement.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Troisième itéré de la sécante pour x carré moins 5`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-5$. On applique la méthode de la sécante avec $x_0=2$ et $x_1=3$. Calculer $x_3$ et donner sa valeur exacte sous forme de fraction irréductible.`, type: "expression", answer: { type: "expression", expected: "29/13", variable: "x" }, difficulty: 4 },
+    { title: r`Troisième itéré de la sécante pour racine cubique de 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^3-2$. On applique la méthode de la sécante avec $x_0=1$ et $x_1=2$. Calculer $x_3$ et donner sa valeur arrondie à $10^{-4}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.2097, tolerance: 0.00005 }, difficulty: 5 },
+    { title: r`Ordre de convergence et décimales exactes`, prompt: r`Lorsqu'elle converge, la méthode de la sécante vérifie $e_{n+1}\approx C\,e_n^{r}$ avec $r=\dfrac{1+\sqrt5}{2}\approx1{,}618$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Asymptotiquement, le nombre de décimales exactes est multiplié par environ $1{,}618$ à chaque itération.`, r`La méthode de Newton, d'ordre $2$, est asymptotiquement plus rapide que la sécante.`, r`La dichotomie est d'ordre $1$ : elle gagne environ $0{,}3$ chiffre décimal par étape.`, r`La méthode de la sécante est asymptotiquement plus lente que la dichotomie.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Synthèse sur la sécante appliquée à racine de 2`, prompt: r`On applique la méthode de la sécante à $f(x)=x^2-2$ avec $x_0=1$ et $x_1=2$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$x_2=\dfrac43$ et $x_3=\dfrac75$, et la suite converge vers $\sqrt2$.`, r`$x_2=\dfrac32$ et $x_3=\dfrac{17}{12}$, et la suite converge vers $\sqrt2$.`, r`$x_2=\dfrac43$ et $x_3=\dfrac75$, mais la suite converge vers $-\sqrt2$.`, r`La suite ne peut pas converger car $f(1)<0<f(2)$.`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Quatrième itéré de la sécante pour racine cubique de 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^3-2$. On applique la méthode de la sécante avec $x_0=1$ et $x_1=2$. Calculer $x_4$ et donner sa valeur arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.265, tolerance: 0.0005 }, difficulty: 6 },
+  ],
+  "tle-continuite-newton-s3": [
+    { title: r`Hypothèses de la dichotomie`, prompt: r`Quelles hypothèses suffisent pour appliquer la méthode de la dichotomie à une fonction $f$ sur un intervalle $[a\,;\,b]$ ?`, type: "qcm", options: [r`$f$ est continue sur $[a\,;\,b]$ et $f(a)f(b)<0$`, r`$f$ est dérivable sur $[a\,;\,b]$ et $f'(x)\ne0$ sur $[a\,;\,b]$`, r`$f$ est deux fois dérivable sur $[a\,;\,b]$ et $f'(a)\ne0$`, r`$f(a)$ et $f(b)$ sont de même signe et $f$ est croissante`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Convergence globale de la méthode de Newton`, prompt: r`La méthode de Newton converge-t-elle pour tout choix de la valeur initiale $x_0$ ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Longueur après dix étapes de dichotomie`, prompt: r`On applique la méthode de la dichotomie sur un intervalle $[a_0\,;\,b_0]$ de longueur $1$. Quelle est la longueur de l'intervalle $[a_{10}\,;\,b_{10}]$ après $10$ étapes ? Donner la valeur arrondie à $10^{-4}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.001, tolerance: 0.00005 }, difficulty: 1 },
+    { title: r`Majoration de l'erreur par le résidu`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$ sur $[1\,;\,2]$. On a $\lvert f'(x)\rvert\ge m=2$ sur $[1\,;\,2]$. En notant $x$ le résidu $\lvert f(x_n)\rvert$, exprimer la majoration $\dfrac{\lvert f(x_n)\rvert}{m}$ de l'erreur $\lvert x_n-\sqrt2\rvert$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x/2", variable: "x" }, difficulty: 1 },
+    { title: r`Vitesse de convergence de la dichotomie`, prompt: r`Quelle affirmation décrit la convergence de la méthode de la dichotomie ?`, type: "qcm", options: [r`Elle est quadratique : le nombre de décimales exactes double à chaque étape.`, r`Elle est d'ordre $\dfrac{1+\sqrt5}{2}\approx1{,}618$.`, r`Elle est linéaire : chaque étape divise la longueur de l'intervalle par $2$.`, r`Elle n'est pas garantie lorsque $f$ change de signe sur $[a\,;\,b]$.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Nombre d'étapes pour atteindre 10 puissance moins 3`, prompt: r`On applique la méthode de la dichotomie sur l'intervalle $[1\,;\,2]$. Combien d'étapes au minimum faut-il pour que la longueur de l'intervalle soit inférieure ou égale à $10^{-3}$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
+    { title: r`Hypothèses des trois méthodes`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La dichotomie n'utilise que le signe de $f$ et la continuité.`, r`La méthode de Newton utilise $f$ et $f'$.`, r`La méthode de la sécante nécessite deux valeurs de départ.`, r`Les trois méthodes convergent pour tout choix des valeurs initiales.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Cycle de Newton pour x cube moins 2x plus 2`, prompt: r`On applique la méthode de Newton à $f(x)=x^3-2x+2$ avec $x_0=0$. On obtient $x_1=1$. Que vaut $x_2$ ?`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 2 },
+    { title: r`Majoration numérique de l'erreur`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$ sur $[1\,;\,2]$, avec $\lvert f'(x)\rvert\ge m=2$ sur cet intervalle. Si $\lvert f(x_n)\rvert\le5\times10^{-7}$, la majoration $\dfrac{\lvert f(x_n)\rvert}{m}$ de l'erreur $\lvert x_n-\sqrt2\rvert$ s'écrit $k\times10^{-7}$. Donner la valeur de $k$.`, type: "numeric", answer: { type: "numeric", value: 2.5, tolerance: 0.05 }, difficulty: 3 },
+    { title: r`Portée du critère sur le pas`, prompt: r`À propos du critère d'arrêt sur le pas $\lvert x_{n+1}-x_n\rvert\le\varepsilon$, quelle affirmation est vraie ?`, type: "qcm", options: [r`Il garantit toujours $\lvert x_n-\alpha\rvert\le\varepsilon$ pour toute suite convergente.`, r`Il est simple, mais ne contrôle l'erreur que si la convergence est rapide et régulière.`, r`Il est équivalent au critère sur le résidu $\lvert f(x_n)\rvert\le\varepsilon'$.`, r`Il ne s'applique qu'à la méthode de la dichotomie.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Critères d'arrêt et rigueur`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le critère $\lvert f(x_n)\rvert\le\varepsilon'$ devient rigoureux si $\lvert f'\rvert\ge m>0$ sur un intervalle contenant $x_n$ et $\alpha$.`, r`Avec $\lvert f'\rvert\ge m>0$, l'inégalité des accroissements finis donne $\lvert x_n-\alpha\rvert\le\dfrac{\lvert f(x_n)\rvert}{m}$.`, r`Le critère sur le pas $\lvert x_{n+1}-x_n\rvert\le\varepsilon$ garantit une erreur inférieure à $\varepsilon$ sans aucune hypothèse.`, r`Des arrondis prématurés des itérés peuvent fausser la convergence.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Longueur de l'intervalle après n dichotomies`, prompt: r`On applique la méthode de la dichotomie à partir de l'intervalle $[1\,;\,2]$, de longueur $1$. Exprimer la longueur $L_n$ de l'intervalle obtenu après $n$ étapes en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "1/2^n", variable: "n" }, difficulty: 3 },
+    { title: r`Échec de Newton par oscillation`, prompt: r`On considère $f(x)=x^3-2x+2$ et la suite de Newton définie par $x_0=0$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$x_1=-1$ et $x_2=0$, la suite alterne $-1$ et $0$.`, r`$x_1=1$ et $x_2=2$, la suite converge vers une racine.`, r`L'algorithme s'arrête dès la première étape car $f'(0)=0$.`, r`$x_1=1$ et $x_2=0$, la suite alterne $0$ et $1$ et ne converge pas.`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Nombre d'étapes pour atteindre 10 puissance moins 6`, prompt: r`On applique la méthode de la dichotomie sur l'intervalle $[1\,;\,2]$. Combien d'étapes au minimum faut-il pour que la longueur de l'intervalle soit inférieure ou égale à $10^{-6}$ ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 4 },
+    { title: r`Encadrement garanti et convergence locale`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La dichotomie fournit un encadrement garanti de la racine.`, r`La méthode de Newton peut osciller si $x_0$ est mal choisi.`, r`La méthode de la sécante nécessite de connaître $f'$ mais une seule valeur initiale.`, r`La méthode de la sécante partage avec Newton la rapidité locale mais pas la garantie globale.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Fonction d'itération de Newton pour x cube moins 2x plus 2`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^3-2x+2$. On pose $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. Exprimer $\varphi(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x-(x^3-2*x+2)/(3*x^2-2)", variable: "x" }, difficulty: 4 },
+    { title: r`Comparaison des trois méthodes`, prompt: r`On compare la dichotomie, la méthode de Newton et la méthode de la sécante pour approcher une racine simple $\alpha$ d'une fonction $f$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`La méthode de Newton converge quadratiquement même si $f'(\alpha)=0$ ou si $x_0$ est très éloigné de $\alpha$.`, r`La dichotomie converge linéairement, Newton quadratiquement au voisinage de $\alpha$, et la sécante avec un ordre d'environ $1{,}618$ lorsqu'elle converge.`, r`La méthode de la sécante est asymptotiquement plus lente que la dichotomie.`, r`La dichotomie exige la connaissance de $f'$ et de deux points de départ.`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Majoration de l'erreur à partir du résidu`, prompt: r`Soit $f$ la fonction définie par $f(x)=x^2-2$ sur $[1\,;\,2]$, avec $\lvert f'(x)\rvert\ge m=2$. On donne $\lvert f(x_4)\rvert\approx4{,}5\times10^{-12}$. La majoration $\lvert x_4-\sqrt2\rvert\le\dfrac{\lvert f(x_4)\rvert}{2}$ vaut environ $k\times10^{-12}$. Donner $k$ arrondi à $0{,}1$ près.`, type: "numeric", answer: { type: "numeric", value: 2.3, tolerance: 0.1 }, difficulty: 5 },
+    { title: r`Critère sur le résidu et minoration de la dérivée`, prompt: r`Pour approcher une racine $\alpha$ d'une fonction $f$ deux fois dérivable sur $[a\,;\,b]$, avec $f(\alpha)=0$, $f'(\alpha)\ne0$ et $\lvert f'(x)\rvert\ge m>0$ sur $[a\,;\,b]$, quelle affirmation est vraie ?`, type: "qcm", options: [r`Le critère $\lvert x_{n+1}-x_n\rvert\le\varepsilon$ garantit toujours $\lvert x_n-\alpha\rvert\le\varepsilon$.`, r`Le critère $\lvert f(x_n)\rvert\le\varepsilon'$ est rigoureux sans aucune hypothèse sur $f'$.`, r`Le critère $\lvert f(x_n)\rvert\le\varepsilon'$ donne $\lvert x_n-\alpha\rvert\le\dfrac{\varepsilon'}{m}$, tandis que le critère sur le pas ne contrôle l'erreur que si la convergence est rapide et régulière.`, r`La méthode de Newton converge pour tout $x_0\in[a\,;\,b]$.`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Dichotomie contre Newton : écart du nombre d'étapes`, prompt: r`Pour obtenir une erreur inférieure à $10^{-6}$ à partir d'un intervalle de longueur $1$, la dichotomie nécessite $N_D$ étapes. La méthode de Newton, partant d'une erreur $e_0=10^{-1}$ telle que $e_{n+1}\approx0{,}5\,e_n^2$, nécessite $N_N$ itérations pour obtenir une erreur inférieure à $10^{-6}$. Calculer $N_D-N_N$.`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 6 },
+  ],
   "tle-continuite-p10-s5": [
     { title: r`Caractérisation séquentielle de la continuité`, prompt: r`Soit $f$ définie sur un intervalle contenant $a$. Quelle affirmation caractérise la continuité de $f$ en $a$ ?`, type: "qcm", options: [r`Pour toute suite $(x_n)$ telle que $x_n\to a$, on a $f(x_n)\to0$.`, r`Il existe une suite $(x_n)$ telle que $x_n\to a$ et $f(x_n)\to f(a)$.`, r`Pour toute suite $(x_n)$ telle que $x_n\to a$, on a $f(x_n)\to f(a)$.`, r`Pour toute suite $(x_n)$ telle que $f(x_n)\to f(a)$, on a $x_n\to a$.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Continuité d'un polynôme en $2$`, prompt: r`On pose $f(x)=3x^2-2x+1$. En utilisant la continuité des polynômes, déterminer $f(2)$, qui est aussi $\lim_{x\to2}f(x)$.`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 1 },
@@ -3778,6 +3910,1009 @@ Posons $g(x)=f(x)-x=\dfrac{3-x^2}{x+2}$. $g$ est continue sur $[0\,;\,2]$, $g(0)
 On a $g'(x)=-1+\dfrac{1}{(x+2)^2}<0$ sur $[0\,;\,2]$ car $(x+2)^2\ge4$. Donc $g$ est strictement décroissante : $\alpha$ est unique. Enfin $g(\alpha)=0$ équivaut à $3-\alpha^2=0$, donc $\alpha=\sqrt3$ (car $\alpha>0$) et $\alpha^2=3$.
 
 > **Conclusion.** On obtient $\alpha^2=\boxed{3}$.`,
+  ],
+  "tle-continuite-methodes-s2": [
+    r`**Étape 1 — Vérifier les hypothèses du théorème.**
+$f$ est continue et strictement croissante sur $[0\,;\,2]$. Or $1$ est compris entre $f(0)=-1$ et $f(2)=3$.
+**Étape 2 — Appliquer le théorème.**
+D'après le théorème des valeurs intermédiaires, l'équation $f(x)=1$ admet au moins une solution dans $[0\,;\,2]$. Comme $f$ est strictement croissante, deux réels distincts ont des images distinctes : la solution est unique.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse car $1$ est bien compris entre $-1$ et $3$, la proposition B contredit l'unicité, la proposition D est fausse car les hypothèses suffisent à conclure.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Une unique solution ».`,
+    r`**Étape 1 — Situer $5$ par rapport aux valeurs connues.**
+On a $f(2)=4{,}5$ et $f(3)=8$. Comme $4{,}5<5<8$, le nombre $5$ est compris entre $f(2)$ et $f(3)$.
+**Étape 2 — Appliquer le théorème sur $[2\,;\,3]$.**
+$f$ est continue et strictement croissante sur $[2\,;\,3]$, donc l'équation $f(x)=5$ admet une unique solution $\alpha$ dans $[2\,;\,3]$. En particulier $2<\alpha<3$.
+**Étape 3 — Conclure pour l'entier $n$.**
+L'entier $n$ tel que $n<\alpha<n+1$ est donc $n=2$. On peut vérifier que $4{,}5$ est bien l'image de $2$ : la solution cherchée est bien comprise entre $2$ et $3$.
+
+> **Conclusion.** L'entier cherché est $n=\boxed{2}$.`,
+    r`**Étape 1 — Énoncer le théorème du cours.**
+Si $f$ est continue et strictement monotone sur un intervalle $I$, alors pour toute valeur $k$ comprise entre les valeurs de $f$ aux bornes de $I$, l'équation $f(x)=k$ admet une unique solution dans $I$.
+**Étape 2 — Expliquer les deux mots.**
+L'existence de la solution vient du théorème des valeurs intermédiaires, qui utilise la continuité. L'unicité vient de la stricte monotonie : si $c<d$, alors $f(c)<f(d)$ pour une fonction strictement croissante, donc $c$ et $d$ ne peuvent pas avoir la même image.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $f(x)=x^3+x-1$ sur $[0\,;\,1]$, $f$ est continue, $f'(x)=3x^2+1>0$ donc $f$ est strictement croissante, et $f(0)=-1<0<1=f(1)$ : l'équation $f(x)=0$ admet une unique solution dans $[0\,;\,1]$.
+
+> **Conclusion.** L'équation $f(x)=k$ admet « une unique » solution dans $I$.`,
+    r`**Étape 1 — Dériver un polynôme.**
+$f(x)=x^3+2x-5$ est dérivable sur $\mathbb{R}$ et $f'(x)=3x^2+2$.
+**Étape 2 — Étudier le signe de la dérivée.**
+Pour tout réel $x$, $x^2\ge0$, donc $3x^2+2\ge2>0$. La dérivée est strictement positive sur $\mathbb{R}$.
+**Étape 3 — Conclure sur la monotonie.**
+Une fonction dont la dérivée est strictement positive sur un intervalle y est strictement croissante : $f$ est donc strictement croissante sur $\mathbb{R}$. Comme $f$ est continue et que $\lim_{x\to-\infty}f(x)=-\infty$ et $\lim_{x\to+\infty}f(x)=+\infty$, l'équation $f(x)=0$ admet une unique solution réelle.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{3x^2+2}$.`,
+    r`**Étape 1 — Étudier les variations de $f$.**
+Pour $f(x)=x^2-2$ sur $[0\,;\,+\infty[$, on a $f'(x)=2x>0$ pour $x>0$. La fonction $f$ est donc strictement croissante sur $[0\,;\,+\infty[$.
+**Étape 2 — Résoudre l'équation.**
+L'équation $f(x)=0$ équivaut à $x^2=2$, soit $x=\sqrt2$ ou $x=-\sqrt2$. Seule la valeur $\sqrt2$ appartient à $[0\,;\,+\infty[$ : il y a une unique solution dans cet intervalle, ce qui confirme la proposition D.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse car $\sqrt2$ est solution ; la proposition B est fausse car $f$ est croissante et non décroissante ; la proposition C est fausse car $-\sqrt2$ n'appartient pas à $[0\,;\,+\infty[$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « La fonction $f$ est strictement croissante sur $[0\,;\,+\infty[$, donc l'équation $f(x)=0$ admet une unique solution dans $[0\,;\,+\infty[$. ».`,
+    r`**Étape 1 — Montrer la stricte monotonie.**
+$g(x)=x^3+x-10$ est dérivable sur $\mathbb{R}$ avec $g'(x)=3x^2+1>0$ pour tout réel $x$. Donc $g$ est strictement croissante sur $\mathbb{R}$.
+**Étape 2 — Justifier l'existence et l'unicité.**
+$g$ est continue sur $\mathbb{R}$, avec $\lim_{x\to-\infty}g(x)=-\infty$ et $\lim_{x\to+\infty}g(x)=+\infty$. D'après le théorème des valeurs intermédiaires, $g(x)=0$ admet au moins une solution ; la stricte croissance en assure l'unicité.
+**Étape 3 — Trouver la solution.**
+On calcule $g(2)=8+2-10=0$. La solution est donc $2$, et c'est la seule.
+
+> **Conclusion.** L'unique solution de $g(x)=0$ est $\boxed{2}$.`,
+    r`**Étape 1 — Examiner les propositions A, B et C.**
+Sur $[0\,;\,+\infty[$, la fonction $x\mapsto x^2$ est strictement croissante (sa dérivée $2x$ est positive et ne s'annule qu'en $0$) : A est vraie. La fonction $x\mapsto x^3$ est strictement croissante sur $\mathbb{R}$ car $3x^2>0$ pour $x\ne0$ : B est vraie. Sur $]0\,;\,+\infty[$, $x\mapsto\dfrac1x$ est strictement décroissante car sa dérivée $-\dfrac{1}{x^2}$ est strictement négative : C est vraie.
+**Étape 2 — Examiner la proposition D.**
+Sur $[-1\,;\,1]$, la fonction $x\mapsto x^2$ décroît sur $[-1\,;\,0]$ puis croît sur $[0\,;\,1]$ : elle n'est pas monotone sur $[-1\,;\,1]$, donc D est fausse.
+**Étape 3 — Conclure.**
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Dériver $f$.**
+$f(x)=-2x^3+3x^2+1$ est dérivable sur $[0\,;\,1]$ et $f'(x)=-6x^2+6x=6x(1-x)$.
+**Étape 2 — Étudier le signe de $f'(x)$.**
+Sur $]0\,;\,1[$, on a $6x>0$ et $1-x>0$, donc $f'(x)>0$. Aux bornes, $f'(0)=f'(1)=0$.
+**Étape 3 — Conclure sur la monotonie.**
+Comme $f$ est continue sur $[0\,;\,1]$ et que sa dérivée est strictement positive sur $]0\,;\,1[$, $f$ est strictement croissante sur $[0\,;\,1]$. De plus $f(0)=1$ et $f(1)=2$ : pour tout $k\in[1\,;\,2]$, l'équation $f(x)=k$ admet donc une unique solution dans $[0\,;\,1]$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{-6x^2+6x}$.`,
+    r`**Étape 1 — Justifier l'existence et l'unicité.**
+Soit $f(x)=x^3+x-3$. $f'(x)=3x^2+1>0$ pour tout réel $x$ : $f$ est strictement croissante sur $\mathbb{R}$. De plus $f$ est continue et $f(1)=-1<0$, $f(2)=7>0$ : l'équation $f(x)=0$ admet une unique solution $\alpha$ dans $\mathbb{R}$, et $\alpha\in]1\,;\,2[$.
+**Étape 2 — Encadrer $\alpha$ plus finement.**
+$f(1{,}21)=1{,}21^3+1{,}21-3\approx-0{,}018<0$ et $f(1{,}22)=1{,}22^3+1{,}22-3\approx0{,}036>0$. Donc $1{,}21<\alpha<1{,}22$.
+**Étape 3 — Conclure pour l'arrondi.**
+Comme $f$ est croissante, le signe de $f(x)$ donne la position de $x$ par rapport à $\alpha$ : $f(1{,}215)\approx0{,}009>0$, donc $\alpha<1{,}215$. Ainsi $\alpha\approx1{,}213$, qui s'arrondit au centième à $1{,}21$.
+
+> **Conclusion.** L'arrondi au centième de $\alpha$ est $\boxed{1.21}$.`,
+    r`**Étape 1 — Dériver $h$ et conclure sur ses variations.**
+$h(x)=x^3+3x+1$ est dérivable sur $\mathbb{R}$ avec $h'(x)=3x^2+3=3(x^2+1)>0$ pour tout réel $x$. Donc $h$ est strictement croissante sur $\mathbb{R}$.
+**Étape 2 — Étudier les limites aux bornes.**
+On a $\lim_{x\to-\infty}h(x)=-\infty$ et $\lim_{x\to+\infty}h(x)=+\infty$. Par continuité et stricte croissance, $h(x)=0$ admet une unique solution réelle : la proposition A est vraie.
+**Étape 3 — Écarter les autres propositions.**
+La proposition B est fausse car une fonction dont la dérivée est positive est croissante, pas décroissante. La proposition C est fausse : les limites aux bornes garantissent l'existence et la stricte croissance garantit l'unicité. La proposition D contredit l'unicité.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $h'(x)=3x^2+3>0$, $h$ strictement croissante sur $\mathbb{R}$ ; les limites aux bornes sont $-\infty$ et $+\infty$, donc $h(x)=0$ admet une unique solution dans $\mathbb{R}$. ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$f$ est continue et strictement croissante sur $[0\,;\,2]$, avec $f(0)=-2$ et $f(2)=5$. Pour tout $k\in]-2\,;\,5[$, $k$ est compris entre les valeurs aux bornes : l'équation $f(x)=k$ admet une unique solution dans $[0\,;\,2]$ : A est vraie. Pour $k=5$, la stricte croissance donne $f(x)<f(2)$ pour $x<2$, donc l'unique solution de $f(x)=5$ est $x=2$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour tout $x\in[0\,;\,2]$, $f(x)\ge f(0)=-2>-3$ : l'équation $f(x)=-3$ n'a pas de solution, C est fausse. Enfin $1\in]-2\,;\,5[$ donne une solution unique et non deux : D est fausse.
+**Étape 3 — Conclure.**
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Dériver $f$.**
+$f(x)=x^3-3x^2+3x$ est dérivable sur $\mathbb{R}$ et $f'(x)=3x^2-6x+3$.
+**Étape 2 — Reconnaître une identité remarquable.**
+$f'(x)=3(x^2-2x+1)=3(x-1)^2$.
+**Étape 3 — Conclure sur la monotonie.**
+Pour tout réel $x$, $3(x-1)^2\ge0$, avec égalité seulement en $x=1$. La dérivée est donc positive sur $\mathbb{R}$ et ne s'annule qu'en un point isolé : $f$ est strictement croissante sur $\mathbb{R}$. On peut vérifier que $f(0)=0$ et $f(2)=8-12+6=2$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{3x^2-6x+3}$.`,
+    r`**Étape 1 — Justifier l'existence et l'unicité.**
+Soit $f(x)=x^3-x-1$. Sur $[1\,;\,2]$, $f'(x)=3x^2-1\ge3\times1-1=2>0$ : $f$ est strictement croissante sur $[1\,;\,2]$. De plus $f(1)=-1<0$ et $f(2)=5>0$. Par le théorème des valeurs intermédiaires, $f(x)=0$ admet une unique solution $\alpha$ dans $[1\,;\,2]$.
+**Étape 2 — Encadrer $\alpha$.**
+$f(1{,}32)=1{,}32^3-1{,}32-1\approx-0{,}020<0$ et $f(1{,}33)=1{,}33^3-1{,}33-1\approx0{,}023>0$. Donc $1{,}32<\alpha<1{,}33$.
+**Étape 3 — Conclure.**
+Comme $f$ est strictement croissante, $\alpha$ est l'unique réel de $[1\,;\,2]$ tel que $f(\alpha)=0$ ; l'encadrement montre que $\alpha\approx1{,}3247$ et que son arrondi au centième est $1{,}32$.
+
+> **Conclusion.** L'arrondi au centième de $\alpha$ est $\boxed{1.32}$.`,
+    r`**Étape 1 — Vérifier la continuité et les valeurs aux bornes.**
+La fonction cosinus est continue sur $[0\,;\,3\pi]$, avec $f(0)=\cos0=1$ et $f(3\pi)=\cos(3\pi)=-1$. Le nombre $0$ est bien compris entre $f(3\pi)=-1$ et $f(0)=1$ : la proposition C est donc fausse.
+**Étape 2 — Étudier la monotonie.**
+Sur $[0\,;\,3\pi]$, la fonction cosinus est décroissante sur $[0\,;\,\pi]$, croissante sur $[\pi\,;\,2\pi]$, puis décroissante sur $[2\pi\,;\,3\pi]$. Elle n'est donc pas strictement monotone sur tout l'intervalle : la proposition B est vraie.
+**Étape 3 — Écarter les autres propositions.**
+La continuité n'est pas en cause, donc A est fausse. L'équation $\cos x=0$ admet trois solutions dans $[0\,;\,3\pi]$ : $\dfrac{\pi}{2}$, $\dfrac{3\pi}{2}$ et $\dfrac{5\pi}{2}$, donc D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Parce que $f$ n'est pas strictement monotone sur $[0\,;\,3\pi]$ : elle change de sens de variation. ».`,
+    r`**Étape 1 — Dériver et conclure sur la monotonie.**
+$f(x)=x^3+x+1$ donne $f'(x)=3x^2+1$. Pour tout réel $x$, $x^2\ge0$, donc $f'(x)\ge1>0$ : la proposition A est vraie et $f$ est strictement croissante sur $\mathbb{R}$, donc la proposition B est vraie.
+**Étape 2 — Étudier l'équation $f(x)=0$.**
+$f$ est continue sur $\mathbb{R}$ et strictement croissante. Or $\lim_{x\to-\infty}f(x)=-\infty$ et $\lim_{x\to+\infty}f(x)=+\infty$ : d'après le théorème des valeurs intermédiaires, $f(x)=0$ admet au moins une solution, et la stricte croissance en donne l'unicité. La proposition C est vraie et la proposition D est fausse.
+**Étape 3 — Conclure.**
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Résoudre l'équation.**
+Pour $x>0$, $f(x)=\dfrac52$ équivaut à $x+\dfrac1x=\dfrac52$, soit en multipliant par $2x$ : $2x^2+2=5x$, c'est-à-dire $2x^2-5x+2=0$. Le discriminant vaut $\Delta=25-16=9$, d'où $x=\dfrac{5-3}{4}=\dfrac12$ ou $x=\dfrac{5+3}{4}=2$.
+**Étape 2 — Sélectionner la solution dans $[1\,;\,+\infty[$.**
+La valeur $\dfrac12$ n'appartient pas à $[1\,;\,+\infty[$ ; la valeur $2$ y appartient. Comme $f$ est strictement croissante sur $[1\,;\,+\infty[$, l'équation $f(x)=\dfrac52$ y admet une unique solution : c'est $x=2$.
+**Étape 3 — Vérifier.**
+$f(2)=2+\dfrac12=\dfrac52$ : le résultat est correct.
+
+> **Conclusion.** L'unique solution dans $[1\,;\,+\infty[$ est $\boxed{2}$.`,
+    r`**Étape 1 — Dériver $f_m$.**
+$f_m(x)=x^3+mx+1$ est dérivable sur $\mathbb{R}$ et $f_m'(x)=3x^2+m$.
+**Étape 2 — Condition nécessaire.**
+Si $m<0$, alors $f_m'(0)=m<0$ : par continuité de la dérivée, $f_m'$ est négative sur un voisinage de $0$, donc $f_m$ est strictement décroissante sur un intervalle contenant $0$. La fonction $f_m$ n'est alors pas strictement croissante sur $\mathbb{R}$.
+**Étape 3 — Condition suffisante.**
+Si $m\ge0$, alors $f_m'(x)=3x^2+m\ge0$ pour tout réel $x$, et $f_m'(x)=0$ seulement en $x=0$ lorsque $m=0$. La dérivée est positive et ne s'annule qu'en un point isolé : $f_m$ est strictement croissante sur $\mathbb{R}$.
+**Étape 4 — Conclure.**
+Les réels $m$ convenables sont les réels $m\ge0$ ; le plus petit d'entre eux est $0$.
+
+> **Conclusion.** Le plus petit réel $m$ convenable est $\boxed{0}$.`,
+    r`**Étape 1 — Ce que garantit le théorème.**
+$f$ est continue et strictement croissante sur $[0\,;\,4]$, avec $f(0)=1$ et $f(4)=9$. Comme $1<5<9$, le théorème des valeurs intermédiaires assure l'existence d'une solution $\alpha$ à $f(x)=5$ dans $]0\,;\,4[$, et la stricte croissance en assure l'unicité. En revanche, le théorème ne donne pas la valeur de $\alpha$.
+**Étape 2 — Chercher un contre-exemple.**
+Considérons $g(x)=1+\dfrac{x^2}{2}$ sur $[0\,;\,4]$. $g$ est continue et strictement croissante, $g(0)=1$ et $g(4)=1+8=9$. Or $g(x)=5$ équivaut à $\dfrac{x^2}{2}=4$, soit $x=\sqrt8=2\sqrt2\approx2{,}83$ : ici $\alpha\ne2$.
+**Étape 3 — Conclure.**
+Il existe aussi des fonctions pour lesquelles $\alpha=2$ (par exemple $f(x)=1+2x$), mais les hypothèses ne permettent pas de l'affirmer : la réponse est non.
+
+> **Conclusion.** On ne peut pas affirmer que $\alpha=2$ : la réponse est « non ».`,
+    r`**Étape 1 — Étudier les variations de $f$.**
+$f(x)=x^3+x-1$ donne $f'(x)=3x^2+1>0$ pour tout réel $x$. La fonction $f$ est donc strictement croissante sur $\mathbb{R}$, et continue : l'équation $f(x)=0$ admet une unique solution réelle $\alpha$. Les propositions A et B sont fausses.
+**Étape 2 — Encadrer $\alpha$.**
+$f(0{,}68)=0{,}68^3+0{,}68-1\approx-0{,}0056<0$ et $f(0{,}69)=0{,}69^3+0{,}69-1\approx0{,}0185>0$. La stricte croissance de $f$ entraîne $0{,}68<\alpha<0{,}69$, ce qui exclut la proposition C.
+**Étape 3 — Conclure.**
+Seule la proposition D est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f$ est strictement croissante sur $\mathbb{R}$ et $0{,}68<\alpha<0{,}69$. ».`,
+    r`**Étape 1 — Montrer que $f$ est strictement croissante.**
+$f(x)=x^3+x^2+x+1$ est dérivable sur $\mathbb{R}$ et $f'(x)=3x^2+2x+1$. Le discriminant de ce trinôme vaut $\Delta=2^2-4\times3\times1=-8<0$ et son coefficient dominant $3$ est positif : $f'(x)>0$ pour tout réel $x$. Donc $f$ est strictement croissante sur $\mathbb{R}$.
+**Étape 2 — Justifier l'existence et l'unicité.**
+$f$ est continue sur $\mathbb{R}$, avec $\lim_{x\to-\infty}f(x)=-\infty$ et $\lim_{x\to+\infty}f(x)=+\infty$ : l'équation $f(x)=0$ admet au moins une solution, et la stricte croissance la rend unique.
+**Étape 3 — Trouver la solution.**
+On remarque que $f(-1)=-1+1-1+1=0$. L'unique solution réelle est donc $-1$. On peut aussi factoriser : $x^3+x^2+x+1=(x+1)(x^2+1)$, et $x^2+1>0$ pour tout réel $x$.
+
+> **Conclusion.** L'unique solution réelle est $\boxed{-1}$.`,
+  ],
+  "tle-continuite-methodes-s3": [
+    r`**Étape 1 — Décrire une étape de la méthode.**
+On pose $m=\dfrac{a+b}{2}$, le milieu de l'intervalle $[a\,;\,b]$. On calcule $f(m)$, puis on compare le signe de $f(m)$ à celui de $f(a)$ et de $f(b)$.
+**Étape 2 — Choisir le demi-intervalle.**
+Comme $f(a)$ et $f(b)$ sont de signes contraires, l'un des deux demi-intervalles $[a\,;\,m]$ ou $[m\,;\,b]$ a ses images aux bornes de signes contraires : si $f(a)$ et $f(m)$ sont de signes contraires, on garde $[a\,;\,m]$, sinon on garde $[m\,;\,b]$. Si $f(m)=0$, alors $m$ est une solution exacte et on s'arrête.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A mélange les valeurs de $f$ sans partager l'intervalle ; la proposition C utilise la dérivée, inutile ici ; la proposition D est fausse car le demi-intervalle conservé dépend du signe de $f(m)$ et non d'un choix systématique.
+
+> **Conclusion.** La bonne réponse est la proposition B : « On partage l'intervalle en deux en son milieu et on conserve le demi-intervalle où $f$ change de signe. ».`,
+    r`**Étape 1 — Vérifier les hypothèses.**
+La fonction $f(x)=x^3+x-1$ est un polynôme, donc continue sur $[0\,;\,1]$. On a $f(0)=-1<0$ et $f(1)=1+1-1=1>0$ : il y a bien changement de signe sur $[0\,;\,1]$.
+**Étape 2 — Calculer le milieu.**
+À la première étape, les bornes sont $a=0$ et $b=1$, donc $m=\dfrac{a+b}{2}=\dfrac{0+1}{2}=0{,}5$.
+**Étape 3 — Vérifier la suite de l'algorithme.**
+On calcule $f(0{,}5)=0{,}5^3+0{,}5-1=0{,}125+0{,}5-1=-0{,}375<0$. Comme $f(0{,}5)$ et $f(1)$ sont de signes contraires, le nouvel intervalle est $[0{,}5\,;\,1]$, ce qui confirme que $0{,}5$ est bien le premier milieu testé.
+
+> **Conclusion.** Le milieu calculé à la première étape est $\boxed{0.5}$.`,
+    r`**Étape 1 — Rappeler la règle de conservation.**
+À chaque étape de la dichotomie, on conserve le demi-intervalle dont les images aux bornes sont de signes contraires, car c'est celui qui contient la solution.
+**Étape 2 — Appliquer avec $m=2$.**
+On a $f(0)=-1<0$ et $f(2)=3>0$ : la fonction change de signe sur $[0\,;\,2]$, donc la solution se trouve dans $[0\,;\,2]$. En revanche, $f(2)=3>0$ et $f(4)=5>0$ sont de même signe : le demi-intervalle $[2\,;\,4]$ ne contient pas la solution.
+**Étape 3 — Conclure.**
+Le nouvel intervalle contenant la solution est donc $[0\,;\,2]$ et non $[2\,;\,4]$ : la réponse est non.
+
+> **Conclusion.** Le nouvel intervalle est $[0\,;\,2]$ et non $[2\,;\,4]$ : la réponse est « non ».`,
+    r`**Étape 1 — Longueur initiale.**
+L'intervalle de départ est $[0\,;\,1]$, dont la longueur est $1-0=1$.
+**Étape 2 — Effet d'une étape.**
+Chaque étape partage l'intervalle courant en deux parties égales et on n'en conserve qu'une : la longueur est donc divisée par $2$ à chaque étape.
+**Étape 3 — Après $n$ étapes.**
+La longueur vaut $L_n=\dfrac{1}{2^n}$, ce qui s'écrit aussi $L_n=2^{-n}$. Cette formule générale redonne bien $L_0=1$ pour $n=0$.
+**Étape 4 — Vérifier sur des exemples.**
+Pour $n=1$, $L_1=\dfrac12=0{,}5$ ; pour $n=3$, $L_3=\dfrac18=0{,}125$, ce qui correspond à l'intervalle $[0{,}625\,;\,0{,}75]$ obtenu après trois étapes pour $f(x)=x^3+x-1$.
+
+> **Conclusion.** La longueur de l'intervalle après $n$ étapes est $\boxed{1/2^n}$.`,
+    r`**Étape 1 — Calculer $f$ au milieu.**
+Sur $[1\,;\,2]$, le milieu est $m=\dfrac{1+2}{2}=1{,}5$ et $f(1{,}5)=1{,}5^2-2=2{,}25-2=0{,}25>0$.
+**Étape 2 — Comparer les signes aux bornes.**
+D'une part $f(1)=1-2=-1<0$ et $f(1{,}5)=0{,}25>0$ : $f$ change de signe sur $[1\,;\,1{,}5]$. D'autre part $f(1{,}5)=0{,}25>0$ et $f(2)=2>0$ : $f$ ne change pas de signe sur $[1{,}5\,;\,2]$. On conserve donc $[1\,;\,1{,}5]$, qui contient $\sqrt2\approx1{,}414$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est le demi-intervalle où $f$ garde le même signe ; la proposition C est l'intervalle de départ ; la proposition D est un intervalle centré sur $1{,}5$ qui ne provient pas de la méthode.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $[1\,;\,1{,}5]$ ».`,
+    r`**Étape 1 — État de l'intervalle.**
+Après la première étape, l'intervalle de travail est $[0{,}5\,;\,1]$, de longueur $0{,}5$.
+**Étape 2 — Calculer le nouveau milieu.**
+Le milieu de $[0{,}5\,;\,1]$ est $m=\dfrac{0{,}5+1}{2}=\dfrac{1{,}5}{2}=0{,}75$.
+**Étape 3 — Vérifier le signe.**
+On calcule $f(0{,}75)=0{,}75^3+0{,}75-1=0{,}421875-0{,}25=0{,}171875>0$. Comme $f(0{,}5)=-0{,}375<0$, le changement de signe se fait sur $[0{,}5\,;\,0{,}75]$ : la valeur $0{,}75$ est bien le milieu calculé à la deuxième étape.
+
+> **Conclusion.** Le milieu calculé à la deuxième étape est $\boxed{0.75}$.`,
+    r`**Étape 1 — Justifier les propositions A et B.**
+La méthode de dichotomie repose sur le théorème des valeurs intermédiaires : il faut une fonction continue sur $[a\,;\,b]$ qui change de signe entre $a$ et $b$. À chaque étape, on remplace l'intervalle par l'un de ses deux demi-intervalles de même longueur : la longueur est donc divisée par $2$, ce qui rend A et B vraies.
+**Étape 2 — Justifier les propositions C et D.**
+Après $n$ étapes, la longueur vaut $\dfrac{b-a}{2^n}$ et non $\dfrac{b-a}{n}$ : la proposition C est fausse. Si $f(m)=0$, alors $m$ est une solution exacte de $f(x)=0$ et l'algorithme peut s'arrêter : la proposition D est vraie.
+**Étape 3 — Conclure.**
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Identifier les bornes.**
+La deuxième étape de la dichotomie porte sur l'intervalle $[1\,;\,1{,}5]$ obtenu après la première étape.
+**Étape 2 — Calculer le milieu.**
+On a $m=\dfrac{1+1{,}5}{2}=\dfrac{2{,}5}{2}=1{,}25=\dfrac54$.
+**Étape 3 — Vérifier la cohérence.**
+On calcule $f(1{,}25)=1{,}25^2-2=1{,}5625-2=-0{,}4375<0$ et $f(1{,}5)=0{,}25>0$ : après cette deuxième étape, l'intervalle devient $[1{,}25\,;\,1{,}5]$, qui contient toujours $\sqrt2\approx1{,}414$.
+
+> **Conclusion.** Le milieu de la deuxième étape est $\boxed{5/4}$.`,
+    r`**Étape 1 — Première étape.**
+On a $f(0)=-1<0$ et $f(1)=1>0$. Le milieu est $m_1=0{,}5$ et $f(0{,}5)=-0{,}375<0$, donc le nouvel intervalle est $[0{,}5\,;\,1]$.
+**Étape 2 — Deuxième étape.**
+Le milieu de $[0{,}5\,;\,1]$ est $m_2=0{,}75$ et $f(0{,}75)=0{,}75^3+0{,}75-1=0{,}171875>0$. Comme $f(0{,}5)<0$, on conserve $[0{,}5\,;\,0{,}75]$.
+**Étape 3 — Troisième étape.**
+Le milieu de $[0{,}5\,;\,0{,}75]$ est $m_3=\dfrac{0{,}5+0{,}75}{2}=0{,}625$. On calcule $f(0{,}625)=0{,}625^3+0{,}625-1\approx-0{,}1309<0$. Comme $f(0{,}75)>0$, le nouvel intervalle est $[0{,}625\,;\,0{,}75]$, de borne inférieure $0{,}625$.
+
+> **Conclusion.** La borne inférieure de l'intervalle après trois étapes est $\boxed{0.625}$.`,
+    r`**Étape 1 — Condition sur le nombre d'étapes.**
+Après $n$ étapes, la longueur de l'intervalle est $\dfrac{1}{2^n}$. Pour garantir une précision de $10^{-2}$, on veut $\dfrac{1}{2^n}\le10^{-2}$, ce qui équivaut à $2^n\ge100$.
+**Étape 2 — Trouver le plus petit entier $n$.**
+On calcule $2^6=64<100$ et $2^7=128\ge100$. Le plus petit entier convenable est donc $n=7$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A propose $6$ étapes : or $2^6=64<100$, donc la précision n'est pas garantie. La proposition C propose $9$ étapes : cela fonctionne, mais ce n'est pas le minimum. La proposition D confond la division répétée par $2$ avec une division par $100$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $7$ étapes, car $2^6=64<100\le128=2^7$ ».`,
+    r`**Étape 1 — Justifier les propositions A et B.**
+Par construction, l'intervalle obtenu à chaque étape contient la solution $\alpha$ : la proposition A est vraie. Après trois étapes, sa longueur est $\dfrac{1}{2^3}=\dfrac18$ : la proposition B est vraie.
+**Étape 2 — Justifier la proposition C.**
+Pour $f(x)=x^3+x-1$, on calcule $f(0{,}625)=0{,}625^3+0{,}625-1\approx-0{,}1309<0$ et $f(0{,}75)=0{,}75^3+0{,}75-1=0{,}171875>0$ : la proposition C est vraie.
+**Étape 3 — Justifier la proposition D.**
+Le milieu $0{,}6875$ est la valeur qui sera testée à l'étape suivante ; son signe sert seulement à choisir le demi-intervalle. La solution vaut $\alpha\approx0{,}6823$, elle n'est pas égale à $0{,}6875$ : la proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Identifier les bornes.**
+La troisième étape de la dichotomie porte sur l'intervalle $[0{,}5\,;\,0{,}75]$ obtenu après deux étapes.
+**Étape 2 — Calculer le milieu.**
+On a $m=\dfrac{0{,}5+0{,}75}{2}=\dfrac{1{,}25}{2}=0{,}625=\dfrac58$.
+**Étape 3 — Vérifier avec le signe.**
+On calcule $f(0{,}625)\approx-0{,}1309<0$ et $f(0{,}75)\approx0{,}1719>0$ : après cette troisième étape, l'intervalle devient $[0{,}625\,;\,0{,}75]$, ce qui est bien cohérent avec le milieu calculé.
+
+> **Conclusion.** Le milieu de la troisième étape est $\boxed{5/8}$.`,
+    r`**Étape 1 — Rappel de l'état de l'intervalle.**
+Après trois étapes, l'intervalle obtenu est $[0{,}625\,;\,0{,}75]$, de longueur $\dfrac18=0{,}125$.
+**Étape 2 — Calculer le milieu de la quatrième étape.**
+On a $m=\dfrac{0{,}625+0{,}75}{2}=0{,}6875$. On calcule alors $f(0{,}6875)=0{,}6875^3+0{,}6875-1\approx0{,}01245>0$.
+**Étape 3 — Déterminer le nouvel intervalle.**
+Comme $f(0{,}625)\approx-0{,}1309<0$ et $f(0{,}6875)>0$, la fonction change de signe sur $[0{,}625\,;\,0{,}6875]$. La borne supérieure de l'intervalle après quatre étapes est donc $0{,}6875$.
+
+> **Conclusion.** La borne supérieure de l'intervalle après quatre étapes est $\boxed{0.6875}$.`,
+    r`**Étape 1 — Longueur après $n$ étapes.**
+Sur $[0\,;\,1]$, la longueur de l'intervalle après $n$ étapes est $L_n=\dfrac{1}{2^n}$. On veut $L_n\le10^{-2}$, c'est-à-dire $2^n\ge100$.
+**Étape 2 — Déterminer le nombre d'étapes.**
+On a $2^6=64<100$ et $2^7=128\ge100$. Le plus petit entier $n$ tel que $2^n\ge100$ est donc $n=7$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est fausse car $2^6=64<100$ : avec $6$ étapes la largeur vaut $\dfrac{1}{64}>10^{-2}$. La proposition B confond le nombre d'étapes avec le dénominateur $100$. La proposition C est fausse car $2^7=128\ge100$ montre que $7$ étapes suffisent déjà.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Il faut $7$ étapes car après $n$ étapes la longueur vaut $\dfrac{1}{2^n}$ et $2^6=64<100\le128=2^7$. ».`,
+    r`**Étape 1 — Justifier la proposition A.**
+$f$ est continue et strictement croissante sur $[0\,;\,1]$, avec $f(0)=-2<0$ et $f(1)=3>0$. D'après le théorème des valeurs intermédiaires, l'équation $f(x)=0$ admet une unique solution $\alpha$ dans $[0\,;\,1]$. Comme $f(0)\ne0$ et $f(1)\ne0$, on a même $\alpha\in]0\,;\,1[$ : A est vraie.
+**Étape 2 — Justifier les propositions B et C.**
+Le milieu de $[0\,;\,1]$ est $m=\dfrac{0+1}{2}=0{,}5$ : B est vraie. Si $f(0{,}5)>0$, alors $f(0)<0<f(0{,}5)$ : le changement de signe a lieu sur $[0\,;\,0{,}5]$, donc $\alpha\in]0\,;\,0{,}5[$ : C est vraie.
+**Étape 3 — Justifier la proposition D.**
+Après $n$ étapes, la longueur de l'intervalle est $\dfrac{1}{2^n}$ et non $\dfrac1n$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Condition sur le nombre d'étapes.**
+La longueur de l'intervalle après $n$ étapes de dichotomie sur $[0\,;\,1]$ est $\dfrac{1}{2^n}$. On veut $\dfrac{1}{2^n}\le10^{-6}$, ce qui équivaut à $2^n\ge10^6$.
+**Étape 2 — Encadrer $n$.**
+On sait que $2^{10}=1024$, donc $2^{20}=(2^{10})^2=1\,048\,576\ge10^6$. En revanche, $2^{19}=\dfrac{1\,048\,576}{2}=524\,288<10^6$.
+**Étape 3 — Conclure.**
+Le plus petit entier $n$ tel que $2^n\ge10^6$ est donc $n=20$. Avec $20$ étapes, la largeur finale est inférieure à $10^{-6}$.
+
+> **Conclusion.** Il faut au minimum $\boxed{20}$ étapes.`,
+    r`**Étape 1 — Situation de $\alpha$ et de $m_n$.**
+Par construction, la solution $\alpha$ appartient à l'intervalle $[a_n\,;\,b_n]$. Le réel $m_n=\dfrac{a_n+b_n}{2}$ est le milieu de cet intervalle, donc $\alpha$ et $m_n$ appartiennent tous deux à $[a_n\,;\,b_n]$.
+**Étape 2 — Majorer la distance.**
+Deux points d'un intervalle de longueur $L$ sont distants d'au plus $L$. Ici $L=b_n-a_n=\dfrac{1}{2^n}$ et $m_n$ est le centre de l'intervalle : on obtient donc $|\alpha-m_n|\le\dfrac{b_n-a_n}{2}=\dfrac{1}{2^{n+1}}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est fausse car l'égalité n'a aucune raison d'être vérifiée pour tout $n$. La proposition C est fausse dès que $n$ est assez grand, car $\dfrac1n>\dfrac{1}{2^{n+1}}$. La proposition D est fausse : si $\alpha$ est très proche de $m_n$, la distance est strictement inférieure à $\dfrac{1}{2^{n+1}}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $|\alpha-m_n|\le\dfrac{1}{2^{n+1}}$. ».`,
+    r`**Étape 1 — Règle de conservation.**
+À chaque étape, on conserve le demi-intervalle aux bornes duquel $f$ change de signe, car c'est celui qui contient la solution.
+**Étape 2 — Appliquer avec $m=0{,}5$.**
+On a $f(0{,}5)=-0{,}2<0$ et $f(1)=2>0$ : la fonction change de signe sur $[0{,}5\,;\,1]$, donc la solution se trouve dans ce demi-intervalle. Sur $[0\,;\,0{,}5]$, on a $f(0)=-1<0$ et $f(0{,}5)=-0{,}2<0$, de même signe : ce demi-intervalle est écarté.
+**Étape 3 — Conclure.**
+Le nouvel intervalle contenant la solution est bien $[0{,}5\,;\,1]$ : la réponse est oui.
+
+> **Conclusion.** Le nouvel intervalle est $[0{,}5\,;\,1]$ : la réponse est « oui ».`,
+    r`**Étape 1 — Étudier les variations de $f$.**
+$f(x)=x^3+3x-1$ est dérivable sur $\mathbb{R}$ et $f'(x)=3x^2+3=3(x^2+1)>0$ pour tout réel $x$. Donc $f$ est strictement croissante sur $\mathbb{R}$ : la proposition A est fausse.
+**Étape 2 — Localiser $\alpha$.**
+On calcule $f(0{,}3)=0{,}3^3+3\times0{,}3-1=0{,}027+0{,}9-1=-0{,}073<0$ et $f(0{,}4)=0{,}4^3+3\times0{,}4-1=0{,}064+1{,}2-1=0{,}264>0$.
+**Étape 3 — Conclure.**
+Comme $f$ est strictement croissante, l'encadrement $f(0{,}3)<0<f(0{,}4)$ entraîne $0{,}3<\alpha<0{,}4$. Les propositions B et D sont donc fausses, et seule la proposition C est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ est strictement croissante sur $\mathbb{R}$ et $0{,}3<\alpha<0{,}4$. ».`,
+    r`**Étape 1 — Première étape.**
+On a $f(0)=-1<0$ et $f(1)=3>0$. Le milieu est $m_1=0{,}5$ et $f(0{,}5)=0{,}125+1{,}5-1=0{,}625>0$, donc l'intervalle devient $[0\,;\,0{,}5]$.
+**Étape 2 — Deuxième et troisième étapes.**
+Le milieu de $[0\,;\,0{,}5]$ est $m_2=0{,}25$ et $f(0{,}25)=0{,}015625+0{,}75-1=-0{,}234375<0$ : l'intervalle devient $[0{,}25\,;\,0{,}5]$. Puis $m_3=0{,}375$ et $f(0{,}375)=0{,}375^3+3\times0{,}375-1\approx0{,}1777>0$ : l'intervalle devient $[0{,}25\,;\,0{,}375]$.
+**Étape 3 — Quatrième étape.**
+On a $m_4=\dfrac{0{,}25+0{,}375}{2}=0{,}3125$ et $f(0{,}3125)=0{,}3125^3+3\times0{,}3125-1\approx-0{,}032<0$. Comme $f(0{,}375)>0$, l'intervalle final est $[0{,}3125\,;\,0{,}375]$, donc sa borne supérieure vaut $b=0{,}375$.
+
+> **Conclusion.** La borne supérieure cherchée est $\boxed{0.375}$.`,
+  ],
+  "tle-continuite-newton-s0": [
+    r`**Étape 1 — Idée géométrique.**
+Autour de $x_n$, on approche la courbe de $f$ par sa tangente au point $A_n\bigl(x_n\,;\,f(x_n)\bigr)$. Cette droite a pour équation $y=f(x_n)+f'(x_n)(x-x_n)$.
+**Étape 2 — Intersection avec l'axe des abscisses.**
+On cherche le point où cette tangente coupe l'axe des abscisses, c'est-à-dire où $y=0$. Si $f'(x_n)\ne0$, on obtient $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$, qui est l'approximation suivante de la racine.
+**Étape 3 — Écarter les distracteurs.**
+La sécante passant par deux points correspond à la méthode de la sécante ; la droite verticale $x=x_n$ ne coupe pas l'axe des abscisses ; la droite horizontale $y=f(x_n)$ ne le coupe que si $f(x_n)=0$, cas où l'on a déjà une racine exacte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « la tangente à la courbe au point d'abscisse $x_n$ ».`,
+    r`**Étape 1 — Calculer $f(x_0)$ et $f'(x_0)$.**
+On a $f(x)=x^2-2$, donc $f'(x)=2x$. Pour $x_0=1$ : $f(1)=1-2=-1$ et $f'(1)=2$.
+**Étape 2 — Appliquer la formule de Newton.**
+$x_1=x_0-\dfrac{f(x_0)}{f'(x_0)}=1-\dfrac{-1}{2}=1+\dfrac12=\dfrac32=1{,}5$.
+**Étape 3 — Interpréter géométriquement.**
+La tangente en $(1\,;\,-1)$ a pour équation $y=-1+2(x-1)=2x-3$ ; elle coupe l'axe des abscisses en $x=\dfrac32$, ce qui correspond bien à $x_1$.
+
+> **Conclusion.** On obtient $x_1=\boxed{1.5}$.`,
+    r`**Étape 1 — Nature de la tangente.**
+Si $f'(x_n)=0$, la tangente au point d'abscisse $x_n$ est horizontale : son équation est $y=f(x_n)$.
+**Étape 2 — Intersection avec l'axe des abscisses.**
+L'axe des abscisses a pour équation $y=0$. Une droite horizontale d'équation $y=f(x_n)$ coupe cet axe uniquement si $f(x_n)=0$. Or, dans la méthode de Newton, on suppose $f(x_n)\ne0$ et $f'(x_n)=0$ : la tangente ne coupe pas l'axe des abscisses.
+**Étape 3 — Conséquence.**
+La formule $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$ n'est pas définie et l'itération s'arrête : la réponse est non.
+
+> **Conclusion.** La tangente horizontale ne coupe pas l'axe des abscisses : la réponse est « non ».`,
+    r`**Étape 1 — Calculer la dérivée.**
+$f(x)=x^2-2$ est dérivable sur $\mathbb{R}$ et $f'(x)=2x$.
+**Étape 2 — Appliquer la formule de Newton.**
+Pour $x_n\ne0$, $x_{n+1}=x_n-\dfrac{x_n^2-2}{2x_n}$. En notant $x$ la valeur de $x_n$, on obtient $x_{n+1}=x-\dfrac{x^2-2}{2x}$.
+**Étape 3 — Vérifier.**
+En remplaçant $x$ par $1$, on retrouve $1-\dfrac{-1}{2}=\dfrac32$. On peut aussi écrire $x-\dfrac{x^2-2}{2x}=\dfrac12\left(x+\dfrac2x\right)$.
+
+> **Conclusion.** On obtient $x_{n+1}=\boxed{x-(x^2-2)/(2x)}$.`,
+    r`**Étape 1 — Calculer $f(1)$ et $f'(1)$.**
+On a $f(1)=1-2=-1$ et $f'(x)=2x$, donc $f'(1)=2$.
+**Étape 2 — Écrire l'équation de la tangente.**
+$y=f(1)+f'(1)(x-1)=-1+2(x-1)=-1+2x-2=2x-3$.
+**Étape 3 — Écarter les distracteurs.**
+$y=x-2$ est la droite passant par $(1\,;\,-1)$ de pente $1$ ; $y=2x-1$ a la bonne pente mais ne passe pas par $(1\,;\,-1)$ ; $y=-2x+1$ utilise la pente $-f'(1)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $y=2x-3$ ».`,
+    r`**Étape 1 — Calculer $f(x_0)$ et $f'(x_0)$.**
+Pour $x_0=\dfrac32$ : $f(x_0)=\dfrac94-2=\dfrac14$ et $f'(x_0)=2\times\dfrac32=3$.
+**Étape 2 — Appliquer la formule de Newton.**
+$x_1=x_0-\dfrac{f(x_0)}{f'(x_0)}=\dfrac32-\dfrac{1/4}{3}=\dfrac32-\dfrac1{12}=\dfrac{18-1}{12}=\dfrac{17}{12}$.
+**Étape 3 — Arrondir.**
+$\dfrac{17}{12}=1{,}416\,666\ldots$, donc l'arrondi à $10^{-3}$ près est $1{,}417$.
+
+> **Conclusion.** On obtient $x_1\approx\boxed{1.417}$.`,
+    r`**Étape 1 — Vérifier $x_1$.**
+On a $f(x)=x^2-2$ et $f'(x)=2x$. Pour $x_0=1$ : $x_1=1-\dfrac{-1}{2}=\dfrac32$. La proposition A est vraie et la proposition C est fausse.
+**Étape 2 — Vérifier $x_2$.**
+Pour $x_1=\dfrac32$ : $f(x_1)=\dfrac94-2=\dfrac14$ et $f'(x_1)=3$, donc $x_2=\dfrac32-\dfrac{1/4}{3}=\dfrac32-\dfrac1{12}=\dfrac{17}{12}$. La proposition B est vraie et la proposition D est fausse.
+**Étape 3 — Conclure.**
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Calculer $f(2)$ et $f'(2)$.**
+On a $f(2)=4-5=-1$ et $f'(x)=2x$, donc $f'(2)=4$.
+**Étape 2 — Équation de la tangente.**
+$y=f(2)+f'(2)(x-2)=-1+4(x-2)=-1+4x-8=4x-9$.
+**Étape 3 — Intersection avec l'axe des abscisses.**
+On résout $4x-9=0$, soit $x=\dfrac94$. On retrouve ainsi $x_1=2-\dfrac{-1}{4}=\dfrac94$.
+**Étape 4 — Vérifier.**
+La tangente passe bien par le point $(2\,;\,-1)$ : pour $x=2$, $y=4\times2-9=-1=f(2)$. Son intersection avec l'axe des abscisses est donc l'approximation de Newton $x_1=\dfrac94=2{,}25$.
+
+> **Conclusion.** L'abscisse cherchée est $\boxed{9/4}$.`,
+    r`**Étape 1 — Première itération.**
+On a $f(x)=x^3-2$ et $f'(x)=3x^2$. Pour $x_0=2$ : $f(2)=6$ et $f'(2)=12$, donc $x_1=2-\dfrac{6}{12}=2-\dfrac12=\dfrac32$.
+**Étape 2 — Deuxième itération.**
+$f\left(\dfrac32\right)=\dfrac{27}{8}-2=\dfrac{11}{8}$ et $f'\left(\dfrac32\right)=3\times\dfrac94=\dfrac{27}{4}$. Donc $x_2=\dfrac32-\dfrac{11/8}{27/4}=\dfrac32-\dfrac{11}{54}=\dfrac{81-11}{54}=\dfrac{35}{27}$.
+**Étape 3 — Arrondir.**
+$\dfrac{35}{27}=1{,}296\,296\ldots$, d'où l'arrondi à $10^{-3}$ près : $1{,}296$.
+
+> **Conclusion.** On obtient $x_2\approx\boxed{1.296}$.`,
+    r`**Étape 1 — Écrire l'équation $y=0$.**
+La tangente a pour équation $y=f(x_n)+f'(x_n)(x-x_n)$. Elle coupe l'axe des abscisses lorsque $f(x_n)+f'(x_n)(x_{n+1}-x_n)=0$.
+**Étape 2 — Isoler $x_{n+1}$.**
+Comme $f'(x_n)\ne0$, on divise par $f'(x_n)$ : $x_{n+1}-x_n=-\dfrac{f(x_n)}{f'(x_n)}$, soit $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A utilise un signe $+$ au lieu du signe $-$ ; la proposition C oublie le terme $x_n$ ; la proposition D inverse le quotient en $\dfrac{f'(x_n)}{f(x_n)}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x_{n+1}=x_n-\dfrac{f(x_n)}{f'(x_n)}$ ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour $x_0=2$ : $f(2)=2$ et $f'(2)=4$, donc $x_1=2-\dfrac{2}{4}=\dfrac32$ : A est vraie. Pour $x_0=1$ : $f(1)=-1$ et $f'(1)=2$, donc $x_1=1-\dfrac{-1}{2}=\dfrac32$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+La tangente en $x_0=2$ a pour équation $y=f(2)+f'(2)(x-2)=2+4(x-2)=4x-6$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La méthode de Newton ne converge pas toujours : si $x_0$ est mal choisi ou si $f'(x_n)$ s'annule, la suite peut ne pas converger. La proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer $f(3)$ et $f'(3)$.**
+On a $f(3)=9-2=7$ et $f'(x)=2x$, donc $f'(3)=6$.
+**Étape 2 — Écrire l'équation de la tangente.**
+$y=f(3)+f'(3)(x-3)=7+6(x-3)=7+6x-18=6x-11$.
+**Étape 3 — Contrôler.**
+Pour $x=3$, on retrouve $y=7=f(3)$ : la tangente passe bien par le point de la courbe d'abscisse $3$.
+**Étape 4 — Interpréter.**
+Le coefficient $6$ est la pente de la tangente, c'est-à-dire $f'(3)$. L'ordonnée à l'origine se retrouve aussi par $f(3)-3f'(3)=7-18=-11$.
+
+> **Conclusion.** L'équation de la tangente est $\boxed{6x-11}$.`,
+    r`**Étape 1 — Première itération.**
+Pour $x_0=\dfrac32$ : $f\left(\dfrac32\right)=\dfrac{27}{8}-2=\dfrac{11}{8}$ et $f'\left(\dfrac32\right)=\dfrac{27}{4}$, donc $x_1=\dfrac32-\dfrac{11/8}{27/4}=\dfrac32-\dfrac{11}{54}=\dfrac{35}{27}$.
+**Étape 2 — Deuxième itération.**
+Pour $x_1=\dfrac{35}{27}$ : $f(x_1)=\dfrac{42875}{19683}-\dfrac{39366}{19683}=\dfrac{3509}{19683}$ et $f'(x_1)=3x_1^2=\dfrac{3675}{729}=\dfrac{1225}{243}$. Donc $x_2=\dfrac{35}{27}-\dfrac{3509/19683}{1225/243}=\dfrac{35}{27}-\dfrac{3509}{99225}=\dfrac{128625-3509}{99225}=\dfrac{125116}{99225}$.
+**Étape 3 — Arrondir.**
+$x_2\approx1{,}260934$, d'où $x_2\approx1{,}261$ à $10^{-3}$ près.
+
+> **Conclusion.** On obtient $x_2\approx\boxed{1.261}$.`,
+    r`**Étape 1 — Calculer $x_1$ et $x_2$.**
+Pour $x_0=1$ : $x_1=1-\dfrac{-1}{2}=\dfrac32$. Puis $x_2=\dfrac32-\dfrac{1/4}{3}=\dfrac32-\dfrac1{12}=\dfrac{17}{12}$.
+**Étape 2 — Comparer à $\sqrt2$.**
+On a $\sqrt2\approx1{,}4142$, $x_0=1$, $x_1=1{,}5$ et $x_2=\dfrac{17}{12}\approx1{,}4167$. Ainsi $x_0<\sqrt2<x_2<x_1$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B propose un ordre faux puisque $x_2>\sqrt2$ ; la proposition C inverse $x_1$ et $x_2$ ; la proposition D est fausse car la suite converge vers $\sqrt2$, comme le montre l'encadrement $x_0<\sqrt2<x_2<x_1$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x_1=\dfrac32$ et $x_2=\dfrac{17}{12}$, avec $x_0<\sqrt2<x_2<x_1$. ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour $x_0=2$ : $f(2)=2$, $f'(2)=4$, donc $x_1=2-\dfrac{2}{4}=\dfrac32$ : A est vraie. L'équation de la tangente en $A_0$ est $y=f(2)+f'(2)(x-2)=2+4(x-2)=4x-6$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Pour $x_1=\dfrac32$ : $f(x_1)=\dfrac14$ et $f'(x_1)=3$, donc $x_2=\dfrac32-\dfrac{1/4}{3}=\dfrac32-\dfrac1{12}=\dfrac{17}{12}$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+On a $x_1=\dfrac32$, $x_2=\dfrac{17}{12}\approx1{,}4167$ et $x_3=\dfrac{577}{408}\approx1{,}4142$ : la suite est décroissante à partir de $x_0=2$, donc D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer $x_1$.**
+Pour $x_0=3$ : $f(3)=9-2=7$ et $f'(3)=6$, donc $x_1=3-\dfrac76=\dfrac{11}{6}$.
+**Étape 2 — Vérifier $x_2$.**
+Pour $x_1=\dfrac{11}{6}$ : $f(x_1)=\dfrac{121}{36}-2=\dfrac{49}{36}$ et $f'(x_1)=\dfrac{11}{3}$, donc $x_2=\dfrac{11}{6}-\dfrac{49/36}{11/3}=\dfrac{11}{6}-\dfrac{49}{132}=\dfrac{242-49}{132}=\dfrac{193}{132}$.
+**Étape 3 — Comparer à $\sqrt2$.**
+On a $\dfrac{193}{132}\approx1{,}462$ et $\sqrt2\approx1{,}414$, donc $x_2>\sqrt2$ : la valeur $x_2$ est supérieure à $\sqrt2$.
+
+> **Conclusion.** On a $x_2=\dfrac{193}{132}>\sqrt2$ : la valeur $x_2$ est supérieure à $\sqrt2$.`,
+    r`**Étape 1 — Première itération.**
+On a $f(x)=x^3+x-1$ et $f'(x)=3x^2+1$. Pour $x_0=1$ : $f(1)=1$ et $f'(1)=4$, donc $x_1=1-\dfrac14=\dfrac34=0{,}75$.
+**Étape 2 — Deuxième itération.**
+$f(0{,}75)=0{,}75^3+0{,}75-1=0{,}421875-0{,}25=0{,}171875$ et $f'(0{,}75)=3\times0{,}5625+1=2{,}6875$. Donc $x_2=0{,}75-\dfrac{0{,}171875}{2{,}6875}=0{,}75-0{,}063953\ldots\approx0{,}686047$.
+**Étape 3 — Arrondir.**
+L'arrondi à $10^{-3}$ près de $x_2$ est $0{,}686$.
+
+> **Conclusion.** On obtient $x_2\approx\boxed{0.686}$.`,
+    r`**Étape 1 — Appliquer la relation de récurrence.**
+On a $e_3\approx0{,}35\,e_2^2$ avec $e_2\approx2{,}5\times10^{-3}$. Donc $e_2^2\approx6{,}25\times10^{-6}$ et $e_3\approx0{,}35\times6{,}25\times10^{-6}\approx2{,}19\times10^{-6}$.
+**Étape 2 — Interpréter.**
+L'erreur est élevée au carré puis multipliée par $0{,}35$ : $e_3$ est de l'ordre de $2{,}2\times10^{-6}$, ce qui correspond au doublement du nombre de décimales exactes.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A correspond à une erreur divisée par $4$ ; la proposition B oublie d'élever $e_2$ au carré ; la proposition D utilise un coefficient $1$ au lieu de $0{,}35$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2{,}2\times10^{-6}$ ».`,
+    r`**Étape 1 — Vérifier l'équation de la tangente.**
+Pour $x_1=\dfrac32$ : $f(x_1)=\dfrac94-2=\dfrac14$ et $f'(x_1)=3$. La tangente a pour équation $y=\dfrac14+3\left(x-\dfrac32\right)=3x-\dfrac{17}{4}$.
+**Étape 2 — Intersection avec l'axe des abscisses.**
+On résout $3x-\dfrac{17}{4}=0$, soit $x=\dfrac{17}{12}$. Ainsi $x_2=\dfrac{17}{12}\approx1{,}4167$.
+**Étape 3 — Comparer à $\sqrt2$.**
+Comme $\sqrt2\approx1{,}4142$, on a $x_2>\sqrt2$ : la proposition B est vraie et A est fausse. C est faux car $3\times\dfrac43-\dfrac{17}{4}=\dfrac{16}{4}-\dfrac{17}{4}\ne0$. D est faux car $f'\left(\dfrac32\right)=3\ne0$ et la tangente n'est pas horizontale.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Elle coupe l'axe des abscisses en $x_2=\dfrac{17}{12}$ et $x_2>\sqrt2$. ».`,
+    r`**Étape 1 — Calculer les premiers itérés.**
+$x_0=1$ ; $x_1=\dfrac32=1{,}5$ ; $x_2=\dfrac{17}{12}\approx1{,}416\,667$ ; $x_3=\dfrac{577}{408}\approx1{,}414\,216$ ; $x_4=\dfrac{665\,857}{470\,832}\approx1{,}414\,213\,562$.
+**Étape 2 — Estimer les erreurs.**
+On a $\sqrt2\approx1{,}414\,213\,562\,373$. Pour $x_3$ : $\lvert x_3-\sqrt2\rvert\approx2{,}1\times10^{-6}$, qui n'est pas inférieur à $10^{-6}$.
+**Étape 3 — Conclure pour $x_4$.**
+Pour $x_4$ : $\lvert x_4-\sqrt2\rvert\approx1{,}6\times10^{-12}<10^{-6}$. Le plus petit entier $n$ convenable est donc $n=4$.
+
+> **Conclusion.** Il faut au minimum $\boxed{4}$ itérations.`,
+  ],
+  "tle-continuite-newton-s1": [
+    r`**Étape 1 — Calculer $\varphi'(x)$.**
+On a $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$. En dérivant le quotient, $\left(\dfrac{f}{f'}\right)'=\dfrac{f'^2-ff''}{f'^2}$. Donc $\varphi'(x)=1-\dfrac{f'^2-ff''}{f'^2}=\dfrac{f(x)f''(x)}{(f'(x))^2}$.
+**Étape 2 — Évaluer en $\alpha$.**
+Comme $f(\alpha)=0$ et $f'(\alpha)\ne0$, on obtient $\varphi'(\alpha)=\dfrac{f(\alpha)f''(\alpha)}{(f'(\alpha))^2}=0$.
+**Étape 3 — Conséquence.**
+On a aussi $\varphi(\alpha)=\alpha-\dfrac{0}{f'(\alpha)}=\alpha$ : le point fixe est super-attractif et la convergence est quadratique. Les autres propositions sont donc fausses.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\varphi'(\alpha)=0$ ».`,
+    r`**Étape 1 — Calculer les dérivées.**
+On a $f(x)=x^2-2$, donc $f'(x)=2x$ et $f''(x)=2$.
+**Étape 2 — Évaluer en $\alpha=\sqrt2$.**
+$f'(\sqrt2)=2\sqrt2$ et $f''(\sqrt2)=2$.
+**Étape 3 — Calculer $C$.**
+$C=\dfrac{f''(\alpha)}{2f'(\alpha)}=\dfrac{2}{2\times2\sqrt2}=\dfrac{1}{2\sqrt2}=\dfrac{\sqrt2}{4}\approx0{,}3536$. L'arrondi à $10^{-3}$ près est donc $0{,}354$.
+**Étape 4 — Interpréter.**
+Ce coefficient mesure la difficulté locale du problème : quand l'erreur $e_n$ est assez petite, l'erreur suivante vaut environ $0{,}354\,e_n^2$, donc le nombre de décimales exactes double à chaque itération.
+
+> **Conclusion.** On obtient $C\approx\boxed{0.354}$.`,
+    r`**Étape 1 — Développement de $\varphi$ au voisinage de $\alpha$.**
+Puisque $\varphi(\alpha)=\alpha$, le développement de Taylor donne $\varphi(x)=\alpha+\varphi'(\alpha)(x-\alpha)+O\bigl((x-\alpha)^2\bigr)$.
+**Étape 2 — Utiliser $\varphi'(\alpha)=0$.**
+Le terme linéaire disparaît : $\varphi(x)-\alpha=O\bigl((x-\alpha)^2\bigr)$. Ainsi l'erreur $e_{n+1}=x_{n+1}-\alpha$ est de l'ordre du carré de l'erreur $e_n=x_n-\alpha$.
+**Étape 3 — Nommer le phénomène.**
+On dit que la convergence est quadratique, ou d'ordre $2$ : le nombre de décimales exactes double à chaque itération.
+
+> **Conclusion.** La convergence est dite « quadratique ».`,
+    r`**Étape 1 — Calculer $f'(x)$.**
+On a $f(x)=x^3-2$, donc $f'(x)=3x^2$.
+**Étape 2 — Remplacer dans $\varphi$.**
+$\varphi(x)=x-\dfrac{f(x)}{f'(x)}=x-\dfrac{x^3-2}{3x^2}$.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=2$ : $\varphi(2)=2-\dfrac{8-2}{12}=2-\dfrac12=\dfrac32$, ce qui est bien $x_1$ obtenu au premier exercice.
+**Étape 4 — Préciser le domaine.**
+La formule est valable pour $x\ne0$ ; en $x=0$, on a $f'(0)=0$ et l'itération de Newton n'est pas définie.
+
+> **Conclusion.** On obtient $\varphi(x)=\boxed{x-(x^3-2)/(3x^2)}$.`,
+    r`**Étape 1 — Calculer $f'(x)$.**
+On a $f(x)=x^2-2$, donc $f'(x)=2x$.
+**Étape 2 — Remplacer dans $\varphi$.**
+Pour $x\ne0$, $\varphi(x)=x-\dfrac{x^2-2}{2x}=\dfrac{2x^2-x^2+2}{2x}=\dfrac{x^2+2}{2x}=\dfrac12\left(x+\dfrac2x\right)$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A utilise un signe moins au lieu du signe plus ; la proposition B oublie le facteur $\dfrac12$ ; la proposition D omet la division par $x$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{1}{2}\left(x+\dfrac{2}{x}\right)$ ».`,
+    r`**Étape 1 — Calculer $f(1)$, $f'(1)$ et $f''(1)$.**
+On a $f(x)=x^2-2$, $f'(x)=2x$ et $f''(x)=2$. Donc $f(1)=-1$, $f'(1)=2$ et $f''(1)=2$.
+**Étape 2 — Appliquer la formule.**
+$\varphi'(1)=\dfrac{f(1)f''(1)}{(f'(1))^2}=\dfrac{-1\times2}{4}=-\dfrac12=-0{,}5$.
+**Étape 3 — Vérifier avec la forme simplifiée.**
+$\varphi(x)=\dfrac12\left(x+\dfrac2x\right)$ donne $\varphi'(x)=\dfrac12\left(1-\dfrac{2}{x^2}\right)$, donc $\varphi'(1)=\dfrac12(1-2)=-\dfrac12$.
+
+> **Conclusion.** On obtient $\varphi'(1)=\boxed{-0.5}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$\varphi(\alpha)=\alpha-\dfrac{f(\alpha)}{f'(\alpha)}=\alpha$ : A est vraie. En dérivant le quotient, $\varphi'(x)=1-\dfrac{f'^2-ff''}{f'^2}=\dfrac{f(x)f''(x)}{(f'(x))^2}$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\varphi'(\alpha)=\dfrac{f(\alpha)f''(\alpha)}{(f'(\alpha))^2}=0$ puisque $f(\alpha)=0$ et $f'(\alpha)\ne0$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La formule propose $\dfrac{f'(x)f''(x)}{(f(x))^2}$ : le numérateur et le dénominateur sont inversés par rapport à la formule correcte, donc D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer les dérivées.**
+On a $f(x)=x^3-2$, donc $f'(x)=3x^2$ et $f''(x)=6x$.
+**Étape 2 — Appliquer la formule.**
+$\varphi'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}=\dfrac{(x^3-2)\times6x}{9x^4}=\dfrac{6x^4-12x}{9x^4}=\dfrac{2(x^3-2)}{3x^3}$.
+**Étape 3 — Contrôler en $x=2$.**
+La formule simplifiée donne $\dfrac{2(8-2)}{3\times8}=\dfrac{12}{24}=\dfrac12$. Directement : $f(2)=6$, $f''(2)=12$, $f'(2)=12$, donc $\dfrac{6\times12}{144}=\dfrac12$.
+
+> **Conclusion.** On obtient $\varphi'(x)=\boxed{2(x^3-2)/(3x^3)}$.`,
+    r`**Étape 1 — Calculer $C$.**
+$C=\dfrac{1}{2\sqrt2}=\dfrac{\sqrt2}{4}\approx0{,}3536$.
+**Étape 2 — Élever $e_n$ au carré.**
+Pour $e_n=10^{-2}$, on a $e_n^2=10^{-4}$. Donc $e_{n+1}\approx0{,}3536\times10^{-4}=3{,}536\times10^{-5}$.
+**Étape 3 — Identifier $k$.**
+On écrit $e_{n+1}\approx k\times10^{-5}$ avec $k\approx3{,}536$, qui s'arrondit à $10^{-1}$ près à $3{,}5$.
+**Étape 4 — Vérifier.**
+Pour $e_n=10^{-2}$, l'erreur $e_n$ a deux décimales exactes ; $e_{n+1}\approx3{,}5\times10^{-5}$ en a environ quatre ou cinq, ce qui illustre le doublement des décimales exactes.
+
+> **Conclusion.** On obtient $k\approx\boxed{3.5}$.`,
+    r`**Étape 1 — Calculer $e_1^2$.**
+$e_1\approx8{,}6\times10^{-2}$, donc $e_1^2\approx(8{,}6)^2\times10^{-4}=73{,}96\times10^{-4}=7{,}396\times10^{-3}$.
+**Étape 2 — Former le rapport.**
+$\dfrac{e_2}{e_1^2}\approx\dfrac{2{,}5\times10^{-3}}{7{,}396\times10^{-3}}\approx0{,}338$.
+**Étape 3 — Interpréter.**
+Ce rapport est proche de $C=\dfrac{f''(\sqrt2)}{2f'(\sqrt2)}=\dfrac{1}{2\sqrt2}\approx0{,}35$, ce qui confirme la relation $e_2\approx C\,e_1^2$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $0{,}35$ ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$\varphi(\alpha)=\alpha-\dfrac{f(\alpha)}{f'(\alpha)}=\alpha$ : A est vraie. De plus $\varphi'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}$, donc $\varphi'(\alpha)=0$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Comme $\varphi(\alpha)=\alpha$ et $\varphi'(\alpha)=0$, le développement de Taylor donne $\varphi(x)-\alpha=O\bigl((x-\alpha)^2\bigr)$. Ainsi $e_{n+1}\approx C\,e_n^2$ : la convergence est quadratique au voisinage de $\alpha$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+L'erreur vérifie $e_{n+1}\approx C\,e_n^2$ et non $C\,e_n$ : la proposition D oublie le carré, elle est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer $f'$ et $f''$.**
+On a $f(x)=x^2-2$, donc $f'(x)=2x$ et $f''(x)=2$.
+**Étape 2 — Évaluer en $\alpha=\sqrt2$.**
+$f'(\sqrt2)=2\sqrt2$ et $f''(\sqrt2)=2$.
+**Étape 3 — Calculer $C$ et simplifier.**
+$C=\dfrac{f''(\alpha)}{2f'(\alpha)}=\dfrac{2}{2\times2\sqrt2}=\dfrac{1}{2\sqrt2}$. En multipliant numérateur et dénominateur par $\sqrt2$, on obtient $C=\dfrac{\sqrt2}{4}$.
+
+> **Conclusion.** Le coefficient exact est $C=\boxed{\sqrt{2}/4}$.`,
+    r`**Étape 1 — Calculer les dérivées.**
+On a $f(x)=x^3-2$, donc $f'(x)=3x^2$ et $f''(x)=6x$.
+**Étape 2 — Simplifier $C$.**
+$C=\dfrac{f''(\alpha)}{2f'(\alpha)}=\dfrac{6\alpha}{2\times3\alpha^2}=\dfrac{6\alpha}{6\alpha^2}=\dfrac{1}{\alpha}$.
+**Étape 3 — Calculer numériquement.**
+Comme $\alpha=\sqrt[3]{2}=2^{1/3}\approx1{,}2599$, on a $C=2^{-1/3}\approx0{,}7937$. L'arrondi à $10^{-3}$ près est $0{,}794$.
+
+> **Conclusion.** On obtient $C\approx\boxed{0.794}$.`,
+    r`**Étape 1 — Rappeler les premiers itérés.**
+$x_1=\dfrac32=1{,}5$ ; $x_2=\dfrac{17}{12}\approx1{,}416\,667$ ; $x_3=\dfrac{577}{408}\approx1{,}414\,216$.
+**Étape 2 — Comparer à $\sqrt2$.**
+$\sqrt2\approx1{,}414\,214$. Les erreurs sont donc $e_1\approx8{,}6\times10^{-2}$, $e_2\approx2{,}5\times10^{-3}$ et $e_3\approx2{,}1\times10^{-6}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est vraie. La proposition B est fausse car $e_3$ n'est pas de l'ordre de $10^{-3}$. La proposition C décale les indices. La proposition D attribue à $e_2$ et $e_3$ les valeurs de $e_3$ et $e_4$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $e_2\approx2{,}5\times10^{-3}$ et $e_3\approx2{,}1\times10^{-6}$. ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+En dérivant $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$, on obtient $\varphi'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}$ : A est vraie. En $\alpha$, $f(\alpha)=0$ et $f'(\alpha)\ne0$, donc $\varphi'(\alpha)=0$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Le développement de Taylor en $\alpha$ donne $\varphi(\alpha+h)=\alpha+\dfrac{\varphi''(\alpha)}{2}h^2+O(h^3)$, avec $\dfrac{\varphi''(\alpha)}{2}=\dfrac{f''(\alpha)}{2f'(\alpha)}$. Donc $x_{n+1}-\alpha\approx\dfrac{f''(\alpha)}{2f'(\alpha)}(x_n-\alpha)^2$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La convergence quadratique est locale : elle n'est garantie que si $x_0$ est assez proche de $\alpha$. La proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer les dérivées.**
+On a $f(x)=x^3-x-1$, donc $f'(x)=3x^2-1$ et $f''(x)=6x$.
+**Étape 2 — Évaluer en $\alpha\approx1{,}3247$.**
+$f'(\alpha)\approx3\times1{,}7549-1=4{,}2646$ et $f''(\alpha)\approx6\times1{,}3247=7{,}9483$.
+**Étape 3 — Calculer $C$.**
+$C=\dfrac{f''(\alpha)}{2f'(\alpha)}\approx\dfrac{7{,}9483}{2\times4{,}2646}=\dfrac{7{,}9483}{8{,}5293}\approx0{,}9319$. L'arrondi au centième est $0{,}93$.
+
+> **Conclusion.** On obtient $C\approx\boxed{0.93}$.`,
+    r`**Étape 1 — Élever $e_3$ au carré.**
+$e_3\approx2{,}1\times10^{-6}$, donc $e_3^2\approx(2{,}1)^2\times10^{-12}=4{,}41\times10^{-12}$.
+**Étape 2 — Multiplier par $0{,}354$.**
+$e_4\approx0{,}354\times4{,}41\times10^{-12}\approx1{,}56\times10^{-12}$.
+**Étape 3 — Écarter les distracteurs.**
+La valeur la plus proche est $1{,}6\times10^{-12}$ (proposition A). La proposition B oublie un facteur $2$ environ, la proposition C oublie le coefficient $0{,}354$, la proposition D est de l'ordre de $e_3/1000$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $1{,}6\times10^{-12}$ ».`,
+    r`**Étape 1 — Calculer $e_5$.**
+On a $e_5\approx0{,}354\,e_4^2$ avec $e_4\approx1{,}6\times10^{-12}$. Donc $e_4^2\approx2{,}56\times10^{-24}$ et $e_5\approx0{,}354\times2{,}56\times10^{-24}\approx9{,}1\times10^{-25}$.
+**Étape 2 — Comparer à $10^{-15}$.**
+On a $9{,}1\times10^{-25}<10^{-15}$ : l'erreur $e_5$ est très largement inférieure au seuil demandé.
+**Étape 3 — Conclure.**
+Une itération supplémentaire suffit donc : la réponse est oui.
+
+> **Conclusion.** L'erreur $e_5$ est inférieure à $10^{-15}$ : la réponse est « oui ».`,
+    r`**Étape 1 — Dérivée de $\varphi$.**
+En dérivant $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$, on obtient $\varphi'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}$.
+**Étape 2 — Erreur après une itération.**
+Comme $\varphi(\alpha)=\alpha$ et $\varphi'(\alpha)=0$, le développement de Taylor donne $e_{n+1}\approx\dfrac{f''(\alpha)}{2f'(\alpha)}e_n^2$, où $e_n=x_n-\alpha$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A utilise une erreur linéaire $e_n$ au lieu de $e_n^2$ ; la proposition C donne une dérivée fausse ; la proposition D est fausse car $\varphi'(\alpha)=0$ et la convergence est quadratique.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\varphi'(x)=\dfrac{f(x)f''(x)}{(f'(x))^2}$ et $e_{n+1}\approx\dfrac{f''(\alpha)}{2f'(\alpha)}e_n^2$. ».`,
+    r`**Étape 1 — Première itération.**
+On a $f(2)=8-4-5=-1$ et $f'(x)=3x^2-2$, donc $f'(2)=10$. Ainsi $x_1=2-\dfrac{-1}{10}=2{,}1$.
+**Étape 2 — Deuxième itération.**
+$f(2{,}1)=2{,}1^3-2\times2{,}1-5=9{,}261-4{,}2-5=0{,}061$ et $f'(2{,}1)=3\times2{,}1^2-2=3\times4{,}41-2=11{,}23$. Donc $x_2=2{,}1-\dfrac{0{,}061}{11{,}23}\approx2{,}1-0{,}0054319=2{,}0945681$.
+**Étape 3 — Arrondir.**
+L'arrondi à $10^{-4}$ près de $x_2$ est $2{,}0946$.
+
+> **Conclusion.** On obtient $x_2\approx\boxed{2.0946}$.`,
+  ],
+  "tle-continuite-newton-s2": [
+    r`**Étape 1 — Idée de la méthode.**
+La méthode de Newton approche la courbe par sa tangente au point d'abscisse $x_n$, ce qui exige de calculer $f'(x_n)$. La méthode de la sécante s'affranchit de la dérivée en utilisant la droite qui passe par deux points connus de la courbe.
+**Étape 2 — Identifier cette droite.**
+On prend les deux points précédents $A_{n-1}$ et $A_n$, d'abscisses $x_{n-1}$ et $x_n$. La droite qui les joint est la sécante à la courbe ; son coefficient directeur est le taux d'accroissement $\dfrac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}$.
+**Étape 3 — Écarter les distracteurs.**
+La tangente en $x_{n-1}$ correspondrait à une autre méthode ; la verticale $x=x_n$ ne coupe pas l'axe des abscisses ; l'horizontale $y=f(x_n)$ ne le coupe que si $f(x_n)=0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « la sécante passant par les deux points précédents de la courbe ».`,
+    r`**Étape 1 — Calculer les images des deux points de départ.**
+On a $f(x)=x^2-2$, donc $f(1)=1-2=-1$ et $f(2)=4-2=2$.
+**Étape 2 — Appliquer la formule de la sécante.**
+$x_2=x_1-\dfrac{f(x_1)(x_1-x_0)}{f(x_1)-f(x_0)}=2-\dfrac{2(2-1)}{2-(-1)}=2-\dfrac{2}{3}=\dfrac{4}{3}$.
+**Étape 3 — Arrondir.**
+$\dfrac43=1{,}333\ldots$, donc l'arrondi à $10^{-3}$ près est $1{,}333$.
+
+> **Conclusion.** On obtient $x_2\approx\boxed{1.333}$.`,
+    r`**Étape 1 — Ce qu'utilise Newton.**
+La méthode de Newton emploie $f(x_n)$ et $f'(x_n)$ : il faut donc connaître l'expression de la dérivée $f'$ et pouvoir la calculer en chaque point.
+**Étape 2 — Ce qu'utilise la sécante.**
+La méthode de la sécante remplace $f'(x_n)$ par le taux d'accroissement $\dfrac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}$, qui ne fait intervenir que les valeurs de $f$ aux deux points précédents.
+**Étape 3 — Conclure.**
+Aucune expression de $f'$ n'est nécessaire : il suffit de savoir évaluer $f$. La réponse est donc non.
+
+> **Conclusion.** La méthode de la sécante n'a pas besoin de $f'$ : la réponse est « non ».`,
+    r`**Étape 1 — Calculer les coordonnées des deux points.**
+Pour $f(x)=x^2-2$ : $f(1)=-1$ et $f(2)=2$, donc la sécante passe par les points $(1\,;\,-1)$ et $(2\,;\,2)$.
+**Étape 2 — Calculer le coefficient directeur.**
+$m=\dfrac{f(2)-f(1)}{2-1}=\dfrac{2-(-1)}{1}=3$.
+**Étape 3 — Écrire l'équation de la droite.**
+Par le point $(1\,;\,-1)$ : $y=-1+3(x-1)=3x-4$. On vérifie qu'en $x=2$, $y=6-4=2$.
+
+> **Conclusion.** L'équation de la sécante est $\boxed{3x-4}$.`,
+    r`**Étape 1 — Retrouver la formule par la sécante.**
+La sécante passant par $A_{n-1}\bigl(x_{n-1}\,;\,f(x_{n-1})\bigr)$ et $A_n\bigl(x_n\,;\,f(x_n)\bigr)$ a pour coefficient directeur $\dfrac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}$. Son équation est $y=f(x_n)+\dfrac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}(x-x_n)$.
+**Étape 2 — Couper avec l'axe des abscisses.**
+On pose $y=0$ et on isole $x$ : $x-x_n=-f(x_n)\dfrac{x_n-x_{n-1}}{f(x_n)-f(x_{n-1})}$. On obtient $x_{n+1}=x_n-\dfrac{f(x_n)(x_n-x_{n-1})}{f(x_n)-f(x_{n-1})}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A utilise un signe $+$ ; la proposition C remplace $f(x_n)$ par $f'(x_n)$ ; la proposition D remplace $x_n$ par $x_{n-1}$ devant le quotient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x_{n+1}=x_n-\dfrac{f(x_n)(x_n-x_{n-1})}{f(x_n)-f(x_{n-1})}$ ».`,
+    r`**Étape 1 — Calculer $x_2$.**
+Pour $x_0=1$ et $x_1=2$ : $f(1)=-1$ et $f(2)=2$, donc $x_2=2-\dfrac{2\times(2-1)}{2-(-1)}=2-\dfrac23=\dfrac43$.
+**Étape 2 — Calculer $f(x_2)$.**
+$f\left(\dfrac43\right)=\dfrac{16}{9}-2=-\dfrac29$.
+**Étape 3 — Calculer $x_3$.**
+$x_3=\dfrac43-\dfrac{(-2/9)\times(4/3-2)}{-2/9-2}=\dfrac43-\dfrac{(-2/9)\times(-2/3)}{-20/9}=\dfrac43-\dfrac{4/27}{-20/9}=\dfrac43+\dfrac1{15}=\dfrac{20}{15}+\dfrac1{15}=\dfrac75$.
+**Étape 4 — Conclure.**
+$\dfrac75=1{,}4$ exactement.
+
+> **Conclusion.** On obtient $x_3=\boxed{1.4}$.`,
+    r`**Étape 1 — Rappeler $x_2$ et $x_3$.**
+On a $x_2=\dfrac43$ avec $f(x_2)=-\dfrac29$, puis $x_3=\dfrac75$ et $f\left(\dfrac75\right)=\dfrac{49}{25}-2=-\dfrac1{25}$.
+**Étape 2 — Calculer le coefficient directeur de la nouvelle sécante.**
+$m=\dfrac{f(7/5)-f(4/3)}{7/5-4/3}=\dfrac{-1/25+2/9}{21/15-20/15}=\dfrac{(-9+50)/225}{1/15}=\dfrac{41}{225}\times15=\dfrac{41}{15}$.
+**Étape 3 — Couper avec l'axe des abscisses.**
+$x_4=\dfrac75-\dfrac{-1/25}{41/15}=\dfrac75+\dfrac{15}{25\times41}=\dfrac75+\dfrac3{205}=\dfrac{287}{205}+\dfrac3{205}=\dfrac{290}{205}=\dfrac{58}{41}$.
+**Étape 4 — Arrondir.**
+$\dfrac{58}{41}\approx1{,}414\,634$, d'où l'arrondi à $10^{-4}$ près : $1{,}4146$.
+
+> **Conclusion.** On obtient $x_4\approx\boxed{1.4146}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+La méthode de la sécante utilise les deux points précédents $A_{n-1}$ et $A_n$ : il faut donc deux valeurs initiales distinctes, $x_0\ne x_1$. La proposition A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Le coefficient directeur de la sécante est exactement le taux d'accroissement $\dfrac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}$, qui approche $f'(x_n)$ : B est vraie. Aucune dérivée n'est nécessaire : C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Si $f(x_n)=f(x_{n-1})$, le dénominateur $f(x_n)-f(x_{n-1})$ s'annule et la formule n'a pas de sens : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Calculer les images.**
+On a $f(x)=x^3-2$, donc $f(1)=1-2=-1$ et $f(2)=8-2=6$.
+**Étape 2 — Appliquer la formule de la sécante.**
+$x_2=x_1-\dfrac{f(x_1)(x_1-x_0)}{f(x_1)-f(x_0)}=2-\dfrac{6\times(2-1)}{6-(-1)}=2-\dfrac67=\dfrac{14}{7}-\dfrac67=\dfrac87$.
+**Étape 3 — Arrondir.**
+$\dfrac87=1{,}142\,857\ldots$, donc l'arrondi à $10^{-3}$ près est $1{,}143$.
+**Étape 4 — Interpréter.**
+La sécante passe par $(1\,;\,-1)$ et $(2\,;\,6)$ ; son équation $y=7x-8$ coupe l'axe des abscisses en $x=\dfrac87$, ce qui est bien $x_2$.
+
+> **Conclusion.** On obtient $x_2\approx\boxed{1.143}$.`,
+    r`**Étape 1 — Situation de la méthode.**
+La méthode de la sécante remplace $f'(x_n)$ par le taux d'accroissement $\dfrac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}$, qui est une approximation linéaire de la dérivée.
+**Étape 2 — Ordre de convergence.**
+Quand la suite converge vers une racine simple $\alpha$, l'erreur $e_{n+1}$ est proportionnelle au produit $e_n\,e_{n-1}$. En cherchant un ordre $r$ tel que $e_{n+1}\approx C\,e_n^r$, on obtient $r^2=r+1$.
+**Étape 3 — Résoudre et comparer.**
+La racine positive de $r^2=r+1$ est $r=\dfrac{1+\sqrt5}{2}\approx1{,}618$ : c'est le nombre d'or. C'est moins que l'ordre $2$ de Newton, mais plus que l'ordre $1$ de la dichotomie. Les valeurs $1$, $\dfrac32$ et $2$ sont donc fausses.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{1+\sqrt5}{2}\approx1{,}618$ ».`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Si $f(\alpha)=0$ et $f'(\alpha)\ne0$, la fonction d'itération de Newton $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$ vérifie $\varphi(\alpha)=\alpha$ et $\varphi'(\alpha)=0$ : la convergence est quadratique, d'ordre $2$. A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+La sécante n'emploie que le taux d'accroissement $\dfrac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}$ : B est vraie. En revanche, elle peut diverger, par exemple si les deux points de départ sont mal choisis ou si $f(x_n)=f(x_{n-1})$ : C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Quand la sécante converge, son ordre $\approx1{,}618$ dépasse l'ordre $1$ de la dichotomie : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Calculer les images.**
+On a $f(x)=x^2-5$, donc $f(2)=4-5=-1$ et $f(3)=9-5=4$.
+**Étape 2 — Appliquer la formule de la sécante.**
+$x_2=x_1-\dfrac{f(x_1)(x_1-x_0)}{f(x_1)-f(x_0)}=3-\dfrac{4\times(3-2)}{4-(-1)}=3-\dfrac45=\dfrac{15}{5}-\dfrac45=\dfrac{11}{5}$.
+**Étape 3 — Contrôler.**
+La sécante passe par $(2\,;\,-1)$ et $(3\,;\,4)$ : son coefficient directeur est $5$ et son équation $y=5(x-3)+4=5x-11$. Elle coupe l'axe des abscisses en $x=\dfrac{11}{5}$.
+
+> **Conclusion.** On obtient $x_2=\boxed{11/5}$.`,
+    r`**Étape 1 — Calculer $x_2$ et $x_3$.**
+Avec $x_0=1$ et $x_1=2$ : $x_2=\dfrac43$, puis $f\left(\dfrac43\right)=-\dfrac29$. La pente de la sécante suivante vaut $\dfrac{2-(-2/9)}{2-4/3}=\dfrac{20/9}{2/3}=\dfrac{10}{3}$, d'où $x_3=\dfrac43-\dfrac{-2/9}{10/3}=\dfrac43+\dfrac1{15}=\dfrac75$.
+**Étape 2 — Calculer $x_4$ et le comparer à $\sqrt2$.**
+La sécante suivante donne $x_4=\dfrac{58}{41}\approx1{,}41463$. Comme $\sqrt2\approx1{,}41421$, on a $x_4>\sqrt2$. En revanche $x_3=1{,}4<\sqrt2$ : la proposition B est fausse.
+**Étape 3 — Écarter les distracteurs.**
+La proposition C donne $x_4=\dfrac{17}{12}$, valeur obtenue par Newton et non par la sécante. La proposition D donne $x_3=\dfrac{10}{7}$, qui ne correspond à aucun itéré. $\dfrac{58}{41}$ est le bon $x_4$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x_3=\dfrac75$, $x_4=\dfrac{58}{41}$ et $x_4>\sqrt2$. ».`,
+    r`**Étape 1 — Calculer $x_2$.**
+On a $f(x)=x^2-3$, donc $f(1)=-2$ et $f(2)=1$. Ainsi $x_2=2-\dfrac{1\times(2-1)}{1-(-2)}=2-\dfrac13=\dfrac53$.
+**Étape 2 — Calculer $f(x_2)$ et le coefficient directeur.**
+$f\left(\dfrac53\right)=\dfrac{25}{9}-3=-\dfrac29$. Le coefficient directeur de la sécante passant par $A_1$ et $A_2$ est $\dfrac{1-(-2/9)}{2-5/3}=\dfrac{11/9}{1/3}=\dfrac{11}{3}$.
+**Étape 3 — Calculer $x_3$.**
+$x_3=\dfrac53-\dfrac{-2/9}{11/3}=\dfrac53+\dfrac{2}{9}\times\dfrac{3}{11}=\dfrac53+\dfrac{2}{33}=\dfrac{55}{33}+\dfrac{2}{33}=\dfrac{57}{33}=\dfrac{19}{11}$.
+**Étape 4 — Arrondir.**
+$\dfrac{19}{11}=1{,}727\,272\ldots$, donc l'arrondi à $10^{-3}$ près est $1{,}727$.
+
+> **Conclusion.** On obtient $x_3\approx\boxed{1.727}$.`,
+    r`**Étape 1 — Vérifier les propositions A et D.**
+La formule $x_{n+1}=x_n-\dfrac{f(x_n)(x_n-x_{n-1})}{f(x_n)-f(x_{n-1})}$ contient au dénominateur $f(x_n)-f(x_{n-1})$ : si $f(x_n)=f(x_{n-1})$, elle est indéfinie. A est vraie. Elle remplace bien $f'(x_n)$ par le taux d'accroissement : D est vraie.
+**Étape 2 — Vérifier la proposition B.**
+La méthode de la sécante n'est pas garantie globalement : elle peut diverger ou quitter le domaine de définition, selon le choix de $x_0$ et $x_1$. B est vraie.
+**Étape 3 — Vérifier la proposition C.**
+Un changement de signe sur $[x_0\,;\,x_1]$ garantit l'existence d'une racine par le théorème des valeurs intermédiaires, mais ne garantit pas la convergence de la sécante. C est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Rappeler $x_2$ et calculer $f(x_2)$.**
+Avec $x_0=2$ et $x_1=3$ : $x_2=\dfrac{11}{5}$, et $f\left(\dfrac{11}{5}\right)=\dfrac{121}{25}-5=-\dfrac{4}{25}$.
+**Étape 2 — Coefficient directeur de la nouvelle sécante.**
+Entre $A_1(3\,;\,4)$ et $A_2\left(\dfrac{11}{5}\,;\,-\dfrac{4}{25}\right)$ : $m=\dfrac{4-(-4/25)}{3-11/5}=\dfrac{104/25}{4/5}=\dfrac{104}{25}\times\dfrac54=\dfrac{26}{5}$.
+**Étape 3 — Calculer $x_3$.**
+$x_3=\dfrac{11}{5}-\dfrac{-4/25}{26/5}=\dfrac{11}{5}+\dfrac{4}{25}\times\dfrac{5}{26}=\dfrac{11}{5}+\dfrac{2}{65}=\dfrac{143}{65}+\dfrac{2}{65}=\dfrac{145}{65}=\dfrac{29}{13}$.
+**Étape 4 — Contrôler.**
+$\dfrac{29}{13}\approx2{,}2308$ et $\sqrt5\approx2{,}2361$ : l'itéré $x_3$ s'approche bien de $\sqrt5$.
+
+> **Conclusion.** On obtient $x_3=\boxed{29/13}$.`,
+    r`**Étape 1 — Calculer $x_2$.**
+Avec $x_0=1$ et $x_1=2$ : $f(1)=-1$ et $f(2)=6$, donc $x_2=2-\dfrac{6\times1}{6-(-1)}=\dfrac87$ et $f\left(\dfrac87\right)=\dfrac{512}{343}-2=-\dfrac{174}{343}$.
+**Étape 2 — Coefficient directeur de la sécante suivante.**
+$m=\dfrac{f(2)-f(8/7)}{2-8/7}=\dfrac{6+174/343}{6/7}=\dfrac{2232/343}{6/7}=\dfrac{2232}{343}\times\dfrac76=\dfrac{372}{49}$.
+**Étape 3 — Calculer $x_3$.**
+$x_3=\dfrac87-\dfrac{-174/343}{372/49}=\dfrac87+\dfrac{174}{343}\times\dfrac{49}{372}=\dfrac87+\dfrac{29}{434}=\dfrac{496}{434}+\dfrac{29}{434}=\dfrac{525}{434}=\dfrac{75}{62}$.
+**Étape 4 — Arrondir.**
+$\dfrac{75}{62}=1{,}209\,677\ldots$, d'où l'arrondi à $10^{-4}$ près : $1{,}2097$.
+
+> **Conclusion.** On obtient $x_3\approx\boxed{1.2097}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Si l'erreur vérifie $e_{n+1}\approx C\,e_n^{1{,}618}$ et si $e_n\approx10^{-d}$, alors $e_{n+1}$ est de l'ordre de $10^{-1{,}618d}$ : le nombre de décimales exactes est multiplié par environ $1{,}618$. A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Newton est d'ordre $2$, donc $e_{n+1}\approx C\,e_n^2$ : il double les décimales exactes et dépasse la sécante asymptotiquement. B est vraie. La dichotomie divise l'intervalle par $2$ à chaque étape ; comme $2^{10}\approx10^3$, elle gagne environ $0{,}3$ chiffre décimal par étape. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Comme $1{,}618>1$, la sécante est asymptotiquement plus rapide que la dichotomie, et non plus lente. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer $x_2$ et $x_3$.**
+Avec $x_0=1$ et $x_1=2$ : $f(1)=-1$, $f(2)=2$, donc $x_2=2-\dfrac{2\times1}{2-(-1)}=\dfrac43$. Puis $f\left(\dfrac43\right)=-\dfrac29$ et la sécante suivante a pour pente $\dfrac{2-(-2/9)}{2-4/3}=\dfrac{10}{3}$, d'où $x_3=\dfrac43-\dfrac{-2/9}{10/3}=\dfrac43+\dfrac1{15}=\dfrac75$.
+**Étape 2 — Étudier la convergence.**
+Les points de départ $x_0=1$ et $x_1=2$ encadrent $\sqrt2$, et les itérés $x_2=\dfrac43$, $x_3=\dfrac75$, $x_4=\dfrac{58}{41}$ se rapprochent de $\sqrt2\approx1{,}4142$. La suite converge vers la racine positive $\sqrt2$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B décrit des itérés de Newton et non de la sécante. La proposition C affirme à tort une convergence vers $-\sqrt2$. La proposition D est fausse : le changement de signe n'empêche pas la convergence, il en fournit au contraire une indication.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x_2=\dfrac43$ et $x_3=\dfrac75$, et la suite converge vers $\sqrt2$. ».`,
+    r`**Étape 1 — Rappeler $x_2$ et $x_3$.**
+Pour $f(x)=x^3-2$ avec $x_0=1$ et $x_1=2$ : $x_2=\dfrac87\approx1{,}1429$ et $x_3=\dfrac{75}{62}\approx1{,}2097$.
+**Étape 2 — Évaluer les images.**
+$f(x_2)=-\dfrac{174}{343}\approx-0{,}5073$ et $f(x_3)=\dfrac{75^3}{62^3}-2=-\dfrac{54\,781}{238\,328}\approx-0{,}2299$.
+**Étape 3 — Calculer $x_4$.**
+$x_4=x_3-\dfrac{f(x_3)(x_3-x_2)}{f(x_3)-f(x_2)}\approx1{,}209677-\dfrac{(-0{,}2299)\times0{,}06682}{0{,}2774}\approx1{,}209677+0{,}055361\approx1{,}265039$. Le calcul exact donne $x_4=\dfrac{989\,312}{782\,041}$.
+**Étape 4 — Arrondir.**
+L'arrondi à $10^{-3}$ près de $1{,}265039$ est $1{,}265$.
+
+> **Conclusion.** On obtient $x_4\approx\boxed{1.265}$.`,
+  ],
+  "tle-continuite-newton-s3": [
+    r`**Étape 1 — Principe de la dichotomie.**
+On suppose $f$ continue sur $[a\,;\,b]$. Si $f(a)$ et $f(b)$ sont de signes contraires, le théorème des valeurs intermédiaires assure l'existence d'une racine $\alpha$ dans $]a\,;\,b[$.
+**Étape 2 — Fonctionnement itératif.**
+On coupe l'intervalle en deux ; on calcule $f$ au point milieu et on conserve la moitié où le changement de signe persiste. Aucune dérivée n'intervient.
+**Étape 3 — Écarter les distracteurs.**
+La dérivabilité de $f$ n'est pas nécessaire ; l'hypothèse $f'(x)\ne0$ n'est pas utilisée ; une fonction croissante avec $f(a)$ et $f(b)$ de même signe ne donne aucun changement de signe exploitable.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f$ est continue sur $[a\,;\,b]$ et $f(a)f(b)<0$ ».`,
+    r`**Étape 1 — Rappeler le cadre favorable.**
+La méthode de Newton converge quadratiquement lorsqu'on part d'un $x_0$ assez proche d'une racine simple $\alpha$ telle que $f'(\alpha)\ne0$.
+**Étape 2 — Exhiber un contre-exemple.**
+Pour $f(x)=x^3-2x+2$ et $x_0=0$, on a $f'(x)=3x^2-2$, donc $x_1=0-\dfrac{2}{-2}=1$, puis $x_2=1-\dfrac{1}{1}=0$. La suite alterne $0$ et $1$ et ne converge pas.
+**Étape 3 — Autres sources d'échec.**
+Un $x_0$ trop éloigné ou l'annulation de $f'(x_n)$ peuvent également empêcher la convergence : il n'y a pas de convergence globale.
+
+> **Conclusion.** La méthode de Newton ne converge pas pour tout choix de $x_0$ : la réponse est « non ».`,
+    r`**Étape 1 — Longueur initiale.**
+L'intervalle $[a_0\,;\,b_0]$ a pour longueur $b_0-a_0=1$.
+**Étape 2 — Effet d'une étape.**
+À chaque étape de la dichotomie, on conserve l'une des deux moitiés : la longueur est divisée par $2$. Après $n$ étapes, la longueur vaut donc $\dfrac{1}{2^n}$.
+**Étape 3 — Calcul numérique.**
+Pour $n=10$ : $\dfrac{1}{2^{10}}=\dfrac{1}{1024}=0{,}000\,976\,562\,5$. L'arrondi à $10^{-4}$ près est $0{,}0010$, soit $0{,}001$.
+
+> **Conclusion.** La longueur après $10$ étapes est $0{,}001$ à $10^{-4}$ près, soit $\boxed{0.001}$.`,
+    r`**Étape 1 — Inégalité des accroissements finis.**
+Soit $\alpha=\sqrt2$, de sorte que $f(\alpha)=0$. Pour $x_n\in[1\,;\,2]$, il existe $c$ compris entre $x_n$ et $\alpha$ tel que $f(x_n)-f(\alpha)=f'(c)(x_n-\alpha)$.
+**Étape 2 — Utiliser la minoration de la dérivée.**
+Comme $\lvert f'(c)\rvert\ge m=2$, on obtient $\lvert f(x_n)\rvert\ge2\,\lvert x_n-\alpha\rvert$, donc $\lvert x_n-\sqrt2\rvert\le\dfrac{\lvert f(x_n)\rvert}{2}$.
+**Étape 3 — Exprimer en fonction de $x$.**
+En notant $x=\lvert f(x_n)\rvert$, la majoration s'écrit $\dfrac{x}{2}$.
+
+> **Conclusion.** La majoration de l'erreur est $\boxed{x/2}$.`,
+    r`**Étape 1 — Effet d'une étape.**
+La dichotomie coupe l'intervalle courant en deux moitiés égales et n'en garde qu'une : la longueur est divisée par $2$ à chaque étape.
+**Étape 2 — Conséquence sur l'erreur.**
+Si $\alpha$ appartient à l'intervalle initial $[a\,;\,b]$, alors après $n$ étapes, $\lvert x_n-\alpha\rvert\le\dfrac{b-a}{2^n}$. L'erreur décroît donc comme un facteur $\dfrac12$ à chaque pas : la convergence est d'ordre $1$, dite linéaire.
+**Étape 3 — Écarter les distracteurs.**
+L'ordre $2$ correspond à Newton près d'une racine simple, l'ordre $\dfrac{1+\sqrt5}{2}\approx1{,}618$ à la sécante. La dichotomie est au contraire garantie dès que $f$ est continue et change de signe.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Elle est linéaire : chaque étape divise la longueur de l'intervalle par $2$. ».`,
+    r`**Étape 1 — Longueur après $n$ étapes.**
+L'intervalle initial $[1\,;\,2]$ a pour longueur $1$. Après $n$ étapes de dichotomie, la longueur vaut $\dfrac{1}{2^n}$.
+**Étape 2 — Inéquation à résoudre.**
+On veut $\dfrac{1}{2^n}\le10^{-3}$, c'est-à-dire $2^n\ge1000$.
+**Étape 3 — Trouver le plus petit entier $n$.**
+On a $2^9=512<1000$ et $2^{10}=1024\ge1000$. Le plus petit entier convenable est donc $n=10$.
+**Étape 4 — Vérifier.**
+Après $10$ étapes, la longueur vaut $\dfrac{1}{1024}\approx0{,}00098\le10^{-3}$, alors qu'après $9$ étapes elle vaut encore $\dfrac{1}{512}\approx0{,}00195>10^{-3}$.
+
+> **Conclusion.** Il faut au minimum $\boxed{10}$ étapes.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+La dichotomie ne repose que sur la continuité et le signe de $f$ : A est vraie. Newton utilise $f$ et sa dérivée $f'$ : B est vraie. La sécante remplace $f'$ par le taux d'accroissement entre deux points, il lui faut donc deux valeurs de départ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+La convergence globale est fausse pour Newton : avec $f(x)=x^3-2x+2$ et $x_0=0$, on obtient $x_1=1$ puis $x_2=0$, la suite oscille sans converger. La proposition D est fausse.
+**Étape 3 — Conclure.**
+Seules les propositions A, B et C sont vraies.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer $f(1)$ et $f'(1)$.**
+On a $f(x)=x^3-2x+2$ et $f'(x)=3x^2-2$. Donc $f(1)=1-2+2=1$ et $f'(1)=3-2=1$.
+**Étape 2 — Appliquer la formule de Newton.**
+$x_2=x_1-\dfrac{f(x_1)}{f'(x_1)}=1-\dfrac11=0$.
+**Étape 3 — Retrouver le cycle.**
+On a $f(0)=2$ et $f'(0)=-2$, donc $x_1=0-\dfrac{2}{-2}=1$. La suite alterne ainsi $0,1,0,1,\ldots$ et ne converge pas.
+
+> **Conclusion.** On obtient $x_2=\boxed{0}$, donc la réponse est « 0 ».`,
+    r`**Étape 1 — Rappeler la majoration.**
+Pour $f(x)=x^2-2$ sur $[1\,;\,2]$, on a $\lvert f'(x)\rvert=2x\ge2=m$. L'inégalité des accroissements finis entre $x_n$ et $\sqrt2$ donne donc $\lvert x_n-\sqrt2\rvert\le\dfrac{\lvert f(x_n)\rvert}{2}$.
+**Étape 2 — Remplacer par la donnée.**
+Si $\lvert f(x_n)\rvert\le5\times10^{-7}$, alors $\lvert x_n-\sqrt2\rvert\le\dfrac{5\times10^{-7}}{2}=2{,}5\times10^{-7}$.
+**Étape 3 — Identifier $k$.**
+La majoration s'écrit $k\times10^{-7}$ avec $k=2{,}5$. L'erreur est donc garantie inférieure à $2{,}5\times10^{-7}$.
+
+> **Conclusion.** On obtient $k=\boxed{2.5}$.`,
+    r`**Étape 1 — Pourquoi le critère sur le pas est utile.**
+Le critère $\lvert x_{n+1}-x_n\rvert\le\varepsilon$ ne demande que deux itérés consécutifs : il est très simple à programmer et arrête la boucle dès que les valeurs se stabilisent.
+**Étape 2 — Pourquoi il est insuffisant.**
+Rien ne garantit a priori que $\lvert x_{n+1}-x_n\rvert$ soit du même ordre que $\lvert x_n-\alpha\rvert$. Si la convergence est lente, un pas très petit peut correspondre à une erreur encore notable ; ce critère ne devient fiable que si la convergence est rapide et régulière.
+**Étape 3 — Écarter les distracteurs.**
+A est faux (contre-exemple d'une suite convergeant lentement) ; C est faux car le pas et le résidu sont deux quantités différentes ; D est faux car le critère vaut pour tout algorithme itératif.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Il est simple, mais ne contrôle l'erreur que si la convergence est rapide et régulière. ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Si $\lvert f'(x)\rvert\ge m>0$ sur un intervalle contenant $x_n$ et $\alpha$, l'inégalité des accroissements finis donne $\lvert f(x_n)-f(\alpha)\rvert\ge m\,\lvert x_n-\alpha\rvert$. Comme $f(\alpha)=0$, on obtient $\lvert x_n-\alpha\rvert\le\dfrac{\lvert f(x_n)\rvert}{m}$ : A et B sont vraies.
+**Étape 2 — Vérifier la proposition C.**
+Le critère sur le pas ne contrôle l'erreur que si la convergence est rapide et régulière ; sans hypothèse, il ne garantit pas $\lvert x_n-\alpha\rvert\le\varepsilon$. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Des arrondis trop précoces peuvent faire stagner ou dévier la suite : il faut conserver assez de chiffres pendant les calculs. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Longueur initiale.**
+L'intervalle $[1\,;\,2]$ a pour longueur $2-1=1$.
+**Étape 2 — Diviser par deux à chaque étape.**
+La dichotomie conserve à chaque étape une des deux moitiés de l'intervalle courant. Après une étape la longueur est $\dfrac12$, après deux étapes $\dfrac14=\dfrac1{2^2}$, et plus généralement après $n$ étapes : $L_n=\dfrac{1}{2^n}$.
+**Étape 3 — Contrôler.**
+Pour $n=10$, on retrouve $L_{10}=\dfrac{1}{1024}\approx0{,}00098$, ce qui correspond à une longueur inférieure à $10^{-3}$.
+
+> **Conclusion.** La longueur après $n$ étapes est $\boxed{1/2^n}$.`,
+    r`**Étape 1 — Première itération.**
+On a $f(x)=x^3-2x+2$ et $f'(x)=3x^2-2$. Pour $x_0=0$ : $f(0)=2$ et $f'(0)=-2$, donc $x_1=0-\dfrac{2}{-2}=1$.
+**Étape 2 — Deuxième itération.**
+Pour $x_1=1$ : $f(1)=1-2+2=1$ et $f'(1)=3-2=1$, donc $x_2=1-\dfrac11=0$.
+**Étape 3 — Mettre en évidence le cycle.**
+On retrouve $x_2=x_0=0$, donc $x_3=x_1=1$, $x_4=x_2=0$, etc. La suite alterne $0$ et $1$ et ne converge pas.
+**Étape 4 — Écarter les distracteurs.**
+$f'(0)=-2\ne0$, donc l'algorithme ne s'arrête pas dès la première étape. C'est un exemple classique d'échec de Newton par oscillation.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x_1=1$ et $x_2=0$, la suite alterne $0$ et $1$ et ne converge pas. ».`,
+    r`**Étape 1 — Longueur après $n$ étapes.**
+L'intervalle initial $[1\,;\,2]$ a pour longueur $1$. Après $n$ dichotomies, la longueur est $\dfrac{1}{2^n}$.
+**Étape 2 — Inéquation.**
+On veut $\dfrac{1}{2^n}\le10^{-6}$, soit $2^n\ge10^6=1\,000\,000$.
+**Étape 3 — Encadrer par des puissances de $2$.**
+On a $2^{10}=1024$, donc $2^{20}=(2^{10})^2=1\,048\,576\ge10^6$. En revanche $2^{19}=\dfrac{1\,048\,576}{2}=524\,288<10^6$.
+**Étape 4 — Conclure.**
+Le plus petit entier convenable est $n=20$ : la longueur vaut alors $9{,}54\times10^{-7}<10^{-6}$.
+
+> **Conclusion.** Il faut au minimum $\boxed{20}$ étapes.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Si $f$ est continue sur $[a\,;\,b]$ et $f(a)f(b)<0$, le théorème des valeurs intermédiaires donne une racine $\alpha$ dans $]a\,;\,b[$. La dichotomie conserve un sous-intervalle contenant $\alpha$ : elle fournit un encadrement garanti. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Pour $f(x)=x^3-2x+2$ et $x_0=0$, on a $x_1=1$ puis $x_2=0$ : la suite oscille sans converger. B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+La sécante n'utilise pas $f'$ et exige deux valeurs de départ : C est fausse. Comme Newton, elle est rapide localement mais sans garantie globale : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Calculer $f'(x)$.**
+On a $f(x)=x^3-2x+2$, donc $f'(x)=3x^2-2$.
+**Étape 2 — Remplacer dans $\varphi$.**
+$\varphi(x)=x-\dfrac{f(x)}{f'(x)}=x-\dfrac{x^3-2x+2}{3x^2-2}$.
+**Étape 3 — Vérifier le cycle.**
+$\varphi(0)=0-\dfrac{2}{-2}=1$ et $\varphi(1)=1-\dfrac{1}{1}=0$ : on retrouve bien l'oscillation entre $0$ et $1$.
+**Étape 4 — Préciser le domaine.**
+La formule est définie pour $3x^2-2\ne0$, c'est-à-dire $x\ne\pm\sqrt{\dfrac23}$ ; en ces points la tangente est horizontale et l'itération de Newton s'arrête.
+
+> **Conclusion.** On obtient $\varphi(x)=\boxed{x-(x^3-2x+2)/(3x^2-2)}$.`,
+    r`**Étape 1 — Caractériser chaque méthode.**
+La dichotomie n'utilise que le signe de $f$ : elle converge toujours, mais lentement, avec une erreur divisée par $2$ à chaque étape, donc linéairement (ordre $1$).
+**Étape 2 — Comparer Newton et la sécante.**
+Au voisinage d'une racine simple $\alpha$ où $f'(\alpha)\ne0$, la fonction d'itération de Newton $\varphi(x)=x-\dfrac{f(x)}{f'(x)}$ vérifie $\varphi'(\alpha)=0$ : Newton est d'ordre $2$ (quadratique). La sécante, qui remplace $f'$ par un taux d'accroissement, est d'ordre $\dfrac{1+\sqrt5}{2}\approx1{,}618$ lorsqu'elle converge : plus rapide que la dichotomie, plus lente que Newton.
+**Étape 3 — Écarter les distracteurs.**
+Si $f'(\alpha)=0$ ou si $x_0$ est trop loin, Newton peut perdre sa convergence quadratique ou diverger : A est fausse. La sécante est plus rapide que la dichotomie : C est fausse. La dichotomie n'utilise ni $f'$ ni deux points de départ : D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « La dichotomie converge linéairement, Newton quadratiquement au voisinage de $\alpha$, et la sécante avec un ordre d'environ $1{,}618$ lorsqu'elle converge. ».`,
+    r`**Étape 1 — Utiliser la majoration.**
+Pour $f(x)=x^2-2$ sur $[1\,;\,2]$, on a $\lvert f'(x)\rvert=2x\ge2=m$, donc $\lvert x_4-\sqrt2\rvert\le\dfrac{\lvert f(x_4)\rvert}{2}$.
+**Étape 2 — Remplacer par la valeur donnée.**
+$\dfrac{\lvert f(x_4)\rvert}{2}\approx\dfrac{4{,}5\times10^{-12}}{2}=2{,}25\times10^{-12}$.
+**Étape 3 — Identifier $k$.**
+La majoration s'écrit $k\times10^{-12}$ avec $k\approx2{,}25$, qui s'arrondit à $0{,}1$ près à $2{,}3$. On obtient donc une erreur garantie inférieure à environ $2{,}3\times10^{-12}$.
+
+> **Conclusion.** On obtient $k\approx\boxed{2.3}$.`,
+    r`**Étape 1 — Écarter les propositions A et B.**
+Le critère sur le pas ne garantit pas l'erreur sans hypothèse de convergence rapide : A est fausse. Sans minoration de $\lvert f'\rvert$, un résidu petit peut correspondre à une erreur importante si la courbe est plate près de la racine : B est fausse.
+**Étape 2 — Démontrer la proposition C.**
+Soit $\alpha$ la racine. L'inégalité des accroissements finis appliquée entre $x_n$ et $\alpha$ donne $\lvert f(x_n)\rvert=\lvert f(x_n)-f(\alpha)\rvert\ge m\,\lvert x_n-\alpha\rvert$, donc $\lvert x_n-\alpha\rvert\le\dfrac{\lvert f(x_n)\rvert}{m}$. Si $\lvert f(x_n)\rvert\le\varepsilon'$, alors $\lvert x_n-\alpha\rvert\le\dfrac{\varepsilon'}{m}$.
+**Étape 3 — Écarter la proposition D.**
+La convergence de Newton est seulement locale : elle peut échouer pour un $x_0$ éloigné de $\alpha$. D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Le critère $\lvert f(x_n)\rvert\le\varepsilon'$ donne $\lvert x_n-\alpha\rvert\le\dfrac{\varepsilon'}{m}$, tandis que le critère sur le pas ne contrôle l'erreur que si la convergence est rapide et régulière. ».`,
+    r`**Étape 1 — Calculer $N_D$.**
+Après $N_D$ étapes de dichotomie à partir d'un intervalle de longueur $1$, la longueur vaut $\dfrac{1}{2^{N_D}}$. On veut $\dfrac{1}{2^{N_D}}\le10^{-6}$, soit $2^{N_D}\ge10^6$. Or $2^{19}=524\,288<10^6$ et $2^{20}=1\,048\,576\ge10^6$, donc $N_D=20$.
+**Étape 2 — Calculer $N_N$.**
+Avec $e_{n+1}\approx0{,}5\,e_n^2$ et $e_0=10^{-1}$ : $e_1\approx0{,}5\times10^{-2}=5\times10^{-3}$ ; $e_2\approx0{,}5\times(5\times10^{-3})^2=1{,}25\times10^{-5}$ ; $e_3\approx0{,}5\times(1{,}25\times10^{-5})^2\approx7{,}8\times10^{-11}<10^{-6}$. Il faut donc $N_N=3$ itérations.
+**Étape 3 — Conclure.**
+$N_D-N_N=20-3=17$.
+
+> **Conclusion.** On obtient $N_D-N_N=\boxed{17}$.`,
   ],
   "tle-continuite-p10-s5": [
     r`**Étape 1 — Énoncer la caractérisation séquentielle.**
