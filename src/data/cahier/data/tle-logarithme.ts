@@ -26,6 +26,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Domaines des composées`, prompt: r`Cocher les affirmations vraies sur les domaines et les composées.`, type: "multi", options: [r`l'expression $\ln(e^x)$ n'est définie que pour $x>0$`, r`pour tout réel $x$, $\ln(e^x)=x$`, r`l'expression $e^{\ln x}$ n'est définie que pour $x>0$`, r`pour tout $x>0$, $e^{\ln x}=x$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 6 },
     { title: r`Calcul de $\ln(e^2\times e^3)$`, prompt: r`Quelle est la valeur de $\ln\left(e^2\times e^3\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 6 },
   ],
+  "tle-logarithme-reciproques-s0": [
+    { title: r`Définition d'une bijection`, prompt: r`Soit $f$ une fonction définie sur un intervalle $I$ et $J=f(I)$. À quelle condition $f$ réalise-t-elle une bijection de $I$ sur $J$ ?`, type: "qcm", options: [r`Tout réel $y$ de $J$ admet exactement un antécédent $x$ dans $I$ par $f$.`, r`Tout réel $y$ de $J$ admet au moins deux antécédents dans $I$.`, r`Tout réel $x$ de $I$ admet exactement une image dans $J$.`, r`La fonction $f$ est paire sur $I$.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Image d'un nombre par la réciproque de 2x plus 3`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=2x+3$. Calculer $f^{-1}(5)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Axe de symétrie des courbes réciproques`, prompt: r`Dans un repère orthonormé, les courbes de $f$ et de $f^{-1}$ sont symétriques par rapport à une droite. Donner l'équation de cette droite.`, type: "short", answer: { type: "short", accepted: ["y=x"] }, difficulty: 1 },
+    { title: r`Réciproque de la fonction affine 2x plus 3`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=2x+3$. Exprimer $f^{-1}(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(x-3)/2", variable: "x" }, difficulty: 1 },
+    { title: r`Intervalle de bijectivité de la fonction carré`, prompt: r`Sur quel intervalle la fonction $f$ définie par $f(x)=x^2$ réalise-t-elle une bijection sur son image ?`, type: "qcm", options: [r`$\mathbb{R}$`, r`$[-1\,;\,1]$`, r`$]-1\,;\,1]$`, r`$[0\,;\,+\infty[$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Image par la réciproque de 3x moins 4`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=3x-4$. Calculer $f^{-1}(2)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Propriétés de la fonction réciproque`, prompt: r`Soit $f$ une bijection d'un intervalle $I$ sur $J=f(I)$, de réciproque $f^{-1}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f^{-1}(f(x))=x$ pour tout $x\in I$.`, r`$f(f^{-1}(y))=y$ pour tout $y\in J$.`, r`$f^{-1}(y)=\dfrac{1}{f(y)}$ pour tout $y\in J$.`, r`$f^{-1}$ est définie sur $J$ et $f^{-1}(J)=I$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Réciproque de la racine carrée en 9`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=x^2$. Calculer $f^{-1}(9)$.`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 2 },
+    { title: r`Réciproque de x carré moins 1 sur les positifs`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=x^2-1$. Elle réalise une bijection de $[0\,;\,+\infty[$ sur $[-1\,;\,+\infty[$. Exprimer $f^{-1}(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "sqrt(x+1)", variable: "x" }, difficulty: 3 },
+    { title: r`Symétrie des courbes de f et de sa réciproque`, prompt: r`Dans un repère orthonormé, quelle affirmation décrit les courbes de $f$ et de $f^{-1}$ ?`, type: "qcm", options: [r`Elles sont symétriques par rapport à l'axe des ordonnées.`, r`Elles sont symétriques par rapport à l'origine du repère.`, r`Elles sont symétriques par rapport à la droite d'équation $y=x$.`, r`Elles sont toujours confondues.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Propriétés de la réciproque de 2x plus 3`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=2x+3$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f^{-1}(x)=\dfrac{x-3}{2}$ pour tout $x\in\mathbb{R}$.`, r`$f^{-1}(5)=1$.`, r`La courbe de $f^{-1}$ est la symétrique de celle de $f$ par rapport à la droite d'équation $y=x$.`, r`$f^{-1}(x)=\dfrac{1}{2x+3}$ pour tout $x\in\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Réciproque de la fonction cube en moins 8`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3$. Calculer $f^{-1}(-8)$.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 3 },
+    { title: r`Réciproque d'un trinôme du second degré`, prompt: r`Soit $f$ la fonction définie sur $[2\,;\,+\infty[$ par $f(x)=x^2-4x+3$. Elle réalise une bijection sur $[-1\,;\,+\infty[$. Quelle est l'expression de $f^{-1}(y)$ pour $y\ge-1$ ?`, type: "qcm", options: [r`$f^{-1}(y)=2-\sqrt{y+1}$`, r`$f^{-1}(y)=\dfrac{1}{y^2-4y+3}$`, r`$f^{-1}(y)=2+\sqrt{y+1}$`, r`$f^{-1}(y)=\sqrt{y+4}-2$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Image de 5 par la réciproque du trinôme`, prompt: r`Soit $f$ la fonction définie sur $[2\,;\,+\infty[$ par $f(x)=x^2-4x+3$. Calculer $f^{-1}(5)$ et donner sa valeur arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 4.449, tolerance: 0.0005 }, difficulty: 4 },
+    { title: r`Propriétés de la réciproque d'une fonction croissante`, prompt: r`Soit $f$ une fonction continue et strictement croissante sur un intervalle $I$, de réciproque $f^{-1}$ définie sur $J=f(I)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f^{-1}$ est strictement croissante sur $J$.`, r`$f^{-1}$ est continue sur $J$.`, r`La courbe de $f^{-1}$ est symétrique de celle de $f$ par rapport à la droite d'équation $y=x$.`, r`$f^{-1}(y)=\dfrac{1}{f(y)}$ pour tout $y\in J$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Expression de la réciproque du trinôme`, prompt: r`Soit $f$ la fonction définie sur $[2\,;\,+\infty[$ par $f(x)=x^2-4x+3$. Exprimer $f^{-1}(x)$ en fonction de $x$ sur $[-1\,;\,+\infty[$.`, type: "expression", answer: { type: "expression", expected: "2+sqrt(x+1)", variable: "x" }, difficulty: 4 },
+    { title: r`Point de la courbe de la réciproque`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+x+1$. On admet que $f$ réalise une bijection de $\mathbb{R}$ sur $\mathbb{R}$. La courbe de $f^{-1}$ passe par le point :`, type: "qcm", options: [r`$(0\,;\,1)$`, r`$(1\,;\,0)$`, r`$(1\,;\,3)$`, r`$(0\,;\,0)$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Antécédent de 3 par la réciproque`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+x+1$. On admet que $f$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$. Calculer $f^{-1}(3)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 5 },
+    { title: r`Synthèse sur la réciproque de x carré moins 2x`, prompt: r`Soit $f$ la fonction définie sur $[1\,;\,+\infty[$ par $f(x)=x^2-2x$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f$ est une bijection de $[1\,;\,+\infty[$ sur $[-1\,;\,+\infty[$ et $f^{-1}(y)=1+\sqrt{y+1}$.`, r`$f$ est une bijection de $[1\,;\,+\infty[$ sur $\mathbb{R}$ et $f^{-1}(y)=1+\sqrt{y+1}$.`, r`$f$ est une bijection de $[1\,;\,+\infty[$ sur $[-1\,;\,+\infty[$ et $f^{-1}(y)=1-\sqrt{y+1}$.`, r`$f$ n'est pas une bijection sur $[1\,;\,+\infty[$ car $f(0)=f(2)$.`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Résolution de f de x égale 8 par la réciproque`, prompt: r`Soit $f$ la fonction définie sur $[1\,;\,+\infty[$ par $f(x)=x^2-2x$. Résoudre l'équation $f(x)=8$ sur $[1\,;\,+\infty[$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
+  ],
+  "tle-logarithme-reciproques-s1": [
+    { title: r`Hypothèses du théorème de bijection`, prompt: r`Quelles hypothèses suffisent pour affirmer que $f$ réalise une bijection de l'intervalle $I$ sur l'intervalle $J=f(I)$ ?`, type: "qcm", options: [r`$f$ est continue sur $I$.`, r`$f$ est continue et strictement monotone sur $I$.`, r`$f$ est strictement monotone sur $I$.`, r`$f$ est continue et paire sur $I$.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Sens de variation de la réciproque`, prompt: r`La fonction réciproque $f^{-1}$ d'une fonction $f$ continue et strictement croissante sur un intervalle est-elle strictement croissante sur son ensemble de définition ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 1 },
+    { title: r`Réciproque de la fonction carré en 25`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=x^2$. Calculer $f^{-1}(25)$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Réciproque de la fonction affine 2x moins 1`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=2x-1$. Exprimer $f^{-1}(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(x+1)/2", variable: "x" }, difficulty: 1 },
+    { title: r`Pourquoi la fonction carré n'est pas bijective sur moins 1 à 1`, prompt: r`La fonction $f$ définie par $f(x)=x^2$ n'est pas bijective sur $[-1\,;\,1]$. Pourquoi ?`, type: "qcm", options: [r`Elle n'est pas continue sur $[-1\,;\,1]$.`, r`Elle n'est pas paire sur $[-1\,;\,1]$.`, r`Son image n'est pas un intervalle.`, r`Elle n'est pas strictement monotone sur $[-1\,;\,1]$ : $f(-1/2)=f(1/2)=1/4$.`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Réciproque de la fonction inverse en un quart`, prompt: r`Soit $f$ la fonction définie sur $]0\,;\,+\infty[$ par $f(x)=\dfrac{1}{x}$. Calculer $f^{-1}\left(\dfrac14\right)$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Réciproque d'une fonction strictement décroissante`, prompt: r`Soit $f$ une fonction continue et strictement décroissante sur un intervalle $I$, et $f^{-1}$ sa réciproque définie sur $J=f(I)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f$ est une bijection de $I$ sur $J$.`, r`$f^{-1}$ est strictement décroissante sur $J$.`, r`$f^{-1}$ est continue sur $J$.`, r`$f^{-1}$ est strictement croissante sur $J$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Réciproque de la fonction cube en 27`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3$. Calculer $f^{-1}(27)$.`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 2 },
+    { title: r`Réciproque d'une fonction strictement décroissante`, prompt: r`Soit $f$ une fonction continue et strictement décroissante sur un intervalle $I$. Que peut-on dire de sa réciproque $f^{-1}$ ?`, type: "qcm", options: [r`Elle est continue et strictement décroissante sur $J=f(I)$.`, r`Elle est continue et strictement croissante sur $J=f(I)$.`, r`Elle est strictement décroissante sur $J=f(I)$ mais pas nécessairement continue.`, r`Elle n'existe pas car $f$ est décroissante.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Réciproque de moins 2x plus 5 en 1`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=-2x+5$. Calculer $f^{-1}(1)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Existence et unicité de l'antécédent`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $f$ est continue et strictement monotone sur $I$, alors $f(I)$ est un intervalle.`, r`La stricte monotonie de $f$ assure l'unicité de l'antécédent d'une valeur de $f(I)$.`, r`La continuité de $f$ sur $I$ assure l'existence d'un antécédent pour toute valeur comprise entre les valeurs de $f$ aux bornes de $I$.`, r`La réciproque d'une fonction continue strictement décroissante est strictement croissante.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Réciproque de la fonction racine carrée`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=\sqrt{x}$. Exprimer $f^{-1}(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^2", variable: "x" }, difficulty: 3 },
+    { title: r`Réciproque de x carré plus 2x sur les positifs`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=x^2+2x$. Quelle est l'expression de $f^{-1}(y)$ pour $y\ge0$ ?`, type: "qcm", options: [r`$f^{-1}(y)=\sqrt{y+1}-1$`, r`$f^{-1}(y)=1+\sqrt{y+1}$`, r`$f^{-1}(y)=\sqrt{y-1}$`, r`$f^{-1}(y)=\dfrac{1}{y^2+2y}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Antécédent de 10 par la bijection cube plus x`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3+x$. On admet que $f$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$. Calculer $f^{-1}(10)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Expression de la réciproque de x carré plus 2x`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=x^2+2x$. Cette fonction réalise une bijection de $[0\,;\,+\infty[$ sur $[0\,;\,+\infty[$. Exprimer $f^{-1}(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "sqrt(x+1)-1", variable: "x" }, difficulty: 4 },
+    { title: r`Conséquences du théorème de bijection`, prompt: r`Soit $f$ une fonction continue et strictement croissante sur un intervalle $I$, et $J=f(I)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tous $a<b$ dans $I$ et tout $k$ compris entre $f(a)$ et $f(b)$, l'équation $f(x)=k$ admet une unique solution dans $[a\,;\,b]$.`, r`$f^{-1}$ est strictement croissante sur $J$.`, r`$f^{-1}(f(x))=x$ pour tout $x\in J$.`, r`Les courbes de $f$ et de $f^{-1}$ sont symétriques par rapport à la droite d'équation $y=x$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Réciproque d'un trinôme sur un demi-axe`, prompt: r`Soit $f$ la fonction définie sur $[1\,;\,+\infty[$ par $f(x)=x^2-2x+3$. Quelle est l'expression de $f^{-1}(y)$ pour $y\ge2$ ?`, type: "qcm", options: [r`$f^{-1}(y)=1-\sqrt{y-2}$`, r`$f^{-1}(y)=1+\sqrt{y-2}$`, r`$f^{-1}(y)=2+\sqrt{y-1}$`, r`$f^{-1}(y)=\sqrt{y+2}-1$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Antécédent de 9 par un cube décalé`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}$ par $f(x)=x^3-3x^2+3x$. On admet que $f$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$. Calculer $f^{-1}(9)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 5 },
+    { title: r`Synthèse sur l'équation x plus racine de x égale 6`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=x+\sqrt{x}$. Elle est continue et strictement croissante sur $[0\,;\,+\infty[$. L'équation $f(x)=6$ admet pour unique solution :`, type: "qcm", options: [r`$x=2$`, r`$x=4$`, r`$x=6$`, r`$x=9$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Antécédent de 12 par x plus racine de x`, prompt: r`Soit $f$ la fonction définie sur $[0\,;\,+\infty[$ par $f(x)=x+\sqrt{x}$. On admet que $f$ est une bijection de $[0\,;\,+\infty[$ sur $[0\,;\,+\infty[$. Calculer $f^{-1}(12)$.`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 6 },
+  ],
+  "tle-logarithme-reciproques-s2": [
+    { title: r`Composition de ln et de l'exponentielle`, prompt: r`Pour tout réel $x$, l'expression $\ln(\mathrm{e}^x)$ est égale à :`, type: "qcm", options: [r`$x$`, r`$\mathrm{e}^x$`, r`$\dfrac{1}{\mathrm{e}^x}$`, r`$x\mathrm{e}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Calcul de ln de e puissance 5`, prompt: r`Calculer $\ln(\mathrm{e}^5)$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Simplification de e puissance ln 3`, prompt: r`Simplifier $\mathrm{e}^{\ln 3}$.`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 1 },
+    { title: r`Simplification de ln de e puissance 3x plus 1`, prompt: r`Pour tout réel $x$, simplifier $\ln(\mathrm{e}^{3x+1})$.`, type: "expression", answer: { type: "expression", expected: "3x+1", variable: "x" }, difficulty: 1 },
+    { title: r`Signe de ln x sur 0 1`, prompt: r`Pour tout réel $x$ tel que $0<x<1$, quel est le signe de $\ln x$ ?`, type: "qcm", options: [r`$\ln x>0$`, r`$\ln x<0$`, r`$\ln x=0$`, r`Le signe dépend de $x$.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Résolution de e puissance x égale 7`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^x=7$. Donner la solution arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.946, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Réciprocité de ln et exp`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\ln(\mathrm{e}^x)=x$ pour tout $x\in\mathbb{R}$.`, r`$\mathrm{e}^{\ln y}=y$ pour tout $y>0$.`, r`$\ln(\mathrm{e}^x)=\mathrm{e}^{\ln x}$ pour tout $x\in\mathbb{R}$.`, r`$\ln 1=0$ et $\ln \mathrm{e}=1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Calcul de ln de e puissance moins 4`, prompt: r`Calculer $\ln(\mathrm{e}^{-4})$.`, type: "short", answer: { type: "short", accepted: ["-4"] }, difficulty: 2 },
+    { title: r`Résolution de e puissance x supérieur à 3`, prompt: r`L'ensemble des solutions de l'inéquation $\mathrm{e}^x>3$ est :`, type: "qcm", options: [r`$x<3$`, r`$x<\ln 3$`, r`$x>\ln 3$`, r`$x>\mathrm{e}^3$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Résolution de ln x égale moins 2`, prompt: r`Résoudre dans $]0\,;\,+\infty[$ l'équation $\ln x=-2$. Donner la solution arrondie à $10^{-4}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.1353, tolerance: 0.0001 }, difficulty: 3 },
+    { title: r`Comparaison et stricte croissance de ln`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tous $a>0$ et $b>0$ : $\ln a=\ln b \iff a=b$.`, r`Pour tous $a>0$ et $b>0$ : $\ln a<\ln b \iff a<b$.`, r`Pour tous $a>0$ et $b>0$ : $\ln a=\ln b \iff a=-b$.`, r`Pour tout $x>0$ : $\ln x>0 \iff x>1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Simplification de ln de e puissance x plus e puissance ln x carré`, prompt: r`Pour tout réel $x>0$, simplifier l'expression $\ln(\mathrm{e}^{x})+\mathrm{e}^{\ln(x^2)}$.`, type: "expression", answer: { type: "expression", expected: "x+x^2", variable: "x" }, difficulty: 3 },
+    { title: r`Ensemble des solutions de ln x inférieur ou égal à 0`, prompt: r`L'ensemble des solutions de l'inéquation $\ln x\le0$ est :`, type: "qcm", options: [r`$]-\infty\,;\,1]$`, r`$]0\,;\,1[$`, r`$[0\,;\,1]$`, r`$]0\,;\,1]$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Résolution de e puissance 2x moins 1 égale 5`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{2x-1}=5$. Donner la solution arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.305, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Simplification de e puissance ln d'un carré`, prompt: r`Pour tout réel $x\ne-1$, simplifier l'expression $\mathrm{e}^{\ln\left((x+1)^2\right)}$.`, type: "expression", answer: { type: "expression", expected: "(x+1)^2", variable: "x" }, difficulty: 4 },
+    { title: r`Domaine et réciprocité`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout réel $x$ : $\ln(\mathrm{e}^x)=x$.`, r`Pour tout réel $x$ : $\mathrm{e}^{\ln x}=x$.`, r`Pour tout réel $x>0$ : $\mathrm{e}^{\ln x}=x$.`, r`La fonction $\ln$ est strictement croissante sur $]0\,;\,+\infty[$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Symétrique de la courbe de l'exponentielle`, prompt: r`Dans un repère orthonormé, la courbe de la fonction $x\mapsto\mathrm{e}^x$ admet pour symétrique par rapport à la droite d'équation $y=x$ la courbe de la fonction :`, type: "qcm", options: [r`$x\mapsto -\mathrm{e}^x$`, r`$x\mapsto \mathrm{e}^{-x}$`, r`$x\mapsto x\mathrm{e}^x$`, r`$x\mapsto \ln x$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Résolution de ln de x moins 1 égale 2`, prompt: r`Résoudre dans $]1\,;\,+\infty[$ l'équation $\ln(x-1)=2$. Donner la solution arrondie à $10^{-2}$ près.`, type: "numeric", answer: { type: "numeric", value: 8.39, tolerance: 0.005 }, difficulty: 5 },
+    { title: r`Comparaison de ln x, de x et de e puissance x`, prompt: r`Pour tout réel $x>0$, quelle inégalité est vraie ?`, type: "qcm", options: [r`$x<\ln x<\mathrm{e}^x$`, r`$\ln x<\mathrm{e}^x<x$`, r`$\ln x<x<\mathrm{e}^x$`, r`$\mathrm{e}^x<x<\ln x$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Somme des solutions de e puissance 2x moins 3 e puissance x plus 2 égale 0`, prompt: r`On considère l'équation $\mathrm{e}^{2x}-3\mathrm{e}^x+2=0$. Elle admet deux solutions réelles. Donner la somme de ces deux solutions, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.693, tolerance: 0.001 }, difficulty: 6 },
+  ],
+  "tle-logarithme-reciproques-s3": [
+    { title: r`Logarithme d'un produit`, prompt: r`Pour tous réels $a>0$ et $b>0$, l'expression $\ln(ab)$ est égale à :`, type: "qcm", options: [r`$\ln a+\ln b$`, r`$\ln a\times\ln b$`, r`$\ln a-\ln b$`, r`$\ln(a+b)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Réunion de deux logarithmes en un seul`, prompt: r`Sachant que $\ln 4+\ln 5=\ln N$ avec $N>0$, donner la valeur de $N$.`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 1 },
+    { title: r`Différence de logarithmes`, prompt: r`Sachant que $\ln 8-\ln 2=\ln k$ avec $k>0$, donner la valeur de $k$.`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 1 },
+    { title: r`Logarithme d'une puissance`, prompt: r`Pour tout réel $x>0$, simplifier $\ln(x^3)$.`, type: "expression", answer: { type: "expression", expected: "3*ln(x)", variable: "x" }, difficulty: 1 },
+    { title: r`Logarithme d'un quotient`, prompt: r`Pour tous réels $a>0$ et $b>0$, l'expression $\ln\left(\dfrac{a}{b}\right)$ est égale à :`, type: "qcm", options: [r`$\dfrac{\ln a}{\ln b}$`, r`$\ln a+\ln b$`, r`$\ln a-\ln b$`, r`$\ln b-\ln a$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Regroupement de trois logarithmes`, prompt: r`Sachant que $\ln 2+\ln 9-\ln 3=\ln N$ avec $N>0$, donner la valeur de $N$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+    { title: r`Propriétés algébriques du logarithme`, prompt: r`Quelles égalités sont vraies pour tout réel $x>0$ ?`, type: "multi", options: [r`$\ln\sqrt{x}=\dfrac12\ln x$`, r`$\ln\left(\dfrac{1}{x}\right)=-\ln x$`, r`$\ln(x^3)=3\ln x$`, r`$\ln(x+1)=\ln x+1$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Écriture de ln 2 plus 2 ln 3 sous forme d'un seul logarithme`, prompt: r`Écrire $\ln 2+2\ln 3$ sous la forme $\ln N$ avec $N>0$. Donner la valeur de $N$.`, type: "short", answer: { type: "short", accepted: ["18"] }, difficulty: 2 },
+    { title: r`Simplification de ln 4 plus 2 ln 3 moins ln 6`, prompt: r`L'expression $A=\ln 4+2\ln 3-\ln 6$ est égale à :`, type: "qcm", options: [r`$\ln 1$`, r`$\ln 6$`, r`$\ln 12$`, r`$\ln 24$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Équation ln x égale ln 3 plus ln 5`, prompt: r`Résoudre dans $]0\,;\,+\infty[$ l'équation $\ln x=\ln 3+\ln 5$.`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 3 },
+    { title: r`Règles de calcul et pièges`, prompt: r`Quelles égalités sont vraies pour tous $a>0$, $b>0$ et $n\in\mathbb{Z}$ ?`, type: "multi", options: [r`$\ln(ab)=\ln a+\ln b$`, r`$\ln\left(\dfrac{a}{b}\right)=\ln a-\ln b$`, r`$\ln(a+b)=\ln a+\ln b$`, r`$\ln(a^n)=n\ln a$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Simplification de ln de 1 sur x plus 2 ln x`, prompt: r`Pour tout réel $x>0$, simplifier l'expression $\ln\left(\dfrac{1}{x}\right)+2\ln x$.`, type: "expression", answer: { type: "expression", expected: "ln(x)", variable: "x" }, difficulty: 3 },
+    { title: r`Logarithme de a carré b`, prompt: r`Pour tous réels $a>0$ et $b>0$, l'expression $\ln(a^2b)$ est égale à :`, type: "qcm", options: [r`$2\ln a+\ln b$`, r`$\ln^2 a+\ln b$`, r`$2\ln a\times\ln b$`, r`$\ln(2a)+\ln b$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Équation ln x plus ln de x moins 1 égale ln 6`, prompt: r`Résoudre dans $]1\,;\,+\infty[$ l'équation $\ln x+\ln(x-1)=\ln 6$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Simplification de e puissance ln de x carré plus 1 plus ln 2`, prompt: r`Pour tout réel $x$, simplifier l'expression $\mathrm{e}^{\ln(x^2+1)+\ln 2}$.`, type: "expression", answer: { type: "expression", expected: "2x^2+2", variable: "x" }, difficulty: 4 },
+    { title: r`Domaine de validité des formules`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout réel $x>0$ : $\ln(x^2)=2\ln x$.`, r`Pour tout réel $x\ne0$ : $\ln(x^2)=2\ln x$.`, r`Pour tous réels $a>0$ et $b>0$ : $\ln(ab)=\ln a+\ln b$.`, r`Pour tous réels $a>0$ et $b>0$ : $\ln(a^2b)=\ln(a^2)+\ln b$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Résolution de ln de 2x moins 1 plus ln x égale ln 6`, prompt: r`L'équation $\ln(2x-1)+\ln x=\ln 6$ admet pour unique solution :`, type: "qcm", options: [r`$x=-\dfrac32$`, r`$x=1$`, r`$x=6$`, r`$x=2$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Équation ln x plus ln de x moins 3 égale ln 10`, prompt: r`Résoudre dans $]3\,;\,+\infty[$ l'équation $\ln x+\ln(x-3)=\ln 10$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 5 },
+    { title: r`Simplification de ln de 2x moins ln x`, prompt: r`Soit $f$ la fonction définie sur $]0\,;\,+\infty[$ par $f(x)=\ln(2x)-\ln x$. Pour tout $x>0$, on a :`, type: "qcm", options: [r`$f(x)=2$`, r`$f(x)=\ln 2$`, r`$f(x)=0$`, r`$f(x)=\dfrac{\ln 2}{\ln x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Équation ln de x carré moins 1 moins ln de x moins 1 égale ln 5`, prompt: r`Résoudre dans $]1\,;\,+\infty[$ l'équation $\ln(x^2-1)-\ln(x-1)=\ln 5$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
+  ],
   "tle-logarithme-p1-s0": [
     { title: r`Définition du logarithme népérien`, prompt: r`Pour $x>0$, quelle égalité définit $\ln x$ ?`, type: "qcm", options: [r`$e^x=y$`, r`$e^y=x$`, r`$x^y=e$`, r`On ne peut pas traduire cette définition sans connaître la valeur numérique de $x$.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Logarithme d'une puissance de $e$`, prompt: r`Quelle est la valeur de $\ln(e^6)$ ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 1 },
@@ -1016,6 +1104,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Maximum de $h(x)=\mathrm{e}^{-x^2}$`, prompt: r`Quel est le maximum de $h(x)=\mathrm{e}^{-x^2}$ sur $\mathbb{R}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
     { title: r`Limites de $h(x)=\mathrm{e}^{-x^2}$`, prompt: r`Quelle est la limite de $h(x)=\mathrm{e}^{-x^2}$ quand $x$ tend vers $+\infty$ ?`, type: "qcm", options: [r`$+\infty$`, r`$1$`, r`$-\infty$`, r`$0$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
   ],
+  "tle-logarithme-methodes-s0": [
+    { title: r`Simplification de e puissance 2 ln 3`, prompt: r`L'expression $\mathrm{e}^{2\ln 3}$ est égale à :`, type: "qcm", options: [r`$6$`, r`$9$`, r`$\ln 9$`, r`$2\mathrm{e}^3$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Simplification de e puissance ln 5 moins ln 2`, prompt: r`Calculer $\mathrm{e}^{\ln 5-\ln 2}$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 1 },
+    { title: r`Simplification de e puissance ln 7`, prompt: r`Simplifier $\mathrm{e}^{\ln 7}$.`, type: "short", answer: { type: "short", accepted: ["7"] }, difficulty: 1 },
+    { title: r`Simplification de ln de e puissance 2x moins 3`, prompt: r`Pour tout réel $x$, simplifier $\ln(\mathrm{e}^{2x-3})$.`, type: "expression", answer: { type: "expression", expected: "2x-3", variable: "x" }, difficulty: 1 },
+    { title: r`Simplification de ln 5 plus ln 4 moins 2 ln 2`, prompt: r`L'expression $\ln 5+\ln 4-2\ln 2$ est égale à :`, type: "qcm", options: [r`$\ln 2$`, r`$\ln 10$`, r`$\ln 5$`, r`$\ln 20$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Calcul de ln de e carré racine de e`, prompt: r`Calculer $\ln\left(\mathrm{e}^2\sqrt{\mathrm{e}}\right)$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 2 },
+    { title: r`Propriétés de l'exponentielle`, prompt: r`Quelles égalités sont vraies pour tous réels $x$, $y$ et tout entier $n$ ?`, type: "multi", options: [r`$\mathrm{e}^{x+y}=\mathrm{e}^x\mathrm{e}^y$`, r`$\mathrm{e}^{x-y}=\dfrac{\mathrm{e}^x}{\mathrm{e}^y}$`, r`$\mathrm{e}^{-x}=-\mathrm{e}^x$`, r`$\left(\mathrm{e}^x\right)^n=\mathrm{e}^{nx}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Simplification de ln racine de e`, prompt: r`Simplifier $\ln\sqrt{\mathrm{e}}$.`, type: "short", answer: { type: "short", accepted: ["1/2", "0.5"] }, difficulty: 2 },
+    { title: r`Valeur du quotient ln 8 sur ln 2`, prompt: r`La valeur du quotient $\dfrac{\ln 8}{\ln 2}$ est :`, type: "qcm", options: [r`$\ln 4$`, r`$3$`, r`$4$`, r`$\ln 6$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Simplification de e puissance 2 ln 3 moins ln 2`, prompt: r`Calculer $\mathrm{e}^{2\ln 3-\ln 2}$.`, type: "numeric", answer: { type: "numeric", value: 4.5 }, difficulty: 3 },
+    { title: r`Formules de simplification avec ln et exp`, prompt: r`Quelles égalités sont vraies pour tout réel $x>0$ ?`, type: "multi", options: [r`$\ln\sqrt{x}=\dfrac12\ln x$`, r`$\sqrt{\mathrm{e}^x}=\mathrm{e}^{x/2}$`, r`$\ln(x^2)=2\ln x$`, r`$\mathrm{e}^{2x}=2\mathrm{e}^x$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Simplification de ln de e puissance 3x plus e puissance 3x`, prompt: r`Pour tout réel $x$, simplifier $\ln\left(\mathrm{e}^{3x}+\mathrm{e}^{3x}\right)$.`, type: "expression", answer: { type: "expression", expected: "3x+ln(2)", variable: "x" }, difficulty: 3 },
+    { title: r`Simplification de e puissance ln x moins ln x carré`, prompt: r`Pour tout réel $x>0$, l'expression $\mathrm{e}^{\ln x-\ln(x^2)}$ est égale à :`, type: "qcm", options: [r`$x$`, r`$\dfrac{1}{x^2}$`, r`$\mathrm{e}^{-x^2}$`, r`$\dfrac{1}{x}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Simplification de e puissance ln 12 moins ln 8`, prompt: r`Calculer $\mathrm{e}^{\ln 12-\ln 8}$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 4 },
+    { title: r`Simplification de ln d'un produit d'exponentielles`, prompt: r`Pour tout réel $x$, simplifier $\ln\left(\mathrm{e}^{2x+1}\times\mathrm{e}^{x-3}\right)$.`, type: "expression", answer: { type: "expression", expected: "3x-2", variable: "x" }, difficulty: 4 },
+    { title: r`Domaine de ln de x au carré`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout réel $x\ne0$ : $\ln(x^2)=2\ln x$.`, r`Pour tout réel $x\ne0$ : $\ln(x^2)=2\ln|x|$.`, r`Pour $x=-2$ : $\ln(x^2)=2\ln 2$.`, r`Pour tout réel $x\ne0$ : $\ln(x^2)=(\ln x)^2$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
+    { title: r`Simplification de racine de e puissance 2 ln x`, prompt: r`Pour tout réel $x>0$, l'expression $\sqrt{\mathrm{e}^{2\ln x}}$ est égale à :`, type: "qcm", options: [r`$x^2$`, r`$2x$`, r`$x$`, r`$\sqrt{x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Calcul de e puissance 2x plus e puissance moins x`, prompt: r`Calculer $\mathrm{e}^{2x}+\mathrm{e}^{-x}$ pour $x=\ln 2$.`, type: "numeric", answer: { type: "numeric", value: 4.5 }, difficulty: 5 },
+    { title: r`Simplification de ln de e puissance 2 ln x fois e puissance ln x`, prompt: r`Pour tout réel $x>0$, l'expression $\ln\left(\mathrm{e}^{2\ln x}\times\mathrm{e}^{\ln x}\right)$ est égale à :`, type: "qcm", options: [r`$3x$`, r`$\ln(3x)$`, r`$x^3$`, r`$3\ln x$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Résolution de e puissance 2 ln a égale 49`, prompt: r`Sachant que $\mathrm{e}^{2\ln a}=49$ avec $a>0$, donner la valeur de $a$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 6 },
+  ],
+  "tle-logarithme-methodes-s1": [
+    { title: r`Résolution de e puissance x égale 4`, prompt: r`L'ensemble des solutions de l'équation $\mathrm{e}^x=4$ est :`, type: "qcm", options: [r`$\{4\}$`, r`$\{\ln 4\}$`, r`$\{\mathrm{e}^4\}$`, r`$\{\ln 4\,;\,-\ln 4\}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Résolution de ln x égale 3`, prompt: r`Résoudre dans $]0\,;\,+\infty[$ l'équation $\ln x=3$. Donner la solution arrondie à $10^{-2}$ près.`, type: "numeric", answer: { type: "numeric", value: 20.09, tolerance: 0.005 }, difficulty: 1 },
+    { title: r`Résolution de e puissance x égale 1`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^x=1$.`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 1 },
+    { title: r`Solution de e puissance x égale m`, prompt: r`Soit $m$ un réel strictement positif. Exprimer en fonction de $m$ la solution de l'équation $\mathrm{e}^x=m$.`, type: "expression", answer: { type: "expression", expected: "ln(m)", variable: "m" }, difficulty: 1 },
+    { title: r`Résolution de e puissance x inférieur ou égal à 1`, prompt: r`L'ensemble des solutions de l'inéquation $\mathrm{e}^x\le1$ est :`, type: "qcm", options: [r`$]-\infty\,;\,0]$`, r`$[0\,;\,+\infty[$`, r`$]-\infty\,;\,1]$`, r`$]0\,;\,1]$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Résolution de e puissance 2x égale 9`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{2x}=9$. Donner la solution arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.099, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Équivalences avec ln et exp`, prompt: r`Quelles équivalences sont vraies ?`, type: "multi", options: [r`Pour $A>0$ et $c\in\mathbb{R}$ : $\ln A=c \iff A=\mathrm{e}^c$.`, r`Pour $A>0$ et $c\in\mathbb{R}$ : $\ln A<c \iff 0<A<\mathrm{e}^c$.`, r`Pour tout réel $c$ : $\mathrm{e}^A=c \iff A=\ln c$.`, r`Pour tous réels $A$ et $B$ : $\mathrm{e}^A>\mathrm{e}^B \iff A>B$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Résolution de ln x égale 0`, prompt: r`Résoudre dans $]0\,;\,+\infty[$ l'équation $\ln x=0$.`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 2 },
+    { title: r`Résolution de e puissance 2x plus 1 supérieur à 5`, prompt: r`L'ensemble des solutions de l'inéquation $\mathrm{e}^{2x+1}>5$ est :`, type: "qcm", options: [r`$]\ln 5-1\,;\,+\infty[$`, r`$]\dfrac{\ln 5+1}{2}\,;\,+\infty[$`, r`$]\dfrac{\ln 5-1}{2}\,;\,+\infty[$`, r`$]-\infty\,;\,\dfrac{\ln 5-1}{2}[$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Résolution de ln de 3x plus 1 égale 2`, prompt: r`Résoudre dans $]-\dfrac13\,;\,+\infty[$ l'équation $\ln(3x+1)=2$. Donner la solution arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.13, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Inéquations avec e puissance x`, prompt: r`Quelles affirmations sont vraies pour $x$ réel ?`, type: "multi", options: [r`$\mathrm{e}^x>3 \iff x>\ln 3$.`, r`L'inéquation $\mathrm{e}^x<0$ n'a aucune solution.`, r`L'inéquation $\mathrm{e}^x>-5$ est vraie pour tout réel $x$.`, r`L'équation $\mathrm{e}^x=-2$ admet pour solution $x=\ln(-2)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Solution de ln x égale a`, prompt: r`Soit $a$ un réel. Exprimer en fonction de $a$ la solution de l'équation $\ln x=a$ (avec $x>0$).`, type: "expression", answer: { type: "expression", expected: "exp(a)", variable: "a" }, difficulty: 3 },
+    { title: r`Résolution de ln de 3 moins x inférieur ou égal à 0`, prompt: r`L'ensemble des solutions de l'inéquation $\ln(3-x)\le0$ est :`, type: "qcm", options: [r`$]-\infty\,;\,2]$`, r`$]2\,;\,3[$`, r`$]3\,;\,+\infty[$`, r`$[2\,;\,3[$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Somme des solutions de e puissance x carré égale e puissance 3x`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{x^2}=\mathrm{e}^{3x}$, puis donner la somme des solutions.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Solution de e puissance 2x égale m`, prompt: r`Soit $m$ un réel strictement positif. Exprimer en fonction de $m$ la solution de l'équation $\mathrm{e}^{2x}=m$.`, type: "expression", answer: { type: "expression", expected: "ln(m)/2", variable: "m" }, difficulty: 4 },
+    { title: r`Équations ayant pour solution ln 3`, prompt: r`Parmi les équations suivantes, lesquelles ont pour solution $x=\ln 3$ ?`, type: "multi", options: [r`$\mathrm{e}^x=3$`, r`$\mathrm{e}^{2x}=9$`, r`$\mathrm{e}^{x}=6$`, r`$\ln x=3$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Résolution de e puissance 2x moins e puissance x moins 6 égale 0`, prompt: r`L'ensemble des solutions de l'équation $\mathrm{e}^{2x}-\mathrm{e}^x-6=0$ est :`, type: "qcm", options: [r`$\{\ln 2\}$`, r`$\{\ln 3\}$`, r`$\{3\}$`, r`$\{-2\,;\,3\}$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Résolution de e puissance 2x moins 3 e puissance x moins 4 égale 0`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{2x}-3\mathrm{e}^x-4=0$. Donner la solution arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.386, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Résolution de ln de x plus 1 supérieur à 1`, prompt: r`L'ensemble des solutions de l'inéquation $\ln(x+1)>1$ est :`, type: "qcm", options: [r`$]1\,;\,+\infty[$`, r`$]\mathrm{e}\,;\,+\infty[$`, r`$]\mathrm{e}-1\,;\,+\infty[$`, r`$]\mathrm{e}+1\,;\,+\infty[$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Résolution de e puissance 2x moins 3 e puissance x moins 10 égale 0`, prompt: r`Résoudre dans $\mathbb{R}$ l'équation $\mathrm{e}^{2x}-3\mathrm{e}^x-10=0$. Donner la solution arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.609, tolerance: 0.001 }, difficulty: 6 },
+  ],
+  "tle-logarithme-methodes-s2": [
+    { title: r`Limite de ln x sur x en plus l'infini`, prompt: r`La limite $\lim_{x\to+\infty}\dfrac{\ln x}{x}$ est égale à :`, type: "qcm", options: [r`$+\infty$`, r`$0$`, r`$1$`, r`$-\infty$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Limite de x ln x en 0`, prompt: r`Calculer $\lim_{x\to0^+} x\ln x$.`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
+    { title: r`Taux d'accroissement de l'exponentielle en 0`, prompt: r`Calculer $\lim_{x\to0}\dfrac{\mathrm{e}^x-1}{x}$.`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Limite de e puissance ax moins 1 sur x`, prompt: r`Soit $a$ un réel. Exprimer en fonction de $a$ la limite $\lim_{x\to0}\dfrac{\mathrm{e}^{ax}-1}{x}$.`, type: "expression", answer: { type: "expression", expected: "a", variable: "a" }, difficulty: 1 },
+    { title: r`Limite de e puissance x sur x au cube en plus l'infini`, prompt: r`La limite $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^3}$ est égale à :`, type: "qcm", options: [r`$0$`, r`$1$`, r`$+\infty$`, r`$3$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Limite de e puissance 2x moins 1 sur x en 0`, prompt: r`Calculer $\lim_{x\to0}\dfrac{\mathrm{e}^{2x}-1}{x}$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Limites nulles par croissances comparées`, prompt: r`Parmi les limites suivantes, lesquelles sont égales à $0$ ?`, type: "multi", options: [r`$\lim_{x\to+\infty}\dfrac{\ln x}{x}$`, r`$\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^2}$`, r`$\lim_{x\to-\infty}x^2\mathrm{e}^x$`, r`$\lim_{x\to0^+}x\ln x$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Limite de ln x carré sur x en plus l'infini`, prompt: r`Calculer $\lim_{x\to+\infty}\dfrac{(\ln x)^2}{x}$.`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 2 },
+    { title: r`Limite de e puissance x moins x en plus l'infini`, prompt: r`La limite $\lim_{x\to+\infty}\left(\mathrm{e}^x-x\right)$ est égale à :`, type: "qcm", options: [r`$1$`, r`$0$`, r`$-\infty$`, r`$+\infty$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Limite de e puissance 3x moins 1 sur x en 0`, prompt: r`Calculer $\lim_{x\to0}\dfrac{\mathrm{e}^{3x}-1}{x}$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 3 },
+    { title: r`Croissances comparées en plus l'infini et en zéro`, prompt: r`Quelles affirmations sont vraies pour tout entier $n\ge1$ ?`, type: "multi", options: [r`$\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^n}=+\infty$`, r`$\lim_{x\to+\infty}\dfrac{(\ln x)^n}{x}=0$`, r`$\lim_{x\to+\infty}\dfrac{x^n}{\mathrm{e}^x}=+\infty$`, r`$\lim_{x\to0^+}x^n\ln x=0$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Limite de e puissance 2ax moins 1 sur x`, prompt: r`Soit $a$ un réel. Exprimer en fonction de $a$ la limite $\lim_{x\to0}\dfrac{\mathrm{e}^{2ax}-1}{x}$.`, type: "expression", answer: { type: "expression", expected: "2a", variable: "a" }, difficulty: 3 },
+    { title: r`Limite de ln x sur x carré plus 1`, prompt: r`La limite $\lim_{x\to+\infty}\dfrac{\ln x}{x^2+1}$ est égale à :`, type: "qcm", options: [r`$0$`, r`$+\infty$`, r`$1$`, r`$\dfrac12$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Limite du quotient de deux taux d'accroissement`, prompt: r`Calculer $\lim_{x\to0}\dfrac{\ln(1+5x)}{\ln(1+2x)}$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 4 },
+    { title: r`Factorisation du dénominateur x carré plus 1`, prompt: r`Pour $x>0$, on écrit $\dfrac{\ln x}{x^2+1}=\dfrac{\ln x}{x^2}\times g(x)$. Exprimer $g(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^2/(x^2+1)", variable: "x" }, difficulty: 4 },
+    { title: r`Choix de la borne et de la croissance`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^2}=+\infty$`, r`$\lim_{x\to+\infty}\dfrac{\ln x}{x}=0$`, r`$\lim_{x\to+\infty}\dfrac{x^3}{\mathrm{e}^x}=+\infty$`, r`$\lim_{x\to-\infty}x^2\mathrm{e}^x=0$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Limite de e puissance x sur x carré plus 3x`, prompt: r`La limite $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^2+3x}$ est égale à :`, type: "qcm", options: [r`$0$`, r`$+\infty$`, r`$1$`, r`$\dfrac13$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Limite de ln de 1 plus 3x sur e puissance 2x moins 1`, prompt: r`Calculer $\lim_{x\to0}\dfrac{\ln(1+3x)}{\mathrm{e}^{2x}-1}$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 5 },
+    { title: r`Limite de x e puissance moins x en plus l'infini`, prompt: r`La limite $\lim_{x\to+\infty}x\mathrm{e}^{-x}$ est égale à :`, type: "qcm", options: [r`$0$`, r`$1$`, r`$+\infty$`, r`$-\infty$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Limite de e puissance x plus x sur e puissance x moins x`, prompt: r`Calculer $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x+x}{\mathrm{e}^x-x}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+  ],
+  "tle-logarithme-methodes-s3": [
+    { title: r`Dérivée de x ln x`, prompt: r`La dérivée sur $]0\,;\,+\infty[$ de la fonction $f(x)=x\ln x$ est :`, type: "qcm", options: [r`$\ln x$`, r`$\ln x-1$`, r`$\ln x+1$`, r`$\dfrac{1}{x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Dérivée de ln de 3x plus 1 en 0`, prompt: r`Soit $f$ définie sur $]-\dfrac13\,;\,+\infty[$ par $f(x)=\ln(3x+1)$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Dérivée de ln de 2x en 1`, prompt: r`Soit $f$ définie sur $]0\,;\,+\infty[$ par $f(x)=\ln(2x)$. Calculer $f'(1)$.`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Dérivée de ln de x plus 2`, prompt: r`Soit $f$ définie sur $]-2\,;\,+\infty[$ par $f(x)=\ln(x+2)$. Exprimer $f'(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "1/(x+2)", variable: "x" }, difficulty: 1 },
+    { title: r`Dérivée de e puissance x carré`, prompt: r`La dérivée sur $\mathbb{R}$ de $f(x)=\mathrm{e}^{x^2}$ est :`, type: "qcm", options: [r`$2x\mathrm{e}^{x^2}$`, r`$\mathrm{e}^{x^2}$`, r`$2x\mathrm{e}^{2x}$`, r`$x^2\mathrm{e}^{x^2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Dérivée de 2x plus 1 fois ln x en 1`, prompt: r`Soit $f$ définie sur $]0\,;\,+\infty[$ par $f(x)=(2x+1)\ln x$. Calculer $f'(1)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Dérivées usuelles de ln et exp`, prompt: r`Quelles affirmations sur les dérivées sont vraies ?`, type: "multi", options: [r`La dérivée de $\ln x$ sur $]0\,;\,+\infty[$ est $\dfrac{1}{x}$.`, r`La dérivée de $\mathrm{e}^{3x}$ sur $\mathbb{R}$ est $\mathrm{e}^{3x}$.`, r`La dérivée de $\ln(2x)$ sur $]0\,;\,+\infty[$ est $\dfrac{1}{x}$.`, r`La dérivée de $\mathrm{e}^{x^2}$ sur $\mathbb{R}$ est $2x\mathrm{e}^{x^2}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Minimum de e puissance 2x moins 2x`, prompt: r`Soit $f$ définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{2x}-2x$. En quelle valeur de $x$ la fonction $f$ atteint-elle son minimum ?`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 2 },
+    { title: r`Maximum de ln x sur x`, prompt: r`La fonction $f$ définie sur $]0\,;\,+\infty[$ par $f(x)=\dfrac{\ln x}{x}$ atteint son maximum en :`, type: "qcm", options: [r`$x=1$`, r`$x=\mathrm{e}$`, r`$x=\mathrm{e}^2$`, r`$x=\dfrac{1}{\mathrm{e}}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Maximum de ln x moins x`, prompt: r`Soit $f$ définie sur $]0\,;\,+\infty[$ par $f(x)=\ln x-x$. Calculer le maximum de $f$ sur $]0\,;\,+\infty[$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 3 },
+    { title: r`Propriétés de x moins ln x`, prompt: r`Soit $f$ définie sur $]0\,;\,+\infty[$ par $f(x)=x-\ln x$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f'(x)=\dfrac{x-1}{x}$ pour tout $x>0$.`, r`$f$ est décroissante sur $]0\,;\,1]$ et croissante sur $[1\,;\,+\infty[$.`, r`Le minimum de $f$ sur $]0\,;\,+\infty[$ est $0$.`, r`Pour tout $x>0$, $\ln x\le x-1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Dérivée de ln de x carré plus 1`, prompt: r`Soit $f$ définie sur $\mathbb{R}$ par $f(x)=\ln(x^2+1)$. Exprimer $f'(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2x/(x^2+1)", variable: "x" }, difficulty: 3 },
+    { title: r`Maximum de x e puissance moins x`, prompt: r`Soit $f$ définie sur $[0\,;\,+\infty[$ par $f(x)=x\mathrm{e}^{-x}$. La valeur maximale de $f$ sur $[0\,;\,+\infty[$ est :`, type: "qcm", options: [r`$\dfrac{1}{\mathrm{e}^2}$`, r`$1$`, r`$\mathrm{e}$`, r`$\dfrac{1}{\mathrm{e}}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Minimum de e puissance x moins 2x`, prompt: r`Soit $f$ définie sur $\mathbb{R}$ par $f(x)=\mathrm{e}^{x}-2x$. Calculer le minimum de $f$ sur $\mathbb{R}$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.614, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Propriétés de ln x sur x`, prompt: r`Soit $g$ définie sur $]0\,;\,+\infty[$ par $g(x)=\dfrac{\ln x}{x}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$g'(x)=\dfrac{1-\ln x}{x^2}$ pour tout $x>0$.`, r`$g$ est croissante sur $]0\,;\,+\infty[$.`, r`Le maximum de $g$ sur $]0\,;\,+\infty[$ est $\dfrac{1}{\mathrm{e}}$.`, r`$\lim_{x\to0^+}g(x)=0$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Dérivée de x ln x et minimum`, prompt: r`Soit $f$ définie sur $]0\,;\,+\infty[$ par $f(x)=x\ln x$. Exprimer $f'(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "ln(x)+1", variable: "x" }, difficulty: 4 },
+    { title: r`Nombre de solutions de ln x égale x moins 2`, prompt: r`L'équation $\ln x=x-2$ admet dans $]0\,;\,+\infty[$ :`, type: "qcm", options: [r`$0$ solution`, r`$1$ solution`, r`$2$ solutions`, r`$3$ solutions`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Maximum de x carré e puissance moins x`, prompt: r`Soit $f$ définie sur $[0\,;\,+\infty[$ par $f(x)=x^2\mathrm{e}^{-x}$. Calculer le maximum de $f$ sur $[0\,;\,+\infty[$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.541, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Limite de ln de e puissance x plus 1 moins x`, prompt: r`Soit $f$ définie sur $\mathbb{R}$ par $f(x)=\ln\left(\mathrm{e}^{x}+1\right)-x$. La limite $\lim_{x\to+\infty}f(x)$ est égale à :`, type: "qcm", options: [r`$0$`, r`$1$`, r`$+\infty$`, r`$-\infty$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Dérivée de ln de 1 plus e puissance moins x en 0`, prompt: r`Soit $f$ définie sur $\mathbb{R}$ par $f(x)=\ln\left(1+\mathrm{e}^{-x}\right)$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 6 },
+  ],
   "tle-logarithme-p10-s0": [
     { title: r`Définition intégrale de $\ln x$`, prompt: r`Pour $x>0$, quelle intégrale définit le logarithme népérien $\ln x$ ?`, type: "qcm", options: [r`$\displaystyle\int_0^x \frac{dt}{t}$`, r`$\displaystyle\int_1^x \frac{dt}{t}$`, r`$\displaystyle\int_1^x \frac{dt}{t^2}$`, r`$\displaystyle\int_0^x \frac{dt}{1+t}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Intégrale de $1/t$ sur $[1\,;\,e]$`, prompt: r`Calculer $\displaystyle\int_1^e \frac{dt}{t}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
@@ -1572,6 +1748,702 @@ On obtient $\ln\left(e^2\times e^3\right)=\ln(e^5)$. Or, pour tout réel $x$, $\
 Ainsi $\ln\left(e^2\times e^3\right)=5$. La valeur cherchée est $5$. On peut aussi écrire directement $e^2\times e^3=e^5$, puis appliquer $\ln(e^5)=5$.
 
 > **Conclusion.** La valeur cherchée est $\boxed{5}$.`,
+  ],
+  "tle-logarithme-reciproques-s0": [
+    r`**Étape 1 — Sens de la définition.**
+Dire que $f$ est une bijection de $I$ sur $J$ signifie que chaque élément $y$ de $J$ possède un et un seul antécédent $x$ dans $I$.
+**Étape 2 — Relier aux fonctions.**
+Cela équivaut à : pour tout $y\in J$, l'équation $f(x)=y$ admet exactement une solution $x\in I$. On peut alors définir la réciproque $f^{-1}$ qui, à $y$, associe cet unique $x$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition C est vraie pour toute fonction (chaque $x\in I$ a une image), mais ne garantit pas la bijectivité. La proposition B contredit l'unicité de l'antécédent. La parité n'a aucun rapport avec la bijectivité.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Tout réel $y$ de $J$ admet exactement un antécédent $x$ dans $I$ par $f$. ».`,
+    r`**Étape 1 — Traduire la question.**
+$f^{-1}(5)$ est l'unique réel $x$ tel que $f(x)=5$, c'est-à-dire $2x+3=5$.
+**Étape 2 — Résoudre.**
+On obtient $2x=5-3=2$, puis $x=1$. Ainsi $f^{-1}(5)=1$.
+**Étape 3 — Vérifier.**
+On a bien $f(1)=2\times1+3=5$ : l'image de $1$ par $f$ est $5$, donc l'image de $5$ par $f^{-1}$ est $1$.
+**Étape 4 — Interpréter géométriquement.**
+Le point $(5\,;\,1)$ appartient à la courbe de $f^{-1}$ car $(1\,;\,5)$ appartient à la courbe de $f$ ; les deux points sont symétriques par rapport à la droite d'équation $y=x$.
+
+> **Conclusion.** On obtient $f^{-1}(5)=\boxed{1}$.`,
+    r`**Étape 1 — Position du problème.**
+Soit $M\bigl(x\,;\,f(x)\bigr)$ un point de la courbe de $f$. Posons $y=f(x)$ ; alors $x=f^{-1}(y)$, donc le point $M'\bigl(y\,;\,x\bigr)$ appartient à la courbe de $f^{-1}$.
+**Étape 2 — Montrer la symétrie.**
+Le milieu de $MM'$ a pour coordonnées $\left(\dfrac{x+y}{2}\,;\,\dfrac{x+y}{2}\right)$, il est donc sur la droite d'équation $y=x$. De plus, le vecteur $\overrightarrow{MM'}$ de coordonnées $(y-x\,;\,x-y)$ est orthogonal au vecteur directeur $(1\,;\,1)$ de cette droite. Ainsi $M'$ est le symétrique de $M$ par rapport à la droite d'équation $y=x$.
+**Étape 3 — Conclure.**
+Les courbes de $f$ et de $f^{-1}$ se déduisent donc l'une de l'autre par cette symétrie.
+
+> **Conclusion.** L'axe de symétrie est la droite d'équation « y=x ».`,
+    r`**Étape 1 — Poser $y=f(x)$.**
+Soit $y=2x+3$. Pour trouver $f^{-1}(y)$, on exprime $x$ en fonction de $y$.
+**Étape 2 — Isoler $x$.**
+$2x=y-3$, donc $x=\dfrac{y-3}{2}$. Ainsi $f^{-1}(y)=\dfrac{y-3}{2}$ pour tout $y\in\mathbb{R}$.
+**Étape 3 — Changer de nom de variable.**
+En notant $x$ la variable, $f^{-1}(x)=\dfrac{x-3}{2}$.
+**Étape 4 — Vérifier.**
+$f^{-1}(f(x))=\dfrac{(2x+3)-3}{2}=\dfrac{2x}{2}=x$ : la relation de réciprocité est bien vérifiée.
+
+> **Conclusion.** On obtient $f^{-1}(x)=\boxed{(x-3)/2}$.`,
+    r`**Étape 1 — Étudier la fonction carré sur chaque intervalle proposé.**
+Sur $\mathbb{R}$, la fonction $x\mapsto x^2$ n'est pas injective : $f(-1)=f(1)=1$. Sur $[-1\,;\,1]$ et sur $]-1\,;\,1]$, elle n'est pas non plus injective : $f(-0{,}5)=f(0{,}5)=0{,}25$.
+**Étape 2 — Cas de $[0\,;\,+\infty[$.**
+Sur $[0\,;\,+\infty[$, la fonction $x\mapsto x^2$ est continue et strictement croissante : elle réalise donc une bijection de $[0\,;\,+\infty[$ sur son image $[0\,;\,+\infty[$.
+**Étape 3 — Conclure.**
+Sa réciproque est la fonction racine carrée : $f^{-1}(y)=\sqrt y$ pour $y\ge0$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $[0\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Traduire la question.**
+$f^{-1}(2)$ est l'unique réel $x$ tel que $f(x)=2$, c'est-à-dire $3x-4=2$.
+**Étape 2 — Résoudre l'équation.**
+On a $3x=2+4=6$, donc $x=2$. Ainsi $f^{-1}(2)=2$.
+**Étape 3 — Vérifier.**
+$f(2)=3\times2-4=2$ : l'image de $2$ par $f$ est bien $2$, donc $f^{-1}(2)=2$. Au passage, $2$ est le point fixe de cette fonction affine.
+**Étape 4 — Retrouver par la formule générale.**
+En posant $y=3x-4$, on obtient $x=\dfrac{y+4}{3}$, donc $f^{-1}(x)=\dfrac{x+4}{3}$ et $f^{-1}(2)=\dfrac{6}{3}=2$. Le point $(2\,;\,2)$ appartient à la courbe de $f^{-1}$ puisqu'il est son propre symétrique par rapport à la droite d'équation $y=x$.
+
+> **Conclusion.** On obtient $f^{-1}(2)=\boxed{2}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Par définition de la bijection réciproque, $f^{-1}(f(x))=x$ pour tout $x\in I$ et $f(f^{-1}(y))=y$ pour tout $y\in J$ : A et B sont vraies.
+**Étape 2 — Vérifier la proposition C.**
+La notation $f^{-1}$ désigne la réciproque pour la composition, et non l'inverse multiplicatif $\dfrac{1}{f}$. Par exemple, pour $f(x)=2x+3$, on a $f^{-1}(x)=\dfrac{x-3}{2}$, qui n'est pas $\dfrac{1}{2x+3}$. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+On a $y=f(x)\iff x=f^{-1}(y)$ : $f^{-1}$ est définie sur $J=f(I)$ et son image est $I$. La réciproque échange donc le domaine et l'image de $f$. D est vraie.
+**Étape 4 — Conclure.**
+Les trois propriétés A, B et D sont caractéristiques de la fonction réciproque.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Traduire la question.**
+$f^{-1}(9)$ est l'unique réel $x\ge0$ tel que $f(x)=9$, c'est-à-dire $x^2=9$.
+**Étape 2 — Résoudre dans le bon domaine.**
+Les solutions de $x^2=9$ sont $x=3$ et $x=-3$. Comme $f$ est définie sur $[0\,;\,+\infty[$, on ne retient que $x=3$.
+**Étape 3 — Vérifier.**
+$f(3)=3^2=9$, donc $f^{-1}(9)=3$. On a bien $f^{-1}(x)=\sqrt x$ pour tout $x\ge0$.
+
+> **Conclusion.** On obtient $f^{-1}(9)=\boxed{3}$, donc la réponse est « 3 ».`,
+    r`**Étape 1 — Poser l'équation.**
+Pour $y\ge-1$, $f^{-1}(y)$ est l'unique $x\ge0$ tel que $x^2-1=y$, soit $x^2=y+1$.
+**Étape 2 — Choisir la bonne racine.**
+Les solutions de $x^2=y+1$ sont $x=\sqrt{y+1}$ et $x=-\sqrt{y+1}$. Comme $x\ge0$, on retient $x=\sqrt{y+1}$.
+**Étape 3 — Changer de variable.**
+Ainsi $f^{-1}(y)=\sqrt{y+1}$ pour $y\ge-1$, ce qui s'écrit $f^{-1}(x)=\sqrt{x+1}$.
+**Étape 4 — Vérifier.**
+Pour $x=3$ : $f(3)=9-1=8$ et $f^{-1}(8)=\sqrt9=3$.
+
+> **Conclusion.** On obtient $f^{-1}(x)=\boxed{sqrt(x+1)}$.`,
+    r`**Étape 1 — Rappeler le résultat du cours.**
+Dans un repère orthonormé, si $M\bigl(x\,;\,f(x)\bigr)$ est un point de la courbe de $f$, alors $M'\bigl(f(x)\,;\,x\bigr)$ appartient à la courbe de $f^{-1}$.
+**Étape 2 — Identifier la transformation.**
+Le point $M'$ est le symétrique de $M$ par rapport à la droite d'équation $y=x$ : le milieu de $MM'$ est sur cette droite et le segment $[MM']$ lui est perpendiculaire. Les deux courbes sont donc symétriques par rapport à cette droite.
+**Étape 3 — Écarter les distracteurs.**
+La symétrie par rapport à l'axe des ordonnées correspondrait à $x\mapsto f(-x)$ ; la symétrie par rapport à l'origine à $x\mapsto -f(-x)$ ; les deux courbes ne sont confondues que dans des cas particuliers, par exemple $f(x)=\frac1x$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Elles sont symétriques par rapport à la droite d'équation $y=x$. ».`,
+    r`**Étape 1 — Vérifier la proposition A.**
+En posant $y=2x+3$, on obtient $x=\dfrac{y-3}{2}$. Donc $f^{-1}(x)=\dfrac{x-3}{2}$ : A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+$f^{-1}(5)=\dfrac{5-3}{2}=1$ : B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+Les courbes de $f$ et de $f^{-1}$ sont symétriques par rapport à la droite d'équation $y=x$ : C est vraie. En revanche, $f^{-1}$ est la réciproque pour la composition et non l'inverse multiplicatif : $f^{-1}(x)=\dfrac{x-3}{2}\ne\dfrac{1}{2x+3}$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Traduire la question.**
+$f^{-1}(-8)$ est l'unique réel $x$ tel que $f(x)=-8$, c'est-à-dire $x^3=-8$.
+**Étape 2 — Résoudre.**
+Le réel $-2$ vérifie $(-2)^3=-8$. Comme la fonction cube est strictement croissante sur $\mathbb{R}$, c'est l'unique solution.
+**Étape 3 — Vérifier.**
+On a $f(-2)=-8$, donc $f^{-1}(-8)=-2$. Plus généralement, $f^{-1}(x)=\sqrt[3]{x}$ pour tout réel $x$.
+
+> **Conclusion.** On obtient $f^{-1}(-8)=\boxed{-2}$.`,
+    r`**Étape 1 — Mettre le trinôme sous forme canonique.**
+$x^2-4x+3=(x-2)^2-4+3=(x-2)^2-1$.
+**Étape 2 — Déterminer l'image et le bon signe.**
+Pour $x\in[2\,;\,+\infty[$, on a $x-2\ge0$, donc $f(x)=(x-2)^2-1\ge-1$, et $f$ est strictement croissante : son image est $[-1\,;\,+\infty[$. Pour $y\ge-1$, l'équation $y=(x-2)^2-1$ équivaut à $(x-2)^2=y+1$, soit $x-2=\sqrt{y+1}$ car $x-2\ge0$.
+**Étape 3 — Conclure et écarter les distracteurs.**
+Ainsi $f^{-1}(y)=2+\sqrt{y+1}$. La proposition A correspond à la mauvaise branche, B confond réciproque et inverse, D est une erreur d'algèbre.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f^{-1}(y)=2+\sqrt{y+1}$ ».`,
+    r`**Étape 1 — Utiliser la forme canonique.**
+On a $f(x)=(x-2)^2-1$. Pour résoudre $f(x)=5$ avec $x\ge2$ : $(x-2)^2=6$.
+**Étape 2 — Isoler $x$.**
+Comme $x-2\ge0$, on obtient $x-2=\sqrt6$, donc $x=2+\sqrt6$.
+**Étape 3 — Arrondir.**
+$\sqrt6\approx2{,}449\,489\,7$, donc $f^{-1}(5)=2+\sqrt6\approx4{,}449\,489\,7$. L'arrondi à $10^{-3}$ près est $4{,}449$.
+**Étape 4 — Vérifier.**
+On a $f(2+\sqrt6)=(2+\sqrt6)^2-4(2+\sqrt6)+3=4+4\sqrt6+6-8-4\sqrt6+3=5$ : l'image de $2+\sqrt6$ par $f$ vaut bien $5$.
+
+> **Conclusion.** On obtient $f^{-1}(5)\approx\boxed{4.449}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Si $f$ est continue et strictement croissante sur $I$, alors sa réciproque $f^{-1}$ est continue sur $J=f(I)$ et strictement croissante sur $J$ : A et B sont vraies.
+**Étape 2 — Vérifier la proposition C.**
+Dans un repère orthonormé, les courbes de $f$ et de $f^{-1}$ sont symétriques par rapport à la droite d'équation $y=x$ : C est vraie.
+**Étape 3 — Écarter la proposition D.**
+La notation $f^{-1}$ désigne la réciproque pour la composition et non l'inverse multiplicatif $\dfrac{1}{f}$. De plus, $f$ peut s'annuler sur $I$, auquel cas $\dfrac{1}{f}$ n'est même pas définie sur $J$. D est donc fausse.
+**Étape 4 — Justifier le sens de variation.**
+Si $f$ est strictement croissante et $y_1<y_2$ dans $J$, avec $x_1=f^{-1}(y_1)$ et $x_2=f^{-1}(y_2)$, on ne peut pas avoir $x_1\ge x_2$ car alors $y_1=f(x_1)\ge f(x_2)=y_2$ ; donc $x_1<x_2$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Forme canonique et domaine.**
+$f(x)=x^2-4x+3=(x-2)^2-1$. Sur $[2\,;\,+\infty[$, $f$ est continue et strictement croissante, de minimum $f(2)=-1$, donc elle est bijective de $[2\,;\,+\infty[$ sur $[-1\,;\,+\infty[$.
+**Étape 2 — Exprimer la réciproque.**
+Pour $y\ge-1$ : $y=(x-2)^2-1 \iff (x-2)^2=y+1$. Comme $x\ge2$, on a $x-2\ge0$, d'où $x-2=\sqrt{y+1}$ et $x=2+\sqrt{y+1}$.
+**Étape 3 — Changer de variable.**
+Ainsi $f^{-1}(x)=2+\sqrt{x+1}$ pour $x\ge-1$.
+**Étape 4 — Vérifier.**
+$f(6)=36-24+3=15$ et $f^{-1}(15)=2+\sqrt{16}=6$ : la réciprocité fonctionne.
+
+> **Conclusion.** On obtient $f^{-1}(x)=\boxed{2+sqrt(x+1)}$.`,
+    r`**Étape 1 — Lien entre les courbes.**
+La courbe de $f^{-1}$ s'obtient en échangeant les coordonnées des points de la courbe de $f$ : si $y=f(x)$, alors le point $(y\,;\,x)$ appartient à la courbe de $f^{-1}$, donc $f^{-1}(y)=x$.
+**Étape 2 — Calculer avec $x=0$.**
+On a $f(0)=0^3+0+1=1$, donc $f^{-1}(1)=0$. La courbe de $f^{-1}$ passe donc par le point de coordonnées $(1\,;\,0)$.
+**Étape 3 — Écarter les distracteurs.**
+$(0\,;\,1)$ est un point de la courbe de $f$, pas de $f^{-1}$. De plus $f(1)=3$, donc $(1\,;\,3)$ est aussi sur la courbe de $f$ et $f^{-1}(3)=1$. Enfin $f(0)=1\ne0$, donc $(0\,;\,0)$ n'est sur aucune des deux courbes.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(1\,;\,0)$ ».`,
+    r`**Étape 1 — Traduire la question.**
+$f^{-1}(3)$ est l'unique réel $x$ tel que $f(x)=3$, c'est-à-dire $x^3+x+1=3$, soit $x^3+x-2=0$.
+**Étape 2 — Factoriser.**
+On remarque que $x=1$ est solution : $1^3+1-2=0$. On factorise alors $x^3+x-2=(x-1)(x^2+x+2)$.
+**Étape 3 — Étudier le facteur du second degré.**
+Le discriminant de $x^2+x+2$ vaut $\Delta=1^2-4\times1\times2=-7<0$ : ce facteur ne s'annule jamais. L'unique solution est donc $x=1$.
+**Étape 4 — Vérifier.**
+$f(1)=1+1+1=3$, donc $f^{-1}(3)=1$.
+
+> **Conclusion.** On obtient $f^{-1}(3)=\boxed{1}$.`,
+    r`**Étape 1 — Étudier $f$ sur son domaine.**
+On a $f(x)=x^2-2x=(x-1)^2-1$. Sur $[1\,;\,+\infty[$, la fonction est continue et strictement croissante (dérivée $2x-2>0$ pour $x>1$). Son minimum est $f(1)=-1$ et $\lim_{x\to+\infty}f(x)=+\infty$, donc $f$ est une bijection de $[1\,;\,+\infty[$ sur $[-1\,;\,+\infty[$.
+**Étape 2 — Calculer la réciproque.**
+Pour $y\ge-1$ : $(x-1)^2-1=y \iff (x-1)^2=y+1$. Comme $x\ge1$, $x-1\ge0$, donc $x-1=\sqrt{y+1}$ et $x=1+\sqrt{y+1}$.
+**Étape 3 — Écarter les distracteurs.**
+L'image est $[-1\,;\,+\infty[$ et non $\mathbb{R}$ (B fausse) ; on prend la racine positive $+\sqrt{y+1}$ et non $-\sqrt{y+1}$ (C fausse) ; $0\notin[1\,;\,+\infty[$, donc l'argument $f(0)=f(2)$ de D ne s'applique pas.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f$ est une bijection de $[1\,;\,+\infty[$ sur $[-1\,;\,+\infty[$ et $f^{-1}(y)=1+\sqrt{y+1}$. ».`,
+    r`**Étape 1 — Utiliser la réciproque.**
+On a vu que $f$ est une bijection de $[1\,;\,+\infty[$ sur $[-1\,;\,+\infty[$ de réciproque $f^{-1}(y)=1+\sqrt{y+1}$. L'équation $f(x)=8$ équivaut donc à $x=f^{-1}(8)=1+\sqrt{8+1}$.
+**Étape 2 — Calculer.**
+$1+\sqrt9=1+3=4$. La solution est $x=4$.
+**Étape 3 — Vérifier par le calcul direct.**
+$f(4)=4^2-2\times4=16-8=8$. L'autre solution de $x^2-2x=8$, à savoir $x=-2$, n'appartient pas à $[1\,;\,+\infty[$.
+
+> **Conclusion.** La solution est $x=\boxed{4}$.`,
+  ],
+  "tle-logarithme-reciproques-s1": [
+    r`**Étape 1 — Rôle de chaque hypothèse.**
+La continuité de $f$ sur l'intervalle $I$ permet d'appliquer le théorème des valeurs intermédiaires : toute valeur comprise entre $f(a)$ et $f(b)$ possède au moins un antécédent dans $[a\,;\,b]$. C'est l'existence.
+**Étape 2 — Rôle de la stricte monotonie.**
+La stricte monotonie de $f$ assure que deux réels distincts ont des images distinctes : l'antécédent, s'il existe, est unique.
+**Étape 3 — Écarter les distracteurs.**
+La continuité seule ne suffit pas : une fonction constante est continue et non bijective. La stricte monotonie seule ne suffit pas : $x\mapsto x+\mathbf{1}_{[0\,;\,+\infty[}(x)$ est strictement croissante sur $\mathbb{R}$ mais discontinue, donc pas bijective sur son image. La parité n'a aucun rapport avec la bijectivité.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est continue et strictement monotone sur $I$. ».`,
+    r`**Étape 1 — Se placer dans le bon cadre.**
+Soit $f$ continue et strictement croissante sur $I$, et $f^{-1}$ sa réciproque définie sur $J=f(I)$. Montrons que $f^{-1}$ est strictement croissante sur $J$.
+**Étape 2 — Raisonner par l'absurde.**
+Soient $y_1<y_2$ deux réels de $J$, et $x_1=f^{-1}(y_1)$, $x_2=f^{-1}(y_2)$. On a $f(x_1)=y_1$ et $f(x_2)=y_2$. Si l'on avait $x_1\ge x_2$, la stricte croissance de $f$ donnerait $f(x_1)\ge f(x_2)$, c'est-à-dire $y_1\ge y_2$, contrairement à l'hypothèse.
+**Étape 3 — Conclure.**
+Ainsi $x_1<x_2$, c'est-à-dire $f^{-1}(y_1)<f^{-1}(y_2)$ : la réciproque est strictement croissante, donc conserve le sens de variation de $f$.
+
+> **Conclusion.** La réponse est « oui » : $f$ et $f^{-1}$ ont le même sens de variation.`,
+    r`**Étape 1 — Traduire la question.**
+$f^{-1}(25)$ est l'unique réel $x$ de $[0\,;\,+\infty[$ tel que $f(x)=25$, c'est-à-dire $x^2=25$.
+**Étape 2 — Résoudre dans le domaine de $f$.**
+Les solutions de $x^2=25$ sont $x=5$ et $x=-5$. Comme $f$ est définie sur $[0\,;\,+\infty[$, seul $x=5$ convient.
+**Étape 3 — Vérifier.**
+$f(5)=5^2=25$, donc $f^{-1}(25)=5$. On rappelle que sur $[0\,;\,+\infty[$, la réciproque de la fonction carré est la fonction racine carrée : $f^{-1}(y)=\sqrt{y}$.
+
+> **Conclusion.** On obtient $f^{-1}(25)=\boxed{5}$.`,
+    r`**Étape 1 — Poser $y=f(x)$.**
+Pour $y\in\mathbb{R}$, on cherche $x$ tel que $2x-1=y$.
+**Étape 2 — Isoler $x$.**
+On a $2x=y+1$, donc $x=\dfrac{y+1}{2}$. Ainsi $f^{-1}(y)=\dfrac{y+1}{2}$ pour tout $y\in\mathbb{R}$.
+**Étape 3 — Changer de nom de variable.**
+En notant $x$ la variable, $f^{-1}(x)=\dfrac{x+1}{2}$.
+**Étape 4 — Vérifier.**
+$f^{-1}(f(x))=\dfrac{(2x-1)+1}{2}=\dfrac{2x}{2}=x$ : la réciprocité est bien vérifiée pour tout réel $x$.
+
+> **Conclusion.** On obtient $f^{-1}(x)=\boxed{(x+1)/2}$.`,
+    r`**Étape 1 — Vérifier la continuité.**
+La fonction carré $x\mapsto x^2$ est une fonction polynôme : elle est continue sur $\mathbb{R}$, donc sur $[-1\,;\,1]$. La proposition A est donc fausse.
+**Étape 2 — Chercher un contre-exemple à l'injectivité.**
+Sur $[-1\,;\,1]$, on a $-\dfrac12$ et $\dfrac12$ qui appartiennent à l'intervalle, et $f\left(-\dfrac12\right)=f\left(\dfrac12\right)=\dfrac14$. Deux réels distincts ont la même image : $f$ n'est pas injective, donc pas bijective.
+**Étape 3 — Interpréter.**
+Graphiquement, la parabole monte puis descend : la fonction n'est pas monotone sur $[-1\,;\,1]$, ce qui empêche la bijectivité. Les propositions B et C sont sans rapport avec la question (la parité n'est pas une obstruction, et l'image de $[-1\,;\,1]$ est bien l'intervalle $[0\,;\,1]$).
+
+> **Conclusion.** La bonne réponse est la proposition D : « Elle n'est pas strictement monotone sur $[-1\,;\,1]$ : $f(-1/2)=f(1/2)=1/4$. ».`,
+    r`**Étape 1 — Traduire la question.**
+$f^{-1}\left(\dfrac14\right)$ est l'unique réel $x>0$ tel que $\dfrac1x=\dfrac14$.
+**Étape 2 — Résoudre.**
+L'équation $\dfrac1x=\dfrac14$ donne $x=4$ (produit en croix : $x=4\times1$). Comme $4\in]0\,;\,+\infty[$, cette valeur convient.
+**Étape 3 — Vérifier.**
+$f(4)=\dfrac14$, donc $f^{-1}\left(\dfrac14\right)=4$. Remarquons que la fonction inverse est sa propre réciproque : $f^{-1}(y)=\dfrac1y$ pour tout $y>0$.
+
+> **Conclusion.** On obtient $f^{-1}\left(\dfrac14\right)=\boxed{4}$.`,
+    r`**Étape 1 — Hypothèses du théorème de bijection.**
+$f$ est continue et strictement décroissante sur l'intervalle $I$ : elle réalise donc une bijection de $I$ sur $J=f(I)$. La proposition A est vraie.
+**Étape 2 — Sens de variation de la réciproque.**
+La réciproque d'une fonction continue et strictement monotone a le même sens de variation que cette fonction : $f^{-1}$ est donc strictement décroissante sur $J$. B est vraie, D est fausse.
+**Étape 3 — Continuité de la réciproque.**
+Le théorème de bijection précise que $f^{-1}$ est continue sur $J$ : C est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Traduire la question.**
+$f^{-1}(27)$ est l'unique réel $x$ tel que $f(x)=27$, c'est-à-dire $x^3=27$.
+**Étape 2 — Résoudre.**
+Le réel $3$ vérifie $3^3=27$. Comme la fonction cube est continue et strictement croissante sur $\mathbb{R}$, elle est bijective et c'est l'unique solution.
+**Étape 3 — Vérifier.**
+On a $f(3)=27$, donc $f^{-1}(27)=3$. Plus généralement, la réciproque de la fonction cube sur $\mathbb{R}$ est la fonction racine cubique : $f^{-1}(x)=\sqrt[3]{x}$.
+
+> **Conclusion.** On obtient $f^{-1}(27)=\boxed{3}$, donc la réponse est « 3 ».`,
+    r`**Étape 1 — Appliquer le théorème de bijection.**
+$f$ est continue et strictement décroissante sur l'intervalle $I$ : elle réalise une bijection de $I$ sur $J=f(I)$, et sa réciproque $f^{-1}$ est continue sur $J$.
+**Étape 2 — Déterminer le sens de variation.**
+Soient $y_1<y_2$ dans $J$, avec $x_1=f^{-1}(y_1)$ et $x_2=f^{-1}(y_2)$. Comme $f$ est strictement décroissante et $f(x_1)=y_1<y_2=f(x_2)$, on a nécessairement $x_1>x_2$. Ainsi $y_1<y_2$ entraîne $f^{-1}(y_1)>f^{-1}(y_2)$ : la réciproque est strictement décroissante.
+**Étape 3 — Écarter les distracteurs.**
+La réciproque conserve le sens de variation de $f$ : elle est décroissante (B est fausse). Elle est toujours continue sur $J$ (C est fausse) et une fonction strictement décroissante est bien bijective sur son image (D est fausse).
+
+> **Conclusion.** La bonne réponse est la proposition A : « Elle est continue et strictement décroissante sur $J=f(I)$. ».`,
+    r`**Étape 1 — Traduire la question.**
+$f^{-1}(1)$ est l'unique réel $x$ tel que $f(x)=1$, c'est-à-dire $-2x+5=1$.
+**Étape 2 — Résoudre.**
+On obtient $-2x=1-5=-4$, donc $x=2$. Ainsi $f^{-1}(1)=2$.
+**Étape 3 — Vérifier.**
+$f(2)=-2\times2+5=-4+5=1$ : l'image de $2$ par $f$ est bien $1$, donc $f^{-1}(1)=2$.
+**Étape 4 — Retrouver la formule générale.**
+En posant $y=-2x+5$, on obtient $x=\dfrac{5-y}{2}$, donc $f^{-1}(x)=\dfrac{5-x}{2}$ et $f^{-1}(1)=\dfrac{4}{2}=2$. La fonction $f$ étant strictement décroissante, sa réciproque l'est aussi.
+
+> **Conclusion.** On obtient $f^{-1}(1)=\boxed{2}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Si $f$ est continue et strictement monotone sur l'intervalle $I$, l'image $f(I)$ est un intervalle : c'est le théorème des valeurs intermédiaires appliqué aux bornes de $I$. A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+La stricte monotonie garantit que deux réels distincts ont des images distinctes : tout $y\in f(I)$ possède donc au plus un antécédent, et comme il en possède au moins un par définition de l'image, il en possède exactement un. L'existence pour toute valeur comprise entre les valeurs aux bornes est le rôle de la continuité (théorème des valeurs intermédiaires). B et C sont vraies.
+**Étape 3 — Vérifier la proposition D.**
+La réciproque d'une fonction continue strictement monotone a le même sens de variation que cette fonction : elle est donc strictement décroissante, pas croissante. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Déterminer l'ensemble de définition de la réciproque.**
+La fonction racine carrée $f(x)=\sqrt{x}$ est continue et strictement croissante sur $[0\,;\,+\infty[$ ; son image est $[0\,;\,+\infty[$. Elle réalise donc une bijection de $[0\,;\,+\infty[$ sur $[0\,;\,+\infty[$.
+**Étape 2 — Exprimer la réciproque.**
+Pour $y\ge0$, $f^{-1}(y)$ est l'unique $x\ge0$ tel que $\sqrt{x}=y$, c'est-à-dire $x=y^2$. Ainsi $f^{-1}(y)=y^2$ pour $y\ge0$.
+**Étape 3 — Changer de nom de variable.**
+En notant $x$ la variable, $f^{-1}(x)=x^2$ pour $x\in[0\,;\,+\infty[$.
+**Étape 4 — Vérifier.**
+$f^{-1}(f(x))=(\sqrt{x})^2=x$ pour tout $x\ge0$, et $f(f^{-1}(y))=\sqrt{y^2}=y$ pour tout $y\ge0$ car $y^2\ge0$ et $\sqrt{y^2}=|y|=y$.
+
+> **Conclusion.** On obtient $f^{-1}(x)=\boxed{x^2}$.`,
+    r`**Étape 1 — Mettre $f$ sous forme canonique.**
+Pour tout $x\ge0$, $f(x)=x^2+2x=(x+1)^2-1$. La fonction $x\mapsto(x+1)^2-1$ est continue et strictement croissante sur $[0\,;\,+\infty[$, avec $f(0)=0$ et $\lim_{x\to+\infty}f(x)=+\infty$ : elle réalise une bijection de $[0\,;\,+\infty[$ sur $[0\,;\,+\infty[$.
+**Étape 2 — Inverser la relation.**
+Pour $y\ge0$, on résout $(x+1)^2-1=y$, soit $(x+1)^2=y+1$. Comme $x\ge0$, on a $x+1\ge1>0$, donc $x+1=\sqrt{y+1}$ et $x=\sqrt{y+1}-1$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B utilise la mauvaise racine ($x+1=-\sqrt{y+1}$ donnerait $x\le-1$, hors de $[0\,;\,+\infty[$). La proposition C oublie le terme $+2x$ et D confond réciproque et inverse multiplicatif.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f^{-1}(y)=\sqrt{y+1}-1$ ».`,
+    r`**Étape 1 — Justifier l'existence.**
+La fonction $f(x)=x^3+x$ est une fonction polynôme, donc continue sur $\mathbb{R}$. Sa dérivée $f'(x)=3x^2+1$ est strictement positive pour tout réel $x$ : $f$ est strictement croissante sur $\mathbb{R}$. Elle réalise donc une bijection de $\mathbb{R}$ sur $\mathbb{R}$.
+**Étape 2 — Chercher un antécédent simple de $10$.**
+On remarque que $f(2)=2^3+2=8+2=10$.
+**Étape 3 — Conclure par l'unicité.**
+La bijectivité assure l'unicité de l'antécédent : $f^{-1}(10)=2$. Aucune autre valeur ne peut convenir, puisque $f$ est strictement croissante.
+
+> **Conclusion.** On obtient $f^{-1}(10)=\boxed{2}$.`,
+    r`**Étape 1 — Forme canonique et bijectivité.**
+$f(x)=x^2+2x=(x+1)^2-1$. Sur $[0\,;\,+\infty[$, $f$ est continue et strictement croissante (dérivée $2x+2>0$), avec $f(0)=0$ et $\lim_{x\to+\infty}f(x)=+\infty$ : c'est une bijection sur $[0\,;\,+\infty[$.
+**Étape 2 — Exprimer la réciproque.**
+Soit $y\ge0$. L'équation $f(x)=y$ s'écrit $(x+1)^2=y+1$. Comme $x\ge0$, $x+1$ est strictement positif, donc $x+1=\sqrt{y+1}$ et $x=\sqrt{y+1}-1$.
+**Étape 3 — Changer de variable.**
+Ainsi $f^{-1}(x)=\sqrt{x+1}-1$ pour tout $x\ge0$.
+**Étape 4 — Vérifier.**
+Pour $x=3$ : $f(3)=9+6=15$ et $f^{-1}(15)=\sqrt{16}-1=4-1=3$. On a bien $f^{-1}(f(x))=x$.
+
+> **Conclusion.** On obtient $f^{-1}(x)=\boxed{sqrt(x+1)-1}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Soient $a<b$ dans $I$ et $k$ compris entre $f(a)$ et $f(b)$. Comme $f$ est continue, le théorème des valeurs intermédiaires assure l'existence d'une solution à $f(x)=k$ dans $[a\,;\,b]$. Comme $f$ est strictement croissante, deux réels distincts ont des images distinctes : cette solution est unique. A est vraie.
+**Étape 2 — Vérifier les propositions B et D.**
+La réciproque d'une fonction continue strictement croissante est continue et strictement croissante sur $J=f(I)$ : B est vraie. Dans un repère orthonormé, les courbes de $f$ et de $f^{-1}$ sont symétriques par rapport à la droite d'équation $y=x$ : D est vraie.
+**Étape 3 — Vérifier la proposition C.**
+La relation $f^{-1}(f(x))=x$ vaut pour $x\in I$, pas pour $x\in J$ : pour $x\in J$, c'est $f(f^{-1}(x))=x$ qui est vraie. C est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Mettre le trinôme sous forme canonique.**
+$f(x)=x^2-2x+3=(x-1)^2+2$. Sur $[1\,;\,+\infty[$, la fonction est continue et strictement croissante (dérivée $2x-2\ge0$, nulle seulement en $1$). Son minimum est $f(1)=2$ et $\lim_{x\to+\infty}f(x)=+\infty$ : $f$ réalise donc une bijection de $[1\,;\,+\infty[$ sur $[2\,;\,+\infty[$.
+**Étape 2 — Inverser la relation.**
+Pour $y\ge2$ : $(x-1)^2+2=y$, soit $(x-1)^2=y-2$. Comme $x\ge1$, on a $x-1\ge0$, donc $x-1=\sqrt{y-2}$ et $x=1+\sqrt{y-2}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A correspond à la mauvaise racine ($x\le1$), hors du domaine. La proposition C est une erreur de décalage. Pour la proposition D, $\sqrt{y+2}-1$ ne vérifie pas la relation $f\bigl(f^{-1}(y)\bigr)=y$ : par exemple pour $y=2$, elle donne $x=1$ et $f(1)=2$ fonctionne, mais pour $y=7$ elle donne $x=2$ et $f(2)=3\ne7$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f^{-1}(y)=1+\sqrt{y-2}$ ».`,
+    r`**Étape 1 — Reconnaître une identité remarquable.**
+$f(x)=x^3-3x^2+3x$ s'écrit $(x-1)^3+1$. En effet, $(x-1)^3=x^3-3x^2+3x-1$, donc en ajoutant $1$ on retrouve $f(x)$.
+**Étape 2 — Résoudre l'équation.**
+$f^{-1}(9)$ est l'unique réel $x$ tel que $(x-1)^3+1=9$, soit $(x-1)^3=8$. Le seul réel dont le cube vaut $8$ est $2$, donc $x-1=2$ et $x=3$.
+**Étape 3 — Vérifier.**
+$f(3)=27-27+9=9$. On a bien $f(3)=9$, donc $f^{-1}(9)=3$. La fonction $x\mapsto(x-1)^3+1$ est une bijection de $\mathbb{R}$ sur $\mathbb{R}$ car $x\mapsto x^3$ l'est.
+
+> **Conclusion.** On obtient $f^{-1}(9)=\boxed{3}$.`,
+    r`**Étape 1 — Justifier la bijectivité.**
+La fonction $f(x)=x+\sqrt{x}$ est la somme de la fonction $x\mapsto x$ et de la fonction racine carrée, toutes deux continues et strictement croissantes sur $[0\,;\,+\infty[$ : $f$ est donc continue et strictement croissante sur $[0\,;\,+\infty[$. Comme $f(0)=0$ et $\lim_{x\to+\infty}f(x)=+\infty$, elle réalise une bijection de $[0\,;\,+\infty[$ sur $[0\,;\,+\infty[$.
+**Étape 2 — Résoudre $f(x)=6$.**
+L'équation s'écrit $x+\sqrt{x}=6$. Posons $t=\sqrt{x}$, de sorte que $t\ge0$ et $x=t^2$ : on obtient $t^2+t-6=0$. Le discriminant vaut $\Delta=1+24=25$, d'où $t=\dfrac{-1+5}{2}=2$ ou $t=\dfrac{-1-5}{2}=-3$. Comme $t\ge0$, seul $t=2$ convient, donc $x=t^2=4$.
+**Étape 3 — Écarter les distracteurs.**
+$f(2)=2+\sqrt2\approx3{,}41\ne6$ ; $f(6)=6+\sqrt6\approx8{,}45\ne6$ ; $f(9)=9+3=12\ne6$. Seul $x=4$ convient, et l'unicité vient de la stricte croissance.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x=4$ ».`,
+    r`**Étape 1 — Justifier la bijectivité.**
+$f(x)=x+\sqrt{x}$ est continue et strictement croissante sur $[0\,;\,+\infty[$ comme somme de deux fonctions qui le sont. Avec $f(0)=0$ et $\lim_{x\to+\infty}f(x)=+\infty$, elle réalise une bijection de $[0\,;\,+\infty[$ sur $[0\,;\,+\infty[$.
+**Étape 2 — Résoudre $f(x)=12$.**
+On pose $t=\sqrt{x}\ge0$, donc $x=t^2$. L'équation devient $t^2+t-12=0$. Son discriminant est $\Delta=1+48=49$, d'où $t=\dfrac{-1+7}{2}=3$ ou $t=\dfrac{-1-7}{2}=-4$. On rejette $t=-4<0$, donc $t=3$ et $x=9$.
+**Étape 3 — Vérifier.**
+$f(9)=9+\sqrt9=9+3=12$. L'unique antécédent de $12$ par $f$ est donc $9$.
+**Étape 4 — Contrôle de cohérence.**
+La fonction $f$ étant strictement croissante, l'équation $f(x)=12$ admet bien une unique solution, et la positivité de $t=\sqrt{x}$ a permis d'éliminer la racine parasite.
+
+> **Conclusion.** On obtient $f^{-1}(12)=\boxed{9}$.`,
+  ],
+  "tle-logarithme-reciproques-s2": [
+    r`**Étape 1 — Rappeler la définition de $\ln$.**
+La fonction $\ln$ est la fonction réciproque de la fonction exponentielle. Cela signifie que pour tout réel $x$ et tout réel $y>0$ :
+$$y=\mathrm{e}^x \iff x=\ln y.$$
+**Étape 2 — Appliquer la relation.**
+En posant $y=\mathrm{e}^x$, qui est bien strictement positif, on obtient $x=\ln(\mathrm{e}^x)$. Ainsi, pour tout réel $x$, $\ln(\mathrm{e}^x)=x$.
+**Étape 3 — Écarter les distracteurs.**
+$\mathrm{e}^x$ est l'image de $x$ par la fonction exponentielle, pas son logarithme. $\dfrac{1}{\mathrm{e}^x}$ est l'inverse de $\mathrm{e}^x$, et $x\mathrm{e}$ est un simple produit sans rapport avec la réciprocité.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x$ ».`,
+    r`**Étape 1 — Identifier la forme.**
+On doit calculer $\ln(\mathrm{e}^5)$, qui est de la forme $\ln(\mathrm{e}^x)$ avec $x=5$.
+**Étape 2 — Appliquer la réciprocité.**
+Pour tout réel $x$, $\ln(\mathrm{e}^x)=x$, car $\ln$ est la fonction réciproque de l'exponentielle. Ici, $5$ est un réel, donc $\ln(\mathrm{e}^5)=5$.
+**Étape 3 — Contrôle de cohérence.**
+Comme $\mathrm{e}^5>1$, on doit avoir $\ln(\mathrm{e}^5)>0$ : c'est bien le cas puisque $5>0$. De plus, $\mathrm{e}^{\ln(\mathrm{e}^5)}=\mathrm{e}^5$ confirme la relation.
+
+> **Conclusion.** On obtient $\ln(\mathrm{e}^5)=\boxed{5}$.`,
+    r`**Étape 1 — Identifier la forme.**
+L'expression $\mathrm{e}^{\ln 3}$ est de la forme $\mathrm{e}^{\ln y}$ avec $y=3$.
+**Étape 2 — Appliquer la réciprocité.**
+Pour tout réel $y>0$, $\mathrm{e}^{\ln y}=y$. Ici $3>0$, donc $\mathrm{e}^{\ln 3}=3$.
+**Étape 3 — Interpréter.**
+On peut aussi dire que $\ln 3$ est l'unique réel $t$ tel que $\mathrm{e}^t=3$ ; en élevant $\mathrm{e}$ à cette puissance, on retrouve $3$. Le résultat est donc « 3 ».
+
+> **Conclusion.** On obtient $\mathrm{e}^{\ln 3}=\boxed{3}$, donc la réponse est « 3 ».`,
+    r`**Étape 1 — Utiliser la réciprocité.**
+Pour tout réel $x$, $\ln(\mathrm{e}^{x})=x$ : il suffit d'appliquer cette relation à l'exposant $3x+1$.
+**Étape 2 — Rédiger le calcul.**
+Comme $3x+1$ est un réel pour tout $x\in\mathbb{R}$, on a $\ln(\mathrm{e}^{3x+1})=3x+1$.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=1$, on obtient $\ln(\mathrm{e}^4)=4$ et $3\times1+1=4$ : les deux membres coïncident. Pour $x=0$, $\ln(\mathrm{e})=1$ et $3\times0+1=1$.
+
+> **Conclusion.** On obtient $\ln(\mathrm{e}^{3x+1})=\boxed{3x+1}$.`,
+    r`**Étape 1 — Utiliser la stricte croissance de $\ln$.**
+La fonction $\ln$ est strictement croissante sur $]0\,;\,+\infty[$ et l'on sait que $\ln 1=0$ (car $\mathrm{e}^0=1$).
+**Étape 2 — Comparer les arguments.**
+Si $0<x<1$, alors, en appliquant la stricte croissance de $\ln$ à l'inégalité $x<1$ (les deux membres étant strictement positifs), on obtient $\ln x<\ln 1=0$.
+**Étape 3 — Écarter les distracteurs.**
+On a donc $\ln x<0$, ce qui élimine les propositions A ($\ln x>0$, vraie pour $x>1$) et C ($\ln x=0$, vraie seulement pour $x=1$). Le signe est bien déterminé par la position de $x$ par rapport à $1$, donc D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\ln x<0$ ».`,
+    r`**Étape 1 — Traduire l'équation.**
+L'équation $\mathrm{e}^x=7$ est de la forme $\mathrm{e}^x=y$ avec $y=7>0$. Par définition de la fonction logarithme népérien, elle équivaut à $x=\ln 7$.
+**Étape 2 — Encadrer $\ln 7$.**
+On sait que $\mathrm{e}^1\approx2{,}718$ et $\mathrm{e}^2\approx7{,}389$. Comme $2{,}718<7<7{,}389$ et que $\ln$ est strictement croissante, on a $1<\ln 7<2$.
+**Étape 3 — Donner la valeur arrondie.**
+À la calculatrice, $\ln 7\approx1{,}945\,910\,1$. Le chiffre des millièmes est $5$ et le suivant est $9$, donc l'arrondi à $10^{-3}$ près est $1{,}946$.
+
+> **Conclusion.** On obtient $x=\ln 7\approx\boxed{1.946}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Par définition de la fonction réciproque, $\ln(\mathrm{e}^x)=x$ pour tout réel $x\in\mathbb{R}$ : A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+De même, $\mathrm{e}^{\ln y}=y$ pour tout réel $y>0$, qui est le domaine de définition de $\ln$ : B est vraie.
+**Étape 3 — Vérifier la proposition C.**
+L'expression $\mathrm{e}^{\ln x}$ n'a de sens que pour $x>0$ : elle n'est pas définie pour $x\le0$ (par exemple $x=-1$). L'égalité annoncée « pour tout $x\in\mathbb{R}$ » est donc fausse. C est fausse.
+**Étape 4 — Vérifier la proposition D.**
+$\ln 1=0$ car $\mathrm{e}^0=1$, et $\ln \mathrm{e}=1$ car $\mathrm{e}^1=\mathrm{e}$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Identifier la forme.**
+L'expression $\ln(\mathrm{e}^{-4})$ est de la forme $\ln(\mathrm{e}^x)$ avec $x=-4$.
+**Étape 2 — Appliquer la réciprocité.**
+Pour tout réel $x$, $\ln(\mathrm{e}^x)=x$. En particulier, pour $x=-4$, on obtient $\ln(\mathrm{e}^{-4})=-4$.
+**Étape 3 — Interpréter.**
+Le nombre $-4$ est bien l'exposant qu'il faut donner à $\mathrm{e}$ pour obtenir $\mathrm{e}^{-4}$ : le logarithme népérien redonne cet exposant. Comme $\mathrm{e}^{-4}<1$, le résultat négatif est cohérent.
+
+> **Conclusion.** On obtient $\ln(\mathrm{e}^{-4})=\boxed{-4}$, donc la réponse est « -4 ».`,
+    r`**Étape 1 — Écrire $3$ comme une exponentielle.**
+Comme $\mathrm{e}^{\ln 3}=3$, l'inéquation $\mathrm{e}^x>3$ s'écrit $\mathrm{e}^x>\mathrm{e}^{\ln 3}$.
+**Étape 2 — Utiliser la stricte croissance de l'exponentielle.**
+La fonction exponentielle est strictement croissante sur $\mathbb{R}$ : pour tous réels $a$ et $b$, $\mathrm{e}^a>\mathrm{e}^b \iff a>b$. On obtient donc $x>\ln 3$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A ($x<3$) confond l'exposant avec la valeur de la puissance ; B donnerait $\mathrm{e}^x<\mathrm{e}^{\ln 3}=3$, c'est-à-dire l'inégalité contraire ; D ($x>\mathrm{e}^3$) compare $x$ à $3$ élevé à la puissance $\mathrm{e}$, ce qui n'a pas de sens ici. L'ensemble des solutions est $]\ln 3\,;\,+\infty[$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x>\ln 3$ ».`,
+    r`**Étape 1 — Traduire l'équation.**
+L'équation $\ln x=-2$ équivaut, par définition de la fonction réciproque, à $x=\mathrm{e}^{-2}$, qui est bien un réel strictement positif.
+**Étape 2 — Simplifier la valeur exacte.**
+$\mathrm{e}^{-2}=\dfrac{1}{\mathrm{e}^2}$. Comme $\mathrm{e}^2\approx7{,}389$, on a $\mathrm{e}^{-2}\approx0{,}135\,335$.
+**Étape 3 — Arrondir.**
+Le chiffre des dix-millièmes est $3$ (précédé de $0{,}135\,3$...) ; plus précisément $\mathrm{e}^{-2}\approx0{,}135\,335\,28$, donc l'arrondi à $10^{-4}$ près est $0{,}135\,3$.
+**Étape 4 — Vérifier.**
+$\ln(0{,}135\,3)\approx-2{,}000$ : la solution appartient bien au domaine $]0\,;\,+\infty[$ et vérifie l'équation.
+
+> **Conclusion.** On obtient $x=\mathrm{e}^{-2}\approx\boxed{0.1353}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+La fonction $\ln$ est strictement croissante sur $]0\,;\,+\infty[$ : pour $a>0$ et $b>0$, $\ln a=\ln b \iff a=b$, et $\ln a<\ln b \iff a<b$. A et B sont vraies.
+**Étape 2 — Vérifier la proposition C.**
+Si $a>0$ et $b>0$, on ne peut pas avoir $a=-b$ (cela imposerait $a+b=0$, impossible avec des réels strictement positifs). De plus $\ln a=\ln b$ équivaut à $a=b$. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Comme $\ln 1=0$ et que $\ln$ est strictement croissante, $\ln x>0=\ln 1 \iff x>1$ pour $x>0$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Simplifier le premier terme.**
+Pour tout réel $x$, $\ln(\mathrm{e}^x)=x$ d'après la réciprocité de $\ln$ et de la fonction exponentielle.
+**Étape 2 — Simplifier le second terme.**
+Pour $x>0$, on a $x^2>0$, donc $\mathrm{e}^{\ln(x^2)}=x^2$ : c'est la seconde relation de réciprocité $\mathrm{e}^{\ln y}=y$ appliquée à $y=x^2$.
+**Étape 3 — Additionner.**
+L'expression vaut donc $x+x^2$ pour tout $x>0$. On ne peut pas simplifier davantage : il s'agit d'une somme de deux termes qui ne se combinent pas.
+**Étape 4 — Vérifier sur un exemple.**
+Pour $x=2$ : $\ln(\mathrm{e}^2)+\mathrm{e}^{\ln 4}=2+4=6$ et $x+x^2=2+4=6$.
+
+> **Conclusion.** On obtient $\ln(\mathrm{e}^{x})+\mathrm{e}^{\ln(x^2)}=\boxed{x+x^2}$.`,
+    r`**Étape 1 — Poser le domaine.**
+L'expression $\ln x$ n'est définie que pour $x>0$ : on élimine immédiatement $]-\infty\,;\,1]$ et $[0\,;\,1]$ qui contiennent des réels négatifs ou $0$.
+**Étape 2 — Résoudre sur $]0\,;\,+\infty[$.**
+Comme $\ln 1=0$, l'inéquation s'écrit $\ln x\le\ln 1$. La fonction $\ln$ étant strictement croissante sur $]0\,;\,+\infty[$, cela équivaut à $x\le1$.
+**Étape 3 — Conclure sur l'intervalle.**
+En combinant avec la condition $x>0$, l'ensemble des solutions est $]0\,;\,1]$. L'intervalle $]0\,;\,1[$ oublie la solution $x=1$ (pour laquelle $\ln 1=0\le0$).
+
+> **Conclusion.** La bonne réponse est la proposition D : « $]0\,;\,1]$ ».`,
+    r`**Étape 1 — Isoler l'exponentielle.**
+L'équation $\mathrm{e}^{2x-1}=5$ équivaut, puisque $5>0$, à $2x-1=\ln 5$ (on applique $\ln$ aux deux membres, ou on utilise la réciprocité).
+**Étape 2 — Résoudre en $x$.**
+On obtient $2x=1+\ln 5$, puis $x=\dfrac{1+\ln 5}{2}$.
+**Étape 3 — Calculer la valeur arrondie.**
+$\ln 5\approx1{,}609\,437\,9$, donc $x\approx\dfrac{2{,}609\,437\,9}{2}\approx1{,}304\,719$. L'arrondi à $10^{-3}$ près est $1{,}305$.
+**Étape 4 — Vérifier.**
+$2\times1{,}305-1=1{,}61$ et $\mathrm{e}^{1{,}61}\approx5{,}00$ : la solution est cohérente.
+
+> **Conclusion.** On obtient $x=\dfrac{1+\ln 5}{2}\approx\boxed{1.305}$.`,
+    r`**Étape 1 — Justifier le domaine.**
+Pour $x\ne-1$, on a $x+1\ne0$, donc $(x+1)^2>0$ : l'expression $\ln\left((x+1)^2\right)$ est bien définie.
+**Étape 2 — Appliquer la seconde relation de réciprocité.**
+Pour tout réel $y>0$, $\mathrm{e}^{\ln y}=y$. En prenant $y=(x+1)^2>0$, on obtient $\mathrm{e}^{\ln\left((x+1)^2\right)}=(x+1)^2$.
+**Étape 3 — Interpréter.**
+On peut aussi remarquer que $\ln\left((x+1)^2\right)=2\ln|x+1|$ pour $x\ne-1$, puis que $\mathrm{e}^{2\ln|x+1|}=\left(\mathrm{e}^{\ln|x+1|}\right)^2=(x+1)^2$. L'expression simplifiée est donc un carré toujours strictement positif sur son domaine.
+**Étape 4 — Vérifier sur un exemple.**
+Pour $x=2$ : $\mathrm{e}^{\ln 9}=9$ et $(x+1)^2=9$.
+
+> **Conclusion.** On obtient $\mathrm{e}^{\ln\left((x+1)^2\right)}=\boxed{(x+1)^2}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$\ln$ et $\exp$ sont réciproques l'une de l'autre : $\ln(\mathrm{e}^x)=x$ pour tout réel $x$. A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Le logarithme $\ln x$ n'existe que pour $x>0$ : l'expression $\mathrm{e}^{\ln x}$ n'est donc définie que sur $]0\,;\,+\infty[$, et sur ce domaine elle vaut $x$. B est fausse (elle est annoncée pour tout réel $x$), C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La fonction $\ln$ est strictement croissante sur $]0\,;\,+\infty[$ : si $0<a<b$, alors $\ln a<\ln b$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Identifier la courbe symétrique.**
+La fonction exponentielle réalise une bijection de $\mathbb{R}$ sur $]0\,;\,+\infty[$ ; sa fonction réciproque est la fonction logarithme népérien. Dans un repère orthonormé, les courbes de deux fonctions réciproques sont symétriques par rapport à la droite d'équation $y=x$.
+**Étape 2 — Vérifier par les coordonnées.**
+Si $M\bigl(x\,;\,\mathrm{e}^x\bigr)$ est un point de la courbe de l'exponentielle, alors le point $M'\bigl(\mathrm{e}^x\,;\,x\bigr)$ est son symétrique par rapport à la droite d'équation $y=x$. Or, en posant $y=\mathrm{e}^x>0$, on a $x=\ln y$ : le point $M'$ appartient donc à la courbe de la fonction $x\mapsto \ln x$.
+**Étape 3 — Écarter les distracteurs.**
+$x\mapsto -\mathrm{e}^x$ donne la symétrie par rapport à l'axe des abscisses ; $x\mapsto \mathrm{e}^{-x}$ celle par rapport à l'axe des ordonnées ; $x\mapsto x\mathrm{e}^x$ n'a aucun rapport avec la réciproque. Confondre la réciproque avec l'inverse multiplicatif $\mathrm{e}^{-x}$ est l'erreur classique à éviter.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x\mapsto \ln x$ ».`,
+    r`**Étape 1 — Traduire l'équation.**
+L'équation $\ln(x-1)=2$ équivaut, puisque $2$ est un réel, à $x-1=\mathrm{e}^2$.
+**Étape 2 — Résoudre.**
+On obtient $x=\mathrm{e}^2+1$. Vérifions le domaine : $\mathrm{e}^2+1>1$, donc $x-1=\mathrm{e}^2>0$ et l'expression $\ln(x-1)$ a bien un sens.
+**Étape 3 — Arrondir.**
+$\mathrm{e}^2\approx7{,}389\,056$, donc $x\approx8{,}389\,056$. L'arrondi à $10^{-2}$ près est $8{,}39$.
+**Étape 4 — Vérifier.**
+$\ln(8{,}39-1)=\ln(7{,}39)\approx2{,}000\,1$ : la solution est cohérente.
+
+> **Conclusion.** On obtient $x=\mathrm{e}^2+1\approx\boxed{8.39}$.`,
+    r`**Étape 1 — Montrer que $\ln x<x$ pour tout $x>0$.**
+Posons $h(x)=x-\ln x$, dérivable sur $]0\,;\,+\infty[$, avec $h'(x)=1-\dfrac1x=\dfrac{x-1}{x}$. La dérivée est négative sur $]0\,;\,1[$, positive sur $]1\,;\,+\infty[$ : $h$ atteint son minimum en $1$, avec $h(1)=1>0$. Donc $x-\ln x>0$, soit $\ln x<x$.
+**Étape 2 — Montrer que $x<\mathrm{e}^x$ pour tout $x>0$.**
+Posons $j(x)=\mathrm{e}^x-x$, dérivable sur $\mathbb{R}$, avec $j'(x)=\mathrm{e}^x-1$. La dérivée est négative sur $]-\infty\,;\,0[$, positive sur $]0\,;\,+\infty[$ : $j$ atteint son minimum en $0$, avec $j(0)=1>0$. Donc $\mathrm{e}^x>x$.
+**Étape 3 — Conclure et écarter les distracteurs.**
+En combinant les deux inégalités strictes, on obtient $\ln x<x<\mathrm{e}^x$ pour tout $x>0$. Les autres propositions contredisent l'une des deux inégalités (par exemple, pour $x=1$, $\ln 1=0<1<\mathrm{e}\approx2{,}72$).
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\ln x<x<\mathrm{e}^x$ ».`,
+    r`**Étape 1 — Poser $X=\mathrm{e}^x$.**
+L'équation $\mathrm{e}^{2x}-3\mathrm{e}^x+2=0$ s'écrit $\left(\mathrm{e}^x\right)^2-3\mathrm{e}^x+2=0$. En posant $X=\mathrm{e}^x$, avec $X>0$, on obtient $X^2-3X+2=0$.
+**Étape 2 — Résoudre en $X$.**
+Le discriminant vaut $\Delta=9-8=1$, donc $X=\dfrac{3-1}{2}=1$ ou $X=\dfrac{3+1}{2}=2$. Ces deux valeurs sont strictement positives : elles sont admissibles.
+**Étape 3 — Revenir à $x$.**
+$\mathrm{e}^x=1 \iff x=0$, et $\mathrm{e}^x=2 \iff x=\ln 2$. Les deux solutions sont donc $0$ et $\ln 2$. Leur somme vaut $\ln 2\approx0{,}693\,147$.
+**Étape 4 — Arrondir et vérifier.**
+L'arrondi à $10^{-3}$ près est $0{,}693$. On vérifie que $\mathrm{e}^0=1$ et $\mathrm{e}^{\ln 2}=2$ annulent bien $X^2-3X+2$ : $1-3+2=0$ et $4-6+2=0$.
+
+> **Conclusion.** La somme des solutions vaut $\ln 2\approx\boxed{0.693}$.`,
+  ],
+  "tle-logarithme-reciproques-s3": [
+    r`**Étape 1 — Revenir à l'exponentielle.**
+Soient $a>0$ et $b>0$. Posons $x=\ln a$ et $y=\ln b$, de sorte que $a=\mathrm{e}^x$ et $b=\mathrm{e}^y$ (relation $\mathrm{e}^{\ln a}=a$).
+**Étape 2 — Utiliser la propriété de l'exponentielle.**
+On a $ab=\mathrm{e}^x\times\mathrm{e}^y=\mathrm{e}^{x+y}$. En appliquant $\ln$ aux deux membres, on obtient $\ln(ab)=x+y$, car $\ln(\mathrm{e}^{x+y})=x+y$.
+**Étape 3 — Conclure.**
+Ainsi $\ln(ab)=\ln a+\ln b$ : le logarithme transforme un produit en somme. Les propositions B, C et D sont trois erreurs classiques : $\ln a\times\ln b$ n'a rien à voir avec une somme, $\ln a-\ln b$ correspond au quotient, et $\ln(a+b)$ ne se simplifie pas.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\ln a+\ln b$ ».`,
+    r`**Étape 1 — Regrouper les deux logarithmes.**
+Pour $a>0$ et $b>0$, la propriété fondamentale $\ln(ab)=\ln a+\ln b$ permet d'écrire $\ln 4+\ln 5=\ln(4\times5)$.
+**Étape 2 — Calculer le produit.**
+$4\times5=20$, donc $\ln 4+\ln 5=\ln 20$.
+**Étape 3 — Identifier $N$.**
+Par identification avec $\ln N$, on obtient $N=20$. On peut contrôler à la calculatrice : $\ln 4+\ln 5\approx1{,}386+1{,}609=2{,}996$ et $\ln 20\approx2{,}996$.
+
+> **Conclusion.** On obtient $N=\boxed{20}$.`,
+    r`**Étape 1 — Utiliser la règle du quotient.**
+Pour $a>0$ et $b>0$, $\ln a-\ln b=\ln\left(\dfrac{a}{b}\right)$. Ici, $\ln 8-\ln 2=\ln\left(\dfrac{8}{2}\right)$.
+**Étape 2 — Calculer le quotient.**
+$\dfrac{8}{2}=4$, donc $\ln 8-\ln 2=\ln 4$.
+**Étape 3 — Identifier $k$.**
+Par identification avec $\ln k$, on obtient $k=4$. Vérification numérique : $\ln 8-\ln 2\approx2{,}079-0{,}693=1{,}386$ et $\ln 4\approx1{,}386$.
+
+> **Conclusion.** On obtient $k=\boxed{4}$, donc la réponse est « 4 ».`,
+    r`**Étape 1 — Identifier la règle à utiliser.**
+Pour tout réel $a>0$ et tout entier relatif $n$, $\ln(a^n)=n\ln a$. Ici $a=x>0$ et $n=3$.
+**Étape 2 — Appliquer la règle.**
+On obtient $\ln(x^3)=3\ln x$.
+**Étape 3 — Vérifier la cohérence.**
+Le domaine est bien respecté : $x>0$ assure que $x^3>0$ et que $\ln x$ existe. Sur un exemple, pour $x=2$ : $\ln 8\approx2{,}079$ et $3\ln 2\approx3\times0{,}693=2{,}079$.
+
+> **Conclusion.** On obtient $\ln(x^3)=\boxed{3\ln x}$, soit $\text{3*ln(x)}$.`,
+    r`**Étape 1 — Revenir à l'exponentielle.**
+Soient $a>0$ et $b>0$, et posons $x=\ln a$, $y=\ln b$, de sorte que $a=\mathrm{e}^x$ et $b=\mathrm{e}^y$.
+**Étape 2 — Calculer le quotient.**
+On a $\dfrac{a}{b}=\dfrac{\mathrm{e}^x}{\mathrm{e}^y}=\mathrm{e}^{x-y}$. En appliquant $\ln$ aux deux membres, on obtient $\ln\left(\dfrac{a}{b}\right)=x-y=\ln a-\ln b$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A confond logarithme d'un quotient et quotient de logarithmes ; B correspond au produit ; D donne l'ordre inverse (c'est $\ln(b/a)$). Le logarithme transforme bien un quotient en différence.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\ln a-\ln b$ ».`,
+    r`**Étape 1 — Regrouper les logarithmes.**
+On utilise $\ln a+\ln b-\ln c=\ln\left(\dfrac{ab}{c}\right)$ pour $a,b,c>0$. Ici, $\ln 2+\ln 9-\ln 3=\ln\left(\dfrac{2\times9}{3}\right)$.
+**Étape 2 — Calculer.**
+$\dfrac{2\times9}{3}=\dfrac{18}{3}=6$, donc $\ln 2+\ln 9-\ln 3=\ln 6$.
+**Étape 3 — Identifier $N$.**
+On obtient $N=6$. Contrôle numérique : $\ln 2+\ln 9-\ln 3\approx0{,}693+2{,}197-1{,}099=1{,}791$ et $\ln 6\approx1{,}792$.
+
+> **Conclusion.** On obtient $N=\boxed{6}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour $x>0$, $\sqrt{x}=x^{1/2}$, donc $\ln\sqrt{x}=\ln\left(x^{1/2}\right)=\dfrac12\ln x$ : A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+$\dfrac{1}{x}=x^{-1}$, donc $\ln\left(\dfrac{1}{x}\right)=-\ln x$ : B est vraie. De même $\ln(x^3)=3\ln x$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Pour $x=1$, $\ln(x+1)=\ln 2\approx0{,}693$ alors que $\ln x+1=0+1=1$ : les deux membres diffèrent. Plus généralement $\ln(x+1)$ ne se simplifie pas, et $\ln x+1=\ln x+\ln \mathrm{e}=\ln(\mathrm{e}x)\ne\ln(x+1)$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Faire apparaître des produits.**
+On sait que $2\ln 3=\ln(3^2)=\ln 9$ (règle $\ln(a^n)=n\ln a$). Ainsi $\ln 2+2\ln 3=\ln 2+\ln 9$.
+**Étape 2 — Regrouper.**
+La règle du produit donne $\ln 2+\ln 9=\ln(2\times9)=\ln 18$.
+**Étape 3 — Identifier $N$ et vérifier.**
+Par identification, $N=18$. Contrôle numérique : $\ln 2+2\ln 3\approx0{,}693+2{,}197=2{,}890$ et $\ln 18\approx2{,}890$.
+
+> **Conclusion.** On obtient $N=\boxed{18}$, donc la réponse est « 18 ».`,
+    r`**Étape 1 — Transformer les puissances.**
+On a $2\ln 3=\ln(3^2)=\ln 9$. L'expression devient $A=\ln 4+\ln 9-\ln 6$.
+**Étape 2 — Regrouper les sommes.**
+$\ln 4+\ln 9=\ln(4\times9)=\ln 36$, donc $A=\ln 36-\ln 6$.
+**Étape 3 — Utiliser la règle du quotient.**
+$A=\ln\left(\dfrac{36}{6}\right)=\ln 6$. Contrôle numérique : $\ln 4+2\ln 3-\ln 6\approx1{,}386+2{,}197-1{,}792=1{,}791\approx\ln 6$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\ln 6$ ».`,
+    r`**Étape 1 — Regrouper le membre de droite.**
+$\ln 3+\ln 5=\ln(3\times5)=\ln 15$. L'équation s'écrit donc $\ln x=\ln 15$.
+**Étape 2 — Utiliser l'injectivité de $\ln$.**
+La fonction $\ln$ est strictement croissante sur $]0\,;\,+\infty[$, donc $\ln x=\ln 15 \iff x=15$. La valeur $15$ appartient bien au domaine $]0\,;\,+\infty[$.
+**Étape 3 — Vérifier.**
+$\ln 15\approx2{,}708$ et $\ln 3+\ln 5\approx1{,}099+1{,}609=2{,}708$ : l'égalité est bien vérifiée.
+
+> **Conclusion.** On obtient $x=\boxed{15}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour $a>0$ et $b>0$, $\ln(ab)=\ln a+\ln b$ et $\ln\left(\dfrac{a}{b}\right)=\ln a-\ln b$ : A et B sont vraies.
+**Étape 2 — Vérifier la proposition C.**
+Prenons $a=b=1$ : $\ln(a+b)=\ln 2\approx0{,}693$, tandis que $\ln a+\ln b=0+0=0$. Les deux membres diffèrent : C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Pour $a>0$ et $n\in\mathbb{Z}$, $a^n=\left(\mathrm{e}^{\ln a}\right)^n=\mathrm{e}^{n\ln a}$, donc $\ln(a^n)=n\ln a$ : D est vraie même pour $n$ négatif (par exemple $n=-1$ redonne $\ln(1/a)=-\ln a$).
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Transformer chaque terme.**
+Pour $x>0$, $\ln\left(\dfrac{1}{x}\right)=-\ln x$ (car $\dfrac{1}{x}=x^{-1}$) et $2\ln x=\ln(x^2)$.
+**Étape 2 — Simplifier.**
+L'expression vaut $-\ln x+2\ln x=\ln x$.
+**Étape 3 — Vérifier par un autre chemin.**
+On peut aussi écrire $\ln\left(\dfrac{1}{x}\right)+2\ln x=\ln\left(\dfrac{1}{x}\right)+\ln(x^2)=\ln\left(\dfrac{x^2}{x}\right)=\ln x$ pour $x>0$. Sur un exemple, $x=5$ : $\ln(0{,}2)+2\ln5\approx-1{,}609+3{,}219=1{,}609=\ln 5$.
+
+> **Conclusion.** On obtient $\ln\left(\dfrac{1}{x}\right)+2\ln x=\boxed{\ln x}$, soit $\text{ln(x)}$.`,
+    r`**Étape 1 — Décomposer le produit.**
+Pour $a>0$ et $b>0$, on a $a>0$ donc $a^2>0$, et la règle du produit donne $\ln(a^2b)=\ln(a^2)+\ln b$.
+**Étape 2 — Transformer la puissance.**
+$\ln(a^2)=2\ln a$, donc $\ln(a^2b)=2\ln a+\ln b$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B remplace $2\ln a$ par $\ln^2 a$, ce qui n'a pas le même sens ($\ln^2 a=(\ln a)^2$). La proposition C transforme la somme en produit. La proposition D est fausse car $\ln(2a)=\ln 2+\ln a$ et non $2\ln a$ : il n'y a aucune raison de sortir le $2$ de l'argument.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2\ln a+\ln b$ ».`,
+    r`**Étape 1 — Déterminer le domaine.**
+$f$ est définie sur $]1\,;\,+\infty[$ : les deux logarithmes $\ln x$ et $\ln(x-1)$ exigent $x>0$ et $x-1>0$, soit $x>1$.
+**Étape 2 — Regrouper et résoudre.**
+Pour $x>1$, l'équation équivaut à $\ln\bigl(x(x-1)\bigr)=\ln 6$, puis, par stricte croissance de $\ln$, à $x(x-1)=6$, c'est-à-dire $x^2-x-6=0$. Le discriminant vaut $\Delta=1+24=25$, d'où $x=\dfrac{1+5}{2}=3$ ou $x=\dfrac{1-5}{2}=-2$.
+**Étape 3 — Vérifier le domaine.**
+$-2$ n'appartient pas à $]1\,;\,+\infty[$ ; $3$ y appartient. Vérification : $\ln 3+\ln 2=\ln 6$.
+
+> **Conclusion.** On obtient $x=\boxed{3}$.`,
+    r`**Étape 1 — Regrouper les logarithmes en exposant.**
+Pour tout réel $x$, $x^2+1>0$ et $2>0$, donc $\ln(x^2+1)+\ln 2=\ln\bigl(2(x^2+1)\bigr)$.
+**Étape 2 — Utiliser la réciprocité.**
+L'expression s'écrit $\mathrm{e}^{\ln\left(2(x^2+1)\right)}$. Pour tout $y>0$, $\mathrm{e}^{\ln y}=y$ ; avec $y=2(x^2+1)>0$, on obtient $2(x^2+1)$.
+**Étape 3 — Développer.**
+$2(x^2+1)=2x^2+2$ pour tout réel $x$. Sur un exemple, $x=1$ : $\mathrm{e}^{\ln 2+\ln 2}=\mathrm{e}^{\ln 4}=4$ et $2\times1^2+2=4$.
+
+> **Conclusion.** On obtient $\mathrm{e}^{\ln(x^2+1)+\ln 2}=\boxed{2x^2+2}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour $x>0$, $x^2>0$ et $\ln(x^2)=2\ln x$. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Pour $x<0$, l'expression $\ln x$ n'existe pas, alors que $\ln(x^2)$ est bien définie (car $x^2>0$). Par exemple pour $x=-2$ : $\ln(x^2)=\ln 4=2\ln 2$, tandis que $2\ln(-2)$ n'a pas de sens. L'égalité correcte sur $\mathbb{R}^*$ est $\ln(x^2)=2\ln|x|$. B est fausse.
+**Étape 3 — Vérifier les propositions C et D.**
+$\ln(ab)=\ln a+\ln b$ pour $a,b>0$ : C est vraie. Et $\ln(a^2b)=\ln(a^2)+\ln b$ par la règle du produit, les deux facteurs $a^2$ et $b$ étant strictement positifs : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Déterminer le domaine de l'équation.**
+Il faut $2x-1>0$ et $x>0$, c'est-à-dire $x>\dfrac12$. L'équation n'a de sens que sur $]\dfrac12\,;\,+\infty[$.
+**Étape 2 — Regrouper et résoudre.**
+Sur ce domaine, l'équation équivaut à $\ln\bigl((2x-1)x\bigr)=\ln 6$, puis, par stricte croissance de $\ln$, à $x(2x-1)=6$, soit $2x^2-x-6=0$. Le discriminant vaut $\Delta=1+48=49$, d'où $x=\dfrac{1+7}{4}=2$ ou $x=\dfrac{1-7}{4}=-\dfrac32$.
+**Étape 3 — Vérifier le domaine.**
+$x=-\dfrac32$ n'appartient pas à $]\dfrac12\,;\,+\infty[$ : on l'élimine. $x=2$ convient : $\ln(3)+\ln 2=\ln 6$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x=2$ ».`,
+    r`**Étape 1 — Déterminer le domaine.**
+Il faut $x>0$ et $x-3>0$, soit $x>3$. On travaille donc sur $]3\,;\,+\infty[$.
+**Étape 2 — Résoudre.**
+Pour $x>3$, l'équation équivaut à $\ln\bigl(x(x-3)\bigr)=\ln 10$, puis à $x(x-3)=10$, soit $x^2-3x-10=0$. Le discriminant vaut $\Delta=9+40=49$, d'où $x=\dfrac{3+7}{2}=5$ ou $x=\dfrac{3-7}{2}=-2$.
+**Étape 3 — Vérifier le domaine.**
+$-2<3$ est éliminé ; $5>3$ convient. Contrôle : $\ln 5+\ln 2=\ln 10$.
+**Étape 4 — Conclure.**
+L'équation admet une unique solution dans $]3\,;\,+\infty[$ : $x=5$.
+
+> **Conclusion.** On obtient $x=\boxed{5}$.`,
+    r`**Étape 1 — Regrouper les logarithmes.**
+Pour tout $x>0$, $2x>0$ et $x>0$, donc la règle du quotient s'applique :
+$$f(x)=\ln(2x)-\ln x=\ln\left(\frac{2x}{x}\right)=\ln 2.$$
+**Étape 2 — Interpréter le résultat.**
+Pour toute valeur de $x>0$, $f(x)$ vaut la constante $\ln 2\approx0{,}693$. La fonction $f$ est donc constante sur $]0\,;\,+\infty[$.
+**Étape 3 — Écarter les distracteurs.**
+$f(x)=2$ confond $\ln 2$ avec $2$ ; $f(x)=0$ supposerait $2x=x$, impossible pour $x>0$ ; la proposition D propose un quotient de logarithmes, qui n'est pas une règle de calcul de $\ln$. Sur un exemple, $x=1$ : $f(1)=\ln 2-\ln 1=\ln 2$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f(x)=\ln 2$ ».`,
+    r`**Étape 1 — Déterminer le domaine.**
+Il faut $x^2-1>0$ et $x-1>0$. Pour $x>1$, on a $x-1>0$ et $x^2-1=(x-1)(x+1)>0$ : l'équation est bien définie sur $]1\,;\,+\infty[$.
+**Étape 2 — Simplifier par la règle du quotient.**
+Pour $x>1$, $\ln(x^2-1)-\ln(x-1)=\ln\left(\dfrac{x^2-1}{x-1}\right)=\ln\left(\dfrac{(x-1)(x+1)}{x-1}\right)=\ln(x+1)$.
+**Étape 3 — Résoudre.**
+L'équation devient $\ln(x+1)=\ln 5$, donc $x+1=5$ et $x=4$. Cette valeur appartient bien à $]1\,;\,+\infty[$.
+**Étape 4 — Vérifier.**
+$\ln(15)-\ln(3)=\ln 5$ : la solution est correcte.
+
+> **Conclusion.** On obtient $x=\boxed{4}$.`,
   ],
   "tle-logarithme-p1-s0": [
     r`**Étape 1 — Rappeler la définition du logarithme népérien.**
@@ -11023,6 +11895,689 @@ Les affirmations vraies sont A, B et C.
 **Étape 3 — Conclure.** L'inverse d'une quantité qui tend vers $+\infty$ tend vers $0$. Donc $h(x)\to 0$ quand $x\to+\infty$, ce qui correspond à la proposition D.
 
 > **Conclusion.** La bonne réponse est la proposition D : « $0$ ».`,
+  ],
+  "tle-logarithme-methodes-s0": [
+    r`**Étape 1 — Utiliser la puissance d'une exponentielle.**
+Pour tous réels $x$ et tout entier $n$, $\left(\mathrm{e}^x\right)^n=\mathrm{e}^{nx}$. En particulier $\mathrm{e}^{2\ln 3}=\left(\mathrm{e}^{\ln 3}\right)^2$.
+**Étape 2 — Appliquer la réciprocité.**
+Pour tout $y>0$, $\mathrm{e}^{\ln y}=y$. Avec $y=3$, on obtient $\mathrm{e}^{\ln 3}=3$, donc $\mathrm{e}^{2\ln 3}=3^2=9$.
+**Étape 3 — Écarter les distracteurs.**
+$6=2\times3$ serait le résultat de $2\times\mathrm{e}^{\ln 3}$, ce qui n'est pas la même opération. $\ln 9$ est le logarithme de $9$, pas $9$ lui-même. $2\mathrm{e}^3$ mélange le facteur $2$ et l'exponentielle de $3$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $9$ ».`,
+    r`**Étape 1 — Séparer la différence en exposant.**
+Pour tous réels $u$ et $v$, $\mathrm{e}^{u-v}=\dfrac{\mathrm{e}^u}{\mathrm{e}^v}$. Ici, $\mathrm{e}^{\ln 5-\ln 2}=\dfrac{\mathrm{e}^{\ln 5}}{\mathrm{e}^{\ln 2}}$.
+**Étape 2 — Appliquer la réciprocité.**
+Pour $y>0$, $\mathrm{e}^{\ln y}=y$, donc $\mathrm{e}^{\ln 5}=5$ et $\mathrm{e}^{\ln 2}=2$. Ainsi l'expression vaut $\dfrac{5}{2}=2{,}5$.
+**Étape 3 — Interpréter.**
+On pouvait aussi regrouper l'exposant : $\ln 5-\ln 2=\ln\left(\dfrac{5}{2}\right)$, puis $\mathrm{e}^{\ln(5/2)}=\dfrac{5}{2}$. Les deux méthodes donnent le même résultat.
+
+> **Conclusion.** On obtient $\mathrm{e}^{\ln 5-\ln 2}=\boxed{2.5}$.`,
+    r`**Étape 1 — Identifier la forme.**
+L'expression $\mathrm{e}^{\ln 7}$ est de la forme $\mathrm{e}^{\ln y}$ avec $y=7$.
+**Étape 2 — Appliquer la réciprocité.**
+Pour tout réel $y>0$, $\mathrm{e}^{\ln y}=y$. Comme $7>0$, on obtient $\mathrm{e}^{\ln 7}=7$.
+**Étape 3 — Vérifier.**
+Cela signifie que $\ln 7$ est l'exposant qu'il faut donner à $\mathrm{e}$ pour retrouver $7$ : c'est exactement la définition du logarithme népérien.
+
+> **Conclusion.** On obtient $\mathrm{e}^{\ln 7}=\boxed{7}$, donc la réponse est « 7 ».`,
+    r`**Étape 1 — Identifier la forme.**
+L'expression $\ln(\mathrm{e}^{2x-3})$ est de la forme $\ln(\mathrm{e}^u)$ avec $u=2x-3$.
+**Étape 2 — Appliquer la réciprocité.**
+Pour tout réel $u$, $\ln(\mathrm{e}^u)=u$ : il n'y a aucune condition à imposer puisque $\mathrm{e}^u>0$ pour tout $u$. Ainsi, pour tout $x\in\mathbb{R}$, $\ln(\mathrm{e}^{2x-3})=2x-3$.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=2$ : $\ln(\mathrm{e}^{1})=1$ et $2\times2-3=1$. Pour $x=0$ : $\ln(\mathrm{e}^{-3})=-3$ et $2\times0-3=-3$.
+
+> **Conclusion.** On obtient $\ln(\mathrm{e}^{2x-3})=\boxed{2x-3}$.`,
+    r`**Étape 1 — Transformer les puissances.**
+Pour $a>0$, $\ln(a^n)=n\ln a$. Donc $2\ln 2=\ln(2^2)=\ln 4$.
+**Étape 2 — Regrouper les logarithmes.**
+L'expression devient $\ln 5+\ln 4-\ln 4=\ln 5$. En effet, $\ln 4-\ln 4=0$.
+**Étape 3 — Écarter les distracteurs.**
+On pourrait aussi écrire $\ln 5+\ln 4=\ln 20$, puis $\ln 20-\ln 4=\ln\left(\dfrac{20}{4}\right)=\ln 5$. Les propositions A, B et D correspondent à des erreurs de regroupement (par exemple $\ln 5-\ln 4$ est $\ln(5/4)$, pas $\ln 1$).
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\ln 5$ ».`,
+    r`**Étape 1 — Écrire $\sqrt{\mathrm{e}}$ comme une puissance.**
+On sait que $\sqrt{\mathrm{e}}=\mathrm{e}^{1/2}$. Ainsi $\mathrm{e}^2\sqrt{\mathrm{e}}=\mathrm{e}^2\times\mathrm{e}^{1/2}$.
+**Étape 2 — Regrouper le produit.**
+Pour tous réels $x$ et $y$, $\mathrm{e}^x\mathrm{e}^y=\mathrm{e}^{x+y}$, donc $\mathrm{e}^2\sqrt{\mathrm{e}}=\mathrm{e}^{2+1/2}=\mathrm{e}^{5/2}$.
+**Étape 3 — Appliquer le logarithme.**
+$\ln\left(\mathrm{e}^{5/2}\right)=\dfrac52=2{,}5$ par réciprocité. On pouvait aussi écrire directement $\ln(\mathrm{e}^2\sqrt{\mathrm{e}})=\ln(\mathrm{e}^2)+\ln(\sqrt{\mathrm{e}})=2+\dfrac12=\dfrac52$.
+
+> **Conclusion.** On obtient $\ln\left(\mathrm{e}^2\sqrt{\mathrm{e}}\right)=\boxed{2.5}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour tous réels $x$ et $y$, $\mathrm{e}^{x+y}=\mathrm{e}^x\mathrm{e}^y$ : c'est la propriété fondamentale de l'exponentielle, qui transforme une somme en produit. A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+$\mathrm{e}^{x-y}=\mathrm{e}^x\times\mathrm{e}^{-y}=\dfrac{\mathrm{e}^x}{\mathrm{e}^y}$ : B est vraie. En revanche $\mathrm{e}^{-x}=\dfrac{1}{\mathrm{e}^x}>0$, ce n'est jamais l'opposé $-\mathrm{e}^x<0$ : C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+$\left(\mathrm{e}^x\right)^n=\mathrm{e}^{x}\times\cdots\times\mathrm{e}^{x}=\mathrm{e}^{nx}$ (pour $n$ entier, la règle reste vraie pour $n$ négatif) : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Transformer la racine.**
+Pour $a>0$, $\sqrt{a}=a^{1/2}$, donc $\ln\sqrt{a}=\ln\left(a^{1/2}\right)=\dfrac12\ln a$. Ici $a=\mathrm{e}$.
+**Étape 2 — Calculer.**
+$\ln\sqrt{\mathrm{e}}=\dfrac12\ln\mathrm{e}=\dfrac12\times1=\dfrac12$. On peut aussi vérifier par l'exponentielle : $\sqrt{\mathrm{e}}=\mathrm{e}^{1/2}$, donc $\ln\sqrt{\mathrm{e}}=\dfrac12$.
+**Étape 3 — Vérifier.**
+La valeur $\dfrac12=0{,}5$ est bien positive, ce qui est cohérent avec $\sqrt{\mathrm{e}}>1$.
+
+> **Conclusion.** On obtient $\ln\sqrt{\mathrm{e}}=\boxed{1/2}$, donc la réponse est « 1/2 ».`,
+    r`**Étape 1 — Transformer le numérateur.**
+$\ln 8=\ln(2^3)=3\ln 2$ par la règle $\ln(a^n)=n\ln a$.
+**Étape 2 — Simplifier le quotient.**
+Le quotient devient $\dfrac{3\ln 2}{\ln 2}$. Comme $\ln 2\ne0$, on peut simplifier par $\ln 2$ : on obtient $3$.
+**Étape 3 — Écarter les distracteurs.**
+L'erreur classique consiste à écrire $\dfrac{\ln 8}{\ln 2}=\ln\left(\dfrac82\right)=\ln 4$. Or la règle du quotient concerne $\ln a-\ln b=\ln(a/b)$, pas un quotient de logarithmes. De même $\ln 8-\ln 2=\ln 4\approx1{,}386$, alors que le quotient vaut $3$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $3$ ».`,
+    r`**Étape 1 — Simplifier le terme $2\ln 3$.**
+La règle $\ln(a^n)=n\ln a$ donne $2\ln 3=\ln(3^2)=\ln 9$.
+**Étape 2 — Simplifier l'exposant.**
+Ainsi $2\ln 3-\ln 2=\ln 9-\ln 2=\ln\left(\dfrac92\right)$. L'expression vaut donc $\mathrm{e}^{\ln(9/2)}=\dfrac92=4{,}5$.
+**Étape 3 — Autre méthode.**
+On peut aussi écrire $\mathrm{e}^{2\ln 3-\ln 2}=\dfrac{\mathrm{e}^{2\ln 3}}{\mathrm{e}^{\ln 2}}=\dfrac{9}{2}=4{,}5$, ce qui redonne le même résultat.
+
+> **Conclusion.** On obtient $\mathrm{e}^{2\ln 3-\ln 2}=\boxed{4.5}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour $x>0$ et $a=x$, $\ln\sqrt{x}=\ln(x^{1/2})=\dfrac12\ln x$ : A est vraie. De même $\sqrt{\mathrm{e}^x}=\left(\mathrm{e}^x\right)^{1/2}=\mathrm{e}^{x/2}$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Pour $x>0$, $\ln(x^2)=\ln(x^2)=2\ln x$ : C est vraie. (La formule serait fausse pour $x<0$, mais l'énoncé se place sur $x>0$.)
+**Étape 3 — Vérifier la proposition D.**
+$\mathrm{e}^{2x}=\left(\mathrm{e}^x\right)^2$, alors que $2\mathrm{e}^x$ est le double de $\mathrm{e}^x$. Pour $x=1$ : $\mathrm{e}^2\approx7{,}389$ et $2\mathrm{e}\approx5{,}437$ : ils diffèrent. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Factoriser dans le logarithme.**
+Pour tout réel $x$, $\mathrm{e}^{3x}+\mathrm{e}^{3x}=2\mathrm{e}^{3x}$. Donc $\ln\left(\mathrm{e}^{3x}+\mathrm{e}^{3x}\right)=\ln\left(2\mathrm{e}^{3x}\right)$.
+**Étape 2 — Développer le logarithme d'un produit.**
+Les deux facteurs $2$ et $\mathrm{e}^{3x}$ sont strictement positifs, donc $\ln\left(2\mathrm{e}^{3x}\right)=\ln 2+\ln\left(\mathrm{e}^{3x}\right)$.
+**Étape 3 — Appliquer la réciprocité.**
+$\ln\left(\mathrm{e}^{3x}\right)=3x$, donc l'expression vaut $3x+\ln 2$.
+**Étape 4 — Vérifier sur un exemple.**
+Pour $x=0$ : $\ln(1+1)=\ln 2$ et $3\times0+\ln 2=\ln 2$.
+
+> **Conclusion.** On obtient $\ln\left(\mathrm{e}^{3x}+\mathrm{e}^{3x}\right)=\boxed{3x+\ln 2}$, soit $\text{3x+ln(2)}$.`,
+    r`**Étape 1 — Regrouper l'exposant.**
+Pour $x>0$, $\ln x-\ln(x^2)=\ln\left(\dfrac{x}{x^2}\right)=\ln\left(\dfrac{1}{x}\right)$.
+**Étape 2 — Appliquer la réciprocité.**
+L'expression vaut donc $\mathrm{e}^{\ln(1/x)}=\dfrac{1}{x}$, puisque $\dfrac{1}{x}>0$.
+**Étape 3 — Autre méthode et distracteurs.**
+On pouvait aussi écrire $\mathrm{e}^{\ln x-\ln(x^2)}=\dfrac{\mathrm{e}^{\ln x}}{\mathrm{e}^{\ln(x^2)}}=\dfrac{x}{x^2}=\dfrac{1}{x}$. La proposition A est l'oubli du carré au dénominateur ; B est l'inverse de $x^2$ ; C est une confusion avec $\mathrm{e}^{\ln x-x^2}$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{1}{x}$ ».`,
+    r`**Étape 1 — Regrouper les logarithmes.**
+$\ln 12-\ln 8=\ln\left(\dfrac{12}{8}\right)=\ln\left(\dfrac{3}{2}\right)$.
+**Étape 2 — Appliquer la réciprocité.**
+Comme $\dfrac{3}{2}>0$, $\mathrm{e}^{\ln(3/2)}=\dfrac{3}{2}=1{,}5$.
+**Étape 3 — Autre méthode.**
+On peut aussi écrire $\mathrm{e}^{\ln 12-\ln 8}=\dfrac{\mathrm{e}^{\ln 12}}{\mathrm{e}^{\ln 8}}=\dfrac{12}{8}=\dfrac32=1{,}5$. Les deux méthodes donnent le même résultat.
+
+> **Conclusion.** On obtient $\mathrm{e}^{\ln 12-\ln 8}=\boxed{1.5}$.`,
+    r`**Étape 1 — Regrouper le produit d'exponentielles.**
+Pour tous réels $x$, $\mathrm{e}^{2x+1}\times\mathrm{e}^{x-3}=\mathrm{e}^{(2x+1)+(x-3)}=\mathrm{e}^{3x-2}$.
+**Étape 2 — Appliquer le logarithme.**
+Comme pour tout réel $u$, $\ln(\mathrm{e}^u)=u$, on obtient $\ln\left(\mathrm{e}^{3x-2}\right)=3x-2$.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=1$ : $\mathrm{e}^{3}\times\mathrm{e}^{-2}=\mathrm{e}^{1}$, et $\ln(\mathrm{e}^{1})=1$ ; or $3\times1-2=1$. Le résultat est cohérent.
+
+> **Conclusion.** On obtient $\ln\left(\mathrm{e}^{2x+1}\times\mathrm{e}^{x-3}\right)=\boxed{3x-2}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour $x=-2$, $\ln(x^2)=\ln 4=2\ln 2$, alors que $\ln x=\ln(-2)$ n'est pas défini. L'égalité $\ln(x^2)=2\ln x$ n'est donc pas valable pour tout $x\ne0$ : elle exige $x>0$. A est fausse.
+**Étape 2 — Vérifier la proposition B.**
+Pour tout réel $x\ne0$, $x^2>0$ et $x^2=|x|^2$, donc $\ln(x^2)=\ln\left(|x|^2\right)=2\ln|x|$, avec $|x|>0$ : B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+Pour $x=-2$, $\ln(x^2)=\ln 4$ et $2\ln 2=\ln 4$ : C est vraie. En revanche, pour $x=1$, $\ln(1)=0$ alors que $(\ln 1)^2=0$ ; prenons $x=\mathrm{e}$ : $\ln(x^2)=2$ tandis que $(\ln x)^2=1$ : D est fausse.
+
+> **Conclusion.** La proposition B est vraie et la proposition C est vraie ; la proposition A est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Simplifier l'intérieur de la racine.**
+Pour $x>0$ : $\mathrm{e}^{2\ln x}=\left(\mathrm{e}^{\ln x}\right)^2=x^2$.
+**Étape 2 — Prendre la racine carrée.**
+$\sqrt{\mathrm{e}^{2\ln x}}=\sqrt{x^2}=|x|$. Comme $x>0$, $|x|=x$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A ($x^2$) est l'oubli de la racine, B ($2x$) confond $\mathrm{e}^{2\ln x}$ avec $2\mathrm{e}^{\ln x}$, et D ($\sqrt{x}$) oublie le facteur $2$ dans l'exposant. La condition $x>0$ est essentielle : pour $x<0$, $\sqrt{x^2}=-x$ et $\ln x$ n'existe pas.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x$ ».`,
+    r`**Étape 1 — Calculer $\mathrm{e}^{2x}$.**
+Pour $x=\ln 2$, on a $2x=2\ln 2=\ln(2^2)=\ln 4$, donc $\mathrm{e}^{2x}=\mathrm{e}^{\ln 4}=4$.
+**Étape 2 — Calculer $\mathrm{e}^{-x}$.**
+$-x=-\ln 2=\ln\left(\dfrac12\right)$, donc $\mathrm{e}^{-x}=\mathrm{e}^{\ln(1/2)}=\dfrac12=0{,}5$.
+**Étape 3 — Additionner.**
+L'expression vaut $4+0{,}5=4{,}5$.
+**Étape 4 — Autre méthode.**
+On pouvait aussi écrire $\mathrm{e}^{2\ln 2}+\mathrm{e}^{-\ln 2}=\left(\mathrm{e}^{\ln 2}\right)^2+\left(\mathrm{e}^{\ln 2}\right)^{-1}=2^2+2^{-1}=4+\dfrac12=\dfrac92$.
+
+> **Conclusion.** On obtient $\mathrm{e}^{2x}+\mathrm{e}^{-x}=\boxed{4.5}$.`,
+    r`**Étape 1 — Simplifier chaque facteur.**
+Pour $x>0$ : $\mathrm{e}^{2\ln x}=x^2$ et $\mathrm{e}^{\ln x}=x$. Le produit vaut donc $x^2\times x=x^3$.
+**Étape 2 — Appliquer le logarithme.**
+L'expression devient $\ln(x^3)$. Comme $x>0$, la règle $\ln(a^n)=n\ln a$ donne $\ln(x^3)=3\ln x$.
+**Étape 3 — Écarter les distracteurs.**
+$3x$ et $x^3$ sont des valeurs sans logarithme : $x^3$ est le contenu du logarithme, $3x$ oublie le $\ln$. La proposition $\ln(3x)=\ln 3+\ln x$ diffère de $3\ln x$ (par exemple pour $x=1$ : $\ln 3\approx1{,}099$ contre $0$). Sur un exemple, $x=\mathrm{e}$ : l'expression vaut $\ln(\mathrm{e}^2\times\mathrm{e})=\ln(\mathrm{e}^3)=3$, et $3\ln\mathrm{e}=3$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $3\ln x$ ».`,
+    r`**Étape 1 — Simplifier le membre de gauche.**
+Pour $a>0$, $\mathrm{e}^{2\ln a}=\left(\mathrm{e}^{\ln a}\right)^2=a^2$. L'équation s'écrit donc $a^2=49$.
+**Étape 2 — Résoudre en tenant compte du signe.**
+Les solutions de $a^2=49$ sont $a=7$ et $a=-7$. La condition $a>0$ impose de rejeter $-7$. Ainsi $a=7$.
+**Étape 3 — Vérifier.**
+$\ln a=\ln 7$, donc $\mathrm{e}^{2\ln a}=\mathrm{e}^{\ln 49}=49$. La valeur $a=7$ convient bien.
+**Étape 4 — Interpréter.**
+L'équation $\mathrm{e}^{2\ln a}=49$ équivaut à $2\ln a=\ln 49=2\ln 7$, soit $\ln a=\ln 7$, puis $a=7$ par injectivité de $\ln$ sur $]0\,;\,+\infty[$.
+
+> **Conclusion.** On obtient $a=\boxed{7}$.`,
+  ],
+  "tle-logarithme-methodes-s1": [
+    r`**Étape 1 — Utiliser la réciprocité.**
+Pour $c>0$, l'équation $\mathrm{e}^x=c$ équivaut à $x=\ln c$, car $\ln$ est la fonction réciproque de l'exponentielle : $\mathrm{e}^x=c \iff x=\ln c$.
+**Étape 2 — Appliquer à $c=4$.**
+Comme $4>0$, on obtient $x=\ln 4$. La fonction exponentielle étant strictement croissante, cette solution est unique.
+**Étape 3 — Écarter les distracteurs.**
+$\{4\}$ confond $x$ et $\mathrm{e}^x$ ; $\{\mathrm{e}^4\}$ applique l'exponentielle au lieu du logarithme ; $\{\ln 4\,;\,-\ln 4\}$ est la réponse à l'équation $x^2=(\ln 4)^2$ ou $\mathrm{e}^{2x}=16$, pas à $\mathrm{e}^x=4$. On peut vérifier $\mathrm{e}^{\ln 4}=4$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\{\ln 4\}$ ».`,
+    r`**Étape 1 — Traduire l'équation.**
+L'équation $\ln x=3$, définie pour $x>0$, équivaut à $x=\mathrm{e}^3$ : on applique la fonction exponentielle aux deux membres, ce qui est licite car elle est strictement croissante.
+**Étape 2 — Encadrer la valeur.**
+On sait que $\mathrm{e}\approx2{,}718$ et $\mathrm{e}^2\approx7{,}389$ ; donc $\mathrm{e}^3\approx7{,}389\times2{,}718$. À la calculatrice, $\mathrm{e}^3\approx20{,}085\,537$.
+**Étape 3 — Arrondir.**
+Le chiffre des centièmes est $8$ et le suivant est $5$ : l'arrondi à $10^{-2}$ près est $20{,}09$. La solution appartient bien à $]0\,;\,+\infty[$.
+
+> **Conclusion.** On obtient $x=\mathrm{e}^3\approx\boxed{20.09}$.`,
+    r`**Étape 1 — Utiliser la réciprocité.**
+L'équation $\mathrm{e}^x=1$ s'écrit $\mathrm{e}^x=\mathrm{e}^0$. La fonction exponentielle étant strictement croissante, elle est injective : $\mathrm{e}^x=\mathrm{e}^0 \iff x=0$.
+**Étape 2 — Autre point de vue.**
+On peut aussi écrire $x=\ln 1=0$, car $\ln 1=0$ et $\ln$ est réciproque de l'exponentielle.
+**Étape 3 — Vérifier.**
+$\mathrm{e}^0=1$ : la solution $x=0$ vérifie bien l'équation. C'est l'unique solution puisque l'exponentielle est strictement croissante sur $\mathbb{R}$.
+
+> **Conclusion.** On obtient $x=\boxed{0}$, donc la réponse est « 0 ».`,
+    r`**Étape 1 — Appliquer le logarithme.**
+Soit $m>0$. L'équation $\mathrm{e}^x=m$ a un sens pour tout réel $x$. Les deux membres sont strictement positifs, et la fonction $\ln$ est strictement croissante : on peut donc écrire $\mathrm{e}^x=m \iff \ln(\mathrm{e}^x)=\ln m$.
+**Étape 2 — Simplifier.**
+Pour tout réel $x$, $\ln(\mathrm{e}^x)=x$. On obtient donc $x=\ln m$.
+**Étape 3 — Vérifier.**
+$\mathrm{e}^{\ln m}=m$ pour $m>0$ : la solution convient. De plus elle est unique, car $\ln$ est strictement croissante et ne peut prendre la valeur $\ln m$ qu'une seule fois.
+
+> **Conclusion.** On obtient $x=\boxed{\ln m}$, soit $\text{ln(m)}$.`,
+    r`**Étape 1 — Écrire $1$ comme une exponentielle.**
+On a $1=\mathrm{e}^0$, donc l'inéquation $\mathrm{e}^x\le1$ devient $\mathrm{e}^x\le\mathrm{e}^0$.
+**Étape 2 — Utiliser la stricte croissance de l'exponentielle.**
+La fonction exponentielle est strictement croissante sur $\mathbb{R}$ : pour tous réels $a$ et $b$, $\mathrm{e}^a\le\mathrm{e}^b \iff a\le b$. Donc $\mathrm{e}^x\le\mathrm{e}^0 \iff x\le0$.
+**Étape 3 — Conclure et écarter les distracteurs.**
+L'ensemble des solutions est $]-\infty\,;\,0]$. La proposition B correspond à l'inégalité renversée, C confond la valeur de $x$ avec celle de $\mathrm{e}^x$, et D impose à tort $x>0$ (l'exponentielle n'a pas de domaine restreint).
+
+> **Conclusion.** La bonne réponse est la proposition A : « $]-\infty\,;\,0]$ ».`,
+    r`**Étape 1 — Appliquer $\ln$ aux deux membres.**
+$9>0$, donc $\mathrm{e}^{2x}=9 \iff \ln(\mathrm{e}^{2x})=\ln 9 \iff 2x=\ln 9$.
+**Étape 2 — Simplifier.**
+On a $\ln 9=\ln(3^2)=2\ln 3$, donc $2x=2\ln 3$ et $x=\ln 3$.
+**Étape 3 — Arrondir.**
+$\ln 3\approx1{,}098\,612$. L'arrondi à $10^{-3}$ près est $1{,}099$ (le chiffre suivant est $6$).
+**Étape 4 — Vérifier.**
+$e^{2\times1{,}099}=e^{2{,}198}\approx9{,}008$ : la valeur arrondie est cohérente avec l'équation.
+
+> **Conclusion.** On obtient $x=\ln 3\approx\boxed{1.099}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour $A>0$ et $c\in\mathbb{R}$, $\ln A=c \iff \mathrm{e}^{\ln A}=\mathrm{e}^c \iff A=\mathrm{e}^c$ : A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+La fonction $\ln$ est strictement croissante sur $]0\,;\,+\infty[$ et $\ln(\mathrm{e}^c)=c$. Donc $\ln A<c \iff \ln A<\ln(\mathrm{e}^c) \iff 0<A<\mathrm{e}^c$ : B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+L'équivalence $\mathrm{e}^A=c \iff A=\ln c$ n'est valable que pour $c>0$ (pour $c\le0$, l'équation $\mathrm{e}^A=c$ n'a aucune solution et $\ln c$ n'existe pas) : C est fausse. Enfin l'exponentielle est strictement croissante, donc $\mathrm{e}^A>\mathrm{e}^B \iff A>B$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Utiliser la réciprocité.**
+L'équation $\ln x=0$ équivaut à $x=\mathrm{e}^0$, puisque $\mathrm{e}^{\ln x}=x$ pour $x>0$.
+**Étape 2 — Calculer.**
+$\mathrm{e}^0=1$, donc $x=1$. La valeur $1$ appartient bien au domaine $]0\,;\,+\infty[$.
+**Étape 3 — Vérifier.**
+$\ln 1=0$ : la solution convient, et elle est unique car $\ln$ est strictement croissante sur $]0\,;\,+\infty[$.
+
+> **Conclusion.** On obtient $x=\boxed{1}$, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Isoler l'exponentielle.**
+L'inéquation $\mathrm{e}^{2x+1}>5$ s'écrit $\mathrm{e}^{2x+1}>\mathrm{e}^{\ln 5}$ puisque $5=\mathrm{e}^{\ln 5}$.
+**Étape 2 — Utiliser la stricte croissance de l'exponentielle.**
+On obtient $2x+1>\ln 5$, puis $2x>\ln 5-1$, puis $x>\dfrac{\ln 5-1}{2}$ (la division par $2>0$ ne change pas le sens).
+**Étape 3 — Écarter les distracteurs.**
+A oublie la division par $2$ ; B ajoute $1$ au lieu de le retrancher ; D donne le sens contraire (inégalité renversée). L'ensemble des solutions est $]\dfrac{\ln 5-1}{2}\,;\,+\infty[$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $]\dfrac{\ln 5-1}{2}\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Vérifier le domaine.**
+On résout dans $]-\dfrac13\,;\,+\infty[$ : pour un tel $x$, $3x+1>0$ et l'équation a un sens.
+**Étape 2 — Appliquer la réciprocité.**
+$\ln(3x+1)=2 \iff 3x+1=\mathrm{e}^2$, car $\ln A=c \iff A=\mathrm{e}^c$ pour $A>0$.
+**Étape 3 — Isoler $x$ et arrondir.**
+On obtient $3x=\mathrm{e}^2-1$, puis $x=\dfrac{\mathrm{e}^2-1}{3}$. Numériquement, $\mathrm{e}^2\approx7{,}389\,056$, donc $x\approx\dfrac{6{,}389\,056}{3}\approx2{,}129\,685$. L'arrondi à $10^{-3}$ près est $2{,}130$.
+**Étape 4 — Vérifier.**
+$3\times2{,}130+1=7{,}39$ et $\ln(7{,}39)\approx2{,}000$ : la solution est cohérente et appartient bien au domaine.
+
+> **Conclusion.** On obtient $x=\dfrac{\mathrm{e}^2-1}{3}\approx\boxed{2.13}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$3=\mathrm{e}^{\ln 3}$, donc $\mathrm{e}^x>3 \iff \mathrm{e}^x>\mathrm{e}^{\ln 3} \iff x>\ln 3$ par stricte croissance de l'exponentielle : A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Pour tout réel $x$, $\mathrm{e}^x>0$, donc l'inéquation $\mathrm{e}^x<0$ n'a aucune solution : B est vraie. De même $\mathrm{e}^x>-5$ est vraie pour tout réel $x$ puisque $\mathrm{e}^x>0>-5$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+L'équation $\mathrm{e}^x=-2$ n'a pas de solution, car $\mathrm{e}^x>0$ pour tout réel $x$ ; de plus $\ln(-2)$ n'existe pas. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Utiliser la définition du logarithme.**
+Soit $a\in\mathbb{R}$. Par définition, pour $x>0$, $\ln x=a \iff x=\mathrm{e}^a$.
+**Étape 2 — Exprimer la solution.**
+La solution est donc $x=\mathrm{e}^a$, ce qui s'écrit aussi $\exp(a)$.
+**Étape 3 — Vérifier.**
+$\ln(\mathrm{e}^a)=a$ pour tout réel $a$ : la valeur $x=\mathrm{e}^a>0$ convient. Elle est unique car $\ln$ est strictement croissante sur $]0\,;\,+\infty[$.
+
+> **Conclusion.** On obtient $x=\boxed{\mathrm{e}^{a}}$, soit $\text{exp(a)}$.`,
+    r`**Étape 1 — Déterminer le domaine.**
+L'expression $\ln(3-x)$ n'est définie que si $3-x>0$, c'est-à-dire $x<3$. On travaille donc sur $]-\infty\,;\,3[$.
+**Étape 2 — Résoudre l'inéquation.**
+Comme $\ln 1=0$, l'inéquation s'écrit $\ln(3-x)\le\ln 1$. La fonction $\ln$ étant strictement croissante sur $]0\,;\,+\infty[$ : $0<3-x\le1$. En retranchant $3$ : $-3<-x\le-2$, puis en multipliant par $-1$ (changement de sens) : $2\le x<3$.
+**Étape 3 — Conclure.**
+L'ensemble des solutions est $[2\,;\,3[$. La borne $x=2$ est incluse ( $\ln 1=0\le0$ ) et $x=3$ est exclu (argument nul). Les propositions A, B et C contiennent des valeurs hors domaine ou oublient une borne.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $[2\,;\,3[$ ».`,
+    r`**Étape 1 — Utiliser l'injectivité de l'exponentielle.**
+La fonction exponentielle est strictement croissante, donc $\mathrm{e}^{x^2}=\mathrm{e}^{3x} \iff x^2=3x$.
+**Étape 2 — Résoudre.**
+$x^2-3x=0 \iff x(x-3)=0 \iff x=0$ ou $x=3$. L'équation admet donc deux solutions : $0$ et $3$.
+**Étape 3 — Calculer la somme.**
+La somme des solutions vaut $0+3=3$.
+**Étape 4 — Vérifier.**
+Pour $x=0$ : $\mathrm{e}^{0}=\mathrm{e}^{0}=1$. Pour $x=3$ : $\mathrm{e}^{9}=\mathrm{e}^{9}$. Les deux solutions conviennent bien.
+
+> **Conclusion.** La somme des solutions vaut $\boxed{3}$.`,
+    r`**Étape 1 — Appliquer le logarithme.**
+Soit $m>0$. Les deux membres de $\mathrm{e}^{2x}=m$ sont strictement positifs, donc $\mathrm{e}^{2x}=m \iff \ln(\mathrm{e}^{2x})=\ln m$.
+**Étape 2 — Simplifier.**
+$\ln(\mathrm{e}^{2x})=2x$ (pour tout réel $x$), donc $2x=\ln m$ et $x=\dfrac{\ln m}{2}$.
+**Étape 3 — Vérifier.**
+$\mathrm{e}^{2\times\frac{\ln m}{2}}=\mathrm{e}^{\ln m}=m$ pour $m>0$. La solution est unique car $\ln$ est strictement croissante.
+
+> **Conclusion.** On obtient $x=\boxed{\dfrac{\ln m}{2}}$, soit $\text{ln(m)/2}$.`,
+    r`**Étape 1 — Étudier $\mathrm{e}^x=3$.**
+$\mathrm{e}^x=3 \iff x=\ln 3$ : la première équation a bien pour solution $x=\ln 3$.
+**Étape 2 — Étudier $\mathrm{e}^{2x}=9$.**
+$\mathrm{e}^{2x}=9 \iff 2x=\ln 9 = 2\ln 3 \iff x=\ln 3$ : la deuxième équation convient aussi.
+**Étape 3 — Écarter les deux autres.**
+$\mathrm{e}^x=6 \iff x=\ln 6\ne\ln 3$ : la troisième ne convient pas. $\ln x=3 \iff x=\mathrm{e}^3\ne\ln 3$ : la quatrième ne convient pas non plus (elle échange le rôle de $\ln$ et de $\exp$).
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Poser le changement de variable.**
+En posant $X=\mathrm{e}^x$, on a $X>0$ et $\mathrm{e}^{2x}=X^2$. L'équation devient $X^2-X-6=0$.
+**Étape 2 — Résoudre en $X$.**
+Le discriminant vaut $\Delta=1+24=25$, donc $X=\dfrac{1+5}{2}=3$ ou $X=\dfrac{1-5}{2}=-2$. La condition $X>0$ impose de rejeter $X=-2$ : on garde $X=3$.
+**Étape 3 — Revenir à $x$.**
+$\mathrm{e}^x=3 \iff x=\ln 3$. L'ensemble des solutions est donc $\{\ln 3\}$. Les distracteurs $\{3\}$ (oubli du logarithme) et $\{-2\,;\,3\}$ (racines en $X$ sans condition) sont écartés.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\{\ln 3\}$ ».`,
+    r`**Étape 1 — Poser $X=\mathrm{e}^x$.**
+Avec $X=\mathrm{e}^x>0$, on a $\mathrm{e}^{2x}=X^2$. L'équation devient $X^2-3X-4=0$.
+**Étape 2 — Résoudre en $X$.**
+$\Delta=9+16=25$, donc $X=\dfrac{3+5}{2}=4$ ou $X=\dfrac{3-5}{2}=-1$. Comme $X>0$, on rejette $X=-1$ et on garde $X=4$.
+**Étape 3 — Revenir à $x$ et arrondir.**
+$\mathrm{e}^x=4 \iff x=\ln 4=2\ln 2$. Numériquement, $\ln 4\approx1{,}386\,294$, donc l'arrondi à $10^{-3}$ près est $1{,}386$.
+**Étape 4 — Vérifier.**
+$\mathrm{e}^{1{,}386}\approx4{,}00$ et $4^2-3\times4-4=16-12-4=0$ : la solution convient.
+
+> **Conclusion.** On obtient $x=\ln 4\approx\boxed{1.386}$.`,
+    r`**Étape 1 — Déterminer le domaine.**
+$\ln(x+1)$ exige $x+1>0$, soit $x>-1$. Sur $]-1\,;\,+\infty[$, l'inéquation a un sens.
+**Étape 2 — Résoudre.**
+Comme $1=\ln\mathrm{e}$, $\ln(x+1)>1 \iff \ln(x+1)>\ln\mathrm{e} \iff x+1>\mathrm{e}$ (stricte croissance de $\ln$), soit $x>\mathrm{e}-1$.
+**Étape 3 — Conclure et écarter les distracteurs.**
+L'ensemble des solutions est $]\mathrm{e}-1\,;\,+\infty[$, qui est bien contenu dans le domaine puisque $\mathrm{e}-1>-1$. A oublie le $-1$, B oublie de retrancher $1$, D ajoute $1$ au lieu de le retrancher.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $]\mathrm{e}-1\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Poser $X=\mathrm{e}^x$.**
+Avec $X=\mathrm{e}^x>0$, l'équation s'écrit $X^2-3X-10=0$.
+**Étape 2 — Résoudre en $X$.**
+Le discriminant vaut $\Delta=9+40=49$, donc $X=\dfrac{3+7}{2}=5$ ou $X=\dfrac{3-7}{2}=-2$. La condition $X>0$ rejette $-2$ : on garde $X=5$.
+**Étape 3 — Revenir à $x$ et arrondir.**
+$\mathrm{e}^x=5 \iff x=\ln 5$. Or $\ln 5\approx1{,}609\,438$, donc l'arrondi à $10^{-3}$ près est $1{,}609$.
+**Étape 4 — Vérifier.**
+$X=5$ donne $X^2-3X-10=25-15-10=0$, et $\mathrm{e}^{1{,}609}\approx5{,}00$ : la solution est cohérente.
+
+> **Conclusion.** On obtient $x=\ln 5\approx\boxed{1.609}$.`,
+  ],
+  "tle-logarithme-methodes-s2": [
+    r`**Étape 1 — Reconnaître une croissance comparée.**
+Le théorème des croissances comparées affirme que, pour tout entier $n\ge1$, $\lim_{x\to+\infty}\dfrac{\ln x}{x^n}=0$. Ici $n=1$.
+**Étape 2 — Conclure.**
+On a donc directement $\lim_{x\to+\infty}\dfrac{\ln x}{x}=0$.
+**Étape 3 — Interpréter et écarter les distracteurs.**
+En $+\infty$, le logarithme croît moins vite que toute puissance positive de $x$ : le quotient tend vers $0$ et non vers $1$ ni vers $+\infty$. La forme est une indétermination $\dfrac{+\infty}{+\infty}$, levée précisément par ce théorème.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0$ ».`,
+    r`**Étape 1 — Effectuer le changement de variable.**
+Pour $x\in]0\,;\,1[$, posons $t=-\ln x$. Alors $t\to+\infty$ quand $x\to0^+$, et $x=\mathrm{e}^{-t}$. L'expression devient $x\ln x=\mathrm{e}^{-t}\times(-t)=-\dfrac{t}{\mathrm{e}^t}$.
+**Étape 2 — Appliquer les croissances comparées.**
+En $+\infty$, l'exponentielle l'emporte sur toute puissance : $\lim_{t\to+\infty}\dfrac{t}{\mathrm{e}^t}=0$.
+**Étape 3 — Conclure.**
+Par composition, $\lim_{x\to0^+}x\ln x=-0=0$. On retient que $x\ln x\to0$ en $0^+$ malgré la forme indéterminée « $0\times(-\infty)$ ».
+
+> **Conclusion.** On obtient $\lim_{x\to0^+}x\ln x=\boxed{0}$.`,
+    r`**Étape 1 — Reconnaître un taux d'accroissement.**
+Pour $x\ne0$, $\dfrac{\mathrm{e}^x-1}{x}=\dfrac{\mathrm{e}^x-\mathrm{e}^0}{x-0}$ : c'est le taux d'accroissement de la fonction exponentielle entre $0$ et $x$.
+**Étape 2 — Utiliser la dérivabilité en $0$.**
+La fonction exponentielle est dérivable sur $\mathbb{R}$ et sa dérivée en $0$ vaut $\mathrm{e}^0=1$. Par définition du nombre dérivé, la limite du taux d'accroissement quand $x\to0$ est donc $\mathrm{e}^0=1$.
+**Étape 3 — Vérifier autrement.**
+Les croissances comparées donnent aussi le résultat par changement de variable : en posant $u=\mathrm{e}^x-1$, on a $x=\ln(1+u)$ et $u\to0$, donc le quotient vaut $\dfrac{u}{\ln(1+u)}=\dfrac{1}{\frac{\ln(1+u)}{u}}$, qui tend vers $1$.
+
+> **Conclusion.** On obtient $\lim_{x\to0}\dfrac{\mathrm{e}^x-1}{x}=\boxed{1}$, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Faire apparaître le taux d'accroissement.**
+Soit $a$ un réel. Pour $x\ne0$ et $a\ne0$, on écrit $\dfrac{\mathrm{e}^{ax}-1}{x}=a\times\dfrac{\mathrm{e}^{ax}-1}{ax}$. En posant $u=ax$, on a $u\to0$ quand $x\to0$, et $\dfrac{\mathrm{e}^{ax}-1}{ax}=\dfrac{\mathrm{e}^u-1}{u}\to1$.
+**Étape 2 — Conclure.**
+Ainsi, pour $a\ne0$, la limite vaut $a\times1=a$. Le cas $a=0$ donne $\dfrac{\mathrm{e}^0-1}{x}=0$, ce qui est encore égal à $a=0$. La formule vaut donc pour tout réel $a$.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $a=2$ : $\dfrac{\mathrm{e}^{2x}-1}{x}\to2$, ce qui correspond bien à la valeur de $a$.
+
+> **Conclusion.** On obtient $\lim_{x\to0}\dfrac{\mathrm{e}^{ax}-1}{x}=\boxed{a}$.`,
+    r`**Étape 1 — Appliquer les croissances comparées.**
+Pour tout entier $n\ge1$, $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^n}=+\infty$ : en $+\infty$, l'exponentielle l'emporte sur toute puissance. Ici $n=3$.
+**Étape 2 — Conclure.**
+On obtient donc directement $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^3}=+\infty$.
+**Étape 3 — Écarter les distracteurs.**
+La forme est indéterminée $\dfrac{+\infty}{+\infty}$, mais la croissance de l'exponentielle est plus rapide que celle de $x^3$ : le quotient ne tend ni vers $0$, ni vers $1$, ni vers $3$. On peut retenir la hiérarchie : en $+\infty$, $\mathrm{e}^x$ l'emporte sur $x^n$, qui l'emporte sur $\ln x$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $+\infty$ ».`,
+    r`**Étape 1 — Faire apparaître le taux d'accroissement.**
+Pour $x\ne0$, on écrit $\dfrac{\mathrm{e}^{2x}-1}{x}=2\times\dfrac{\mathrm{e}^{2x}-1}{2x}$. En posant $u=2x$, on a $u\to0$ quand $x\to0$.
+**Étape 2 — Utiliser la limite de référence.**
+On sait que $\lim_{u\to0}\dfrac{\mathrm{e}^u-1}{u}=1$. Par composition, $\dfrac{\mathrm{e}^{2x}-1}{2x}\to1$, donc le quotient tend vers $2\times1=2$.
+**Étape 3 — Vérifier.**
+En $0$, le taux d'accroissement de $x\mapsto\mathrm{e}^{2x}$ vaut la dérivée en $0$, c'est-à-dire $2\mathrm{e}^{0}=2$ : le résultat est cohérent.
+
+> **Conclusion.** On obtient $\lim_{x\to0}\dfrac{\mathrm{e}^{2x}-1}{x}=\boxed{2}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$\lim_{x\to+\infty}\dfrac{\ln x}{x}=0$ par croissances comparées (le logarithme croît moins vite que $x$) : A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+$\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^2}=+\infty$ et non $0$, car l'exponentielle l'emporte sur $x^2$ : B est fausse. En revanche, en $-\infty$, $x^2\mathrm{e}^x$ est de la forme $(+\infty)\times0$ avec $x^2\mathrm{e}^x=\dfrac{x^2}{\mathrm{e}^{-x}}$ et $\lim_{x\to+\infty}\dfrac{x^2}{\mathrm{e}^x}=0$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\lim_{x\to0^+}x\ln x=0$ : c'est une limite de référence (changement de variable $t=-\ln x$). D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Reconnaître la forme.**
+L'expression $\dfrac{(\ln x)^2}{x}$ est de la forme $\dfrac{(\ln x)^n}{x}$ avec $n=2$ : c'est une indétermination $\dfrac{+\infty}{+\infty}$ en $+\infty$.
+**Étape 2 — Appliquer les croissances comparées.**
+Pour tout entier $n\ge1$, $\lim_{x\to+\infty}\dfrac{(\ln x)^n}{x}=0$. Avec $n=2$, on obtient $\lim_{x\to+\infty}\dfrac{(\ln x)^2}{x}=0$.
+**Étape 3 — Interpréter.**
+Même élevé au carré, le logarithme croît moins vite que $x$ : le quotient tend vers $0$. La réponse est donc « 0 ».
+
+> **Conclusion.** On obtient $\lim_{x\to+\infty}\dfrac{(\ln x)^2}{x}=\boxed{0}$, donc la réponse est « 0 ».`,
+    r`**Étape 1 — Factoriser par le terme dominant.**
+En $+\infty$, $\mathrm{e}^x-x=\mathrm{e}^x\left(1-\dfrac{x}{\mathrm{e}^x}\right)$.
+**Étape 2 — Lever l'indétermination.**
+Par croissances comparées, $\lim_{x\to+\infty}\dfrac{x}{\mathrm{e}^x}=0$ (l'exponentielle l'emporte sur $x$). Donc la parenthèse tend vers $1$.
+**Étape 3 — Conclure.**
+On a $\lim_{x\to+\infty}\mathrm{e}^x=+\infty$ et $\lim_{x\to+\infty}\left(1-\dfrac{x}{\mathrm{e}^x}\right)=1$, donc par produit $\lim_{x\to+\infty}\left(\mathrm{e}^x-x\right)=+\infty$. Les distracteurs $0$ et $-\infty$ viennent d'une confusion avec $\mathrm{e}^x/x$ ou avec $x-\mathrm{e}^x$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $+\infty$ ».`,
+    r`**Étape 1 — Faire apparaître le taux d'accroissement.**
+Pour $x\ne0$, $\dfrac{\mathrm{e}^{3x}-1}{x}=3\times\dfrac{\mathrm{e}^{3x}-1}{3x}$. En posant $u=3x$, on a $u\to0$ quand $x\to0$.
+**Étape 2 — Utiliser la limite de référence.**
+$\lim_{u\to0}\dfrac{\mathrm{e}^u-1}{u}=1$, donc $\dfrac{\mathrm{e}^{3x}-1}{3x}\to1$ et le quotient tend vers $3\times1=3$.
+**Étape 3 — Vérifier par la dérivée.**
+Le quotient est le taux d'accroissement de $x\mapsto\mathrm{e}^{3x}$ entre $0$ et $x$ ; sa dérivée en $0$ est $3\mathrm{e}^{0}=3$. Le résultat est cohérent.
+
+> **Conclusion.** On obtient $\lim_{x\to0}\dfrac{\mathrm{e}^{3x}-1}{x}=\boxed{3}$.`,
+    r`**Étape 1 — Vérifier les propositions A, B et D.**
+Pour tout entier $n\ge1$ : $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^n}=+\infty$ (A est vraie), $\lim_{x\to+\infty}\dfrac{(\ln x)^n}{x}=0$ (B est vraie) et $\lim_{x\to0^+}x^n\ln x=0$ (D est vraie, par changement de variable $x=\mathrm{e}^{-t}$).
+**Étape 2 — Vérifier la proposition C.**
+Comme $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^n}=+\infty$, son inverse $\dfrac{x^n}{\mathrm{e}^x}$ tend vers $0$, et non vers $+\infty$. C est fausse.
+**Étape 3 — Retenir la hiérarchie.**
+En $+\infty$ : $\mathrm{e}^x$ l'emporte sur $x^n$, qui l'emporte sur $(\ln x)^n$. En $0^+$, c'est la puissance de $x$ qui l'emporte sur le logarithme.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Faire apparaître le taux d'accroissement.**
+Soit $a$ un réel. Pour $x\ne0$ et $a\ne0$, on écrit
+$$\frac{\mathrm{e}^{2ax}-1}{x}=2a\times\frac{\mathrm{e}^{2ax}-1}{2ax}.$$
+En posant $u=2ax$, on a $u\to0$ quand $x\to0$, et $\dfrac{\mathrm{e}^u-1}{u}\to1$.
+**Étape 2 — Conclure.**
+La limite vaut donc $2a\times1=2a$. Si $a=0$, le quotient est nul pour $x\ne0$, ce qui est encore égal à $2a=0$ : la formule vaut pour tout réel $a$.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $a=1$ : $\dfrac{\mathrm{e}^{2x}-1}{x}\to2=2a$, ce qui correspond au résultat.
+
+> **Conclusion.** On obtient $\lim_{x\to0}\dfrac{\mathrm{e}^{2ax}-1}{x}=\boxed{2a}$.`,
+    r`**Étape 1 — Faire apparaître une croissance comparée.**
+Pour $x>0$, on écrit $\dfrac{\ln x}{x^2+1}=\dfrac{\ln x}{x^2}\times\dfrac{x^2}{x^2+1}$.
+**Étape 2 — Calculer chaque facteur.**
+Par croissances comparées, $\lim_{x\to+\infty}\dfrac{\ln x}{x^2}=0$. D'autre part, $\dfrac{x^2}{x^2+1}=\dfrac{1}{1+\frac{1}{x^2}}\to1$ quand $x\to+\infty$.
+**Étape 3 — Conclure.**
+Par produit des limites, le quotient tend vers $0\times1=0$. Les distracteurs $+\infty$, $1$ et $\dfrac12$ viennent d'une lecture trop rapide du degré du dénominateur.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0$ ».`,
+    r`**Étape 1 — Faire apparaître les taux d'accroissement.**
+Pour $x$ voisin de $0$ et $x\ne0$, on écrit
+$$\frac{\ln(1+5x)}{\ln(1+2x)}=\frac{5\cdot\frac{\ln(1+5x)}{5x}}{2\cdot\frac{\ln(1+2x)}{2x}}.$$
+**Étape 2 — Utiliser la limite de référence.**
+On sait que $\lim_{u\to0}\dfrac{\ln(1+u)}{u}=1$. En posant $u=5x$ puis $u=2x$, les deux taux tendent vers $1$. Le quotient tend donc vers $\dfrac{5\times1}{2\times1}=\dfrac52=2{,}5$.
+**Étape 3 — Vérifier.**
+Pour $x$ petit, $\ln(1+5x)\approx5x$ et $\ln(1+2x)\approx2x$ : le rapport vaut environ $\dfrac52$. Le résultat est cohérent.
+
+> **Conclusion.** On obtient $\lim_{x\to0}\dfrac{\ln(1+5x)}{\ln(1+2x)}=\boxed{2.5}$.`,
+    r`**Étape 1 — Isoler $g(x)$.**
+L'égalité $\dfrac{\ln x}{x^2+1}=\dfrac{\ln x}{x^2}\times g(x)$ donne, pour $x>0$ et $x\ne1$ (pour que $\ln x\ne0$) :
+$$g(x)=\frac{\frac{\ln x}{x^2+1}}{\frac{\ln x}{x^2}}=\frac{x^2}{x^2+1}.$$
+**Étape 2 — Vérifier le calcul.**
+En multipliant $g(x)$ par $\dfrac{\ln x}{x^2}$, on retrouve $\dfrac{\ln x}{x^2}\times\dfrac{x^2}{x^2+1}=\dfrac{\ln x}{x^2+1}$. L'égalité est bien vérifiée pour tout $x>0$, $x\ne1$.
+**Étape 3 — Intérêt pour la limite.**
+Comme $\dfrac{\ln x}{x^2}\to0$ et $g(x)\to1$ en $+\infty$, ce découpage prouve que $\dfrac{\ln x}{x^2+1}\to0$.
+
+> **Conclusion.** On obtient $g(x)=\boxed{\dfrac{x^2}{x^2+1}}$, soit $x^2/(x^2+1)$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+En $+\infty$, l'exponentielle l'emporte sur $x^2$ : $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^2}=+\infty$ (A est vraie). Le logarithme croît moins vite que $x$ : $\lim_{x\to+\infty}\dfrac{\ln x}{x}=0$ (B est vraie).
+**Étape 2 — Vérifier la proposition C.**
+Comme $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^3}=+\infty$, l'inverse $\dfrac{x^3}{\mathrm{e}^x}$ tend vers $0$ et non vers $+\infty$ : C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+En posant $t=-x$, $x^2\mathrm{e}^x=t^2\mathrm{e}^{-t}=\dfrac{t^2}{\mathrm{e}^t}$ avec $t\to+\infty$, donc la limite est $0$ par croissances comparées : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Factoriser le dénominateur.**
+Pour $x>0$, $x^2+3x=x^2\left(1+\dfrac{3}{x}\right)$. Donc $\dfrac{\mathrm{e}^x}{x^2+3x}=\dfrac{\mathrm{e}^x}{x^2}\times\dfrac{1}{1+\frac{3}{x}}$.
+**Étape 2 — Calculer chaque facteur.**
+Par croissances comparées, $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x}{x^2}=+\infty$. Et $\lim_{x\to+\infty}\dfrac{1}{1+\frac{3}{x}}=1$.
+**Étape 3 — Conclure.**
+Par produit, la limite est $+\infty\times1=+\infty$. Les distracteurs $0$ et $1$ viennent d'une confusion avec la limite de $\ln x$ sur $x^2+3x$ ou avec un quotient de termes dominants mal appliqué.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $+\infty$ ».`,
+    r`**Étape 1 — Faire apparaître les taux d'accroissement.**
+Pour $x$ voisin de $0$ et $x\ne0$,
+$$\frac{\ln(1+3x)}{\mathrm{e}^{2x}-1}=\frac{3\cdot\frac{\ln(1+3x)}{3x}}{2\cdot\frac{\mathrm{e}^{2x}-1}{2x}}.$$
+**Étape 2 — Utiliser les limites de référence.**
+$\lim_{u\to0}\dfrac{\ln(1+u)}{u}=1$ et $\lim_{u\to0}\dfrac{\mathrm{e}^u-1}{u}=1$. En posant $u=3x$ puis $u=2x$, le quotient tend donc vers $\dfrac{3\times1}{2\times1}=\dfrac32=1{,}5$.
+**Étape 3 — Vérifier par un équivalent.**
+Pour $x$ petit, $\ln(1+3x)\approx3x$ et $\mathrm{e}^{2x}-1\approx2x$, donc le rapport vaut environ $\dfrac{3x}{2x}=\dfrac32$. Le résultat est cohérent.
+
+> **Conclusion.** On obtient $\lim_{x\to0}\dfrac{\ln(1+3x)}{\mathrm{e}^{2x}-1}=\boxed{1.5}$.`,
+    r`**Étape 1 — Reconnaître une croissance comparée.**
+Pour $x>0$, $x\mathrm{e}^{-x}=\dfrac{x}{\mathrm{e}^x}$. En $+\infty$, l'exponentielle l'emporte sur $x$ : $\lim_{x\to+\infty}\dfrac{x}{\mathrm{e}^x}=0$.
+**Étape 2 — Conclure.**
+On obtient $\lim_{x\to+\infty}x\mathrm{e}^{-x}=0$. La forme est indéterminée « $+\infty\times0$ », levée par le théorème des croissances comparées.
+**Étape 3 — Écarter les distracteurs.**
+La limite n'est ni $+\infty$ ni $-\infty$ : la décroissance très rapide de $\mathrm{e}^{-x}$ l'emporte sur la croissance de $x$. La valeur $1$ est la limite de $x^{1/x}$ ou de $(1+x)^{1/x}$, pas celle de $x\mathrm{e}^{-x}$. Ici la croissance de $x$ est absorbée par $\mathrm{e}^{-x}$ : la limite est bien $0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0$ ».`,
+    r`**Étape 1 — Factoriser par $\mathrm{e}^x$.**
+Pour tout réel $x$, $\mathrm{e}^x+x=\mathrm{e}^x\left(1+x\mathrm{e}^{-x}\right)$ et $\mathrm{e}^x-x=\mathrm{e}^x\left(1-x\mathrm{e}^{-x}\right)$. Le quotient s'écrit donc
+$$\frac{\mathrm{e}^x+x}{\mathrm{e}^x-x}=\frac{1+x\mathrm{e}^{-x}}{1-x\mathrm{e}^{-x}}.$$
+**Étape 2 — Appliquer les croissances comparées.**
+On sait que $\lim_{x\to+\infty}x\mathrm{e}^{-x}=\lim_{x\to+\infty}\dfrac{x}{\mathrm{e}^x}=0$. Le numérateur tend vers $1$ et le dénominateur vers $1$.
+**Étape 3 — Conclure.**
+Par quotient, la limite vaut $\dfrac{1+0}{1-0}=1$.
+**Étape 4 — Interpréter.**
+En $+\infty$, le terme $\mathrm{e}^x$ domine $x$ au numérateur comme au dénominateur : le quotient se comporte comme $\dfrac{\mathrm{e}^x}{\mathrm{e}^x}=1$.
+
+> **Conclusion.** On obtient $\lim_{x\to+\infty}\dfrac{\mathrm{e}^x+x}{\mathrm{e}^x-x}=\boxed{1}$.`,
+  ],
+  "tle-logarithme-methodes-s3": [
+    r`**Étape 1 — Reconnaître un produit.**
+La fonction $f$ est de la forme $uv$ avec $u(x)=x$ et $v(x)=\ln x$. Ces deux fonctions sont dérivables sur $]0\,;\,+\infty[$, avec $u'(x)=1$ et $v'(x)=\dfrac{1}{x}$.
+**Étape 2 — Appliquer la formule du produit.**
+$(uv)'=u'v+uv'$, donc $f'(x)=1\times\ln x+x\times\dfrac{1}{x}=\ln x+1$.
+**Étape 3 — Écarter les distracteurs.**
+$\ln x$ est la dérivée de $x\ln x-x$ ; $\ln x-1$ est celle de $x\ln x-2x$ ; $\dfrac{1}{x}$ est la dérivée de $\ln x$ seul, sans le facteur $x$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\ln x+1$ ».`,
+    r`**Étape 1 — Identifier $u$.**
+On pose $u(x)=3x+1$. Sur $]-\dfrac13\,;\,+\infty[$, $u(x)>0$ et $u$ est dérivable avec $u'(x)=3$.
+**Étape 2 — Appliquer la formule $(\ln u)'=\dfrac{u'}{u}$.**
+Pour tout $x>-\dfrac13$, $f'(x)=\dfrac{3}{3x+1}$.
+**Étape 3 — Évaluer en $0$.**
+$f'(0)=\dfrac{3}{3\times0+1}=3$.
+**Étape 4 — Vérifier.**
+Comme $f(0)=\ln 1=0$, pour $x$ voisin de $0$, $f(x)=\ln(1+3x)\approx3x$ : la pente en $0$ est bien $3$.
+
+> **Conclusion.** On obtient $f'(0)=\boxed{3}$.`,
+    r`**Étape 1 — Poser $u(x)=2x$.**
+Pour $x>0$, $u(x)>0$ et $u'(x)=2$. La formule $(\ln u)'=\dfrac{u'}{u}$ donne $f'(x)=\dfrac{2}{2x}=\dfrac{1}{x}$.
+**Étape 2 — Autre méthode.**
+On peut aussi développer : $\ln(2x)=\ln 2+\ln x$. Or $\ln 2$ est une constante, donc $f'(x)=0+\dfrac{1}{x}=\dfrac{1}{x}$.
+**Étape 3 — Évaluer en $1$.**
+$f'(1)=\dfrac{1}{1}=1$.
+
+> **Conclusion.** On obtient $f'(1)=\boxed{1}$, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Vérifier le domaine.**
+Pour $x>-2$, on a $x+2>0$ : la fonction $f$ est donc définie et dérivable sur $]-2\,;\,+\infty[$.
+**Étape 2 — Appliquer la formule.**
+Avec $u(x)=x+2$, on a $u'(x)=1$. Donc $(\ln u)'=\dfrac{u'}{u}$ donne $f'(x)=\dfrac{1}{x+2}$.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=0$ : $f'(0)=\dfrac{1}{2}=0{,}5$. Or $f(0)=\ln 2$ et, pour $h$ petit, $f(h)-f(0)=\ln\left(1+\dfrac{h}{2}\right)\approx\dfrac{h}{2}$ : le coefficient est bien $\dfrac12$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{1/(x+2)}$.`,
+    r`**Étape 1 — Identifier $u$.**
+On pose $u(x)=x^2$, dérivable sur $\mathbb{R}$, avec $u'(x)=2x$.
+**Étape 2 — Appliquer $(\mathrm{e}^u)'=u'\mathrm{e}^u$.**
+Pour tout réel $x$, $f'(x)=2x\,\mathrm{e}^{x^2}$.
+**Étape 3 — Écarter les distracteurs.**
+$\mathrm{e}^{x^2}$ oublie le facteur $u'=2x$ ; $2x\mathrm{e}^{2x}$ confond avec la dérivée de $\mathrm{e}^{2x}$ ; $x^2\mathrm{e}^{x^2}$ remplace $u'$ par $u$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2x\mathrm{e}^{x^2}$ ».`,
+    r`**Étape 1 — Reconnaître un produit.**
+$f=uv$ avec $u(x)=2x+1$ et $v(x)=\ln x$ sur $]0\,;\,+\infty[$. On a $u'(x)=2$ et $v'(x)=\dfrac{1}{x}$.
+**Étape 2 — Dériver.**
+$f'(x)=u'(x)v(x)+u(x)v'(x)=2\ln x+(2x+1)\times\dfrac{1}{x}=2\ln x+\dfrac{2x+1}{x}$.
+**Étape 3 — Évaluer en $1$.**
+Comme $\ln 1=0$, $f'(1)=2\times0+\dfrac{2\times1+1}{1}=3$.
+**Étape 4 — Contrôle.**
+$f(1)=(2+1)\ln 1=0$ ; la pente de la courbe en $x=1$ vaut $3$, ce qui est cohérent avec $u(1)=3$ et $v'(1)=1$.
+
+> **Conclusion.** On obtient $f'(1)=\boxed{3}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+La dérivée de $\ln x$ sur $]0\,;\,+\infty[$ est $\dfrac{1}{x}$ : c'est une formule de référence. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+$\mathrm{e}^{3x}$ est de la forme $\mathrm{e}^u$ avec $u(x)=3x$, donc $u'(x)=3$. Sa dérivée est $3\mathrm{e}^{3x}$ et non $\mathrm{e}^{3x}$. B est fausse.
+**Étape 3 — Vérifier les propositions C et D.**
+$(\ln 2x)'=\dfrac{2}{2x}=\dfrac{1}{x}$ (ou $\ln 2x=\ln 2+\ln x$) : C est vraie. Pour $\mathrm{e}^{x^2}$, $u(x)=x^2$ et $u'(x)=2x$, donc la dérivée est $2x\mathrm{e}^{x^2}$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Dériver.**
+$f$ est dérivable sur $\mathbb{R}$ et $f'(x)=2\mathrm{e}^{2x}-2=2\left(\mathrm{e}^{2x}-1\right)$.
+**Étape 2 — Étudier le signe.**
+$\mathrm{e}^{2x}-1>0\iff\mathrm{e}^{2x}>\mathrm{e}^{0}\iff 2x>0\iff x>0$, car l'exponentielle est strictement croissante. Ainsi $f'(x)<0$ sur $]-\infty\,;\,0[$ et $f'(x)>0$ sur $]0\,;\,+\infty[$.
+**Étape 3 — Conclure.**
+$f$ est décroissante sur $]-\infty\,;\,0]$ et croissante sur $[0\,;\,+\infty[$ : elle atteint son minimum en $x=0$, avec $f(0)=1-0=1$.
+
+> **Conclusion.** La fonction $f$ atteint son minimum en $x=\boxed{0}$, donc la réponse est « 0 ».`,
+    r`**Étape 1 — Dériver un quotient.**
+$f=\dfrac{u}{v}$ avec $u(x)=\ln x$ et $v(x)=x$ sur $]0\,;\,+\infty[$. On a $u'(x)=\dfrac{1}{x}$, $v'(x)=1$, donc
+$$f'(x)=\frac{\frac{1}{x}\times x-\ln x\times1}{x^2}=\frac{1-\ln x}{x^2}.$$
+**Étape 2 — Étudier le signe.**
+Le dénominateur $x^2$ est strictement positif. $f'(x)>0\iff 1-\ln x>0\iff \ln x<1\iff 0<x<\mathrm{e}$, car $\ln$ est strictement croissante. De même $f'(x)<0\iff x>\mathrm{e}$.
+**Étape 3 — Conclure.**
+$f$ croît sur $]0\,;\,\mathrm{e}]$ puis décroît sur $[\mathrm{e}\,;\,+\infty[$ : le maximum est atteint en $x=\mathrm{e}$ et vaut $f(\mathrm{e})=\dfrac{1}{\mathrm{e}}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x=\mathrm{e}$ ».`,
+    r`**Étape 1 — Dériver.**
+Sur $]0\,;\,+\infty[$, $f'(x)=\dfrac{1}{x}-1=\dfrac{1-x}{x}$.
+**Étape 2 — Dresser le tableau de variations.**
+Comme $x>0$, $f'(x)$ a le signe de $1-x$ : positif sur $]0\,;\,1[$, négatif sur $]1\,;\,+\infty[$. Donc $f$ est croissante sur $]0\,;\,1]$ et décroissante sur $[1\,;\,+\infty[$.
+**Étape 3 — Calculer le maximum et vérifier les bornes.**
+En $x=1$, $f(1)=\ln 1-1=-1$. De plus $\lim_{x\to0^+}f(x)=-\infty$ et, en $+\infty$, $f(x)=x\left(\dfrac{\ln x}{x}-1\right)\to-\infty$ par croissances comparées. Le maximum est donc bien atteint en $x=1$.
+
+> **Conclusion.** Le maximum de $f$ vaut $f(1)=\boxed{-1}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$f'(x)=1-\dfrac{1}{x}=\dfrac{x-1}{x}$ pour tout $x>0$ : A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Sur $]0\,;\,+\infty[$, $x>0$, donc $f'(x)$ a le signe de $x-1$ : négatif sur $]0\,;\,1[$, positif sur $]1\,;\,+\infty[$. $f$ est donc décroissante sur $]0\,;\,1]$ et croissante sur $[1\,;\,+\infty[$ : B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+Le minimum est atteint en $x=1$ et vaut $f(1)=1-0=1\ne0$ : C est fausse. Ainsi $f(x)\ge1$ pour tout $x>0$, soit $x-\ln x\ge1$, c'est-à-dire $\ln x\le x-1$, avec égalité en $x=1$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Justifier la dérivabilité.**
+Pour tout réel $x$, $x^2+1\ge1>0$ : la fonction $u(x)=x^2+1$ est strictement positive et dérivable sur $\mathbb{R}$, de dérivée $u'(x)=2x$. Donc $f=\ln u$ est dérivable sur $\mathbb{R}$.
+**Étape 2 — Calculer la dérivée.**
+$f'(x)=\dfrac{u'(x)}{u(x)}=\dfrac{2x}{x^2+1}$.
+**Étape 3 — Exploiter le signe.**
+Le dénominateur $x^2+1$ est strictement positif, donc $f'(x)$ a le signe de $2x$ : $f$ décroît sur $]-\infty\,;\,0]$, croît sur $[0\,;\,+\infty[$ et admet en $0$ son minimum $f(0)=\ln 1=0$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{2x/(x^2+1)}$.`,
+    r`**Étape 1 — Dériver.**
+Sur $[0\,;\,+\infty[$, $f=uv$ avec $u(x)=x$, $u'(x)=1$ et $v(x)=\mathrm{e}^{-x}$, $v'(x)=-\mathrm{e}^{-x}$. Donc $f'(x)=\mathrm{e}^{-x}+x\left(-\mathrm{e}^{-x}\right)=(1-x)\mathrm{e}^{-x}$.
+**Étape 2 — Étudier le signe.**
+Comme $\mathrm{e}^{-x}>0$ pour tout réel $x$, $f'(x)$ a le signe de $1-x$ : $f'(x)>0$ sur $[0\,;\,1[$, $f'(x)<0$ sur $]1\,;\,+\infty[$.
+**Étape 3 — Conclure.**
+$f$ est croissante sur $[0\,;\,1]$ puis décroissante sur $[1\,;\,+\infty[$ : la valeur maximale est $f(1)=1\times\mathrm{e}^{-1}=\dfrac{1}{\mathrm{e}}$. Les distracteurs : $1$ oublie le facteur $\mathrm{e}^{-1}$, $\mathrm{e}$ est l'inverse, $\dfrac{1}{\mathrm{e}^2}$ est $f(2)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{1}{\mathrm{e}}$ ».`,
+    r`**Étape 1 — Dériver.**
+$f'(x)=\mathrm{e}^{x}-2$ sur $\mathbb{R}$.
+**Étape 2 — Étudier le signe.**
+$f'(x)=0\iff\mathrm{e}^{x}=2\iff x=\ln 2$. Comme l'exponentielle est strictement croissante, $\mathrm{e}^{x}<2\iff x<\ln 2$ : $f'(x)<0$ sur $]-\infty\,;\,\ln 2[$, $f'(x)>0$ sur $]\ln 2\,;\,+\infty[$.
+**Étape 3 — Calculer le minimum.**
+$f$ décroît puis croît : le minimum est $f(\ln 2)=\mathrm{e}^{\ln 2}-2\ln 2=2-2\ln 2$. Or $\ln 2\approx0{,}693\,147$, donc $f(\ln 2)\approx2-1{,}386\,294=0{,}613\,706$.
+**Étape 4 — Arrondir et vérifier.**
+L'arrondi à $10^{-3}$ près est $0{,}614$. De plus $\lim_{x\to-\infty}f(x)=+\infty$ (car $-2x\to+\infty$) et $\lim_{x\to+\infty}f(x)=+\infty$ par croissances comparées : ce minimum est bien global.
+
+> **Conclusion.** Le minimum de $f$ vaut $2-2\ln 2\approx\boxed{0.614}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$g=\dfrac{u}{v}$ avec $u(x)=\ln x$, $u'(x)=\dfrac{1}{x}$ et $v(x)=x$, $v'(x)=1$. Donc $g'(x)=\dfrac{\frac{1}{x}\times x-\ln x}{x^2}=\dfrac{1-\ln x}{x^2}$ : A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Comme $x^2>0$, $g'(x)>0\iff\ln x<1\iff x<\mathrm{e}$. $g$ croît sur $]0\,;\,\mathrm{e}]$ et décroît sur $[\mathrm{e}\,;\,+\infty[$ : B est fausse. Le maximum vaut $g(\mathrm{e})=\dfrac{1}{\mathrm{e}}$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Quand $x\to0^+$, $\ln x\to-\infty$ et $\dfrac{1}{x}\to+\infty$, donc par produit $g(x)\to-\infty$ et non $0$ (la limite $0$ est celle en $+\infty$). D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition C est vraie ; la proposition B est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Dériver un produit.**
+Sur $]0\,;\,+\infty[$, $f=uv$ avec $u(x)=x$, $u'(x)=1$ et $v(x)=\ln x$, $v'(x)=\dfrac{1}{x}$. Donc $f'(x)=\ln x+x\times\dfrac{1}{x}=\ln x+1$.
+**Étape 2 — Étudier le signe.**
+$f'(x)>0\iff\ln x>-1\iff x>\mathrm{e}^{-1}$ ; $f'(x)<0\iff 0<x<\mathrm{e}^{-1}$. $f$ est donc décroissante sur $]0\,;\,\mathrm{e}^{-1}]$ et croissante sur $[\mathrm{e}^{-1}\,;\,+\infty[$.
+**Étape 3 — Interpréter.**
+Le minimum de $f$ vaut $f(\mathrm{e}^{-1})=\mathrm{e}^{-1}\times(-1)=-\dfrac{1}{\mathrm{e}}\approx-0{,}368$. On en déduit que $x\ln x\ge-\dfrac{1}{\mathrm{e}}$ pour tout $x>0$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{\ln x+1}$, soit $\text{ln(x)+1}$.`,
+    r`**Étape 1 — Se ramener à l'étude d'une fonction.**
+L'équation $\ln x=x-2$ équivaut, pour $x>0$, à $h(x)=0$ où $h(x)=\ln x-x+2$.
+**Étape 2 — Étudier les variations de $h$.**
+$h'(x)=\dfrac{1}{x}-1=\dfrac{1-x}{x}$. Sur $]0\,;\,+\infty[$, $h'(x)>0$ sur $]0\,;\,1[$ et $h'(x)<0$ sur $]1\,;\,+\infty[$. $h$ est continue et strictement croissante sur $]0\,;\,1]$ de $\lim_{x\to0^+}h(x)=-\infty$ à $h(1)=1>0$ : elle s'annule une fois sur $]0\,;\,1[$. Puis $h$ est strictement décroissante sur $[1\,;\,+\infty[$ de $h(1)=1>0$ à $\lim_{x\to+\infty}h(x)=-\infty$ (car $\frac{\ln x}{x}\to0$ par croissances comparées) : elle s'annule une fois sur $]1\,;\,+\infty[$.
+**Étape 3 — Conclure.**
+Par le théorème des valeurs intermédiaires, avec la stricte monotonie sur chaque intervalle, l'équation admet exactement deux solutions : l'une dans $]0\,;\,1[$, l'autre dans $]1\,;\,+\infty[$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2$ solutions ».`,
+    r`**Étape 1 — Dériver.**
+Sur $[0\,;\,+\infty[$, $f=uv$ avec $u(x)=x^2$, $u'(x)=2x$ et $v(x)=\mathrm{e}^{-x}$, $v'(x)=-\mathrm{e}^{-x}$. Donc $f'(x)=2x\mathrm{e}^{-x}-x^2\mathrm{e}^{-x}=x(2-x)\mathrm{e}^{-x}$.
+**Étape 2 — Étudier le signe.**
+Sur $[0\,;\,+\infty[$, $x\ge0$ et $\mathrm{e}^{-x}>0$, donc $f'(x)$ a le signe de $2-x$ : positif sur $[0\,;\,2[$, négatif sur $]2\,;\,+\infty[$.
+**Étape 3 — Calculer le maximum.**
+$f$ croît sur $[0\,;\,2]$ puis décroît sur $[2\,;\,+\infty[$ : le maximum est $f(2)=2^2\mathrm{e}^{-2}=4\mathrm{e}^{-2}$. Or $\mathrm{e}^{-2}\approx0{,}135\,335$, donc $f(2)\approx0{,}541\,341$.
+**Étape 4 — Vérifier les bornes.**
+$f(0)=0$ et $\lim_{x\to+\infty}x^2\mathrm{e}^{-x}=0$ par croissances comparées : le maximum est bien global et vaut environ $0{,}541$.
+
+> **Conclusion.** Le maximum de $f$ est $4\mathrm{e}^{-2}\approx\boxed{0.541}$.`,
+    r`**Étape 1 — Factoriser dans le logarithme.**
+Pour tout réel $x$, $\mathrm{e}^{x}+1=\mathrm{e}^{x}\left(1+\mathrm{e}^{-x}\right)$, les deux facteurs étant strictement positifs. Donc $\ln\left(\mathrm{e}^{x}+1\right)=\ln\left(\mathrm{e}^{x}\right)+\ln\left(1+\mathrm{e}^{-x}\right)=x+\ln\left(1+\mathrm{e}^{-x}\right)$.
+**Étape 2 — Simplifier $f(x)$.**
+On obtient $f(x)=x+\ln\left(1+\mathrm{e}^{-x}\right)-x=\ln\left(1+\mathrm{e}^{-x}\right)$.
+**Étape 3 — Passer à la limite.**
+Quand $x\to+\infty$, $\mathrm{e}^{-x}\to0$, donc $1+\mathrm{e}^{-x}\to1$. Par continuité de $\ln$ en $1$, $\lim_{x\to+\infty}f(x)=\ln 1=0$. La forme initiale $+\infty-\infty$ était indéterminée.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0$ ».`,
+    r`**Étape 1 — Poser $u(x)=1+\mathrm{e}^{-x}$.**
+Pour tout réel $x$, $\mathrm{e}^{-x}>0$ donc $u(x)>1>0$. De plus $u'(x)=-\mathrm{e}^{-x}$.
+**Étape 2 — Appliquer $(\ln u)'=\dfrac{u'}{u}$.**
+Pour tout réel $x$, $f'(x)=\dfrac{-\mathrm{e}^{-x}}{1+\mathrm{e}^{-x}}$. En multipliant numérateur et dénominateur par $\mathrm{e}^{x}>0$, $f'(x)=-\dfrac{1}{\mathrm{e}^{x}+1}$.
+**Étape 3 — Évaluer en $0$.**
+$f'(0)=-\dfrac{1}{\mathrm{e}^{0}+1}=-\dfrac{1}{1+1}=-\dfrac{1}{2}=-0{,}5$.
+**Étape 4 — Interpréter.**
+Comme $\mathrm{e}^{x}+1>0$, $f'(x)<0$ pour tout réel $x$ : $f$ est strictement décroissante sur $\mathbb{R}$, ce qui est cohérent avec $\lim_{x\to-\infty}f(x)=+\infty$ et $\lim_{x\to+\infty}f(x)=0$.
+
+> **Conclusion.** On obtient $f'(0)=\boxed{-0.5}$.`,
   ],
   "tle-logarithme-p10-s0": [
     r`**Étape 1 — Rappeler la définition intégrale.** 
