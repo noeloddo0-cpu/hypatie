@@ -105,4 +105,5 @@ export function totalPoints(exam: Exam): number {
 }
 
 export { legacyExams };
+export { cahierExerciseMap, asRunnerExercise } from "./cahier";
 export * from "./types";
