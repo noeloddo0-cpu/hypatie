@@ -444,6 +444,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Valeur moyenne et inégalités`, prompt: r`Lesquelles de ces affirmations sur la valeur moyenne et les inégalités d'intégration sont vraies ?`, type: "multi", options: [r`La valeur moyenne de $f$ sur $[a,b]$ est $\dfrac{1}{b-a}\int_a^b f(x)\,\mathrm{d}x$.`, r`Si $f\ge0$ sur $[a,b]$ avec $a<b$, alors $\int_a^b f(x)\,\mathrm{d}x\ge0$.`, r`Si $a>b$, l'inégalité $m(b-a)\le\int_a^b f(x)\,\mathrm{d}x\le M(b-a)$ reste vraie sans changer le sens des inégalités.`, r`Si $f$ est continue et positive sur $[a,b]$, alors $\int_a^b f(x)\,\mathrm{d}x\ge0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
     { title: r`Primitive de $(2x+1)\mathrm{e}^{x^2+x}$`, prompt: r`Donner une expression d'une primitive de $f(x)=(2x+1)\mathrm{e}^{x^2+x}$ sur $\mathbb{R}$.`, type: "expression", answer: { type: "expression", expected: "exp(x^2+x)", variable: "x" }, difficulty: 6 },
   ],
+  "tle-integration-methodes-s0": [
+    { title: r`Intégrale d'un polynôme sur [0 ; 1]`, prompt: r`Que vaut $\int_0^1 (3x^2-2x+1)\,\mathrm{d}x$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$2$`, r`$\dfrac12$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Intégrale de 1 sur x entre 1 et 2`, prompt: r`Calculer $\int_1^2 \dfrac{1}{x}\,\mathrm{d}x$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.693, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Intégrale d'une fonction affine`, prompt: r`Que vaut $\int_0^1 (2x+1)\,\mathrm{d}x$ ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 1 },
+    { title: r`Intégrale à borne variable d'une fonction affine`, prompt: r`Pour tout réel $x$, on pose $F(x)=\int_0^x (2t+1)\,\mathrm{d}t$. Donner l'expression développée de $F(x)$.`, type: "expression", answer: { type: "expression", expected: "x^2+x", variable: "x" }, difficulty: 1 },
+    { title: r`Intégrale de 2x plus 1 sur x entre 1 et 2`, prompt: r`La valeur de $\int_1^2 \left(2x+\dfrac{1}{x}\right)\mathrm{d}x$ est :`, type: "qcm", options: [r`$3-\ln 2$`, r`$3+\ln 2$`, r`$4+\ln 2$`, r`$2+\ln 2$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Intégrale de (x+1)^3 sur [0 ; 1]`, prompt: r`Calculer $\int_0^1 (x+1)^3\,\mathrm{d}x$.`, type: "numeric", answer: { type: "numeric", value: 3.75 }, difficulty: 2 },
+    { title: r`Propriétés de l'intégrale`, prompt: r`Pour $f$ et $g$ continues sur un intervalle $I$ et $a,b,c\in I$, quelles affirmations sont vraies ?`, type: "multi", options: [r`$\int_a^b f(x)\,\mathrm{d}x=-\int_b^a f(x)\,\mathrm{d}x$`, r`$\int_a^b f(x)\,\mathrm{d}x+\int_b^c f(x)\,\mathrm{d}x=\int_a^c f(x)\,\mathrm{d}x$`, r`$\int_a^a f(x)\,\mathrm{d}x=1$`, r`$\int_a^b 2f(x)\,\mathrm{d}x=2\int_a^b f(x)\,\mathrm{d}x$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Intégrale à borne variable de la valeur absolue`, prompt: r`Pour $x\in[0\,;\,1]$, on pose $F(x)=\int_0^x \lvert t-1\rvert\,\mathrm{d}t$. Exprimer $F(x)$ sans valeur absolue.`, type: "expression", answer: { type: "expression", expected: "x-x^2/2", variable: "x" }, difficulty: 2 },
+    { title: r`Intégrale de la valeur absolue sur [0 ; 2]`, prompt: r`Que vaut $\int_0^2 \lvert x-1\rvert\,\mathrm{d}x$ ?`, type: "qcm", options: [r`$0$`, r`$\dfrac12$`, r`$1$`, r`$2$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Intégrale d'un polynôme sur un intervalle symétrique`, prompt: r`Calculer $\int_{-1}^1 (x^3+2x^2)\,\mathrm{d}x$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.333, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Parité et positivité de l'intégrale`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $f$ est impaire sur $[-a\,;\,a]$, alors $\int_{-a}^a f(x)\,\mathrm{d}x=0$.`, r`Si $f$ est paire sur $[-a\,;\,a]$, alors $\int_{-a}^a f(x)\,\mathrm{d}x=0$.`, r`Si $f(x)\ge 0$ sur $[a\,;\,b]$ avec $a\le b$, alors $\int_a^b f(x)\,\mathrm{d}x\ge 0$.`, r`$\int_0^1 (x+1)^3\,\mathrm{d}x=\dfrac{15}{4}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Relation de Chasles avec deux intégrales`, prompt: r`En utilisant la relation de Chasles, que vaut $\int_0^1 (2x+1)\,\mathrm{d}x+\int_1^2 (2x+1)\,\mathrm{d}x$ ?`, type: "qcm", options: [r`$4$`, r`$5$`, r`$6$`, r`$8$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Intégrale sur [-2 ; 2] d'un polynôme impair et pair`, prompt: r`Calculer $\int_{-2}^2 (x^5+3x^2)\,\mathrm{d}x$.`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 4 },
+    { title: r`Intégrale à borne variable de ln t sur t`, prompt: r`Pour tout réel $x>0$, on pose $F(x)=\int_1^x \dfrac{\ln t}{t}\,\mathrm{d}t$. Exprimer $F(x)$ en fonction de $\ln x$.`, type: "expression", answer: { type: "expression", expected: "(ln(x))^2/2", variable: "x" }, difficulty: 4 },
+    { title: r`Vérifier quatre intégrales`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\int_0^2 (3x-1)\,\mathrm{d}x=4$`, r`$\int_{-1}^1 (x^3+x^5)\,\mathrm{d}x=0$`, r`$\int_0^2 \lvert x-1\rvert\,\mathrm{d}x=1$`, r`$\int_{-1}^1 (x^2+1)\,\mathrm{d}x=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Intégrale de x^4 moins x sur [-2 ; 2]`, prompt: r`Que vaut $\int_{-2}^2 (x^4-x)\,\mathrm{d}x$ ?`, type: "qcm", options: [r`$\dfrac{64}{5}$`, r`$\dfrac{32}{5}$`, r`$0$`, r`$\dfrac{128}{5}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Intégrale de la valeur absolue d'une parabole`, prompt: r`Calculer $\int_{-1}^2 \lvert x^2-1\rvert\,\mathrm{d}x$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.667, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Intégrale d'une fonction paire en valeur absolue`, prompt: r`Que vaut $\int_{-1}^1 \lvert x\rvert(1-\lvert x\rvert)\,\mathrm{d}x$ ?`, type: "short", answer: { type: "short", accepted: ["1/3"] }, difficulty: 5 },
+    { title: r`Aire d'un demi-disque`, prompt: r`En interprétant l'intégrale comme une aire, que vaut $\int_{-2}^2 \sqrt{4-x^2}\,\mathrm{d}x$ ?`, type: "qcm", options: [r`$4\pi$`, r`$2\pi$`, r`$\pi$`, r`$8\pi$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Intégrale à borne variable d'une fraction en logarithme`, prompt: r`Pour tout réel $x$, on pose $F(x)=\int_0^x \dfrac{2t+1}{t^2+t+1}\,\mathrm{d}t$. Exprimer $F(x)$ à l'aide d'un logarithme.`, type: "expression", answer: { type: "expression", expected: "ln(x^2+x+1)", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-integration-methodes-s1": [
+    { title: r`Aire entre la droite y = x et la parabole y = x^2`, prompt: r`Dans un repère orthonormé, l'aire du domaine compris entre les courbes d'équations $y=x$ et $y=x^2$ et les droites d'équation $x=0$ et $x=1$ vaut, en unités d'aire :`, type: "qcm", options: [r`$\dfrac12$`, r`$\dfrac13$`, r`$\dfrac16$`, r`$1$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Valeur moyenne de x^2 sur [0 ; 3]`, prompt: r`Calculer la valeur moyenne de $f(x)=x^2$ sur l'intervalle $[0\,;\,3]$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Valeur moyenne de x sur [0 ; 4]`, prompt: r`Que vaut la valeur moyenne de $f(x)=x$ sur l'intervalle $[0\,;\,4]$ ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 1 },
+    { title: r`Aire sous une droite à borne variable`, prompt: r`Pour $x\in[0\,;\,1]$, on note $A(x)$ l'aire, en unités d'aire, du domaine situé sous la droite d'équation $y=2t$, au-dessus de l'axe des abscisses, entre $t=0$ et $t=x$. Exprimer $A(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^2", variable: "x" }, difficulty: 1 },
+    { title: r`Aire entre deux courbes sur [0 ; 3/2]`, prompt: r`Dans un repère orthonormé, l'aire du domaine compris entre les courbes d'équations $y=x$ et $y=x^2$ et les droites d'équation $x=0$ et $x=\dfrac32$ vaut, en unités d'aire :`, type: "qcm", options: [r`$\dfrac13$`, r`$\dfrac16$`, r`$\dfrac12$`, r`$\dfrac{2}{3}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Valeur moyenne de 1 sur x sur [1 ; e]`, prompt: r`Calculer la valeur moyenne de $f(x)=\dfrac{1}{x}$ sur l'intervalle $[1\,;\,\mathrm{e}]$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.582, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Aires et valeur moyenne : propriétés`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $f\ge 0$ sur $[a\,;\,b]$, l'aire sous la courbe de $f$ sur $[a\,;\,b]$ vaut $\int_a^b f(x)\,\mathrm{d}x$ u.a.`, r`Si $f\le 0$ sur $[a\,;\,b]$ avec $a<b$, alors $\int_a^b f(x)\,\mathrm{d}x\le 0$.`, r`Si $f\ge g$ sur $[a\,;\,b]$, l'aire entre les courbes de $f$ et de $g$ sur $[a\,;\,b]$ vaut $\int_a^b (f(x)-g(x))\,\mathrm{d}x$ u.a.`, r`La valeur moyenne de $f$ sur $[a\,;\,b]$ vaut $(b-a)\int_a^b f(x)\,\mathrm{d}x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Aire entre une droite et une parabole à borne variable`, prompt: r`Pour $x\in[0\,;\,1]$, on note $A(x)=\int_0^x (t-t^2)\,\mathrm{d}t$ l'aire, en unités d'aire, du domaine compris entre les courbes $y=t$ et $y=t^2$ pour $t$ entre $0$ et $x$. Exprimer $A(x)$.`, type: "expression", answer: { type: "expression", expected: "x^2/2-x^3/3", variable: "x" }, difficulty: 2 },
+    { title: r`Aire entre la parabole y = x^2 et la droite y = 2x`, prompt: r`Dans un repère orthonormé, l'aire du domaine compris entre les courbes d'équations $y=x^2$ et $y=2x$ vaut, en unités d'aire :`, type: "qcm", options: [r`$\dfrac{2}{3}$`, r`$\dfrac{8}{3}$`, r`$2$`, r`$\dfrac{4}{3}$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Valeur moyenne de x^2 sur [-1 ; 2]`, prompt: r`Calculer la valeur moyenne de $f(x)=x^2$ sur l'intervalle $[-1\,;\,2]$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Valeurs moyennes : vérifier quatre affirmations`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La valeur moyenne de $x\mapsto x^2$ sur $[0\,;\,3]$ vaut $3$.`, r`La valeur moyenne de $x\mapsto 2x+1$ sur $[0\,;\,2]$ vaut $4$.`, r`Si $f$ est continue sur $[a\,;\,b]$ avec $a<b$, il existe $c\in[a\,;\,b]$ tel que $f(c)$ soit la valeur moyenne de $f$ sur $[a\,;\,b]$.`, r`La valeur moyenne de $x\mapsto\dfrac{1}{x}$ sur $[1\,;\,\mathrm{e}]$ vaut $\dfrac{1}{\mathrm{e}-1}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Aire sous la courbe de l'exponentielle`, prompt: r`Dans un repère orthonormé, l'aire du domaine compris entre la courbe d'équation $y=\mathrm{e}^x$, l'axe des abscisses et les droites d'équation $x=0$ et $x=1$ vaut, en unités d'aire :`, type: "qcm", options: [r`$\mathrm{e}+1$`, r`$\mathrm{e}-1$`, r`$\mathrm{e}$`, r`$1$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Aire entre l'hyperbole et la droite sur [1 ; 2]`, prompt: r`Calculer l'aire, en unités d'aire, du domaine compris entre les courbes d'équations $y=x$ et $y=\dfrac{1}{x}$ et les droites d'équation $x=1$ et $x=2$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.807, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Aire entre une parabole et une droite à borne variable`, prompt: r`Pour $x\in[0\,;\,2]$, on note $A(x)=\int_0^x (2t-t^2)\,\mathrm{d}t$. Exprimer $A(x)$.`, type: "expression", answer: { type: "expression", expected: "x^2-x^3/3", variable: "x" }, difficulty: 4 },
+    { title: r`Aires et valeurs moyennes : synthèse`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'aire entre les courbes de $x\mapsto x$ et $x\mapsto x^2$ sur $[0\,;\,1]$ vaut $\dfrac16$ u.a.`, r`L'aire entre les courbes de $x\mapsto x^2$ et $x\mapsto 2x$ sur $[0\,;\,2]$ vaut $\dfrac43$ u.a.`, r`La valeur moyenne de $x\mapsto x^2$ sur $[-1\,;\,2]$ vaut $1$.`, r`L'aire entre les courbes de $f$ et de $g$ sur $[a\,;\,b]$ se calcule toujours par $\int_a^b (f(x)-g(x))\,\mathrm{d}x$ sans condition d'ordre.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Aire entre l'hyperbole et la droite : forme exacte`, prompt: r`Dans un repère orthonormé, l'aire du domaine compris entre les courbes d'équations $y=x$ et $y=\dfrac{1}{x}$ et les droites d'équation $x=1$ et $x=2$ vaut, en unités d'aire :`, type: "qcm", options: [r`$\dfrac32+\ln 2$`, r`$\dfrac32-\ln 2$`, r`$\dfrac12-\ln 2$`, r`$2-\ln 2$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Aire entre une parabole et une droite`, prompt: r`Calculer l'aire, en unités d'aire, du domaine compris entre la parabole d'équation $y=x^2$ et la droite d'équation $y=2x+3$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 10.667, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Aire entre la racine carrée et la parabole`, prompt: r`Que vaut l'aire, en unités d'aire, du domaine compris entre les courbes d'équations $y=\sqrt{x}$ et $y=x^2$ pour $x\in[0\,;\,1]$ ?`, type: "short", answer: { type: "short", accepted: ["1/3"] }, difficulty: 5 },
+    { title: r`Aire entre deux exponentielles`, prompt: r`Dans un repère orthonormé, l'aire du domaine compris entre les courbes d'équations $y=\mathrm{e}^x$ et $y=\mathrm{e}^{-x}$ et les droites d'équation $x=0$ et $x=1$ vaut, en unités d'aire :`, type: "qcm", options: [r`$\mathrm{e}-\dfrac{1}{\mathrm{e}}-2$`, r`$\mathrm{e}-\dfrac{1}{\mathrm{e}}+2$`, r`$\mathrm{e}+\dfrac{1}{\mathrm{e}}-2$`, r`$\mathrm{e}+\dfrac{1}{\mathrm{e}}$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Aire sous la courbe du logarithme`, prompt: r`Pour $x\ge 1$, on note $A(x)$ l'aire, en unités d'aire, du domaine compris entre la courbe d'équation $y=\ln t$, l'axe des abscisses et les droites d'équation $t=1$ et $t=x$. Exprimer $A(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*ln(x)-x+1", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-integration-methodes-s2": [
+    { title: r`Encadrement de base d'une intégrale`, prompt: r`Soit $f$ continue sur $[a\,;\,b]$ avec $a<b$, et $m\le f(x)\le M$ pour tout $x\in[a\,;\,b]$. Alors :`, type: "qcm", options: [r`$m(b-a)\le\int_a^b f(x)\,\mathrm{d}x\le M(b-a)$`, r`$M(a-b)\le\int_a^b f(x)\,\mathrm{d}x\le m(a-b)$`, r`$m\le\int_a^b f(x)\,\mathrm{d}x\le M$`, r`$\int_a^b f(x)\,\mathrm{d}x=(M+m)(b-a)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Borne supérieure d'un encadrement`, prompt: r`Pour tout $x\in[1\,;\,4]$, on a $2\le f(x)\le 5$. Dans l'encadrement $m\le\int_1^4 f(x)\,\mathrm{d}x\le M$, calculer la borne supérieure $M$.`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 1 },
+    { title: r`Borne supérieure de l'intégrale de e^{-x^2}`, prompt: r`Pour $x\in[0\,;\,1]$, on a $\mathrm{e}^{-1}\le\mathrm{e}^{-x^2}\le 1$. Que vaut la borne supérieure de l'encadrement de $\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$ qui en découle ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Intégrale à borne variable de l'exponentielle décroissante`, prompt: r`Pour $x\ge 0$, on pose $F(x)=\int_0^x \mathrm{e}^{-t}\,\mathrm{d}t$. Exprimer $F(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "1-exp(-x)", variable: "x" }, difficulty: 1 },
+    { title: r`Encadrement de l'intégrale de 1 sur x sur [1 ; 2]`, prompt: r`Pour $x\in[1\,;\,2]$, on a $\dfrac12\le\dfrac1x\le 1$. Quel encadrement en déduit-on pour $\int_1^2 \dfrac{1}{x}\,\mathrm{d}x$ ?`, type: "qcm", options: [r`$\dfrac12\le\int_1^2 \dfrac{1}{x}\,\mathrm{d}x\le 1$`, r`$1\le\int_1^2 \dfrac{1}{x}\,\mathrm{d}x\le 2$`, r`$\dfrac12\le\int_1^2 \dfrac{1}{x}\,\mathrm{d}x\le 2$`, r`$1\le\int_1^2 \dfrac{1}{x}\,\mathrm{d}x\le\dfrac12$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Borne inférieure de l'intégrale de 1 sur (1+x^2)`, prompt: r`Pour $x\in[0\,;\,1]$, on a $1-x^2\le\dfrac{1}{1+x^2}\le 1$. En intégrant, on obtient $a\le\int_0^1 \dfrac{1}{1+x^2}\,\mathrm{d}x\le b$. Calculer $a$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.667, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Encadrements : quatre affirmations`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $0\le f(x)\le 2$ sur $[0\,;\,3]$, alors $0\le\int_0^3 f(x)\,\mathrm{d}x\le 6$.`, r`Si $f(x)\ge 1$ sur $[2\,;\,5]$, alors $\int_2^5 f(x)\,\mathrm{d}x\ge 3$.`, r`Si $m\le f(x)\le M$ sur $[a\,;\,b]$, la valeur moyenne de $f$ sur $[a\,;\,b]$ vérifie $m\le\mu\le M$.`, r`Pour $a\le b$, on a toujours $\left|\int_a^b f(x)\,\mathrm{d}x\right|=\int_a^b \lvert f(x)\rvert\,\mathrm{d}x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Intégrale à borne variable de t`, prompt: r`Pour $x\ge 0$, on pose $G(x)=\int_0^x t\,\mathrm{d}t$. Exprimer $G(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^2/2", variable: "x" }, difficulty: 2 },
+    { title: r`Encadrement de l'intégrale de e^{-x^2}`, prompt: r`Pour $x\in[0\,;\,1]$, on a $\mathrm{e}^{-1}\le\mathrm{e}^{-x^2}\le 1$. Posons $I=\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x$. Quel encadrement est vrai ?`, type: "qcm", options: [r`$0\le I\le\dfrac{1}{\mathrm{e}}$`, r`$1\le I\le\mathrm{e}$`, r`$\dfrac{1}{\mathrm{e}}\le I\le 1$`, r`$\dfrac{1}{\mathrm{e}}\le I\le\dfrac12$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Borne supérieure de l'intégrale de e^x`, prompt: r`Pour $x\in[0\,;\,1]$, on a $1\le\mathrm{e}^x\le\mathrm{e}$. Dans l'encadrement de $\int_0^1 \mathrm{e}^x\,\mathrm{d}x$ qui en découle, calculer la borne supérieure, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.718, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Inégalité triangulaire et encadrements`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour $a\le b$, $\left|\int_a^b f(x)\,\mathrm{d}x\right|\le\int_a^b \lvert f(x)\rvert\,\mathrm{d}x$.`, r`$\int_0^{2\pi}\sin x\,\mathrm{d}x=0$ et $\int_0^{2\pi}\lvert\sin x\rvert\,\mathrm{d}x=4$.`, r`Si $m\le f(x)\le M$ sur $[a\,;\,b]$, alors $m\le\int_a^b f(x)\,\mathrm{d}x\le M$.`, r`Si $-1\le f(x)\le 2$ sur $[0\,;\,4]$, alors $-4\le\int_0^4 f(x)\,\mathrm{d}x\le 8$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Comparer deux encadrements de J`, prompt: r`Pour $x\in[0\,;\,1]$, on a $1-x^2\le\dfrac{1}{1+x^2}\le 1$. Posons $J=\int_0^1 \dfrac{1}{1+x^2}\,\mathrm{d}x$. Quel encadrement obtient-on ?`, type: "qcm", options: [r`$\dfrac12\le J\le\dfrac32$`, r`$\dfrac23\le J\le 1$`, r`$1\le J\le\dfrac43$`, r`$0\le J\le\dfrac23$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Majoration fine de l'intégrale de 1 sur (1+x^2)`, prompt: r`Pour $x\in[0\,;\,1]$, on a $\dfrac{1}{1+x^2}\le 1-x^2+x^4$. En intégrant ce majorant, calculer la borne supérieure de l'encadrement de $J=\int_0^1 \dfrac{1}{1+x^2}\,\mathrm{d}x$ qui en découle, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.867, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Intégrale à borne variable de 2 moins t`, prompt: r`Pour $x\in[0\,;\,2]$, on pose $H(x)=\int_0^x (2-t)\,\mathrm{d}t$. Exprimer $H(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2x-x^2/2", variable: "x" }, difficulty: 4 },
+    { title: r`Encadrements numériques : quatre affirmations`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $1\le f(x)\le 3$ sur $[0\,;\,4]$, alors $4\le\int_0^4 f(x)\,\mathrm{d}x\le 12$.`, r`Si $-2\le f(x)\le 1$ sur $[1\,;\,3]$, alors $-4\le\int_1^3 f(x)\,\mathrm{d}x\le 2$.`, r`Si $0\le f(x)\le 1$ sur $[0\,;\,1]$, alors $0\le\int_0^1 f(x)\,\mathrm{d}x\le 1$.`, r`Pour toutes fonctions $f$ et $g$, $\int_a^b f(x)g(x)\,\mathrm{d}x=\int_a^b f(x)\,\mathrm{d}x\times\int_a^b g(x)\,\mathrm{d}x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Encadrement de l'intégrale de e^x sur [0 ; 1]`, prompt: r`Pour $x\in[0\,;\,1]$, on a $1\le\mathrm{e}^x\le\mathrm{e}$. Quel encadrement en déduit-on pour $\int_0^1 \mathrm{e}^x\,\mathrm{d}x$ ?`, type: "qcm", options: [r`$0\le\int_0^1 \mathrm{e}^x\,\mathrm{d}x\le\mathrm{e}$`, r`$\mathrm{e}\le\int_0^1 \mathrm{e}^x\,\mathrm{d}x\le\mathrm{e}$`, r`$1\le\int_0^1 \mathrm{e}^x\,\mathrm{d}x\le\mathrm{e}-1$`, r`$1\le\int_0^1 \mathrm{e}^x\,\mathrm{d}x\le\mathrm{e}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Amplitude de l'encadrement du cosinus`, prompt: r`Pour $x\in[0\,;\,1]$, on admet que $1-\dfrac{x^2}{2}\le\cos x\le 1-\dfrac{x^2}{2}+\dfrac{x^4}{24}$. En intégrant sur $[0\,;\,1]$, on obtient $a\le\int_0^1 \cos x\,\mathrm{d}x\le b$. Calculer $b-a$, arrondi à $10^{-4}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.0083, tolerance: 0.0001 }, difficulty: 5 },
+    { title: r`Intégrale de la valeur absolue du sinus`, prompt: r`Que vaut $\int_0^{2\pi}\lvert\sin x\rvert\,\mathrm{d}x$ ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 5 },
+    { title: r`Encadrement de l'intégrale de 1 sur (1+x)`, prompt: r`Pour $x\in[0\,;\,1]$, on a $1-x\le\dfrac{1}{1+x}\le 1-\dfrac{x}{2}$. Quel encadrement en déduit-on pour $\int_0^1 \dfrac{1}{1+x}\,\mathrm{d}x$ ?`, type: "qcm", options: [r`$\dfrac12\le\int_0^1 \dfrac{1}{1+x}\,\mathrm{d}x\le\dfrac34$`, r`$\dfrac34\le\int_0^1 \dfrac{1}{1+x}\,\mathrm{d}x\le 1$`, r`$\dfrac12\le\int_0^1 \dfrac{1}{1+x}\,\mathrm{d}x\le 1$`, r`$0\le\int_0^1 \dfrac{1}{1+x}\,\mathrm{d}x\le\dfrac12$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Intégrale à borne variable pour majorer`, prompt: r`Pour $x\ge 0$, on pose $K(x)=\int_0^x \mathrm{e}^{-t}\,\mathrm{d}t$. Exprimer $K(x)$ en fonction de $x$ (on vérifiera ensuite que $K(x)\le x$).`, type: "expression", answer: { type: "expression", expected: "1-exp(-x)", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-integration-methodes-s3": [
+    { title: r`Intégrale de ln x sur [1 ; e]`, prompt: r`Que vaut $\int_1^{\mathrm{e}} \ln x\,\mathrm{d}x$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$\mathrm{e}$`, r`$\mathrm{e}-1$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Intégrale de x e^x sur [0 ; 1]`, prompt: r`Calculer $\int_0^1 x\mathrm{e}^x\,\mathrm{d}x$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Choix de la primitive dans une intégration par parties`, prompt: r`Pour calculer $\int_1^{\mathrm{e}} \ln x\,\mathrm{d}x$ par parties, on écrit $\ln x=(\ln x)\times1$ et on pose $u(x)=\ln x$ et $v'(x)=1$. Que vaut la primitive $v(x)$ choisie ?`, type: "short", answer: { type: "short", accepted: ["x"] }, difficulty: 1 },
+    { title: r`Intégrale à borne variable de t e^t`, prompt: r`Pour $x\ge 0$, on pose $G(x)=\int_0^x t\mathrm{e}^t\,\mathrm{d}t$. Exprimer $G(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(x-1)*exp(x)+1", variable: "x" }, difficulty: 1 },
+    { title: r`Intégrale de x sin x sur [0 ; pi]`, prompt: r`Que vaut $\int_0^{\pi} x\sin x\,\mathrm{d}x$ ?`, type: "qcm", options: [r`$0$`, r`$\pi$`, r`$2\pi$`, r`$-\pi$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Intégrale de x ln x sur [1 ; e]`, prompt: r`Calculer $\int_1^{\mathrm{e}} x\ln x\,\mathrm{d}x$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.097, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Formule d'intégration par parties`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour calculer $\int_1^{\mathrm{e}} \ln x\,\mathrm{d}x$, on peut poser $u(x)=\ln x$ et $v'(x)=1$.`, r`Si $u(x)=x$ et $v'(x)=\mathrm{e}^x$, on peut choisir $v(x)=\mathrm{e}^x$.`, r`Si $u$ et $v$ sont dérivables à dérivées continues sur $[a\,;\,b]$, alors $\int_a^b u(x)v'(x)\,\mathrm{d}x=\big[u(x)v(x)\big]_a^b-\int_a^b u'(x)v(x)\,\mathrm{d}x$.`, r`Si $u$ et $v$ sont dérivables à dérivées continues sur $[a\,;\,b]$, alors $\int_a^b u(x)v'(x)\,\mathrm{d}x=\big[u(x)v(x)\big]_a^b+\int_a^b u'(x)v(x)\,\mathrm{d}x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Intégrale à borne variable de (t+1)e^t`, prompt: r`Pour $x\ge 0$, on pose $J(x)=\int_0^x (t+1)\mathrm{e}^t\,\mathrm{d}t$. Exprimer $J(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*exp(x)", variable: "x" }, difficulty: 2 },
+    { title: r`Forme exacte de l'intégrale de x ln x`, prompt: r`La valeur de $\int_1^{\mathrm{e}} x\ln x\,\mathrm{d}x$ est :`, type: "qcm", options: [r`$\dfrac{\mathrm{e}^2+1}{4}$`, r`$\dfrac{\mathrm{e}^2-1}{4}$`, r`$\dfrac{\mathrm{e}^2}{2}$`, r`$\dfrac{\mathrm{e}^2+1}{2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Intégrale de x^2 e^x sur [0 ; 1]`, prompt: r`Calculer $\int_0^1 x^2\mathrm{e}^x\,\mathrm{d}x$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.718, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Vérifier quatre intégrales par parties`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\int_1^{\mathrm{e}} \ln x\,\mathrm{d}x=1$`, r`$\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=1$`, r`$\int_1^{\mathrm{e}} x\ln x\,\mathrm{d}x=\dfrac{\mathrm{e}^2+1}{4}$`, r`$\int_0^{\pi} x\sin x\,\mathrm{d}x=0$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Intégrale de x e^x sur [0 ; 1] parmi quatre valeurs`, prompt: r`La valeur de $\int_0^1 x\mathrm{e}^x\,\mathrm{d}x$ est :`, type: "qcm", options: [r`$\mathrm{e}$`, r`$1$`, r`$\mathrm{e}-1$`, r`$\dfrac{\mathrm{e}}{2}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Intégrale de x e^{2x} sur [0 ; 1]`, prompt: r`Calculer $\int_0^1 x\mathrm{e}^{2x}\,\mathrm{d}x$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.097, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Intégrale à borne variable de t ln t`, prompt: r`Pour $x>0$, on pose $F(x)=\int_1^x t\ln t\,\mathrm{d}t$. Exprimer $F(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^2*ln(x)/2-x^2/4+1/4", variable: "x" }, difficulty: 4 },
+    { title: r`Intégrales par parties : synthèse`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=1$`, r`$\int_1^{\mathrm{e}} x\ln x\,\mathrm{d}x=\dfrac{\mathrm{e}^2+1}{4}$`, r`$\int_0^{\pi} x\sin x\,\mathrm{d}x=\pi$`, r`$\int_0^1 x^2\mathrm{e}^x\,\mathrm{d}x=\mathrm{e}+2$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Intégrale de ln x sur x^2`, prompt: r`La valeur de $\int_1^{\mathrm{e}} \dfrac{\ln x}{x^2}\,\mathrm{d}x$ est :`, type: "qcm", options: [r`$1-\dfrac{1}{\mathrm{e}}$`, r`$1+\dfrac{2}{\mathrm{e}}$`, r`$1-\dfrac{2}{\mathrm{e}}$`, r`$-\dfrac{1}{\mathrm{e}}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Intégrale de x^3 e^x sur [0 ; 1]`, prompt: r`Calculer $\int_0^1 x^3\mathrm{e}^x\,\mathrm{d}x$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.563, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Intégrale de x cos x sur [0 ; pi]`, prompt: r`Que vaut $\int_0^{\pi} x\cos x\,\mathrm{d}x$ ?`, type: "short", answer: { type: "short", accepted: ["-2"] }, difficulty: 5 },
+    { title: r`Intégrale de x^2 e^x sur [0 ; 1] : forme exacte`, prompt: r`La valeur exacte de $\int_0^1 x^2\mathrm{e}^x\,\mathrm{d}x$ est :`, type: "qcm", options: [r`$\mathrm{e}+2$`, r`$2-\mathrm{e}$`, r`$\mathrm{e}$`, r`$\mathrm{e}-2$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Intégrale à borne variable de t^2 e^t`, prompt: r`Pour $x\ge 0$, on pose $K(x)=\int_0^x t^2\mathrm{e}^t\,\mathrm{d}t$. Exprimer $K(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "exp(x)*(x^2-2x+2)-2", variable: "x" }, difficulty: 6 },
+  ],
   "tle-integration-p10-s0": [
     { title: r`Changement de variable pour $x\mathrm{e}^{x^2}$`, prompt: r`Pour calculer $\displaystyle\int_0^1 x\mathrm{e}^{x^2}\,\mathrm{d}x$, quel changement de variable convient ?`, type: "qcm", options: [r`$u=x$`, r`$u=x^2$`, r`$u=\mathrm{e}^{x^2}$`, r`$u=x^3$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Intégrale de $3x\sqrt{1-x^2}$`, prompt: r`Calculer $\displaystyle\int_0^1 3x\sqrt{1-x^2}\,\mathrm{d}x$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
@@ -4744,6 +4832,652 @@ $$F'(x)=(2x+1)\mathrm{e}^{x^2+x}.$$
 On retrouve bien la fonction de départ.
 
 > **Conclusion.** On a $F(x)=\boxed{\mathrm{e}^{x^2+x}}$, soit $\text{exp(x2+x)}$.`,
+  ],
+  "tle-integration-methodes-s0": [
+    r`**Étape 1 — Trouver une primitive du polynôme.**
+La fonction $f(x)=3x^2-2x+1$ est continue sur $\mathbb{R}$. Une primitive de $3x^2$ est $x^3$, une primitive de $-2x$ est $-x^2$ et une primitive de $1$ est $x$. Donc $F(x)=x^3-x^2+x$ est une primitive de $f$.
+**Étape 2 — Évaluer entre les bornes.**
+$\int_0^1 (3x^2-2x+1)\,\mathrm{d}x=\left[x^3-x^2+x\right]_0^1=F(1)-F(0)=(1-1+1)-0=1$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie que $F(0)=0$ et non $F(1)$ ; les propositions C et D proviennent d'erreurs de calcul de $F(1)$. On obtient bien $1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Reconnaître une primitive usuelle.**
+Sur $[1\,;\,2]$, la fonction $x\mapsto\dfrac{1}{x}$ est continue et positive. Une primitive de $\dfrac{1}{x}$ sur $]0\,;\,+\infty[$ est $\ln x$.
+**Étape 2 — Appliquer la définition de l'intégrale.**
+$\int_1^2 \dfrac{1}{x}\,\mathrm{d}x=\left[\ln x\right]_1^2=\ln 2-\ln 1=\ln 2$, car $\ln 1=0$.
+**Étape 3 — Arrondir.**
+Or $\ln 2\approx0{,}693\,147$. L'arrondi à $10^{-3}$ près est $0{,}693$. L'intégrale est positive, ce qui est cohérent avec la positivité de la fonction $x\mapsto\dfrac1x$ sur $[1\,;\,2]$.
+
+> **Conclusion.** On obtient $\int_1^2 \dfrac{1}{x}\,\mathrm{d}x=\ln 2\approx\boxed{0.693}$.`,
+    r`**Étape 1 — Trouver une primitive.**
+La fonction $f(x)=2x+1$ est continue sur $\mathbb{R}$. Une primitive de $2x$ est $x^2$ et une primitive de $1$ est $x$, donc $F(x)=x^2+x$ est une primitive de $f$.
+**Étape 2 — Évaluer entre les bornes.**
+$\int_0^1 (2x+1)\,\mathrm{d}x=\left[x^2+x\right]_0^1=(1^2+1)-(0^2+0)=2-0=2$.
+**Étape 3 — Contrôler.**
+La fonction $f$ est positive et croissante sur $[0\,;\,1]$, avec $1\le f(x)\le3$. L'intégrale est donc comprise entre $1\times(1-0)=1$ et $3\times(1-0)=3$, ce que vérifie la valeur $2$.
+
+> **Conclusion.** On obtient $\int_0^1 (2x+1)\,\mathrm{d}x=\boxed{2}$, donc la réponse est « 2 ».`,
+    r`**Étape 1 — Intégrer la fonction $t\mapsto 2t+1$.**
+Une primitive de $2t+1$ est $t^2+t$. Donc $F(x)=\int_0^x (2t+1)\,\mathrm{d}t=\left[t^2+t\right]_0^x$.
+**Étape 2 — Évaluer les bornes.**
+On obtient $F(x)=(x^2+x)-(0^2+0)=x^2+x$.
+**Étape 3 — Contrôler par dérivation.**
+La fonction $F$ est dérivable sur $\mathbb{R}$ et $F'(x)=2x+1$. De plus $F(0)=0$ : $F$ est bien la primitive de $x\mapsto 2x+1$ qui s'annule en $0$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{x^2+x}$, soit [code]x^2+x[/code].`,
+    r`**Étape 1 — Primitiver chaque terme par linéarité.**
+Sur $[1\,;\,2]$, une primitive de $2x$ est $x^2$ et une primitive de $\dfrac{1}{x}$ est $\ln x$. Donc $F(x)=x^2+\ln x$ est une primitive de $f(x)=2x+\dfrac{1}{x}$.
+**Étape 2 — Évaluer entre les bornes.**
+$\int_1^2 \left(2x+\dfrac{1}{x}\right)\mathrm{d}x=\left[x^2+\ln x\right]_1^2=(2^2+\ln 2)-(1^2+\ln 1)=(4+\ln 2)-(1+0)=3+\ln 2$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A a un signe faux sur $\ln 2$ ; la proposition C oublie que $F(1)=1$ et non $0$ ; la proposition D cumule ces erreurs. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $3+\ln 2$ ».`,
+    r`**Étape 1 — Primitiver la forme composée.**
+On pose $u(x)=x+1$, donc $u'(x)=1$ et $(x+1)^3=u'(x)u(x)^3$. Une primitive de $u'u^3$ est $\dfrac{u^4}{4}$, donc $F(x)=\dfrac{(x+1)^4}{4}$ est une primitive de $f(x)=(x+1)^3$.
+**Étape 2 — Évaluer entre les bornes.**
+$\int_0^1 (x+1)^3\,\mathrm{d}x=\left[\dfrac{(x+1)^4}{4}\right]_0^1=\dfrac{2^4}{4}-\dfrac{1^4}{4}=\dfrac{16}{4}-\dfrac14=\dfrac{15}{4}=3{,}75$.
+**Étape 3 — Contrôler par développement.**
+En développant, $(x+1)^3=x^3+3x^2+3x+1$, dont une primitive est $\dfrac{x^4}{4}+x^3+\dfrac{3x^2}{2}+x$. En $1$, on trouve $\dfrac14+1+\dfrac32+1=\dfrac{15}{4}$, ce qui confirme le résultat.
+
+> **Conclusion.** On obtient $\int_0^1 (x+1)^3\,\mathrm{d}x=\dfrac{15}{4}=\boxed{3.75}$.`,
+    r`**Étape 1 — Vérifier les propositions A et D.**
+Pour A : l'orientation de l'intégrale donne $\int_a^b f=-\int_b^a f$ : A est vraie. Pour D : par linéarité, la constante $2$ peut sortir de l'intégrale, donc $\int_a^b 2f=2\int_a^b f$ : D est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Pour $a,b,c\in I$, la relation de Chasles donne $\int_a^b f+\int_b^c f=\int_a^c f$ : B est vraie.
+**Étape 3 — Vérifier la proposition C.**
+Si $a=b$, l'intervalle est réduit à un point et $\int_a^a f=0$, et non $1$. La proposition C est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Supprimer la valeur absolue.**
+Pour $t\in[0\,;\,1]$, on a $t-1\le 0$, donc $\lvert t-1\rvert=1-t$. Ainsi $F(x)=\int_0^x (1-t)\,\mathrm{d}t$ pour $x\in[0\,;\,1]$.
+**Étape 2 — Primitiver et évaluer.**
+Une primitive de $1-t$ est $t-\dfrac{t^2}{2}$. Donc $F(x)=\left[t-\dfrac{t^2}{2}\right]_0^x=x-\dfrac{x^2}{2}$.
+**Étape 3 — Contrôler.**
+$F(0)=0$ et $F(1)=1-\dfrac12=\dfrac12$, ce qui correspond à l'aire du triangle de sommets $(0;0)$, $(1;0)$ et $(1;1)$, de base $1$ et de hauteur $1$. De plus $F'(x)=1-x=\lvert x-1\rvert$ sur $[0\,;\,1]$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{x-\dfrac{x^2}{2}}$, soit [code]x-x^2/2[/code].`,
+    r`**Étape 1 — Découper l'intervalle avec Chasles.**
+Sur $[0\,;\,1]$, $x-1\le0$ donc $\lvert x-1\rvert=1-x$. Sur $[1\,;\,2]$, $x-1\ge0$ donc $\lvert x-1\rvert=x-1$. La relation de Chasles donne $\int_0^2 \lvert x-1\rvert\,\mathrm{d}x=\int_0^1 (1-x)\,\mathrm{d}x+\int_1^2 (x-1)\,\mathrm{d}x$.
+**Étape 2 — Calculer chaque intégrale.**
+$\int_0^1 (1-x)\,\mathrm{d}x=\left[x-\dfrac{x^2}{2}\right]_0^1=\dfrac12$ et $\int_1^2 (x-1)\,\mathrm{d}x=\left[\dfrac{(x-1)^2}{2}\right]_1^2=\dfrac12$.
+**Étape 3 — Additionner et écarter les distracteurs.**
+On obtient $\dfrac12+\dfrac12=1$, proposition C. La proposition A est fausse car la fonction n'est pas impaire sur $[0\,;\,2]$ ; les propositions B et D oublient un des deux triangles.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $1$ ».`,
+    r`**Étape 1 — Exploiter la parité.**
+La fonction $x\mapsto x^3$ est impaire sur $[-1\,;\,1]$, donc $\int_{-1}^1 x^3\,\mathrm{d}x=0$. La fonction $x\mapsto 2x^2$ est paire, donc $\int_{-1}^1 2x^2\,\mathrm{d}x=2\int_0^1 2x^2\,\mathrm{d}x$.
+**Étape 2 — Calculer l'intégrale restante.**
+$\int_0^1 2x^2\,\mathrm{d}x=\left[\dfrac{2x^3}{3}\right]_0^1=\dfrac23$, donc $\int_{-1}^1 2x^2\,\mathrm{d}x=\dfrac43$.
+**Étape 3 — Contrôler par une primitive.**
+Une primitive de $x^3+2x^2$ est $\dfrac{x^4}{4}+\dfrac{2x^3}{3}$. En $1$ elle vaut $\dfrac14+\dfrac23=\dfrac{11}{12}$ ; en $-1$ elle vaut $\dfrac14-\dfrac23=-\dfrac{5}{12}$. La différence vaut $\dfrac{16}{12}=\dfrac43\approx1{,}333\,333$.
+
+> **Conclusion.** On obtient $\int_{-1}^1 (x^3+2x^2)\,\mathrm{d}x=\dfrac43\approx\boxed{1.333}$.`,
+    r`**Étape 1 — Vérifier les propositions A, C et D.**
+Pour A : si $f$ est impaire, l'aire sous la courbe sur $[-a\,;\,0]$ est l'opposée de celle sur $[0\,;\,a]$, donc $\int_{-a}^a f=0$ : A est vraie. Pour C : la positivité de l'intégrale donne $\int_a^b f\ge0$ lorsque $f\ge0$ et $a\le b$ : C est vraie. Pour D, on a calculé $\int_0^1 (x+1)^3\,\mathrm{d}x=\dfrac{15}{4}$ : D est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Si $f$ est paire sur $[-a\,;\,a]$, alors $\int_{-a}^a f=2\int_0^a f$, qui n'est pas nul en général : B est fausse. Par exemple $\int_{-1}^1 (x^2+1)\,\mathrm{d}x=\dfrac83\ne0$.
+**Étape 3 — Conclure.**
+Seules les propositions A, C et D sont vraies.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Regrouper par la relation de Chasles.**
+La fonction $x\mapsto 2x+1$ est continue sur $[0\,;\,2]$ et le point $1$ appartient à cet intervalle. Donc $\int_0^1 (2x+1)\,\mathrm{d}x+\int_1^2 (2x+1)\,\mathrm{d}x=\int_0^2 (2x+1)\,\mathrm{d}x$.
+**Étape 2 — Calculer l'intégrale regroupée.**
+Une primitive de $2x+1$ est $x^2+x$, donc $\int_0^2 (2x+1)\,\mathrm{d}x=\left[x^2+x\right]_0^2=(4+2)-0=6$.
+**Étape 3 — Écarter les distracteurs.**
+Les propositions A et B correspondent à des erreurs sur $F(2)$ ou sur $F(0)$ ; la proposition D oublie que $F(0)=0$ et double le résultat. Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $6$ ».`,
+    r`**Étape 1 — Séparer grâce à la linéarité et à la parité.**
+Sur $[-2\,;\,2]$, la fonction $x\mapsto x^5$ est impaire, donc $\int_{-2}^2 x^5\,\mathrm{d}x=0$. La fonction $x\mapsto 3x^2$ est paire, donc $\int_{-2}^2 3x^2\,\mathrm{d}x=2\int_0^2 3x^2\,\mathrm{d}x$.
+**Étape 2 — Calculer.**
+$\int_0^2 3x^2\,\mathrm{d}x=\left[x^3\right]_0^2=8$, donc $\int_{-2}^2 3x^2\,\mathrm{d}x=2\times8=16$.
+**Étape 3 — Contrôler par une primitive.**
+Une primitive de $x^5+3x^2$ est $\dfrac{x^6}{6}+x^3$. En $2$ elle vaut $\dfrac{64}{6}+8=\dfrac{56}{3}$ ; en $-2$ elle vaut $\dfrac{64}{6}-8=\dfrac{8}{3}$. La différence vaut $\dfrac{48}{3}=16$, ce qui confirme le résultat.
+
+> **Conclusion.** On obtient $\int_{-2}^2 (x^5+3x^2)\,\mathrm{d}x=\boxed{16}$.`,
+    r`**Étape 1 — Reconnaître une forme composée.**
+Sur $]0\,;\,+\infty[$, on pose $u(t)=\ln t$, donc $u'(t)=\dfrac{1}{t}$ et $\dfrac{\ln t}{t}=u'(t)u(t)$. Une primitive de $u'u$ est $\dfrac{u^2}{2}$, donc une primitive de $\dfrac{\ln t}{t}$ est $\dfrac{(\ln t)^2}{2}$.
+**Étape 2 — Évaluer entre les bornes.**
+$F(x)=\int_1^x \dfrac{\ln t}{t}\,\mathrm{d}t=\left[\dfrac{(\ln t)^2}{2}\right]_1^x=\dfrac{(\ln x)^2}{2}-\dfrac{(\ln 1)^2}{2}=\dfrac{(\ln x)^2}{2}$.
+**Étape 3 — Contrôler.**
+$F(1)=0$ et $F'(x)=\dfrac12\times2\ln x\times\dfrac1x=\dfrac{\ln x}{x}$. De plus $F(e)=\dfrac12$, ce qui est cohérent avec le calcul direct.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{(\ln x)^2}{2}}$, soit [code](ln(x))^2/2[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\int_0^2 (3x-1)\,\mathrm{d}x=\left[\dfrac{3x^2}{2}-x\right]_0^2=(6-2)-0=4$ : A est vraie. Pour B : la fonction $x\mapsto x^3+x^5$ est impaire et l'intervalle $[-1\,;\,1]$ est symétrique, donc l'intégrale vaut $0$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+On a déjà calculé $\int_0^2 \lvert x-1\rvert\,\mathrm{d}x=\int_0^1 (1-x)\,\mathrm{d}x+\int_1^2 (x-1)\,\mathrm{d}x=\dfrac12+\dfrac12=1$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La fonction $x\mapsto x^2+1$ est paire et strictement positive, donc $\int_{-1}^1 (x^2+1)\,\mathrm{d}x=2\int_0^1 (x^2+1)\,\mathrm{d}x=2\left(\dfrac13+1\right)=\dfrac83\ne0$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Séparer les termes et exploiter la parité.**
+Sur $[-2\,;\,2]$, $x\mapsto x^4$ est paire et $x\mapsto x$ est impaire, donc $\int_{-2}^2 (x^4-x)\,\mathrm{d}x=\int_{-2}^2 x^4\,\mathrm{d}x=2\int_0^2 x^4\,\mathrm{d}x$.
+**Étape 2 — Calculer.**
+$\int_0^2 x^4\,\mathrm{d}x=\left[\dfrac{x^5}{5}\right]_0^2=\dfrac{32}{5}$, donc l'intégrale vaut $2\times\dfrac{32}{5}=\dfrac{64}{5}$, proposition A.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+En utilisant la primitive $\dfrac{x^5}{5}-\dfrac{x^2}{2}$ : en $2$ elle vaut $\dfrac{32}{5}-2=\dfrac{22}{5}$ et en $-2$ elle vaut $-\dfrac{32}{5}-2=-\dfrac{42}{5}$ ; la différence est $\dfrac{64}{5}$. La proposition B oublie le facteur $2$ ; la proposition C supprime aussi le terme pair ; la proposition D double deux fois.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{64}{5}$ ».`,
+    r`**Étape 1 — Étudier le signe de $x^2-1$.**
+Sur $[-1\,;\,1]$, on a $x^2-1\le0$, donc $\lvert x^2-1\rvert=1-x^2$. Sur $[1\,;\,2]$, on a $x^2-1\ge0$, donc $\lvert x^2-1\rvert=x^2-1$. La relation de Chasles donne $\int_{-1}^2 \lvert x^2-1\rvert\,\mathrm{d}x=\int_{-1}^1 (1-x^2)\,\mathrm{d}x+\int_1^2 (x^2-1)\,\mathrm{d}x$.
+**Étape 2 — Calculer chaque morceau.**
+$\int_{-1}^1 (1-x^2)\,\mathrm{d}x=\left[x-\dfrac{x^3}{3}\right]_{-1}^1=\dfrac23-\left(-\dfrac23\right)=\dfrac43$. De même, $\int_1^2 (x^2-1)\,\mathrm{d}x=\left[\dfrac{x^3}{3}-x\right]_1^2=\dfrac23-\left(-\dfrac23\right)=\dfrac43$.
+**Étape 3 — Additionner et arrondir.**
+L'intégrale vaut $\dfrac43+\dfrac43=\dfrac83\approx2{,}666\,667$. L'arrondi à $10^{-3}$ près est $2{,}667$.
+
+> **Conclusion.** On obtient $\int_{-1}^2 \lvert x^2-1\rvert\,\mathrm{d}x=\dfrac83\approx\boxed{2.667}$.`,
+    r`**Étape 1 — Exploiter la parité de la fonction.**
+La fonction $x\mapsto\lvert x\rvert(1-\lvert x\rvert)$ est paire : en effet $\lvert -x\rvert=\lvert x\rvert$. Donc $\int_{-1}^1 \lvert x\rvert(1-\lvert x\rvert)\,\mathrm{d}x=2\int_0^1 \lvert x\rvert(1-\lvert x\rvert)\,\mathrm{d}x$.
+**Étape 2 — Supprimer la valeur absolue sur $[0\,;\,1]$.**
+Pour $x\in[0\,;\,1]$, $\lvert x\rvert=x$, donc l'intégrale vaut $2\int_0^1 x(1-x)\,\mathrm{d}x=2\int_0^1 (x-x^2)\,\mathrm{d}x$.
+**Étape 3 — Calculer et contrôler.**
+$2\int_0^1 (x-x^2)\,\mathrm{d}x=2\left[\dfrac{x^2}{2}-\dfrac{x^3}{3}\right]_0^1=2\left(\dfrac12-\dfrac13\right)=2\times\dfrac16=\dfrac13$. L'intégrande est positif sur $[-1\,;\,1]$, donc le résultat est bien positif.
+
+> **Conclusion.** On obtient $\int_{-1}^1 \lvert x\rvert(1-\lvert x\rvert)\,\mathrm{d}x=\boxed{\dfrac13}$, donc la réponse est « 1/3 ».`,
+    r`**Étape 1 — Reconnaître l'équation d'un demi-cercle.**
+Pour $x\in[-2\,;\,2]$, $y=\sqrt{4-x^2}$ équivaut à $y\ge0$ et $x^2+y^2=4$ : c'est l'équation du demi-cercle supérieur de centre $O$ et de rayon $2$.
+**Étape 2 — Interpréter l'intégrale comme une aire.**
+La fonction $x\mapsto\sqrt{4-x^2}$ est continue et positive sur $[-2\,;\,2]$, donc $\int_{-2}^2 \sqrt{4-x^2}\,\mathrm{d}x$ est l'aire de ce demi-disque, soit $\dfrac12\times\pi\times2^2=2\pi$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est l'aire du disque entier de rayon $2$ ; la proposition C est celle du disque de rayon $1$ ; la proposition D est deux fois l'aire du disque de rayon $2$. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $2\pi$ ».`,
+    r`**Étape 1 — Reconnaître la forme $u'/u$.**
+Pour tout réel $t$, $t^2+t+1=\left(t+\dfrac12\right)^2+\dfrac34>0$. On pose $u(t)=t^2+t+1$, donc $u'(t)=2t+1$ et $\dfrac{2t+1}{t^2+t+1}=\dfrac{u'(t)}{u(t)}$. Une primitive est $\ln u(t)=\ln(t^2+t+1)$.
+**Étape 2 — Évaluer entre les bornes.**
+$F(x)=\int_0^x \dfrac{2t+1}{t^2+t+1}\,\mathrm{d}t=\left[\ln(t^2+t+1)\right]_0^x=\ln(x^2+x+1)-\ln 1=\ln(x^2+x+1)$.
+**Étape 3 — Contrôler.**
+$F(0)=\ln 1=0$ et $F'(x)=\dfrac{2x+1}{x^2+x+1}$. Sur $[-1\,;\,0]$, $F$ a un minimum en $x=-\dfrac12$ avec $F\left(-\dfrac12\right)=\ln\dfrac34$, ce qui est cohérent avec la positivité de $x^2+x+1$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\ln(x^2+x+1)}$, soit [code]ln(x^2+x+1)[/code].`,
+  ],
+  "tle-integration-methodes-s1": [
+    r`**Étape 1 — Déterminer la courbe située au-dessus.**
+Pour $x\in[0\,;\,1]$, on a $x-x^2=x(1-x)\ge 0$, donc la droite d'équation $y=x$ est au-dessus de la parabole d'équation $y=x^2$.
+**Étape 2 — Intégrer la différence.**
+L'aire vaut $\mathcal{A}=\int_0^1 (x-x^2)\,\mathrm{d}x=\left[\dfrac{x^2}{2}-\dfrac{x^3}{3}\right]_0^1=\dfrac12-\dfrac13=\dfrac16$ u.a.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est l'intégrale de $x$ seul, la proposition B celle de $x^2$ seul, la proposition D est l'aire du carré unité. Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac16$ ».`,
+    r`**Étape 1 — Écrire la formule de la valeur moyenne.**
+Pour $f(x)=x^2$ sur $[0\,;\,3]$, la valeur moyenne vaut $\mu=\dfrac{1}{3-0}\int_0^3 x^2\,\mathrm{d}x$.
+**Étape 2 — Calculer l'intégrale.**
+Une primitive de $x^2$ est $\dfrac{x^3}{3}$, donc $\int_0^3 x^2\,\mathrm{d}x=\left[\dfrac{x^3}{3}\right]_0^3=\dfrac{27}{3}-0=9$.
+**Étape 3 — Diviser par la longueur de l'intervalle.**
+$\mu=\dfrac{1}{3}\times9=3$. Comme $0\le x^2\le9$ sur $[0\,;\,3]$, la valeur moyenne $3$ est bien comprise entre $0$ et $9$.
+
+> **Conclusion.** La valeur moyenne vaut $\boxed{3}$.`,
+    r`**Étape 1 — Écrire la formule.**
+Pour $f(x)=x$ sur $[0\,;\,4]$, la valeur moyenne est $\mu=\dfrac{1}{4-0}\int_0^4 x\,\mathrm{d}x$.
+**Étape 2 — Calculer.**
+$\int_0^4 x\,\mathrm{d}x=\left[\dfrac{x^2}{2}\right]_0^4=\dfrac{16}{2}=8$, donc $\mu=\dfrac{8}{4}=2$.
+**Étape 3 — Interpréter.**
+La fonction $f$ est affine et croissante : sa valeur moyenne sur $[0\,;\,4]$ est la moyenne de ses valeurs aux bornes, $\dfrac{f(0)+f(4)}{2}=\dfrac{0+4}{2}=2$. On retrouve le même résultat.
+
+> **Conclusion.** On obtient $\mu=\boxed{2}$, donc la réponse est « 2 ».`,
+    r`**Étape 1 — Identifier l'aire comme une intégrale.**
+La fonction $t\mapsto 2t$ est continue et positive sur $[0\,;\,1]$, donc l'aire sous la droite entre $0$ et $x$ vaut $A(x)=\int_0^x 2t\,\mathrm{d}t$.
+**Étape 2 — Calculer l'intégrale.**
+Une primitive de $2t$ est $t^2$, donc $A(x)=\left[t^2\right]_0^x=x^2-0=x^2$.
+**Étape 3 — Contrôler.**
+$A(0)=0$ et $A(1)=1$, ce qui correspond à l'aire du triangle rectangle de base $1$ et de hauteur $2$, soit $\dfrac{1\times2}{2}=1$. De plus $A'(x)=2x$.
+
+> **Conclusion.** On obtient $A(x)=\boxed{x^2}$, soit [code]x^2[/code].`,
+    r`**Étape 1 — Chercher les points d'intersection.**
+Les courbes $y=x$ et $y=x^2$ se coupent lorsque $x=x^2$, soit $x(1-x)=0$, c'est-à-dire en $x=0$ et $x=1$, à l'intérieur de $\left[0\,;\,\dfrac32\right]$.
+**Étape 2 — Découper avec la relation de Chasles.**
+Sur $[0\,;\,1]$, $x\ge x^2$, d'où une aire $\dfrac16$ u.a. Sur $\left[1\,;\,\dfrac32\right]$, $x^2\ge x$, et $\int_1^{3/2}(x^2-x)\,\mathrm{d}x=\left[\dfrac{x^3}{3}-\dfrac{x^2}{2}\right]_1^{3/2}=0-\left(-\dfrac16\right)=\dfrac16$.
+**Étape 3 — Additionner.**
+L'aire totale vaut $\dfrac16+\dfrac16=\dfrac13$ u.a., proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac13$ ».`,
+    r`**Étape 1 — Écrire la valeur moyenne.**
+Sur $[1\,;\,\mathrm{e}]$, la valeur moyenne de $f(x)=\dfrac1x$ est $\mu=\dfrac{1}{\mathrm{e}-1}\int_1^{\mathrm{e}}\dfrac{1}{x}\,\mathrm{d}x$.
+**Étape 2 — Calculer l'intégrale.**
+Une primitive de $\dfrac1x$ sur $]0\,;\,+\infty[$ est $\ln x$, donc $\int_1^{\mathrm{e}}\dfrac1x\,\mathrm{d}x=\ln\mathrm{e}-\ln1=1$.
+**Étape 3 — Arrondir.**
+Ainsi $\mu=\dfrac{1}{\mathrm{e}-1}\approx\dfrac{1}{1{,}718\,282}\approx0{,}581\,977$. L'arrondi à $10^{-3}$ près est $0{,}582$. On vérifie que $\dfrac1{\mathrm{e}}\le\dfrac1x\le1$ sur $[1\,;\,\mathrm{e}]$, donc $\mu$ est bien compris entre $0{,}368$ et $1$.
+
+> **Conclusion.** On obtient $\mu=\dfrac{1}{\mathrm{e}-1}\approx\boxed{0.582}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Si $f\ge0$ sur $[a\,;\,b]$, l'intégrale $\int_a^b f$ est positive et représente l'aire sous la courbe en u.a. : A est vraie. Si $f\le0$ sur $[a\,;\,b]$ avec $a<b$, la positivité de l'intégrale appliquée à $-f$ donne $\int_a^b (-f)\ge0$, donc $\int_a^b f\le0$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Si $f\ge g$ sur $[a\,;\,b]$, la fonction $f-g$ est positive et l'aire entre les deux courbes vaut $\int_a^b (f-g)$ u.a. : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La valeur moyenne est $\mu=\dfrac{1}{b-a}\int_a^b f(x)\,\mathrm{d}x$ : on divise par $b-a$, on ne multiplie pas. La proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Justifier l'expression de l'aire.**
+Sur $[0\,;\,x]\subset[0\,;\,1]$, on a $t-t^2=t(1-t)\ge0$, donc la droite $y=t$ est au-dessus de la parabole $y=t^2$. L'aire est bien $A(x)=\int_0^x (t-t^2)\,\mathrm{d}t$.
+**Étape 2 — Primitiver et évaluer.**
+Une primitive de $t-t^2$ est $\dfrac{t^2}{2}-\dfrac{t^3}{3}$, donc $A(x)=\left[\dfrac{t^2}{2}-\dfrac{t^3}{3}\right]_0^x=\dfrac{x^2}{2}-\dfrac{x^3}{3}$.
+**Étape 3 — Contrôler.**
+$A(0)=0$, $A(1)=\dfrac12-\dfrac13=\dfrac16$, et $A'(x)=x-x^2\ge0$ sur $[0\,;\,1]$ : l'aire augmente avec $x$.
+
+> **Conclusion.** On obtient $A(x)=\boxed{\dfrac{x^2}{2}-\dfrac{x^3}{3}}$, soit [code]x^2/2-x^3/3[/code].`,
+    r`**Étape 1 — Trouver les intersections.**
+On résout $x^2=2x$, soit $x(x-2)=0$ : les courbes se coupent en $x=0$ et $x=2$. Sur $[0\,;\,2]$, $2x-x^2=x(2-x)\ge0$, donc la droite est au-dessus de la parabole.
+**Étape 2 — Intégrer la différence.**
+$\mathcal{A}=\int_0^2 (2x-x^2)\,\mathrm{d}x=\left[x^2-\dfrac{x^3}{3}\right]_0^2=4-\dfrac83=\dfrac43$ u.a.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie que $\int_0^2 2x=4$ ; la proposition B est l'intégrale de la seule parabole $\dfrac83$ ; la proposition C est $\int_0^2 2x\,\mathrm{d}x$ seul. Seule la proposition D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac43$ ».`,
+    r`**Étape 1 — Écrire la valeur moyenne.**
+Sur $[-1\,;\,2]$, la longueur de l'intervalle est $2-(-1)=3$, donc $\mu=\dfrac13\int_{-1}^2 x^2\,\mathrm{d}x$.
+**Étape 2 — Calculer l'intégrale.**
+Une primitive de $x^2$ est $\dfrac{x^3}{3}$, donc $\int_{-1}^2 x^2\,\mathrm{d}x=\left[\dfrac{x^3}{3}\right]_{-1}^2=\dfrac83-\left(-\dfrac13\right)=\dfrac93=3$.
+**Étape 3 — Diviser.**
+$\mu=\dfrac13\times3=1$. La fonction $x^2$ prend des valeurs entre $0$ et $4$ sur $[-1\,;\,2]$, et $1$ est bien compris entre $0$ et $4$.
+
+> **Conclusion.** La valeur moyenne vaut $\boxed{1}$.`,
+    r`**Étape 1 — Vérifier les propositions A et D.**
+Pour A : $\dfrac{1}{3}\int_0^3 x^2\,\mathrm{d}x=\dfrac13\times9=3$ : A est vraie. Pour D : $\dfrac{1}{\mathrm{e}-1}\int_1^{\mathrm{e}}\dfrac1x\,\mathrm{d}x=\dfrac{1}{\mathrm{e}-1}\times1$ : D est vraie.
+**Étape 2 — Vérifier la proposition B.**
+$\dfrac{1}{2}\int_0^2 (2x+1)\,\mathrm{d}x=\dfrac12\left[x^2+x\right]_0^2=\dfrac12\times6=3\ne4$ : B est fausse.
+**Étape 3 — Vérifier la proposition C.**
+Si $f$ est continue sur $[a\,;\,b]$, la valeur moyenne $\mu$ est comprise entre le minimum et le maximum de $f$ sur $[a\,;\,b]$. Par le théorème des valeurs intermédiaires, il existe $c\in[a\,;\,b]$ tel que $f(c)=\mu$ : C est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Justifier l'intégrale.**
+La fonction exponentielle est continue et strictement positive sur $[0\,;\,1]$, donc l'aire sous la courbe entre $x=0$ et $x=1$ vaut $\int_0^1 \mathrm{e}^x\,\mathrm{d}x$.
+**Étape 2 — Calculer.**
+Une primitive de $\mathrm{e}^x$ est $\mathrm{e}^x$, donc $\int_0^1 \mathrm{e}^x\,\mathrm{d}x=\left[\mathrm{e}^x\right]_0^1=\mathrm{e}^1-\mathrm{e}^0=\mathrm{e}-1$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A remplace $\mathrm{e}-1$ par $\mathrm{e}+1$ ; la proposition C oublie la borne $0$ ; la proposition D est la valeur de l'intégrale de $1$ sur $[0\,;\,1]$. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\mathrm{e}-1$ ».`,
+    r`**Étape 1 — Comparer les courbes sur $[1\,;\,2]$.**
+Pour $x\in[1\,;\,2]$, on a $x\ge1\ge\dfrac1x$, donc $x-\dfrac1x\ge0$ : la droite d'équation $y=x$ est au-dessus de l'hyperbole d'équation $y=\dfrac1x$.
+**Étape 2 — Intégrer la différence.**
+$\mathcal{A}=\int_1^2 \left(x-\dfrac1x\right)\mathrm{d}x=\left[\dfrac{x^2}{2}-\ln x\right]_1^2=\left(2-\ln2\right)-\left(\dfrac12-\ln1\right)=\dfrac32-\ln2$.
+**Étape 3 — Arrondir.**
+Or $\ln2\approx0{,}693\,147$, donc $\mathcal{A}\approx1{,}5-0{,}693\,147=0{,}806\,853$. L'arrondi à $10^{-3}$ près est $0{,}807$, qui est bien positif.
+
+> **Conclusion.** On obtient $\mathcal{A}=\dfrac32-\ln2\approx\boxed{0.807}$.`,
+    r`**Étape 1 — Justifier l'intégrale.**
+Pour $t\in[0\,;\,2]$, on a $2t-t^2=t(2-t)\ge0$, donc $A(x)=\int_0^x (2t-t^2)\,\mathrm{d}t$ est bien l'aire sous la parabole d'équation $y=2t-t^2$ entre $0$ et $x$.
+**Étape 2 — Primitiver.**
+Une primitive de $2t-t^2$ est $t^2-\dfrac{t^3}{3}$, donc $A(x)=\left[t^2-\dfrac{t^3}{3}\right]_0^x=x^2-\dfrac{x^3}{3}$.
+**Étape 3 — Contrôler.**
+$A(0)=0$ et $A(2)=4-\dfrac83=\dfrac43$, qui est l'aire totale sous la parabole sur $[0\,;\,2]$. De plus $A'(x)=2x-x^2\ge0$, donc $A$ est croissante.
+
+> **Conclusion.** On obtient $A(x)=\boxed{x^2-\dfrac{x^3}{3}}$, soit [code]x^2-x^3/3[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\int_0^1 (x-x^2)\,\mathrm{d}x=\dfrac12-\dfrac13=\dfrac16$ : A est vraie. Pour B, on a déjà vu que $\int_0^2 (2x-x^2)\,\mathrm{d}x=4-\dfrac83=\dfrac43$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\mu=\dfrac13\int_{-1}^2 x^2\,\mathrm{d}x=\dfrac13\times3=1$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La formule $\int_a^b (f-g)$ ne donne l'aire que si $f\ge g$ sur $[a\,;\,b]$. Si les courbes se croisent, il faut découper l'intervalle et intégrer la plus grande fonction moins la plus petite sur chaque morceau, sinon on soustrait des aires. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Justifier la formule.**
+Sur $[1\,;\,2]$, $x\ge\dfrac1x$ donc l'aire vaut $\mathcal{A}=\int_1^2 \left(x-\dfrac1x\right)\mathrm{d}x$.
+**Étape 2 — Calculer.**
+Une primitive de $x-\dfrac1x$ est $\dfrac{x^2}{2}-\ln x$. Donc $\mathcal{A}=\left[\dfrac{x^2}{2}-\ln x\right]_1^2=\left(2-\ln2\right)-\left(\dfrac12-\ln1\right)=\dfrac32-\ln2$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A a un signe faux sur $\ln2$ ; la proposition C oublie que la primitive vaut $\dfrac12$ en $1$ ; la proposition D est une erreur de calcul de borne. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac32-\ln 2$ ».`,
+    r`**Étape 1 — Trouver les points d'intersection.**
+On résout $x^2=2x+3$, soit $x^2-2x-3=0$. Le discriminant vaut $16$, d'où $x=-1$ et $x=3$. Sur $[-1\,;\,3]$, $2x+3-x^2=-(x+1)(x-3)\ge0$, donc la droite est au-dessus de la parabole.
+**Étape 2 — Intégrer la différence.**
+$\mathcal{A}=\int_{-1}^3 (2x+3-x^2)\,\mathrm{d}x=\left[x^2+3x-\dfrac{x^3}{3}\right]_{-1}^3$.
+**Étape 3 — Évaluer et arrondir.**
+En $3$ : $9+9-9=9$. En $-1$ : $1-3+\dfrac13=-\dfrac53$. Donc $\mathcal{A}=9-\left(-\dfrac53\right)=\dfrac{32}{3}\approx10{,}666\,667$. L'arrondi à $10^{-3}$ près est $10{,}667$.
+
+> **Conclusion.** On obtient $\mathcal{A}=\dfrac{32}{3}\approx\boxed{10.667}$.`,
+    r`**Étape 1 — Comparer les courbes.**
+Les courbes $y=\sqrt{x}$ et $y=x^2$ se coupent lorsque $\sqrt{x}=x^2$, soit $x=x^4$, donc $x=0$ ou $x=1$. Pour $x\in[0\,;\,1]$, on a $0\le x^2\le x\le\sqrt{x}$, donc $\sqrt{x}\ge x^2$.
+**Étape 2 — Intégrer la différence.**
+L'aire vaut $\mathcal{A}=\int_0^1 \left(\sqrt{x}-x^2\right)\mathrm{d}x$. Une primitive de $\sqrt{x}=x^{1/2}$ est $\dfrac{2}{3}x^{3/2}$ et une primitive de $x^2$ est $\dfrac{x^3}{3}$.
+**Étape 3 — Évaluer.**
+$\mathcal{A}=\left[\dfrac23x^{3/2}-\dfrac{x^3}{3}\right]_0^1=\dfrac23-\dfrac13=\dfrac13$. L'aire est bien positive et inférieure à $1$, l'aire du carré unité.
+
+> **Conclusion.** On obtient $\mathcal{A}=\boxed{\dfrac13}$, donc la réponse est « 1/3 ».`,
+    r`**Étape 1 — Comparer les deux exponentielles.**
+Pour $x\in[0\,;\,1]$, on a $x\ge -x$, donc $\mathrm{e}^x\ge\mathrm{e}^{-x}$. L'aire vaut $\mathcal{A}=\int_0^1 \left(\mathrm{e}^x-\mathrm{e}^{-x}\right)\mathrm{d}x$.
+**Étape 2 — Primitiver.**
+Une primitive de $\mathrm{e}^x$ est $\mathrm{e}^x$ et une primitive de $-\mathrm{e}^{-x}$ est $+\mathrm{e}^{-x}$. Donc $\mathcal{A}=\left[\mathrm{e}^x+\mathrm{e}^{-x}\right]_0^1=\left(\mathrm{e}+\mathrm{e}^{-1}\right)-(1+1)=\mathrm{e}+\dfrac1{\mathrm{e}}-2$, proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A a un signe faux sur $\dfrac1{\mathrm{e}}$ ; la proposition B oublie le signe de $-2$ ; la proposition D oublie la borne $0$. De plus $\mathcal{A}\approx2{,}718+0{,}368-2=1{,}086>0$, ce qui est cohérent.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\mathrm{e}+\dfrac{1}{\mathrm{e}}-2$ ».`,
+    r`**Étape 1 — Justifier la formule.**
+Pour $t\ge1$, on a $\ln t\ge0$, donc l'aire sous la courbe du logarithme entre $1$ et $x$ vaut $A(x)=\int_1^x \ln t\,\mathrm{d}t$.
+**Étape 2 — Intégrer par parties.**
+On pose $u(t)=\ln t$, $u'(t)=\dfrac1t$ et $v'(t)=1$, $v(t)=t$. Alors $A(x)=\left[t\ln t\right]_1^x-\int_1^x t\times\dfrac1t\,\mathrm{d}t=x\ln x-\int_1^x 1\,\mathrm{d}t=x\ln x-(x-1)$.
+**Étape 3 — Contrôler.**
+$A(x)=x\ln x-x+1$ vérifie $A(1)=0$ et $A'(x)=\ln x+x\times\dfrac1x-1=\ln x$. Pour $x=\mathrm{e}$, $A(\mathrm{e})=\mathrm{e}-\mathrm{e}+1=1$.
+
+> **Conclusion.** On obtient $A(x)=\boxed{x\ln x-x+1}$, soit [code]x*ln(x)-x+1[/code].`,
+  ],
+  "tle-integration-methodes-s2": [
+    r`**Étape 1 — Encadrer la fonction.**
+Pour tout $x\in[a\,;\,b]$, on a $m\le f(x)\le M$. Comme $a<b$, la fonction constante $x\mapsto m$ est inférieure à $f$, elle-même inférieure à $x\mapsto M$.
+**Étape 2 — Intégrer les inégalités.**
+La croissance de l'intégrale sur $[a\,;\,b]$ donne $\int_a^b m\,\mathrm{d}x\le\int_a^b f(x)\,\mathrm{d}x\le\int_a^b M\,\mathrm{d}x$. Or $\int_a^b m\,\mathrm{d}x=m(b-a)$ et $\int_a^b M\,\mathrm{d}x=M(b-a)$.
+**Étape 3 — Conclure et écarter les distracteurs.**
+On obtient $m(b-a)\le\int_a^b f(x)\,\mathrm{d}x\le M(b-a)$. La proposition B utilise $a-b<0$, ce qui inverse les bornes, la proposition C oublie le facteur $b-a$ et la proposition D est fausse en général.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $m(b-a)\le\int_a^b f(x)\,\mathrm{d}x\le M(b-a)$ ».`,
+    r`**Étape 1 — Appliquer l'inégalité de la moyenne.**
+Sur $[1\,;\,4]$, la longueur de l'intervalle vaut $4-1=3$. Comme $2\le f(x)\le 5$, on a $2\times3\le\int_1^4 f(x)\,\mathrm{d}x\le 5\times3$.
+**Étape 2 — Calculer les bornes.**
+La borne inférieure est $m=6$ et la borne supérieure est $M=15$. L'encadrement obtenu est donc $6\le\int_1^4 f(x)\,\mathrm{d}x\le 15$.
+**Étape 3 — Contrôler.**
+La valeur moyenne de $f$ sur $[1\,;\,4]$ vérifie $2\le\mu\le5$. En multipliant par $3$, on retrouve $6\le3\mu\le15$, c'est-à-dire l'encadrement de l'intégrale.
+
+> **Conclusion.** La borne supérieure vaut $M=\boxed{15}$.`,
+    r`**Étape 1 — Établir l'encadrement de l'intégrande.**
+Pour $x\in[0\,;\,1]$, on a $0\le x^2\le 1$, donc $-1\le -x^2\le 0$. L'exponentielle étant croissante, $\mathrm{e}^{-1}\le\mathrm{e}^{-x^2}\le\mathrm{e}^0=1$.
+**Étape 2 — Intégrer sur [0 ; 1].**
+La longueur de l'intervalle est $1$, donc en intégrant l'encadrement on obtient $\dfrac{1}{\mathrm{e}}\le\int_0^1 \mathrm{e}^{-x^2}\,\mathrm{d}x\le 1$.
+**Étape 3 — Identifier la borne supérieure.**
+La borne supérieure de cet encadrement est $1$. On vérifie que $\dfrac{1}{\mathrm{e}}\approx0{,}368<1$ et que l'encadrement est cohérent avec la positivité de l'exponentielle.
+
+> **Conclusion.** La borne supérieure vaut $\boxed{1}$, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Chercher une primitive.**
+La fonction $t\mapsto\mathrm{e}^{-t}$ est continue sur $\mathbb{R}$. Une primitive de $t\mapsto\mathrm{e}^{-t}$ est $t\mapsto-\mathrm{e}^{-t}$, car $\left(-\mathrm{e}^{-t}\right)'=-(-\mathrm{e}^{-t})=\mathrm{e}^{-t}$.
+**Étape 2 — Évaluer entre les bornes.**
+$F(x)=\int_0^x \mathrm{e}^{-t}\,\mathrm{d}t=\left[-\mathrm{e}^{-t}\right]_0^x=-\mathrm{e}^{-x}-\left(-\mathrm{e}^0\right)=1-\mathrm{e}^{-x}$.
+**Étape 3 — Contrôler et interpréter.**
+$F(0)=1-1=0$ et $F'(x)=\mathrm{e}^{-x}$. De plus $0\le\mathrm{e}^{-t}\le1$ sur $[0\,;\,x]$ donne $0\le F(x)\le x$ pour $x\ge0$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{1-\mathrm{e}^{-x}}$, soit [code]1-exp(-x)[/code].`,
+    r`**Étape 1 — Vérifier l'hypothèse.**
+Sur $[1\,;\,2]$, la fonction $x\mapsto\dfrac1x$ est continue et décroissante : pour $x\in[1\,;\,2]$, on a bien $\dfrac12\le\dfrac1x\le1$. La longueur de l'intervalle est $2-1=1$.
+**Étape 2 — Intégrer l'encadrement.**
+En intégrant sur $[1\,;\,2]$, on obtient $\dfrac12\times1\le\int_1^2\dfrac{1}{x}\,\mathrm{d}x\le1\times1$, c'est-à-dire $\dfrac12\le\int_1^2\dfrac{1}{x}\,\mathrm{d}x\le1$.
+**Étape 3 — Écarter les distracteurs et contrôler.**
+La proposition B double les bornes sans raison ; la proposition C oublie la borne inférieure ; la proposition D inverse les bornes. On sait de plus que $\int_1^2\dfrac{1}{x}\,\mathrm{d}x=\ln2\approx0{,}693$, qui appartient bien à $\left[\dfrac12\,;\,1\right]$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac12\le\int_1^2 \dfrac{1}{x}\,\mathrm{d}x\le 1$ ».`,
+    r`**Étape 1 — Intégrer le membre de gauche.**
+Sur $[0\,;\,1]$, l'inégalité $1-x^2\le\dfrac{1}{1+x^2}$ est admise. En intégrant sur $[0\,;\,1]$, on obtient $\int_0^1 (1-x^2)\,\mathrm{d}x\le\int_0^1\dfrac{1}{1+x^2}\,\mathrm{d}x$.
+**Étape 2 — Calculer la borne inférieure.**
+$\int_0^1 (1-x^2)\,\mathrm{d}x=\left[x-\dfrac{x^3}{3}\right]_0^1=1-\dfrac13=\dfrac23$.
+**Étape 3 — Arrondir.**
+Ainsi $a=\dfrac23\approx0{,}666\,667$. L'arrondi à $10^{-3}$ près est $0{,}667$. La borne supérieure est $b=1$, donc $\dfrac23\le\int_0^1\dfrac{1}{1+x^2}\,\mathrm{d}x\le1$.
+
+> **Conclusion.** On obtient $a=\dfrac23\approx\boxed{0.667}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : si $0\le f\le2$ sur $[0\,;\,3]$, alors $0\times3\le\int_0^3 f\le2\times3$, soit $0\le\int_0^3 f\le6$ : A est vraie. Pour B : si $f\ge1$ sur $[2\,;\,5]$, alors $\int_2^5 f\ge1\times(5-2)=3$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Si $m\le f\le M$ sur $[a\,;\,b]$, alors $m(b-a)\le\int_a^b f\le M(b-a)$. En divisant par $b-a>0$, on obtient $m\le\mu\le M$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+L'inégalité triangulaire donne $\left|\int_a^b f\right|\le\int_a^b\lvert f\rvert$, avec égalité seulement si $f$ garde un signe constant. Par exemple $\int_0^{2\pi}\sin x\,\mathrm{d}x=0$ alors que $\int_0^{2\pi}\lvert\sin x\rvert\,\mathrm{d}x=4$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Chercher une primitive.**
+La fonction $t\mapsto t$ est continue sur $\mathbb{R}$. Une primitive de $t\mapsto t$ est $t\mapsto\dfrac{t^2}{2}$.
+**Étape 2 — Évaluer entre les bornes.**
+$G(x)=\int_0^x t\,\mathrm{d}t=\left[\dfrac{t^2}{2}\right]_0^x=\dfrac{x^2}{2}-0=\dfrac{x^2}{2}$.
+**Étape 3 — Contrôler.**
+$G(0)=0$ et $G'(x)=x$. Pour $x\ge0$, $G$ est croissante et positive. Sur $[0\,;\,x]$, on a $0\le t\le x$, donc $0\le G(x)\le\dfrac{x^2}{2}$ est cohérent avec l'encadrement $\int_0^x t\,\mathrm{d}t\le x\times x=x^2$.
+
+> **Conclusion.** On obtient $G(x)=\boxed{\dfrac{x^2}{2}}$, soit [code]x^2/2[/code].`,
+    r`**Étape 1 — Intégrer l'encadrement.**
+Pour $x\in[0\,;\,1]$, on a $\mathrm{e}^{-1}\le\mathrm{e}^{-x^2}\le1$. En intégrant sur $[0\,;\,1]$, de longueur $1$, on obtient $\dfrac{1}{\mathrm{e}}\times1\le I\le1\times1$, soit $\dfrac{1}{\mathrm{e}}\le I\le1$.
+**Étape 2 — Reconnaître la proposition.**
+L'encadrement obtenu est $\dfrac{1}{\mathrm{e}}\le I\le1$, ce qui correspond à la proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A a une borne inférieure fausse, la proposition B a des bornes inversées et la proposition D donne une borne supérieure $\dfrac12$ non justifiée. On vérifie que $\dfrac1{\mathrm{e}}\approx0{,}368<1$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{1}{\mathrm{e}}\le I\le 1$ ».`,
+    r`**Étape 1 — Intégrer l'encadrement de l'exponentielle.**
+Pour $x\in[0\,;\,1]$, on a $1\le\mathrm{e}^x\le\mathrm{e}$. En intégrant sur $[0\,;\,1]$, de longueur $1$, on obtient $1\times1\le\int_0^1\mathrm{e}^x\,\mathrm{d}x\le\mathrm{e}\times1$.
+**Étape 2 — Identifier la borne supérieure.**
+La borne supérieure de cet encadrement est $\mathrm{e}$.
+**Étape 3 — Arrondir.**
+Or $\mathrm{e}\approx2{,}718\,282$. L'arrondi à $10^{-3}$ près est $2{,}718$. On vérifie que la valeur exacte de l'intégrale est $\mathrm{e}-1\approx1{,}718$, bien comprise entre $1$ et $\mathrm{e}$.
+
+> **Conclusion.** La borne supérieure vaut $\mathrm{e}\approx\boxed{2.718}$.`,
+    r`**Étape 1 — Vérifier les propositions A et D.**
+Pour A : on a $-\lvert f\rvert\le f\le\lvert f\rvert$. En intégrant sur $[a\,;\,b]$ avec $a\le b$, on obtient $-\int_a^b\lvert f\rvert\le\int_a^b f\le\int_a^b\lvert f\rvert$, ce qui équivaut à $\left|\int_a^b f\right|\le\int_a^b\lvert f\rvert$ : A est vraie. Pour D : en intégrant $-1\le f\le2$ sur $[0\,;\,4]$, on obtient $-1\times4\le\int_0^4 f\le2\times4$, soit $-4\le\int_0^4 f\le8$ : D est vraie.
+**Étape 2 — Vérifier la proposition B.**
+$\int_0^{2\pi}\sin x\,\mathrm{d}x=\left[-\cos x\right]_0^{2\pi}=-1-(-1)=0$. Par périodicité et symétrie, $\int_0^{2\pi}\lvert\sin x\rvert\,\mathrm{d}x=2\int_0^{\pi}\sin x\,\mathrm{d}x=2\left[-\cos x\right]_0^{\pi}=2\times2=4$ : B est vraie.
+**Étape 3 — Vérifier la proposition C.**
+Il manque le facteur $b-a$ : si $m\le f\le M$ sur $[a\,;\,b]$, alors $m(b-a)\le\int_a^b f\le M(b-a)$, et non $m\le\int_a^b f\le M$. C est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Intégrer les deux membres.**
+Sur $[0\,;\,1]$, on a $1-x^2\le\dfrac{1}{1+x^2}\le1$. En intégrant sur $[0\,;\,1]$, on obtient $\int_0^1(1-x^2)\,\mathrm{d}x\le J\le\int_0^1 1\,\mathrm{d}x$.
+**Étape 2 — Calculer les bornes.**
+$\int_0^1(1-x^2)\,\mathrm{d}x=\left[x-\dfrac{x^3}{3}\right]_0^1=\dfrac23$ et $\int_0^1 1\,\mathrm{d}x=1$. Donc $\dfrac23\le J\le1$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est trop large ; la proposition C place $J$ au-dessus de $1$, ce qui contredit l'encadrement ; la proposition D est fausse car $\dfrac23>0$. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac23\le J\le 1$ ».`,
+    r`**Étape 1 — Intégrer le majorant polynomial.**
+Sur $[0\,;\,1]$, on a $\dfrac{1}{1+x^2}\le1-x^2+x^4$. En intégrant sur $[0\,;\,1]$, le majorant de $J$ est $\int_0^1(1-x^2+x^4)\,\mathrm{d}x$.
+**Étape 2 — Calculer cette intégrale.**
+Une primitive de $1-x^2+x^4$ est $x-\dfrac{x^3}{3}+\dfrac{x^5}{5}$. Donc $\int_0^1(1-x^2+x^4)\,\mathrm{d}x=1-\dfrac13+\dfrac15$.
+**Étape 3 — Réduire et arrondir.**
+$1-\dfrac13+\dfrac15=\dfrac{15-5+3}{15}=\dfrac{13}{15}\approx0{,}866\,667$. L'arrondi à $10^{-3}$ près est $0{,}867$. L'autre borne, issue de $1-x^2$, est $\dfrac23\approx0{,}667$, donc $\dfrac23\le J\le\dfrac{13}{15}$.
+
+> **Conclusion.** La borne supérieure vaut $\dfrac{13}{15}\approx\boxed{0.867}$.`,
+    r`**Étape 1 — Chercher une primitive.**
+La fonction $t\mapsto 2-t$ est continue sur $[0\,;\,2]$. Une primitive de $2-t$ est $t\mapsto 2t-\dfrac{t^2}{2}$.
+**Étape 2 — Évaluer entre les bornes.**
+$H(x)=\int_0^x (2-t)\,\mathrm{d}t=\left[2t-\dfrac{t^2}{2}\right]_0^x=2x-\dfrac{x^2}{2}$.
+**Étape 3 — Contrôler.**
+$H(0)=0$, $H(2)=4-2=2$, et $H'(x)=2-x$. Sur $[0\,;\,2]$, $0\le2-t\le2$, donc $0\le H(x)\le2x$, ce qui est cohérent avec $2x-\dfrac{x^2}{2}\le2x$.
+
+> **Conclusion.** On obtient $H(x)=\boxed{2x-\dfrac{x^2}{2}}$, soit [code]2x-x^2/2[/code].`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : $1\le f\le3$ sur $[0\,;\,4]$ donne $1\times4\le\int_0^4 f\le3\times4$, soit $4\le\int_0^4 f\le12$ : A est vraie. Pour B : $-2\le f\le1$ sur $[1\,;\,3]$, de longueur $2$, donne $-2\times2\le\int_1^3 f\le1\times2$, soit $-4\le\int_1^3 f\le2$ : B est vraie. Pour C : $0\le f\le1$ sur $[0\,;\,1]$, de longueur $1$, donne $0\le\int_0^1 f\le1$ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+L'intégrale d'un produit n'est pas le produit des intégrales en général. Par exemple, sur $[0\,;\,1]$, $\int_0^1 x\,\mathrm{d}x\times\int_0^1 1\,\mathrm{d}x=\dfrac12\times1=\dfrac12$ alors que $\int_0^1 x\times1\,\mathrm{d}x=\dfrac12$ : l'égalité est ici fortuite. Avec $x$ et $x^2$, le produit vaut $\dfrac12\times\dfrac13=\dfrac16$ alors que $\int_0^1 x^3\,\mathrm{d}x=\dfrac14$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Intégrer l'encadrement.**
+Pour $x\in[0\,;\,1]$, on a $1\le\mathrm{e}^x\le\mathrm{e}$. En intégrant sur $[0\,;\,1]$, de longueur $1$, on obtient $1\times1\le\int_0^1\mathrm{e}^x\,\mathrm{d}x\le\mathrm{e}\times1$.
+**Étape 2 — Reconnaître la proposition.**
+L'encadrement obtenu est $1\le\int_0^1\mathrm{e}^x\,\mathrm{d}x\le\mathrm{e}$, ce qui correspond à la proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A a une borne inférieure fausse ; la proposition B est absurde car les deux bornes sont égales à $\mathrm{e}$ ; la proposition C utilise $\mathrm{e}-1$, qui est la valeur exacte de l'intégrale et non une borne supérieure issue de l'encadrement.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $1\le\int_0^1 \mathrm{e}^x\,\mathrm{d}x\le\mathrm{e}$ ».`,
+    r`**Étape 1 — Intégrer chaque membre de l'encadrement.**
+Sur $[0\,;\,1]$, on a $1-\dfrac{x^2}{2}\le\cos x\le1-\dfrac{x^2}{2}+\dfrac{x^4}{24}$. En intégrant sur $[0\,;\,1]$, on obtient $a=\int_0^1\left(1-\dfrac{x^2}{2}\right)\mathrm{d}x$ et $b=\int_0^1\left(1-\dfrac{x^2}{2}+\dfrac{x^4}{24}\right)\mathrm{d}x$.
+**Étape 2 — Calculer la différence.**
+La différence $b-a$ est l'intégrale de l'écart entre les deux bornes : $b-a=\int_0^1 \dfrac{x^4}{24}\,\mathrm{d}x$.
+**Étape 3 — Calculer et arrondir.**
+Une primitive de $\dfrac{x^4}{24}$ est $\dfrac{x^5}{120}$, donc $b-a=\dfrac{1}{120}\approx0{,}008\,333$. L'arrondi à $10^{-4}$ près est $0{,}0083$. L'encadrement est donc très précis.
+
+> **Conclusion.** On obtient $b-a=\dfrac{1}{120}\approx\boxed{0.0083}$.`,
+    r`**Étape 1 — Exploiter la périodicité de la valeur absolue.**
+La fonction $x\mapsto\lvert\sin x\rvert$ est périodique de période $\pi$ et paire. Donc $\int_0^{2\pi}\lvert\sin x\rvert\,\mathrm{d}x=2\int_0^{\pi}\lvert\sin x\rvert\,\mathrm{d}x$.
+**Étape 2 — Supprimer la valeur absolue sur [0 ; pi].**
+Sur $[0\,;\,\pi]$, on a $\sin x\ge0$, donc $\lvert\sin x\rvert=\sin x$. Une primitive de $\sin x$ est $-\cos x$.
+**Étape 3 — Calculer.**
+$2\int_0^{\pi}\sin x\,\mathrm{d}x=2\left[-\cos x\right]_0^{\pi}=2\left(-(-1)-(-1)\right)=2\times2=4$. On vérifie que, comme $\int_0^{2\pi}\sin x\,\mathrm{d}x=0$, l'inégalité triangulaire est stricte ici.
+
+> **Conclusion.** On obtient $\int_0^{2\pi}\lvert\sin x\rvert\,\mathrm{d}x=\boxed{4}$, donc la réponse est « 4 ».`,
+    r`**Étape 1 — Intégrer les deux membres.**
+Sur $[0\,;\,1]$, on a $1-x\le\dfrac{1}{1+x}\le1-\dfrac{x}{2}$. En intégrant sur $[0\,;\,1]$, on obtient $\int_0^1(1-x)\,\mathrm{d}x\le\int_0^1\dfrac{1}{1+x}\,\mathrm{d}x\le\int_0^1\left(1-\dfrac{x}{2}\right)\mathrm{d}x$.
+**Étape 2 — Calculer les bornes.**
+$\int_0^1(1-x)\,\mathrm{d}x=\left[x-\dfrac{x^2}{2}\right]_0^1=\dfrac12$ et $\int_0^1\left(1-\dfrac{x}{2}\right)\mathrm{d}x=\left[x-\dfrac{x^2}{4}\right]_0^1=\dfrac34$. Donc $\dfrac12\le\int_0^1\dfrac{1}{1+x}\,\mathrm{d}x\le\dfrac34$.
+**Étape 3 — Reconnaître la proposition.**
+C'est la proposition A. On sait que cette intégrale vaut $\ln2\approx0{,}693$, bien compris entre $0{,}5$ et $0{,}75$, ce qui valide l'encadrement.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac12\le\int_0^1 \dfrac{1}{1+x}\,\mathrm{d}x\le\dfrac34$ ».`,
+    r`**Étape 1 — Chercher une primitive.**
+Une primitive de $t\mapsto\mathrm{e}^{-t}$ est $t\mapsto-\mathrm{e}^{-t}$. Donc $K(x)=\int_0^x\mathrm{e}^{-t}\,\mathrm{d}t=\left[-\mathrm{e}^{-t}\right]_0^x=1-\mathrm{e}^{-x}$.
+**Étape 2 — Vérifier la majoration.**
+La fonction exponentielle vérifie $\mathrm{e}^{-x}\ge1-x$ pour tout réel $x$ (inégalité classique). Donc $K(x)=1-\mathrm{e}^{-x}\le1-(1-x)=x$.
+**Étape 3 — Contrôler.**
+$K(0)=0$, $K'(x)=\mathrm{e}^{-x}>0$ et $\lim_{x\to+\infty}K(x)=1$. Pour $x=1$, $K(1)=1-\mathrm{e}^{-1}\approx0{,}632\le1$.
+
+> **Conclusion.** On obtient $K(x)=\boxed{1-\mathrm{e}^{-x}}$, soit [code]1-exp(-x)[/code].`,
+  ],
+  "tle-integration-methodes-s3": [
+    r`**Étape 1 — Choisir $u$ et $v'$.**
+On écrit $\ln x=(\ln x)\times1$. On pose $u(x)=\ln x$, donc $u'(x)=\dfrac1x$, et $v'(x)=1$, donc $v(x)=x$.
+**Étape 2 — Appliquer la formule.**
+$\int_1^{\mathrm{e}} \ln x\,\mathrm{d}x=\big[x\ln x\big]_1^{\mathrm{e}}-\int_1^{\mathrm{e}} x\times\dfrac1x\,\mathrm{d}x=\left(\mathrm{e}\ln\mathrm{e}-1\ln1\right)-\int_1^{\mathrm{e}} 1\,\mathrm{d}x$.
+**Étape 3 — Calculer.**
+Comme $\ln\mathrm{e}=1$ et $\ln1=0$, le crochet vaut $\mathrm{e}$. L'intégrale restante vaut $\mathrm{e}-1$. Donc $\int_1^{\mathrm{e}}\ln x\,\mathrm{d}x=\mathrm{e}-(\mathrm{e}-1)=1$, proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Choisir $u$ et $v'$.**
+On pose $u(x)=x$, donc $u'(x)=1$, et $v'(x)=\mathrm{e}^x$, donc $v(x)=\mathrm{e}^x$.
+**Étape 2 — Appliquer la formule.**
+$\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=\big[x\mathrm{e}^x\big]_0^1-\int_0^1 1\times\mathrm{e}^x\,\mathrm{d}x=\left(1\times\mathrm{e}^1-0\right)-\big[\mathrm{e}^x\big]_0^1$.
+**Étape 3 — Calculer.**
+Le crochet vaut $\mathrm{e}$, et $\int_0^1\mathrm{e}^x\,\mathrm{d}x=\mathrm{e}-1$. Donc $\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=\mathrm{e}-(\mathrm{e}-1)=1$.
+
+> **Conclusion.** On obtient $\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=\boxed{1}$.`,
+    r`**Étape 1 — Identifier $u$ et $v'$.**
+Pour intégrer $\ln x$ par parties, on l'écrit sous la forme $u(x)v'(x)$ avec $u(x)=\ln x$ et $v'(x)=1$.
+**Étape 2 — Chercher une primitive de $v'$.**
+Une primitive de la fonction constante $x\mapsto1$ est la fonction $x\mapsto x$, car la dérivée de $x$ est $1$. On choisit donc $v(x)=x$ (la primitive la plus simple, sans constante).
+**Étape 3 — Vérifier.**
+On a bien $v'(x)=1$. La formule d'intégration par parties donne alors $\int_1^{\mathrm{e}}\ln x\,\mathrm{d}x=\big[x\ln x\big]_1^{\mathrm{e}}-\int_1^{\mathrm{e}}\dfrac1x\times x\,\mathrm{d}x$, qui conduit à $1$.
+
+> **Conclusion.** On obtient $v(x)=\boxed{x}$, donc la réponse est « x ».`,
+    r`**Étape 1 — Intégrer par parties.**
+On pose $u(t)=t$, $u'(t)=1$, et $v'(t)=\mathrm{e}^t$, $v(t)=\mathrm{e}^t$. Une primitive de $t\mathrm{e}^t$ est donc $t\mathrm{e}^t-\mathrm{e}^t=(t-1)\mathrm{e}^t$.
+**Étape 2 — Évaluer entre les bornes.**
+$G(x)=\int_0^x t\mathrm{e}^t\,\mathrm{d}t=\big[(t-1)\mathrm{e}^t\big]_0^x=(x-1)\mathrm{e}^x-(0-1)\mathrm{e}^0=(x-1)\mathrm{e}^x+1$.
+**Étape 3 — Contrôler.**
+$G(0)=(-1)\times1+1=0$ et $G'(x)=\mathrm{e}^x+(x-1)\mathrm{e}^x=x\mathrm{e}^x$. La fonction $G$ est bien la primitive de $t\mapsto t\mathrm{e}^t$ qui s'annule en $0$.
+
+> **Conclusion.** On obtient $G(x)=\boxed{(x-1)\mathrm{e}^x+1}$, soit [code](x-1)*exp(x)+1[/code].`,
+    r`**Étape 1 — Choisir $u$ et $v'$.**
+On pose $u(x)=x$, donc $u'(x)=1$, et $v'(x)=\sin x$, donc $v(x)=-\cos x$ (car $(-\cos x)'=\sin x$).
+**Étape 2 — Appliquer la formule.**
+$\int_0^{\pi} x\sin x\,\mathrm{d}x=\big[-x\cos x\big]_0^{\pi}-\int_0^{\pi} 1\times(-\cos x)\,\mathrm{d}x=\big[-x\cos x\big]_0^{\pi}+\int_0^{\pi}\cos x\,\mathrm{d}x$.
+**Étape 3 — Calculer.**
+Le crochet vaut $-\pi\cos\pi-0=-\pi\times(-1)=\pi$. L'intégrale restante vaut $\big[\sin x\big]_0^{\pi}=0$. Donc le résultat est $\pi$, proposition B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\pi$ ».`,
+    r`**Étape 1 — Choisir $u$ et $v'$.**
+On pose $u(x)=\ln x$, donc $u'(x)=\dfrac1x$, et $v'(x)=x$, donc $v(x)=\dfrac{x^2}{2}$.
+**Étape 2 — Appliquer la formule.**
+$\int_1^{\mathrm{e}} x\ln x\,\mathrm{d}x=\left[\dfrac{x^2}{2}\ln x\right]_1^{\mathrm{e}}-\int_1^{\mathrm{e}}\dfrac{x^2}{2}\times\dfrac1x\,\mathrm{d}x=\dfrac{\mathrm{e}^2}{2}-\dfrac12\int_1^{\mathrm{e}} x\,\mathrm{d}x$.
+**Étape 3 — Calculer et arrondir.**
+$\int_1^{\mathrm{e}} x\,\mathrm{d}x=\dfrac{\mathrm{e}^2-1}{2}$, donc le résultat vaut $\dfrac{\mathrm{e}^2}{2}-\dfrac{\mathrm{e}^2-1}{4}=\dfrac{\mathrm{e}^2+1}{4}\approx\dfrac{7{,}389\,056+1}{4}=2{,}097\,264$. L'arrondi à $10^{-3}$ près est $2{,}097$.
+
+> **Conclusion.** On obtient $\int_1^{\mathrm{e}} x\ln x\,\mathrm{d}x=\dfrac{\mathrm{e}^2+1}{4}\approx\boxed{2.097}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\ln x=(\ln x)\times1$, donc on peut poser $u(x)=\ln x$ et $v'(x)=1$ : A est vraie. Pour B : une primitive de $\mathrm{e}^x$ est $\mathrm{e}^x$, donc le choix $u(x)=x$, $v'(x)=\mathrm{e}^x$, $v(x)=\mathrm{e}^x$ est valide : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+La formule d'intégration par parties s'obtient en intégrant $(uv)'=u'v+uv'$ : $\big[uv\big]_a^b=\int_a^b u'v+\int_a^b uv'$, donc $\int_a^b uv'=\big[uv\big]_a^b-\int_a^b u'v$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La proposition D remplace le signe moins par un signe plus : elle est fausse. Avec $u=x$ et $v'=\mathrm{e}^x$ sur $[0\,;\,1]$, la formule donne $1$ alors que la proposition D donnerait $\mathrm{e}+(\mathrm{e}-1)=2\mathrm{e}-1$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Intégrer par parties.**
+On pose $u(t)=t+1$, $u'(t)=1$, et $v'(t)=\mathrm{e}^t$, $v(t)=\mathrm{e}^t$. Alors $\int_0^x (t+1)\mathrm{e}^t\,\mathrm{d}t=\big[(t+1)\mathrm{e}^t\big]_0^x-\int_0^x\mathrm{e}^t\,\mathrm{d}t$.
+**Étape 2 — Simplifier.**
+On obtient $\big[(t+1)\mathrm{e}^t-\mathrm{e}^t\big]_0^x=\big[t\mathrm{e}^t\big]_0^x=x\mathrm{e}^x-0=x\mathrm{e}^x$.
+**Étape 3 — Contrôler.**
+$J(0)=0$ et $J'(x)=\mathrm{e}^x+x\mathrm{e}^x=(x+1)\mathrm{e}^x$. On peut aussi remarquer directement que la dérivée de $t\mathrm{e}^t$ est $(t+1)\mathrm{e}^t$.
+
+> **Conclusion.** On obtient $J(x)=\boxed{x\mathrm{e}^x}$, soit [code]x*exp(x)[/code].`,
+    r`**Étape 1 — Appliquer la formule.**
+Avec $u(x)=\ln x$, $u'(x)=\dfrac1x$, $v'(x)=x$ et $v(x)=\dfrac{x^2}{2}$, on a $\int_1^{\mathrm{e}} x\ln x\,\mathrm{d}x=\left[\dfrac{x^2}{2}\ln x\right]_1^{\mathrm{e}}-\dfrac12\int_1^{\mathrm{e}} x\,\mathrm{d}x$.
+**Étape 2 — Calculer.**
+Le crochet vaut $\dfrac{\mathrm{e}^2}{2}\ln\mathrm{e}-\dfrac12\ln1=\dfrac{\mathrm{e}^2}{2}$. L'intégrale restante vaut $\dfrac{\mathrm{e}^2-1}{2}$. Donc le résultat est $\dfrac{\mathrm{e}^2}{2}-\dfrac{\mathrm{e}^2-1}{4}=\dfrac{\mathrm{e}^2+1}{4}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B a un signe faux dans le numérateur ; la proposition C oublie le terme $\dfrac14$ ; la proposition D double le résultat. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{\mathrm{e}^2+1}{4}$ ».`,
+    r`**Étape 1 — Première intégration par parties.**
+On pose $u(x)=x^2$, $u'(x)=2x$, et $v'(x)=\mathrm{e}^x$, $v(x)=\mathrm{e}^x$. Alors $\int_0^1 x^2\mathrm{e}^x\,\mathrm{d}x=\big[x^2\mathrm{e}^x\big]_0^1-2\int_0^1 x\mathrm{e}^x\,\mathrm{d}x$.
+**Étape 2 — Utiliser le résultat connu.**
+Le crochet vaut $\mathrm{e}-0=\mathrm{e}$ et $\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=1$. Donc l'intégrale vaut $\mathrm{e}-2$.
+**Étape 3 — Arrondir.**
+Or $\mathrm{e}-2\approx0{,}718\,282$. L'arrondi à $10^{-3}$ près est $0{,}718$. L'intégrande est positif sur $[0\,;\,1]$, ce qui est cohérent avec le signe du résultat.
+
+> **Conclusion.** On obtient $\int_0^1 x^2\mathrm{e}^x\,\mathrm{d}x=\mathrm{e}-2\approx\boxed{0.718}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\int_1^{\mathrm{e}}\ln x\,\mathrm{d}x=\big[x\ln x-x\big]_1^{\mathrm{e}}=(\mathrm{e}-\mathrm{e})-(0-1)=1$ : A est vraie. Pour B : $\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=\big[(x-1)\mathrm{e}^x\big]_0^1=0-(-1)=1$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+On a établi que $\int_1^{\mathrm{e}} x\ln x\,\mathrm{d}x=\left[\dfrac{x^2}{2}\ln x\right]_1^{\mathrm{e}}-\dfrac12\int_1^{\mathrm{e}} x\,\mathrm{d}x=\dfrac{\mathrm{e}^2+1}{4}$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\int_0^{\pi} x\sin x\,\mathrm{d}x=\big[-x\cos x\big]_0^{\pi}+\int_0^{\pi}\cos x\,\mathrm{d}x=\pi+0=\pi\ne0$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Intégrer par parties.**
+On pose $u(x)=x$, $u'(x)=1$, $v'(x)=\mathrm{e}^x$, $v(x)=\mathrm{e}^x$. Alors $\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=\big[x\mathrm{e}^x\big]_0^1-\int_0^1\mathrm{e}^x\,\mathrm{d}x$.
+**Étape 2 — Calculer.**
+Le crochet vaut $\mathrm{e}-0=\mathrm{e}$ et l'intégrale restante vaut $\mathrm{e}-1$. Donc le résultat est $\mathrm{e}-(\mathrm{e}-1)=1$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est la valeur du crochet seul ; la proposition C est la valeur de $\int_0^1\mathrm{e}^x\,\mathrm{d}x$ ; la proposition D est une moyenne arbitraire. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Intégrer par parties.**
+On pose $u(x)=x$, $u'(x)=1$, et $v'(x)=\mathrm{e}^{2x}$, donc $v(x)=\dfrac12\mathrm{e}^{2x}$ (car $\left(\dfrac12\mathrm{e}^{2x}\right)'=\mathrm{e}^{2x}$). Alors $\int_0^1 x\mathrm{e}^{2x}\,\mathrm{d}x=\left[\dfrac{x}{2}\mathrm{e}^{2x}\right]_0^1-\dfrac12\int_0^1\mathrm{e}^{2x}\,\mathrm{d}x$.
+**Étape 2 — Calculer.**
+Le crochet vaut $\dfrac{\mathrm{e}^2}{2}$ et $\int_0^1\mathrm{e}^{2x}\,\mathrm{d}x=\left[\dfrac12\mathrm{e}^{2x}\right]_0^1=\dfrac{\mathrm{e}^2-1}{2}$. Donc le résultat est $\dfrac{\mathrm{e}^2}{2}-\dfrac{\mathrm{e}^2-1}{4}=\dfrac{\mathrm{e}^2+1}{4}$.
+**Étape 3 — Arrondir.**
+$\dfrac{\mathrm{e}^2+1}{4}\approx\dfrac{7{,}389\,056+1}{4}=2{,}097\,264$. L'arrondi à $10^{-3}$ près est $2{,}097$.
+
+> **Conclusion.** On obtient $\int_0^1 x\mathrm{e}^{2x}\,\mathrm{d}x=\dfrac{\mathrm{e}^2+1}{4}\approx\boxed{2.097}$.`,
+    r`**Étape 1 — Intégrer par parties.**
+Pour $x>0$, on pose $u(t)=\ln t$, $u'(t)=\dfrac1t$, et $v'(t)=t$, $v(t)=\dfrac{t^2}{2}$. Une primitive de $t\ln t$ est donc $\dfrac{t^2}{2}\ln t-\displaystyle\int\dfrac{t}{2}\,\mathrm{d}t=\dfrac{t^2}{2}\ln t-\dfrac{t^2}{4}$.
+**Étape 2 — Évaluer entre les bornes.**
+$F(x)=\int_1^x t\ln t\,\mathrm{d}t=\left[\dfrac{t^2}{2}\ln t-\dfrac{t^2}{4}\right]_1^x=\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}-\left(0-\dfrac14\right)$.
+**Étape 3 — Simplifier et contrôler.**
+On obtient $F(x)=\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}+\dfrac14$. On vérifie que $F(1)=0-\dfrac14+\dfrac14=0$ et que $F'(x)=x\ln x+\dfrac{x}{2}-\dfrac{x}{2}=x\ln x$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}+\dfrac14}$, soit [code]x^2*ln(x)/2-x^2/4+1/4[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=\big[(x-1)\mathrm{e}^x\big]_0^1=0-(-1)=1$ : A est vraie. Pour B, le calcul par parties donne $\int_1^{\mathrm{e}} x\ln x\,\mathrm{d}x=\dfrac{\mathrm{e}^2}{2}-\dfrac{\mathrm{e}^2-1}{4}=\dfrac{\mathrm{e}^2+1}{4}$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\int_0^{\pi} x\sin x\,\mathrm{d}x=\big[-x\cos x\big]_0^{\pi}+\int_0^{\pi}\cos x\,\mathrm{d}x=\pi+0=\pi$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Une première intégration par parties donne $\int_0^1 x^2\mathrm{e}^x\,\mathrm{d}x=\mathrm{e}-2\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=\mathrm{e}-2$, et non $\mathrm{e}+2$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Intégrer par parties.**
+Sur $[1\,;\,\mathrm{e}]$, on pose $u(x)=\ln x$, $u'(x)=\dfrac1x$, et $v'(x)=\dfrac{1}{x^2}$, donc $v(x)=-\dfrac1x$. Alors $\int_1^{\mathrm{e}}\dfrac{\ln x}{x^2}\,\mathrm{d}x=\left[-\dfrac{\ln x}{x}\right]_1^{\mathrm{e}}+\int_1^{\mathrm{e}}\dfrac{1}{x^2}\,\mathrm{d}x$.
+**Étape 2 — Calculer.**
+Le crochet vaut $-\dfrac{\ln\mathrm{e}}{\mathrm{e}}-\left(-\dfrac{\ln1}{1}\right)=-\dfrac1{\mathrm{e}}$. L'intégrale restante vaut $\left[-\dfrac1x\right]_1^{\mathrm{e}}=-\dfrac1{\mathrm{e}}+1$.
+**Étape 3 — Additionner et conclure.**
+Le total vaut $-\dfrac1{\mathrm{e}}+1-\dfrac1{\mathrm{e}}=1-\dfrac{2}{\mathrm{e}}$, proposition C. La proposition A oublie le deuxième terme, la proposition B a un signe faux et la proposition D est le crochet seul.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $1-\dfrac{2}{\mathrm{e}}$ ».`,
+    r`**Étape 1 — Première intégration par parties.**
+On pose $u(x)=x^3$, $u'(x)=3x^2$, et $v'(x)=\mathrm{e}^x$, $v(x)=\mathrm{e}^x$. Alors $\int_0^1 x^3\mathrm{e}^x\,\mathrm{d}x=\big[x^3\mathrm{e}^x\big]_0^1-3\int_0^1 x^2\mathrm{e}^x\,\mathrm{d}x$.
+**Étape 2 — Réutiliser les résultats précédents.**
+Le crochet vaut $\mathrm{e}$. Une deuxième intégration par parties donne $\int_0^1 x^2\mathrm{e}^x\,\mathrm{d}x=\big[x^2\mathrm{e}^x\big]_0^1-2\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=\mathrm{e}-2$. Donc l'intégrale cherchée vaut $\mathrm{e}-3(\mathrm{e}-2)=6-2\mathrm{e}$.
+**Étape 3 — Arrondir et contrôler.**
+$6-2\mathrm{e}\approx6-5{,}436\,564=0{,}563\,436$. L'arrondi à $10^{-3}$ près est $0{,}563$. Une primitive est $\mathrm{e}^x(x^3-3x^2+6x-6)$, qui vaut $-2\mathrm{e}$ en $1$ et $-6$ en $0$.
+
+> **Conclusion.** On obtient $\int_0^1 x^3\mathrm{e}^x\,\mathrm{d}x=6-2\mathrm{e}\approx\boxed{0.563}$.`,
+    r`**Étape 1 — Intégrer par parties.**
+On pose $u(x)=x$, $u'(x)=1$, et $v'(x)=\cos x$, donc $v(x)=\sin x$. Alors $\int_0^{\pi} x\cos x\,\mathrm{d}x=\big[x\sin x\big]_0^{\pi}-\int_0^{\pi}\sin x\,\mathrm{d}x$.
+**Étape 2 — Calculer.**
+Le crochet vaut $\pi\sin\pi-0\sin0=0$. L'intégrale restante vaut $\big[-\cos x\big]_0^{\pi}=\cos0-\cos\pi=1-(-1)=2$.
+**Étape 3 — Conclure avec le signe.**
+Ainsi $\int_0^{\pi} x\cos x\,\mathrm{d}x=0-2=-2$. Le résultat est négatif, ce qui est cohérent car sur $[0\,;\,\pi]$, $x\cos x\le0$ pour $x\in\left[\dfrac{\pi}{2}\,;\,\pi\right]$ et les aires négatives l'emportent.
+
+> **Conclusion.** On obtient $\int_0^{\pi} x\cos x\,\mathrm{d}x=\boxed{-2}$, donc la réponse est « -2 ».`,
+    r`**Étape 1 — Intégrer par parties.**
+On pose $u(x)=x^2$, $u'(x)=2x$, et $v'(x)=\mathrm{e}^x$, $v(x)=\mathrm{e}^x$. Alors $\int_0^1 x^2\mathrm{e}^x\,\mathrm{d}x=\big[x^2\mathrm{e}^x\big]_0^1-2\int_0^1 x\mathrm{e}^x\,\mathrm{d}x$.
+**Étape 2 — Calculer.**
+Le crochet vaut $\mathrm{e}$ et $\int_0^1 x\mathrm{e}^x\,\mathrm{d}x=\big[(x-1)\mathrm{e}^x\big]_0^1=1$. Donc l'intégrale vaut $\mathrm{e}-2$, proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A a un signe faux ; la proposition B est l'opposé du résultat ; la proposition C oublie le terme $-2\int_0^1 x\mathrm{e}^x\,\mathrm{d}x$. Seule la proposition D convient, et $\mathrm{e}-2\approx0{,}718>0$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\mathrm{e}-2$ ».`,
+    r`**Étape 1 — Première intégration par parties.**
+On pose $u(t)=t^2$, $u'(t)=2t$, et $v'(t)=\mathrm{e}^t$, $v(t)=\mathrm{e}^t$. Une primitive de $t^2\mathrm{e}^t$ est $t^2\mathrm{e}^t-2\int t\mathrm{e}^t\,\mathrm{d}t$.
+**Étape 2 — Deuxième intégration par parties.**
+Or une primitive de $t\mathrm{e}^t$ est $(t-1)\mathrm{e}^t$. Donc une primitive de $t^2\mathrm{e}^t$ est $t^2\mathrm{e}^t-2(t-1)\mathrm{e}^t=\mathrm{e}^t(t^2-2t+2)$.
+**Étape 3 — Évaluer et contrôler.**
+$K(x)=\big[\mathrm{e}^t(t^2-2t+2)\big]_0^x=\mathrm{e}^x(x^2-2x+2)-2$. On vérifie que $K(0)=2-2=0$ et $K'(x)=\mathrm{e}^x(x^2-2x+2)+\mathrm{e}^x(2x-2)=x^2\mathrm{e}^x$.
+
+> **Conclusion.** On obtient $K(x)=\boxed{\mathrm{e}^x(x^2-2x+2)-2}$, soit [code]exp(x)*(x^2-2x+2)-2[/code].`,
   ],
   "tle-integration-p10-s0": [
     r`**Étape 1 — Repérer la forme $u'f(u)$.** 
