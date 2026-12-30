@@ -312,6 +312,182 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Calculer une somme pondérée par k`, prompt: r`Calculer $\sum_{k=1}^{8} k\binom{8}{k}$.`, type: "numeric", answer: { type: "numeric", value: 1024 }, difficulty: 6 },
     { title: r`Formule de la somme pondérée par k`, prompt: r`Pour $n\ge 1$, la somme $\sum_{k=0}^{n}k\binom{n}{k}$ est-elle égale à $n\,2^{n-1}$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 6 },
   ],
+  "tle-combinatoire-methodes-s0": [
+    { title: r`Codes de 4 chiffres parmi 10`, prompt: r`Combien de codes de 4 chiffres peut-on former avec les chiffres de $0$ à $9$, les répétitions étant autorisées ?`, type: "qcm", options: [r`$10^4$`, r`$10\times9\times8\times7$`, r`$\binom{10}{4}$`, r`$4^{10}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Podium de 3 coureurs parmi 10`, prompt: r`Combien de podiums (premier, deuxième, troisième) peut-on former avec $10$ coureurs ?`, type: "numeric", answer: { type: "numeric", value: 720 }, difficulty: 1 },
+    { title: r`Mains de 2 cartes parmi 5`, prompt: r`Combien de mains de $2$ cartes peut-on tirer parmi $5$ cartes différentes ?`, type: "short", answer: { type: "short", accepted: ["10"] }, difficulty: 1 },
+    { title: r`Codes de 3 chiffres parmi x chiffres`, prompt: r`Un cadenas possède $3$ roues, chacune portant les $x$ chiffres de $0$ à $x-1$ (avec $x\ge 2$). Exprimer le nombre de codes possibles en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^3", variable: "x" }, difficulty: 1 },
+    { title: r`Mains de 5 cartes dans un jeu de 32 cartes`, prompt: r`Combien de mains de $5$ cartes peut-on tirer d'un jeu de $32$ cartes ?`, type: "qcm", options: [r`$32^5$`, r`$\binom{5}{32}$`, r`$\binom{32}{5}$`, r`$32\times31\times30\times29\times28$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Arrangements de 3 éléments parmi 8`, prompt: r`Combien de listes ordonnées de $3$ éléments distincts peut-on former à partir d'un ensemble de $8$ éléments ?`, type: "numeric", answer: { type: "numeric", value: 336 }, difficulty: 2 },
+    { title: r`Reconnaître le bon modèle de choix`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Une main de $5$ cartes parmi $32$ est un ensemble non ordonné sans répétition, au nombre de $\binom{32}{5}$.`, r`Un code de $4$ chiffres parmi $10$ est une liste ordonnée avec répétition, au nombre de $10^4$.`, r`Un podium de $3$ coureurs parmi $10$ est un ensemble non ordonné, au nombre de $\binom{10}{3}$.`, r`Choisir $3$ boules de glace parmi $8$ parfums, avec répétitions possibles et sans ordre, revient à $\binom{10}{3}$ choix.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Nombre de parties d'un ensemble à x éléments`, prompt: r`Un ensemble $E$ contient $x$ éléments ($x\ge 1$). Exprimer le nombre de parties (sous-ensembles) de $E$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2^x", variable: "x" }, difficulty: 2 },
+    { title: r`Tirages successifs sans remise de 3 boules parmi 10`, prompt: r`Parmi $10$ boules numérotées, on tire successivement $3$ boules sans remise et on note l'ordre des tirages. Combien de résultats possibles ?`, type: "qcm", options: [r`$10^3$`, r`$10\times9\times8$`, r`$\binom{10}{3}$`, r`$10\times9\times8\times7$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Mots de 4 lettres parmi 26`, prompt: r`Combien de mots de $4$ lettres (les répétitions sont autorisées) peut-on former avec les $26$ lettres de l'alphabet ?`, type: "numeric", answer: { type: "numeric", value: 456976 }, difficulty: 3 },
+    { title: r`Vérifier des dénombrements`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Une main de $5$ cartes tirées parmi $32$ est un ensemble non ordonné sans répétition : il y en a $\binom{32}{5}=201\,376$.`, r`Un podium de $3$ coureurs parmi $10$ est une liste ordonnée sans répétition : il y a $10\times9\times8=720$ podiums.`, r`Un code de $4$ chiffres parmi $10$ est une liste ordonnée avec répétition : il y a $10^4$ codes.`, r`Le nombre de façons de choisir $3$ boules de glace parmi $8$ parfums, avec répétitions et sans ordre, est $\binom{8}{3}=56$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Mots de 4 lettres distinctes parmi 26`, prompt: r`Combien de mots de $4$ lettres distinctes peut-on former avec les $26$ lettres de l'alphabet ?`, type: "qcm", options: [r`$26^4$`, r`$26\times25\times24\times23$`, r`$\binom{26}{4}$`, r`$26\times25\times24\times23\times22$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Bureau d'un club de 12 personnes`, prompt: r`Un club de $12$ personnes doit élire un président, un trésorier et un secrétaire (rôles distincts). Combien de bureaux peut-il former ?`, type: "numeric", answer: { type: "numeric", value: 1320 }, difficulty: 4 },
+    { title: r`Listes ordonnées de 3 éléments distincts parmi x`, prompt: r`Un ensemble contient $x$ éléments ($x$ entier, $x\ge 3$). On note $A(x)$ le nombre de listes ordonnées de $3$ éléments distincts de cet ensemble. Exprimer $A(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)*(x-2)", variable: "x" }, difficulty: 4 },
+    { title: r`Combinaisons, arrangements et parties`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\binom{10}{3}=120$`, r`$10\times9\times8=720$`, r`$\binom{n}{k}$ compte les listes ordonnées de $k$ éléments distincts choisis parmi $n$.`, r`Le nombre de parties d'un ensemble à $n$ éléments est $2^n$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Mains de 5 cartes contenant exactement un roi`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois, combien de mains de $5$ cartes contiennent exactement un roi ?`, type: "qcm", options: [r`$\binom{28}{4}$`, r`$4\binom{28}{4}$`, r`$\binom{32}{5}$`, r`$4\times\binom{32}{5}$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Mots de passe contenant au moins un chiffre`, prompt: r`Un mot de passe comporte $4$ caractères choisis parmi $26$ lettres et $10$ chiffres, avec répétitions possibles. Combien de mots de passe contiennent au moins un chiffre ?`, type: "numeric", answer: { type: "numeric", value: 1222640 }, difficulty: 5 },
+    { title: r`Trajets dans un quadrillage de (0,0) à (4,2)`, prompt: r`Combien de trajets permettent d'aller de $(0\,;\,0)$ à $(4\,;\,2)$ en ne se déplaçant que d'une unité vers la droite ou d'une unité vers le haut ?`, type: "short", answer: { type: "short", accepted: ["15"] }, difficulty: 5 },
+    { title: r`Président, vice-président et trois membres`, prompt: r`Un jury de $10$ personnes doit désigner un président et un vice-président (rôles distincts), puis choisir les $3$ autres membres d'un bureau parmi les $8$ personnes restantes. Combien de bureaux peut-on former ?`, type: "qcm", options: [r`$\binom{10}{2}\times\binom{8}{3}$`, r`$10\times9\times8\times7\times6$`, r`$\binom{10}{5}$`, r`$10\times9\times\binom{8}{3}$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Choisir une partie non vide puis un élément`, prompt: r`Soit $E$ un ensemble à $x$ éléments ($x\ge 1$). On choisit une partie non vide $A$ de $E$, puis un élément de $A$. Exprimer le nombre de tels choix en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*2^(x-1)", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-combinatoire-methodes-s1": [
+    { title: r`Menus complets`, prompt: r`Un restaurant propose $4$ entrées, $5$ plats et $3$ desserts. Combien de menus complets (une entrée, un plat et un dessert) peut-il composer ?`, type: "numeric", answer: { type: "numeric", value: 60 }, difficulty: 1 },
+    { title: r`Trajets de (0 ; 0) à (2 ; 1)`, prompt: r`Combien de trajets permettent d'aller de $(0\,;\,0)$ à $(2\,;\,1)$ en ne se déplaçant que d'une unité vers la droite ou d'une unité vers le haut ?`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 1 },
+    { title: r`Principe multiplicatif pour un menu`, prompt: r`Un restaurant propose $3$ entrées, $4$ plats et $2$ desserts. Combien de menus complets peut-il composer ?`, type: "qcm", options: [r`$9$`, r`$24$`, r`$12$`, r`$48$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Feuilles d'un arbre à deux niveaux`, prompt: r`Un arbre des choix possède $x$ branches au premier niveau et $x+1$ branches sous chacune d'elles ($x\ge 1$). Exprimer le nombre de feuilles de cet arbre en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x+1)", variable: "x" }, difficulty: 1 },
+    { title: r`Trajets de (0 ; 0) à (3 ; 2)`, prompt: r`Combien de trajets permettent d'aller de $(0\,;\,0)$ à $(3\,;\,2)$ en ne se déplaçant que vers la droite ou vers le haut ?`, type: "qcm", options: [r`$10$`, r`$5$`, r`$20$`, r`$32$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Trajets de (0 ; 0) à (4 ; 3)`, prompt: r`Combien de trajets permettent d'aller de $(0\,;\,0)$ à $(4\,;\,3)$ en ne se déplaçant que d'une unité vers la droite ou d'une unité vers le haut ?`, type: "numeric", answer: { type: "numeric", value: 35 }, difficulty: 2 },
+    { title: r`Principes additif et multiplicatif : quatre affirmations`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si un choix s'effectue en $k$ étapes successives, avec $n_i$ possibilités à l'étape $i$, le nombre total de choix est $n_1n_2\cdots n_k$.`, r`Lorsqu'une situation se partage en cas disjoints, le nombre total de possibilités est la somme des nombres de possibilités de chaque cas.`, r`Un arbre ayant $m$ branches au premier niveau et $n$ branches sous chacune d'elles possède $m+n$ feuilles.`, r`Un ensemble à $n$ éléments possède $2^n$ parties.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Trajets de (0 ; 0) à (x ; 2)`, prompt: r`Pour $x\ge 0$, on note $T(x)$ le nombre de trajets allant de $(0\,;\,0)$ à $(x\,;\,2)$ en ne se déplaçant que d'une unité vers la droite ou vers le haut. Exprimer $T(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(x+2)*(x+1)/2", variable: "x" }, difficulty: 2 },
+    { title: r`Menus avec entrée et plat ou plat et dessert`, prompt: r`Un restaurant propose $3$ entrées, $4$ plats et $2$ desserts. Combien de menus peut-il composer contenant soit une entrée et un plat, soit un plat et un dessert (mais pas les trois) ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 3 },
+    { title: r`Parties de cardinal pair d'un ensemble à 6 éléments`, prompt: r`Un ensemble contient $6$ éléments. Combien de parties de cardinal pair possède-t-il ?`, type: "short", answer: { type: "short", accepted: ["32"] }, difficulty: 3 },
+    { title: r`Principe additif et trajets de (0 ; 0) à (3 ; 2)`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Un trajet de $(0\,;\,0)$ à $(3\,;\,2)$ comporte $5$ déplacements.`, r`Il y a $\binom{5}{2}=10$ trajets de $(0\,;\,0)$ à $(3\,;\,2)$.`, r`Parmi ces trajets, $\binom{4}{2}=6$ commencent vers la droite et $\binom{4}{1}=4$ commencent vers le haut, et $6+4=10$.`, r`Les trajets commençant vers la droite et ceux commençant vers le haut ne sont pas disjoints.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Trajets de (0 ; 0) à (4 ; 2)`, prompt: r`Combien de trajets permettent d'aller de $(0\,;\,0)$ à $(4\,;\,2)$ en ne se déplaçant que vers la droite ou vers le haut ?`, type: "qcm", options: [r`$\binom{4}{2}=6$`, r`$\binom{6}{3}=20$`, r`$\binom{6}{2}=15$`, r`$2^6=64$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Codes de 4 chiffres distincts avec exactement un pair`, prompt: r`Un code est formé de $4$ chiffres distincts choisis parmi les chiffres de $1$ à $9$. Combien de codes contiennent exactement un chiffre pair ?`, type: "qcm", options: [r`$240$`, r`$480$`, r`$1440$`, r`$960$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Ranger 5 livres avec deux livres côte à côte`, prompt: r`De combien de façons peut-on ranger $5$ livres distincts sur une étagère de sorte que deux livres précis soient côte à côte ?`, type: "numeric", answer: { type: "numeric", value: 48 }, difficulty: 4 },
+    { title: r`Principes de dénombrement : synthèse`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Il y a $6\times20\times24\times23=66\,240$ mots de $4$ lettres distinctes commençant par une voyelle et finissant par une consonne.`, r`Il y a $2\times4!=48$ façons de ranger $5$ livres distincts de sorte que deux livres précis soient côte à côte.`, r`Un ensemble à $n$ éléments possède $2^{n-1}$ parties contenant un élément fixé $a$.`, r`Le principe additif s'applique à des cas qui se recoupent.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Parties contenant un élément fixé`, prompt: r`Un ensemble $E$ contient $x$ éléments ($x\ge 1$) et $a$ est l'un d'eux. Exprimer le nombre de parties de $E$ contenant $a$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2^(x-1)", variable: "x" }, difficulty: 4 },
+    { title: r`Trajets de (0 ; 0) à (4 ; 4) évitant (2 ; 2)`, prompt: r`Combien de trajets permettent d'aller de $(0\,;\,0)$ à $(4\,;\,4)$ en ne se déplaçant que vers la droite ou vers le haut, sans passer par le point $(2\,;\,2)$ ?`, type: "qcm", options: [r`$36$`, r`$70$`, r`$34$`, r`$28$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Parties de cardinal impair d'un ensemble à 8 éléments`, prompt: r`Un ensemble contient $8$ éléments. Combien de parties de cardinal impair possède-t-il ?`, type: "numeric", answer: { type: "numeric", value: 128 }, difficulty: 5 },
+    { title: r`Mots de 4 lettres distinctes commençant par une voyelle`, prompt: r`Combien de mots de $4$ lettres distinctes peut-on former avec les $26$ lettres de l'alphabet, commençant par une voyelle ($6$ choix) et finissant par une consonne ($20$ choix) ?`, type: "qcm", options: [r`$6\times20\times24\times23$`, r`$6\times20\times26\times25$`, r`$6\times20\times24^2$`, r`$6\times20\times23\times22$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Trajets de (0 ; 0) à (x ; 2) passant par (1 ; 1)`, prompt: r`Pour $x\ge 2$, on note $T(x)$ le nombre de trajets allant de $(0\,;\,0)$ à $(x\,;\,2)$ en ne se déplaçant que d'une unité vers la droite ou vers le haut et passant par le point $(1\,;\,1)$. Exprimer $T(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2*x", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-combinatoire-methodes-s2": [
+    { title: r`Calcul de binom(100 ; 98)`, prompt: r`Que vaut $\binom{100}{98}$ ?`, type: "qcm", options: [r`$4\,950$`, r`$9\,900$`, r`$100$`, r`$4\,851$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Calcul de binom(15 ; 13)`, prompt: r`Calculer $\binom{15}{13}$.`, type: "numeric", answer: { type: "numeric", value: 105 }, difficulty: 1 },
+    { title: r`Calcul de binom(12 ; 10)`, prompt: r`Que vaut $\binom{12}{10}$ ?`, type: "short", answer: { type: "short", accepted: ["66"] }, difficulty: 1 },
+    { title: r`Expression de binom(x+1 ; 2)`, prompt: r`Pour $x\ge 1$, exprimer $\binom{x+1}{2}$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x+1)/2", variable: "x" }, difficulty: 1 },
+    { title: r`Commission contenant au moins un délégué`, prompt: r`Parmi $30$ élèves dont deux délégués, on veut former une commission de $5$ élèves contenant au moins un délégué. Combien de commissions peut-on former ?`, type: "qcm", options: [r`$40\,950$`, r`$3\,276$`, r`$44\,226$`, r`$142\,506$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Commission de 4 élèves avec au moins un délégué`, prompt: r`Parmi $20$ élèves dont deux délégués, on veut former une commission de $4$ élèves contenant au moins un délégué. Combien de commissions peut-on former ?`, type: "numeric", answer: { type: "numeric", value: 1785 }, difficulty: 2 },
+    { title: r`Symétrie et complément : quatre affirmations`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tous entiers $n$ et $k$ tels que $0\le k\le n$, on a $\binom{n}{k}=\binom{n}{n-k}$.`, r`$\binom{100}{98}=\binom{100}{2}=4\,950$.`, r`Chaque combinaison de $k$ éléments engendre $k!$ arrangements distincts, donc $A_n^k=k!\binom{n}{k}$.`, r`Il est utile de passer par le complément lorsque les cas favorables sont rares et les cas contraires très nombreux.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Listes ordonnées de 2 éléments distincts parmi x`, prompt: r`Pour $x\ge 2$, on note $A(x)$ le nombre de listes ordonnées de $2$ éléments distincts choisis parmi $x$. Exprimer $A(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)", variable: "x" }, difficulty: 2 },
+    { title: r`Mains contenant au moins un roi`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois, on tire simultanément $5$ cartes. Quel est le nombre de mains contenant au moins un roi ?`, type: "qcm", options: [r`$\binom{32}{5}-\binom{4}{5}$`, r`$\binom{32}{5}-\binom{28}{4}$`, r`$\binom{28}{5}$`, r`$\binom{32}{5}-\binom{28}{5}$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Tirages de 4 boules avec au moins une rouge`, prompt: r`Une urne contient $10$ boules dont $3$ rouges. On tire simultanément $4$ boules. Combien de tirages contiennent au moins une boule rouge ?`, type: "numeric", answer: { type: "numeric", value: 175 }, difficulty: 3 },
+    { title: r`Parties de cardinal 6 d'un ensemble à 8 éléments`, prompt: r`Un ensemble contient $8$ éléments. Combien de parties de cardinal $6$ possède-t-il ?`, type: "short", answer: { type: "short", accepted: ["28"] }, difficulty: 3 },
+    { title: r`Somme des coefficients binomiaux`, prompt: r`Pour tout entier $n\ge 1$, que vaut $\binom{n}{0}+\binom{n}{1}+\cdots+\binom{n}{n}$ ?`, type: "qcm", options: [r`$2^n$`, r`$n!$`, r`$n^2$`, r`$\binom{2n}{n}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Mains de 5 cartes contenant exactement 2 rois`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois, combien de mains de $5$ cartes contiennent exactement $2$ rois ?`, type: "numeric", answer: { type: "numeric", value: 19656 }, difficulty: 4 },
+    { title: r`Parties de cardinal 2 d'un ensemble à x éléments`, prompt: r`Pour $x\ge 2$, on note $B(x)$ le nombre de parties de cardinal $2$ d'un ensemble à $x$ éléments. Exprimer $B(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)/2", variable: "x" }, difficulty: 4 },
+    { title: r`Combinaisons et arrangements : quatre affirmations`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\binom{100}{98}=4\,950$`, r`$A_{10}^{3}=3!\binom{10}{3}=720$`, r`$\binom{8}{4}=60$`, r`$\binom{n}{k}$ est un entier pour tous entiers $n$ et $k$ tels que $0\le k\le n$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Délégations de 4 élèves avec au moins une fille`, prompt: r`Une classe compte $25$ élèves dont $10$ filles. Combien de délégations de $4$ élèves contenant au moins une fille peut-on former ?`, type: "qcm", options: [r`$12\,650$`, r`$11\,285$`, r`$1\,365$`, r`$13\,800$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Mains de 4 cartes avec au moins un roi ou une dame`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois et $4$ dames, combien de mains de $4$ cartes contiennent au moins un roi ou au moins une dame ?`, type: "numeric", answer: { type: "numeric", value: 25334 }, difficulty: 5 },
+    { title: r`Commission de 4 personnes avec au moins 2 femmes`, prompt: r`Parmi $6$ hommes et $5$ femmes, combien de commissions de $4$ personnes comprenant au moins $2$ femmes peut-on former ?`, type: "qcm", options: [r`$200$`, r`$330$`, r`$215$`, r`$115$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Somme des parties d'un ensemble à x éléments`, prompt: r`Pour $x\ge 1$, on pose $S(x)=\binom{x}{0}+\binom{x}{1}+\cdots+\binom{x}{x}$. Exprimer $S(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2^x", variable: "x" }, difficulty: 6 },
+    { title: r`Combinaisons et complément : synthèse`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\binom{30}{5}-\binom{28}{5}=44\,226$`, r`$\binom{32}{5}-\binom{28}{5}=103\,096$`, r`$\binom{11}{4}-\binom{6}{4}-\binom{5}{1}\binom{6}{3}=115$`, r`$\binom{n}{k}=\binom{n}{n-k}$ pour $0\le k\le n$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "tle-combinatoire-methodes-s3": [
+    { title: r`Mots de 3 lettres distinctes commençant par une consonne`, prompt: r`Combien de mots de $3$ lettres distinctes peut-on former avec les $26$ lettres de l'alphabet, commençant par une consonne ($20$ choix) ?`, type: "qcm", options: [r`$20\times26\times25$`, r`$20\times25\times24$`, r`$20\times25^2$`, r`$26^3$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Menus d'un restaurant`, prompt: r`Un restaurant propose $5$ entrées, $6$ plats et $4$ desserts. Combien de menus complets (une entrée, un plat et un dessert) peut-il composer ?`, type: "numeric", answer: { type: "numeric", value: 120 }, difficulty: 1 },
+    { title: r`Trajets de (0 ; 0) à (3 ; 1)`, prompt: r`Combien de trajets permettent d'aller de $(0\,;\,0)$ à $(3\,;\,1)$ en ne se déplaçant que d'une unité vers la droite ou d'une unité vers le haut ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 1 },
+    { title: r`Listes ordonnées de 3 éléments distincts parmi x`, prompt: r`Pour $x\ge 3$, on note $L(x)$ le nombre de listes ordonnées de $3$ éléments distincts choisis parmi $x$. Exprimer $L(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)*(x-2)", variable: "x" }, difficulty: 1 },
+    { title: r`Tirages de 3 boules avec au moins une noire`, prompt: r`Une urne contient $10$ boules dont $3$ noires. On tire simultanément $3$ boules. Combien de tirages contiennent au moins une boule noire ?`, type: "qcm", options: [r`$35$`, r`$120$`, r`$85$`, r`$50$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Mots de 3 lettres distinctes parmi 26`, prompt: r`Combien de mots de $3$ lettres distinctes peut-on former avec les $26$ lettres de l'alphabet ?`, type: "numeric", answer: { type: "numeric", value: 15600 }, difficulty: 2 },
+    { title: r`Les quatre questions du dénombrement`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Un tirage simultané de boules correspond à une combinaison : l'ordre est ignoré et il n'y a pas de répétition.`, r`Un tirage successif avec remise correspond à une liste ordonnée avec répétition.`, r`Si deux cas se recoupent, on additionne leurs nombres de possibilités pour obtenir le total.`, r`Pour une contrainte du type « au moins », le passage au complément est souvent efficace.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Trajets de (0 ; 0) à (x ; 1)`, prompt: r`Pour $x\ge 0$, on note $T(x)$ le nombre de trajets allant de $(0\,;\,0)$ à $(x\,;\,1)$ en ne se déplaçant que d'une unité vers la droite ou vers le haut. Exprimer $T(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x+1", variable: "x" }, difficulty: 2 },
+    { title: r`Drapeaux tricolores à bandes distinctes`, prompt: r`Un drapeau est formé de $3$ bandes verticales de couleurs distinctes choisies parmi $5$ couleurs. Combien de drapeaux peut-on former ?`, type: "qcm", options: [r`$125$`, r`$60$`, r`$10$`, r`$15$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Mots de 4 lettres distinctes commençant par une voyelle`, prompt: r`Combien de mots de $4$ lettres distinctes peut-on former avec les $26$ lettres de l'alphabet, commençant par une voyelle ($6$ choix) ?`, type: "numeric", answer: { type: "numeric", value: 82800 }, difficulty: 3 },
+    { title: r`Parties de cardinal 3 d'un ensemble à 5 éléments`, prompt: r`Un ensemble contient $5$ éléments. Combien de parties de cardinal $3$ possède-t-il ?`, type: "short", answer: { type: "short", accepted: ["10"] }, difficulty: 3 },
+    { title: r`Dénombrements : vérifier quatre résultats`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Il y a $5\times4\times3=60$ drapeaux tricolores à bandes de couleurs distinctes choisies parmi $5$ couleurs.`, r`Il y a $\binom{10}{3}-\binom{7}{3}=85$ tirages de $3$ boules parmi $10$ contenant au moins une des $3$ boules noires.`, r`Le nombre de mots de $3$ lettres distinctes parmi $26$ est $26^3$.`, r`Un ensemble à $5$ éléments possède $\binom{5}{3}=10$ parties de cardinal $3$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Mots de 4 lettres distinctes : voyelle initiale et consonne finale`, prompt: r`Combien de mots de $4$ lettres distinctes peut-on former avec les $26$ lettres de l'alphabet, commençant par une voyelle ($6$ choix) et finissant par une consonne ($20$ choix) ?`, type: "qcm", options: [r`$6\times20\times26\times25$`, r`$6\times20\times24^2$`, r`$6\times20\times23\times22$`, r`$6\times20\times24\times23$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Bureau de 4 personnes avec au moins une femme`, prompt: r`Un club de $10$ personnes compte $6$ hommes et $4$ femmes. Combien de bureaux de $4$ personnes comprenant au moins une femme peut-on former ?`, type: "numeric", answer: { type: "numeric", value: 195 }, difficulty: 4 },
+    { title: r`Dénombrement en quatre questions : synthèse`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Il y a $6\times20\times24\times23=66\,240$ mots de $4$ lettres distinctes commençant par une voyelle et finissant par une consonne.`, r`Parmi $10$ personnes dont $6$ hommes et $4$ femmes, il y a $\binom{10}{4}-\binom{6}{4}=195$ bureaux de $4$ personnes contenant au moins une femme.`, r`Un drapeau à $3$ bandes distinctes choisies parmi $6$ couleurs : il y a $6^3=216$ drapeaux possibles.`, r`Le nombre de trajets de $(0\,;\,0)$ à $(4\,;\,2)$ vaut $\binom{6}{2}=15$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Trajets de (0 ; 0) à (x ; 3)`, prompt: r`Pour $x\ge 0$, on note $T(x)$ le nombre de trajets allant de $(0\,;\,0)$ à $(x\,;\,3)$ en ne se déplaçant que d'une unité vers la droite ou vers le haut. Exprimer $T(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(x+3)*(x+2)*(x+1)/6", variable: "x" }, difficulty: 4 },
+    { title: r`Mots de 4 lettres distinctes avec exactement une voyelle`, prompt: r`Combien de mots de $4$ lettres distinctes peut-on former avec les $26$ lettres de l'alphabet, contenant exactement une voyelle ($6$ voyelles et $20$ consonnes) ?`, type: "qcm", options: [r`$4\times6\times20\times19\times18$`, r`$6\times20\times19\times18$`, r`$4\times6\times20^3$`, r`$4\times6\times20\times19$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Mains avec exactement 2 rois et 1 dame`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois et $4$ dames, combien de mains de $5$ cartes contiennent exactement $2$ rois et $1$ dame ?`, type: "numeric", answer: { type: "numeric", value: 6624 }, difficulty: 5 },
+    { title: r`Tirages contenant au moins une boule de chaque couleur`, prompt: r`Une urne contient $5$ boules rouges et $3$ boules blanches. On tire simultanément $3$ boules. Combien de tirages contiennent au moins une boule de chaque couleur ?`, type: "qcm", options: [r`$11$`, r`$56$`, r`$45$`, r`$36$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Parties de cardinal pair d'un ensemble à x éléments`, prompt: r`Pour $x\ge 1$, on note $E(x)$ le nombre de parties de cardinal pair d'un ensemble à $x$ éléments. Exprimer $E(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2^(x-1)", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-combinatoire-pieges-s0": [
+    { title: r`Tirage simultané de 3 boules parmi 10`, prompt: r`On tire simultanément $3$ boules parmi $10$ boules numérotées. Combien de résultats possibles ?`, type: "qcm", options: [r`$120$`, r`$720$`, r`$1\,000$`, r`$240$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Tirages successifs sans remise de 2 boules parmi 8`, prompt: r`On tire successivement et sans remise $2$ boules parmi $8$ boules numérotées, en notant l'ordre des tirages. Combien de résultats possibles ?`, type: "numeric", answer: { type: "numeric", value: 56 }, difficulty: 1 },
+    { title: r`Ensembles de 3 lettres parmi 26`, prompt: r`Avec les $26$ lettres de l'alphabet, combien d'ensembles de $3$ lettres peut-on former ?`, type: "short", answer: { type: "short", accepted: ["2600"] }, difficulty: 1 },
+    { title: r`Mots de 2 lettres distinctes parmi x lettres`, prompt: r`Pour $x\ge 2$, on note $M(x)$ le nombre de mots de $2$ lettres distinctes formés avec $x$ lettres, l'ordre des lettres comptant. Exprimer $M(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)", variable: "x" }, difficulty: 1 },
+    { title: r`Mots de 3 lettres distinctes parmi 26`, prompt: r`Avec les $26$ lettres de l'alphabet, combien de mots de $3$ lettres distinctes peut-on former si l'ordre des lettres compte ?`, type: "qcm", options: [r`$2\,600$`, r`$26^3$`, r`$15\,600$`, r`$78$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Mains de 5 cartes parmi 32`, prompt: r`Combien de mains de $5$ cartes peut-on tirer d'un jeu de $32$ cartes ?`, type: "numeric", answer: { type: "numeric", value: 201376 }, difficulty: 2 },
+    { title: r`Listes, arrangements et combinaisons`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Les $k$-listes d'un ensemble à $n$ éléments (répétitions autorisées) sont au nombre de $n^k$.`, r`Les arrangements de $k$ éléments parmi $n$ valent $n(n-1)\cdots(n-k+1)$.`, r`$\binom{n}{k}=\dfrac{A_n^k}{k!}$.`, r`Un tirage simultané de $3$ boules parmi $10$ donne $10\times9\times8=720$ résultats.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Combinaisons de 2 éléments parmi x`, prompt: r`Pour $x\ge 2$, on note $C(x)$ le nombre de combinaisons de $2$ éléments choisis parmi $x$ éléments. Exprimer $C(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)/2", variable: "x" }, difficulty: 2 },
+    { title: r`Chaque ensemble compté plusieurs fois`, prompt: r`Le nombre de tirages simultanés de $3$ boules parmi $10$ vaut $\binom{10}{3}=120$. Combien de fois chaque ensemble de $3$ boules est-il compté dans les tirages successifs sans remise ?`, type: "qcm", options: [r`$3$`, r`$6$`, r`$120$`, r`$720$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Ensembles de 4 lettres parmi 26`, prompt: r`Avec les $26$ lettres de l'alphabet, combien d'ensembles de $4$ lettres peut-on former ?`, type: "numeric", answer: { type: "numeric", value: 14950 }, difficulty: 3 },
+    { title: r`Tirage simultané de 2 boules parmi 6`, prompt: r`Combien y a-t-il de résultats distincts en tirant simultanément $2$ boules parmi $6$ boules numérotées ?`, type: "short", answer: { type: "short", accepted: ["15"] }, difficulty: 3 },
+    { title: r`Tirage simultané ou successif : vérifier quatre affirmations`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Un tirage simultané de $3$ boules parmi $10$ donne $\binom{10}{3}=120$ résultats.`, r`Un tirage successif sans remise de $3$ boules parmi $10$ donne $10\times9\times8=720$ résultats.`, r`Chaque ensemble de $3$ boules est compté $3$ fois dans les tirages successifs sans remise.`, r`$A_{10}^3=6\binom{10}{3}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Mains de 5 cartes avec exactement un as`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ as, combien de mains de $5$ cartes contiennent exactement un as ?`, type: "qcm", options: [r`$20\,475$`, r`$81\,900$`, r`$201\,376$`, r`$98\,280$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Mots de 5 lettres distinctes parmi 26`, prompt: r`Combien de mots de $5$ lettres distinctes peut-on former avec les $26$ lettres de l'alphabet, l'ordre des lettres comptant ?`, type: "numeric", answer: { type: "numeric", value: 7893600 }, difficulty: 4 },
+    { title: r`Arrangements et combinaisons de 3 lettres parmi 26`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$A_{26}^3=15\,600$`, r`$\binom{26}{3}=2\,600$`, r`$A_{26}^3=3!\binom{26}{3}$`, r`$\binom{26}{3}=26\times25\times24$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Expression de binom(x ; 3)`, prompt: r`Pour $x\ge 3$, exprimer $\binom{x}{3}$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)*(x-2)/6", variable: "x" }, difficulty: 4 },
+    { title: r`Tirage simultané de 4 boules parmi 12`, prompt: r`On tire simultanément $4$ boules parmi $12$ boules numérotées. Combien de résultats possibles ?`, type: "qcm", options: [r`$11\,880$`, r`$1\,980$`, r`$12^4$`, r`$495$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Ensembles de 5 lettres parmi 26`, prompt: r`Avec les $26$ lettres de l'alphabet, combien d'ensembles de $5$ lettres peut-on former ?`, type: "numeric", answer: { type: "numeric", value: 65780 }, difficulty: 5 },
+    { title: r`Tirages dont le plus grand numéro est 6`, prompt: r`Une urne contient $8$ boules numérotées de $1$ à $8$. On en tire $3$ simultanément. Combien de tirages ont pour plus grand numéro $6$ ?`, type: "qcm", options: [r`$21$`, r`$56$`, r`$10$`, r`$20$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Écart entre listes avec et sans répétition`, prompt: r`Pour $x\ge 1$, on note $G(x)$ le nombre de mots de $2$ lettres formés avec $x$ lettres (répétitions autorisées) et $H(x)$ le nombre de mots de $2$ lettres distinctes formés avec ces $x$ lettres. Exprimer $G(x)-H(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-combinatoire-pieges-s1": [
+    { title: r`Anagrammes du mot LOUP`, prompt: r`Le mot LOUP comporte $4$ lettres distinctes. Combien d'anagrammes (mots obtenus en permutant toutes les lettres) possède-t-il ?`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 1 },
+    { title: r`Anagrammes du mot ANNE`, prompt: r`Combien d'anagrammes le mot ANNE possède-t-il ?`, type: "qcm", options: [r`$24$`, r`$12$`, r`$6$`, r`$4$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Anagrammes du mot ELLE`, prompt: r`Le mot ELLE comporte $4$ lettres. Combien d'anagrammes possède-t-il ?`, type: "short", answer: { type: "short", accepted: ["6"] }, difficulty: 1 },
+    { title: r`Choisir 3 lettres puis les ordonner`, prompt: r`Pour $x\ge 3$, on note $R(x)$ le nombre de façons de choisir $3$ lettres parmi $x$ lettres puis de les ordonner pour former un mot. Exprimer $R(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)*(x-2)", variable: "x" }, difficulty: 1 },
+    { title: r`Anagrammes du mot BANANE`, prompt: r`Combien d'anagrammes le mot BANANE possède-t-il ?`, type: "qcm", options: [r`$720$`, r`$360$`, r`$180$`, r`$90$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Anagrammes du mot BALLE`, prompt: r`Le mot BALLE comporte $5$ lettres. Combien d'anagrammes possède-t-il ?`, type: "numeric", answer: { type: "numeric", value: 60 }, difficulty: 2 },
+    { title: r`Anagrammes, rôles et factorielles`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le nombre d'anagrammes du mot BANANE est $\dfrac{6!}{2!\times2!}=180$.`, r`Pour un comité de $3$ personnes parmi $8$, attribuer $3$ rôles distincts donne $3!\binom{8}{3}=336$ bureaux.`, r`Diviser par $k!$ est toujours justifié pour compter des ensembles.`, r`Avec des lettres répétées, les permutations distinctes d'un mot de $k$ lettres valent $\dfrac{k!}{m_1!m_2!\cdots}$, où $m_i$ est le nombre d'occurrences de chaque lettre identique.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Combinaisons puis ordres`, prompt: r`Pour $x\ge 2$, exprimer $\binom{x}{2}\times2$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)", variable: "x" }, difficulty: 2 },
+    { title: r`Anagrammes du mot MATHS`, prompt: r`Combien d'anagrammes le mot MATHS possède-t-il ?`, type: "qcm", options: [r`$5$`, r`$24$`, r`$60$`, r`$120$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Anagrammes du mot VOULOIR`, prompt: r`Le mot VOULOIR comporte $7$ lettres. Combien d'anagrammes possède-t-il ?`, type: "numeric", answer: { type: "numeric", value: 2520 }, difficulty: 3 },
+    { title: r`Bureau de 3 personnes avec rôles distincts parmi 8`, prompt: r`Une association de $8$ personnes doit élire un président, un trésorier et un secrétaire. Combien de bureaux peut-elle former ?`, type: "short", answer: { type: "short", accepted: ["336"] }, difficulty: 3 },
+    { title: r`Comités, rôles et anagrammes : vérifier`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Il y a $\binom{8}{3}=56$ comités de $3$ personnes parmi $8$.`, r`Attribuer $3$ rôles distincts aux $3$ membres d'un comité donne $3!=6$ répartitions.`, r`Le nombre de bureaux (3 rôles distincts parmi 8 personnes) est $56\times6=336$.`, r`Le nombre d'anagrammes du mot BALLE est $5!=120$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Anagrammes du mot MISSISSIPPI`, prompt: r`Combien d'anagrammes le mot MISSISSIPPI possède-t-il ?`, type: "qcm", options: [r`$\dfrac{11!}{4!\,4!}$`, r`$69\,300$`, r`$34\,650$`, r`$11!$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Anagrammes d'un mot de 8 lettres avec trois A`, prompt: r`Un mot de $8$ lettres comporte $3$ lettres A identiques et $5$ autres lettres toutes distinctes et différentes de A. Combien d'anagrammes possède-t-il ?`, type: "numeric", answer: { type: "numeric", value: 6720 }, difficulty: 4 },
+    { title: r`Anagrammes avec lettres répétées : synthèse`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le mot BANANE a $\dfrac{6!}{2!\times2!}=180$ anagrammes.`, r`Le mot MISSISSIPPI a $\dfrac{11!}{4!\,4!\,2!}=34\,650$ anagrammes.`, r`Un mot de $8$ lettres comportant $3$ lettres identiques et $5$ lettres distinctes a $8!/3!=6\,720$ anagrammes.`, r`$A_8^3=56$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Écart entre arrangements et combinaisons de 2 éléments`, prompt: r`Pour $x\ge 2$, exprimer $A_x^2-\binom{x}{2}$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)/2", variable: "x" }, difficulty: 4 },
+    { title: r`Anagrammes du mot ABRACADABRA`, prompt: r`Combien d'anagrammes le mot ABRACADABRA possède-t-il ?`, type: "qcm", options: [r`$83\,160$`, r`$41\,580$`, r`$\dfrac{11!}{5!\,2!}$`, r`$11!$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Mots de 9 lettres avec trois A et deux B`, prompt: r`On dispose de $9$ lettres : $3$ lettres A identiques, $2$ lettres B identiques et $4$ lettres toutes distinctes. Combien de mots de $9$ lettres peut-on former en utilisant toutes ces lettres ?`, type: "numeric", answer: { type: "numeric", value: 30240 }, difficulty: 5 },
+    { title: r`Nombres à 7 chiffres avec 1, 1, 1, 2, 2, 3, 3`, prompt: r`Combien de nombres à $7$ chiffres peut-on former en utilisant exactement les chiffres $1,1,1,2,2,3,3$ ?`, type: "qcm", options: [r`$5\,040$`, r`$210$`, r`$420$`, r`$126$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Listes ordonnées de 4 personnes parmi x`, prompt: r`Pour $x\ge 4$, on note $P(x)$ le nombre de listes ordonnées de $4$ personnes distinctes choisies parmi $x$ personnes (président, vice-président, trésorier, secrétaire). Exprimer $P(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)*(x-2)*(x-3)", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-combinatoire-pieges-s2": [
+    { title: r`Comité de 3 avec au moins une fille parmi 5 filles et 4 garçons`, prompt: r`Un groupe compte $5$ filles et $4$ garçons. Combien de comités de $3$ personnes contenant au moins une fille peut-on former ?`, type: "qcm", options: [r`$140$`, r`$80$`, r`$84$`, r`$30$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Comité de 3 avec au moins une fille parmi 4 filles et 5 garçons`, prompt: r`Un groupe compte $4$ filles et $5$ garçons. Combien de comités de $3$ personnes contenant au moins une fille peut-on former ?`, type: "numeric", answer: { type: "numeric", value: 74 }, difficulty: 1 },
+    { title: r`Comités de 3 formés uniquement de garçons`, prompt: r`Un groupe compte $5$ filles et $4$ garçons. Combien de comités de $3$ personnes composés uniquement de garçons peut-on former ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 1 },
+    { title: r`Président et vice-président parmi x personnes`, prompt: r`Pour $x\ge 2$, on note $D(x)$ le nombre de façons de choisir un président puis un vice-président (rôles distincts) parmi $x$ personnes. Exprimer $D(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)", variable: "x" }, difficulty: 1 },
+    { title: r`Comité de 3 avec au moins une fille parmi 6 filles et 5 garçons`, prompt: r`Un groupe compte $6$ filles et $5$ garçons. Combien de comités de $3$ personnes contenant au moins une fille peut-on former ?`, type: "qcm", options: [r`$165$`, r`$10$`, r`$155$`, r`$270$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Comité de 4 avec au moins une fille parmi 6 filles et 4 garçons`, prompt: r`Un groupe compte $6$ filles et $4$ garçons. Combien de comités de $4$ personnes contenant au moins une fille peut-on former ?`, type: "numeric", answer: { type: "numeric", value: 209 }, difficulty: 2 },
+    { title: r`Cas disjoints et double comptage`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le principe additif ne s'applique qu'à des cas disjoints.`, r`Choisir d'abord une personne imposée puis compléter le reste peut compter plusieurs fois un même comité.`, r`Un nombre de cas favorables peut dépasser le nombre total d'objets à compter.`, r`Pour un comité contenant au moins une fille, le complément consiste à compter les comités sans aucune fille.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Comités de 3 parmi x personnes`, prompt: r`Pour $x\ge 3$, on note $C(x)$ le nombre de comités de $3$ personnes choisis parmi $x$ personnes. Exprimer $C(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*(x-1)*(x-2)/6", variable: "x" }, difficulty: 2 },
+    { title: r`Comité avec exactement une fille parmi 7 filles et 5 garçons`, prompt: r`Un groupe compte $7$ filles et $5$ garçons. Combien de comités de $3$ personnes contenant exactement une fille peut-on former ?`, type: "qcm", options: [r`$21$`, r`$105$`, r`$35$`, r`$70$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Comité de 3 avec au moins une fille parmi 7 filles et 5 garçons`, prompt: r`Un groupe compte $7$ filles et $5$ garçons. Combien de comités de $3$ personnes contenant au moins une fille peut-on former ?`, type: "numeric", answer: { type: "numeric", value: 210 }, difficulty: 3 },
+    { title: r`Comité avec exactement deux filles parmi 7 filles et 5 garçons`, prompt: r`Un groupe compte $7$ filles et $5$ garçons. Combien de comités de $3$ personnes contenant exactement deux filles peut-on former ?`, type: "short", answer: { type: "short", accepted: ["105"] }, difficulty: 3 },
+    { title: r`Double comptage : vérifier quatre affirmations`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Parmi $5$ filles et $4$ garçons, il y a $\binom{9}{3}-\binom{4}{3}=80$ comités de $3$ contenant au moins une fille.`, r`Le raisonnement qui choisit une fille puis $2$ personnes parmi les $8$ restantes donne $5\times\binom{8}{2}=140$ comités, ce qui est impossible car $140>\binom{9}{3}=84$.`, r`Dans le groupe de $5$ filles et $4$ garçons, il y a $5\times\binom{4}{2}=30$ comités avec exactement une fille.`, r`Un comité composé de $3$ filles est compté une seule fois par le raisonnement fautif.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Comité de 4 avec au moins deux filles parmi 8 filles et 6 garçons`, prompt: r`Un groupe compte $8$ filles et $6$ garçons. Combien de comités de $4$ personnes contenant au moins deux filles peut-on former ?`, type: "qcm", options: [r`$826$`, r`$986$`, r`$160$`, r`$841$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Mains de 4 cartes avec au moins deux rois`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois, combien de mains de $4$ cartes contiennent au moins deux rois ?`, type: "numeric", answer: { type: "numeric", value: 2381 }, difficulty: 4 },
+    { title: r`Complément et cas disjoints : synthèse`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Parmi $8$ filles et $6$ garçons, $\binom{14}{4}-\binom{6}{4}-\binom{8}{1}\binom{6}{3}=826$ comités de $4$ contiennent au moins deux filles.`, r`Dans un jeu de $32$ cartes, $\binom{4}{2}\binom{28}{2}+\binom{4}{3}\binom{28}{1}+1=2\,381$ mains de $4$ cartes contiennent au moins deux rois.`, r`Un nombre de cas favorables peut être supérieur au nombre total d'objets : c'est normal.`, r`Pour nier « au moins deux », on utilise « au plus un ».`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Parties non vides d'un ensemble à x éléments`, prompt: r`Pour $x\ge 1$, on note $S(x)$ le nombre de parties non vides d'un ensemble à $x$ éléments. Exprimer $S(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2^x-1", variable: "x" }, difficulty: 4 },
+    { title: r`Comité de 5 avec au moins deux filles et au moins un garçon`, prompt: r`Un groupe compte $10$ filles et $8$ garçons. Combien de comités de $5$ personnes contenant au moins deux filles et au moins un garçon peut-on former ?`, type: "qcm", options: [r`$8\,568$`, r`$7\,812$`, r`$7\,560$`, r`$6\,804$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Comité de 4 avec au moins une fille et au moins un garçon`, prompt: r`Un groupe compte $6$ filles et $5$ garçons. Combien de comités de $4$ personnes comprenant au moins une fille et au moins un garçon peut-on former ?`, type: "numeric", answer: { type: "numeric", value: 310 }, difficulty: 5 },
+    { title: r`Mains de 5 cartes avec au moins un roi et au moins une dame`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois et $4$ dames, combien de mains de $5$ cartes contiennent au moins un roi et au moins une dame ?`, type: "qcm", options: [r`$47\,320$`, r`$103\,096$`, r`$4\,816$`, r`$201\,376$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Parties non vides ne contenant pas un élément fixé`, prompt: r`Pour $x\ge 1$, on note $N(x)$ le nombre de parties non vides d'un ensemble à $x$ éléments ne contenant pas un élément fixé $a$. Exprimer $N(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2^(x-1)-1", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-combinatoire-pieges-s3": [
+    { title: r`Parties d'un ensemble à 10 éléments avec au moins deux éléments`, prompt: r`Combien de parties d'un ensemble à $10$ éléments possèdent au moins deux éléments ?`, type: "qcm", options: [r`$1\,024$`, r`$11$`, r`$1\,013$`, r`$1\,012$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Parties d'un ensemble à 8 éléments avec au moins deux éléments`, prompt: r`Combien de parties d'un ensemble à $8$ éléments possèdent au moins deux éléments ?`, type: "numeric", answer: { type: "numeric", value: 247 }, difficulty: 1 },
+    { title: r`Parties d'un ensemble à 6 éléments avec au plus un élément`, prompt: r`Combien de parties d'un ensemble à $6$ éléments possèdent au plus un élément ?`, type: "short", answer: { type: "short", accepted: ["7"] }, difficulty: 1 },
+    { title: r`Parties possédant au plus un élément`, prompt: r`Pour $x\ge 1$, on note $A(x)$ le nombre de parties d'un ensemble à $x$ éléments possédant au plus un élément. Exprimer $A(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x+1", variable: "x" }, difficulty: 1 },
+    { title: r`Mains de 5 cartes parmi 52 avec au moins un as`, prompt: r`Dans un jeu de $52$ cartes, combien de mains de $5$ cartes contiennent au moins un as ?`, type: "qcm", options: [r`$1\,712\,304$`, r`$886\,656$`, r`$2\,598\,960$`, r`$778\,320$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Parties d'un ensemble à 9 éléments avec au moins deux éléments`, prompt: r`Combien de parties d'un ensemble à $9$ éléments possèdent au moins deux éléments ?`, type: "numeric", answer: { type: "numeric", value: 502 }, difficulty: 2 },
+    { title: r`« Au moins », « au plus » et convention`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`« Au moins deux » signifie $k\ge 2$ et son contraire est « au plus un ».`, r`Par convention, $\binom{n}{k}=0$ si $k<0$ ou $k>n$.`, r`Le nombre de parties d'un ensemble à $10$ éléments possédant au moins deux éléments est $2^{10}-1-10=1\,013$.`, r`Entre $1$ et $100$, il y a $50+33=83$ entiers divisibles par $2$ ou par $3$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Parties ni vides ni égales à l'ensemble`, prompt: r`Pour $x\ge 1$, on note $Q(x)$ le nombre de parties d'un ensemble à $x$ éléments qui ne sont ni vides ni égales à l'ensemble tout entier. Exprimer $Q(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2^x-2", variable: "x" }, difficulty: 2 },
+    { title: r`Mains de 5 cartes parmi 52 avec au moins deux as`, prompt: r`Dans un jeu de $52$ cartes, combien de mains de $5$ cartes contiennent au moins deux as ?`, type: "qcm", options: [r`$886\,656$`, r`$778\,320$`, r`$103\,776$`, r`$108\,336$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Mains de 5 cartes parmi 32 avec au plus un roi`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois, combien de mains de $5$ cartes contiennent au plus un roi ?`, type: "numeric", answer: { type: "numeric", value: 180180 }, difficulty: 3 },
+    { title: r`Parties d'un ensemble à 7 éléments avec au moins 6 éléments`, prompt: r`Combien de parties d'un ensemble à $7$ éléments possèdent au moins $6$ éléments ?`, type: "short", answer: { type: "short", accepted: ["8"] }, difficulty: 3 },
+    { title: r`« Au moins » et « au plus » : vérifier quatre calculs`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le nombre de parties d'un ensemble à $10$ éléments possédant au moins deux éléments vaut $1\,024-11=1\,013$.`, r`Une main de $5$ cartes parmi $52$ contient au moins un as de $\binom{52}{5}-\binom{48}{5}=886\,656$ façons.`, r`Le contraire de « au moins deux » est « au moins un ».`, r`Entre $1$ et $100$, il y a $50+33-16=67$ multiples de $2$ ou de $3$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Mains de 5 cartes avec au moins un roi et au moins un cœur`, prompt: r`Dans un jeu de $52$ cartes, combien de mains de $5$ cartes contiennent au moins un roi et au moins un cœur ?`, type: "qcm", options: [r`$886\,656$`, r`$687\,891$`, r`$575\,757$`, r`$310\,899$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Mains de 5 cartes parmi 32 avec au plus deux rois`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois, combien de mains de $5$ cartes contiennent au plus deux rois ?`, type: "numeric", answer: { type: "numeric", value: 199836 }, difficulty: 4 },
+    { title: r`Bornes et inclusion-exclusion : synthèse`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le nombre de parties d'un ensemble à $12$ éléments possédant au moins $10$ éléments vaut $79$.`, r`Une main de $5$ cartes parmi $32$ contient au plus deux rois de $199\,836$ façons.`, r`Le nombre de parties d'un ensemble à $10$ éléments possédant au moins deux éléments vaut $2^{10}-10=1\,014$.`, r`Dans un jeu de $52$ cartes, il y a $\binom{52}{5}-\binom{48}{5}-\binom{39}{5}+\binom{36}{5}=687\,891$ mains de $5$ cartes contenant au moins un roi et au moins un cœur.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Parties possédant au plus deux éléments`, prompt: r`Pour $x\ge 2$, on note $H(x)$ le nombre de parties d'un ensemble à $x$ éléments possédant au plus deux éléments. Exprimer $H(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^2/2+x/2+1", variable: "x" }, difficulty: 4 },
+    { title: r`Parties d'un ensemble à 10 éléments entre 3 et 7 éléments`, prompt: r`Combien de parties d'un ensemble à $10$ éléments possèdent au moins $3$ éléments et au plus $7$ éléments ?`, type: "qcm", options: [r`$912$`, r`$1\,024$`, r`$968$`, r`$1\,013$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Mains avec au moins un roi et aucune dame`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois et $4$ dames, combien de mains de $5$ cartes contiennent au moins un roi et aucune dame ?`, type: "numeric", answer: { type: "numeric", value: 55776 }, difficulty: 5 },
+    { title: r`Mains avec au moins un roi, une dame et un valet`, prompt: r`Dans un jeu de $32$ cartes comportant $4$ rois, $4$ dames et $4$ valets, combien de mains de $5$ cartes contiennent au moins un roi, au moins une dame et au moins un valet ?`, type: "qcm", options: [r`$201\,376$`, r`$47\,320$`, r`$18\,544$`, r`$15\,504$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Parties possédant au moins deux éléments`, prompt: r`Pour $x\ge 1$, on note $F(x)$ le nombre de parties d'un ensemble à $x$ éléments possédant au moins deux éléments. Exprimer $F(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2^x-1-x", variable: "x" }, difficulty: 6 },
+  ],
   "tle-probabilites-p10-s0": [
     { title: r`Applications d'un ensemble de trois éléments`, prompt: r`Soit $E$ un ensemble à $5$ éléments. Combien d'applications de l'ensemble $\{1;2;3\}$ dans $E$ existe-t-il ?`, type: "numeric", answer: { type: "numeric", value: 125 }, difficulty: 1 },
     { title: r`Nombre d'injections`, prompt: r`Soit $E$ un ensemble à $n$ éléments et $0\le k\le n$. Le nombre d'injections de $\{1;\dots;k\}$ dans $E$ est égal à :`, type: "qcm", options: [r`$n^k$`, r`$\frac{n!}{(n-k)!}$`, r`$\frac{n!}{k!}$`, r`$k!$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -3456,6 +3632,1294 @@ En sommant : $\sum_{k=0}^{n}k\binom{n}{k}=n\sum_{k=1}^{n}\binom{n-1}{k-1}=n\sum_
 L'égalité est donc vraie pour $n\ge 1$. La réponse est « oui ».
 
 > **Conclusion.** La réponse est « oui ».`,
+  ],
+  "tle-combinatoire-methodes-s0": [
+    r`**Étape 1 — Identifier le modèle.**
+Un code de $4$ chiffres est une liste ordonnée de $4$ éléments choisis parmi $10$ chiffres, et les répétitions sont autorisées : un même chiffre peut apparaître plusieurs fois.
+**Étape 2 — Dénombrer.**
+Chaque position offre $10$ possibilités, indépendamment des autres : il y a donc $10\times10\times10\times10=10^4=10\,000$ codes.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B compte les listes sans répétition ($10\times9\times8\times7$) ; la proposition C compte les ensembles non ordonnés ; la proposition D inverse le rôle de la base et de l'exposant. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $10^4$ ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Un podium est une liste ordonnée de $3$ coureurs distincts choisis parmi $10$ : l'ordre compte et il n'y a pas de répétition.
+**Étape 2 — Dénombrer.**
+Il y a $10$ choix pour le vainqueur, puis $9$ pour le deuxième, puis $8$ pour le troisième, soit $10\times9\times8=720$ podiums.
+**Étape 3 — Contrôler.**
+On peut aussi écrire $10\times9\times8=\dfrac{10!}{7!}=720$. Le nombre de podiums est bien inférieur à $10^3=1\,000$, le nombre de triplets avec répétition.
+
+> **Conclusion.** On peut former $\boxed{720}$ podiums.`,
+    r`**Étape 1 — Identifier le modèle.**
+Une main de $2$ cartes est un ensemble non ordonné (l'ordre de tirage n'importe pas) et sans répétition (on ne tire pas deux fois la même carte).
+**Étape 2 — Calculer la combinaison.**
+Le nombre de mains vaut $\binom{5}{2}=\dfrac{5\times4}{2!}=\dfrac{20}{2}=10$.
+**Étape 3 — Vérifier en listant.**
+Avec $5$ cartes notées $1,2,3,4,5$, les paires sont $12,13,14,15,23,24,25,34,35,45$, soit bien $10$ mains. Attention à ne pas compter $12$ et $21$ deux fois.
+
+> **Conclusion.** On peut tirer $\boxed{10}$ mains, donc la réponse est « 10 ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Un code est une liste ordonnée de $3$ chiffres choisis parmi $x$ chiffres, et les répétitions sont autorisées.
+**Étape 2 — Dénombrer.**
+Chacune des $3$ roues offre $x$ possibilités, donc le nombre total de codes est $x\times x\times x=x^3$.
+**Étape 3 — Contrôler.**
+Pour $x=10$, on retrouve $10^3=1\,000$ codes de $3$ chiffres. Pour $x=2$, il y a $8$ codes : $000$, $001$, $010$, $011$, $100$, $101$, $110$ et $111$.
+
+> **Conclusion.** On obtient $N(x)=\boxed{x^3}$, soit [code]x^3[/code].`,
+    r`**Étape 1 — Identifier le modèle.**
+Une main de $5$ cartes est un ensemble non ordonné de $5$ cartes distinctes choisies parmi $32$ : c'est une combinaison.
+**Étape 2 — Écrire la formule.**
+Le nombre de mains vaut $\binom{32}{5}=\dfrac{32\times31\times30\times29\times28}{5!}$.
+**Étape 3 — Reconnaître la proposition et écarter les distracteurs.**
+La proposition A omet la division par $5!$ car elle compte des listes ordonnées ; la proposition B a des paramètres inversés et n'a pas de sens ici ; la proposition D est l'arrangement $32\times31\times30\times29\times28$. La proposition C est correcte, avec $\binom{32}{5}=201\,376$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\binom{32}{5}$ ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Une liste ordonnée de $3$ éléments distincts choisis parmi $8$ est un arrangement (liste ordonnée sans répétition).
+**Étape 2 — Dénombrer.**
+Il y a $8$ choix pour le premier élément, $7$ pour le deuxième et $6$ pour le troisième, soit $8\times7\times6=336$ listes.
+**Étape 3 — Contrôler.**
+On peut aussi écrire $8\times7\times6=\dfrac{8!}{5!}=336$, et comparer avec $\binom{8}{3}=56$ : chaque combinaison de $3$ éléments donne $3!=6$ listes ordonnées, et $56\times6=336$.
+
+> **Conclusion.** On peut former $\boxed{336}$ listes ordonnées.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : une main de $5$ cartes parmi $32$ est non ordonnée et sans répétition, donc il y en a $\binom{32}{5}$ : A est vraie. Pour B : un code de $4$ chiffres est une liste ordonnée avec répétition et $10$ choix par position donnent $10^4$ codes : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Un podium est ordonné (premier, deuxième, troisième sont distincts) et sans répétition : il y en a $10\times9\times8=720$, et non $\binom{10}{3}=120$. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Choisir $3$ boules de glace parmi $8$ parfums, avec répétitions et sans ordre, revient à placer $3$ étoiles et $7$ barres, soit $\binom{3+8-1}{3}=\binom{10}{3}=120$ choix : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Construire les parties élément par élément.**
+Pour chaque élément de $E$, il y a deux choix : le faire figurer dans la partie ou l'exclure. Ces choix sont indépendants pour les $x$ éléments.
+**Étape 2 — Appliquer le principe multiplicatif.**
+Le nombre de parties est donc $\underbrace{2\times2\times\cdots\times2}_{x\text{ facteurs}}=2^x$.
+**Étape 3 — Contrôler.**
+Pour $x=3$, les parties de $\{a,b,c\}$ sont $\varnothing$, $\{a\}$, $\{b\}$, $\{c\}$, $\{a,b\}$, $\{a,c\}$, $\{b,c\}$ et $\{a,b,c\}$, soit $8=2^3$ parties. On retrouve aussi $\sum_{k=0}^{x}\binom{x}{k}=2^x$.
+
+> **Conclusion.** On obtient $N(x)=\boxed{2^x}$, soit [code]2^x[/code].`,
+    r`**Étape 1 — Identifier le modèle.**
+On tire $3$ boules successivement et sans remise parmi $10$, en tenant compte de l'ordre : c'est une liste ordonnée sans répétition (arrangement).
+**Étape 2 — Dénombrer.**
+Il y a $10$ choix pour le premier tirage, $9$ pour le deuxième et $8$ pour le troisième, soit $10\times9\times8=720$ résultats.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A compte les tirages avec remise ; la proposition C compte les tirages où l'ordre est ignoré ; la proposition D ajoute un quatrième tirage. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $10\times9\times8$ ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Un mot de $4$ lettres est une liste ordonnée de $4$ éléments choisis parmi $26$, les répétitions étant autorisées.
+**Étape 2 — Dénombrer.**
+Chaque lettre offre $26$ possibilités, indépendamment des autres : le nombre de mots est $26^4$.
+**Étape 3 — Calculer.**
+$26^2=676$, donc $26^4=676^2$. Or $676^2=(600+76)^2=360\,000+91\,200+5\,776=456\,976$.
+
+> **Conclusion.** On peut former $\boxed{456976}$ mots de $4$ lettres.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\binom{32}{5}=201\,376$ et une main est non ordonnée sans répétition : A est vraie. Pour B : un podium est une liste ordonnée sans répétition de $3$ coureurs parmi $10$, donc $10\times9\times8=720$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Un code de $4$ chiffres est une liste ordonnée avec répétition : $10$ choix pour chacun des $4$ chiffres donnent $10^4=10\,000$ codes : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\binom{8}{3}=56$ compte les choix sans répétition. Avec répétitions et sans ordre, il faut la formule $\binom{8+3-1}{3}=\binom{10}{3}=120$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Identifier le modèle.**
+Un mot de $4$ lettres distinctes est une liste ordonnée sans répétition de $4$ lettres choisies parmi $26$ : c'est un arrangement.
+**Étape 2 — Dénombrer.**
+Il y a $26$ choix pour la première lettre, $25$ pour la deuxième, $24$ pour la troisième et $23$ pour la quatrième, soit $26\times25\times24\times23$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A compte les mots avec répétitions ; la proposition C compte les ensembles non ordonnés ; la proposition D ajoute une cinquième lettre. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $26\times25\times24\times23$ ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Un bureau est un triplet ordonné (président, trésorier, secrétaire) de personnes distinctes choisies parmi $12$ : c'est un arrangement de $3$ éléments parmi $12$.
+**Étape 2 — Dénombrer.**
+Il y a $12$ choix pour le président, $11$ pour le trésorier et $10$ pour le secrétaire, soit $12\times11\times10=1\,320$ bureaux.
+**Étape 3 — Contrôler.**
+On peut aussi écrire $12\times11\times10=\dfrac{12!}{9!}=1\,320$. Si l'on ignorait l'ordre des rôles, il n'y aurait que $\binom{12}{3}=220$ équipes de $3$ personnes.
+
+> **Conclusion.** Le club peut former $\boxed{1320}$ bureaux.`,
+    r`**Étape 1 — Identifier la situation.**
+Le premier élément se choisit parmi $x$ éléments, le deuxième parmi les $x-1$ restants, le troisième parmi les $x-2$ restants : on construit une liste ordonnée sans répétition.
+**Étape 2 — Appliquer le principe multiplicatif.**
+$A(x)=x\times(x-1)\times(x-2)$.
+**Étape 3 — Contrôler.**
+Pour $x=4$, on obtient $4\times3\times2=24$ listes, ce qui correspond à $\dfrac{4!}{(4-3)!}=24$. Pour $x=3$, $A(3)=3\times2\times1=6$, soit les $3!=6$ permutations des trois éléments.
+
+> **Conclusion.** On obtient $A(x)=\boxed{x(x-1)(x-2)}$, soit [code]x*(x-1)*(x-2)[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\binom{10}{3}=\dfrac{10\times9\times8}{3!}=\dfrac{720}{6}=120$ : A est vraie. Pour B : $10\times9\times8=720$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\binom{n}{k}$ compte les ensembles non ordonnés de $k$ éléments distincts parmi $n$. Les listes ordonnées de $k$ éléments distincts sont comptées par $n(n-1)\cdots(n-k+1)=\binom{n}{k}\times k!$. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Pour chaque élément d'un ensemble à $n$ éléments, on choisit de le prendre ou de l'exclure : il y a donc $2^n$ parties. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Décomposer le choix d'une main.**
+Une main de $5$ cartes contenant exactement un roi se construit en deux étapes : choisir le roi parmi les $4$ rois du jeu, puis choisir les $4$ autres cartes parmi les $28$ cartes qui ne sont pas des rois.
+**Étape 2 — Dénombrer chaque étape.**
+Il y a $4$ choix pour le roi et $\binom{28}{4}$ choix pour les $4$ autres cartes. Par le principe multiplicatif, le nombre de mains est $4\binom{28}{4}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie le choix du roi ; la proposition C compte toutes les mains de $5$ cartes ; la proposition D multiplie par $4$ le nombre total de mains. Seule la proposition B convient, avec $4\binom{28}{4}=81\,900$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $4\binom{28}{4}$ ».`,
+    r`**Étape 1 — Compter tous les mots de passe possibles.**
+Un mot de passe de $4$ caractères choisis parmi $36$ caractères (les $26$ lettres et les $10$ chiffres), avec répétitions, est une $4$-liste d'un ensemble à $36$ éléments : il y en a $36^4$.
+**Étape 2 — Compter ceux qui n'ont aucun chiffre.**
+Un mot de passe sans chiffre est formé uniquement de lettres : il y en a $26^4$.
+**Étape 3 — Soustraire et calculer.**
+Le nombre cherché est $36^4-26^4=1\,679\,616-456\,976=1\,222\,640$. On a utilisé le principe additif sous forme de complémentaire : total $=$ sans chiffre $+$ avec au moins un chiffre.
+
+> **Conclusion.** Il y a $\boxed{1222640}$ mots de passe contenant au moins un chiffre.`,
+    r`**Étape 1 — Coder un trajet par un mot.**
+Un trajet de $(0\,;\,0)$ à $(4\,;\,2)$ comporte $4+2=6$ déplacements : $4$ pas vers la droite et $2$ pas vers le haut. Il est entièrement déterminé par la position des $2$ pas vers le haut parmi les $6$ déplacements.
+**Étape 2 — Dénombrer.**
+Le nombre de trajets vaut $\binom{6}{2}=\dfrac{6\times5}{2}=15$.
+**Étape 3 — Contrôler avec le principe additif.**
+Si le premier pas est vers la droite, il reste à parcourir $(3\,;\,2)$ : $\binom{5}{2}=10$ trajets. S'il est vers le haut, il reste $(4\,;\,1)$ : $\binom{5}{1}=5$ trajets. Total : $10+5=15$.
+
+> **Conclusion.** Il y a $\boxed{15}$ trajets, donc la réponse est « 15 ».`,
+    r`**Étape 1 — Décomposer la formation du bureau.**
+On choisit d'abord le président ($10$ possibilités), puis le vice-président parmi les $9$ personnes restantes, puis les $3$ autres membres parmi les $8$ personnes restantes.
+**Étape 2 — Appliquer le principe multiplicatif.**
+Le nombre de bureaux est $10\times9\times\binom{8}{3}=90\times\dfrac{8\times7\times6}{6}=90\times56=5\,040$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie que président et vice-président ont des rôles distincts ; la proposition B compte des listes ordonnées de $5$ personnes ; la proposition C compte les ensembles de $5$ personnes sans rôle. Seule la proposition D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $10\times9\times\binom{8}{3}$ ».`,
+    r`**Étape 1 — Choisir d'abord l'élément.**
+On choisit d'abord l'élément $a$ de $A$ : il y a $x$ possibilités. Il faut ensuite choisir une partie $A$ contenant $a$, c'est-à-dire compléter $\{a\}$ par une partie quelconque des $x-1$ autres éléments de $E$.
+**Étape 2 — Dénombrer les compléments.**
+Les $x-1$ autres éléments peuvent être choisis ou non indépendamment : il y a $2^{x-1}$ parties $A$ contenant $a$. Par le principe multiplicatif, le nombre total de choix est $x\times2^{x-1}$.
+**Étape 3 — Contrôler.**
+Pour $x=2$, $E=\{a,b\}$ : les choix sont $(A=\{a\},a)$, $(A=\{b\},b)$, $(A=\{a,b\},a)$ et $(A=\{a,b\},b)$, soit $4=2\times2^{1}$ choix, ce qui correspond à $x2^{x-1}$.
+
+> **Conclusion.** On obtient $N(x)=\boxed{x2^{x-1}}$, soit [code]x*2^(x-1)[/code].`,
+  ],
+  "tle-combinatoire-methodes-s1": [
+    r`**Étape 1 — Décomposer le choix en étapes.**
+Un menu complet se compose en trois étapes successives : choisir l'entrée, puis le plat, puis le dessert.
+**Étape 2 — Appliquer le principe multiplicatif.**
+Il y a $4$ choix pour l'entrée, $5$ pour le plat et $3$ pour le dessert. Le nombre de menus est donc $4\times5\times3=60$.
+**Étape 3 — Contrôler.**
+On peut représenter la situation par un arbre : $4$ branches au premier niveau, $5$ sous chacune et $3$ sous chacune des nouvelles branches, soit $4\times5\times3=60$ feuilles.
+
+> **Conclusion.** Le restaurant peut composer $\boxed{60}$ menus complets.`,
+    r`**Étape 1 — Décrire les trajets.**
+Un trajet de $(0\,;\,0)$ à $(2\,;\,1)$ se fait en $2$ déplacements vers la droite et $1$ déplacement vers le haut, soit $3$ déplacements au total.
+**Étape 2 — Dénombrer.**
+Un trajet est entièrement déterminé par la position du seul pas vers le haut parmi les $3$ déplacements : il y a $\binom{3}{1}=3$ trajets.
+**Étape 3 — Vérifier en listant.**
+En notant $D$ un pas vers la droite et $H$ un pas vers le haut, les trajets sont $DDH$, $DHD$ et $HDD$, ce qui fait bien $3$.
+
+> **Conclusion.** Il y a $\boxed{3}$ trajets, donc la réponse est « 3 ».`,
+    r`**Étape 1 — Identifier les étapes.**
+Un menu complet est un choix successif : une entrée parmi $3$, un plat parmi $4$, un dessert parmi $2$.
+**Étape 2 — Multiplier.**
+Le principe multiplicatif donne $3\times4\times2=24$ menus.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A additionne les nombres de choix ($3+4+2=9$) ; la proposition C oublie le dessert ($3\times4=12$) ; la proposition D double le résultat. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $24$ ».`,
+    r`**Étape 1 — Modéliser l'arbre.**
+L'arbre a $x$ branches au premier niveau, et sous chacune de ces branches il y a $x+1$ branches qui aboutissent chacune à une feuille.
+**Étape 2 — Appliquer le principe multiplicatif.**
+Chaque branche du premier niveau porte $x+1$ feuilles, et il y a $x$ branches : le nombre de feuilles est donc $x(x+1)$.
+**Étape 3 — Contrôler.**
+Pour $x=2$, l'arbre a $2$ branches au premier niveau et $3$ sous chacune, soit $2\times3=6$ feuilles ; or $x(x+1)=2\times3=6$. Pour $x=3$, on obtient $3\times4=12$ feuilles.
+
+> **Conclusion.** On obtient $N(x)=\boxed{x(x+1)}$, soit [code]x*(x+1)[/code].`,
+    r`**Étape 1 — Compter les déplacements.**
+Un trajet de $(0\,;\,0)$ à $(3\,;\,2)$ comporte $3$ pas vers la droite et $2$ pas vers le haut, soit $5$ déplacements.
+**Étape 2 — Dénombrer.**
+Il est déterminé par le choix des $2$ positions des pas vers le haut parmi les $5$ déplacements : il y a $\binom{5}{2}=10$ trajets.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B ne compte que les pas vers le haut ; la proposition C est le produit $5\times4$ ; la proposition D est $2^5$. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $10$ ».`,
+    r`**Étape 1 — Coder un trajet par un mot.**
+Un trajet de $(0\,;\,0)$ à $(4\,;\,3)$ comporte $4+3=7$ déplacements : $4$ pas vers la droite et $3$ pas vers le haut.
+**Étape 2 — Dénombrer.**
+Il suffit de choisir les $3$ positions des pas vers le haut parmi les $7$ déplacements : le nombre de trajets est $\binom{7}{3}=\dfrac{7\times6\times5}{6}=35$.
+**Étape 3 — Contrôler.**
+On peut aussi choisir les $4$ positions des pas vers la droite : $\binom{7}{4}=35$, ce qui donne le même résultat.
+
+> **Conclusion.** Il y a $\boxed{35}$ trajets.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : si un choix se fait en $k$ étapes avec $n_i$ possibilités à l'étape $i$, le principe multiplicatif donne bien $n_1n_2\cdots n_k$ issues : A est vraie. Pour B : le principe additif s'applique à des cas disjoints et additionne leurs nombres de possibilités : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Un arbre ayant $m$ branches au premier niveau et $n$ sous chacune a $m\times n$ feuilles et non $m+n$ : C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Pour chaque élément, on choisit de le prendre ou de l'exclure : $2$ possibilités par élément, donc $2^n$ parties. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Compter les déplacements.**
+Un trajet de $(0\,;\,0)$ à $(x\,;\,2)$ comporte $x$ pas vers la droite et $2$ pas vers le haut, soit $x+2$ déplacements.
+**Étape 2 — Dénombrer.**
+Un trajet est déterminé par les $2$ positions des pas vers le haut parmi les $x+2$ déplacements : $T(x)=\binom{x+2}{2}=\dfrac{(x+2)(x+1)}{2}$.
+**Étape 3 — Contrôler.**
+Pour $x=1$, on obtient $\dfrac{3\times2}{2}=3$ : en effet, de $(0\,;\,0)$ à $(1\,;\,2)$, il y a $3$ trajets ($HHD$, $HDH$, $DHH$). Pour $x=2$, $T(2)=\dfrac{4\times3}{2}=6$.
+
+> **Conclusion.** On obtient $T(x)=\boxed{\dfrac{(x+2)(x+1)}{2}}$, soit [code](x+2)*(x+1)/2[/code].`,
+    r`**Étape 1 — Séparer en deux cas disjoints.**
+Un menu contient soit une entrée et un plat (sans dessert), soit un plat et un dessert (sans entrée). Ces deux cas sont disjoints.
+**Étape 2 — Dénombrer chaque cas.**
+Entrée et plat : $3\times4=12$ menus. Plat et dessert : $4\times2=8$ menus.
+**Étape 3 — Additionner.**
+Par le principe additif, le nombre total de menus est $12+8=20$. On vérifie qu'il s'agit bien des menus complets $3\times4\times2=24$ diminués des $4$ menus plat seul : $24-4=20$.
+
+> **Conclusion.** Le restaurant peut composer $\boxed{20}$ menus.`,
+    r`**Étape 1 — Compter toutes les parties.**
+Un ensemble à $6$ éléments possède $2^6=64$ parties.
+**Étape 2 — Utiliser une bijection.**
+Fixons un élément $a$ de l'ensemble. L'application qui associe à une partie $A$ la partie $A\triangle\{a\}$ (on échange la présence de $a$) transforme une partie de cardinal pair en une partie de cardinal impair, et réciproquement. C'est une bijection entre les deux familles.
+**Étape 3 — Conclure.**
+Les parties de cardinal pair sont donc la moitié des $64$ parties, soit $32$. On vérifie : $\binom{6}{0}+\binom{6}{2}+\binom{6}{4}+\binom{6}{6}=1+15+15+1=32$.
+
+> **Conclusion.** L'ensemble possède $\boxed{32}$ parties de cardinal pair, donc la réponse est « 32 ».`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Un trajet de $(0\,;\,0)$ à $(3\,;\,2)$ comporte $3$ pas vers la droite et $2$ vers le haut, soit $5$ déplacements : A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Il y a $\binom{5}{2}=10$ trajets : B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+Si le premier pas est vers la droite, il reste $2$ pas vers la droite et $2$ vers le haut à faire, soit $\binom{4}{2}=6$ trajets. S'il est vers le haut, il reste $3$ pas vers la droite et $1$ vers le haut, soit $\binom{4}{1}=4$ trajets. Comme $6+4=10$, C est vraie. Les deux cas sont disjoints (le premier pas est soit à droite, soit en haut), donc D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Compter les déplacements.**
+Un trajet de $(0\,;\,0)$ à $(4\,;\,2)$ comporte $4$ pas vers la droite et $2$ pas vers le haut, soit $6$ déplacements.
+**Étape 2 — Dénombrer.**
+Il est déterminé par les $2$ positions des pas vers le haut parmi les $6$ déplacements : il y a $\binom{6}{2}=\dfrac{6\times5}{2}=15$ trajets.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A omet les pas vers le haut ; la proposition B compte des mots de $6$ déplacements avec $3$ pas de chaque sorte ; la proposition D compte tous les mots de $6$ déplacements. Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\binom{6}{2}=15$ ».`,
+    r`**Étape 1 — Choisir la position et le chiffre pair.**
+Parmi les chiffres de $1$ à $9$, il y a $4$ chiffres pairs et $5$ chiffres impairs. Pour un code contenant exactement un chiffre pair : on choisit la position du chiffre pair ($4$ façons), puis le chiffre pair ($4$ façons).
+**Étape 2 — Compléter avec les chiffres impairs.**
+Les $3$ autres positions sont remplies par $3$ chiffres impairs distincts choisis parmi $5$, dans l'ordre : $5\times4\times3=60$ façons.
+**Étape 3 — Multiplier et écarter les distracteurs.**
+Le nombre de codes est $4\times4\times60=960$, proposition D. La proposition B est la moitié du résultat, la proposition A le quart, la proposition C est $3/2$ fois trop grand.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $960$ ».`,
+    r`**Étape 1 — Regrouper les deux livres.**
+On considère les deux livres précis comme un seul bloc. On range alors ce bloc et les $3$ autres livres, soit $4$ objets distincts : il y a $4!=24$ rangements.
+**Étape 2 — Tenir compte des deux ordres.**
+À l'intérieur du bloc, les deux livres précis peuvent être placés dans $2$ ordres différents.
+**Étape 3 — Multiplier.**
+Le nombre de rangements est $24\times2=48$. On vérifie que ce nombre est bien inférieur au nombre total de rangements des $5$ livres, $5!=120$, et correspond à $2\times4\times3!=48$.
+
+> **Conclusion.** Il y a $\boxed{48}$ façons de ranger les livres.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : on choisit la voyelle initiale ($6$ façons), la consonne finale ($20$ façons), puis les deux lettres centrales parmi les $24$ lettres restantes, dans l'ordre ($24$ puis $23$ façons), soit $6\times20\times24\times23=66\,240$ mots : A est vraie. Pour B : en regroupant les deux livres précis en un bloc, on range $4$ objets ($4!$ façons) et on multiplie par les $2$ ordres internes, soit $2\times4!=48$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Une partie contenant $a$ est obtenue en choisissant librement les autres éléments parmi les $n-1$ restants : il y en a $2^{n-1}$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Le principe additif exige des cas disjoints pour éviter de compter deux fois les mêmes issues : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Fixer l'élément a.**
+Une partie de $E$ contenant $a$ est entièrement déterminée par les autres éléments qu'elle contient, choisis parmi les $x-1$ éléments de $E\setminus\{a\}$.
+**Étape 2 — Dénombrer les choix.**
+Chacun des $x-1$ autres éléments est pris ou écarté : il y a $2$ choix par élément, donc $2^{x-1}$ parties.
+**Étape 3 — Contrôler.**
+Pour $x=3$, avec $E=\{a,b,c\}$, les parties contenant $a$ sont $\{a\}$, $\{a,b\}$, $\{a,c\}$ et $\{a,b,c\}$, soit $4=2^{3-1}$. Pour $x=1$, $2^{0}=1$ : seule la partie $\{a\}$ convient.
+
+> **Conclusion.** On obtient $N(x)=\boxed{2^{x-1}}$, soit [code]2^(x-1)[/code].`,
+    r`**Étape 1 — Compter tous les trajets.**
+De $(0\,;\,0)$ à $(4\,;\,4)$, il faut $4$ pas vers la droite et $4$ pas vers le haut, soit $8$ déplacements. Le nombre total de trajets est $\binom{8}{4}=\dfrac{8\times7\times6\times5}{24}=70$.
+**Étape 2 — Compter les trajets passant par (2 ; 2).**
+Un trajet passant par $(2\,;\,2)$ se décompose en un trajet de $(0\,;\,0)$ à $(2\,;\,2)$, soit $\binom{4}{2}=6$ possibilités, puis un trajet de $(2\,;\,2)$ à $(4\,;\,4)$, soit $\binom{4}{2}=6$ possibilités. Par le principe multiplicatif, $6\times6=36$ trajets passent par $(2\,;\,2)$.
+**Étape 3 — Soustraire.**
+Le nombre de trajets évitant $(2\,;\,2)$ est $70-36=34$, proposition C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $34$ ».`,
+    r`**Étape 1 — Observer la parité des parties.**
+Un ensemble à $8$ éléments possède $2^8=256$ parties. Fixons un élément $a$ : échanger la présence de $a$ dans une partie associe à toute partie de cardinal pair une partie de cardinal impair, et réciproquement.
+**Étape 2 — En déduire la répartition.**
+Cette transformation est une bijection entre les parties de cardinal pair et celles de cardinal impair : il y a donc autant des unes que des autres.
+**Étape 3 — Calculer.**
+Le nombre de parties de cardinal impair est la moitié de $256$, soit $128$. On peut vérifier avec la somme $\binom{8}{1}+\binom{8}{3}+\binom{8}{5}+\binom{8}{7}=8+56+56+8=128$.
+
+> **Conclusion.** L'ensemble possède $\boxed{128}$ parties de cardinal impair.`,
+    r`**Étape 1 — Choisir les lettres des extrémités.**
+Le mot commence par une voyelle ($6$ choix) et finit par une consonne ($20$ choix) : cela donne $6\times20=120$ choix pour les extrémités.
+**Étape 2 — Choisir les deux lettres centrales.**
+Les lettres doivent être toutes distinctes : il reste $26-2=24$ lettres disponibles pour la deuxième lettre, puis $23$ pour la troisième, dans l'ordre.
+**Étape 3 — Multiplier et écarter les distracteurs.**
+Le nombre de mots est $6\times20\times24\times23=66\,240$, proposition A. La proposition B réutilise les lettres des extrémités ; la proposition C autorise la répétition au centre ; la proposition D oublie une lettre disponible. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $6\times20\times24\times23$ ».`,
+    r`**Étape 1 — Décomposer le trajet en deux parties.**
+Un trajet passant par $(1\,;\,1)$ se compose d'un trajet de $(0\,;\,0)$ à $(1\,;\,1)$, puis d'un trajet de $(1\,;\,1)$ à $(x\,;\,2)$.
+**Étape 2 — Dénombrer chaque partie.**
+De $(0\,;\,0)$ à $(1\,;\,1)$ : $1$ pas vers la droite et $1$ vers le haut, soit $\binom{2}{1}=2$ trajets. De $(1\,;\,1)$ à $(x\,;\,2)$ : $x-1$ pas vers la droite et $1$ pas vers le haut, soit $x$ déplacements, et le pas vers le haut peut occuper n'importe laquelle de ces $x$ positions : il y a $x$ trajets.
+**Étape 3 — Appliquer le principe multiplicatif.**
+Le nombre de trajets passant par $(1\,;\,1)$ est donc $T(x)=2\times x=2x$. Pour $x=2$, on obtient $4$ trajets, ce qui correspond aux $4$ trajets de $(0\,;\,0)$ à $(2\,;\,2)$ passant par $(1\,;\,1)$.
+
+> **Conclusion.** On obtient $T(x)=\boxed{2x}$, soit [code]2*x[/code].`,
+  ],
+  "tle-combinatoire-methodes-s2": [
+    r`**Étape 1 — Utiliser la symétrie des coefficients binomiaux.**
+Choisir $98$ éléments parmi $100$ revient à choisir ceux que l'on écarte, c'est-à-dire $2$ éléments parmi $100$ : $\binom{100}{98}=\binom{100}{2}$.
+**Étape 2 — Calculer.**
+$\binom{100}{2}=\dfrac{100\times99}{2}=50\times99=4\,950$, proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B oublie la division par $2$ ($100\times99=9\,900$) ; la proposition C est le nombre d'éléments écartés ; la proposition D est le résultat diminué de $99$. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $4\,950$ ».`,
+    r`**Étape 1 — Changer de point de vue.**
+Choisir $13$ éléments parmi $15$ revient à choisir les $2$ éléments écartés : $\binom{15}{13}=\binom{15}{2}$.
+**Étape 2 — Calculer.**
+$\binom{15}{2}=\dfrac{15\times14}{2}=15\times7=105$.
+**Étape 3 — Contrôler.**
+On peut vérifier avec la formule directe : $\binom{15}{13}=\dfrac{15\times14}{2\times1}=105$. Le résultat est bien un entier, comme toujours pour un coefficient binomial.
+
+> **Conclusion.** On obtient $\binom{15}{13}=\boxed{105}$.`,
+    r`**Étape 1 — Écarter plutôt que choisir.**
+$\binom{12}{10}$ compte les parties de cardinal $10$ d'un ensemble à $12$ éléments. Par symétrie, il est égal au nombre de parties de cardinal $2$, soit $\binom{12}{2}$.
+**Étape 2 — Calculer.**
+$\binom{12}{2}=\dfrac{12\times11}{2}=6\times11=66$.
+**Étape 3 — Vérifier.**
+En appliquant directement la formule $\binom{12}{10}=\dfrac{12!}{10!\,2!}=\dfrac{12\times11}{2}=66$, on retrouve le même résultat.
+
+> **Conclusion.** On obtient $\binom{12}{10}=\boxed{66}$, donc la réponse est « 66 ».`,
+    r`**Étape 1 — Développer le coefficient binomial.**
+$\binom{x+1}{2}$ compte les paires choisies dans un ensemble à $x+1$ éléments : $\binom{x+1}{2}=\dfrac{(x+1)\times x}{2}$.
+**Étape 2 — Simplifier.**
+On obtient $\dfrac{x(x+1)}{2}$.
+**Étape 3 — Contrôler.**
+Pour $x=2$, $\binom{3}{2}=3$ et $\dfrac{2\times3}{2}=3$. Pour $x=3$, $\binom{4}{2}=6$ et $\dfrac{3\times4}{2}=6$. La formule est cohérente.
+
+> **Conclusion.** On obtient $\binom{x+1}{2}=\boxed{\dfrac{x(x+1)}{2}}$, soit [code]x*(x+1)/2[/code].`,
+    r`**Étape 1 — Passer au complément.**
+Compter les commissions contenant au moins un délégué est long ; on compte plutôt celles qui n'en contiennent aucun, puis on soustrait du nombre total de commissions.
+**Étape 2 — Calculer chaque terme.**
+Nombre total de commissions de $5$ élèves parmi $30$ : $\binom{30}{5}=142\,506$. Nombre de commissions sans délégué, choisies parmi les $28$ autres élèves : $\binom{28}{5}=98\,280$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$142\,506-98\,280=44\,226$, proposition C. La proposition A correspond à exactement un délégué, la proposition B à exactement deux délégués et la proposition D au total. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $44\,226$ ».`,
+    r`**Étape 1 — Compter le complément.**
+Une commission de $4$ élèves parmi $20$ contient au moins un délégué si elle n'est pas choisie uniquement parmi les $18$ élèves qui ne sont pas délégués.
+**Étape 2 — Calculer.**
+Le nombre total de commissions est $\binom{20}{4}=\dfrac{20\times19\times18\times17}{24}=4\,845$. Celles sans délégué sont $\binom{18}{4}=\dfrac{18\times17\times16\times15}{24}=3\,060$.
+**Étape 3 — Soustraire.**
+Le nombre cherché vaut $4\,845-3\,060=1\,785$. On peut contrôler par l'autre méthode : exactement un délégué donne $2\binom{18}{3}=2\times816=1\,632$ et exactement deux donnent $\binom{18}{2}=153$, soit $1\,632+153=1\,785$.
+
+> **Conclusion.** On peut former $\boxed{1785}$ commissions.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : choisir $k$ éléments parmi $n$ revient à choisir les $n-k$ éléments écartés, d'où $\binom{n}{k}=\binom{n}{n-k}$ : A est vraie. Pour B : $\binom{100}{98}=\binom{100}{2}=\dfrac{100\times99}{2}=4\,950$ : B est vraie. Pour C : chaque combinaison de $k$ éléments donne $k!$ listes ordonnées distinctes, donc $A_n^k=k!\binom{n}{k}$ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+Le complément est utile lorsque les cas favorables sont très nombreux et les cas contraires rares : compter directement les cas favorables est alors long. La proposition D inverse les rôles et est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Relier listes ordonnées et combinaisons.**
+Une liste ordonnée de $2$ éléments distincts parmi $x$ est un arrangement de $2$ éléments parmi $x$.
+**Étape 2 — Dénombrer directement.**
+Il y a $x$ choix pour le premier élément, puis $x-1$ choix pour le second : $A(x)=x(x-1)$.
+**Étape 3 — Contrôler avec les combinaisons.**
+On peut aussi choisir la paire non ordonnée ($\binom{x}{2}$ façons) puis l'ordonner ($2!$ façons) : $A(x)=2\binom{x}{2}=2\times\dfrac{x(x-1)}{2}=x(x-1)$. Pour $x=3$, on obtient $6$, les $6$ listes de $2$ éléments distincts parmi $3$.
+
+> **Conclusion.** On obtient $A(x)=\boxed{x(x-1)}$, soit [code]x*(x-1)[/code].`,
+    r`**Étape 1 — Passer au complément.**
+Une main de $5$ cartes contient au moins un roi si elle n'est pas formée uniquement de cartes qui ne sont pas des rois.
+**Étape 2 — Identifier les deux nombres.**
+Le nombre total de mains de $5$ cartes parmi $32$ est $\binom{32}{5}$. Les mains sans roi sont choisies parmi les $28$ cartes restantes : il y en a $\binom{28}{5}$.
+**Étape 3 — Conclure et écarter les distracteurs.**
+Le nombre cherché est $\binom{32}{5}-\binom{28}{5}$, proposition D. La proposition A retire les mains faites de $5$ rois (impossible avec $4$ rois) ; la proposition B choisit $4$ cartes parmi $28$ ; la proposition C compte les mains sans roi. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\binom{32}{5}-\binom{28}{5}$ ».`,
+    r`**Étape 1 — Compter le complément.**
+Un tirage contient au moins une boule rouge s'il n'est pas composé uniquement des $7$ boules qui ne sont pas rouges.
+**Étape 2 — Calculer.**
+Nombre total de tirages de $4$ boules parmi $10$ : $\binom{10}{4}=210$. Tirages sans boule rouge, parmi les $7$ autres boules : $\binom{7}{4}=35$.
+**Étape 3 — Soustraire.**
+Le nombre cherché est $210-35=175$. On peut contrôler : exactement une rouge donne $\binom{3}{1}\binom{7}{3}=3\times35=105$, exactement deux donnent $\binom{3}{2}\binom{7}{2}=3\times21=63$, exactement trois donnent $\binom{3}{3}\binom{7}{1}=7$, et $105+63+7=175$.
+
+> **Conclusion.** Il y a $\boxed{175}$ tirages contenant au moins une boule rouge.`,
+    r`**Étape 1 — Changer de point de vue.**
+Choisir $6$ éléments parmi $8$ revient à choisir les $2$ éléments écartés : $\binom{8}{6}=\binom{8}{2}$.
+**Étape 2 — Calculer.**
+$\binom{8}{2}=\dfrac{8\times7}{2}=4\times7=28$.
+**Étape 3 — Contrôler.**
+En listant par le complément, chaque paire écartée détermine une unique partie de cardinal $6$. Il y a donc autant de parties de cardinal $6$ que de paires, soit $28$.
+
+> **Conclusion.** L'ensemble possède $\boxed{28}$ parties de cardinal $6$, donc la réponse est « 28 ».`,
+    r`**Étape 1 — Interpréter la somme.**
+La somme $\binom{n}{0}+\binom{n}{1}+\cdots+\binom{n}{n}$ compte toutes les parties d'un ensemble à $n$ éléments, classées par leur cardinal.
+**Étape 2 — Dénombrer par le principe multiplicatif.**
+Pour former une partie, chaque élément est pris ou écarté : $2$ choix par élément, donc $2^n$ parties.
+**Étape 3 — Conclure et écarter les distracteurs.**
+La somme vaut donc $2^n$, proposition A. La proposition B est le nombre de permutations, la proposition C est $n^2$ et la proposition D est le nombre de parties de cardinal $n$ parmi $2n$ éléments. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2^n$ ».`,
+    r`**Étape 1 — Choisir les rois.**
+Une main de $5$ cartes contenant exactement $2$ rois se construit en choisissant les $2$ rois parmi les $4$ rois du jeu : $\binom{4}{2}=6$ façons.
+**Étape 2 — Choisir les autres cartes.**
+Les $3$ autres cartes sont choisies parmi les $28$ cartes qui ne sont pas des rois : $\binom{28}{3}=\dfrac{28\times27\times26}{6}=3\,276$ façons.
+**Étape 3 — Multiplier.**
+Par le principe multiplicatif, le nombre de mains est $\binom{4}{2}\binom{28}{3}=6\times3\,276=19\,656$. Ce nombre est bien inférieur au total $\binom{32}{5}=201\,376$.
+
+> **Conclusion.** Il y a $\boxed{19656}$ mains contenant exactement $2$ rois.`,
+    r`**Étape 1 — Exprimer par les combinaisons.**
+Une partie de cardinal $2$ d'un ensemble à $x$ éléments est une combinaison de $2$ éléments parmi $x$ : $B(x)=\binom{x}{2}$.
+**Étape 2 — Calculer.**
+$B(x)=\dfrac{x(x-1)}{2}$.
+**Étape 3 — Contrôler.**
+Pour $x=4$, $B(4)=\binom{4}{2}=6$ et $\dfrac{4\times3}{2}=6$. Pour $x=5$, $B(5)=10$ et $\dfrac{5\times4}{2}=10$. Le résultat est un entier pour tout $x\ge 2$.
+
+> **Conclusion.** On obtient $B(x)=\boxed{\dfrac{x(x-1)}{2}}$, soit [code]x*(x-1)/2[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\binom{100}{98}=\binom{100}{2}=\dfrac{100\times99}{2}=4\,950$ : A est vraie. Pour B : $A_{10}^{3}=10\times9\times8=720$ et $3!\binom{10}{3}=6\times120=720$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\binom{8}{4}=\dfrac{8\times7\times6\times5}{24}=\dfrac{1\,680}{24}=70$, et non $60$ : C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+$\binom{n}{k}=\dfrac{n!}{k!(n-k)!}$ est le quotient de deux entiers et compte un nombre de parties : c'est donc toujours un entier pour $0\le k\le n$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Compter le complément.**
+Une délégation contient au moins une fille si elle n'est pas composée uniquement de garçons.
+**Étape 2 — Calculer les deux nombres.**
+Nombre total de délégations de $4$ élèves parmi $25$ : $\binom{25}{4}=\dfrac{25\times24\times23\times22}{24}=12\,650$. Délégations sans fille, choisies parmi les $15$ garçons : $\binom{15}{4}=\dfrac{15\times14\times13\times12}{24}=1\,365$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$12\,650-1\,365=11\,285$, proposition B. La proposition A est le total, la proposition C le nombre de délégations sans fille, la proposition D une valeur trop grande. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $11\,285$ ».`,
+    r`**Étape 1 — Traduire la condition par un complément.**
+Une main contient au moins un roi ou au moins une dame si elle n'est formée ni de rois ni de dames, c'est-à-dire si toutes ses cartes sont choisies parmi les $32-4-4=24$ autres cartes.
+**Étape 2 — Calculer.**
+Nombre total de mains de $4$ cartes : $\binom{32}{4}=\dfrac{32\times31\times30\times29}{24}=35\,960$. Mains sans roi ni dame : $\binom{24}{4}=\dfrac{24\times23\times22\times21}{24}=10\,626$.
+**Étape 3 — Soustraire.**
+Le nombre cherché vaut $35\,960-10\,626=25\,334$. On peut aussi additionner les cas : au moins un roi sans dame, au moins une dame sans roi, et les deux à la fois, ce qui redonne le même total.
+
+> **Conclusion.** Il y a $\boxed{25334}$ mains contenant au moins un roi ou au moins une dame.`,
+    r`**Étape 1 — Choisir la méthode.**
+Il y a beaucoup plus de commissions comprenant au moins $2$ femmes que de commissions n'en comprenant pas : on passe par le complément à partir de toutes les commissions de $4$ personnes parmi $11$.
+**Étape 2 — Compter les commissions écartées.**
+Nombre total : $\binom{11}{4}=330$. Commissions sans femme (4 hommes) : $\binom{6}{4}=15$. Commissions avec exactement une femme : $\binom{5}{1}\binom{6}{3}=5\times20=100$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$330-15-100=215$, proposition C. La proposition B est le total, la proposition D la somme des cas écartés ($15+100=115$), la proposition A est une valeur approchée. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $215$ ».`,
+    r`**Étape 1 — Interpréter $S(x)$.**
+$S(x)=\binom{x}{0}+\binom{x}{1}+\cdots+\binom{x}{x}$ compte toutes les parties d'un ensemble à $x$ éléments, classées par cardinal.
+**Étape 2 — Dénombrer par le principe multiplicatif.**
+Pour construire une partie, chaque élément de l'ensemble est pris ou écarté : $2$ choix indépendants par élément, donc $2^x$ parties.
+**Étape 3 — Contrôler.**
+Pour $x=3$, $S(3)=\binom{3}{0}+\binom{3}{1}+\binom{3}{2}+\binom{3}{3}=1+3+3+1=8=2^3$. Pour $x=4$, on obtient $1+4+6+4+1=16=2^4$.
+
+> **Conclusion.** On obtient $S(x)=\boxed{2^x}$, soit [code]2^x[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\binom{30}{5}=142\,506$, $\binom{28}{5}=98\,280$ et $142\,506-98\,280=44\,226$ : A est vraie. Pour B : $\binom{32}{5}=201\,376$, $\binom{28}{5}=98\,280$ et $201\,376-98\,280=103\,096$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+On a $\binom{11}{4}=330$, $\binom{6}{4}=15$ et $\binom{5}{1}\binom{6}{3}=5\times20=100$. Donc $\binom{11}{4}-\binom{6}{4}-\binom{5}{1}\binom{6}{3}=330-15-100=215\ne115$ : C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Choisir $k$ éléments parmi $n$ revient à choisir les $n-k$ éléments écartés : $\binom{n}{k}=\binom{n}{n-k}$ pour $0\le k\le n$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+  ],
+  "tle-combinatoire-methodes-s3": [
+    r`**Étape 1 — Question 1 : que compte-t-on ?**
+On compte des mots de $3$ lettres distinctes, c'est-à-dire des listes ordonnées sans répétition.
+**Étape 2 — Question 2 : décomposer en étapes.**
+La première lettre est une consonne : $20$ choix. La deuxième lettre se choisit parmi les $25$ lettres restantes, puis la troisième parmi les $24$ restantes.
+**Étape 3 — Multiplier et écarter les distracteurs.**
+Le nombre de mots est $20\times25\times24$, proposition B. La proposition A oublie que la première lettre est déjà utilisée ; la proposition C autorise une répétition ; la proposition D autorise les répétitions et les consonnes initiales quelconques.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $20\times25\times24$ ».`,
+    r`**Étape 1 — Identifier les étapes.**
+Un menu complet se compose d'une entrée parmi $5$, d'un plat parmi $6$ et d'un dessert parmi $4$.
+**Étape 2 — Appliquer le principe multiplicatif.**
+Le nombre de menus est $5\times6\times4=120$.
+**Étape 3 — Contrôler.**
+On peut représenter la situation par un arbre à trois niveaux : $5$ branches, puis $6$ sous chacune, puis $4$ sous chacune, soit $5\times6\times4=120$ feuilles.
+
+> **Conclusion.** Le restaurant peut composer $\boxed{120}$ menus complets.`,
+    r`**Étape 1 — Décrire un trajet.**
+Un trajet de $(0\,;\,0)$ à $(3\,;\,1)$ comporte $3$ pas vers la droite et $1$ pas vers le haut, soit $4$ déplacements.
+**Étape 2 — Dénombrer.**
+Le trajet est déterminé par la position de l'unique pas vers le haut parmi les $4$ déplacements : il y a $\binom{4}{1}=4$ trajets.
+**Étape 3 — Vérifier en listant.**
+En notant $D$ un pas vers la droite et $H$ un pas vers le haut, les trajets sont $HDDD$, $DHDD$, $DDHD$ et $DDDH$, soit bien $4$.
+
+> **Conclusion.** Il y a $\boxed{4}$ trajets, donc la réponse est « 4 ».`,
+    r`**Étape 1 — Choisir successivement les trois éléments.**
+Le premier élément se choisit parmi $x$, le deuxième parmi les $x-1$ restants et le troisième parmi les $x-2$ restants.
+**Étape 2 — Appliquer le principe multiplicatif.**
+On obtient $L(x)=x(x-1)(x-2)$.
+**Étape 3 — Contrôler.**
+Pour $x=3$, $L(3)=3\times2\times1=6$, les $3!=6$ permutations des trois éléments. Pour $x=4$, $L(4)=4\times3\times2=24$, ce qui correspond à $4\times3\times2$ arrangements.
+
+> **Conclusion.** On obtient $L(x)=\boxed{x(x-1)(x-2)}$, soit [code]x*(x-1)*(x-2)[/code].`,
+    r`**Étape 1 — Compter le complément.**
+Un tirage contient au moins une boule noire s'il n'est pas formé uniquement des $7$ boules qui ne sont pas noires.
+**Étape 2 — Calculer.**
+Nombre total de tirages de $3$ boules parmi $10$ : $\binom{10}{3}=120$. Tirages sans boule noire, parmi les $7$ autres boules : $\binom{7}{3}=35$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$120-35=85$, proposition C. La proposition A est le nombre de tirages sans noire, la proposition B le total, la proposition D une valeur arbitraire. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $85$ ».`,
+    r`**Étape 1 — Choisir la première lettre.**
+Un mot de $3$ lettres distinctes est une liste ordonnée sans répétition : il y a $26$ choix pour la première lettre.
+**Étape 2 — Choisir les deux autres lettres.**
+La deuxième lettre se choisit parmi les $25$ lettres restantes, la troisième parmi les $24$ restantes.
+**Étape 3 — Multiplier.**
+Le nombre de mots est $26\times25\times24=26\times600=15\,600$. On vérifie que ce nombre est bien inférieur à $26^3=17\,576$, le nombre de mots avec répétitions autorisées.
+
+> **Conclusion.** On peut former $\boxed{15600}$ mots de $3$ lettres distinctes.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : un tirage simultané de $k$ boules parmi $n$ ignore l'ordre et ne répète pas les boules : c'est bien une combinaison, au nombre de $\binom{n}{k}$, A est vraie. Pour B : un tirage successif avec remise tient compte de l'ordre et autorise la répétition : c'est une $k$-liste d'un ensemble à $n$ éléments, au nombre de $n^k$, B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Si deux cas se recoupent, additionner leurs nombres de possibilités compte deux fois les issues communes : le principe additif exige des cas disjoints. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Pour une contrainte « au moins », on compte le complément (aucun) puis on soustrait du total : par exemple $\binom{10}{3}-\binom{7}{3}=85$ tirages contenant au moins une boule noire. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Compter les déplacements.**
+Un trajet de $(0\,;\,0)$ à $(x\,;\,1)$ comporte $x$ pas vers la droite et $1$ pas vers le haut, soit $x+1$ déplacements.
+**Étape 2 — Dénombrer.**
+Le trajet est déterminé par la position de l'unique pas vers le haut parmi les $x+1$ déplacements : $T(x)=\binom{x+1}{1}=x+1$.
+**Étape 3 — Contrôler.**
+Pour $x=1$, il y a $2$ trajets ($DH$ et $HD$) et $x+1=2$. Pour $x=3$, il y a $4$ trajets et $x+1=4$.
+
+> **Conclusion.** On obtient $T(x)=\boxed{x+1}$, soit [code]x+1[/code].`,
+    r`**Étape 1 — Identifier le modèle.**
+Un drapeau est un triplet ordonné de $3$ couleurs distinctes choisies parmi $5$ : c'est une liste ordonnée sans répétition.
+**Étape 2 — Dénombrer.**
+Il y a $5$ choix pour la première bande, $4$ pour la deuxième et $3$ pour la troisième, soit $5\times4\times3=60$ drapeaux.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A autorise les répétitions ($5^3=125$) ; la proposition C compte les ensembles de $3$ couleurs ($\binom{5}{3}=10$) ; la proposition D est $5\times3=15$. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $60$ ».`,
+    r`**Étape 1 — Fixer la voyelle initiale.**
+La première lettre est une voyelle : $6$ choix.
+**Étape 2 — Compléter avec trois lettres distinctes.**
+Les trois autres lettres sont distinctes et différentes de la voyelle initiale : $25$ choix pour la deuxième lettre, $24$ pour la troisième et $23$ pour la quatrième.
+**Étape 3 — Multiplier.**
+Le nombre de mots est $6\times25\times24\times23$. Or $25\times24\times23=600\times23=13\,800$, donc le total vaut $6\times13\,800=82\,800$.
+
+> **Conclusion.** On peut former $\boxed{82800}$ mots.`,
+    r`**Étape 1 — Changer de point de vue.**
+Choisir $3$ éléments parmi $5$ revient à choisir les $2$ éléments écartés : $\binom{5}{3}=\binom{5}{2}$.
+**Étape 2 — Calculer.**
+$\binom{5}{2}=\dfrac{5\times4}{2}=10$.
+**Étape 3 — Vérifier.**
+En listant les parties de cardinal $3$ d'un ensemble $\{a,b,c,d,e\}$ : il y en a autant que de paires écartées, soit $10$.
+
+> **Conclusion.** L'ensemble possède $\boxed{10}$ parties de cardinal $3$, donc la réponse est « 10 ».`,
+    r`**Étape 1 — Vérifier les propositions A et D.**
+Pour A : $3$ bandes distinctes parmi $5$ couleurs donnent $5\times4\times3=60$ drapeaux : A est vraie. Pour D : $\binom{5}{3}=\dfrac{5\times4}{2}=10$ parties de cardinal $3$ : D est vraie.
+**Étape 2 — Vérifier la proposition B.**
+$\binom{10}{3}=120$, $\binom{7}{3}=35$ et $120-35=85$ : B est vraie.
+**Étape 3 — Vérifier la proposition C.**
+$26^3$ compte les mots de $3$ lettres avec répétitions autorisées. Sans répétition, il faut $26\times25\times24=15\,600\ne26^3$. C est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Choisir la voyelle initiale et la consonne finale.**
+La voyelle initiale se choisit parmi $6$ voyelles et la consonne finale parmi $20$ consonnes : $6\times20=120$ choix pour les extrémités.
+**Étape 2 — Choisir les deux lettres centrales.**
+Les lettres doivent être toutes distinctes : il reste $26-2=24$ lettres possibles pour la deuxième lettre, puis $23$ pour la troisième, dans l'ordre.
+**Étape 3 — Multiplier et écarter les distracteurs.**
+Le nombre de mots est $6\times20\times24\times23=66\,240$, proposition D. La proposition A réutilise les lettres des extrémités ; la proposition B autorise la répétition ; la proposition C oublie une lettre disponible.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $6\times20\times24\times23$ ».`,
+    r`**Étape 1 — Passer au complément.**
+Un bureau contient au moins une femme s'il n'est pas composé uniquement d'hommes.
+**Étape 2 — Calculer les deux nombres.**
+Nombre total de bureaux de $4$ personnes parmi $10$ : $\binom{10}{4}=210$. Bureaux formés uniquement d'hommes, choisis parmi les $6$ hommes : $\binom{6}{4}=15$.
+**Étape 3 — Soustraire.**
+Le nombre cherché est $210-15=195$. On peut contrôler : une femme exactement donne $\binom{4}{1}\binom{6}{3}=4\times20=80$, deux femmes donnent $\binom{4}{2}\binom{6}{2}=6\times15=90$, trois femmes donnent $\binom{4}{3}\binom{6}{1}=4\times6=24$ et quatre femmes donnent $1$, soit $80+90+24+1=195$.
+
+> **Conclusion.** On peut former $\boxed{195}$ bureaux contenant au moins une femme.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $6\times20=120$ choix pour les extrémités, puis $24$ et $23$ pour les lettres centrales, soit $120\times552=66\,240$ mots : A est vraie. Pour B : $\binom{10}{4}-\binom{6}{4}=210-15=195$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Avec des bandes distinctes, il y a $6\times5\times4=120$ drapeaux, et non $6^3=216$ qui autorise les répétitions : C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Un trajet de $(0\,;\,0)$ à $(4\,;\,2)$ comporte $4$ pas vers la droite et $2$ vers le haut, soit $6$ déplacements : il y en a $\binom{6}{2}=15$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Compter les déplacements.**
+Un trajet de $(0\,;\,0)$ à $(x\,;\,3)$ comporte $x$ pas vers la droite et $3$ pas vers le haut, soit $x+3$ déplacements.
+**Étape 2 — Dénombrer.**
+Un trajet est déterminé par les $3$ positions des pas vers le haut parmi les $x+3$ déplacements : $T(x)=\binom{x+3}{3}=\dfrac{(x+3)(x+2)(x+1)}{3!}$.
+**Étape 3 — Simplifier et contrôler.**
+Comme $3!=6$, $T(x)=\dfrac{(x+3)(x+2)(x+1)}{6}$. Pour $x=0$, on obtient $\dfrac{3\times2\times1}{6}=1$, un seul trajet (trois pas vers le haut). Pour $x=1$, on obtient $\dfrac{4\times3\times2}{6}=4$, ce qui correspond à $\binom{4}{3}=4$.
+
+> **Conclusion.** On obtient $T(x)=\boxed{\dfrac{(x+3)(x+2)(x+1)}{6}}$, soit [code](x+3)*(x+2)*(x+1)/6[/code].`,
+    r`**Étape 1 — Choisir la position et la voyelle.**
+Le mot contient exactement une voyelle : on choisit sa position parmi les $4$ lettres ($4$ façons), puis la voyelle parmi les $6$ voyelles ($6$ façons).
+**Étape 2 — Choisir les trois consonnes.**
+Les trois autres positions sont occupées par $3$ consonnes distinctes choisies parmi $20$, dans l'ordre : $20\times19\times18$ façons.
+**Étape 3 — Multiplier et écarter les distracteurs.**
+Le nombre de mots est $4\times6\times20\times19\times18$, proposition A. La proposition B oublie le choix de la position de la voyelle ; la proposition C autorise la répétition des consonnes ; la proposition D ne place que deux consonnes. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $4\times6\times20\times19\times18$ ».`,
+    r`**Étape 1 — Choisir les rois et la dame.**
+On choisit $2$ rois parmi $4$ : $\binom{4}{2}=6$ façons, puis $1$ dame parmi $4$ : $4$ façons.
+**Étape 2 — Choisir les deux autres cartes.**
+Il reste $32-4-4=24$ cartes qui ne sont ni rois ni dames ; on en choisit $2$ : $\binom{24}{2}=\dfrac{24\times23}{2}=276$ façons.
+**Étape 3 — Multiplier.**
+Le nombre de mains est $6\times4\times276=24\times276=6\,624$. On vérifie que ce nombre est bien inférieur au total $\binom{32}{5}=201\,376$.
+
+> **Conclusion.** Il y a $\boxed{6624}$ mains contenant exactement $2$ rois et $1$ dame.`,
+    r`**Étape 1 — Passer au complément.**
+Un tirage contient au moins une boule de chaque couleur s'il n'est pas monochrome, c'est-à-dire s'il n'est ni entièrement rouge, ni entièrement blanc.
+**Étape 2 — Compter les tirages monochromes.**
+Nombre total de tirages de $3$ boules parmi $8$ : $\binom{8}{3}=56$. Tirages tout rouges : $\binom{5}{3}=10$. Tirages tout blancs : $\binom{3}{3}=1$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+Comme les deux cas monochromes sont disjoints, le nombre cherché est $56-10-1=45$, proposition C. La proposition A est la somme des cas écartés, la proposition B le total, la proposition D oublie la boule blanche. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $45$ ».`,
+    r`**Étape 1 — Compter les parties de cardinal pair.**
+Pour $x=1$, un ensemble à $1$ élément a une partie de cardinal pair ($\varnothing$) et une de cardinal impair : $E(1)=1=2^{0}$.
+**Étape 2 — Utiliser une bijection.**
+Fixons un élément $a$ de l'ensemble. L'application qui échange la présence de $a$ dans une partie associe à toute partie de cardinal pair une partie de cardinal impair, et réciproquement. C'est une bijection entre les deux familles, qui ont donc le même cardinal.
+**Étape 3 — Conclure.**
+La moitié des $2^x$ parties est de cardinal pair : $E(x)=\dfrac{2^x}{2}=2^{x-1}$. Pour $x=3$, $E(3)=1+3=4=2^{2}$ ; pour $x=4$, $E(4)=1+6+1=8=2^{3}$.
+
+> **Conclusion.** On obtient $E(x)=\boxed{2^{x-1}}$, soit [code]2^(x-1)[/code].`,
+  ],
+  "tle-combinatoire-pieges-s0": [
+    r`**Étape 1 — Identifier le modèle.**
+Un tirage simultané ne tient pas compte de l'ordre et ne répète pas les boules : c'est une combinaison de $3$ éléments parmi $10$.
+**Étape 2 — Calculer.**
+$\binom{10}{3}=\dfrac{10\times9\times8}{3!}=\dfrac{720}{6}=120$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est le nombre de tirages successifs sans remise ($10\times9\times8=720$) ; la proposition C autorise les répétitions ($10^3=1\,000$) ; la proposition D est le double du résultat. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $120$ ».`,
+    r`**Étape 1 — Identifier le modèle.**
+On tire successivement et sans remise, en notant l'ordre : c'est un arrangement de $2$ éléments parmi $8$.
+**Étape 2 — Dénombrer.**
+Il y a $8$ choix pour la première boule, puis $7$ choix pour la seconde, soit $8\times7=56$ résultats.
+**Étape 3 — Contrôler.**
+Chaque paire non ordonnée ($\binom{8}{2}=28$ paires) donne $2$ tirages ordonnés, et $28\times2=56$. On vérifie aussi que $56=8^2-8$, ce qui exclut les tirages avec la même boule deux fois.
+
+> **Conclusion.** Il y a $\boxed{56}$ résultats possibles.`,
+    r`**Étape 1 — Identifier le modèle.**
+Un ensemble de $3$ lettres ne tient pas compte de l'ordre et ne répète pas les lettres : c'est une combinaison de $3$ éléments parmi $26$.
+**Étape 2 — Calculer.**
+$\binom{26}{3}=\dfrac{26\times25\times24}{6}=26\times25\times4=2\,600$.
+**Étape 3 — Contrôler.**
+Le nombre de mots de $3$ lettres distinctes (ordre comptant) est $26\times25\times24=15\,600$ ; chaque ensemble donne $3!=6$ mots et $15\,600/6=2\,600$.
+
+> **Conclusion.** On peut former $\boxed{2600}$ ensembles de $3$ lettres, donc la réponse est « 2600 ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Un mot de $2$ lettres distinctes est une liste ordonnée sans répétition : c'est un arrangement de $2$ éléments parmi $x$.
+**Étape 2 — Dénombrer.**
+Il y a $x$ choix pour la première lettre et $x-1$ pour la seconde, donc $M(x)=x(x-1)$.
+**Étape 3 — Contrôler.**
+Pour $x=5$, on obtient $5\times4=20$ mots de $2$ lettres distinctes ; on peut aussi écrire $M(x)=2\binom{x}{2}$, soit $2\times10=20$. Pour $x=2$, $M(2)=2$, les mots $AB$ et $BA$.
+
+> **Conclusion.** On obtient $M(x)=\boxed{x(x-1)}$, soit [code]x*(x-1)[/code].`,
+    r`**Étape 1 — Identifier le modèle.**
+Un mot de $3$ lettres distinctes dont l'ordre compte est une liste ordonnée sans répétition : un arrangement de $3$ éléments parmi $26$.
+**Étape 2 — Calculer.**
+Il y a $26$ choix pour la première lettre, $25$ pour la deuxième et $24$ pour la troisième, soit $26\times25\times24=15\,600$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est le nombre d'ensembles de $3$ lettres ($\binom{26}{3}=2\,600$) ; la proposition B autorise les répétitions ($26^3$) ; la proposition D est $26\times3$. Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $15\,600$ ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Une main de $5$ cartes est un ensemble non ordonné de $5$ cartes distinctes choisies parmi $32$ : c'est une combinaison.
+**Étape 2 — Calculer.**
+$\binom{32}{5}=\dfrac{32\times31\times30\times29\times28}{5!}=\dfrac{24\,165\,120}{120}=201\,376$.
+**Étape 3 — Contrôler.**
+Le nombre de listes ordonnées de $5$ cartes distinctes serait $32\times31\times30\times29\times28=24\,165\,120$, soit $5!=120$ fois plus. Le quotient par $120$ redonne bien $201\,376$.
+
+> **Conclusion.** On peut tirer $\boxed{201376}$ mains de $5$ cartes.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : un choix de $k$ éléments dans un ensemble à $n$ avec répétition et ordre donne $n^k$ listes : A est vraie. Pour B : sans répétition, il y a $n$ choix puis $n-1$, etc., soit $n(n-1)\cdots(n-k+1)$ arrangements : B est vraie. Pour C : chaque combinaison de $k$ éléments engendre $k!$ arrangements, donc $A_n^k=k!\binom{n}{k}$, soit $\binom{n}{k}=\dfrac{A_n^k}{k!}$ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+Un tirage simultané de $3$ boules parmi $10$ donne $\binom{10}{3}=120$ résultats, et non $720$ qui est le nombre de tirages successifs sans remise. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire la formule des combinaisons.**
+Le nombre de combinaisons de $2$ éléments parmi $x$ est $\binom{x}{2}=\dfrac{x(x-1)}{2}$.
+**Étape 2 — Justifier par les arrangements.**
+Les arrangements de $2$ éléments parmi $x$ sont au nombre de $x(x-1)$. Chaque combinaison donne $2!=2$ arrangements, donc on divise par $2$ : $C(x)=\dfrac{x(x-1)}{2}$.
+**Étape 3 — Contrôler.**
+Pour $x=4$, $\binom{4}{2}=6$ et $\dfrac{4\times3}{2}=6$. Pour $x=5$, $\binom{5}{2}=10$ et $\dfrac{5\times4}{2}=10$.
+
+> **Conclusion.** On obtient $C(x)=\boxed{\dfrac{x(x-1)}{2}}$, soit [code]x*(x-1)/2[/code].`,
+    r`**Étape 1 — Comparer les deux comptages.**
+Un tirage successif sans remise de $3$ boules parmi $10$ donne $10\times9\times8=720$ résultats ordonnés.
+**Étape 2 — Regrouper par ensemble.**
+Un ensemble donné de $3$ boules peut sortir dans n'importe quel ordre : il y a $3!=6$ ordres possibles, donc chaque ensemble est compté $6$ fois.
+**Étape 3 — Retrouver le nombre de tirages simultanés.**
+En divisant $720$ par $6$, on obtient $120=\binom{10}{3}$, proposition B. La proposition A oublie que les $3$ boules sont distinctes ; la proposition C est le nombre de tirages simultanés ; la proposition D est le nombre de tirages ordonnés.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $6$ ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Un ensemble de $4$ lettres ne tient pas compte de l'ordre et ne répète pas les lettres : c'est une combinaison de $4$ éléments parmi $26$.
+**Étape 2 — Calculer.**
+$\binom{26}{4}=\dfrac{26\times25\times24\times23}{4!}=\dfrac{26\times25\times24\times23}{24}=26\times25\times23$.
+**Étape 3 — Terminer le calcul.**
+$26\times25=650$ et $650\times23=14\,950$. On vérifie que ce nombre est bien le sixième de $A_{26}^4$ : $26\times25\times24\times23=358\,800$ et $358\,800/24=14\,950$.
+
+> **Conclusion.** On peut former $\boxed{14950}$ ensembles de $4$ lettres.`,
+    r`**Étape 1 — Identifier le modèle.**
+Un tirage simultané de $2$ boules parmi $6$ est une combinaison de $2$ éléments parmi $6$.
+**Étape 2 — Calculer.**
+$\binom{6}{2}=\dfrac{6\times5}{2}=15$.
+**Étape 3 — Contrôler.**
+Les tirages ordonnés sont au nombre de $6\times5=30$ et chaque paire est comptée $2$ fois : $30/2=15$. En listant les paires d'un ensemble à $6$ éléments, on en trouve bien $15$.
+
+> **Conclusion.** Il y a $\boxed{15}$ résultats distincts, donc la réponse est « 15 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\binom{10}{3}=\dfrac{10\times9\times8}{6}=120$ : A est vraie. Pour B : un tirage successif sans remise de $3$ boules parmi $10$ donne $10\times9\times8=720$ résultats : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Un ensemble de $3$ boules peut sortir dans $3!=6$ ordres différents : il est donc compté $6$ fois, et non $3$ fois. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+$A_{10}^3=10\times9\times8=720$ et $6\binom{10}{3}=6\times120=720$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Choisir l'as.**
+Une main de $5$ cartes contenant exactement un as se construit en choisissant cet as parmi les $4$ as du jeu : $4$ façons.
+**Étape 2 — Choisir les autres cartes.**
+Les $4$ autres cartes sont choisies parmi les $28$ cartes qui ne sont pas des as : $\binom{28}{4}=20\,475$ façons.
+**Étape 3 — Multiplier et écarter les distracteurs.**
+Le nombre de mains est $4\times20\,475=81\,900$, proposition B. La proposition A oublie le choix de l'as ; la proposition C est le nombre total de mains ; la proposition D est le nombre de mains sans as ($\binom{28}{5}$). Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $81\,900$ ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Un mot de $5$ lettres distinctes dont l'ordre compte est un arrangement de $5$ éléments parmi $26$.
+**Étape 2 — Écrire le produit.**
+Le nombre de mots est $26\times25\times24\times23\times22$.
+**Étape 3 — Calculer par étapes.**
+$26\times25=650$ ; $650\times24=15\,600$ ; $15\,600\times23=358\,800$ ; $358\,800\times22=7\,893\,600$. On vérifie que ce nombre vaut $5!\binom{26}{5}=120\times65\,780=7\,893\,600$.
+
+> **Conclusion.** On peut former $\boxed{7893600}$ mots de $5$ lettres distinctes.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $A_{26}^3=26\times25\times24=15\,600$ : A est vraie. Pour B : $\binom{26}{3}=\dfrac{26\times25\times24}{6}=2\,600$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Chaque ensemble de $3$ lettres donne $3!=6$ mots, donc $A_{26}^3=3!\binom{26}{3}=6\times2\,600=15\,600$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$26\times25\times24$ est le nombre d'arrangements $A_{26}^3$, pas le nombre de combinaisons : $\binom{26}{3}=2\,600\ne15\,600$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire le coefficient binomial.**
+$\binom{x}{3}$ compte les ensembles de $3$ éléments parmi $x$ : $\binom{x}{3}=\dfrac{x(x-1)(x-2)}{3!}$.
+**Étape 2 — Simplifier.**
+Comme $3!=6$, on obtient $\dfrac{x(x-1)(x-2)}{6}$.
+**Étape 3 — Contrôler.**
+Pour $x=4$, $\binom{4}{3}=4$ et $\dfrac{4\times3\times2}{6}=4$. Pour $x=5$, $\binom{5}{3}=10$ et $\dfrac{5\times4\times3}{6}=10$. Pour $x=3$, on obtient $1$.
+
+> **Conclusion.** On obtient $\binom{x}{3}=\boxed{\dfrac{x(x-1)(x-2)}{6}}$, soit [code]x*(x-1)*(x-2)/6[/code].`,
+    r`**Étape 1 — Identifier le modèle.**
+On tire $4$ boules simultanément parmi $12$ : c'est une combinaison de $4$ éléments parmi $12$.
+**Étape 2 — Calculer.**
+$\binom{12}{4}=\dfrac{12\times11\times10\times9}{4!}=\dfrac{11\,880}{24}=495$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est le nombre d'arrangements $A_{12}^4=12\times11\times10\times9=11\,880$ ; la proposition B est $495\times4$ ; la proposition C autorise les répétitions ($12^4$). Seule la proposition D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $495$ ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Un ensemble de $5$ lettres parmi $26$ est une combinaison de $5$ éléments parmi $26$.
+**Étape 2 — Calculer.**
+$\binom{26}{5}=\dfrac{26\times25\times24\times23\times22}{5!}=\dfrac{7\,893\,600}{120}=65\,780$.
+**Étape 3 — Contrôler.**
+On peut aussi écrire $\binom{26}{5}=\dfrac{26\times25\times24\times23\times22}{120}$ et simplifier par $24$ : $\dfrac{26\times25\times23\times22}{5}=\dfrac{328\,900}{5}=65\,780$.
+
+> **Conclusion.** On peut former $\boxed{65780}$ ensembles de $5$ lettres.`,
+    r`**Étape 1 — Fixer le plus grand numéro.**
+Pour que le plus grand numéro tiré soit $6$, il faut que la boule $6$ fasse partie du tirage et que les $2$ autres boules soient choisies parmi les boules $1$, $2$, $3$, $4$ et $5$.
+**Étape 2 — Dénombrer.**
+Le choix des $2$ autres boules se fait parmi $5$ boules : $\binom{5}{2}=10$ tirages.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A compte $\binom{7}{2}=21$ choix (on oublie d'exclure les boules $7$ et $8$) ; la proposition B est le nombre total de tirages $\binom{8}{3}=56$ ; la proposition D double le résultat. Seule la proposition C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $10$ ».`,
+    r`**Étape 1 — Compter les mots avec répétitions.**
+Avec $x$ lettres, un mot de $2$ lettres avec répétitions autorisées est une $2$-liste : $G(x)=x^2$.
+**Étape 2 — Compter les mots sans répétition.**
+Un mot de $2$ lettres distinctes est un arrangement de $2$ éléments parmi $x$ : $H(x)=x(x-1)$.
+**Étape 3 — Calculer la différence.**
+$G(x)-H(x)=x^2-x(x-1)=x^2-x^2+x=x$. On vérifie pour $x=3$ : $G(3)=9$ mots ($AA,AB,AC,BA,BB,BC,CA,CB,CC$) et $H(3)=6$ mots sans répétition, la différence $3$ correspond aux mots $AA$, $BB$ et $CC$.
+
+> **Conclusion.** On obtient $G(x)-H(x)=\boxed{x}$, soit [code]x[/code].`,
+  ],
+  "tle-combinatoire-pieges-s1": [
+    r`**Étape 1 — Vérifier que les lettres sont distinctes.**
+Le mot LOUP comporte $4$ lettres toutes différentes : chaque anagramme correspond à une permutation de ces $4$ lettres.
+**Étape 2 — Calculer.**
+Le nombre d'anagrammes est $4!=4\times3\times2\times1=24$.
+**Étape 3 — Contrôler.**
+Chaque anagramme est unique car aucune lettre n'est répétée : aucune division n'est nécessaire. On peut construire le mot lettre à lettre : $4$ choix pour la première, $3$ pour la deuxième, $2$ pour la troisième et $1$ pour la dernière, soit $4\times3\times2\times1=24$.
+
+> **Conclusion.** Le mot LOUP possède $\boxed{24}$ anagrammes.`,
+    r`**Étape 1 — Repérer la lettre répétée.**
+Le mot ANNE comporte $4$ lettres dont deux N identiques. En permutant les $4$ lettres, on obtient $4!=24$ listes, mais chaque anagramme est comptée deux fois, en échangeant les deux N.
+**Étape 2 — Diviser par le nombre de permutations des lettres identiques.**
+Le nombre d'anagrammes est $\dfrac{4!}{2!}=\dfrac{24}{2}=12$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $4!$ sans division ; la proposition C est $3!$ ; la proposition D est le nombre de lettres. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $12$ ».`,
+    r`**Étape 1 — Identifier les lettres répétées.**
+Le mot ELLE comporte $4$ lettres : deux E identiques et deux L identiques.
+**Étape 2 — Diviser par les permutations des lettres identiques.**
+En permutant les $4$ lettres, on obtient $4!=24$ listes. Chaque anagramme est comptée $2!$ fois pour les E et $2!$ fois pour les L, soit $2\times2=4$ fois.
+**Étape 3 — Calculer.**
+Le nombre d'anagrammes est $\dfrac{4!}{2!\times2!}=\dfrac{24}{4}=6$ : EELL, ELEL, ELLE, LEEL, LELE et LLEE. On vérifie qu'il y en a bien $6$.
+
+> **Conclusion.** Le mot ELLE possède $\boxed{6}$ anagrammes, donc la réponse est « 6 ».`,
+    r`**Étape 1 — Choisir les trois lettres.**
+Le nombre de façons de choisir $3$ lettres parmi $x$ est $\binom{x}{3}$.
+**Étape 2 — Ordonner les trois lettres.**
+Pour chaque choix, les $3$ lettres peuvent être ordonnées de $3!=6$ façons : $R(x)=3!\binom{x}{3}$.
+**Étape 3 — Simplifier et contrôler.**
+$R(x)=6\times\dfrac{x(x-1)(x-2)}{6}=x(x-1)(x-2)$. Pour $x=4$, on obtient $4\times3\times2=24$, ce qui correspond à $A_4^3=24$. Pour $x=3$, $R(3)=6$.
+
+> **Conclusion.** On obtient $R(x)=\boxed{x(x-1)(x-2)}$, soit [code]x*(x-1)*(x-2)[/code].`,
+    r`**Étape 1 — Repérer les lettres répétées.**
+Le mot BANANE comporte $6$ lettres : deux A identiques, deux N identiques, un B et un E.
+**Étape 2 — Diviser par les permutations des lettres identiques.**
+Les $6$ lettres donnent $6!=720$ permutations. Chaque anagramme est obtenue $2!$ fois en échangeant les A et $2!$ fois en échangeant les N, soit $2!\times2!=4$ fois.
+**Étape 3 — Calculer et écarter les distracteurs.**
+$\dfrac{6!}{2!\times2!}=\dfrac{720}{4}=180$, proposition C. La proposition A oublie la division, la proposition B divise par $2$ seulement, la proposition D divise par $8$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $180$ ».`,
+    r`**Étape 1 — Identifier les lettres répétées.**
+Le mot BALLE comporte $5$ lettres : deux L identiques, un B, un A et un E.
+**Étape 2 — Diviser par les permutations des lettres identiques.**
+Sans tenir compte des répétitions, il y a $5!=120$ permutations. Chaque anagramme est comptée $2!$ fois en échangeant les deux L.
+**Étape 3 — Calculer.**
+Le nombre d'anagrammes est $\dfrac{5!}{2!}=\dfrac{120}{2}=60$. On vérifie en listant la position des deux L parmi les $5$ places : $\binom{5}{2}=10$ choix, puis $3!=6$ ordres pour B, A et E, soit $10\times6=60$.
+
+> **Conclusion.** Le mot BALLE possède $\boxed{60}$ anagrammes.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : BANANE a $6$ lettres avec deux A et deux N, donc $\dfrac{6!}{2!\times2!}=\dfrac{720}{4}=180$ anagrammes : A est vraie. Pour B : un comité de $3$ personnes parmi $8$ se choisit de $\binom{8}{3}=56$ façons ; attribuer $3$ rôles distincts revient à ordonner ces $3$ personnes, $3!=6$ façons, soit $56\times6=336=A_8^3$ bureaux : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Diviser par $k!$ ne se justifie que si chaque objet a été compté exactement $k!$ fois. Avec des éléments identiques, le nombre de permutations distinctes n'est plus $k!$. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+C'est la formule des permutations avec répétitions : $k!$ permutations, divisées par les $m_1!m_2!\cdots$ échanges de lettres identiques. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Interpréter le produit.**
+$\binom{x}{2}$ compte les ensembles de $2$ éléments parmi $x$ ; les multiplier par $2=2!$ revient à ordonner chaque paire.
+**Étape 2 — Calculer.**
+$\binom{x}{2}\times2=\dfrac{x(x-1)}{2}\times2=x(x-1)$.
+**Étape 3 — Contrôler.**
+Pour $x=4$, on obtient $\binom{4}{2}\times2=6\times2=12$ et $x(x-1)=4\times3=12$. On retrouve $A_4^2=4\times3=12$ listes ordonnées de $2$ éléments distincts parmi $4$.
+
+> **Conclusion.** On obtient $\binom{x}{2}\times2=\boxed{x(x-1)}$, soit [code]x*(x-1)[/code].`,
+    r`**Étape 1 — Vérifier que les lettres sont distinctes.**
+Le mot MATHS comporte $5$ lettres toutes différentes.
+**Étape 2 — Calculer.**
+Chaque anagramme est une permutation des $5$ lettres : il y en a $5!=5\times4\times3\times2\times1=120$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est le nombre de lettres ; la proposition B est $4!$ ; la proposition C est $5\times4\times3=60$. Seule la proposition D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $120$ ».`,
+    r`**Étape 1 — Repérer la lettre répétée.**
+Le mot VOULOIR comporte $7$ lettres dont deux O identiques ; les autres lettres V, U, L, I, R sont distinctes.
+**Étape 2 — Diviser par les permutations des lettres identiques.**
+En permutant les $7$ lettres, on obtient $7!=5\,040$ listes. Chaque anagramme est comptée $2!$ fois à cause de l'échange des deux O.
+**Étape 3 — Calculer.**
+Le nombre d'anagrammes est $\dfrac{7!}{2!}=\dfrac{5\,040}{2}=2\,520$. On vérifie que ce nombre est bien la moitié de $7!$, ni plus ni moins.
+
+> **Conclusion.** Le mot VOULOIR possède $\boxed{2520}$ anagrammes.`,
+    r`**Étape 1 — Choisir le bureau ou les membres ?**
+L'ordre des rôles compte : un bureau est un triplet ordonné (président, trésorier, secrétaire) de $3$ personnes distinctes parmi $8$.
+**Étape 2 — Dénombrer par étapes.**
+Il y a $8$ choix pour le président, $7$ pour le trésorier et $6$ pour le secrétaire, soit $8\times7\times6=336$ bureaux.
+**Étape 3 — Contrôler par les combinaisons.**
+On peut aussi choisir le comité de $3$ membres ($\binom{8}{3}=56$ façons) puis répartir les $3$ rôles ($3!=6$ façons) : $56\times6=336$. Le nombre de bureaux est bien $6$ fois le nombre de comités.
+
+> **Conclusion.** L'association peut former $\boxed{336}$ bureaux, donc la réponse est « 336 ».`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : $\binom{8}{3}=\dfrac{8\times7\times6}{6}=56$ : A est vraie. Pour B : attribuer $3$ rôles distincts à $3$ personnes est une permutation de ces $3$ personnes : $3!=6$ répartitions, B est vraie. Pour C : $56\times6=336$ bureaux, ce qui correspond à $A_8^3=8\times7\times6=336$ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+Le mot BALLE a $5$ lettres dont deux L identiques : il a $\dfrac{5!}{2!}=60$ anagrammes, et non $5!=120$ qui compte deux fois chaque anagramme. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Compter les lettres de chaque sorte.**
+Le mot MISSISSIPPI comporte $11$ lettres : un M, quatre I, quatre S et deux P.
+**Étape 2 — Diviser par les permutations des lettres identiques.**
+Sur les $11!$ permutations, chaque anagramme est comptée $4!$ fois pour les I, $4!$ fois pour les S et $2!$ fois pour les P.
+**Étape 3 — Calculer et écarter les distracteurs.**
+$\dfrac{11!}{4!\,4!\,2!}=\dfrac{39\,916\,800}{24\times24\times2}=\dfrac{39\,916\,800}{1\,152}=34\,650$, proposition C. La proposition A oublie la division par $2!$ des P ; la proposition B est le double ; la proposition D ne divise pas. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $34\,650$ ».`,
+    r`**Étape 1 — Repérer les lettres identiques.**
+Le mot comporte $8$ lettres : trois A identiques et cinq lettres distinctes entre elles et différentes de A.
+**Étape 2 — Diviser par les permutations des lettres identiques.**
+Les $8$ lettres donnent $8!=40\,320$ permutations ; chaque anagramme est comptée $3!$ fois en permutant les trois A.
+**Étape 3 — Calculer.**
+Le nombre d'anagrammes est $\dfrac{8!}{3!}=\dfrac{40\,320}{6}=6\,720$. On peut contrôler en choisissant les $3$ positions des A parmi $8$ ($\binom{8}{3}=56$), puis en plaçant les $5$ autres lettres ($5!=120$), soit $56\times120=6\,720$.
+
+> **Conclusion.** Ce mot possède $\boxed{6720}$ anagrammes.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : BANANE a deux A et deux N, donc $\dfrac{6!}{2!\times2!}=\dfrac{720}{4}=180$ anagrammes : A est vraie. Pour B : MISSISSIPPI a $11$ lettres avec quatre I, quatre S et deux P, donc $\dfrac{11!}{4!\,4!\,2!}=\dfrac{39\,916\,800}{1\,152}=34\,650$ anagrammes : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Un mot de $8$ lettres avec trois lettres identiques et cinq lettres distinctes a $\dfrac{8!}{3!}=\dfrac{40\,320}{6}=6\,720$ anagrammes : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$A_8^3=8\times7\times6=336$, tandis que $56=\binom{8}{3}$ est le nombre de combinaisons. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Exprimer chaque terme.**
+$A_x^2=x(x-1)$ compte les listes ordonnées de $2$ éléments distincts parmi $x$, et $\binom{x}{2}=\dfrac{x(x-1)}{2}$ compte les paires non ordonnées.
+**Étape 2 — Calculer la différence.**
+$A_x^2-\binom{x}{2}=x(x-1)-\dfrac{x(x-1)}{2}=\dfrac{x(x-1)}{2}$.
+**Étape 3 — Interpréter et contrôler.**
+La différence entre les listes ordonnées et les paires est égale au nombre de paires, car $A_x^2=2\binom{x}{2}$. Pour $x=5$, $A_5^2=20$, $\binom{5}{2}=10$ et $20-10=10=\dfrac{5\times4}{2}$.
+
+> **Conclusion.** On obtient $A_x^2-\binom{x}{2}=\boxed{\dfrac{x(x-1)}{2}}$, soit [code]x*(x-1)/2[/code].`,
+    r`**Étape 1 — Compter les lettres de chaque sorte.**
+Le mot ABRACADABRA comporte $11$ lettres : cinq A, deux B, deux R, un C et un D.
+**Étape 2 — Diviser par les permutations des lettres identiques.**
+Chaque anagramme est comptée $5!$ fois pour les A, $2!$ fois pour les B et $2!$ fois pour les R.
+**Étape 3 — Calculer et écarter les distracteurs.**
+$\dfrac{11!}{5!\,2!\,2!}=\dfrac{39\,916\,800}{120\times2\times2}=\dfrac{39\,916\,800}{480}=83\,160$, proposition A. La proposition B est la moitié du résultat ; la proposition C oublie la division par $2!$ des R (elle vaut $166\,320$) ; la proposition D ne divise pas. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $83\,160$ ».`,
+    r`**Étape 1 — Compter les lettres identiques.**
+On a $9$ lettres au total : trois A identiques, deux B identiques et quatre lettres distinctes.
+**Étape 2 — Diviser par les permutations des lettres identiques.**
+Les $9!$ permutations comptent chaque mot $3!$ fois pour les A et $2!$ fois pour les B, soit $12$ fois.
+**Étape 3 — Calculer.**
+Le nombre de mots est $\dfrac{9!}{3!\,2!}=\dfrac{362\,880}{12}=30\,240$. On peut contrôler en choisissant les positions des A ($\binom{9}{3}=84$), puis celles des B ($\binom{6}{2}=15$), puis en plaçant les $4$ autres lettres ($4!=24$) : $84\times15\times24=30\,240$.
+
+> **Conclusion.** On peut former $\boxed{30240}$ mots de $9$ lettres.`,
+    r`**Étape 1 — Compter les chiffres répétés.**
+Les $7$ chiffres comportent trois $1$, deux $2$ et deux $3$.
+**Étape 2 — Diviser par les permutations des chiffres identiques.**
+Sur les $7!$ permutations, chaque nombre est compté $3!$ fois pour les $1$, $2!$ fois pour les $2$ et $2!$ fois pour les $3$.
+**Étape 3 — Calculer et écarter les distracteurs.**
+$\dfrac{7!}{3!\,2!\,2!}=\dfrac{5\,040}{6\times2\times2}=\dfrac{5\,040}{24}=210$, proposition B. La proposition A est $7!$ ; la proposition C est le double ; la proposition D est le tiers. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $210$ ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Une liste ordonnée de $4$ personnes distinctes parmi $x$ est un arrangement de $4$ éléments parmi $x$.
+**Étape 2 — Dénombrer par étapes.**
+Il y a $x$ choix pour le président, $x-1$ pour le vice-président, $x-2$ pour le trésorier et $x-3$ pour le secrétaire, soit $P(x)=x(x-1)(x-2)(x-3)$.
+**Étape 3 — Contrôler avec les combinaisons.**
+On peut aussi choisir le comité de $4$ personnes ($\binom{x}{4}$ façons) puis répartir les $4$ rôles ($4!=24$ façons) : $P(x)=24\binom{x}{4}=24\times\dfrac{x(x-1)(x-2)(x-3)}{24}=x(x-1)(x-2)(x-3)$. Pour $x=5$, $P(5)=5\times4\times3\times2=120$.
+
+> **Conclusion.** On obtient $P(x)=\boxed{x(x-1)(x-2)(x-3)}$, soit [code]x*(x-1)*(x-2)*(x-3)[/code].`,
+  ],
+  "tle-combinatoire-pieges-s2": [
+    r`**Étape 1 — Passer au complément.**
+Un comité de $3$ personnes contient au moins une fille s'il n'est pas composé uniquement de garçons.
+**Étape 2 — Calculer.**
+Nombre total de comités de $3$ parmi $9$ personnes : $\binom{9}{3}=84$. Comités uniquement masculins, choisis parmi les $4$ garçons : $\binom{4}{3}=4$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$84-4=80$, proposition B. La proposition A est le résultat du raisonnement fautif qui choisit une fille puis $2$ personnes parmi les $8$ restantes ($5\times28=140$) ; la proposition C est le total ; la proposition D compte les comités avec exactement une fille. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $80$ ».`,
+    r`**Étape 1 — Compter le complément.**
+Un comité de $3$ personnes parmi $9$ contient au moins une fille si et seulement s'il n'est pas formé uniquement de garçons.
+**Étape 2 — Calculer.**
+Nombre total de comités : $\binom{9}{3}=84$. Comités de $3$ garçons parmi $5$ : $\binom{5}{3}=10$.
+**Étape 3 — Soustraire et contrôler.**
+$84-10=74$. Vérification directe : une fille exactement donne $4\times\binom{5}{2}=4\times10=40$ comités, deux filles donnent $\binom{4}{2}\times5=6\times5=30$ comités, trois filles donnent $\binom{4}{3}=4$ comités, soit $40+30+4=74$.
+
+> **Conclusion.** On peut former $\boxed{74}$ comités contenant au moins une fille.`,
+    r`**Étape 1 — Identifier le modèle.**
+Un comité uniquement masculin de $3$ personnes est un ensemble de $3$ garçons choisis parmi les $4$ garçons du groupe : c'est une combinaison.
+**Étape 2 — Calculer.**
+$\binom{4}{3}=\dfrac{4\times3\times2}{6}=4$.
+**Étape 3 — Contrôler.**
+Les $4$ comités sont obtenus en écartant un garçon à chaque fois : il y en a bien $4$. C'est aussi le nombre de comités sans fille, qui sert de complément pour compter les comités contenant au moins une fille : $\binom{9}{3}-4=84-4=80$.
+
+> **Conclusion.** On peut former $\boxed{4}$ comités de garçons, donc la réponse est « 4 ».`,
+    r`**Étape 1 — Identifier le modèle.**
+Choisir un président puis un vice-président, c'est choisir une liste ordonnée de $2$ personnes distinctes parmi $x$ : un arrangement.
+**Étape 2 — Dénombrer.**
+Il y a $x$ choix pour le président et $x-1$ choix pour le vice-président, donc $D(x)=x(x-1)$.
+**Étape 3 — Contrôler.**
+Pour $x=5$, on obtient $5\times4=20$ bureaux. On peut aussi choisir la paire non ordonnée ($\binom{5}{2}=10$) puis attribuer les $2$ rôles ($2$ façons) : $10\times2=20$.
+
+> **Conclusion.** On obtient $D(x)=\boxed{x(x-1)}$, soit [code]x*(x-1)[/code].`,
+    r`**Étape 1 — Passer au complément.**
+Un comité de $3$ personnes parmi $11$ contient au moins une fille s'il n'est pas formé uniquement de garçons.
+**Étape 2 — Calculer.**
+Nombre total de comités : $\binom{11}{3}=\dfrac{11\times10\times9}{6}=165$. Comités de $3$ garçons parmi $5$ : $\binom{5}{3}=10$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$165-10=155$, proposition C. La proposition A est le total ; la proposition B est le nombre de comités sans fille ; la proposition D est le résultat du raisonnement fautif $6\times\binom{10}{2}=6\times45=270$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $155$ ».`,
+    r`**Étape 1 — Compter le complément.**
+Un comité de $4$ personnes parmi $10$ contient au moins une fille s'il n'est pas formé uniquement de garçons.
+**Étape 2 — Calculer.**
+Nombre total de comités : $\binom{10}{4}=210$. Il n'y a qu'un seul comité de $4$ garçons, puisque le groupe en compte exactement $4$ : $\binom{4}{4}=1$.
+**Étape 3 — Soustraire.**
+Le nombre cherché est $210-1=209$. On vérifie que ce nombre est bien inférieur au total $210$ et positif : la quasi-totalité des comités contient au moins une fille, car il n'y a que $4$ garçons.
+
+> **Conclusion.** On peut former $\boxed{209}$ comités contenant au moins une fille.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : le principe additif additionne les nombres de possibilités de cas disjoints, sinon les issues communes seraient comptées deux fois : A est vraie. Pour B : imposer d'abord la personne puis compléter le reste compte plusieurs fois le même comité, par exemple $5\times\binom{8}{2}=140$ au lieu de $80$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Un nombre de cas favorables est une partie du total : il ne peut jamais dépasser le nombre total d'objets à compter. Si c'est le cas, le procédé de comptage compte plusieurs fois certains objets. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Le contraire de « au moins une fille » est « aucune fille » : le complément se compte donc en choisissant uniquement des garçons. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Identifier le modèle.**
+Un comité de $3$ personnes parmi $x$ est un ensemble non ordonné de $3$ éléments distincts : c'est une combinaison.
+**Étape 2 — Écrire la formule.**
+$C(x)=\binom{x}{3}=\dfrac{x(x-1)(x-2)}{3!}=\dfrac{x(x-1)(x-2)}{6}$.
+**Étape 3 — Contrôler.**
+Pour $x=4$, $C(4)=\dfrac{4\times3\times2}{6}=4$ ; or un ensemble à $4$ éléments a bien $4$ parties de cardinal $3$. Pour $x=5$, $C(5)=\dfrac{5\times4\times3}{6}=10$.
+
+> **Conclusion.** On obtient $C(x)=\boxed{\dfrac{x(x-1)(x-2)}{6}}$, soit [code]x*(x-1)*(x-2)/6[/code].`,
+    r`**Étape 1 — Choisir la fille puis les garçons.**
+Un comité de $3$ avec exactement une fille se construit en choisissant la fille parmi $7$ ($7$ façons), puis $2$ garçons parmi $5$ ($\binom{5}{2}=10$ façons).
+**Étape 2 — Multiplier.**
+Le nombre de comités est $7\times\binom{5}{2}=7\times10=70$, proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $\binom{7}{2}$ ; la proposition B est le nombre de comités avec exactement deux filles ($\binom{7}{2}\times5=105$) ; la proposition C est $7\times5$. Seule la proposition D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $70$ ».`,
+    r`**Étape 1 — Passer au complément.**
+Un comité de $3$ parmi $12$ personnes contient au moins une fille s'il n'est pas formé uniquement de garçons.
+**Étape 2 — Calculer.**
+Nombre total de comités : $\binom{12}{3}=\dfrac{12\times11\times10}{6}=220$. Comités de $3$ garçons parmi $5$ : $\binom{5}{3}=10$.
+**Étape 3 — Soustraire et contrôler.**
+$220-10=210$. Vérification par les cas disjoints : exactement une fille donne $7\times\binom{5}{2}=70$, exactement deux filles donnent $\binom{7}{2}\times5=105$, exactement trois filles donnent $\binom{7}{3}=35$, et $70+105+35=210$.
+
+> **Conclusion.** On peut former $\boxed{210}$ comités contenant au moins une fille.`,
+    r`**Étape 1 — Choisir les deux filles.**
+Pour un comité de $3$ avec exactement deux filles, on choisit les $2$ filles parmi $7$ : $\binom{7}{2}=21$ façons.
+**Étape 2 — Choisir le garçon.**
+Le troisième membre est un garçon choisi parmi $5$ : $5$ façons.
+**Étape 3 — Multiplier.**
+Le nombre de comités est $\binom{7}{2}\times5=21\times5=105$. On peut vérifier que le total des comités contenant au moins une fille est $210$ et que $70+105+35=210$ avec les comités à une, deux et trois filles.
+
+> **Conclusion.** On peut former $\boxed{105}$ comités, donc la réponse est « 105 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\binom{9}{3}=84$, $\binom{4}{3}=4$ et $84-4=80$ : A est vraie. Pour B : le raisonnement donne $5\times\binom{8}{2}=5\times28=140$, or $140>84=\binom{9}{3}$ : c'est impossible, donc ce raisonnement compte des comités plusieurs fois. B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Choisir une fille ($5$ façons) et $2$ garçons parmi $4$ ($\binom{4}{2}=6$ façons) donne $5\times6=30$ comités avec exactement une fille : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Un comité de $3$ filles est compté $3$ fois par le raisonnement fautif : on peut choisir n'importe laquelle des $3$ filles comme « fille imposée ». D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Passer au complément.**
+Un comité de $4$ personnes contient au moins deux filles s'il ne contient ni zéro fille ni exactement une fille.
+**Étape 2 — Compter les cas écartés.**
+Nombre total de comités : $\binom{14}{4}=1\,001$. Comités sans fille (4 garçons parmi 6) : $\binom{6}{4}=15$. Comités avec exactement une fille : $\binom{8}{1}\binom{6}{3}=8\times20=160$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$1\,001-15-160=826$, proposition A. La proposition B est $1\,001-15$ (on oublie les comités à une fille) ; la proposition C est le nombre de comités à exactement une fille ; la proposition D est $826+15$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $826$ ».`,
+    r`**Étape 1 — Séparer en cas disjoints.**
+Une main de $4$ cartes contenant au moins deux rois contient exactement $2$, exactement $3$ ou exactement $4$ rois : ces trois cas sont disjoints.
+**Étape 2 — Dénombrer chaque cas.**
+Exactement $2$ rois : $\binom{4}{2}\binom{28}{2}=6\times378=2\,268$. Exactement $3$ rois : $\binom{4}{3}\binom{28}{1}=4\times28=112$. Exactement $4$ rois : $\binom{4}{4}=1$.
+**Étape 3 — Additionner.**
+Le nombre de mains est $2\,268+112+1=2\,381$. On peut contrôler que ce nombre est inférieur au total $\binom{32}{4}=35\,960$.
+
+> **Conclusion.** Il y a $\boxed{2381}$ mains contenant au moins deux rois.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : on a $\binom{14}{4}-\binom{6}{4}-\binom{8}{1}\binom{6}{3}=1\,001-15-160=826$ : A est vraie. Pour B : $\binom{4}{2}\binom{28}{2}+\binom{4}{3}\binom{28}{1}+1=2\,268+112+1=2\,381$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Les cas favorables forment une partie des objets comptés : leur nombre ne peut jamais dépasser le total. Si un comptage donne plus que le total, c'est qu'il compte des objets plusieurs fois. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Le contraire de « au moins deux » est « strictement moins de deux », c'est-à-dire « au plus un ». D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Compter toutes les parties.**
+Un ensemble à $x$ éléments possède $2^x$ parties.
+**Étape 2 — Retirer la partie vide.**
+La seule partie qui n'est pas non vide est l'ensemble vide : il y en a $1$. Le nombre de parties non vides est donc $S(x)=2^x-1$.
+**Étape 3 — Contrôler.**
+Pour $x=3$, les parties non vides sont les $7$ parties autres que $\varnothing$, et $2^3-1=7$. Pour $x=1$, il n'y a qu'une partie non vide, $\{a\}$, et $2^1-1=1$.
+
+> **Conclusion.** On obtient $S(x)=\boxed{2^x-1}$, soit [code]2^x-1[/code].`,
+    r`**Étape 1 — Passer au complément.**
+Un comité de $5$ personnes parmi $18$ ne convient pas s'il n'a aucune fille, s'il n'a qu'une fille, ou s'il n'a aucun garçon (il est alors formé de $5$ filles). Ces trois cas sont disjoints.
+**Étape 2 — Calculer les cas écartés.**
+Total : $\binom{18}{5}=8\,568$. Aucune fille : $\binom{8}{5}=56$. Une fille exactement : $\binom{10}{1}\binom{8}{4}=10\times70=700$. Aucun garçon : $\binom{10}{5}=252$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$8\,568-56-700-252=7\,560$, proposition C. La proposition A est le total ; la proposition B oublie les comités sans garçon ($8\,568-56-700=7\,812$) ; la proposition D est une valeur arbitraire. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $7\,560$ ».`,
+    r`**Étape 1 — Passer au complément.**
+Un comité de $4$ personnes parmi $11$ ne comprend pas à la fois au moins une fille et au moins un garçon s'il est entièrement masculin ou entièrement féminin.
+**Étape 2 — Compter les cas écartés.**
+Nombre total de comités : $\binom{11}{4}=330$. Comités de $4$ garçons : $\binom{5}{4}=5$. Comités de $4$ filles : $\binom{6}{4}=15$.
+**Étape 3 — Soustraire.**
+Les deux cas écartés sont disjoints, donc le nombre cherché est $330-5-15=310$. On vérifie qu'il est bien inférieur au total $330$ et positif.
+
+> **Conclusion.** On peut former $\boxed{310}$ comités comprenant au moins une fille et au moins un garçon.`,
+    r`**Étape 1 — Utiliser le principe d'inclusion-exclusion.**
+Notons $R$ l'ensemble des mains sans roi et $D$ l'ensemble des mains sans dame. Les mains cherchées sont celles qui ne sont ni dans $R$ ni dans $D$.
+**Étape 2 — Calculer chaque terme.**
+Total : $\binom{32}{5}=201\,376$. Mains sans roi : $\binom{28}{5}=98\,280$. Mains sans dame : $\binom{28}{5}=98\,280$. Mains sans roi ni dame : $\binom{24}{5}=42\,504$.
+**Étape 3 — Appliquer la formule et écarter les distracteurs.**
+$201\,376-98\,280-98\,280+42\,504=47\,320$, proposition A. La proposition B est le nombre de mains contenant au moins un roi sans condition sur les dames ; la proposition C est le résultat du calcul $201\,376-98\,280-98\,280$ où l'on a oublié de rajouter les mains sans roi ni dame ; la proposition D est le nombre total de mains. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $47\,320$ ».`,
+    r`**Étape 1 — Déterminer les éléments disponibles.**
+Une partie ne contenant pas l'élément fixé $a$ est une partie de l'ensemble privé de $a$, qui contient $x-1$ éléments : il y en a $2^{x-1}$.
+**Étape 2 — Retirer la partie vide.**
+Parmi ces $2^{x-1}$ parties, une seule est vide ; les parties non vides ne contenant pas $a$ sont donc au nombre de $2^{x-1}-1$.
+**Étape 3 — Contrôler.**
+Pour $x=3$, avec $E=\{a,b,c\}$, les parties non vides ne contenant pas $a$ sont $\{b\}$, $\{c\}$ et $\{b,c\}$, soit $3=2^{2}-1$. Pour $x=1$, il n'y en a aucune et $2^{0}-1=0$.
+
+> **Conclusion.** On obtient $N(x)=\boxed{2^{x-1}-1}$, soit [code]2^(x-1)-1[/code].`,
+  ],
+  "tle-combinatoire-pieges-s3": [
+    r`**Étape 1 — Traduire la condition.**
+Une partie possède au moins deux éléments si elle n'a ni zéro ni un élément. Le complément de « au moins deux » est donc « au plus un ».
+**Étape 2 — Compter le complément.**
+Un ensemble à $10$ éléments possède $2^{10}=1\,024$ parties. Celles qui ont zéro ou un élément sont au nombre de $\binom{10}{0}+\binom{10}{1}=1+10=11$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$1\,024-11=1\,013$, proposition C. La proposition A est le total, la proposition B le complément, la proposition D oublie la partie vide. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $1\,013$ ».`,
+    r`**Étape 1 — Compter le total.**
+Un ensemble à $8$ éléments possède $2^8=256$ parties.
+**Étape 2 — Compter les parties de cardinal au plus un.**
+Il y a la partie vide ($\binom{8}{0}=1$) et les parties réduites à un élément ($\binom{8}{1}=8$), soit $1+8=9$ parties.
+**Étape 3 — Soustraire.**
+Le nombre de parties possédant au moins deux éléments est $256-9=247$. On vérifie que ce nombre est bien compris entre $0$ et $256$.
+
+> **Conclusion.** Il y a $\boxed{247}$ parties possédant au moins deux éléments.`,
+    r`**Étape 1 — Traduire « au plus un ».**
+Une partie possède au plus un élément si elle est vide ou réduite à un seul élément.
+**Étape 2 — Additionner les cas disjoints.**
+Parties vides : $\binom{6}{0}=1$. Parties à un élément : $\binom{6}{1}=6$. Ces deux cas sont disjoints.
+**Étape 3 — Conclure.**
+Le nombre cherché est $1+6=7$. On peut vérifier que le complément, les parties possédant au moins deux éléments, vaut $2^6-7=64-7=57$.
+
+> **Conclusion.** Il y a $\boxed{7}$ parties possédant au plus un élément, donc la réponse est « 7 ».`,
+    r`**Étape 1 — Séparer selon le cardinal.**
+Une partie possédant au plus un élément est soit vide, soit réduite à un élément.
+**Étape 2 — Dénombrer chaque cas.**
+Il y a $\binom{x}{0}=1$ partie vide et $\binom{x}{1}=x$ parties à un élément.
+**Étape 3 — Additionner et contrôler.**
+$A(x)=1+x=x+1$. Pour $x=6$, on obtient $7$ parties (la partie vide et les $6$ singletons), ce qui correspond bien à $\binom{6}{0}+\binom{6}{1}=1+6=7$.
+
+> **Conclusion.** On obtient $A(x)=\boxed{x+1}$, soit [code]x+1[/code].`,
+    r`**Étape 1 — Passer au complément.**
+Une main de $5$ cartes contient au moins un as si elle n'est pas formée uniquement de cartes qui ne sont pas des as.
+**Étape 2 — Calculer les deux nombres.**
+Nombre total de mains de $5$ cartes parmi $52$ : $\binom{52}{5}=2\,598\,960$. Mains sans as, choisies parmi les $48$ autres cartes : $\binom{48}{5}=1\,712\,304$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$2\,598\,960-1\,712\,304=886\,656$, proposition B. La proposition A est le nombre de mains sans as ; la proposition C est le total ; la proposition D est le nombre de mains avec exactement un as ($4\times\binom{48}{4}=778\,320$). Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $886\,656$ ».`,
+    r`**Étape 1 — Compter le total.**
+Un ensemble à $9$ éléments possède $2^9=512$ parties.
+**Étape 2 — Compter les parties de cardinal au plus un.**
+Partie vide : $\binom{9}{0}=1$. Parties à un élément : $\binom{9}{1}=9$. Total : $10$.
+**Étape 3 — Soustraire.**
+Le nombre de parties possédant au moins deux éléments est $512-10=502$. On vérifie que ce nombre est bien inférieur à $512$.
+
+> **Conclusion.** Il y a $\boxed{502}$ parties possédant au moins deux éléments.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : « au moins deux » se traduit par $k\ge 2$, dont le contraire est $k\le 1$, soit « au plus un » : A est vraie. Pour B : la convention $\binom{n}{k}=0$ pour $k<0$ ou $k>n$ permet d'écrire les sommes sans exception : B est vraie. Pour C : $2^{10}=1\,024$ et $\binom{10}{0}+\binom{10}{1}=11$, donc $1\,024-11=1\,013$ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+Les multiples de $2$ et ceux de $3$ se recoupent : les multiples de $6$ sont comptés deux fois. Il y en a $\lfloor 100/6\rfloor=16$, donc le nombre cherché est $50+33-16=67\ne83$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Compter toutes les parties.**
+Un ensemble à $x$ éléments possède $2^x$ parties.
+**Étape 2 — Retirer les deux parties interdites.**
+La partie vide et l'ensemble tout entier sont les deux seules parties exclues : il y en a $2$.
+**Étape 3 — Conclure et contrôler.**
+$Q(x)=2^x-2$. Pour $x=3$, les parties ni vides ni égales à l'ensemble sont les $6$ parties de cardinal $1$ ou $2$, et $2^3-2=6$. Pour $x=1$, il n'y en a aucune et $2^1-2=0$.
+
+> **Conclusion.** On obtient $Q(x)=\boxed{2^x-2}$, soit [code]2^x-2[/code].`,
+    r`**Étape 1 — Passer au complément.**
+Une main de $5$ cartes contient au moins deux as si elle n'en contient ni zéro ni exactement un.
+**Étape 2 — Compter les cas écartés.**
+Total : $\binom{52}{5}=2\,598\,960$. Aucun as : $\binom{48}{5}=1\,712\,304$. Exactement un as : $\binom{4}{1}\binom{48}{4}=4\times194\,580=778\,320$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$2\,598\,960-1\,712\,304-778\,320=108\,336$, proposition D. La proposition A est le nombre de mains avec au moins un as ; la proposition B le nombre de mains avec exactement un as ; la proposition C est le nombre de mains avec exactement deux as ($\binom{4}{2}\binom{48}{3}=103\,776$). Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $108\,336$ ».`,
+    r`**Étape 1 — Séparer en cas disjoints.**
+Une main de $5$ cartes contient au plus un roi si elle contient exactement $0$ roi ou exactement $1$ roi.
+**Étape 2 — Dénombrer chaque cas.**
+Aucun roi : $\binom{28}{5}=98\,280$. Exactement un roi : $\binom{4}{1}\binom{28}{4}=4\times20\,475=81\,900$.
+**Étape 3 — Additionner.**
+Le nombre de mains est $98\,280+81\,900=180\,180$. On peut contrôler par le complément : les mains avec au moins deux rois sont au nombre de $\binom{4}{2}\binom{28}{3}+\binom{4}{3}\binom{28}{2}+\binom{4}{4}\binom{28}{1}=19\,656+1\,512+28=21\,196$, et $201\,376-21\,196=180\,180$.
+
+> **Conclusion.** Il y a $\boxed{180180}$ mains contenant au plus un roi.`,
+    r`**Étape 1 — Traduire la condition.**
+Une partie possède au moins $6$ éléments si elle a $6$ éléments ou $7$ éléments (le maximum possible).
+**Étape 2 — Dénombrer chaque cas.**
+Parties de cardinal $6$ : $\binom{7}{6}=7$ (on choisit l'élément écarté). Parties de cardinal $7$ : $\binom{7}{7}=1$ (l'ensemble tout entier).
+**Étape 3 — Additionner.**
+$7+1=8$. Par symétrie, ce sont aussi les parties possédant au plus un élément, dont le nombre est $1+7=8$.
+
+> **Conclusion.** Il y a $\boxed{8}$ parties possédant au moins $6$ éléments, donc la réponse est « 8 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $2^{10}=1\,024$, $\binom{10}{0}+\binom{10}{1}=1+10=11$ et $1\,024-11=1\,013$ : A est vraie. Pour B : $\binom{52}{5}=2\,598\,960$, $\binom{48}{5}=1\,712\,304$ et la différence vaut $886\,656$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Le contraire de « au moins deux » est « strictement moins de deux », c'est-à-dire « au plus un », et non « au moins un ». C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Les multiples de $2$ sont $50$, ceux de $3$ sont $33$ ; les multiples de $6$, au nombre de $16$, sont comptés deux fois : $50+33-16=67$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Traduire la condition par un complément.**
+Notons $R$ les mains sans roi et $C$ les mains sans cœur. Une main contient au moins un roi et au moins un cœur si elle n'appartient ni à $R$ ni à $C$.
+**Étape 2 — Calculer chaque terme.**
+Total : $\binom{52}{5}=2\,598\,960$. Mains sans roi : $\binom{48}{5}=1\,712\,304$. Mains sans cœur : $\binom{39}{5}=575\,757$. Mains sans roi ni cœur : il reste $52-13-4+1=36$ cartes (le roi de cœur est compté une seule fois), soit $\binom{36}{5}=376\,992$.
+**Étape 3 — Appliquer la formule et écarter les distracteurs.**
+$2\,598\,960-1\,712\,304-575\,757+376\,992=687\,891$, proposition B. La proposition A est le nombre de mains avec au moins un roi ; la proposition C le nombre de mains sans cœur ; la proposition D est une valeur intermédiaire ($886\,656-575\,757$). Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $687\,891$ ».`,
+    r`**Étape 1 — Passer au complément.**
+Une main de $5$ cartes contient au plus deux rois si elle n'en contient ni trois ni quatre.
+**Étape 2 — Compter les cas écartés.**
+Total : $\binom{32}{5}=201\,376$. Exactement trois rois : $\binom{4}{3}\binom{28}{2}=4\times378=1\,512$. Exactement quatre rois : $\binom{4}{4}\binom{28}{1}=28$.
+**Étape 3 — Soustraire et contrôler.**
+$201\,376-1\,512-28=199\,836$. Vérification directe : $0$ roi donne $\binom{28}{5}=98\,280$, $1$ roi donne $4\times\binom{28}{4}=81\,900$, $2$ rois donnent $6\times\binom{28}{3}=19\,656$, et la somme $98\,280+81\,900+19\,656=199\,836$.
+
+> **Conclusion.** Il y a $\boxed{199836}$ mains contenant au plus deux rois.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : par symétrie, $\binom{12}{10}+\binom{12}{11}+\binom{12}{12}=\binom{12}{2}+\binom{12}{1}+\binom{12}{0}=66+12+1=79$ : A est vraie. Pour B : $\binom{32}{5}=201\,376$ et les mains avec au moins trois rois sont au nombre de $1\,512+28=1\,540$, donc $201\,376-1\,540=199\,836$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$2^{10}-10=1\,024-10=1\,014$, mais il faut aussi retirer la partie vide : $1\,024-1-10=1\,013$. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Par inclusion-exclusion, le nombre de mains contenant au moins un roi et au moins un cœur vaut $2\,598\,960-1\,712\,304-575\,757+376\,992=687\,891$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Additionner les trois cardinaux possibles.**
+Une partie possédant au plus deux éléments est vide, ou a $1$ élément, ou a $2$ éléments : $H(x)=\binom{x}{0}+\binom{x}{1}+\binom{x}{2}$.
+**Étape 2 — Calculer.**
+$H(x)=1+x+\dfrac{x(x-1)}{2}=\dfrac{2+2x+x^2-x}{2}=\dfrac{x^2+x+2}{2}=\dfrac{x^2}{2}+\dfrac{x}{2}+1$.
+**Étape 3 — Contrôler.**
+Pour $x=4$, on obtient $H(4)=1+4+6=11$ et $\dfrac{16}{2}+\dfrac{4}{2}+1=8+2+1=11$. Pour $x=2$, $H(2)=1+2+1=4$ et $2+1+1=4$.
+
+> **Conclusion.** On obtient $H(x)=\boxed{\dfrac{x^2}{2}+\dfrac{x}{2}+1}$, soit [code]x^2/2+x/2+1[/code].`,
+    r`**Étape 1 — Passer au complément.**
+Les parties interdites sont celles qui ont $0$, $1$ ou $2$ éléments, et celles qui ont $8$, $9$ ou $10$ éléments. Par symétrie, ces deux familles ont le même nombre d'éléments.
+**Étape 2 — Calculer les cas écartés.**
+Total : $2^{10}=1\,024$. Parties de cardinal $0$, $1$ ou $2$ : $\binom{10}{0}+\binom{10}{1}+\binom{10}{2}=1+10+45=56$. De même, il y a $56$ parties de cardinal $8$, $9$ ou $10$.
+**Étape 3 — Soustraire et écarter les distracteurs.**
+$1\,024-56-56=912$, proposition A. La proposition B est le total ; la proposition C oublie de retirer les grandes parties ($1\,024-56=968$) ; la proposition D est le nombre de parties possédant au moins deux éléments. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $912$ ».`,
+    r`**Étape 1 — Se restreindre aux cartes qui ne sont pas des dames.**
+Une main sans dame est une main de $5$ cartes choisie parmi les $28$ cartes qui ne sont pas des dames (les $4$ rois et les $24$ autres cartes).
+**Étape 2 — Retirer les mains sans roi.**
+Parmi ces $28$ cartes, les mains contenant au moins un roi sont celles qui ne sont pas choisies uniquement parmi les $24$ cartes sans roi : il y en a $\binom{28}{5}-\binom{24}{5}$.
+**Étape 3 — Calculer.**
+$\binom{28}{5}=98\,280$ et $\binom{24}{5}=42\,504$, donc le nombre cherché est $98\,280-42\,504=55\,776$. On vérifie que ce nombre est inférieur au total de mains sans dame, $98\,280$.
+
+> **Conclusion.** Il y a $\boxed{55776}$ mains contenant au moins un roi et aucune dame.`,
+    r`**Étape 1 — Utiliser l'inclusion-exclusion sur trois ensembles.**
+Notons $R$, $D$, $V$ les ensembles de mains ne contenant respectivement aucun roi, aucune dame, aucun valet. Les mains cherchées sont hors de $R\cup D\cup V$.
+**Étape 2 — Calculer les intersections.**
+Total : $\binom{32}{5}=201\,376$. Sans roi (ou sans dame, ou sans valet) : $\binom{28}{5}=98\,280$. Sans roi ni dame (ou toute autre paire) : il reste $24$ cartes, soit $\binom{24}{5}=42\,504$. Sans roi, ni dame, ni valet : il reste $20$ cartes, soit $\binom{20}{5}=15\,504$.
+**Étape 3 — Appliquer la formule.**
+$201\,376-3\times98\,280+3\times42\,504-15\,504=201\,376-294\,840+127\,512-15\,504=18\,544$, proposition C. La proposition B est le nombre de mains avec au moins un roi et au moins une dame (sans condition sur les valets), la proposition D les mains sans les trois figures. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $18\,544$ ».`,
+    r`**Étape 1 — Passer au complément.**
+Une partie possède au moins deux éléments si elle n'est ni vide, ni réduite à un seul élément.
+**Étape 2 — Compter les parties écartées.**
+Un ensemble à $x$ éléments possède $2^x$ parties. Les parties de cardinal $0$ ou $1$ sont au nombre de $\binom{x}{0}+\binom{x}{1}=1+x$.
+**Étape 3 — Soustraire et contrôler.**
+$F(x)=2^x-(1+x)=2^x-1-x$. Pour $x=1$, $F(1)=2-1-1=0$ : aucune partie d'un singleton n'a au moins deux éléments. Pour $x=3$, $F(3)=8-1-3=4$ : les $3$ paires et l'ensemble. Pour $x=4$, $F(4)=16-1-4=11$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{2^x-1-x}$, soit [code]2^x-1-x[/code].`,
   ],
   "tle-probabilites-p10-s0": [
     r`**Étape 1 — Traduire une application par une liste.**
