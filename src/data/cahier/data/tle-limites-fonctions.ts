@@ -532,6 +532,28 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Racine carrée et terme dominant`, prompt: r`Calculer $\lim_{x\to+\infty}\left(\sqrt{9x^2+6x+2}-3x\right)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
     { title: r`Synthèse : racine carrée et quotient`, prompt: r`La limite en $-\infty$ de $\frac{\sqrt{4x^2+x+1}}{x-2}$ est :`, type: "qcm", options: [r`$2$`, r`$0$`, r`$-1$`, r`$-2$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
   ],
+  "tle-limites-fonctions-methodes-s1": [
+    { title: r`Limite en 1 d'un quotient de polynômes`, prompt: r`Calculer la limite $\lim_{x\to1}\dfrac{x^2-1}{x-1}$.`, type: "qcm", options: [r`$0$`, r`$1$`, r`$2$`, r`$+\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Limite en 3 du quotient x carré moins 9 sur x moins 3`, prompt: r`Calculer $\lim_{x\to3}\dfrac{x^2-9}{x-3}$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 1 },
+    { title: r`Limite en 5 du quotient x carré moins 25 sur x moins 5`, prompt: r`Calculer $\lim_{x\to5}\dfrac{x^2-25}{x-5}$ et donner la réponse sous forme d'un nombre entier.`, type: "short", answer: { type: "short", accepted: ["10"] }, difficulty: 1 },
+    { title: r`Simplification d'un carré parfait`, prompt: r`Pour $x\ne2$, simplifier l'expression $\dfrac{x^2-4x+4}{x-2}$.`, type: "expression", answer: { type: "expression", expected: "x-2", variable: "x" }, difficulty: 1 },
+    { title: r`Forme indéterminée avec deux fractions`, prompt: r`Calculer $\lim_{x\to3}\left(\dfrac{1}{x-3}-\dfrac{6}{x^2-9}\right)$.`, type: "qcm", options: [r`$0$`, r`$\dfrac16$`, r`$\dfrac13$`, r`$+\infty$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Taux d'accroissement d'un cube`, prompt: r`Calculer $\lim_{x\to0}\dfrac{(2+x)^3-8}{x}$.`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 2 },
+    { title: r`Limites égales à 3`, prompt: r`Parmi les limites suivantes, lesquelles sont égales à $3$ ?`, type: "multi", options: [r`$\lim_{x\to1}\dfrac{x^2+2x}{x}$`, r`$\lim_{x\to0}\dfrac{x^2+3x}{x}$`, r`$\lim_{x\to2}\dfrac{x^3-8}{x-2}$`, r`$\lim_{x\to9}\sqrt{x}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Simplification d'une différence de carrés`, prompt: r`Pour $x\ne\dfrac12$, simplifier l'expression $\dfrac{4x^2-1}{2x-1}$.`, type: "expression", answer: { type: "expression", expected: "2*x+1", variable: "x" }, difficulty: 2 },
+    { title: r`Limite d'une racine carrée par la quantité conjuguée`, prompt: r`Calculer $\lim_{x\to0}\dfrac{\sqrt{x+16}-4}{x}$.`, type: "numeric", answer: { type: "numeric", value: 0.125 }, difficulty: 3 },
+    { title: r`Limite en 1 du quotient racine de x moins 1 sur x moins 1`, prompt: r`Calculer $\lim_{x\to1}\dfrac{\sqrt{x}-1}{x-1}$.`, type: "qcm", options: [r`$\dfrac12$`, r`$0$`, r`$1$`, r`$+\infty$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Limites égales à un demi`, prompt: r`Parmi les limites suivantes, lesquelles sont égales à $\dfrac12$ ?`, type: "multi", options: [r`$\lim_{x\to0}\dfrac{\sqrt{9+3x}-3}{x}$`, r`$\lim_{x\to2}\left(\dfrac{1}{x-2}-\dfrac{2}{x^2-2x}\right)$`, r`$\lim_{x\to0}\dfrac{\sqrt{1+4x}-1}{x}$`, r`$\lim_{x\to4}\dfrac{\sqrt{x}-2}{x-4}$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Simplification d'une somme de cubes`, prompt: r`Pour $x\ne-1$, simplifier l'expression $\dfrac{x^3+1}{x+1}$.`, type: "expression", answer: { type: "expression", expected: "x^2-x+1", variable: "x" }, difficulty: 3 },
+    { title: r`Limite en 1 d'un quotient avec un cube`, prompt: r`Calculer $\lim_{x\to1}\dfrac{x^2+x-2}{x^3-1}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Double factorisation en 1`, prompt: r`Calculer $\lim_{x\to1}\dfrac{x^2-3x+2}{x^2-4x+3}$.`, type: "qcm", options: [r`$0$`, r`$\dfrac23$`, r`$\dfrac12$`, r`$1$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Étude d'une fonction rationnelle prolongée par une limite`, prompt: r`Soit $f$ la fonction définie sur $\mathbb{R}\setminus\{3\}$ par $f(x)=\dfrac{x^2-2x-3}{x-3}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout réel $x\ne3$, $f(x)=x+1$.`, r`$\lim_{x\to3}f(x)=4$.`, r`$f(3)=4$.`, r`$\lim_{x\to3}\dfrac{f(x)-4}{x-3}=1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Quantité conjuguée avec x carré`, prompt: r`Calculer $\lim_{x\to0}\dfrac{\sqrt{x^2+9}-3}{x^2}$.`, type: "qcm", options: [r`$0$`, r`$\dfrac16$`, r`$\dfrac13$`, r`$3$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Différence de deux racines carrées`, prompt: r`Calculer $\lim_{x\to0}\dfrac{\sqrt{4+x}-\sqrt{4-x}}{x}$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 5 },
+    { title: r`Taux d'accroissement d'une puissance cinq`, prompt: r`Calculer $\lim_{h\to0}\dfrac{(2+h)^5-32}{h}$ et donner la réponse sous forme d'un nombre entier.`, type: "short", answer: { type: "short", accepted: ["80"] }, difficulty: 5 },
+    { title: r`Quantité conjuguée avec un coefficient`, prompt: r`Calculer $\lim_{x\to4}\dfrac{\sqrt{2x+1}-3}{x-4}$.`, type: "qcm", options: [r`$0$`, r`$\dfrac23$`, r`$\dfrac16$`, r`$\dfrac13$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Paramètre rendant la limite finie`, prompt: r`Soit $a$ un réel et $f_a$ la fonction définie sur $\mathbb{R}\setminus\{1\}$ par $f_a(x)=\dfrac{x^2+ax-3}{x-1}$. Déterminer l'unique réel $a$ pour lequel la limite de $f_a$ en $1$ est finie, puis donner la valeur de cette limite.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
+  ],
   "tle-limites-fonctions-methodes-s2": [
     { title: r`Limite d'un quotient logarithme puissance`, prompt: r`Déterminer $\lim_{x\to+\infty} \dfrac{\ln x}{x^4}$.`, type: "qcm", options: [r`$+\infty$`, r`$0$`, r`$1$`, r`$4$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Limite d'une composée avec le logarithme`, prompt: r`Déterminer $\lim_{x\to+\infty} \ln\left(1+\dfrac{1}{x}\right)$.`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
@@ -5503,6 +5525,190 @@ $$\frac{\sqrt{4x^2+x+1}}{x-2}=\frac{-x\sqrt{4+\frac{1}{x}+\frac{1}{x^2}}}{x\left
 En $-\infty$, $\frac{1}{x}\to0$, $\frac{1}{x^2}\to0$ et $\frac{2}{x}\to0$, donc la limite vaut $-\frac{\sqrt{4}}{1}=-2$.
 
 > **Conclusion.** La bonne réponse est la proposition D : « $-2$ ».`,
+  ],
+  "tle-limites-fonctions-methodes-s1": [
+    r`**Étape 1 — Identifier la forme indéterminée.**
+En remplaçant $x$ par $1$, le numérateur vaut $1^2-1=0$ et le dénominateur vaut $1-1=0$ : on obtient la forme indéterminée $\dfrac00$, qui ne permet pas de conclure directement.
+**Étape 2 — Factoriser et simplifier.**
+Pour $x\ne1$, $x^2-1=(x-1)(x+1)$, donc $\dfrac{x^2-1}{x-1}=\dfrac{(x-1)(x+1)}{x-1}=x+1$.
+**Étape 3 — Calculer la limite et écarter les distracteurs.**
+$\lim_{x\to1}(x+1)=2$. La proposition A confond la forme $\dfrac00$ avec $0$, la proposition B oublie le terme constant, la proposition D suppose à tort que diviser par un nombre tendant vers $0$ donne toujours $+\infty$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2$ ».`,
+    r`**Étape 1 — Constater l'indétermination.**
+Pour $x=3$, le numérateur $x^2-9$ et le dénominateur $x-3$ s'annulent tous les deux : la substitution donne la forme indéterminée $\dfrac00$.
+**Étape 2 — Factoriser le numérateur.**
+$x^2-9$ est une différence de deux carrés : $x^2-9=(x-3)(x+3)$.
+**Étape 3 — Simplifier puis passer à la limite.**
+Pour tout $x\ne3$, $\dfrac{x^2-9}{x-3}=\dfrac{(x-3)(x+3)}{x-3}=x+3$. Donc $\lim_{x\to3}\dfrac{x^2-9}{x-3}=\lim_{x\to3}(x+3)=6$.
+**Étape 4 — Vérifier.**
+En $x=3{,}01$, le quotient vaut $\dfrac{3{,}01^2-9}{0{,}01}=6{,}01$, valeur proche de $6$ : le résultat est cohérent.
+
+> **Conclusion.** On obtient $\lim_{x\to3}\dfrac{x^2-9}{x-3}=\boxed{6}$.`,
+    r`**Étape 1 — Reconnaître la forme indéterminée.**
+En $x=5$, le numérateur $5^2-25=0$ et le dénominateur $5-5=0$ : la forme est $\dfrac00$.
+**Étape 2 — Factoriser la différence de carrés.**
+$x^2-25=(x-5)(x+5)$.
+**Étape 3 — Simplifier et calculer la limite.**
+Pour $x\ne5$, $\dfrac{x^2-25}{x-5}=\dfrac{(x-5)(x+5)}{x-5}=x+5$. Ainsi $\lim_{x\to5}\dfrac{x^2-25}{x-5}=5+5=10$.
+**Étape 4 — Vérifier sur un exemple.**
+Pour $x=5{,}1$, le quotient vaut $\dfrac{26{,}01-25}{0{,}1}=10{,}1$, proche de $10$, ce qui confirme la limite.
+
+> **Conclusion.** La limite cherchée vaut $\boxed{10}$, soit la réponse « 10 ».`,
+    r`**Étape 1 — Reconnaître un carré parfait.**
+$x^2-4x+4=(x-2)^2$, car $(x-2)^2=x^2-4x+4$.
+**Étape 2 — Simplifier la fraction.**
+Pour $x\ne2$, $x-2\ne0$ et $\dfrac{(x-2)^2}{x-2}=x-2$.
+**Étape 3 — Interpréter.**
+La fonction $x\mapsto\dfrac{x^2-4x+4}{x-2}$ coïncide avec la fonction affine $x\mapsto x-2$ sur $\mathbb{R}\setminus\{2\}$. Sa limite en $2$ vaut d'ailleurs $0$, valeur que l'on obtient en remplaçant $x$ par $2$ dans l'expression simplifiée.
+
+> **Conclusion.** Pour $x\ne2$, l'expression simplifiée est $\boxed{x-2}$.`,
+    r`**Étape 1 — Mettre les deux fractions au même dénominateur.**
+Le dénominateur commun est $x^2-9=(x-3)(x+3)$. Pour $x\ne3$ et $x\ne-3$,
+$$\dfrac{1}{x-3}-\dfrac{6}{x^2-9}=\dfrac{x+3}{(x-3)(x+3)}-\dfrac{6}{(x-3)(x+3)}=\dfrac{x-3}{(x-3)(x+3)}.$$
+**Étape 2 — Simplifier et calculer la limite.**
+Le numérateur $x-3$ est nul en $3$, donc pour $x\ne3$ l'expression vaut $\dfrac{1}{x+3}$, qui tend vers $\dfrac{1}{6}$ quand $x\to3$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A correspond à la forme $\dfrac00$ non levée, la proposition C à une erreur de simplification, la proposition D à l'idée fausse que la limite serait infinie alors que la quantité se simplifie.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac16$ ».`,
+    r`**Étape 1 — Développer le cube.**
+$(2+x)^3=2^3+3\times2^2\times x+3\times2\times x^2+x^3=8+12x+6x^2+x^3$.
+**Étape 2 — Simplifier le quotient.**
+Pour $x\ne0$, $\dfrac{(2+x)^3-8}{x}=\dfrac{12x+6x^2+x^3}{x}=12+6x+x^2$.
+**Étape 3 — Calculer la limite.**
+Quand $x\to0$, $6x\to0$ et $x^2\to0$, donc la limite vaut $12$.
+**Étape 4 — Interpréter.**
+Cette limite est le taux d'accroissement de $t\mapsto t^3$ en $2$ : on retrouve $3\times2^2=12$.
+
+> **Conclusion.** On obtient $\lim_{x\to0}\dfrac{(2+x)^3-8}{x}=\boxed{12}$.`,
+    r`**Étape 1 — Calculer les limites des propositions A et B.**
+En $x=1$, le dénominateur $x$ ne s'annule pas : $\lim_{x\to1}\dfrac{x^2+2x}{x}=\dfrac{1+2}{1}=3$, la proposition A est vraie. Pour $x\ne0$, $\dfrac{x^2+3x}{x}=x+3$, donc la limite en $0$ vaut $3$ : la proposition B est vraie.
+**Étape 2 — Calculer les limites des propositions C et D.**
+Pour $x\ne2$, $\dfrac{x^3-8}{x-2}=x^2+2x+4$, donc la limite en $2$ vaut $4+4+4=12\ne3$ : la proposition C est fausse. Enfin la fonction racine carrée est continue en $9$, donc $\lim_{x\to9}\sqrt x=\sqrt9=3$ : la proposition D est vraie.
+**Étape 3 — Conclure.**
+Seules les propositions A, B et D donnent $3$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Reconnaître une différence de carrés.**
+$4x^2-1=(2x)^2-1^2=(2x-1)(2x+1)$.
+**Étape 2 — Simplifier la fraction.**
+Pour $x\ne\dfrac12$, $2x-1\ne0$ et $\dfrac{4x^2-1}{2x-1}=\dfrac{(2x-1)(2x+1)}{2x-1}=2x+1$.
+**Étape 3 — Contrôler.**
+En développant $(2x-1)(2x+1)$, on retrouve bien $4x^2-1$. De plus, la limite de la fraction en $\dfrac12$ vaut $2\times\dfrac12+1=2$, ce qui est cohérent avec l'expression simplifiée.
+
+> **Conclusion.** Pour $x\ne\dfrac12$, l'expression simplifiée est $\boxed{2x+1}$.`,
+    r`**Étape 1 — Reconnaître la forme indéterminée.**
+En $x=0$, $\sqrt{16}-4=0$ et le dénominateur vaut $0$ : la forme est $\dfrac00$.
+**Étape 2 — Multiplier par l'expression conjuguée.**
+Pour $x\ne0$ et $x\ge-16$,
+$$\dfrac{\sqrt{x+16}-4}{x}=\dfrac{(\sqrt{x+16}-4)(\sqrt{x+16}+4)}{x(\sqrt{x+16}+4)}=\dfrac{x}{x(\sqrt{x+16}+4)}=\dfrac{1}{\sqrt{x+16}+4}.$$
+**Étape 3 — Calculer la limite.**
+Quand $x\to0$, le dénominateur tend vers $\sqrt{16}+4=8$, donc la limite vaut $\dfrac18=0{,}125$.
+**Étape 4 — Vérifier.**
+Cette limite est aussi le nombre dérivé de $t\mapsto\sqrt t$ en $16$ : $\dfrac{1}{2\sqrt{16}}=\dfrac18$.
+
+> **Conclusion.** On obtient $\lim_{x\to0}\dfrac{\sqrt{x+16}-4}{x}=\boxed{0.125}$.`,
+    r`**Étape 1 — Reconnaître l'indétermination.**
+En $x=1$, $\sqrt1-1=0$ et $x-1=0$ : la forme est $\dfrac00$.
+**Étape 2 — Utiliser l'expression conjuguée.**
+Pour $x>0$ et $x\ne1$,
+$$\dfrac{\sqrt x-1}{x-1}=\dfrac{(\sqrt x-1)(\sqrt x+1)}{(x-1)(\sqrt x+1)}=\dfrac{x-1}{(x-1)(\sqrt x+1)}=\dfrac{1}{\sqrt x+1}.$$
+**Étape 3 — Calculer la limite et écarter les distracteurs.**
+Quand $x\to1$, $\sqrt x+1\to2$, donc la limite vaut $\dfrac12$. La proposition B correspond à la forme $\dfrac00$ non levée, la proposition C à l'oubli du $1$ au dénominateur, la proposition D à une division par zéro supposée.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac12$ ».`,
+    r`**Étape 1 — Calculer la limite de la proposition A.**
+En multipliant par la quantité conjuguée $\sqrt{9+3x}+3$,
+$$\dfrac{\sqrt{9+3x}-3}{x}=\dfrac{3x}{x(\sqrt{9+3x}+3)}=\dfrac{3}{\sqrt{9+3x}+3}\to\dfrac{3}{6}=\dfrac12.$$
+La proposition A est vraie.
+**Étape 2 — Calculer la limite de la proposition B.**
+Pour $x\ne2$, $\dfrac{1}{x-2}-\dfrac{2}{x(x-2)}=\dfrac{x-2}{x(x-2)}=\dfrac1x$, qui tend vers $\dfrac12$ en $2$ : la proposition B est vraie.
+**Étape 3 — Éliminer les propositions C et D.**
+La même méthode qu'à l'étape 1 donne $\lim_{x\to0}\dfrac{\sqrt{1+4x}-1}{x}=\dfrac{4}{2}=2$, donc C est fausse ; et $\lim_{x\to4}\dfrac{\sqrt x-2}{x-4}=\dfrac{1}{\sqrt4+2}=\dfrac14\ne\dfrac12$, donc D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Factoriser la somme de cubes.**
+Pour tout réel $x$, $x^3+1=x^3+1^3=(x+1)(x^2-x+1)$.
+**Étape 2 — Simplifier la fraction.**
+Pour $x\ne-1$, $x+1\ne0$ et $\dfrac{x^3+1}{x+1}=\dfrac{(x+1)(x^2-x+1)}{x+1}=x^2-x+1$.
+**Étape 3 — Contrôler.**
+En développant $(x+1)(x^2-x+1)=x^3-x^2+x+x^2-x+1=x^3+1$, on retrouve le numérateur. L'expression simplifiée est un trinôme du second degré de discriminant $(-1)^2-4=-3<0$, donc toujours strictement positif, ce qui est cohérent avec le signe de $\dfrac{x^3+1}{x+1}$.
+
+> **Conclusion.** Pour $x\ne-1$, l'expression simplifiée est $\boxed{x^2-x+1}$.`,
+    r`**Étape 1 — Factoriser le numérateur.**
+Le trinôme $x^2+x-2$ a pour racines $1$ et $-2$ : $x^2+x-2=(x-1)(x+2)$.
+**Étape 2 — Factoriser le dénominateur.**
+$x^3-1=(x-1)(x^2+x+1)$.
+**Étape 3 — Simplifier et lever l'indétermination.**
+Pour $x\ne1$, $\dfrac{x^2+x-2}{x^3-1}=\dfrac{(x-1)(x+2)}{(x-1)(x^2+x+1)}=\dfrac{x+2}{x^2+x+1}$. Quand $x\to1$, ce quotient tend vers $\dfrac{1+2}{1+1+1}=\dfrac33=1$.
+**Étape 4 — Vérifier.**
+En $x=1{,}01$, le quotient simplifié vaut environ $\dfrac{3{,}01}{3{,}0301}\approx0{,}993$, proche de $1$.
+
+> **Conclusion.** On obtient $\lim_{x\to1}\dfrac{x^2+x-2}{x^3-1}=\boxed{1}$.`,
+    r`**Étape 1 — Factoriser le numérateur.**
+$x^2-3x+2=(x-1)(x-2)$ : en effet $(x-1)(x-2)=x^2-3x+2$.
+**Étape 2 — Factoriser le dénominateur.**
+$x^2-4x+3=(x-1)(x-3)$.
+**Étape 3 — Simplifier et calculer la limite.**
+Pour $x\ne1$, $\dfrac{x^2-3x+2}{x^2-4x+3}=\dfrac{(x-1)(x-2)}{(x-1)(x-3)}=\dfrac{x-2}{x-3}$. Quand $x\to1$, on obtient $\dfrac{1-2}{1-3}=\dfrac{-1}{-2}=\dfrac12$.
+**Étape 4 — Écarter les distracteurs.**
+La proposition A est la valeur de la forme $\dfrac00$ non levée, la proposition B oublie un signe, la proposition D confond avec la limite du seul numérateur simplifié.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac12$ ».`,
+    r`**Étape 1 — Simplifier $f(x)$ et calculer la limite.**
+$f(x)=\dfrac{(x-3)(x+1)}{x-3}=x+1$ pour $x\ne3$ : la proposition A est vraie. La limite en $3$ vaut donc $3+1=4$ : la proposition B est vraie. En revanche $f$ n'est pas définie en $3$, donc $f(3)$ n'existe pas et la proposition C est fausse.
+**Étape 2 — Étudier le taux d'accroissement en 3.**
+Pour $x\ne3$, $\dfrac{f(x)-4}{x-3}=\dfrac{(x+1)-4}{x-3}=\dfrac{x-3}{x-3}=1$, donc la limite en $3$ vaut $1$ : la proposition D est vraie.
+**Étape 3 — Conclure.**
+Seules les propositions A, B et D sont vraies.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Multiplier par l'expression conjuguée.**
+Pour $x\ne0$, $\dfrac{\sqrt{x^2+9}-3}{x^2}=\dfrac{(\sqrt{x^2+9}-3)(\sqrt{x^2+9}+3)}{x^2(\sqrt{x^2+9}+3)}=\dfrac{x^2+9-9}{x^2(\sqrt{x^2+9}+3)}=\dfrac{1}{\sqrt{x^2+9}+3}$.
+**Étape 2 — Calculer la limite.**
+Quand $x\to0$, $x^2+9\to9$ et $\sqrt{x^2+9}\to3$, donc la limite vaut $\dfrac{1}{3+3}=\dfrac16$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est la valeur de la forme $\dfrac00$ non levée ; la proposition C oublie le $3$ ajouté au dénominateur ; la proposition D remplace $\sqrt{x^2+9}$ par $x+3$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac16$ ».`,
+    r`**Étape 1 — Reconnaître l'indétermination.**
+En $x=0$, $\sqrt4-\sqrt4=0$ et le dénominateur vaut $0$ : la forme est $\dfrac00$.
+**Étape 2 — Multiplier par l'expression conjuguée.**
+$$\dfrac{\sqrt{4+x}-\sqrt{4-x}}{x}=\dfrac{(4+x)-(4-x)}{x(\sqrt{4+x}+\sqrt{4-x})}=\dfrac{2x}{x(\sqrt{4+x}+\sqrt{4-x})}=\dfrac{2}{\sqrt{4+x}+\sqrt{4-x}}.$$
+**Étape 3 — Calculer la limite.**
+Quand $x\to0$, le dénominateur tend vers $\sqrt4+\sqrt4=4$, donc la limite vaut $\dfrac24=\dfrac12=0{,}5$.
+**Étape 4 — Contrôler.**
+Pour $x=0{,}01$, la quantité vaut environ $\dfrac{2}{3{,}9999}\approx0{,}500$, ce qui confirme le résultat.
+
+> **Conclusion.** On obtient $\lim_{x\to0}\dfrac{\sqrt{4+x}-\sqrt{4-x}}{x}=\boxed{0.5}$.`,
+    r`**Étape 1 — Reconnaître un taux d'accroissement.**
+Posons $f(t)=t^5$. Pour $h\ne0$, $\dfrac{(2+h)^5-32}{h}=\dfrac{f(2+h)-f(2)}{h}$, car $f(2)=2^5=32$. C'est le taux d'accroissement de $f$ entre $2$ et $2+h$.
+**Étape 2 — Calculer le nombre dérivé.**
+$f$ est dérivable sur $\mathbb{R}$ avec $f'(t)=5t^4$, donc $f'(2)=5\times2^4=5\times16=80$.
+**Étape 3 — Conclure.**
+Quand $h\to0$, le taux d'accroissement tend vers $f'(2)=80$. On peut vérifier en développant : $(2+h)^5=32+80h+80h^2+\ldots$, donc le quotient tend bien vers $80$.
+
+> **Conclusion.** La limite cherchée vaut $\boxed{80}$, soit la réponse « 80 ».`,
+    r`**Étape 1 — Reconnaître l'indétermination.**
+En $x=4$, $\sqrt{2\times4+1}-3=\sqrt9-3=0$ et $x-4=0$ : la forme est $\dfrac00$.
+**Étape 2 — Multiplier par l'expression conjuguée.**
+Pour $x\ne4$,
+$$\dfrac{\sqrt{2x+1}-3}{x-4}=\dfrac{(2x+1)-9}{(x-4)(\sqrt{2x+1}+3)}=\dfrac{2(x-4)}{(x-4)(\sqrt{2x+1}+3)}=\dfrac{2}{\sqrt{2x+1}+3}.$$
+**Étape 3 — Calculer la limite et écarter les distracteurs.**
+Quand $x\to4$, le dénominateur tend vers $\sqrt9+3=6$, donc la limite vaut $\dfrac26=\dfrac13$. La proposition A est la forme $\dfrac00$ non levée ; la proposition B oublie le facteur $2$ ; la proposition C divise $2$ par $12$ au lieu de $6$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac13$ ».`,
+    r`**Étape 1 — Condition pour que la limite soit finie.**
+Quand $x\to1$, le dénominateur $x-1$ tend vers $0$. Le numérateur $x^2+ax-3$ tend vers $1+a-3=a-2$. Si $a-2\ne0$, le quotient tend vers l'infini ; la limite n'est finie que si $a-2=0$, soit $a=2$.
+**Étape 2 — Calculer la limite pour $a=2$.**
+On a alors $f_2(x)=\dfrac{x^2+2x-3}{x-1}$. Or $x^2+2x-3=(x-1)(x+3)$, donc pour $x\ne1$, $f_2(x)=x+3$.
+**Étape 3 — Conclure.**
+$\lim_{x\to1}f_2(x)=1+3=4$. La valeur de $a$ est donc $2$ et la limite finie correspondante vaut $4$.
+**Étape 4 — Vérifier.**
+En $x=1{,}001$, $f_2(x)=4{,}001$, proche de $4$.
+
+> **Conclusion.** La valeur de la limite est $\boxed{4}$.`,
   ],
   "tle-limites-fonctions-methodes-s2": [
     r`**Étape 1 — Reconnaître la forme.**
