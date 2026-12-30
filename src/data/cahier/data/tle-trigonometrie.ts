@@ -4,6 +4,94 @@ import type { CahierExerciseInput } from "../types";
 const r = String.raw;
 
 export const bank: Record<string, CahierExerciseInput[]> = {
+  "tle-trigonometrie-fonctions-s0": [
+    { title: r`Valeur de sin de 5 pi sur 6`, prompt: r`La valeur de $\sin\left(\dfrac{5\pi}{6}\right)$ est :`, type: "qcm", options: [r`$-\dfrac{1}{2}$`, r`$-\dfrac{\sqrt{3}}{2}$`, r`$\dfrac{1}{2}$`, r`$\dfrac{\sqrt{3}}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Calcul de sin de 13 pi sur 6`, prompt: r`Calculer $\sin\left(\dfrac{13\pi}{6}\right)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
+    { title: r`Maximum de la fonction sinus`, prompt: r`Quelle est la valeur maximale de la fonction $f(x)=\sin x$ sur $\mathbb{R}$ ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Réduction de cos de x plus pi sur 2`, prompt: r`Pour tout réel $x$, exprimer $\cos\left(x+\dfrac{\pi}{2}\right)$ en fonction de $\sin x$.`, type: "expression", answer: { type: "expression", expected: "-sin(x)", variable: "x" }, difficulty: 1 },
+    { title: r`Valeur de cos de 2 pi sur 3`, prompt: r`La valeur de $\cos\left(\dfrac{2\pi}{3}\right)$ est :`, type: "qcm", options: [r`$-\dfrac{1}{2}$`, r`$\dfrac{1}{2}$`, r`$-\dfrac{\sqrt{3}}{2}$`, r`$\dfrac{\sqrt{3}}{2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Calcul de sin de 7 pi sur 6 plus cos de pi sur 3`, prompt: r`Calculer $\sin\left(\dfrac{7\pi}{6}\right)+\cos\left(\dfrac{\pi}{3}\right)$.`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
+    { title: r`Parité et périodicité de sinus et cosinus`, prompt: r`Quelles égalités sont vraies pour tout réel $x$ ?`, type: "multi", options: [r`$\sin(x+2\pi)=\sin x$`, r`$\cos(-x)=-\cos x$`, r`$\sin(\pi-x)=\sin x$`, r`$\cos(x+\pi)=-\cos x$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Calcul de cos de 11 pi sur 3`, prompt: r`Donner la valeur exacte de $\cos\left(\dfrac{11\pi}{3}\right)$.`, type: "short", answer: { type: "short", accepted: ["1/2"] }, difficulty: 2 },
+    { title: r`Réduction de sin de x plus pi et cos de x plus pi`, prompt: r`Pour tout réel $x$, l'expression $\sin(x+\pi)+\cos(x+\pi)$ est égale à :`, type: "qcm", options: [r`$\sin x+\cos x$`, r`$\sin x-\cos x$`, r`$-\sin x+\cos x$`, r`$-\sin x-\cos x$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Calcul de sinus connaissant le cosinus`, prompt: r`Sachant que $\cos x=\dfrac{1}{3}$ et que $x\in\left[-\dfrac{\pi}{2}\,;\,0\right]$, calculer $\sin x$ arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: -0.943, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Propriétés de sinus plus cosinus`, prompt: r`Soit $f$ définie sur $\mathbb{R}$ par $f(x)=\sin x+\cos x$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f$ est périodique de période $2\pi$.`, r`$f$ est impaire.`, r`$f$ est paire.`, r`$f\left(\dfrac{\pi}{4}\right)=\sqrt{2}$.`], answer: { type: "multi", correct: [0, 3] }, difficulty: 3 },
+    { title: r`Réduction de sin de x plus pi sur 2`, prompt: r`Pour tout réel $x$, exprimer $\sin\left(x+\dfrac{\pi}{2}\right)$ en fonction de $\cos x$.`, type: "expression", answer: { type: "expression", expected: "cos(x)", variable: "x" }, difficulty: 3 },
+    { title: r`Cosinus d'un angle du deuxième quadrant`, prompt: r`Sachant que $\sin x=\dfrac{\sqrt{5}}{5}$ et que $x\in\left]\dfrac{\pi}{2}\,;\,\pi\right[$, la valeur de $\cos x$ est :`, type: "qcm", options: [r`$\dfrac{2\sqrt{5}}{5}$`, r`$-\dfrac{2\sqrt{5}}{5}$`, r`$-\dfrac{\sqrt{5}}{5}$`, r`$\dfrac{4}{5}$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Cosinus d'un angle du troisième quadrant`, prompt: r`Sachant que $\sin x=-\dfrac{5}{13}$ et que $x\in\left]-\pi\,;\,-\dfrac{\pi}{2}\right[$, calculer $\cos x$ arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: -0.923, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Période, parité et symétries`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La fonction $x\mapsto\sin(3x)$ est de période $\dfrac{2\pi}{3}$.`, r`La fonction $x\mapsto\cos\left(x-\dfrac{\pi}{4}\right)$ est paire.`, r`Pour tout réel $x$, $\sin(-x)+\sin x=0$.`, r`La fonction $x\mapsto\sin x\cos x$ est paire.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 4 },
+    { title: r`Réduction de cos de x moins 5 pi sur 2`, prompt: r`Pour tout réel $x$, exprimer $\cos\left(x-\dfrac{5\pi}{2}\right)$ en fonction de $\sin x$.`, type: "expression", answer: { type: "expression", expected: "sin(x)", variable: "x" }, difficulty: 4 },
+    { title: r`Nombre de solutions de cos x égale 1 sur 2`, prompt: r`L'équation $\cos x=\dfrac{1}{2}$ admet combien de solutions dans $[0\,;\,3\pi]$ ?`, type: "qcm", options: [r`$1$`, r`$2$`, r`$3$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Valeur de cos de pi sur 3 moins x plus cos de pi sur 3 plus x`, prompt: r`On pose $f(x)=\cos\left(\dfrac{\pi}{3}-x\right)+\cos\left(\dfrac{\pi}{3}+x\right)$ pour tout réel $x$. Calculer $f\left(\dfrac{5\pi}{6}\right)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: -0.866, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Plus petite période de sin de x sur 2 plus cos de x sur 3`, prompt: r`La fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\sin\left(\dfrac{x}{2}\right)+\cos\left(\dfrac{x}{3}\right)$ est périodique. Sa plus petite période est :`, type: "qcm", options: [r`$12\pi$`, r`$6\pi$`, r`$5\pi$`, r`$2\pi$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Calcul de cos de x plus pi sur 3`, prompt: r`Soit $x\in\left]\pi\,;\,\dfrac{3\pi}{2}\right[$ tel que $\sin x=-\dfrac{12}{13}$. Calculer $\cos\left(x+\dfrac{\pi}{3}\right)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.607, tolerance: 0.001 }, difficulty: 6 },
+  ],
+  "tle-trigonometrie-fonctions-s1": [
+    { title: r`Dérivée de cosinus`, prompt: r`La dérivée sur $\mathbb{R}$ de $f(x)=\cos x$ est :`, type: "qcm", options: [r`$\sin x$`, r`$-\sin x$`, r`$\cos x$`, r`$-\cos x$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Dérivée de sin de 3x en 0`, prompt: r`Soit $f(x)=\sin(3x)$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Dérivée de sin de 5x en 0`, prompt: r`Soit $f(x)=\sin(5x)$. Calculer $f'(0)$.`, type: "short", answer: { type: "short", accepted: ["5"] }, difficulty: 1 },
+    { title: r`Dérivée de cos de 4x`, prompt: r`Pour tout réel $x$, exprimer la dérivée de $f(x)=\cos(4x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "-4sin(4x)", variable: "x" }, difficulty: 1 },
+    { title: r`Dérivée de sinus carré`, prompt: r`La dérivée sur $\mathbb{R}$ de $f(x)=\sin^2 x$ est :`, type: "qcm", options: [r`$2\sin x\cos x$`, r`$\cos^2 x$`, r`$-2\sin x\cos x$`, r`$2\sin x$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Dérivée de sin de 2x moins pi sur 3 en 0`, prompt: r`Soit $f(x)=\sin\left(2x-\dfrac{\pi}{3}\right)$. Calculer $f'(0)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 2 },
+    { title: r`Dérivées de fonctions trigonométriques composées`, prompt: r`Quelles dérivées sont correctes ?`, type: "multi", options: [r`$(\sin(3x))'=3\cos(3x)$`, r`$(\cos(5x))'=5\sin(5x)$`, r`$(\sin(x^2))'=2x\cos(x^2)$`, r`$(\cos(x^2))'=-2x\sin(x^2)$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Dérivée de cos de pi sur 3 moins x en pi sur 6`, prompt: r`Soit $f(x)=\cos\left(\dfrac{\pi}{3}-x\right)$. Calculer $f'\left(\dfrac{\pi}{6}\right)$.`, type: "short", answer: { type: "short", accepted: ["1/2"] }, difficulty: 2 },
+    { title: r`Dérivée de x sin x`, prompt: r`La dérivée sur $\mathbb{R}$ de $f(x)=x\sin x$ est :`, type: "qcm", options: [r`$\cos x$`, r`$\sin x$`, r`$\sin x-x\cos x$`, r`$\sin x+x\cos x$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Dérivée de sin de 2x plus cos x en pi`, prompt: r`Soit $f(x)=\sin(2x)+\cos x$. Calculer $f'(\pi)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Dérivée de cosinus carré`, prompt: r`Soit $f(x)=\cos^2 x$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f'(x)=-2\sin x\cos x$ pour tout réel $x$.`, r`$f'(x)=2\sin x\cos x$ pour tout réel $x$.`, r`$f'(x)=-\sin(2x)$ pour tout réel $x$.`, r`$f'\left(\dfrac{\pi}{4}\right)=0$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Dérivée de cos de pi moins 2x`, prompt: r`Soit $f(x)=\cos(\pi-2x)$. Exprimer $f'(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2sin(2x)", variable: "x" }, difficulty: 3 },
+    { title: r`Dérivée seconde de x sin x`, prompt: r`Soit $f(x)=x\sin x$. La dérivée seconde $f''(x)$ est :`, type: "qcm", options: [r`$\sin x+x\cos x$`, r`$2\cos x+x\sin x$`, r`$2\cos x-x\sin x$`, r`$-\sin x$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Dérivée de sin x sur x en pi`, prompt: r`Soit $f$ définie sur $]0\,;\,+\infty[$ par $f(x)=\dfrac{\sin x}{x}$. Calculer $f'(\pi)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: -0.318, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Dérivées de sinus et cosinus composés`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La dérivée de $\sin(2x)$ sur $\mathbb{R}$ est $2\cos(2x)$.`, r`La dérivée de $\cos(2x)$ sur $\mathbb{R}$ est $-2\sin(2x)$.`, r`La dérivée de $\sin^2 x$ sur $\mathbb{R}$ est $\sin(2x)$.`, r`La dérivée de $\cos^2 x$ sur $\mathbb{R}$ est $\sin(2x)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Dérivée de sin de 2x plus cos de 3x`, prompt: r`Soit $f(x)=\sin(2x)+\cos(3x)$. Exprimer $f'(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2cos(2x)-3sin(3x)", variable: "x" }, difficulty: 4 },
+    { title: r`Nombre dérivé en 0 de sin de x sur 2 fois cos de 2x`, prompt: r`Soit $f(x)=\sin\left(\dfrac{x}{2}\right)\cos(2x)$. La valeur de $f'(0)$ est :`, type: "qcm", options: [r`$\dfrac{5}{2}$`, r`$-\dfrac{1}{2}$`, r`$\dfrac{1}{2}$`, r`$0$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Dérivée de sin x sin 2x en pi sur 4`, prompt: r`Soit $f(x)=\sin x\sin(2x)$. Calculer $f'\left(\dfrac{\pi}{4}\right)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.707, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Dérivée de sin x sur 1 plus cos x`, prompt: r`La dérivée sur $]-\pi\,;\,\pi[$ de $f(x)=\dfrac{\sin x}{1+\cos x}$ est :`, type: "qcm", options: [r`$\dfrac{1}{1+\cos x}$`, r`$\dfrac{1}{1-\cos x}$`, r`$\dfrac{\cos x}{1+\cos x}$`, r`$\dfrac{1}{(1+\cos x)^2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Dérivée de sin de x plus pi sur 6 fois cos de x moins pi sur 6`, prompt: r`Soit $f$ définie sur $\mathbb{R}$ par $f(x)=\sin\left(x+\dfrac{\pi}{6}\right)\cos\left(x-\dfrac{\pi}{6}\right)$. Calculer $f'\left(\dfrac{\pi}{3}\right)$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 6 },
+  ],
+  "tle-trigonometrie-fonctions-s2": [
+    { title: r`Monotonie de sinus sur moins pi sur 2 pi sur 2`, prompt: r`Sur l'intervalle $\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$, la fonction sinus est :`, type: "qcm", options: [r`décroissante`, r`constante`, r`croissante`, r`paire`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Valeur de sin de pi sur 4 plus cos de pi sur 4`, prompt: r`Calculer $\sin\left(\dfrac{\pi}{4}\right)+\cos\left(\dfrac{\pi}{4}\right)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.414, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Valeur de cos de pi`, prompt: r`Calculer $\cos\pi$.`, type: "short", answer: { type: "short", accepted: ["-1"] }, difficulty: 1 },
+    { title: r`Dérivée de sin x plus cos x`, prompt: r`Pour tout réel $x$, exprimer la dérivée de $f(x)=\sin x+\cos x$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "cos(x)-sin(x)", variable: "x" }, difficulty: 1 },
+    { title: r`Intervalle de croissance du cosinus`, prompt: r`La fonction $f(x)=\cos x$ est croissante sur :`, type: "qcm", options: [r`$[-\pi\,;\,0]$`, r`$[0\,;\,\pi]$`, r`$[-\pi\,;\,\pi]$`, r`$\left[0\,;\,\dfrac{\pi}{2}\right]$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Accroissement de sinus sur moins pi sur 2 pi sur 2`, prompt: r`Soit $f(x)=\sin x$. Calculer $f\left(\dfrac{\pi}{2}\right)-f\left(-\dfrac{\pi}{2}\right)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Monotonie de sinus et cosinus`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\sin$ est strictement croissante sur $\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$.`, r`$\cos$ est strictement croissante sur $[-\pi\,;\,0]$.`, r`$\sin$ est strictement croissante sur $[-\pi\,;\,\pi]$.`, r`$\cos$ est strictement décroissante sur $[0\,;\,\pi]$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Dérivée de sin x plus cos x en pi sur 4`, prompt: r`Soit $f(x)=\sin x+\cos x$. Calculer $f'\left(\dfrac{\pi}{4}\right)$.`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 2 },
+    { title: r`Maximum de sin x plus cos x`, prompt: r`Soit $f(x)=\sin x+\cos x$ sur $[-\pi\,;\,\pi]$. La valeur maximale de $f$ est :`, type: "qcm", options: [r`$1$`, r`$2$`, r`$\dfrac{\sqrt2}{2}$`, r`$\sqrt2$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Minimum de sin x plus cos x`, prompt: r`Soit $f(x)=\sin x+\cos x$ sur $[-\pi\,;\,\pi]$. Calculer la valeur minimale de $f$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: -1.414, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Variations de sin x plus cos x`, prompt: r`Soit $f(x)=\sin x+\cos x$ sur $[-\pi\,;\,\pi]$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f$ admet un maximum $\sqrt2$ atteint en $x=\dfrac{\pi}{4}$.`, r`$f$ est croissante sur $\left[-\dfrac{3\pi}{4}\,;\,\dfrac{\pi}{4}\right]$.`, r`$f$ est décroissante sur $\left[-\pi\,;\,-\dfrac{3\pi}{4}\right]$.`, r`$f(-\pi)=1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Dérivée de 2 sin x moins cos x`, prompt: r`Pour tout réel $x$, exprimer la dérivée de $f(x)=2\sin x-\cos x$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2cos(x)+sin(x)", variable: "x" }, difficulty: 3 },
+    { title: r`Nombre de solutions de sin x plus cos x égale 0`, prompt: r`Soit $f(x)=\sin x+\cos x$ sur $[-\pi\,;\,\pi]$. L'équation $f(x)=0$ admet combien de solutions dans $[-\pi\,;\,\pi]$ ?`, type: "qcm", options: [r`$1$`, r`$2$`, r`$3$`, r`$4$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Maximum de 2 sin x moins cos x`, prompt: r`Soit $f(x)=2\sin x-\cos x$ sur $[-\pi\,;\,\pi]$. Calculer la valeur maximale de $f$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.236, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Monotonie et bornes de sinus et cosinus`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $[0\,;\,\pi]$, la fonction $\cos$ est strictement décroissante.`, r`Sur $[-\pi\,;\,0]$, la fonction $\sin$ est strictement décroissante.`, r`Pour tout $x\in[-\pi\,;\,\pi]$, $\sin x\le1$.`, r`Le minimum de $\cos$ sur $[-\pi\,;\,\pi]$ est $-1$, atteint en $-\pi$ et en $\pi$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Dérivée de sin x plus sin 2x`, prompt: r`Pour tout réel $x$, exprimer la dérivée de $f(x)=\sin x+\sin(2x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "cos(x)+2cos(2x)", variable: "x" }, difficulty: 4 },
+    { title: r`Maximum de sin x cos x`, prompt: r`Pour tout réel $x$, on pose $f(x)=\sin x\cos x$. La valeur maximale de $f$ sur $\mathbb{R}$ est :`, type: "qcm", options: [r`$2$`, r`$\dfrac{\sqrt2}{2}$`, r`$\dfrac{1}{2}$`, r`$1$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Dérivée de sinus carré en moins pi sur 3`, prompt: r`Soit $f(x)=\sin^2 x$ sur $[-\pi\,;\,\pi]$. Calculer $f'\left(-\dfrac{\pi}{3}\right)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: -0.866, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Nombre de solutions de sin x plus cos x égale racine de 2 sur 2`, prompt: r`Soit $f(x)=\sin x+\cos x$ sur $[-\pi\,;\,\pi]$. Le nombre de solutions de l'équation $f(x)=\dfrac{\sqrt2}{2}$ dans $[-\pi\,;\,\pi]$ est :`, type: "qcm", options: [r`$2$`, r`$1$`, r`$3$`, r`$4$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Valeur de sin x cos x en 5 pi sur 12`, prompt: r`Soit $f(x)=\sin x\cos x$. Calculer $f\left(\dfrac{5\pi}{12}\right)$.`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 6 },
+  ],
+  "tle-trigonometrie-fonctions-s3": [
+    { title: r`Période de sin de 2x`, prompt: r`La période de la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\sin(2x)$ est :`, type: "qcm", options: [r`$2\pi$`, r`$\pi$`, r`$\dfrac{\pi}{2}$`, r`$4\pi$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Valeur en 0 de 2 sin de 2x moins pi sur 3`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$. Calculer $f(0)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: -1.732, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Valeur en pi sur 12 de 2 sin de 2x moins pi sur 3`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$. Calculer $f\left(\dfrac{\pi}{12}\right)$.`, type: "short", answer: { type: "short", accepted: ["-1"] }, difficulty: 1 },
+    { title: r`Dérivée de 3 sin de 2x`, prompt: r`Soit $f(x)=3\sin(2x)$. Exprimer $f'(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "6cos(2x)", variable: "x" }, difficulty: 1 },
+    { title: r`Période de cos de x sur 2 plus pi sur 4`, prompt: r`La période de la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\cos\left(\dfrac{x}{2}+\dfrac{\pi}{4}\right)$ est :`, type: "qcm", options: [r`$\pi$`, r`$2\pi$`, r`$\dfrac{\pi}{2}$`, r`$4\pi$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Maximum de moins 3 sin de 2x`, prompt: r`Soit $f(x)=-3\sin(2x)$. Calculer la valeur maximale de $f$ sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Propriétés de 2 sin de 2x moins pi sur 3`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f$ est périodique de période $\pi$.`, r`$f'(x)=4\cos\left(2x-\dfrac{\pi}{3}\right)$.`, r`$f'(x)=2\cos\left(2x-\dfrac{\pi}{3}\right)$.`, r`$f(0)=-\sqrt{3}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Maximum de 1 plus 2 sin de 3x`, prompt: r`Soit $f(x)=1+2\sin(3x)$. Calculer la valeur maximale de $f$ sur $\mathbb{R}$.`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 2 },
+    { title: r`Abscisse du maximum de 2 sin de 2x moins pi sur 3`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$ sur $[0\,;\,\pi]$. La valeur de $x$ pour laquelle $f$ atteint son maximum sur $[0\,;\,\pi]$ est :`, type: "qcm", options: [r`$\dfrac{5\pi}{12}$`, r`$\dfrac{\pi}{6}$`, r`$\dfrac{11\pi}{12}$`, r`$\dfrac{\pi}{3}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Valeur en 11 pi sur 12 de 2 sin de 2x moins pi sur 3`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$. Calculer $f\left(\dfrac{11\pi}{12}\right)$.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 3 },
+    { title: r`Variations de 2 sin de 2x moins pi sur 3`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$ sur $[0\,;\,\pi]$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f$ est croissante sur $\left[0\,;\,\dfrac{5\pi}{12}\right]$.`, r`$f$ est décroissante sur $\left[\dfrac{5\pi}{12}\,;\,\dfrac{11\pi}{12}\right]$.`, r`$f$ admet un minimum égal à $-2$ en $x=\dfrac{11\pi}{12}$.`, r`$f(\pi)=2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Dérivée de moins 2 sin de 3x`, prompt: r`Soit $f(x)=-2\sin(3x)$. Exprimer $f'(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "-6cos(3x)", variable: "x" }, difficulty: 3 },
+    { title: r`Nombre de zéros de 2 sin de 2x moins pi sur 3`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$ sur $[0\,;\,\pi]$. Le nombre de solutions de l'équation $f(x)=0$ dans $[0\,;\,\pi]$ est :`, type: "qcm", options: [r`$1$`, r`$3$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Nombre dérivé en 0 de 3 cos de 2x plus pi sur 4`, prompt: r`Soit $f(x)=3\cos\left(2x+\dfrac{\pi}{4}\right)$. Calculer $f'(0)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: -4.243, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Propriétés générales de A sin de omega x plus phi`, prompt: r`Soit $f(x)=A\sin(\omega x+\varphi)$ avec $A>0$, $\omega>0$ et $\varphi\in\mathbb{R}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f$ est périodique de période $\dfrac{2\pi}{\omega}$.`, r`$f'(x)=A\omega\cos(\omega x+\varphi)$.`, r`Le maximum de $f$ sur $\mathbb{R}$ vaut $A$.`, r`Le maximum de $f$ sur $\mathbb{R}$ vaut $A\omega$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Dérivée de 3 cos de 2x`, prompt: r`Soit $f(x)=3\cos(2x)$. Exprimer $f'(x)$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "-6sin(2x)", variable: "x" }, difficulty: 4 },
+    { title: r`Solutions de f prime de x égale 2`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$ sur $[0\,;\,\pi]$. Le nombre de solutions de l'équation $f'(x)=2$ dans $[0\,;\,\pi]$ est :`, type: "qcm", options: [r`$1$`, r`$3$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Solutions de 2 sin de 2x moins pi sur 3 égale racine de 2`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$ sur $[0\,;\,\pi]$. Calculer le nombre de solutions de l'équation $f(x)=\sqrt{2}$ dans $[0\,;\,\pi]$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 5 },
+    { title: r`Intersections avec la droite y égale 1 sur 0 2 pi`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$ sur $[0\,;\,2\pi]$. Le nombre de points d'intersection de la courbe de $f$ avec la droite d'équation $y=1$ est :`, type: "qcm", options: [r`$2$`, r`$3$`, r`$4$`, r`$5$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Somme des abscisses des minima sur 0 2 pi`, prompt: r`Soit $f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$ sur $[0\,;\,2\pi]$. Calculer la somme des abscisses des points de la courbe où $f$ atteint son minimum sur $[0\,;\,2\pi]$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 8.901, tolerance: 0.001 }, difficulty: 6 },
+  ],
   "1re-trigonometrie-p7-s0": [
     { title: r`Période de la fonction cosinus`, prompt: r`Quelle est la plus petite période strictement positive de la fonction $x\mapsto\cos x$ ?`, type: "qcm", options: [r`$2\pi$`, r`$\pi$`, r`$\frac{\pi}{2}$`, r`$4\pi$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Valeur de cos(pi/3 + 2pi)`, prompt: r`Quelle est la valeur de $\cos\left(\frac{\pi}{3}+2\pi\right)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
@@ -267,6 +355,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Vérifier une solution de $\cos x=\sin\frac{\pi}{4}$`, prompt: r`L'équation $\cos x=\sin\frac{\pi}{4}$ admet-elle $x=\frac{\pi}{4}$ comme solution ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
     { title: r`Bilan sur les cas particuliers et $\cos x=\sin y$`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\cos x=-1 \iff x=\pi+2k\pi$, $k\in\mathbb{Z}$`, r`$\sin x=-1 \iff x=-\frac{\pi}{2}+2k\pi$, $k\in\mathbb{Z}$`, r`L'écriture $x=\frac{\pi}{2}-y+2k\pi$, $k\in\mathbb{Z}$, donne des solutions de l'équation $\cos x=\sin y$.`, r`L'équation $\cos x=\frac{3}{2}$ possède deux solutions dans $[0\,;2\pi]$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Solutions de $\sin x=-\frac{\sqrt{3}}{2}$ sur $[-2\pi\,;2\pi]$`, prompt: r`Combien de solutions l'équation $\sin x=-\frac{\sqrt{3}}{2}$ possède-t-elle dans l'intervalle $[-2\pi\,;2\pi]$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
+  ],
+  "tle-trigonometrie-inequations-s0": [
+    { title: r`Coordonnées d'un point du cercle trigonométrique`, prompt: r`Sur le cercle trigonométrique, le point $M(x)$ associé au réel $x$ a pour coordonnées :`, type: "qcm", options: [r`$(\sin x\,;\,\cos x)$`, r`$(\cos x\,;\,\sin x)$`, r`$(\cos x\,;\,-\sin x)$`, r`$(\tan x\,;\,\sin x)$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Cosinus de pi sur 3`, prompt: r`Calculer $\cos\left(\dfrac{\pi}{3}\right)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
+    { title: r`Ordonnée du point M de pi sur 6`, prompt: r`Sur le cercle trigonométrique, quelle est l'ordonnée du point $M\left(\dfrac{\pi}{6}\right)$ ?`, type: "short", answer: { type: "short", accepted: ["1/2"] }, difficulty: 1 },
+    { title: r`Cosinus de l'opposé`, prompt: r`Pour tout réel $x$, exprimer $\cos(-x)$ en fonction de $\cos x$.`, type: "expression", answer: { type: "expression", expected: "cos(x)", variable: "x" }, difficulty: 1 },
+    { title: r`Points du cercle d'abscisse moins racine de 3 sur 2`, prompt: r`Les points du cercle trigonométrique dont l'abscisse vaut $-\dfrac{\sqrt3}{2}$ correspondent aux angles :`, type: "qcm", options: [r`$\dfrac{\pi}{6}$ et $-\dfrac{\pi}{6}$`, r`$\dfrac{2\pi}{3}$ et $-\dfrac{2\pi}{3}$`, r`$\dfrac{5\pi}{6}$ et $-\dfrac{5\pi}{6}$`, r`$\dfrac{\pi}{3}$ et $-\dfrac{\pi}{3}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Ordonnée d'un point d'abscisse moins 1 sur 2`, prompt: r`Sur le cercle trigonométrique, le point d'abscisse $-\dfrac{1}{2}$ situé dans le demi-plan supérieur ($y\ge0$) a pour ordonnée $y$. Calculer $y$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.866, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Valeurs remarquables sur le cercle`, prompt: r`Quelles égalités sont vraies ?`, type: "multi", options: [r`$\cos\left(\dfrac{2\pi}{3}\right)=-\dfrac{1}{2}$`, r`$\sin\left(\dfrac{3\pi}{4}\right)=-\dfrac{\sqrt2}{2}$`, r`$\cos\left(\dfrac{5\pi}{6}\right)=-\dfrac{\sqrt3}{2}$`, r`$\sin\left(\dfrac{5\pi}{6}\right)=\dfrac{\sqrt3}{2}$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Nombre de zéros du cosinus sur moins pi pi`, prompt: r`Combien de solutions l'équation $\cos x=0$ admet-elle dans $]-\pi\,;\,\pi]$ ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 2 },
+    { title: r`Lecture de cos x supérieur ou égal à 1 sur 2 sur la courbe`, prompt: r`Sur la courbe de la fonction $\cos$ tracée sur $[-\pi\,;\,\pi]$, les abscisses des points situés au-dessus ou sur la droite d'équation $y=\dfrac{1}{2}$ forment :`, type: "qcm", options: [r`$\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$`, r`$\left[\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$`, r`$\left[-\pi\,;\,-\dfrac{\pi}{3}\right]\cup\left[\dfrac{\pi}{3}\,;\,\pi\right]$`, r`$\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right]$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Longueur de l'arc solution de sin x inférieur ou égal à moins 1 sur 2`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des solutions de $\sin x\le-\dfrac{1}{2}$ est un intervalle fermé. Calculer sa longueur, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.094, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Lecture sur le cercle et sur les courbes`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur le cercle trigonométrique, $\cos x\le a$ signifie que $M(x)$ est situé à gauche ou sur la droite d'équation $X=a$.`, r`Sur la courbe $y=\sin x$, l'inéquation $\sin x\le a$ correspond à la partie de la courbe située en dessous ou sur la droite d'équation $y=a$.`, r`Le point $M(x)$ a pour abscisse $\sin x$.`, r`L'inéquation $\cos x\le a$ équivaut toujours à $x\le\alpha$ où $\cos\alpha=a$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Abscisse du point M de pi moins x`, prompt: r`Pour tout réel $x$, exprimer l'abscisse du point $M(\pi-x)$ du cercle trigonométrique en fonction de $\cos x$.`, type: "expression", answer: { type: "expression", expected: "-cos(x)", variable: "x" }, difficulty: 3 },
+    { title: r`Ensemble solution de sin x supérieur ou égal à 1 sur 2`, prompt: r`L'inéquation $\sin x\ge\dfrac{1}{2}$ sur $[-\pi\,;\,\pi]$ a pour ensemble de solutions :`, type: "qcm", options: [r`$\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$`, r`$\left[-\dfrac{5\pi}{6}\,;\,-\dfrac{\pi}{6}\right]$`, r`$\left[-\pi\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,\pi\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Longueur totale de l'ensemble cos x strictement inférieur à moins racine de 2 sur 2`, prompt: r`Sur $[-\pi\,;\,\pi]$, on note $S$ l'ensemble des solutions de $\cos x<-\dfrac{\sqrt2}{2}$. Calculer la longueur totale de $S$ (somme des longueurs des intervalles qui le composent), arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.571, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Équivalences sur moins pi pi`, prompt: r`Soit $x\in[-\pi\,;\,\pi]$. Quelles équivalences sont vraies ?`, type: "multi", options: [r`$\cos x\le0\iff x\in\left[-\pi\,;\,-\dfrac{\pi}{2}\right]\cup\left[\dfrac{\pi}{2}\,;\,\pi\right]$`, r`$\sin x\ge0\iff x\in[0\,;\,\pi]$`, r`$\cos x\ge\dfrac{\sqrt2}{2}\iff x\in\left[-\dfrac{\pi}{4}\,;\,\dfrac{\pi}{4}\right]$`, r`$\sin x\le0\iff x\in\left[-\dfrac{\pi}{2}\,;\,0\right]$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Ordonnée du point M de pi plus x`, prompt: r`Pour tout réel $x$, exprimer l'ordonnée du point $M(\pi+x)$ du cercle trigonométrique en fonction de $\sin x$.`, type: "expression", answer: { type: "expression", expected: "-sin(x)", variable: "x" }, difficulty: 4 },
+    { title: r`Inéquation sin x supérieur ou égal à cos x`, prompt: r`L'ensemble des solutions de l'inéquation $\sin x\ge\cos x$ sur $[-\pi\,;\,\pi]$ est :`, type: "qcm", options: [r`$\left[\dfrac{\pi}{4}\,;\,\pi\right]$`, r`$\left[-\pi\,;\,-\dfrac{3\pi}{4}\right]\cup\left[\dfrac{\pi}{4}\,;\,\pi\right]$`, r`$\left[-\dfrac{3\pi}{4}\,;\,\dfrac{\pi}{4}\right]$`, r`$\left[\dfrac{\pi}{4}\,;\,\dfrac{5\pi}{4}\right]$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Somme des solutions de sin x égale racine de 2 sur 2`, prompt: r`Soit $S$ l'ensemble des solutions de l'équation $\sin x=\dfrac{\sqrt2}{2}$ dans $[-\pi\,;\,\pi]$. Calculer la somme des éléments de $S$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 3.142, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Intersection de deux conditions trigonométriques`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des réels $x$ tels que $\cos x\ge\dfrac{\sqrt3}{2}$ et $\sin x\ge0$ est :`, type: "qcm", options: [r`$\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right]$`, r`$\left[-\dfrac{\pi}{6}\,;\,0\right]$`, r`$\left[0\,;\,\dfrac{\pi}{6}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{\pi}{2}\right]$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Longueur de l'ensemble cos x strictement supérieur à moins 1 sur 2`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des solutions de l'inéquation $\cos x>-\dfrac{1}{2}$ est un intervalle ouvert. Calculer sa longueur, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 4.189, tolerance: 0.001 }, difficulty: 6 },
+  ],
+  "tle-trigonometrie-inequations-s1": [
+    { title: r`Inéquation cos x inférieur ou égal à 0`, prompt: r`L'ensemble des solutions de l'inéquation $\cos x\le0$ sur $[-\pi\,;\,\pi]$ est :`, type: "qcm", options: [r`$\left[-\pi\,;\,-\dfrac{\pi}{2}\right]\cup\left[\dfrac{\pi}{2}\,;\,\pi\right]$`, r`$\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$`, r`$\left[-\pi\,;\,0\right]$`, r`$\left[\dfrac{\pi}{2}\,;\,\pi\right]$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Plus grande solution de cos x égale moins racine de 2 sur 2`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'équation $\cos x=-\dfrac{\sqrt2}{2}$ admet deux solutions. Donner la plus grande, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.356, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Nombre de solutions de cos x égale 1`, prompt: r`Sur $[-\pi\,;\,\pi]$, combien de solutions l'équation $\cos x=1$ admet-elle ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Cosinus de 2 pi moins x`, prompt: r`Pour tout réel $x$, exprimer $\cos(2\pi-x)$ en fonction de $\cos x$.`, type: "expression", answer: { type: "expression", expected: "cos(x)", variable: "x" }, difficulty: 1 },
+    { title: r`Inéquation cos x supérieur ou égal à racine de 3 sur 2`, prompt: r`L'ensemble des solutions de l'inéquation $\cos x\ge\dfrac{\sqrt3}{2}$ sur $[-\pi\,;\,\pi]$ est :`, type: "qcm", options: [r`$\left[-\dfrac{5\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`, r`$\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right]$`, r`$\left[-\pi\,;\,-\dfrac{\pi}{6}\right]\cup\left[\dfrac{\pi}{6}\,;\,\pi\right]$`, r`$\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Longueur de l'ensemble cos x supérieur ou égal à moins racine de 3 sur 2`, prompt: r`Calculer la longueur de l'ensemble des solutions de l'inéquation $\cos x\ge-\dfrac{\sqrt3}{2}$ sur $[-\pi\,;\,\pi]$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 5.236, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Cas extrêmes a supérieur à 1 ou inférieur à moins 1`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'inéquation $\cos x\ge2$ n'a aucune solution sur $[-\pi\,;\,\pi]$.`, r`L'inéquation $\cos x\le2$ a pour ensemble de solutions $[-\pi\,;\,\pi]$.`, r`L'inéquation $\cos x\ge1$ a pour ensemble de solutions $\{0\}$ sur $[-\pi\,;\,\pi]$.`, r`L'inéquation $\cos x\le-1$ n'a aucune solution sur $[-\pi\,;\,\pi]$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Nombre de solutions de cos x égale moins 1`, prompt: r`Sur $[-\pi\,;\,\pi]$, combien de solutions l'équation $\cos x=-1$ admet-elle ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 2 },
+    { title: r`Inéquation cos x inférieur ou égal à moins 1 sur 2`, prompt: r`L'ensemble des solutions de l'inéquation $\cos x\le-\dfrac{1}{2}$ sur $[-\pi\,;\,\pi]$ est :`, type: "qcm", options: [r`$\left[-\dfrac{2\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$`, r`$\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$`, r`$\left[-\pi\,;\,-\dfrac{2\pi}{3}\right]\cup\left[\dfrac{2\pi}{3}\,;\,\pi\right]$`, r`$\left[-\pi\,;\,-\dfrac{\pi}{3}\right]\cup\left[\dfrac{\pi}{3}\,;\,\pi\right]$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Longueur totale de l'ensemble cos x inférieur ou égal à racine de 2 sur 2`, prompt: r`Sur $[-\pi\,;\,\pi]$, on note $S$ l'ensemble des solutions de l'inéquation $\cos x\le\dfrac{\sqrt2}{2}$. Calculer la longueur totale de $S$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 4.712, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Forme générale des solutions de cos x supérieur ou égal à a`, prompt: r`Soit $a\in]-1\,;\,1[$ et soit $\alpha\in]0\,;\,\pi[$ l'unique réel tel que $\cos\alpha=a$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $[-\pi\,;\,\pi]$, $\cos x\ge a\iff x\in[-\alpha\,;\,\alpha]$.`, r`Sur $[-\pi\,;\,\pi]$, $\cos x\le a\iff x\in[-\pi\,;\,-\alpha]\cup[\alpha\,;\,\pi]$.`, r`Les solutions de $\cos x=a$ dans $[-\pi\,;\,\pi]$ sont $-\alpha$ et $\alpha$.`, r`Sur $[-\pi\,;\,\pi]$, $\cos x\le a\iff x\in[-\alpha\,;\,\alpha]$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Cosinus de pi moins x`, prompt: r`Pour tout réel $x$, exprimer $\cos(\pi-x)$ en fonction de $\cos x$.`, type: "expression", answer: { type: "expression", expected: "-cos(x)", variable: "x" }, difficulty: 3 },
+    { title: r`Inéquation stricte cos x supérieur à 1 sur 2`, prompt: r`L'ensemble des solutions de l'inéquation $\cos x>\dfrac{1}{2}$ sur $[-\pi\,;\,\pi]$ est :`, type: "qcm", options: [r`$\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$`, r`$\left]-\pi\,;\,-\dfrac{\pi}{3}\right[\cup\left]\dfrac{\pi}{3}\,;\,\pi\right[$`, r`$\left]-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right[$`, r`$\left]-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right[$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Borne supérieure des solutions de 2 cos x moins racine de 2 supérieur ou égal à 0`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des solutions de l'inéquation $2\cos x-\sqrt2\ge0$ est un intervalle fermé $[a\,;\,b]$. Calculer $b$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.785, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Équivalences avec le cosinus`, prompt: r`Sur $[-\pi\,;\,\pi]$, quelles équivalences sont vraies ?`, type: "multi", options: [r`$\cos x\le\dfrac12\iff x\in\left[-\pi\,;\,-\dfrac{\pi}{3}\right]\cup\left[\dfrac{\pi}{3}\,;\,\pi\right]$`, r`$\cos x\ge-\dfrac{\sqrt2}{2}\iff x\in\left[-\dfrac{3\pi}{4}\,;\,\dfrac{3\pi}{4}\right]$`, r`$\cos x<0\iff x\in\left[-\pi\,;\,-\dfrac{\pi}{2}\right[\cup\left]\dfrac{\pi}{2}\,;\,\pi\right]$`, r`$\cos x\ge\dfrac{\sqrt3}{2}\iff x\in\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Cosinus de pi sur 2 moins x`, prompt: r`Pour tout réel $x$, exprimer $\cos\left(\dfrac{\pi}{2}-x\right)$ en fonction de $\sin x$.`, type: "expression", answer: { type: "expression", expected: "sin(x)", variable: "x" }, difficulty: 4 },
+    { title: r`Système cos x supérieur ou égal à 1 sur 2 et inférieur ou égal à racine de 2 sur 2`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des solutions du système $\cos x\ge\dfrac12$ et $\cos x\le\dfrac{\sqrt2}{2}$ est :`, type: "qcm", options: [r`$\left[\dfrac{\pi}{4}\,;\,\dfrac{\pi}{3}\right]$`, r`$\left[-\dfrac{\pi}{3}\,;\,-\dfrac{\pi}{4}\right]\cup\left[\dfrac{\pi}{4}\,;\,\dfrac{\pi}{3}\right]$`, r`$\left[-\dfrac{\pi}{4}\,;\,-\dfrac{\pi}{3}\right]\cup\left[\dfrac{\pi}{3}\,;\,\dfrac{\pi}{4}\right]$`, r`$\left[-\dfrac{\pi}{6}\,;\,-\dfrac{\pi}{4}\right]\cup\left[\dfrac{\pi}{4}\,;\,\dfrac{\pi}{6}\right]$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Produit des solutions de cos x égale 1 sur 2`, prompt: r`Les solutions de l'équation $\cos x=\dfrac12$ dans $[-\pi\,;\,\pi]$ sont au nombre de deux. Calculer leur produit, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: -1.097, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Système cos x inférieur ou égal à moins 1 sur 2 et sin x supérieur ou égal à 0`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des réels $x$ tels que $\cos x\le-\dfrac12$ et $\sin x\ge0$ est :`, type: "qcm", options: [r`$\left[\dfrac{2\pi}{3}\,;\,\pi\right]$`, r`$\left[-\pi\,;\,-\dfrac{2\pi}{3}\right]$`, r`$\left[-\dfrac{2\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$`, r`$\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Longueur de l'ensemble 2 cos x moins 1 supérieur ou égal à 0 avec sin x supérieur ou égal à 0`, prompt: r`Soit $f$ définie sur $[-\pi\,;\,\pi]$ par $f(x)=2\cos x-1$. On note $S$ l'ensemble des réels $x\in[-\pi\,;\,\pi]$ tels que $f(x)\ge0$ et $\sin x\ge0$. Calculer la longueur de $S$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.047, tolerance: 0.001 }, difficulty: 6 },
+  ],
+  "tle-trigonometrie-inequations-s2": [
+    { title: r`Inéquation sin x supérieur ou égal à 0`, prompt: r`L'ensemble des solutions de l'inéquation $\sin x\ge0$ sur $[-\pi\,;\,\pi]$ est :`, type: "qcm", options: [r`$[-\pi\,;\,0]$`, r`$[0\,;\,\pi]$`, r`$\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$`, r`$\left[\dfrac{\pi}{2}\,;\,\pi\right]$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Plus petite solution de sin x égale 1 sur 2`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'équation $\sin x=\dfrac12$ admet deux solutions. Donner la plus petite, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.524, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Nombre de solutions de sin x égale 1`, prompt: r`Sur $[-\pi\,;\,\pi]$, combien de solutions l'équation $\sin x=1$ admet-elle ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Sinus de pi moins x`, prompt: r`Pour tout réel $x$, exprimer $\sin(\pi-x)$ en fonction de $\sin x$.`, type: "expression", answer: { type: "expression", expected: "sin(x)", variable: "x" }, difficulty: 1 },
+    { title: r`Inéquation sin x supérieur ou égal à racine de 3 sur 2`, prompt: r`L'ensemble des solutions de l'inéquation $\sin x\ge\dfrac{\sqrt3}{2}$ sur $[-\pi\,;\,\pi]$ est :`, type: "qcm", options: [r`$\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`, r`$\left[-\dfrac{2\pi}{3}\,;\,-\dfrac{\pi}{3}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{\pi}{2}\right]$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Longueur de l'ensemble sin x supérieur ou égal à moins racine de 3 sur 2`, prompt: r`Calculer la longueur de l'ensemble des solutions de l'inéquation $\sin x\ge-\dfrac{\sqrt3}{2}$ sur $[-\pi\,;\,\pi]$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 5.236, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Cas extrêmes pour le sinus`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'inéquation $\sin x\ge2$ n'a aucune solution sur $[-\pi\,;\,\pi]$.`, r`L'inéquation $\sin x\le-2$ n'a aucune solution sur $[-\pi\,;\,\pi]$.`, r`L'inéquation $\sin x\ge1$ a pour ensemble de solutions $\left\{\dfrac{\pi}{2}\right\}$ sur $[-\pi\,;\,\pi]$.`, r`L'équation $\sin x=-1$ n'a aucune solution sur $[-\pi\,;\,\pi]$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Nombre de zéros du sinus sur moins pi pi`, prompt: r`Sur $[-\pi\,;\,\pi]$, combien de solutions l'équation $\sin x=0$ admet-elle ?`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 2 },
+    { title: r`Inéquation sin x inférieur ou égal à moins 1 sur 2`, prompt: r`L'ensemble des solutions de l'inéquation $\sin x\le-\dfrac12$ sur $[-\pi\,;\,\pi]$ est :`, type: "qcm", options: [r`$\left[-\dfrac{\pi}{3}\,;\,-\dfrac{\pi}{6}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`, r`$\left[-\dfrac{5\pi}{6}\,;\,-\dfrac{\pi}{6}\right]$`, r`$\left[-\dfrac{2\pi}{3}\,;\,-\dfrac{\pi}{3}\right]$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Longueur totale de l'ensemble sin x inférieur ou égal à racine de 2 sur 2`, prompt: r`Sur $[-\pi\,;\,\pi]$, on note $S$ l'ensemble des solutions de l'inéquation $\sin x\le\dfrac{\sqrt2}{2}$. Calculer la longueur totale de $S$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 4.712, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Forme générale des solutions de sin x supérieur ou égal à a`, prompt: r`Soit $a\in]0\,;\,1[$ et soit $\beta\in\left]0\,;\,\dfrac{\pi}{2}\right[$ l'unique réel tel que $\sin\beta=a$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $[-\pi\,;\,\pi]$, $\sin x\ge a\iff x\in[\beta\,;\,\pi-\beta]$.`, r`Sur $[-\pi\,;\,\pi]$, $\sin x\le a\iff x\in[-\pi\,;\,\beta]\cup[\pi-\beta\,;\,\pi]$.`, r`Les solutions de $\sin x=a$ dans $[-\pi\,;\,\pi]$ sont $\beta$ et $\pi-\beta$.`, r`Sur $[-\pi\,;\,\pi]$, $\sin x\le a\iff x\in[\beta\,;\,\pi-\beta]$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Sinus de 2 pi plus x`, prompt: r`Pour tout réel $x$, exprimer $\sin(2\pi+x)$ en fonction de $\sin x$.`, type: "expression", answer: { type: "expression", expected: "sin(x)", variable: "x" }, difficulty: 3 },
+    { title: r`Inéquation sin x supérieur ou égal à moins racine de 2 sur 2`, prompt: r`L'ensemble des solutions de l'inéquation $\sin x\ge-\dfrac{\sqrt2}{2}$ sur $[-\pi\,;\,\pi]$ est :`, type: "qcm", options: [r`$\left[-\dfrac{3\pi}{4}\,;\,-\dfrac{\pi}{4}\right]$`, r`$\left[-\pi\,;\,-\dfrac{3\pi}{4}\right]\cup\left[\dfrac{\pi}{4}\,;\,\pi\right]$`, r`$\left[-\pi\,;\,-\dfrac{\pi}{4}\right]\cup\left[\dfrac{3\pi}{4}\,;\,\pi\right]$`, r`$\left[-\pi\,;\,-\dfrac{3\pi}{4}\right]\cup\left[-\dfrac{\pi}{4}\,;\,\pi\right]$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Longueur totale de l'ensemble 2 sin x moins 1 inférieur ou égal à 0`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des solutions de l'inéquation $2\sin x-1\le0$ est la réunion de deux intervalles. Calculer la longueur totale de cet ensemble, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 4.189, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Équivalences avec le sinus`, prompt: r`Sur $[-\pi\,;\,\pi]$, quelles équivalences sont vraies ?`, type: "multi", options: [r`$\sin x\ge\dfrac12\iff x\in\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`, r`$\sin x\le-\dfrac{\sqrt3}{2}\iff x\in\left[-\dfrac{2\pi}{3}\,;\,-\dfrac{\pi}{3}\right]$`, r`$\sin x\ge0\iff x\in[0\,;\,\pi]$`, r`$\sin x\le\dfrac12\iff x\in\left[\dfrac{5\pi}{6}\,;\,\pi\right]$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Sinus de x moins pi`, prompt: r`Pour tout réel $x$, exprimer $\sin(x-\pi)$ en fonction de $\sin x$.`, type: "expression", answer: { type: "expression", expected: "-sin(x)", variable: "x" }, difficulty: 4 },
+    { title: r`Inéquation stricte sin x inférieur à racine de 2 sur 2`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des solutions de l'inéquation $\sin x<\dfrac{\sqrt2}{2}$ est :`, type: "qcm", options: [r`$\left[-\pi\,;\,\dfrac{\pi}{4}\right[\cup\left]\dfrac{3\pi}{4}\,;\,\pi\right]$`, r`$\left[\dfrac{\pi}{4}\,;\,\dfrac{3\pi}{4}\right]$`, r`$\left[-\pi\,;\,-\dfrac{3\pi}{4}\right[\cup\left]-\dfrac{\pi}{4}\,;\,\pi\right]$`, r`$\left[-\pi\,;\,\dfrac{\pi}{4}\right[\cup\left]\dfrac{3\pi}{4}\,;\,\pi\right[$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Produit des solutions de sin x égale moins racine de 3 sur 2`, prompt: r`Les solutions de l'équation $\sin x=-\dfrac{\sqrt3}{2}$ dans $[-\pi\,;\,\pi]$ sont au nombre de deux. Calculer leur produit, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.193, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Système sin x supérieur ou égal à racine de 2 sur 2 et cos x inférieur ou égal à 0`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des réels $x$ tels que $\sin x\ge\dfrac{\sqrt2}{2}$ et $\cos x\le0$ est :`, type: "qcm", options: [r`$\left[\dfrac{\pi}{4}\,;\,\dfrac{\pi}{2}\right]$`, r`$\left[\dfrac{\pi}{2}\,;\,\dfrac{3\pi}{4}\right]$`, r`$\left[\dfrac{3\pi}{4}\,;\,\pi\right]$`, r`$\left[-\dfrac{3\pi}{4}\,;\,-\dfrac{\pi}{2}\right]$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Longueur de l'ensemble 2 sin x plus 1 supérieur ou égal à 0 avec cos x supérieur ou égal à 0`, prompt: r`Soit $f$ définie sur $[-\pi\,;\,\pi]$ par $f(x)=2\sin x+1$. On note $S$ l'ensemble des réels $x\in[-\pi\,;\,\pi]$ tels que $f(x)\ge0$ et $\cos x\ge0$. Calculer la longueur totale de $S$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.094, tolerance: 0.001 }, difficulty: 6 },
+  ],
+  "tle-trigonometrie-inequations-s3": [
+    { title: r`Inéquation sin x supérieur ou égal à 1 sur 2 sur 0 2 pi`, prompt: r`Sur $[0\,;\,2\pi]$, l'ensemble des solutions de l'inéquation $\sin x\ge\dfrac12$ est :`, type: "qcm", options: [r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`, r`$\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]\cup\left[\dfrac{13\pi}{6}\,;\,\dfrac{17\pi}{6}\right]$`, r`$\left[0\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,2\pi\right]$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Borne inférieure des solutions de cos x inférieur ou égal à 1 sur 2 sur 0 2 pi`, prompt: r`Sur $[0\,;\,2\pi]$, l'ensemble des solutions de l'inéquation $\cos x\le\dfrac12$ est un intervalle fermé $[a\,;\,b]$. Calculer $a$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.047, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Nombre de solutions de cos x égale moins 1 sur 2 sur 0 2 pi`, prompt: r`Sur $[0\,;\,2\pi]$, combien de solutions l'équation $\cos x=-\dfrac12$ admet-elle ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 1 },
+    { title: r`Cosinus de x plus 2 pi`, prompt: r`Pour tout réel $x$, exprimer $\cos(x+2\pi)$ en fonction de $\cos x$.`, type: "expression", answer: { type: "expression", expected: "cos(x)", variable: "x" }, difficulty: 1 },
+    { title: r`Inéquation cos x supérieur ou égal à 1 sur 2 sur 0 2 pi`, prompt: r`Sur $[0\,;\,2\pi]$, l'ensemble des solutions de l'inéquation $\cos x\ge\dfrac12$ est :`, type: "qcm", options: [r`$\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$`, r`$\left[\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$`, r`$\left[0\,;\,\dfrac{\pi}{3}\right]\cup\left[\dfrac{5\pi}{3}\,;\,2\pi\right]$`, r`$\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]\cup\left[\dfrac{5\pi}{3}\,;\,\dfrac{7\pi}{3}\right]$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Longueur totale de l'ensemble 2 sin x plus racine de 3 supérieur ou égal à 0 sur 0 2 pi`, prompt: r`Sur $[0\,;\,2\pi]$, l'ensemble des solutions de l'inéquation $2\sin x+\sqrt3\ge0$ est la réunion de deux intervalles. Calculer la longueur totale de cet ensemble, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 5.236, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Équivalences sur 0 2 pi`, prompt: r`Sur $[0\,;\,2\pi]$, quelles équivalences sont vraies ?`, type: "multi", options: [r`$\cos x\le-\dfrac12\iff x\in\left[\dfrac{2\pi}{3}\,;\,\dfrac{4\pi}{3}\right]$`, r`$\sin x\ge\dfrac{\sqrt2}{2}\iff x\in\left[\dfrac{\pi}{4}\,;\,\dfrac{3\pi}{4}\right]$`, r`$\sin x\le\dfrac12\iff x\in\left[0\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,2\pi\right]$`, r`$\cos x\ge\dfrac{\sqrt3}{2}\iff x\in\left[\dfrac{\pi}{6}\,;\,\dfrac{11\pi}{6}\right]$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Nombre de zéros du sinus sur 0 2 pi`, prompt: r`Sur $[0\,;\,2\pi]$, combien de solutions l'équation $\sin x=0$ admet-elle ?`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 2 },
+    { title: r`Inéquation cos de 2x inférieur ou égal à 1 sur 2 sur 0 pi`, prompt: r`Sur $[0\,;\,\pi]$, l'ensemble des solutions de l'inéquation $\cos(2x)\le\dfrac12$ est :`, type: "qcm", options: [r`$\left[\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`, r`$\left[0\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,\pi\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{\pi}{3}\right]$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Longueur totale de l'ensemble 1 moins 2 sin x supérieur ou égal à 0`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des solutions de l'inéquation $1-2\sin x\ge0$ est la réunion de deux intervalles. Calculer la longueur totale de cet ensemble, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 4.189, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Réduction d'inéquations trigonométriques`, prompt: r`Sur $[-\pi\,;\,\pi]$, quelles équivalences sont vraies ?`, type: "multi", options: [r`$2\cos x-1\le0\iff x\in\left[-\pi\,;\,-\dfrac{\pi}{3}\right]\cup\left[\dfrac{\pi}{3}\,;\,\pi\right]$`, r`$1-2\sin x\ge0\iff x\in\left[-\pi\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,\pi\right]$`, r`$-2\cos x\le1\iff x\in\left[-\dfrac{2\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$`, r`$\sqrt3+2\sin x\le0\iff x\in\left[-\dfrac{\pi}{3}\,;\,\dfrac{4\pi}{3}\right]$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Sinus de x plus 3 pi`, prompt: r`Pour tout réel $x$, exprimer $\sin(x+3\pi)$ en fonction de $\sin x$.`, type: "expression", answer: { type: "expression", expected: "-sin(x)", variable: "x" }, difficulty: 3 },
+    { title: r`Inéquation sin x supérieur ou égal à 1 sur 2 sur moins pi 3 pi`, prompt: r`Sur $[-\pi\,;\,3\pi]$, l'ensemble des solutions de l'inéquation $\sin x\ge\dfrac12$ est :`, type: "qcm", options: [r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`, r`$\left[-\dfrac{11\pi}{6}\,;\,-\dfrac{7\pi}{6}\right]\cup\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]\cup\left[\dfrac{7\pi}{6}\,;\,\dfrac{11\pi}{6}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]\cup\left[\dfrac{13\pi}{6}\,;\,\dfrac{17\pi}{6}\right]$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Longueur totale de l'ensemble 2 cos x plus racine de 2 supérieur ou égal à 0 sur 0 2 pi`, prompt: r`Sur $[0\,;\,2\pi]$, on note $S$ l'ensemble des solutions de l'inéquation $2\cos x+\sqrt2\ge0$. Calculer la longueur totale de $S$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 4.712, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Équivalences et facteurs sur 0 2 pi`, prompt: r`Sur $[0\,;\,2\pi]$, quelles équivalences sont vraies ?`, type: "multi", options: [r`$\sin x\le-\dfrac12\iff x\in\left[\dfrac{7\pi}{6}\,;\,\dfrac{11\pi}{6}\right]$`, r`$\cos x\ge-\dfrac{\sqrt3}{2}\iff x\in\left[0\,;\,\dfrac{5\pi}{6}\right]\cup\left[\dfrac{7\pi}{6}\,;\,2\pi\right]$`, r`$2\sin x-1\ge0\iff x\in\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`, r`$2\cos x+1\le0\iff x\in\left[0\,;\,\dfrac{\pi}{3}\right]\cup\left[\dfrac{5\pi}{3}\,;\,2\pi\right]$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Cosinus de x plus 3 pi sur 2`, prompt: r`Pour tout réel $x$, exprimer $\cos\left(x+\dfrac{3\pi}{2}\right)$ en fonction de $\sin x$.`, type: "expression", answer: { type: "expression", expected: "sin(x)", variable: "x" }, difficulty: 4 },
+    { title: r`Inéquation sin de 2x supérieur ou égal à racine de 3 sur 2 sur 0 pi`, prompt: r`Sur $[0\,;\,\pi]$, l'ensemble des solutions de l'inéquation $\sin(2x)\ge\dfrac{\sqrt3}{2}$ est :`, type: "qcm", options: [r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{\pi}{3}\right]$`, r`$\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{\pi}{3}\right]\cup\left[\dfrac{7\pi}{6}\,;\,\dfrac{4\pi}{3}\right]$`, r`$\left[\dfrac{\pi}{12}\,;\,\dfrac{\pi}{6}\right]$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Longueur totale de l'ensemble cos de 2x supérieur ou égal à 1 sur 2 sur 0 2 pi`, prompt: r`Sur $[0\,;\,2\pi]$, on note $S$ l'ensemble des solutions de l'inéquation $\cos(2x)\ge\dfrac12$. Calculer la longueur totale de $S$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.094, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Système sin x supérieur ou égal à 1 sur 2 et cos x supérieur ou égal à racine de 2 sur 2`, prompt: r`Sur $[-\pi\,;\,\pi]$, l'ensemble des solutions du système $\sin x\ge\dfrac12$ et $\cos x\ge\dfrac{\sqrt2}{2}$ est :`, type: "qcm", options: [r`$\left[\dfrac{\pi}{4}\,;\,\dfrac{\pi}{2}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$`, r`$\left[\dfrac{\pi}{6}\,;\,\dfrac{\pi}{4}\right]$`, r`$\left[-\dfrac{\pi}{4}\,;\,\dfrac{\pi}{4}\right]$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Longueur totale de l'ensemble sin de 2x inférieur ou égal à racine de 2 sur 2 sur 0 pi`, prompt: r`Sur $[0\,;\,\pi]$, on note $S$ l'ensemble des solutions de l'inéquation $\sin(2x)\le\dfrac{\sqrt2}{2}$. Calculer la longueur totale de $S$, arrondie à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.356, tolerance: 0.001 }, difficulty: 6 },
   ],
   "1re-trigonometrie-p5-s0": [
     { title: r`Formule de $\cos(a+b)$`, prompt: r`Pour tous réels $a$ et $b$, l'égalité correcte est :`, type: "qcm", options: [r`$\cos(a+b)=\cos a\cos b-\sin a\sin b$`, r`$\cos(a+b)=\cos a\cos b+\sin a\sin b$`, r`$\cos(a+b)=\sin a\cos b-\cos a\sin b$`, r`$\cos(a+b)=\sin a\sin b-\cos a\cos b$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
@@ -689,6 +865,663 @@ export const bank: Record<string, CahierExerciseInput[]> = {
 };
 
 export const solutions: Record<string, string[]> = {
+  "tle-trigonometrie-fonctions-s0": [
+    r`**Étape 1 — Se ramener à un angle de référence.**
+$\dfrac{5\pi}{6}=\pi-\dfrac{\pi}{6}$. La symétrie $\sin(\pi-x)=\sin x$ donne $\sin\left(\dfrac{5\pi}{6}\right)=\sin\left(\dfrac{\pi}{6}\right)$.
+**Étape 2 — Utiliser une valeur remarquable.**
+$\sin\left(\dfrac{\pi}{6}\right)=\dfrac{1}{2}$, donc $\sin\left(\dfrac{5\pi}{6}\right)=\dfrac{1}{2}$.
+**Étape 3 — Écarter les distracteurs.**
+$-\dfrac12$ et $-\dfrac{\sqrt3}{2}$ sont négatifs, impossible pour un angle du deuxième quadrant ; $\dfrac{\sqrt3}{2}$ est la valeur de $\sin\left(\dfrac{\pi}{3}\right)$ ou de $\cos\left(\dfrac{\pi}{6}\right)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Retrancher une période.**
+$\dfrac{13\pi}{6}=\dfrac{12\pi}{6}+\dfrac{\pi}{6}=2\pi+\dfrac{\pi}{6}$. La fonction $\sin$ est périodique de période $2\pi$, donc $\sin\left(\dfrac{13\pi}{6}\right)=\sin\left(\dfrac{\pi}{6}\right)$.
+**Étape 2 — Calculer.**
+$\sin\left(\dfrac{\pi}{6}\right)=\dfrac{1}{2}=0{,}5$.
+**Étape 3 — Vérifier sur le cercle.**
+$x=\dfrac{13\pi}{6}$ et $x=\dfrac{\pi}{6}$ repèrent le même point du cercle trigonométrique : son ordonnée vaut bien $\dfrac{1}{2}$.
+
+> **Conclusion.** On obtient $\sin\left(\dfrac{13\pi}{6}\right)=\boxed{0.5}$.`,
+    r`**Étape 1 — Utiliser les bornes de la fonction sinus.**
+Pour tout réel $x$, le point du cercle trigonométrique de coordonnées $(\cos x\,;\,\sin x)$ a une ordonnée comprise entre $-1$ et $1$ : $-1\le\sin x\le1$.
+**Étape 2 — Montrer que la borne est atteinte.**
+En $x=\dfrac{\pi}{2}$, $\sin\left(\dfrac{\pi}{2}\right)=1$. La valeur $1$ est donc atteinte, et c'est la plus grande valeur possible.
+**Étape 3 — Conclure.**
+La valeur maximale de $f(x)=\sin x$ sur $\mathbb{R}$ est $1$ (elle est atteinte en $\dfrac{\pi}{2}+2k\pi$, $k\in\mathbb{Z}$). Le minimum, lui, vaut $-1$.
+
+> **Conclusion.** La valeur maximale est $\boxed{1}$, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Utiliser le lien entre cosinus et sinus.**
+Pour tout réel $x$, on peut écrire $\cos\left(x+\dfrac{\pi}{2}\right)=\cos x\cos\dfrac{\pi}{2}-\sin x\sin\dfrac{\pi}{2}$.
+**Étape 2 — Calculer.**
+Comme $\cos\dfrac{\pi}{2}=0$ et $\sin\dfrac{\pi}{2}=1$, on obtient $\cos\left(x+\dfrac{\pi}{2}\right)=0-\sin x=-\sin x$.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=0$ : $\cos\dfrac{\pi}{2}=0$ et $-\sin 0=0$. Pour $x=\dfrac{\pi}{2}$ : $\cos\pi=-1$ et $-\sin\dfrac{\pi}{2}=-1$.
+
+> **Conclusion.** On obtient $\cos\left(x+\dfrac{\pi}{2}\right)=\boxed{-\sin x}$, soit $\text{-sin(x)}$.`,
+    r`**Étape 1 — Situer l'angle.**
+$\dfrac{2\pi}{3}=\pi-\dfrac{\pi}{3}$ est un angle du deuxième quadrant, où le cosinus est négatif.
+**Étape 2 — Utiliser la symétrie.**
+$\cos(\pi-x)=-\cos x$ donne $\cos\left(\dfrac{2\pi}{3}\right)=-\cos\left(\dfrac{\pi}{3}\right)=-\dfrac{1}{2}$.
+**Étape 3 — Écarter les distracteurs.**
+$\dfrac12$ est la valeur de $\cos\dfrac{\pi}{3}$ (oubli du signe) ; $\pm\dfrac{\sqrt3}{2}$ sont les sinus de $\dfrac{\pi}{3}$ et $\dfrac{2\pi}{3}$, pas les cosinus.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Calculer chaque terme.**
+$\dfrac{7\pi}{6}=\pi+\dfrac{\pi}{6}$, donc $\sin\left(\dfrac{7\pi}{6}\right)=-\sin\left(\dfrac{\pi}{6}\right)=-\dfrac{1}{2}$ (symétrie $\sin(x+\pi)=-\sin x$). D'autre part, $\cos\left(\dfrac{\pi}{3}\right)=\dfrac{1}{2}$.
+**Étape 2 — Additionner.**
+$\sin\left(\dfrac{7\pi}{6}\right)+\cos\left(\dfrac{\pi}{3}\right)=-\dfrac{1}{2}+\dfrac{1}{2}=0$.
+**Étape 3 — Interpréter.**
+Les angles $\dfrac{7\pi}{6}$ et $\dfrac{\pi}{3}$ sont diamétralement opposés sur le cercle : $\dfrac{7\pi}{6}=\dfrac{\pi}{3}+\pi$. Leurs sinus et cosinus changent de signe, d'où l'annulation.
+
+> **Conclusion.** On obtient $\sin\left(\dfrac{7\pi}{6}\right)+\cos\left(\dfrac{\pi}{3}\right)=\boxed{0}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$\sin(x+2\pi)=\sin x$ pour tout réel $x$ : c'est la périodicité de période $2\pi$ du sinus. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+La fonction $\cos$ est paire : $\cos(-x)=\cos x$ et non $-\cos x$. B est fausse.
+**Étape 3 — Vérifier les propositions C et D.**
+$\sin(\pi-x)=\sin x$ (symétrie par rapport à l'axe des ordonnées) : C est vraie. $\cos(x+\pi)=-\cos x$ (symétrie centrale) : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Retrancher des périodes.**
+$\dfrac{11\pi}{3}=\dfrac{12\pi}{3}-\dfrac{\pi}{3}=4\pi-\dfrac{\pi}{3}$. Or $4\pi=2\times2\pi$ est une période de $\cos$, donc $\cos\left(\dfrac{11\pi}{3}\right)=\cos\left(-\dfrac{\pi}{3}\right)$.
+**Étape 2 — Utiliser la parité et la valeur remarquable.**
+$\cos$ est paire, donc $\cos\left(-\dfrac{\pi}{3}\right)=\cos\left(\dfrac{\pi}{3}\right)=\dfrac{1}{2}$.
+**Étape 3 — Vérifier.**
+$\dfrac{11\pi}{3}$ et $-\dfrac{\pi}{3}$ diffèrent de $4\pi=2\times2\pi$ : ils repèrent le même point du cercle, d'abscisse $\dfrac12$.
+
+> **Conclusion.** On obtient $\cos\left(\dfrac{11\pi}{3}\right)=\boxed{1/2}$, donc la réponse est « 1/2 ».`,
+    r`**Étape 1 — Réduire chaque terme.**
+Pour tout réel $x$, $\sin(x+\pi)=-\sin x$ et $\cos(x+\pi)=-\cos x$ : le point du cercle associé à $x+\pi$ est le symétrique de celui associé à $x$ par rapport à l'origine.
+**Étape 2 — Additionner.**
+$\sin(x+\pi)+\cos(x+\pi)=-\sin x-\cos x$.
+**Étape 3 — Écarter les distracteurs.**
+$\sin x+\cos x$ oublie le signe moins des deux termes ; $\sin x-\cos x$ et $-\sin x+\cos x$ ne changent qu'un seul signe.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\sin x-\cos x$ ».`,
+    r`**Étape 1 — Utiliser l'identité fondamentale.**
+Pour tout réel $x$, $\cos^2 x+\sin^2 x=1$, donc $\sin^2 x=1-\left(\dfrac{1}{3}\right)^2=1-\dfrac{1}{9}=\dfrac{8}{9}$.
+**Étape 2 — Choisir le signe.**
+$x\in\left[-\dfrac{\pi}{2}\,;\,0\right]$ : sur cet intervalle, le sinus est négatif. Donc $\sin x=-\sqrt{\dfrac{8}{9}}=-\dfrac{2\sqrt{2}}{3}$.
+**Étape 3 — Arrondir.**
+$\sqrt2\approx1{,}414\,214$, donc $\sin x\approx-\dfrac{2\times1{,}414\,214}{3}\approx-0{,}942\,809$. L'arrondi à $10^{-3}$ près est $-0{,}943$.
+
+> **Conclusion.** On obtient $\sin x=-\dfrac{2\sqrt2}{3}\approx\boxed{-0.943}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$f(x+2\pi)=\sin(x+2\pi)+\cos(x+2\pi)=\sin x+\cos x=f(x)$ : $f$ est $2\pi$-périodique. A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+$f(-x)=\sin(-x)+\cos(-x)=-\sin x+\cos x$, qui n'est ni égal à $f(x)$ ni à $-f(x)$ : $f$ n'est ni paire ni impaire. B et C sont fausses.
+**Étape 3 — Vérifier la proposition D.**
+$f\left(\dfrac{\pi}{4}\right)=\sin\dfrac{\pi}{4}+\cos\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}+\dfrac{\sqrt2}{2}=\sqrt2$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie et la proposition D est vraie ; la proposition B est fausse et la proposition C est fausse.`,
+    r`**Étape 1 — Développer $\sin\left(x+\dfrac{\pi}{2}\right)$.**
+Pour tous réels $a$ et $b$, $\sin(a+b)=\sin a\cos b+\cos a\sin b$. Avec $a=x$ et $b=\dfrac{\pi}{2}$ : $\sin\left(x+\dfrac{\pi}{2}\right)=\sin x\cos\dfrac{\pi}{2}+\cos x\sin\dfrac{\pi}{2}$.
+**Étape 2 — Calculer.**
+Comme $\cos\dfrac{\pi}{2}=0$ et $\sin\dfrac{\pi}{2}=1$, on obtient $\sin\left(x+\dfrac{\pi}{2}\right)=0+\cos x=\cos x$.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=0$ : $\sin\dfrac{\pi}{2}=1$ et $\cos 0=1$. Pour $x=\pi$ : $\sin\dfrac{3\pi}{2}=-1$ et $\cos\pi=-1$.
+
+> **Conclusion.** On obtient $\sin\left(x+\dfrac{\pi}{2}\right)=\boxed{\cos x}$, soit $\text{cos(x)}$.`,
+    r`**Étape 1 — Utiliser l'identité fondamentale.**
+$\cos^2 x=1-\sin^2 x=1-\left(\dfrac{\sqrt5}{5}\right)^2=1-\dfrac{5}{25}=\dfrac{20}{25}=\dfrac{4}{5}$.
+**Étape 2 — Choisir le signe.**
+$x\in\left]\dfrac{\pi}{2}\,;\,\pi\right[$ : dans le deuxième quadrant, le cosinus est négatif. Donc $\cos x=-\sqrt{\dfrac45}=-\dfrac{2}{\sqrt5}=-\dfrac{2\sqrt5}{5}$.
+**Étape 3 — Écarter les distracteurs.**
+$\dfrac{2\sqrt5}{5}$ est l'oubli du signe ; $-\dfrac{\sqrt5}{5}$ est $-\sin x$ ; $\dfrac45$ est $\cos^2 x$ et non $\cos x$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-\dfrac{2\sqrt5}{5}$ ».`,
+    r`**Étape 1 — Calculer $\cos^2 x$.**
+$\cos^2 x=1-\sin^2 x=1-\left(-\dfrac{5}{13}\right)^2=1-\dfrac{25}{169}=\dfrac{144}{169}$.
+**Étape 2 — Choisir le signe.**
+$x\in\left]-\pi\,;\,-\dfrac{\pi}{2}\right[$ : cet intervalle correspond au troisième quadrant, où le cosinus est négatif. Donc $\cos x=-\sqrt{\dfrac{144}{169}}=-\dfrac{12}{13}$.
+**Étape 3 — Arrondir.**
+$\dfrac{12}{13}\approx0{,}923\,077$, donc $\cos x\approx-0{,}923\,077$. L'arrondi à $10^{-3}$ près est $-0{,}923$.
+
+> **Conclusion.** On obtient $\cos x=-\dfrac{12}{13}\approx\boxed{-0.923}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$f(x)=\sin(3x)$. Pour tout réel $x$, $f\left(x+\dfrac{2\pi}{3}\right)=\sin\left(3x+2\pi\right)=\sin(3x)=f(x)$. La période est $\dfrac{2\pi}{3}$ : A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+$g(x)=\cos\left(x-\dfrac{\pi}{4}\right)$. $g(-x)=\cos\left(-x-\dfrac{\pi}{4}\right)=\cos\left(x+\dfrac{\pi}{4}\right)\ne g(x)$ en général : $g$ n'est pas paire, B est fausse. En revanche $\sin(-x)+\sin x=-\sin x+\sin x=0$ car $\sin$ est impaire : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$h(x)=\sin x\cos x$. $h(-x)=\sin(-x)\cos(-x)=(-\sin x)(\cos x)=-h(x)$ : $h$ est impaire, pas paire. D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition C est vraie ; la proposition B est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Faire apparaître une période.**
+$\dfrac{5\pi}{2}=\dfrac{\pi}{2}+2\pi$. Donc $\cos\left(x-\dfrac{5\pi}{2}\right)=\cos\left(x-\dfrac{\pi}{2}-2\pi\right)=\cos\left(x-\dfrac{\pi}{2}\right)$ par périodicité de période $2\pi$.
+**Étape 2 — Utiliser une formule d'addition.**
+$\cos\left(x-\dfrac{\pi}{2}\right)=\cos x\cos\dfrac{\pi}{2}+\sin x\sin\dfrac{\pi}{2}$. Comme $\cos\dfrac{\pi}{2}=0$ et $\sin\dfrac{\pi}{2}=1$, on obtient $\cos\left(x-\dfrac{5\pi}{2}\right)=\sin x$.
+**Étape 3 — Vérifier.**
+Pour $x=0$ : $\cos\left(-\dfrac{5\pi}{2}\right)=\cos\left(-\dfrac{\pi}{2}\right)=0$ et $\sin 0=0$. Pour $x=\dfrac{\pi}{2}$ : $\cos(-2\pi)=1$ et $\sin\dfrac{\pi}{2}=1$.
+
+> **Conclusion.** On obtient $\cos\left(x-\dfrac{5\pi}{2}\right)=\boxed{\sin x}$, soit $\text{sin(x)}$.`,
+    r`**Étape 1 — Résoudre sur un intervalle de longueur $2\pi$.**
+Sur $[0\,;\,2\pi[$, $\cos x=\dfrac12\iff x=\dfrac{\pi}{3}$ ou $x=\dfrac{5\pi}{3}$ : ce sont les deux points du cercle trigonométrique d'abscisse $\dfrac12$.
+**Étape 2 — Compléter dans $[0\,;\,3\pi]$.**
+En ajoutant $2\pi$ aux solutions : $\dfrac{\pi}{3}+2\pi=\dfrac{7\pi}{3}\approx2{,}33\pi\le3\pi$ et $\dfrac{5\pi}{3}+2\pi=\dfrac{11\pi}{3}\approx3{,}67\pi>3\pi$. Les solutions dans $[0\,;\,3\pi]$ sont donc $\dfrac{\pi}{3}$, $\dfrac{5\pi}{3}$ et $\dfrac{7\pi}{3}$.
+**Étape 3 — Compter.**
+Il y a exactement $3$ solutions.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $3$ ».`,
+    r`**Étape 1 — Simplifier $f(x)$.**
+Pour tout réel $x$, $\cos\left(\dfrac{\pi}{3}-x\right)=\cos\dfrac{\pi}{3}\cos x+\sin\dfrac{\pi}{3}\sin x=\dfrac12\cos x+\dfrac{\sqrt3}{2}\sin x$ et $\cos\left(\dfrac{\pi}{3}+x\right)=\cos\dfrac{\pi}{3}\cos x-\sin\dfrac{\pi}{3}\sin x=\dfrac12\cos x-\dfrac{\sqrt3}{2}\sin x$.
+**Étape 2 — Additionner.**
+Les termes en $\sin x$ s'annulent : $f(x)=\cos x$.
+**Étape 3 — Calculer $f\left(\dfrac{5\pi}{6}\right)$ et arrondir.**
+$f\left(\dfrac{5\pi}{6}\right)=\cos\left(\dfrac{5\pi}{6}\right)=-\dfrac{\sqrt3}{2}\approx-0{,}866\,025$. L'arrondi à $10^{-3}$ près est $-0{,}866$.
+
+> **Conclusion.** On obtient $f\left(\dfrac{5\pi}{6}\right)=\boxed{-0.866}$.`,
+    r`**Étape 1 — Période de chaque terme.**
+Le terme $\sin\left(\dfrac{x}{2}\right)$ est de période $\dfrac{2\pi}{1/2}=4\pi$ ; le terme $\cos\left(\dfrac{x}{3}\right)$ est de période $\dfrac{2\pi}{1/3}=6\pi$.
+**Étape 2 — Chercher un multiple commun.**
+Une période de $f$ doit être commune aux deux termes. Le plus petit multiple commun strictement positif de $4\pi$ et $6\pi$ est $12\pi$ : en effet $12\pi=3\times4\pi=2\times6\pi$, et aucun multiple plus petit ne convient.
+**Étape 3 — Vérifier.**
+$f(x+12\pi)=\sin\left(\dfrac{x}{2}+6\pi\right)+\cos\left(\dfrac{x}{3}+4\pi\right)=\sin\left(\dfrac{x}{2}\right)+\cos\left(\dfrac{x}{3}\right)=f(x)$. La plus petite période est donc $12\pi$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $12\pi$ ».`,
+    r`**Étape 1 — Déterminer $\cos x$.**
+$x\in\left]\pi\,;\,\dfrac{3\pi}{2}\right[$ est dans le troisième quadrant, où le cosinus est négatif. $\cos^2 x=1-\sin^2 x=1-\left(-\dfrac{12}{13}\right)^2=1-\dfrac{144}{169}=\dfrac{25}{169}$, donc $\cos x=-\dfrac{5}{13}$.
+**Étape 2 — Développer $\cos\left(x+\dfrac{\pi}{3}\right)$.**
+$\cos\left(x+\dfrac{\pi}{3}\right)=\cos x\cos\dfrac{\pi}{3}-\sin x\sin\dfrac{\pi}{3}=\left(-\dfrac{5}{13}\right)\times\dfrac12-\left(-\dfrac{12}{13}\right)\times\dfrac{\sqrt3}{2}$.
+**Étape 3 — Calculer et arrondir.**
+On obtient $\dfrac{-5+12\sqrt3}{26}$. Or $12\sqrt3\approx20{,}784\,610$, donc $\dfrac{15{,}784\,610}{26}\approx0{,}607\,100$. L'arrondi à $10^{-3}$ près est $0{,}607$.
+
+> **Conclusion.** On obtient $\cos\left(x+\dfrac{\pi}{3}\right)=\dfrac{-5+12\sqrt3}{26}\approx\boxed{0.607}$.`,
+  ],
+  "tle-trigonometrie-fonctions-s1": [
+    r`**Étape 1 — Connaître la formule de référence.**
+La fonction $\cos$ est dérivable sur $\mathbb{R}$ et, pour tout réel $x$, $(\cos x)'=-\sin x$.
+**Étape 2 — Interpréter le signe.**
+Quand $x$ augmente au voisinage de $0$, $\cos x$ diminue (de $1$ vers $0$) : la dérivée en $0$ vaut $-\sin 0=0$. En $x=\dfrac{\pi}{2}$, $\cos$ décroît et $-\sin\dfrac{\pi}{2}=-1$.
+**Étape 3 — Écarter les distracteurs.**
+$\sin x$ est la dérivée de $-\cos x$ ; $\cos x$ et $-\cos x$ confondent la fonction avec sa dérivée ou avec le sinus.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-\sin x$ ».`,
+    r`**Étape 1 — Dériver avec $u(x)=3x$.**
+$u$ est dérivable sur $\mathbb{R}$ avec $u'(x)=3$. La formule $(\sin u)'=u'\cos u$ donne $f'(x)=3\cos(3x)$.
+**Étape 2 — Évaluer en $0$.**
+$f'(0)=3\cos(0)=3\times1=3$.
+**Étape 3 — Vérifier.**
+Au voisinage de $0$, $\sin(3x)\approx3x$ : le coefficient directeur de la tangente à l'origine est bien $3$.
+**Étape 4 — Contrôle par le taux d'accroissement.**
+$\lim_{h\to0}\dfrac{\sin(3h)}{h}=3\lim_{h\to0}\dfrac{\sin(3h)}{3h}=3\times1=3$, ce qui confirme le résultat.
+
+> **Conclusion.** On obtient $f'(0)=\boxed{3}$.`,
+    r`**Étape 1 — Dériver.**
+Avec $u(x)=5x$, $u'(x)=5$, donc $f'(x)=5\cos(5x)$.
+**Étape 2 — Évaluer en $0$.**
+$f'(0)=5\cos(0)=5\times1=5$.
+**Étape 3 — Interpréter.**
+La courbe de $f(x)=\sin(5x)$ a pour tangente à l'origine la droite d'équation $y=5x$ : le sinus est cinq fois plus raide que $\sin x$ en $0$.
+**Étape 4 — Retrouver le résultat par le taux d'accroissement.**
+$\lim_{h\to0}\dfrac{\sin(5h)}{h}=5\times\lim_{h\to0}\dfrac{\sin(5h)}{5h}=5\times1=5$ : on retrouve bien $f'(0)=5$.
+
+> **Conclusion.** On obtient $f'(0)=\boxed{5}$, donc la réponse est « 5 ».`,
+    r`**Étape 1 — Poser $u(x)=4x$.**
+La fonction $u$ est dérivable sur $\mathbb{R}$ avec $u'(x)=4$. La formule $(\cos u)'=-u'\sin u$ donne $f'(x)=-4\sin(4x)$.
+**Étape 2 — Vérifier en $0$.**
+$f'(0)=-4\sin 0=0$ : la courbe de $x\mapsto\cos(4x)$ admet une tangente horizontale en $0$, ce qui est cohérent avec son maximum $f(0)=1$.
+**Étape 3 — Contrôle en $\dfrac{\pi}{8}$.**
+$f'(x)=-4\sin(4x)$ donne $f'\left(\dfrac{\pi}{8}\right)=-4\sin\dfrac{\pi}{2}=-4$, ce qui correspond à la pente de la courbe en ce point.
+**Étape 4 — Contrôle en $\dfrac{\pi}{4}$.**
+$f'\left(\dfrac{\pi}{4}\right)=-4\sin\pi=0$ : la courbe admet une tangente horizontale en $\dfrac{\pi}{4}$, ce qui est cohérent avec le minimum local $f\left(\dfrac{\pi}{4}\right)=\cos\pi=-1$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{-4\sin(4x)}$, soit $\text{-4sin(4x)}$.`,
+    r`**Étape 1 — Reconnaître un carré.**
+$f(x)=\sin^2 x=(\sin x)^2$. Avec la formule $(u^2)'=2uu'$ où $u(x)=\sin x$, $u'(x)=\cos x$, on obtient $f'(x)=2\sin x\cos x$.
+**Étape 2 — Vérifier avec une formule de duplication.**
+On sait que $2\sin x\cos x=\sin(2x)$, donc $f'(x)=\sin(2x)$. En $x=0$, $f'(0)=0$, ce qui est cohérent avec le minimum $f(0)=0$.
+**Étape 3 — Écarter les distracteurs.**
+$\cos^2 x$ est le carré de la dérivée et non la dérivée du carré ; $-2\sin x\cos x$ est la dérivée de $\cos^2 x$ ; $2\sin x$ oublie le facteur $\cos x$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2\sin x\cos x$ ».`,
+    r`**Étape 1 — Dériver.**
+$f(x)=\sin\left(2x-\dfrac{\pi}{3}\right)$. Avec $u(x)=2x-\dfrac{\pi}{3}$, $u'(x)=2$, donc $f'(x)=2\cos\left(2x-\dfrac{\pi}{3}\right)$.
+**Étape 2 — Évaluer en $0$.**
+$f'(0)=2\cos\left(-\dfrac{\pi}{3}\right)=2\cos\dfrac{\pi}{3}=2\times\dfrac12=1$, car la fonction $\cos$ est paire.
+**Étape 3 — Interpréter.**
+La valeur $1$, positive, indique que la courbe de $f$ monte au point d'abscisse $0$.
+
+> **Conclusion.** On obtient $f'(0)=\boxed{1}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$(\sin(3x))'=3\cos(3x)$ : avec $u(x)=3x$, $u'(x)=3$, la formule $(\sin u)'=u'\cos u$ confirme la proposition. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+$(\cos(5x))'=-5\sin(5x)$ et non $5\sin(5x)$ : il manque le signe moins. B est fausse.
+**Étape 3 — Vérifier les propositions C et D.**
+$(\sin(x^2))'=2x\cos(x^2)$ (avec $u(x)=x^2$, $u'(x)=2x$) : C est vraie. $(\cos(x^2))'=-2x\sin(x^2)$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Dériver.**
+$f(x)=\cos\left(\dfrac{\pi}{3}-x\right)$. On pose $u(x)=\dfrac{\pi}{3}-x$, donc $u'(x)=-1$. La formule $(\cos u)'=-u'\sin u$ donne $f'(x)=-(-1)\sin\left(\dfrac{\pi}{3}-x\right)=\sin\left(\dfrac{\pi}{3}-x\right)$.
+**Étape 2 — Évaluer en $\dfrac{\pi}{6}$.**
+$f'\left(\dfrac{\pi}{6}\right)=\sin\left(\dfrac{\pi}{3}-\dfrac{\pi}{6}\right)=\sin\dfrac{\pi}{6}=\dfrac{1}{2}$.
+**Étape 3 — Vérifier.**
+$f\left(\dfrac{\pi}{6}\right)=\cos\dfrac{\pi}{6}=\dfrac{\sqrt3}{2}$ ; la valeur $\dfrac12$ est positive, donc $f$ est croissante en $\dfrac{\pi}{6}$.
+
+> **Conclusion.** On obtient $f'\left(\dfrac{\pi}{6}\right)=\boxed{1/2}$, donc la réponse est « 1/2 ».`,
+    r`**Étape 1 — Reconnaître un produit.**
+$f=uv$ avec $u(x)=x$, $u'(x)=1$ et $v(x)=\sin x$, $v'(x)=\cos x$. La formule $(uv)'=u'v+uv'$ donne $f'(x)=1\times\sin x+x\cos x=\sin x+x\cos x$.
+**Étape 2 — Écarter les distracteurs.**
+$\cos x$ est la dérivée de $\sin x$ seul ; $\sin x$ oublie le terme $uv'$ ; $\sin x-x\cos x$ inverse le signe du second terme.
+**Étape 3 — Vérifier en $0$.**
+$f(0)=0$ et $f'(0)=\sin 0+0\times\cos 0=0$ : la tangente à l'origine est horizontale. En $\dfrac{\pi}{2}$ : $f'\left(\dfrac{\pi}{2}\right)=1+0=1$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\sin x+x\cos x$ ».`,
+    r`**Étape 1 — Dériver terme à terme.**
+$f(x)=\sin(2x)+\cos x$. Avec $u(x)=2x$, $(\sin(2x))'=2\cos(2x)$ et $(\cos x)'=-\sin x$. Donc $f'(x)=2\cos(2x)-\sin x$.
+**Étape 2 — Évaluer en $\pi$.**
+$\cos(2\pi)=1$ et $\sin\pi=0$, donc $f'(\pi)=2\times1-0=2$.
+**Étape 3 — Vérifier.**
+En $x=\pi$, $\sin(2x)$ est croissant (dérivée $2\cos 2\pi=2>0$) tandis que $\cos x$ a une dérivée nulle ($-\sin\pi=0$). Le total vaut bien $2$.
+
+> **Conclusion.** On obtient $f'(\pi)=\boxed{2}$.`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+$f(x)=(\cos x)^2$, donc $f'(x)=2\cos x\times(-\sin x)=-2\sin x\cos x$ : A est vraie et B est fausse. Comme $2\sin x\cos x=\sin(2x)$, on a aussi $f'(x)=-\sin(2x)$ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+$f'\left(\dfrac{\pi}{4}\right)=-\sin\left(2\times\dfrac{\pi}{4}\right)=-\sin\dfrac{\pi}{2}=-1\ne0$. D est fausse.
+**Étape 3 — Interpréter.**
+$f(0)=1$ et $f'(0)=0$ : le maximum $1$ est atteint en $0$. En $\dfrac{\pi}{4}$, la fonction $f$ décroît strictement, d'où une dérivée négative.
+
+> **Conclusion.** La proposition A est vraie et la proposition C est vraie ; la proposition B est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Poser $u(x)=\pi-2x$.**
+$u$ est dérivable sur $\mathbb{R}$ avec $u'(x)=-2$. La formule $(\cos u)'=-u'\sin u$ donne $f'(x)=-(-2)\sin(\pi-2x)=2\sin(\pi-2x)$.
+**Étape 2 — Simplifier.**
+Comme $\sin(\pi-X)=\sin X$, on a $\sin(\pi-2x)=\sin(2x)$. Donc $f'(x)=2\sin(2x)$.
+**Étape 3 — Vérifier autrement.**
+On pouvait aussi écrire $f(x)=\cos(\pi-2x)=-\cos(2x)$, dont la dérivée est $-(-2\sin(2x))=2\sin(2x)$. En $0$, $f'(0)=0$, cohérent avec le minimum $f(0)=-1$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{2\sin(2x)}$, soit $\text{2sin(2x)}$.`,
+    r`**Étape 1 — Calculer $f'$.**
+$f(x)=x\sin x$ est un produit : $f'(x)=1\times\sin x+x\times\cos x=\sin x+x\cos x$.
+**Étape 2 — Dériver à nouveau.**
+$f''(x)=(\sin x)'+(x\cos x)'=\cos x+\left(1\times\cos x+x\times(-\sin x)\right)=2\cos x-x\sin x$.
+**Étape 3 — Écarter les distracteurs.**
+$\sin x+x\cos x$ est $f'$ et non $f''$ ; $2\cos x+x\sin x$ est faux car la dérivée de $x\cos x$ contient $-x\sin x$ ; $-\sin x$ est la dérivée seconde de $\sin x$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2\cos x-x\sin x$ ».`,
+    r`**Étape 1 — Dériver un quotient.**
+$f=\dfrac{u}{v}$ avec $u(x)=\sin x$, $u'(x)=\cos x$, $v(x)=x$ et $v'(x)=1$. Pour $x>0$ :
+$$f'(x)=\frac{x\cos x-\sin x}{x^2}.$$
+**Étape 2 — Évaluer en $\pi$.**
+$\cos\pi=-1$ et $\sin\pi=0$, donc $f'(\pi)=\dfrac{\pi\times(-1)-0}{\pi^2}=\dfrac{-\pi}{\pi^2}=-\dfrac{1}{\pi}$.
+**Étape 3 — Arrondir.**
+$\dfrac{1}{\pi}\approx0{,}318\,310$, donc $f'(\pi)\approx-0{,}318\,310$. L'arrondi à $10^{-3}$ près est $-0{,}318$.
+
+> **Conclusion.** On obtient $f'(\pi)=-\dfrac{1}{\pi}\approx\boxed{-0.318}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$(\sin(2x))'=2\cos(2x)$ (avec $u(x)=2x$, $u'(x)=2$) : A est vraie. $(\cos(2x))'=-2\sin(2x)$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+$(\sin^2 x)'=2\sin x\cos x=\sin(2x)$ : C est vraie. $(\cos^2 x)'=2\cos x(-\sin x)=-2\sin x\cos x=-\sin(2x)\ne\sin(2x)$ : D est fausse.
+**Étape 3 — Retenir.**
+Les dérivées de $\sin^2 x$ et $\cos^2 x$ sont opposées, ce qui est cohérent avec $\sin^2 x+\cos^2 x=1$, de dérivée nulle.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Dériver chaque terme.**
+$(\sin(2x))'=2\cos(2x)$ et $(\cos(3x))'=-3\sin(3x)$. Donc $f'(x)=2\cos(2x)-3\sin(3x)$.
+**Étape 2 — Vérifier en $0$.**
+$f'(0)=2\cos 0-3\sin 0=2$. Or $f(0)=\sin 0+\cos 0=1$ et, pour $x$ petit, $f(x)\approx1+2x$ : la pente en $0$ est bien $2$.
+**Étape 3 — Contrôle en $\dfrac{\pi}{2}$.**
+$f'\left(\dfrac{\pi}{2}\right)=2\cos\pi-3\sin\dfrac{3\pi}{2}=2\times(-1)-3\times(-1)=1$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{2\cos(2x)-3\sin(3x)}$, soit $\text{2cos(2x)-3sin(3x)}$.`,
+    r`**Étape 1 — Dériver un produit.**
+$f=uv$ avec $u(x)=\sin\left(\dfrac{x}{2}\right)$, $u'(x)=\dfrac{1}{2}\cos\left(\dfrac{x}{2}\right)$ et $v(x)=\cos(2x)$, $v'(x)=-2\sin(2x)$. Donc
+$$f'(x)=\frac{1}{2}\cos\left(\frac{x}{2}\right)\cos(2x)-2\sin\left(\frac{x}{2}\right)\sin(2x).$$
+**Étape 2 — Évaluer en $0$.**
+$\cos 0=1$ et $\sin 0=0$, donc $f'(0)=\dfrac{1}{2}\times1\times1-2\times0\times0=\dfrac{1}{2}$.
+**Étape 3 — Écarter les distracteurs.**
+$0$ oublie la dérivée du premier facteur ; $1$ oublie le coefficient $\dfrac12$ ; $\dfrac{5}{2}$ additionne au lieu de soustraire.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Dériver un produit.**
+$f=uv$ avec $u(x)=\sin x$, $u'(x)=\cos x$ et $v(x)=\sin(2x)$, $v'(x)=2\cos(2x)$. Donc $f'(x)=\cos x\sin(2x)+2\sin x\cos(2x)$.
+**Étape 2 — Évaluer en $\dfrac{\pi}{4}$.**
+$\cos\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$, $\sin\left(2\times\dfrac{\pi}{4}\right)=\sin\dfrac{\pi}{2}=1$, $\sin\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$ et $\cos\dfrac{\pi}{2}=0$. Ainsi $f'\left(\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}\times1+2\times\dfrac{\sqrt2}{2}\times0=\dfrac{\sqrt2}{2}$.
+**Étape 3 — Arrondir.**
+$\dfrac{\sqrt2}{2}\approx0{,}707\,107$, donc l'arrondi à $10^{-3}$ près est $0{,}707$.
+
+> **Conclusion.** On obtient $f'\left(\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}\approx\boxed{0.707}$.`,
+    r`**Étape 1 — Dériver un quotient.**
+$f=\dfrac{u}{v}$ avec $u(x)=\sin x$, $u'(x)=\cos x$, $v(x)=1+\cos x$, $v'(x)=-\sin x$. Donc
+$$f'(x)=\frac{\cos x(1+\cos x)-\sin x(-\sin x)}{(1+\cos x)^2}=\frac{\cos x+\cos^2 x+\sin^2 x}{(1+\cos x)^2}.$$
+**Étape 2 — Simplifier.**
+Comme $\cos^2 x+\sin^2 x=1$, le numérateur vaut $1+\cos x$. Ainsi $f'(x)=\dfrac{1+\cos x}{(1+\cos x)^2}=\dfrac{1}{1+\cos x}$.
+**Étape 3 — Conclure.**
+Sur $]-\pi\,;\,\pi[$, $1+\cos x>0$, donc $f'(x)>0$ : $f$ est strictement croissante. Les distracteurs ont un signe ou un dénominateur erronés.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{1}{1+\cos x}$ ».`,
+    r`**Étape 1 — Dériver un produit.**
+Posons $u(x)=\sin\left(x+\dfrac{\pi}{6}\right)$ et $v(x)=\cos\left(x-\dfrac{\pi}{6}\right)$. Alors $u'(x)=\cos\left(x+\dfrac{\pi}{6}\right)$ et $v'(x)=-\sin\left(x-\dfrac{\pi}{6}\right)$.
+**Étape 2 — Simplifier la dérivée.**
+$f'(x)=\cos\left(x+\dfrac{\pi}{6}\right)\cos\left(x-\dfrac{\pi}{6}\right)-\sin\left(x+\dfrac{\pi}{6}\right)\sin\left(x-\dfrac{\pi}{6}\right)=\cos\left(\left(x+\dfrac{\pi}{6}\right)+\left(x-\dfrac{\pi}{6}\right)\right)=\cos(2x)$.
+**Étape 3 — Évaluer en $\dfrac{\pi}{3}$.**
+$f'\left(\dfrac{\pi}{3}\right)=\cos\left(\dfrac{2\pi}{3}\right)=-\dfrac{1}{2}=-0{,}5$.
+
+> **Conclusion.** On obtient $f'\left(\dfrac{\pi}{3}\right)=\boxed{-0.5}$.`,
+  ],
+  "tle-trigonometrie-fonctions-s2": [
+    r`**Étape 1 — Étudier le signe de la dérivée.**
+La fonction $\sin$ est dérivable sur $\mathbb{R}$ et $(\sin x)'=\cos x$. Sur $\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$, on sait que $\cos x\ge0$, avec égalité seulement aux bornes.
+**Étape 2 — Conclure sur la monotonie.**
+La dérivée est positive sur l'intervalle, donc la fonction $\sin$ est croissante sur $\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$ : elle passe de $\sin\left(-\dfrac{\pi}{2}\right)=-1$ à $\sin\left(\dfrac{\pi}{2}\right)=1$.
+**Étape 3 — Écarter les distracteurs.**
+La fonction $\sin$ n'est pas paire (elle est impaire) et elle n'est pas constante ; elle n'est pas décroissante sur cet intervalle puisque $\sin 0=0>\sin\left(-\dfrac{\pi}{2}\right)=-1$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « croissante ».`,
+    r`**Étape 1 — Calculer chaque terme.**
+$\sin\left(\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}$ et $\cos\left(\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}$, d'après les valeurs remarquables du cercle trigonométrique.
+**Étape 2 — Additionner.**
+$\sin\left(\dfrac{\pi}{4}\right)+\cos\left(\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}+\dfrac{\sqrt2}{2}=\sqrt2$.
+**Étape 3 — Arrondir.**
+$\sqrt2\approx1{,}414\,214$. L'arrondi à $10^{-3}$ près est $1{,}414$.
+
+> **Conclusion.** On obtient $\sin\left(\dfrac{\pi}{4}\right)+\cos\left(\dfrac{\pi}{4}\right)=\sqrt2\approx\boxed{1.414}$.`,
+    r`**Étape 1 — Situer l'angle sur le cercle.**
+$\pi$ correspond au point de coordonnées $(-1\,;\,0)$ du cercle trigonométrique : son abscisse est le cosinus de $\pi$, son ordonnée le sinus.
+**Étape 2 — Lire le cosinus.**
+On lit $\cos\pi=-1$ et $\sin\pi=0$.
+**Étape 3 — Vérifier avec la parité.**
+$\pi$ est l'opposé de $-\pi$, et $\cos(-\pi)=\cos\pi$ puisque $\cos$ est paire : les deux angles donnent bien la même valeur $-1$.
+
+> **Conclusion.** On obtient $\cos\pi=\boxed{-1}$, donc la réponse est « -1 ».`,
+    r`**Étape 1 — Dériver terme à terme.**
+La dérivée de $\sin x$ est $\cos x$ et la dérivée de $\cos x$ est $-\sin x$. Donc, pour tout réel $x$, $f'(x)=\cos x-\sin x$.
+**Étape 2 — Interpréter le résultat.**
+Cette dérivée s'annule en $x=\dfrac{\pi}{4}$ (car $\cos\dfrac{\pi}{4}=\sin\dfrac{\pi}{4}$) : la courbe de $f$ admet une tangente horizontale en $\dfrac{\pi}{4}$, ce qui correspond au maximum $f\left(\dfrac{\pi}{4}\right)=\sqrt2$.
+**Étape 3 — Contrôler en $0$.**
+$f'(0)=\cos0-\sin0=1-0=1$ : la courbe monte à l'origine, cohérent avec $f(0)=\cos0+\sin0=1$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{\cos x-\sin x}$, soit $\text{cos(x)-sin(x)}$.`,
+    r`**Étape 1 — Utiliser le signe de la dérivée.**
+$(\cos x)'=-\sin x$. Sur $[-\pi\,;\,0]$, le sinus est négatif, donc $-\sin x\ge0$ : la dérivée du cosinus est positive sur cet intervalle.
+**Étape 2 — Conclure sur la monotonie.**
+La fonction $\cos$ est donc croissante sur $[-\pi\,;\,0]$ : elle passe de $\cos(-\pi)=-1$ à $\cos 0=1$.
+**Étape 3 — Écarter les distracteurs.**
+Sur $[0\,;\,\pi]$, $\cos$ décroît de $1$ à $-1$ et n'est donc pas croissante ; sur $[-\pi\,;\,\pi]$ elle change de sens ; sur $\left[0\,;\,\dfrac{\pi}{2}\right]$ elle décroît également.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $[-\pi\,;\,0]$ ».`,
+    r`**Étape 1 — Exploiter l'imparité du sinus.**
+La fonction $\sin$ est impaire : $\sin\left(-\dfrac{\pi}{2}\right)=-\sin\left(\dfrac{\pi}{2}\right)=-1$.
+**Étape 2 — Calculer la différence.**
+$f\left(\dfrac{\pi}{2}\right)=1$ et $f\left(-\dfrac{\pi}{2}\right)=-1$, donc $f\left(\dfrac{\pi}{2}\right)-f\left(-\dfrac{\pi}{2}\right)=1-(-1)=2$.
+**Étape 3 — Interpréter.**
+Sur $\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$, $\sin$ croît de $-1$ à $1$ : l'accroissement total vaut bien $2$, la valeur de l'amplitude du sinus.
+
+> **Conclusion.** On obtient $f\left(\dfrac{\pi}{2}\right)-f\left(-\dfrac{\pi}{2}\right)=\boxed{2}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Sur $\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$, $\cos x\ge0$, donc $(\sin x)'=\cos x\ge0$ : $\sin$ est strictement croissante. A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Sur $[-\pi\,;\,0]$, $(\cos x)'=-\sin x\ge0$ car $\sin x\le0$ : $\cos$ est strictement croissante. B est vraie. En revanche, sur $[-\pi\,;\,\pi]$, $\sin$ décroît sur $\left[-\pi\,;\,-\dfrac{\pi}{2}\right]$ puis croît : elle n'y est pas croissante. C est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Sur $[0\,;\,\pi]$, $\sin x\ge0$, donc $(\cos x)'=-\sin x\le0$ : $\cos$ est strictement décroissante. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Dériver.**
+$f(x)=\sin x+\cos x$, donc $f'(x)=\cos x-\sin x$.
+**Étape 2 — Évaluer en $\dfrac{\pi}{4}$.**
+$\cos\dfrac{\pi}{4}=\sin\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$, donc $f'\left(\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}-\dfrac{\sqrt2}{2}=0$.
+**Étape 3 — Interpréter.**
+La dérivée s'annule en $\dfrac{\pi}{4}$ : la tangente à la courbe en ce point est horizontale. Comme $f\left(\dfrac{\pi}{4}\right)=\sqrt2$ est la plus grande valeur de $f$, il s'agit bien d'un maximum.
+
+> **Conclusion.** On obtient $f'\left(\dfrac{\pi}{4}\right)=\boxed{0}$, donc la réponse est « 0 ».`,
+    r`**Étape 1 — Dériver et chercher les points critiques.**
+$f'(x)=\cos x-\sin x$. Sur $[-\pi\,;\,\pi]$, $f'(x)=0\iff\cos x=\sin x\iff x=\dfrac{\pi}{4}$ ou $x=-\dfrac{3\pi}{4}$ (en effet $\tan x=1\iff x=\dfrac{\pi}{4}+k\pi$).
+**Étape 2 — Étudier le signe de $f'$ et calculer les valeurs.**
+$f'(x)=\sqrt2\cos\left(x+\dfrac{\pi}{4}\right)$ est positif sur $\left[-\dfrac{3\pi}{4}\,;\,\dfrac{\pi}{4}\right]$, négatif ailleurs. Donc $f$ croît sur $\left[-\dfrac{3\pi}{4}\,;\,\dfrac{\pi}{4}\right]$ et décroît sur les deux autres morceaux. $f\left(\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}+\dfrac{\sqrt2}{2}=\sqrt2$ ; $f\left(-\dfrac{3\pi}{4}\right)=-\dfrac{\sqrt2}{2}-\dfrac{\sqrt2}{2}=-\sqrt2$.
+**Étape 3 — Conclure.**
+Le maximum sur $[-\pi\,;\,\pi]$ est $\sqrt2$, atteint en $x=\dfrac{\pi}{4}$ ; les distracteurs $1$, $2$ et $\dfrac{\sqrt2}{2}$ ne correspondent à aucune valeur de $f$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\sqrt2$ ».`,
+    r`**Étape 1 — Écrire $f$ sous forme d'une seule fonction trigonométrique.**
+Pour tout réel $x$, $\sin x+\cos x=\sqrt2\left(\dfrac{\sqrt2}{2}\sin x+\dfrac{\sqrt2}{2}\cos x\right)=\sqrt2\sin\left(x+\dfrac{\pi}{4}\right)$.
+**Étape 2 — Lire le minimum.**
+Comme $\sin\left(x+\dfrac{\pi}{4}\right)$ décrit $[-1\,;\,1]$ lorsque $x$ parcourt $[-\pi\,;\,\pi]$ (l'intervalle $\left[-\dfrac{3\pi}{4}\,;\,\dfrac{5\pi}{4}\right]$ contient une période complète), le minimum de $f$ vaut $-\sqrt2$. Il est atteint quand $x+\dfrac{\pi}{4}=-\dfrac{\pi}{2}$, soit $x=-\dfrac{3\pi}{4}$.
+**Étape 3 — Arrondir.**
+$\sqrt2\approx1{,}414\,214$, donc $-\sqrt2\approx-1{,}414\,214$. L'arrondi à $10^{-3}$ près est $-1{,}414$.
+
+> **Conclusion.** Le minimum de $f$ est $-\sqrt2\approx\boxed{-1.414}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$f(x)=\sqrt2\sin\left(x+\dfrac{\pi}{4}\right)$ atteint son maximum $\sqrt2$ quand $x+\dfrac{\pi}{4}=\dfrac{\pi}{2}+2k\pi$, soit $x=\dfrac{\pi}{4}+2k\pi$. Sur $[-\pi\,;\,\pi]$, le seul point est $x=\dfrac{\pi}{4}$. A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+$f'(x)=\cos x-\sin x=\sqrt2\cos\left(x+\dfrac{\pi}{4}\right)$. Sur $\left[-\dfrac{3\pi}{4}\,;\,\dfrac{\pi}{4}\right]$, $x+\dfrac{\pi}{4}\in\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$, donc $\cos\left(x+\dfrac{\pi}{4}\right)\ge0$ : $f$ est croissante. B est vraie. Sur $\left[-\pi\,;\,-\dfrac{3\pi}{4}\right]$, $x+\dfrac{\pi}{4}\in\left[-\dfrac{3\pi}{4}\,;\,-\dfrac{\pi}{2}\right]$, donc $\cos\left(x+\dfrac{\pi}{4}\right)\le0$ : $f$ est décroissante. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$f(-\pi)=\sin(-\pi)+\cos(-\pi)=0-1=-1\ne1$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Dériver terme à terme.**
+La dérivée de $2\sin x$ est $2\cos x$. La dérivée de $-\cos x$ est $-(-\sin x)=+\sin x$. Donc, pour tout réel $x$, $f'(x)=2\cos x+\sin x$.
+**Étape 2 — Contrôler en $0$.**
+$f'(0)=2\cos0+\sin0=2$. Or $f(0)=2\sin0-\cos0=-1$ et, pour $x$ voisin de $0$, $f(x)\approx-1+2x$ : la pente de la tangente à l'origine vaut bien $2$.
+**Étape 3 — Contrôler en $\dfrac{\pi}{2}$.**
+$f'\left(\dfrac{\pi}{2}\right)=2\cos\dfrac{\pi}{2}+\sin\dfrac{\pi}{2}=0+1=1$, ce qui est cohérent avec $f\left(\dfrac{\pi}{2}\right)=2\sin\dfrac{\pi}{2}-\cos\dfrac{\pi}{2}=2$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{2\cos x+\sin x}$, soit $\text{2cos(x)+sin(x)}$.`,
+    r`**Étape 1 — Se ramener à une équation simple.**
+$f(x)=0\iff\sin x=-\cos x\iff\tan x=-1$ (car $\cos x=0$ ne convient pas : $\sin x$ vaudrait $\pm1$). Sur $]-\pi\,;\,\pi]$, $\tan x=-1\iff x=-\dfrac{\pi}{4}$ ou $x=\dfrac{3\pi}{4}$. Les bornes $-\pi$ et $\pi$ ne sont pas solutions car $\sin(\pm\pi)+\cos(\pm\pi)=-1$.
+**Étape 2 — Vérifier autrement.**
+$f(x)=\sqrt2\sin\left(x+\dfrac{\pi}{4}\right)$, donc $f(x)=0\iff x+\dfrac{\pi}{4}=k\pi$, soit $x=-\dfrac{\pi}{4}+k\pi$. Dans $[-\pi\,;\,\pi]$, seuls $k=0$ et $k=1$ conviennent : $x=-\dfrac{\pi}{4}$ et $x=\dfrac{3\pi}{4}$.
+**Étape 3 — Compter.**
+Il y a donc exactement deux solutions.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $2$ ».`,
+    r`**Étape 1 — Mettre $f$ sous forme d'une seule sinusoïde.**
+$f(x)=2\sin x-\cos x=\sqrt5\left(\dfrac{2}{\sqrt5}\sin x-\dfrac{1}{\sqrt5}\cos x\right)=\sqrt5\sin(x-\varphi)$, où $\varphi$ vérifie $\cos\varphi=\dfrac{2}{\sqrt5}$ et $\sin\varphi=\dfrac{1}{\sqrt5}$.
+**Étape 2 — Montrer que le maximum est atteint.**
+Le maximum de $f$ est $\sqrt5$, atteint lorsque $x-\varphi=\dfrac{\pi}{2}+2k\pi$, soit $x=\dfrac{\pi}{2}+\varphi+2k\pi$. Pour $k=0$, $x=\dfrac{\pi}{2}+\varphi\approx1{,}571+0{,}464=2{,}034$, qui appartient bien à $[-\pi\,;\,\pi]$.
+**Étape 3 — Arrondir.**
+$\sqrt5\approx2{,}236\,068$. L'arrondi à $10^{-3}$ près est $2{,}236$.
+
+> **Conclusion.** Le maximum de $f$ est $\sqrt5\approx\boxed{2.236}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour tout $x\in[0\,;\,\pi]$, $(\cos x)'=-\sin x\le0$, avec égalité isolée : $\cos$ est strictement décroissante. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+$(\sin x)'=\cos x$ est négatif sur $\left[-\pi\,;\,-\dfrac{\pi}{2}\right]$ mais positif sur $\left[-\dfrac{\pi}{2}\,;\,0\right]$. Ainsi $\sin$ décroît de $0$ à $-1$ puis croît de $-1$ à $0$ : elle n'est pas strictement décroissante sur $[-\pi\,;\,0]$. B est fausse.
+**Étape 3 — Vérifier les propositions C et D.**
+Pour tout réel $x$, $\sin x\le1$, donc a fortiori sur $[-\pi\,;\,\pi]$. C est vraie. Sur $[-\pi\,;\,\pi]$, $\cos$ décroît sur $[0\,;\,\pi]$ de $1$ à $-1$ et croît sur $[-\pi\,;\,0]$ de $-1$ à $1$ : le minimum vaut $-1$, atteint en $-\pi$ et en $\pi$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Dériver chaque terme.**
+$(\sin x)'=\cos x$. Pour $\sin(2x)$, on pose $u(x)=2x$ ; comme $u'(x)=2$, on obtient $(\sin(2x))'=2\cos(2x)$. Donc $f'(x)=\cos x+2\cos(2x)$.
+**Étape 2 — Contrôler en $0$.**
+$f'(0)=\cos0+2\cos0=1+2=3$. Or $f(0)=\sin0+\sin0=0$ et, pour $x$ voisin de $0$, $\sin x+\sin(2x)\approx x+2x=3x$ : la pente en $0$ est bien $3$.
+**Étape 3 — Contrôler en $\pi$.**
+$f'(\pi)=\cos\pi+2\cos(2\pi)=-1+2=1$, ce qui est cohérent avec le fait que $f$ repasse par la valeur $0$ en $\pi$ en y étant croissante.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{\cos x+2\cos(2x)}$, soit $\text{cos(x)+2cos(2x)}$.`,
+    r`**Étape 1 — Linéariser $f$.**
+Pour tout réel $x$, $f(x)=\sin x\cos x=\dfrac{1}{2}\times(2\sin x\cos x)=\dfrac{1}{2}\sin(2x)$ en utilisant la formule de duplication $\sin(2x)=2\sin x\cos x$.
+**Étape 2 — Lire le maximum.**
+Pour tout réel $x$, $-1\le\sin(2x)\le1$, donc $-\dfrac{1}{2}\le f(x)\le\dfrac{1}{2}$. La valeur $\dfrac{1}{2}$ est atteinte lorsque $\sin(2x)=1$, c'est-à-dire $2x=\dfrac{\pi}{2}+2k\pi$, soit $x=\dfrac{\pi}{4}+k\pi$.
+**Étape 3 — Écarter les distracteurs.**
+$2$ est le maximum de $2\sin x\cos x=\sin(2x)$ (oubli du facteur $\dfrac12$) ; $1$ est le maximum de $\sin(2x)$ ; $\dfrac{\sqrt2}{2}$ est la valeur de $\sin\dfrac{\pi}{4}$, pas un maximum de $f$. Le maximum est bien $\dfrac{1}{2}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{1}{2}$ ».`,
+    r`**Étape 1 — Dériver $f(x)=\sin^2 x$.**
+En posant $u(x)=\sin x$, $u'(x)=\cos x$, la formule $(u^2)'=2uu'$ donne $f'(x)=2\sin x\cos x$, soit $f'(x)=\sin(2x)$.
+**Étape 2 — Évaluer en $-\dfrac{\pi}{3}$.**
+$f'\left(-\dfrac{\pi}{3}\right)=\sin\left(-\dfrac{2\pi}{3}\right)=-\sin\dfrac{2\pi}{3}=-\dfrac{\sqrt3}{2}$ (la fonction $\sin$ est impaire).
+**Étape 3 — Arrondir.**
+$\dfrac{\sqrt3}{2}\approx0{,}866\,025$, donc $f'\left(-\dfrac{\pi}{3}\right)\approx-0{,}866\,025$. L'arrondi à $10^{-3}$ près est $-0{,}866$.
+
+> **Conclusion.** On obtient $f'\left(-\dfrac{\pi}{3}\right)=-\dfrac{\sqrt3}{2}\approx\boxed{-0.866}$.`,
+    r`**Étape 1 — Transformer l'équation.**
+$f(x)=\sin x+\cos x=\sqrt2\sin\left(x+\dfrac{\pi}{4}\right)$. L'équation $f(x)=\dfrac{\sqrt2}{2}$ équivaut donc à $\sqrt2\sin\left(x+\dfrac{\pi}{4}\right)=\dfrac{\sqrt2}{2}$, soit $\sin\left(x+\dfrac{\pi}{4}\right)=\dfrac{1}{2}$.
+**Étape 2 — Résoudre dans $[-\pi\,;\,\pi]$.**
+$x+\dfrac{\pi}{4}=\dfrac{\pi}{6}+2k\pi$ donne $x=-\dfrac{\pi}{12}+2k\pi$ : seul $k=0$ convient, $x=-\dfrac{\pi}{12}$. $x+\dfrac{\pi}{4}=\dfrac{5\pi}{6}+2k\pi$ donne $x=\dfrac{7\pi}{12}+2k\pi$ : seul $k=0$ convient, $x=\dfrac{7\pi}{12}$.
+**Étape 3 — Compter.**
+Les deux solutions $-\dfrac{\pi}{12}$ et $\dfrac{7\pi}{12}$ appartiennent à $[-\pi\,;\,\pi]$ ; il y en a exactement deux.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2$ ».`,
+    r`**Étape 1 — Linéariser $f$.**
+$f(x)=\sin x\cos x=\dfrac{1}{2}\sin(2x)$.
+**Étape 2 — Calculer en $\dfrac{5\pi}{12}$.**
+$f\left(\dfrac{5\pi}{12}\right)=\dfrac{1}{2}\sin\left(2\times\dfrac{5\pi}{12}\right)=\dfrac{1}{2}\sin\dfrac{5\pi}{6}$.
+**Étape 3 — Utiliser une valeur remarquable.**
+$\sin\dfrac{5\pi}{6}=\sin\left(\pi-\dfrac{\pi}{6}\right)=\sin\dfrac{\pi}{6}=\dfrac{1}{2}$. Donc $f\left(\dfrac{5\pi}{12}\right)=\dfrac{1}{2}\times\dfrac{1}{2}=\dfrac{1}{4}$.
+
+> **Conclusion.** On obtient $f\left(\dfrac{5\pi}{12}\right)=\dfrac{1}{4}=\boxed{0.25}$.`,
+  ],
+  "tle-trigonometrie-fonctions-s3": [
+    r`**Étape 1 — Identifier $\omega$ et appliquer la formule.**
+La fonction $f(x)=\sin(2x)$ est de la forme $A\sin(\omega x+\varphi)$ avec $A=1$, $\omega=2$ et $\varphi=0$. Sa période est $T=\dfrac{2\pi}{\omega}=\dfrac{2\pi}{2}=\pi$.
+**Étape 2 — Vérifier directement.**
+Pour tout réel $x$, $f(x+\pi)=\sin(2x+2\pi)=\sin(2x)=f(x)$ : $\pi$ est bien une période. Aucun nombre plus petit ne convient, car $\sin(2x)$ ne se répète que lorsque $2T$ est un multiple de $2\pi$.
+**Étape 3 — Écarter les distracteurs.**
+$2\pi$ est la période de $\sin x$ ; $\dfrac{\pi}{2}$ donnerait $\sin(2x+\pi)=-\sin(2x)$, qui n'est pas $f(x)$ ; $4\pi$ est quatre fois trop grand.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\pi$ ».`,
+    r`**Étape 1 — Remplacer $x$ par $0$.**
+$f(0)=2\sin\left(2\times0-\dfrac{\pi}{3}\right)=2\sin\left(-\dfrac{\pi}{3}\right)$.
+**Étape 2 — Utiliser l'imparité du sinus.**
+$\sin\left(-\dfrac{\pi}{3}\right)=-\sin\dfrac{\pi}{3}=-\dfrac{\sqrt3}{2}$. Donc $f(0)=2\times\left(-\dfrac{\sqrt3}{2}\right)=-\sqrt3$.
+**Étape 3 — Arrondir.**
+$\sqrt3\approx1{,}732\,051$, donc $f(0)\approx-1{,}732\,051$. L'arrondi à $10^{-3}$ près est $-1{,}732$.
+
+> **Conclusion.** On obtient $f(0)=-\sqrt3\approx\boxed{-1.732}$.`,
+    r`**Étape 1 — Calculer l'argument du sinus.**
+Pour $x=\dfrac{\pi}{12}$ : $2x-\dfrac{\pi}{3}=\dfrac{2\pi}{12}-\dfrac{4\pi}{12}=-\dfrac{2\pi}{12}=-\dfrac{\pi}{6}$.
+**Étape 2 — Calculer le sinus puis $f$.**
+$\sin\left(-\dfrac{\pi}{6}\right)=-\sin\dfrac{\pi}{6}=-\dfrac{1}{2}$, donc $f\left(\dfrac{\pi}{12}\right)=2\times\left(-\dfrac{1}{2}\right)=-1$.
+**Étape 3 — Contrôler.**
+L'angle $-\dfrac{\pi}{6}$ est associé au point du cercle trigonométrique d'ordonnée $-\dfrac12$ : en doublant l'amplitude, on obtient bien $f\left(\dfrac{\pi}{12}\right)=-1$, l'opposé du maximum.
+
+> **Conclusion.** On obtient $f\left(\dfrac{\pi}{12}\right)=\boxed{-1}$, donc la réponse est « -1 ».`,
+    r`**Étape 1 — Reconnaître la forme composée.**
+$f(x)=3\sin(u(x))$ avec $u(x)=2x$. La fonction $u$ est dérivable sur $\mathbb{R}$ et $u'(x)=2$.
+**Étape 2 — Appliquer la formule.**
+$(\sin u)'=u'\cos u$, donc $f'(x)=3\times2\cos(2x)=6\cos(2x)$.
+**Étape 3 — Contrôler en $0$.**
+$f'(0)=6\cos0=6$. Or, pour $x$ voisin de $0$, $f(x)=3\sin(2x)\approx3\times2x=6x$ : la pente de la tangente à l'origine vaut bien $6$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{6\cos(2x)}$, soit $\text{6cos(2x)}$.`,
+    r`**Étape 1 — Identifier $\omega$.**
+$f(x)=\cos\left(\dfrac{x}{2}+\dfrac{\pi}{4}\right)$ est de la forme $\cos(\omega x+\varphi)$ avec $\omega=\dfrac{1}{2}$ et $\varphi=\dfrac{\pi}{4}$. Le décalage $\varphi$ ne modifie pas la période.
+**Étape 2 — Calculer la période.**
+$T=\dfrac{2\pi}{\omega}=\dfrac{2\pi}{1/2}=2\pi\times2=4\pi$.
+**Étape 3 — Vérifier et écarter les distracteurs.**
+$f(x+4\pi)=\cos\left(\dfrac{x}{2}+2\pi+\dfrac{\pi}{4}\right)=\cos\left(\dfrac{x}{2}+\dfrac{\pi}{4}\right)=f(x)$. Les valeurs $\pi$, $2\pi$ et $\dfrac{\pi}{2}$ correspondraient à $\omega=2$, $\omega=1$ ou $\omega=4$, et non à $\omega=\dfrac12$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $4\pi$ ».`,
+    r`**Étape 1 — Encadrer le sinus.**
+Pour tout réel $x$, $-1\le\sin(2x)\le1$.
+**Étape 2 — Multiplier par $-3$.**
+La multiplication par un nombre négatif renverse les inégalités : $3\ge-3\sin(2x)\ge-3$, c'est-à-dire $-3\le f(x)\le3$. Le maximum possible est donc $3$.
+**Étape 3 — Vérifier qu'il est atteint.**
+$f(x)=3\iff-3\sin(2x)=3\iff\sin(2x)=-1\iff2x=-\dfrac{\pi}{2}+2k\pi\iff x=-\dfrac{\pi}{4}+k\pi$, $k\in\mathbb{Z}$. Le maximum vaut bien $3$ : avec $A=-3<0$, le maximum est $|A|$ et non $A$.
+
+> **Conclusion.** On obtient $\max f=\boxed{3}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$ a pour pulsation $\omega=2$, donc pour période $T=\dfrac{2\pi}{2}=\pi$ : $f(x+\pi)=2\sin\left(2x+2\pi-\dfrac{\pi}{3}\right)=f(x)$. A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Avec $u(x)=2x-\dfrac{\pi}{3}$, $u'(x)=2$, donc $f'(x)=2\times2\cos\left(2x-\dfrac{\pi}{3}\right)=4\cos\left(2x-\dfrac{\pi}{3}\right)$. B est vraie ; C est fausse car elle oublie le facteur $u'(x)=2$.
+**Étape 3 — Vérifier la proposition D.**
+$f(0)=2\sin\left(-\dfrac{\pi}{3}\right)=-2\times\dfrac{\sqrt3}{2}=-\sqrt3$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Majorer $\sin(3x)$.**
+Pour tout réel $x$, $\sin(3x)\le1$, avec égalité si et seulement si $3x=\dfrac{\pi}{2}+2k\pi$, soit $x=\dfrac{\pi}{6}+\dfrac{2k\pi}{3}$.
+**Étape 2 — En déduire un majorant de $f$.**
+En multipliant par $2>0$ puis en ajoutant $1$ : $1+2\sin(3x)\le1+2=3$, donc $f(x)\le3$.
+**Étape 3 — Montrer que le maximum est atteint.**
+Pour $x=\dfrac{\pi}{6}$, $f\left(\dfrac{\pi}{6}\right)=1+2\sin\dfrac{\pi}{2}=1+2=3$. Le maximum est donc $3$ (et le minimum, lui, vaut $1-2=-1$).
+
+> **Conclusion.** On obtient $\max f=\boxed{3}$, donc la réponse est « 3 ».`,
+    r`**Étape 1 — Dériver.**
+Avec $u(x)=2x-\dfrac{\pi}{3}$, $u'(x)=2$, donc $f'(x)=2\times2\cos\left(2x-\dfrac{\pi}{3}\right)=4\cos\left(2x-\dfrac{\pi}{3}\right)$.
+**Étape 2 — Résoudre $f'(x)=0$.**
+$\cos\left(2x-\dfrac{\pi}{3}\right)=0\iff2x-\dfrac{\pi}{3}=\dfrac{\pi}{2}+k\pi\iff2x=\dfrac{5\pi}{6}+k\pi\iff x=\dfrac{5\pi}{12}+\dfrac{k\pi}{2}$.
+**Étape 3 — Garder les solutions de $[0\,;\,\pi]$ et choisir le maximum.**
+Pour $k=0$, $x=\dfrac{5\pi}{12}$ ; pour $k=1$, $x=\dfrac{5\pi}{12}+\dfrac{6\pi}{12}=\dfrac{11\pi}{12}$. Les valeurs $k=-1$ et $k=2$ sortent de $[0\,;\,\pi]$. Comme $f'(0)=4\cos\left(-\dfrac{\pi}{3}\right)=2>0$, $f$ croît puis décroît : le maximum est atteint en $x=\dfrac{5\pi}{12}$, où $f$ vaut $2\sin\dfrac{\pi}{2}=2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{5\pi}{12}$ ».`,
+    r`**Étape 1 — Calculer l'argument du sinus.**
+Pour $x=\dfrac{11\pi}{12}$ : $2x-\dfrac{\pi}{3}=\dfrac{22\pi}{12}-\dfrac{4\pi}{12}=\dfrac{18\pi}{12}=\dfrac{3\pi}{2}$.
+**Étape 2 — Évaluer le sinus.**
+$\sin\left(\dfrac{3\pi}{2}\right)=-1$, donc $f\left(\dfrac{11\pi}{12}\right)=2\times(-1)=-2$.
+**Étape 3 — Interpréter.**
+L'argument $\dfrac{3\pi}{2}$ correspond au bas du cercle trigonométrique : la fonction $2\sin$ y atteint son minimum $-2$. On vérifie que $f'\left(\dfrac{11\pi}{12}\right)=4\cos\dfrac{3\pi}{2}=0$, donc la tangente est horizontale en ce point.
+
+> **Conclusion.** On obtient $f\left(\dfrac{11\pi}{12}\right)=\boxed{-2}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$f'(x)=4\cos\left(2x-\dfrac{\pi}{3}\right)$. Si $x\in\left[0\,;\,\dfrac{5\pi}{12}\right]$, alors $2x-\dfrac{\pi}{3}\in\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{2}\right]\subset\left]-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right[$, donc $\cos\left(2x-\dfrac{\pi}{3}\right)>0$ et $f'(x)>0$ : $f$ est croissante. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Si $x\in\left[\dfrac{5\pi}{12}\,;\,\dfrac{11\pi}{12}\right]$, alors $2x-\dfrac{\pi}{3}\in\left[\dfrac{\pi}{2}\,;\,\dfrac{3\pi}{2}\right]$, donc $\cos\left(2x-\dfrac{\pi}{3}\right)\le0$ avec égalité aux seules bornes : $f$ est décroissante. B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+$f\left(\dfrac{11\pi}{12}\right)=2\sin\dfrac{3\pi}{2}=-2$ : le minimum sur $[0\,;\,\pi]$ vaut $-2$. C est vraie. Enfin $f(\pi)=2\sin\left(2\pi-\dfrac{\pi}{3}\right)=-2\sin\dfrac{\pi}{3}=-\sqrt3\ne2$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Reconnaître la forme composée.**
+$f(x)=-2\sin(3x)$, c'est-à-dire $-2\sin(u(x))$ avec $u(x)=3x$. On a $u'(x)=3$.
+**Étape 2 — Appliquer la formule $(\sin u)'=u'\cos u$.**
+$f'(x)=-2\times3\cos(3x)=-6\cos(3x)$.
+**Étape 3 — Contrôler en $0$.**
+$f'(0)=-6\cos0=-6$ et $f(0)=0$. Pour $x$ voisin de $0$, $f(x)=-2\sin(3x)\approx-2\times3x=-6x$ : la tangente à l'origine a bien pour pente $-6$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{-6\cos(3x)}$, soit $\text{-6cos(3x)}$.`,
+    r`**Étape 1 — Changer de variable.**
+Posons $X=2x-\dfrac{\pi}{3}$. Lorsque $x$ décrit $[0\,;\,\pi]$, $X$ décrit $\left[-\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$.
+**Étape 2 — Résoudre $\sin X=0$.**
+$f(x)=0\iff2\sin X=0\iff\sin X=0\iff X=k\pi$, $k\in\mathbb{Z}$. Dans $\left[-\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$, seules conviennent $X=0$ (pour $k=0$) et $X=\pi$ (pour $k=1$) : en effet $-\pi<-\dfrac{\pi}{3}$ et $2\pi>\dfrac{5\pi}{3}$.
+**Étape 3 — Revenir à $x$ et compter.**
+$X=0$ donne $x=\dfrac{\pi}{6}$ ; $X=\pi$ donne $2x=\dfrac{4\pi}{3}$, soit $x=\dfrac{2\pi}{3}$. Les deux valeurs appartiennent à $[0\,;\,\pi]$ : il y a $2$ solutions.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2$ ».`,
+    r`**Étape 1 — Dériver.**
+$f(x)=3\cos\left(2x+\dfrac{\pi}{4}\right)$. Avec $u(x)=2x+\dfrac{\pi}{4}$, $u'(x)=2$, et $(\cos u)'=-u'\sin u$, donc $f'(x)=-3\times2\sin\left(2x+\dfrac{\pi}{4}\right)=-6\sin\left(2x+\dfrac{\pi}{4}\right)$.
+**Étape 2 — Évaluer en $0$.**
+$f'(0)=-6\sin\dfrac{\pi}{4}=-6\times\dfrac{\sqrt2}{2}=-3\sqrt2$.
+**Étape 3 — Arrondir.**
+$3\sqrt2\approx3\times1{,}414\,214=4{,}242\,641$, donc $f'(0)\approx-4{,}242\,641$. L'arrondi à $10^{-3}$ près est $-4{,}243$.
+
+> **Conclusion.** On obtient $f'(0)=-3\sqrt2\approx\boxed{-4.243}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour tout réel $x$, $f\left(x+\dfrac{2\pi}{\omega}\right)=A\sin\left(\omega x+\varphi+2\pi\right)=A\sin(\omega x+\varphi)=f(x)$ : $f$ est périodique de période $\dfrac{2\pi}{\omega}$. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Avec $u(x)=\omega x+\varphi$, $u'(x)=\omega$, donc $(\sin u)'=u'\cos u$ donne $f'(x)=A\omega\cos(\omega x+\varphi)$. B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+Pour tout $x$, $-1\le\sin(\omega x+\varphi)\le1$. Comme $A>0$, en multipliant par $A$ : $-A\le f(x)\le A$, et la valeur $A$ est atteinte lorsque $\omega x+\varphi=\dfrac{\pi}{2}+2k\pi$. Le maximum vaut donc $A$ : C est vraie. $A\omega$ est l'amplitude de $f'$, pas le maximum de $f$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Reconnaître la forme composée.**
+$f(x)=3\cos(u(x))$ avec $u(x)=2x$, donc $u'(x)=2$.
+**Étape 2 — Appliquer la formule $(\cos u)'=-u'\sin u$.**
+$f'(x)=3\times\left(-2\sin(2x)\right)=-6\sin(2x)$.
+**Étape 3 — Contrôler.**
+En $0$, $f'(0)=-6\sin0=0$, ce qui est cohérent avec le maximum $f(0)=3$. En $\dfrac{\pi}{4}$, $f'\left(\dfrac{\pi}{4}\right)=-6\sin\dfrac{\pi}{2}=-6$ : la courbe y est fortement décroissante, ce qui correspond au passage de $f$ par $0$.
+
+> **Conclusion.** On obtient $f'(x)=\boxed{-6\sin(2x)}$, soit $\text{-6sin(2x)}$.`,
+    r`**Étape 1 — Se ramener à une équation en cosinus.**
+$f'(x)=4\cos\left(2x-\dfrac{\pi}{3}\right)$. L'équation $f'(x)=2$ équivaut à $4\cos\left(2x-\dfrac{\pi}{3}\right)=2$, soit $\cos\left(2x-\dfrac{\pi}{3}\right)=\dfrac{1}{2}$.
+**Étape 2 — Résoudre en $X=2x-\dfrac{\pi}{3}$.**
+Pour $x\in[0\,;\,\pi]$, $X\in\left[-\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$. Dans cet intervalle, $\cos X=\dfrac12$ équivaut à $X=-\dfrac{\pi}{3}$, $X=\dfrac{\pi}{3}$ ou $X=\dfrac{5\pi}{3}$ (les solutions générales sont $\pm\dfrac{\pi}{3}+2k\pi$).
+**Étape 3 — Revenir à $x$ et compter.**
+$X=-\dfrac{\pi}{3}$ donne $2x=0$, soit $x=0$ ; $X=\dfrac{\pi}{3}$ donne $2x=\dfrac{2\pi}{3}$, soit $x=\dfrac{\pi}{3}$ ; $X=\dfrac{5\pi}{3}$ donne $2x=2\pi$, soit $x=\pi$. Toutes trois sont dans $[0\,;\,\pi]$ : il y a $3$ solutions.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $3$ ».`,
+    r`**Étape 1 — Écrire l'équation en sinus.**
+$f(x)=\sqrt2\iff2\sin\left(2x-\dfrac{\pi}{3}\right)=\sqrt2\iff\sin\left(2x-\dfrac{\pi}{3}\right)=\dfrac{\sqrt2}{2}$.
+**Étape 2 — Résoudre en $X=2x-\dfrac{\pi}{3}$.**
+Pour $x\in[0\,;\,\pi]$, $X\in\left[-\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$. Les solutions de $\sin X=\dfrac{\sqrt2}{2}$ y sont $X=\dfrac{\pi}{4}$ et $X=\dfrac{3\pi}{4}$ (les suivantes, $\dfrac{\pi}{4}+2\pi$ et $\dfrac{3\pi}{4}+2\pi$, dépassent $\dfrac{5\pi}{3}$).
+**Étape 3 — Revenir à $x$ et compter.**
+$X=\dfrac{\pi}{4}$ donne $2x=\dfrac{\pi}{4}+\dfrac{\pi}{3}=\dfrac{7\pi}{12}$, soit $x=\dfrac{7\pi}{24}$ ; $X=\dfrac{3\pi}{4}$ donne $2x=\dfrac{3\pi}{4}+\dfrac{\pi}{3}=\dfrac{13\pi}{12}$, soit $x=\dfrac{13\pi}{24}$. Les deux valeurs sont dans $[0\,;\,\pi]$ (car $\dfrac{13\pi}{24}<\pi$). Le nombre de solutions est donc $2$.
+
+> **Conclusion.** On obtient $\boxed{2}$ solution(s).`,
+    r`**Étape 1 — Poser le changement de variable.**
+$f(x)=1\iff2\sin\left(2x-\dfrac{\pi}{3}\right)=1\iff\sin X=\dfrac{1}{2}$ avec $X=2x-\dfrac{\pi}{3}$. Lorsque $x$ décrit $[0\,;\,2\pi]$, $X$ décrit $\left[-\dfrac{\pi}{3}\,;\,\dfrac{11\pi}{3}\right]$.
+**Étape 2 — Résoudre en $X$.**
+$\sin X=\dfrac12\iff X=\dfrac{\pi}{6}+2k\pi$ ou $X=\dfrac{5\pi}{6}+2k\pi$. Dans $\left[-\dfrac{\pi}{3}\,;\,\dfrac{11\pi}{3}\right]$ (environ $[-0{,}33\pi\,;\,3{,}67\pi]$), on retient $\dfrac{\pi}{6}$, $\dfrac{5\pi}{6}$, $\dfrac{\pi}{6}+2\pi=\dfrac{13\pi}{6}$ et $\dfrac{5\pi}{6}+2\pi=\dfrac{17\pi}{6}$.
+**Étape 3 — Revenir à $x$ et compter.**
+Chaque $X$ donne une unique valeur $x=\dfrac{X+\pi/3}{2}$, et ces valeurs sont toutes dans $[0\,;\,2\pi]$ car $X\ge\dfrac{\pi}{6}>-\dfrac{\pi}{3}$ et $X\le\dfrac{17\pi}{6}<\dfrac{11\pi}{3}$. Il y a donc $4$ solutions, donc $4$ points d'intersection.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $4$ ».`,
+    r`**Étape 1 — Caractériser les points de minimum.**
+$f(x)=2\sin\left(2x-\dfrac{\pi}{3}\right)$ atteint son minimum $-2$ lorsque $\sin\left(2x-\dfrac{\pi}{3}\right)=-1$, c'est-à-dire $2x-\dfrac{\pi}{3}=-\dfrac{\pi}{2}+2k\pi$. Ainsi $2x=-\dfrac{\pi}{6}+2k\pi$, soit $x=-\dfrac{\pi}{12}+k\pi$, $k\in\mathbb{Z}$.
+**Étape 2 — Sélectionner les abscisses dans $[0\,;\,2\pi]$.**
+Pour $k=0$, $x=-\dfrac{\pi}{12}<0$. Pour $k=1$, $x=\dfrac{11\pi}{12}$. Pour $k=2$, $x=\dfrac{23\pi}{12}$. Pour $k=3$, $x=\dfrac{35\pi}{12}>\dfrac{24\pi}{12}=2\pi$. Il y a donc deux points : d'abscisses $\dfrac{11\pi}{12}$ et $\dfrac{23\pi}{12}$.
+**Étape 3 — Calculer la somme et arrondir.**
+$\dfrac{11\pi}{12}+\dfrac{23\pi}{12}=\dfrac{34\pi}{12}=\dfrac{17\pi}{6}\approx8{,}901\,179$. L'arrondi à $10^{-3}$ près est $8{,}901$.
+
+> **Conclusion.** La somme cherchée vaut $\dfrac{17\pi}{6}\approx\boxed{8.901}$.`,
+  ],
   "1re-trigonometrie-p7-s0": [
     r`**Étape 1 — Rappeler la périodicité.**
 Pour tout réel $x$, on a $\cos(x+2\pi)=\cos x$. Le nombre $2\pi$ est donc une période de la fonction $\cos$.
@@ -3139,6 +3972,660 @@ $$x=-\frac{\pi}{3}+2k\pi \quad\text{ou}\quad x=\pi-\left(-\frac{\pi}{3}\right)+2
 Première famille : $k=0$ donne $-\frac{\pi}{3}$ et $k=1$ donne $\frac{5\pi}{3}$ ; pour $k=-1$, $-\frac{7\pi}{3}<-2\pi$. Seconde famille : $k=0$ donne $\frac{4\pi}{3}$ et $k=-1$ donne $\frac{4\pi}{3}-2\pi=-\frac{2\pi}{3}$ ; pour $k=1$, $\frac{10\pi}{3}>2\pi$. On obtient donc $-\frac{\pi}{3}$, $\frac{5\pi}{3}$, $-\frac{2\pi}{3}$ et $\frac{4\pi}{3}$, soit $4$ solutions.
 
 > **Conclusion.** L'équation possède $\boxed{4}$ solutions dans $[-2\pi\,;2\pi]$.`,
+  ],
+  "tle-trigonometrie-inequations-s0": [
+    r`**Étape 1 — Rappeler la définition du cercle trigonométrique.**
+Le plan est muni d'un repère orthonormé direct. Pour tout réel $x$, le point $M(x)$ du cercle trigonométrique est le point obtenu en parcourant sur le cercle une longueur $|x|$ à partir du point $(1\,;\,0)$, dans le sens direct si $x\ge0$. Par définition, son abscisse est $\cos x$ et son ordonnée est $\sin x$.
+**Étape 2 — Vérifier sur des valeurs remarquables.**
+Pour $x=0$, $M(0)=(1\,;\,0)$ et $\cos0=1$, $\sin0=0$. Pour $x=\dfrac{\pi}{2}$, $M\left(\dfrac{\pi}{2}\right)=(0\,;\,1)$ et $\cos\dfrac{\pi}{2}=0$, $\sin\dfrac{\pi}{2}=1$. Les coordonnées sont donc bien $(\cos x\,;\,\sin x)$.
+**Étape 3 — Écarter les distracteurs.**
+$(\sin x\,;\,\cos x)$ échange abscisse et ordonnée et contredit $x=0$ ; $(\cos x\,;\,-\sin x)$ est le point $M(-x)$ ; $\tan x$ n'est pas une coordonnée de $M(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(\cos x\,;\,\sin x)$ ».`,
+    r`**Étape 1 — Placer l'angle sur le cercle.**
+Le réel $\dfrac{\pi}{3}$ correspond au point du cercle trigonométrique situé sur la demi-droite issue de l'origine faisant un angle de $60^\circ$ avec l'axe des abscisses. Ce point a pour coordonnées $\left(\dfrac{1}{2}\,;\,\dfrac{\sqrt3}{2}\right)$.
+**Étape 2 — Lire le cosinus.**
+Le cosinus est l'abscisse de ce point, donc $\cos\left(\dfrac{\pi}{3}\right)=\dfrac{1}{2}=0{,}5$.
+**Étape 3 — Contrôler.**
+On vérifie $\left(\dfrac12\right)^2+\left(\dfrac{\sqrt3}{2}\right)^2=\dfrac14+\dfrac34=1$. De plus $0<\dfrac{\pi}{3}<\dfrac{\pi}{2}$, donc le point $M\left(\dfrac{\pi}{3}\right)$ est dans le quart de cercle supérieur droit : son abscisse est positive et inférieure à $1$, ce qui est cohérent avec $0{,}5$.
+
+> **Conclusion.** On obtient $\cos\left(\dfrac{\pi}{3}\right)=\boxed{0.5}$.`,
+    r`**Étape 1 — Identifier la grandeur demandée.**
+Sur le cercle trigonométrique, l'ordonnée du point $M(x)$ est $\sin x$. L'ordonnée de $M\left(\dfrac{\pi}{6}\right)$ vaut donc $\sin\left(\dfrac{\pi}{6}\right)$.
+**Étape 2 — Utiliser les valeurs remarquables.**
+L'angle $\dfrac{\pi}{6}$ correspond à un angle de $30^\circ$. Dans le triangle équilatéral de côté $1$, la hauteur issue d'un sommet vaut $\dfrac{\sqrt3}{2}$ et coupe le côté opposé en son milieu : le demi-côté mesure $\dfrac12$, donc $\sin\left(\dfrac{\pi}{6}\right)=\dfrac12$.
+**Étape 3 — Vérifier.**
+L'abscisse du point est $\cos\left(\dfrac{\pi}{6}\right)=\dfrac{\sqrt3}{2}$, et $\left(\dfrac{\sqrt3}{2}\right)^2+\left(\dfrac12\right)^2=\dfrac34+\dfrac14=1$ : le point est bien sur le cercle.
+
+> **Conclusion.** On obtient $\sin\left(\dfrac{\pi}{6}\right)=\boxed{1/2}$, donc la réponse est « 1/2 ».`,
+    r`**Étape 1 — Interpréter géométriquement.**
+Les points $M(x)$ et $M(-x)$ du cercle trigonométrique sont symétriques par rapport à l'axe des abscisses : ils ont la même abscisse et des ordonnées opposées.
+**Étape 2 — Conclure pour le cosinus.**
+L'abscisse de $M(-x)$ est donc égale à l'abscisse de $M(x)$, c'est-à-dire $\cos(-x)=\cos x$. La fonction $\cos$ est paire.
+**Étape 3 — Vérifier sur des exemples.**
+Pour $x=\dfrac{\pi}{3}$ : $\cos\left(-\dfrac{\pi}{3}\right)=\cos\dfrac{\pi}{3}=\dfrac12$. Pour $x=\pi$ : $\cos(-\pi)=\cos\pi=-1$. Pour $x=\dfrac{\pi}{2}$ : $\cos\left(-\dfrac{\pi}{2}\right)=0=\cos\dfrac{\pi}{2}$. La relation est vérifiée dans tous les cas.
+
+> **Conclusion.** On obtient $\cos(-x)=\boxed{\cos x}$, soit $\text{cos(x)}$.`,
+    r`**Étape 1 — Traduire l'information par une équation.**
+L'abscisse d'un point $M(x)$ du cercle trigonométrique est $\cos x$. Chercher les angles tels que l'abscisse vaille $-\dfrac{\sqrt3}{2}$, c'est donc résoudre $\cos x=-\dfrac{\sqrt3}{2}$.
+**Étape 2 — Trouver un angle solution dans $[0\,;\,\pi]$.**
+On sait que $\cos\dfrac{\pi}{6}=\dfrac{\sqrt3}{2}$. La symétrie par rapport à l'axe des ordonnées donne $\cos(\pi-x)=-\cos x$, donc $\cos\left(\pi-\dfrac{\pi}{6}\right)=\cos\dfrac{5\pi}{6}=-\dfrac{\sqrt3}{2}$.
+**Étape 3 — Obtenir l'autre point par symétrie et écarter les distracteurs.**
+Comme $\cos$ est paire, $\cos\left(-\dfrac{5\pi}{6}\right)=\cos\dfrac{5\pi}{6}=-\dfrac{\sqrt3}{2}$. Les points cherchés correspondent donc à $\dfrac{5\pi}{6}$ et $-\dfrac{5\pi}{6}$. Les angles $\pm\dfrac{\pi}{6}$ ont pour abscisse $+\dfrac{\sqrt3}{2}$, et $\pm\dfrac{2\pi}{3}$, $\pm\dfrac{\pi}{3}$ ont pour abscisse $-\dfrac12$ ou $+\dfrac12$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{5\pi}{6}$ et $-\dfrac{5\pi}{6}$ ».`,
+    r`**Étape 1 — Traduire l'énoncé.**
+Un point $M(x)$ du cercle situé dans le demi-plan supérieur vérifie $\sin x\ge0$ et $x\in[0\,;\,\pi]$ (à un multiple de $2\pi$ près). On cherche $x\in[0\,;\,\pi]$ tel que $\cos x=-\dfrac12$ et $y=\sin x$.
+**Étape 2 — Déterminer $x$.**
+Sur $[0\,;\,\pi]$, $\cos x=-\dfrac12\iff x=\dfrac{2\pi}{3}$, car $\cos\left(\pi-\dfrac{\pi}{3}\right)=-\cos\dfrac{\pi}{3}=-\dfrac12$.
+**Étape 3 — Calculer $y$ et arrondir.**
+$y=\sin\dfrac{2\pi}{3}=\sin\left(\pi-\dfrac{\pi}{3}\right)=\sin\dfrac{\pi}{3}=\dfrac{\sqrt3}{2}\approx0{,}866\,025$. L'arrondi à $10^{-3}$ près est $0{,}866$. On contrôle $\left(-\dfrac12\right)^2+\left(\dfrac{\sqrt3}{2}\right)^2=1$.
+
+> **Conclusion.** On obtient $y=\dfrac{\sqrt3}{2}\approx\boxed{0.866}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$\cos\left(\dfrac{2\pi}{3}\right)=\cos\left(\pi-\dfrac{\pi}{3}\right)=-\cos\dfrac{\pi}{3}=-\dfrac12$. La proposition A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+$\sin\left(\dfrac{3\pi}{4}\right)=\sin\left(\pi-\dfrac{\pi}{4}\right)=\sin\dfrac{\pi}{4}=+\dfrac{\sqrt2}{2}$ et non $-\dfrac{\sqrt2}{2}$. La proposition B est fausse.
+**Étape 3 — Vérifier les propositions C et D.**
+$\cos\left(\dfrac{5\pi}{6}\right)=\cos\left(\pi-\dfrac{\pi}{6}\right)=-\cos\dfrac{\pi}{6}=-\dfrac{\sqrt3}{2}$ : C est vraie. $\sin\left(\dfrac{5\pi}{6}\right)=\sin\left(\pi-\dfrac{\pi}{6}\right)=\sin\dfrac{\pi}{6}=\dfrac12\ne\dfrac{\sqrt3}{2}$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition C est vraie ; la proposition B est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Lire l'équation sur le cercle.**
+$\cos x=0$ signifie que le point $M(x)$ a une abscisse nulle : c'est l'un des deux points $(0\,;\,1)$ et $(0\,;\,-1)$ du cercle, associés respectivement à $x=\dfrac{\pi}{2}$ et $x=-\dfrac{\pi}{2}$ modulo $2\pi$. Ainsi $\cos x=0\iff x=\dfrac{\pi}{2}+k\pi$, $k\in\mathbb{Z}$.
+**Étape 2 — Restreindre à $]-\pi\,;\,\pi]$.**
+Pour $k=0$, $x=\dfrac{\pi}{2}$ ; pour $k=-1$, $x=-\dfrac{\pi}{2}$. Pour $k=1$, $x=\dfrac{3\pi}{2}>\pi$ ; pour $k=-2$, $x=-\dfrac{3\pi}{2}<-\pi$. La borne $-\pi$ est exclue, mais elle n'est de toute façon pas solution car $\cos(-\pi)=-1$.
+**Étape 3 — Compter.**
+L'équation admet exactement deux solutions dans $]-\pi\,;\,\pi]$ : $-\dfrac{\pi}{2}$ et $\dfrac{\pi}{2}$.
+
+> **Conclusion.** On obtient $\boxed{2}$ solution(s), donc la réponse est « 2 ».`,
+    r`**Étape 1 — Repérer les points d'intersection.**
+Sur $[-\pi\,;\,\pi]$, la courbe de $y=\cos x$ coupe la droite d'équation $y=\dfrac12$ aux points dont les abscisses vérifient $\cos x=\dfrac12$. On a $\cos\dfrac{\pi}{3}=\dfrac12$ et, par parité, $\cos\left(-\dfrac{\pi}{3}\right)=\dfrac12$. Les intersections sont donc aux abscisses $-\dfrac{\pi}{3}$ et $\dfrac{\pi}{3}$.
+**Étape 2 — Lire la partie de courbe située au-dessus de la droite.**
+Sur $\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$, le cosinus est supérieur ou égal à $\dfrac12$ (il atteint $1$ en $0$). En dehors, sur $[-\pi\,;\,\pi]$, la courbe repasse en dessous de la droite.
+**Étape 3 — Écarter les distracteurs.**
+$\left[\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$ sort de $[-\pi\,;\,\pi]$ ; $\left[-\pi\,;\,-\dfrac{\pi}{3}\right]\cup\left[\dfrac{\pi}{3}\,;\,\pi\right]$ correspond à $\cos x\le\dfrac12$ (côté opposé) ; $\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right]$ correspondrait à $\cos x\ge\dfrac{\sqrt3}{2}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$ ».`,
+    r`**Étape 1 — Résoudre l'équation associée sur $[-\pi\,;\,\pi]$.**
+On cherche les points du cercle d'ordonnée $-\dfrac12$. On sait que $\sin\left(-\dfrac{\pi}{6}\right)=-\dfrac12$. L'autre angle de $[-\pi\,;\,\pi]$ ayant le même sinus est $x=-\dfrac{5\pi}{6}$ : en effet $\sin\left(-\dfrac{5\pi}{6}\right)=-\sin\dfrac{5\pi}{6}=-\sin\dfrac{\pi}{6}=-\dfrac12$.
+**Étape 2 — Lire l'inéquation sur le cercle.**
+Les points du cercle situés en dessous ou sur la droite d'équation $y=-\dfrac12$ correspondent aux angles de $\left[-\dfrac{5\pi}{6}\,;\,-\dfrac{\pi}{6}\right]$.
+**Étape 3 — Calculer la longueur.**
+$-\dfrac{\pi}{6}-\left(-\dfrac{5\pi}{6}\right)=\dfrac{4\pi}{6}=\dfrac{2\pi}{3}\approx2{,}094\,395$. L'arrondi à $10^{-3}$ près est $2{,}094$.
+
+> **Conclusion.** La longueur vaut $\dfrac{2\pi}{3}\approx\boxed{2.094}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$M(x)$ a pour coordonnées $(\cos x\,;\,\sin x)$. L'inéquation $\cos x\le a$ signifie que l'abscisse de $M(x)$ est inférieure ou égale à $a$, donc que $M(x)$ est à gauche ou sur la droite verticale d'équation $X=a$. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Sur la courbe $y=\sin x$, un point d'abscisse $x$ a pour ordonnée $\sin x$. Dire que $\sin x\le a$ équivaut à dire que ce point est en dessous ou sur la droite horizontale d'équation $y=a$. B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+L'abscisse de $M(x)$ est $\cos x$ et non $\sin x$ : C est fausse. Enfin $\cos x\le a$ ne se réduit pas à $x\le\alpha$ : sur $[-\pi\,;\,\pi]$, si $\alpha\in]0\,;\,\pi[$ vérifie $\cos\alpha=a$, les solutions forment deux intervalles symétriques $[-\pi\,;\,-\alpha]\cup[\alpha\,;\,\pi]$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Interpréter géométriquement.**
+L'abscisse du point $M(\pi-x)$ est $\cos(\pi-x)$. Les points $M(x)$ et $M(\pi-x)$ du cercle trigonométrique sont symétriques par rapport à l'axe des ordonnées : leurs ordonnées sont égales et leurs abscisses sont opposées.
+**Étape 2 — Conclure.**
+On a donc $\cos(\pi-x)=-\cos x$ pour tout réel $x$.
+**Étape 3 — Vérifier sur des exemples.**
+Pour $x=0$ : $\cos\pi=-1=-\cos0$. Pour $x=\dfrac{\pi}{2}$ : $\cos\dfrac{\pi}{2}=0=-\cos\dfrac{\pi}{2}$. Pour $x=\dfrac{\pi}{3}$ : $\cos\dfrac{2\pi}{3}=-\dfrac12=-\cos\dfrac{\pi}{3}$. La formule est cohérente dans les trois cas.
+
+> **Conclusion.** On obtient $\cos(\pi-x)=\boxed{-\cos x}$, soit $\text{-cos(x)}$.`,
+    r`**Étape 1 — Repérer les points du cercle.**
+L'inéquation $\sin x\ge\dfrac12$ signifie que le point $M(x)$ est situé au-dessus ou sur la droite horizontale d'équation $y=\dfrac12$. Les points du cercle situés sur cette droite ont pour ordonnée $\dfrac12$, donc correspondent aux angles $\dfrac{\pi}{6}$ et $\dfrac{5\pi}{6}$, car $\sin\dfrac{\pi}{6}=\dfrac12$ et $\sin\left(\pi-\dfrac{\pi}{6}\right)=\sin\dfrac{\pi}{6}$.
+**Étape 2 — Sélectionner l'arc sur $[-\pi\,;\,\pi]$.**
+Entre ces deux angles, le point $M(x)$ reste au-dessus de la droite : l'arc solution est $\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$. Sur $[-\pi\,;\,0]$, le sinus est négatif, donc aucune solution.
+**Étape 3 — Écarter les distracteurs.**
+$\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$ correspond à $\sin x\ge\dfrac{\sqrt3}{2}$ ; $\left[-\dfrac{5\pi}{6}\,;\,-\dfrac{\pi}{6}\right]$ est l'ensemble où $\sin x\le-\dfrac12$ ; $\left[-\pi\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,\pi\right]$ correspond à $\sin x\le\dfrac12$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$ ».`,
+    r`**Étape 1 — Résoudre $\cos x=-\dfrac{\sqrt2}{2}$ sur $[-\pi\,;\,\pi]$.**
+On sait que $\cos\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$, donc $\cos\left(\pi-\dfrac{\pi}{4}\right)=\cos\dfrac{3\pi}{4}=-\dfrac{\sqrt2}{2}$. Par parité, $\cos\left(-\dfrac{3\pi}{4}\right)=-\dfrac{\sqrt2}{2}$ également.
+**Étape 2 — Lire l'inéquation stricte sur le cercle.**
+Les points du cercle situés strictement à gauche de la droite d'équation $X=-\dfrac{\sqrt2}{2}$ correspondent aux angles $x\in\left]-\pi\,;\,-\dfrac{3\pi}{4}\right[\cup\left]\dfrac{3\pi}{4}\,;\,\pi\right]$. Les bornes $-\pi$, $-\dfrac{3\pi}{4}$, $\dfrac{3\pi}{4}$ et $\pi$ sont exclues (inégalité stricte, ou $\cos(\pm\pi)=-1$).
+**Étape 3 — Calculer la longueur totale.**
+Chaque intervalle a pour longueur $\pi-\dfrac{3\pi}{4}=\dfrac{\pi}{4}$. La longueur totale vaut donc $2\times\dfrac{\pi}{4}=\dfrac{\pi}{2}\approx1{,}570\,796$. L'arrondi à $10^{-3}$ près est $1{,}571$.
+
+> **Conclusion.** La longueur totale vaut $\dfrac{\pi}{2}\approx\boxed{1.571}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Sur $[-\pi\,;\,\pi]$, $\cos x\le0$ correspond aux points du cercle situés dans le demi-plan gauche, c'est-à-dire aux angles de $\left[-\pi\,;\,-\dfrac{\pi}{2}\right]\cup\left[\dfrac{\pi}{2}\,;\,\pi\right]$. A est vraie. De même, $\sin x\ge0$ correspond au demi-plan supérieur, soit $x\in[0\,;\,\pi]$. B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\cos x\ge\dfrac{\sqrt2}{2}$ correspond aux points du cercle situés à droite ou sur la droite $X=\dfrac{\sqrt2}{2}$, c'est-à-dire aux angles compris entre $-\dfrac{\pi}{4}$ et $\dfrac{\pi}{4}$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\sin x\le0$ correspond au demi-plan inférieur : sur $[-\pi\,;\,\pi]$, cela donne $x\in[-\pi\,;\,0]$ et non seulement $\left[-\dfrac{\pi}{2}\,;\,0\right]$. Par exemple $x=-\dfrac{3\pi}{4}$ vérifie $\sin x=-\dfrac{\sqrt2}{2}\le0$ sans appartenir à $\left[-\dfrac{\pi}{2}\,;\,0\right]$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Interpréter géométriquement.**
+L'ordonnée du point $M(\pi+x)$ est $\sin(\pi+x)$. Les points $M(x)$ et $M(\pi+x)$ sont diamétralement opposés sur le cercle trigonométrique : ils sont symétriques par rapport à l'origine $O$. Leurs coordonnées sont donc opposées l'une de l'autre.
+**Étape 2 — Conclure.**
+Ainsi $\sin(\pi+x)=-\sin x$ pour tout réel $x$.
+**Étape 3 — Vérifier sur des exemples.**
+Pour $x=0$ : $\sin\pi=0=-\sin0$. Pour $x=\dfrac{\pi}{2}$ : $\sin\dfrac{3\pi}{2}=-1=-\sin\dfrac{\pi}{2}$. Pour $x=\dfrac{\pi}{6}$ : $\sin\dfrac{7\pi}{6}=-\dfrac12=-\sin\dfrac{\pi}{6}$. La formule est cohérente.
+
+> **Conclusion.** On obtient $\sin(\pi+x)=\boxed{-\sin x}$, soit $\text{-sin(x)}$.`,
+    r`**Étape 1 — Transformer l'inéquation.**
+Pour tout réel $x$, $\sin x-\cos x=\sqrt2\left(\dfrac{\sqrt2}{2}\sin x-\dfrac{\sqrt2}{2}\cos x\right)=\sqrt2\sin\left(x-\dfrac{\pi}{4}\right)$. Donc $\sin x\ge\cos x\iff\sin\left(x-\dfrac{\pi}{4}\right)\ge0$.
+**Étape 2 — Résoudre sur $[-\pi\,;\,\pi]$.**
+$\sin t\ge0\iff t\in[2k\pi\,;\,\pi+2k\pi]$, donc $x\in\left[\dfrac{\pi}{4}+2k\pi\,;\,\dfrac{5\pi}{4}+2k\pi\right]$. Pour $k=0$, l'intersection avec $[-\pi\,;\,\pi]$ est $\left[\dfrac{\pi}{4}\,;\,\pi\right]$. Pour $k=-1$, on obtient $\left[-\dfrac{7\pi}{4}\,;\,-\dfrac{3\pi}{4}\right]$, dont l'intersection avec $[-\pi\,;\,\pi]$ est $\left[-\pi\,;\,-\dfrac{3\pi}{4}\right]$. Les autres valeurs de $k$ ne donnent rien dans $[-\pi\,;\,\pi]$.
+**Étape 3 — Contrôler.**
+En $x=-\pi$ : $0\ge-1$ est vrai ; en $x=-\dfrac{\pi}{2}$ : $-1\ge0$ est faux ; en $x=\dfrac{\pi}{2}$ : $1\ge0$ est vrai. L'ensemble solution est donc $\left[-\pi\,;\,-\dfrac{3\pi}{4}\right]\cup\left[\dfrac{\pi}{4}\,;\,\pi\right]$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\left[-\pi\,;\,-\dfrac{3\pi}{4}\right]\cup\left[\dfrac{\pi}{4}\,;\,\pi\right]$ ».`,
+    r`**Étape 1 — Repérer les solutions sur le cercle.**
+Les points du cercle d'ordonnée $\dfrac{\sqrt2}{2}$ sont associés aux angles $\dfrac{\pi}{4}$ et $\dfrac{3\pi}{4}$ dans $[0\,;\,\pi]$, car $\sin\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$ et $\sin\left(\pi-\dfrac{\pi}{4}\right)=\sin\dfrac{\pi}{4}$.
+**Étape 2 — Restreindre à $[-\pi\,;\,\pi]$.**
+Sur $]-\pi\,;\,0[$, le sinus est strictement négatif, donc aucune solution de $\sin x=\dfrac{\sqrt2}{2}$ n'y figure. Les bornes $-\pi$ et $\pi$ donnent $\sin(\pm\pi)=0\ne\dfrac{\sqrt2}{2}$. Ainsi $S=\left\{\dfrac{\pi}{4}\,;\,\dfrac{3\pi}{4}\right\}$.
+**Étape 3 — Calculer la somme et arrondir.**
+$\dfrac{\pi}{4}+\dfrac{3\pi}{4}=\pi\approx3{,}141\,593$. L'arrondi à $10^{-3}$ près est $3{,}142$.
+
+> **Conclusion.** La somme vaut $\pi\approx\boxed{3.142}$.`,
+    r`**Étape 1 — Résoudre la première condition.**
+Sur $[-\pi\,;\,\pi]$, $\cos x\ge\dfrac{\sqrt3}{2}\iff x\in\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right]$, car $\cos\dfrac{\pi}{6}=\dfrac{\sqrt3}{2}$ et $\cos$ est paire : les points du cercle situés à droite ou sur la droite $X=\dfrac{\sqrt3}{2}$ correspondent à cet intervalle.
+**Étape 2 — Résoudre la seconde condition.**
+Sur $[-\pi\,;\,\pi]$, $\sin x\ge0\iff x\in[0\,;\,\pi]$ : ce sont les points du demi-plan supérieur.
+**Étape 3 — Intersecter.**
+L'ensemble cherché est $\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right]\cap[0\,;\,\pi]=\left[0\,;\,\dfrac{\pi}{6}\right]$. On vérifie avec $x=\dfrac{\pi}{12}$ : $\cos\dfrac{\pi}{12}\approx0{,}966\ge0{,}866$ et $\sin\dfrac{\pi}{12}>0$. Les distracteurs oublient l'une des deux conditions ou prennent la mauvaise moitié de l'intervalle.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\left[0\,;\,\dfrac{\pi}{6}\right]$ ».`,
+    r`**Étape 1 — Résoudre l'équation $\cos x=-\dfrac12$ sur $[-\pi\,;\,\pi]$.**
+On sait que $\cos\dfrac{\pi}{3}=\dfrac12$, donc $\cos\left(\pi-\dfrac{\pi}{3}\right)=\cos\dfrac{2\pi}{3}=-\dfrac12$. Par parité, $\cos\left(-\dfrac{2\pi}{3}\right)=-\dfrac12$. Les deux solutions sont donc $-\dfrac{2\pi}{3}$ et $\dfrac{2\pi}{3}$.
+**Étape 2 — Lire l'inéquation sur le cercle.**
+Les points du cercle situés strictement à droite de la droite d'équation $X=-\dfrac12$ correspondent aux angles de $\left]-\dfrac{2\pi}{3}\,;\,\dfrac{2\pi}{3}\right[$. En effet $0$ appartient à cet intervalle et $\cos0=1>-\dfrac12$.
+**Étape 3 — Calculer la longueur et arrondir.**
+La longueur vaut $\dfrac{2\pi}{3}-\left(-\dfrac{2\pi}{3}\right)=\dfrac{4\pi}{3}\approx4{,}188\,790$. L'arrondi à $10^{-3}$ près est $4{,}189$.
+
+> **Conclusion.** La longueur vaut $\dfrac{4\pi}{3}\approx\boxed{4.189}$.`,
+  ],
+  "tle-trigonometrie-inequations-s1": [
+    r`**Étape 1 — Résoudre l'équation $\cos x=0$ sur $[-\pi\,;\,\pi]$.**
+Sur le cercle trigonométrique, $\cos x=0$ correspond aux points d'abscisse nulle, c'est-à-dire aux angles $x=-\dfrac{\pi}{2}$ et $x=\dfrac{\pi}{2}$ dans $[-\pi\,;\,\pi]$.
+**Étape 2 — Lire l'inéquation sur le cercle.**
+$\cos x\le0$ signifie que $M(x)$ est à gauche ou sur l'axe des ordonnées. Sur $[-\pi\,;\,\pi]$, cela correspond à $x\in\left[-\pi\,;\,-\dfrac{\pi}{2}\right]\cup\left[\dfrac{\pi}{2}\,;\,\pi\right]$. En effet $\cos(-\pi)=-1\le0$, $\cos0=1>0$ et $\cos\pi=-1\le0$.
+**Étape 3 — Écarter les distracteurs.**
+$\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$ est l'ensemble où $\cos x\ge0$ ; $\left[-\pi\,;\,0\right]$ et $\left[\dfrac{\pi}{2}\,;\,\pi\right]$ ne couvrent qu'une partie des solutions.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\left[-\pi\,;\,-\dfrac{\pi}{2}\right]\cup\left[\dfrac{\pi}{2}\,;\,\pi\right]$ ».`,
+    r`**Étape 1 — Trouver les solutions de l'équation.**
+On sait que $\cos\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$, donc la symétrie $\cos(\pi-x)=-\cos x$ donne $\cos\dfrac{3\pi}{4}=-\dfrac{\sqrt2}{2}$. La fonction $\cos$ étant paire, $\cos\left(-\dfrac{3\pi}{4}\right)=-\dfrac{\sqrt2}{2}$ également.
+**Étape 2 — Sélectionner la plus grande solution.**
+Les deux solutions dans $[-\pi\,;\,\pi]$ sont $-\dfrac{3\pi}{4}$ et $\dfrac{3\pi}{4}$. La plus grande est donc $\dfrac{3\pi}{4}$.
+**Étape 3 — Arrondir.**
+$\dfrac{3\pi}{4}=3\times\dfrac{3{,}141\,592\,65}{4}\approx2{,}356\,194$. L'arrondi à $10^{-3}$ près est $2{,}356$.
+
+> **Conclusion.** La plus grande solution vaut $\dfrac{3\pi}{4}\approx\boxed{2.356}$.`,
+    r`**Étape 1 — Lire $\cos x=1$ sur le cercle.**
+$\cos x=1$ signifie que $M(x)$ a pour abscisse $1$. Le seul point du cercle d'abscisse $1$ est le point $(1\,;\,0)$, associé aux réels $x=2k\pi$, $k\in\mathbb{Z}$.
+**Étape 2 — Restreindre à $[-\pi\,;\,\pi]$.**
+Pour $k=0$, $x=0$ appartient à $[-\pi\,;\,\pi]$. Pour $k=1$, $x=2\pi>\pi$ ; pour $k=-1$, $x=-2\pi<-\pi$. Les bornes $-\pi$ et $\pi$ donnent $\cos(\pm\pi)=-1\ne1$.
+**Étape 3 — Compter.**
+L'équation $\cos x=1$ admet donc une seule solution dans $[-\pi\,;\,\pi]$ : $x=0$.
+
+> **Conclusion.** On obtient $\boxed{1}$ solution, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Utiliser la périodicité.**
+La fonction $\cos$ est périodique de période $2\pi$ : pour tout réel $x$, $\cos(x-2\pi)=\cos x$. En remplaçant $x$ par $-x$, on obtient $\cos(-x-2\pi)=\cos(-x)$.
+**Étape 2 — Utiliser la parité.**
+Comme $\cos$ est paire, $\cos(-x)=\cos x$. Donc $\cos(2\pi-x)=\cos(-(x-2\pi))=\cos(x-2\pi)=\cos x$.
+**Étape 3 — Vérifier.**
+Pour $x=\dfrac{\pi}{3}$ : $\cos\left(2\pi-\dfrac{\pi}{3}\right)=\cos\dfrac{5\pi}{3}=\cos\left(-\dfrac{\pi}{3}\right)=\dfrac12=\cos\dfrac{\pi}{3}$. Pour $x=\pi$ : $\cos\pi=-1=\cos\pi$.
+
+> **Conclusion.** On obtient $\cos(2\pi-x)=\boxed{\cos x}$, soit $\text{cos(x)}$.`,
+    r`**Étape 1 — Déterminer l'angle de référence.**
+Ici $a=\dfrac{\sqrt3}{2}\in]-1\,;\,1[$. L'unique $\alpha\in]0\,;\,\pi[$ tel que $\cos\alpha=\dfrac{\sqrt3}{2}$ est $\alpha=\dfrac{\pi}{6}$.
+**Étape 2 — Appliquer la règle $\cos x\ge a$.**
+Sur $[-\pi\,;\,\pi]$, $\cos x\ge a\iff x\in[-\alpha\,;\,\alpha]$, car les points du cercle situés à droite ou sur la droite d'équation $X=\dfrac{\sqrt3}{2}$ correspondent à l'arc contenant $0$, d'extrémités $-\dfrac{\pi}{6}$ et $\dfrac{\pi}{6}$. L'ensemble solution est donc $\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right]$.
+**Étape 3 — Écarter les distracteurs et contrôler.**
+$\left[-\dfrac{5\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$ correspond à $\cos x\ge-\dfrac{\sqrt3}{2}$ ; $\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$ à $\cos x\ge\dfrac12$ ; le troisième intervalle est le complémentaire. En $x=0$, $\cos0=1\ge\dfrac{\sqrt3}{2}$, ce qui confirme le choix.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right]$ ».`,
+    r`**Étape 1 — Identifier l'angle de référence.**
+On cherche $\alpha\in]0\,;\,\pi[$ tel que $\cos\alpha=-\dfrac{\sqrt3}{2}$. On sait que $\cos\dfrac{\pi}{6}=\dfrac{\sqrt3}{2}$, donc $\cos\left(\pi-\dfrac{\pi}{6}\right)=\cos\dfrac{5\pi}{6}=-\dfrac{\sqrt3}{2}$. Ainsi $\alpha=\dfrac{5\pi}{6}$.
+**Étape 2 — Écrire l'ensemble solution.**
+Sur $[-\pi\,;\,\pi]$, $\cos x\ge-\dfrac{\sqrt3}{2}\iff x\in\left[-\dfrac{5\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$.
+**Étape 3 — Calculer la longueur et arrondir.**
+La longueur vaut $\dfrac{5\pi}{6}-\left(-\dfrac{5\pi}{6}\right)=\dfrac{10\pi}{6}=\dfrac{5\pi}{3}\approx5{,}235\,988$. L'arrondi à $10^{-3}$ près est $5{,}236$.
+
+> **Conclusion.** La longueur vaut $\dfrac{5\pi}{3}\approx\boxed{5.236}$.`,
+    r`**Étape 1 — Vérifier les deux premières propositions.**
+Pour tout réel $x$, $\cos x\le1$. Si $a=2>1$, l'inéquation $\cos x\ge2$ n'a donc aucune solution : A est vraie. Si $a=2$, tout réel vérifie $\cos x\le2$, donc sur $[-\pi\,;\,\pi]$ l'ensemble des solutions est $[-\pi\,;\,\pi]$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\cos x\ge1\iff\cos x=1$ car $\cos x\le1$. Sur $[-\pi\,;\,\pi]$, la seule solution de $\cos x=1$ est $x=0$ : l'ensemble des solutions est $\{0\}$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\cos x\le-1\iff\cos x=-1$ car $\cos x\ge-1$. Or $\cos(-\pi)=\cos\pi=-1$ : les réels $-\pi$ et $\pi$ sont solutions. L'ensemble des solutions n'est donc pas vide (il vaut $\{-\pi\,;\,\pi\}$). D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Lire $\cos x=-1$ sur le cercle.**
+$\cos x=-1$ signifie que $M(x)$ a pour abscisse $-1$. Le seul point du cercle d'abscisse $-1$ est le point $(-1\,;\,0)$, associé aux réels $x=\pi+2k\pi$, $k\in\mathbb{Z}$.
+**Étape 2 — Restreindre à $[-\pi\,;\,\pi]$.**
+Pour $k=0$, $x=\pi$ appartient à $[-\pi\,;\,\pi]$. Pour $k=-1$, $x=\pi-2\pi=-\pi$ appartient aussi à $[-\pi\,;\,\pi]$. Pour $k=1$, $x=3\pi>\pi$ ; pour $k=-2$, $x=-3\pi<-\pi$.
+**Étape 3 — Compter.**
+Les solutions dans $[-\pi\,;\,\pi]$ sont $-\pi$ et $\pi$ : il y en a exactement deux, situées aux deux bornes de l'intervalle.
+
+> **Conclusion.** On obtient $\boxed{2}$ solutions, donc la réponse est « 2 ».`,
+    r`**Étape 1 — Déterminer l'angle de référence.**
+On cherche $\alpha\in]0\,;\,\pi[$ tel que $\cos\alpha=-\dfrac12$. Comme $\cos\dfrac{\pi}{3}=\dfrac12$, on a $\cos\left(\pi-\dfrac{\pi}{3}\right)=\cos\dfrac{2\pi}{3}=-\dfrac12$. Donc $\alpha=\dfrac{2\pi}{3}$.
+**Étape 2 — Appliquer la règle $\cos x\le a$.**
+Sur $[-\pi\,;\,\pi]$, $\cos x\le a\iff x\in[-\pi\,;\,-\alpha]\cup[\alpha\,;\,\pi]$. Ici l'ensemble solution est donc $\left[-\pi\,;\,-\dfrac{2\pi}{3}\right]\cup\left[\dfrac{2\pi}{3}\,;\,\pi\right]$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+En $x=\pi$, $\cos\pi=-1\le-\dfrac12$ : $\pi$ doit être dans l'ensemble. En $x=0$, $\cos0=1>-\dfrac12$ : $0$ doit être exclu. Les intervalles $\left[-\dfrac{2\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$, $\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$ contiennent $0$, et $\left[-\pi\,;\,-\dfrac{\pi}{3}\right]\cup\left[\dfrac{\pi}{3}\,;\,\pi\right]$ correspond à $\cos x\le\dfrac12$ (trop large).
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\left[-\pi\,;\,-\dfrac{2\pi}{3}\right]\cup\left[\dfrac{2\pi}{3}\,;\,\pi\right]$ ».`,
+    r`**Étape 1 — Trouver l'angle de référence.**
+On résout $\cos x=\dfrac{\sqrt2}{2}$ sur $[0\,;\,\pi]$ : $\cos\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$, donc $\alpha=\dfrac{\pi}{4}$. Par parité, les solutions sur $[-\pi\,;\,\pi]$ sont $-\dfrac{\pi}{4}$ et $\dfrac{\pi}{4}$.
+**Étape 2 — Écrire l'ensemble solution.**
+$\cos x\le\dfrac{\sqrt2}{2}$ sur $[-\pi\,;\,\pi]$ correspond aux points du cercle situés à gauche ou sur la droite $X=\dfrac{\sqrt2}{2}$ : $S=\left[-\pi\,;\,-\dfrac{\pi}{4}\right]\cup\left[\dfrac{\pi}{4}\,;\,\pi\right]$.
+**Étape 3 — Calculer la longueur totale et arrondir.**
+Chaque intervalle a pour longueur $\pi-\dfrac{\pi}{4}=\dfrac{3\pi}{4}$. La longueur totale vaut donc $2\times\dfrac{3\pi}{4}=\dfrac{3\pi}{2}\approx4{,}712\,389$. L'arrondi à $10^{-3}$ près est $4{,}712$.
+
+> **Conclusion.** La longueur totale vaut $\dfrac{3\pi}{2}\approx\boxed{4.712}$.`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+Soit $\alpha\in]0\,;\,\pi[$ tel que $\cos\alpha=a$. Comme $\cos$ est paire, $\cos(-\alpha)=a$ et $\cos$ décroît sur $[0\,;\,\pi]$ : l'équation $\cos x=a$ admet exactement $-\alpha$ et $\alpha$ comme solutions dans $[-\pi\,;\,\pi]$. C est vraie.
+Pour $x\in[-\alpha\,;\,\alpha]$, $\cos x\ge\cos\alpha=a$ (le cosinus est maximal en $0$) ; hors de cet intervalle, $\cos x<a$. Donc $\cos x\ge a\iff x\in[-\alpha\,;\,\alpha]$. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Comme les solutions de $\cos x=a$ sont $-\alpha$ et $\alpha$, l'ensemble $\cos x\le a$ est le complémentaire de $]-\alpha\,;\,\alpha[$ dans $[-\pi\,;\,\pi]$ en y rajoutant les bornes $-\alpha$ et $\alpha$, où $\cos x=a$. Ainsi $\cos x\le a\iff x\in[-\pi\,;\,-\alpha]\cup[\alpha\,;\,\pi]$. B est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Elle échange $\le$ et $\ge$ : sur $[-\alpha\,;\,\alpha]$, on a $\cos x\ge a$ et non $\cos x\le a$ (sauf si $a=\pm1$). Par exemple pour $a=\dfrac12$, $\alpha=\dfrac{\pi}{3}$ et $x=0$ donne $\cos0=1>\dfrac12$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Interpréter sur le cercle.**
+L'abscisse de $M(\pi-x)$ est $\cos(\pi-x)$. Les points $M(x)$ et $M(\pi-x)$ sont symétriques par rapport à l'axe des ordonnées : ils ont donc des abscisses opposées.
+**Étape 2 — Conclure.**
+On obtient $\cos(\pi-x)=-\cos x$ pour tout réel $x$.
+**Étape 3 — Vérifier sur un exemple.**
+Pour $x=\dfrac{\pi}{6}$ : $\pi-x=\dfrac{5\pi}{6}$ et $\cos\dfrac{5\pi}{6}=-\dfrac{\sqrt3}{2}=-\cos\dfrac{\pi}{6}$. Pour $x=\dfrac{\pi}{2}$ : $\cos\dfrac{\pi}{2}=0$ et $-\cos\dfrac{\pi}{2}=0$. La formule est bien vérifiée.
+
+> **Conclusion.** On obtient $\cos(\pi-x)=\boxed{-\cos x}$, soit $\text{-cos(x)}$.`,
+    r`**Étape 1 — Résoudre l'équation $\cos x=\dfrac12$.**
+Sur $[-\pi\,;\,\pi]$, les solutions de $\cos x=\dfrac12$ sont $-\dfrac{\pi}{3}$ et $\dfrac{\pi}{3}$ (par parité, car $\cos\dfrac{\pi}{3}=\dfrac12$).
+**Étape 2 — Tenir compte de l'inégalité stricte.**
+$\cos x>\dfrac12$ correspond aux points du cercle situés strictement à droite de la droite d'équation $X=\dfrac12$. Les bornes $-\dfrac{\pi}{3}$ et $\dfrac{\pi}{3}$ sont donc exclues, et l'ensemble solution est $\left]-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right[$.
+**Étape 3 — Écarter les distracteurs.**
+$\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$ inclut à tort les bornes ; $\left]-\pi\,;\,-\dfrac{\pi}{3}\right[\cup\left]\dfrac{\pi}{3}\,;\,\pi\right[$ correspond à $\cos x<\dfrac12$ ; $\left]-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right[$ correspondrait à $\cos x>\dfrac{\sqrt3}{2}$. On contrôle qu'en $x=0$, $\cos0=1>\dfrac12$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\left]-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right[$ ».`,
+    r`**Étape 1 — Isoler le cosinus.**
+$2\cos x-\sqrt2\ge0\iff2\cos x\ge\sqrt2\iff\cos x\ge\dfrac{\sqrt2}{2}$, car on divise par $2>0$ sans changer le sens de l'inégalité.
+**Étape 2 — Résoudre sur $[-\pi\,;\,\pi]$.**
+L'angle de référence est $\alpha=\dfrac{\pi}{4}$ car $\cos\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$. La règle $\cos x\ge a$ donne $S=[-\alpha\,;\,\alpha]=\left[-\dfrac{\pi}{4}\,;\,\dfrac{\pi}{4}\right]$. Ainsi $a=-\dfrac{\pi}{4}$ et $b=\dfrac{\pi}{4}$.
+**Étape 3 — Arrondir $b$.**
+$b=\dfrac{\pi}{4}\approx\dfrac{3{,}141\,592\,65}{4}=0{,}785\,398$. L'arrondi à $10^{-3}$ près est $0{,}785$.
+
+> **Conclusion.** On obtient $b=\dfrac{\pi}{4}\approx\boxed{0.785}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour $a=\dfrac12$, $\alpha=\dfrac{\pi}{3}$ : $\cos x\le\dfrac12\iff x\in\left[-\pi\,;\,-\dfrac{\pi}{3}\right]\cup\left[\dfrac{\pi}{3}\,;\,\pi\right]$. A est vraie. Pour $a=-\dfrac{\sqrt2}{2}$, l'angle de référence est $\alpha=\dfrac{3\pi}{4}$ (car $\cos\dfrac{3\pi}{4}=-\dfrac{\sqrt2}{2}$), donc $\cos x\ge-\dfrac{\sqrt2}{2}\iff x\in\left[-\dfrac{3\pi}{4}\,;\,\dfrac{3\pi}{4}\right]$. B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\cos x=0$ pour $x=-\dfrac{\pi}{2}$ et $x=\dfrac{\pi}{2}$. Sur $[-\pi\,;\,\pi]$, $\cos x<0$ de part et d'autre : en $-\pi$ et $\pi$, $\cos(\pm\pi)=-1<0$, donc les bornes sont incluses ; l'ensemble est $\left[-\pi\,;\,-\dfrac{\pi}{2}\right[\cup\left]\dfrac{\pi}{2}\,;\,\pi\right]$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\cos x\ge\dfrac{\sqrt3}{2}\iff x\in\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right]$ et non $\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$ : en $x=\dfrac{\pi}{4}$, $\cos\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}\approx0{,}707<\dfrac{\sqrt3}{2}\approx0{,}866$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Interpréter sur le cercle.**
+L'angle $\dfrac{\pi}{2}-x$ est le complémentaire de $x$ : les points $M\left(\dfrac{\pi}{2}-x\right)$ et $M(x)$ sont symétriques par rapport à la droite d'équation $y=x$. Cette symétrie échange abscisse et ordonnée.
+**Étape 2 — Conclure.**
+L'abscisse de $M\left(\dfrac{\pi}{2}-x\right)$, qui est $\cos\left(\dfrac{\pi}{2}-x\right)$, est donc égale à l'ordonnée de $M(x)$, qui est $\sin x$.
+**Étape 3 — Vérifier.**
+Pour $x=0$ : $\cos\dfrac{\pi}{2}=0=\sin0$. Pour $x=\dfrac{\pi}{2}$ : $\cos0=1=\sin\dfrac{\pi}{2}$. Pour $x=\dfrac{\pi}{6}$ : $\cos\dfrac{\pi}{3}=\dfrac12=\sin\dfrac{\pi}{6}$. La relation est vérifiée.
+
+> **Conclusion.** On obtient $\cos\left(\dfrac{\pi}{2}-x\right)=\boxed{\sin x}$, soit $\text{sin(x)}$.`,
+    r`**Étape 1 — Résoudre la première inéquation.**
+$\cos x\ge\dfrac12\iff x\in\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$ sur $[-\pi\,;\,\pi]$, car $\cos\dfrac{\pi}{3}=\dfrac12$ et $\cos$ est paire.
+**Étape 2 — Résoudre la seconde inéquation.**
+Comme $\cos\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$, les solutions de $\cos x=\dfrac{\sqrt2}{2}$ sur $[-\pi\,;\,\pi]$ sont $-\dfrac{\pi}{4}$ et $\dfrac{\pi}{4}$. L'inéquation $\cos x\le\dfrac{\sqrt2}{2}$ correspond à l'extérieur de l'intervalle $\left]-\dfrac{\pi}{4}\,;\,\dfrac{\pi}{4}\right[$ : $x\in\left[-\pi\,;\,-\dfrac{\pi}{4}\right]\cup\left[\dfrac{\pi}{4}\,;\,\pi\right]$.
+**Étape 3 — Intersecter les deux ensembles.**
+Sur $[0\,;\,\pi]$, $\left[0\,;\,\dfrac{\pi}{3}\right]\cap\left[\dfrac{\pi}{4}\,;\,\pi\right]=\left[\dfrac{\pi}{4}\,;\,\dfrac{\pi}{3}\right]$. Par parité, on obtient la partie symétrique $\left[-\dfrac{\pi}{3}\,;\,-\dfrac{\pi}{4}\right]$. L'ensemble solution est donc $\left[-\dfrac{\pi}{3}\,;\,-\dfrac{\pi}{4}\right]\cup\left[\dfrac{\pi}{4}\,;\,\dfrac{\pi}{3}\right]$. On contrôle en $x=\dfrac{\pi}{3}$ : $\cos\dfrac{\pi}{3}=\dfrac12$ convient ; en $x=\dfrac{\pi}{6}$, $\cos\dfrac{\pi}{6}=\dfrac{\sqrt3}{2}>\dfrac{\sqrt2}{2}$ ne convient pas.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\left[-\dfrac{\pi}{3}\,;\,-\dfrac{\pi}{4}\right]\cup\left[\dfrac{\pi}{4}\,;\,\dfrac{\pi}{3}\right]$ ».`,
+    r`**Étape 1 — Trouver les deux solutions.**
+Sur $[-\pi\,;\,\pi]$, $\cos x=\dfrac12\iff x=-\dfrac{\pi}{3}$ ou $x=\dfrac{\pi}{3}$, car $\cos\dfrac{\pi}{3}=\dfrac12$ et $\cos$ est paire.
+**Étape 2 — Calculer leur produit.**
+Le produit vaut $\left(-\dfrac{\pi}{3}\right)\times\dfrac{\pi}{3}=-\dfrac{\pi^2}{9}$.
+**Étape 3 — Arrondir.**
+On a $\pi^2\approx9{,}869\,604$, donc $-\dfrac{\pi^2}{9}\approx-1{,}096\,623$. L'arrondi à $10^{-3}$ près est $-1{,}097$.
+
+> **Conclusion.** Le produit vaut $-\dfrac{\pi^2}{9}\approx\boxed{-1.097}$.`,
+    r`**Étape 1 — Résoudre la condition sur le cosinus.**
+$\cos x\le-\dfrac12\iff x\in\left[-\pi\,;\,-\dfrac{2\pi}{3}\right]\cup\left[\dfrac{2\pi}{3}\,;\,\pi\right]$ sur $[-\pi\,;\,\pi]$, car $\cos\dfrac{2\pi}{3}=-\dfrac12$.
+**Étape 2 — Résoudre la condition sur le sinus.**
+$\sin x\ge0\iff x\in[0\,;\,\pi]$ sur $[-\pi\,;\,\pi]$ : ce sont les points du cercle situés dans le demi-plan supérieur.
+**Étape 3 — Intersecter.**
+L'ensemble $\left[-\pi\,;\,-\dfrac{2\pi}{3}\right]\cup\left[\dfrac{2\pi}{3}\,;\,\pi\right]$ coupé par $[0\,;\,\pi]$ donne $\left[\dfrac{2\pi}{3}\,;\,\pi\right]$. On contrôle en $x=\dfrac{5\pi}{6}$ : $\cos\dfrac{5\pi}{6}=-\dfrac{\sqrt3}{2}\le-\dfrac12$ et $\sin\dfrac{5\pi}{6}=\dfrac12\ge0$. En $x=-\pi$, $\sin(-\pi)=0$ mais $\cos(-\pi)=-1$ : $-\pi$ est exclu par la seconde condition. Les distracteurs oublient l'une des conditions.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\left[\dfrac{2\pi}{3}\,;\,\pi\right]$ ».`,
+    r`**Étape 1 — Simplifier la condition $f(x)\ge0$.**
+$2\cos x-1\ge0\iff\cos x\ge\dfrac12\iff x\in\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$ sur $[-\pi\,;\,\pi]$.
+**Étape 2 — Traduire la seconde condition.**
+$\sin x\ge0\iff x\in[0\,;\,\pi]$ sur $[-\pi\,;\,\pi]$.
+**Étape 3 — Intersecter, calculer la longueur et arrondir.**
+$S=\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]\cap[0\,;\,\pi]=\left[0\,;\,\dfrac{\pi}{3}\right]$. Sa longueur vaut $\dfrac{\pi}{3}\approx1{,}047\,198$. L'arrondi à $10^{-3}$ près est $1{,}047$. On contrôle que $x=\dfrac{\pi}{6}$ convient : $2\cos\dfrac{\pi}{6}-1=\sqrt3-1>0$ et $\sin\dfrac{\pi}{6}>0$.
+
+> **Conclusion.** La longueur de $S$ vaut $\dfrac{\pi}{3}\approx\boxed{1.047}$.`,
+  ],
+  "tle-trigonometrie-inequations-s2": [
+    r`**Étape 1 — Lire l'inéquation sur le cercle.**
+$\sin x\ge0$ signifie que le point $M(x)$ a une ordonnée positive ou nulle, c'est-à-dire qu'il est situé dans le demi-plan supérieur ou sur l'axe des abscisses.
+**Étape 2 — Restreindre à $[-\pi\,;\,\pi]$.**
+Sur $[-\pi\,;\,0[$, le sinus est strictement négatif ; en $-\pi$ et en $0$, il est nul. Sur $[0\,;\,\pi]$, le point $M(x)$ reste dans le demi-plan supérieur et $\sin x\ge0$. L'ensemble solution est donc $[0\,;\,\pi]$.
+**Étape 3 — Écarter les distracteurs.**
+$[-\pi\,;\,0]$ correspond à $\sin x\le0$ ; $\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$ correspond à $\cos x\ge0$ ; $\left[\dfrac{\pi}{2}\,;\,\pi\right]$ est incomplet (il manque $\left[0\,;\,\dfrac{\pi}{2}\right[$). On vérifie qu'en $x=\dfrac{\pi}{2}$, $\sin\dfrac{\pi}{2}=1\ge0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $[0\,;\,\pi]$ ».`,
+    r`**Étape 1 — Trouver les solutions de l'équation.**
+Sur $[0\,;\,\pi]$, l'équation $\sin x=\dfrac12$ a pour solution $x=\dfrac{\pi}{6}$ (valeur remarquable) et son supplémentaire $x=\pi-\dfrac{\pi}{6}=\dfrac{5\pi}{6}$, car $\sin(\pi-x)=\sin x$. Sur $[-\pi\,;\,0[$, le sinus est négatif, donc aucune solution. Les deux solutions sont $\dfrac{\pi}{6}$ et $\dfrac{5\pi}{6}$.
+**Étape 2 — Sélectionner la plus petite.**
+La plus petite est $\dfrac{\pi}{6}$.
+**Étape 3 — Arrondir.**
+$\dfrac{\pi}{6}\approx\dfrac{3{,}141\,592\,65}{6}\approx0{,}523\,599$. L'arrondi à $10^{-3}$ près est $0{,}524$.
+
+> **Conclusion.** La plus petite solution vaut $\dfrac{\pi}{6}\approx\boxed{0.524}$.`,
+    r`**Étape 1 — Lire $\sin x=1$ sur le cercle.**
+$\sin x=1$ signifie que $M(x)$ a pour ordonnée $1$. Le seul point du cercle d'ordonnée $1$ est le point $(0\,;\,1)$, associé aux réels $x=\dfrac{\pi}{2}+2k\pi$, $k\in\mathbb{Z}$.
+**Étape 2 — Restreindre à $[-\pi\,;\,\pi]$.**
+Pour $k=0$, $x=\dfrac{\pi}{2}$ appartient à $[-\pi\,;\,\pi]$. Pour $k=1$, $x=\dfrac{\pi}{2}+2\pi=\dfrac{5\pi}{2}>\pi$ ; pour $k=-1$, $x=\dfrac{\pi}{2}-2\pi=-\dfrac{3\pi}{2}<-\pi$. Les bornes $-\pi$ et $\pi$ donnent $\sin(\pm\pi)=0\ne1$.
+**Étape 3 — Compter.**
+L'équation admet une unique solution dans $[-\pi\,;\,\pi]$ : $x=\dfrac{\pi}{2}$.
+
+> **Conclusion.** On obtient $\boxed{1}$ solution, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Interpréter géométriquement.**
+Les points $M(x)$ et $M(\pi-x)$ sont symétriques par rapport à l'axe des ordonnées : ils ont la même ordonnée et des abscisses opposées. L'ordonnée de $M(\pi-x)$ est $\sin(\pi-x)$, celle de $M(x)$ est $\sin x$.
+**Étape 2 — Conclure.**
+On obtient $\sin(\pi-x)=\sin x$ pour tout réel $x$.
+**Étape 3 — Vérifier sur des exemples.**
+Pour $x=\dfrac{\pi}{6}$ : $\sin\dfrac{5\pi}{6}=\dfrac12=\sin\dfrac{\pi}{6}$. Pour $x=\dfrac{\pi}{2}$ : $\sin\dfrac{\pi}{2}=1=\sin\dfrac{\pi}{2}$. Pour $x=\dfrac{2\pi}{3}$ : $\sin\dfrac{\pi}{3}=\dfrac{\sqrt3}{2}=\sin\dfrac{2\pi}{3}$. La formule est bien vérifiée.
+
+> **Conclusion.** On obtient $\sin(\pi-x)=\boxed{\sin x}$, soit $\text{sin(x)}$.`,
+    r`**Étape 1 — Déterminer l'angle de référence.**
+Ici $a=\dfrac{\sqrt3}{2}\in]0\,;\,1[$. L'unique $\beta\in\left]0\,;\,\dfrac{\pi}{2}\right[$ tel que $\sin\beta=\dfrac{\sqrt3}{2}$ est $\beta=\dfrac{\pi}{3}$.
+**Étape 2 — Appliquer la règle $\sin x\ge a$ pour $a>0$.**
+Les solutions de $\sin x=a$ dans $[-\pi\,;\,\pi]$ sont $\beta$ et $\pi-\beta$, soit $\dfrac{\pi}{3}$ et $\dfrac{2\pi}{3}$. Entre ces deux angles, le point $M(x)$ reste au-dessus de la droite horizontale d'équation $y=\dfrac{\sqrt3}{2}$. L'ensemble solution est donc $\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$.
+**Étape 3 — Écarter les distracteurs et contrôler.**
+$\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$ correspond à $\sin x\ge\dfrac12$ ; $\left[-\dfrac{2\pi}{3}\,;\,-\dfrac{\pi}{3}\right]$ à $\sin x\le-\dfrac{\sqrt3}{2}$ ; le dernier intervalle est incomplet. En $x=\dfrac{\pi}{2}$, $\sin\dfrac{\pi}{2}=1\ge\dfrac{\sqrt3}{2}$, ce qui confirme l'ensemble trouvé.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$ ».`,
+    r`**Étape 1 — Résoudre $\sin x=-\dfrac{\sqrt3}{2}$ sur $[-\pi\,;\,\pi]$.**
+On sait que $\sin\dfrac{\pi}{3}=\dfrac{\sqrt3}{2}$. Par imparité, $\sin\left(-\dfrac{\pi}{3}\right)=-\dfrac{\sqrt3}{2}$. L'autre solution est $x=-\pi+\dfrac{\pi}{3}=-\dfrac{2\pi}{3}$ : en effet $\sin\left(-\dfrac{2\pi}{3}\right)=-\sin\dfrac{2\pi}{3}=-\dfrac{\sqrt3}{2}$.
+**Étape 2 — Écrire l'ensemble solution.**
+Les points du cercle situés au-dessus ou sur la droite d'équation $y=-\dfrac{\sqrt3}{2}$ correspondent aux angles extérieurs à l'arc $\left]-\dfrac{2\pi}{3}\,;\,-\dfrac{\pi}{3}\right[$. Donc $S=\left[-\pi\,;\,-\dfrac{2\pi}{3}\right]\cup\left[-\dfrac{\pi}{3}\,;\,\pi\right]$.
+**Étape 3 — Calculer la longueur totale et arrondir.**
+Les longueurs sont $\dfrac{\pi}{3}$ et $\dfrac{4\pi}{3}$, de somme $\dfrac{5\pi}{3}\approx5{,}235\,988$. L'arrondi à $10^{-3}$ près est $5{,}236$.
+
+> **Conclusion.** La longueur vaut $\dfrac{5\pi}{3}\approx\boxed{5.236}$.`,
+    r`**Étape 1 — Vérifier les deux premières propositions.**
+Pour tout réel $x$, $-1\le\sin x\le1$. Donc $\sin x\ge2$ n'a aucune solution : A est vraie. De même $\sin x\le-2$ n'a aucune solution : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\sin x\ge1\iff\sin x=1$ puisque $\sin x\le1$. Sur $[-\pi\,;\,\pi]$, la seule solution de $\sin x=1$ est $x=\dfrac{\pi}{2}$. L'ensemble des solutions de $\sin x\ge1$ est donc $\left\{\dfrac{\pi}{2}\right\}$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+L'équation $\sin x=-1$ admet au moins la solution $x=-\dfrac{\pi}{2}$ dans $[-\pi\,;\,\pi]$, car $\sin\left(-\dfrac{\pi}{2}\right)=-1$. La proposition D est donc fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Lire $\sin x=0$ sur le cercle.**
+$\sin x=0$ signifie que $M(x)$ a pour ordonnée $0$. Les points du cercle d'ordonnée nulle sont $(1\,;\,0)$ et $(-1\,;\,0)$, associés aux réels $x=k\pi$, $k\in\mathbb{Z}$.
+**Étape 2 — Restreindre à $[-\pi\,;\,\pi]$.**
+Pour $k=-1$, $x=-\pi$ ; pour $k=0$, $x=0$ ; pour $k=1$, $x=\pi$. Ces trois valeurs appartiennent à $[-\pi\,;\,\pi]$. Pour $k=2$, $x=2\pi>\pi$ ; pour $k=-2$, $x=-2\pi<-\pi$.
+**Étape 3 — Compter.**
+L'équation admet exactement trois solutions dans $[-\pi\,;\,\pi]$ : $-\pi$, $0$ et $\pi$, situées aux deux bornes et en $0$.
+
+> **Conclusion.** On obtient $\boxed{3}$ solutions, donc la réponse est « 3 ».`,
+    r`**Étape 1 — Résoudre l'équation $\sin x=-\dfrac12$ sur $[-\pi\,;\,\pi]$.**
+On sait que $\sin\left(-\dfrac{\pi}{6}\right)=-\dfrac12$. L'autre solution de $[-\pi\,;\,\pi]$ est $x=-\pi+\dfrac{\pi}{6}=-\dfrac{5\pi}{6}$ : en effet $\sin\left(-\dfrac{5\pi}{6}\right)=-\sin\dfrac{5\pi}{6}=-\dfrac12$.
+**Étape 2 — Lire l'inéquation sur le cercle.**
+Les points du cercle situés en dessous ou sur la droite d'équation $y=-\dfrac12$ correspondent aux angles compris entre $-\dfrac{5\pi}{6}$ et $-\dfrac{\pi}{6}$. L'ensemble solution est donc $\left[-\dfrac{5\pi}{6}\,;\,-\dfrac{\pi}{6}\right]$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+En $x=-\dfrac{\pi}{2}$, $\sin\left(-\dfrac{\pi}{2}\right)=-1\le-\dfrac12$ : $-\dfrac{\pi}{2}$ doit appartenir à l'ensemble, ce qui exclut $\left[-\dfrac{\pi}{3}\,;\,-\dfrac{\pi}{6}\right]$ et $\left[-\dfrac{2\pi}{3}\,;\,-\dfrac{\pi}{3}\right]$ (qui correspond à $\sin x\le-\dfrac{\sqrt3}{2}$). $\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$ est l'ensemble où $\sin x\ge\dfrac12$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\left[-\dfrac{5\pi}{6}\,;\,-\dfrac{\pi}{6}\right]$ ».`,
+    r`**Étape 1 — Résoudre $\sin x=\dfrac{\sqrt2}{2}$ sur $[-\pi\,;\,\pi]$.**
+Sur $[0\,;\,\pi]$, les solutions sont $\dfrac{\pi}{4}$ et $\pi-\dfrac{\pi}{4}=\dfrac{3\pi}{4}$. Sur $[-\pi\,;\,0[$, le sinus est négatif, donc il n'y a pas d'autre solution.
+**Étape 2 — Écrire l'ensemble solution.**
+Les points du cercle situés en dessous ou sur la droite d'équation $y=\dfrac{\sqrt2}{2}$ correspondent aux angles extérieurs à l'arc $\left]\dfrac{\pi}{4}\,;\,\dfrac{3\pi}{4}\right[$. Ainsi $S=\left[-\pi\,;\,\dfrac{\pi}{4}\right]\cup\left[\dfrac{3\pi}{4}\,;\,\pi\right]$.
+**Étape 3 — Calculer la longueur totale et arrondir.**
+Les longueurs sont $\dfrac{\pi}{4}-(-\pi)=\dfrac{5\pi}{4}$ et $\pi-\dfrac{3\pi}{4}=\dfrac{\pi}{4}$, de somme $\dfrac{6\pi}{4}=\dfrac{3\pi}{2}\approx4{,}712\,389$. L'arrondi à $10^{-3}$ près est $4{,}712$.
+
+> **Conclusion.** La longueur totale vaut $\dfrac{3\pi}{2}\approx\boxed{4.712}$.`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+Comme $a\in]0\,;\,1[$ et $\cos\beta>0$, on a $\sin(\pi-\beta)=\sin\beta=a$. L'équation $\sin x=a$ admet donc $x=\beta$ et $x=\pi-\beta$ comme solutions dans $[-\pi\,;\,\pi]$ ; sur $[-\pi\,;\,0[$, le sinus est strictement négatif donc aucune autre solution. C est vraie.
+Sur $[\beta\,;\,\pi-\beta]$, le point $M(x)$ reste au-dessus de la droite $y=a$, donc $\sin x\ge a$ ; hors de cet intervalle, $\sin x<a$. A est vraie.
+**Étape 2 — Vérifier la proposition B.**
+Le complémentaire de $[\beta\,;\,\pi-\beta]$ dans $[-\pi\,;\,\pi]$ est $[-\pi\,;\,\beta[\cup]\pi-\beta\,;\,\pi]$, et les bornes vérifient $\sin x=a$ ; en les ajoutant, $\sin x\le a\iff x\in[-\pi\,;\,\beta]\cup[\pi-\beta\,;\,\pi]$. B est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Elle échange $\le$ et $\ge$ : sur $[\beta\,;\,\pi-\beta]$, on a $\sin x\ge a$, pas $\sin x\le a$. Par exemple pour $a=\dfrac12$, $\beta=\dfrac{\pi}{6}$ et $x=\dfrac{\pi}{2}$ donne $\sin\dfrac{\pi}{2}=1>\dfrac12$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Utiliser la périodicité.**
+La fonction $\sin$ est périodique de période $2\pi$ : pour tout réel $x$, $\sin(x+2\pi)=\sin x$.
+**Étape 2 — Conclure.**
+On obtient donc $\sin(2\pi+x)=\sin x$ pour tout réel $x$.
+**Étape 3 — Vérifier sur des exemples.**
+Pour $x=0$ : $\sin(2\pi)=0=\sin0$. Pour $x=\dfrac{\pi}{2}$ : $\sin\left(\dfrac{5\pi}{2}\right)=\sin\dfrac{\pi}{2}=1$. Pour $x=\dfrac{\pi}{6}$ : $\sin\dfrac{13\pi}{6}=\sin\left(2\pi+\dfrac{\pi}{6}\right)=\dfrac12$. La relation est cohérente.
+
+> **Conclusion.** On obtient $\sin(2\pi+x)=\boxed{\sin x}$, soit $\text{sin(x)}$.`,
+    r`**Étape 1 — Résoudre $\sin x=-\dfrac{\sqrt2}{2}$ sur $[-\pi\,;\,\pi]$.**
+On sait que $\sin\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$, donc par imparité $\sin\left(-\dfrac{\pi}{4}\right)=-\dfrac{\sqrt2}{2}$. L'autre solution est $x=-\pi+\dfrac{\pi}{4}=-\dfrac{3\pi}{4}$, car $\sin\left(-\dfrac{3\pi}{4}\right)=-\sin\dfrac{3\pi}{4}=-\dfrac{\sqrt2}{2}$.
+**Étape 2 — Lire l'inéquation sur le cercle.**
+$\sin x\ge-\dfrac{\sqrt2}{2}$ correspond aux points du cercle situés au-dessus ou sur la droite d'équation $y=-\dfrac{\sqrt2}{2}$, donc aux angles extérieurs à l'arc $\left]-\dfrac{3\pi}{4}\,;\,-\dfrac{\pi}{4}\right[$. L'ensemble solution est $\left[-\pi\,;\,-\dfrac{3\pi}{4}\right]\cup\left[-\dfrac{\pi}{4}\,;\,\pi\right]$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+En $x=0$, $\sin0=0\ge-\dfrac{\sqrt2}{2}$ : $0$ doit appartenir à l'ensemble, ce qui élimine $\left[-\dfrac{3\pi}{4}\,;\,-\dfrac{\pi}{4}\right]$ ; en $x=-\dfrac{\pi}{2}$, $\sin\left(-\dfrac{\pi}{2}\right)=-1<-\dfrac{\sqrt2}{2}$ : $-\dfrac{\pi}{2}$ doit être exclu, ce qui élimine les deux autres options. Les bornes $-\pi$ et $\pi$ donnent $\sin(\pm\pi)=0\ge-\dfrac{\sqrt2}{2}$ et sont bien incluses.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\left[-\pi\,;\,-\dfrac{3\pi}{4}\right]\cup\left[-\dfrac{\pi}{4}\,;\,\pi\right]$ ».`,
+    r`**Étape 1 — Isoler le sinus.**
+$2\sin x-1\le0\iff2\sin x\le1\iff\sin x\le\dfrac12$, car on divise par $2>0$ sans changer le sens de l'inégalité.
+**Étape 2 — Résoudre sur $[-\pi\,;\,\pi]$.**
+Les solutions de $\sin x=\dfrac12$ dans $[-\pi\,;\,\pi]$ sont $\dfrac{\pi}{6}$ et $\dfrac{5\pi}{6}$. D'après la règle $\sin x\le a$ pour $a>0$, l'ensemble solution est $S=\left[-\pi\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,\pi\right]$.
+**Étape 3 — Calculer la longueur totale et arrondir.**
+La première longueur vaut $\dfrac{\pi}{6}-(-\pi)=\dfrac{7\pi}{6}$ ; la seconde vaut $\pi-\dfrac{5\pi}{6}=\dfrac{\pi}{6}$. La longueur totale est $\dfrac{8\pi}{6}=\dfrac{4\pi}{3}\approx4{,}188\,790$. L'arrondi à $10^{-3}$ près est $4{,}189$.
+
+> **Conclusion.** La longueur totale vaut $\dfrac{4\pi}{3}\approx\boxed{4.189}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour $a=\dfrac12$, $\beta=\dfrac{\pi}{6}$ et $\pi-\beta=\dfrac{5\pi}{6}$ : $\sin x\ge\dfrac12\iff x\in\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$. A est vraie. Pour $a=-\dfrac{\sqrt3}{2}$, les solutions de $\sin x=-\dfrac{\sqrt3}{2}$ sont $-\dfrac{\pi}{3}$ et $-\dfrac{2\pi}{3}$, et $\sin x\le-\dfrac{\sqrt3}{2}\iff x\in\left[-\dfrac{2\pi}{3}\,;\,-\dfrac{\pi}{3}\right]$. B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Sur $[-\pi\,;\,\pi]$, $\sin x\ge0$ correspond aux points du demi-plan supérieur, soit $x\in[0\,;\,\pi]$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\sin x\le\dfrac12$ ne se limite pas à $\left[\dfrac{5\pi}{6}\,;\,\pi\right]$ : sur $[-\pi\,;\,0]$, le sinus est négatif donc $\le\dfrac12$, et sur $\left[0\,;\,\dfrac{\pi}{6}\right]$, $\sin x\le\dfrac12$ aussi. L'ensemble complet est $\left[-\pi\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,\pi\right]$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Utiliser la parité et la périodicité.**
+Pour tout réel $x$, la fonction $\sin$ est impaire et périodique de période $2\pi$. On peut écrire $x-\pi=-( \pi-x)$.
+**Étape 2 — Simplifier.**
+Ainsi $\sin(x-\pi)=-\sin(\pi-x)$. Or $\sin(\pi-x)=\sin x$ (points symétriques par rapport à l'axe des ordonnées). Donc $\sin(x-\pi)=-\sin x$.
+**Étape 3 — Vérifier sur des exemples.**
+Pour $x=0$ : $\sin(-\pi)=0=-\sin0$. Pour $x=\dfrac{\pi}{2}$ : $\sin\left(-\dfrac{\pi}{2}\right)=-1=-\sin\dfrac{\pi}{2}$. Pour $x=\dfrac{\pi}{6}$ : $\sin\left(-\dfrac{5\pi}{6}\right)=-\dfrac12=-\sin\dfrac{\pi}{6}$. La formule est cohérente.
+
+> **Conclusion.** On obtient $\sin(x-\pi)=\boxed{-\sin x}$, soit $\text{-sin(x)}$.`,
+    r`**Étape 1 — Résoudre l'équation $\sin x=\dfrac{\sqrt2}{2}$ sur $[-\pi\,;\,\pi]$.**
+Sur $[0\,;\,\pi]$, les solutions sont $\dfrac{\pi}{4}$ et $\dfrac{3\pi}{4}$ (car $\sin\left(\pi-\dfrac{\pi}{4}\right)=\sin\dfrac{\pi}{4}$). Sur $[-\pi\,;\,0[$, le sinus est strictement négatif, donc $\sin x<\dfrac{\sqrt2}{2}$ y est toujours vrai.
+**Étape 2 — Lire l'inéquation stricte sur le cercle.**
+$\sin x<\dfrac{\sqrt2}{2}$ correspond aux points du cercle situés strictement en dessous de la droite d'équation $y=\dfrac{\sqrt2}{2}$. Les points d'ordonnée $\dfrac{\sqrt2}{2}$ sont exclus : les bornes $\dfrac{\pi}{4}$ et $\dfrac{3\pi}{4}$ sont donc ouvertes. En revanche $-\pi$ et $\pi$ donnent $\sin(\pm\pi)=0<\dfrac{\sqrt2}{2}$ et sont inclus. Ainsi $S=\left[-\pi\,;\,\dfrac{\pi}{4}\right[\cup\left]\dfrac{3\pi}{4}\,;\,\pi\right]$.
+**Étape 3 — Écarter les distracteurs.**
+$\left[\dfrac{\pi}{4}\,;\,\dfrac{3\pi}{4}\right]$ correspond à $\sin x\ge\dfrac{\sqrt2}{2}$. La troisième option contient $\dfrac{\pi}{2}$ à tort, or $\sin\dfrac{\pi}{2}=1>\dfrac{\sqrt2}{2}$. La quatrième exclut $\pi$ à tort, car $\sin\pi=0<\dfrac{\sqrt2}{2}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\left[-\pi\,;\,\dfrac{\pi}{4}\right[\cup\left]\dfrac{3\pi}{4}\,;\,\pi\right]$ ».`,
+    r`**Étape 1 — Trouver les deux solutions.**
+Sur $[-\pi\,;\,\pi]$, les solutions de $\sin x=-\dfrac{\sqrt3}{2}$ sont $x=-\dfrac{\pi}{3}$ et $x=-\dfrac{2\pi}{3}$ : en effet $\sin\left(-\dfrac{\pi}{3}\right)=-\dfrac{\sqrt3}{2}$ et $\sin\left(-\dfrac{2\pi}{3}\right)=-\sin\dfrac{2\pi}{3}=-\dfrac{\sqrt3}{2}$. Sur $[0\,;\,\pi]$, le sinus est positif donc aucune autre solution.
+**Étape 2 — Calculer leur produit.**
+Le produit vaut $\left(-\dfrac{\pi}{3}\right)\times\left(-\dfrac{2\pi}{3}\right)=\dfrac{2\pi^2}{9}$.
+**Étape 3 — Arrondir.**
+On a $\pi^2\approx9{,}869\,604$, donc $\dfrac{2\pi^2}{9}\approx\dfrac{19{,}739\,208}{9}\approx2{,}193\,245$. L'arrondi à $10^{-3}$ près est $2{,}193$.
+
+> **Conclusion.** Le produit vaut $\dfrac{2\pi^2}{9}\approx\boxed{2.193}$.`,
+    r`**Étape 1 — Résoudre la condition sur le sinus.**
+$\sin x\ge\dfrac{\sqrt2}{2}\iff x\in\left[\dfrac{\pi}{4}\,;\,\dfrac{3\pi}{4}\right]$ sur $[-\pi\,;\,\pi]$, car $\sin\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$ et $\sin\left(\pi-\dfrac{\pi}{4}\right)=\sin\dfrac{\pi}{4}$.
+**Étape 2 — Résoudre la condition sur le cosinus.**
+$\cos x\le0\iff x\in\left[-\pi\,;\,-\dfrac{\pi}{2}\right]\cup\left[\dfrac{\pi}{2}\,;\,\pi\right]$ sur $[-\pi\,;\,\pi]$.
+**Étape 3 — Intersecter.**
+$\left[\dfrac{\pi}{4}\,;\,\dfrac{3\pi}{4}\right]\cap\left(\left[-\pi\,;\,-\dfrac{\pi}{2}\right]\cup\left[\dfrac{\pi}{2}\,;\,\pi\right]\right)=\left[\dfrac{\pi}{2}\,;\,\dfrac{3\pi}{4}\right]$. On contrôle en $x=\dfrac{\pi}{2}$ : $\sin\dfrac{\pi}{2}=1\ge\dfrac{\sqrt2}{2}$ et $\cos\dfrac{\pi}{2}=0\le0$ ; en $x=\dfrac{\pi}{4}$ : $\cos\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}>0$ ne convient pas. Les distracteurs oublient l'une des conditions ou prennent le mauvais quart de cercle.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\left[\dfrac{\pi}{2}\,;\,\dfrac{3\pi}{4}\right]$ ».`,
+    r`**Étape 1 — Simplifier la condition $f(x)\ge0$.**
+$2\sin x+1\ge0\iff2\sin x\ge-1\iff\sin x\ge-\dfrac12$. Sur $[-\pi\,;\,\pi]$, les solutions de $\sin x=-\dfrac12$ sont $-\dfrac{\pi}{6}$ et $-\dfrac{5\pi}{6}$, donc $\sin x\ge-\dfrac12\iff x\in\left[-\pi\,;\,-\dfrac{5\pi}{6}\right]\cup\left[-\dfrac{\pi}{6}\,;\,\pi\right]$.
+**Étape 2 — Traduire la seconde condition.**
+$\cos x\ge0\iff x\in\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$ sur $[-\pi\,;\,\pi]$.
+**Étape 3 — Intersecter, calculer la longueur et arrondir.**
+L'intervalle $\left[-\dfrac{\pi}{2}\,;\,\dfrac{\pi}{2}\right]$ ne coupe pas $\left[-\pi\,;\,-\dfrac{5\pi}{6}\right]$ (car $-\dfrac{5\pi}{6}<-\dfrac{\pi}{2}$) et son intersection avec $\left[-\dfrac{\pi}{6}\,;\,\pi\right]$ est $\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{2}\right]$. La longueur vaut $\dfrac{\pi}{2}-\left(-\dfrac{\pi}{6}\right)=\dfrac{3\pi}{6}+\dfrac{\pi}{6}=\dfrac{2\pi}{3}\approx2{,}094\,395$. L'arrondi à $10^{-3}$ près est $2{,}094$.
+
+> **Conclusion.** La longueur totale de $S$ vaut $\dfrac{2\pi}{3}\approx\boxed{2.094}$.`,
+  ],
+  "tle-trigonometrie-inequations-s3": [
+    r`**Étape 1 — Résoudre l'équation $\sin x=\dfrac12$ sur $[0\,;\,2\pi]$.**
+Sur le cercle trigonométrique, les points d'ordonnée $\dfrac12$ correspondent aux angles $\dfrac{\pi}{6}$ et $\pi-\dfrac{\pi}{6}=\dfrac{5\pi}{6}$. Sur $]0\,;\,\pi[$, le sinus est positif et vaut $\dfrac12$ en ces deux points ; sur $]\pi\,;\,2\pi[$, il est strictement négatif, donc l'équation n'y a pas de solution. Les solutions sont donc $\dfrac{\pi}{6}$ et $\dfrac{5\pi}{6}$.
+**Étape 2 — Lire l'inéquation sur le cercle.**
+$\sin x\ge\dfrac12$ signifie que $M(x)$ est situé au-dessus ou sur la droite horizontale d'équation $y=\dfrac12$. Entre les angles $\dfrac{\pi}{6}$ et $\dfrac{5\pi}{6}$, le point $M(x)$ reste au-dessus de cette droite, donc l'ensemble solution est $\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+En $x=\dfrac{\pi}{2}$, $\sin\dfrac{\pi}{2}=1\ge\dfrac12$ : $\dfrac{\pi}{2}$ appartient bien à l'intervalle trouvé. L'intervalle $\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$ correspond à $\sin x\ge\dfrac{\sqrt3}{2}$ ; le troisième dépasse $[0\,;\,2\pi]$ ; le quatrième correspond à $\sin x\le\dfrac12$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$ ».`,
+    r`**Étape 1 — Résoudre l'équation $\cos x=\dfrac12$ sur $[0\,;\,2\pi]$.**
+On sait que $\cos\dfrac{\pi}{3}=\dfrac12$. Par parité, $\cos\left(-\dfrac{\pi}{3}\right)=\dfrac12$ ; en ajoutant $2\pi$, on obtient l'autre solution dans $[0\,;\,2\pi]$ : $2\pi-\dfrac{\pi}{3}=\dfrac{5\pi}{3}$. Les solutions sont donc $\dfrac{\pi}{3}$ et $\dfrac{5\pi}{3}$.
+**Étape 2 — Lire l'inéquation sur le cercle.**
+$\cos x\le\dfrac12$ signifie que $M(x)$ est à gauche ou sur la droite verticale d'équation $X=\dfrac12$. Sur $[0\,;\,2\pi]$, cela correspond à l'arc qui contient $\pi$, c'est-à-dire $x\in\left[\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$. Ainsi l'intervalle est $[a\,;\,b]$ avec $a=\dfrac{\pi}{3}$.
+**Étape 3 — Arrondir $a$.**
+$a=\dfrac{\pi}{3}\approx\dfrac{3{,}141\,592\,65}{3}\approx1{,}047\,197$. L'arrondi à $10^{-3}$ près est $1{,}047$. On contrôle qu'en $x=\pi$, $\cos\pi=-1\le\dfrac12$.
+
+> **Conclusion.** On obtient $a=\dfrac{\pi}{3}\approx\boxed{1.047}$.`,
+    r`**Étape 1 — Trouver un angle solution dans $[0\,;\,\pi]$.**
+On sait que $\cos\dfrac{\pi}{3}=\dfrac12$. La symétrie par rapport à l'axe des ordonnées donne $\cos\left(\pi-\dfrac{\pi}{3}\right)=-\cos\dfrac{\pi}{3}=-\dfrac12$, donc $x=\dfrac{2\pi}{3}$ est solution.
+**Étape 2 — Trouver l'autre solution dans $[0\,;\,2\pi]$.**
+Les points $M(x)$ et $M(-x)$ ont le même cosinus : $\cos\left(-\dfrac{2\pi}{3}\right)=-\dfrac12$. En ajoutant $2\pi$, on obtient $2\pi-\dfrac{2\pi}{3}=\dfrac{4\pi}{3}$, autre solution dans $[0\,;\,2\pi]$. On vérifie que $\cos\dfrac{4\pi}{3}=\cos\left(\pi+\dfrac{\pi}{3}\right)=-\cos\dfrac{\pi}{3}=-\dfrac12$.
+**Étape 3 — Vérifier qu'il n'y en a pas d'autres.**
+L'équation $\cos x=-\dfrac12$ admet exactement deux solutions par période de $2\pi$, donc exactement deux dans $[0\,;\,2\pi]$ : $\dfrac{2\pi}{3}$ et $\dfrac{4\pi}{3}$. Les bornes $0$, $\pi$ et $2\pi$ donnent $\cos0=\cos2\pi=1$ et $\cos\pi=-1\ne-\dfrac12$.
+
+> **Conclusion.** On obtient $\boxed{2}$ solutions, donc la réponse est « 2 ».`,
+    r`**Étape 1 — Utiliser la périodicité du cosinus.**
+Pour tout réel $x$, la fonction $\cos$ est périodique de période $2\pi$ : ajouter $2\pi$ à l'argument ne change pas la valeur du cosinus. Ainsi $\cos(x+2\pi)=\cos x$.
+**Étape 2 — Conclure.**
+On obtient donc $\cos(x+2\pi)=\cos x$ pour tout réel $x$.
+**Étape 3 — Vérifier sur des exemples.**
+Pour $x=0$ : $\cos(2\pi)=1=\cos0$. Pour $x=\dfrac{\pi}{3}$ : $\cos\left(\dfrac{\pi}{3}+2\pi\right)=\cos\dfrac{7\pi}{3}=\cos\dfrac{\pi}{3}=\dfrac12$. Pour $x=\pi$ : $\cos(3\pi)=-1=\cos\pi$. La relation est vérifiée dans chaque cas.
+
+> **Conclusion.** On obtient $\cos(x+2\pi)=\boxed{\cos x}$, soit $\text{cos(x)}$.`,
+    r`**Étape 1 — Résoudre $\cos x=\dfrac12$ sur $[0\,;\,2\pi]$.**
+On sait que $\cos\dfrac{\pi}{3}=\dfrac12$. Par parité, $\cos\left(-\dfrac{\pi}{3}\right)=\dfrac12$, et en ajoutant $2\pi$ on obtient $\dfrac{5\pi}{3}$ : les solutions dans $[0\,;\,2\pi]$ sont donc $\dfrac{\pi}{3}$ et $\dfrac{5\pi}{3}$.
+**Étape 2 — Lire l'inéquation sur le cercle.**
+$\cos x\ge\dfrac12$ signifie que $M(x)$ est à droite ou sur la droite verticale d'équation $X=\dfrac12$. Cet arc contient $x=0$ et se répartit de part et d'autre de $0$ : sur $[0\,;\,2\pi]$, il s'écrit $\left[0\,;\,\dfrac{\pi}{3}\right]\cup\left[\dfrac{5\pi}{3}\,;\,2\pi\right]$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+En $x=0$, $\cos0=1\ge\dfrac12$ : $0$ appartient à l'ensemble. En $x=\pi$, $\cos\pi=-1<\dfrac12$ : $\pi$ est exclu, ce qui élimine $\left[\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$ (ensemble de $\cos x\le\dfrac12$). $\left[-\dfrac{\pi}{3}\,;\,\dfrac{\pi}{3}\right]$ sort de $[0\,;\,2\pi]$ et la dernière option répète l'intervalle au-delà de $2\pi$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\left[0\,;\,\dfrac{\pi}{3}\right]\cup\left[\dfrac{5\pi}{3}\,;\,2\pi\right]$ ».`,
+    r`**Étape 1 — Isoler le sinus.**
+$2\sin x+\sqrt3\ge0\iff2\sin x\ge-\sqrt3\iff\sin x\ge-\dfrac{\sqrt3}{2}$, car on divise par $2>0$ sans changer le sens de l'inégalité.
+**Étape 2 — Résoudre sur $[0\,;\,2\pi]$.**
+Les solutions de $\sin x=-\dfrac{\sqrt3}{2}$ dans $[0\,;\,2\pi]$ sont $x=\pi+\dfrac{\pi}{3}=\dfrac{4\pi}{3}$ et $x=2\pi-\dfrac{\pi}{3}=\dfrac{5\pi}{3}$, car $\sin\left(\pi+\dfrac{\pi}{3}\right)=-\sin\dfrac{\pi}{3}$ et $\sin\left(2\pi-\dfrac{\pi}{3}\right)=-\sin\dfrac{\pi}{3}$. L'inéquation $\sin x\ge-\dfrac{\sqrt3}{2}$ correspond aux points du cercle situés au-dessus ou sur la droite $y=-\dfrac{\sqrt3}{2}$ : c'est l'extérieur de l'arc $\left]\dfrac{4\pi}{3}\,;\,\dfrac{5\pi}{3}\right[$, soit $S=\left[0\,;\,\dfrac{4\pi}{3}\right]\cup\left[\dfrac{5\pi}{3}\,;\,2\pi\right]$.
+**Étape 3 — Calculer la longueur totale et arrondir.**
+La première longueur vaut $\dfrac{4\pi}{3}$ ; la seconde vaut $2\pi-\dfrac{5\pi}{3}=\dfrac{\pi}{3}$. La longueur totale est $\dfrac{4\pi}{3}+\dfrac{\pi}{3}=\dfrac{5\pi}{3}\approx5{,}235\,988$. L'arrondi à $10^{-3}$ près est $5{,}236$. On contrôle qu'en $x=\dfrac{3\pi}{2}$, $\sin\dfrac{3\pi}{2}=-1<-\dfrac{\sqrt3}{2}$ : cet angle est bien exclu.
+
+> **Conclusion.** La longueur totale vaut $\dfrac{5\pi}{3}\approx\boxed{5.236}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Sur $[0\,;\,2\pi]$, $\cos x=-\dfrac12$ a pour solutions $\dfrac{2\pi}{3}$ et $\dfrac{4\pi}{3}$. Entre ces deux angles, le point $M(x)$ reste à gauche de la droite $X=-\dfrac12$ (en $x=\pi$, $\cos\pi=-1$), donc $\cos x\le-\dfrac12\iff x\in\left[\dfrac{2\pi}{3}\,;\,\dfrac{4\pi}{3}\right]$. A est vraie.
+De même, $\sin x=\dfrac{\sqrt2}{2}$ a pour solutions $\dfrac{\pi}{4}$ et $\dfrac{3\pi}{4}$ dans $[0\,;\,\pi]$, et le sinus reste au-dessus de $\dfrac{\sqrt2}{2}$ entre ces angles : $\sin x\ge\dfrac{\sqrt2}{2}\iff x\in\left[\dfrac{\pi}{4}\,;\,\dfrac{3\pi}{4}\right]$. B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\sin x=\dfrac12$ a pour solutions $\dfrac{\pi}{6}$ et $\dfrac{5\pi}{6}$ dans $[0\,;\,2\pi]$. Le sinus est inférieur ou égal à $\dfrac12$ en dehors de l'arc $\left]\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right[$ : $\sin x\le\dfrac12\iff x\in\left[0\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,2\pi\right]$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\cos x\ge\dfrac{\sqrt3}{2}$ équivaut à $x\in\left[0\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{11\pi}{6}\,;\,2\pi\right]$ et non à $\left[\dfrac{\pi}{6}\,;\,\dfrac{11\pi}{6}\right]$, qui contient par exemple $x=\pi$ où $\cos\pi=-1<\dfrac{\sqrt3}{2}$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Lire $\sin x=0$ sur le cercle.**
+$\sin x=0$ signifie que $M(x)$ a pour ordonnée $0$. Les points du cercle d'ordonnée nulle sont $(1\,;\,0)$ et $(-1\,;\,0)$, associés aux réels $x=k\pi$, $k\in\mathbb{Z}$.
+**Étape 2 — Restreindre à $[0\,;\,2\pi]$.**
+Pour $k=0$, $x=0$ ; pour $k=1$, $x=\pi$ ; pour $k=2$, $x=2\pi$. Ces trois valeurs appartiennent à $[0\,;\,2\pi]$. Pour $k=-1$, $x=-\pi<0$ ; pour $k=3$, $x=3\pi>2\pi$.
+**Étape 3 — Compter.**
+L'équation $\sin x=0$ admet exactement trois solutions dans $[0\,;\,2\pi]$ : $0$, $\pi$ et $2\pi$. Les deux bornes de l'intervalle sont incluses et sont bien solutions.
+
+> **Conclusion.** On obtient $\boxed{3}$ solutions, donc la réponse est « 3 ».`,
+    r`**Étape 1 — Changer de variable.**
+Posons $X=2x$. Comme $x\in[0\,;\,\pi]$, on a $X\in[0\,;\,2\pi]$, et l'inéquation devient $\cos X\le\dfrac12$.
+**Étape 2 — Résoudre en $X$.**
+Sur $[0\,;\,2\pi]$, $\cos X\le\dfrac12\iff X\in\left[\dfrac{\pi}{3}\,;\,\dfrac{5\pi}{3}\right]$, car $\cos\dfrac{\pi}{3}=\cos\dfrac{5\pi}{3}=\dfrac12$ et le cosinus est inférieur ou égal à $\dfrac12$ entre ces valeurs (en $X=\pi$, $\cos\pi=-1$).
+**Étape 3 — Revenir à $x$.**
+La fonction $x\mapsto2x$ est strictement croissante, donc $\dfrac{\pi}{3}\le2x\le\dfrac{5\pi}{3}\iff\dfrac{\pi}{6}\le x\le\dfrac{5\pi}{6}$. L'ensemble solution est $\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$. On contrôle en $x=\dfrac{\pi}{2}$ : $\cos\pi=-1\le\dfrac12$ est vrai, alors que $\cos(2x)\le\dfrac12$ est fausse en $x=0$. Les distracteurs viennent d'un oubli de division par $2$ ou de l'inéquation inverse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$ ».`,
+    r`**Étape 1 — Isoler le sinus.**
+$1-2\sin x\ge0\iff1\ge2\sin x\iff\sin x\le\dfrac12$, en divisant par $2>0$ puis en réordonnant.
+**Étape 2 — Résoudre sur $[-\pi\,;\,\pi]$.**
+Les solutions de $\sin x=\dfrac12$ dans $[-\pi\,;\,\pi]$ sont $\dfrac{\pi}{6}$ et $\dfrac{5\pi}{6}$. Sur $[-\pi\,;\,0[$, le sinus est strictement négatif, donc strictement inférieur à $\dfrac12$ : tout cet intervalle convient. Sur $[0\,;\,\pi]$, $\sin x\le\dfrac12$ pour $x\in\left[0\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,\pi\right]$. Ainsi $S=\left[-\pi\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,\pi\right]$.
+**Étape 3 — Calculer la longueur totale et arrondir.**
+La première longueur vaut $\dfrac{\pi}{6}-(-\pi)=\dfrac{7\pi}{6}$ et la seconde $\pi-\dfrac{5\pi}{6}=\dfrac{\pi}{6}$. La longueur totale est $\dfrac{8\pi}{6}=\dfrac{4\pi}{3}\approx4{,}188\,790$. L'arrondi à $10^{-3}$ près est $4{,}189$. On contrôle qu'en $x=\dfrac{\pi}{2}$, $1-2\sin\dfrac{\pi}{2}=1-2=-1<0$ : cet angle est bien exclu.
+
+> **Conclusion.** La longueur totale vaut $\dfrac{4\pi}{3}\approx\boxed{4.189}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$2\cos x-1\le0\iff\cos x\le\dfrac12$. Sur $[-\pi\,;\,\pi]$, les solutions de $\cos x=\dfrac12$ sont $-\dfrac{\pi}{3}$ et $\dfrac{\pi}{3}$, et $\cos x\le\dfrac12\iff x\in\left[-\pi\,;\,-\dfrac{\pi}{3}\right]\cup\left[\dfrac{\pi}{3}\,;\,\pi\right]$. A est vraie.
+$1-2\sin x\ge0\iff\sin x\le\dfrac12$. Sur $[-\pi\,;\,\pi]$, les solutions sont $\dfrac{\pi}{6}$ et $\dfrac{5\pi}{6}$, d'où $\sin x\le\dfrac12\iff x\in\left[-\pi\,;\,\dfrac{\pi}{6}\right]\cup\left[\dfrac{5\pi}{6}\,;\,\pi\right]$. B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$-2\cos x\le1\iff\cos x\ge-\dfrac12$ : en divisant par $-2<0$, le sens de l'inégalité change. Sur $[-\pi\,;\,\pi]$, $\cos x=-\dfrac12$ pour $x=\pm\dfrac{2\pi}{3}$, et $\cos x\ge-\dfrac12\iff x\in\left[-\dfrac{2\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\sqrt3+2\sin x\le0\iff\sin x\le-\dfrac{\sqrt3}{2}$. Sur $[-\pi\,;\,\pi]$, les solutions de $\sin x=-\dfrac{\sqrt3}{2}$ sont $-\dfrac{\pi}{3}$ et $-\dfrac{2\pi}{3}$, donc l'ensemble est $\left[-\dfrac{2\pi}{3}\,;\,-\dfrac{\pi}{3}\right]$ et non $\left[-\dfrac{\pi}{3}\,;\,\dfrac{4\pi}{3}\right]$ : en $x=0$, $\sqrt3+2\sin0=\sqrt3>0$ contredit l'inéquation. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Utiliser la périodicité.**
+La fonction $\sin$ est périodique de période $2\pi$ : $\sin(x+3\pi)=\sin(x+\pi+2\pi)=\sin(x+\pi)$.
+**Étape 2 — Utiliser la symétrie centrale.**
+Les points $M(x)$ et $M(x+\pi)$ sont diamétralement opposés sur le cercle trigonométrique : ils sont symétriques par rapport à l'origine $O$, donc leurs ordonnées sont opposées. Ainsi $\sin(x+\pi)=-\sin x$.
+**Étape 3 — Conclure et vérifier.**
+On obtient $\sin(x+3\pi)=-\sin x$. Pour $x=0$ : $\sin3\pi=0=-\sin0$. Pour $x=\dfrac{\pi}{2}$ : $\sin\dfrac{7\pi}{2}=\sin\dfrac{3\pi}{2}=-1=-\sin\dfrac{\pi}{2}$. Pour $x=\dfrac{\pi}{6}$ : $\sin\dfrac{19\pi}{6}=\sin\left(\dfrac{\pi}{6}+3\pi\right)=-\dfrac12=-\sin\dfrac{\pi}{6}$. La formule est cohérente.
+
+> **Conclusion.** On obtient $\sin(x+3\pi)=\boxed{-\sin x}$, soit $\text{-sin(x)}$.`,
+    r`**Étape 1 — Résoudre sur une période de longueur $2\pi$.**
+Sur $[0\,;\,2\pi]$, $\sin x\ge\dfrac12\iff x\in\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$, car $\sin\dfrac{\pi}{6}=\sin\dfrac{5\pi}{6}=\dfrac12$ et le sinus reste au-dessus de $\dfrac12$ entre ces angles.
+**Étape 2 — Ajouter les périodes et restreindre à $[-\pi\,;\,3\pi]$.**
+Par $2\pi$-périodicité, les solutions sont $\left[\dfrac{\pi}{6}+2k\pi\,;\,\dfrac{5\pi}{6}+2k\pi\right]$, $k\in\mathbb{Z}$.
+Pour $k=0$ : $\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$, inclus dans $[-\pi\,;\,3\pi]$. Pour $k=1$ : $\left[\dfrac{13\pi}{6}\,;\,\dfrac{17\pi}{6}\right]$, et $\dfrac{17\pi}{6}<3\pi=\dfrac{18\pi}{6}$, donc cet intervalle est inclus. Pour $k=-1$ : $\left[-\dfrac{11\pi}{6}\,;\,-\dfrac{7\pi}{6}\right]$ est entièrement inférieur à $-\pi$ (car $-\dfrac{7\pi}{6}<-\dfrac{6\pi}{6}=-\pi$). Pour $k=2$ : $\dfrac{25\pi}{6}>3\pi$. Donc $S=\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]\cup\left[\dfrac{13\pi}{6}\,;\,\dfrac{17\pi}{6}\right]$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+En $x=\dfrac{5\pi}{2}=\dfrac{15\pi}{6}$, $\sin\dfrac{5\pi}{2}=\sin\left(\dfrac{\pi}{2}+2\pi\right)=1\ge\dfrac12$ : $\dfrac{5\pi}{2}$ doit appartenir à $S$. Cela élimine la première et la troisième option, qui s'arrêtent à $\dfrac{5\pi}{6}$ ou $\dfrac{11\pi}{6}$. La deuxième option ajoute en outre $\left[-\dfrac{11\pi}{6}\,;\,-\dfrac{7\pi}{6}\right]$, entièrement hors de $[-\pi\,;\,3\pi]$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]\cup\left[\dfrac{13\pi}{6}\,;\,\dfrac{17\pi}{6}\right]$ ».`,
+    r`**Étape 1 — Isoler le cosinus.**
+$2\cos x+\sqrt2\ge0\iff2\cos x\ge-\sqrt2\iff\cos x\ge-\dfrac{\sqrt2}{2}$, en divisant par $2>0$.
+**Étape 2 — Résoudre sur $[0\,;\,2\pi]$.**
+Les solutions de $\cos x=-\dfrac{\sqrt2}{2}$ dans $[0\,;\,2\pi]$ sont $x=\pi-\dfrac{\pi}{4}=\dfrac{3\pi}{4}$ et $x=\pi+\dfrac{\pi}{4}=\dfrac{5\pi}{4}$, car $\cos\left(\pi-\dfrac{\pi}{4}\right)=-\cos\dfrac{\pi}{4}$ et $\cos\left(\pi+\dfrac{\pi}{4}\right)=-\cos\dfrac{\pi}{4}$. L'inéquation $\cos x\ge-\dfrac{\sqrt2}{2}$ correspond aux points du cercle situés à droite ou sur la droite $X=-\dfrac{\sqrt2}{2}$, c'est-à-dire à l'extérieur de l'arc $\left]\dfrac{3\pi}{4}\,;\,\dfrac{5\pi}{4}\right[$ : $S=\left[0\,;\,\dfrac{3\pi}{4}\right]\cup\left[\dfrac{5\pi}{4}\,;\,2\pi\right]$.
+**Étape 3 — Calculer la longueur totale et arrondir.**
+La première longueur vaut $\dfrac{3\pi}{4}$ ; la seconde vaut $2\pi-\dfrac{5\pi}{4}=\dfrac{3\pi}{4}$. La longueur totale est $\dfrac{6\pi}{4}=\dfrac{3\pi}{2}\approx4{,}712\,389$. L'arrondi à $10^{-3}$ près est $4{,}712$. On contrôle qu'en $x=\pi$, $\cos\pi=-1<-\dfrac{\sqrt2}{2}$ : $\pi$ est bien exclu.
+
+> **Conclusion.** La longueur totale vaut $\dfrac{3\pi}{2}\approx\boxed{4.712}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Sur $[0\,;\,2\pi]$, $\sin x=-\dfrac12$ a pour solutions $\dfrac{7\pi}{6}$ et $\dfrac{11\pi}{6}$. Entre ces deux angles (en $x=\dfrac{3\pi}{2}$, $\sin\dfrac{3\pi}{2}=-1$), le sinus reste inférieur ou égal à $-\dfrac12$, donc $\sin x\le-\dfrac12\iff x\in\left[\dfrac{7\pi}{6}\,;\,\dfrac{11\pi}{6}\right]$. A est vraie.
+De même, $\cos x=-\dfrac{\sqrt3}{2}$ a pour solutions $\dfrac{5\pi}{6}$ et $\dfrac{7\pi}{6}$, et $\cos x\ge-\dfrac{\sqrt3}{2}$ en dehors de l'arc $\left]\dfrac{5\pi}{6}\,;\,\dfrac{7\pi}{6}\right[$ : $\cos x\ge-\dfrac{\sqrt3}{2}\iff x\in\left[0\,;\,\dfrac{5\pi}{6}\right]\cup\left[\dfrac{7\pi}{6}\,;\,2\pi\right]$. B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$2\sin x-1\ge0\iff\sin x\ge\dfrac12$, et sur $[0\,;\,2\pi]$, $\sin x\ge\dfrac12\iff x\in\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$2\cos x+1\le0\iff\cos x\le-\dfrac12\iff x\in\left[\dfrac{2\pi}{3}\,;\,\dfrac{4\pi}{3}\right]$, et non $x\in\left[0\,;\,\dfrac{\pi}{3}\right]\cup\left[\dfrac{5\pi}{3}\,;\,2\pi\right]$, qui est l'ensemble de $\cos x\ge\dfrac12$. En $x=0$, $2\cos0+1=3>0$ contredit l'inéquation. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Simplifier l'argument modulo $2\pi$.**
+Comme $\cos$ est périodique de période $2\pi$, $\cos\left(x+\dfrac{3\pi}{2}\right)=\cos\left(x+\dfrac{3\pi}{2}-2\pi\right)=\cos\left(x-\dfrac{\pi}{2}\right)$.
+**Étape 2 — Utiliser la parité et les angles complémentaires.**
+La fonction $\cos$ est paire, donc $\cos\left(x-\dfrac{\pi}{2}\right)=\cos\left(\dfrac{\pi}{2}-x\right)$. Or les angles $\dfrac{\pi}{2}-x$ et $x$ sont complémentaires : leurs points sur le cercle sont symétriques par rapport à la droite $y=x$, ce qui échange abscisse et ordonnée, d'où $\cos\left(\dfrac{\pi}{2}-x\right)=\sin x$.
+**Étape 3 — Vérifier sur des exemples.**
+Pour $x=0$ : $\cos\dfrac{3\pi}{2}=0=\sin0$. Pour $x=\dfrac{\pi}{2}$ : $\cos2\pi=1=\sin\dfrac{\pi}{2}$. Pour $x=\dfrac{\pi}{6}$ : $\cos\left(\dfrac{\pi}{6}+\dfrac{3\pi}{2}\right)=\cos\dfrac{5\pi}{3}=\dfrac12=\sin\dfrac{\pi}{6}$. La formule est vérifiée.
+
+> **Conclusion.** On obtient $\cos\left(x+\dfrac{3\pi}{2}\right)=\boxed{\sin x}$, soit $\text{sin(x)}$.`,
+    r`**Étape 1 — Changer de variable.**
+Posons $X=2x$. Pour $x\in[0\,;\,\pi]$, on a $X\in[0\,;\,2\pi]$, et l'inéquation devient $\sin X\ge\dfrac{\sqrt3}{2}$.
+**Étape 2 — Résoudre en $X$.**
+Sur $[0\,;\,2\pi]$, $\sin X\ge\dfrac{\sqrt3}{2}\iff X\in\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$, car $\sin\dfrac{\pi}{3}=\sin\dfrac{2\pi}{3}=\dfrac{\sqrt3}{2}$ et le sinus reste au-dessus de $\dfrac{\sqrt3}{2}$ entre ces angles (en $X=\dfrac{\pi}{2}$, $\sin X=1$).
+**Étape 3 — Revenir à $x$.**
+La fonction $x\mapsto2x$ est strictement croissante, donc $\dfrac{\pi}{3}\le2x\le\dfrac{2\pi}{3}\iff\dfrac{\pi}{6}\le x\le\dfrac{\pi}{3}$. L'ensemble solution est $\left[\dfrac{\pi}{6}\,;\,\dfrac{\pi}{3}\right]$. On contrôle en $x=\dfrac{\pi}{4}$ : $\sin\dfrac{\pi}{2}=1\ge\dfrac{\sqrt3}{2}$, alors qu'en $x=0$, $\sin0=0$ ne convient pas. $\left[\dfrac{\pi}{3}\,;\,\dfrac{2\pi}{3}\right]$ est l'intervalle en $X$ avant division par $2$ ; $\left[\dfrac{\pi}{12}\,;\,\dfrac{\pi}{6}\right]$ est deux fois trop petit.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\left[\dfrac{\pi}{6}\,;\,\dfrac{\pi}{3}\right]$ ».`,
+    r`**Étape 1 — Résoudre l'inéquation de référence.**
+Sur $\mathbb{R}$, $\cos X\ge\dfrac12\iff X\in\left[-\dfrac{\pi}{3}+2k\pi\,;\,\dfrac{\pi}{3}+2k\pi\right]$, $k\in\mathbb{Z}$, car $\cos X=\dfrac12$ pour $X=\pm\dfrac{\pi}{3}$ modulo $2\pi$ et le cosinus est supérieur ou égal à $\dfrac12$ autour de $0$.
+**Étape 2 — Changer de variable.**
+En posant $X=2x$, on obtient $2x\in\left[-\dfrac{\pi}{3}+2k\pi\,;\,\dfrac{\pi}{3}+2k\pi\right]$, soit $x\in\left[-\dfrac{\pi}{6}+k\pi\,;\,\dfrac{\pi}{6}+k\pi\right]$.
+**Étape 3 — Restreindre à $[0\,;\,2\pi]$ et calculer la longueur.**
+Pour $k=0$ : $\left[-\dfrac{\pi}{6}\,;\,\dfrac{\pi}{6}\right]\cap[0\,;\,2\pi]=\left[0\,;\,\dfrac{\pi}{6}\right]$, de longueur $\dfrac{\pi}{6}$. Pour $k=1$ : $\left[\dfrac{5\pi}{6}\,;\,\dfrac{7\pi}{6}\right]$, de longueur $\dfrac{2\pi}{6}=\dfrac{\pi}{3}$. Pour $k=2$ : $\left[\dfrac{11\pi}{6}\,;\,\dfrac{13\pi}{6}\right]\cap[0\,;\,2\pi]=\left[\dfrac{11\pi}{6}\,;\,2\pi\right]$, de longueur $\dfrac{\pi}{6}$. Les autres valeurs de $k$ ne donnent rien. La longueur totale vaut $\dfrac{\pi}{6}+\dfrac{\pi}{3}+\dfrac{\pi}{6}=\dfrac{4\pi}{6}=\dfrac{2\pi}{3}\approx2{,}094\,395$. L'arrondi à $10^{-3}$ près est $2{,}094$.
+
+> **Conclusion.** La longueur totale de $S$ vaut $\dfrac{2\pi}{3}\approx\boxed{2.094}$.`,
+    r`**Étape 1 — Résoudre la première inéquation.**
+Sur $[-\pi\,;\,\pi]$, $\sin x\ge\dfrac12\iff x\in\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$, car $\sin\dfrac{\pi}{6}=\sin\dfrac{5\pi}{6}=\dfrac12$ et le sinus reste au-dessus de $\dfrac12$ entre ces angles.
+**Étape 2 — Résoudre la seconde inéquation.**
+$\cos x\ge\dfrac{\sqrt2}{2}\iff x\in\left[-\dfrac{\pi}{4}\,;\,\dfrac{\pi}{4}\right]$ sur $[-\pi\,;\,\pi]$, car $\cos\dfrac{\pi}{4}=\dfrac{\sqrt2}{2}$ et le cosinus est pair, maximal en $0$.
+**Étape 3 — Intersecter.**
+Comme $-\dfrac{\pi}{4}<\dfrac{\pi}{6}<\dfrac{\pi}{4}<\dfrac{5\pi}{6}$, l'intersection de $\left[\dfrac{\pi}{6}\,;\,\dfrac{5\pi}{6}\right]$ et de $\left[-\dfrac{\pi}{4}\,;\,\dfrac{\pi}{4}\right]$ est $\left[\dfrac{\pi}{6}\,;\,\dfrac{\pi}{4}\right]$. On contrôle en $x=\dfrac{\pi}{6}$ : $\sin\dfrac{\pi}{6}=\dfrac12\ge\dfrac12$ et $\cos\dfrac{\pi}{6}=\dfrac{\sqrt3}{2}\approx0{,}866\ge\dfrac{\sqrt2}{2}\approx0{,}707$ ; en $x=\dfrac{\pi}{3}$, $\cos\dfrac{\pi}{3}=\dfrac12<\dfrac{\sqrt2}{2}$ ne convient pas. Les distracteurs oublient l'une des deux conditions ou prennent le mauvais quart de cercle.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\left[\dfrac{\pi}{6}\,;\,\dfrac{\pi}{4}\right]$ ».`,
+    r`**Étape 1 — Changer de variable.**
+Posons $X=2x$. Pour $x\in[0\,;\,\pi]$, on a $X\in[0\,;\,2\pi]$, et l'inéquation devient $\sin X\le\dfrac{\sqrt2}{2}$.
+**Étape 2 — Résoudre en $X$.**
+Sur $[0\,;\,2\pi]$, $\sin X=\dfrac{\sqrt2}{2}$ pour $X=\dfrac{\pi}{4}$ et $X=\dfrac{3\pi}{4}$. Le sinus est inférieur ou égal à $\dfrac{\sqrt2}{2}$ en dehors de l'arc $\left]\dfrac{\pi}{4}\,;\,\dfrac{3\pi}{4}\right[$ : $X\in\left[0\,;\,\dfrac{\pi}{4}\right]\cup\left[\dfrac{3\pi}{4}\,;\,2\pi\right]$.
+**Étape 3 — Revenir à $x$ et calculer la longueur.**
+En divisant par $2$ (fonction strictement croissante), $x\in\left[0\,;\,\dfrac{\pi}{8}\right]\cup\left[\dfrac{3\pi}{8}\,;\,\pi\right]$. La longueur totale vaut $\dfrac{\pi}{8}+\left(\pi-\dfrac{3\pi}{8}\right)=\dfrac{\pi}{8}+\dfrac{5\pi}{8}=\dfrac{6\pi}{8}=\dfrac{3\pi}{4}\approx2{,}356\,194$. L'arrondi à $10^{-3}$ près est $2{,}356$. On contrôle qu'en $x=\dfrac{\pi}{4}$, $\sin\dfrac{\pi}{2}=1>\dfrac{\sqrt2}{2}$ : cet angle est bien exclu.
+
+> **Conclusion.** La longueur totale de $S$ vaut $\dfrac{3\pi}{4}\approx\boxed{2.356}$.`,
   ],
   "1re-trigonometrie-p5-s0": [
     r`**Étape 1 — Retrouver la formule d'addition du cosinus.**
