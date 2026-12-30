@@ -70,6 +70,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Inégalité obtenue pour $p=0,5$, $n=10000$, $\varepsilon=0,02$`, prompt: r`Soit $X_n\sim\mathcal{B}(n\,;\,p)$ et $F_n=\frac{X_n}{n}$. Pour $p=0,5$, $n=10000$ et $\varepsilon=0,02$, quelle inégalité obtient-on par l'inégalité de Bienaymé-Tchebychev ?`, type: "qcm", options: [r`$P(|F_n-0,5|\ge 0,02)\ge 0,0625$`, r`$P(|F_n-0,5|\le 0,02)\le 0,0625$`, r`$P(|F_n-0,5|\ge 0,02)\le 0,0625$`, r`$P(|F_n-0,5|\ge 0,02)\le 0,9375$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
     { title: r`Synthèse sur la loi faible des grands nombres`, prompt: r`Soit $X_n\sim\mathcal{B}(n\,;\,p)$ et $F_n=\frac{X_n}{n}$. Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $\varepsilon>0$, $P(|F_n-p|\ge\varepsilon)$ tend vers $0$ quand $n$ tend vers $+\infty$.`, r`Cette convergence s'obtient en appliquant l'inégalité de Bienaymé-Tchebychev à $F_n$.`, r`Pour $p=0,5$ et $\varepsilon=0,1$, il suffit que $n\ge 2500$ pour que le majorant $\frac{p(1-p)}{n\varepsilon^2}$ soit inférieur ou égal à $0,001$.`, r`$E(F_n)=p$ pour tout $n\ge 1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
   ],
+  "tle-concentration-moyenne-s0": [
+    { title: r`Espérance de la moyenne d'échantillon`, prompt: r`Soit $X_1,\dots,X_n$ des variables aléatoires indépendantes et de même loi, d'espérance $\mu$ et de variance $\sigma^2$. On pose $M_n=\dfrac{X_1+\cdots+X_n}{n}$. Quelle est la valeur de $E(M_n)$ ?`, type: "qcm", options: [r`$\mu$`, r`$n\mu$`, r`$\dfrac{\mu}{n}$`, r`$\dfrac{\sigma^2}{n}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Espérance de la moyenne pour mu = 10`, prompt: r`Soit $X_1,\dots,X_{50}$ des variables aléatoires indépendantes et de même loi, d'espérance $\mu=10$ et de variance $\sigma^2=4$. Quelle est la valeur de $E(M_{50})$ où $M_{50}=\dfrac{X_1+\cdots+X_{50}}{50}$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
+    { title: r`Variance de la fréquence empirique pour p = 0,3`, prompt: r`Soit $F_{100}$ la fréquence empirique de succès dans un échantillon de taille $100$ d'une loi de Bernoulli de paramètre $p=0{,}3$. Quelle est la valeur de $V(F_{100})$ ?`, type: "short", answer: { type: "short", accepted: ["0.0021"] }, difficulty: 1 },
+    { title: r`Variance de la moyenne pour sigma^2 = 16`, prompt: r`Soit $X_1,\dots,X_n$ des variables aléatoires indépendantes et de même loi, de variance $\sigma^2=16$. Exprimer $V(M_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "16/n", variable: "n" }, difficulty: 1 },
+    { title: r`Écart type de la moyenne d'échantillon`, prompt: r`Soit $X_1,\dots,X_n$ des variables aléatoires indépendantes et de même loi, d'espérance $\mu$ et de variance $\sigma^2$. Quelle est l'expression de l'écart type $\sigma(M_n)$ ?`, type: "qcm", options: [r`$\dfrac{\sigma}{n}$`, r`$\dfrac{\sigma}{\sqrt{n}}$`, r`$\dfrac{\sigma^2}{n}$`, r`$\dfrac{\sigma^2}{\sqrt{n}}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Variance de la moyenne de 100 lancers de dé`, prompt: r`On lance $100$ fois un dé équilibré et on note $M_{100}$ la moyenne des résultats obtenus. Sachant que la variance d'un lancer vaut $\dfrac{35}{12}$, quelle est la valeur de $V(M_{100})$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.0292, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Espérance et variance de la moyenne`, prompt: r`Soit $X_1,\dots,X_n$ des variables aléatoires indépendantes et de même loi, d'espérance $\mu$ et de variance $\sigma^2$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La linéarité de l'espérance donne $E(M_n)=\mu$ sans utiliser l'indépendance.`, r`L'additivité des variances utilisée pour $V(M_n)$ exige l'indépendance des $X_i$.`, r`$V(M_n)=\dfrac{\sigma^2}{n}$.`, r`$\sigma(M_n)=\dfrac{\sigma^2}{n}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Variance d'une fréquence empirique pour p = 0,2`, prompt: r`Soit $F_n$ la fréquence empirique de succès dans un échantillon de taille $n$ d'une loi de Bernoulli de paramètre $p=0{,}2$. Exprimer $V(F_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "4/(25*n)", variable: "n" }, difficulty: 2 },
+    { title: r`Diviser l'écart type de la moyenne par 2`, prompt: r`Pour diviser l'écart type $\sigma(M_n)$ par $2$, par quel nombre faut-il multiplier la taille $n$ de l'échantillon ?`, type: "qcm", options: [r`$2$`, r`$4$`, r`$\sqrt{2}$`, r`$8$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Écart type de la moyenne de 100 lancers de dé`, prompt: r`On lance $100$ fois un dé équilibré et on note $M_{100}$ la moyenne des résultats. Quelle est la valeur de $\sigma(M_{100})$, arrondie à $10^{-3}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.171, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Écart type de la moyenne pour n = 25`, prompt: r`Soit $X_1,\dots,X_{25}$ des variables aléatoires indépendantes et de même loi, d'espérance $4$ et de variance $9$. Quelle est la valeur de $\sigma(M_{25})$ ?`, type: "short", answer: { type: "short", accepted: ["0.6"] }, difficulty: 3 },
+    { title: r`Propriétés de la fréquence empirique`, prompt: r`Soit $X_1,\dots,X_n$ des variables aléatoires indépendantes de loi de Bernoulli de paramètre $p$ et $F_n=\dfrac{X_1+\cdots+X_n}{n}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$E(F_n)=p$.`, r`$V(F_n)=\dfrac{p(1-p)}{n}$.`, r`$M_n$ est la fréquence empirique $F_n$.`, r`Pour diviser $\sigma(M_n)$ par $3$, il faut multiplier $n$ par $3$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Écart type de la moyenne pour n = 25 et sigma = 10`, prompt: r`Soit $X_1,\dots,X_{25}$ des variables aléatoires indépendantes et de même loi, de variance $\sigma^2=100$. Quelle est la valeur de $\sigma(M_{25})$ ?`, type: "qcm", options: [r`$10$`, r`$0{,}4$`, r`$2$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Variance de la moyenne pour n = 400 et sigma^2 = 25`, prompt: r`Soit $X_1,\dots,X_{400}$ des variables aléatoires indépendantes et de même loi, de variance $\sigma^2=25$. Quelle est la valeur de $V(M_{400})$ ?`, type: "numeric", answer: { type: "numeric", value: 0.0625 }, difficulty: 4 },
+    { title: r`Écart type de la moyenne pour sigma^2 = 16`, prompt: r`Soit $X_1,\dots,X_n$ des variables aléatoires indépendantes et de même loi, de variance $\sigma^2=16$. Exprimer $\sigma(M_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "4/sqrt(n)", variable: "n" }, difficulty: 4 },
+    { title: r`Variance sans indépendance et pièges`, prompt: r`À propos de la variance de la moyenne d'échantillon, quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $X_2=X_1$, alors $M_2=X_1$ et $V(M_2)=\sigma^2$.`, r`Pour des variables indépendantes, $V(M_n)=\dfrac{\sigma^2}{n}=\dfrac{1}{n^2}\times n\sigma^2$.`, r`$\sigma(M_n)$ diminue quand $n$ augmente.`, r`On peut écrire $V(M_n)=\dfrac{\sigma^2}{n^2}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Écart type de la moyenne pour n = 16`, prompt: r`Soit $X_1,\dots,X_{16}$ des variables aléatoires indépendantes et de même loi, d'espérance $20$ et de variance $\sigma^2=36$. Quelle est la valeur de $\sigma(M_{16})$ ?`, type: "qcm", options: [r`$6$`, r`$2{,}25$`, r`$0{,}375$`, r`$1{,}5$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Taille pour diviser l'écart type par 5`, prompt: r`Pour diviser l'écart type $\sigma(M_n)$ par $5$, par quel nombre faut-il multiplier la taille $n$ de l'échantillon ?`, type: "numeric", answer: { type: "numeric", value: 25 }, difficulty: 5 },
+    { title: r`Écart type de la moyenne de 400 lancers de dé`, prompt: r`On lance $400$ fois un dé équilibré et on note $M_{400}$ la moyenne des résultats. Quelle est la valeur de $\sigma(M_{400})$, arrondie à $10^{-3}$ ?`, type: "qcm", options: [r`$0{,}085$`, r`$0{,}171$`, r`$0{,}029$`, r`$0{,}121$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Variance d'une fréquence empirique pour p = 1/4`, prompt: r`Soit $F_n$ la fréquence empirique de succès dans un échantillon de taille $n$ d'une loi de Bernoulli de paramètre $p=\dfrac{1}{4}$. Exprimer $V(F_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3/(16*n)", variable: "n" }, difficulty: 6 },
+  ],
+  "tle-concentration-moyenne-s1": [
+    { title: r`Énoncé de l'inégalité de concentration`, prompt: r`Soit $X_1,\dots,X_n$ des variables aléatoires indépendantes et de même loi, d'espérance $\mu$ et de variance $\sigma^2$, et $M_n=\dfrac{X_1+\cdots+X_n}{n}$. Pour tout $\delta>0$, quelle inégalité est vraie ?`, type: "qcm", options: [r`$P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta^2}$`, r`$P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta}$`, r`$P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma}{n\delta^2}$`, r`$P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{n\delta^2}{\sigma^2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Majoration pour mu = 5, sigma^2 = 9, n = 100`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n=100$ de variables indépendantes et de même loi, d'espérance $\mu=5$ et de variance $\sigma^2=9$. Quelle est la majoration de $P(\lvert M_{100}-5\rvert\ge1)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.09 }, difficulty: 1 },
+    { title: r`Majoration pour sigma^2 = 4, n = 25, delta = 0,5`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n=25$ de variables indépendantes et de même loi, d'espérance $\mu=0$ et de variance $\sigma^2=4$. Quelle est la majoration de $P(\lvert M_{25}\rvert\ge0{,}5)$ donnée par l'inégalité de concentration ?`, type: "short", answer: { type: "short", accepted: ["0.64"] }, difficulty: 1 },
+    { title: r`Majoration en fonction de n pour sigma^2 = 12 et delta = 2`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, de variance $\sigma^2=12$. Exprimer en fonction de $n$ la majoration de $P(\lvert M_n-\mu\rvert\ge2)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "3/n", variable: "n" }, difficulty: 1 },
+    { title: r`Inégalité de Tchebychev appliquée à M_n`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$, d'espérance $\mu$ et de variance $V(M_n)$. Quelle inégalité obtient-on en appliquant l'inégalité de Bienaymé-Tchebychev à $M_n$ ?`, type: "qcm", options: [r`$P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{V(M_n)}{\delta}$`, r`$P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{V(M_n)}{\delta^2}$`, r`$P(\lvert M_n-\mu\rvert\ge\delta)\ge\dfrac{V(M_n)}{\delta^2}$`, r`$P(\lvert M_n-\mu\rvert\le\delta)\le\dfrac{V(M_n)}{\delta^2}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Majoration pour le dé équilibré avec n = 200`, prompt: r`On lance $200$ fois un dé équilibré et on note $M_{200}$ la moyenne des résultats. Sachant que $\mu=3{,}5$ et $\sigma^2=\dfrac{35}{12}$, quelle est la majoration de $P(\lvert M_{200}-3{,}5\rvert\ge0{,}5)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.0583, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Propriétés de l'inégalité de concentration`, prompt: r`À propos de l'inégalité de concentration $P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta^2}$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Elle ne suppose aucune hypothèse de loi normale.`, r`Pour $\delta$ fixé, le majorant $\dfrac{\sigma^2}{n\delta^2}$ tend vers $0$ quand $n\to+\infty$.`, r`Doubler $\delta$ divise le majorant par $4$.`, r`Elle donne la valeur exacte de $P(\lvert M_n-\mu\rvert\ge\delta)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Majoration en fonction de n pour sigma^2 = 1/4 et delta = 1/4`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, de variance $\sigma^2=\dfrac{1}{4}$. Exprimer en fonction de $n$ la majoration de $P(\lvert M_n-\mu\rvert\ge\frac{1}{4})$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "4/n", variable: "n" }, difficulty: 2 },
+    { title: r`Valeur exacte du majorant pour le dé avec n = 200`, prompt: r`On lance $200$ fois un dé équilibré et on note $M_{200}$ la moyenne des résultats. Quelle est la valeur exacte du majorant $\dfrac{\sigma^2}{n\delta^2}$ pour $\delta=0{,}5$ ?`, type: "qcm", options: [r`$\dfrac{7}{60}$`, r`$\dfrac{7}{12}$`, r`$\dfrac{7}{120}$`, r`$\dfrac{35}{12}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Majoration pour mu = 10, sigma^2 = 16, n = 400`, prompt: r`Soit $M_{400}$ la moyenne d'un échantillon de taille $400$ de variables indépendantes et de même loi, d'espérance $\mu=10$ et de variance $\sigma^2=16$. Quelle est la majoration de $P(\lvert M_{400}-10\rvert\ge0{,}4)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 3 },
+    { title: r`Majoration pour sigma^2 = 8, n = 100, delta = 2`, prompt: r`Soit $M_{100}$ la moyenne d'un échantillon de taille $100$ de variables indépendantes et de même loi, d'espérance $\mu$ et de variance $\sigma^2=8$. Quelle est la majoration de $P(\lvert M_{100}-\mu\rvert\ge2)$ donnée par l'inégalité de concentration ?`, type: "short", answer: { type: "short", accepted: ["0.02"] }, difficulty: 3 },
+    { title: r`Concentration et fréquence empirique`, prompt: r`À propos de l'inégalité de concentration, quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour $M_n$, $P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta^2}$ pour tout $\delta>0$.`, r`Le majorant $\dfrac{\sigma^2}{n\delta^2}$ est souvent très grossier.`, r`Pour une fréquence $F_n$, $P(\lvert F_n-p\rvert\ge\delta)\le\dfrac{p(1-p)}{n\delta^2}$.`, r`L'inégalité de concentration exige que les $X_i$ suivent une loi normale.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Majoration pour mu = 20, sigma^2 = 9, n = 100`, prompt: r`Soit $M_{100}$ la moyenne d'un échantillon de taille $100$ de variables indépendantes et de même loi, d'espérance $\mu=20$ et de variance $\sigma^2=9$. Quelle est la majoration de $P(\lvert M_{100}-20\rvert\ge0{,}6)$ donnée par l'inégalité de concentration ?`, type: "qcm", options: [r`$0{,}09$`, r`$0{,}5$`, r`$0{,}025$`, r`$0{,}25$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Majoration pour sigma^2 = 20, n = 500, delta = 0,5`, prompt: r`Soit $M_{500}$ la moyenne d'un échantillon de taille $500$ de variables indépendantes et de même loi, d'espérance $\mu$ et de variance $\sigma^2=20$. Quelle est la majoration de $P(\lvert M_{500}-\mu\rvert\ge0{,}5)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.16 }, difficulty: 4 },
+    { title: r`Majoration en fonction de n pour sigma^2 = 9 et delta = 3`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, de variance $\sigma^2=9$. Exprimer en fonction de $n$ la majoration de $P(\lvert M_n-\mu\rvert\ge3)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "1/n", variable: "n" }, difficulty: 4 },
+    { title: r`Lecture de la majoration pour le dé avec n = 200`, prompt: r`On lance $200$ fois un dé équilibré et on note $M_{200}$ la moyenne des résultats ($\mu=3{,}5$, $\sigma^2=\frac{35}{12}$). Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le majorant de $P(\lvert M_{200}-3{,}5\rvert\ge0{,}5)$ vaut $\dfrac{7}{120}$.`, r`$P(\lvert M_{200}-3{,}5\rvert\ge0{,}5)\le0{,}058$ environ.`, r`La probabilité que la moyenne s'écarte de moins de $0{,}5$ de $3{,}5$ est au moins égale à $1-\dfrac{7}{120}\approx0{,}942$.`, r`On peut en déduire $P(\lvert M_{200}-3{,}5\rvert\ge0{,}5)=\dfrac{7}{120}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Majoration pour une fréquence avec p = 0,4, n = 400`, prompt: r`Soit $F_{400}$ la fréquence empirique de succès dans un échantillon de taille $400$ d'une loi de Bernoulli de paramètre $p=0{,}4$. Quelle est la majoration de $P(\lvert F_{400}-0{,}4\rvert\ge0{,}05)$ donnée par l'inégalité de concentration ?`, type: "qcm", options: [r`$0{,}24$`, r`$0{,}06$`, r`$0{,}48$`, r`$0{,}0024$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Majoration universelle pour une fréquence avec n = 1000`, prompt: r`Soit $F_{1000}$ la fréquence empirique de succès dans un échantillon de taille $1000$ d'une loi de Bernoulli de paramètre $p=\dfrac{1}{2}$. Quelle est la majoration de $P(\lvert F_{1000}-p\rvert\ge0{,}1)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.025 }, difficulty: 5 },
+    { title: r`Majoration pour le dé avec n = 400 et delta = 0,25`, prompt: r`On lance $400$ fois un dé équilibré et on note $M_{400}$ la moyenne des résultats ($\mu=3{,}5$, $\sigma^2=\frac{35}{12}$). Quelle est la valeur exacte du majorant de $P(\lvert M_{400}-3{,}5\rvert\ge0{,}25)$ donné par l'inégalité de concentration ?`, type: "qcm", options: [r`$\dfrac{7}{120}$`, r`$\dfrac{7}{60}$`, r`$\dfrac{7}{30}$`, r`$\dfrac{35}{12}$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Majoration pour une fréquence avec p = 1/3 et delta = 1/3`, prompt: r`Soit $F_n$ la fréquence empirique de succès dans un échantillon de taille $n$ d'une loi de Bernoulli de paramètre $p=\dfrac{1}{3}$. Exprimer en fonction de $n$ la majoration de $P\left(\lvert F_n-\frac{1}{3}\rvert\ge\frac{1}{3}\right)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "2/n", variable: "n" }, difficulty: 6 },
+  ],
+  "tle-concentration-moyenne-s2": [
+    { title: r`Énoncé de la loi faible des grands nombres`, prompt: r`Soit $X_1,\dots,X_n$ des variables aléatoires indépendantes et de même loi, d'espérance $\mu$ et de variance $\sigma^2$, et $M_n=\dfrac{X_1+\cdots+X_n}{n}$. Pour tout $\delta>0$ fixé, quelle égalité traduit la loi faible des grands nombres ?`, type: "qcm", options: [r`$\lim_{n\to+\infty} P(\lvert M_n-\mu\rvert\ge\delta)=1$, car l'écart devient certain`, r`$\lim_{n\to+\infty} P(\lvert M_n-\mu\rvert\ge\delta)=0$`, r`$\lim_{n\to+\infty} P(\lvert M_n-\mu\rvert\ge\delta)=\delta$`, r`$P(\lvert M_n-\mu\rvert\ge\delta)=0$ pour tout entier $n$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Majoration pour la pièce truquée avec n = 400`, prompt: r`Une pièce truquée donne « face » avec la probabilité $p=0{,}3$. On lance $400$ fois la pièce et on note $F_{400}$ la fréquence de « face ». Quelle est la majoration de $P(\lvert F_{400}-0{,}3\rvert\ge0{,}05)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.21 }, difficulty: 1 },
+    { title: r`Majoration pour sigma^2 = 4, n = 100, delta = 0,5`, prompt: r`Soit $M_{100}$ la moyenne d'un échantillon de taille $100$ de variables indépendantes et de même loi, d'espérance $\mu$ et de variance $\sigma^2=4$. Quelle est la majoration de $P(\lvert M_{100}-\mu\rvert\ge0{,}5)$ donnée par l'inégalité de concentration ?`, type: "short", answer: { type: "short", accepted: ["0.16"] }, difficulty: 1 },
+    { title: r`Majoration en fonction de n pour sigma^2 = 1/4 et delta = 1/2`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, de variance $\sigma^2=\dfrac{1}{4}$. Exprimer en fonction de $n$ la majoration de $P\left(\lvert M_n-\mu\rvert\ge\frac{1}{2}\right)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "1/n", variable: "n" }, difficulty: 1 },
+    { title: r`Interprétation de la convergence en probabilité`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, d'espérance $\mu$. Que signifie l'affirmation « $M_n$ converge en probabilité vers $\mu$ » ?`, type: "qcm", options: [r`Pour $n\ge1\,000$, $M_n$ est exactement égale à $\mu$`, r`$M_n$ tend vers $+\infty$ quand $n\to+\infty$`, r`Pour tout $\delta>0$, la probabilité que $M_n$ s'écarte de $\mu$ d'au moins $\delta$ devient arbitrairement petite quand $n\to+\infty$`, r`$M_n$ converge vers $\mu$ pour chaque suite de résultats possible`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Probabilité garantie pour la pièce truquée avec n = 400`, prompt: r`Une pièce truquée donne « face » avec la probabilité $p=0{,}3$. On lance $400$ fois la pièce et on note $F_{400}$ la fréquence de « face ». L'inégalité de concentration donne $P(\lvert F_{400}-0{,}3\rvert\ge0{,}05)\le0{,}21$. Quelle valeur minimale peut-on en déduire pour $P(\lvert F_{400}-0{,}3\rvert<0{,}05)$ ?`, type: "numeric", answer: { type: "numeric", value: 0.79 }, difficulty: 2 },
+    { title: r`Portée du majorant de concentration`, prompt: r`À propos de la portée de la majoration $P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta^2}$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Le majorant $\dfrac{\sigma^2}{n\delta^2}$ ne dépend de la loi que par sa variance $\sigma^2$.`, r`Le majorant fournit une garantie valable pour toute loi de variance $\sigma^2$.`, r`Le majorant est toujours égal à la probabilité exacte.`, r`Pour $\delta$ fixé, le majorant tend vers $0$ quand $n\to+\infty$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Majoration en fonction de n pour sigma^2 = 2 et delta = 1`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, de variance $\sigma^2=2$. Exprimer en fonction de $n$ la majoration de $P(\lvert M_n-\mu\rvert\ge1)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "2/n", variable: "n" }, difficulty: 2 },
+    { title: r`Intervalle de confiance pour la fréquence`, prompt: r`Une pièce truquée donne « face » avec la probabilité $p=0{,}3$. On lance $400$ fois la pièce et on note $F_{400}$ la fréquence de « face ». L'inégalité de concentration montre que $P(\lvert F_{400}-0{,}3\rvert<0{,}05)\ge0{,}79$. Dans quel intervalle la fréquence observée se trouve-t-elle avec une probabilité au moins égale à $0{,}79$ ?`, type: "qcm", options: [r`$]0{,}20\,;\,0{,}40[$`, r`$]0{,}28\,;\,0{,}32[$`, r`$[0{,}2\,;\,0{,}3]$`, r`$]0{,}25\,;\,0{,}35[$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Majoration universelle avec p = 0,5, n = 1000, delta = 0,1`, prompt: r`Soit $F_{1000}$ la fréquence empirique de succès dans un échantillon de taille $1\,000$ d'une loi de Bernoulli de paramètre $p=0{,}5$. Quelle est la majoration de $P(\lvert F_{1000}-p\rvert\ge0{,}1)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.025 }, difficulty: 3 },
+    { title: r`Majoration pour sigma^2 = 9, n = 25, delta = 1`, prompt: r`Soit $M_{25}$ la moyenne d'un échantillon de taille $25$ de variables indépendantes et de même loi, d'espérance $\mu$ et de variance $\sigma^2=9$. Quelle est la majoration de $P(\lvert M_{25}-\mu\rvert\ge1)$ donnée par l'inégalité de concentration ?`, type: "short", answer: { type: "short", accepted: ["0.36"] }, difficulty: 3 },
+    { title: r`Signification de la convergence en probabilité`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, d'espérance $\mu$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$M_n$ converge en probabilité vers $\mu$.`, r`Cela ne signifie pas que $M_n$ est exactement égale à $\mu$.`, r`Pour tout $\delta>0$, $P(\lvert M_n-\mu\rvert\ge\delta)$ tend vers $0$ quand $n\to+\infty$.`, r`Cela signifie que $M_n=\mu$ dès que $n\ge1\,000$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Majoration et valeur exacte pour la pièce truquée`, prompt: r`Une pièce truquée donne « face » avec la probabilité $p=0{,}3$. On lance $400$ fois la pièce et on note $F_{400}$ la fréquence de « face ». L'inégalité de concentration donne $P(\lvert F_{400}-0{,}3\rvert\ge0{,}05)\le0{,}21$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`La probabilité exacte est très inférieure à $0{,}21$, qui n'est qu'une majoration prudente`, r`La probabilité exacte vaut $0{,}21$`, r`La majoration est fausse car elle est supérieure à la probabilité exacte`, r`La probabilité exacte est supérieure à $0{,}21$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Majoration pour une fréquence avec p = 0,4, n = 500`, prompt: r`Soit $F_{500}$ la fréquence empirique de succès dans un échantillon de taille $500$ d'une loi de Bernoulli de paramètre $p=0{,}4$. Quelle est la majoration de $P(\lvert F_{500}-0{,}4\rvert\ge0{,}05)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.192 }, difficulty: 4 },
+    { title: r`Majoration en fonction de n pour p = 0,2 et delta = 0,2`, prompt: r`Soit $F_n$ la fréquence empirique de succès dans un échantillon de taille $n$ d'une loi de Bernoulli de paramètre $p=0{,}2$. Exprimer en fonction de $n$ la majoration de $P(\lvert F_n-0{,}2\rvert\ge0{,}2)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "4/n", variable: "n" }, difficulty: 4 },
+    { title: r`Pièges de la majoration de concentration`, prompt: r`À propos de l'inégalité de concentration, quelles affirmations sont vraies ?`, type: "multi", options: [r`Une majoration grossière n'est pas fausse pour autant.`, r`L'inégalité de concentration minore $P(\lvert M_n-\mu\rvert<\delta)$ par $1-\dfrac{\sigma^2}{n\delta^2}$.`, r`Quand $\delta$ augmente, le majorant $\dfrac{\sigma^2}{n\delta^2}$ diminue.`, r`L'inégalité de concentration donne la valeur exacte de $P(\lvert M_n-\mu\rvert\ge\delta)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Nombre minimal de lancers pour p = 0,5, delta = 0,1, alpha = 0,05`, prompt: r`Soit $F_n$ la fréquence empirique de succès dans un échantillon de taille $n$ d'une loi de Bernoulli de paramètre $p=0{,}5$. Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert F_n-0{,}5\rvert\ge0{,}1)\le0{,}05$ ?`, type: "numeric", answer: { type: "numeric", value: 500 }, difficulty: 5 },
+    { title: r`Nombre minimal de lancers pour p = 0,3, delta = 0,05, alpha = 0,05`, prompt: r`Une pièce truquée donne « face » avec la probabilité $p=0{,}3$. Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert F_n-0{,}3\rvert\ge0{,}05)\le0{,}05$ ?`, type: "qcm", options: [r`$840$`, r`$168$`, r`$1\,680$`, r`$420$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Effet de la multiplication de n et delta sur le majorant`, prompt: r`Dans le majorant $\dfrac{\sigma^2}{n\delta^2}$ de l'inégalité de concentration, on multiplie la taille $n$ de l'échantillon par $4$ et l'écart $\delta$ par $2$. Par quel nombre le majorant est-il divisé ?`, type: "qcm", options: [r`$4$`, r`$8$`, r`$2$`, r`$16$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Majoration en fonction de n pour p = 1/4 et delta = 1/4`, prompt: r`Soit $F_n$ la fréquence empirique de succès dans un échantillon de taille $n$ d'une loi de Bernoulli de paramètre $p=\dfrac{1}{4}$. Exprimer en fonction de $n$ la majoration de $P\left(\lvert F_n-\frac{1}{4}\rvert\ge\frac{1}{4}\right)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "3/n", variable: "n" }, difficulty: 6 },
+  ],
+  "tle-concentration-moyenne-s3": [
+    { title: r`Condition suffisante sur la taille de l'échantillon`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, de variance $\sigma^2$. Pour garantir $P(\lvert M_n-\mu\rvert\ge\delta)\le\alpha$, quelle condition suffisante sur $n$ obtient-on avec l'inégalité de concentration ?`, type: "qcm", options: [r`$n\ge\dfrac{\sigma^2}{\alpha\delta}$`, r`$n\ge\dfrac{\sigma}{\alpha\delta^2}$`, r`$n\ge\dfrac{\sigma^2}{\alpha\delta^2}$`, r`$n\ge\dfrac{4}{\alpha\delta^2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Taille minimale pour sigma^2 = 9, alpha = 0,05, delta = 0,3`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, de variance $\sigma^2=9$. Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert M_n-\mu\rvert\ge0{,}3)\le0{,}05$ ?`, type: "numeric", answer: { type: "numeric", value: 2000 }, difficulty: 1 },
+    { title: r`Condition universelle pour delta = 0,1 et alpha = 0,05`, prompt: r`Pour une proportion inconnue $p$, on utilise la condition universelle $n\ge\dfrac{1}{4\alpha\delta^2}$. Quelle valeur minimale de $n$ obtient-on pour $\delta=0{,}1$ et $\alpha=0{,}05$ ?`, type: "short", answer: { type: "short", accepted: ["500"] }, difficulty: 1 },
+    { title: r`Condition universelle en fonction du risque a`, prompt: r`Pour une proportion inconnue, on utilise la condition universelle $n\ge\dfrac{1}{4\alpha\delta^2}$. Pour $\delta=0{,}1$ et en notant $a$ le risque $\alpha$, exprimer en fonction de $a$ le second membre de cette condition.`, type: "expression", answer: { type: "expression", expected: "25/a", variable: "a" }, difficulty: 1 },
+    { title: r`Origine de la condition universelle pour une proportion`, prompt: r`Pour une proportion inconnue $p$, la condition universelle $n\ge\dfrac{1}{4\alpha\delta^2}$ repose sur quelle inégalité ?`, type: "qcm", options: [r`$p(1-p)\ge\dfrac{1}{4}$ pour tout $p\in[0\,;\,1]$, avec égalité en $p=\frac{1}{2}$ et $p=0$`, r`$p(1-p)\le\dfrac{1}{4}$ pour tout $p\in[0\,;\,1]$, avec égalité en $p=\frac{1}{2}$`, r`$p(1-p)=\dfrac{1}{4}$ pour tout $p\in[0\,;\,1]$`, r`$p(1-p)\le1$ seulement pour $p\in[0{,}5\,;\,1]$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Taille minimale pour p = 0,4, delta = 0,05, alpha = 0,05`, prompt: r`Soit $F_n$ la fréquence empirique de succès dans un échantillon de taille $n$ d'une loi de Bernoulli de paramètre $p=0{,}4$. Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert F_n-0{,}4\rvert\ge0{,}05)\le0{,}05$ ?`, type: "numeric", answer: { type: "numeric", value: 1920 }, difficulty: 2 },
+    { title: r`Conditions suffisantes sur la taille de l'échantillon`, prompt: r`À propos du choix de la taille $n$ d'un échantillon pour garantir $P(\lvert M_n-\mu\rvert\ge\delta)\le\alpha$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Il suffit que $\dfrac{\sigma^2}{n\delta^2}\le\alpha$.`, r`Le plus petit entier $n$ vérifiant cette condition convient.`, r`Pour une proportion inconnue, la condition universelle est $n\ge\dfrac{1}{4\alpha\delta^2}$.`, r`La condition $n\ge\dfrac{\sigma^2}{\alpha\delta^2}$ est nécessaire et suffisante pour que $P(\lvert M_n-\mu\rvert\ge\delta)\le\alpha$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Condition universelle en fonction de la précision d`, prompt: r`Pour une proportion inconnue, on utilise la condition universelle $n\ge\dfrac{1}{4\alpha\delta^2}$ avec un risque $\alpha=0{,}05$. En notant $d$ la précision $\delta$, exprimer en fonction de $d$ le second membre de cette condition.`, type: "expression", answer: { type: "expression", expected: "5/d^2", variable: "d" }, difficulty: 2 },
+    { title: r`Taille minimale pour le dé équilibré avec delta = 0,5 et alpha = 0,01`, prompt: r`On lance $n$ fois un dé équilibré et on note $M_n$ la moyenne des résultats ($\mu=3{,}5$, $\sigma^2=\frac{35}{12}$). Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert M_n-3{,}5\rvert\ge0{,}5)\le0{,}01$ ?`, type: "qcm", options: [r`$1\,166$`, r`$117$`, r`$1\,167$`, r`$350$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Condition universelle pour delta = 0,02 et alpha = 0,05`, prompt: r`Pour une proportion inconnue $p$, la condition universelle sur la taille de l'échantillon est $n\ge\dfrac{1}{4\alpha\delta^2}$. Quelle valeur minimale de $n$ obtient-on pour $\delta=0{,}02$ et $\alpha=0{,}05$ ?`, type: "numeric", answer: { type: "numeric", value: 12500 }, difficulty: 3 },
+    { title: r`Taille minimale pour sigma^2 = 12, delta = 0,5, alpha = 0,02`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, de variance $\sigma^2=12$. Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert M_n-\mu\rvert\ge0{,}5)\le0{,}02$ ?`, type: "short", answer: { type: "short", accepted: ["2400"] }, difficulty: 3 },
+    { title: r`Pièges du calcul de la variance de la moyenne`, prompt: r`À propos du calcul de la variance de $M_n$ et du choix de la taille de l'échantillon, quelles affirmations sont vraies ?`, type: "multi", options: [r`$V(M_n)=\dfrac{\sigma^2}{n}$ et non $\dfrac{\sigma^2}{n^2}$.`, r`On ne peut pas additionner les variances sans indépendance.`, r`Une majoration ne permet pas de conclure que $M_n$ est constante.`, r`Pour diviser $\delta$ par $2$, il faut multiplier $n$ par $2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Condition suffisante mais pas nécessaire`, prompt: r`Pour une proportion $p=0{,}5$ et une précision $\delta=0{,}1$, on veut garantir $P(\lvert F_n-0{,}5\rvert\ge0{,}1)\le0{,}05$. L'inégalité de concentration conduit à la condition $n\ge500$. Que peut-on dire de cette condition ?`, type: "qcm", options: [r`Elle est nécessaire et suffisante`, r`Elle est nécessaire mais pas suffisante`, r`Elle est fausse car la probabilité exacte est supérieure à $0{,}05$`, r`Elle est suffisante mais pas nécessaire : la loi binomiale exacte donne un seuil bien plus petit`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Taille minimale pour le dé équilibré avec delta = 0,25 et alpha = 0,01`, prompt: r`On lance $n$ fois un dé équilibré et on note $M_n$ la moyenne des résultats ($\mu=3{,}5$, $\sigma^2=\frac{35}{12}$). Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert M_n-3{,}5\rvert\ge0{,}25)\le0{,}01$ ?`, type: "numeric", answer: { type: "numeric", value: 4667 }, difficulty: 4 },
+    { title: r`Seuil en fonction du risque a pour sigma^2 = 3 et delta = 0,5`, prompt: r`Soit $M_n$ la moyenne d'un échantillon de taille $n$ de variables indépendantes et de même loi, de variance $\sigma^2=3$. En notant $a$ le risque $\alpha$, exprimer en fonction de $a$ le seuil $\dfrac{\sigma^2}{\alpha\delta^2}$ pour $\delta=0{,}5$.`, type: "expression", answer: { type: "expression", expected: "12/a", variable: "a" }, difficulty: 4 },
+    { title: r`Égalité et inégalité dans la condition sur n`, prompt: r`À propos de la condition $n\ge\dfrac{\sigma^2}{\alpha\delta^2}$ et de la majoration universelle pour une proportion, quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour une proportion, l'égalité $p(1-p)=\dfrac{1}{4}$ est atteinte en $p=\dfrac{1}{2}$.`, r`Si $p=\dfrac{1}{2}$, la condition universelle coïncide avec la condition $n\ge\dfrac{\sigma^2}{\alpha\delta^2}$.`, r`Si $n\ge\dfrac{\sigma^2}{\alpha\delta^2}$, alors $P(\lvert M_n-\mu\rvert\ge\delta)\le\alpha$.`, r`Si $n=\dfrac{\sigma^2}{\alpha\delta^2}$, alors $P(\lvert M_n-\mu\rvert\ge\delta)=\alpha$ toujours.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Condition universelle pour delta = 0,01 et alpha = 0,05`, prompt: r`Pour une proportion inconnue $p$, la condition universelle sur la taille de l'échantillon est $n\ge\dfrac{1}{4\alpha\delta^2}$. Quelle valeur minimale de $n$ obtient-on pour $\delta=0{,}01$ et $\alpha=0{,}05$ ?`, type: "numeric", answer: { type: "numeric", value: 50000 }, difficulty: 5 },
+    { title: r`Taille minimale pour le dé équilibré avec delta = 0,2 et alpha = 0,05`, prompt: r`On lance $n$ fois un dé équilibré et on note $M_n$ la moyenne des résultats ($\mu=3{,}5$, $\sigma^2=\frac{35}{12}$). Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert M_n-3{,}5\rvert\ge0{,}2)\le0{,}05$ ?`, type: "qcm", options: [r`$1\,458$`, r`$1\,459$`, r`$2\,917$`, r`$1\,167$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Pourquoi la condition de concentration n'est pas nécessaire`, prompt: r`Pour une proportion $p=0{,}5$ et $\delta=0{,}1$, l'inégalité de concentration donne la condition suffisante $n\ge500$ pour que $P(\lvert F_n-0{,}5\rvert\ge0{,}1)\le0{,}05$. Pourquoi cette condition n'est-elle pas nécessaire ?`, type: "qcm", options: [r`Parce que l'inégalité de Tchebychev majore grossièrement la probabilité réelle, si bien que le seuil exact est plus petit`, r`Parce que l'inégalité de concentration est fausse pour les petites valeurs de $n$`, r`Parce que la loi binomiale ne s'applique jamais à une fréquence`, r`Parce que la condition universelle est toujours nécessaire`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Condition universelle en fonction du risque a pour p = 1/2 et delta = 0,05`, prompt: r`Pour une proportion inconnue, on utilise la condition universelle $n\ge\dfrac{1}{4\alpha\delta^2}$. Pour $\delta=0{,}05$ et en notant $a$ le risque $\alpha$, exprimer en fonction de $a$ le second membre de cette condition.`, type: "expression", answer: { type: "expression", expected: "100/a", variable: "a" }, difficulty: 6 },
+  ],
   "tle-probabilites-p7-s0": [
     { title: r`Espérance de la fréquence $F_n$`, prompt: r`Soit $X_n\sim\mathcal B(n\,;\,p)$ et $F_n=\dfrac{X_n}{n}$. Que vaut $E(F_n)$ ?`, type: "qcm", options: [r`$np$`, r`$p$`, r`$p(1-p)$`, r`$\dfrac{p}{n}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Espérance de $X_n$`, prompt: r`Soit $X_n\sim\mathcal B(100\,;\,0{,}3)$. Calculer $E(X_n)$.`, type: "numeric", answer: { type: "numeric", value: 30 }, difficulty: 1 },
@@ -553,6 +641,72 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Choisir la bonne majoration`, prompt: r`Pour majorer l'écart type $\sigma(F_n)$ d'une fréquence sur $n$ tirages, laquelle des démarches est correcte ?`, type: "qcm", options: [r`On utilise $p(1-p)\ge\frac14$, d'où $\sigma(F_n)\ge\frac{1}{2\sqrt n}$.`, r`On remplace $\sigma(F_n)$ par $n$, car $n$ est grand.`, r`On majore par $1$, car toute probabilité est au plus $1$ et cela suffit.`, r`On utilise $p(1-p)\le\frac14$, d'où $\sigma(F_n)\le\frac{1}{2\sqrt n}$.`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
     { title: r`Taille pour un rayon au plus $0,005$`, prompt: r`Quelle est la plus petite taille entière $n$ telle que le rayon $\frac{1}{\sqrt n}$ d'un intervalle de confiance soit au plus $0,005$ ?`, type: "numeric", answer: { type: "numeric", value: 40000 }, difficulty: 6 },
     { title: r`Synthèse des trois réflexes`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Avant de calculer, il faut préciser l'univers et la loi de la variable.`, r`Après un calcul, il faut vérifier qu'une probabilité appartient à $[0\,;\,1]$.`, r`La majoration $p(1-p)\le\frac14$ sert à majorer l'écart type d'une fréquence.`, r`Le rayon $\frac{1}{\sqrt n}$ diminue lorsque $n$ diminue.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
+  "tle-concentration-marche-s0": [
+    { title: r`Espérance d'un pas de la marche`, prompt: r`Un mobile se déplace sur $\mathbb Z$ : à chaque étape, il fait $+1$ avec la probabilité $p\in\,]0\,;\,1[$ et $-1$ avec la probabilité $q=1-p$. Soit $X_k$ le déplacement de la $k$-ième étape. Quelle est la valeur de $E(X_k)$ ?`, type: "qcm", options: [r`$1-2p$`, r`$p(1-p)$`, r`$2p-1$`, r`$4p(1-p)$, car chaque pas vaut $\pm1$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Variance de la position pour p = 0,7 et n = 10`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}7$, on note $S_n$ la position après $n$ étapes. Quelle est la valeur de $V(S_{10})$ ?`, type: "numeric", answer: { type: "numeric", value: 8.4 }, difficulty: 1 },
+    { title: r`Espérance de la position pour p = 0,6 et n = 50`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, on note $S_n$ la position après $n$ étapes. Quelle est la valeur de $E(S_{50})$ ?`, type: "short", answer: { type: "short", accepted: ["10"] }, difficulty: 1 },
+    { title: r`Variance de la position pour p = 1/4 en fonction de n`, prompt: r`Dans une marche aléatoire de paramètre $p=\dfrac{1}{4}$, on note $S_n$ la position après $n$ étapes. Exprimer $V(S_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3*n/4", variable: "n" }, difficulty: 1 },
+    { title: r`Variance d'un pas de la marche`, prompt: r`Un mobile se déplace sur $\mathbb Z$ : à chaque étape, il fait $+1$ avec la probabilité $p$ et $-1$ avec la probabilité $1-p$. Quelle est la variance $V(X_k)$ d'un pas ?`, type: "qcm", options: [r`$p(1-p)$`, r`$4p(1-p)$`, r`$(2p-1)^2$`, r`$2p(1-p)$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Écart type de la position symétrique pour n = 100`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), on note $S_n$ la position après $n$ étapes. Quelle est la valeur de l'écart type $\sigma(S_{100})$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
+    { title: r`Propriétés de la position S_n`, prompt: r`Dans une marche aléatoire de paramètre $p$, on note $S_n$ la position après $n$ étapes et $N_n$ le nombre de pas $+1$ parmi ces $n$ étapes. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$S_n$ a la même parité que $n$.`, r`$S_n=2N_n-n$ avec $N_n\sim\mathcal B(n\,;\,p)$.`, r`$-n\le S_n\le n$.`, r`$S_n$ suit une loi binomiale de paramètres $n$ et $p$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Écart type symétrique en fonction de n`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), on note $S_n$ la position après $n$ étapes. Exprimer l'écart type $\sigma(S_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "sqrt(n)", variable: "n" }, difficulty: 2 },
+    { title: r`Probabilité de retour à l'origine après 4 étapes symétriques`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), quelle est la probabilité que le mobile soit revenu à l'origine après $4$ étapes, c'est-à-dire $P(S_4=0)$ ?`, type: "qcm", options: [r`$\dfrac{1}{16}$`, r`$\dfrac{1}{2}$`, r`$\dfrac{1}{4}$`, r`$\dfrac{3}{8}$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Probabilité de retour à l'origine après 6 étapes symétriques`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), quelle est la probabilité $P(S_6=0)$ que le mobile soit revenu à l'origine après $6$ étapes ?`, type: "numeric", answer: { type: "numeric", value: 0.3125 }, difficulty: 3 },
+    { title: r`Retour à l'origine pour p = 0,6 après 4 étapes`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, quelle est la probabilité que le mobile soit revenu à l'origine après $4$ étapes, c'est-à-dire $P(S_4=0)$ ?`, type: "short", answer: { type: "short", accepted: ["0.3456"] }, difficulty: 3 },
+    { title: r`Formules de retour à l'origine`, prompt: r`Dans une marche aléatoire sur $\mathbb Z$ de paramètre $p$, on note $q=1-p$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour la marche symétrique, $P(S_{2m}=0)=\binom{2m}{m}2^{-2m}$.`, r`Pour $p\ne\frac{1}{2}$, $P(S_{2m}=0)=\binom{2m}{m}(pq)^m$.`, r`Pour la marche symétrique, $P(S_{2m+1}=0)=0$.`, r`Pour la marche symétrique, $P(S_{2m}=0)$ tend vers $1$ quand $m\to+\infty$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Espérance et variance de S_40 pour p = 0,6`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, on note $S_{40}$ la position après $40$ étapes. Quelles sont les valeurs de $E(S_{40})$ et de $V(S_{40})$ ?`, type: "qcm", options: [r`$E(S_{40})=8$ et $V(S_{40})=38{,}4$`, r`$E(S_{40})=8$ et $V(S_{40})=9{,}6$`, r`$E(S_{40})=16$ et $V(S_{40})=38{,}4$`, r`$E(S_{40})=4$ et $V(S_{40})=9{,}6$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Probabilité de retour à l'origine pour p = 0,6 après 10 étapes`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, quelle est la probabilité $P(S_{10}=0)$, arrondie à $10^{-4}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.2007, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Variance de la position pour p = 1/3 en fonction de n`, prompt: r`Dans une marche aléatoire de paramètre $p=\dfrac{1}{3}$, on note $S_n$ la position après $n$ étapes. Exprimer $V(S_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "8*n/9", variable: "n" }, difficulty: 4 },
+    { title: r`Propriétés de la marche symétrique`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), on note $S_n$ la position après $n$ étapes. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$E(S_n)=0$.`, r`$V(S_n)=n$.`, r`$\sigma(S_n)=\sqrt{n}$ augmente avec $n$.`, r`$S_n$ reste bornée quand $n$ grandit.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Nombre d'étapes pour un écart type d'au moins 50`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), quel est le plus petit nombre d'étapes $n$ tel que l'écart type $\sigma(S_n)$ soit supérieur ou égal à $50$ ?`, type: "numeric", answer: { type: "numeric", value: 2500 }, difficulty: 5 },
+    { title: r`Probabilité de retour à l'origine après 20 étapes symétriques`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), quelle est la probabilité $P(S_{20}=0)$, arrondie à $10^{-3}$ ?`, type: "qcm", options: [r`$0{,}246$`, r`$0{,}176$`, r`$0{,}125$`, r`$0{,}352$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Espérance, variance et écart type pour p = 1/4`, prompt: r`Dans une marche aléatoire de paramètre $p=\dfrac{1}{4}$, on note $S_n$ la position après $n$ étapes. Quelle affirmation est vraie pour tout $n\ge1$ ?`, type: "qcm", options: [r`$E(S_n)=-\dfrac{n}{2}$ et $V(S_n)=\dfrac{3n}{16}$`, r`$E(S_n)=\dfrac{n}{2}$ et $V(S_n)=\dfrac{3n}{4}$`, r`$E(S_n)=-\dfrac{n}{2}$ et $V(S_n)=\dfrac{3n}{4}$`, r`$E(S_n)=-\dfrac{n}{2}$ et $\sigma(S_n)=\dfrac{3n}{4}$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Écart type de la position pour p = 1/4 en fonction de n`, prompt: r`Dans une marche aléatoire de paramètre $p=\dfrac{1}{4}$, on note $S_n$ la position après $n$ étapes. Exprimer l'écart type $\sigma(S_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "sqrt(3*n)/2", variable: "n" }, difficulty: 6 },
+  ],
+  "tle-concentration-marche-s1": [
+    { title: r`Espérance de la vitesse moyenne M_n`, prompt: r`Dans une marche aléatoire de paramètre $p\in\,]0\,;\,1[$ sur $\mathbb Z$, on note $S_n$ la position après $n$ étapes et $M_n=\dfrac{S_n}{n}$ la vitesse moyenne. Quelle est la valeur de $E(M_n)$ ?`, type: "qcm", options: [r`$2p-1$`, r`$n(2p-1)$`, r`$p$`, r`$2p(1-p)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Variance de M_n pour p = 0,6 et n = 400`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Quelle est la valeur de $V(M_{400})$ ?`, type: "numeric", answer: { type: "numeric", value: 0.0024 }, difficulty: 1 },
+    { title: r`Espérance de M_100 pour p = 0,7`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}7$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Quelle est la valeur de $E(M_{100})$ ?`, type: "short", answer: { type: "short", accepted: ["0.4"] }, difficulty: 1 },
+    { title: r`Variance de M_n pour p = 1/4 en fonction de n`, prompt: r`Dans une marche aléatoire de paramètre $p=\dfrac{1}{4}$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Exprimer $V(M_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3/(4*n)", variable: "n" }, difficulty: 1 },
+    { title: r`Majorant de concentration pour la vitesse moyenne`, prompt: r`Dans une marche aléatoire de paramètre $p$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Pour tout $\delta>0$, quelle majoration donne l'inégalité de concentration appliquée à $M_n$ ?`, type: "qcm", options: [r`$P(\lvert M_n-(2p-1)\rvert\ge\delta)\le\dfrac{4p(1-p)}{n\delta}$`, r`$P(\lvert M_n-(2p-1)\rvert\ge\delta)\le\dfrac{4p(1-p)}{n\delta^2}$`, r`$P(\lvert M_n-(2p-1)\rvert\ge\delta)\le\dfrac{4p(1-p)}{n^2\delta^2}$`, r`$P(\lvert M_n-(2p-1)\rvert\ge\delta)\le\dfrac{p(1-p)}{n\delta^2}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Majorant pour p = 0,6, n = 1000, delta = 0,1`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Quelle est la majoration de $P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}1)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.096 }, difficulty: 2 },
+    { title: r`Comparer les dispersions de S_n et de M_n`, prompt: r`Dans une marche aléatoire de paramètre $p$, on note $S_n$ la position après $n$ étapes et $M_n=\dfrac{S_n}{n}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$V(S_n)=4np(1-p)$ augmente avec $n$.`, r`$V(M_n)=\dfrac{4p(1-p)}{n}$ diminue quand $n$ augmente.`, r`$E(M_n)=2p-1$.`, r`$E(S_n)=0$ pour tout $p\in\,]0\,;\,1[$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Variance de M_n pour p = 1/2 en fonction de n`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Exprimer $V(M_n)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "1/n", variable: "n" }, difficulty: 2 },
+    { title: r`Probabilité garantie pour p = 0,6, n = 1000, delta = 0,1`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, on note $M_{1\,000}=\dfrac{S_{1\,000}}{1\,000}$. L'inégalité de concentration donne $P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}1)\le0{,}096$. Quelle valeur minimale peut-on en déduire pour $P(\lvert M_{1\,000}-0{,}2\rvert<0{,}1)$ ?`, type: "qcm", options: [r`$0{,}096$`, r`$0{,}95$`, r`$0{,}48$`, r`$0{,}904$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Majorant pour p = 0,5, n = 1000, delta = 0,1`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Quelle est la majoration de $P(\lvert M_{1\,000}\rvert\ge0{,}1)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.1 }, difficulty: 3 },
+    { title: r`Majorant pour p = 0,6, n = 1000, delta = 0,2`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Quelle est la majoration de $P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}2)$ donnée par l'inégalité de concentration ?`, type: "short", answer: { type: "short", accepted: ["0.024"] }, difficulty: 3 },
+    { title: r`Concentration de la vitesse moyenne et fluctuations de S_n`, prompt: r`Dans une marche aléatoire de paramètre $p$, on note $S_n$ la position après $n$ étapes et $M_n=\dfrac{S_n}{n}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$M_n$ se concentre autour de $2p-1$ quand $n$ augmente.`, r`Pour $p=\frac{1}{2}$, $E(S_n)=0$ mais $\sigma(S_n)=\sqrt{n}$ augmente avec $n$.`, r`Pour $p=\frac{1}{2}$, $S_n$ ne reste pas petit quand $n$ grandit.`, r`$M_n$ reste proche de $2p-1$ pour chaque trajectoire.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Traduire l'événement en termes de N_1000 (delta = 0,1)`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, on note $N_n$ le nombre de pas $+1$ parmi $n$ étapes et $S_n=2N_n-n$. L'événement $\left\lvert\dfrac{S_{1\,000}}{1\,000}-0{,}2\right\rvert<0{,}1$ équivaut à :`, type: "qcm", options: [r`$500<N_{1\,000}<700$`, r`$450<N_{1\,000}<550$`, r`$550<N_{1\,000}<650$`, r`$600<N_{1\,000}<700$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Taille minimale pour p = 0,6, delta = 0,1, alpha = 0,05`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, on note $M_n=\dfrac{S_n}{n}$. Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert M_n-0{,}2\rvert\ge0{,}1)\le0{,}05$ ?`, type: "numeric", answer: { type: "numeric", value: 1920 }, difficulty: 4 },
+    { title: r`Majorant en fonction de n pour p = 1/3 et delta = 1/2`, prompt: r`Dans une marche aléatoire de paramètre $p=\dfrac{1}{3}$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Exprimer en fonction de $n$ la majoration de $P\left(\left\lvert M_n-\frac{1}{3}\right\rvert\ge\frac{1}{2}\right)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "32/(9*n)", variable: "n" }, difficulty: 4 },
+    { title: r`Pièges de la concentration pour la marche aléatoire`, prompt: r`À propos de l'étude de $S_n$ et de $M_n=\dfrac{S_n}{n}$ dans une marche aléatoire, quelles affirmations sont vraies ?`, type: "multi", options: [r`$V(S_n)=nV(X_1)$ augmente avec $n$.`, r`$V(M_n)=\dfrac{V(X_1)}{n}$ diminue quand $n$ augmente.`, r`Pour majorer un écart de $S_n$, on peut écrire $S_n=nM_n$ et remplacer le seuil par $\delta/n$.`, r`$E(S_n)=0$ implique que la marche symétrique reste près de l'origine.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Taille minimale pour p = 1/4, delta = 0,1, alpha = 0,01`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}25$, on note $M_n=\dfrac{S_n}{n}$. Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert M_n+0{,}5\rvert\ge0{,}1)\le0{,}01$ ?`, type: "numeric", answer: { type: "numeric", value: 7500 }, difficulty: 5 },
+    { title: r`Traduire l'événement en termes de N_1000 (delta = 0,2)`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, on note $N_n$ le nombre de pas $+1$ parmi $n$ étapes et $S_n=2N_n-n$. L'événement $\left\lvert\dfrac{S_{1\,000}}{1\,000}-0{,}2\right\rvert<0{,}2$ équivaut à :`, type: "qcm", options: [r`$500<N_{1\,000}<700$`, r`$550<N_{1\,000}<650$`, r`$400<N_{1\,000}<600$`, r`$700<N_{1\,000}<900$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Condition universelle pour un paramètre p inconnu`, prompt: r`Dans une marche aléatoire de paramètre $p\in\,]0\,;\,1[$ inconnu, on veut garantir $P(\lvert M_n-(2p-1)\rvert\ge0{,}1)\le0{,}01$ où $M_n=\dfrac{S_n}{n}$. En majorant $4p(1-p)$ par $1$, quelle condition suffisante sur $n$ obtient-on ?`, type: "qcm", options: [r`$n\ge1\,000$`, r`$n\ge10\,000$`, r`$n\ge2\,500$`, r`$n\ge100\,000$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Majorant en fonction de n pour p = 1/5 et delta = 1/2`, prompt: r`Dans une marche aléatoire de paramètre $p=\dfrac{1}{5}$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Exprimer en fonction de $n$ la majoration de $P\left(\left\lvert M_n+\frac{3}{5}\right\rvert\ge\frac{1}{2}\right)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "64/(25*n)", variable: "n" }, difficulty: 6 },
+  ],
+  "tle-concentration-marche-s2": [
+    { title: r`Limite de la probabilité d'écart de la vitesse moyenne`, prompt: r`Dans une marche aléatoire de paramètre $p\in\,]0\,;\,1[$ sur $\mathbb Z$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Pour tout $\delta>0$ fixé, quelle est la limite de $P(\lvert M_n-(2p-1)\rvert\ge\delta)$ quand $n\to+\infty$ ?`, type: "qcm", options: [r`$0$`, r`$2p-1$`, r`$+\infty$`, r`$1$, car la fréquence se stabilise`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Majorant pour p = 0,7, n = 500, delta = 0,1`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}7$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Quelle est la majoration de $P(\lvert M_{500}-0{,}4\rvert\ge0{,}1)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.168 }, difficulty: 1 },
+    { title: r`Fréquence des pas +1 lorsque S_n/n = 0,1`, prompt: r`Dans une marche aléatoire, on note $S_n$ la position après $n$ étapes et $N_n$ le nombre de pas $+1$. On sait que $\dfrac{N_n}{n}=\dfrac{1}{2}+\dfrac{S_n}{2n}$. Si $\dfrac{S_n}{n}=0{,}1$, que vaut $\dfrac{N_n}{n}$ ?`, type: "short", answer: { type: "short", accepted: ["0.55"] }, difficulty: 1 },
+    { title: r`Majorant en fonction de n pour p = 1/2 et delta = 1/2`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Exprimer en fonction de $n$ la majoration de $P\left(\lvert M_n\rvert\ge\frac{1}{2}\right)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "4/n", variable: "n" }, difficulty: 1 },
+    { title: r`Signification de la convergence de N_n/n vers p`, prompt: r`Dans une marche aléatoire de paramètre $p$, on note $N_n$ le nombre de pas $+1$ parmi $n$ étapes. Que signifie l'affirmation « $\dfrac{N_n}{n}$ converge en probabilité vers $p$ » ?`, type: "qcm", options: [r`Pour tout $\delta>0$, $P\left(\left\lvert\frac{N_n}{n}-p\right\rvert\ge\delta\right)$ tend vers $0$ quand $n\to+\infty$`, r`$\frac{N_n}{n}=p$ pour tout entier $n$`, r`La suite $\frac{N_n}{n}$ tend vers $p$ pour chaque trajectoire`, r`$N_n$ tend vers $+\infty$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Majorant pour p = 0,6, n = 1000, delta = 0,05`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}6$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Quelle est la majoration de $P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}05)$ donnée par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.384 }, difficulty: 2 },
+    { title: r`Lecture probabiliste de la convergence`, prompt: r`Dans une marche aléatoire de paramètre $p$, on note $S_n$ la position après $n$ étapes et $M_n=\dfrac{S_n}{n}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La convergence de $M_n$ vers $2p-1$ est une affirmation sur des probabilités, pas sur chaque trajectoire.`, r`Elle ne dit pas que $S_n$ tend vers $0$.`, r`Elle exprime que la proportion de pas dans chaque direction se stabilise lorsque $n$ est grand.`, r`Elle signifie que la marche symétrique reste près de l'origine.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Majorant en fonction de n pour p = 1/4 et delta = 1/2`, prompt: r`Dans une marche aléatoire de paramètre $p=\dfrac{1}{4}$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Exprimer en fonction de $n$ la majoration de $P\left(\left\lvert M_n+\frac{1}{2}\right\rvert\ge\frac{1}{2}\right)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "3/n", variable: "n" }, difficulty: 2 },
+    { title: r`Vitesse moyenne lorsque N_n/n = 0,58`, prompt: r`Dans une marche aléatoire, on note $S_n$ la position après $n$ étapes et $N_n$ le nombre de pas $+1$. On sait que $\dfrac{N_n}{n}=\dfrac{1}{2}+\dfrac{S_n}{2n}$. Si $\dfrac{N_n}{n}=0{,}58$, que vaut $\dfrac{S_n}{n}$ ?`, type: "qcm", options: [r`$0{,}08$`, r`$0{,}32$`, r`$0{,}16$`, r`$0{,}58$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Majorant pour la position S_1000 avec p = 0,7`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}7$, on note $S_n$ la position après $n$ étapes. Sachant que $E(S_{1\,000})=400$, quelle est la majoration de $P(\lvert S_{1\,000}-400\rvert\ge100)$ obtenue par l'inégalité de concentration ?`, type: "numeric", answer: { type: "numeric", value: 0.084 }, difficulty: 3 },
+    { title: r`Majorant pour p = 0,7, n = 500, delta = 0,2`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}7$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Quelle est la majoration de $P(\lvert M_{500}-0{,}4\rvert\ge0{,}2)$ donnée par l'inégalité de concentration ?`, type: "short", answer: { type: "short", accepted: ["0.042"] }, difficulty: 3 },
+    { title: r`Méthode d'étude d'une marche aléatoire`, prompt: r`À propos de la méthode d'étude d'une marche aléatoire, quelles affirmations sont vraies ?`, type: "multi", options: [r`On identifie la loi d'un pas, puis on calcule $E(X_k)=2p-1$ et $V(X_k)=4p(1-p)$.`, r`On écrit $S_n=\sum_{k=1}^n X_k$ puis $M_n=\dfrac{S_n}{n}$, et on calcule $E(M_n)$ et $V(M_n)$.`, r`Pour majorer un écart de $M_n$, on applique l'inégalité de concentration avec un seuil $\delta$ exprimé en pas par étape.`, r`Pour majorer un écart de $S_n$, on applique l'inégalité de concentration à $S_n$ directement avec le seuil $\delta$ sans le diviser par $n$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Encadrement de N_1000 pour p = 0,3 et delta = 0,1`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}3$, on note $N_n$ le nombre de pas $+1$ parmi $n$ étapes et $S_n=2N_n-n$. L'événement $\left\lvert\dfrac{S_{1\,000}}{1\,000}+0{,}4\right\rvert<0{,}1$ équivaut à :`, type: "qcm", options: [r`$300<N_{1\,000}<400$`, r`$200<N_{1\,000}<300$`, r`$350<N_{1\,000}<450$`, r`$250<N_{1\,000}<350$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Taille minimale pour p = 0,75, delta = 0,1, alpha = 0,05`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}75$, on note $M_n=\dfrac{S_n}{n}$. Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert M_n-0{,}5\rvert\ge0{,}1)\le0{,}05$ ?`, type: "numeric", answer: { type: "numeric", value: 1500 }, difficulty: 4 },
+    { title: r`Majorant en fonction de n pour p = 1/6 et delta = 1/3`, prompt: r`Dans une marche aléatoire de paramètre $p=\dfrac{1}{6}$, on note $M_n=\dfrac{S_n}{n}$ la vitesse moyenne après $n$ étapes. Exprimer en fonction de $n$ la majoration de $P\left(\left\lvert M_n+\frac{2}{3}\right\rvert\ge\frac{1}{3}\right)$ donnée par l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "5/n", variable: "n" }, difficulty: 4 },
+    { title: r`Pièges de la marche aléatoire`, prompt: r`À propos de l'étude de la marche aléatoire et de sa concentration, quelles affirmations sont vraies ?`, type: "multi", options: [r`$V(S_n)=nV(X_1)$ croît avec $n$, tandis que $V(M_n)=\dfrac{V(X_1)}{n}$ décroît.`, r`Pour $p=\frac{1}{2}$, $E(S_n)=0$ n'implique pas que $S_n$ reste près de l'origine.`, r`L'indépendance des pas est indispensable à l'additivité des variances.`, r`On peut appliquer l'inégalité de concentration à $S_n$ sans diviser le seuil par $n$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Taille minimale pour p = 0,8, delta = 0,05, alpha = 0,01`, prompt: r`Dans une marche aléatoire de paramètre $p=0{,}8$, on note $M_n=\dfrac{S_n}{n}$. Quel est le plus petit entier $n$ tel que l'inégalité de concentration garantisse $P(\lvert M_n-0{,}6\rvert\ge0{,}05)\le0{,}01$ ?`, type: "numeric", answer: { type: "numeric", value: 25600 }, difficulty: 5 },
+    { title: r`Condition universelle pour la fréquence des pas +1`, prompt: r`Dans une marche aléatoire de paramètre $p\in\,]0\,;\,1[$ inconnu, on note $N_n$ le nombre de pas $+1$ parmi $n$ étapes. On veut garantir $P\left(\left\lvert\dfrac{N_n}{n}-p\right\rvert\ge0{,}05\right)\le0{,}05$. En écrivant $\dfrac{N_n}{n}=\dfrac{1}{2}+\dfrac{S_n}{2n}$ et en majorant $4p(1-p)\le1$, quelle condition suffisante sur $n$ obtient-on ?`, type: "qcm", options: [r`$n\ge500$`, r`$n\ge2\,000$`, r`$n\ge8\,000$`, r`$n\ge100$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Comportement de la position symétrique`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), on note $S_n$ la position après $n$ étapes. Que peut-on dire de $S_n$ quand $n$ grandit ?`, type: "qcm", options: [r`$S_n$ tend vers $0$ en probabilité`, r`$S_n$ reste bornée quand $n$ grandit`, r`$S_n$ a un écart type $\sqrt{n}$ qui grandit, même si $S_n/n$ se concentre autour de $0$`, r`$S_n$ tend vers $+\infty$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Majorant de la fréquence N_n/n pour p = 1/2 et delta = 1/8`, prompt: r`Dans une marche aléatoire symétrique ($p=\frac{1}{2}$), on note $N_n$ le nombre de pas $+1$ parmi $n$ étapes. Exprimer en fonction de $n$ la majoration de $P\left(\left\lvert\dfrac{N_n}{n}-\frac{1}{2}\right\rvert\ge\frac{1}{8}\right)$ obtenue avec l'inégalité de concentration.`, type: "expression", answer: { type: "expression", expected: "16/n", variable: "n" }, difficulty: 6 },
   ],
   "tle-probabilites-p11-s6": [
     { title: r`Application numérique de Vandermonde`, prompt: r`Que vaut $\displaystyle\sum_{k=0}^{2}\binom3k\binom{2}{2-k}$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
@@ -1526,6 +1680,634 @@ D : $E(F_n)=\frac{E(X_n)}{n}=\frac{np}{n}=p$. Vraie.
 C : pour $p=0,5$, $\varepsilon=0,1$ et $n=2500$, le majorant vaut $\frac{0,25}{2500\times 0,01}=\frac{0,25}{25}=0,01$, et non $0,001$. Fausse. Les affirmations vraies sont A, B et D.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tout $\varepsilon>0$, $P(|F_n-p|\ge\varepsilon)$ tend vers $0$ quand $n$ tend vers $+\infty$. », la proposition B : « Cette convergence s'obtient en appliquant l'inégalité de Bienaymé-Tchebychev à $F_n$. » et la proposition D : « $E(F_n)=p$ pour tout $n\ge 1$. ».`,
+  ],
+  "tle-concentration-moyenne-s0": [
+    r`**Étape 1 — Appliquer la linéarité de l'espérance.**
+$M_n=\dfrac{1}{n}(X_1+\cdots+X_n)$, donc $E(M_n)=\dfrac{1}{n}\big(E(X_1)+\cdots+E(X_n)\big)$.
+**Étape 2 — Calculer.**
+Comme les $X_i$ ont tous pour espérance $\mu$, on obtient $E(M_n)=\dfrac{1}{n}\times n\mu=\mu$. L'indépendance n'intervient pas dans ce calcul.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est $E(X_1+\cdots+X_n)=n\mu$ ; la proposition C est $\frac{\mu}{n}$ ; la proposition D est la variance $V(M_n)=\frac{\sigma^2}{n}$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\mu$ ».`,
+    r`**Étape 1 — Identifier l'espérance d'un échantillon.**
+Les variables $X_i$ sont indépendantes et de même loi, d'espérance $\mu=10$. La moyenne $M_{50}$ est la moyenne de ces $50$ variables.
+**Étape 2 — Appliquer la formule.**
+$E(M_{50})=\mu=10$ : la moyenne d'échantillon est centrée sur l'espérance de la loi, quelle que soit la taille de l'échantillon.
+**Étape 3 — Contrôler.**
+Ni la taille $n=50$ ni la variance $\sigma^2=4$ n'interviennent dans l'espérance : elles n'ont pas d'effet sur $E(M_{50})$, qui reste égale à $10$.
+
+> **Conclusion.** On obtient $E(M_{50})=\boxed{10}$.`,
+    r`**Étape 1 — Reconnaître une fréquence empirique.**
+$F_{100}$ est la moyenne de $100$ variables de Bernoulli indépendantes de paramètre $p=0{,}3$ : c'est un cas particulier de moyenne d'échantillon.
+**Étape 2 — Appliquer la formule de la variance.**
+$V(F_{100})=\dfrac{p(1-p)}{n}=\dfrac{0{,}3\times0{,}7}{100}=\dfrac{0{,}21}{100}=0{,}0021$.
+**Étape 3 — Contrôler.**
+L'écart type vaut $\sigma(F_{100})=\sqrt{0{,}0021}\approx0{,}0458$, ce qui est raisonnable pour une fréquence sur $100$ lancers autour de $p=0{,}3$.
+
+> **Conclusion.** On obtient $V(F_{100})=\boxed{0{,}0021}$, donc la réponse est « 0.0021 ».`,
+    r`**Étape 1 — Appliquer la formule de la variance.**
+Pour des variables indépendantes et de même loi de variance $\sigma^2$ : $V(M_n)=\dfrac{\sigma^2}{n}$.
+**Étape 2 — Remplacer sigma^2 par 16.**
+$V(M_n)=\dfrac{16}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=4$, on obtient $V(M_4)=4$, soit $\sigma(M_4)=2$ : la variance d'une moyenne de $4$ variables est bien divisée par $4$. Pour $n=16$, $V(M_{16})=1$.
+
+> **Conclusion.** On obtient $V(M_n)=\boxed{\dfrac{16}{n}}$, soit [code]16/n[/code].`,
+    r`**Étape 1 — Calculer la variance de M_n.**
+Pour des variables indépendantes et de même loi : $V(M_n)=\dfrac{1}{n^2}\times n\sigma^2=\dfrac{\sigma^2}{n}$.
+**Étape 2 — Prendre la racine carrée.**
+L'écart type est la racine carrée de la variance : $\sigma(M_n)=\sqrt{\dfrac{\sigma^2}{n}}=\dfrac{\sigma}{\sqrt{n}}$ (car $\sigma>0$ et $n>0$), proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A divise par $n$ au lieu de $\sqrt{n}$ ; la proposition C est la variance $V(M_n)$ ; la proposition D mélange $\sigma^2$ et $\sqrt{n}$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{\sigma}{\sqrt{n}}$ ».`,
+    r`**Étape 1 — Identifier sigma^2 et n.**
+Pour un dé équilibré, $\sigma^2=\dfrac{35}{12}$ et l'échantillon compte $n=100$ lancers.
+**Étape 2 — Appliquer la formule.**
+$V(M_{100})=\dfrac{\sigma^2}{n}=\dfrac{35/12}{100}=\dfrac{35}{1\,200}=\dfrac{7}{240}\approx0{,}029\,17$.
+**Étape 3 — Arrondir.**
+À $10^{-4}$ près, on obtient $0{,}0292$. On vérifie que l'écart type vaut environ $\sqrt{0{,}0292}\approx0{,}171$, bien plus petit que l'écart type d'un lancer isolé ($\approx1{,}708$).
+
+> **Conclusion.** On obtient $V(M_{100})\approx\boxed{0.0292}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $E(M_n)=\frac{1}{n}\sum E(X_i)=\mu$ par linéarité, sans indépendance : A est vraie. Pour B : $V(M_n)=\frac{1}{n^2}\sum V(X_i)$ n'est vraie que si les $X_i$ sont indépendantes : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour C : avec l'indépendance, $V(M_n)=\frac{1}{n^2}\times n\sigma^2=\frac{\sigma^2}{n}$ : C est vraie. Pour D : $\sigma(M_n)=\sqrt{V(M_n)}=\frac{\sigma}{\sqrt{n}}$ et non $\frac{\sigma^2}{n}$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire la variance d'une fréquence.**
+Pour une loi de Bernoulli de paramètre $p$, $V(F_n)=\dfrac{p(1-p)}{n}$.
+**Étape 2 — Remplacer p par 0,2.**
+$p(1-p)=0{,}2\times0{,}8=0{,}16$, donc $V(F_n)=\dfrac{0{,}16}{n}$.
+**Étape 3 — Écrire avec une fraction et contrôler.**
+$0{,}16=\frac{16}{100}=\frac{4}{25}$, donc $V(F_n)=\frac{4}{25n}$. Pour $n=100$, on obtient $\frac{4}{2\,500}=0{,}0016$, ce qui correspond à $\frac{0{,}16}{100}$.
+
+> **Conclusion.** On obtient $V(F_n)=\boxed{\dfrac{4}{25n}}$, soit [code]4/(25*n)[/code].`,
+    r`**Étape 1 — Écrire l'écart type.**
+$\sigma(M_n)=\dfrac{\sigma}{\sqrt{n}}$ où $\sigma$ est l'écart type d'une seule variable.
+**Étape 2 — Chercher le facteur multiplicatif.**
+Si on remplace $n$ par $kn$, le nouvel écart type vaut $\dfrac{\sigma}{\sqrt{kn}}=\dfrac{1}{\sqrt{k}}\times\dfrac{\sigma}{\sqrt{n}}$. On veut $\dfrac{1}{\sqrt{k}}=\dfrac{1}{2}$, soit $\sqrt{k}=2$ et $k=4$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+Les propositions A et D multiplient $n$ par $2$ ou $8$ et divisent l'écart type par $\sqrt{2}$ ou $\sqrt{8}$ ; la proposition C divise par $\sqrt[4]{2}$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $4$ ».`,
+    r`**Étape 1 — Identifier sigma et n.**
+Pour un dé équilibré, $\sigma=\sqrt{\dfrac{35}{12}}\approx1{,}7078$. Ici $n=100$.
+**Étape 2 — Appliquer la formule.**
+$\sigma(M_{100})=\dfrac{\sigma}{\sqrt{100}}=\dfrac{1{,}7078}{10}\approx0{,}170\,78$.
+**Étape 3 — Arrondir et contrôler.**
+À $10^{-3}$ près, on obtient $0{,}171$. On vérifie que $\sigma(M_{100})^2\approx0{,}0292$, ce qui correspond bien à $V(M_{100})=\frac{35}{1\,200}\approx0{,}0292$.
+
+> **Conclusion.** On obtient $\sigma(M_{100})\approx\boxed{0.171}$.`,
+    r`**Étape 1 — Identifier sigma et n.**
+La variance d'une variable est $\sigma^2=9$, donc $\sigma=3$. L'échantillon compte $n=25$ variables.
+**Étape 2 — Appliquer la formule.**
+$\sigma(M_{25})=\dfrac{\sigma}{\sqrt{25}}=\dfrac{3}{5}=0{,}6$.
+**Étape 3 — Contrôler.**
+La variance vaut alors $V(M_{25})=\frac{9}{25}=0{,}36$, et $\sqrt{0{,}36}=0{,}6$. Le résultat est cohérent.
+
+> **Conclusion.** On obtient $\sigma(M_{25})=\boxed{0{,}6}$, donc la réponse est « 0.6 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $F_n=\frac{1}{n}\sum X_i$ avec $E(X_i)=p$, donc $E(F_n)=p$ : A est vraie. Pour B : les $X_i$ sont indépendantes de variance $p(1-p)$, donc $V(F_n)=\frac{p(1-p)}{n}$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour C : la moyenne d'un échantillon de Bernoulli est bien la fréquence empirique des succès : C est vraie. Pour D : $\sigma(M_n)=\frac{\sigma}{\sqrt{n}}$ ; pour diviser par $3$, il faut multiplier $n$ par $9$, et non par $3$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Identifier sigma et n.**
+La variance d'une variable est $\sigma^2=100$, donc $\sigma=10$. L'échantillon compte $n=25$ variables.
+**Étape 2 — Calculer l'écart type.**
+$\sigma(M_{25})=\dfrac{\sigma}{\sqrt{25}}=\dfrac{10}{5}=2$, proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $\sigma$ ; la proposition B est $\frac{2}{5}$ ; la proposition D est la variance $V(M_{25})=\frac{100}{25}=4$. Seule C donne l'écart type.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2$ ».`,
+    r`**Étape 1 — Identifier sigma^2 et n.**
+Ici la variance d'une variable isolée est $\sigma^2=25$ et la taille de l'échantillon est $n=400$.
+**Étape 2 — Appliquer la formule.**
+Pour des variables indépendantes et de même loi, $V(M_{400})=\dfrac{\sigma^2}{n}=\dfrac{25}{400}=\dfrac{1}{16}=0{,}0625$.
+**Étape 3 — Contrôler.**
+L'écart type vaut $\sigma(M_{400})=\sqrt{0{,}0625}=0{,}25$, ce qui correspond aussi à $\frac{\sigma}{\sqrt{n}}=\frac{5}{20}=0{,}25$. Les deux calculs concordent, et la dispersion de la moyenne est bien réduite d'un facteur $20$ par rapport à celle d'une variable isolée.
+
+> **Conclusion.** On obtient $V(M_{400})=\boxed{0.0625}$.`,
+    r`**Étape 1 — Calculer sigma.**
+La variance vaut $\sigma^2=16$, donc $\sigma=\sqrt{16}=4$.
+**Étape 2 — Appliquer la formule de l'écart type.**
+$\sigma(M_n)=\dfrac{\sigma}{\sqrt{n}}=\dfrac{4}{\sqrt{n}}$.
+**Étape 3 — Contrôler.**
+Pour $n=4$, on obtient $\frac{4}{2}=2$, et la variance correspondante vaut $\frac{16}{4}=4$, dont la racine carrée est $2$. Pour $n=16$, $\sigma(M_{16})=1$.
+
+> **Conclusion.** On obtient $\sigma(M_n)=\boxed{\dfrac{4}{\sqrt{n}}}$, soit [code]4/sqrt(n)[/code].`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Si $X_2=X_1$, alors $M_2=\frac{X_1+X_2}{2}=X_1$, donc $V(M_2)=V(X_1)=\sigma^2$ et non $\frac{\sigma^2}{2}$ : A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+Pour des variables indépendantes, $V(M_n)=\frac{1}{n^2}\times n\sigma^2=\frac{\sigma^2}{n}$ : B est vraie. Comme $\sigma(M_n)=\frac{\sigma}{\sqrt{n}}$ et que $\sqrt{n}$ augmente avec $n$, l'écart type diminue : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$V(M_n)=\frac{\sigma^2}{n}$ et non $\frac{\sigma^2}{n^2}$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Identifier sigma et n.**
+La variance vaut $\sigma^2=36$, donc $\sigma=6$. L'échantillon compte $n=16$ variables.
+**Étape 2 — Calculer l'écart type.**
+$\sigma(M_{16})=\dfrac{\sigma}{\sqrt{16}}=\dfrac{6}{4}=1{,}5$, proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $\sigma$ ; la proposition B est la variance $V(M_{16})=\frac{36}{16}=2{,}25$ ; la proposition C est $\frac{6}{16}$. Seule D donne l'écart type.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $1{,}5$ ».`,
+    r`**Étape 1 — Écrire l'écart type.**
+$\sigma(M_n)=\dfrac{\sigma}{\sqrt{n}}$. Si on multiplie $n$ par un nombre $k$, le nouvel écart type vaut $\dfrac{\sigma}{\sqrt{kn}}=\dfrac{\sigma}{\sqrt{k}\sqrt{n}}$.
+**Étape 2 — Résoudre.**
+On veut $\dfrac{\sigma}{\sqrt{k}\sqrt{n}}=\dfrac{1}{5}\times\dfrac{\sigma}{\sqrt{n}}$, soit $\sqrt{k}=5$, donc $k=25$.
+**Étape 3 — Contrôler.**
+Avec $n=25$, $\sigma(M_{25})=\frac{\sigma}{5}$. Pour diviser l'écart type par $2$, on multiplie par $4$ ; pour le diviser par $5$, on multiplie par $5^2=25$.
+
+> **Conclusion.** Il faut multiplier la taille par $\boxed{25}$.`,
+    r`**Étape 1 — Calculer l'écart type d'un lancer.**
+Pour un dé équilibré, $\sigma=\sqrt{\dfrac{35}{12}}\approx1{,}7078$.
+**Étape 2 — Appliquer la formule pour n = 400.**
+$\sigma(M_{400})=\dfrac{\sigma}{\sqrt{400}}=\dfrac{1{,}7078}{20}\approx0{,}085\,39$, soit $0{,}085$ à $10^{-3}$ près, proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est $\sigma(M_{100})\approx0{,}171$ ; la proposition C est $V(M_{100})\approx0{,}029$ ; la proposition D est $\sigma(M_{200})\approx0{,}121$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0{,}085$ ».`,
+    r`**Étape 1 — Écrire la variance de la fréquence.**
+Pour une loi de Bernoulli de paramètre $p=\frac{1}{4}$ : $V(F_n)=\dfrac{p(1-p)}{n}$.
+**Étape 2 — Calculer p(1-p).**
+$p(1-p)=\frac{1}{4}\times\frac{3}{4}=\frac{3}{16}$, donc $V(F_n)=\dfrac{3}{16n}$.
+**Étape 3 — Contrôler.**
+Pour $n=16$, on obtient $V(F_{16})=\frac{3}{256}\approx0{,}0117$, ce qui correspond à $\frac{0{,}1875}{16}$. Pour $n=1$, on retrouve la variance $p(1-p)=\frac{3}{16}$.
+
+> **Conclusion.** On obtient $V(F_n)=\boxed{\dfrac{3}{16n}}$, soit [code]3/(16*n)[/code].`,
+  ],
+  "tle-concentration-moyenne-s1": [
+    r`**Étape 1 — Reconnaître l'inégalité de concentration.**
+Pour $M_n=\frac{1}{n}\sum X_i$, on a $E(M_n)=\mu$ et $V(M_n)=\frac{\sigma^2}{n}$. L'inégalité de Bienaymé-Tchebychev donne $P(\lvert M_n-\mu\rvert\ge\delta)\le\frac{V(M_n)}{\delta^2}=\frac{\sigma^2}{n\delta^2}$ : c'est la proposition A.
+**Étape 2 — Comparer les distracteurs.**
+La proposition B oublie le carré de $\delta$ ; la proposition C oublie la racine carrée de la variance ; la proposition D inverse le quotient et dépasse souvent $1$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta^2}$ ».`,
+    r`**Étape 1 — Identifier les paramètres.**
+Ici $\sigma^2=9$, $n=100$ et $\delta=1$, donc $\delta^2=1$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{100}-5\rvert\ge1)\le\dfrac{\sigma^2}{n\delta^2}=\dfrac{9}{100\times1}=0{,}09$.
+**Étape 3 — Contrôler.**
+La majoration $0{,}09$ est bien comprise entre $0$ et $1$. On peut aussi vérifier que $V(M_{100})=\frac{9}{100}=0{,}09$ ; quand $\delta=1$, le majorant est exactement la variance de $M_{100}$.
+
+> **Conclusion.** On obtient $P(\lvert M_{100}-5\rvert\ge1)\le\boxed{0.09}$.`,
+    r`**Étape 1 — Calculer le carré de delta.**
+Ici $\sigma^2=4$, $n=25$ et $\delta=0{,}5$, donc $\delta^2=0{,}25$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{25}\rvert\ge0{,}5)\le\dfrac{4}{25\times0{,}25}=\dfrac{4}{6{,}25}=0{,}64$.
+**Étape 3 — Contrôler.**
+La majoration $0{,}64$ est bien entre $0$ et $1$. On retrouve aussi le calcul par la variance : $V(M_{25})=\frac{4}{25}=0{,}16$ et $\frac{0{,}16}{(0{,}5)^2}=\frac{0{,}16}{0{,}25}=0{,}64$.
+
+> **Conclusion.** On obtient $P(\lvert M_{25}\rvert\ge0{,}5)\le\boxed{0{,}64}$, donc la réponse est « 0.64 ».`,
+    r`**Étape 1 — Appliquer l'inégalité de concentration.**
+Pour tout $\delta>0$ : $P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta^2}$.
+**Étape 2 — Remplacer sigma^2 et delta.**
+Ici $\sigma^2=12$ et $\delta=2$, donc $\delta^2=4$ et le majorant vaut $\dfrac{12}{4n}=\dfrac{3}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=3$, on obtient $1$ (majoration triviale) ; pour $n=30$, on obtient $0{,}1$ ; pour $n=300$, $0{,}01$. Le majorant diminue bien quand la taille de l'échantillon augmente.
+
+> **Conclusion.** On obtient $P(\lvert M_n-\mu\rvert\ge2)\le\boxed{\dfrac{3}{n}}$, soit [code]3/n[/code].`,
+    r`**Étape 1 — Énoncer l'inégalité de Bienaymé-Tchebychev.**
+Pour une variable $Y$ d'espérance $m$ et de variance $V(Y)$, et pour tout $\delta>0$ : $P(\lvert Y-m\rvert\ge\delta)\le\dfrac{V(Y)}{\delta^2}$.
+**Étape 2 — Appliquer à Y = M_n.**
+Ici $E(M_n)=\mu$ et $V(M_n)=\frac{\sigma^2}{n}$, donc $P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{V(M_n)}{\delta^2}$ : c'est la proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie le carré de $\delta$ ; la proposition C donne une minoration ; la proposition D inverse l'événement. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{V(M_n)}{\delta^2}$ ».`,
+    r`**Étape 1 — Identifier les paramètres.**
+Pour $M_{200}$ : $\sigma^2=\frac{35}{12}$, $n=200$ et $\delta=0{,}5$, donc $\delta^2=0{,}25$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{200}-3{,}5\rvert\ge0{,}5)\le\dfrac{35/12}{200\times0{,}25}=\dfrac{35}{12\times50}=\dfrac{35}{600}=\dfrac{7}{120}$.
+**Étape 3 — Arrondir.**
+$\frac{7}{120}\approx0{,}058\,33$, soit $0{,}0583$ à $10^{-4}$ près. La probabilité que la moyenne de $200$ lancers s'écarte d'au moins $0{,}5$ de $3{,}5$ est donc majorée par environ $5{,}83\,\%$.
+
+> **Conclusion.** On obtient $P(\lvert M_{200}-3{,}5\rvert\ge0{,}5)\le\boxed{0.0583}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+L'inégalité de concentration vient de Tchebychev et n'utilise que l'espérance et la variance : aucune hypothèse de loi normale n'est nécessaire, A est vraie. Pour $\delta$ fixé, $\frac{\sigma^2}{n\delta^2}\to0$ quand $n\to+\infty$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Le majorant contient $\delta^2$ au dénominateur : en remplaçant $\delta$ par $2\delta$, il est divisé par $4$, donc C est vraie. Une majoration ne donne pas la valeur exacte de la probabilité : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire le majorant.**
+L'inégalité de concentration donne $P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta^2}$ avec $\sigma^2=\frac{1}{4}$ et $\delta=\frac{1}{4}$.
+**Étape 2 — Calculer.**
+$\delta^2=\frac{1}{16}$, donc $\dfrac{\sigma^2}{n\delta^2}=\dfrac{1/4}{n/16}=\dfrac{1}{4}\times\dfrac{16}{n}=\dfrac{4}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=4$, le majorant vaut $1$ ; pour $n=40$, il vaut $0{,}1$ ; pour $n=400$, $0{,}01$. Il tend bien vers $0$ quand $n$ augmente.
+
+> **Conclusion.** On obtient $P\left(\lvert M_n-\mu\rvert\ge\frac{1}{4}\right)\le\boxed{\dfrac{4}{n}}$, soit [code]4/n[/code].`,
+    r`**Étape 1 — Appliquer la formule du majorant.**
+Le majorant est $\dfrac{\sigma^2}{n\delta^2}$ avec $\sigma^2=\frac{35}{12}$, $n=200$ et $\delta=\frac{1}{2}$.
+**Étape 2 — Calculer.**
+$\delta^2=\frac{1}{4}$, donc $n\delta^2=200\times\frac{1}{4}=50$ et $\dfrac{\sigma^2}{n\delta^2}=\dfrac{35/12}{50}=\dfrac{35}{600}=\dfrac{7}{120}$ : proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est le double du bon résultat ; la proposition B est $\frac{7}{12}$ ; la proposition D est la variance d'un lancer. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{7}{120}$ ».`,
+    r`**Étape 1 — Identifier les paramètres.**
+Ici $n=400$, $\delta=0{,}4$ et $\sigma^2=16$, donc $\delta^2=0{,}16$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{400}-10\rvert\ge0{,}4)\le\dfrac{16}{400\times0{,}16}=\dfrac{16}{64}=0{,}25$.
+**Étape 3 — Contrôler.**
+On a $V(M_{400})=\frac{16}{400}=0{,}04$ et $\frac{V(M_{400})}{\delta^2}=\frac{0{,}04}{0{,}16}=0{,}25$. La probabilité que la moyenne s'écarte d'au moins $0{,}4$ de $10$ est donc majorée par $25\,\%$.
+
+> **Conclusion.** On obtient $P(\lvert M_{400}-10\rvert\ge0{,}4)\le\boxed{0.25}$.`,
+    r`**Étape 1 — Calculer le carré de delta.**
+Ici $\sigma^2=8$, $n=100$ et $\delta=2$, donc $\delta^2=4$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{100}-\mu\rvert\ge2)\le\dfrac{8}{100\times4}=\dfrac{8}{400}=0{,}02$.
+**Étape 3 — Contrôler.**
+La variance de la moyenne vaut $V(M_{100})=\frac{8}{100}=0{,}08$, et $\frac{0{,}08}{4}=0{,}02$. La majoration est bien comprise entre $0$ et $1$ et elle est petite, ce qui traduit la concentration de la moyenne autour de $\mu$.
+
+> **Conclusion.** On obtient $P(\lvert M_{100}-\mu\rvert\ge2)\le\boxed{0{,}02}$, donc la réponse est « 0.02 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : c'est l'énoncé même de l'inégalité de concentration : A est vraie. Pour B : le majorant ne dépend que de $\sigma^2$, il est valable pour toute loi de variance $\sigma^2$ et néglige la forme réelle de la distribution : il est donc souvent très supérieur à la probabilité exacte. B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour une fréquence $F_n$, $\mu=p$ et $\sigma^2=p(1-p)$, donc $P(\lvert F_n-p\rvert\ge\delta)\le\frac{p(1-p)}{n\delta^2}$ : C est vraie. Aucune hypothèse de loi normale n'est nécessaire, seule l'existence d'une variance finie compte : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Identifier les paramètres.**
+Ici $n=100$, $\delta=0{,}6$ et $\sigma^2=9$, donc $\delta^2=0{,}36$.
+**Étape 2 — Calculer le majorant.**
+$\dfrac{\sigma^2}{n\delta^2}=\dfrac{9}{100\times0{,}36}=\dfrac{9}{36}=0{,}25$, proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $0{,}09$, qui est $V(M_{100})=\frac{9}{100}$ ; la proposition B est $0{,}5$ ; la proposition C divise par $10$ de trop. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0{,}25$ ».`,
+    r`**Étape 1 — Identifier les paramètres.**
+Ici $n=500$, $\delta=0{,}5$ et $\sigma^2=20$, donc $\delta^2=0{,}25$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{500}-\mu\rvert\ge0{,}5)\le\dfrac{20}{500\times0{,}25}=\dfrac{20}{125}=0{,}16$.
+**Étape 3 — Contrôler.**
+On vérifie que $V(M_{500})=\frac{20}{500}=0{,}04$ et $\frac{0{,}04}{0{,}25}=0{,}16$. La majoration est cohérente et inférieure à $1$.
+
+> **Conclusion.** On obtient $P(\lvert M_{500}-\mu\rvert\ge0{,}5)\le\boxed{0.16}$.`,
+    r`**Étape 1 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_n-\mu\rvert\ge3)\le\dfrac{\sigma^2}{n\delta^2}$ avec $\sigma^2=9$ et $\delta=3$.
+**Étape 2 — Calculer.**
+$\delta^2=9$, donc le majorant vaut $\dfrac{9}{9n}=\dfrac{1}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=10$, le majorant vaut $0{,}1$ ; pour $n=100$, il vaut $0{,}01$. Pour $n=1$, on obtient $1$ : avec une seule observation, l'inégalité de concentration ne donne aucune information utile, ce qui est normal.
+
+> **Conclusion.** On obtient $P(\lvert M_n-\mu\rvert\ge3)\le\boxed{\dfrac{1}{n}}$, soit [code]1/n[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Le majorant vaut $\frac{\sigma^2}{n\delta^2}=\frac{35/12}{200\times0{,}25}=\frac{35}{600}=\frac{7}{120}$ : A est vraie. Or $\frac{7}{120}\approx0{,}058\,33$, donc $P(\lvert M_{200}-3{,}5\rvert\ge0{,}5)\le0{,}058$ environ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+L'événement $\lvert M_{200}-3{,}5\rvert<0{,}5$ est le contraire de $\lvert M_{200}-3{,}5\rvert\ge0{,}5$, donc sa probabilité vaut au moins $1-\frac{7}{120}=\frac{113}{120}\approx0{,}942$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La majoration fournit une inégalité et non une égalité : on ne peut pas conclure que la probabilité vaut exactement $\frac{7}{120}$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer la variance d'une variable de Bernoulli.**
+Pour $p=0{,}4$, on a $\sigma^2=p(1-p)=0{,}4\times0{,}6=0{,}24$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+Avec $n=400$ et $\delta=0{,}05$, donc $\delta^2=0{,}0025$ : $P(\lvert F_{400}-0{,}4\rvert\ge0{,}05)\le\dfrac{0{,}24}{400\times0{,}0025}=\dfrac{0{,}24}{1}=0{,}24$, proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B divise par $4$ de trop ; la proposition C double le bon résultat ; la proposition D oublie un facteur $100$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0{,}24$ ».`,
+    r`**Étape 1 — Identifier la variance.**
+Pour $p=\frac{1}{2}$, $p(1-p)=\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+Avec $n=1\,000$ et $\delta=0{,}1$, donc $\delta^2=0{,}01$ : $P(\lvert F_{1000}-p\rvert\ge0{,}1)\le\dfrac{1/4}{1\,000\times0{,}01}=\dfrac{1}{40}=0{,}025$.
+**Étape 3 — Contrôler.**
+On retrouve aussi la majoration universelle $\frac{1}{4n\delta^2}=\frac{1}{4\times1\,000\times0{,}01}=0{,}025$. La probabilité d'un écart d'au moins $0{,}1$ est donc majorée par $2{,}5\,\%$.
+
+> **Conclusion.** On obtient $P(\lvert F_{1000}-p\rvert\ge0{,}1)\le\boxed{0.025}$.`,
+    r`**Étape 1 — Calculer le carré de delta.**
+Ici $\delta=0{,}25$, donc $\delta^2=0{,}0625=\frac{1}{16}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$n\delta^2=400\times\frac{1}{16}=25$, donc le majorant vaut $\dfrac{35/12}{25}=\dfrac{35}{300}=\dfrac{7}{60}$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A correspond à $\delta=0{,}5$ ; la proposition C est le double ; la proposition D est la variance d'un lancer. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{7}{60}$ ».`,
+    r`**Étape 1 — Calculer la variance p(1-p).**
+Pour $p=\frac{1}{3}$, on a $p(1-p)=\frac{1}{3}\times\frac{2}{3}=\frac{2}{9}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P\left(\lvert F_n-\frac{1}{3}\rvert\ge\frac{1}{3}\right)\le\dfrac{2/9}{n\times(1/3)^2}=\dfrac{2/9}{n/9}=\dfrac{2}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=10$, le majorant vaut $0{,}2$ ; pour $n=200$, il vaut $0{,}01$. Il tend bien vers $0$ quand $n$ devient grand, ce qui illustre la loi faible des grands nombres pour la fréquence.
+
+> **Conclusion.** On obtient $P\left(\lvert F_n-\frac{1}{3}\rvert\ge\frac{1}{3}\right)\le\boxed{\dfrac{2}{n}}$, soit [code]2/n[/code].`,
+  ],
+  "tle-concentration-moyenne-s2": [
+    r`**Étape 1 — Appliquer l'inégalité de concentration.**
+Pour $M_n=\frac{1}{n}\sum X_i$, on a $E(M_n)=\mu$ et $V(M_n)=\frac{\sigma^2}{n}$, donc pour tout $\delta>0$ : $0\le P(\lvert M_n-\mu\rvert\ge\delta)\le\frac{\sigma^2}{n\delta^2}$.
+**Étape 2 — Passer à la limite.**
+Pour $\delta$ fixé, $\frac{\sigma^2}{n\delta^2}\to0$ quand $n\to+\infty$. Par le théorème des gendarmes, $P(\lvert M_n-\mu\rvert\ge\delta)\to0$. C'est la proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A affirme le contraire ; la proposition C donne une limite $\delta$ qui n'a pas de sens ; la proposition D prétend que la probabilité est nulle pour tout $n$, ce qui est faux en général.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\lim_{n\to+\infty} P(\lvert M_n-\mu\rvert\ge\delta)=0$ ».`,
+    r`**Étape 1 — Identifier la variance d'une variable de Bernoulli.**
+Chaque lancer donne « face » avec la probabilité $p=0{,}3$ : c'est une loi de Bernoulli d'espérance $0{,}3$ et de variance $\sigma^2=p(1-p)=0{,}3\times0{,}7=0{,}21$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+Avec $n=400$ et $\delta=0{,}05$, donc $\delta^2=0{,}0025$ : $P(\lvert F_{400}-0{,}3\rvert\ge0{,}05)\le\dfrac{0{,}21}{400\times0{,}0025}=\dfrac{0{,}21}{1}=0{,}21$.
+**Étape 3 — Contrôler.**
+On retrouve aussi le calcul par la variance de la fréquence : $V(F_{400})=\frac{0{,}21}{400}=0{,}000525$ et $\frac{0{,}000525}{0{,}0025}=0{,}21$.
+
+> **Conclusion.** On obtient $P(\lvert F_{400}-0{,}3\rvert\ge0{,}05)\le\boxed{0.21}$.`,
+    r`**Étape 1 — Calculer le carré de delta.**
+Ici $\sigma^2=4$, $n=100$ et $\delta=0{,}5$, donc $\delta^2=0{,}25$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{100}-\mu\rvert\ge0{,}5)\le\dfrac{\sigma^2}{n\delta^2}=\dfrac{4}{100\times0{,}25}=\dfrac{4}{25}=0{,}16$.
+**Étape 3 — Contrôler.**
+La variance de la moyenne vaut $V(M_{100})=\frac{4}{100}=0{,}04$, et $\frac{0{,}04}{0{,}25}=0{,}16$. La majoration est bien comprise entre $0$ et $1$.
+
+> **Conclusion.** On obtient $P(\lvert M_{100}-\mu\rvert\ge0{,}5)\le\boxed{0{,}16}$, donc la réponse est « 0.16 ».`,
+    r`**Étape 1 — Écrire le majorant.**
+L'inégalité de concentration donne $P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta^2}$ avec $\sigma^2=\frac{1}{4}$ et $\delta=\frac{1}{2}$.
+**Étape 2 — Calculer.**
+$\delta^2=\frac{1}{4}$, donc $\dfrac{\sigma^2}{n\delta^2}=\dfrac{1/4}{n/4}=\dfrac{1}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=1$, le majorant vaut $1$ ; pour $n=10$, il vaut $0{,}1$ ; pour $n=100$, $0{,}01$. Il tend bien vers $0$ quand la taille de l'échantillon augmente.
+
+> **Conclusion.** On obtient $P\left(\lvert M_n-\mu\rvert\ge\frac{1}{2}\right)\le\boxed{\dfrac{1}{n}}$, soit [code]1/n[/code].`,
+    r`**Étape 1 — Relier convergence en probabilité et inégalité de concentration.**
+L'inégalité de concentration donne $P(\lvert M_n-\mu\rvert\ge\delta)\le\frac{\sigma^2}{n\delta^2}$ pour tout $\delta>0$.
+**Étape 2 — Interpréter la limite.**
+Pour $\delta$ fixé, le majorant tend vers $0$ : la probabilité que $M_n$ s'écarte de $\mu$ d'au moins $\delta$ devient aussi petite que l'on veut quand $n$ devient grand. C'est la proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est fausse : $M_n$ est une variable aléatoire, pas une constante égale à $\mu$ dès $n\ge1\,000$. La proposition B est absurde puisque $E(M_n)=\mu$. La proposition D confond convergence en probabilité et convergence certaine de chaque suite de résultats.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Pour tout $\delta>0$, la probabilité que $M_n$ s'écarte de $\mu$ d'au moins $\delta$ devient arbitrairement petite quand $n\to+\infty$ ».`,
+    r`**Étape 1 — Passer à l'événement contraire.**
+Les événements $\lvert F_{400}-0{,}3\rvert<0{,}05$ et $\lvert F_{400}-0{,}3\rvert\ge0{,}05$ sont contraires, donc $P(\lvert F_{400}-0{,}3\rvert<0{,}05)=1-P(\lvert F_{400}-0{,}3\rvert\ge0{,}05)$.
+**Étape 2 — Utiliser la majoration.**
+Comme $P(\lvert F_{400}-0{,}3\rvert\ge0{,}05)\le0{,}21$, on obtient $P(\lvert F_{400}-0{,}3\rvert<0{,}05)\ge1-0{,}21=0{,}79$.
+**Étape 3 — Contrôler.**
+La fréquence observée se trouve dans $]0{,}25\,;\,0{,}35[$ avec une probabilité au moins égale à $0{,}79$. La minoration $0{,}79$ est bien comprise entre $0$ et $1$.
+
+> **Conclusion.** On obtient $P(\lvert F_{400}-0{,}3\rvert<0{,}05)\ge\boxed{0.79}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Le majorant $\frac{\sigma^2}{n\delta^2}$ ne fait intervenir la loi qu'à travers son espérance (par le centrage) et sa variance $\sigma^2$ : A est vraie. Il est donc valable pour toute loi de même variance $\sigma^2$, sans hypothèse de loi normale : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Le majorant ne coïncide avec la probabilité exacte que dans des cas très particuliers : il est souvent très supérieur, donc C est fausse. Pour $\delta$ fixé, $\frac{\sigma^2}{n\delta^2}$ tend vers $0$ quand $n\to+\infty$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta^2}$ avec $\sigma^2=2$ et $\delta=1$.
+**Étape 2 — Calculer.**
+Comme $\delta^2=1$, le majorant vaut $\dfrac{2}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=2$, le majorant vaut $1$ ; pour $n=20$, il vaut $0{,}1$ ; pour $n=200$, $0{,}01$. La décroissance en $\frac{1}{n}$ est cohérente avec la loi faible des grands nombres.
+
+> **Conclusion.** On obtient $P(\lvert M_n-\mu\rvert\ge1)\le\boxed{\dfrac{2}{n}}$, soit [code]2/n[/code].`,
+    r`**Étape 1 — Traduire l'inégalité en encadrement.**
+Dire que $\lvert F_{400}-0{,}3\rvert<0{,}05$ équivaut à $-0{,}05<F_{400}-0{,}3<0{,}05$, c'est-à-dire $0{,}25<F_{400}<0{,}35$.
+**Étape 2 — Identifier l'intervalle.**
+La fréquence observée appartient donc à l'intervalle $]0{,}25\,;\,0{,}35[$ avec une probabilité au moins égale à $0{,}79$, proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A correspond à $\delta=0{,}1$ ; la proposition B à $\delta=0{,}02$ ; la proposition C est un intervalle trop étroit et mal centré. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $]0{,}25\,;\,0{,}35[$ ».`,
+    r`**Étape 1 — Identifier la variance d'une variable de Bernoulli.**
+Pour $p=0{,}5$, on a $\sigma^2=p(1-p)=0{,}5\times0{,}5=0{,}25=\frac{1}{4}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+Avec $n=1\,000$ et $\delta=0{,}1$, donc $\delta^2=0{,}01$ : $P(\lvert F_{1000}-0{,}5\rvert\ge0{,}1)\le\dfrac{0{,}25}{1\,000\times0{,}01}=\dfrac{0{,}25}{10}=0{,}025$.
+**Étape 3 — Contrôler.**
+On retrouve la majoration universelle $\frac{1}{4n\delta^2}=\frac{1}{4\times1\,000\times0{,}01}=0{,}025$. La probabilité d'un écart d'au moins $0{,}1$ est donc majorée par $2{,}5\,\%$.
+
+> **Conclusion.** On obtient $P(\lvert F_{1000}-0{,}5\rvert\ge0{,}1)\le\boxed{0{,}025}$.`,
+    r`**Étape 1 — Identifier les paramètres.**
+Ici $\sigma^2=9$, $n=25$ et $\delta=1$, donc $\delta^2=1$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{25}-\mu\rvert\ge1)\le\dfrac{\sigma^2}{n\delta^2}=\dfrac{9}{25\times1}=0{,}36$.
+**Étape 3 — Contrôler.**
+La variance de la moyenne vaut $V(M_{25})=\frac{9}{25}=0{,}36$, et comme $\delta=1$, le majorant est exactement cette variance. L'écart type vaut $\sigma(M_{25})=\frac{3}{5}=0{,}6$, ce qui est cohérent.
+
+> **Conclusion.** On obtient $P(\lvert M_{25}-\mu\rvert\ge1)\le\boxed{0{,}36}$, donc la réponse est « 0.36 ».`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+L'inégalité de concentration donne $P(\lvert M_n-\mu\rvert\ge\delta)\le\frac{\sigma^2}{n\delta^2}\to0$ pour $\delta$ fixé : $M_n$ converge donc en probabilité vers $\mu$, A est vraie, et C est vraie.
+**Étape 2 — Vérifier les propositions B et D.**
+La convergence en probabilité signifie que la probabilité d'un écart d'au moins $\delta$ devient petite ; elle n'affirme pas que $M_n$ est exactement égale à $\mu$, ce qui est d'ailleurs faux en général : B est vraie. Elle ne donne pas de rang $n$ à partir duquel $M_n=\mu$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Identifier la nature de l'inégalité.**
+L'inégalité de concentration affirme $P(\lvert F_{400}-0{,}3\rvert\ge0{,}05)\le0{,}21$ : c'est une majoration, c'est-à-dire une garantie valable pour toute loi de variance $p(1-p)$, pas le calcul de la probabilité exacte.
+**Étape 2 — Confronter à la valeur exacte.**
+Le calcul exact par la loi binomiale donnerait une probabilité très inférieure à $0{,}21$. Le majorant est donc prudent : il surestime la probabilité. La proposition A est vraie.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B confond majoration et valeur exacte ; la proposition C est absurde, une majoration valide étant précisément supérieure ou égale à la probabilité exacte ; la proposition D contredit la majoration.
+
+> **Conclusion.** La bonne réponse est la proposition A : « La probabilité exacte est très inférieure à $0{,}21$, qui n'est qu'une majoration prudente ».`,
+    r`**Étape 1 — Calculer la variance d'une variable de Bernoulli.**
+Pour $p=0{,}4$, on a $\sigma^2=p(1-p)=0{,}4\times0{,}6=0{,}24$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+Avec $n=500$ et $\delta=0{,}05$, donc $\delta^2=0{,}0025$ : $P(\lvert F_{500}-0{,}4\rvert\ge0{,}05)\le\dfrac{0{,}24}{500\times0{,}0025}=\dfrac{0{,}24}{1{,}25}=0{,}192$.
+**Étape 3 — Contrôler.**
+La variance de la fréquence vaut $V(F_{500})=\frac{0{,}24}{500}=0{,}00048$, et $\frac{0{,}00048}{0{,}0025}=0{,}192$. La majoration est bien comprise entre $0$ et $1$.
+
+> **Conclusion.** On obtient $P(\lvert F_{500}-0{,}4\rvert\ge0{,}05)\le\boxed{0{,}192}$.`,
+    r`**Étape 1 — Calculer la variance de la fréquence.**
+Pour une loi de Bernoulli de paramètre $p=0{,}2$, $p(1-p)=0{,}2\times0{,}8=0{,}16=\frac{4}{25}$. Donc $V(F_n)=\frac{4}{25n}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+Avec $\delta=0{,}2$, $\delta^2=0{,}04=\frac{1}{25}$, donc $P(\lvert F_n-0{,}2\rvert\ge0{,}2)\le\dfrac{4/(25n)}{1/25}=\dfrac{4}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=4$, le majorant vaut $1$ ; pour $n=40$, $0{,}1$ ; pour $n=400$, $0{,}01$. La majoration tend bien vers $0$ quand $n\to+\infty$.
+
+> **Conclusion.** On obtient $P(\lvert F_n-0{,}2\rvert\ge0{,}2)\le\boxed{\dfrac{4}{n}}$, soit [code]4/n[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Une majoration n'affirme pas l'égalité : elle reste vraie même si elle est très supérieure à la probabilité exacte, donc A est vraie. L'événement $\lvert M_n-\mu\rvert<\delta$ étant le contraire de $\lvert M_n-\mu\rvert\ge\delta$, on a $P(\lvert M_n-\mu\rvert<\delta)=1-P(\lvert M_n-\mu\rvert\ge\delta)\ge1-\frac{\sigma^2}{n\delta^2}$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Le majorant $\frac{\sigma^2}{n\delta^2}$ contient $\delta^2$ au dénominateur : il diminue quand $\delta$ augmente, donc C est vraie. Il ne donne pas la valeur exacte de la probabilité, seulement une borne supérieure : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire la condition sur n.**
+Pour $F_n$ de paramètre $p=0{,}5$, on a $\sigma^2=p(1-p)=0{,}25$. L'inégalité de concentration garantit $P(\lvert F_n-0{,}5\rvert\ge0{,}1)\le0{,}05$ dès que $\dfrac{0{,}25}{n\times0{,}1^2}\le0{,}05$.
+**Étape 2 — Résoudre l'inéquation.**
+Comme $0{,}1^2=0{,}01$, la condition devient $\dfrac{0{,}25}{0{,}01n}\le0{,}05$, soit $\dfrac{25}{n}\le0{,}05$, c'est-à-dire $n\ge\dfrac{25}{0{,}05}=500$.
+**Étape 3 — Contrôler.**
+Pour $n=500$, le majorant vaut $\frac{0{,}25}{500\times0{,}01}=\frac{0{,}25}{5}=0{,}05$. Pour $n=499$, il vaut $\frac{0{,}25}{4{,}99}\approx0{,}0501>0{,}05$ : $500$ est bien le plus petit entier convenable.
+
+> **Conclusion.** Il faut au moins $n=\boxed{500}$ lancers.`,
+    r`**Étape 1 — Écrire la condition sur n.**
+Pour $p=0{,}3$, on a $\sigma^2=p(1-p)=0{,}3\times0{,}7=0{,}21$. On veut $\dfrac{0{,}21}{n\times0{,}05^2}\le0{,}05$.
+**Étape 2 — Résoudre l'inéquation.**
+Comme $0{,}05^2=0{,}0025$, la condition devient $\dfrac{0{,}21}{0{,}0025n}\le0{,}05$, soit $\dfrac{84}{n}\le0{,}05$, c'est-à-dire $n\ge\dfrac{84}{0{,}05}=1\,680$. C'est la proposition C.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+Pour $n=1\,680$, le majorant vaut $\frac{0{,}21}{1\,680\times0{,}0025}=\frac{0{,}21}{4{,}2}=0{,}05$. La proposition A est la moitié du bon résultat ; la proposition B oublie un facteur $10$ ; la proposition D correspond à un risque de $0{,}2$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $1\,680$ ».`,
+    r`**Étape 1 — Écrire le nouveau majorant.**
+Le majorant initial est $\dfrac{\sigma^2}{n\delta^2}$. Après multiplication de $n$ par $4$ et de $\delta$ par $2$, il devient $\dfrac{\sigma^2}{(4n)\times(2\delta)^2}$.
+**Étape 2 — Simplifier.**
+$(2\delta)^2=4\delta^2$, donc le nouveau majorant vaut $\dfrac{\sigma^2}{4n\times4\delta^2}=\dfrac{1}{16}\times\dfrac{\sigma^2}{n\delta^2}$ : il est divisé par $16$, proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie l'effet du carré sur $\delta$ ; la proposition B ne tient compte que de $\delta$ ; la proposition C oublie l'effet de $n$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $16$ ».`,
+    r`**Étape 1 — Calculer la variance p(1-p).**
+Pour $p=\frac{1}{4}$, on a $p(1-p)=\frac{1}{4}\times\frac{3}{4}=\frac{3}{16}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+Avec $\delta=\frac{1}{4}$, $\delta^2=\frac{1}{16}$, donc $P\left(\lvert F_n-\frac{1}{4}\rvert\ge\frac{1}{4}\right)\le\dfrac{3/16}{n\times(1/16)}=\dfrac{3}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=3$, le majorant vaut $1$ ; pour $n=30$, $0{,}1$ ; pour $n=300$, $0{,}01$. La majoration tend bien vers $0$ quand $n$ augmente, ce qui illustre la convergence en probabilité de la fréquence vers $p$.
+
+> **Conclusion.** On obtient $P\left(\lvert F_n-\frac{1}{4}\rvert\ge\frac{1}{4}\right)\le\boxed{\dfrac{3}{n}}$, soit [code]3/n[/code].`,
+  ],
+  "tle-concentration-moyenne-s3": [
+    r`**Étape 1 — Écrire l'inégalité de concentration.**
+Pour tout $\delta>0$, $P(\lvert M_n-\mu\rvert\ge\delta)\le\dfrac{\sigma^2}{n\delta^2}$.
+**Étape 2 — Imposer la condition suffisante.**
+Pour garantir que cette probabilité soit majorée par $\alpha$, il suffit que $\dfrac{\sigma^2}{n\delta^2}\le\alpha$. Tous les termes étant strictement positifs, cela équivaut à $n\ge\dfrac{\sigma^2}{\alpha\delta^2}$, proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie le carré de $\delta$ ; la proposition B utilise $\sigma$ au lieu de $\sigma^2$ ; la proposition D correspond seulement à la majoration universelle d'une proportion, avec $\sigma^2\le\frac{1}{4}$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $n\ge\dfrac{\sigma^2}{\alpha\delta^2}$ ».`,
+    r`**Étape 1 — Écrire la condition sur n.**
+Ici $\sigma^2=9$, $\delta=0{,}3$ et $\alpha=0{,}05$. L'inégalité de concentration garantit $P(\lvert M_n-\mu\rvert\ge0{,}3)\le0{,}05$ dès que $\dfrac{9}{n\times0{,}3^2}\le0{,}05$.
+**Étape 2 — Résoudre l'inéquation.**
+Comme $0{,}3^2=0{,}09$, on obtient $\dfrac{9}{0{,}09n}=\dfrac{100}{n}\le0{,}05$, soit $n\ge\dfrac{100}{0{,}05}=2\,000$.
+**Étape 3 — Contrôler.**
+Pour $n=2\,000$, le majorant vaut $\frac{9}{2\,000\times0{,}09}=\frac{9}{180}=0{,}05$. Pour $n=1\,999$, il vaut $\frac{100}{1\,999}\approx0{,}05003>0{,}05$ : $2\,000$ est bien le plus petit entier convenable.
+
+> **Conclusion.** Il faut au moins $n=\boxed{2000}$ observations.`,
+    r`**Étape 1 — Appliquer la condition universelle.**
+Pour une proportion inconnue, on utilise $n\ge\dfrac{1}{4\alpha\delta^2}$ avec $\alpha=0{,}05$ et $\delta=0{,}1$.
+**Étape 2 — Calculer.**
+$4\alpha\delta^2=4\times0{,}05\times0{,}1^2=0{,}2\times0{,}01=0{,}002$, donc $n\ge\dfrac{1}{0{,}002}=500$.
+**Étape 3 — Contrôler.**
+Pour $n=500$, la condition universelle donne le majorant $\frac{1}{4\times500\times0{,}01}=\frac{1}{20}=0{,}05$ : la garantie $P(\lvert F_n-p\rvert\ge0{,}1)\le0{,}05$ est bien assurée, quelle que soit la proportion $p$ inconnue.
+
+> **Conclusion.** Il faut au moins $n=\boxed{500}$, donc la réponse est « 500 ».`,
+    r`**Étape 1 — Écrire le second membre.**
+La condition universelle est $n\ge\dfrac{1}{4\alpha\delta^2}$. Ici $\delta=0{,}1$ et $\alpha=a$.
+**Étape 2 — Simplifier.**
+$\delta^2=0{,}01$, donc $4\alpha\delta^2=4\times a\times0{,}01=0{,}04a$, et $\dfrac{1}{4\alpha\delta^2}=\dfrac{1}{0{,}04a}=\dfrac{25}{a}$.
+**Étape 3 — Contrôler.**
+Pour $a=0{,}05$, on obtient $\frac{25}{0{,}05}=500$, ce qui correspond au cas $\alpha=0{,}05$ et $\delta=0{,}1$. Pour $a=0{,}01$, le seuil monte à $2\,500$, ce qui est cohérent : un risque plus faible exige davantage d'observations.
+
+> **Conclusion.** On obtient $n\ge\boxed{\dfrac{25}{a}}$, soit [code]25/a[/code].`,
+    r`**Étape 1 — Rappeler la variance d'une variable de Bernoulli.**
+Pour une variable de Bernoulli de paramètre $p$, la variance est $\sigma^2=p(1-p)$.
+**Étape 2 — Majorer p(1-p).**
+La fonction $p\mapsto p(1-p)$ est un trinôme du second degré, maximal en $p=\frac{1}{2}$ où il vaut $\frac{1}{4}$. Donc $p(1-p)\le\frac{1}{4}$ pour tout $p\in[0\,;\,1]$, avec égalité en $p=\frac{1}{2}$ : proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A renverse l'inégalité et donne une égalité fausse en $p=0$ ; la proposition C est fausse sauf en $p=\frac{1}{2}$ ; la proposition D est arbitraire. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $p(1-p)\le\dfrac{1}{4}$ pour tout $p\in[0\,;\,1]$, avec égalité en $p=\frac{1}{2}$ ».`,
+    r`**Étape 1 — Calculer la variance d'une variable de Bernoulli.**
+Pour $p=0{,}4$, on a $\sigma^2=p(1-p)=0{,}4\times0{,}6=0{,}24$.
+**Étape 2 — Écrire la condition sur n.**
+Avec $\delta=0{,}05$ et $\alpha=0{,}05$ : $\dfrac{0{,}24}{n\times0{,}05^2}\le0{,}05$, c'est-à-dire $\dfrac{0{,}24}{0{,}0025n}\le0{,}05$.
+**Étape 3 — Résoudre et contrôler.**
+Comme $\frac{0{,}24}{0{,}0025}=96$, on obtient $\dfrac{96}{n}\le0{,}05$, soit $n\ge\dfrac{96}{0{,}05}=1\,920$. Pour $n=1\,920$, le majorant vaut $\frac{96}{1\,920}=0{,}05$, ce qui convient.
+
+> **Conclusion.** Il faut au moins $n=\boxed{1920}$ observations.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+L'inégalité de concentration donne $P(\lvert M_n-\mu\rvert\ge\delta)\le\frac{\sigma^2}{n\delta^2}$. Pour garantir que cette probabilité soit au plus $\alpha$, il suffit donc que $\frac{\sigma^2}{n\delta^2}\le\alpha$ : A est vraie. $n$ devant être un entier, le plus petit entier vérifiant cette inégalité convient : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour une proportion, $\sigma^2=p(1-p)\le\frac{1}{4}$, d'où $n\ge\frac{1}{4\alpha\delta^2}$ : C est vraie. Mais la condition est seulement suffisante : l'inégalité de Tchebychev peut être très grossière, donc D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire la condition universelle.**
+Pour une proportion inconnue, $n\ge\dfrac{1}{4\alpha\delta^2}$, avec $\alpha=0{,}05$ et $\delta=d$.
+**Étape 2 — Simplifier.**
+$4\alpha\delta^2=4\times0{,}05\times d^2=0{,}2d^2$, donc $\dfrac{1}{4\alpha\delta^2}=\dfrac{1}{0{,}2d^2}=\dfrac{5}{d^2}$.
+**Étape 3 — Contrôler.**
+Pour $d=0{,}1$, on obtient $\frac{5}{0{,}01}=500$ ; pour $d=0{,}2$, on obtient $\frac{5}{0{,}04}=125$. Diviser la précision par $2$ multiplie bien le seuil par $4$, ce qui est cohérent avec la présence de $\delta^2$.
+
+> **Conclusion.** On obtient $n\ge\boxed{\dfrac{5}{d^2}}$, soit [code]5/d^2[/code].`,
+    r`**Étape 1 — Écrire la condition sur n.**
+Pour le dé équilibré, $\sigma^2=\frac{35}{12}$. Avec $\delta=0{,}5$ et $\alpha=0{,}01$, il suffit que $\dfrac{35/12}{n\times0{,}5^2}\le0{,}01$.
+**Étape 2 — Résoudre l'inéquation.**
+Comme $0{,}5^2=0{,}25$ et $0{,}01\times0{,}25=0{,}0025$, on obtient $n\ge\dfrac{35/12}{0{,}0025}=\dfrac{35}{12}\times400=\dfrac{14\,000}{12}\approx1\,166{,}7$.
+**Étape 3 — Prendre le plus petit entier et écarter les distracteurs.**
+Le plus petit entier convenable est $1\,167$, proposition C. La proposition A est l'arrondi par défaut qui ne convient pas ($1-(0{,}5)^2$ mis à part, le majorant y dépasse $0{,}01$) ; la proposition B oublie un facteur $10$ ; la proposition D est arbitraire.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $1\,167$ ».`,
+    r`**Étape 1 — Appliquer la condition universelle.**
+Pour une proportion inconnue : $n\ge\dfrac{1}{4\alpha\delta^2}$ avec $\alpha=0{,}05$ et $\delta=0{,}02$.
+**Étape 2 — Calculer.**
+$\delta^2=0{,}0004$, donc $4\alpha\delta^2=4\times0{,}05\times0{,}0004=0{,}2\times0{,}0004=0{,}00008$.
+**Étape 3 — Conclure et contrôler.**
+$n\ge\dfrac{1}{0{,}00008}=12\,500$. Pour $n=12\,500$, le majorant universel vaut $\frac{1}{4\times12\,500\times0{,}0004}=\frac{1}{20}=0{,}05$. La garantie est valable pour toute proportion $p$, sans la connaître.
+
+> **Conclusion.** Il faut au moins $n=\boxed{12500}$ observations.`,
+    r`**Étape 1 — Écrire la condition sur n.**
+Ici $\sigma^2=12$, $\delta=0{,}5$ et $\alpha=0{,}02$. Il suffit que $\dfrac{12}{n\times0{,}5^2}\le0{,}02$.
+**Étape 2 — Résoudre.**
+Comme $0{,}5^2=0{,}25$, on a $\dfrac{12}{0{,}25n}=\dfrac{48}{n}\le0{,}02$, donc $n\ge\dfrac{48}{0{,}02}=2\,400$.
+**Étape 3 — Contrôler.**
+Pour $n=2\,400$, le majorant vaut $\frac{48}{2\,400}=0{,}02$. Pour $n=2\,399$, il vaut $\frac{48}{2\,399}\approx0{,}02001>0{,}02$ : le seuil est bien $2\,400$.
+
+> **Conclusion.** Il faut au moins $n=\boxed{2400}$, donc la réponse est « 2400 ».`,
+    r`**Étape 1 — Vérifier la première proposition.**
+$M_n=\frac{1}{n}(X_1+\cdots+X_n)$, donc $V(M_n)=\frac{1}{n^2}\times n\sigma^2=\frac{\sigma^2}{n}$ (sous indépendance) : A est vraie.
+**Étape 2 — Vérifier les deux suivantes.**
+$V(X+Y)=V(X)+V(Y)$ n'est vrai que si $X$ et $Y$ sont indépendantes : sans indépendance, $V(M_n)$ n'est pas $\frac{\sigma^2}{n}$, donc B est vraie. Une majoration de probabilité ne dit rien sur le fait que la variable soit constante : C est vraie.
+**Étape 3 — Vérifier la dernière.**
+Le majorant contient $\delta^2$ : diviser $\delta$ par $2$ divise le majorant par $4$, et il faut donc multiplier $n$ par $4$ pour conserver la même garantie, pas par $2$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Retrouver la condition de concentration.**
+Pour $p=0{,}5$, $\sigma^2=p(1-p)=0{,}25$. La condition $n\ge\frac{\sigma^2}{\alpha\delta^2}$ donne $n\ge\frac{0{,}25}{0{,}05\times0{,}01}=\frac{0{,}25}{0{,}0005}=500$.
+**Étape 2 — Distinguer suffisant et nécessaire.**
+Cette condition garantit la conclusion, elle est donc suffisante. Mais l'inégalité de concentration provient de Tchebychev, qui majore très grossièrement la probabilité réelle : le calcul exact par la loi binomiale montre que la probabilité $P(\lvert F_n-0{,}5\rvert\ge0{,}1)$ est déjà inférieure à $0{,}05$ pour des valeurs de $n$ nettement plus petites que $500$. La condition n'est donc pas nécessaire : proposition D.
+**Étape 3 — Écarter les distracteurs.**
+Les propositions A, B et C sont fausses : la condition n'est ni nécessaire ni suffisante au sens de l'équivalence, et l'inégalité de concentration est valable pour tout $n\ge1$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Elle est suffisante mais pas nécessaire : la loi binomiale exacte donne un seuil bien plus petit ».`,
+    r`**Étape 1 — Écrire la condition sur n.**
+Pour le dé équilibré, $\sigma^2=\frac{35}{12}$. Avec $\delta=0{,}25$ et $\alpha=0{,}01$, il suffit que $\dfrac{35/12}{n\times0{,}25^2}\le0{,}01$.
+**Étape 2 — Résoudre l'inéquation.**
+$0{,}25^2=0{,}0625$ et $0{,}01\times0{,}0625=0{,}000625$, donc $n\ge\dfrac{35/12}{0{,}000625}=\dfrac{35}{12}\times1\,600=\dfrac{56\,000}{12}\approx4\,666{,}7$.
+**Étape 3 — Prendre le plus petit entier et contrôler.**
+Le plus petit entier convenable est $n=4\,667$. Pour $n=4\,667$, le majorant vaut environ $0{,}009\,999<0{,}01$, tandis que pour $n=4\,666$ il vaut environ $0{,}010\,002>0{,}01$.
+
+> **Conclusion.** Il faut au moins $n=\boxed{4667}$ lancers.`,
+    r`**Étape 1 — Écrire le seuil.**
+Le seuil est $\dfrac{\sigma^2}{\alpha\delta^2}$ avec $\sigma^2=3$, $\alpha=a$ et $\delta=0{,}5$.
+**Étape 2 — Simplifier.**
+$\delta^2=0{,}25$, donc $\alpha\delta^2=0{,}25a$ et $\dfrac{3}{0{,}25a}=\dfrac{12}{a}$.
+**Étape 3 — Contrôler.**
+Pour $a=0{,}05$, on obtient $\frac{12}{0{,}05}=240$, ce qui correspond à $\frac{3}{0{,}05\times0{,}25}=\frac{3}{0{,}0125}=240$. Pour $a=0{,}01$, le seuil vaut $1\,200$ : diminuer le risque augmente la taille nécessaire.
+
+> **Conclusion.** On obtient $n\ge\boxed{\dfrac{12}{a}}$, soit [code]12/a[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Le trinôme $p(1-p)$ atteint son maximum $\frac{1}{4}$ en $p=\frac{1}{2}$ : A est vraie. Si $p=\frac{1}{2}$, alors $\sigma^2=p(1-p)=\frac{1}{4}$ et la condition $n\ge\frac{1}{4\alpha\delta^2}$ est exactement $n\ge\frac{\sigma^2}{\alpha\delta^2}$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Si $n\ge\frac{\sigma^2}{\alpha\delta^2}$, alors $\frac{\sigma^2}{n\delta^2}\le\alpha$ et l'inégalité de concentration donne $P(\lvert M_n-\mu\rvert\ge\delta)\le\alpha$ : C est vraie. En revanche, atteindre l'égalité des majorants ne signifie pas que la probabilité exacte vaut $\alpha$ : elle est seulement majorée par $\alpha$, et généralement strictement inférieure. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire la condition universelle.**
+Pour une proportion inconnue : $n\ge\dfrac{1}{4\alpha\delta^2}$ avec $\alpha=0{,}05$ et $\delta=0{,}01$.
+**Étape 2 — Calculer.**
+$\delta^2=0{,}0001$, donc $4\alpha\delta^2=4\times0{,}05\times0{,}0001=0{,}2\times0{,}0001=0{,}00002$.
+**Étape 3 — Conclure et contrôler.**
+$n\ge\dfrac{1}{0{,}00002}=50\,000$. Pour $n=50\,000$, le majorant universel vaut $\frac{1}{4\times50\,000\times0{,}0001}=\frac{1}{20}=0{,}05$. Obtenir une précision de $0{,}01$ sur une proportion inconnue exige donc au moins $50\,000$ observations avec cette méthode.
+
+> **Conclusion.** Il faut au moins $n=\boxed{50000}$ observations.`,
+    r`**Étape 1 — Écrire la condition sur n.**
+Pour le dé équilibré, $\sigma^2=\frac{35}{12}$. Avec $\delta=0{,}2$ et $\alpha=0{,}05$, il suffit que $\dfrac{35/12}{n\times0{,}2^2}\le0{,}05$.
+**Étape 2 — Résoudre l'inéquation.**
+$0{,}2^2=0{,}04$ et $0{,}05\times0{,}04=0{,}002$, donc $n\ge\dfrac{35/12}{0{,}002}=\dfrac{35}{12}\times500=\dfrac{17\,500}{12}\approx1\,458{,}3$.
+**Étape 3 — Prendre le plus petit entier et écarter les distracteurs.**
+Le plus petit entier convenable est $1\,459$, proposition B. La proposition A est l'arrondi par défaut qui ne garantit pas la majoration ; la proposition C double le seuil ; la proposition D correspond à $\delta=0{,}5$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1\,459$ ».`,
+    r`**Étape 1 — Rappeler l'origine de la condition.**
+L'inégalité de concentration est un cas particulier de l'inégalité de Bienaymé-Tchebychev : $P(\lvert M_n-\mu\rvert\ge\delta)\le\frac{V(M_n)}{\delta^2}=\frac{\sigma^2}{n\delta^2}$.
+**Étape 2 — Expliquer la grossièreté de la majoration.**
+Cette inégalité est valable pour toute loi de variance $\sigma^2$ et ne tient compte que de la variance : elle majore donc très largement la probabilité réelle dans la plupart des cas. Pour $p=0{,}5$ et $\delta=0{,}1$, la probabilité exacte calculée par la loi binomiale est déjà inférieure à $0{,}05$ pour des valeurs de $n$ bien plus petites que $500$. La condition de concentration est donc suffisante mais pas nécessaire : proposition A.
+**Étape 3 — Écarter les distracteurs.**
+L'inégalité de concentration est vraie pour tout $n\ge1$ (B fausse), la loi binomiale s'applique parfaitement à une fréquence (C fausse) et la condition universelle n'est pas nécessaire (D fausse).
+
+> **Conclusion.** La bonne réponse est la proposition A : « Parce que l'inégalité de Tchebychev majore grossièrement la probabilité réelle, si bien que le seuil exact est plus petit ».`,
+    r`**Étape 1 — Écrire le second membre.**
+La condition universelle est $n\ge\dfrac{1}{4\alpha\delta^2}$. Ici $\delta=0{,}05$ et $\alpha=a$.
+**Étape 2 — Simplifier.**
+$\delta^2=0{,}0025$, donc $4\alpha\delta^2=4\times a\times0{,}0025=0{,}01a$, et $\dfrac{1}{4\alpha\delta^2}=\dfrac{1}{0{,}01a}=\dfrac{100}{a}$.
+**Étape 3 — Contrôler.**
+Pour $a=0{,}05$, on obtient $\frac{100}{0{,}05}=2\,000$, ce qui correspond à $\frac{1}{4\times0{,}05\times0{,}0025}=\frac{1}{0{,}0005}=2\,000$. Pour $a=0{,}01$, le seuil passe à $10\,000$.
+
+> **Conclusion.** On obtient $n\ge\boxed{\dfrac{100}{a}}$, soit [code]100/a[/code].`,
   ],
   "tle-probabilites-p7-s0": [
     r`**Étape 1 — Exprimer $X_n$.** 
@@ -6027,6 +6809,474 @@ B : une probabilité doit toujours être comprise dans $[0\,;\,1]$, ce qui perme
 D : lorsque $n$ diminue, $\sqrt n$ diminue et $\frac{1}{\sqrt n}$ augmente : le rayon augmente et ne diminue pas. Fausse. Les affirmations vraies sont A, B et C.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Avant de calculer, il faut préciser l'univers et la loi de la variable. », la proposition B : « Après un calcul, il faut vérifier qu'une probabilité appartient à $[0\,;\,1]$. » et la proposition C : « La majoration $p(1-p)\le\frac14$ sert à majorer l'écart type d'une fréquence. ».`,
+  ],
+  "tle-concentration-marche-s0": [
+    r`**Étape 1 — Écrire la loi du pas.**
+$X_k$ prend la valeur $+1$ avec la probabilité $p$ et la valeur $-1$ avec la probabilité $q=1-p$.
+**Étape 2 — Calculer l'espérance.**
+$E(X_k)=1\times p+(-1)\times(1-p)=p-1+p=2p-1$. C'est la proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est l'opposé ; la proposition B est la variance d'une loi de Bernoulli, pas l'espérance d'un pas ; la proposition D est la variance $V(X_k)=4p(1-p)$. Seule C donne l'espérance.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2p-1$ ».`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour chaque pas, $V(X_k)=4p(1-p)$. Avec $p=0{,}7$, on a $V(X_k)=4\times0{,}7\times0{,}3=0{,}84$.
+**Étape 2 — Appliquer l'additivité des variances.**
+Les pas sont indépendants et de même loi, donc $V(S_{10})=10\times V(X_1)=10\times0{,}84=8{,}4$.
+**Étape 3 — Contrôler.**
+On retrouve $V(S_{10})=4np(1-p)=4\times10\times0{,}7\times0{,}3=8{,}4$. L'écart type vaut $\sigma(S_{10})=\sqrt{8{,}4}\approx2{,}90$, du même ordre que la taille de la dérive $|E(S_{10})|=|10\times0{,}4|=4$.
+
+> **Conclusion.** On obtient $V(S_{10})=\boxed{8{,}4}$.`,
+    r`**Étape 1 — Identifier la dérive d'un pas.**
+Pour $p=0{,}6$, l'espérance d'un pas vaut $E(X_k)=2p-1=1{,}2-1=0{,}2$.
+**Étape 2 — Appliquer la linéarité de l'espérance.**
+$S_{50}=X_1+\cdots+X_{50}$, donc $E(S_{50})=50\times0{,}2=10$.
+**Étape 3 — Contrôler.**
+Le mobile fait en moyenne $0{,}6\times50=30$ pas vers la droite et $0{,}4\times50=20$ pas vers la gauche, d'où une position moyenne $30-20=10$. On retrouve aussi $E(S_{50})=50(2p-1)=10$.
+
+> **Conclusion.** On obtient $E(S_{50})=\boxed{10}$, donc la réponse est « 10 ».`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=\frac{1}{4}$, on a $V(X_k)=4p(1-p)=4\times\frac{1}{4}\times\frac{3}{4}=\frac{3}{4}$.
+**Étape 2 — Somme des variances.**
+Les pas sont indépendants et de même loi, donc $V(S_n)=nV(X_1)=\dfrac{3n}{4}$.
+**Étape 3 — Contrôler.**
+Pour $n=4$, on obtient $V(S_4)=3$ ; pour $n=40$, $V(S_{40})=30$. On retrouve bien $V(S_n)=4np(1-p)=4n\times\frac{1}{4}\times\frac{3}{4}=\frac{3n}{4}$.
+
+> **Conclusion.** On obtient $V(S_n)=\boxed{\dfrac{3n}{4}}$, soit [code]3*n/4[/code].`,
+    r`**Étape 1 — Calculer E(X_k^2).**
+Comme $X_k\in\{-1\,;\,1\}$, on a $X_k^2=1$ toujours, donc $E(X_k^2)=1$.
+**Étape 2 — Utiliser la formule de Koenig.**
+$V(X_k)=E(X_k^2)-E(X_k)^2=1-(2p-1)^2$. En développant : $1-(4p^2-4p+1)=4p-4p^2=4p(1-p)$ : proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est la variance d'une variable de Bernoulli (sans le facteur $4$) ; la proposition C est le carré de l'espérance ; la proposition D oublie le facteur $2$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $4p(1-p)$ ».`,
+    r`**Étape 1 — Identifier la variance d'un pas.**
+Pour la marche symétrique, $p=\frac{1}{2}$ et $V(X_k)=4p(1-p)=4\times\frac{1}{2}\times\frac{1}{2}=1$.
+**Étape 2 — Calculer la variance et l'écart type de S_100.**
+$V(S_{100})=100\times1=100$, donc $\sigma(S_{100})=\sqrt{100}=10$.
+**Étape 3 — Contrôler.**
+Pour la marche symétrique, $V(S_n)=n$ et $\sigma(S_n)=\sqrt{n}$ : pour $n=100$, on obtient bien $\sigma(S_{100})=10$. L'écart type de la position croît comme $\sqrt{n}$.
+
+> **Conclusion.** On obtient $\sigma(S_{100})=\boxed{10}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Chaque pas vaut $+1$ ou $-1$, donc $S_n$ est une somme de $n$ nombres impairs : $S_n$ a la même parité que $n$, A est vraie. Si $N_n$ est le nombre de pas $+1$, alors il y a $n-N_n$ pas $-1$, donc $S_n=N_n-(n-N_n)=2N_n-n$ avec $N_n\sim\mathcal B(n\,;\,p)$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Comme $N_n\in[0\,;\,n]$, on obtient $S_n=2N_n-n\in[-n\,;\,n]$ : C est vraie. En revanche, $S_n$ ne suit pas une loi binomiale (elle prend des valeurs négatives et n'est pas un nombre de succès) : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=\frac{1}{2}$ : $V(X_k)=4p(1-p)=4\times\frac{1}{2}\times\frac{1}{2}=1$.
+**Étape 2 — Calculer la variance de S_n.**
+Les pas sont indépendants, donc $V(S_n)=nV(X_1)=n$.
+**Étape 3 — Prendre la racine carrée.**
+$\sigma(S_n)=\sqrt{V(S_n)}=\sqrt{n}$. Pour $n=100$, on retrouve $\sigma(S_{100})=10$ ; pour $n=400$, $\sigma(S_{400})=20$.
+
+> **Conclusion.** On obtient $\sigma(S_n)=\boxed{\sqrt{n}}$, soit [code]sqrt(n)[/code].`,
+    r`**Étape 1 — Traduire l'événement.**
+Pour revenir à l'origine après $4$ étapes, il faut exactement $2$ pas $+1$ et $2$ pas $-1$ : $N_4=2$, où $N_4\sim\mathcal B\left(4\,;\,\frac{1}{2}\right)$.
+**Étape 2 — Calculer la probabilité.**
+$P(S_4=0)=P(N_4=2)=\binom{4}{2}\left(\frac{1}{2}\right)^2\left(\frac{1}{2}\right)^2=\dfrac{6}{16}=\dfrac{3}{8}$ : proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est la probabilité d'une seule trajectoire ($2^{-4}$) ; la proposition B est $P(N_4\le2)$ ; la proposition C est $P(N_2=1)$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{3}{8}$ ».`,
+    r`**Étape 1 — Traduire l'événement.**
+Pour $S_6=0$, il faut $3$ pas $+1$ et $3$ pas $-1$, donc $N_6=3$ avec $N_6\sim\mathcal B\left(6\,;\,\frac{1}{2}\right)$.
+**Étape 2 — Calculer.**
+$P(S_6=0)=\binom{6}{3}\left(\frac{1}{2}\right)^6=\dfrac{20}{64}=\dfrac{5}{16}=0{,}3125$.
+**Étape 3 — Contrôler.**
+On retrouve la formule $P(S_{2m}=0)=\binom{2m}{m}2^{-2m}$ avec $m=3$ : $\binom{6}{3}2^{-6}=\frac{20}{64}=0{,}3125$.
+
+> **Conclusion.** On obtient $P(S_6=0)=\boxed{0{,}3125}$.`,
+    r`**Étape 1 — Traduire l'événement.**
+Pour $S_4=0$, il faut $2$ pas $+1$ et $2$ pas $-1$, donc $N_4=2$ avec $N_4\sim\mathcal B(4\,;\,0{,}6)$.
+**Étape 2 — Calculer.**
+$P(S_4=0)=\binom{4}{2}(0{,}6)^2(0{,}4)^2=6\times0{,}36\times0{,}16=6\times0{,}0576=0{,}3456$.
+**Étape 3 — Contrôler.**
+On retrouve la formule $P(S_{2m}=0)=\binom{2m}{m}(pq)^m$ avec $m=2$ et $pq=0{,}24$ : $\binom{4}{2}(0{,}24)^2=6\times0{,}0576=0{,}3456$. Cette probabilité est différente du cas symétrique $\frac{3}{8}=0{,}375$.
+
+> **Conclusion.** On obtient $P(S_4=0)=\boxed{0{,}3456}$, donc la réponse est « 0.3456 ».`,
+    r`**Étape 1 — Vérifier les formules A et B.**
+Pour la marche symétrique, $S_{2m}=0$ équivaut à $N_{2m}=m$ avec $N_{2m}\sim\mathcal B\left(2m\,;\,\frac{1}{2}\right)$, donc $P(S_{2m}=0)=\binom{2m}{m}2^{-2m}$ : A est vraie. Pour $p$ quelconque, $P(S_{2m}=0)=\binom{2m}{m}p^m q^m=\binom{2m}{m}(pq)^m$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+$S_{2m+1}$ est impair (même parité que $2m+1$), donc ne peut pas valoir $0$ : C est vraie. En revanche, $P(S_{2m}=0)$ décroît vers $0$ (environ $0{,}246$ pour $m=5$, $0{,}0796$ pour $m=50$), et ne tend pas vers $1$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer l'espérance.**
+Pour $p=0{,}6$, $E(X_k)=2p-1=0{,}2$, donc $E(S_{40})=40\times0{,}2=8$.
+**Étape 2 — Calculer la variance.**
+$V(X_k)=4p(1-p)=4\times0{,}6\times0{,}4=0{,}96$, donc $V(S_{40})=40\times0{,}96=38{,}4$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B utilise $V(M_{40})=\frac{0{,}96}{40}=0{,}024$ ou une confusion avec $np(1-p)$ ; la proposition C double l'espérance ; la proposition D divise l'espérance par $2$. Seule A convient : $E(S_{40})=8$ et $V(S_{40})=38{,}4$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $E(S_{40})=8$ et $V(S_{40})=38{,}4$ ».`,
+    r`**Étape 1 — Traduire l'événement.**
+$S_{10}=0$ équivaut à $N_{10}=5$ où $N_{10}\sim\mathcal B(10\,;\,0{,}6)$.
+**Étape 2 — Appliquer la formule.**
+$P(S_{10}=0)=\binom{10}{5}(0{,}6)^5(0{,}4)^5=\binom{10}{5}(0{,}24)^5$.
+**Étape 3 — Calculer et arrondir.**
+$\binom{10}{5}=252$ et $(0{,}24)^5\approx0{,}0007963$, donc $P(S_{10}=0)\approx252\times0{,}0007963\approx0{,}200\,658$, soit $0{,}2007$ à $10^{-4}$ près.
+
+> **Conclusion.** On obtient $P(S_{10}=0)\approx\boxed{0{,}2007}$.`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=\frac{1}{3}$, $V(X_k)=4p(1-p)=4\times\frac{1}{3}\times\frac{2}{3}=\frac{8}{9}$.
+**Étape 2 — Somme des variances.**
+Les pas sont indépendants et de même loi, donc $V(S_n)=nV(X_1)=\dfrac{8n}{9}$.
+**Étape 3 — Contrôler.**
+Pour $n=9$, $V(S_9)=\frac{72}{9}=8$ ; pour $n=45$, $V(S_{45})=40$. La variance de la position croît linéairement avec $n$, contrairement à celle de la moyenne $M_n=S_n/n$ qui décroît en $\frac{1}{n}$.
+
+> **Conclusion.** On obtient $V(S_n)=\boxed{\dfrac{8n}{9}}$, soit [code]8*n/9[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour la marche symétrique, $E(X_k)=2p-1=0$, donc $E(S_n)=n\times0=0$ : A est vraie. De même $V(X_k)=4\times\frac{1}{2}\times\frac{1}{2}=1$, donc $V(S_n)=n\times1=n$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+$\sigma(S_n)=\sqrt{V(S_n)}=\sqrt{n}$, qui augmente avec $n$ : C est vraie. En revanche, $S_n$ prend des valeurs entre $-n$ et $n$ et son écart type $\sqrt{n}$ grandit, donc $S_n$ ne reste pas bornée : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire l'écart type.**
+Pour la marche symétrique, $\sigma(S_n)=\sqrt{n}$.
+**Étape 2 — Résoudre l'inéquation.**
+On veut $\sqrt{n}\ge50$. Les deux membres étant positifs, cela équivaut à $n\ge50^2=2\,500$.
+**Étape 3 — Contrôler.**
+Pour $n=2\,500$, $\sigma(S_{2500})=\sqrt{2\,500}=50$ ; pour $n=2\,499$, $\sigma(S_{2499})\approx49{,}99<50$. Le plus petit entier convenable est donc bien $2\,500$. Notons que $V(S_{2500})=2\,500$.
+
+> **Conclusion.** Il faut au moins $n=\boxed{2500}$ étapes.`,
+    r`**Étape 1 — Appliquer la formule du retour à l'origine.**
+Pour la marche symétrique, $P(S_{2m}=0)=\binom{2m}{m}2^{-2m}$. Avec $2m=20$, on a $m=10$.
+**Étape 2 — Calculer.**
+$\binom{20}{10}=184\,756$ et $2^{20}=1\,048\,576$, donc $P(S_{20}=0)=\dfrac{184\,756}{1\,048\,576}\approx0{,}176\,20$, soit $0{,}176$ à $10^{-3}$ près : proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $P(S_{10}=0)=\frac{63}{256}\approx0{,}246$ ; la proposition C est $2^{-3}$ ; la proposition D est le double du bon résultat. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0{,}176$ ».`,
+    r`**Étape 1 — Calculer l'espérance.**
+Pour $p=\frac{1}{4}$, $E(X_k)=2p-1=\frac{1}{2}-1=-\frac{1}{2}$, donc $E(S_n)=n\times\left(-\frac{1}{2}\right)=-\dfrac{n}{2}$.
+**Étape 2 — Calculer la variance et l'écart type.**
+$V(X_k)=4p(1-p)=4\times\frac{1}{4}\times\frac{3}{4}=\frac{3}{4}$, donc $V(S_n)=\dfrac{3n}{4}$ et $\sigma(S_n)=\sqrt{\dfrac{3n}{4}}=\dfrac{\sqrt{3n}}{2}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie le facteur $4$ dans la variance d'un pas ; la proposition B donne une dérive positive ; la proposition D confond variance et écart type. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $E(S_n)=-\dfrac{n}{2}$ et $V(S_n)=\dfrac{3n}{4}$ ».`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=\frac{1}{4}$, $V(X_k)=4p(1-p)=4\times\frac{1}{4}\times\frac{3}{4}=\frac{3}{4}$.
+**Étape 2 — Calculer la variance puis l'écart type de S_n.**
+$V(S_n)=n\times\frac{3}{4}=\frac{3n}{4}$, donc $\sigma(S_n)=\sqrt{\dfrac{3n}{4}}=\dfrac{\sqrt{3n}}{2}$.
+**Étape 3 — Contrôler.**
+Pour $n=12$, $\sigma(S_{12})=\frac{\sqrt{36}}{2}=\frac{6}{2}=3$, et $V(S_{12})=\frac{36}{4}=9$, dont la racine carrée est bien $3$. Pour $n=3$, $\sigma(S_3)=\frac{3}{2}=1{,}5$.
+
+> **Conclusion.** On obtient $\sigma(S_n)=\boxed{\dfrac{\sqrt{3n}}{2}}$, soit [code]sqrt(3*n)/2[/code].`,
+  ],
+  "tle-concentration-marche-s1": [
+    r`**Étape 1 — Écrire l'espérance de S_n.**
+Chaque pas a pour espérance $E(X_k)=2p-1$, donc par linéarité $E(S_n)=n(2p-1)$.
+**Étape 2 — Diviser par n.**
+Comme $M_n=\dfrac{S_n}{n}$, on a $E(M_n)=\dfrac{1}{n}E(S_n)=\dfrac{1}{n}\times n(2p-1)=2p-1$ : proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est $E(S_n)$ et non $E(M_n)$ ; la proposition C est $p$ ; la proposition D est la moitié de la variance d'un pas. Seule A donne la vitesse moyenne.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2p-1$ ».`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=0{,}6$, $V(X_k)=4p(1-p)=4\times0{,}6\times0{,}4=0{,}96$.
+**Étape 2 — Appliquer la formule de V(M_n).**
+$V(M_n)=\dfrac{V(X_1)}{n}$, donc $V(M_{400})=\dfrac{0{,}96}{400}=0{,}0024$.
+**Étape 3 — Contrôler.**
+On retrouve $\frac{4p(1-p)}{n}=\frac{0{,}96}{400}=0{,}0024$. L'écart type vaut $\sigma(M_{400})=\sqrt{0{,}0024}\approx0{,}049$, bien plus petit que l'écart type d'un pas $\sqrt{0{,}96}\approx0{,}98$ : la moyenne se concentre.
+
+> **Conclusion.** On obtient $V(M_{400})=\boxed{0{,}0024}$.`,
+    r`**Étape 1 — Calculer l'espérance d'un pas.**
+Pour $p=0{,}7$, $E(X_k)=2p-1=1{,}4-1=0{,}4$.
+**Étape 2 — Appliquer la formule de E(M_n).**
+$E(M_n)=2p-1=0{,}4$ pour toute taille $n$, donc en particulier $E(M_{100})=0{,}4$.
+**Étape 3 — Contrôler.**
+$E(S_{100})=100\times0{,}4=40$, et $\frac{40}{100}=0{,}4$. La vitesse moyenne attendue est bien la dérive $2p-1$.
+
+> **Conclusion.** On obtient $E(M_{100})=\boxed{0{,}4}$, donc la réponse est « 0.4 ».`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=\frac{1}{4}$, $V(X_k)=4p(1-p)=4\times\frac{1}{4}\times\frac{3}{4}=\frac{3}{4}$.
+**Étape 2 — Diviser par n.**
+$M_n=\frac{1}{n}\sum X_k$, donc $V(M_n)=\frac{1}{n^2}\times nV(X_1)=\dfrac{V(X_1)}{n}=\dfrac{3}{4n}$.
+**Étape 3 — Contrôler.**
+Pour $n=4$, $V(M_4)=\frac{3}{16}=0{,}1875$ ; pour $n=40$, $V(M_{40})=\frac{3}{160}=0{,}01875$. La variance de la vitesse moyenne diminue bien en $\frac{1}{n}$.
+
+> **Conclusion.** On obtient $V(M_n)=\boxed{\dfrac{3}{4n}}$, soit [code]3/(4*n)[/code].`,
+    r`**Étape 1 — Rappeler les paramètres de M_n.**
+$M_n$ est la moyenne de $n$ variables indépendantes et de même loi, d'espérance $2p-1$ et de variance $V(X_k)=4p(1-p)$. Donc $V(M_n)=\dfrac{4p(1-p)}{n}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_n-(2p-1)\rvert\ge\delta)\le\dfrac{V(M_n)}{\delta^2}=\dfrac{4p(1-p)}{n\delta^2}$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie le carré de $\delta$ ; la proposition C divise par $n^2$ au lieu de $n$ ; la proposition D oublie le facteur $4$ dans la variance d'un pas. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $P(\lvert M_n-(2p-1)\rvert\ge\delta)\le\dfrac{4p(1-p)}{n\delta^2}$ ».`,
+    r`**Étape 1 — Identifier les paramètres.**
+Pour $p=0{,}6$, $2p-1=0{,}2$ et $V(X_k)=4\times0{,}6\times0{,}4=0{,}96$. Ici $n=1\,000$ et $\delta=0{,}1$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}1)\le\dfrac{0{,}96}{1\,000\times0{,}1^2}=\dfrac{0{,}96}{1\,000\times0{,}01}=\dfrac{0{,}96}{10}=0{,}096$.
+**Étape 3 — Contrôler.**
+La variance de $M_{1\,000}$ vaut $\frac{0{,}96}{1\,000}=0{,}00096$, et $\frac{0{,}00096}{0{,}01}=0{,}096$. La majoration est bien comprise entre $0$ et $1$.
+
+> **Conclusion.** On obtient $P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}1)\le\boxed{0{,}096}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$S_n=\sum X_k$ avec des pas indépendants de variance $4p(1-p)$, donc $V(S_n)=n\times4p(1-p)$ : elle augmente linéairement avec $n$, A est vraie. $M_n=S_n/n$ a pour variance $\frac{4p(1-p)}{n}$ : elle diminue quand $n$ augmente, B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+$E(M_n)=\frac{1}{n}E(S_n)=2p-1$ : C est vraie. $E(S_n)=n(2p-1)$, qui n'est pas nul en général (seulement si $p=\frac{1}{2}$) : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=\frac{1}{2}$, $V(X_k)=4p(1-p)=4\times\frac{1}{2}\times\frac{1}{2}=1$.
+**Étape 2 — Diviser par n.**
+$V(M_n)=\dfrac{V(X_1)}{n}=\dfrac{1}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=100$, $V(M_{100})=0{,}01$ et $\sigma(M_{100})=0{,}1$ ; pour $n=1\,000$, $V(M_{1\,000})=0{,}001$. On retrouve $V(M_n)=\frac{V(S_n)}{n^2}=\frac{n}{n^2}=\frac{1}{n}$.
+
+> **Conclusion.** On obtient $V(M_n)=\boxed{\dfrac{1}{n}}$, soit [code]1/n[/code].`,
+    r`**Étape 1 — Passer à l'événement contraire.**
+Les événements $\lvert M_{1\,000}-0{,}2\rvert<0{,}1$ et $\lvert M_{1\,000}-0{,}2\rvert\ge0{,}1$ sont contraires, donc $P(\lvert M_{1\,000}-0{,}2\rvert<0{,}1)=1-P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}1)$.
+**Étape 2 — Utiliser la majoration.**
+Comme $P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}1)\le0{,}096$, on obtient $P(\lvert M_{1\,000}-0{,}2\rvert<0{,}1)\ge1-0{,}096=0{,}904$, proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est le majorant lui-même ; la proposition B est arbitraire ; la proposition C est le double de $0{,}24$. Seule D donne la probabilité garantie.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0{,}904$ ».`,
+    r`**Étape 1 — Identifier les paramètres.**
+Pour $p=\frac{1}{2}$, $2p-1=0$ et $V(X_k)=4\times\frac{1}{2}\times\frac{1}{2}=1$. Ici $n=1\,000$ et $\delta=0{,}1$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{1\,000}\rvert\ge0{,}1)\le\dfrac{1}{1\,000\times0{,}1^2}=\dfrac{1}{1\,000\times0{,}01}=\dfrac{1}{10}=0{,}1$.
+**Étape 3 — Contrôler.**
+On retrouve la majoration universelle $\frac{1}{n\delta^2}=\frac{1}{1\,000\times0{,}01}=0{,}1$. La vitesse moyenne s'écarte donc de $0$ d'au moins $0{,}1$ avec une probabilité majorée par $0{,}1$.
+
+> **Conclusion.** On obtient $P(\lvert M_{1\,000}\rvert\ge0{,}1)\le\boxed{0{,}1}$.`,
+    r`**Étape 1 — Identifier les paramètres.**
+Pour $p=0{,}6$, $V(X_k)=4\times0{,}6\times0{,}4=0{,}96$. Ici $n=1\,000$ et $\delta=0{,}2$, donc $\delta^2=0{,}04$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}2)\le\dfrac{0{,}96}{1\,000\times0{,}04}=\dfrac{0{,}96}{40}=0{,}024$.
+**Étape 3 — Contrôler.**
+La variance de $M_{1\,000}$ vaut $0{,}00096$, et $\frac{0{,}00096}{0{,}04}=0{,}024$. La probabilité d'un écart d'au moins $0{,}2$ est donc majorée par $2{,}4\,\%$.
+
+> **Conclusion.** On obtient $P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}2)\le\boxed{0{,}024}$, donc la réponse est « 0.024 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+L'inégalité de concentration donne $P(\lvert M_n-(2p-1)\rvert\ge\delta)\le\frac{4p(1-p)}{n\delta^2}\to0$ pour $\delta$ fixé : $M_n$ se concentre autour de $2p-1$, A est vraie. Pour $p=\frac{1}{2}$, $E(S_n)=0$ mais $V(S_n)=n$ et $\sigma(S_n)=\sqrt{n}$ augmente avec $n$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour $p=\frac{1}{2}$, l'écart type $\sqrt{n}$ de $S_n$ grandit, donc $S_n$ ne reste pas petit : C est vraie. La concentration de $M_n$ est une affirmation en probabilité, pas une propriété de chaque trajectoire : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Exprimer M_n en fonction de N_n.**
+On a $S_{1\,000}=2N_{1\,000}-1\,000$, donc $M_{1\,000}=\dfrac{2N_{1\,000}}{1\,000}-1$.
+**Étape 2 — Traduire l'inégalité.**
+$\lvert M_{1\,000}-0{,}2\rvert<0{,}1$ équivaut à $\left\lvert\dfrac{2N_{1\,000}}{1\,000}-1{,}2\right\rvert<0{,}1$, soit $-0{,}1<\dfrac{2N_{1\,000}}{1\,000}-1{,}2<0{,}1$.
+**Étape 3 — Isoler N_1000.**
+On obtient $1{,}1<\dfrac{2N_{1\,000}}{1\,000}<1{,}3$, puis $1\,100<2N_{1\,000}<1\,300$, et enfin $550<N_{1\,000}<650$ : proposition C. Les autres encadrements correspondent à d'autres valeurs de $\delta$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $550<N_{1\,000}<650$ ».`,
+    r`**Étape 1 — Écrire la condition sur n.**
+Pour $p=0{,}6$, $V(X_k)=4\times0{,}6\times0{,}4=0{,}96$. On veut $\dfrac{0{,}96}{n\times0{,}1^2}\le0{,}05$, c'est-à-dire $\dfrac{0{,}96}{0{,}01n}\le0{,}05$.
+**Étape 2 — Résoudre l'inéquation.**
+Comme $\frac{0{,}96}{0{,}01}=96$, on obtient $\dfrac{96}{n}\le0{,}05$, soit $n\ge\dfrac{96}{0{,}05}=1\,920$.
+**Étape 3 — Contrôler.**
+Pour $n=1\,920$, le majorant vaut $\frac{96}{1\,920}=0{,}05$. Pour $n=1\,919$, il vaut $\frac{96}{1\,919}\approx0{,}05003>0{,}05$ : le plus petit entier convenable est bien $1\,920$.
+
+> **Conclusion.** Il faut au moins $n=\boxed{1920}$ étapes.`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=\frac{1}{3}$, $V(X_k)=4p(1-p)=4\times\frac{1}{3}\times\frac{2}{3}=\frac{8}{9}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P\left(\lvert M_n-\frac{1}{3}\rvert\ge\frac{1}{2}\right)\le\dfrac{8/9}{n\times(1/2)^2}=\dfrac{8/9}{n/4}=\dfrac{32}{9n}$.
+**Étape 3 — Contrôler.**
+Pour $n=32$, le majorant vaut $\frac{32}{9\times32}=\frac{1}{9}\approx0{,}111$ ; pour $n=320$, il vaut $\frac{1}{90}\approx0{,}0111$. La décroissance en $\frac{1}{n}$ est cohérente.
+
+> **Conclusion.** On obtient $P\left(\lvert M_n-\frac{1}{3}\rvert\ge\frac{1}{2}\right)\le\boxed{\dfrac{32}{9n}}$, soit [code]32/(9*n)[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Les pas sont indépendants et de même loi, donc $V(S_n)=nV(X_1)$ avec $V(X_1)=4p(1-p)>0$ : la variance de $S_n$ augmente avec $n$, A est vraie. Pour $M_n=S_n/n$, $V(M_n)=\frac{V(X_1)}{n}$ diminue quand $n$ augmente : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+$S_n=nM_n$, donc $\lvert M_n-(2p-1)\rvert\ge\delta$ équivaut à $\lvert S_n-n(2p-1)\rvert\ge n\delta$ : on peut appliquer la concentration à $S_n$ en remplaçant le seuil par $\delta/n$, C est vraie. Pour $p=\frac{1}{2}$, $E(S_n)=0$ mais $V(S_n)=n$ : l'écart type $\sqrt{n}$ grandit, donc la marche ne reste pas près de l'origine. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Identifier les paramètres.**
+Pour $p=0{,}25$, $2p-1=-0{,}5$ et $V(X_k)=4\times0{,}25\times0{,}75=0{,}75$. On veut $P(\lvert M_n+0{,}5\rvert\ge0{,}1)\le0{,}01$.
+**Étape 2 — Écrire la condition sur n.**
+L'inégalité de concentration garantit la majoration dès que $\dfrac{0{,}75}{n\times0{,}1^2}\le0{,}01$, soit $\dfrac{0{,}75}{0{,}01n}\le0{,}01$.
+**Étape 3 — Résoudre et contrôler.**
+On obtient $\dfrac{75}{n}\le0{,}01$, donc $n\ge\dfrac{75}{0{,}01}=7\,500$. Pour $n=7\,500$, le majorant vaut $\frac{75}{7\,500}=0{,}01$, ce qui convient exactement.
+
+> **Conclusion.** Il faut au moins $n=\boxed{7500}$ étapes.`,
+    r`**Étape 1 — Exprimer M_n en fonction de N_n.**
+On a $S_{1\,000}=2N_{1\,000}-1\,000$, donc $M_{1\,000}=\dfrac{2N_{1\,000}}{1\,000}-1$.
+**Étape 2 — Traduire l'inégalité.**
+$\lvert M_{1\,000}-0{,}2\rvert<0{,}2$ équivaut à $\left\lvert\dfrac{2N_{1\,000}}{1\,000}-1{,}2\right\rvert<0{,}2$, soit $1{,}0<\dfrac{2N_{1\,000}}{1\,000}<1{,}4$.
+**Étape 3 — Isoler N_1000 et écarter les distracteurs.**
+On obtient $1\,000<2N_{1\,000}<1\,400$, soit $500<N_{1\,000}<700$ : proposition A. La proposition B correspond à $\delta=0{,}1$ ; la proposition C est décalée vers la gauche ; la proposition D est décalée vers la droite. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $500<N_{1\,000}<700$ ».`,
+    r`**Étape 1 — Majorer la variance d'un pas.**
+Pour tout $p\in\,]0\,;\,1[$, $p(1-p)\le\frac{1}{4}$, donc $4p(1-p)\le1$. L'inégalité de concentration donne $P(\lvert M_n-(2p-1)\rvert\ge\delta)\le\dfrac{4p(1-p)}{n\delta^2}\le\dfrac{1}{n\delta^2}$.
+**Étape 2 — Imposer la condition suffisante.**
+Pour garantir la majoration par $\alpha=0{,}01$ avec $\delta=0{,}1$, il suffit que $\dfrac{1}{n\times0{,}1^2}\le0{,}01$, c'est-à-dire $\dfrac{100}{n}\le0{,}01$, soit $n\ge10\,000$ : proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A divise par $10$ de trop ; la proposition C correspond à $\delta=0{,}2$ ; la proposition D multiplie par $10$ de trop. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $n\ge10\,000$ ».`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=\frac{1}{5}$, $V(X_k)=4p(1-p)=4\times\frac{1}{5}\times\frac{4}{5}=\frac{16}{25}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$2p-1=\frac{2}{5}-1=-\frac{3}{5}$ et $\delta=\frac{1}{2}$, donc $P\left(\left\lvert M_n+\frac{3}{5}\right\rvert\ge\frac{1}{2}\right)\le\dfrac{16/25}{n\times(1/2)^2}=\dfrac{16/25}{n/4}=\dfrac{64}{25n}$.
+**Étape 3 — Contrôler.**
+Pour $n=64$, le majorant vaut $\frac{64}{25\times64}=\frac{1}{25}=0{,}04$ ; pour $n=640$, il vaut $0{,}004$. La majoration tend bien vers $0$ quand $n$ augmente.
+
+> **Conclusion.** On obtient $P\left(\left\lvert M_n+\frac{3}{5}\right\rvert\ge\frac{1}{2}\right)\le\boxed{\dfrac{64}{25n}}$, soit [code]64/(25*n)[/code].`,
+  ],
+  "tle-concentration-marche-s2": [
+    r`**Étape 1 — Appliquer l'inégalité de concentration.**
+Pour $M_n=\frac{S_n}{n}$, on a $E(M_n)=2p-1$ et $V(M_n)=\frac{4p(1-p)}{n}$, donc pour tout $\delta>0$ : $0\le P(\lvert M_n-(2p-1)\rvert\ge\delta)\le\frac{4p(1-p)}{n\delta^2}$.
+**Étape 2 — Passer à la limite.**
+Pour $\delta$ fixé, le majorant tend vers $0$ quand $n\to+\infty$. Par le théorème des gendarmes, $P(\lvert M_n-(2p-1)\rvert\ge\delta)\to0$ : c'est la loi faible des grands nombres, proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B confond vitesse moyenne et limite de probabilité ; la proposition C est absurde ; la proposition D est le contraire de la loi faible. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0$ ».`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=0{,}7$, $V(X_k)=4p(1-p)=4\times0{,}7\times0{,}3=0{,}84$. La dérive vaut $2p-1=0{,}4$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+Avec $n=500$ et $\delta=0{,}1$ : $P(\lvert M_{500}-0{,}4\rvert\ge0{,}1)\le\dfrac{0{,}84}{500\times0{,}1^2}=\dfrac{0{,}84}{500\times0{,}01}=\dfrac{0{,}84}{5}=0{,}168$.
+**Étape 3 — Contrôler.**
+La variance de $M_{500}$ vaut $\frac{0{,}84}{500}=0{,}00168$, et $\frac{0{,}00168}{0{,}01}=0{,}168$. La majoration est comprise entre $0$ et $1$.
+
+> **Conclusion.** On obtient $P(\lvert M_{500}-0{,}4\rvert\ge0{,}1)\le\boxed{0{,}168}$.`,
+    r`**Étape 1 — Utiliser la relation entre N_n et S_n.**
+On sait que $\dfrac{N_n}{n}=\dfrac{1}{2}+\dfrac{S_n}{2n}$. Ici $\dfrac{S_n}{n}=0{,}1$, donc $\dfrac{S_n}{2n}=\dfrac{0{,}1}{2}=0{,}05$.
+**Étape 2 — Calculer.**
+$\dfrac{N_n}{n}=\dfrac{1}{2}+0{,}05=0{,}55$.
+**Étape 3 — Contrôler.**
+Si $\frac{N_n}{n}=0{,}55$, alors $S_n=2N_n-n$ donne $\frac{S_n}{n}=2\times0{,}55-1=0{,}1$. La relation est cohérente : une proportion de $55\,\%$ de pas $+1$ correspond à une dérive observée de $0{,}1$ par étape.
+
+> **Conclusion.** On obtient $\dfrac{N_n}{n}=\boxed{0{,}55}$, donc la réponse est « 0.55 ».`,
+    r`**Étape 1 — Identifier les paramètres.**
+Pour $p=\frac{1}{2}$, $2p-1=0$ et $V(X_k)=4\times\frac{1}{2}\times\frac{1}{2}=1$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P\left(\lvert M_n\rvert\ge\frac{1}{2}\right)\le\dfrac{1}{n\times(1/2)^2}=\dfrac{1}{n/4}=\dfrac{4}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=4$, le majorant vaut $1$ ; pour $n=40$, $0{,}1$ ; pour $n=400$, $0{,}01$. Il tend bien vers $0$, ce qui illustre la concentration de $M_n$ autour de $0$ pour la marche symétrique.
+
+> **Conclusion.** On obtient $P\left(\lvert M_n\rvert\ge\frac{1}{2}\right)\le\boxed{\dfrac{4}{n}}$, soit [code]4/n[/code].`,
+    r`**Étape 1 — Relier N_n et S_n.**
+On a $S_n=2N_n-n$, donc $\dfrac{N_n}{n}=\dfrac{1}{2}+\dfrac{S_n}{2n}$ et $\dfrac{N_n}{n}-p=\dfrac{1}{2}\big(M_n-(2p-1)\big)$.
+**Étape 2 — Traduire la convergence en probabilité.**
+Pour tout $\delta>0$, $\left\lvert\frac{N_n}{n}-p\right\rvert\ge\delta$ équivaut à $\lvert M_n-(2p-1)\rvert\ge2\delta$, dont la probabilité tend vers $0$ par la loi faible des grands nombres. C'est la proposition A.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B est fausse : $N_n/n$ est aléatoire et fluctue autour de $p$. La proposition C confond convergence en probabilité et convergence de chaque trajectoire. La proposition D ne parle pas de la fréquence. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Pour tout $\delta>0$, $P\left(\left\lvert\frac{N_n}{n}-p\right\rvert\ge\delta\right)$ tend vers $0$ quand $n\to+\infty$ ».`,
+    r`**Étape 1 — Identifier les paramètres.**
+Pour $p=0{,}6$, $V(X_k)=4\times0{,}6\times0{,}4=0{,}96$, et $2p-1=0{,}2$. Ici $n=1\,000$ et $\delta=0{,}05$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}05)\le\dfrac{0{,}96}{1\,000\times0{,}05^2}=\dfrac{0{,}96}{1\,000\times0{,}0025}=\dfrac{0{,}96}{2{,}5}=0{,}384$.
+**Étape 3 — Contrôler.**
+La variance de $M_{1\,000}$ vaut $0{,}00096$, et $\frac{0{,}00096}{0{,}0025}=0{,}384$. Diviser $\delta$ par $2$ par rapport à $\delta=0{,}1$ multiplie bien le majorant par $4$ : $4\times0{,}096=0{,}384$.
+
+> **Conclusion.** On obtient $P(\lvert M_{1\,000}-0{,}2\rvert\ge0{,}05)\le\boxed{0{,}384}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+La convergence $M_n\to2p-1$ vient de l'inégalité de concentration : elle affirme que la probabilité d'un écart d'au moins $\delta$ tend vers $0$. C'est une affirmation sur des probabilités, pas sur chaque trajectoire : A est vraie. Elle ne dit rien sur $S_n=nM_n$, qui peut s'éloigner de $0$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Comme $N_n/n=\frac{1}{2}+\frac{S_n}{2n}$, la fréquence des pas $+1$ converge en probabilité vers $p$, donc la proportion de pas dans chaque direction se stabilise : C est vraie. Pour la marche symétrique, $S_n$ a un écart type $\sqrt{n}$ qui grandit : la marche ne reste pas près de l'origine, D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=\frac{1}{4}$, $V(X_k)=4\times\frac{1}{4}\times\frac{3}{4}=\frac{3}{4}$. La dérive vaut $2p-1=-\frac{1}{2}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P\left(\left\lvert M_n+\frac{1}{2}\right\rvert\ge\frac{1}{2}\right)\le\dfrac{3/4}{n\times(1/2)^2}=\dfrac{3/4}{n/4}=\dfrac{3}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=3$, le majorant vaut $1$ ; pour $n=30$, $0{,}1$ ; pour $n=300$, $0{,}01$. La concentration de la vitesse moyenne autour de $-\frac{1}{2}$ est bien illustrée.
+
+> **Conclusion.** On obtient $P\left(\left\lvert M_n+\frac{1}{2}\right\rvert\ge\frac{1}{2}\right)\le\boxed{\dfrac{3}{n}}$, soit [code]3/n[/code].`,
+    r`**Étape 1 — Exprimer S_n/n en fonction de N_n/n.**
+De $\dfrac{N_n}{n}=\dfrac{1}{2}+\dfrac{S_n}{2n}$, on tire $\dfrac{S_n}{2n}=\dfrac{N_n}{n}-\dfrac{1}{2}$, donc $\dfrac{S_n}{n}=2\left(\dfrac{N_n}{n}-\dfrac{1}{2}\right)$.
+**Étape 2 — Calculer.**
+Avec $\dfrac{N_n}{n}=0{,}58$ : $\dfrac{S_n}{n}=2\times(0{,}58-0{,}5)=2\times0{,}08=0{,}16$, proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $\frac{N_n}{n}-\frac{1}{2}$ ; la proposition B est le double du bon résultat ; la proposition D est la fréquence elle-même. Seule C donne la vitesse moyenne.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $0{,}16$ ».`,
+    r`**Étape 1 — Exprimer l'événement sur M_n.**
+Comme $S_{1\,000}=1\,000\,M_{1\,000}$ et $400=1\,000\times0{,}4$, l'événement $\lvert S_{1\,000}-400\rvert\ge100$ équivaut à $\lvert M_{1\,000}-0{,}4\rvert\ge0{,}1$.
+**Étape 2 — Appliquer l'inégalité de concentration à M_n.**
+Pour $p=0{,}7$, $V(X_k)=4\times0{,}7\times0{,}3=0{,}84$. Donc $P(\lvert S_{1\,000}-400\rvert\ge100)\le\dfrac{0{,}84}{1\,000\times0{,}1^2}=0{,}084$.
+**Étape 3 — Contrôler par un calcul direct.**
+$V(S_{1\,000})=1\,000\times0{,}84=840$ et $840/100^2=0{,}084$ : on retrouve le même majorant, ce qui confirme qu'il faut diviser le seuil par $n$ quand on passe de $S_n$ à $M_n$.
+
+> **Conclusion.** On obtient $P(\lvert S_{1\,000}-400\rvert\ge100)\le\boxed{0{,}084}$.`,
+    r`**Étape 1 — Identifier les paramètres.**
+Pour $p=0{,}7$, $V(X_k)=4\times0{,}7\times0{,}3=0{,}84$. Ici $n=500$ et $\delta=0{,}2$, donc $\delta^2=0{,}04$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P(\lvert M_{500}-0{,}4\rvert\ge0{,}2)\le\dfrac{0{,}84}{500\times0{,}04}=\dfrac{0{,}84}{20}=0{,}042$.
+**Étape 3 — Contrôler.**
+La variance de $M_{500}$ vaut $\frac{0{,}84}{500}=0{,}00168$, et $\frac{0{,}00168}{0{,}04}=0{,}042$. Doubler $\delta$ par rapport à $\delta=0{,}1$ divise le majorant par $4$ : $0{,}168/4=0{,}042$.
+
+> **Conclusion.** On obtient $P(\lvert M_{500}-0{,}4\rvert\ge0{,}2)\le\boxed{0{,}042}$, donc la réponse est « 0.042 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Chaque pas $X_k$ vaut $+1$ avec la probabilité $p$ et $-1$ avec la probabilité $1-p$, donc $E(X_k)=2p-1$ et $V(X_k)=4p(1-p)$ : A est vraie. On écrit ensuite $S_n=\sum X_k$ et $M_n=S_n/n$, avec $E(M_n)=2p-1$ et $V(M_n)=\frac{4p(1-p)}{n}$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Pour majorer un écart de $M_n$, on applique la concentration $P(\lvert M_n-(2p-1)\rvert\ge\delta)\le\frac{4p(1-p)}{n\delta^2}$, avec $\delta$ en pas par étape : C est vraie. Pour $S_n$, on écrit $S_n=nM_n$ et $\lvert S_n-n(2p-1)\rvert\ge\varepsilon$ équivaut à $\lvert M_n-(2p-1)\rvert\ge\varepsilon/n$ : il faut donc diviser le seuil par $n$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Exprimer M_n en fonction de N_n.**
+On a $S_{1\,000}=2N_{1\,000}-1\,000$, donc $M_{1\,000}=\dfrac{2N_{1\,000}}{1\,000}-1$.
+**Étape 2 — Traduire l'inégalité.**
+$\lvert M_{1\,000}+0{,}4\rvert<0{,}1$ équivaut à $\left\lvert\dfrac{2N_{1\,000}}{1\,000}-1+0{,}4\right\rvert<0{,}1$, soit $\left\lvert\dfrac{2N_{1\,000}}{1\,000}-0{,}6\right\rvert<0{,}1$.
+**Étape 3 — Isoler N_1000 et écarter les distracteurs.**
+On obtient $0{,}5<\dfrac{2N_{1\,000}}{1\,000}<0{,}7$, puis $500<2N_{1\,000}<700$, et enfin $250<N_{1\,000}<350$ : proposition D. Les autres encadrements sont décalés ou de mauvaise largeur. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $250<N_{1\,000}<350$ ».`,
+    r`**Étape 1 — Écrire la condition sur n.**
+Pour $p=0{,}75$, $V(X_k)=4\times0{,}75\times0{,}25=0{,}75$ et $2p-1=0{,}5$. On veut $\dfrac{0{,}75}{n\times0{,}1^2}\le0{,}05$, soit $\dfrac{0{,}75}{0{,}01n}\le0{,}05$.
+**Étape 2 — Résoudre l'inéquation.**
+Comme $\frac{0{,}75}{0{,}01}=75$, on obtient $\dfrac{75}{n}\le0{,}05$, donc $n\ge\dfrac{75}{0{,}05}=1\,500$.
+**Étape 3 — Contrôler.**
+Pour $n=1\,500$, le majorant vaut $\frac{75}{1\,500}=0{,}05$. Pour $n=1\,499$, il vaut $\frac{75}{1\,499}\approx0{,}05003>0{,}05$ : le plus petit entier convenable est bien $1\,500$.
+
+> **Conclusion.** Il faut au moins $n=\boxed{1500}$ étapes.`,
+    r`**Étape 1 — Calculer la variance d'un pas.**
+Pour $p=\frac{1}{6}$, $V(X_k)=4p(1-p)=4\times\frac{1}{6}\times\frac{5}{6}=\frac{20}{36}=\frac{5}{9}$. La dérive vaut $2p-1=\frac{1}{3}-1=-\frac{2}{3}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+$P\left(\left\lvert M_n+\frac{2}{3}\right\rvert\ge\frac{1}{3}\right)\le\dfrac{5/9}{n\times(1/3)^2}=\dfrac{5/9}{n/9}=\dfrac{5}{n}$.
+**Étape 3 — Contrôler.**
+Pour $n=5$, le majorant vaut $1$ ; pour $n=50$, $0{,}1$ ; pour $n=500$, $0{,}01$. La vitesse moyenne se concentre bien autour de $-\frac{2}{3}$.
+
+> **Conclusion.** On obtient $P\left(\left\lvert M_n+\frac{2}{3}\right\rvert\ge\frac{1}{3}\right)\le\boxed{\dfrac{5}{n}}$, soit [code]5/n[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$V(S_n)=nV(X_1)$ avec $V(X_1)=4p(1-p)>0$ : elle croît avec $n$. $V(M_n)=\frac{V(X_1)}{n}$ décroît quand $n$ augmente : A est vraie. Pour $p=\frac{1}{2}$, $E(S_n)=0$, mais $V(S_n)=n$ et $\sigma(S_n)=\sqrt{n}$ grandit : $S_n$ ne reste pas près de l'origine, B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+L'additivité des variances exige l'indépendance des pas : sans elle, $V(S_n)\ne nV(X_1)$, donc C est vraie. Pour appliquer la concentration à $S_n$, on écrit $S_n=nM_n$ et on remplace le seuil par $\delta/n$ : ne pas diviser le seuil par $n$ donne une majoration incorrecte. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire la condition sur n.**
+Pour $p=0{,}8$, $V(X_k)=4\times0{,}8\times0{,}2=0{,}64$ et $2p-1=0{,}6$. On veut $\dfrac{0{,}64}{n\times0{,}05^2}\le0{,}01$.
+**Étape 2 — Résoudre l'inéquation.**
+Comme $0{,}05^2=0{,}0025$ et $0{,}01\times0{,}0025=0{,}000025$, on obtient $n\ge\dfrac{0{,}64}{0{,}000025}=25\,600$.
+**Étape 3 — Contrôler.**
+Pour $n=25\,600$, le majorant vaut $\frac{0{,}64}{25\,600\times0{,}0025}=\frac{0{,}64}{64}=0{,}01$. Pour $n=25\,599$, il est légèrement supérieur à $0{,}01$ : le seuil est bien $25\,600$.
+
+> **Conclusion.** Il faut au moins $n=\boxed{25600}$ étapes.`,
+    r`**Étape 1 — Traduire l'événement sur N_n/n en termes de M_n.**
+$\dfrac{N_n}{n}=\dfrac{1}{2}+\dfrac{S_n}{2n}=\dfrac{1}{2}+\dfrac{M_n}{2}$. Donc $\left\lvert\frac{N_n}{n}-p\right\rvert\ge0{,}05$ équivaut à $\frac{1}{2}\lvert M_n-(2p-1)\rvert\ge0{,}05$, soit $\lvert M_n-(2p-1)\rvert\ge0{,}1$.
+**Étape 2 — Majorer par l'inégalité de concentration.**
+$P\left(\left\lvert\frac{N_n}{n}-p\right\rvert\ge0{,}05\right)\le\dfrac{4p(1-p)}{n\times0{,}1^2}\le\dfrac{1}{n\times0{,}01}=\dfrac{100}{n}$.
+**Étape 3 — Imposer la condition et écarter les distracteurs.**
+Il suffit que $\frac{100}{n}\le0{,}05$, soit $n\ge\dfrac{100}{0{,}05}=2\,000$ : proposition B. On retrouve la condition universelle $\frac{1}{4\alpha\delta^2}=\frac{1}{4\times0{,}05\times0{,}0025}=2\,000$. Les autres valeurs oublient un facteur $4$ ou $20$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $n\ge2\,000$ ».`,
+    r`**Étape 1 — Rappeler les résultats sur S_n et M_n.**
+Pour la marche symétrique, $E(S_n)=0$, $V(S_n)=n$ et $\sigma(S_n)=\sqrt{n}$. Pour la vitesse moyenne, $E(M_n)=0$ et $V(M_n)=\frac{1}{n}$, donc $M_n$ se concentre autour de $0$ par l'inégalité de concentration.
+**Étape 2 — Comparer les comportements.**
+L'écart type $\sqrt{n}$ de $S_n$ grandit avec $n$ : la position fluctue d'un ordre de grandeur $\sqrt{n}$ et ne reste ni bornée, ni proche de $0$, ni tend vers une limite. En revanche, $M_n=S_n/n$ a un écart type $\frac{1}{\sqrt{n}}$ qui tend vers $0$. C'est exactement la proposition C.
+**Étape 3 — Écarter les distracteurs.**
+$S_n$ ne tend pas vers $0$ (A fausse), n'est pas bornée (B fausse) et ne tend pas vers $+\infty$ de façon déterministe (D fausse).
+
+> **Conclusion.** La bonne réponse est la proposition C : « $S_n$ a un écart type $\sqrt{n}$ qui grandit, même si $S_n/n$ se concentre autour de $0$ ».`,
+    r`**Étape 1 — Se ramener à la vitesse moyenne.**
+$N_n=\frac{S_n+n}{2}$, donc $\dfrac{N_n}{n}-\dfrac{1}{2}=\dfrac{S_n}{2n}=\dfrac{M_n}{2}$. L'événement $\left\lvert\frac{N_n}{n}-\frac{1}{2}\right\rvert\ge\frac{1}{8}$ équivaut donc à $\lvert M_n\rvert\ge\frac{1}{4}$.
+**Étape 2 — Appliquer l'inégalité de concentration.**
+Pour $p=\frac{1}{2}$, $V(X_k)=4\times\frac{1}{2}\times\frac{1}{2}=1$ et $2p-1=0$. Ainsi $P\left(\left\lvert\frac{N_n}{n}-\frac{1}{2}\right\rvert\ge\frac{1}{8}\right)=P\left(\lvert M_n\rvert\ge\frac{1}{4}\right)\le\dfrac{1}{n\times(1/4)^2}=\dfrac{16}{n}$.
+**Étape 3 — Contrôler par la loi binomiale.**
+$N_n\sim\mathcal B\left(n\,;\,\frac{1}{2}\right)$, donc $V(N_n/n)=\frac{p(1-p)}{n}=\frac{1}{4n}$ et le majorant vaut $\frac{1/(4n)}{(1/8)^2}=\frac{64}{4n}=\frac{16}{n}$. Les deux méthodes concordent.
+
+> **Conclusion.** On obtient $P\left(\left\lvert\dfrac{N_n}{n}-\frac{1}{2}\right\rvert\ge\frac{1}{8}\right)\le\boxed{\dfrac{16}{n}}$, soit [code]16/n[/code].`,
   ],
   "tle-probabilites-p11-s6": [
     r`**Étape 1 — Reconnaître la formule de Vandermonde.** Pour tous entiers $r$, $s$ et $n$, on a $\displaystyle\sum_{k=0}^{n}\binom rk\binom s{n-k}=\binom{r+s}{n}$. Ici $r=3$, $s=2$ et $n=2$.
