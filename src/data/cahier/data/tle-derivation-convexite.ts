@@ -708,6 +708,72 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Dérivée en 2 d'un cube de quotient`, prompt: r`On considère la fonction $f$ définie pour $x\ne0$ par $f(x)=\left(\dfrac{x^2+1}{x}\right)^3$. Calculer $f'(2)$.`, type: "numeric", answer: { type: "numeric", value: 14.0625 }, difficulty: 6 },
     { title: r`Dérivée d'un produit exponentielle-cosinus`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=e^{x}\cos(2x)$. Quelle est l'expression de $f'(x)$ ?`, type: "qcm", options: [r`$e^x(\cos(2x)-2\sin(2x))$`, r`$e^x(\cos(2x)+2\sin(2x))$`, r`$-2e^x\sin(2x)$`, r`$e^x\cos(2x)-e^x\sin(2x)$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
   ],
+  "tle-derivation-convexite-methodes-s1": [
+    { title: r`Dérivée seconde d'un polynôme de degré 4`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^4-2x^2$. Quelle est l'expression de sa dérivée seconde $f''(x)$ ?`, type: "qcm", options: [r`$4x^3-4x$`, r`$12x^2-4$`, r`$12x^2-4x$`, r`$12x-4$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Dérivée seconde en 3 d'un polynôme de degré 3`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^3+2x^2-5x+1$. Calculer $f''(3)$.`, type: "numeric", answer: { type: "numeric", value: 22 }, difficulty: 1 },
+    { title: r`Dérivée seconde en 1 d'une puissance cinquième`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^5$. Que vaut $f''(1)$ ? Répondre par un entier.`, type: "short", answer: { type: "short", accepted: ["20"] }, difficulty: 1 },
+    { title: r`Dérivée seconde d'un polynôme de degré 4`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=3x^4-2x^3+x$. Exprimer $f''(x)$.`, type: "expression", answer: { type: "expression", expected: "36*x^2-12*x", variable: "x" }, difficulty: 1 },
+    { title: r`Dérivée seconde de l'exponentielle e^{2x}`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=e^{2x}$. Quelle est l'expression de $f''(x)$ ?`, type: "qcm", options: [r`$2e^{2x}$`, r`$4e^{2x}$`, r`$e^{2x}$`, r`$4x^2e^{2x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Dérivée seconde en pi sur 6 d'un sinus`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=\sin(3x)$. Calculer $f''\left(\dfrac{\pi}{6}\right)$.`, type: "numeric", answer: { type: "numeric", value: -9 }, difficulty: 2 },
+    { title: r`Vrai ou faux sur des dérivées secondes usuelles`, prompt: r`Parmi les affirmations suivantes portant sur des dérivées secondes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $f(x)=x^2$, alors $f''(x)=2$.`, r`Si $f(x)=\dfrac1x$ sur $]0\,;\,+\infty[$, alors $f''(x)=-\dfrac{2}{x^3}$.`, r`Si $f(x)=\sqrt x$ sur $]0\,;\,+\infty[$, alors $f''(x)=-\dfrac{1}{4x\sqrt x}$.`, r`Si $f(x)=e^{-x}$, alors $f''(x)=e^{-x}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Dérivée seconde en 4 de x racine de x`, prompt: r`La fonction $f$ est définie sur $[0\,;\,+\infty[$ par $f(x)=x\sqrt x$. Que vaut $f''(4)$ ? Donner la valeur exacte.`, type: "short", answer: { type: "short", accepted: ["3/8"] }, difficulty: 2 },
+    { title: r`Dérivée seconde en 2 d'une fraction x + 1 sur x`, prompt: r`La fonction $f$ est définie sur $]0\,;\,+\infty[$ par $f(x)=\dfrac{x^2+1}{x}$. Calculer $f''(2)$.`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 3 },
+    { title: r`Dérivée seconde d'une fraction rationnelle`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}\setminus\{1\}$ par $f(x)=\dfrac{x^2+1}{x-1}$. Exprimer $f''(x)$.`, type: "expression", answer: { type: "expression", expected: "4/(x-1)^3", variable: "x" }, difficulty: 3 },
+    { title: r`Dérivée seconde du cosinus de 2x`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=\cos(2x)$. Quelle est l'expression de $f''(x)$ ?`, type: "qcm", options: [r`$-2\cos(2x)$`, r`$2\cos(2x)$`, r`$-4\cos(2x)$`, r`$4\sin(2x)$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Calculs de dérivées secondes de fonctions usuelles`, prompt: r`Parmi les égalités suivantes portant sur des dérivées secondes, lesquelles sont exactes ?`, type: "multi", options: [r`Pour $f(x)=\sqrt x$ sur $]0\,;\,+\infty[$, $f''(x)=-\dfrac{1}{4x\sqrt x}$.`, r`Pour $f(x)=\dfrac{1}{x^2}$ sur $]0\,;\,+\infty[$, $f''(x)=\dfrac{6}{x^4}$.`, r`Pour $f(x)=(x+1)^3$, $f''(x)=6(x+1)$.`, r`Pour $f(x)=x^4$, $f''(x)=4x^2$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Dérivée seconde en 3 d'une fraction rationnelle`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}\setminus\{1\}$ par $f(x)=\dfrac{x^2+2x}{x-1}$. Calculer $f''(3)$.`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 4 },
+    { title: r`Dérivée seconde de x sur x au carré plus 1`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=\dfrac{x}{x^2+1}$. Exprimer $f''(x)$.`, type: "expression", answer: { type: "expression", expected: "2*x*(x^2-3)/(x^2+1)^3", variable: "x" }, difficulty: 4 },
+    { title: r`Dérivée seconde du produit x e^x`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=xe^x$. Quelle est l'expression de $f''(x)$ ?`, type: "qcm", options: [r`$xe^x$`, r`$(x+2)e^x$`, r`$(x+1)e^x$`, r`$2e^x$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Vrai ou faux sur des dérivées secondes`, prompt: r`Parmi les affirmations suivantes portant sur des dérivées secondes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour $f(x)=x\sqrt x$ sur $]0\,;\,+\infty[$, $f''(x)=\dfrac{3}{4\sqrt x}$.`, r`Pour $f(x)=\dfrac{x^2+1}{x-1}$ sur $\mathbb{R}\setminus\{1\}$, $f''(x)=\dfrac{4}{(x-1)^3}$.`, r`Pour $f(x)=x^3$, $f''(x)=3x^2$.`, r`Pour $f(x)=\sin x$, $f''(x)=-\sin x$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Dérivée seconde en 4 de x carré racine de x`, prompt: r`La fonction $f$ est définie sur $]0\,;\,+\infty[$ par $f(x)=x^2\sqrt x$. Calculer $f''(4)$.`, type: "numeric", answer: { type: "numeric", value: 7.5 }, difficulty: 5 },
+    { title: r`Signe de la dérivée seconde et convexité`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}\setminus\{1\}$ par $f(x)=\dfrac{x^2+1}{x-1}$, dont la dérivée seconde vaut $f''(x)=\dfrac{4}{(x-1)^3}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f''(x)<0$ sur $\mathbb{R}\setminus\{1\}$ : $f$ est concave sur chacun des deux intervalles.`, r`$f''(x)$ est du signe de $x-1$ : $f$ est concave sur $]-\infty\,;\,1[$ et convexe sur $]1\,;\,+\infty[$.`, r`$f''(x)>0$ sur $\mathbb{R}\setminus\{1\}$ : $f$ est convexe sur chacun des deux intervalles.`, r`$f''(x)$ est du signe de $1-x$ : $f$ est convexe sur $]-\infty\,;\,1[$ et concave sur $]1\,;\,+\infty[$.`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Dérivée seconde en 1 d'une fraction cubique`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}\setminus\{-1\}$ par $f(x)=\dfrac{x^3}{x+1}$. Calculer $f''(1)$.`, type: "numeric", answer: { type: "numeric", value: 1.75 }, difficulty: 6 },
+    { title: r`Convexité de la fonction x e^x`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=xe^x$. Quelle affirmation sur la convexité de $f$ est vraie ?`, type: "qcm", options: [r`$f$ est convexe sur $\mathbb{R}$.`, r`$f$ est concave sur $\mathbb{R}$.`, r`$f$ est convexe sur $]-\infty\,;\,-2[$ et concave sur $]-2\,;\,+\infty[$.`, r`$f$ est concave sur $]-\infty\,;\,-2[$ et convexe sur $]-2\,;\,+\infty[$.`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+  ],
+  "tle-derivation-convexite-methodes-s2": [
+    { title: r`Convexité de la fonction carré`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^2$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f$ est convexe sur $\mathbb{R}$.`, r`$f$ est concave sur $\mathbb{R}$.`, r`$f$ est concave sur $]-\infty\,;\,0[$ et convexe sur $]0\,;\,+\infty[$.`, r`$f$ n'est ni convexe ni concave sur $\mathbb{R}$.`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Abscisse du point d'inflexion d'une cubique`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^3-3x^2$. Calculer l'abscisse du point d'inflexion de la courbe de $f$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Convexité de la fonction exponentielle`, prompt: r`La fonction $f(x)=e^x$ vérifie $f''(x)=e^x>0$ pour tout réel $x$. Par un mot, préciser la convexité de $f$ sur $\mathbb{R}$ : $f$ est ...`, type: "short", answer: { type: "short", accepted: ["convexe"] }, difficulty: 1 },
+    { title: r`Dérivée seconde d'un polynôme de degré 3`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^3-6x^2$. Exprimer $f''(x)$.`, type: "expression", answer: { type: "expression", expected: "6*x-12", variable: "x" }, difficulty: 1 },
+    { title: r`Convexité de x puissance 4`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^4$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f$ est convexe sur $\mathbb{R}$ et sa courbe admet un point d'inflexion en $0$.`, r`$f$ est convexe sur $\mathbb{R}$ et sa courbe n'admet pas de point d'inflexion.`, r`$f$ est concave sur $]-\infty\,;\,0[$ et convexe sur $]0\,;\,+\infty[$.`, r`$f$ est concave sur $\mathbb{R}$.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Nombre de points d'inflexion de x carré e puissance moins x`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^2e^{-x}$. Combien de points d'inflexion la courbe de $f$ admet-elle ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Fonctions convexes sur R`, prompt: r`Parmi les fonctions suivantes, lesquelles sont convexes sur $\mathbb{R}$ tout entier ?`, type: "multi", options: [r`$f(x)=x^3$`, r`$f(x)=e^{-x}$`, r`$f(x)=-x^2+3x$`, r`$f(x)=\sqrt{x^2+1}$`], answer: { type: "multi", correct: [1, 3] }, difficulty: 2 },
+    { title: r`Abscisse du point d'inflexion de x cube moins 3x`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^3-3x$. Donner l'abscisse du point d'inflexion de la courbe de $f$.`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 2 },
+    { title: r`Ordonnée du point d'inflexion d'une cubique`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^3-6x^2+9x+2$. Calculer l'ordonnée du point d'inflexion de la courbe de $f$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
+    { title: r`Dérivée seconde d'une fraction rationnelle`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}\setminus\{0\}$ par $f(x)=\dfrac{x^2-3x+1}{x}$. Exprimer $f''(x)$.`, type: "expression", answer: { type: "expression", expected: "2/x^3", variable: "x" }, difficulty: 3 },
+    { title: r`Intervalles de convexité de x puissance 4 moins 2 x carré`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^4-2x^2$. Quelle affirmation décrit correctement la convexité de $f$ ?`, type: "qcm", options: [r`$f$ est convexe sur $\mathbb{R}$.`, r`$f$ est concave sur $]-\infty\,;\,-\frac{1}{\sqrt3}]$ et sur $[\frac{1}{\sqrt3}\,;\,+\infty[$, convexe sur $[-\frac{1}{\sqrt3}\,;\,\frac{1}{\sqrt3}]$.`, r`$f$ est convexe sur $]-\infty\,;\,-\frac{1}{\sqrt3}]$ et sur $[\frac{1}{\sqrt3}\,;\,+\infty[$, concave sur $[-\frac{1}{\sqrt3}\,;\,\frac{1}{\sqrt3}]$.`, r`$f$ est concave sur $\mathbb{R}$.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Vrai ou faux sur la convexité et l'inflexion`, prompt: r`Parmi les affirmations suivantes sur la convexité, lesquelles sont vraies ?`, type: "multi", options: [r`Si $f''$ s'annule en $a$ sans changer de signe, la courbe de $f$ n'admet pas de point d'inflexion en $a$.`, r`Si $f''(x)\ge0$ pour tout $x$ de $I$, alors $f$ est convexe sur $I$.`, r`La fonction $x\mapsto x^3$ est convexe sur $\mathbb{R}$.`, r`La fonction $x\mapsto\sqrt x$ est concave sur $]0\,;\,+\infty[$ car $(\sqrt x)''=-\dfrac{1}{4x\sqrt x}<0$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Pente de la tangente au point d'inflexion`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^4-2x^3+1$. La courbe de $f$ admet un point d'inflexion d'abscisse $1$. Calculer la pente de la tangente à la courbe en ce point.`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 4 },
+    { title: r`Dérivée seconde de x cube sur x moins 1`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}\setminus\{1\}$ par $f(x)=\dfrac{x^3}{x-1}$. Exprimer $f''(x)$.`, type: "expression", answer: { type: "expression", expected: "2+2/(x-1)^3", variable: "x" }, difficulty: 4 },
+    { title: r`Tableau de convexité d'une cubique`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^3-3x^2+1$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f$ est convexe sur $]-\infty\,;\,1]$ et concave sur $[1\,;\,+\infty[$ ; la courbe admet un point d'inflexion d'abscisse $1$.`, r`$f$ est concave sur $]-\infty\,;\,1]$ et convexe sur $[1\,;\,+\infty[$ ; la courbe admet un point d'inflexion d'abscisse $1$.`, r`$f$ est convexe sur $\mathbb{R}$.`, r`$f$ est concave sur $\mathbb{R}$.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Propriétés de convexité de x carré e puissance moins x`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^2e^{-x}$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Pour tout réel $x$, $f''(x)=(x^2-4x+2)e^{-x}$.`, r`Le signe de $f''(x)$ est celui du trinôme $x^2-4x+2$.`, r`La courbe de $f$ admet deux points d'inflexion, d'abscisses $2-\sqrt2$ et $2+\sqrt2$.`, r`La fonction $f$ est convexe sur $[2-\sqrt2\,;\,2+\sqrt2]$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Pente de la tangente au point d'inflexion d'abscisse 1`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^4-8x^3+18x^2$. Sa courbe admet deux points d'inflexion. Calculer la pente de la tangente au point d'inflexion d'abscisse $1$.`, type: "numeric", answer: { type: "numeric", value: 16 }, difficulty: 5 },
+    { title: r`Convexité d'une fraction rationnelle`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}\setminus\{2\}$ par $f(x)=\dfrac{x^2+1}{x-2}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f''(x)=\dfrac{-10}{(x-2)^3}$ et $f$ est convexe sur $]2\,;\,+\infty[$.`, r`$f''(x)=\dfrac{10}{(x-2)^3}$ ; $f$ est concave sur $]-\infty\,;\,2[$ et convexe sur $]2\,;\,+\infty[$ ; la courbe n'admet pas de point d'inflexion.`, r`$f''(x)=\dfrac{10}{(x-2)^3}$ ; la courbe admet un point d'inflexion d'abscisse $2$.`, r`$f''(x)=\dfrac{10}{(x-2)^3}$ ; $f$ est convexe sur $]-\infty\,;\,2[$ et concave sur $]2\,;\,+\infty[$.`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Somme des pentes des tangentes aux points d'inflexion`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^4-6x^3+12x^2$. Sa courbe admet deux points d'inflexion. Calculer la somme des pentes des tangentes à la courbe en ces deux points.`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 6 },
+    { title: r`Tableau de convexité et points d'inflexion`, prompt: r`Soit $f$ une fonction deux fois dérivable sur $\mathbb{R}$ telle que $f''(x)=(x^2-4x+2)e^{-x}$ pour tout réel $x$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f$ est convexe sur $[2-\sqrt2\,;\,2+\sqrt2]$ et admet deux points d'inflexion.`, r`$f$ est concave sur $]-\infty\,;\,2-\sqrt2]$ et sur $[2+\sqrt2\,;\,+\infty[$, et convexe sur $[2-\sqrt2\,;\,2+\sqrt2]$.`, r`$f$ est convexe sur $]-\infty\,;\,2-\sqrt2]$ et sur $[2+\sqrt2\,;\,+\infty[$, concave sur $[2-\sqrt2\,;\,2+\sqrt2]$ ; la courbe admet deux points d'inflexion d'abscisses $2-\sqrt2$ et $2+\sqrt2$.`, r`$f$ est convexe sur $\mathbb{R}$ et n'admet aucun point d'inflexion.`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+  ],
+  "tle-derivation-convexite-methodes-s3": [
+    { title: r`Définition d'un point d'inflexion`, prompt: r`Parmi les affirmations suivantes, laquelle caractérise un point d'inflexion de la courbe de $f$ en un réel $a$ ?`, type: "qcm", options: [r`$f''(a)=0$ suffit à garantir un point d'inflexion en $a$.`, r`La courbe admet un point d'inflexion en $a$ lorsque la convexité de $f$ change de part et d'autre de $a$.`, r`La courbe admet un point d'inflexion en $a$ lorsque $f'(a)=0$.`, r`La courbe admet un point d'inflexion en $a$ lorsque $f$ change de signe en $a$.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Abscisse du point d'inflexion de x cube plus 3 x carré moins 2`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^3+3x^2-2$. Calculer l'abscisse du point d'inflexion de la courbe de $f$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`Position de la courbe d'une fonction convexe par rapport à ses tangentes`, prompt: r`Si $f$ est convexe sur un intervalle $I$, la courbe de $f$ est située ... de chacune de ses tangentes sur $I$. Donner la réponse sous forme d'un mot ou d'une locution.`, type: "short", answer: { type: "short", accepted: ["au-dessus"] }, difficulty: 1 },
+    { title: r`Équation réduite d'une tangente`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^2-4x+3$. Donner l'équation réduite de la tangente à la courbe de $f$ au point d'abscisse $1$, sous la forme $y=ax+b$.`, type: "expression", answer: { type: "expression", expected: "-2*x+2", variable: "x" }, difficulty: 1 },
+    { title: r`Convexité de x puissance 4 et point d'inflexion`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^4$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`$f$ admet un point d'inflexion d'abscisse $0$.`, r`$f$ est concave sur $]-\infty\,;\,0]$ et convexe sur $[0\,;\,+\infty[$.`, r`$f$ est convexe sur $\mathbb{R}$ et sa courbe n'admet pas de point d'inflexion.`, r`$f$ est concave sur $\mathbb{R}$.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Point de contact de la tangente à la courbe de l'exponentielle`, prompt: r`La fonction exponentielle est convexe sur $\mathbb{R}$. En quel réel $a$ la tangente à la courbe de $x\mapsto e^x$ en $a$ a-t-elle pour équation $y=1+x$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 2 },
+    { title: r`Inégalités issues de la convexité`, prompt: r`Parmi les inégalités suivantes, lesquelles sont vraies pour toutes les valeurs des variables indiquées ?`, type: "multi", options: [r`$e^x\ge1+x$ pour tout réel $x$.`, r`$\sqrt{1+x}\le1+\dfrac{x}{2}$ pour tout $x\ge-1$.`, r`$\sqrt{ab}\le\dfrac{a+b}{2}$ pour tous $a,b\ge0$.`, r`$e^x\le1+x$ pour tout réel $x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Égalité dans l'inégalité de tangente de la racine carrée`, prompt: r`La fonction racine carrée est concave sur $]0\,;\,+\infty[$. L'inégalité de tangente en $a=1$ s'écrit $\sqrt x\le\dfrac{x+1}{2}$ pour tout $x>0$. Pour quel réel $x$ y a-t-il égalité ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 2 },
+    { title: r`Pente de la tangente au point d'inflexion`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^3-3x+1$. Calculer le coefficient directeur de la tangente à la courbe de $f$ en son point d'inflexion.`, type: "numeric", answer: { type: "numeric", value: -3 }, difficulty: 3 },
+    { title: r`Équation de la tangente à la courbe de l'inverse`, prompt: r`La fonction $f$ est définie sur $]0\,;\,+\infty[$ par $f(x)=\dfrac1x$. Donner l'équation réduite de la tangente à la courbe de $f$ au point d'abscisse $2$, sous la forme $y=ax+b$.`, type: "expression", answer: { type: "expression", expected: "1-x/4", variable: "x" }, difficulty: 3 },
+    { title: r`Inégalité des cordes pour la racine carrée`, prompt: r`La fonction racine carrée est concave sur $[0\,;\,+\infty[$. Quelle inégalité en résulte pour tous $a,b\ge0$ ?`, type: "qcm", options: [r`$\sqrt{\dfrac{a+b}{2}}\ge\dfrac{\sqrt a+\sqrt b}{2}$ pour tous $a,b\ge0$`, r`$\sqrt{\dfrac{a+b}{2}}\le\dfrac{\sqrt a+\sqrt b}{2}$ pour tous $a,b\ge0$`, r`$\sqrt{ab}\ge\dfrac{a+b}{2}$ pour tous $a,b\ge0$`, r`$\sqrt{a+b}\ge\sqrt a+\sqrt b$ pour tous $a,b\ge0$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Propriétés de la fonction cube en zéro`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^3$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$f''(0)=0$.`, r`La courbe de $f$ admet un point d'inflexion en $0$.`, r`$f$ est convexe sur $\mathbb{R}$.`, r`La tangente en $0$ traverse la courbe de $f$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Somme des ordonnées des points d'inflexion`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^4-4x^3$. Sa courbe admet deux points d'inflexion. Calculer la somme de leurs ordonnées.`, type: "numeric", answer: { type: "numeric", value: -16 }, difficulty: 4 },
+    { title: r`Équation de la tangente au point d'inflexion`, prompt: r`La fonction $f$ est définie sur $\mathbb{R}$ par $f(x)=x^3-3x^2+2$. Donner l'équation réduite de la tangente à la courbe de $f$ en son point d'inflexion, sous la forme $y=ax+b$.`, type: "expression", answer: { type: "expression", expected: "-3*x+3", variable: "x" }, difficulty: 4 },
+    { title: r`Origine de l'inégalité e puissance x supérieur ou égal à 1 plus x`, prompt: r`Quelle explication correcte permet de justifier l'inégalité $e^x\ge1+x$ pour tout réel $x$ ?`, type: "qcm", options: [r`L'inégalité vient de la concavité de la fonction exponentielle.`, r`L'inégalité vient de la convexité de la fonction exponentielle : la courbe est au-dessus de sa tangente en $0$, d'équation $y=1+x$.`, r`L'inégalité vient de la convexité de la fonction exponentielle : la courbe est en dessous de sa tangente en $0$.`, r`L'égalité $e^x=1+x$ est vérifiée pour tout réel $x$.`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Point d'inflexion de x cube moins 3 x carré plus 3 x`, prompt: r`On considère la fonction $f$ définie sur $\mathbb{R}$ par $f(x)=x^3-3x^2+3x$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`$f''(x)=6(x-1)$.`, r`La courbe admet un point d'inflexion au point de coordonnées $(1\,;\,1)$.`, r`$f$ est convexe sur $\mathbb{R}$.`, r`La tangente au point d'inflexion a pour équation $y=1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Majoration de racine de 5 par la tangente`, prompt: r`La fonction racine carrée est concave sur $]0\,;\,+\infty[$ : sa courbe est située sous chacune de ses tangentes. En utilisant la tangente en $a=4$, majorer $\sqrt5$. Donner la valeur exacte de cette majoration.`, type: "numeric", answer: { type: "numeric", value: 2.25 }, difficulty: 5 },
+    { title: r`Vrai ou faux sur les points d'inflexion`, prompt: r`Parmi les affirmations suivantes sur les points d'inflexion, laquelle est vraie ?`, type: "qcm", options: [r`Si $f''(a)=0$, alors la courbe admet toujours un point d'inflexion en $a$.`, r`En un point d'inflexion, la tangente à la courbe est toujours horizontale.`, r`En un point d'inflexion, la tangente traverse la courbe.`, r`Si $f$ est convexe sur $\mathbb{R}$, sa courbe admet au moins un point d'inflexion.`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Minimum de e puissance x moins x`, prompt: r`La fonction $g$ est définie sur $\mathbb{R}$ par $g(x)=e^x-x$. En utilisant l'inégalité $e^x\ge1+x$ valable pour tout réel $x$, déterminer le minimum de $g$ sur $\mathbb{R}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
+    { title: r`Démonstration de l'inégalité e puissance x supérieur ou égal à 1 plus x`, prompt: r`Parmi les raisonnements suivants, lequel démontre rigoureusement que $e^x\ge1+x$ pour tout réel $x$ ?`, type: "qcm", options: [r`$f(x)=e^x$ est convexe car $f''(x)=e^x>0$ ; la tangente en $0$ a pour équation $y=1+x$ ; la courbe étant au-dessus de ses tangentes, $e^x\ge1+x$.`, r`$f(x)=e^x$ est concave car $f''(x)=e^x>0$ ; la tangente en $0$ a pour équation $y=1+x$ ; on obtient $e^x\ge1+x$.`, r`$f(x)=e^x$ est convexe car $f''(x)=e^x>0$ ; la corde entre les points d'abscisses $0$ et $1$ donne directement $e^x\ge1+x$ pour tout $x$ réel.`, r`$f(x)=e^x$ est croissante donc $e^x\ge e^0=1$, ce qui prouve $e^x\ge1+x$.`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
   "tle-derivation-convexite-p11-s0": [
     { title: r`Formule de la réciproque`, prompt: r`Si $f$ est dérivable, strictement monotone et $f'\neq0$ sur un intervalle $I$, que vaut $(f^{-1})'(y)$ pour $y\in f(I)$ ?`, type: "qcm", options: [r`$f'\big(f^{-1}(y)\big)$`, r`$\dfrac{1}{f'\big(f^{-1}(y)\big)}$`, r`$-\dfrac{1}{f'\big(f^{-1}(y)\big)}$`, r`$\dfrac{1}{f'(y)}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Dérivée de la racine en 4`, prompt: r`Quelle est la valeur de la dérivée de $y\mapsto\sqrt{y}$ en $y=4$ ?`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 1 },
@@ -7625,6 +7691,531 @@ $f'(x)=u'v+uv'=e^x\cos(2x)+e^x(-2\sin(2x))=e^x(\cos(2x)-2\sin(2x))$.
 La proposition B garde un signe plus devant le sinus, la proposition C oublie la dérivée de $e^x$, la proposition D oublie le facteur $2$ dans la dérivée de $\cos(2x)$.
 
 > **Conclusion.** La bonne réponse est la proposition A : « $e^x(\cos(2x)-2\sin(2x))$ ».`,
+  ],
+  "tle-derivation-convexite-methodes-s1": [
+    r`**Étape 1 — Dériver une première fois.**
+$f(x)=x^4-2x^2$, donc $f'(x)=4x^3-4x$.
+**Étape 2 — Dériver une seconde fois.**
+$f''(x)=12x^2-4$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A donne $f'$ et non $f''$, la proposition C ajoute un $x$ au terme constant, la proposition D oublie le terme en $x^2$.
+**Étape 4 — Vérifier en un point.**
+En $x=1$, $f''(1)=12-4=8$, ce qui correspond à la courbure de la courbe de $f$ au voisinage de $1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $12x^2-4$ ».`,
+    r`**Étape 1 — Dériver une première fois.**
+$f'(x)=3x^2+4x-5$.
+**Étape 2 — Dériver une seconde fois.**
+$f''(x)=6x+4$.
+**Étape 3 — Évaluer en $3$.**
+$f''(3)=6\times3+4=22$.
+**Étape 4 — Interpréter.**
+La dérivée seconde $f''(x)=6x+4$ mesure la variation de la pente. Elle s'annule en $x=-\dfrac23$ en changeant de signe : la courbe de $f$ est concave avant ce point, convexe après, et change donc de convexité en $x=-\dfrac23$.
+
+> **Conclusion.** On obtient $f''(3)=\boxed{22}$.`,
+    r`**Étape 1 — Dériver une première fois.**
+$f'(x)=5x^4$.
+**Étape 2 — Dériver une seconde fois.**
+$f''(x)=20x^3$.
+**Étape 3 — Évaluer en $1$.**
+$f''(1)=20\times1^3=20$.
+**Étape 4 — Vérifier.**
+Pour $f(x)=x^5$, on a bien $f'(x)=5x^4$ puis $f''(x)=20x^3$. Comme $f$ est une fonction impaire, $f''$ est aussi impaire, ce qui est cohérent avec l'expression obtenue.
+
+> **Conclusion.** On obtient $f''(1)=\boxed{20}$, soit la réponse « 20 ».`,
+    r`**Étape 1 — Dériver une première fois.**
+$f'(x)=12x^3-6x^2+1$.
+**Étape 2 — Dériver une seconde fois.**
+$f''(x)=36x^2-12x$.
+**Étape 3 — Vérifier.**
+La dérivée seconde du terme $x$ est nulle ; seuls les termes issus de $3x^4$ et de $-2x^3$ contribuent au résultat, ce qui donne bien $36x^2-12x$.
+**Étape 4 — Contrôler en $x=1$.**
+$f''(1)=36-12=24$, résultat cohérent avec une augmentation rapide de la pente au voisinage de $1$.
+
+> **Conclusion.** On obtient $f''(x)=\boxed{36x^2-12x}$.`,
+    r`**Étape 1 — Dériver $e^{2x}$.**
+$f(x)=e^{u(x)}$ avec $u(x)=2x$ et $u'(x)=2$, donc $f'(x)=2e^{2x}$.
+**Étape 2 — Dériver à nouveau.**
+$f''(x)=2\times2e^{2x}=4e^{2x}$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A donne $f'$, la proposition C oublie le facteur $2$ à chaque dérivation, la proposition D confond avec la dérivée d'un produit.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $4e^{2x}$ ».`,
+    r`**Étape 1 — Dériver $\sin(3x)$.**
+$f(x)=\sin(u(x))$ avec $u(x)=3x$, donc $f'(x)=3\cos(3x)$.
+**Étape 2 — Dériver une seconde fois.**
+$f''(x)=-3\times3\sin(3x)=-9\sin(3x)$.
+**Étape 3 — Évaluer en $\dfrac{\pi}{6}$.**
+On a $3\times\dfrac{\pi}{6}=\dfrac{\pi}{2}$ et $\sin\dfrac{\pi}{2}=1$, donc $f''\left(\dfrac{\pi}{6}\right)=-9$.
+**Étape 4 — Remarque sur la période.**
+Les fonctions $x\mapsto\sin(3x)$, $f'$ et $f''$ ont pour période $\dfrac{2\pi}{3}$ : la valeur de $f''$ se répète à chaque période.
+
+> **Conclusion.** On obtient $f''\left(\dfrac{\pi}{6}\right)=\boxed{-9}$.`,
+    r`**Étape 1 — Vérifier le polynôme et l'inverse.**
+Pour $f(x)=x^2$, $f'(x)=2x$ puis $f''(x)=2$ : la proposition A est vraie. Pour $f(x)=\dfrac1x$, $f'(x)=-\dfrac{1}{x^2}$ puis $f''(x)=\dfrac{2}{x^3}$ : la proposition B est fausse, son signe est inversé.
+**Étape 2 — Vérifier la racine et l'exponentielle.**
+Pour $f(x)=\sqrt x$, $f'(x)=\dfrac{1}{2\sqrt x}$ puis $f''(x)=-\dfrac{1}{4x\sqrt x}$ : la proposition C est vraie. Pour $f(x)=e^{-x}$, $f'(x)=-e^{-x}$ puis $f''(x)=e^{-x}$ : la proposition D est vraie.
+**Étape 3 — Conclure.**
+Les propositions A, C et D sont vraies ; la proposition B est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Écrire $f$ comme une puissance.**
+Sur $]0\,;\,+\infty[$, $f(x)=x\sqrt x=x^{3/2}$.
+**Étape 2 — Dériver deux fois.**
+$f'(x)=\dfrac32x^{1/2}$, puis $f''(x)=\dfrac32\times\dfrac12x^{-1/2}=\dfrac{3}{4\sqrt x}$.
+**Étape 3 — Évaluer en $4$.**
+$f''(4)=\dfrac{3}{4\sqrt4}=\dfrac{3}{4\times2}=\dfrac38$.
+**Étape 4 — Contrôler le signe.**
+Sur $]0\,;\,+\infty[$, $f''(x)=\dfrac{3}{4\sqrt x}>0$ : la fonction $x\mapsto x\sqrt x$ est convexe sur cet intervalle, ce qui est cohérent avec le résultat.
+
+> **Conclusion.** On obtient $f''(4)=\boxed{3/8}$, soit la réponse « 3/8 ».`,
+    r`**Étape 1 — Simplifier $f$.**
+Sur $]0\,;\,+\infty[$, $f(x)=\dfrac{x^2+1}{x}=x+\dfrac1x$.
+**Étape 2 — Dériver deux fois.**
+$f'(x)=1-\dfrac{1}{x^2}$, puis $f''(x)=\dfrac{2}{x^3}$.
+**Étape 3 — Évaluer en $2$.**
+$f''(2)=\dfrac{2}{2^3}=\dfrac{2}{8}=\dfrac14=0{,}25$.
+**Étape 4 — Interpréter le signe.**
+Pour tout $x>0$, $f''(x)=\dfrac{2}{x^3}>0$ : la fonction $f$ est donc convexe sur $]0\,;\,+\infty[$, ce qui se voit bien sur sa courbe, située au-dessus de chacune de ses tangentes.
+
+> **Conclusion.** On obtient $f''(2)=\boxed{0.25}$.`,
+    r`**Étape 1 — Dériver le quotient.**
+$f'(x)=\dfrac{2x(x-1)-(x^2+1)}{(x-1)^2}=\dfrac{x^2-2x-1}{(x-1)^2}$.
+**Étape 2 — Simplifier avant de dériver.**
+Comme $x^2-2x-1=(x-1)^2-2$, on a $f'(x)=1-\dfrac{2}{(x-1)^2}$.
+**Étape 3 — Dériver une seconde fois.**
+$f''(x)=\dfrac{4}{(x-1)^3}$. On retrouve bien le résultat du cours.
+**Étape 4 — Contrôler le signe.**
+$f''(x)$ est du signe de $x-1$ : négatif sur $]-\infty\,;\,1[$, positif sur $]1\,;\,+\infty[$, donc $f$ change de convexité en $1$.
+
+> **Conclusion.** On obtient $f''(x)=\boxed{4/(x-1)^3}$.`,
+    r`**Étape 1 — Dériver $\cos(2x)$.**
+$f'(x)=-2\sin(2x)$.
+**Étape 2 — Dériver une seconde fois.**
+$f''(x)=-2\times2\cos(2x)=-4\cos(2x)$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A oublie le facteur $2$ de la dérivée intérieure, la proposition B a un signe positif erroné, la proposition D donne un sinus au lieu d'un cosinus : seule la proposition C est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $-4\cos(2x)$ ».`,
+    r`**Étape 1 — Vérifier la racine et l'inverse carré.**
+Pour $f(x)=\sqrt x$, $f''(x)=-\dfrac{1}{4x\sqrt x}$ : la proposition A est vraie. Pour $f(x)=x^{-2}$, $f'(x)=-2x^{-3}$ puis $f''(x)=6x^{-4}=\dfrac{6}{x^4}$ : la proposition B est vraie.
+**Étape 2 — Vérifier le cube et le degré 4.**
+Pour $f(x)=(x+1)^3$, $f'(x)=3(x+1)^2$ puis $f''(x)=6(x+1)$ : la proposition C est vraie. Pour $f(x)=x^4$, $f''(x)=12x^2$ et non $4x^2$ : la proposition D est fausse.
+**Étape 3 — Conclure.**
+Les propositions A, B et C sont vraies ; la proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Dériver le quotient.**
+Avec $u(x)=x^2+2x$ et $v(x)=x-1$, on obtient $f'(x)=\dfrac{(2x+2)(x-1)-(x^2+2x)}{(x-1)^2}=\dfrac{x^2-2x-2}{(x-1)^2}$.
+**Étape 2 — Simplifier avant de dériver.**
+Comme $x^2+2x=(x-1)(x+3)+3$, on a $f(x)=x+3+\dfrac{3}{x-1}$, donc $f'(x)=1-\dfrac{3}{(x-1)^2}$.
+**Étape 3 — Calculer $f''$ puis évaluer en $3$.**
+$f''(x)=\dfrac{6}{(x-1)^3}$, d'où $f''(3)=\dfrac{6}{2^3}=\dfrac68=0{,}75$.
+
+> **Conclusion.** On obtient $f''(3)=\boxed{0.75}$.`,
+    r`**Étape 1 — Dériver $f(x)=\dfrac{x}{x^2+1}$.**
+$f'(x)=\dfrac{(x^2+1)-x\times2x}{(x^2+1)^2}=\dfrac{1-x^2}{(x^2+1)^2}$.
+**Étape 2 — Dériver à nouveau.**
+$f''(x)=\dfrac{-2x(x^2+1)^2-(1-x^2)\times2(x^2+1)\times2x}{(x^2+1)^4}$.
+**Étape 3 — Factoriser et simplifier.**
+En mettant $(x^2+1)$ en facteur, le numérateur devient $-2x(x^2+1)-4x(1-x^2)=2x^3-6x=2x(x^2-3)$, d'où $f''(x)=\dfrac{2x(x^2-3)}{(x^2+1)^3}$.
+
+> **Conclusion.** On obtient $f''(x)=\boxed{2x(x^2-3)/(x^2+1)^3}$.`,
+    r`**Étape 1 — Dériver le produit $xe^x$.**
+$f'(x)=1\times e^x+xe^x=(x+1)e^x$.
+**Étape 2 — Dériver à nouveau.**
+$f''(x)=1\times e^x+(x+1)e^x=(x+2)e^x$.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A donne $f$ elle-même, la proposition C donne $f'$, la proposition D oublie totalement le terme $xe^x$.
+**Étape 4 — Contrôle en $0$.**
+$f''(0)=2$, ce que confirme le calcul direct : $f'(x)=(x+1)e^x$ donne $f''(0)=1+1=2$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(x+2)e^x$ ».`,
+    r`**Étape 1 — Vérifier les deux premières propositions.**
+Pour $f(x)=x\sqrt x=x^{3/2}$, $f''(x)=\dfrac34x^{-1/2}=\dfrac{3}{4\sqrt x}$ : la proposition A est vraie. Pour $f(x)=\dfrac{x^2+1}{x-1}$, le calcul du cours donne $f''(x)=\dfrac{4}{(x-1)^3}$ : la proposition B est vraie.
+**Étape 2 — Vérifier les deux dernières.**
+Pour $f(x)=x^3$, $f'(x)=3x^2$ et $f''(x)=6x$ : la proposition C est fausse. Pour $f(x)=\sin x$, $f'(x)=\cos x$ et $f''(x)=-\sin x$ : la proposition D est vraie.
+**Étape 3 — Conclure.**
+Les propositions A, B et D sont vraies ; la proposition C est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Écrire $f$ comme une puissance.**
+Sur $]0\,;\,+\infty[$, $f(x)=x^2\sqrt x=x^{5/2}$.
+**Étape 2 — Dériver deux fois.**
+$f'(x)=\dfrac52x^{3/2}$, puis $f''(x)=\dfrac52\times\dfrac32x^{1/2}=\dfrac{15}{4}\sqrt x$.
+**Étape 3 — Évaluer en $4$.**
+$f''(4)=\dfrac{15}{4}\times\sqrt4=\dfrac{15}{4}\times2=\dfrac{15}{2}=7{,}5$.
+**Étape 4 — Contrôler le signe.**
+Sur $]0\,;\,+\infty[$, $f''(x)=\dfrac{15}{4}\sqrt x>0$ : la fonction $x\mapsto x^2\sqrt x$ est convexe sur cet intervalle.
+
+> **Conclusion.** On obtient $f''(4)=\boxed{7.5}$.`,
+    r`**Étape 1 — Étudier le signe de $f''(x)=\dfrac{4}{(x-1)^3}$.**
+Le numérateur $4$ est strictement positif, donc $f''(x)$ a le signe de $(x-1)^3$, c'est-à-dire celui de $x-1$.
+**Étape 2 — Traduire en termes de convexité.**
+Pour $x<1$, $f''(x)<0$ : $f$ est concave sur $]-\infty\,;\,1[$. Pour $x>1$, $f''(x)>0$ : $f$ est convexe sur $]1\,;\,+\infty[$.
+**Étape 3 — Écarter les autres propositions.**
+Les propositions A et C supposent un signe constant sur les deux intervalles, la proposition D inverse le signe de $x-1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f''(x)$ est du signe de $x-1$ : $f$ est concave sur $]-\infty\,;\,1[$ et convexe sur $]1\,;\,+\infty[$ ».`,
+    r`**Étape 1 — Simplifier $f(x)=\dfrac{x^3}{x+1}$.**
+Comme $(x+1)(x^2-x+1)=x^3+1$, on a $f(x)=x^2-x+1-\dfrac{1}{x+1}$.
+**Étape 2 — Dériver deux fois.**
+$f'(x)=2x-1+\dfrac{1}{(x+1)^2}$, puis $f''(x)=2-\dfrac{2}{(x+1)^3}$.
+**Étape 3 — Évaluer en $1$.**
+$f''(1)=2-\dfrac{2}{2^3}=2-\dfrac14=\dfrac74=1{,}75$.
+**Étape 4 — Contrôle.**
+En $x=0$, on obtient $f''(0)=2-2=0$ : la courbe de $f$ présente un point d'inflexion à l'abscisse $0$, puisque $f''$ change de signe en ce point.
+
+> **Conclusion.** On obtient $f''(1)=\boxed{1.75}$.`,
+    r`**Étape 1 — Calculer $f''(x)$.**
+$f'(x)=(x+1)e^x$, puis $f''(x)=(x+2)e^x$.
+**Étape 2 — Déterminer le signe.**
+Comme $e^x>0$ pour tout réel $x$, $f''(x)$ est du signe de $x+2$ : négatif sur $]-\infty\,;\,-2[$ et positif sur $]-2\,;\,+\infty[$.
+**Étape 3 — Traduire en convexité.**
+$f$ est donc concave sur $]-\infty\,;\,-2[$ et convexe sur $]-2\,;\,+\infty[$ : seule la proposition D est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $f$ est concave sur $]-\infty\,;\,-2[$ et convexe sur $]-2\,;\,+\infty[$ ».`,
+  ],
+  "tle-derivation-convexite-methodes-s2": [
+    r`**Étape 1 — Calculer la dérivée seconde.**
+$f'(x)=2x$, puis $f''(x)=2$.
+**Étape 2 — Étudier le signe.**
+Pour tout réel $x$, $f''(x)=2>0$. La fonction $f$ est donc strictement convexe sur $\mathbb{R}$.
+**Étape 3 — Écarter les autres propositions.**
+Les propositions B, C et D décrivent une concavité ou un changement de convexité que la parabole tournée vers le haut ne présente pas.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f$ est convexe sur $\mathbb{R}$. ».`,
+    r`**Étape 1 — Dériver deux fois.**
+$f'(x)=3x^2-6x$, puis $f''(x)=6x-6$.
+**Étape 2 — Résoudre $f''(x)=0$.**
+$6x-6=0$ donne $x=1$.
+**Étape 3 — Vérifier le changement de signe.**
+$f''(x)<0$ pour $x<1$ et $f''(x)>0$ pour $x>1$ : $f''$ change bien de signe en $1$, donc la courbe admet un point d'inflexion d'abscisse $1$.
+**Étape 4 — Interpréter.**
+La courbe de $f$ est concave sur $]-\infty\,;\,1]$ et convexe sur $[1\,;\,+\infty[$ : le point d'inflexion marque le changement de courbure.
+
+> **Conclusion.** L'abscisse cherchée est $x=\boxed{1}$.`,
+    r`**Étape 1 — Utiliser le signe de la dérivée seconde.**
+Pour tout réel $x$, $f''(x)=e^x>0$, car la fonction exponentielle est strictement positive sur $\mathbb{R}$.
+**Étape 2 — Conclure sur la convexité.**
+Comme $f''>0$ sur $\mathbb{R}$, la fonction exponentielle est strictement convexe sur $\mathbb{R}$.
+**Étape 3 — Interpréter graphiquement.**
+Sa courbe est située au-dessus de chacune de ses tangentes, ce qui est la propriété caractéristique d'une fonction convexe.
+
+> **Conclusion.** La fonction $f$ est « convexe » sur $\mathbb{R}$.`,
+    r`**Étape 1 — Dériver une première fois.**
+$f'(x)=3x^2-12x$.
+**Étape 2 — Dériver une seconde fois.**
+$f''(x)=6x-12$.
+**Étape 3 — Vérifier.**
+On peut aussi écrire $f''(x)=6(x-2)$ : $f''$ s'annule en $2$ et change de signe, donc la courbe admet un point d'inflexion d'abscisse $2$.
+**Étape 4 — Lien avec la convexité.**
+$f''(x)<0$ pour $x<2$ et $f''(x)>0$ pour $x>2$ : $f$ est concave sur $]-\infty\,;\,2]$ et convexe sur $[2\,;\,+\infty[$.
+
+> **Conclusion.** On obtient $f''(x)=\boxed{6x-12}$.`,
+    r`**Étape 1 — Calculer $f''(x)$.**
+$f'(x)=4x^3$, puis $f''(x)=12x^2$.
+**Étape 2 — Étudier le signe.**
+$f''(x)=12x^2\ge0$ pour tout réel $x$, avec $f''(x)=0$ uniquement en $x=0$. La fonction $f$ est donc convexe sur $\mathbb{R}$.
+**Étape 3 — Point d'inflexion.**
+En $x=0$, $f''$ s'annule mais ne change pas de signe (positive de part et d'autre) : la courbe n'admet pas de point d'inflexion en $0$. La proposition B est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est convexe sur $\mathbb{R}$ et sa courbe n'admet pas de point d'inflexion. ».`,
+    r`**Étape 1 — Dériver deux fois.**
+$f'(x)=(2x-x^2)e^{-x}$, puis $f''(x)=\bigl[(2-2x)-(2x-x^2)\bigr]e^{-x}=(x^2-4x+2)e^{-x}$.
+**Étape 2 — Étudier le signe.**
+Comme $e^{-x}>0$, $f''(x)$ a le signe du trinôme $x^2-4x+2$. Son discriminant vaut $16-8=8>0$ : il admet deux racines distinctes $2-\sqrt2$ et $2+\sqrt2$, entre lesquelles il est négatif.
+**Étape 3 — Conclure.**
+$f''$ change de signe en chacune des deux racines : la courbe admet deux points d'inflexion.
+
+> **Conclusion.** La courbe admet $\boxed{2}$ points d'inflexion.`,
+    r`**Étape 1 — Étudier $x^3$ et $e^{-x}$.**
+Pour $f(x)=x^3$, $f''(x)=6x$ change de signe en $0$ : $f$ n'est pas convexe sur $\mathbb{R}$, la proposition A est fausse. Pour $f(x)=e^{-x}$, $f''(x)=e^{-x}>0$ : $f$ est convexe sur $\mathbb{R}$, la proposition B est vraie.
+**Étape 2 — Étudier $-x^2+3x$ et $\sqrt{x^2+1}$.**
+Pour $f(x)=-x^2+3x$, $f''(x)=-2<0$ : $f$ est concave, la proposition C est fausse. Pour $f(x)=\sqrt{x^2+1}$, $f''(x)=\dfrac{1}{(x^2+1)^{3/2}}>0$ : $f$ est convexe sur $\mathbb{R}$, la proposition D est vraie.
+**Étape 3 — Conclure.**
+Seules les propositions B et D sont vraies.
+
+> **Conclusion.** La proposition B est vraie et la proposition D est vraie ; la proposition A est fausse et la proposition C est fausse.`,
+    r`**Étape 1 — Dériver deux fois.**
+$f'(x)=3x^2-3$, puis $f''(x)=6x$.
+**Étape 2 — Résoudre $f''(x)=0$.**
+$6x=0$ donne $x=0$.
+**Étape 3 — Vérifier le changement de signe.**
+$f''(x)<0$ pour $x<0$ et $f''(x)>0$ pour $x>0$ : $f''$ change de signe en $0$, donc la courbe admet bien un point d'inflexion d'abscisse $0$.
+**Étape 4 — Interpréter.**
+La courbe de $f$ est concave sur $]-\infty\,;\,0]$ et convexe sur $[0\,;\,+\infty[$ : le point d'inflexion est l'origine du repère.
+
+> **Conclusion.** L'abscisse cherchée est $x=\boxed{0}$, soit la réponse « 0 ».`,
+    r`**Étape 1 — Calculer $f''$ et trouver l'abscisse.**
+$f'(x)=3x^2-12x+9$, puis $f''(x)=6x-12$. On résout $6x-12=0$, d'où $x=2$. Comme $f''$ change de signe en $2$, c'est l'abscisse du point d'inflexion.
+**Étape 2 — Calculer l'ordonnée.**
+$f(2)=8-24+18+2=4$.
+**Étape 3 — Conclure.**
+Le point d'inflexion est le point de coordonnées $(2\,;\,4)$ : son ordonnée vaut $4$.
+
+> **Conclusion.** L'ordonnée cherchée est $\boxed{4}$.`,
+    r`**Étape 1 — Simplifier $f$.**
+Pour $x\ne0$, $f(x)=\dfrac{x^2-3x+1}{x}=x-3+\dfrac1x$.
+**Étape 2 — Dériver deux fois.**
+$f'(x)=1-\dfrac{1}{x^2}$, puis $f''(x)=\dfrac{2}{x^3}$.
+**Étape 3 — Contrôler le signe.**
+Sur $]0\,;\,+\infty[$, $f''(x)>0$ et $f$ est convexe ; sur $]-\infty\,;\,0[$, $f''(x)<0$ et $f$ est concave. Le signe change en $0$, valeur exclue du domaine.
+
+> **Conclusion.** On obtient $f''(x)=\boxed{2/x^3}$.`,
+    r`**Étape 1 — Calculer $f''(x)$.**
+$f'(x)=4x^3-4x$, puis $f''(x)=12x^2-4=4(3x^2-1)$.
+**Étape 2 — Étudier le signe du trinôme.**
+L'équation $3x^2-1=0$ équivaut à $x=\pm\dfrac{1}{\sqrt3}$. Le trinôme est positif à l'extérieur des racines et négatif entre elles.
+**Étape 3 — Conclure sur la convexité.**
+$f$ est convexe sur $]-\infty\,;\,-\dfrac{1}{\sqrt3}]$ et sur $[\dfrac{1}{\sqrt3}\,;\,+\infty[$, concave sur $[-\dfrac{1}{\sqrt3}\,;\,\dfrac{1}{\sqrt3}]$ : c'est la proposition C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ est convexe sur $]-\infty\,;\,-\frac{1}{\sqrt3}]$ et sur $[\frac{1}{\sqrt3}\,;\,+\infty[$, concave sur $[-\frac{1}{\sqrt3}\,;\,\frac{1}{\sqrt3}]$. ».`,
+    r`**Étape 1 — Vérifier les deux premières propositions.**
+Si $f''$ s'annule sans changer de signe, la convexité ne change pas : il n'y a pas de point d'inflexion, la proposition A est vraie. Par définition, si $f''\ge0$ sur un intervalle $I$, alors $f$ est convexe sur $I$ : la proposition B est vraie.
+**Étape 2 — Examiner $x^3$ et la racine carrée.**
+Pour $f(x)=x^3$, $f''(x)=6x$ change de signe en $0$ : $f$ est concave sur $]-\infty\,;\,0]$ et convexe sur $[0\,;\,+\infty[$, donc pas convexe sur $\mathbb{R}$ : C est fausse. Pour $\sqrt x$, $(\sqrt x)''=-\dfrac{1}{4x\sqrt x}<0$ sur $]0\,;\,+\infty[$ : D est vraie.
+**Étape 3 — Conclure.**
+Les propositions A, B et D sont vraies ; C est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Calculer $f''$ et vérifier le point d'inflexion.**
+$f'(x)=4x^3-6x^2$, puis $f''(x)=12x^2-12x=12x(x-1)$. En $x=1$, $f''$ s'annule en changeant de signe (négatif avant, positif après) : la courbe admet bien un point d'inflexion d'abscisse $1$.
+**Étape 2 — Calculer la pente de la tangente.**
+La pente en $x=1$ est $f'(1)=4\times1^3-6\times1^2=4-6=-2$.
+**Étape 3 — Conclure.**
+La tangente au point d'inflexion d'abscisse $1$ a pour coefficient directeur $-2$.
+
+> **Conclusion.** La pente cherchée est $\boxed{-2}$.`,
+    r`**Étape 1 — Simplifier $f$.**
+Comme $x^3=(x-1)(x^2+x+1)+1$, on a $f(x)=x^2+x+1+\dfrac{1}{x-1}$.
+**Étape 2 — Dériver deux fois.**
+$f'(x)=2x+1-\dfrac{1}{(x-1)^2}$, puis $f''(x)=2+\dfrac{2}{(x-1)^3}$.
+**Étape 3 — Étudier le signe.**
+$f''(x)=0$ équivaut à $(x-1)^3=-1$, soit $x=0$. $f''$ est positif pour $x<0$, négatif pour $0<x<1$, positif pour $x>1$ : la courbe admet un point d'inflexion d'abscisse $0$.
+
+> **Conclusion.** On obtient $f''(x)=\boxed{2+2/(x-1)^3}$.`,
+    r`**Étape 1 — Calculer $f''(x)$.**
+$f'(x)=3x^2-6x$, puis $f''(x)=6x-6=6(x-1)$.
+**Étape 2 — Dresser le tableau de convexité.**
+$f''(x)<0$ pour $x<1$ et $f''(x)>0$ pour $x>1$ : $f$ est concave sur $]-\infty\,;\,1]$ et convexe sur $[1\,;\,+\infty[$.
+**Étape 3 — Identifier le point d'inflexion.**
+$f''$ s'annule et change de signe en $1$ : la courbe admet un point d'inflexion d'abscisse $1$. Seule la proposition B est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ est concave sur $]-\infty\,;\,1]$ et convexe sur $[1\,;\,+\infty[$ ; la courbe admet un point d'inflexion d'abscisse $1$. ».`,
+    r`**Étape 1 — Calculer $f''(x)$.**
+$f'(x)=(2x-x^2)e^{-x}$, puis $f''(x)=\bigl[(2-2x)-(2x-x^2)\bigr]e^{-x}=(x^2-4x+2)e^{-x}$. Les propositions A et B sont vraies, car l'exponentielle est strictement positive.
+**Étape 2 — Déterminer les points d'inflexion.**
+Le trinôme $x^2-4x+2$ a pour racines $2-\sqrt2$ et $2+\sqrt2$ et change de signe en chacune : la courbe admet deux points d'inflexion, la proposition C est vraie.
+**Étape 3 — Examiner la convexité entre les racines.**
+Entre les racines, le trinôme est négatif donc $f''<0$ : $f$ est concave, et non convexe, sur $[2-\sqrt2\,;\,2+\sqrt2]$. La proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Déterminer les abscisses des points d'inflexion.**
+$f'(x)=4x^3-24x^2+36x$, puis $f''(x)=12x^2-48x+36=12(x^2-4x+3)=12(x-1)(x-3)$. $f''$ s'annule et change de signe en $1$ et en $3$ : les points d'inflexion ont pour abscisses $1$ et $3$.
+**Étape 2 — Calculer la pente en $x=1$.**
+$f'(1)=4-24+36=16$.
+**Étape 3 — Contrôler.**
+La tangente en $x=1$ a pour coefficient directeur $16$. On peut vérifier que $f''(0)=36>0$ et $f''(2)=-12<0$ : $1$ est bien un point d'inflexion.
+
+> **Conclusion.** La pente cherchée est $\boxed{16}$.`,
+    r`**Étape 1 — Simplifier et dériver deux fois.**
+Comme $x^2+1=(x-2)(x+2)+5$, on a $f(x)=x+2+\dfrac{5}{x-2}$, donc $f'(x)=1-\dfrac{5}{(x-2)^2}$ et $f''(x)=\dfrac{10}{(x-2)^3}$.
+**Étape 2 — Étudier le signe.**
+$(x-2)^3$ est négatif pour $x<2$ et positif pour $x>2$ : $f''<0$ sur $]-\infty\,;\,2[$ et $f''>0$ sur $]2\,;\,+\infty[$. $f$ est donc concave sur $]-\infty\,;\,2[$ et convexe sur $]2\,;\,+\infty[$.
+**Étape 3 — Point d'inflexion.**
+$f''$ ne s'annule pas sur $\mathbb{R}\setminus\{2\}$ et $2$ est exclu du domaine : la courbe n'admet pas de point d'inflexion. Seule la proposition B est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f''(x)=\dfrac{10}{(x-2)^3}$ ; $f$ est concave sur $]-\infty\,;\,2[$ et convexe sur $]2\,;\,+\infty[$ ; la courbe n'admet pas de point d'inflexion. ».`,
+    r`**Étape 1 — Déterminer les abscisses des points d'inflexion.**
+$f'(x)=4x^3-18x^2+24x$, puis $f''(x)=12x^2-36x+24=12(x^2-3x+2)=12(x-1)(x-2)$. $f''$ change de signe en $1$ et en $2$ : les points d'inflexion ont pour abscisses $1$ et $2$.
+**Étape 2 — Calculer les pentes.**
+$f'(1)=4-18+24=10$ et $f'(2)=32-72+48=8$.
+**Étape 3 — Additionner.**
+La somme des pentes vaut $10+8=18$.
+
+> **Conclusion.** La somme cherchée est $\boxed{18}$.`,
+    r`**Étape 1 — Étudier le signe du trinôme.**
+Comme $e^{-x}>0$, $f''(x)$ a le signe de $x^2-4x+2$, trinôme dont les racines sont $2-\sqrt2$ et $2+\sqrt2$. Il est positif à l'extérieur des racines et négatif entre elles.
+**Étape 2 — Dresser le tableau de convexité.**
+$f''\ge0$ sur $]-\infty\,;\,2-\sqrt2]$ et sur $[2+\sqrt2\,;\,+\infty[$ : $f$ y est convexe. $f''\le0$ sur $[2-\sqrt2\,;\,2+\sqrt2]$ : $f$ y est concave.
+**Étape 3 — Points d'inflexion.**
+$f''$ change de signe en $2-\sqrt2$ et en $2+\sqrt2$ : la courbe admet deux points d'inflexion. Seule la proposition C est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ est convexe sur $]-\infty\,;\,2-\sqrt2]$ et sur $[2+\sqrt2\,;\,+\infty[$, concave sur $[2-\sqrt2\,;\,2+\sqrt2]$ ; la courbe admet deux points d'inflexion d'abscisses $2-\sqrt2$ et $2+\sqrt2$. ».`,
+  ],
+  "tle-derivation-convexite-methodes-s3": [
+    r`**Étape 1 — Rappeler la définition.**
+Un point $A(a\,;\,f(a))$ est un point d'inflexion si la courbe change de convexité de part et d'autre de $a$ : elle est concave d'un côté et convexe de l'autre.
+**Étape 2 — Examiner la condition sur $f''$.**
+Pour une fonction deux fois dérivable, cela se produit lorsque $f''$ s'annule en $a$ en changeant de signe.
+**Étape 3 — Écarter les autres propositions.**
+La proposition A est fausse : $x^4$ vérifie $f''(0)=0$ sans point d'inflexion. La proposition C confond avec un extremum local, la proposition D avec un zéro de $f$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « La courbe admet un point d'inflexion en $a$ lorsque la convexité de $f$ change de part et d'autre de $a$. ».`,
+    r`**Étape 1 — Dériver deux fois.**
+$f'(x)=3x^2+6x$, puis $f''(x)=6x+6$.
+**Étape 2 — Résoudre $f''(x)=0$.**
+$6x+6=0$ donne $x=-1$.
+**Étape 3 — Vérifier le changement de signe.**
+$f''(x)<0$ pour $x<-1$ et $f''(x)>0$ pour $x>-1$ : $f''$ change de signe en $-1$. La courbe est concave sur $]-\infty\,;\,-1]$ et convexe sur $[-1\,;\,+\infty[$.
+**Étape 4 — Préciser le point d'inflexion.**
+On a $f(-1)=-1+3-2=0$ : le point d'inflexion est le point de coordonnées $(-1\,;\,0)$. La tangente en ce point a pour pente $f'(-1)=3-6=-3$.
+
+> **Conclusion.** L'abscisse cherchée est $x=\boxed{-1}$.`,
+    r`**Étape 1 — Énoncer la propriété.**
+Si $f$ est convexe sur $I$, sa courbe est située au-dessus de chacune de ses tangentes sur $I$.
+**Étape 2 — Traduire en inégalité.**
+Pour tous $a$ et $x$ de $I$, on a $f(x)\ge f(a)+f'(a)(x-a)$, où $f(a)+f'(a)(x-a)$ est l'équation de la tangente en $a$.
+**Étape 3 — Cas d'une fonction concave.**
+Le sens de l'inégalité s'inverse : si $f$ est concave, la courbe est en dessous de ses tangentes.
+
+> **Conclusion.** La courbe est située « au-dessus » de chacune de ses tangentes.`,
+    r`**Étape 1 — Calculer la valeur et la dérivée en $1$.**
+$f(1)=1-4+3=0$ et $f'(x)=2x-4$, donc $f'(1)=2-4=-2$.
+**Étape 2 — Écrire l'équation de la tangente.**
+$y=f'(1)(x-1)+f(1)=-2(x-1)+0=-2x+2$.
+**Étape 3 — Vérifier.**
+La tangente passe par le point $(1\,;\,0)$ : $-2\times1+2=0$, et son coefficient directeur vaut bien $-2$.
+**Étape 4 — Contrôler par la convexité.**
+$f''(x)=2>0$, donc $f$ est convexe et sa courbe est au-dessus de la tangente : $f(x)-(-2x+2)=x^2-4x+3+2x-2=x^2-2x+1=(x-1)^2\ge0$, ce qui confirme le calcul.
+
+> **Conclusion.** L'équation réduite est $y=\boxed{-2x+2}$.`,
+    r`**Étape 1 — Calculer $f''(x)$.**
+$f'(x)=4x^3$, puis $f''(x)=12x^2\ge0$ pour tout réel $x$, avec $f''(x)=0$ seulement en $0$.
+**Étape 2 — Conclure sur la convexité.**
+$f''\ge0$ sur $\mathbb{R}$ : la fonction $f$ est convexe sur $\mathbb{R}$.
+**Étape 3 — Étudier le point d'inflexion.**
+$f''$ s'annule en $0$ sans changer de signe : elle reste positive de part et d'autre. La courbe n'admet pas de point d'inflexion. Seule la proposition C est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $f$ est convexe sur $\mathbb{R}$ et sa courbe n'admet pas de point d'inflexion. ».`,
+    r`**Étape 1 — Calculer la dérivée de l'exponentielle.**
+$f(x)=e^x$ donne $f'(x)=e^x$ et $f''(x)=e^x>0$.
+**Étape 2 — Chercher le point de tangence.**
+La tangente en $a$ a pour équation $y=e^a+e^a(x-a)$. Pour qu'elle coïncide avec $y=1+x$, il faut $e^a=1$ pour la pente et $e^a(1-a)=1$ pour l'ordonnée à l'origine ; $e^a=1$ donne $a=0$, et la seconde condition est bien vérifiée.
+**Étape 3 — Vérifier.**
+En $a=0$, la tangente est $y=1+1\times x=1+x$.
+
+> **Conclusion.** Le réel cherché est $a=\boxed{0}$.`,
+    r`**Étape 1 — Vérifier les inégalités de tangente.**
+La fonction $e^x$ est convexe, sa tangente en $0$ est $y=1+x$ : $e^x\ge1+x$ pour tout $x$, la proposition A est vraie. La fonction $\sqrt u$ est concave et sa tangente en $1$ est $u\mapsto1+\dfrac{u-1}{2}=\dfrac{u+1}{2}$ ; avec $u=1+x$, on obtient $\sqrt{1+x}\le1+\dfrac{x}{2}$ pour $x\ge-1$, la proposition B est vraie.
+**Étape 2 — Vérifier l'inégalité des cordes et éliminer D.**
+La concavité de la racine carrée donne, au point milieu, $\sqrt{ab}\le\dfrac{a+b}{2}$ pour $a,b\ge0$ : la proposition C est vraie. Enfin $e^x\le1+x$ est fausse, par exemple pour $x=1$ où $e>2$ : la proposition D est fausse.
+**Étape 3 — Conclure.**
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire l'équation de la tangente en $a=1$.**
+Pour $f(x)=\sqrt x$, on a $f(1)=1$ et $f'(x)=\dfrac{1}{2\sqrt x}$, donc $f'(1)=\dfrac12$. La tangente est $y=1+\dfrac12(x-1)=\dfrac{x+1}{2}$.
+**Étape 2 — Relier à la concavité.**
+Comme $f$ est concave, sa courbe est en dessous de sa tangente : $\sqrt x\le\dfrac{x+1}{2}$ pour tout $x>0$.
+**Étape 3 — Chercher le cas d'égalité.**
+L'égalité a lieu lorsque $x$ est le point de contact de la tangente, c'est-à-dire $x=1$.
+
+> **Conclusion.** L'égalité est vérifiée pour $x=\boxed{1}$, soit la réponse « 1 ».`,
+    r`**Étape 1 — Trouver le point d'inflexion.**
+$f'(x)=3x^2-3$, puis $f''(x)=6x$. L'équation $f''(x)=0$ donne $x=0$ ; $f''$ change de signe en $0$ (négatif avant, positif après), donc la courbe admet un point d'inflexion d'abscisse $0$.
+**Étape 2 — Calculer la pente en ce point.**
+$f'(0)=3\times0^2-3=-3$.
+**Étape 3 — Vérifier.**
+La tangente au point d'inflexion $(0\,;\,1)$ a pour équation $y=-3x+1$.
+
+> **Conclusion.** Le coefficient directeur cherché est $\boxed{-3}$.`,
+    r`**Étape 1 — Calculer la valeur et la dérivée en $2$.**
+$f(2)=\dfrac12$ et $f'(x)=-\dfrac{1}{x^2}$, donc $f'(2)=-\dfrac14$.
+**Étape 2 — Écrire la tangente.**
+$y=f'(2)(x-2)+f(2)=-\dfrac14(x-2)+\dfrac12=-\dfrac{x}{4}+\dfrac12+\dfrac12=1-\dfrac{x}{4}$.
+**Étape 3 — Vérifier.**
+En $x=2$, on retrouve $1-\dfrac12=\dfrac12=f(2)$, et la pente vaut bien $-\dfrac14$.
+**Étape 4 — Contrôler par la convexité.**
+Sur $]0\,;\,+\infty[$, $f''(x)=\dfrac{2}{x^3}>0$ : la fonction inverse est convexe, donc sa courbe est au-dessus de la tangente. En effet, $\dfrac1x-\left(1-\dfrac{x}{4}\right)=\dfrac{4-4x+x^2}{4x}=\dfrac{(x-2)^2}{4x}\ge0$.
+
+> **Conclusion.** L'équation réduite est $y=\boxed{1-x/4}$.`,
+    r`**Étape 1 — Utiliser l'inégalité des cordes.**
+Pour une fonction concave comme la racine carrée, la courbe est au-dessus de ses cordes : pour $t\in[0\,;\,1]$, $f\bigl((1-t)a+tb\bigr)\ge(1-t)f(a)+tf(b)$.
+**Étape 2 — Appliquer au point milieu.**
+Avec $t=\dfrac12$, on obtient $f\left(\dfrac{a+b}{2}\right)\ge\dfrac{f(a)+f(b)}{2}$, soit $\sqrt{\dfrac{a+b}{2}}\ge\dfrac{\sqrt a+\sqrt b}{2}$ pour $a,b\ge0$.
+**Étape 3 — Écarter les autres propositions.**
+Les propositions B et C inversent le sens de l'inégalité, et la proposition D est fausse pour $a=b=1$ (on aurait $\sqrt2\ge2$).
+**Étape 4 — Cas d'égalité et contrôle numérique.**
+Comme la fonction racine carrée est strictement concave sur $]0\,;\,+\infty[$, l'inégalité des cordes est stricte dès que $a\ne b$ ; l'égalité a lieu si et seulement si $a=b$. Pour $a=1$ et $b=9$, on obtient $\sqrt5\approx2{,}236$ à gauche et $(1+3)/2=2$ à droite, ce qui est cohérent.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\sqrt{\dfrac{a+b}{2}}\ge\dfrac{\sqrt a+\sqrt b}{2}$ pour tous $a,b\ge0$ ».`,
+    r`**Étape 1 — Calculer $f''$.**
+$f(x)=x^3$ donne $f'(x)=3x^2$ et $f''(x)=6x$, donc $f''(0)=0$ : la proposition A est vraie.
+**Étape 2 — Étudier le signe de $f''$.**
+$f''(x)<0$ pour $x<0$ et $f''(x)>0$ pour $x>0$ : $f$ est concave sur $]-\infty\,;\,0]$ et convexe sur $[0\,;\,+\infty[$. La convexité change en $0$, donc la courbe admet un point d'inflexion en $0$ : la proposition B est vraie.
+**Étape 3 — Conclure pour C et D.**
+$f$ n'est pas convexe sur $\mathbb{R}$ : la proposition C est fausse. La tangente en $0$ est la droite d'équation $y=0$ ; or $x^3<0$ pour $x<0$ et $x^3>0$ pour $x>0$ : la courbe traverse cette tangente, la proposition D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Déterminer les abscisses des points d'inflexion.**
+$f'(x)=4x^3-12x^2$, puis $f''(x)=12x^2-24x=12x(x-2)$.
+**Étape 2 — Étudier le signe de $f''$.**
+Le trinôme $12x(x-2)$ est du signe de $x(x-2)$ : positif sur $]-\infty\,;\,0[$, négatif sur $]0\,;\,2[$ et positif sur $]2\,;\,+\infty[$. $f''$ s'annule donc en changeant de signe en $0$ et en $2$ : ce sont les abscisses des deux points d'inflexion.
+**Étape 3 — Calculer les ordonnées.**
+$f(0)=0$ et $f(2)=2^4-4\times2^3=16-32=-16$.
+**Étape 4 — Additionner.**
+La somme des ordonnées vaut $0+(-16)=-16$.
+
+> **Conclusion.** La somme cherchée est $\boxed{-16}$.`,
+    r`**Étape 1 — Déterminer le point d'inflexion.**
+$f'(x)=3x^2-6x$, puis $f''(x)=6x-6=6(x-1)$. L'équation $f''(x)=0$ donne $x=1$ ; $f''$ est négatif pour $x<1$ et positif pour $x>1$, donc $f''$ change de signe en $1$ : le point d'inflexion est le point de coordonnées $(1\,;\,f(1))$ avec $f(1)=1-3+2=0$.
+**Étape 2 — Calculer la pente.**
+$f'(1)=3-6=-3$, ce qui est cohérent avec le fait que $f$ décroît avant $1$ et croît après, puisque $f'(x)=3x(x-2)$.
+**Étape 3 — Écrire la tangente.**
+$y=f'(1)(x-1)+f(1)=-3(x-1)=-3x+3$.
+**Étape 4 — Vérifier.**
+En $x=1$, on retrouve $-3+3=0=f(1)$ ; la droite passe bien par le point d'inflexion et sa pente vaut $-3$.
+
+> **Conclusion.** L'équation réduite est $y=\boxed{-3x+3}$.`,
+    r`**Étape 1 — Étudier la convexité de l'exponentielle.**
+$f(x)=e^x$ donne $f''(x)=e^x>0$ pour tout réel $x$ : la fonction exponentielle est strictement convexe sur $\mathbb{R}$.
+**Étape 2 — Écrire la tangente en $0$.**
+$f(0)=1$ et $f'(0)=1$, donc la tangente en $0$ a pour équation $y=1+x$.
+**Étape 3 — Conclure.**
+La courbe d'une fonction convexe est au-dessus de ses tangentes : $e^x\ge1+x$ pour tout $x$. Il n'y a pas égalité pour tout $x$, seulement en $x=0$. Seule la proposition B est correcte.
+
+> **Conclusion.** La bonne réponse est la proposition B : « L'inégalité vient de la convexité de la fonction exponentielle : la courbe est au-dessus de sa tangente en $0$, d'équation $y=1+x$. ».`,
+    r`**Étape 1 — Calculer les dérivées.**
+$f'(x)=3x^2-6x+3=3(x-1)^2$, puis $f''(x)=6(x-1)$ : la proposition A est vraie.
+**Étape 2 — Identifier le point d'inflexion.**
+$f''$ s'annule en $1$ en changeant de signe (négatif avant, positif après). De plus $f(1)=1-3+3=1$ : la courbe admet un point d'inflexion en $(1\,;\,1)$, la proposition B est vraie. $f$ est concave sur $]-\infty\,;\,1]$ et convexe sur $[1\,;\,+\infty[$, donc pas convexe sur $\mathbb{R}$ : la proposition C est fausse.
+**Étape 3 — Tangente au point d'inflexion.**
+$f'(1)=0$ et $f(1)=1$, donc la tangente est $y=1$ : la proposition D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Écrire l'équation de la tangente en $a=4$.**
+Pour $f(x)=\sqrt x$, on a $f(4)=2$ et $f'(x)=\dfrac{1}{2\sqrt x}$, donc $f'(4)=\dfrac14$. La tangente a pour équation $y=2+\dfrac14(x-4)=\dfrac{x}{4}+1$.
+**Étape 2 — Exploiter la concavité.**
+La fonction racine carrée étant concave sur $]0\,;\,+\infty[$, sa courbe est en dessous de cette tangente pour tout $x>0$ : $\sqrt x\le\dfrac{x}{4}+1$.
+**Étape 3 — Évaluer en $x=5$.**
+On obtient $\sqrt5\le\dfrac54+1=\dfrac94=2{,}25$. La majoration vaut donc $2{,}25$, et $\sqrt5\approx2{,}236$ est bien en dessous.
+
+> **Conclusion.** La majoration cherchée est $\boxed{2.25}$.`,
+    r`**Étape 1 — Examiner les propositions A et B.**
+La proposition A est fausse : pour $f(x)=x^4$, on a $f''(x)=12x^2$, donc $f''(0)=0$, mais $f''\ge0$ partout et la courbe n'admet pas de point d'inflexion en $0$. La proposition B est fausse : pour $f(x)=x^3-3x$, la courbe admet un point d'inflexion en $0$ et la tangente y a pour pente $f'(0)=-3$, donc elle n'est pas horizontale.
+**Étape 2 — Examiner les propositions C et D.**
+La proposition C est vraie : en un point d'inflexion, la courbe était d'un côté de sa tangente avant le point et passe de l'autre côté après, donc la tangente traverse la courbe. La proposition D est fausse : la fonction $e^x$ est convexe sur $\mathbb{R}$ et sa courbe n'admet aucun point d'inflexion.
+**Étape 3 — Conclure.**
+Seule la proposition C est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition C : « En un point d'inflexion, la tangente traverse la courbe. ».`,
+    r`**Étape 1 — Utiliser l'inégalité de l'exponentielle.**
+Pour tout réel $x$, $e^x\ge1+x$. En soustrayant $x$ aux deux membres, on obtient $g(x)=e^x-x\ge1$.
+**Étape 2 — Chercher l'égalité.**
+La fonction exponentielle est strictement convexe et sa courbe est strictement au-dessus de sa tangente en $0$ sauf au point de contact : $e^x=1+x$ équivaut à $x=0$. Ainsi $g(x)=1$ si et seulement si $x=0$.
+**Étape 3 — Conclure.**
+La fonction $g$ est donc minorée par $1$ et atteint cette valeur en $0$ : son minimum sur $\mathbb{R}$ vaut $g(0)=e^0-0=1$.
+
+> **Conclusion.** Le minimum de $g$ sur $\mathbb{R}$ est $\boxed{1}$.`,
+    r`**Étape 1 — Justifier la convexité de l'exponentielle.**
+La fonction $f(x)=e^x$ est deux fois dérivable sur $\mathbb{R}$ avec $f'(x)=e^x$ et $f''(x)=e^x>0$ pour tout réel $x$ : elle est donc strictement convexe sur $\mathbb{R}$.
+**Étape 2 — Écrire la tangente en $0$.**
+On a $f(0)=1$ et $f'(0)=1$, donc la tangente en $0$ a pour équation $y=f'(0)(x-0)+f(0)=1+x$.
+**Étape 3 — Conclure et écarter les autres propositions.**
+La courbe d'une fonction convexe est située au-dessus de chacune de ses tangentes : $e^x\ge1+x$ pour tout réel $x$. La proposition B parle de concavité, la proposition C n'utilise qu'une corde entre $0$ et $1$ (insuffisante pour tout $x$ réel), la proposition D ne compare que $e^x$ à $1$ et oublie le terme $x$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f(x)=e^x$ est convexe car $f''(x)=e^x>0$ ; la tangente en $0$ a pour équation $y=1+x$ ; la courbe étant au-dessus de ses tangentes, $e^x\ge1+x$. ».`,
   ],
   "tle-derivation-convexite-p11-s0": [
     r`**Étape 1 — Poser le changement de variable.**
