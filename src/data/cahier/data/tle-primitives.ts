@@ -70,6 +70,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Domaine de validité de l'inverse du carré`, prompt: r`La fonction $F(x)=-\dfrac1x$ est-elle une primitive de $f(x)=\dfrac{1}{x^2}$ sur $\mathbb{R}$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 6 },
     { title: r`Synthèse sur les primitives usuelles`, prompt: r`Lesquelles des affirmations suivantes, portant sur des fonctions $F$ et $f$ explicites, sont vraies ?`, type: "multi", options: [r`La fonction $F(x)=x^3-x^2+x$ est une primitive de $f(x)=3x^2-2x+1$ sur $\mathbb{R}$.`, r`La fonction $F(x)=e^x+\cos x$ est une primitive de $f(x)=e^x-\sin x$ sur $\mathbb{R}$.`, r`La fonction $F(x)=\ln x-\dfrac1x$ est une primitive de $f(x)=\dfrac1x+\dfrac{1}{x^2}$ sur $]0\,;\,+\infty[$.`, r`La fonction $F(x)=2\sqrt{x}-3x$ est une primitive de $f(x)=\dfrac{1}{\sqrt{x}}-3$ sur $\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
   ],
+  "tle-primitives-reference-s0": [
+    { title: r`Famille des primitives d'une fonction`, prompt: r`Soit $f$ une fonction continue sur un intervalle $I$ et $F$ une primitive de $f$ sur $I$. Toute primitive de $f$ sur $I$ est de la forme :`, type: "qcm", options: [r`$F(x)+k$ où $k$ est une constante réelle`, r`$kF(x)$ où $k$ est une constante réelle`, r`$F(x+k)$ où $k$ est une constante réelle`, r`$F(kx)$ où $k$ est une constante réelle`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Primitive de 2x vérifiant F(0) = 1`, prompt: r`Soit $F$ la primitive de $f(x)=2x$ sur $\mathbb{R}$ telle que $F(0)=1$. Calculer $F(3)$.`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
+    { title: r`Valeur en 0 d'une primitive de 4x`, prompt: r`Soit $F$ la primitive de $f(x)=4x$ sur $\mathbb{R}$ telle que $F(1)=2$. Que vaut $F(0)$ ?`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 1 },
+    { title: r`Primitive de 3x au carré`, prompt: r`Donner l'expression d'une primitive $F$ de $f(x)=3x^2$ sur $\mathbb{R}$ (sans constante).`, type: "expression", answer: { type: "expression", expected: "x^3", variable: "x" }, difficulty: 1 },
+    { title: r`Primitive de 2x plus 1`, prompt: r`Parmi les fonctions suivantes, laquelle est une primitive de $f(x)=2x+1$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$2x^2+x-1$`, r`$x^2+x-5$`, r`$x^2+1$`, r`$2$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Primitive de 3x au carré moins 4x vérifiant F(1) = 2`, prompt: r`Soit $F$ la primitive de $f(x)=3x^2-4x$ sur $\mathbb{R}$ telle que $F(1)=2$. Calculer $F(2)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Primitives de 2x`, prompt: r`Quelles fonctions sont des primitives de $f(x)=2x$ sur $\mathbb{R}$ ?`, type: "multi", options: [r`$x\mapsto x^2$`, r`$x\mapsto x^2+5$`, r`$x\mapsto (x+1)^2$`, r`$x\mapsto x^2-3x$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Primitive de 6x moins 2 vérifiant F(0) = 5`, prompt: r`Déterminer l'expression de la primitive $F$ de $f(x)=6x-2$ sur $\mathbb{R}$ telle que $F(0)=5$.`, type: "expression", answer: { type: "expression", expected: "3x^2-2x+5", variable: "x" }, difficulty: 2 },
+    { title: r`Existence et unicité d'une primitive`, prompt: r`Soit $f$ une fonction continue sur un intervalle $I$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$f$ admet exactement une primitive sur $I$.`, r`$f$ admet une unique primitive sur $I$ prenant une valeur donnée en un point de $I$.`, r`$f$ admet au plus une primitive sur $I$.`, r`$f$ admet une primitive sur $I$ seulement si $f$ est positive sur $I$.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Primitive de 3x au carré moins 6x plus 1 vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive de $f(x)=3x^2-6x+1$ sur $\mathbb{R}$ telle que $F(1)=0$. Calculer $F(-1)$.`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 3 },
+    { title: r`Propriétés de deux primitives d'une même fonction`, prompt: r`Soit $f$ une fonction continue sur un intervalle $I$, et $F$, $G$ deux primitives de $f$ sur $I$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$G-F$ est constante sur $I$.`, r`$F-G$ est dérivable sur $I$ et $(F-G)'=0$.`, r`Pour tout réel $k$, $F+k$ est une primitive de $f$ sur $I$.`, r`$FG$ est une primitive de $f^2$ sur $I$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Primitive de 4x au cube vérifiant F(1) = 3`, prompt: r`Déterminer l'expression de la primitive $F$ de $f(x)=4x^3$ sur $\mathbb{R}$ telle que $F(1)=3$.`, type: "expression", answer: { type: "expression", expected: "x^4+2", variable: "x" }, difficulty: 3 },
+    { title: r`Primitive de x au cube moins x vérifiant F(1) = 0`, prompt: r`La primitive $F$ de $f(x)=x^3-x$ sur $\mathbb{R}$ telle que $F(1)=0$ est :`, type: "qcm", options: [r`$F(x)=\dfrac{x^4}{4}-\dfrac{x^2}{2}+\dfrac14$`, r`$F(x)=\dfrac{x^4}{4}-\dfrac{x^2}{2}-\dfrac14$`, r`$F(x)=4x^4-2x^2+\dfrac14$`, r`$F(x)=\dfrac{x^4}{4}-\dfrac{x^2}{2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Paramètre d'une famille de primitives`, prompt: r`Pour tout réel $a$, on pose $F_a(x)=ax^2+(a+1)x$. La fonction $F_a$ est une primitive sur $\mathbb{R}$ de $f(x)=6x+4$ si et seulement si $a$ vaut quel nombre ?`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 4 },
+    { title: r`Primitives de 2x et translations`, prompt: r`Soit $f(x)=2x$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La primitive de $f$ sur $\mathbb{R}$ qui s'annule en $0$ est $x\mapsto x^2$.`, r`La primitive de $f$ sur $\mathbb{R}$ qui vaut $1$ en $1$ est $x\mapsto x^2$.`, r`Les courbes des primitives de $f$ se déduisent les unes des autres par translation verticale.`, r`Deux primitives distinctes de $f$ sur $\mathbb{R}$ peuvent se couper.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Primitive de 3x au carré moins 2x plus 1 vérifiant F(1) = 2`, prompt: r`Déterminer l'expression de l'unique primitive $F$ de $f(x)=3x^2-2x+1$ sur $\mathbb{R}$ telle que $F(1)=2$.`, type: "expression", answer: { type: "expression", expected: "x^3-x^2+x+1", variable: "x" }, difficulty: 4 },
+    { title: r`Primitive impaire d'une fonction paire`, prompt: r`Soit $f$ une fonction paire et continue sur $\mathbb{R}$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`Toute primitive de $f$ sur $\mathbb{R}$ est impaire.`, r`Toute primitive de $f$ sur $\mathbb{R}$ est paire.`, r`Il existe une unique primitive de $f$ sur $\mathbb{R}$ qui est impaire : c'est celle qui s'annule en $0$.`, r`Aucune primitive de $f$ sur $\mathbb{R}$ ne peut être impaire.`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Primitive d'une primitive`, prompt: r`Soit $F$ la primitive de $f(x)=2x+1$ sur $\mathbb{R}$ telle que $F(0)=1$, et $G$ la primitive de $F$ sur $\mathbb{R}$ telle que $G(0)=0$. Calculer $G(1)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.833, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Écart entre deux primitives de x au carré`, prompt: r`Soient $F$ et $G$ les primitives de $f(x)=x^2$ sur $\mathbb{R}$ telles que $F(0)=0$ et $G(1)=0$. La fonction $G-F$ est constante et vaut :`, type: "qcm", options: [r`$\dfrac13$`, r`$0$`, r`$-\dfrac{1}{3}x^3$`, r`$-\dfrac{1}{3}$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Double primitive d'un polynôme`, prompt: r`Soit $F$ la primitive de $f(x)=3x^2-2x$ sur $\mathbb{R}$ telle que $F(1)=4$, et $G$ la primitive de $F$ sur $\mathbb{R}$ telle que $G(0)=0$. Calculer $G(2)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 9.333, tolerance: 0.001 }, difficulty: 6 },
+  ],
+  "tle-primitives-reference-s1": [
+    { title: r`Primitive de x puissance 5`, prompt: r`Une primitive sur $\mathbb{R}$ de $f(x)=x^5$ est :`, type: "qcm", options: [r`$\dfrac{x^6}{6}$`, r`$5x^4$`, r`$\dfrac{x^4}{4}$`, r`$6x^6$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Primitive de 1 sur x au cube vérifiant F(1) = 1`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{1}{x^3}$ telle que $F(1)=1$. Calculer $F(2)$.`, type: "numeric", answer: { type: "numeric", value: 1.375 }, difficulty: 1 },
+    { title: r`Primitive de 1 sur racine de x égale à 6`, prompt: r`Les primitives sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{1}{\sqrt{x}}$ sont les fonctions $x\mapsto2\sqrt{x}+k$. Pour quelle valeur de $x>0$ la primitive correspondant à $k=0$ vaut-elle $6$ ?`, type: "short", answer: { type: "short", accepted: ["9"] }, difficulty: 1 },
+    { title: r`Primitive de x puissance 7`, prompt: r`Donner l'expression d'une primitive $F$ de $f(x)=x^7$ sur $\mathbb{R}$ (sans constante).`, type: "expression", answer: { type: "expression", expected: "x^8/8", variable: "x" }, difficulty: 1 },
+    { title: r`Primitive de 1 sur x au carré`, prompt: r`Laquelle de ces fonctions est une primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{1}{x^2}$ ?`, type: "qcm", options: [r`$x\mapsto\dfrac{1}{x}$`, r`$x\mapsto-\dfrac{1}{x}$`, r`$x\mapsto\dfrac{1}{2x}$`, r`$x\mapsto\ln x$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Primitive de 1 sur x vérifiant F(1) = 3`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{1}{x}$ telle que $F(1)=3$. Calculer $F(e)$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Primitives de 1 sur x et logarithme`, prompt: r`Quelles fonctions sont des primitives sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{1}{x}$ ?`, type: "multi", options: [r`$x\mapsto\ln x$`, r`$x\mapsto\ln x+5$`, r`$x\mapsto\ln(2x)$`, r`$x\mapsto\ln(x^2)$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Primitive de x moins 1 sur x au carré`, prompt: r`Donner l'expression de la primitive $F$ sur $]0\,;\,+\infty[$ de $f(x)=x^2-\dfrac{1}{x^2}$ telle que $F(1)=0$.`, type: "expression", answer: { type: "expression", expected: "x^3/3+1/x-4/3", variable: "x" }, difficulty: 2 },
+    { title: r`Primitive de x au carré moins 2x plus 1 sur x`, prompt: r`Sur $]0\,;\,+\infty[$, une primitive de $f(x)=x^2-2x+\dfrac{1}{x}$ est :`, type: "qcm", options: [r`$x\mapsto\dfrac{x^3}{3}-x^2+\ln x$`, r`$x\mapsto\dfrac{x^3}{3}-x^2-\dfrac{1}{x^2}$`, r`$x\mapsto2x-2-\dfrac{1}{x^2}$`, r`$x\mapsto\dfrac{x^3}{3}-2x^2+\ln x$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Valeur en e carré d'une primitive de 1 sur x`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{1}{x}$ telle que $F(1)=2$. Que vaut $F(e^2)$ ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 3 },
+    { title: r`Primitives de moins 1 sur x au carré`, prompt: r`Sur $]0\,;\,+\infty[$, quelles fonctions sont des primitives de $f(x)=-\dfrac{1}{x^2}$ ?`, type: "multi", options: [r`$x\mapsto\dfrac{1}{x}$`, r`$x\mapsto\dfrac{1}{x}+7$`, r`$x\mapsto-\dfrac{1}{x}$`, r`$x\mapsto\ln x$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Primitive de 1 sur x plus 2x`, prompt: r`Donner l'expression de la primitive $F$ sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{1}{x}+2x$ telle que $F(1)=0$.`, type: "expression", answer: { type: "expression", expected: "ln(x)+x^2-1", variable: "x" }, difficulty: 3 },
+    { title: r`Primitive de 1 sur x au cube vérifiant F(1) = 2`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{1}{x^3}$ telle que $F(1)=2$. Alors $F(x)$ est égale à :`, type: "qcm", options: [r`$F(x)=-\dfrac{1}{2x^2}+\dfrac52$`, r`$F(x)=-\dfrac{1}{x^2}+\dfrac52$`, r`$F(x)=\dfrac{1}{2x^2}+\dfrac32$`, r`$F(x)=-\dfrac{1}{2x^2}+\dfrac32$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Primitive de x au cube moins 1 sur x au carré`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=x^3-\dfrac{1}{x^2}$ telle que $F(1)=\dfrac{5}{4}$. Calculer $F(2)$.`, type: "numeric", answer: { type: "numeric", value: 4.5 }, difficulty: 4 },
+    { title: r`Primitives de référence sur les réels positifs`, prompt: r`Sur $]0\,;\,+\infty[$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Les primitives de $x\mapsto\dfrac{1}{\sqrt{x}}$ sont $x\mapsto2\sqrt{x}+k$, $k\in\mathbb{R}$.`, r`Une primitive de $x\mapsto x^{-3}$ est $x\mapsto-\dfrac{1}{2x^2}$.`, r`Les primitives de $x\mapsto\dfrac{1}{x}$ sont $x\mapsto\ln x+k$, $k\in\mathbb{R}$.`, r`Une primitive de $x\mapsto x^5$ est $x\mapsto\dfrac{x^5}{5}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Primitive de 3x au carré moins 2x plus 1 sur x`, prompt: r`Déterminer l'expression de la primitive $F$ sur $]0\,;\,+\infty[$ de $f(x)=3x^2-2x+\dfrac{1}{x}$ telle que $F(1)=0$.`, type: "expression", answer: { type: "expression", expected: "x^3-x^2+ln(x)", variable: "x" }, difficulty: 4 },
+    { title: r`Primitive de logarithme`, prompt: r`Pour $x>0$, on pose $F(x)=\ln x$. La primitive $G$ de $F$ sur $]0\,;\,+\infty[$ telle que $G(1)=3$ est :`, type: "qcm", options: [r`$G(x)=x\ln x-x+2$`, r`$G(x)=\dfrac{1}{x}+3$`, r`$G(x)=x\ln x-x+4$`, r`$G(x)=x\ln x+x+4$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Primitive mixte avec racine carrée`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{2}{x^3}+\dfrac{3}{x^2}+\dfrac{1}{\sqrt{x}}$ telle que $F(1)=0$. Calculer $F(4)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 5.188, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Primitive de x au carré moins 2 plus 1 sur x au carré`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=x^2-2+\dfrac{1}{x^2}$ telle que $F(1)=0$. Laquelle des fonctions suivantes est $F$ ?`, type: "qcm", options: [r`$F(x)=\dfrac{x^3}{3}-2x+\dfrac{1}{x}+\dfrac83$`, r`$F(x)=\dfrac{x^3}{3}-2x-\dfrac{1}{x}+\dfrac53$`, r`$F(x)=x^3-2x-\dfrac{1}{x}+\dfrac83$`, r`$F(x)=\dfrac{x^3}{3}-2x-\dfrac{1}{x}+\dfrac83$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Primitive d'une fraction rationnelle en 1 sur x`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{x^2+x-1}{x^2}$ telle que $F(1)=0$. Calculer $F(e)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.086, tolerance: 0.001 }, difficulty: 6 },
+  ],
+  "tle-primitives-reference-s2": [
+    { title: r`Primitive de sinus`, prompt: r`Une primitive sur $\mathbb{R}$ de $f(x)=\sin x$ est :`, type: "qcm", options: [r`$x\mapsto -\cos x$`, r`$x\mapsto \cos x$`, r`$x\mapsto \sin x$`, r`$x\mapsto -\sin(2x)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Primitive de l'exponentielle vérifiant F(0) = 2`, prompt: r`Soit $F$ la primitive de $f(x)=e^x$ sur $\mathbb{R}$ telle que $F(0)=2$. Calculer $F(\ln 3)$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 1 },
+    { title: r`Primitive de cosinus vérifiant F(0) = 1`, prompt: r`Soit $F$ la primitive de $f(x)=\cos x$ sur $\mathbb{R}$ telle que $F(0)=1$. Que vaut $F\left(\dfrac{\pi}{2}\right)$ ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 1 },
+    { title: r`Primitive de l'exponentielle de 2x`, prompt: r`Donner l'expression d'une primitive $F$ de $f(x)=e^{2x}$ sur $\mathbb{R}$ (sans constante).`, type: "expression", answer: { type: "expression", expected: "exp(2x)/2", variable: "x" }, difficulty: 1 },
+    { title: r`Primitive de e^x plus 2 sinus`, prompt: r`Parmi les fonctions suivantes, laquelle est une primitive sur $\mathbb{R}$ de $f(x)=e^x+2\sin x$ ?`, type: "qcm", options: [r`$x\mapsto e^x+2\cos x$`, r`$x\mapsto e^x-2\cos x$`, r`$x\mapsto e^x-2\sin x$`, r`$x\mapsto -e^x-2\cos x$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Primitive de 2e^x vérifiant F(0) = 1`, prompt: r`Soit $F$ la primitive de $f(x)=2e^x$ sur $\mathbb{R}$ telle que $F(0)=1$. Calculer $F(\ln 5)$.`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 2 },
+    { title: r`Primitives de cosinus`, prompt: r`Quelles fonctions sont des primitives sur $\mathbb{R}$ de $f(x)=\cos x$ ?`, type: "multi", options: [r`$x\mapsto \sin x$`, r`$x\mapsto \sin x+3$`, r`$x\mapsto -\sin x$`, r`$x\mapsto \sin(2x)$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Primitive de 2cos x moins 3sin x vérifiant F(0) = 1`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=2\cos x-3\sin x$ telle que $F(0)=1$.`, type: "expression", answer: { type: "expression", expected: "2sin(x)+3cos(x)-2", variable: "x" }, difficulty: 2 },
+    { title: r`Primitive de sin(2x) vérifiant F(0) = 1`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=\sin(2x)$ telle que $F(0)=1$. Alors pour tout réel $x$ :`, type: "qcm", options: [r`$F(x)=-\dfrac12\cos(2x)+\dfrac52$`, r`$F(x)=-2\cos(2x)+3$`, r`$F(x)=-\dfrac12\cos(2x)+\dfrac32$`, r`$F(x)=\dfrac12\cos(2x)+\dfrac32$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Primitive de e^{2x} vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=e^{2x}$ telle que $F(0)=0$. Calculer $F(\ln 2)$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 3 },
+    { title: r`Primitives de fonctions trigonométriques et exponentielles`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Une primitive de $x\mapsto e^{3x}$ sur $\mathbb{R}$ est $x\mapsto \dfrac13 e^{3x}$.`, r`Une primitive de $x\mapsto \sin(2x)$ sur $\mathbb{R}$ est $x\mapsto -\dfrac12\cos(2x)$.`, r`Une primitive de $x\mapsto \cos(3x)$ sur $\mathbb{R}$ est $x\mapsto \dfrac13\sin(3x)$.`, r`Une primitive de $x\mapsto \sin x$ sur $\mathbb{R}$ est $x\mapsto \cos x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Primitive de e^x plus 2cos x vérifiant F(0) = 1`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=e^x+2\cos x$ telle que $F(0)=1$.`, type: "expression", answer: { type: "expression", expected: "exp(x)+2sin(x)", variable: "x" }, difficulty: 3 },
+    { title: r`Primitive de e^{2x} plus 2sin x vérifiant F(0) = 2`, prompt: r`La primitive $F$ sur $\mathbb{R}$ de $f(x)=e^{2x}+2\sin x$ telle que $F(0)=2$ est :`, type: "qcm", options: [r`$F(x)=\dfrac12 e^{2x}-2\cos x+\dfrac52$`, r`$F(x)=2e^{2x}-2\cos x+\dfrac72$`, r`$F(x)=\dfrac12 e^{2x}+2\cos x+\dfrac72$`, r`$F(x)=\dfrac12 e^{2x}-2\cos x+\dfrac72$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Primitive de 2sin(2x) plus 3cos x vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=2\sin(2x)+3\cos x$ telle que $F(0)=0$. Calculer $F\left(\dfrac{\pi}{2}\right)$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 4 },
+    { title: r`Primitives de fonctions trigonométriques et exponentielles`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Une primitive de $x\mapsto e^x(\sin x+\cos x)$ sur $\mathbb{R}$ est $x\mapsto e^x\sin x$.`, r`Une primitive de $x\mapsto \sin^2 x$ sur $\mathbb{R}$ est $x\mapsto \dfrac{x}{2}-\dfrac{\sin(2x)}{4}$.`, r`Une primitive de $x\mapsto e^x\cos x$ sur $\mathbb{R}$ est $x\mapsto e^x\sin x$.`, r`Une primitive de $x\mapsto \cos(2x)+\sin(2x)$ sur $\mathbb{R}$ est $x\mapsto \dfrac12\sin(2x)-\dfrac12\cos(2x)$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Primitive de 3e^{-x} plus sin(2x) vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=3e^{-x}+\sin(2x)$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "-3exp(-x)-cos(2x)/2+7/2", variable: "x" }, difficulty: 4 },
+    { title: r`Primitive de e^x cos x`, prompt: r`On cherche une primitive de $f(x)=e^x\cos x$ sur $\mathbb{R}$ sous la forme $F(x)=e^x(A\cos x+B\sin x)$. Laquelle des fonctions suivantes est une primitive de $f$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$\dfrac12 e^x(\cos x-\sin x)$`, r`$\dfrac12 e^x(\cos x+\sin x)$`, r`$e^x(\cos x+\sin x)$`, r`$\dfrac12 e^x(\sin x-\cos x)$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Primitive de e^x sin x vérifiant F(0) = 0`, prompt: r`On considère $f(x)=e^x\sin x$. Il existe une unique primitive $F$ de $f$ sur $\mathbb{R}$ de la forme $F(x)=e^x(A\cos x+B\sin x)+k$ telle que $F(0)=0$. Calculer $F(\pi)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 12.07, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Primitive de e^{2x} plus 2sin(2x) évaluée en pi/4`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=e^{2x}+2\sin(2x)$ telle que $F(0)=1$. La valeur exacte de $F\left(\dfrac{\pi}{4}\right)$ est :`, type: "qcm", options: [r`$\dfrac{e^{\pi/2}+1}{2}$`, r`$\dfrac{e^{\pi/2}}{2}$`, r`$\dfrac{e^{\pi/4}+3}{2}$`, r`$\dfrac{e^{\pi/2}+3}{2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Primitive d'une combinaison d'exponentielles`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=8e^{2x}-6e^x+2e^{-x}$ telle que $F(0)=0$. Que vaut $F(\ln 2)$ ?`, type: "short", answer: { type: "short", accepted: ["7"] }, difficulty: 6 },
+  ],
+  "tle-primitives-reference-s3": [
+    { title: r`Primitive de l'inverse de la racine carrée`, prompt: r`Parmi les fonctions suivantes, laquelle est une primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{1}{\sqrt{x}}$ ?`, type: "qcm", options: [r`$x\mapsto 2\sqrt{x}$`, r`$x\mapsto \sqrt{x}$`, r`$x\mapsto \dfrac{1}{2\sqrt{x}}$`, r`$x\mapsto -\dfrac{1}{\sqrt{x}}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Primitive de 2x plus 1 sur x vérifiant F(1) = 1`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=2x+\dfrac{1}{x}$ telle que $F(1)=1$. Calculer $F(e)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 8.389, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Primitive de 2 sur x au carré vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{2}{x^2}$ telle que $F(1)=0$. Que vaut $F\left(\dfrac12\right)$ ?`, type: "short", answer: { type: "short", accepted: ["-2"] }, difficulty: 1 },
+    { title: r`Primitive de e^x moins sinus`, prompt: r`Donner l'expression d'une primitive $F$ sur $\mathbb{R}$ de $f(x)=e^x-\sin x$ (sans constante).`, type: "expression", answer: { type: "expression", expected: "exp(x)+cos(x)", variable: "x" }, difficulty: 1 },
+    { title: r`Primitive de x plus 1 sur racine de x`, prompt: r`Sur $]0\,;\,+\infty[$, une primitive de $f(x)=x+\dfrac{1}{\sqrt{x}}$ est :`, type: "qcm", options: [r`$x\mapsto \dfrac{x^2}{2}+\sqrt{x}$`, r`$x\mapsto \dfrac{x^2}{2}+2\sqrt{x}$`, r`$x\mapsto 2x^2+2\sqrt{x}$`, r`$x\mapsto \dfrac{x^2}{2}-\dfrac{1}{\sqrt{x}}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Primitive d'un quotient en x`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{x^3+2x^2-1}{x}$ telle que $F(1)=0$. Calculer $F(2)$, arrondi à $10^{-2}$ près.`, type: "numeric", answer: { type: "numeric", value: 4.64, tolerance: 0.005 }, difficulty: 2 },
+    { title: r`Primitives de x moins 1 sur x`, prompt: r`Sur $]0\,;\,+\infty[$, quelles fonctions sont des primitives de $f(x)=x-\dfrac{1}{x}$ ?`, type: "multi", options: [r`$x\mapsto \dfrac{x^2}{2}-\ln x$`, r`$x\mapsto \dfrac{x^2}{2}-\ln x+5$`, r`$x\mapsto x^2-\ln x$`, r`$x\mapsto \dfrac{x^2}{2}-\ln(2x)$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Primitive de t au carré plus 1 sur racine de t`, prompt: r`Déterminer l'expression de la primitive $F$ sur $]0\,;\,+\infty[$ de $f(t)=t^2+\dfrac{1}{\sqrt{t}}$ telle que $F(1)=\dfrac13$.`, type: "expression", answer: { type: "expression", expected: "t^3/3+2sqrt(t)-2", variable: "t" }, difficulty: 2 },
+    { title: r`Primitive d'un quotient vérifiant F(1) = 0`, prompt: r`Sur $]0\,;\,+\infty[$, la primitive $F$ de $f(x)=\dfrac{x^3+2x^2-1}{x}$ telle que $F(1)=0$ est :`, type: "qcm", options: [r`$F(x)=\dfrac{x^3}{3}+x^2-\ln x+\dfrac43$`, r`$F(x)=x^3+2x^2-\ln x-\dfrac43$`, r`$F(x)=\dfrac{x^3}{3}+x^2-\ln x-\dfrac43$`, r`$F(x)=\dfrac{x^3}{3}+x^2+\ln x-\dfrac43$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Primitive de 2 sur x plus 1 sur x au carré`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{2}{x}+\dfrac{1}{x^2}$ telle que $F(1)=1$. Calculer $F(2)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.886, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Reconnaître les primitives usuelles`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $]0\,;\,+\infty[$, une primitive de $x\mapsto \dfrac{1}{x^2}$ est $x\mapsto -\dfrac{1}{x}$.`, r`Sur $]0\,;\,+\infty[$, une primitive de $x\mapsto \dfrac{1}{x}$ est $x\mapsto \ln x$.`, r`Sur $]0\,;\,+\infty[$, une primitive de $x\mapsto \dfrac{1}{\sqrt{x}}$ est $x\mapsto 2\sqrt{x}$.`, r`Sur $\mathbb{R}$, une primitive de $x\mapsto e^x$ est $x\mapsto -e^{-x}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Primitive de x moins 1 sur x vérifiant F(1) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{x^2-1}{x}$ telle que $F(1)=0$.`, type: "expression", answer: { type: "expression", expected: "x^2/2-ln(x)-1/2", variable: "x" }, difficulty: 3 },
+    { title: r`Primitive d'un quotient vérifiant F(1) = 0`, prompt: r`Sur $]0\,;\,+\infty[$, la primitive $F$ de $f(x)=\dfrac{x^3-2x^2+1}{x^2}$ telle que $F(1)=0$ est :`, type: "qcm", options: [r`$F(x)=\dfrac{x^2}{2}-2x+\dfrac{1}{x}+\dfrac52$`, r`$F(x)=\dfrac{x^2}{2}-2x-\dfrac{1}{x}+\dfrac72$`, r`$F(x)=x^2-2x-\dfrac{1}{x}+\dfrac52$`, r`$F(x)=\dfrac{x^2}{2}-2x-\dfrac{1}{x}+\dfrac52$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Primitive d'un quotient évaluée en e`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{x^3+2x^2-1}{x}$ telle que $F(1)=\dfrac13$. Calculer $F(e)$, arrondi à $10^{-2}$ près.`, type: "numeric", answer: { type: "numeric", value: 12.08, tolerance: 0.005 }, difficulty: 4 },
+    { title: r`Primitives du tableau usuel`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $]0\,;\,+\infty[$, une primitive de $x\mapsto x^{-3}$ est $x\mapsto -\dfrac{1}{2x^2}$.`, r`Sur $]0\,;\,+\infty[$, une primitive de $x\mapsto \dfrac{1}{x^2}+\dfrac{1}{x}$ est $x\mapsto -\dfrac{1}{x}+\ln x$.`, r`Sur $\mathbb{R}$, une primitive de $x\mapsto \cos x$ est $x\mapsto -\sin x$.`, r`Sur $\mathbb{R}$, les primitives de $x\mapsto e^x$ sont $x\mapsto e^x+k$, $k\in\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Primitive d'un quotient de degré trois`, prompt: r`Déterminer l'expression de la primitive $F$ sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{2x^3-x+3}{x}$ telle que $F(1)=0$.`, type: "expression", answer: { type: "expression", expected: "2x^3/3-x+3ln(x)+1/3", variable: "x" }, difficulty: 4 },
+    { title: r`Dérivée de x au carré sur 2 fois ln x`, prompt: r`Sur $]0\,;\,+\infty[$, la fonction $F(x)=\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}$ est une primitive de :`, type: "qcm", options: [r`$x\mapsto x\ln x+\dfrac{x}{2}$`, r`$x\mapsto x\ln x$`, r`$x\mapsto \ln x$`, r`$x\mapsto x\ln x-x$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Primitive de x ln x vérifiant F(1) = 0`, prompt: r`Soit $f(x)=x\ln x$ définie sur $]0\,;\,+\infty[$. On cherche une primitive de $f$ de la forme $G(x)=\dfrac{x^2}{2}\ln x+ax^2$, puis on note $F$ la primitive de $f$ telle que $F(1)=0$. Calculer $F(e)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.097, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Primitive de ln x moins 1 sur x au carré`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\ln x-\dfrac{1}{x^2}$ telle que $F(1)=0$. Alors pour tout $x>0$ :`, type: "qcm", options: [r`$F(x)=x\ln x-x+\dfrac{1}{x}+1$`, r`$F(x)=x\ln x+x+\dfrac{1}{x}$`, r`$F(x)=x\ln x-x+\dfrac{1}{x}$`, r`$F(x)=x\ln x-x-\dfrac{1}{x}$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Primitive de logarithme vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\ln x$ telle que $F(1)=0$. Que vaut $F(e)$ ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 6 },
+  ],
   "tle-integration-p5-s0": [
     { title: r`Intégrale de $3x^2(x^3+1)^3$`, prompt: r`Quelle est la valeur de $\int_0^1 3x^2(x^3+1)^3\,\mathrm{d}x$ ?`, type: "numeric", answer: { type: "numeric", value: 3.75 }, difficulty: 1 },
     { title: r`Primitive de $u'u^3$`, prompt: r`Une primitive sur un intervalle $I$ de $u'u^3$ est :`, type: "qcm", options: [r`$u^4$`, r`$\frac{u^4}{4}$`, r`$3u^2$`, r`$\frac{u^3}{3}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -201,6 +289,160 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Intégrale de $\frac{2x}{x^2+1}$ sur $[-1;0]$`, prompt: r`A-t-on $\int_{-1}^0\frac{2x}{x^2+1}\,\mathrm{d}x=\ln\frac12$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 5 },
     { title: r`Synthèse sur le contre-exemple`, prompt: r`Cocher les affirmations vraies.`, type: "multi", options: [r`si $F$ est une primitive de $f$ et $G$ une primitive de $g$, alors $(FG)'=fG+Fg$`, r`le produit d'une primitive de $x$ et d'une primitive de $x^2$ n'est pas une primitive de $x^3$`, r`sur $]-\infty;0[$, une primitive de $\frac{1}{x}$ est $\ln(-x)$`, r`pour tout entier $n\in\mathbb{N}$, $u^{n+1}$ est une primitive de $u'u^n$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Primitive de $x(x^2+1)^2$ en $\sqrt3$`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=x(x^2+1)^2$ telle que $F(0)=0$. Quelle est la valeur de $F(\sqrt3)$ ?`, type: "numeric", answer: { type: "numeric", value: 10.5 }, difficulty: 6 },
+  ],
+  "tle-primitives-composees-s0": [
+    { title: r`Dérivée d'une composée`, prompt: r`Soit $u$ dérivable sur un intervalle $I$ et $v$ dérivable sur un intervalle contenant $u(I)$. La dérivée de la fonction $x\mapsto v(u(x))$ est :`, type: "qcm", options: [r`$x\mapsto v'(u(x))$`, r`$x\mapsto v'(u(x))\times u'(x)$`, r`$x\mapsto v'(x)\times u'(x)$`, r`$x\mapsto v'(x)\times u'(x)+v(u(x))$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Primitive de 2x(x^2+1)^3 vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=2x(x^2+1)^3$ telle que $F(0)=0$. Calculer $F(1)$.`, type: "numeric", answer: { type: "numeric", value: 3.75 }, difficulty: 1 },
+    { title: r`Dérivée d'une puissance composée`, prompt: r`Soit $F(x)=\dfrac{(x^2+3)^3}{3}$ définie sur $\mathbb{R}$. Que vaut $F'(1)$ ?`, type: "short", answer: { type: "short", accepted: ["32"] }, difficulty: 1 },
+    { title: r`Primitive de 3x^2(x^3+2)^4`, prompt: r`Donner l'expression d'une primitive $F$ sur $\mathbb{R}$ de $f(x)=3x^2(x^3+2)^4$ (sans constante).`, type: "expression", answer: { type: "expression", expected: "(x^3+2)^5/5", variable: "x" }, difficulty: 1 },
+    { title: r`Primitive de (2x+3)(x^2+3x-1)^2`, prompt: r`Parmi les fonctions suivantes, laquelle est une primitive sur $\mathbb{R}$ de $f(x)=(2x+3)(x^2+3x-1)^2$ ?`, type: "qcm", options: [r`$x\mapsto \dfrac{(x^2+3x-1)^3}{3}$`, r`$x\mapsto 2(x^2+3x-1)^3$`, r`$x\mapsto (x^2+3x-1)^3$`, r`$x\mapsto \dfrac{(x^2+3x-1)^2(2x+3)}{2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Primitive de 2x(x^2-4)^3 vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=2x(x^2-4)^3$ telle que $F(0)=0$. Calculer $F(1)$.`, type: "numeric", answer: { type: "numeric", value: -43.75 }, difficulty: 2 },
+    { title: r`Primitives de 2x(x^2+5)^2`, prompt: r`Quelles fonctions sont des primitives sur $\mathbb{R}$ de $f(x)=2x(x^2+5)^2$ ?`, type: "multi", options: [r`$x\mapsto \dfrac{(x^2+5)^3}{3}$`, r`$x\mapsto \dfrac{(x^2+5)^3}{3}-7$`, r`$x\mapsto \dfrac{(x^2+5)^3}{2}$`, r`$x\mapsto (x^2+5)^3$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Primitive de 3x^2(x^3-1)^2 vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=3x^2(x^3-1)^2$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "(x^3-1)^3/3+1/3", variable: "x" }, difficulty: 2 },
+    { title: r`Primitive de (x+1)(x^2+2x+3)^3 vérifiant F(0) = 0`, prompt: r`La primitive $F$ sur $\mathbb{R}$ de $f(x)=(x+1)(x^2+2x+3)^3$ telle que $F(0)=0$ est :`, type: "qcm", options: [r`$F(x)=\dfrac{(x^2+2x+3)^4}{4}-\dfrac{81}{4}$`, r`$F(x)=\dfrac{(x^2+2x+3)^4}{8}+\dfrac{81}{8}$`, r`$F(x)=\dfrac{(x^2+2x+3)^4}{8}-\dfrac{81}{8}$`, r`$F(x)=\dfrac{(x^2+2x+3)^4}{8}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Primitive de (2x+4)(x^2+4x-1)^3 vérifiant F(0) = 1`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=(2x+4)(x^2+4x-1)^3$ telle que $F(0)=1$. Calculer $F(1)$.`, type: "numeric", answer: { type: "numeric", value: 64.75 }, difficulty: 3 },
+    { title: r`Reconnaître la forme v'(u) fois u'`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $f(x)=v'(u(x))\times u'(x)$ sur un intervalle $I$, alors $x\mapsto v(u(x))$ est une primitive de $f$ sur $I$.`, r`Pour $f(x)=2x(x^2+1)^3$ sur $\mathbb{R}$, on peut poser $u(x)=x^2+1$ et $v(X)=\dfrac{X^4}{4}$.`, r`La fonction $x\mapsto (x^2+1)^4$ est une primitive sur $\mathbb{R}$ de $x\mapsto 2x(x^2+1)^3$.`, r`Les primitives sur $\mathbb{R}$ de $x\mapsto 2x(x^2+1)^3$ sont $x\mapsto \dfrac{(x^2+1)^4}{4}+k$, $k\in\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Primitive de (2x+1)(x^2+x+2)^4 vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=(2x+1)(x^2+x+2)^4$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "(x^2+x+2)^5/5-32/5", variable: "x" }, difficulty: 3 },
+    { title: r`Primitive de x^2(x^3+1)^2 vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=x^2(x^3+1)^2$ telle que $F(0)=0$. Alors pour tout réel $x$ :`, type: "qcm", options: [r`$F(x)=\dfrac{(x^3+1)^3}{3}-\dfrac13$`, r`$F(x)=\dfrac{(x^3+1)^3}{9}+\dfrac19$`, r`$F(x)=\dfrac{(x^3+1)^3}{3}$`, r`$F(x)=\dfrac{(x^3+1)^3}{9}-\dfrac19$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Primitive de x^2(x^3-2)^4 vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=x^2(x^3-2)^4$ telle que $F(0)=0$. Calculer $F(1)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.067, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Reconnaître ou non une forme composée`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`La fonction $x\mapsto \dfrac{(x^2+3)^4}{8}$ est une primitive sur $\mathbb{R}$ de $x\mapsto x(x^2+3)^3$.`, r`La fonction $x\mapsto \dfrac{(2x+1)^5}{5}$ est une primitive sur $\mathbb{R}$ de $x\mapsto (2x+1)^4$.`, r`Si $u$ est dérivable sur $I$ et $v$ dérivable sur un intervalle contenant $u(I)$, alors $x\mapsto v(u(x))$ est dérivable sur $I$ et a pour dérivée $x\mapsto v'(u(x))\times u'(x)$.`, r`La fonction $x\mapsto (x^2+x)^3$ est une primitive sur $\mathbb{R}$ de $x\mapsto 3(2x+1)(x^2+x)^2$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Primitive de (x+2)(x^2+4x+1)^3 vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=(x+2)(x^2+4x+1)^3$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "(x^2+4x+1)^4/8-1/8", variable: "x" }, difficulty: 4 },
+    { title: r`Dérivée de (x^3+3x)^4 sur 12`, prompt: r`Pour tout réel $x$, on pose $F(x)=\dfrac{(x^3+3x)^4}{12}$. La dérivée $F'(x)$ est égale à :`, type: "qcm", options: [r`$(x^2+1)(x^3+3x)^4$`, r`$(x^2+1)(x^3+3x)^3$`, r`$\dfrac{(x^2+1)(x^3+3x)^3}{3}$`, r`$12(x^2+1)(x^3+3x)^3$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Primitive de (x^2+1)(x^3+3x+2)^2 vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=(x^2+1)(x^3+3x+2)^2$ telle que $F(0)=0$. Calculer $F(1)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 23.111, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Paramètre d'une primitive composée`, prompt: r`Soit $F_a(x)=a(x^2+3x+5)^4$. La fonction $F_a$ est une primitive sur $\mathbb{R}$ de $f(x)=(2x+3)(x^2+3x+5)^3$ si et seulement si :`, type: "qcm", options: [r`$a=4$`, r`$a=1$`, r`$a=\dfrac14$`, r`Aucune valeur de $a$ ne convient`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Primitive de (x^2-2x)(x^3-3x^2+1)^3 vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=(x^2-2x)(x^3-3x^2+1)^3$ telle que $F(0)=0$. Que vaut $F(1)$ ?`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 6 },
+  ],
+  "tle-primitives-composees-s1": [
+    { title: r`Primitive de u' fois u puissance n`, prompt: r`Pour tout entier relatif $n\ne-1$ et toute fonction $u$ dérivable sur un intervalle $I$, une primitive de $x\mapsto u'(x)u(x)^n$ est :`, type: "qcm", options: [r`$x\mapsto \dfrac{u(x)^{n+1}}{n+1}$`, r`$x\mapsto \dfrac{u(x)^n}{n}$`, r`$x\mapsto u(x)^{n+1}$`, r`$x\mapsto (n+1)\,u'(x)\,u(x)^{n+1}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Primitive de (3x^2+2)(x^3+2x)^5 vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=(3x^2+2)(x^3+2x)^5$ telle que $F(0)=0$. Calculer $F(1)$.`, type: "numeric", answer: { type: "numeric", value: 121.5 }, difficulty: 1 },
+    { title: r`Dérivée d'un logarithme composé`, prompt: r`Soit $F(x)=\ln(x^2+3x+1)$ définie sur $]0\,;\,+\infty[$. Que vaut $F'(1)$ ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Primitive de 2x sur racine de x au carré moins 1`, prompt: r`Donner l'expression d'une primitive $F$ sur $]1\,;\,+\infty[$ de $f(x)=\dfrac{2x}{\sqrt{x^2-1}}$ (sans constante).`, type: "expression", answer: { type: "expression", expected: "2sqrt(x^2-1)", variable: "x" }, difficulty: 1 },
+    { title: r`Primitive de 2x sur (x^2+1)^2`, prompt: r`Sur $\mathbb{R}$, une primitive de $f(x)=\dfrac{2x}{(x^2+1)^2}$ est :`, type: "qcm", options: [r`$x\mapsto \dfrac{1}{x^2+1}$`, r`$x\mapsto -\dfrac{1}{x^2+1}$`, r`$x\mapsto \dfrac{2}{x^2+1}$`, r`$x\mapsto -\dfrac{2}{(x^2+1)^3}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Primitive de (2x+3) sur (x^2+3x+1) vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{2x+3}{x^2+3x+1}$ telle que $F(1)=0$. Calculer $F(2)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.788, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Primitives de 3x au carré sur x au cube moins 1`, prompt: r`Sur $]1\,;\,+\infty[$, quelles fonctions sont des primitives de $f(x)=\dfrac{3x^2}{x^3-1}$ ?`, type: "multi", options: [r`$x\mapsto \ln(x^3-1)$`, r`$x\mapsto \ln(x^3-1)+4$`, r`$x\mapsto 3\ln(x^3-1)$`, r`$x\mapsto \ln(2(x^3-1))$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Primitive de (2x-4) sur (x^2-4x+5) vérifiant F(2) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=\dfrac{2x-4}{x^2-4x+5}$ telle que $F(2)=0$.`, type: "expression", answer: { type: "expression", expected: "ln(x^2-4x+5)", variable: "x" }, difficulty: 2 },
+    { title: r`Primitive de (2x+1) sur (x^2+x+3) vérifiant F(1) = 0`, prompt: r`Sur $]0\,;\,+\infty[$, la primitive $F$ de $f(x)=\dfrac{2x+1}{x^2+x+3}$ telle que $F(1)=0$ est :`, type: "qcm", options: [r`$F(x)=\ln(x^2+x+3)+5$`, r`$F(x)=\ln(x^2+x+3)$`, r`$F(x)=\ln\dfrac{x^2+x+3}{5}$`, r`$F(x)=\ln\left(\dfrac{x^2+x+3}{3}\right)$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Primitive de 2x sur (x^2-4) vérifiant F(3) = 0`, prompt: r`Soit $F$ la primitive sur $]2\,;\,+\infty[$ de $f(x)=\dfrac{2x}{x^2-4}$ telle que $F(3)=0$. Calculer $F(5)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.435, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Reconnaître u' sur u, u' sur u au carré et u' sur racine de u`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $]1\,;\,+\infty[$, les primitives de $x\mapsto \dfrac{1}{\sqrt{x-1}}$ sont $x\mapsto 2\sqrt{x-1}+k$, $k\in\mathbb{R}$.`, r`Sur $]0\,;\,+\infty[$, une primitive de $x\mapsto \dfrac{2x}{x^2+1}$ est $x\mapsto \ln(x^2+1)$.`, r`Sur $]1\,;\,+\infty[$, une primitive de $x\mapsto \dfrac{3x^2}{(x^3-1)^2}$ est $x\mapsto -\dfrac{1}{x^3-1}$.`, r`Sur $\mathbb{R}$, une primitive de $x\mapsto \dfrac{2x}{(x^2+1)^2}$ est $x\mapsto \dfrac{1}{x^2+1}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Primitive de (2x+1) sur (x^2+x) vérifiant F(1) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{2x+1}{x^2+x}$ telle que $F(1)=0$.`, type: "expression", answer: { type: "expression", expected: "ln((x^2+x)/2)", variable: "x" }, difficulty: 3 },
+    { title: r`Primitive de 2x sur (x^2+1)^2 vérifiant F(1) = 1/2`, prompt: r`Sur $\mathbb{R}$, la primitive $F$ de $f(x)=\dfrac{2x}{(x^2+1)^2}$ telle que $F(1)=\dfrac12$ est :`, type: "qcm", options: [r`$F(x)=-\dfrac{1}{x^2+1}+\dfrac32$`, r`$F(x)=\dfrac{1}{x^2+1}+1$`, r`$F(x)=\dfrac{x^2}{x^2+1}+\dfrac12$`, r`$F(x)=\dfrac{x^2}{x^2+1}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Primitive de (3x^2+2x) sur (x^3+x^2+1) vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{3x^2+2x}{x^3+x^2+1}$ telle que $F(1)=0$. Calculer $F(2)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.466, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Formes composées avec logarithme et racine carrée`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $]2\,;\,+\infty[$, une primitive de $x\mapsto \dfrac{2x}{x^2-4}$ est $x\mapsto \ln(x^2-4)$.`, r`Sur $]0\,;\,+\infty[$, les primitives de $x\mapsto \dfrac{2x}{(x^2+1)^2}$ sont $x\mapsto -\dfrac{1}{x^2+1}+k$, $k\in\mathbb{R}$.`, r`Sur $]1\,;\,+\infty[$, une primitive de $x\mapsto \dfrac{1}{\sqrt{x-1}}$ est $x\mapsto \sqrt{x-1}$.`, r`Sur $]0\,;\,+\infty[$, une primitive de $x\mapsto \dfrac{2x+1}{x^2+x}$ est $x\mapsto \ln(x^2+x)$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Primitive de 3x au carré sur (x au cube moins 1) au carré`, prompt: r`Déterminer l'expression de la primitive $F$ sur $]1\,;\,+\infty[$ de $f(x)=\dfrac{3x^2}{(x^3-1)^2}$ telle que $F(2)=0$.`, type: "expression", answer: { type: "expression", expected: "-1/(x^3-1)+1/7", variable: "x" }, difficulty: 4 },
+    { title: r`Dérivée de ln((x-1)/(x+1))`, prompt: r`Sur $]1\,;\,+\infty[$, la dérivée de $F(x)=\ln\left(\dfrac{x-1}{x+1}\right)$ est égale à :`, type: "qcm", options: [r`$\dfrac{2}{x^2+1}$`, r`$\dfrac{2}{x^2-1}$`, r`$\dfrac{2x}{x^2-1}$`, r`$\dfrac{-2}{x^2-1}$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Primitive de (x^2+1) sur racine de x au cube plus 3x plus 1`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{x^2+1}{\sqrt{x^3+3x+1}}$ telle que $F(0)=0$. Calculer $F(2)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.915, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Paramètre d'une primitive avec racine carrée`, prompt: r`Soit $F_a(x)=a\sqrt{x^2+2x+5}$. La fonction $F_a$ est une primitive sur $\mathbb{R}$ de $f(x)=\dfrac{x+1}{\sqrt{x^2+2x+5}}$ si et seulement si :`, type: "qcm", options: [r`$a=2$`, r`$a=\dfrac12$`, r`$a=1$`, r`Aucune valeur de $a$ ne convient`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Primitive de (ln x)^3 sur x vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{(\ln x)^3}{x}$ telle que $F(1)=0$. Que vaut $F(e^2)$ ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 6 },
+  ],
+  "tle-primitives-composees-s2": [
+    { title: r`Primitive de u' fois e puissance u`, prompt: r`Pour $u$ dérivable sur un intervalle $I$, une primitive de $x\mapsto u'(x)e^{u(x)}$ sur $I$ est :`, type: "qcm", options: [r`$x\mapsto e^{u(x)}$`, r`$x\mapsto u(x)e^{u(x)}$`, r`$x\mapsto e^{u'(x)}$`, r`$x\mapsto u'(x)e^{u(x)}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Primitive de 2x e^{x^2} vérifiant F(0) = 1`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=2x\,e^{x^2}$ telle que $F(0)=1$. Calculer $F(1)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 2.718, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Dérivée de sinus de x au carré plus x`, prompt: r`Soit $F(x)=\sin(x^2+x)$ définie sur $\mathbb{R}$. Que vaut $F'(0)$ ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Primitive de (2x+1)cos(x^2+x)`, prompt: r`Donner l'expression d'une primitive $F$ sur $\mathbb{R}$ de $f(x)=(2x+1)\cos(x^2+x)$ (sans constante).`, type: "expression", answer: { type: "expression", expected: "sin(x^2+x)", variable: "x" }, difficulty: 1 },
+    { title: r`Primitive de sin x e^{cos x}`, prompt: r`Parmi les fonctions suivantes, laquelle est une primitive sur $\mathbb{R}$ de $f(x)=\sin x\,e^{\cos x}$ ?`, type: "qcm", options: [r`$x\mapsto e^{\cos x}$`, r`$x\mapsto -e^{\cos x}$`, r`$x\mapsto e^{-\cos x}$`, r`$x\mapsto -\cos x\,e^{\cos x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Primitive de sin x cos^3 x vérifiant F(0) = 2`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=\sin x\cos^3 x$ telle que $F(0)=2$. Calculer $F\left(\dfrac{\pi}{2}\right)$.`, type: "numeric", answer: { type: "numeric", value: 2.25 }, difficulty: 2 },
+    { title: r`Primitives de (2x+1)e^{x^2+x}`, prompt: r`Quelles fonctions sont des primitives sur $\mathbb{R}$ de $f(x)=(2x+1)e^{x^2+x}$ ?`, type: "multi", options: [r`$x\mapsto e^{x^2+x}$`, r`$x\mapsto e^{x^2+x}-3$`, r`$x\mapsto \dfrac{e^{x^2+x}}{2}$`, r`$x\mapsto (2x+1)e^{x^2+x}$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Primitive de 3x^2 cos(x^3) vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=3x^2\cos(x^3)$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "sin(x^3)", variable: "x" }, difficulty: 2 },
+    { title: r`Primitive de cos(3x-1) vérifiant F(1/3) = 0`, prompt: r`La primitive $F$ sur $\mathbb{R}$ de $f(x)=\cos(3x-1)$ telle que $F\left(\dfrac13\right)=0$ est :`, type: "qcm", options: [r`$F(x)=3\sin(3x-1)$`, r`$F(x)=\sin(3x-1)$`, r`$F(x)=\dfrac13\sin(3x-1)$`, r`$F(x)=\dfrac13\sin(3x-1)+\dfrac13$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Primitive de x e^{x^2} vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=x\,e^{x^2}$ telle que $F(0)=0$. Calculer $F(1)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.859, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Reconnaître les formes composées trigonométriques et exponentielles`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $\mathbb{R}$, une primitive de $x\mapsto e^x\sin(e^x)$ est $x\mapsto -\cos(e^x)$.`, r`Sur $\mathbb{R}$, une primitive de $x\mapsto x\cos(x^2+1)$ est $x\mapsto \dfrac12\sin(x^2+1)$.`, r`Sur $\mathbb{R}$, les primitives de $x\mapsto \sin x\cos^2 x$ sont $x\mapsto -\dfrac{\cos^3 x}{3}+k$, $k\in\mathbb{R}$.`, r`Sur $\mathbb{R}$, une primitive de $x\mapsto \sin x\,e^{\cos x}$ est $x\mapsto e^{\cos x}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Primitive de sin x e^{cos x} vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=\sin x\,e^{\cos x}$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "exp(1)-exp(cos(x))", variable: "x" }, difficulty: 3 },
+    { title: r`Primitive de cos x e^{sin x} vérifiant F(0) = 0`, prompt: r`Sur $\mathbb{R}$, la primitive $F$ de $f(x)=\cos x\,e^{\sin x}$ telle que $F(0)=0$ est :`, type: "qcm", options: [r`$F(x)=e^{\sin x}+1$`, r`$F(x)=\sin x\,e^{\sin x}-1$`, r`$F(x)=e^{\cos x}-e$`, r`$F(x)=e^{\sin x}-1$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Primitive de sin(ln x) sur x vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{\sin(\ln x)}{x}$ telle que $F(1)=0$. Calculer $F(e)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.46, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Formes composées avec sinus, cosinus et exponentielle`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $\mathbb{R}$, la fonction $x\mapsto -\cos(x^2)$ est une primitive de $x\mapsto 2x\sin(x^2)$.`, r`Sur $\mathbb{R}$, la fonction $x\mapsto e^{\sin x}$ est une primitive de $x\mapsto \cos x\,e^{\sin x}$.`, r`Sur $\mathbb{R}$, la fonction $x\mapsto \sin(x^2)$ est une primitive de $x\mapsto \cos(x^2)$.`, r`Sur $\mathbb{R}$, les primitives de $x\mapsto \sin^3 x\cos x$ sont $x\mapsto \dfrac{\sin^4 x}{4}+k$, $k\in\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Primitive de cos(2x)e^{sin(2x)} vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=\cos(2x)e^{\sin(2x)}$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "exp(sin(2x))/2-1/2", variable: "x" }, difficulty: 4 },
+    { title: r`Dérivée de e puissance cosinus carré`, prompt: r`Sur $\mathbb{R}$, la dérivée de $F(x)=e^{\cos^2 x}$ est égale à :`, type: "qcm", options: [r`$\sin(2x)\,e^{\cos^2 x}$`, r`$-\sin(2x)\,e^{\cos^2 x}$`, r`$-2\sin x\,e^{\cos^2 x}$`, r`$-2\sin(2x)\,e^{\cos^2 x}$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Primitive de x sin(x^2) e^{cos(x^2)} vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=x\sin(x^2)e^{\cos(x^2)}$ telle que $F(0)=0$. Calculer $F\left(\sqrt{\dfrac{\pi}{2}}\right)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.859, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Primitive de sin x e^{cos x} évaluée en pi`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=\sin x\,e^{\cos x}$ telle que $F(0)=0$. La valeur exacte de $F(\pi)$ est :`, type: "qcm", options: [r`$e+\dfrac{1}{e}$`, r`$1-e$`, r`$e-\dfrac{1}{e}$`, r`$e^{-1}-e$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Primitive de cos(ln x) sur x vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{\cos(\ln x)}{x}$ telle que $F(1)=0$. Que vaut $F\left(e^{\pi/2}\right)$ ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 6 },
+  ],
+  "tle-primitives-composees-s3": [
+    { title: r`Primitive de cos(2x)`, prompt: r`Sur $\mathbb{R}$, une primitive de $f(x)=\cos(2x)$ est :`, type: "qcm", options: [r`$x\mapsto \dfrac12\sin(2x)$`, r`$x\mapsto 2\sin(2x)$`, r`$x\mapsto -\dfrac12\sin(2x)$`, r`$x\mapsto \sin(2x)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Primitive de (2x+1)^3 vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=(2x+1)^3$ telle que $F(0)=0$. Calculer $F(1)$.`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
+    { title: r`Primitive de cos(2x) évaluée en pi sur 4`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=\cos(2x)$ telle que $F(0)=0$. Que vaut $F\left(\dfrac{\pi}{4}\right)$ ?`, type: "short", answer: { type: "short", accepted: ["1/2"] }, difficulty: 1 },
+    { title: r`Primitive de (3x+1)^2`, prompt: r`Donner l'expression d'une primitive $F$ sur $\mathbb{R}$ de $f(x)=(3x+1)^2$ (sans constante).`, type: "expression", answer: { type: "expression", expected: "(3x+1)^3/9", variable: "x" }, difficulty: 1 },
+    { title: r`Primitive de 1 sur (3x+1) au carré`, prompt: r`Sur $\left]-\dfrac13\,;\,+\infty\right[$, une primitive de $f(x)=\dfrac{1}{(3x+1)^2}$ est :`, type: "qcm", options: [r`$x\mapsto -\dfrac{1}{3x+1}+\dfrac13$`, r`$x\mapsto -\dfrac{1}{3(3x+1)}$`, r`$x\mapsto \dfrac{1}{3(3x+1)}$`, r`$x\mapsto -\dfrac{1}{3}\ln(3x+1)$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Primitive de 3 sur (5x+2) vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\left]-\dfrac25\,;\,+\infty\right[$ de $f(x)=\dfrac{3}{5x+2}$ telle que $F(0)=0$. Calculer $F(1)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.752, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Primitives de 5x(x^2+1)^4`, prompt: r`Quelles fonctions sont des primitives sur $\mathbb{R}$ de $f(x)=5x(x^2+1)^4$ ?`, type: "multi", options: [r`$x\mapsto \dfrac{(x^2+1)^5}{2}$`, r`$x\mapsto \dfrac{(x^2+1)^5}{2}-3$`, r`$x\mapsto \dfrac{(x^2+1)^5}{10}$`, r`$x\mapsto \dfrac{(x^2+1)^5}{2}+\dfrac12$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Primitive de x e^{x^2+1} vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=x\,e^{x^2+1}$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "(exp(x^2+1)-exp(1))/2", variable: "x" }, difficulty: 2 },
+    { title: r`Primitive de 3 sur (5x+2) vérifiant F(0) = 0`, prompt: r`Sur $\left]-\dfrac25\,;\,+\infty\right[$, la primitive $F$ de $f(x)=\dfrac{3}{5x+2}$ telle que $F(0)=0$ est :`, type: "qcm", options: [r`$F(x)=\dfrac35\ln(5x+2)-\dfrac35\ln 2$`, r`$F(x)=\dfrac35\ln(5x+2)+\dfrac35\ln 2+1$`, r`$F(x)=5\ln(5x+2)-\dfrac35\ln 2$`, r`$F(x)=\dfrac35\ln(5x+2)$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Primitive de x cos(x^2) vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=x\cos(x^2)$ telle que $F(0)=0$. Calculer $F\left(\sqrt{\dfrac{\pi}{3}}\right)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.433, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Reconnaître les ajustements de constantes`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Une primitive sur $\mathbb{R}$ de $x\mapsto \cos(2x)$ est $x\mapsto \dfrac12\sin(2x)$.`, r`Une primitive sur $\mathbb{R}$ de $x\mapsto (2x+1)^3$ est $x\mapsto \dfrac{(2x+1)^4}{4}$.`, r`Sur $\left]-\dfrac13\,;\,+\infty\right[$, une primitive de $x\mapsto \dfrac{1}{(3x+1)^2}$ est $x\mapsto -\dfrac{1}{3(3x+1)}$.`, r`La fonction $x\mapsto \sin(x^2)$ n'est pas de la forme $x\mapsto v'(u(x))\times u'(x)$ avec $u(x)=x^2$, car il manque le facteur $u'(x)=2x$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Primitive de 4 sur (2x+1)^3 vérifiant F(0) = 0`, prompt: r`Sur $\left]-\dfrac12\,;\,+\infty\right[$, la primitive $F$ de $f(x)=\dfrac{4}{(2x+1)^3}$ telle que $F(0)=0$ est :`, type: "qcm", options: [r`$F(x)=1-\dfrac{1}{4(2x+1)^2}$`, r`$F(x)=1+\dfrac{1}{(2x+1)^2}$`, r`$F(x)=1-\dfrac{1}{(2x+1)^2}$`, r`$F(x)=1-\dfrac{2}{(2x+1)^2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Primitive de x sur (x^2+1) vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=\dfrac{x}{x^2+1}$ telle que $F(1)=0$. Calculer $F(3)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.805, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Primitive de x e^{2x^2+1} vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=x\,e^{2x^2+1}$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "(exp(2x^2+1)-exp(1))/4", variable: "x" }, difficulty: 4 },
+    { title: r`Vérifier des primitives avec ajustement`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Une primitive sur $\mathbb{R}$ de $x\mapsto (2x+1)^3$ est $x\mapsto \dfrac{(2x+1)^4}{8}$.`, r`Une primitive sur $\mathbb{R}$ de $x\mapsto \cos(2x)$ est $x\mapsto \dfrac12\sin(2x)$.`, r`Une primitive sur $\mathbb{R}$ de $x\mapsto \sin x\,e^{\cos x}$ est $x\mapsto e^{\cos x}$.`, r`Sur $]0\,;\,+\infty[$, une primitive de $x\mapsto \dfrac{3}{5x+2}$ est $x\mapsto \dfrac35\ln(5x+2)$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Primitive de x sur (x^2+1)^2 vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=\dfrac{x}{(x^2+1)^2}$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "1/2-1/(2(x^2+1))", variable: "x" }, difficulty: 4 },
+    { title: r`Primitive de (ln x)^2 sur x vérifiant F(1) = 0`, prompt: r`Sur $]0\,;\,+\infty[$, la primitive $F$ de $f(x)=\dfrac{(\ln x)^2}{x}$ telle que $F(1)=0$ est :`, type: "qcm", options: [r`$\dfrac{(\ln x)^2}{2}$`, r`$\dfrac{(\ln x)^3}{6}$`, r`$\dfrac{(\ln x)^3}{3}+\dfrac13$`, r`$\dfrac{(\ln x)^3}{3}$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Primitive de 1 sur x(1+ln x)^2 vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive sur $]1\,;\,+\infty[$ de $f(x)=\dfrac{1}{x(1+\ln x)^2}$ telle que $F(1)=0$. Calculer $F(e^2)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 0.667, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Primitive de x sur racine de x^2+1 vérifiant F(0) = 1`, prompt: r`Sur $\mathbb{R}$, la primitive $F$ de $f(x)=\dfrac{x}{\sqrt{x^2+1}}$ telle que $F(0)=1$ est :`, type: "qcm", options: [r`$F(x)=\dfrac12\sqrt{x^2+1}+\dfrac12$`, r`$F(x)=2\sqrt{x^2+1}-1$`, r`$F(x)=\sqrt{x^2+1}$`, r`$F(x)=\dfrac12\sqrt{x^2+1}$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Primitive de 1 sur x(ln x)^3 vérifiant F(e) = 0`, prompt: r`Soit $F$ la primitive sur $]1\,;\,+\infty[$ de $f(x)=\dfrac{1}{x(\ln x)^3}$ telle que $F(e)=0$. Que vaut $F(e^2)$ ?`, type: "short", answer: { type: "short", accepted: ["3/8"] }, difficulty: 6 },
+  ],
+  "tle-primitives-methodes-s0": [
+    { title: r`Dérivée de x ln x moins x`, prompt: r`Sur $]0\,;\,+\infty[$, on pose $F(x)=x\ln x-x$. Que vaut $F'(x)$ ?`, type: "qcm", options: [r`$\ln x-2$`, r`$\ln x$`, r`$x\ln x$`, r`$\ln x+1$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Dérivée de (x^2+1)e^x en 0`, prompt: r`Sur $\mathbb{R}$, on pose $F(x)=(x^2+1)e^x$. Calculer $F'(0)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Dérivée de (x-1)/(x+1) en 0`, prompt: r`Sur $]-1\,;\,+\infty[$, on pose $F(x)=\dfrac{x-1}{x+1}$. Que vaut $F'(0)$ ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 1 },
+    { title: r`Dérivée de 2 racine de 3x+1`, prompt: r`Sur $\left]-\dfrac13\,;\,+\infty\right[$, on pose $F(x)=2\sqrt{3x+1}$. Donner l'expression de $F'(x)$.`, type: "expression", answer: { type: "expression", expected: "3/sqrt(3x+1)", variable: "x" }, difficulty: 1 },
+    { title: r`Dérivée de x e^x`, prompt: r`Sur $\mathbb{R}$, on pose $F(x)=xe^x$. Alors $F'(x)$ est égale à :`, type: "qcm", options: [r`$xe^x$`, r`$e^x$`, r`$(x-1)e^x$`, r`$(x+1)e^x$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Dérivée de (x^2-1)e^x en 1`, prompt: r`Sur $\mathbb{R}$, on pose $F(x)=(x^2-1)e^x$. Calculer $F'(1)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 5.437, tolerance: 0.001 }, difficulty: 2 },
+    { title: r`Primitives du logarithme`, prompt: r`Quelles fonctions sont des primitives de $f(x)=\ln x$ sur $]0\,;\,+\infty[$ ?`, type: "multi", options: [r`$x\mapsto x\ln x-x$`, r`$x\mapsto x\ln x-x+3$`, r`$x\mapsto x\ln x$`, r`$x\mapsto x\ln x-x-5$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Dérivée simplifiée de (x-1)/(x+1)`, prompt: r`Sur $]-1\,;\,+\infty[$, on pose $F(x)=\dfrac{x-1}{x+1}$. Donner l'expression simplifiée de $F'(x)$.`, type: "expression", answer: { type: "expression", expected: "2/(x+1)^2", variable: "x" }, difficulty: 2 },
+    { title: r`Primitive reconnue en dérivant`, prompt: r`Sur $\mathbb{R}$, on pose $F(x)=(x^2+1)e^x$. Alors $F$ est une primitive de :`, type: "qcm", options: [r`$x\mapsto (x^2+1)e^x$`, r`$x\mapsto (x+1)^2e^x$`, r`$x\mapsto 2xe^x$`, r`$x\mapsto (x-1)^2e^x$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Dérivée de x^2 ln x en e`, prompt: r`Sur $]0\,;\,+\infty[$, on pose $F(x)=x^2\ln x$. Calculer $F'(e)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 8.155, tolerance: 0.001 }, difficulty: 3 },
+    { title: r`Vérifier des dérivées`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $\mathbb{R}$, $F(x)=(x^2-1)e^x$ a pour dérivée $F'(x)=(x^2+2x-1)e^x$.`, r`Sur $]0\,;\,+\infty[$, $F(x)=x\ln x-x$ a pour dérivée $F'(x)=\ln x+1$.`, r`Sur $]-1\,;\,+\infty[$, la fonction $F(x)=\dfrac{2}{x+1}$ a pour dérivée $-\dfrac{2}{(x+1)^2}$.`, r`Si $F'(x)=2f(x)$ sur $I$, alors $\dfrac12F$ est une primitive de $f$ sur $I$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Dérivée de 2 racine de 3x+1 parmi quatre expressions`, prompt: r`Sur $\left]-\dfrac13\,;\,+\infty\right[$, on pose $F(x)=2\sqrt{3x+1}$. Alors $F'(x)$ est égale à :`, type: "qcm", options: [r`$\dfrac{3}{\sqrt{3x+1}}$`, r`$\dfrac{6}{\sqrt{3x+1}}$`, r`$\dfrac{1}{\sqrt{3x+1}}$`, r`$\dfrac{3}{2\sqrt{3x+1}}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Dérivée de x sur (x^2+1) en 2`, prompt: r`Sur $\mathbb{R}$, on pose $F(x)=\dfrac{x}{x^2+1}$. Calculer $F'(2)$.`, type: "numeric", answer: { type: "numeric", value: -0.12 }, difficulty: 4 },
+    { title: r`Dérivée de x^2 ln x moins x^2 sur 2`, prompt: r`Sur $]0\,;\,+\infty[$, on pose $F(x)=x^2\ln x-\dfrac{x^2}{2}$. Donner l'expression simplifiée de $F'(x)$.`, type: "expression", answer: { type: "expression", expected: "2x*ln(x)", variable: "x" }, difficulty: 4 },
+    { title: r`Reconnaître des primitives par dérivation`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $\mathbb{R}$, $F(x)=xe^x$ est une primitive de $f(x)=(x+1)e^x$.`, r`Sur $]0\,;\,+\infty[$, $F(x)=x^2\ln x-\dfrac{x^2}{2}$ a pour dérivée $2x\ln x$.`, r`Sur $]0\,;\,+\infty[$, $F(x)=x\ln x-x$ est une primitive de $f(x)=\ln x$.`, r`Sur $\mathbb{R}$, $F(x)=\dfrac{x}{x^2+1}$ a pour dérivée $\dfrac{1}{(x^2+1)^2}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Dérivée de x sur (x^2+1)`, prompt: r`Sur $\mathbb{R}$, on pose $F(x)=\dfrac{x}{x^2+1}$. Alors $F'(x)$ est égale à :`, type: "qcm", options: [r`$\dfrac{x^2-1}{(x^2+1)^2}$`, r`$\dfrac{1}{(x^2+1)^2}$`, r`$\dfrac{1-x^2}{(x^2+1)^2}$`, r`$\dfrac{1-x^2}{x^2+1}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Dérivée de (x^2-3x+3)e^x en 2`, prompt: r`Sur $\mathbb{R}$, on pose $F(x)=(x^2-3x+3)e^x$. Calculer $F'(2)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 14.778, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Dérivée de ln x sur x en 1`, prompt: r`Sur $]0\,;\,+\infty[$, on pose $F(x)=\dfrac{\ln x}{x}$. Que vaut $F'(1)$ ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 5 },
+    { title: r`Dérivée de e^x sur (x^2+1)`, prompt: r`Sur $\mathbb{R}$, on pose $F(x)=\dfrac{e^x}{x^2+1}$. Alors $F'(x)$ est égale à :`, type: "qcm", options: [r`$\dfrac{e^x(x+1)^2}{(x^2+1)^2}$`, r`$\dfrac{e^x(x^2-1)}{(x^2+1)^2}$`, r`$\dfrac{e^x}{(x^2+1)^2}$`, r`$\dfrac{e^x(x-1)^2}{(x^2+1)^2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Dérivée de x(ln x)^2-2x ln x+2x`, prompt: r`Sur $]0\,;\,+\infty[$, on pose $F(x)=x(\ln x)^2-2x\ln x+2x$. Donner l'expression simplifiée de $F'(x)$.`, type: "expression", answer: { type: "expression", expected: "ln(x)^2", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-primitives-methodes-s1": [
+    { title: r`Primitive d'une somme`, prompt: r`Sur $]-1\,;\,+\infty[$, une primitive de $f(x)=(2x+1)^3+\dfrac{1}{x+1}$ est :`, type: "qcm", options: [r`$x\mapsto \dfrac{(2x+1)^4}{8}+\ln(x+1)$`, r`$x\mapsto \dfrac{(2x+1)^4}{4}+\ln(x+1)$`, r`$x\mapsto \dfrac{(2x+1)^4}{8}+\dfrac{1}{(x+1)^2}$`, r`$x\mapsto 8(2x+1)^4+\ln(x+1)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Primitive de e^{3x+1} vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=e^{3x+1}$ telle que $F(0)=0$. Calculer $F(1)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 17.293, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Primitive de sin(2x) évaluée en pi sur 2`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=\sin(2x)$ telle que $F(0)=0$. Que vaut $F\left(\dfrac{\pi}{2}\right)$ ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Primitive de e^{3x+1}`, prompt: r`Donner l'expression d'une primitive $F$ sur $\mathbb{R}$ de $f(x)=e^{3x+1}$ (sans constante).`, type: "expression", answer: { type: "expression", expected: "exp(3x+1)/3", variable: "x" }, difficulty: 1 },
+    { title: r`Primitive de sin(4x) plus 2 cos(4x)`, prompt: r`Sur $\mathbb{R}$, une primitive de $f(x)=\sin(4x)+2\cos(4x)$ est :`, type: "qcm", options: [r`$x\mapsto \dfrac{1}{4}\cos(4x)+\dfrac{1}{2}\sin(4x)$`, r`$x\mapsto -\dfrac14\cos(4x)+\dfrac12\sin(4x)$`, r`$x\mapsto -4\cos(4x)+2\sin(4x)$`, r`$x\mapsto -\dfrac14\cos(4x)-\dfrac12\sin(4x)$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Primitive de (x^2-1) sur x^2 vérifiant F(1) = 0`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{x^2-1}{x^2}$ telle que $F(1)=0$. Calculer $F(2)$.`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 2 },
+    { title: r`Choisir la bonne forme`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $\mathbb{R}$, une primitive de $x\mapsto e^{3x+1}$ est $x\mapsto \dfrac13e^{3x+1}$.`, r`Sur $\mathbb{R}$, une primitive de $x\mapsto (2x+1)^3$ est $x\mapsto \dfrac{(2x+1)^4}{8}$.`, r`Sur $\mathbb{R}$, une primitive de $x\mapsto \sin(4x)$ est $x\mapsto \dfrac14\cos(4x)$.`, r`Sur $\mathbb{R}$, une primitive de $x\mapsto xe^x$ s'obtient par intégration par parties et vaut $x\mapsto (x-1)e^x$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Primitive d'une somme de deux termes`, prompt: r`Sur $]-1\,;\,+\infty[$, donner l'expression d'une primitive $F$ de $f(x)=(2x+1)^3+\dfrac{1}{x+1}$ (sans constante).`, type: "expression", answer: { type: "expression", expected: "(2x+1)^4/8+ln(x+1)", variable: "x" }, difficulty: 2 },
+    { title: r`Primitive de e^{-2x+1}`, prompt: r`Sur $\mathbb{R}$, une primitive de $f(x)=e^{-2x+1}$ est :`, type: "qcm", options: [r`$x\mapsto 2e^{-2x+1}$`, r`$x\mapsto -\dfrac{1}{2}e^{2x+1}$`, r`$x\mapsto -2e^{-2x+1}$`, r`$x\mapsto -\dfrac12 e^{-2x+1}$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Primitive de e^{-2x+1} vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=e^{-2x+1}$ telle que $F(0)=0$. Calculer $F(1)$, arrondi à $10^{-4}$ près.`, type: "numeric", answer: { type: "numeric", value: 1.1752, tolerance: 0.0001 }, difficulty: 3 },
+    { title: r`Formes adaptées et formes impossibles`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $\mathbb{R}$, une primitive de $x\mapsto \sin x\cos x$ est $x\mapsto -\dfrac12\cos^2 x$.`, r`Sur $\mathbb{R}$, une primitive de $x\mapsto x\sin x$ est $x\mapsto -x\cos x+\sin x$.`, r`Sur $\mathbb{R}$, la fonction $x\mapsto e^{x^2}$ n'a pas de primitive exprimable à l'aide des fonctions usuelles.`, r`Sur $]0\,;\,+\infty[$, une primitive de $x\mapsto x\ln x$ est $x\mapsto \dfrac{x^2}{2}\ln x$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Choisir la forme pour (x^2-1) sur x^2`, prompt: r`Sur $]0\,;\,+\infty[$, on pose $f(x)=\dfrac{x^2-1}{x^2}$. Quelle forme est la plus adaptée pour primitiver $f$ ?`, type: "qcm", options: [r`$f(x)=1-\dfrac{1}{x^2}$, d'où $F(x)=x+\dfrac{1}{x}$`, r`$f(x)=1-\dfrac{1}{x^2}$, d'où $F(x)=x-\dfrac{1}{x}$`, r`$f(x)=\dfrac{u'}{u^2}$ avec $u(x)=x^2$, d'où $F(x)=-\dfrac{1}{x^2}$`, r`$f(x)=1+\dfrac{1}{x^2}$, d'où $F(x)=x-\dfrac{1}{x}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Primitive de x sin x évaluée en pi`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=x\sin x$ telle que $F(0)=0$. Calculer $F(\pi)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 3.142, tolerance: 0.001 }, difficulty: 4 },
+    { title: r`Primitive de sin(4x) plus 2 cos(4x) vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=\sin(4x)+2\cos(4x)$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "-cos(4x)/4+sin(4x)/2+1/4", variable: "x" }, difficulty: 4 },
+    { title: r`Reconnaître des primitives adaptées`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $\mathbb{R}$, une primitive de $x\mapsto e^{-2x+1}$ est $x\mapsto -\dfrac12e^{-2x+1}$.`, r`Sur $\mathbb{R}$, une primitive de $x\mapsto \sin(4x)+2\cos(4x)$ est $x\mapsto -\dfrac14\cos(4x)+\dfrac12\sin(4x)$.`, r`Sur $]0\,;\,+\infty[$, une primitive de $x\mapsto x\ln x$ est $x\mapsto \dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}$.`, r`Sur $\mathbb{R}$, la fonction $x\mapsto e^{x^2}$ admet une primitive exprimable avec les fonctions usuelles.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Primitive de ln x sur x vérifiant F(1) = 1`, prompt: r`Sur $]0\,;\,+\infty[$, la primitive $F$ de $f(x)=\dfrac{\ln x}{x}$ telle que $F(1)=1$ est :`, type: "qcm", options: [r`$F(x)=\dfrac{(\ln x)^2}{2}$`, r`$F(x)=1-(\ln x)^2$`, r`$F(x)=\dfrac{(\ln x)^3}{3}+\ln x$`, r`$F(x)=\dfrac{(\ln x)^2}{2}+1$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Primitive de x e^x vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=xe^x$ telle que $F(0)=0$. Calculer $F(2)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 8.389, tolerance: 0.001 }, difficulty: 5 },
+    { title: r`Primitive de sin x cos x évaluée en pi sur 3`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=\sin x\cos x$ telle que $F(0)=0$. Que vaut $F\left(\dfrac{\pi}{3}\right)$ ?`, type: "short", answer: { type: "short", accepted: ["3/8"] }, difficulty: 5 },
+    { title: r`Primitive de x e^x parmi quatre fonctions`, prompt: r`Sur $\mathbb{R}$, on considère $f(x)=xe^x$. Laquelle de ces fonctions est une primitive de $f$ sur $\mathbb{R}$ ?`, type: "qcm", options: [r`$x\mapsto xe^x$`, r`$x\mapsto (x+1)e^x$`, r`$x\mapsto (x-1)e^x$`, r`$x\mapsto \dfrac{x^2}{2}e^x$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Primitive de x sin x vérifiant F(0) = 0`, prompt: r`Déterminer l'expression de la primitive $F$ sur $\mathbb{R}$ de $f(x)=x\sin x$ telle que $F(0)=0$.`, type: "expression", answer: { type: "expression", expected: "-x*cos(x)+sin(x)", variable: "x" }, difficulty: 6 },
+  ],
+  "tle-primitives-methodes-s2": [
+    { title: r`Primitive de 2x+1 vérifiant F(0) = 3`, prompt: r`Sur $\mathbb{R}$, la primitive $F$ de $f(x)=2x+1$ telle que $F(0)=3$ est :`, type: "qcm", options: [r`$F(x)=x^2+x$`, r`$F(x)=x^2+x+3$`, r`$F(x)=x^2+x-3$`, r`$F(x)=2x^2+x+3$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Primitive de e^{2x} vérifiant F(0) = 3`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=e^{2x}$ telle que $F(0)=3$. Calculer $F(1)$, arrondi à $10^{-3}$ près.`, type: "numeric", answer: { type: "numeric", value: 6.195, tolerance: 0.001 }, difficulty: 1 },
+    { title: r`Primitive de sinus nulle en 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=\sin x$ qui s'annule en $0$. Que vaut $F(\pi)$ ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 1 },
+    { title: r`Primitive de 1 sur x vérifiant F(e) = 2`, prompt: r`Sur $]0\,;\,+\infty[$, déterminer l'expression de la primitive $F$ de $f(x)=\dfrac{1}{x}$ telle que $F(e)=2$.`, type: "expression", answer: { type: "expression", expected: "ln(x)+1", variable: "x" }, difficulty: 1 },
+    { title: r`Primitive de x(x^2+1)^2 vérifiant F(1) = 1`, prompt: r`Sur $\mathbb{R}$, la primitive $F$ de $f(x)=x(x^2+1)^2$ telle que $F(1)=1$ est :`, type: "qcm", options: [r`$F(x)=\dfrac{(x^2+1)^3}{6}-\dfrac13$`, r`$F(x)=\dfrac{(x^2+1)^3}{6}$`, r`$F(x)=\dfrac{(x^2+1)^3}{6}+\dfrac{1}{3}$`, r`$F(x)=\dfrac{(x^2+1)^3}{2}-\dfrac13$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Primitive de 2 sur x vérifiant F(1) = 1`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{2}{x}$ telle que $F(1)=1$. Calculer $F(e)$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Primitives avec condition initiale`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $\mathbb{R}$, la primitive de $x\mapsto 2x+1$ telle que $F(0)=3$ est $F(x)=x^2+x+3$.`, r`Sur $]0\,;\,+\infty[$, la primitive de $x\mapsto \dfrac{1}{x}$ telle que $F(e)=2$ est $F(x)=\ln x+1$.`, r`Sur $\mathbb{R}$, la primitive de $x\mapsto e^{2x}$ telle que $F(0)=3$ est $F(x)=\dfrac12e^{2x}+3$.`, r`Sur $\mathbb{R}$, la primitive de $x\mapsto \sin x$ qui s'annule en $0$ est $F(x)=1-\cos x$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Primitive de e^{2x} vérifiant F(0) = 3`, prompt: r`Sur $\mathbb{R}$, déterminer l'expression de la primitive $F$ de $f(x)=e^{2x}$ telle que $F(0)=3$.`, type: "expression", answer: { type: "expression", expected: "exp(2x)/2+5/2", variable: "x" }, difficulty: 2 },
+    { title: r`Primitive de cos(3x) vérifiant F(pi/6) = 1`, prompt: r`Sur $\mathbb{R}$, la primitive $F$ de $f(x)=\cos(3x)$ telle que $F\left(\dfrac{\pi}{6}\right)=1$ est :`, type: "qcm", options: [r`$F(x)=\dfrac13\sin(3x)+\dfrac23$`, r`$F(x)=\dfrac13\sin(3x)-\dfrac{2}{3}$`, r`$F(x)=\sin(3x)+\dfrac23$`, r`$F(x)=-\dfrac13\cos(3x)+\dfrac23$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Primitive de (2x+1)^3 vérifiant F(0) = 1`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=(2x+1)^3$ telle que $F(0)=1$. Calculer $F(1)$.`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 3 },
+    { title: r`Vérifier des primitives avec condition initiale`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $\mathbb{R}$, la primitive de $x\mapsto \cos(3x)$ telle que $F\left(\dfrac{\pi}{6}\right)=1$ est $F(x)=\dfrac13\sin(3x)+\dfrac23$.`, r`Sur $\mathbb{R}$, la primitive de $x\mapsto x(x^2+1)^2$ telle que $F(1)=1$ est $F(x)=\dfrac{(x^2+1)^3}{6}-\dfrac13$.`, r`Sur $\mathbb{R}$, la primitive de $x\mapsto (2x+1)^3$ telle que $F(0)=1$ est $F(x)=\dfrac{(2x+1)^4}{8}+1$.`, r`Sur $]0\,;\,+\infty[$, la primitive de $x\mapsto \dfrac{2}{x}$ telle que $F(1)=1$ est $F(x)=2\ln x+1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Primitive de 1 sur x vérifiant F(1) = 0`, prompt: r`Sur $]0\,;\,+\infty[$, la primitive $F$ de $f(x)=\dfrac{1}{x}$ telle que $F(1)=0$ est :`, type: "qcm", options: [r`$F(x)=\ln x+1$`, r`$F(x)=\ln x$`, r`$F(x)=-\dfrac{1}{x^2}$`, r`$F(x)=-\dfrac{1}{x^2}+1$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Primitive de x e^{x^2} vérifiant F(0) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=xe^{x^2}$ telle que $F(0)=0$. Calculer $F\left(\sqrt{\ln 5}\right)$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Primitive de 2 sur x vérifiant F(racine de e) = 3`, prompt: r`Sur $]0\,;\,+\infty[$, déterminer l'expression de la primitive $F$ de $f(x)=\dfrac{2}{x}$ telle que $F\left(\sqrt{e}\right)=3$.`, type: "expression", answer: { type: "expression", expected: "2ln(x)+2", variable: "x" }, difficulty: 4 },
+    { title: r`Conditions initiales : reconnaître les bonnes primitives`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Sur $\mathbb{R}$, la primitive de $x\mapsto e^{2x}$ telle que $F(0)=3$ est $F(x)=\dfrac12e^{2x}+\dfrac52$.`, r`Sur $\mathbb{R}$, la primitive de $x\mapsto xe^{x^2}$ telle que $F(0)=0$ est $F(x)=\dfrac12e^{x^2}-\dfrac12$.`, r`Sur $]0\,;\,+\infty[$, la primitive de $x\mapsto \dfrac{1}{x}$ telle que $F(1)=0$ est $F(x)=\ln x$.`, r`Sur $\mathbb{R}$, la primitive de $x\mapsto \sin x$ qui s'annule en $0$ est $F(x)=\cos x-1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Primitive de (2x+1)^3 vérifiant F(0) = 1 parmi quatre`, prompt: r`Sur $\mathbb{R}$, la primitive $F$ de $f(x)=(2x+1)^3$ telle que $F(0)=1$ est :`, type: "qcm", options: [r`$F(x)=\dfrac{(2x+1)^4}{8}+1$`, r`$F(x)=\dfrac{(2x+1)^4}{8}+\dfrac{1}{8}$`, r`$F(x)=\dfrac{(2x+1)^4}{4}+\dfrac{7}{8}$`, r`$F(x)=\dfrac{(2x+1)^4}{8}+\dfrac{7}{8}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Primitive de ln x sur x vérifiant F(e) = 2`, prompt: r`Soit $F$ la primitive sur $]0\,;\,+\infty[$ de $f(x)=\dfrac{\ln x}{x}$ telle que $F(e)=2$. Calculer $F(e^2)$.`, type: "numeric", answer: { type: "numeric", value: 3.5 }, difficulty: 5 },
+    { title: r`Primitive de cos(2x) vérifiant F(pi/4) = 0`, prompt: r`Soit $F$ la primitive sur $\mathbb{R}$ de $f(x)=\cos(2x)$ telle que $F\left(\dfrac{\pi}{4}\right)=0$. Que vaut $F(0)$ ?`, type: "short", answer: { type: "short", accepted: ["-1/2"] }, difficulty: 5 },
+    { title: r`Primitive de x e^x vérifiant F(0) = 2`, prompt: r`Sur $\mathbb{R}$, la primitive $F$ de $f(x)=xe^x$ telle que $F(0)=2$ est :`, type: "qcm", options: [r`$F(x)=(x-1)e^x$`, r`$F(x)=(x+1)e^x+3$`, r`$F(x)=(x-1)e^x+3$`, r`$F(x)=(x-1)e^x-1$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Primitive de (ln x)^2 sur x vérifiant F(e) = 0`, prompt: r`Sur $]0\,;\,+\infty[$, déterminer l'expression de la primitive $F$ de $f(x)=\dfrac{(\ln x)^2}{x}$ telle que $F(e)=0$.`, type: "expression", answer: { type: "expression", expected: "(ln(x))^3/3-1/3", variable: "x" }, difficulty: 6 },
   ],
   "tle-integration-p11-s0": [
     { title: r`Primitive de x au cube sur les réels`, prompt: r`Une primitive sur $\mathbb{R}$ de la fonction $x\mapsto x^3$ est :`, type: "qcm", options: [r`$3x^2$`, r`$\frac{x^4}{4}$`, r`$\frac{x^4}{3}$`, r`$4x^4$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
@@ -854,6 +1096,654 @@ Sur $]0\,;\,+\infty[$, $F(x)=\ln x-\dfrac1x$ a pour dérivée $F'(x)=\dfrac1x+\d
 Les affirmations vraies sont A, B et C.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « La fonction $F(x)=x^3-x^2+x$ est une primitive de $f(x)=3x^2-2x+1$ sur $\mathbb{R}$. », la proposition B : « La fonction $F(x)=e^x+\cos x$ est une primitive de $f(x)=e^x-\sin x$ sur $\mathbb{R}$. » et la proposition C : « La fonction $F(x)=\ln x-\dfrac1x$ est une primitive de $f(x)=\dfrac1x+\dfrac{1}{x^2}$ sur $]0\,;\,+\infty[$. ».`,
+  ],
+  "tle-primitives-reference-s0": [
+    r`**Étape 1 — Rappeler le théorème de structure.**
+Soit $F$ une primitive de $f$ sur un intervalle $I$. Si $G$ est une autre primitive de $f$ sur $I$, alors $G-F$ est dérivable sur $I$ et $(G-F)'=G'-F'=f-f=0$. Une fonction de dérivée nulle sur un intervalle est constante : il existe $k\in\mathbb{R}$ tel que $G=F+k$.
+**Étape 2 — Vérifier la réciproque.**
+Pour tout réel $k$, la fonction $x\mapsto F(x)+k$ est dérivable sur $I$ et sa dérivée vaut $F'(x)=f(x)$ : c'est donc aussi une primitive de $f$.
+**Étape 3 — Écarter les distracteurs.**
+$kF(x)$ a pour dérivée $kf(x)$, qui n'est égale à $f(x)$ que si $k=1$ ; $F(x+k)$ et $F(kx)$ ne sont pas non plus de la forme $F(x)+c$ en général.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $F(x)+k$ où $k$ est une constante réelle ».`,
+    r`**Étape 1 — Déterminer la famille des primitives.**
+La fonction $f(x)=2x$ est continue sur $\mathbb{R}$ et la dérivée de $x^2$ est $2x$. Les primitives de $f$ sur $\mathbb{R}$ sont donc les fonctions $F_k(x)=x^2+k$, avec $k\in\mathbb{R}$.
+**Étape 2 — Utiliser la condition initiale.**
+Comme $F(0)=1$, on obtient $0^2+k=1$, donc $k=1$. La primitive cherchée est $F(x)=x^2+1$.
+**Étape 3 — Calculer $F(3)$ et contrôler.**
+$F(3)=3^2+1=9+1=10$. On vérifie que $F'(x)=2x=f(x)$ et que $F(0)=1$ : la condition est bien respectée.
+
+> **Conclusion.** On obtient $F(3)=\boxed{10}$.`,
+    r`**Étape 1 — Trouver la famille des primitives.**
+$f(x)=4x$ est continue sur $\mathbb{R}$ et $(2x^2)'=4x$, donc les primitives de $f$ sur $\mathbb{R}$ sont les fonctions $F_k(x)=2x^2+k$, $k\in\mathbb{R}$.
+**Étape 2 — Déterminer $k$.**
+La condition $F(1)=2$ donne $2\times1^2+k=2$, soit $2+k=2$, donc $k=0$. Ainsi $F(x)=2x^2$.
+**Étape 3 — Calculer $F(0)$.**
+$F(0)=2\times0^2=0$. On contrôle que $(2x^2)'=4x$ et que $F(1)=2$ : la primitive trouvée convient.
+
+> **Conclusion.** On obtient $F(0)=\boxed{0}$, donc la réponse est « 0 ».`,
+    r`**Étape 1 — Chercher une primitive de référence.**
+Pour tout entier $n\ge0$, la fonction $x\mapsto\dfrac{x^{n+1}}{n+1}$ a pour dérivée $x^n$. Ici $f(x)=3x^2$, et la dérivée de $x^3$ est $3x^2$ : la fonction $x\mapsto x^3$ est donc une primitive de $f$ sur $\mathbb{R}$.
+**Étape 2 — Écrire l'expression demandée.**
+Les primitives de $f$ sont $x\mapsto x^3+k$. L'énoncé demande une primitive sans constante ; la plus simple est $F(x)=x^3$.
+**Étape 3 — Vérifier.**
+$(x^3)'=3x^2=f(x)$. Pour $x=2$, $F(2)=8$, et $F$ est bien dérivable sur $\mathbb{R}$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{x^3}$, soit $x^3$.`,
+    r`**Étape 1 — Dériver la fonction proposée en B.**
+$F(x)=x^2+x-5$ est une fonction polynôme, donc dérivable sur $\mathbb{R}$, et $F'(x)=2x+1$. C'est exactement $f(x)$ : la fonction $x\mapsto x^2+x-5$ est une primitive de $f$ sur $\mathbb{R}$.
+**Étape 2 — Écarter les autres propositions.**
+La fonction $x\mapsto 2x^2+x-1$ a pour dérivée $4x+1\ne2x+1$. La fonction $x\mapsto x^2+1$ a pour dérivée $2x$, qui diffère de $2x+1$ (il manque le $+1$). Enfin la fonction constante $x\mapsto2$ a pour dérivée $0\ne f(x)$.
+**Étape 3 — Contrôler la structure.**
+Toutes les primitives de $f$ sont $x\mapsto x^2+x+k$ : la proposition B correspond à $k=-5$, ce qui est cohérent.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x^2+x-5$ ».`,
+    r`**Étape 1 — Trouver la famille des primitives.**
+$f(x)=3x^2-4x$ est continue sur $\mathbb{R}$. Une primitive de $3x^2$ est $x^3$ et une primitive de $-4x$ est $-2x^2$, donc les primitives de $f$ sont $F_k(x)=x^3-2x^2+k$, $k\in\mathbb{R}$.
+**Étape 2 — Déterminer $k$.**
+$F(1)=2$ donne $1^3-2\times1^2+k=2$, soit $1-2+k=2$, donc $k=3$. Ainsi $F(x)=x^3-2x^2+3$.
+**Étape 3 — Calculer $F(2)$ et contrôler.**
+$F(2)=2^3-2\times2^2+3=8-8+3=3$. On vérifie que $F'(x)=3x^2-4x=f(x)$ et que $F(1)=1-2+3=2$.
+
+> **Conclusion.** On obtient $F(2)=\boxed{3}$.`,
+    r`**Étape 1 — Identifier toutes les primitives de $f$.**
+$f(x)=2x$ est continue sur $\mathbb{R}$ et $(x^2)'=2x$, donc les primitives de $f$ sur $\mathbb{R}$ sont exactement les fonctions $x\mapsto x^2+k$, $k\in\mathbb{R}$.
+**Étape 2 — Vérifier les propositions A et B.**
+$x\mapsto x^2$ correspond à $k=0$ : c'est bien une primitive de $f$. A est vraie. De même $x\mapsto x^2+5$ correspond à $k=5$ : B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+$(x+1)^2=x^2+2x+1$ a pour dérivée $2x+2\ne2x$ : C est fausse. $x^2-3x$ a pour dérivée $2x-3\ne2x$ : D est fausse. Ces deux fonctions ne sont pas de la forme $x^2+k$.
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Trouver une primitive générale.**
+$f(x)=6x-2$ est continue sur $\mathbb{R}$. Une primitive de $6x$ est $3x^2$ et une primitive de $-2$ est $-2x$, donc les primitives de $f$ sont $F_k(x)=3x^2-2x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Utiliser $F(0)=5$.**
+$F_k(0)=3\times0^2-2\times0+k=k$, donc $k=5$. L'unique primitive vérifiant la condition est $F(x)=3x^2-2x+5$.
+**Étape 3 — Contrôler.**
+$F'(x)=6x-2=f(x)$ et $F(0)=5$. Pour $x=1$, $F(1)=3-2+5=6$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{3x^2-2x+5}$, soit $3x^2-2x+5$.`,
+    r`**Étape 1 — Rappeler le théorème d'existence.**
+Toute fonction continue sur un intervalle $I$ admet au moins une primitive sur $I$. Il en existe donc une infinité, obtenues en ajoutant une constante réelle : la proposition A (« exactement une ») et la proposition C (« au plus une ») sont fausses.
+**Étape 2 — Utiliser l'unicité avec condition initiale.**
+Si $F$ est une primitive de $f$ sur $I$, toute primitive est $F+k$. Pour $a\in I$ et $y_0\in\mathbb{R}$, la condition $F(a)+k=y_0$ détermine $k=y_0-F(a)$ de façon unique. Il existe donc une unique primitive prenant une valeur donnée en un point donné : la proposition B est vraie.
+**Étape 3 — Écarter la proposition D.**
+La continuité suffit pour garantir l'existence d'une primitive ; la condition $f\ge0$ n'est pas nécessaire. Par exemple $f(x)=x$, continue et changeant de signe sur $\mathbb{R}$, admet $x\mapsto\dfrac{x^2}{2}$ comme primitive. La proposition D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $f$ admet une unique primitive sur $I$ prenant une valeur donnée en un point de $I$ ».`,
+    r`**Étape 1 — Trouver les primitives.**
+$f(x)=3x^2-6x+1$ est continue sur $\mathbb{R}$. Une primitive de $3x^2$ est $x^3$, une primitive de $-6x$ est $-3x^2$ et une primitive de $1$ est $x$. Les primitives de $f$ sont donc $F_k(x)=x^3-3x^2+x+k$.
+**Étape 2 — Déterminer $k$.**
+$F(1)=0$ donne $1^3-3\times1^2+1+k=0$, soit $1-3+1+k=0$, c'est-à-dire $-1+k=0$, donc $k=1$. Ainsi $F(x)=x^3-3x^2+x+1$.
+**Étape 3 — Calculer $F(-1)$ et contrôler.**
+$F(-1)=(-1)^3-3\times(-1)^2+(-1)+1=-1-3-1+1=-4$. On vérifie que $F'(x)=3x^2-6x+1=f(x)$ et que $F(1)=0$.
+
+> **Conclusion.** On obtient $F(-1)=\boxed{-4}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$F$ et $G$ sont deux primitives de $f$ sur l'intervalle $I$, donc $F$ et $G$ sont dérivables sur $I$ et $F'=G'=f$. Alors $G-F$ est dérivable sur $I$ et $(G-F)'=G'-F'=f-f=0$. Une fonction de dérivée nulle sur un intervalle est constante : $G-F$ est constante sur $I$. A est vraie. De même $(F-G)'=F'-G'=0$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Pour tout réel $k$, la fonction $F+k$ est dérivable sur $I$ et $(F+k)'=F'=f$, donc $F+k$ est une primitive de $f$ sur $I$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$(FG)'=F'G+FG'=fG+Ff=f(F+G)$, qui n'est pas égal à $f^2$ en général (prendre par exemple $F=G=\dfrac{x^2}{2}$ pour $f(x)=x$ : $(FG)'=x^3\ne x^2$). D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Chercher une primitive de $4x^3$.**
+$f(x)=4x^3$ est continue sur $\mathbb{R}$. La dérivée de $x^4$ est $4x^3$, donc les primitives de $f$ sur $\mathbb{R}$ sont les fonctions $F_k(x)=x^4+k$, $k\in\mathbb{R}$.
+**Étape 2 — Déterminer la constante.**
+La condition $F(1)=3$ donne $1^4+k=3$, soit $1+k=3$, donc $k=2$. La primitive cherchée est $F(x)=x^4+2$.
+**Étape 3 — Contrôler.**
+$F'(x)=4x^3=f(x)$ et $F(1)=1+2=3$. Pour $x=-1$, $F(-1)=3$ également, ce qui est cohérent avec la parité de $x^4$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{x^4+2}$, soit $x^4+2$.`,
+    r`**Étape 1 — Trouver la famille des primitives.**
+$f(x)=x^3-x$ est une fonction polynôme, donc continue sur $\mathbb{R}$. Une primitive de $x^3$ est $\dfrac{x^4}{4}$ et une primitive de $-x$ est $-\dfrac{x^2}{2}$ ; les primitives de $f$ sont donc $F_k(x)=\dfrac{x^4}{4}-\dfrac{x^2}{2}+k$, $k\in\mathbb{R}$.
+**Étape 2 — Déterminer $k$ avec $F(1)=0$.**
+$F_k(1)=\dfrac14-\dfrac12+k=-\dfrac14+k$. La condition $F(1)=0$ donne $k=\dfrac14$. Ainsi $F(x)=\dfrac{x^4}{4}-\dfrac{x^2}{2}+\dfrac14$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=x^3-x=f(x)$ et $F(1)=\dfrac14-\dfrac12+\dfrac14=0$. La proposition B donne $F(1)=-\dfrac12\ne0$, la proposition C a une dérivée $16x^3-4x\ne f(x)$, et la proposition D vérifie $F(1)=-\dfrac14\ne0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $F(x)=\dfrac{x^4}{4}-\dfrac{x^2}{2}+\dfrac14$ ».`,
+    r`**Étape 1 — Dériver $F_a$.**
+Pour tout réel $a$, $F_a(x)=ax^2+(a+1)x$ est une fonction polynôme, donc dérivable sur $\mathbb{R}$, et $F_a'(x)=2ax+(a+1)$.
+**Étape 2 — Identifier les coefficients.**
+On veut $F_a'(x)=6x+4$ pour tout réel $x$, c'est-à-dire $2ax+(a+1)=6x+4$. Par identification des coefficients : $2a=6$, donc $a=3$, et $a+1=4$, ce qui donne bien $a=3$ dans les deux cas.
+**Étape 3 — Conclure et vérifier.**
+Pour $a=3$, $F_3(x)=3x^2+4x$ et $F_3'(x)=6x+4$. Aucune autre valeur de $a$ ne convient puisque $2a=6$ impose $a=3$.
+
+> **Conclusion.** On obtient $a=\boxed{3}$, donc la réponse est « 3 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Les primitives de $f(x)=2x$ sur $\mathbb{R}$ sont $F_k(x)=x^2+k$. La condition $F_k(0)=0$ donne $k=0$, donc $x\mapsto x^2$ : A est vraie. La condition $F_k(1)=1$ donne $1+k=1$, soit $k=0$, donc c'est la même fonction $x\mapsto x^2$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Les courbes de $F_k$ et de $F_{k'}$ ont pour équations $y=x^2+k$ et $y=x^2+k'$ : on passe de l'une à l'autre par la translation de vecteur $(0\,;\,k'-k)$. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Si deux primitives $F_k$ et $F_{k'}$ se coupaient en un point d'abscisse $x_0$, on aurait $x_0^2+k=x_0^2+k'$, soit $k=k'$, donc les deux fonctions seraient égales. Deux primitives distinctes de $f$ ne peuvent donc pas se couper. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+$f(x)=3x^2-2x+1$ est continue sur $\mathbb{R}$. Une primitive de $3x^2$ est $x^3$, une primitive de $-2x$ est $-x^2$ et une primitive de $1$ est $x$. Les primitives sont donc $F_k(x)=x^3-x^2+x+k$.
+**Étape 2 — Utiliser $F(1)=2$.**
+$F_k(1)=1^3-1^2+1+k=1+k$. La condition $1+k=2$ donne $k=1$. La primitive cherchée est $F(x)=x^3-x^2+x+1$.
+**Étape 3 — Contrôler.**
+$F'(x)=3x^2-2x+1=f(x)$ et $F(1)=1-1+1+1=2$. Pour $x=0$, $F(0)=1$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{x^3-x^2+x+1}$, soit $x^3-x^2+x+1$.`,
+    r`**Étape 1 — Étudier l'existence d'une primitive impaire.**
+Soit $F$ une primitive de $f$ sur $\mathbb{R}$. Pour tout $x$, posons $H(x)=F(-x)+F(x)$. Alors $H$ est dérivable et $H'(x)=-F'(-x)+F'(x)=-f(-x)+f(x)=0$, car $f$ est paire. Donc $H$ est constante, égale à $H(0)=2F(0)$.
+**Étape 2 — Caractériser les primitives impaires.**
+Si $F$ est impaire, alors $F(0)=0$, donc $H=0$ et $F(-x)=-F(x)$. Réciproquement, si $F(0)=0$, alors $H=0$ et $F$ est impaire. Or $F(0)=0$ fixe la constante de façon unique : il existe une unique primitive impaire, c'est celle qui s'annule en $0$.
+**Étape 3 — Écarter les distracteurs.**
+Les autres primitives sont $F+k$ avec $k\ne0$ : elles ne s'annulent pas en $0$, donc ne sont pas impaires (A et D fausses). Une primitive $F+k$ vérifie $(F+k)(-x)=F(-x)+k$ ; pour qu'elle soit paire il faudrait $F(-x)=F(x)$, ce qui est faux en général (B fausse).
+
+> **Conclusion.** La bonne réponse est la proposition C : « Il existe une unique primitive de $f$ sur $\mathbb{R}$ qui est impaire : c'est celle qui s'annule en $0$. ».`,
+    r`**Étape 1 — Déterminer $F$.**
+$f(x)=2x+1$ admet pour primitives $F_k(x)=x^2+x+k$. La condition $F(0)=1$ donne $k=1$, donc $F(x)=x^2+x+1$.
+**Étape 2 — Déterminer $G$.**
+$G$ est une primitive de $F$ sur $\mathbb{R}$ : une primitive de $x^2$ est $\dfrac{x^3}{3}$, une primitive de $x$ est $\dfrac{x^2}{2}$ et une primitive de $1$ est $x$. Ainsi $G(x)=\dfrac{x^3}{3}+\dfrac{x^2}{2}+x+C$. La condition $G(0)=0$ donne $C=0$.
+**Étape 3 — Calculer $G(1)$ et arrondir.**
+$G(1)=\dfrac13+\dfrac12+1=\dfrac{2}{6}+\dfrac{3}{6}+\dfrac{6}{6}=\dfrac{11}{6}\approx1{,}833\,333$. L'arrondi à $10^{-3}$ près est $1{,}833$. On contrôle que $G'(x)=x^2+x+1=F(x)$ et que $G(0)=0$.
+
+> **Conclusion.** On obtient $G(1)=\dfrac{11}{6}\approx\boxed{1.833}$.`,
+    r`**Étape 1 — Déterminer $F$ et $G$.**
+Les primitives de $f(x)=x^2$ sur $\mathbb{R}$ sont $x\mapsto\dfrac{x^3}{3}+k$. La condition $F(0)=0$ donne $F(x)=\dfrac{x^3}{3}$. La condition $G(1)=0$ donne $\dfrac13+k=0$, soit $k=-\dfrac13$, donc $G(x)=\dfrac{x^3}{3}-\dfrac13$.
+**Étape 2 — Calculer la différence.**
+$G(x)-F(x)=\left(\dfrac{x^3}{3}-\dfrac13\right)-\dfrac{x^3}{3}=-\dfrac13$. Cette différence est constante, ce qui est cohérent avec le fait que $G-F$ est une primitive de la fonction nulle.
+**Étape 3 — Écarter les distracteurs.**
+$\dfrac13$ est l'opposé du résultat ; $0$ correspondrait à $G=F$, c'est-à-dire $G(0)=0$ et non $G(1)=0$ ; $-\dfrac{1}{3}x^3$ n'est pas constant. La proposition D donne bien $-\dfrac{1}{3}$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $-\dfrac{1}{3}$ ».`,
+    r`**Étape 1 — Déterminer $F$.**
+$f(x)=3x^2-2x$ admet pour primitives $F_k(x)=x^3-x^2+k$. La condition $F(1)=4$ donne $1-1+k=4$, soit $k=4$. Ainsi $F(x)=x^3-x^2+4$.
+**Étape 2 — Déterminer $G$.**
+$G$ est une primitive de $F$ sur $\mathbb{R}$ : une primitive de $x^3$ est $\dfrac{x^4}{4}$, une primitive de $-x^2$ est $-\dfrac{x^3}{3}$ et une primitive de $4$ est $4x$. Donc $G(x)=\dfrac{x^4}{4}-\dfrac{x^3}{3}+4x+C$. La condition $G(0)=0$ donne $C=0$.
+**Étape 3 — Calculer $G(2)$ et arrondir.**
+$G(2)=\dfrac{16}{4}-\dfrac{8}{3}+8=4-\dfrac83+8=12-\dfrac83=\dfrac{36-8}{3}=\dfrac{28}{3}\approx9{,}333\,333$. L'arrondi à $10^{-3}$ près est $9{,}333$. On contrôle que $G'(x)=x^3-x^2+4=F(x)$ et que $G(0)=0$.
+
+> **Conclusion.** On obtient $G(2)=\dfrac{28}{3}\approx\boxed{9.333}$.`,
+  ],
+  "tle-primitives-reference-s1": [
+    r`**Étape 1 — Appliquer la formule des puissances.**
+Pour tout entier naturel $n$, une primitive de $x^n$ sur $\mathbb{R}$ est $\dfrac{x^{n+1}}{n+1}$. Ici $n=5$, donc une primitive de $f(x)=x^5$ est $F(x)=\dfrac{x^6}{6}$.
+**Étape 2 — Vérifier par dérivation.**
+$F'(x)=\dfrac{6x^5}{6}=x^5=f(x)$. La fonction $F$ est bien dérivable sur $\mathbb{R}$.
+**Étape 3 — Écarter les distracteurs.**
+$5x^4$ est la dérivée de $x^5$, pas une primitive ; $\dfrac{x^4}{4}$ a pour dérivée $x^3$ ; $6x^6$ a pour dérivée $36x^5\ne x^5$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{x^6}{6}$ ».`,
+    r`**Étape 1 — Trouver la famille des primitives.**
+Sur $]0\,;\,+\infty[$, $f(x)=\dfrac{1}{x^3}=x^{-3}$. Avec $n=-3\ne-1$, une primitive est $\dfrac{x^{-2}}{-2}=-\dfrac{1}{2x^2}$. Les primitives sont donc $F_k(x)=-\dfrac{1}{2x^2}+k$.
+**Étape 2 — Déterminer $k$.**
+$F(1)=1$ donne $-\dfrac12+k=1$, donc $k=\dfrac32$. Ainsi $F(x)=-\dfrac{1}{2x^2}+\dfrac32$.
+**Étape 3 — Calculer $F(2)$ et contrôler.**
+$F(2)=-\dfrac{1}{2\times4}+\dfrac32=-\dfrac18+\dfrac{12}{8}=\dfrac{11}{8}=1{,}375$. On vérifie que $F'(x)=\dfrac{1}{x^3}$ et que $F(1)=1$.
+
+> **Conclusion.** On obtient $F(2)=\dfrac{11}{8}=\boxed{1.375}$.`,
+    r`**Étape 1 — Écrire l'équation.**
+Sur $]0\,;\,+\infty[$, les primitives de $f(x)=\dfrac{1}{\sqrt{x}}$ sont $F_k(x)=2\sqrt{x}+k$. Pour $k=0$, on cherche $x>0$ tel que $2\sqrt{x}=6$.
+**Étape 2 — Résoudre.**
+$2\sqrt{x}=6\iff\sqrt{x}=3\iff x=3^2=9$. Comme $9>0$, la solution convient.
+**Étape 3 — Vérifier.**
+$2\sqrt{9}=2\times3=6$. De plus, la dérivée de $2\sqrt{x}$ est $2\times\dfrac{1}{2\sqrt{x}}=\dfrac{1}{\sqrt{x}}$, ce qui confirme que $2\sqrt{x}$ est bien une primitive de $f$.
+
+> **Conclusion.** On obtient $x=\boxed{9}$, donc la réponse est « 9 ».`,
+    r`**Étape 1 — Appliquer la formule.**
+Pour $n=7$, une primitive de $x^7$ sur $\mathbb{R}$ est $\dfrac{x^{7+1}}{7+1}=\dfrac{x^8}{8}$.
+**Étape 2 — Écrire l'expression demandée.**
+L'énoncé demande une primitive sans constante : on peut choisir $F(x)=\dfrac{x^8}{8}$. Les autres primitives sont $x\mapsto\dfrac{x^8}{8}+k$.
+**Étape 3 — Vérifier.**
+$F'(x)=\dfrac{8x^7}{8}=x^7=f(x)$. Pour $x=1$, $F(1)=\dfrac18$, et pour $x=-1$, $F(-1)=\dfrac18$ : la fonction $F$ est paire.
+
+> **Conclusion.** On obtient $F(x)=\boxed{x^8/8}$, soit $x^8/8$.`,
+    r`**Étape 1 — Dériver la fonction proposée en B.**
+Sur $]0\,;\,+\infty[$, $F(x)=-\dfrac{1}{x}$ est dérivable et $F'(x)=\dfrac{1}{x^2}$. C'est bien $f(x)$ : $x\mapsto-\dfrac{1}{x}$ est une primitive de $f$.
+**Étape 2 — Écarter les distracteurs.**
+La dérivée de $\dfrac{1}{x}$ est $-\dfrac{1}{x^2}$, celle de $\dfrac{1}{2x}$ est $-\dfrac{1}{2x^2}$ : ces deux fonctions ont une dérivée opposée ou incomplète. La dérivée de $\ln x$ est $\dfrac{1}{x}$, qui n'est pas $\dfrac{1}{x^2}$.
+**Étape 3 — Relier à la formule générale.**
+Avec $n=-2$, une primitive de $x^{-2}$ est $\dfrac{x^{-1}}{-1}=-\dfrac{1}{x}$ pour $k=0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x\mapsto-\dfrac{1}{x}$ ».`,
+    r`**Étape 1 — Trouver la famille des primitives.**
+Sur $]0\,;\,+\infty[$, $f(x)=\dfrac{1}{x}$ a pour primitives les fonctions $F_k(x)=\ln x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Déterminer $k$.**
+La condition $F(1)=3$ donne $\ln 1+k=3$, soit $0+k=3$, donc $k=3$. Ainsi $F(x)=\ln x+3$.
+**Étape 3 — Calculer $F(e)$.**
+$F(e)=\ln e+3=1+3=4$. On contrôle que $F'(x)=\dfrac{1}{x}$ et que $F(1)=3$. La valeur exacte est $4$.
+
+> **Conclusion.** On obtient $F(e)=\boxed{4}$.`,
+    r`**Étape 1 — Identifier les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, $(\ln x)'=\dfrac{1}{x}$, donc les primitives de $f(x)=\dfrac{1}{x}$ sont exactement les fonctions $x\mapsto\ln x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Vérifier les propositions A, B et C.**
+$x\mapsto\ln x$ correspond à $k=0$ : A est vraie. $x\mapsto\ln x+5$ correspond à $k=5$ : B est vraie. Enfin $\ln(2x)=\ln 2+\ln x$, qui est de la forme $\ln x+k$ avec $k=\ln 2$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\ln(x^2)=2\ln x$ a pour dérivée $\dfrac{2}{x}\ne\dfrac{1}{x}$ : ce n'est pas une primitive de $f$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Trouver une primitive de chaque terme.**
+Sur $]0\,;\,+\infty[$, une primitive de $x^2$ est $\dfrac{x^3}{3}$. Pour $-\dfrac{1}{x^2}=-x^{-2}$, la primitive de $x^{-2}$ est $\dfrac{x^{-1}}{-1}=-\dfrac{1}{x}$, donc une primitive de $-x^{-2}$ est $+\dfrac{1}{x}$. Les primitives de $f$ sont $F_k(x)=\dfrac{x^3}{3}+\dfrac{1}{x}+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(1)=\dfrac13+1+k=\dfrac43+k$. La condition $F(1)=0$ donne $k=-\dfrac43$. Ainsi $F(x)=\dfrac{x^3}{3}+\dfrac{1}{x}-\dfrac43$.
+**Étape 3 — Contrôler.**
+$F'(x)=x^2-\dfrac{1}{x^2}=f(x)$ et $F(1)=\dfrac13+1-\dfrac43=0$. Pour $x=2$, $F(2)=\dfrac83+\dfrac12-\dfrac43=\dfrac43+\dfrac12=\dfrac{11}{6}$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{x^3}{3}+\dfrac{1}{x}-\dfrac43}$, soit [code]x^3/3+1/x-4/3[/code].`,
+    r`**Étape 1 — Dériver la fonction proposée en A.**
+Sur $]0\,;\,+\infty[$, $F(x)=\dfrac{x^3}{3}-x^2+\ln x$ est dérivable et $F'(x)=x^2-2x+\dfrac{1}{x}$. C'est exactement $f(x)$.
+**Étape 2 — Écarter les distracteurs.**
+La dérivée de $\dfrac{x^3}{3}-x^2-\dfrac{1}{x^2}$ vaut $x^2-2x+\dfrac{2}{x^3}\ne f(x)$. La fonction $2x-2-\dfrac{1}{x^2}$ a pour dérivée $2+\dfrac{2}{x^3}\ne f(x)$. Enfin $\dfrac{x^3}{3}-2x^2+\ln x$ a pour dérivée $x^2-4x+\dfrac{1}{x}\ne f(x)$.
+**Étape 3 — Vérifier terme à terme.**
+La dérivée de $\dfrac{x^3}{3}$ est $x^2$, celle de $-x^2$ est $-2x$ et celle de $\ln x$ est $\dfrac{1}{x}$ : la somme donne bien $f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\mapsto\dfrac{x^3}{3}-x^2+\ln x$ ».`,
+    r`**Étape 1 — Trouver la famille des primitives.**
+Sur $]0\,;\,+\infty[$, les primitives de $f(x)=\dfrac{1}{x}$ sont $F_k(x)=\ln x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Déterminer $k$.**
+$F(1)=2$ donne $\ln 1+k=2$, soit $k=2$. Ainsi $F(x)=\ln x+2$.
+**Étape 3 — Calculer $F(e^2)$.**
+$F(e^2)=\ln(e^2)+2=2\ln e+2=2+2=4$. On contrôle que $F'(x)=\dfrac{1}{x}$ et que $F(1)=2$.
+
+> **Conclusion.** On obtient $F(e^2)=\boxed{4}$, donc la réponse est « 4 ».`,
+    r`**Étape 1 — Identifier les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, $f(x)=-\dfrac{1}{x^2}=-x^{-2}$. Avec $n=-2$, une primitive de $x^{-2}$ est $-x^{-1}=-\dfrac{1}{x}$, donc une primitive de $-x^{-2}$ est $\dfrac{1}{x}$. Les primitives de $f$ sont $x\mapsto\dfrac{1}{x}+k$.
+**Étape 2 — Vérifier les propositions A et B.**
+$x\mapsto\dfrac{1}{x}$ correspond à $k=0$ : A est vraie. $x\mapsto\dfrac{1}{x}+7$ correspond à $k=7$ : B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+La dérivée de $-\dfrac{1}{x}$ est $+\dfrac{1}{x^2}\ne f(x)$ : C est fausse. La dérivée de $\ln x$ est $\dfrac{1}{x}\ne-\dfrac{1}{x^2}$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, une primitive de $\dfrac{1}{x}$ est $\ln x$ et une primitive de $2x$ est $x^2$. Les primitives de $f(x)=\dfrac{1}{x}+2x$ sont donc $F_k(x)=\ln x+x^2+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(1)=\ln 1+1^2+k=1+k$. La condition $F(1)=0$ donne $k=-1$. Ainsi $F(x)=\ln x+x^2-1$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac{1}{x}+2x=f(x)$ et $F(1)=0+1-1=0$. Pour $x=e$, $F(e)=1+e^2-1=e^2$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\ln x+x^2-1}$, soit [code]ln(x)+x^2-1[/code].`,
+    r`**Étape 1 — Trouver la famille des primitives.**
+Sur $]0\,;\,+\infty[$, $f(x)=\dfrac{1}{x^3}=x^{-3}$. Avec $n=-3$, une primitive est $\dfrac{x^{-2}}{-2}=-\dfrac{1}{2x^2}$, donc les primitives de $f$ sont $F_k(x)=-\dfrac{1}{2x^2}+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(1)=-\dfrac12+k$. La condition $F(1)=2$ donne $-\dfrac12+k=2$, soit $k=\dfrac52$. Ainsi $F(x)=-\dfrac{1}{2x^2}+\dfrac52$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac{1}{x^3}=f(x)$ et $F(1)=-\dfrac12+\dfrac52=2$. La proposition B a pour dérivée $\dfrac{2}{x^3}$ ; la proposition C a pour dérivée $-\dfrac{1}{x^3}$ ; la proposition D vérifie $F(1)=1\ne2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $F(x)=-\dfrac{1}{2x^2}+\dfrac52$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, une primitive de $x^3$ est $\dfrac{x^4}{4}$ et une primitive de $-\dfrac{1}{x^2}=-x^{-2}$ est $+\dfrac{1}{x}$. Les primitives de $f$ sont donc $F_k(x)=\dfrac{x^4}{4}+\dfrac{1}{x}+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(1)=\dfrac14+1+k=\dfrac54+k$. La condition $F(1)=\dfrac54$ donne $k=0$. Ainsi $F(x)=\dfrac{x^4}{4}+\dfrac{1}{x}$.
+**Étape 3 — Calculer $F(2)$ et contrôler.**
+$F(2)=\dfrac{16}{4}+\dfrac12=4+0{,}5=4{,}5$. On vérifie que $F'(x)=x^3-\dfrac{1}{x^2}=f(x)$ et que $F(1)=\dfrac14+1=\dfrac54$.
+
+> **Conclusion.** On obtient $F(2)=\boxed{4.5}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Sur $]0\,;\,+\infty[$, la dérivée de $2\sqrt{x}$ est $2\times\dfrac{1}{2\sqrt{x}}=\dfrac{1}{\sqrt{x}}$. Les primitives de $x\mapsto\dfrac{1}{\sqrt{x}}$ sont donc $x\mapsto2\sqrt{x}+k$. A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+La dérivée de $-\dfrac{1}{2x^2}=-\dfrac12x^{-2}$ est $-\dfrac12\times(-2)x^{-3}=x^{-3}$ : B est vraie. Sur $]0\,;\,+\infty[$, $(\ln x)'=\dfrac{1}{x}$, donc les primitives de $x\mapsto\dfrac{1}{x}$ sont $x\mapsto\ln x+k$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La dérivée de $\dfrac{x^5}{5}$ est $x^4\ne x^5$ : il faut $\dfrac{x^6}{6}$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, une primitive de $3x^2$ est $x^3$, une primitive de $-2x$ est $-x^2$ et une primitive de $\dfrac{1}{x}$ est $\ln x$. Les primitives de $f$ sont donc $F_k(x)=x^3-x^2+\ln x+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(1)=1^3-1^2+\ln 1+k=k$. La condition $F(1)=0$ donne $k=0$. Ainsi $F(x)=x^3-x^2+\ln x$.
+**Étape 3 — Contrôler.**
+$F'(x)=3x^2-2x+\dfrac{1}{x}=f(x)$ et $F(1)=1-1+0=0$. Pour $x=e$, $F(e)=e^3-e^2+1$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{x^3-x^2+\ln x}$, soit [code]x^3-x^2+ln(x)[/code].`,
+    r`**Étape 1 — Chercher une primitive de $F(x)=\ln x$.**
+Sur $]0\,;\,+\infty[$, posons $G(x)=x\ln x-x$. Alors $G'(x)=\left(1\times\ln x+x\times\dfrac{1}{x}\right)-1=\ln x+1-1=\ln x$. Donc les primitives de $F$ sont $x\mapsto x\ln x-x+k$.
+**Étape 2 — Déterminer $k$.**
+$G(1)=1\times\ln 1-1+k=-1+k$. La condition $G(1)=3$ donne $-1+k=3$, soit $k=4$. Ainsi $G(x)=x\ln x-x+4$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+La proposition C vérifie $G'(x)=\ln x$ et $G(1)=3$. La proposition A donne $G(1)=1\ne3$ ; la proposition B a pour dérivée $-\dfrac{1}{x^2}\ne\ln x$ ; la proposition D a pour dérivée $\ln x+2\ne\ln x$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $G(x)=x\ln x-x+4$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, on décompose $f(x)=2x^{-3}+3x^{-2}+\dfrac{1}{\sqrt{x}}$. Une primitive de $2x^{-3}$ est $2\times\dfrac{x^{-2}}{-2}=-\dfrac{1}{x^2}$ ; une primitive de $3x^{-2}$ est $3\times\dfrac{x^{-1}}{-1}=-\dfrac{3}{x}$ ; une primitive de $\dfrac{1}{\sqrt{x}}$ est $2\sqrt{x}$. Les primitives sont donc $F_k(x)=-\dfrac{1}{x^2}-\dfrac{3}{x}+2\sqrt{x}+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(1)=-1-3+2+k=-2+k$. La condition $F(1)=0$ donne $k=2$. Ainsi $F(x)=-\dfrac{1}{x^2}-\dfrac{3}{x}+2\sqrt{x}+2$.
+**Étape 3 — Calculer $F(4)$ et arrondir.**
+$F(4)=-\dfrac{1}{16}-\dfrac34+2\times2+2=-0{,}0625-0{,}75+4+2=5{,}1875$. L'arrondi à $10^{-3}$ près est $5{,}188$. On contrôle que $F(1)=0$ et que $F'(x)=f(x)$.
+
+> **Conclusion.** On obtient $F(4)=5{,}1875\approx\boxed{5.188}$.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, une primitive de $x^2$ est $\dfrac{x^3}{3}$, une primitive de $-2$ est $-2x$ et une primitive de $\dfrac{1}{x^2}=x^{-2}$ est $-\dfrac{1}{x}$. Les primitives de $f$ sont donc $F_k(x)=\dfrac{x^3}{3}-2x-\dfrac{1}{x}+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(1)=\dfrac13-2-1+k=-\dfrac83+k$. La condition $F(1)=0$ donne $k=\dfrac83$. Ainsi $F(x)=\dfrac{x^3}{3}-2x-\dfrac{1}{x}+\dfrac83$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=x^2-2+\dfrac{1}{x^2}=f(x)$ et $F(1)=\dfrac13-2-1+\dfrac83=0$. La proposition A a pour dérivée $x^2-2-\dfrac{1}{x^2}$ ; la proposition B vérifie $F(1)=-1\ne0$ ; la proposition C a pour dérivée $3x^2-2+\dfrac{1}{x^2}\ne f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $F(x)=\dfrac{x^3}{3}-2x-\dfrac{1}{x}+\dfrac83$ ».`,
+    r`**Étape 1 — Simplifier $f(x)$.**
+Pour $x>0$, $f(x)=\dfrac{x^2+x-1}{x^2}=1+\dfrac{1}{x}-\dfrac{1}{x^2}$. Une primitive de $1$ est $x$, une primitive de $\dfrac{1}{x}$ est $\ln x$ et une primitive de $-\dfrac{1}{x^2}$ est $+\dfrac{1}{x}$. Les primitives de $f$ sont donc $F_k(x)=x+\ln x+\dfrac{1}{x}+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(1)=1+\ln 1+1+k=2+k$. La condition $F(1)=0$ donne $k=-2$. Ainsi $F(x)=x+\ln x+\dfrac{1}{x}-2$.
+**Étape 3 — Calculer $F(e)$ et arrondir.**
+$F(e)=e+\ln e+\dfrac{1}{e}-2=e+1+\dfrac{1}{e}-2=e+\dfrac{1}{e}-1\approx2{,}718\,282+0{,}367\,879-1=2{,}086\,161$. L'arrondi à $10^{-3}$ près est $2{,}086$. On contrôle que $F'(x)=1+\dfrac{1}{x}-\dfrac{1}{x^2}=f(x)$ et que $F(1)=0$.
+
+> **Conclusion.** On obtient $F(e)=e+\dfrac{1}{e}-1\approx\boxed{2.086}$.`,
+  ],
+  "tle-primitives-reference-s2": [
+    r`**Étape 1 — Dériver la fonction proposée en A.**
+Pour tout réel $x$, $\left(-\cos x\right)'=-\left(-\sin x\right)=\sin x=f(x)$. La fonction $x\mapsto-\cos x$ est donc une primitive de $f$ sur $\mathbb{R}$.
+**Étape 2 — Écarter les distracteurs.**
+$\left(\cos x\right)'=-\sin x\ne\sin x$ ; $\left(\sin x\right)'=\cos x\ne\sin x$ ; $\left(-\sin(2x)\right)'=-2\cos(2x)\ne\sin x$. Aucune de ces trois fonctions n'est une primitive de $f$.
+**Étape 3 — Situer dans la famille des primitives.**
+Les primitives de $\sin$ sur $\mathbb{R}$ sont les fonctions $x\mapsto-\cos x+k$, $k\in\mathbb{R}$. La proposition A correspond à $k=0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\mapsto -\cos x$ ».`,
+    r`**Étape 1 — Déterminer la famille des primitives.**
+Pour tout réel $x$, $\left(e^x\right)'=e^x$. Les primitives de $f(x)=e^x$ sur $\mathbb{R}$ sont donc les fonctions $F_k(x)=e^x+k$, où $k\in\mathbb{R}$.
+**Étape 2 — Utiliser la condition initiale.**
+$F_k(0)=e^0+k=1+k$. La condition $F(0)=2$ donne $1+k=2$, soit $k=1$. Ainsi $F(x)=e^x+1$.
+**Étape 3 — Calculer $F(\ln 3)$ et contrôler.**
+$F(\ln 3)=e^{\ln 3}+1=3+1=4$. On vérifie que $F'(x)=e^x=f(x)$ et que $F(0)=1+1=2$ : la primitive trouvée convient.
+
+> **Conclusion.** On obtient $F(\ln 3)=\boxed{4}$.`,
+    r`**Étape 1 — Trouver la famille des primitives.**
+Pour tout réel $x$, $\left(\sin x\right)'=\cos x$. Les primitives de $f(x)=\cos x$ sur $\mathbb{R}$ sont donc les fonctions $F_k(x)=\sin x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Déterminer $k$.**
+$F_k(0)=\sin 0+k=k$. La condition $F(0)=1$ donne $k=1$. Ainsi $F(x)=\sin x+1$.
+**Étape 3 — Calculer $F\left(\dfrac{\pi}{2}\right)$.**
+$F\left(\dfrac{\pi}{2}\right)=\sin\dfrac{\pi}{2}+1=1+1=2$. On vérifie que $F'(x)=\cos x$ et que $F(0)=0+1=1$.
+
+> **Conclusion.** On obtient $F\left(\dfrac{\pi}{2}\right)=\boxed{2}$, donc la réponse est « 2 ».`,
+    r`**Étape 1 — Utiliser la dérivée de $e^{ax}$.**
+Pour tout réel $a\ne0$, $\left(e^{ax}\right)'=a\,e^{ax}$. Avec $a=2$, $\left(e^{2x}\right)'=2e^{2x}$, donc $\left(\dfrac12 e^{2x}\right)'=\dfrac12\times2e^{2x}=e^{2x}$.
+**Étape 2 — Écrire la primitive demandée.**
+Les primitives de $f(x)=e^{2x}$ sur $\mathbb{R}$ sont les fonctions $F_k(x)=\dfrac12 e^{2x}+k$, $k\in\mathbb{R}$. L'énoncé demande une primitive sans constante : on choisit $F(x)=\dfrac12 e^{2x}$.
+**Étape 3 — Vérifier.**
+$F'(x)=\dfrac12\times2e^{2x}=e^{2x}=f(x)$. Pour $x=0$, $F(0)=\dfrac12$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{e^{2x}}{2}}$, soit [code]exp(2x)/2[/code].`,
+    r`**Étape 1 — Primitiver terme à terme.**
+Une primitive de $e^x$ est $e^x$. Une primitive de $\sin x$ est $-\cos x$, donc une primitive de $2\sin x$ est $-2\cos x$. Par linéarité, $F(x)=e^x-2\cos x$ est une primitive de $f(x)=e^x+2\sin x$.
+**Étape 2 — Vérifier par dérivation.**
+$F'(x)=e^x-2\times\left(-\sin x\right)=e^x+2\sin x=f(x)$. La proposition B convient donc.
+**Étape 3 — Écarter les distracteurs.**
+La dérivée de la proposition A est $e^x-2\sin x\ne f(x)$ ; celle de C est $e^x-2\cos x\ne f(x)$ ; celle de D est $-e^x+2\sin x\ne f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x\mapsto e^x-2\cos x$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Une primitive de $2e^x$ est $2e^x$, donc les primitives de $f(x)=2e^x$ sur $\mathbb{R}$ sont les fonctions $F_k(x)=2e^x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Utiliser $F(0)=1$.**
+$F_k(0)=2e^0+k=2+k$. La condition $F(0)=1$ donne $2+k=1$, soit $k=-1$. Ainsi $F(x)=2e^x-1$.
+**Étape 3 — Calculer $F(\ln 5)$ et contrôler.**
+$F(\ln 5)=2e^{\ln 5}-1=2\times5-1=9$. On vérifie que $F'(x)=2e^x=f(x)$ et que $F(0)=2-1=1$.
+
+> **Conclusion.** On obtient $F(\ln 5)=\boxed{9}$.`,
+    r`**Étape 1 — Identifier toutes les primitives.**
+Pour tout réel $x$, $\left(\sin x\right)'=\cos x$. Les primitives de $f(x)=\cos x$ sur $\mathbb{R}$ sont donc exactement les fonctions $x\mapsto\sin x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Vérifier les propositions A et B.**
+$x\mapsto\sin x$ correspond à $k=0$ : la proposition A est vraie. $x\mapsto\sin x+3$ correspond à $k=3$ : la proposition B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+$\left(-\sin x\right)'=-\cos x\ne\cos x$ : la proposition C est fausse. $\left(\sin(2x)\right)'=2\cos(2x)\ne\cos x$ : la proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Primitiver terme à terme.**
+Une primitive de $\cos x$ est $\sin x$, donc une primitive de $2\cos x$ est $2\sin x$. Une primitive de $\sin x$ est $-\cos x$, donc une primitive de $-3\sin x$ est $+3\cos x$. Les primitives de $f$ sont $F_k(x)=2\sin x+3\cos x+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(0)=2\sin 0+3\cos 0+k=3+k$. La condition $F(0)=1$ donne $3+k=1$, soit $k=-2$. Ainsi $F(x)=2\sin x+3\cos x-2$.
+**Étape 3 — Contrôler.**
+$F'(x)=2\cos x-3\sin x=f(x)$ et $F(0)=0+3-2=1$. Pour $x=\pi$, $F(\pi)=0-3-2=-5$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{2\sin x+3\cos x-2}$, soit [code]2sin(x)+3cos(x)-2[/code].`,
+    r`**Étape 1 — Primitiver $\sin(2x)$.**
+Pour $a=2$, une primitive de $\sin(ax)$ est $-\dfrac1a\cos(ax)$. Les primitives de $f(x)=\sin(2x)$ sur $\mathbb{R}$ sont donc $F_k(x)=-\dfrac12\cos(2x)+k$, $k\in\mathbb{R}$.
+**Étape 2 — Utiliser $F(0)=1$.**
+$F_k(0)=-\dfrac12\cos 0+k=-\dfrac12+k$. La condition $-\dfrac12+k=1$ donne $k=\dfrac32$. Ainsi $F(x)=-\dfrac12\cos(2x)+\dfrac32$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=-\dfrac12\times\left(-2\sin(2x)\right)=\sin(2x)$ et $F(0)=-\dfrac12+\dfrac32=1$. La proposition A donne $F(0)=2\ne1$ ; B a pour dérivée $4\sin(2x)$ ; D a pour dérivée $-\sin(2x)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $F(x)=-\dfrac12\cos(2x)+\dfrac32$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Une primitive de $e^{2x}$ est $\dfrac12 e^{2x}$. Les primitives de $f(x)=e^{2x}$ sur $\mathbb{R}$ sont donc $F_k(x)=\dfrac12 e^{2x}+k$, $k\in\mathbb{R}$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac12 e^0+k=\dfrac12+k$. La condition $F(0)=0$ donne $k=-\dfrac12$. Ainsi $F(x)=\dfrac12 e^{2x}-\dfrac12$.
+**Étape 3 — Calculer $F(\ln 2)$ et contrôler.**
+$e^{2\ln 2}=e^{\ln 4}=4$, donc $F(\ln 2)=\dfrac12\times4-\dfrac12=2-\dfrac12=\dfrac32=1{,}5$. On vérifie que $F'(x)=e^{2x}$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(\ln 2)=\dfrac32=\boxed{1.5}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$\left(\dfrac13 e^{3x}\right)'=\dfrac13\times3e^{3x}=e^{3x}$ : la proposition A est vraie. $\left(-\dfrac12\cos(2x)\right)'=-\dfrac12\times\left(-2\sin(2x)\right)=\sin(2x)$ : la proposition B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(\dfrac13\sin(3x)\right)'=\dfrac13\times3\cos(3x)=\cos(3x)$ : la proposition C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\left(\cos x\right)'=-\sin x$, qui est l'opposé de $\sin x$ : la proposition D est fausse. La primitive de $\sin x$ est $-\cos x$, à constante près.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Une primitive de $e^x$ est $e^x$ et une primitive de $2\cos x$ est $2\sin x$. Par linéarité, les primitives de $f(x)=e^x+2\cos x$ sur $\mathbb{R}$ sont $F_k(x)=e^x+2\sin x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Déterminer $k$.**
+$F_k(0)=e^0+2\sin 0+k=1+k$. La condition $F(0)=1$ donne $1+k=1$, soit $k=0$. Ainsi $F(x)=e^x+2\sin x$.
+**Étape 3 — Contrôler.**
+$F'(x)=e^x+2\cos x=f(x)$ et $F(0)=1+0=1$. Pour $x=\pi$, $F(\pi)=e^{\pi}$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{e^x+2\sin x}$, soit [code]exp(x)+2sin(x)[/code].`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Une primitive de $e^{2x}$ est $\dfrac12 e^{2x}$ et une primitive de $2\sin x$ est $-2\cos x$. Les primitives de $f(x)=e^{2x}+2\sin x$ sur $\mathbb{R}$ sont donc $F_k(x)=\dfrac12 e^{2x}-2\cos x+k$.
+**Étape 2 — Utiliser $F(0)=2$.**
+$F_k(0)=\dfrac12 e^0-2\cos 0+k=\dfrac12-2+k=-\dfrac32+k$. La condition $-\dfrac32+k=2$ donne $k=2+\dfrac32=\dfrac72$. Ainsi $F(x)=\dfrac12 e^{2x}-2\cos x+\dfrac72$.
+**Étape 3 — Contrôler et écarter.**
+$F'(x)=e^{2x}+2\sin x=f(x)$ et $F(0)=\dfrac12-2+\dfrac72=2$. La proposition A donne $F(0)=1\ne2$ ; B a pour dérivée $4e^{2x}+2\sin x$ ; C a pour dérivée $e^{2x}-2\sin x$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $F(x)=\dfrac12 e^{2x}-2\cos x+\dfrac72$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Une primitive de $\sin(2x)$ est $-\dfrac12\cos(2x)$, donc une primitive de $2\sin(2x)$ est $-\cos(2x)$. Une primitive de $3\cos x$ est $3\sin x$. Ainsi les primitives de $f$ sont $F_k(x)=-\cos(2x)+3\sin x+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-\cos 0+3\sin 0+k=-1+k$. La condition $F(0)=0$ donne $k=1$. Ainsi $F(x)=-\cos(2x)+3\sin x+1$.
+**Étape 3 — Calculer $F\left(\dfrac{\pi}{2}\right)$.**
+$F\left(\dfrac{\pi}{2}\right)=-\cos(\pi)+3\sin\dfrac{\pi}{2}+1=-(-1)+3\times1+1=5$. On vérifie que $F'(x)=2\sin(2x)+3\cos x=f(x)$ et que $F(0)=-1+0+1=0$.
+
+> **Conclusion.** On obtient $F\left(\dfrac{\pi}{2}\right)=\boxed{5}$.`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+$\left(e^x\sin x\right)'=e^x\sin x+e^x\cos x=e^x(\sin x+\cos x)$ : la proposition A est vraie. En revanche, cette dérivée n'est pas égale à $e^x\cos x$ : la proposition C est fausse.
+**Étape 2 — Vérifier la proposition B.**
+$\left(\dfrac{x}{2}-\dfrac{\sin(2x)}{4}\right)'=\dfrac12-\dfrac{2\cos(2x)}{4}=\dfrac12-\dfrac12\cos(2x)=\dfrac{1-\cos(2x)}{2}=\sin^2 x$ : la proposition B est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\left(\dfrac12\sin(2x)-\dfrac12\cos(2x)\right)'=\cos(2x)+\sin(2x)$ : la proposition D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Une primitive de $3e^{-x}$ est $-3e^{-x}$, car $\left(-3e^{-x}\right)'=3e^{-x}$. Une primitive de $\sin(2x)$ est $-\dfrac12\cos(2x)$. Les primitives de $f$ sur $\mathbb{R}$ sont donc $F_k(x)=-3e^{-x}-\dfrac12\cos(2x)+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-3e^0-\dfrac12\cos 0+k=-3-\dfrac12+k=-\dfrac72+k$. La condition $-\dfrac72+k=0$ donne $k=\dfrac72$. Ainsi $F(x)=-3e^{-x}-\dfrac12\cos(2x)+\dfrac72$.
+**Étape 3 — Contrôler.**
+$F'(x)=3e^{-x}+\sin(2x)=f(x)$ et $F(0)=-3-\dfrac12+\dfrac72=0$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{-3e^{-x}-\dfrac12\cos(2x)+\dfrac72}$, soit [code]-3exp(-x)-cos(2x)/2+7/2[/code].`,
+    r`**Étape 1 — Dériver la forme générale.**
+Pour $F(x)=e^x(A\cos x+B\sin x)$, la règle du produit donne $F'(x)=e^x(A\cos x+B\sin x)+e^x(-A\sin x+B\cos x)=e^x\left[(A+B)\cos x+(B-A)\sin x\right]$.
+**Étape 2 — Identifier $A$ et $B$.**
+On veut $F'(x)=e^x\cos x$ pour tout réel $x$, donc $A+B=1$ et $B-A=0$. Ainsi $A=B$ et $2A=1$, d'où $A=B=\dfrac12$. La primitive cherchée est $x\mapsto\dfrac12 e^x(\cos x+\sin x)$, proposition B.
+**Étape 3 — Contrôler et écarter.**
+$\left(\dfrac12 e^x(\cos x+\sin x)\right)'=\dfrac12 e^x(\cos x+\sin x)+\dfrac12 e^x(-\sin x+\cos x)=e^x\cos x$. La proposition A a pour dérivée $-e^x\sin x$ ; C a pour dérivée $2e^x\cos x$ ; D a pour dérivée $e^x\sin x$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac12 e^x(\cos x+\sin x)$ ».`,
+    r`**Étape 1 — Identifier $A$ et $B$.**
+Soit $G(x)=e^x(A\cos x+B\sin x)$. Alors $G'(x)=e^x\left[(A+B)\cos x+(B-A)\sin x\right]$. On veut $G'(x)=e^x\sin x$, donc $A+B=0$ et $B-A=1$. En additionnant, $2B=1$, soit $B=\dfrac12$, puis $A=-\dfrac12$. Ainsi $G(x)=\dfrac12 e^x(\sin x-\cos x)$.
+**Étape 2 — Déterminer la constante $k$.**
+$F(x)=G(x)+k$ et $F(0)=\dfrac12 e^0(0-1)+k=-\dfrac12+k$. La condition $F(0)=0$ donne $k=\dfrac12$. Donc $F(x)=\dfrac12 e^x(\sin x-\cos x)+\dfrac12$.
+**Étape 3 — Calculer $F(\pi)$ et arrondir.**
+$F(\pi)=\dfrac12 e^{\pi}(0-(-1))+\dfrac12=\dfrac{e^{\pi}+1}{2}\approx\dfrac{23{,}1407+1}{2}=12{,}0703$. L'arrondi à $10^{-3}$ près est $12{,}070$. On contrôle que $F'(x)=e^x\sin x$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(\pi)=\dfrac{e^{\pi}+1}{2}\approx\boxed{12.07}$.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Une primitive de $e^{2x}$ est $\dfrac12 e^{2x}$ et une primitive de $2\sin(2x)$ est $-\cos(2x)$. Les primitives de $f(x)=e^{2x}+2\sin(2x)$ sur $\mathbb{R}$ sont donc $F_k(x)=\dfrac12 e^{2x}-\cos(2x)+k$.
+**Étape 2 — Utiliser $F(0)=1$.**
+$F_k(0)=\dfrac12 e^0-\cos 0+k=\dfrac12-1+k=-\dfrac12+k$. La condition $-\dfrac12+k=1$ donne $k=\dfrac32$. Ainsi $F(x)=\dfrac12 e^{2x}-\cos(2x)+\dfrac32$.
+**Étape 3 — Calculer $F\left(\dfrac{\pi}{4}\right)$ et écarter les distracteurs.**
+$F\left(\dfrac{\pi}{4}\right)=\dfrac12 e^{\pi/2}-\cos\dfrac{\pi}{2}+\dfrac32=\dfrac12 e^{\pi/2}+\dfrac32=\dfrac{e^{\pi/2}+3}{2}$ : c'est la proposition D. La proposition C utilise $e^{\pi/4}$ (confusion entre $2\times\dfrac{\pi}{4}$ et $\dfrac{\pi}{4}$), B oublie le terme $\dfrac32$ et A utilise $k=\dfrac12$ au lieu de $k=\dfrac32$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{e^{\pi/2}+3}{2}$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+$\left(\dfrac12 e^{2x}\right)'=e^{2x}$, donc une primitive de $8e^{2x}$ est $4e^{2x}$. Une primitive de $-6e^x$ est $-6e^x$. Enfin $\left(-e^{-x}\right)'=e^{-x}$, donc une primitive de $2e^{-x}$ est $-2e^{-x}$. Les primitives de $f$ sont $F_k(x)=4e^{2x}-6e^x-2e^{-x}+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(0)=4-6-2+k=-4+k$. La condition $F(0)=0$ donne $k=4$. Donc $F(x)=4e^{2x}-6e^x-2e^{-x}+4$.
+**Étape 3 — Calculer $F(\ln 2)$.**
+On a $e^{\ln 2}=2$, $e^{2\ln 2}=4$ et $e^{-\ln 2}=\dfrac12$. Donc $F(\ln 2)=4\times4-6\times2-2\times\dfrac12+4=16-12-1+4=7$. On vérifie que $F'(x)=8e^{2x}-6e^x+2e^{-x}=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(\ln 2)=\boxed{7}$, donc la réponse est « 7 ».`,
+  ],
+  "tle-primitives-reference-s3": [
+    r`**Étape 1 — Dériver la fonction proposée en A.**
+Pour $x>0$, $\left(2\sqrt{x}\right)'=2\times\dfrac{1}{2\sqrt{x}}=\dfrac{1}{\sqrt{x}}$. La fonction $x\mapsto2\sqrt{x}$ est donc une primitive de $f$ sur $]0\,;\,+\infty[$.
+**Étape 2 — Écarter les distracteurs.**
+$\left(\sqrt{x}\right)'=\dfrac{1}{2\sqrt{x}}\ne f(x)$ ; la fonction $\dfrac{1}{2\sqrt{x}}$ est la dérivée de $\sqrt{x}$ et non une primitive ; $\left(-\dfrac{1}{\sqrt{x}}\right)'=\dfrac{1}{2x\sqrt{x}}\ne f(x)$.
+**Étape 3 — Lire le tableau des primitives.**
+La ligne $f(x)=\dfrac{1}{\sqrt{x}}$ donne la primitive $F(x)=2\sqrt{x}$ sur $]0\,;\,+\infty[$ ; les primitives sont $x\mapsto2\sqrt{x}+k$. La proposition A correspond à $k=0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\mapsto 2\sqrt{x}$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, une primitive de $2x$ est $x^2$ et une primitive de $\dfrac{1}{x}$ est $\ln x$. Les primitives de $f$ sont donc $F_k(x)=x^2+\ln x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Utiliser $F(1)=1$.**
+$F_k(1)=1^2+\ln 1+k=1+k$. La condition $F(1)=1$ donne $1+k=1$, soit $k=0$. Ainsi $F(x)=x^2+\ln x$.
+**Étape 3 — Calculer $F(e)$ et arrondir.**
+$F(e)=e^2+\ln e=e^2+1\approx7{,}389\,056+1=8{,}389\,056$. L'arrondi à $10^{-3}$ près est $8{,}389$. On vérifie que $F'(x)=2x+\dfrac{1}{x}=f(x)$ et que $F(1)=1$.
+
+> **Conclusion.** On obtient $F(e)=e^2+1\approx\boxed{8.389}$.`,
+    r`**Étape 1 — Primitiver $x^{-2}$.**
+Sur $]0\,;\,+\infty[$, $f(x)=\dfrac{2}{x^2}=2x^{-2}$. Avec $n=-2\ne-1$, une primitive de $x^{-2}$ est $\dfrac{x^{-1}}{-1}=-\dfrac{1}{x}$, donc une primitive de $2x^{-2}$ est $-\dfrac{2}{x}$. Les primitives de $f$ sont $F_k(x)=-\dfrac{2}{x}+k$.
+**Étape 2 — Déterminer $k$.**
+$F_k(1)=-2+k$. La condition $F(1)=0$ donne $-2+k=0$, soit $k=2$. Ainsi $F(x)=-\dfrac{2}{x}+2$.
+**Étape 3 — Calculer $F\left(\dfrac12\right)$.**
+$F\left(\dfrac12\right)=-2\times2+2=-4+2=-2$. On vérifie que $F'(x)=\dfrac{2}{x^2}=f(x)$ et que $F(1)=-2+2=0$.
+
+> **Conclusion.** On obtient $F\left(\dfrac12\right)=\boxed{-2}$, donc la réponse est « -2 ».`,
+    r`**Étape 1 — Primitiver terme à terme.**
+Sur $\mathbb{R}$, une primitive de $e^x$ est $e^x$. Une primitive de $-\sin x$ est $\cos x$, car $\left(\cos x\right)'=-\sin x$. Par linéarité, $F(x)=e^x+\cos x$ est une primitive de $f(x)=e^x-\sin x$.
+**Étape 2 — Écrire la famille des primitives.**
+Les primitives de $f$ sur $\mathbb{R}$ sont les fonctions $F_k(x)=e^x+\cos x+k$, $k\in\mathbb{R}$. L'énoncé demande une primitive sans constante : on choisit $F(x)=e^x+\cos x$.
+**Étape 3 — Vérifier.**
+$F'(x)=e^x-\sin x=f(x)$. Pour $x=0$, $F(0)=e^0+\cos 0=2$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{e^x+\cos x}$, soit [code]exp(x)+cos(x)[/code].`,
+    r`**Étape 1 — Dériver la fonction proposée en B.**
+Sur $]0\,;\,+\infty[$, $F(x)=\dfrac{x^2}{2}+2\sqrt{x}$ est dérivable et $F'(x)=x+2\times\dfrac{1}{2\sqrt{x}}=x+\dfrac{1}{\sqrt{x}}=f(x)$. La proposition B convient.
+**Étape 2 — Écarter les distracteurs.**
+La dérivée de la proposition A vaut $x+\dfrac{1}{2\sqrt{x}}\ne f(x)$ ; celle de C vaut $4x+\dfrac{1}{\sqrt{x}}\ne f(x)$ ; celle de D vaut $x+\dfrac{1}{2x\sqrt{x}}\ne f(x)$. Le facteur $2$ de la primitive de $\dfrac{1}{\sqrt{x}}$ a été oublié en A.
+**Étape 3 — Relire le tableau.**
+Une primitive de $x$ est $\dfrac{x^2}{2}$ et une primitive de $\dfrac{1}{\sqrt{x}}$ est $2\sqrt{x}$ : on retrouve bien $x\mapsto\dfrac{x^2}{2}+2\sqrt{x}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x\mapsto \dfrac{x^2}{2}+2\sqrt{x}$ ».`,
+    r`**Étape 1 — Simplifier $f(x)$.**
+Pour $x>0$, $f(x)=\dfrac{x^3+2x^2-1}{x}=x^2+2x-\dfrac{1}{x}$. Une primitive de $x^2$ est $\dfrac{x^3}{3}$, une primitive de $2x$ est $x^2$ et une primitive de $-\dfrac{1}{x}$ est $-\ln x$. Les primitives de $f$ sont $F_k(x)=\dfrac{x^3}{3}+x^2-\ln x+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\dfrac13+1-\ln 1+k=\dfrac43+k$. Donc $\dfrac43+k=0$, soit $k=-\dfrac43$. Ainsi $F(x)=\dfrac{x^3}{3}+x^2-\ln x-\dfrac43$.
+**Étape 3 — Calculer $F(2)$ et arrondir.**
+$F(2)=\dfrac83+4-\ln 2-\dfrac43=\dfrac{16}{3}-\ln 2\approx5{,}333\,333-0{,}693\,147=4{,}640\,186$. L'arrondi à $10^{-2}$ près est $4{,}64$.
+
+> **Conclusion.** On obtient $F(2)=\dfrac{16}{3}-\ln 2\approx\boxed{4.64}$.`,
+    r`**Étape 1 — Identifier toutes les primitives.**
+Sur $]0\,;\,+\infty[$, une primitive de $x$ est $\dfrac{x^2}{2}$ et une primitive de $-\dfrac{1}{x}$ est $-\ln x$. Les primitives de $f(x)=x-\dfrac{1}{x}$ sont donc exactement les fonctions $x\mapsto\dfrac{x^2}{2}-\ln x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Vérifier les propositions A et B.**
+$x\mapsto\dfrac{x^2}{2}-\ln x$ correspond à $k=0$ : A est vraie. $x\mapsto\dfrac{x^2}{2}-\ln x+5$ correspond à $k=5$ : B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+La dérivée de $x^2-\ln x$ vaut $2x-\dfrac{1}{x}\ne f(x)$ : C est fausse. Enfin $\ln(2x)=\ln 2+\ln x$, donc $\dfrac{x^2}{2}-\ln(2x)=\dfrac{x^2}{2}-\ln x-\ln 2$, qui est de la forme $\dfrac{x^2}{2}-\ln x+k$ avec $k=-\ln 2$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Primitiver terme à terme en la variable $t$.**
+Sur $]0\,;\,+\infty[$, une primitive de $t^2$ est $\dfrac{t^3}{3}$ et une primitive de $\dfrac{1}{\sqrt{t}}$ est $2\sqrt{t}$. Les primitives de $f$ sont donc $F_k(t)=\dfrac{t^3}{3}+2\sqrt{t}+k$, $k\in\mathbb{R}$.
+**Étape 2 — Utiliser $F(1)=\dfrac13$.**
+$F_k(1)=\dfrac13+2\sqrt{1}+k=\dfrac13+2+k=\dfrac73+k$. La condition $\dfrac73+k=\dfrac13$ donne $k=\dfrac13-\dfrac73=-2$. Ainsi $F(t)=\dfrac{t^3}{3}+2\sqrt{t}-2$.
+**Étape 3 — Contrôler.**
+$F'(t)=t^2+\dfrac{1}{\sqrt{t}}=f(t)$ et $F(1)=\dfrac13+2-2=\dfrac13$. Pour $t=4$, $F(4)=\dfrac{64}{3}+4-2=\dfrac{70}{3}$.
+
+> **Conclusion.** On obtient $F(t)=\boxed{\dfrac{t^3}{3}+2\sqrt{t}-2}$, soit [code]t^3/3+2sqrt(t)-2[/code].`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Pour $x>0$, $f(x)=\dfrac{x^3+2x^2-1}{x}=x^2+2x-\dfrac{1}{x}$. Une primitive de $x^2$ est $\dfrac{x^3}{3}$, une primitive de $2x$ est $x^2$ et une primitive de $-\dfrac{1}{x}$ est $-\ln x$. Les primitives sont $F_k(x)=\dfrac{x^3}{3}+x^2-\ln x+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\dfrac13+1+k=\dfrac43+k$. Donc $\dfrac43+k=0$, soit $k=-\dfrac43$. Ainsi $F(x)=\dfrac{x^3}{3}+x^2-\ln x-\dfrac43$, ce qui correspond à la proposition C.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=x^2+2x-\dfrac{1}{x}=f(x)$ et $F(1)=\dfrac13+1-0-\dfrac43=0$. La proposition A donne $F(1)=\dfrac83\ne0$ ; B a pour dérivée $3x^2+4x-\dfrac{1}{x}\ne f(x)$ ; D a pour dérivée $x^2+2x+\dfrac{1}{x}\ne f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $F(x)=\dfrac{x^3}{3}+x^2-\ln x-\dfrac43$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, une primitive de $\dfrac{2}{x}$ est $2\ln x$ et une primitive de $\dfrac{1}{x^2}=x^{-2}$ est $-\dfrac{1}{x}$. Les primitives de $f$ sont donc $F_k(x)=2\ln x-\dfrac{1}{x}+k$, $k\in\mathbb{R}$.
+**Étape 2 — Utiliser $F(1)=1$.**
+$F_k(1)=2\ln 1-1+k=-1+k$. La condition $-1+k=1$ donne $k=2$. Ainsi $F(x)=2\ln x-\dfrac{1}{x}+2$.
+**Étape 3 — Calculer $F(2)$ et arrondir.**
+$F(2)=2\ln 2-\dfrac12+2=2\ln 2+\dfrac32\approx1{,}386\,294+1{,}5=2{,}886\,294$. L'arrondi à $10^{-3}$ près est $2{,}886$. On vérifie que $F'(x)=\dfrac{2}{x}+\dfrac{1}{x^2}=f(x)$ et que $F(1)=1$.
+
+> **Conclusion.** On obtient $F(2)=2\ln 2+\dfrac32\approx\boxed{2.886}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$\left(-\dfrac{1}{x}\right)'=\dfrac{1}{x^2}$ : la proposition A est vraie. $\left(\ln x\right)'=\dfrac{1}{x}$ : la proposition B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(2\sqrt{x}\right)'=2\times\dfrac{1}{2\sqrt{x}}=\dfrac{1}{\sqrt{x}}$ : la proposition C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\left(-e^{-x}\right)'=e^{-x}$, qui n'est pas égal à $e^x$ : la proposition D est fausse. La primitive de $e^x$ est $e^x$, à constante près.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Simplifier $f(x)$.**
+Pour $x>0$, $f(x)=\dfrac{x^2-1}{x}=x-\dfrac{1}{x}$. Une primitive de $x$ est $\dfrac{x^2}{2}$ et une primitive de $-\dfrac{1}{x}$ est $-\ln x$. Les primitives de $f$ sont donc $F_k(x)=\dfrac{x^2}{2}-\ln x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\dfrac{1}{2}-\ln 1+k=\dfrac12+k$. La condition $\dfrac12+k=0$ donne $k=-\dfrac12$. Ainsi $F(x)=\dfrac{x^2}{2}-\ln x-\dfrac12$.
+**Étape 3 — Contrôler.**
+$F'(x)=x-\dfrac{1}{x}=f(x)$ et $F(1)=\dfrac12-0-\dfrac12=0$. Pour $x=2$, $F(2)=2-\ln 2-\dfrac12=\dfrac32-\ln 2$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{x^2}{2}-\ln x-\dfrac12}$, soit [code]x^2/2-ln(x)-1/2[/code].`,
+    r`**Étape 1 — Simplifier $f(x)$.**
+Pour $x>0$, $f(x)=\dfrac{x^3-2x^2+1}{x^2}=x-2+\dfrac{1}{x^2}$. Une primitive de $x$ est $\dfrac{x^2}{2}$, une primitive de $-2$ est $-2x$ et une primitive de $\dfrac{1}{x^2}$ est $-\dfrac{1}{x}$. Les primitives de $f$ sont $F_k(x)=\dfrac{x^2}{2}-2x-\dfrac{1}{x}+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\dfrac12-2-1+k=-\dfrac52+k$. Donc $-\dfrac52+k=0$, soit $k=\dfrac52$. Ainsi $F(x)=\dfrac{x^2}{2}-2x-\dfrac{1}{x}+\dfrac52$, proposition D.
+**Étape 3 — Contrôler et écarter.**
+$F'(x)=x-2+\dfrac{1}{x^2}=f(x)$ et $F(1)=\dfrac12-2-1+\dfrac52=0$. La proposition A a pour dérivée $x-2-\dfrac{1}{x^2}$ et donne $F(1)=1$ ; B vérifie $F(1)=\dfrac12-2-1+\dfrac72=1\ne0$ ; C a pour dérivée $2x-2+\dfrac{1}{x^2}\ne f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $F(x)=\dfrac{x^2}{2}-2x-\dfrac{1}{x}+\dfrac52$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Pour $x>0$, $f(x)=\dfrac{x^3+2x^2-1}{x}=x^2+2x-\dfrac{1}{x}$. Une primitive est $\dfrac{x^3}{3}+x^2-\ln x$ ; les primitives de $f$ sont donc $F_k(x)=\dfrac{x^3}{3}+x^2-\ln x+k$.
+**Étape 2 — Utiliser $F(1)=\dfrac13$.**
+$F_k(1)=\dfrac13+1-\ln 1+k=\dfrac43+k$. La condition $\dfrac43+k=\dfrac13$ donne $k=\dfrac13-\dfrac43=-1$. Ainsi $F(x)=\dfrac{x^3}{3}+x^2-\ln x-1$.
+**Étape 3 — Calculer $F(e)$ et arrondir.**
+$F(e)=\dfrac{e^3}{3}+e^2-\ln e-1=\dfrac{e^3}{3}+e^2-2\approx6{,}695\,179+7{,}389\,056-2=12{,}084\,235$. L'arrondi à $10^{-2}$ près est $12{,}08$. On contrôle que $F'(x)=x^2+2x-\dfrac{1}{x}=f(x)$ et que $F(1)=\dfrac13$.
+
+> **Conclusion.** On obtient $F(e)=\dfrac{e^3}{3}+e^2-2\approx\boxed{12.08}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$\left(-\dfrac{1}{2x^2}\right)'=-\dfrac12\times(-2)x^{-3}=x^{-3}$ : la proposition A est vraie. $\left(-\dfrac{1}{x}+\ln x\right)'=\dfrac{1}{x^2}+\dfrac{1}{x}$ : la proposition B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(-\sin x\right)'=-\cos x$, qui est l'opposé de $\cos x$ : la proposition C est fausse. La primitive de $\cos x$ est $\sin x$.
+**Étape 3 — Vérifier la proposition D.**
+Pour tout réel $k$, $\left(e^x+k\right)'=e^x$ : la proposition D est vraie. Les primitives de $e^x$ sur $\mathbb{R}$ sont bien toutes les fonctions $x\mapsto e^x+k$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Simplifier $f(x)$.**
+Pour $x>0$, $f(x)=\dfrac{2x^3-x+3}{x}=2x^2-1+\dfrac{3}{x}$. Une primitive de $2x^2$ est $\dfrac{2x^3}{3}$, une primitive de $-1$ est $-x$ et une primitive de $\dfrac{3}{x}$ est $3\ln x$. Les primitives de $f$ sont $F_k(x)=\dfrac{2x^3}{3}-x+3\ln x+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\dfrac23-1+3\ln 1+k=\dfrac23-1+k=-\dfrac13+k$. La condition $-\dfrac13+k=0$ donne $k=\dfrac13$. Ainsi $F(x)=\dfrac{2x^3}{3}-x+3\ln x+\dfrac13$.
+**Étape 3 — Contrôler.**
+$F'(x)=2x^2-1+\dfrac{3}{x}=f(x)$ et $F(1)=\dfrac23-1+0+\dfrac13=0$. Pour $x=3$, $F(3)=18-3+3\ln 3+\dfrac13=\dfrac{46}{3}+3\ln 3$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{2x^3}{3}-x+3\ln x+\dfrac13}$, soit [code]2x^3/3-x+3ln(x)+1/3[/code].`,
+    r`**Étape 1 — Dériver le premier terme.**
+Sur $]0\,;\,+\infty[$, $u(x)=\dfrac{x^2}{2}\ln x$ est un produit : $u'(x)=x\ln x+\dfrac{x^2}{2}\times\dfrac{1}{x}=x\ln x+\dfrac{x}{2}$.
+**Étape 2 — Dériver le second terme et simplifier.**
+La dérivée de $-\dfrac{x^2}{4}$ vaut $-\dfrac{2x}{4}=-\dfrac{x}{2}$. Ainsi $F'(x)=x\ln x+\dfrac{x}{2}-\dfrac{x}{2}=x\ln x$. La fonction $F$ est donc une primitive de $x\mapsto x\ln x$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La dérivée de $F$ vaut $x\ln x$, qui diffère de $x\ln x+\dfrac{x}{2}$ (proposition A), de $\ln x$ (proposition C) et de $x\ln x-x$ (proposition D).
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x\mapsto x\ln x$ ».`,
+    r`**Étape 1 — Déterminer le coefficient $a$.**
+Sur $]0\,;\,+\infty[$, $G(x)=\dfrac{x^2}{2}\ln x+ax^2$ est dérivable et $G'(x)=x\ln x+\dfrac{x}{2}+2ax=x\ln x+\left(\dfrac12+2a\right)x$. Pour que $G'$ soit égale à $f(x)=x\ln x$ pour tout $x>0$, il faut $\dfrac12+2a=0$, soit $a=-\dfrac14$.
+**Étape 2 — Déterminer la constante $k$.**
+On a donc $G(x)=\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}$, et $F(x)=G(x)+k$. La condition $F(1)=0$ donne $0-\dfrac14+k=0$, soit $k=\dfrac14$. Ainsi $F(x)=\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}+\dfrac14$.
+**Étape 3 — Calculer $F(e)$ et arrondir.**
+$F(e)=\dfrac{e^2}{2}\times1-\dfrac{e^2}{4}+\dfrac14=\dfrac{e^2}{4}+\dfrac14=\dfrac{e^2+1}{4}\approx\dfrac{7{,}389\,056+1}{4}=2{,}097\,264$. L'arrondi à $10^{-3}$ près est $2{,}097$. On contrôle que $F'(x)=x\ln x$ et que $F(1)=0$.
+
+> **Conclusion.** On obtient $F(e)=\dfrac{e^2+1}{4}\approx\boxed{2.097}$.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, une primitive de $\ln x$ est $x\ln x-x$, car sa dérivée vaut $\ln x+x\times\dfrac{1}{x}-1=\ln x$. Une primitive de $-\dfrac{1}{x^2}=-x^{-2}$ est $+\dfrac{1}{x}$, car $\left(\dfrac{1}{x}\right)'=-\dfrac{1}{x^2}$. Les primitives de $f$ sont donc $F_k(x)=x\ln x-x+\dfrac{1}{x}+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=1\times\ln 1-1+1+k=k$. La condition $F(1)=0$ donne $k=0$. Ainsi $F(x)=x\ln x-x+\dfrac{1}{x}$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\ln x+1-1-\dfrac{1}{x^2}=\ln x-\dfrac{1}{x^2}=f(x)$. La proposition A donne $F(1)=1\ne0$ ; B a pour dérivée $\ln x+2-\dfrac{1}{x^2}\ne f(x)$ ; D a pour dérivée $\ln x+\dfrac{1}{x^2}\ne f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $F(x)=x\ln x-x+\dfrac{1}{x}$ ».`,
+    r`**Étape 1 — Trouver une primitive de $\ln$.**
+Sur $]0\,;\,+\infty[$, posons $G(x)=x\ln x-x$. La règle du produit donne $G'(x)=1\times\ln x+x\times\dfrac{1}{x}-1=\ln x+1-1=\ln x$. Les primitives de $f(x)=\ln x$ sont donc les fonctions $F_k(x)=x\ln x-x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Déterminer $k$ avec $F(1)=0$.**
+$F_k(1)=1\times\ln 1-1+k=-1+k$. La condition $F(1)=0$ donne $-1+k=0$, soit $k=1$. Ainsi $F(x)=x\ln x-x+1$.
+**Étape 3 — Calculer $F(e)$.**
+$F(e)=e\times\ln e-e+1=e-e+1=1$. On vérifie que $F'(x)=\ln x=f(x)$ (la constante $1$ disparaît) et que $F(1)=0-1+1=0$ : la primitive trouvée convient.
+
+> **Conclusion.** On obtient $F(e)=\boxed{1}$, donc la réponse est « 1 ».`,
   ],
   "tle-integration-p5-s0": [
     r`**Étape 1 — Identifier $u$ et $u'$.**
@@ -2066,6 +2956,1140 @@ La condition $F(0)=0$ donne $\frac{1^3}{6}+C=0$, donc $C=-\frac16$. Ainsi $F(x)=
 On a $(\sqrt3)^2+1=4$, donc $F(\sqrt3)=\frac{4^3-1}{6}=\frac{64-1}{6}=\frac{63}{6}=\frac{21}{2}=10{,}5$.
 
 > **Conclusion.** La valeur cherchée est $\boxed{10{,}5}$.`,
+  ],
+  "tle-primitives-composees-s0": [
+    r`**Étape 1 — Appliquer le théorème de dérivation d'une composée.**
+Si $u$ est dérivable sur $I$ et $v$ dérivable sur un intervalle contenant $u(I)$, alors $x\mapsto v(u(x))$ est dérivable sur $I$ et $\left(v\circ u\right)'(x)=v'(u(x))\times u'(x)$.
+**Étape 2 — Identifier la bonne proposition.**
+La dérivée fait intervenir $v'$ évaluée en $u(x)$, multipliée par $u'(x)$ : c'est la proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A oublie le facteur $u'(x)$ ; la proposition C évalue $v'$ en $x$ au lieu de $u(x)$ ; la proposition D ajoute un terme $v(u(x))$ qui n'apparaît pas dans la formule.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x\mapsto v'(u(x))\times u'(x)$ ».`,
+    r`**Étape 1 — Reconnaître la forme composée.**
+On pose $u(x)=x^2+1$, donc $u'(x)=2x$, et $v'(X)=X^3$, d'où $v(X)=\dfrac{X^4}{4}$. Ainsi $f(x)=v'(u(x))\times u'(x)$ et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac{(x^2+1)^4}{4}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac{(0+1)^4}{4}+k=\dfrac14+k$. La condition $F(0)=0$ donne $k=-\dfrac14$. Ainsi $F(x)=\dfrac{(x^2+1)^4}{4}-\dfrac14$.
+**Étape 3 — Calculer $F(1)$ et contrôler.**
+$F(1)=\dfrac{2^4}{4}-\dfrac14=\dfrac{16}{4}-\dfrac14=\dfrac{15}{4}=3{,}75$. On vérifie que $F'(x)=\dfrac14\times4(x^2+1)^3\times2x=2x(x^2+1)^3=f(x)$ et que $F(0)=\dfrac14-\dfrac14=0$.
+
+> **Conclusion.** On obtient $F(1)=\dfrac{15}{4}=\boxed{3.75}$.`,
+    r`**Étape 1 — Dériver la composée.**
+$F$ est de la forme $\dfrac13 w^3$ avec $w(x)=x^2+3$, donc $w'(x)=2x$. Ainsi $F'(x)=\dfrac13\times3(x^2+3)^2\times2x=2x(x^2+3)^2$.
+**Étape 2 — Évaluer en $x=1$.**
+$F'(1)=2\times1\times(1^2+3)^2=2\times4^2=2\times16=32$.
+**Étape 3 — Contrôler par un calcul direct.**
+$(x^2+3)^3$ a pour dérivée $3(x^2+3)^2\times2x=6x(x^2+3)^2$, et en divisant par $3$ on obtient bien $2x(x^2+3)^2$. En $x=1$, cela donne $32$.
+
+> **Conclusion.** On obtient $F'(1)=\boxed{32}$, donc la réponse est « 32 ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^3+2$, donc $u'(x)=3x^2$. Le facteur $3x^2$ est bien présent dans $f(x)=3x^2(x^3+2)^4$, qui s'écrit donc $f(x)=u'(x)\times u(x)^4$.
+**Étape 2 — Identifier $v$.**
+On reconnaît $v'(X)=X^4$, donc $v(X)=\dfrac{X^5}{5}$. Par la formule de la composée, $F(x)=v(u(x))=\dfrac{(x^3+2)^5}{5}$ est une primitive de $f$ sur $\mathbb{R}$.
+**Étape 3 — Vérifier.**
+$F'(x)=\dfrac15\times5(x^3+2)^4\times3x^2=3x^2(x^3+2)^4=f(x)$. Les primitives de $f$ sont $x\mapsto\dfrac{(x^3+2)^5}{5}+k$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{(x^3+2)^5}{5}}$, soit [code](x^3+2)^5/5[/code].`,
+    r`**Étape 1 — Dériver la fonction proposée en A.**
+On pose $u(x)=x^2+3x-1$, donc $u'(x)=2x+3$, et $F(x)=\dfrac{u(x)^3}{3}$. Alors $F'(x)=\dfrac13\times3u(x)^2\times u'(x)=(x^2+3x-1)^2(2x+3)=f(x)$. La proposition A convient.
+**Étape 2 — Écarter les distracteurs.**
+La dérivée de $2(x^2+3x-1)^3$ vaut $6(x^2+3x-1)^2(2x+3)\ne f(x)$ ; celle de $(x^2+3x-1)^3$ vaut $3(x^2+3x-1)^2(2x+3)\ne f(x)$ ; la proposition D est le produit de $u^2$ par $u'$ divisé par $2$, de dérivée $u'^2u+\dfrac{u^2u''}{2}\ne f(x)$.
+**Étape 3 — Relier à la formule générale.**
+Ici $v'(X)=X^2$, donc $v(X)=\dfrac{X^3}{3}$, et $f(x)=v'(u(x))\times u'(x)$ : une primitive est $v(u(x))=\dfrac{(x^2+3x-1)^3}{3}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\mapsto \dfrac{(x^2+3x-1)^3}{3}$ ».`,
+    r`**Étape 1 — Reconnaître la forme composée.**
+On pose $u(x)=x^2-4$, donc $u'(x)=2x$, et $v'(X)=X^3$, d'où $v(X)=\dfrac{X^4}{4}$. Les primitives de $f(x)=2x(x^2-4)^3$ sur $\mathbb{R}$ sont donc $F_k(x)=\dfrac{(x^2-4)^4}{4}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac{(0-4)^4}{4}+k=\dfrac{256}{4}+k=64+k$. La condition $F(0)=0$ donne $k=-64$. Ainsi $F(x)=\dfrac{(x^2-4)^4}{4}-64$.
+**Étape 3 — Calculer $F(1)$ et contrôler.**
+$F(1)=\dfrac{(1-4)^4}{4}-64=\dfrac{81}{4}-64=20{,}25-64=-43{,}75$. On vérifie que $F'(x)=2x(x^2-4)^3=f(x)$ et que $F(0)=64-64=0$.
+
+> **Conclusion.** On obtient $F(1)=\dfrac{81}{4}-64=\boxed{-43.75}$.`,
+    r`**Étape 1 — Identifier toutes les primitives.**
+On pose $u(x)=x^2+5$, donc $u'(x)=2x$, et $v'(X)=X^2$, d'où $v(X)=\dfrac{X^3}{3}$. Les primitives de $f(x)=2x(x^2+5)^2$ sur $\mathbb{R}$ sont donc exactement les fonctions $x\mapsto\dfrac{(x^2+5)^3}{3}+k$, $k\in\mathbb{R}$.
+**Étape 2 — Vérifier les propositions A et B.**
+$x\mapsto\dfrac{(x^2+5)^3}{3}$ correspond à $k=0$ : la proposition A est vraie. $x\mapsto\dfrac{(x^2+5)^3}{3}-7$ correspond à $k=-7$ : la proposition B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+La dérivée de $\dfrac{(x^2+5)^3}{2}$ vaut $\dfrac32(x^2+5)^2\times2x=3x(x^2+5)^2\ne f(x)$ : C est fausse. La dérivée de $(x^2+5)^3$ vaut $6x(x^2+5)^2\ne f(x)$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Identifier $u$, $u'$ et $v$.**
+On pose $u(x)=x^3-1$, donc $u'(x)=3x^2$. Ainsi $f(x)=u'(x)\times u(x)^2$. On reconnaît $v'(X)=X^2$, donc $v(X)=\dfrac{X^3}{3}$, et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac{(x^3-1)^3}{3}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac{(0-1)^3}{3}+k=-\dfrac13+k$. La condition $F(0)=0$ donne $k=\dfrac13$. Ainsi $F(x)=\dfrac{(x^3-1)^3}{3}+\dfrac13$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac13\times3(x^3-1)^2\times3x^2=3x^2(x^3-1)^2=f(x)$ et $F(0)=-\dfrac13+\dfrac13=0$. Pour $x=1$, $F(1)=\dfrac13$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{(x^3-1)^3}{3}+\dfrac13}$, soit [code](x^3-1)^3/3+1/3[/code].`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=x^2+2x+3$, donc $u'(x)=2x+2=2(x+1)$. Ainsi $(x+1)=\dfrac{u'(x)}{2}$ et $f(x)=\dfrac12\,u'(x)\,u(x)^3$.
+**Étape 2 — Primitiver la forme composée.**
+Avec $v'(X)=X^3$, on a $v(X)=\dfrac{X^4}{4}$, donc les primitives de $f$ sont $F_k(x)=\dfrac12\times\dfrac{(x^2+2x+3)^4}{4}+k=\dfrac{(x^2+2x+3)^4}{8}+k$.
+**Étape 3 — Utiliser $F(0)=0$ et écarter les distracteurs.**
+$F_k(0)=\dfrac{3^4}{8}+k=\dfrac{81}{8}+k$. Donc $\dfrac{81}{8}+k=0$, soit $k=-\dfrac{81}{8}$, ce qui donne la proposition C. La proposition A a pour dérivée $2(x+1)(x^2+2x+3)^3\ne f(x)$ ; B vérifie $F(0)=\dfrac{81}{4}\ne0$ ; D vérifie $F(0)=\dfrac{81}{8}\ne0$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $F(x)=\dfrac{(x^2+2x+3)^4}{8}-\dfrac{81}{8}$ ».`,
+    r`**Étape 1 — Reconnaître la forme composée.**
+On pose $u(x)=x^2+4x-1$, donc $u'(x)=2x+4$. Ainsi $f(x)=u'(x)\times u(x)^3$. Avec $v'(X)=X^3$ et $v(X)=\dfrac{X^4}{4}$, les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac{(x^2+4x-1)^4}{4}+k$.
+**Étape 2 — Utiliser $F(0)=1$.**
+$F_k(0)=\dfrac{(-1)^4}{4}+k=\dfrac14+k$. La condition $F(0)=1$ donne $k=\dfrac34$. Ainsi $F(x)=\dfrac{(x^2+4x-1)^4}{4}+\dfrac34$.
+**Étape 3 — Calculer $F(1)$ et contrôler.**
+$u(1)=1+4-1=4$, donc $F(1)=\dfrac{4^4}{4}+\dfrac34=64+0{,}75=64{,}75$. On vérifie que $F'(x)=(2x+4)(x^2+4x-1)^3=f(x)$ et que $F(0)=\dfrac14+\dfrac34=1$.
+
+> **Conclusion.** On obtient $F(1)=\boxed{64.75}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+C'est exactement la formule de dérivation d'une composée lue à l'envers : si $f(x)=v'(u(x))\times u'(x)$, alors $\left(v(u(x))\right)'=v'(u(x))\times u'(x)=f(x)$, donc $x\mapsto v(u(x))$ est une primitive de $f$ sur $I$. A est vraie.
+**Étape 2 — Vérifier les propositions B et D.**
+Avec $u(x)=x^2+1$ et $v(X)=\dfrac{X^4}{4}$, on a $u'(x)=2x$ et $v'(u(x))\times u'(x)=(x^2+1)^3\times2x=f(x)$ : B est vraie. Les primitives sont $v(u(x))+k=\dfrac{(x^2+1)^4}{4}+k$ : D est vraie.
+**Étape 3 — Vérifier la proposition C.**
+La dérivée de $(x^2+1)^4$ vaut $4(x^2+1)^3\times2x=8x(x^2+1)^3$, soit $4f(x)$ et non $f(x)$ : C est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2+x+2$, donc $u'(x)=2x+1$. Ainsi $f(x)=u'(x)\times u(x)^4$, et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac{(x^2+x+2)^5}{5}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac{2^5}{5}+k=\dfrac{32}{5}+k$. La condition $F(0)=0$ donne $k=-\dfrac{32}{5}$. Ainsi $F(x)=\dfrac{(x^2+x+2)^5}{5}-\dfrac{32}{5}$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac15\times5(x^2+x+2)^4\times(2x+1)=(2x+1)(x^2+x+2)^4=f(x)$ et $F(0)=\dfrac{32}{5}-\dfrac{32}{5}=0$. Pour $x=1$, $F(1)=\dfrac{4^5}{5}-\dfrac{32}{5}=\dfrac{1024-32}{5}=\dfrac{992}{5}$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{(x^2+x+2)^5}{5}-\dfrac{32}{5}}$, soit [code](x^2+x+2)^5/5-32/5[/code].`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=x^3+1$, donc $u'(x)=3x^2$, d'où $x^2=\dfrac{u'(x)}{3}$. Ainsi $f(x)=x^2(x^3+1)^2=\dfrac13\,u'(x)\,u(x)^2$. Avec $v'(X)=X^2$ et $v(X)=\dfrac{X^3}{3}$, les primitives de $f$ sont $F_k(x)=\dfrac13\times\dfrac{(x^3+1)^3}{3}+k=\dfrac{(x^3+1)^3}{9}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac{1}{9}+k$. La condition $F(0)=0$ donne $k=-\dfrac19$. Ainsi $F(x)=\dfrac{(x^3+1)^3}{9}-\dfrac19$, ce qui correspond à la proposition D.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac19\times3(x^3+1)^2\times3x^2=x^2(x^3+1)^2=f(x)$ et $F(0)=\dfrac19-\dfrac19=0$. La proposition A a pour dérivée $3x^2(x^3+1)^2\ne f(x)$ ; B vérifie $F(0)=\dfrac29\ne0$ ; C vérifie $F(0)=\dfrac13\ne0$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $F(x)=\dfrac{(x^3+1)^3}{9}-\dfrac19$ ».`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=x^3-2$, donc $u'(x)=3x^2$, d'où $x^2=\dfrac{u'(x)}{3}$. Alors $f(x)=x^2(x^3-2)^4=\dfrac13\,u'(x)\,u(x)^4$, et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac{(x^3-2)^5}{15}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac{(-2)^5}{15}+k=-\dfrac{32}{15}+k$. La condition $F(0)=0$ donne $k=\dfrac{32}{15}$. Ainsi $F(x)=\dfrac{(x^3-2)^5}{15}+\dfrac{32}{15}$.
+**Étape 3 — Calculer $F(1)$ et arrondir.**
+$F(1)=\dfrac{(1-2)^5}{15}+\dfrac{32}{15}=\dfrac{-1+32}{15}=\dfrac{31}{15}\approx2{,}066\,667$. L'arrondi à $10^{-3}$ près est $2{,}067$. On vérifie que $F'(x)=\dfrac13(x^3-2)^4\times3x^2=x^2(x^3-2)^4=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(1)=\dfrac{31}{15}\approx\boxed{2.067}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+La dérivée de $\dfrac{(x^2+3)^4}{8}$ vaut $\dfrac18\times4(x^2+3)^3\times2x=x(x^2+3)^3$ : la proposition A est vraie.
+**Étape 2 — Vérifier les propositions B et C.**
+La dérivée de $\dfrac{(2x+1)^5}{5}$ vaut $\dfrac15\times5(2x+1)^4\times2=2(2x+1)^4$, qui est le double de $(2x+1)^4$ : il manque un facteur $\dfrac12$ (la primitive correcte est $\dfrac{(2x+1)^5}{10}$). La proposition B est fausse. La proposition C est la formule du cours sur la dérivation d'une composée : elle est vraie.
+**Étape 3 — Vérifier la proposition D.**
+La dérivée de $(x^2+x)^3$ vaut $3(x^2+x)^2\times(2x+1)=3(2x+1)(x^2+x)^2$ : la proposition D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=x^2+4x+1$, donc $u'(x)=2x+4=2(x+2)$. Ainsi $(x+2)=\dfrac{u'(x)}{2}$ et $f(x)=\dfrac12\,u'(x)\,u(x)^3$.
+**Étape 2 — Primitiver.**
+Avec $v'(X)=X^3$ et $v(X)=\dfrac{X^4}{4}$, les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12\times\dfrac{(x^2+4x+1)^4}{4}+k=\dfrac{(x^2+4x+1)^4}{8}+k$.
+**Étape 3 — Utiliser $F(0)=0$ et contrôler.**
+$F_k(0)=\dfrac{1}{8}+k$, donc $k=-\dfrac18$ et $F(x)=\dfrac{(x^2+4x+1)^4}{8}-\dfrac18$. On vérifie que $F'(x)=\dfrac18\times4(x^2+4x+1)^3\times(2x+4)=(x+2)(x^2+4x+1)^3=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{(x^2+4x+1)^4}{8}-\dfrac18}$, soit [code](x^2+4x+1)^4/8-1/8[/code].`,
+    r`**Étape 1 — Reconnaître une composée.**
+On pose $u(x)=x^3+3x$, donc $u'(x)=3x^2+3=3(x^2+1)$, et $F(x)=\dfrac{u(x)^4}{12}$. Alors $F'(x)=\dfrac1{12}\times4u(x)^3\times u'(x)=\dfrac13\,u(x)^3\times3(x^2+1)=(x^2+1)(x^3+3x)^3$.
+**Étape 2 — Comparer aux propositions.**
+On retrouve $(x^2+1)(x^3+3x)^3$, qui est la proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A utilise $u^4$ au lieu de $u^3$ ; la proposition C divise par $3$ en trop ; la proposition D multiplie par $12$ au lieu de diviser.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(x^2+1)(x^3+3x)^3$ ».`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=x^3+3x+2$, donc $u'(x)=3x^2+3=3(x^2+1)$. Ainsi $(x^2+1)=\dfrac{u'(x)}{3}$ et $f(x)=\dfrac13\,u'(x)\,u(x)^2$. Avec $v'(X)=X^2$ et $v(X)=\dfrac{X^3}{3}$, les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac13\times\dfrac{(x^3+3x+2)^3}{3}+k=\dfrac{(x^3+3x+2)^3}{9}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac{2^3}{9}+k=\dfrac89+k$. La condition $F(0)=0$ donne $k=-\dfrac89$. Ainsi $F(x)=\dfrac{(x^3+3x+2)^3}{9}-\dfrac89$.
+**Étape 3 — Calculer $F(1)$ et arrondir.**
+$u(1)=1+3+2=6$, donc $F(1)=\dfrac{6^3}{9}-\dfrac89=\dfrac{216}{9}-\dfrac89=24-\dfrac89=\dfrac{208}{9}\approx23{,}111\,111$. L'arrondi à $10^{-3}$ près est $23{,}111$. On vérifie que $F'(x)=\dfrac13(x^3+3x+2)^2\times3(x^2+1)=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(1)=\dfrac{208}{9}\approx\boxed{23.111}$.`,
+    r`**Étape 1 — Dériver $F_a$.**
+On pose $u(x)=x^2+3x+5$, donc $u'(x)=2x+3$. Alors $F_a(x)=a\,u(x)^4$ et $F_a'(x)=a\times4u(x)^3\times u'(x)=4a(2x+3)(x^2+3x+5)^3$.
+**Étape 2 — Identifier le coefficient.**
+On veut $F_a'(x)=f(x)=(2x+3)(x^2+3x+5)^3$ pour tout réel $x$. En comparant les coefficients, $4a=1$, soit $a=\dfrac14$. La proposition C est la bonne.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+Pour $a=\dfrac14$, $F_a'(x)=\dfrac14\times4(2x+3)(x^2+3x+5)^3=f(x)$. Pour $a=4$, on obtient $16f(x)$ ; pour $a=1$, on obtient $4f(x)$ : A et B sont fausses, et une valeur de $a$ convient bien, donc D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $a=\dfrac14$ ».`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=x^3-3x^2+1$, donc $u'(x)=3x^2-6x=3(x^2-2x)$. Ainsi $(x^2-2x)=\dfrac{u'(x)}{3}$ et $f(x)=\dfrac13\,u'(x)\,u(x)^3$. Avec $v'(X)=X^3$ et $v(X)=\dfrac{X^4}{4}$, les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac13\times\dfrac{(x^3-3x^2+1)^4}{4}+k=\dfrac{(x^3-3x^2+1)^4}{12}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac{1^4}{12}+k=\dfrac1{12}+k$. La condition $F(0)=0$ donne $k=-\dfrac1{12}$. Ainsi $F(x)=\dfrac{(x^3-3x^2+1)^4}{12}-\dfrac1{12}$.
+**Étape 3 — Calculer $F(1)$.**
+$u(1)=1-3+1=-1$, donc $F(1)=\dfrac{(-1)^4}{12}-\dfrac1{12}=\dfrac1{12}-\dfrac1{12}=0$. On vérifie que $F'(x)=\dfrac13(x^3-3x^2+1)^3\times3(x^2-2x)=f(x)$ et que $F(0)=\dfrac1{12}-\dfrac1{12}=0$.
+
+> **Conclusion.** On obtient $F(1)=\boxed{0}$, donc la réponse est « 0 ».`,
+  ],
+  "tle-primitives-composees-s1": [
+    r`**Étape 1 — Appliquer la formule des puissances composées.**
+Pour tout entier relatif $n\ne-1$ et toute fonction $u$ dérivable sur $I$, la fonction $x\mapsto\dfrac{u(x)^{n+1}}{n+1}$ a pour dérivée $\dfrac{(n+1)u(x)^n\times u'(x)}{n+1}=u'(x)u(x)^n$. C'est donc une primitive de $x\mapsto u'(x)u(x)^n$.
+**Étape 2 — Identifier la bonne proposition.**
+La formule donne la proposition A, valable sur $I$ si $n\ge0$ et sur un intervalle où $u$ ne s'annule pas si $n\le-2$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B omet le facteur $u'$ et divise par $n$ au lieu de $n+1$ ; C oublie la division par $n+1$ ; D multiplie par $(n+1)u'$ au lieu de diviser par $n+1$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\mapsto \dfrac{u(x)^{n+1}}{n+1}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^3+2x$, donc $u'(x)=3x^2+2$. Ainsi $f(x)=u'(x)\,u(x)^5$ et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac{(x^3+2x)^6}{6}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac{0^6}{6}+k=k$. La condition $F(0)=0$ donne $k=0$. Ainsi $F(x)=\dfrac{(x^3+2x)^6}{6}$.
+**Étape 3 — Calculer $F(1)$ et contrôler.**
+$u(1)=1+2=3$, donc $F(1)=\dfrac{3^6}{6}=\dfrac{729}{6}=121{,}5$. On vérifie que $F'(x)=\dfrac16\times6(x^3+2x)^5\times(3x^2+2)=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(1)=\dfrac{729}{6}=\boxed{121.5}$.`,
+    r`**Étape 1 — Dériver le logarithme composé.**
+Sur $]0\,;\,+\infty[$, $x^2+3x+1>0$ et $F(x)=\ln(u(x))$ avec $u(x)=x^2+3x+1$. Donc $F'(x)=\dfrac{u'(x)}{u(x)}=\dfrac{2x+3}{x^2+3x+1}$.
+**Étape 2 — Évaluer en $x=1$.**
+$F'(1)=\dfrac{2\times1+3}{1^2+3\times1+1}=\dfrac{5}{5}=1$.
+**Étape 3 — Contrôler.**
+En $x=1$, $u(1)=5>0$, donc $F$ est bien dérivable en $1$ et $F'(1)=1$. On peut aussi vérifier qu'au voisinage de $1$, $F$ est la composée de $\ln$ et de $u$, de dérivée $u'/u$.
+
+> **Conclusion.** On obtient $F'(1)=\boxed{1}$, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2-1$. Sur $]1\,;\,+\infty[$, $u(x)>0$ et $u'(x)=2x$. Ainsi $f(x)=\dfrac{u'(x)}{\sqrt{u(x)}}$ et une primitive de $f$ est $F(x)=2\sqrt{u(x)}=2\sqrt{x^2-1}$.
+**Étape 2 — Vérifier par dérivation.**
+$F'(x)=2\times\dfrac{2x}{2\sqrt{x^2-1}}=\dfrac{2x}{\sqrt{x^2-1}}=f(x)$. La fonction $F$ est bien définie et dérivable sur $]1\,;\,+\infty[$.
+**Étape 3 — Écrire la famille des primitives.**
+Les primitives de $f$ sur $]1\,;\,+\infty[$ sont les fonctions $x\mapsto2\sqrt{x^2-1}+k$, $k\in\mathbb{R}$. L'énoncé demande une primitive sans constante : on choisit $F(x)=2\sqrt{x^2-1}$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{2\sqrt{x^2-1}}$, soit [code]2sqrt(x^2-1)[/code].`,
+    r`**Étape 1 — Dériver la fonction proposée en B.**
+Sur $\mathbb{R}$, $x^2+1>0$. Pour $F(x)=-\dfrac{1}{x^2+1}$, on a $F'(x)=\dfrac{2x}{(x^2+1)^2}$ : c'est exactement $f(x)$. La proposition B convient.
+**Étape 2 — Relier à la formule $u'/u^2$.**
+Avec $u(x)=x^2+1$ et $u'(x)=2x$, $f(x)=\dfrac{u'(x)}{u(x)^2}$. Une primitive est $-\dfrac{1}{u(x)}=-\dfrac{1}{x^2+1}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A a pour dérivée $-\dfrac{2x}{(x^2+1)^2}$ ; la proposition C a pour dérivée $-\dfrac{4x}{(x^2+1)^2}$ ; la proposition D a pour dérivée $\dfrac{12x}{(x^2+1)^4}$. Aucune ne donne $f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x\mapsto -\dfrac{1}{x^2+1}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2+3x+1$, donc $u'(x)=2x+3$. Sur $]0\,;\,+\infty[$, $u(x)>0$ et $f(x)=\dfrac{u'(x)}{u(x)}$. Les primitives de $f$ sont donc $F_k(x)=\ln(x^2+3x+1)+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\ln(1+3+1)+k=\ln 5+k$. La condition $\ln 5+k=0$ donne $k=-\ln 5$. Ainsi $F(x)=\ln(x^2+3x+1)-\ln 5=\ln\left(\dfrac{x^2+3x+1}{5}\right)$.
+**Étape 3 — Calculer $F(2)$ et arrondir.**
+$F(2)=\ln\left(\dfrac{4+6+1}{5}\right)=\ln\dfrac{11}{5}\approx\ln 2{,}2\approx0{,}788\,457$. L'arrondi à $10^{-3}$ près est $0{,}788$. On vérifie que $F'(x)=\dfrac{2x+3}{x^2+3x+1}=f(x)$ et que $F(1)=\ln 5-\ln 5=0$.
+
+> **Conclusion.** On obtient $F(2)=\ln\dfrac{11}{5}\approx\boxed{0.788}$.`,
+    r`**Étape 1 — Identifier toutes les primitives.**
+Sur $]1\,;\,+\infty[$, $u(x)=x^3-1>0$ et $u'(x)=3x^2$, donc $f(x)=\dfrac{u'(x)}{u(x)}$. Les primitives de $f$ sont exactement les fonctions $x\mapsto\ln(x^3-1)+k$, $k\in\mathbb{R}$.
+**Étape 2 — Vérifier les propositions A et B.**
+$x\mapsto\ln(x^3-1)$ correspond à $k=0$ : A est vraie. $x\mapsto\ln(x^3-1)+4$ correspond à $k=4$ : B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+La dérivée de $3\ln(x^3-1)$ vaut $3\times\dfrac{3x^2}{x^3-1}=\dfrac{9x^2}{x^3-1}\ne f(x)$ : C est fausse. Enfin $\ln(2(x^3-1))=\ln 2+\ln(x^3-1)$ sur $]1\,;\,+\infty[$, donc D correspond à $k=\ln 2$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2-4x+5$, donc $u'(x)=2x-4$. Pour tout réel $x$, $u(x)=(x-2)^2+1>0$, donc $f(x)=\dfrac{u'(x)}{u(x)}$ sur $\mathbb{R}$ et les primitives de $f$ sont $F_k(x)=\ln(x^2-4x+5)+k$.
+**Étape 2 — Utiliser $F(2)=0$.**
+$F_k(2)=\ln(4-8+5)+k=\ln 1+k=k$. La condition $F(2)=0$ donne $k=0$. Ainsi $F(x)=\ln(x^2-4x+5)$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac{2x-4}{x^2-4x+5}=f(x)$ et $F(2)=\ln 1=0$. Pour $x=3$, $F(3)=\ln(9-12+5)=\ln 2$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\ln(x^2-4x+5)}$, soit [code]ln(x^2-4x+5)[/code].`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+On pose $u(x)=x^2+x+3$, donc $u'(x)=2x+1$. Sur $]0\,;\,+\infty[$, $u(x)>3>0$, donc $f(x)=\dfrac{u'(x)}{u(x)}$ et les primitives de $f$ sont $F_k(x)=\ln(x^2+x+3)+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\ln(1+1+3)+k=\ln 5+k$. Donc $\ln 5+k=0$, soit $k=-\ln 5$. Ainsi $F(x)=\ln(x^2+x+3)-\ln 5=\ln\dfrac{x^2+x+3}{5}$, proposition C.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac{2x+1}{x^2+x+3}=f(x)$ et $F(1)=\ln\dfrac55=0$. La proposition A vérifie $F(1)=\ln 5+5\ne0$ ; B vérifie $F(1)=\ln 5\ne0$ ; D vérifie $F(1)=\ln\dfrac53\ne0$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $F(x)=\ln\dfrac{x^2+x+3}{5}$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+On pose $u(x)=x^2-4$. Sur $]2\,;\,+\infty[$, $u(x)>0$ et $u'(x)=2x$, donc $f(x)=\dfrac{u'(x)}{u(x)}$ et les primitives de $f$ sont $F_k(x)=\ln(x^2-4)+k$.
+**Étape 2 — Utiliser $F(3)=0$.**
+$F_k(3)=\ln(9-4)+k=\ln 5+k$. La condition $\ln 5+k=0$ donne $k=-\ln 5$. Ainsi $F(x)=\ln(x^2-4)-\ln 5$.
+**Étape 3 — Calculer $F(5)$ et arrondir.**
+$F(5)=\ln(25-4)-\ln 5=\ln\dfrac{21}{5}=\ln 4{,}2\approx1{,}435\,085$. L'arrondi à $10^{-3}$ près est $1{,}435$. On vérifie que $F'(x)=\dfrac{2x}{x^2-4}=f(x)$ et que $F(3)=\ln 5-\ln 5=0$.
+
+> **Conclusion.** On obtient $F(5)=\ln\dfrac{21}{5}\approx\boxed{1.435}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+La dérivée de $2\sqrt{x-1}$ vaut $2\times\dfrac{1}{2\sqrt{x-1}}=\dfrac{1}{\sqrt{x-1}}$ : la proposition A est vraie. La dérivée de $\ln(x^2+1)$ vaut $\dfrac{2x}{x^2+1}$ : la proposition B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(-\dfrac{1}{x^3-1}\right)'=\dfrac{3x^2}{(x^3-1)^2}$ : la proposition C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\left(\dfrac{1}{x^2+1}\right)'=-\dfrac{2x}{(x^2+1)^2}$, qui est l'opposé de $f(x)$ : la proposition D est fausse. La primitive correcte est $-\dfrac{1}{x^2+1}$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2+x=x(x+1)$. Sur $]0\,;\,+\infty[$, $u(x)>0$ et $u'(x)=2x+1$, donc $f(x)=\dfrac{u'(x)}{u(x)}$. Les primitives de $f$ sont $F_k(x)=\ln(x^2+x)+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\ln 2+k$. La condition $\ln 2+k=0$ donne $k=-\ln 2$. Ainsi $F(x)=\ln(x^2+x)-\ln 2=\ln\left(\dfrac{x^2+x}{2}\right)$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac{2x+1}{x^2+x}=f(x)$ et $F(1)=\ln\dfrac{2}{2}=0$. Pour $x=2$, $F(2)=\ln\dfrac{6}{2}=\ln 3$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\ln\left(\dfrac{x^2+x}{2}\right)}$, soit [code]ln((x^2+x)/2)[/code].`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+On pose $u(x)=x^2+1$, donc $u'(x)=2x$ et $f(x)=\dfrac{u'(x)}{u(x)^2}$. Une primitive de $f$ est $-\dfrac{1}{u(x)}=-\dfrac{1}{x^2+1}$ ; les primitives de $f$ sur $\mathbb{R}$ sont donc $F_k(x)=-\dfrac{1}{x^2+1}+k$.
+**Étape 2 — Utiliser $F(1)=\dfrac12$.**
+$F_k(1)=-\dfrac{1}{1+1}+k=-\dfrac12+k$. La condition $-\dfrac12+k=\dfrac12$ donne $k=1$. Ainsi $F(x)=-\dfrac{1}{x^2+1}+1=\dfrac{x^2+1-1}{x^2+1}=\dfrac{x^2}{x^2+1}$, proposition D.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac{2x(x^2+1)-x^2\times2x}{(x^2+1)^2}=\dfrac{2x}{(x^2+1)^2}=f(x)$ et $F(1)=\dfrac12$. La proposition A donne $F(1)=1\ne\dfrac12$ ; B a pour dérivée $-\dfrac{2x}{(x^2+1)^2}\ne f(x)$ ; C vérifie $F(1)=1\ne\dfrac12$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $F(x)=\dfrac{x^2}{x^2+1}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^3+x^2+1$, donc $u'(x)=3x^2+2x$. Sur $]0\,;\,+\infty[$, $u(x)>0$ et $f(x)=\dfrac{u'(x)}{u(x)}$. Les primitives de $f$ sont donc $F_k(x)=\ln(x^3+x^2+1)+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\ln(1+1+1)+k=\ln 3+k$. La condition $\ln 3+k=0$ donne $k=-\ln 3$. Ainsi $F(x)=\ln(x^3+x^2+1)-\ln 3=\ln\left(\dfrac{x^3+x^2+1}{3}\right)$.
+**Étape 3 — Calculer $F(2)$ et arrondir.**
+$F(2)=\ln\left(\dfrac{8+4+1}{3}\right)=\ln\dfrac{13}{3}\approx\ln 4{,}333\,333\approx1{,}466\,337$. L'arrondi à $10^{-3}$ près est $1{,}466$. On vérifie que $F'(x)=\dfrac{3x^2+2x}{x^3+x^2+1}=f(x)$ et que $F(1)=\ln 3-\ln 3=0$.
+
+> **Conclusion.** On obtient $F(2)=\ln\dfrac{13}{3}\approx\boxed{1.466}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Sur $]2\,;\,+\infty[$, $x^2-4>0$ et $\left(\ln(x^2-4)\right)'=\dfrac{2x}{x^2-4}$ : la proposition A est vraie. La dérivée de $-\dfrac{1}{x^2+1}$ vaut $\dfrac{2x}{(x^2+1)^2}$, donc les primitives de $f$ sont $x\mapsto-\dfrac{1}{x^2+1}+k$ : la proposition B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(\sqrt{x-1}\right)'=\dfrac{1}{2\sqrt{x-1}}$, qui est la moitié de $f(x)$ : la proposition C est fausse. La primitive correcte est $2\sqrt{x-1}$.
+**Étape 3 — Vérifier la proposition D.**
+Sur $]0\,;\,+\infty[$, $x^2+x>0$ et $\left(\ln(x^2+x)\right)'=\dfrac{2x+1}{x^2+x}$ : la proposition D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^3-1$. Sur $]1\,;\,+\infty[$, $u(x)>0$ et $u'(x)=3x^2$, donc $f(x)=\dfrac{u'(x)}{u(x)^2}$. Une primitive de $f$ est $-\dfrac{1}{u(x)}=-\dfrac{1}{x^3-1}$ ; les primitives de $f$ sont donc $F_k(x)=-\dfrac{1}{x^3-1}+k$.
+**Étape 2 — Utiliser $F(2)=0$.**
+$F_k(2)=-\dfrac{1}{2^3-1}+k=-\dfrac17+k$. La condition $-\dfrac17+k=0$ donne $k=\dfrac17$. Ainsi $F(x)=-\dfrac{1}{x^3-1}+\dfrac17$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac{3x^2}{(x^3-1)^2}=f(x)$ et $F(2)=-\dfrac17+\dfrac17=0$. Pour $x=3$, $F(3)=-\dfrac{1}{26}+\dfrac17=\dfrac{-7+26}{182}=\dfrac{19}{182}$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{-\dfrac{1}{x^3-1}+\dfrac17}$, soit [code]-1/(x^3-1)+1/7[/code].`,
+    r`**Étape 1 — Écrire $F$ comme une différence de logarithmes.**
+Sur $]1\,;\,+\infty[$, $x-1>0$ et $x+1>0$, donc $F(x)=\ln(x-1)-\ln(x+1)$. En dérivant : $F'(x)=\dfrac{1}{x-1}-\dfrac{1}{x+1}$.
+**Étape 2 — Mettre au même dénominateur.**
+$F'(x)=\dfrac{(x+1)-(x-1)}{(x-1)(x+1)}=\dfrac{x+1-x+1}{x^2-1}=\dfrac{2}{x^2-1}$.
+**Étape 3 — Comparer aux propositions.**
+On retrouve $\dfrac{2}{x^2-1}$, proposition B. La proposition A a un dénominateur $x^2+1$ ; C est le double de la bonne réponse ; D en est l'opposé.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\dfrac{2}{x^2-1}$ ».`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=x^3+3x+1$, donc $u'(x)=3x^2+3=3(x^2+1)$. Ainsi $(x^2+1)=\dfrac{u'(x)}{3}$ et $f(x)=\dfrac{1}{3}\times\dfrac{u'(x)}{\sqrt{u(x)}}$. Une primitive de $\dfrac{u'}{\sqrt{u}}$ est $2\sqrt{u}$, donc les primitives de $f$ sont $F_k(x)=\dfrac23\sqrt{x^3+3x+1}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac23\sqrt{1}+k=\dfrac23+k$. La condition $\dfrac23+k=0$ donne $k=-\dfrac23$. Ainsi $F(x)=\dfrac23\sqrt{x^3+3x+1}-\dfrac23$.
+**Étape 3 — Calculer $F(2)$ et arrondir.**
+$F(2)=\dfrac23(\sqrt{8+6+1}-1)=\dfrac23(\sqrt{15}-1)\approx\dfrac23(3{,}872\,983-1)=1{,}915\,322$. L'arrondi à $10^{-3}$ près est $1{,}915$. On vérifie que $F'(x)=\dfrac23\times\dfrac{3(x^2+1)}{2\sqrt{x^3+3x+1}}=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(2)=\dfrac23(\sqrt{15}-1)\approx\boxed{1.915}$.`,
+    r`**Étape 1 — Dériver $F_a$.**
+On pose $u(x)=x^2+2x+5=(x+1)^2+4>0$ sur $\mathbb{R}$, donc $u'(x)=2x+2=2(x+1)$. Alors $F_a'(x)=a\times\dfrac{u'(x)}{2\sqrt{u(x)}}=a\times\dfrac{2(x+1)}{2\sqrt{x^2+2x+5}}=\dfrac{a(x+1)}{\sqrt{x^2+2x+5}}$.
+**Étape 2 — Identifier $a$.**
+On veut $F_a'(x)=f(x)=\dfrac{x+1}{\sqrt{x^2+2x+5}}$ pour tout réel $x$. En comparant les coefficients, $a=1$. La proposition C est la bonne.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+Pour $a=1$, $F_a'(x)=f(x)$. Pour $a=2$, $F_a'=2f$ ; pour $a=\dfrac12$, $F_a'=\dfrac12 f$ : A et B sont fausses. Comme $a=1$ convient, D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $a=1$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=\ln x$. Sur $]0\,;\,+\infty[$, $u$ est dérivable et $u'(x)=\dfrac{1}{x}$. Ainsi $f(x)=\dfrac{(\ln x)^3}{x}=u'(x)\,u(x)^3$. Avec $n=3$, une primitive est $\dfrac{u(x)^4}{4}=\dfrac{(\ln x)^4}{4}$, donc les primitives de $f$ sont $F_k(x)=\dfrac{(\ln x)^4}{4}+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\dfrac{(\ln 1)^4}{4}+k=k$. La condition $F(1)=0$ donne $k=0$. Ainsi $F(x)=\dfrac{(\ln x)^4}{4}$.
+**Étape 3 — Calculer $F(e^2)$.**
+$\ln(e^2)=2$, donc $F(e^2)=\dfrac{2^4}{4}=\dfrac{16}{4}=4$. On vérifie que $F'(x)=\dfrac14\times4(\ln x)^3\times\dfrac{1}{x}=\dfrac{(\ln x)^3}{x}=f(x)$ et que $F(1)=0$.
+
+> **Conclusion.** On obtient $F(e^2)=\boxed{4}$, donc la réponse est « 4 ».`,
+  ],
+  "tle-primitives-composees-s2": [
+    r`**Étape 1 — Dériver la fonction proposée en A.**
+Pour $u$ dérivable sur $I$, $\left(e^{u(x)}\right)'=u'(x)e^{u(x)}$. La fonction $x\mapsto e^{u(x)}$ est donc une primitive de $x\mapsto u'(x)e^{u(x)}$ sur $I$ : c'est la proposition A.
+**Étape 2 — Écrire la famille des primitives.**
+Les primitives de $f$ sur $I$ sont les fonctions $x\mapsto e^{u(x)}+k$, $k\in\mathbb{R}$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition B a pour dérivée $u'(x)(1+u(x))e^{u(x)}\ne f(x)$ ; la proposition C a pour dérivée $u''(x)e^{u'(x)}$ ; la proposition D a pour dérivée $(u''(x)+u'(x)^2)e^{u(x)}\ne f(x)$ en général.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\mapsto e^{u(x)}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2$, donc $u'(x)=2x$. Ainsi $f(x)=u'(x)e^{u(x)}$ et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=e^{x^2}+k$.
+**Étape 2 — Utiliser $F(0)=1$.**
+$F_k(0)=e^0+k=1+k$. La condition $F(0)=1$ donne $1+k=1$, soit $k=0$. Ainsi $F(x)=e^{x^2}$.
+**Étape 3 — Calculer $F(1)$ et arrondir.**
+$F(1)=e^{1}=e\approx2{,}718\,282$. L'arrondi à $10^{-3}$ près est $2{,}718$. On vérifie que $F'(x)=2x\,e^{x^2}=f(x)$ et que $F(0)=1$.
+
+> **Conclusion.** On obtient $F(1)=e\approx\boxed{2.718}$.`,
+    r`**Étape 1 — Dériver la composée.**
+$F$ est de la forme $\sin(u(x))$ avec $u(x)=x^2+x$, donc $u'(x)=2x+1$. Ainsi $F'(x)=u'(x)\cos(u(x))=(2x+1)\cos(x^2+x)$.
+**Étape 2 — Évaluer en $x=0$.**
+$F'(0)=(2\times0+1)\cos(0^2+0)=1\times\cos 0=1\times1=1$.
+**Étape 3 — Contrôler.**
+Au voisinage de $0$, $u(x)=x^2+x$ et $u'(x)=2x+1$ : la formule $\left(\sin u\right)'=u'\cos u$ donne bien $F'(0)=1$. Le terme $u'$ est indispensable : sans lui on obtiendrait $\cos(x^2+x)$, qui vaut aussi $1$ en $0$ mais n'est pas $F'$.
+
+> **Conclusion.** On obtient $F'(0)=\boxed{1}$, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2+x$, donc $u'(x)=2x+1$. Alors $f(x)=u'(x)\cos(u(x))$ et une primitive de $f$ sur $\mathbb{R}$ est $F(x)=\sin(u(x))=\sin(x^2+x)$.
+**Étape 2 — Vérifier.**
+$F'(x)=(2x+1)\cos(x^2+x)=f(x)$. Les primitives de $f$ sont les fonctions $x\mapsto\sin(x^2+x)+k$, $k\in\mathbb{R}$.
+**Étape 3 — Écrire la primitive demandée.**
+L'énoncé demande une primitive sans constante : on choisit $F(x)=\sin(x^2+x)$, qui vérifie $F(0)=\sin 0=0$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\sin(x^2+x)}$, soit [code]sin(x^2+x)[/code].`,
+    r`**Étape 1 — Dériver la fonction proposée en B.**
+On pose $u(x)=\cos x$, donc $u'(x)=-\sin x$. Pour $F(x)=-e^{\cos x}$, on a $F'(x)=-u'(x)e^{u(x)}=-(-\sin x)e^{\cos x}=\sin x\,e^{\cos x}=f(x)$. La proposition B convient.
+**Étape 2 — Écarter les distracteurs.**
+La dérivée de la proposition A vaut $-\sin x\,e^{\cos x}=-f(x)$ ; celle de C vaut $\sin x\,e^{-\cos x}\ne f(x)$ ; la proposition D est un produit dont la dérivée fait intervenir $\sin^2 x$ et $\cos x$, différente de $f(x)$.
+**Étape 3 — Relier à la formule générale.**
+$f(x)=-u'(x)e^{u(x)}$, donc les primitives de $f$ sont $x\mapsto -e^{\cos x}+k$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x\mapsto -e^{\cos x}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=\cos x$, donc $u'(x)=-\sin x$, d'où $\sin x=-u'(x)$. Ainsi $f(x)=\sin x\cos^3 x=-u'(x)u(x)^3$. Avec $n=3$, une primitive est $-\dfrac{u(x)^4}{4}=-\dfrac{\cos^4 x}{4}$, et les primitives de $f$ sont $F_k(x)=-\dfrac{\cos^4 x}{4}+k$.
+**Étape 2 — Utiliser $F(0)=2$.**
+$F_k(0)=-\dfrac{1}{4}+k$. La condition $-\dfrac14+k=2$ donne $k=\dfrac94$. Ainsi $F(x)=-\dfrac{\cos^4 x}{4}+\dfrac94$.
+**Étape 3 — Calculer $F\left(\dfrac{\pi}{2}\right)$.**
+$\cos\dfrac{\pi}{2}=0$, donc $F\left(\dfrac{\pi}{2}\right)=0+\dfrac94=2{,}25$. On vérifie que $F'(x)=-\dfrac14\times4\cos^3 x\times(-\sin x)=\sin x\cos^3 x=f(x)$ et que $F(0)=-\dfrac14+\dfrac94=2$.
+
+> **Conclusion.** On obtient $F\left(\dfrac{\pi}{2}\right)=\dfrac94=\boxed{2.25}$.`,
+    r`**Étape 1 — Identifier toutes les primitives.**
+On pose $u(x)=x^2+x$, donc $u'(x)=2x+1$. Alors $f(x)=u'(x)e^{u(x)}$ et les primitives de $f$ sur $\mathbb{R}$ sont exactement les fonctions $x\mapsto e^{x^2+x}+k$, $k\in\mathbb{R}$.
+**Étape 2 — Vérifier les propositions A et B.**
+$x\mapsto e^{x^2+x}$ correspond à $k=0$ : A est vraie. $x\mapsto e^{x^2+x}-3$ correspond à $k=-3$ : B est vraie.
+**Étape 3 — Vérifier les propositions C et D.**
+La dérivée de $\dfrac{e^{x^2+x}}{2}$ vaut $\dfrac{(2x+1)e^{x^2+x}}{2}$, qui est la moitié de $f(x)$ : C est fausse. La dérivée de $(2x+1)e^{x^2+x}$ vaut $2e^{x^2+x}+(2x+1)^2e^{x^2+x}\ne f(x)$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^3$, donc $u'(x)=3x^2$. Ainsi $f(x)=u'(x)\cos(u(x))$ et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\sin(x^3)+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\sin 0+k=k$. La condition $F(0)=0$ donne $k=0$. Ainsi $F(x)=\sin(x^3)$.
+**Étape 3 — Contrôler.**
+$F'(x)=\cos(x^3)\times3x^2=3x^2\cos(x^3)=f(x)$ et $F(0)=\sin 0=0$. Pour $x=\sqrt[3]{\dfrac{\pi}{2}}$, $F(x)=\sin\dfrac{\pi}{2}=1$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\sin(x^3)}$, soit [code]sin(x^3)[/code].`,
+    r`**Étape 1 — Primitiver $\cos(3x-1)$.**
+On pose $u(x)=3x-1$, donc $u'(x)=3$, soit $\cos(3x-1)=\dfrac13\,u'(x)\cos(u(x))$. Les primitives de $f$ sur $\mathbb{R}$ sont donc $F_k(x)=\dfrac13\sin(3x-1)+k$.
+**Étape 2 — Utiliser $F\left(\dfrac13\right)=0$.**
+$F_k\left(\dfrac13\right)=\dfrac13\sin 0+k=k$. La condition donne $k=0$. Ainsi $F(x)=\dfrac13\sin(3x-1)$, proposition C.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac13\times3\cos(3x-1)=\cos(3x-1)=f(x)$ et $F\left(\dfrac13\right)=0$. La proposition A a pour dérivée $9\cos(3x-1)$ ; B a pour dérivée $3\cos(3x-1)$ ; D vérifie $F\left(\dfrac13\right)=\dfrac13\ne0$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $F(x)=\dfrac13\sin(3x-1)$ ».`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=x^2$, donc $u'(x)=2x$, soit $x=\dfrac{u'(x)}{2}$. Ainsi $f(x)=x\,e^{x^2}=\dfrac12\,u'(x)e^{u(x)}$ et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12 e^{x^2}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac12 e^0+k=\dfrac12+k$. La condition $\dfrac12+k=0$ donne $k=-\dfrac12$. Ainsi $F(x)=\dfrac12 e^{x^2}-\dfrac12$.
+**Étape 3 — Calculer $F(1)$ et arrondir.**
+$F(1)=\dfrac12 e-\dfrac12=\dfrac{e-1}{2}\approx\dfrac{2{,}718\,282-1}{2}=0{,}859\,141$. L'arrondi à $10^{-3}$ près est $0{,}859$. On vérifie que $F'(x)=\dfrac12\times2x\,e^{x^2}=x\,e^{x^2}=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(1)=\dfrac{e-1}{2}\approx\boxed{0.859}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$\left(-\cos(e^x)\right)'=\sin(e^x)\times e^x$ : la proposition A est vraie. $\left(\dfrac12\sin(x^2+1)\right)'=\dfrac12\cos(x^2+1)\times2x=x\cos(x^2+1)$ : la proposition B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(-\dfrac{\cos^3 x}{3}\right)'=-\dfrac13\times3\cos^2 x\times(-\sin x)=\sin x\cos^2 x$ : la proposition C est vraie. Les primitives de $f$ sont bien $x\mapsto-\dfrac{\cos^3 x}{3}+k$.
+**Étape 3 — Vérifier la proposition D.**
+$\left(e^{\cos x}\right)'=-\sin x\,e^{\cos x}$, qui est l'opposé de $f(x)$ : la proposition D est fausse. La primitive correcte est $-\cos x$… plus précisément $x\mapsto -e^{\cos x}$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=\cos x$, donc $u'(x)=-\sin x$, soit $\sin x=-u'(x)$. Ainsi $f(x)=\sin x\,e^{\cos x}=-u'(x)e^{u(x)}$, et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=-e^{\cos x}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-e^{\cos 0}+k=-e+k$. La condition $-e+k=0$ donne $k=e$. Ainsi $F(x)=-e^{\cos x}+e=e-e^{\cos x}$.
+**Étape 3 — Contrôler.**
+$F'(x)=-\left(-\sin x\right)e^{\cos x}=\sin x\,e^{\cos x}=f(x)$ et $F(0)=e-e=0$. Pour $x=\pi$, $F(\pi)=e-e^{-1}$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{e-e^{\cos x}}$, soit [code]exp(1)-exp(cos(x))[/code].`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+On pose $u(x)=\sin x$, donc $u'(x)=\cos x$. Ainsi $f(x)=u'(x)e^{u(x)}$ et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=e^{\sin x}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=e^{\sin 0}+k=e^0+k=1+k$. La condition $F(0)=0$ donne $1+k=0$, soit $k=-1$. Ainsi $F(x)=e^{\sin x}-1$, proposition D.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\cos x\,e^{\sin x}=f(x)$ et $F(0)=1-1=0$. La proposition A donne $F(0)=2\ne0$ ; B a pour dérivée $(\cos x+\sin x\cos x)e^{\sin x}\ne f(x)$ ; C vérifie $F(0)=e-e=0$ mais a pour dérivée $-\sin x\,e^{\cos x}\ne f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $F(x)=e^{\sin x}-1$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=\ln x$. Sur $]0\,;\,+\infty[$, $u'(x)=\dfrac{1}{x}$, donc $f(x)=\dfrac{\sin(\ln x)}{x}=u'(x)\sin(u(x))$. Une primitive de $u'\sin u$ est $-\cos u$, donc les primitives de $f$ sont $F_k(x)=-\cos(\ln x)+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=-\cos(\ln 1)+k=-\cos 0+k=-1+k$. La condition $F(1)=0$ donne $k=1$. Ainsi $F(x)=1-\cos(\ln x)$.
+**Étape 3 — Calculer $F(e)$ et arrondir.**
+$\ln e=1$, donc $F(e)=1-\cos 1\approx1-0{,}540\,302=0{,}459\,698$. L'arrondi à $10^{-3}$ près est $0{,}460$. On vérifie que $F'(x)=\dfrac{\sin(\ln x)}{x}=f(x)$ et que $F(1)=0$.
+
+> **Conclusion.** On obtient $F(e)=1-\cos 1\approx\boxed{0.46}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$\left(-\cos(x^2)\right)'=\sin(x^2)\times2x=2x\sin(x^2)$ : la proposition A est vraie. $\left(e^{\sin x}\right)'=\cos x\,e^{\sin x}$ : la proposition B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(\sin(x^2)\right)'=\cos(x^2)\times2x=2x\cos(x^2)$, qui n'est pas égal à $\cos(x^2)$ : la proposition C est fausse. Il manque le facteur $u'(x)=2x$.
+**Étape 3 — Vérifier la proposition D.**
+$\left(\dfrac{\sin^4 x}{4}\right)'=\dfrac14\times4\sin^3 x\times\cos x=\sin^3 x\cos x$ : la proposition D est vraie. Les primitives de $f$ sont bien $x\mapsto\dfrac{\sin^4 x}{4}+k$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=\sin(2x)$, donc $u'(x)=2\cos(2x)$, soit $\cos(2x)=\dfrac{u'(x)}{2}$. Ainsi $f(x)=\cos(2x)e^{\sin(2x)}=\dfrac12\,u'(x)e^{u(x)}$. Les primitives de $f$ sur $\mathbb{R}$ sont donc $F_k(x)=\dfrac12 e^{\sin(2x)}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac12 e^{\sin 0}+k=\dfrac12+k$. La condition $\dfrac12+k=0$ donne $k=-\dfrac12$. Ainsi $F(x)=\dfrac12 e^{\sin(2x)}-\dfrac12$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac12\times2\cos(2x)e^{\sin(2x)}=\cos(2x)e^{\sin(2x)}=f(x)$ et $F(0)=\dfrac12-\dfrac12=0$. Pour $x=\dfrac{\pi}{4}$, $F\left(\dfrac{\pi}{4}\right)=\dfrac{e}{2}-\dfrac12$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{e^{\sin(2x)}}{2}-\dfrac12}$, soit [code]exp(sin(2x))/2-1/2[/code].`,
+    r`**Étape 1 — Dériver une composée de trois fonctions.**
+$F(x)=e^{w(x)}$ avec $w(x)=\cos^2 x$. Donc $F'(x)=w'(x)e^{w(x)}$. Or $w(x)=(\cos x)^2$, donc $w'(x)=2\cos x\times(-\sin x)=-2\sin x\cos x$.
+**Étape 2 — Utiliser l'identité trigonométrique.**
+$-2\sin x\cos x=-\sin(2x)$, donc $F'(x)=-\sin(2x)e^{\cos^2 x}$.
+**Étape 3 — Comparer aux propositions.**
+On retrouve la proposition B. La proposition A est l'opposé ; la proposition C omet un facteur $\cos x$ ; la proposition D multiplie par $2$ en trop.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-\sin(2x)\,e^{\cos^2 x}$ ».`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=\cos(x^2)$, donc $u'(x)=-\sin(x^2)\times2x=-2x\sin(x^2)$, soit $x\sin(x^2)=-\dfrac{u'(x)}{2}$. Ainsi $f(x)=x\sin(x^2)e^{\cos(x^2)}=-\dfrac12\,u'(x)e^{u(x)}$ et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=-\dfrac12 e^{\cos(x^2)}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-\dfrac12 e^{\cos 0}+k=-\dfrac{e}{2}+k$. La condition $-\dfrac{e}{2}+k=0$ donne $k=\dfrac{e}{2}$. Ainsi $F(x)=\dfrac{e-e^{\cos(x^2)}}{2}$.
+**Étape 3 — Calculer $F\left(\sqrt{\dfrac{\pi}{2}}\right)$ et arrondir.**
+Pour $x=\sqrt{\dfrac{\pi}{2}}$, $x^2=\dfrac{\pi}{2}$ et $\cos(x^2)=0$, donc $F(x)=\dfrac{e-e^0}{2}=\dfrac{e-1}{2}\approx\dfrac{2{,}718\,282-1}{2}=0{,}859\,141$. L'arrondi à $10^{-3}$ près est $0{,}859$.
+
+> **Conclusion.** On obtient $F\left(\sqrt{\dfrac{\pi}{2}}\right)=\dfrac{e-1}{2}\approx\boxed{0.859}$.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+On pose $u(x)=\cos x$, donc $u'(x)=-\sin x$, soit $\sin x=-u'(x)$. Ainsi $f(x)=-u'(x)e^{u(x)}$ et les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=-e^{\cos x}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-e^{\cos 0}+k=-e+k$. La condition $-e+k=0$ donne $k=e$. Ainsi $F(x)=e-e^{\cos x}$.
+**Étape 3 — Calculer $F(\pi)$ et écarter les distracteurs.**
+$\cos\pi=-1$, donc $F(\pi)=e-e^{-1}=e-\dfrac{1}{e}$, proposition C. La proposition A est $e+\dfrac{1}{e}$ ; B vaut $1-e$ ; D est l'opposé de C : $-e+\dfrac{1}{e}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $e-\dfrac{1}{e}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=\ln x$. Sur $]0\,;\,+\infty[$, $u'(x)=\dfrac{1}{x}$, donc $f(x)=\dfrac{\cos(\ln x)}{x}=u'(x)\cos(u(x))$. Une primitive de $u'\cos u$ est $\sin u$, donc les primitives de $f$ sont $F_k(x)=\sin(\ln x)+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\sin(\ln 1)+k=\sin 0+k=k$. La condition $F(1)=0$ donne $k=0$. Ainsi $F(x)=\sin(\ln x)$.
+**Étape 3 — Calculer $F\left(e^{\pi/2}\right)$.**
+$\ln\left(e^{\pi/2}\right)=\dfrac{\pi}{2}$, donc $F\left(e^{\pi/2}\right)=\sin\dfrac{\pi}{2}=1$. On vérifie que $F'(x)=\cos(\ln x)\times\dfrac{1}{x}=f(x)$ et que $F(1)=\sin 0=0$.
+
+> **Conclusion.** On obtient $F\left(e^{\pi/2}\right)=\boxed{1}$, donc la réponse est « 1 ».`,
+  ],
+  "tle-primitives-composees-s3": [
+    r`**Étape 1 — Ajuster le facteur $u'$ pour dériver la proposition A.**
+On pose $u(x)=2x$, donc $u'(x)=2$. Pour $F(x)=\dfrac12\sin(2x)$, la règle de dérivation d'une composée donne $F'(x)=\dfrac12\times u'(x)\cos(u(x))=\dfrac12\times2\cos(2x)=\cos(2x)=f(x)$. La proposition A convient.
+**Étape 2 — Écarter les distracteurs.**
+La proposition B a pour dérivée $2\times2\cos(2x)=4\cos(2x)\ne f(x)$ ; la proposition C a pour dérivée $-\cos(2x)$ ; la proposition D a pour dérivée $2\cos(2x)$. Il ne faut pas oublier le coefficient $\dfrac12$ venant de $u'(x)=2$.
+**Étape 3 — Écrire la famille des primitives.**
+Les primitives de $f$ sur $\mathbb{R}$ sont les fonctions $x\mapsto\dfrac12\sin(2x)+k$, $k\in\mathbb{R}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\mapsto \dfrac12\sin(2x)$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=2x+1$, donc $u'(x)=2$. Ainsi $(2x+1)^3=\dfrac12\,u'(x)\,u(x)^3$. Avec $v'(X)=X^3$ et $v(X)=\dfrac{X^4}{4}$, les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12\times\dfrac{(2x+1)^4}{4}+k=\dfrac{(2x+1)^4}{8}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac{1^4}{8}+k=\dfrac18+k$. La condition $F(0)=0$ donne $k=-\dfrac18$. Ainsi $F(x)=\dfrac{(2x+1)^4}{8}-\dfrac18$.
+**Étape 3 — Calculer $F(1)$ et contrôler.**
+$F(1)=\dfrac{3^4}{8}-\dfrac18=\dfrac{81-1}{8}=\dfrac{80}{8}=10$. On vérifie que $F'(x)=\dfrac18\times4(2x+1)^3\times2=(2x+1)^3=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(1)=\boxed{10}$.`,
+    r`**Étape 1 — Primitiver $\cos(2x)$.**
+On pose $u(x)=2x$, donc $u'(x)=2$ et $\cos(2x)=\dfrac12\,u'(x)\cos(u(x))$. Une primitive de $u'\cos u$ est $\sin u$, donc les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12\sin(2x)+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac12\sin 0+k=k$. La condition $F(0)=0$ donne $k=0$. Ainsi $F(x)=\dfrac12\sin(2x)$.
+**Étape 3 — Calculer $F\left(\dfrac{\pi}{4}\right)$.**
+$F\left(\dfrac{\pi}{4}\right)=\dfrac12\sin\left(2\times\dfrac{\pi}{4}\right)=\dfrac12\sin\dfrac{\pi}{2}=\dfrac12\times1=\dfrac12$. On vérifie que $F'(x)=\dfrac12\times2\cos(2x)=\cos(2x)=f(x)$.
+
+> **Conclusion.** On obtient $F\left(\dfrac{\pi}{4}\right)=\boxed{\dfrac12}$, donc la réponse est « 1/2 ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=3x+1$, donc $u'(x)=3$. Ainsi $(3x+1)^2=\dfrac13\,u'(x)\,u(x)^2$. Avec $v'(X)=X^2$ et $v(X)=\dfrac{X^3}{3}$, une primitive de $f$ sur $\mathbb{R}$ est $F(x)=\dfrac13\times\dfrac{(3x+1)^3}{3}=\dfrac{(3x+1)^3}{9}$.
+**Étape 2 — Vérifier par dérivation.**
+$F'(x)=\dfrac19\times3(3x+1)^2\times3=(3x+1)^2=f(x)$. La fonction $F$ est bien définie et dérivable sur $\mathbb{R}$.
+**Étape 3 — Écrire la famille des primitives.**
+Les primitives de $f$ sur $\mathbb{R}$ sont les fonctions $x\mapsto\dfrac{(3x+1)^3}{9}+k$, $k\in\mathbb{R}$. L'énoncé demande une primitive sans constante : on choisit $F(x)=\dfrac{(3x+1)^3}{9}$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{(3x+1)^3}{9}}$, soit [code](3x+1)^3/9[/code].`,
+    r`**Étape 1 — Dériver la fonction proposée en B.**
+Sur $\left]-\dfrac13\,;\,+\infty\right[$, $u(x)=3x+1>0$. Pour $F(x)=-\dfrac{1}{3(3x+1)}=-\dfrac13\,u(x)^{-1}$, on a $F'(x)=-\dfrac13\times(-1)\times u(x)^{-2}\times u'(x)=\dfrac13\times\dfrac{3}{(3x+1)^2}=\dfrac{1}{(3x+1)^2}=f(x)$. La proposition B convient.
+**Étape 2 — Écarter les distracteurs.**
+La dérivée de A vaut $\dfrac{3}{(3x+1)^2}=3f(x)$ ; celle de C vaut $-\dfrac{1}{(3x+1)^2}=-f(x)$ ; celle de D vaut $-\dfrac13\times\dfrac{3}{3x+1}=-\dfrac{1}{3x+1}$. Aucune ne donne $f(x)$.
+**Étape 3 — Relier à la formule $u'/u^2$.**
+Ici $f(x)=\dfrac13\times\dfrac{u'(x)}{u(x)^2}$ ; une primitive de $\dfrac{u'}{u^2}$ est $-\dfrac{1}{u}$, d'où $-\dfrac{1}{3(3x+1)}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x\mapsto -\dfrac{1}{3(3x+1)}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=5x+2$. Sur $\left]-\dfrac25\,;\,+\infty\right[$, $u(x)>0$ et $u'(x)=5$. Ainsi $f(x)=\dfrac{3}{5x+2}=\dfrac35\times\dfrac{u'(x)}{u(x)}$. Les primitives de $f$ sont $F_k(x)=\dfrac35\ln(5x+2)+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac35\ln 2+k$. La condition donne $k=-\dfrac35\ln 2$. Ainsi $F(x)=\dfrac35\ln(5x+2)-\dfrac35\ln 2=\dfrac35\ln\left(\dfrac{5x+2}{2}\right)$.
+**Étape 3 — Calculer $F(1)$ et arrondir.**
+$F(1)=\dfrac35\ln\dfrac72=0{,}6\times\ln 3{,}5\approx0{,}6\times1{,}252\,763=0{,}751\,658$. L'arrondi à $10^{-3}$ près est $0{,}752$. On vérifie que $F'(x)=\dfrac35\times\dfrac{5}{5x+2}=\dfrac{3}{5x+2}=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(1)=\dfrac35\ln\dfrac72\approx\boxed{0.752}$.`,
+    r`**Étape 1 — Identifier toutes les primitives.**
+On pose $u(x)=x^2+1$, donc $u'(x)=2x$. Ainsi $f(x)=5x(x^2+1)^4=\dfrac52\,u'(x)\,u(x)^4$. Avec $v'(X)=X^4$ et $v(X)=\dfrac{X^5}{5}$, les primitives de $f$ sur $\mathbb{R}$ sont exactement $x\mapsto\dfrac52\times\dfrac{(x^2+1)^5}{5}+k=\dfrac{(x^2+1)^5}{2}+k$, $k\in\mathbb{R}$.
+**Étape 2 — Vérifier les propositions A, B et D.**
+$x\mapsto\dfrac{(x^2+1)^5}{2}$ correspond à $k=0$ : A est vraie. $x\mapsto\dfrac{(x^2+1)^5}{2}-3$ correspond à $k=-3$ : B est vraie. $x\mapsto\dfrac{(x^2+1)^5}{2}+\dfrac12$ correspond à $k=\dfrac12$ : D est vraie.
+**Étape 3 — Vérifier la proposition C.**
+La dérivée de $\dfrac{(x^2+1)^5}{10}$ vaut $\dfrac1{10}\times5(x^2+1)^4\times2x=x(x^2+1)^4=\dfrac15 f(x)\ne f(x)$ : C est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2+1$, donc $u'(x)=2x$, soit $x=\dfrac{u'(x)}{2}$. Ainsi $f(x)=x\,e^{x^2+1}=\dfrac12\,u'(x)\,e^{u(x)}$. Une primitive de $u'e^u$ est $e^u$, donc les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12 e^{x^2+1}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac12 e^1+k=\dfrac{e}{2}+k$. La condition $\dfrac{e}{2}+k=0$ donne $k=-\dfrac{e}{2}$. Ainsi $F(x)=\dfrac12 e^{x^2+1}-\dfrac{e}{2}=\dfrac{e^{x^2+1}-e}{2}$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac12\times2x\,e^{x^2+1}=x\,e^{x^2+1}=f(x)$ et $F(0)=\dfrac{e-e}{2}=0$. Pour $x=1$, $F(1)=\dfrac{e^2-e}{2}$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{e^{x^2+1}-e}{2}}$, soit [code](exp(x^2+1)-exp(1))/2[/code].`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+On pose $u(x)=5x+2$. Sur $\left]-\dfrac25\,;\,+\infty\right[$, $u(x)>0$ et $u'(x)=5$, donc $f(x)=\dfrac{3}{5x+2}=\dfrac35\times\dfrac{u'(x)}{u(x)}$. Les primitives de $f$ sont $F_k(x)=\dfrac35\ln(5x+2)+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac35\ln 2+k$. Donc $\dfrac35\ln 2+k=0$, soit $k=-\dfrac35\ln 2$. Ainsi $F(x)=\dfrac35\ln(5x+2)-\dfrac35\ln 2$, proposition A.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac35\times\dfrac{5}{5x+2}=\dfrac{3}{5x+2}=f(x)$ et $F(0)=\dfrac35\ln 2-\dfrac35\ln 2=0$. La proposition B vérifie $F(0)=\dfrac65\ln 2+1\ne0$ ; C a pour dérivée $\dfrac{25}{5x+2}\ne f(x)$ ; D vérifie $F(0)=\dfrac35\ln 2\ne0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $F(x)=\dfrac35\ln(5x+2)-\dfrac35\ln 2$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2$, donc $u'(x)=2x$, soit $x=\dfrac{u'(x)}{2}$. Ainsi $f(x)=x\cos(x^2)=\dfrac12\,u'(x)\cos(u(x))$. Une primitive de $u'\cos u$ est $\sin u$, donc les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12\sin(x^2)+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac12\sin 0+k=k$. La condition $F(0)=0$ donne $k=0$. Ainsi $F(x)=\dfrac12\sin(x^2)$.
+**Étape 3 — Calculer $F\left(\sqrt{\dfrac{\pi}{3}}\right)$ et arrondir.**
+Pour $x=\sqrt{\dfrac{\pi}{3}}$, $x^2=\dfrac{\pi}{3}$, donc $F(x)=\dfrac12\sin\dfrac{\pi}{3}=\dfrac12\times\dfrac{\sqrt3}{2}=\dfrac{\sqrt3}{4}\approx0{,}433\,013$. L'arrondi à $10^{-3}$ près est $0{,}433$. On vérifie que $F'(x)=\dfrac12\times2x\cos(x^2)=x\cos(x^2)=f(x)$.
+
+> **Conclusion.** On obtient $F\left(\sqrt{\dfrac{\pi}{3}}\right)=\dfrac{\sqrt3}{4}\approx\boxed{0.433}$.`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+Pour A : $\left(\dfrac12\sin(2x)\right)'=\dfrac12\times2\cos(2x)=\cos(2x)$ : la proposition A est vraie. Pour C : $\left(-\dfrac{1}{3(3x+1)}\right)'=-\dfrac13\times(-1)\times\dfrac{3}{(3x+1)^2}=\dfrac{1}{(3x+1)^2}$ : la proposition C est vraie.
+**Étape 2 — Vérifier la proposition B.**
+$\left(\dfrac{(2x+1)^4}{4}\right)'=\dfrac14\times4(2x+1)^3\times2=2(2x+1)^3$, qui est le double de $(2x+1)^3$ : la proposition B est fausse. La primitive correcte est $\dfrac{(2x+1)^4}{8}$.
+**Étape 3 — Vérifier la proposition D.**
+$\left(\sin(x^2)\right)'=2x\cos(x^2)$ et non $\sin(x^2)$ : la fonction $\sin(x^2)$ n'est pas de la forme $v'(u)\times u'$ avec $u(x)=x^2$, car le facteur $u'(x)=2x$ est absent. La proposition D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Sur $\left]-\dfrac12\,;\,+\infty\right[$, $u(x)=2x+1>0$ et $u'(x)=2$. Ainsi $f(x)=4(2x+1)^{-3}=2\,u'(x)\,u(x)^{-3}$. Avec $v'(X)=X^{-3}$ et $v(X)=-\dfrac{X^{-2}}{2}$, les primitives de $f$ sont $F_k(x)=2\times\left(-\dfrac{1}{2(2x+1)^2}\right)+k=-\dfrac{1}{(2x+1)^2}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-\dfrac{1}{1^2}+k=-1+k$. La condition $-1+k=0$ donne $k=1$. Ainsi $F(x)=1-\dfrac{1}{(2x+1)^2}$, proposition C.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=-\left(-2(2x+1)^{-3}\times2\right)=\dfrac{4}{(2x+1)^3}=f(x)$ et $F(0)=1-1=0$. La dérivée de A vaut $\dfrac{1}{(2x+1)^3}=f(x)\times\dfrac14$ ; celle de B vaut $-\dfrac{4}{(2x+1)^3}$ ; celle de D vaut $\dfrac{8}{(2x+1)^3}=2f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $F(x)=1-\dfrac{1}{(2x+1)^2}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2+1$. Pour tout réel $x$, $u(x)>0$ et $u'(x)=2x$, soit $x=\dfrac{u'(x)}{2}$. Ainsi $f(x)=\dfrac{x}{x^2+1}=\dfrac12\times\dfrac{u'(x)}{u(x)}$. Les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12\ln(x^2+1)+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\dfrac12\ln 2+k$. La condition $\dfrac12\ln 2+k=0$ donne $k=-\dfrac12\ln 2$. Ainsi $F(x)=\dfrac12\ln(x^2+1)-\dfrac12\ln 2=\dfrac12\ln\left(\dfrac{x^2+1}{2}\right)$.
+**Étape 3 — Calculer $F(3)$ et arrondir.**
+$F(3)=\dfrac12\ln\left(\dfrac{9+1}{2}\right)=\dfrac12\ln 5\approx\dfrac12\times1{,}609\,438=0{,}804\,719$. L'arrondi à $10^{-3}$ près est $0{,}805$. On vérifie que $F'(x)=\dfrac12\times\dfrac{2x}{x^2+1}=\dfrac{x}{x^2+1}=f(x)$ et que $F(1)=\dfrac12\ln 1=0$.
+
+> **Conclusion.** On obtient $F(3)=\dfrac12\ln 5\approx\boxed{0.805}$.`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=2x^2+1$, donc $u'(x)=4x$, soit $x=\dfrac{u'(x)}{4}$. Ainsi $f(x)=x\,e^{2x^2+1}=\dfrac14\,u'(x)\,e^{u(x)}$. Une primitive de $u'e^u$ est $e^u$, donc les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac14 e^{2x^2+1}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac14 e^1+k=\dfrac{e}{4}+k$. La condition $\dfrac{e}{4}+k=0$ donne $k=-\dfrac{e}{4}$. Ainsi $F(x)=\dfrac{e^{2x^2+1}-e}{4}$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac14\times4x\,e^{2x^2+1}=x\,e^{2x^2+1}=f(x)$ et $F(0)=\dfrac{e-e}{4}=0$. Pour $x=\dfrac12$, $F\left(\dfrac12\right)=\dfrac{e^{3/2}-e}{4}$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{e^{2x^2+1}-e}{4}}$, soit [code](exp(2x^2+1)-exp(1))/4[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$\left(\dfrac{(2x+1)^4}{8}\right)'=\dfrac18\times4(2x+1)^3\times2=(2x+1)^3$ : la proposition A est vraie. $\left(\dfrac12\sin(2x)\right)'=\dfrac12\times2\cos(2x)=\cos(2x)$ : la proposition B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(e^{\cos x}\right)'=-\sin x\,e^{\cos x}$, qui est l'opposé de $f(x)=\sin x\,e^{\cos x}$ : la proposition C est fausse. La primitive correcte est $x\mapsto-e^{\cos x}$.
+**Étape 3 — Vérifier la proposition D.**
+Sur $]0\,;\,+\infty[$, $5x+2>0$ et $\left(\dfrac35\ln(5x+2)\right)'=\dfrac35\times\dfrac{5}{5x+2}=\dfrac{3}{5x+2}$ : la proposition D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Ajuster le facteur $u'$.**
+On pose $u(x)=x^2+1$, donc $u'(x)=2x$, soit $x=\dfrac{u'(x)}{2}$. Ainsi $f(x)=\dfrac{x}{(x^2+1)^2}=\dfrac12\times\dfrac{u'(x)}{u(x)^2}$. Une primitive de $\dfrac{u'}{u^2}$ est $-\dfrac{1}{u}$, donc les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=-\dfrac{1}{2(x^2+1)}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-\dfrac{1}{2\times1}+k=-\dfrac12+k$. La condition $F(0)=0$ donne $k=\dfrac12$. Ainsi $F(x)=\dfrac12-\dfrac{1}{2(x^2+1)}=\dfrac{x^2}{2(x^2+1)}$.
+**Étape 3 — Contrôler.**
+$F'(x)=-\dfrac12\times(-1)\times\dfrac{2x}{(x^2+1)^2}=\dfrac{x}{(x^2+1)^2}=f(x)$ et $F(0)=\dfrac12-\dfrac12=0$. Pour $x=1$, $F(1)=\dfrac14$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac12-\dfrac{1}{2(x^2+1)}}$, soit [code]1/2-1/(2(x^2+1))[/code].`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+Sur $]0\,;\,+\infty[$, on pose $u(x)=\ln x$, donc $u'(x)=\dfrac{1}{x}$. Ainsi $f(x)=\dfrac{(\ln x)^2}{x}=u'(x)\,u(x)^2$. Avec $v'(X)=X^2$ et $v(X)=\dfrac{X^3}{3}$, les primitives de $f$ sont $F_k(x)=\dfrac{(\ln x)^3}{3}+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\dfrac{(\ln 1)^3}{3}+k=k$. La condition $F(1)=0$ donne $k=0$. Ainsi $F(x)=\dfrac{(\ln x)^3}{3}$, proposition D.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac13\times3(\ln x)^2\times\dfrac{1}{x}=\dfrac{(\ln x)^2}{x}=f(x)$ et $F(1)=0$. La dérivée de A vaut $\dfrac{\ln x}{x}$ ; celle de B vaut $\dfrac{(\ln x)^2}{2x}=\dfrac12 f(x)$ ; C vérifie $F(1)=\dfrac13\ne0$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{(\ln x)^3}{3}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+Sur $]1\,;\,+\infty[$, on pose $u(x)=1+\ln x$. Alors $u(x)>1>0$ et $u'(x)=\dfrac{1}{x}$. Ainsi $f(x)=\dfrac{1}{x(1+\ln x)^2}=\dfrac{u'(x)}{u(x)^2}$. Une primitive est $-\dfrac{1}{u(x)}=-\dfrac{1}{1+\ln x}$, donc les primitives de $f$ sont $F_k(x)=-\dfrac{1}{1+\ln x}+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=-\dfrac{1}{1+\ln 1}+k=-1+k$. La condition $-1+k=0$ donne $k=1$. Ainsi $F(x)=1-\dfrac{1}{1+\ln x}$.
+**Étape 3 — Calculer $F(e^2)$ et arrondir.**
+$\ln(e^2)=2$, donc $F(e^2)=1-\dfrac{1}{1+2}=1-\dfrac13=\dfrac23\approx0{,}666\,667$. L'arrondi à $10^{-3}$ près est $0{,}667$. On vérifie que $F'(x)=\dfrac{1}{x(1+\ln x)^2}=f(x)$ et que $F(1)=1-1=0$.
+
+> **Conclusion.** On obtient $F(e^2)=\dfrac23\approx\boxed{0.667}$.`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+On pose $u(x)=x^2+1>0$ sur $\mathbb{R}$, donc $u'(x)=2x$, soit $x=\dfrac{u'(x)}{2}$. Ainsi $f(x)=\dfrac{x}{\sqrt{x^2+1}}=\dfrac12\times\dfrac{u'(x)}{\sqrt{u(x)}}$. Une primitive de $\dfrac{u'}{\sqrt u}$ est $2\sqrt u$, donc les primitives de $f$ sont $F_k(x)=\dfrac12\times2\sqrt{x^2+1}+k=\sqrt{x^2+1}+k$.
+**Étape 2 — Utiliser $F(0)=1$.**
+$F_k(0)=\sqrt{1}+k=1+k$. La condition donne $k=0$. Ainsi $F(x)=\sqrt{x^2+1}$, proposition C.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac{2x}{2\sqrt{x^2+1}}=\dfrac{x}{\sqrt{x^2+1}}=f(x)$ et $F(0)=1$. La proposition A vérifie $F(0)=1$ mais a pour dérivée $\dfrac12 f(x)$ ; B vérifie $F(0)=1$ mais a pour dérivée $2f(x)$ ; D a pour dérivée $\dfrac12 f(x)$ et $F(0)=\dfrac12\ne1$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $F(x)=\sqrt{x^2+1}$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+Sur $]1\,;\,+\infty[$, on pose $u(x)=\ln x>0$, donc $u'(x)=\dfrac{1}{x}$. Ainsi $f(x)=\dfrac{1}{x(\ln x)^3}=u'(x)\,u(x)^{-3}$. Avec $v'(X)=X^{-3}$ et $v(X)=-\dfrac{X^{-2}}{2}$, les primitives de $f$ sont $F_k(x)=-\dfrac{1}{2(\ln x)^2}+k$.
+**Étape 2 — Utiliser $F(e)=0$.**
+Comme $\ln e=1$, $F_k(e)=-\dfrac12+k$. La condition $-\dfrac12+k=0$ donne $k=\dfrac12$. Ainsi $F(x)=\dfrac12-\dfrac{1}{2(\ln x)^2}$.
+**Étape 3 — Calculer $F(e^2)$.**
+$\ln(e^2)=2$, donc $F(e^2)=\dfrac12-\dfrac{1}{2\times2^2}=\dfrac12-\dfrac18=\dfrac38$. On vérifie que $F'(x)=\dfrac{1}{x(\ln x)^3}=f(x)$ et que $F(e)=\dfrac12-\dfrac12=0$.
+
+> **Conclusion.** On obtient $F(e^2)=\boxed{\dfrac38}$, donc la réponse est « 3/8 ».`,
+  ],
+  "tle-primitives-methodes-s0": [
+    r`**Étape 1 — Dériver le produit $x\ln x$.**
+Sur $]0\,;\,+\infty[$, $(x\ln x)'=1\times\ln x+x\times\dfrac{1}{x}=\ln x+1$.
+**Étape 2 — Dériver la somme et simplifier.**
+La dérivée de $-x$ vaut $-1$, donc $F'(x)=\ln x+1-1=\ln x$. La proposition B est la bonne.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A donne $\ln x-2$ (deux fois $-1$ en trop) ; la proposition C est $x\ln x$, qui n'est pas la dérivée ; la proposition D oublie la dérivée de $-x$. Sur $]0\,;\,+\infty[$, $F$ est bien dérivable et $F'(x)=\ln x$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\ln x$ ».`,
+    r`**Étape 1 — Dériver le produit.**
+Sur $\mathbb{R}$, $F=uv$ avec $u(x)=x^2+1$ et $v(x)=e^x$. Donc $u'(x)=2x$, $v'(x)=e^x$ et $F'(x)=2x\,e^x+(x^2+1)e^x$.
+**Étape 2 — Factoriser et évaluer en $0$.**
+$F'(x)=(x^2+2x+1)e^x=(x+1)^2e^x$. Ainsi $F'(0)=(0+1)^2e^0=1$.
+**Étape 3 — Contrôler.**
+La formule donne aussi $F'(x)=x^2e^x+2xe^x+e^x$, dont la valeur en $0$ est $0+0+1=1$. La fonction $F$ est dérivable sur $\mathbb{R}$ comme produit de fonctions dérivables.
+
+> **Conclusion.** On obtient $F'(0)=\boxed{1}$.`,
+    r`**Étape 1 — Reconnaître un quotient.**
+Sur $]-1\,;\,+\infty[$, $F=\dfrac{u}{v}$ avec $u(x)=x-1$, $u'(x)=1$, $v(x)=x+1$, $v'(x)=1$ et $v(x)>0$.
+**Étape 2 — Appliquer la formule du quotient.**
+$F'(x)=\dfrac{u'(x)v(x)-u(x)v'(x)}{v(x)^2}=\dfrac{(x+1)-(x-1)}{(x+1)^2}=\dfrac{2}{(x+1)^2}$.
+**Étape 3 — Évaluer en $0$.**
+$F'(0)=\dfrac{2}{(0+1)^2}=2$. On peut aussi écrire $F(x)=1-\dfrac{2}{x+1}$, de dérivée $\dfrac{2}{(x+1)^2}$, ce qui confirme le résultat.
+
+> **Conclusion.** On obtient $F'(0)=\boxed{2}$, donc la réponse est « 2 ».`,
+    r`**Étape 1 — Dériver la racine carrée composée.**
+Sur $\left]-\dfrac13\,;\,+\infty\right[$, $u(x)=3x+1>0$ et $u'(x)=3$. Avec $F=2\sqrt u$, on a $F'(x)=2\times\dfrac{u'(x)}{2\sqrt{u(x)}}=\dfrac{3}{\sqrt{3x+1}}$.
+**Étape 2 — Simplifier.**
+Le facteur $2$ se simplifie avec le $2$ du dénominateur : $F'(x)=\dfrac{3}{\sqrt{3x+1}}$.
+**Étape 3 — Contrôler par un autre calcul.**
+En écrivant $F'(x)=3(3x+1)^{-1/2}$ et en dérivant, on obtient $3\times\left(-\dfrac12\right)(3x+1)^{-3/2}\times3$ pour la dérivée de $F'$, ce qui est cohérent avec la formule. Pour $x=1$, $F'(1)=\dfrac{3}{2}$.
+
+> **Conclusion.** On obtient $F'(x)=\boxed{\dfrac{3}{\sqrt{3x+1}}}$, soit [code]3/sqrt(3x+1)[/code].`,
+    r`**Étape 1 — Dériver le produit.**
+Sur $\mathbb{R}$, $F=uv$ avec $u(x)=x$, $u'(x)=1$, $v(x)=e^x$, $v'(x)=e^x$. Donc $F'(x)=1\times e^x+x\,e^x$.
+**Étape 2 — Factoriser.**
+$F'(x)=(x+1)e^x$. C'est la proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est la fonction $F$ elle-même, pas sa dérivée ; la proposition B oublie le terme $x e^x$ ; la proposition C a un signe faux, car $(x-1)e^x$ est la dérivée de $(x-2)e^x$. On vérifie qu'en $0$, $F'(0)=1$, ce que donne bien $(0+1)e^0$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(x+1)e^x$ ».`,
+    r`**Étape 1 — Dériver le produit.**
+Sur $\mathbb{R}$, $F=uv$ avec $u(x)=x^2-1$, $u'(x)=2x$, $v(x)=e^x$, $v'(x)=e^x$. Donc $F'(x)=2x\,e^x+(x^2-1)e^x=(x^2+2x-1)e^x$.
+**Étape 2 — Évaluer en $x=1$.**
+$F'(1)=(1+2-1)e^1=2e\approx2\times2{,}718\,282=5{,}436\,564$.
+**Étape 3 — Arrondir et contrôler.**
+L'arrondi à $10^{-3}$ près est $5{,}437$. On contrôle que $F'(0)=(-1)e^0=-1$ et que la formule factorisée $(x+1)^2e^x-2e^x$ redonne bien $(x^2+2x-1)e^x$.
+
+> **Conclusion.** On obtient $F'(1)=2e\approx\boxed{5.437}$.`,
+    r`**Étape 1 — Vérifier les propositions A, B et D.**
+Sur $]0\,;\,+\infty[$, $\left(x\ln x-x\right)'=\ln x+1-1=\ln x$ : A est vraie. Ajouter une constante ne change pas la dérivée, donc B ($+3$) et D ($-5$) sont vraies aussi.
+**Étape 2 — Vérifier la proposition C.**
+$\left(x\ln x\right)'=\ln x+x\times\dfrac{1}{x}=\ln x+1\ne\ln x$ : C est fausse. Il manque le terme $-x$.
+**Étape 3 — Conclure sur la famille des primitives.**
+Les primitives de $\ln$ sur $]0\,;\,+\infty[$ sont toutes les fonctions $x\mapsto x\ln x-x+k$, $k\in\mathbb{R}$. Les propositions A, B et D en font partie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Appliquer la formule du quotient.**
+Sur $]-1\,;\,+\infty[$, $F=\dfrac{u}{v}$ avec $u(x)=x-1$, $u'(x)=1$, $v(x)=x+1$, $v'(x)=1$. Donc $F'(x)=\dfrac{(x+1)-(x-1)}{(x+1)^2}$.
+**Étape 2 — Simplifier le numérateur.**
+$(x+1)-(x-1)=x+1-x+1=2$, donc $F'(x)=\dfrac{2}{(x+1)^2}$.
+**Étape 3 — Contrôler par une autre écriture.**
+On a $F(x)=1-\dfrac{2}{x+1}$, donc $F'(x)=0-2\times\left(-\dfrac{1}{(x+1)^2}\right)=\dfrac{2}{(x+1)^2}$. Pour $x=0$, $F'(0)=2$.
+
+> **Conclusion.** On obtient $F'(x)=\boxed{\dfrac{2}{(x+1)^2}}$, soit [code]2/(x+1)^2[/code].`,
+    r`**Étape 1 — Calculer $F'(x)$.**
+Sur $\mathbb{R}$, $F=uv$ avec $u(x)=x^2+1$, $u'(x)=2x$, $v(x)=e^x$, $v'(x)=e^x$. Donc $F'(x)=2xe^x+(x^2+1)e^x=(x^2+2x+1)e^x$.
+**Étape 2 — Reconnaître un carré.**
+$x^2+2x+1=(x+1)^2$, donc $F'(x)=(x+1)^2e^x$. La fonction $F$ est une primitive de $x\mapsto (x+1)^2e^x$, proposition B.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A est $F$ elle-même ; la proposition C vaut $2xe^x$, qui n'est que le premier terme du produit ; la proposition D développerait $(x^2-2x+1)e^x\ne F'(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x\mapsto (x+1)^2e^x$ ».`,
+    r`**Étape 1 — Dériver le produit.**
+Sur $]0\,;\,+\infty[$, $F=uv$ avec $u(x)=x^2$, $u'(x)=2x$, $v(x)=\ln x$, $v'(x)=\dfrac{1}{x}$. Donc $F'(x)=2x\ln x+x^2\times\dfrac{1}{x}=2x\ln x+x$.
+**Étape 2 — Évaluer en $x=e$.**
+Comme $\ln e=1$, $F'(e)=2e\ln e+e=2e+e=3e\approx3\times2{,}718\,282=8{,}154\,845$.
+**Étape 3 — Arrondir et contrôler.**
+L'arrondi à $10^{-3}$ près est $8{,}155$. On vérifie que $F'(1)=0+1=1$, ce qui correspond à $2\times1\times0+1$.
+
+> **Conclusion.** On obtient $F'(e)=3e\approx\boxed{8.155}$.`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+Pour A : $\left((x^2-1)e^x\right)'=2x\,e^x+(x^2-1)e^x=(x^2+2x-1)e^x$ : A est vraie. Pour C : $\left(\dfrac{2}{x+1}\right)'=-\dfrac{2}{(x+1)^2}$ : C est vraie.
+**Étape 2 — Vérifier la proposition B.**
+$\left(x\ln x-x\right)'=\ln x+1-1=\ln x$, et non $\ln x+1$ : B est fausse.
+**Étape 3 — Vérifier la proposition D.**
+Si $F'(x)=2f(x)$ sur $I$, alors $\left(\dfrac12F\right)'=\dfrac12F'=f$ sur $I$ : la fonction $\dfrac12F$ est bien une primitive de $f$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Dériver la racine carrée composée.**
+Sur $\left]-\dfrac13\,;\,+\infty\right[$, $u(x)=3x+1>0$ et $u'(x)=3$. Avec $F=2\sqrt u$, $F'(x)=2\times\dfrac{u'(x)}{2\sqrt{u(x)}}=\dfrac{3}{\sqrt{3x+1}}$. C'est la proposition A.
+**Étape 2 — Écarter les distracteurs.**
+La proposition B multiplie par $2$ en trop ; la proposition C divise par $3$ en trop (elle oublie $u'$) ; la proposition D divise par $2$ en trop. Seule A donne $F'(x)=f(x)$.
+**Étape 3 — Contrôler en un point.**
+En $x=1$, $F(1)=2\sqrt4=4$ et $F'(1)=\dfrac{3}{\sqrt4}=\dfrac32$. Le taux d'accroissement confirme cette valeur.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\dfrac{3}{\sqrt{3x+1}}$ ».`,
+    r`**Étape 1 — Appliquer la formule du quotient.**
+Sur $\mathbb{R}$, $F=\dfrac{u}{v}$ avec $u(x)=x$, $u'(x)=1$, $v(x)=x^2+1$, $v'(x)=2x$. Donc $F'(x)=\dfrac{(x^2+1)-x\times2x}{(x^2+1)^2}=\dfrac{1-x^2}{(x^2+1)^2}$.
+**Étape 2 — Évaluer en $x=2$.**
+$F'(2)=\dfrac{1-4}{(4+1)^2}=\dfrac{-3}{25}=-0{,}12$.
+**Étape 3 — Contrôler.**
+La valeur exacte est $-0{,}12$, ce qui est déjà décimal. On remarque que $F'(1)=0$ et $F'(0)=1$, ce qui est cohérent avec le signe de $1-x^2$.
+
+> **Conclusion.** On obtient $F'(2)=-\dfrac{3}{25}=\boxed{-0.12}$.`,
+    r`**Étape 1 — Dériver le premier terme.**
+Sur $]0\,;\,+\infty[$, $\left(x^2\ln x\right)'=2x\ln x+x^2\times\dfrac{1}{x}=2x\ln x+x$.
+**Étape 2 — Dériver le second terme et soustraire.**
+$\left(\dfrac{x^2}{2}\right)'=x$. Donc $F'(x)=2x\ln x+x-x=2x\ln x$.
+**Étape 3 — Contrôler.**
+La fonction $F$ est donc une primitive de $f(x)=2x\ln x$ sur $]0\,;\,+\infty[$. En $x=1$, $F'(1)=2\times1\times\ln 1=0$, ce qui est cohérent avec le calcul direct $2\ln 1+1-1=0$.
+
+> **Conclusion.** On obtient $F'(x)=\boxed{2x\ln x}$, soit [code]2x*ln(x)[/code].`,
+    r`**Étape 1 — Vérifier les propositions A, B et C.**
+Pour A : $\left(xe^x\right)'=e^x+xe^x=(x+1)e^x$ : A est vraie. Pour B, on a vu que $\left(x^2\ln x-\dfrac{x^2}{2}\right)'=2x\ln x+x-x=2x\ln x$ : B est vraie. Pour C : $\left(x\ln x-x\right)'=\ln x+1-1=\ln x$ : C est vraie.
+**Étape 2 — Vérifier la proposition D.**
+$\left(\dfrac{x}{x^2+1}\right)'=\dfrac{(x^2+1)-2x^2}{(x^2+1)^2}=\dfrac{1-x^2}{(x^2+1)^2}\ne\dfrac{1}{(x^2+1)^2}$ : D est fausse.
+**Étape 3 — Interpréter.**
+Dériver $F$ permet bien de décider si $F$ est une primitive de la fonction proposée : il faut une égalité $F'=f$ sur tout l'intervalle considéré.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Appliquer la formule du quotient.**
+Sur $\mathbb{R}$, $F=\dfrac{u}{v}$ avec $u(x)=x$, $u'(x)=1$, $v(x)=x^2+1$, $v'(x)=2x$. Donc $F'(x)=\dfrac{(x^2+1)-x\times2x}{(x^2+1)^2}=\dfrac{1-x^2}{(x^2+1)^2}$. C'est la proposition C.
+**Étape 2 — Écarter les distracteurs.**
+La proposition A est l'opposé du numérateur ; la proposition B oublie le terme $-2x^2$ du numérateur ; la proposition D a le bon numérateur mais oublie le carré au dénominateur. Seule C convient.
+**Étape 3 — Contrôler en $x=0$.**
+$F'(0)=\dfrac{1-0}{1}=1$, ce que donne aussi la proposition C. En $x=1$, $F'(1)=0$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{1-x^2}{(x^2+1)^2}$ ».`,
+    r`**Étape 1 — Dériver le produit.**
+Sur $\mathbb{R}$, $F=uv$ avec $u(x)=x^2-3x+3$, $u'(x)=2x-3$, $v(x)=e^x$, $v'(x)=e^x$. Donc $F'(x)=(2x-3)e^x+(x^2-3x+3)e^x=(x^2-x)e^x=x(x-1)e^x$.
+**Étape 2 — Évaluer en $x=2$.**
+$F'(2)=2\times(2-1)e^2=2e^2\approx2\times7{,}389\,056=14{,}778\,112$.
+**Étape 3 — Arrondir et contrôler.**
+L'arrondi à $10^{-3}$ près est $14{,}778$. On vérifie que $F'(1)=1\times0\times e=0$ et que $F'(0)=0$, ce qui est cohérent avec la forme factorisée $x(x-1)e^x$.
+
+> **Conclusion.** On obtient $F'(2)=2e^2\approx\boxed{14.778}$.`,
+    r`**Étape 1 — Appliquer la formule du quotient.**
+Sur $]0\,;\,+\infty[$, $F=\dfrac{u}{v}$ avec $u(x)=\ln x$, $u'(x)=\dfrac{1}{x}$, $v(x)=x$, $v'(x)=1$. Donc $F'(x)=\dfrac{\frac{1}{x}\times x-\ln x\times1}{x^2}=\dfrac{1-\ln x}{x^2}$.
+**Étape 2 — Évaluer en $x=1$.**
+$\ln 1=0$, donc $F'(1)=\dfrac{1-0}{1^2}=1$.
+**Étape 3 — Contrôler.**
+On a aussi $F'(e)=\dfrac{1-1}{e^2}=0$ : la fonction $F$ atteint un extremum en $x=e$, ce qui est cohérent avec le signe de $1-\ln x$. En $x=1$, $F(1)=0$ et $F'(1)=1$.
+
+> **Conclusion.** On obtient $F'(1)=\boxed{1}$, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Appliquer la formule du quotient.**
+Sur $\mathbb{R}$, $F=\dfrac{u}{v}$ avec $u(x)=e^x$, $u'(x)=e^x$, $v(x)=x^2+1$, $v'(x)=2x$. Donc $F'(x)=\dfrac{e^x(x^2+1)-e^x\times2x}{(x^2+1)^2}=\dfrac{e^x(x^2-2x+1)}{(x^2+1)^2}$.
+**Étape 2 — Reconnaître le carré.**
+$x^2-2x+1=(x-1)^2$, donc $F'(x)=\dfrac{e^x(x-1)^2}{(x^2+1)^2}$. C'est la proposition D.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A utilise $(x+1)^2$, signe faux pour le double produit ; la proposition B garde $x^2-1$ en oubliant le terme $-2x$ ; la proposition C oublie le numérateur $x^2+1-2x$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\dfrac{e^x(x-1)^2}{(x^2+1)^2}$ ».`,
+    r`**Étape 1 — Dériver les deux premiers termes.**
+Sur $]0\,;\,+\infty[$, $\left(x(\ln x)^2\right)'=1\times(\ln x)^2+x\times2\ln x\times\dfrac{1}{x}=(\ln x)^2+2\ln x$. De plus, $\left(-2x\ln x\right)'=-2\left(\ln x+1\right)=-2\ln x-2$.
+**Étape 2 — Dériver le dernier terme et simplifier.**
+La dérivée de $2x$ vaut $2$, donc $F'(x)=(\ln x)^2+2\ln x-2\ln x-2+2=(\ln x)^2$.
+**Étape 3 — Contrôler.**
+Les termes $2\ln x$ s'annulent et les constantes aussi : $F$ est donc une primitive de $x\mapsto(\ln x)^2$ sur $]0\,;\,+\infty[$. En $x=1$, $F'(1)=0$.
+
+> **Conclusion.** On obtient $F'(x)=\boxed{(\ln x)^2}$, soit [code]ln(x)^2[/code].`,
+  ],
+  "tle-primitives-methodes-s1": [
+    r`**Étape 1 — Primitiver chaque terme.**
+Sur $]-1\,;\,+\infty[$, $u(x)=2x+1$ donne $u'(x)=2$, donc une primitive de $(2x+1)^3$ est $\dfrac{(2x+1)^4}{8}$. Comme $x+1>0$, une primitive de $\dfrac{1}{x+1}$ est $\ln(x+1)$.
+**Étape 2 — Additionner par linéarité.**
+Une primitive de la somme est $F(x)=\dfrac{(2x+1)^4}{8}+\ln(x+1)$, ce qui correspond à la proposition A.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac18\times4(2x+1)^3\times2+\dfrac{1}{x+1}=(2x+1)^3+\dfrac{1}{x+1}=f(x)$. La proposition B divise par $4$ au lieu de $8$ ; C dérive $\dfrac{1}{x+1}$ au lieu de le primitiver ; D multiplie par $8$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\mapsto \dfrac{(2x+1)^4}{8}+\ln(x+1)$ ».`,
+    r`**Étape 1 — Primitiver l'exponentielle.**
+On pose $u(x)=3x+1$, donc $u'(x)=3$ et $e^{3x+1}=\dfrac13u'(x)e^{u(x)}$. Les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac13e^{3x+1}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac13e^1+k=\dfrac{e}{3}+k$. La condition donne $k=-\dfrac{e}{3}$. Ainsi $F(x)=\dfrac{e^{3x+1}-e}{3}$.
+**Étape 3 — Calculer $F(1)$ et arrondir.**
+$F(1)=\dfrac{e^4-e}{3}\approx\dfrac{54{,}598\,150-2{,}718\,282}{3}=\dfrac{51{,}879\,868}{3}\approx17{,}293\,289$. L'arrondi à $10^{-3}$ près est $17{,}293$. On vérifie que $F'(x)=e^{3x+1}=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F(1)=\dfrac{e^4-e}{3}\approx\boxed{17.293}$.`,
+    r`**Étape 1 — Primitiver $\sin(2x)$.**
+On pose $u(x)=2x$, donc $u'(x)=2$ et $\sin(2x)=\dfrac12u'(x)\sin(u(x))$. Une primitive de $u'\sin u$ est $-\cos u$, donc les primitives de $f$ sont $F_k(x)=-\dfrac12\cos(2x)+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-\dfrac12\cos 0+k=-\dfrac12+k$. La condition donne $k=\dfrac12$. Ainsi $F(x)=\dfrac12-\dfrac12\cos(2x)$.
+**Étape 3 — Calculer $F\left(\dfrac{\pi}{2}\right)$.**
+$F\left(\dfrac{\pi}{2}\right)=\dfrac12-\dfrac12\cos\pi=\dfrac12-\dfrac12\times(-1)=\dfrac12+\dfrac12=1$. On vérifie que $F'(x)=\sin(2x)=f(x)$ et $F(0)=0$.
+
+> **Conclusion.** On obtient $F\left(\dfrac{\pi}{2}\right)=\boxed{1}$, donc la réponse est « 1 ».`,
+    r`**Étape 1 — Identifier la forme adaptée.**
+$f(x)=e^{3x+1}$ est de la forme $e^{u(x)}$ avec $u(x)=3x+1$, donc $u'(x)=3$. On écrit $f(x)=\dfrac13\,u'(x)e^{u(x)}$.
+**Étape 2 — Primitiver.**
+Une primitive de $u'e^u$ est $e^u$, donc une primitive de $f$ sur $\mathbb{R}$ est $F(x)=\dfrac13e^{3x+1}$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac13\times3e^{3x+1}=e^{3x+1}=f(x)$. Les primitives de $f$ sur $\mathbb{R}$ sont $x\mapsto\dfrac13e^{3x+1}+k$, $k\in\mathbb{R}$ ; l'énoncé demande une primitive sans constante.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac13e^{3x+1}}$, soit [code]exp(3x+1)/3[/code].`,
+    r`**Étape 1 — Primitiver chaque terme.**
+On pose $u(x)=4x$, donc $u'(x)=4$. Une primitive de $\sin(4x)$ est $-\dfrac14\cos(4x)$, car $-\dfrac14\times4\cos(4x)$ a pour dérivée $\sin(4x)$. Une primitive de $2\cos(4x)$ est $2\times\dfrac14\sin(4x)=\dfrac12\sin(4x)$.
+**Étape 2 — Additionner et reconnaître la proposition.**
+$F(x)=-\dfrac14\cos(4x)+\dfrac12\sin(4x)$ est une primitive de $f$ : c'est la proposition B.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=-\dfrac14\times4\times(-\sin(4x))+\dfrac12\times4\cos(4x)=\sin(4x)+2\cos(4x)=f(x)$. La proposition A a un signe faux sur le cosinus ; C oublie de diviser par $4$ ; D a un signe faux sur le sinus.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x\mapsto -\dfrac14\cos(4x)+\dfrac12\sin(4x)$ ».`,
+    r`**Étape 1 — Simplifier $f(x)$.**
+Pour $x>0$, $f(x)=\dfrac{x^2-1}{x^2}=1-\dfrac{1}{x^2}$. Une primitive de $1$ est $x$ et une primitive de $-\dfrac{1}{x^2}$ est $\dfrac{1}{x}$, car $\left(\dfrac1x\right)'=-\dfrac{1}{x^2}$. Les primitives de $f$ sont $F_k(x)=x+\dfrac{1}{x}+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=1+1+k=2+k$. La condition donne $k=-2$. Ainsi $F(x)=x+\dfrac{1}{x}-2$.
+**Étape 3 — Calculer $F(2)$.**
+$F(2)=2+\dfrac12-2=\dfrac12=0{,}5$. On vérifie que $F'(x)=1-\dfrac{1}{x^2}=f(x)$ et que $F(1)=1+1-2=0$.
+
+> **Conclusion.** On obtient $F(2)=\dfrac12=\boxed{0.5}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\left(\dfrac13e^{3x+1}\right)'=\dfrac13\times3e^{3x+1}=e^{3x+1}$ : A est vraie. Pour B : $\left(\dfrac{(2x+1)^4}{8}\right)'=\dfrac18\times4(2x+1)^3\times2=(2x+1)^3$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(\dfrac14\cos(4x)\right)'=\dfrac14\times4\times(-\sin(4x))=-\sin(4x)\ne\sin(4x)$ : C est fausse. La primitive correcte est $-\dfrac14\cos(4x)$.
+**Étape 3 — Vérifier la proposition D.**
+$\left((x-1)e^x\right)'=e^x+(x-1)e^x=xe^x$ : D est vraie. On retrouve qu'une primitive de $xe^x$ s'obtient par intégration par parties.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Primitiver le premier terme.**
+Sur $]-1\,;\,+\infty[$, on pose $u(x)=2x+1$, donc $u'(x)=2$ et $(2x+1)^3=\dfrac12u'u^3$. Une primitive est $\dfrac12\times\dfrac{(2x+1)^4}{4}=\dfrac{(2x+1)^4}{8}$.
+**Étape 2 — Primitiver le second terme.**
+Comme $x+1>0$ sur $]-1\,;\,+\infty[$, $\dfrac{1}{x+1}$ a pour primitive $\ln(x+1)$.
+**Étape 3 — Additionner et contrôler.**
+$F(x)=\dfrac{(2x+1)^4}{8}+\ln(x+1)$ est une primitive de $f$. En effet $F'(x)=\dfrac18\times4(2x+1)^3\times2+\dfrac{1}{x+1}=(2x+1)^3+\dfrac{1}{x+1}=f(x)$. Les primitives sont $x\mapsto F(x)+k$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{(2x+1)^4}{8}+\ln(x+1)}$, soit [code](2x+1)^4/8+ln(x+1)[/code].`,
+    r`**Étape 1 — Primitiver $e^{-2x+1}$.**
+On pose $u(x)=-2x+1$, donc $u'(x)=-2$, soit $e^{-2x+1}=-\dfrac12u'(x)e^{u(x)}$. Une primitive de $u'e^u$ est $e^u$, donc une primitive de $f$ est $x\mapsto-\dfrac12e^{-2x+1}$. C'est la proposition D.
+**Étape 2 — Écarter les distracteurs.**
+La proposition A a pour dérivée $-4e^{-2x+1}$ ; B a pour dérivée $-e^{2x+1}$ ; C a pour dérivée $4e^{-2x+1}$. Aucune ne convient.
+**Étape 3 — Contrôler la proposition D.**
+$\left(-\dfrac12e^{-2x+1}\right)'=-\dfrac12\times(-2)e^{-2x+1}=e^{-2x+1}=f(x)$. Le facteur $\dfrac12$ compense le $u'(x)=-2$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x\mapsto -\dfrac12 e^{-2x+1}$ ».`,
+    r`**Étape 1 — Trouver les primitives de $f$.**
+On pose $u(x)=-2x+1$, donc $u'(x)=-2$ et $e^{-2x+1}=-\dfrac12u'(x)e^{u(x)}$. Les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=-\dfrac12e^{-2x+1}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-\dfrac12e^1+k=-\dfrac{e}{2}+k$. La condition donne $k=\dfrac{e}{2}$. Ainsi $F(x)=\dfrac{e-e^{-2x+1}}{2}$.
+**Étape 3 — Calculer $F(1)$ et arrondir.**
+$F(1)=\dfrac{e-e^{-1}}{2}\approx\dfrac{2{,}718\,282-0{,}367\,879}{2}=\dfrac{2{,}350\,402}{2}=1{,}175\,201$. L'arrondi à $10^{-4}$ près est $1{,}175\,2$. On vérifie que $F'(x)=e^{-2x+1}=f(x)$ et $F(0)=0$.
+
+> **Conclusion.** On obtient $F(1)=\dfrac{e-e^{-1}}{2}\approx\boxed{1.1752}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\left(-\dfrac12\cos^2x\right)'=-\dfrac12\times2\cos x\times(-\sin x)=\sin x\cos x$ : A est vraie. Pour B : $\left(-x\cos x+\sin x\right)'=-\cos x+x\sin x+\cos x=x\sin x$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+La fonction $x\mapsto e^{x^2}$ n'est pas de la forme $v'(u)\,u'$ avec $u(x)=x^2$, car il manque le facteur $u'(x)=2x$ ; elle n'admet pas de primitive exprimable avec les fonctions usuelles. C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\left(\dfrac{x^2}{2}\ln x\right)'=x\ln x+\dfrac{x^2}{2}\times\dfrac1x=x\ln x+\dfrac{x}{2}\ne x\ln x$ : D est fausse. La primitive correcte est $\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Simplifier la fraction.**
+Sur $]0\,;\,+\infty[$, $f(x)=\dfrac{x^2-1}{x^2}=\dfrac{x^2}{x^2}-\dfrac{1}{x^2}=1-\dfrac{1}{x^2}$.
+**Étape 2 — Primitiver terme à terme.**
+Une primitive de $1$ est $x$ et une primitive de $-\dfrac{1}{x^2}$ est $+\dfrac{1}{x}$, donc $F(x)=x+\dfrac{1}{x}$ convient. C'est la proposition A.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=1-\dfrac{1}{x^2}=f(x)$. La proposition B donne $1+\dfrac{1}{x^2}$ ; la proposition C utilise $u=x^2$ avec $u'=2x$ et donnerait $\dfrac{2x}{x^4}=\dfrac{2}{x^3}\ne f(x)$ ; la proposition D donne $1+\dfrac{1}{x^2}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $f(x)=1-\dfrac{1}{x^2}$, d'où $F(x)=x+\dfrac{1}{x}$ ».`,
+    r`**Étape 1 — Intégrer par parties.**
+Sur $\mathbb{R}$, on pose $u(x)=x$, $u'(x)=1$, $v'(x)=\sin x$, $v(x)=-\cos x$. L'intégration par parties donne $F(x)=u(x)v(x)-(\text{une primitive de } u'v)$. Comme $u'v=-\cos x$, une primitive de $-\cos x$ est $-\sin x$, donc $F(x)=-x\cos x-(-\sin x)+k=-x\cos x+\sin x+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-0\times\cos 0+\sin 0+k=k$. La condition $F(0)=0$ donne $k=0$. Ainsi $F(x)=-x\cos x+\sin x$.
+**Étape 3 — Calculer $F(\pi)$ et arrondir.**
+$F(\pi)=-\pi\times\cos\pi+\sin\pi=-\pi\times(-1)+0=\pi\approx3{,}141\,593$. L'arrondi à $10^{-3}$ près est $3{,}142$. On vérifie que $F'(x)=-\cos x+x\sin x+\cos x=x\sin x=f(x)$.
+
+> **Conclusion.** On obtient $F(\pi)=\pi\approx\boxed{3.142}$.`,
+    r`**Étape 1 — Primitiver chaque terme.**
+Avec $u(x)=4x$ et $u'(x)=4$, une primitive de $\sin(4x)$ est $-\dfrac14\cos(4x)$ et une primitive de $2\cos(4x)$ est $\dfrac12\sin(4x)$. Les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=-\dfrac14\cos(4x)+\dfrac12\sin(4x)+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-\dfrac14\cos 0+\dfrac12\sin 0+k=-\dfrac14+k$. La condition donne $k=\dfrac14$. Ainsi $F(x)=-\dfrac14\cos(4x)+\dfrac12\sin(4x)+\dfrac14$.
+**Étape 3 — Contrôler.**
+$F'(x)=-\dfrac14\times4\times(-\sin(4x))+\dfrac12\times4\cos(4x)=\sin(4x)+2\cos(4x)=f(x)$ et $F(0)=-\dfrac14+0+\dfrac14=0$. Pour $x=\dfrac{\pi}{8}$, $4x=\dfrac{\pi}{2}$, donc $F\left(\dfrac{\pi}{8}\right)=0+\dfrac12+\dfrac14=\dfrac34$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{-\dfrac14\cos(4x)+\dfrac12\sin(4x)+\dfrac14}$, soit [code]-cos(4x)/4+sin(4x)/2+1/4[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\left(-\dfrac12e^{-2x+1}\right)'=-\dfrac12\times(-2)e^{-2x+1}=e^{-2x+1}$ : A est vraie. Pour B : $\left(-\dfrac14\cos(4x)+\dfrac12\sin(4x)\right)'=\sin(4x)+2\cos(4x)$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}\right)'=x\ln x+\dfrac{x}{2}-\dfrac{x}{2}=x\ln x$ : C est vraie. C'est la primitive de $x\ln x$ obtenue par intégration par parties.
+**Étape 3 — Vérifier la proposition D.**
+La fonction $x\mapsto e^{x^2}$ n'est pas de la forme $v'(u)\,u'$ avec $u(x)=x^2$, car le facteur $u'(x)=2x$ manque ; elle n'a pas de primitive exprimable avec les fonctions usuelles. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Primitiver la forme composée.**
+Sur $]0\,;\,+\infty[$, on pose $u(x)=\ln x$, donc $u'(x)=\dfrac1x$. Ainsi $f(x)=\dfrac{\ln x}{x}=u'(x)u(x)$. Une primitive de $u'u$ est $\dfrac{u^2}{2}$, donc les primitives de $f$ sont $F_k(x)=\dfrac{(\ln x)^2}{2}+k$.
+**Étape 2 — Utiliser $F(1)=1$.**
+$F_k(1)=\dfrac{(\ln 1)^2}{2}+k=k$. La condition $F(1)=1$ donne $k=1$. Ainsi $F(x)=\dfrac{(\ln x)^2}{2}+1$, proposition D.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac12\times2\ln x\times\dfrac1x=\dfrac{\ln x}{x}=f(x)$ et $F(1)=1$. La proposition A vérifie $F(1)=0$ ; B a pour dérivée $-\dfrac{2\ln x}{x}$ ; C a pour dérivée $\dfrac{(\ln x)^2}{x}+\dfrac1x$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $F(x)=\dfrac{(\ln x)^2}{2}+1$ ».`,
+    r`**Étape 1 — Intégrer par parties.**
+Sur $\mathbb{R}$, on pose $u(x)=x$, $u'(x)=1$, $v'(x)=e^x$, $v(x)=e^x$. Alors $F_k(x)=xe^x-e^x+k=(x-1)e^x+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=(0-1)e^0+k=-1+k$. La condition $-1+k=0$ donne $k=1$. Ainsi $F(x)=(x-1)e^x+1$.
+**Étape 3 — Calculer $F(2)$ et arrondir.**
+$F(2)=(2-1)e^2+1=e^2+1\approx7{,}389\,056+1=8{,}389\,056$. L'arrondi à $10^{-3}$ près est $8{,}389$. On vérifie que $F'(x)=e^x+(x-1)e^x=xe^x=f(x)$ et $F(0)=-1+1=0$.
+
+> **Conclusion.** On obtient $F(2)=e^2+1\approx\boxed{8.389}$.`,
+    r`**Étape 1 — Primitiver $\sin x\cos x$.**
+On pose $u(x)=\cos x$, donc $u'(x)=-\sin x$ et $\sin x\cos x=-u'(x)u(x)$. Une primitive est $-\dfrac{u^2}{2}=-\dfrac{\cos^2 x}{2}$, donc les primitives de $f$ sont $F_k(x)=-\dfrac{\cos^2 x}{2}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-\dfrac{1}{2}+k$. La condition donne $k=\dfrac12$. Ainsi $F(x)=\dfrac12-\dfrac{\cos^2 x}{2}=\dfrac{\sin^2 x}{2}$.
+**Étape 3 — Calculer $F\left(\dfrac{\pi}{3}\right)$.**
+$\sin\dfrac{\pi}{3}=\dfrac{\sqrt3}{2}$, donc $F\left(\dfrac{\pi}{3}\right)=\dfrac12\times\dfrac34=\dfrac38$. On vérifie que $F'(x)=\sin x\cos x=f(x)$ et $F(0)=0$.
+
+> **Conclusion.** On obtient $F\left(\dfrac{\pi}{3}\right)=\boxed{\dfrac38}$, donc la réponse est « 3/8 ».`,
+    r`**Étape 1 — Reconnaître que la forme du tableau ne suffit pas.**
+La fonction $x\mapsto xe^x$ est un produit d'un polynôme et d'une exponentielle : elle n'est pas de la forme $v'(u)\,u'$. On cherche une primitive de la forme $(ax+b)e^x$.
+**Étape 2 — Dériver les propositions.**
+$\left((x-1)e^x\right)'=e^x+(x-1)e^x=xe^x$ : la proposition C convient. $\left((x+1)e^x\right)'=(x+2)e^x$ ; $\left(xe^x\right)'=(x+1)e^x$ ; $\left(\dfrac{x^2}{2}e^x\right)'=\left(x+\dfrac{x^2}{2}\right)e^x$.
+**Étape 3 — Conclure.**
+La primitive de $xe^x$ sur $\mathbb{R}$ est $(x-1)e^x+k$. La proposition C est la seule qui donne $xe^x$ en dérivant.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x\mapsto (x-1)e^x$ ».`,
+    r`**Étape 1 — Intégrer par parties.**
+Sur $\mathbb{R}$, on pose $u(x)=x$, $u'(x)=1$, $v'(x)=\sin x$, $v(x)=-\cos x$. L'intégration par parties donne $F_k(x)=u(x)v(x)-(\text{une primitive de } u'v)$. Or $u'v=-\cos x$ a pour primitive $-\sin x$, donc $F_k(x)=-x\cos x-(-\sin x)+k=-x\cos x+\sin x+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=0+0+k=k$. La condition $F(0)=0$ donne $k=0$. Ainsi $F(x)=-x\cos x+\sin x$.
+**Étape 3 — Contrôler.**
+$F'(x)=-\cos x+x\sin x+\cos x=x\sin x=f(x)$. Pour $x=\dfrac{\pi}{2}$, $F\left(\dfrac{\pi}{2}\right)=0+1=1$ ; pour $x=\pi$, $F(\pi)=\pi$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{-x\cos x+\sin x}$, soit [code]-x*cos(x)+sin(x)[/code].`,
+  ],
+  "tle-primitives-methodes-s2": [
+    r`**Étape 1 — Écrire toutes les primitives.**
+Sur $\mathbb{R}$, une primitive de $2x+1$ est $x^2+x$, donc les primitives de $f$ sont $F_k(x)=x^2+x+k$, $k\in\mathbb{R}$.
+**Étape 2 — Utiliser $F(0)=3$.**
+$F_k(0)=0+0+k=k$. La condition $F(0)=3$ donne $k=3$. Ainsi $F(x)=x^2+x+3$, ce qui correspond à la proposition B.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=2x+1=f(x)$ et $F(0)=3$. La proposition A donne $F(0)=0$ ; C donne $F(0)=-3$ ; D a pour dérivée $4x+1\ne f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $F(x)=x^2+x+3$ ».`,
+    r`**Étape 1 — Écrire toutes les primitives.**
+On pose $u(x)=2x$, donc $u'(x)=2$ et $e^{2x}=\dfrac12u'(x)e^{u(x)}$. Les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12e^{2x}+k$.
+**Étape 2 — Utiliser $F(0)=3$.**
+$F_k(0)=\dfrac12e^0+k=\dfrac12+k$. La condition $\dfrac12+k=3$ donne $k=\dfrac52$. Ainsi $F(x)=\dfrac12e^{2x}+\dfrac52$.
+**Étape 3 — Calculer $F(1)$ et arrondir.**
+$F(1)=\dfrac12e^2+\dfrac52\approx3{,}694\,528+2{,}5=6{,}194\,528$. L'arrondi à $10^{-3}$ près est $6{,}195$. On vérifie que $F'(x)=e^{2x}=f(x)$ et que $F(0)=\dfrac12+\dfrac52=3$.
+
+> **Conclusion.** On obtient $F(1)=\dfrac{e^2+5}{2}\approx\boxed{6.195}$.`,
+    r`**Étape 1 — Écrire toutes les primitives.**
+Une primitive de $\sin x$ sur $\mathbb{R}$ est $-\cos x$, donc les primitives de $f$ sont $F_k(x)=-\cos x+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=-\cos 0+k=-1+k$. La condition $F(0)=0$ donne $k=1$. Ainsi $F(x)=1-\cos x$.
+**Étape 3 — Calculer $F(\pi)$.**
+$F(\pi)=1-\cos\pi=1-(-1)=2$. On vérifie que $F'(x)=\sin x=f(x)$ et que $F(0)=1-1=0$.
+
+> **Conclusion.** On obtient $F(\pi)=\boxed{2}$, donc la réponse est « 2 ».`,
+    r`**Étape 1 — Écrire toutes les primitives.**
+Sur $]0\,;\,+\infty[$, une primitive de $\dfrac{1}{x}$ est $\ln x$, donc les primitives de $f$ sont $F_k(x)=\ln x+k$.
+**Étape 2 — Utiliser $F(e)=2$.**
+$F_k(e)=\ln e+k=1+k$. La condition $1+k=2$ donne $k=1$. Ainsi $F(x)=\ln x+1$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac{1}{x}=f(x)$ et $F(e)=\ln e+1=2$. Pour $x=1$, $F(1)=\ln 1+1=1$, ce qui est cohérent avec $F(1)=F(e)-1$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\ln x+1}$, soit [code]ln(x)+1[/code].`,
+    r`**Étape 1 — Trouver toutes les primitives.**
+On pose $u(x)=x^2+1$, donc $u'(x)=2x$ et $f(x)=x(x^2+1)^2=\dfrac12u'(x)u(x)^2$. Avec $v'(X)=X^2$, une primitive de $f$ est $\dfrac12\times\dfrac{(x^2+1)^3}{3}=\dfrac{(x^2+1)^3}{6}$. Les primitives sont $F_k(x)=\dfrac{(x^2+1)^3}{6}+k$.
+**Étape 2 — Utiliser $F(1)=1$.**
+$F_k(1)=\dfrac{2^3}{6}+k=\dfrac{8}{6}+k=\dfrac43+k$. La condition $\dfrac43+k=1$ donne $k=-\dfrac13$. Ainsi $F(x)=\dfrac{(x^2+1)^3}{6}-\dfrac13$, proposition A.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac16\times3(x^2+1)^2\times2x=x(x^2+1)^2=f(x)$ et $F(1)=\dfrac43-\dfrac13=1$. B donne $F(1)=\dfrac43$ ; C donne $F(1)=\dfrac53$ ; D a pour dérivée $3x(x^2+1)^2=3f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $F(x)=\dfrac{(x^2+1)^3}{6}-\dfrac13$ ».`,
+    r`**Étape 1 — Écrire toutes les primitives.**
+Sur $]0\,;\,+\infty[$, une primitive de $\dfrac{2}{x}$ est $2\ln x$, donc les primitives de $f$ sont $F_k(x)=2\ln x+k$.
+**Étape 2 — Utiliser $F(1)=1$.**
+$F_k(1)=2\ln 1+k=k$. La condition $F(1)=1$ donne $k=1$. Ainsi $F(x)=2\ln x+1$.
+**Étape 3 — Calculer $F(e)$.**
+$F(e)=2\ln e+1=2\times1+1=3$. On vérifie que $F'(x)=\dfrac{2}{x}=f(x)$ et que $F(1)=1$.
+
+> **Conclusion.** On obtient $F(e)=\boxed{3}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $F'(x)=2x+1$ et $F(0)=3$ : A est vraie. Pour B : $F'(x)=\dfrac1x$ et $F(e)=\ln e+1=2$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+La fonction $F(x)=\dfrac12e^{2x}+3$ est bien une primitive de $e^{2x}$, mais $F(0)=\dfrac12+3=\dfrac72\ne3$ : la condition initiale n'est pas vérifiée. C est fausse ; la constante correcte est $\dfrac52$.
+**Étape 3 — Vérifier la proposition D.**
+$F(x)=1-\cos x$ donne $F'(x)=\sin x$ et $F(0)=1-1=0$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Écrire toutes les primitives.**
+On pose $u(x)=2x$, donc $u'(x)=2$ et $e^{2x}=\dfrac12u'(x)e^{u(x)}$. Les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12e^{2x}+k$.
+**Étape 2 — Utiliser $F(0)=3$.**
+$F_k(0)=\dfrac12+k$. La condition $\dfrac12+k=3$ donne $k=\dfrac52$. Ainsi $F(x)=\dfrac12e^{2x}+\dfrac52$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac12\times2e^{2x}=e^{2x}=f(x)$ et $F(0)=\dfrac12+\dfrac52=3$. Pour $x=\dfrac12$, $F\left(\dfrac12\right)=\dfrac{e}{2}+\dfrac52$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac12e^{2x}+\dfrac52}$, soit [code]exp(2x)/2+5/2[/code].`,
+    r`**Étape 1 — Trouver toutes les primitives.**
+On pose $u(x)=3x$, donc $u'(x)=3$ et $\cos(3x)=\dfrac13u'(x)\cos(u(x))$. Une primitive de $u'\cos u$ est $\sin u$, donc les primitives de $f$ sont $F_k(x)=\dfrac13\sin(3x)+k$.
+**Étape 2 — Utiliser $F\left(\dfrac{\pi}{6}\right)=1$.**
+Pour $x=\dfrac{\pi}{6}$, $3x=\dfrac{\pi}{2}$ et $\sin\dfrac{\pi}{2}=1$. Donc $F_k\left(\dfrac{\pi}{6}\right)=\dfrac13+k$. La condition $\dfrac13+k=1$ donne $k=\dfrac23$. Ainsi $F(x)=\dfrac13\sin(3x)+\dfrac23$, proposition A.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac13\times3\cos(3x)=\cos(3x)=f(x)$ et $F\left(\dfrac{\pi}{6}\right)=\dfrac13+\dfrac23=1$. B donne $F\left(\dfrac{\pi}{6}\right)=-\dfrac13$ ; C a pour dérivée $3\cos(3x)$ ; D a pour dérivée $\sin(3x)$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $F(x)=\dfrac13\sin(3x)+\dfrac23$ ».`,
+    r`**Étape 1 — Trouver toutes les primitives.**
+On pose $u(x)=2x+1$, donc $u'(x)=2$ et $(2x+1)^3=\dfrac12u'(x)u(x)^3$. Une primitive est $\dfrac12\times\dfrac{(2x+1)^4}{4}=\dfrac{(2x+1)^4}{8}$. Les primitives de $f$ sont $F_k(x)=\dfrac{(2x+1)^4}{8}+k$.
+**Étape 2 — Utiliser $F(0)=1$.**
+$F_k(0)=\dfrac{1^4}{8}+k=\dfrac18+k$. La condition $\dfrac18+k=1$ donne $k=\dfrac78$. Ainsi $F(x)=\dfrac{(2x+1)^4}{8}+\dfrac78$.
+**Étape 3 — Calculer $F(1)$ et contrôler.**
+$F(1)=\dfrac{3^4}{8}+\dfrac78=\dfrac{81+7}{8}=\dfrac{88}{8}=11$. On vérifie que $F'(x)=\dfrac18\times4(2x+1)^3\times2=(2x+1)^3=f(x)$ et que $F(0)=\dfrac18+\dfrac78=1$.
+
+> **Conclusion.** On obtient $F(1)=\boxed{11}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\left(\dfrac13\sin(3x)+\dfrac23\right)'=\cos(3x)$ et la valeur en $\dfrac{\pi}{6}$ vaut $\dfrac13+\dfrac23=1$ : A est vraie. Pour B, on a vu que la primitive de $x(x^2+1)^2$ vérifiant $F(1)=1$ est $\dfrac{(x^2+1)^3}{6}-\dfrac13$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+La fonction $\dfrac{(2x+1)^4}{8}+1$ est une primitive de $f$, mais sa valeur en $0$ est $\dfrac98\ne1$ : C est fausse. La constante correcte est $\dfrac78$.
+**Étape 3 — Vérifier la proposition D.**
+$\left(2\ln x+1\right)'=\dfrac2x$ sur $]0\,;\,+\infty[$ et $2\ln 1+1=1$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Écrire toutes les primitives.**
+Sur $]0\,;\,+\infty[$, une primitive de $\dfrac{1}{x}$ est $\ln x$, donc les primitives de $f$ sont $F_k(x)=\ln x+k$.
+**Étape 2 — Utiliser $F(1)=0$.**
+$F_k(1)=\ln 1+k=k$. La condition $F(1)=0$ donne $k=0$. Ainsi $F(x)=\ln x$, proposition B.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac{1}{x}=f(x)$ et $F(1)=0$. La proposition A vérifie $F(1)=1\ne0$ ; les propositions C et D ont pour dérivée $\dfrac{2}{x^3}$ et non $\dfrac1x$ : ce sont des dérivées de puissances, pas des primitives de $\dfrac1x$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $F(x)=\ln x$ ».`,
+    r`**Étape 1 — Identifier $u$ et $u'$.**
+On pose $u(x)=x^2$, donc $u'(x)=2x$, soit $x=\dfrac{u'(x)}{2}$. Ainsi $f(x)=xe^{x^2}=\dfrac12u'(x)e^{u(x)}$. Les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12e^{x^2}+k$.
+**Étape 2 — Utiliser $F(0)=0$.**
+$F_k(0)=\dfrac12e^0+k=\dfrac12+k$. La condition $\dfrac12+k=0$ donne $k=-\dfrac12$. Ainsi $F(x)=\dfrac{e^{x^2}-1}{2}$.
+**Étape 3 — Calculer $F\left(\sqrt{\ln 5}\right)$.**
+Pour $x=\sqrt{\ln 5}$, $x^2=\ln 5$ et $e^{x^2}=e^{\ln 5}=5$, donc $F(x)=\dfrac{5-1}{2}=2$. On vérifie que $F'(x)=xe^{x^2}=f(x)$ et que $F(0)=0$.
+
+> **Conclusion.** On obtient $F\left(\sqrt{\ln 5}\right)=\boxed{2}$.`,
+    r`**Étape 1 — Écrire toutes les primitives.**
+Sur $]0\,;\,+\infty[$, une primitive de $\dfrac{2}{x}$ est $2\ln x$, donc les primitives de $f$ sont $F_k(x)=2\ln x+k$.
+**Étape 2 — Utiliser $F\left(\sqrt{e}\right)=3$.**
+On a $\ln\sqrt{e}=\dfrac12\ln e=\dfrac12$, donc $F_k\left(\sqrt{e}\right)=2\times\dfrac12+k=1+k$. La condition $1+k=3$ donne $k=2$. Ainsi $F(x)=2\ln x+2$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac{2}{x}=f(x)$ et $F\left(\sqrt{e}\right)=2\times\dfrac12+2=3$. Pour $x=e$, $F(e)=2+2=4$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{2\ln x+2}$, soit [code]2ln(x)+2[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour A : $\left(\dfrac12e^{2x}+\dfrac52\right)'=e^{2x}$ et $F(0)=\dfrac12+\dfrac52=3$ : A est vraie. Pour B : $\left(\dfrac12e^{x^2}-\dfrac12\right)'=xe^{x^2}$ et $F(0)=\dfrac12-\dfrac12=0$ : B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+$\left(\ln x\right)'=\dfrac1x$ sur $]0\,;\,+\infty[$ et $\ln 1=0$ : C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+$\left(\cos x-1\right)'=-\sin x$, qui est l'opposé de $\sin x$ : la fonction proposée n'est même pas une primitive de $\sin x$. D est fausse ; la primitive correcte qui s'annule en $0$ est $1-\cos x$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Trouver toutes les primitives.**
+On pose $u(x)=2x+1$, donc $u'(x)=2$ et $(2x+1)^3=\dfrac12u'(x)u(x)^3$. Les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac{(2x+1)^4}{8}+k$.
+**Étape 2 — Utiliser $F(0)=1$.**
+$F_k(0)=\dfrac18+k$. La condition $\dfrac18+k=1$ donne $k=\dfrac78$. Ainsi $F(x)=\dfrac{(2x+1)^4}{8}+\dfrac78$, proposition D.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=\dfrac18\times4(2x+1)^3\times2=(2x+1)^3=f(x)$ et $F(0)=\dfrac18+\dfrac78=1$. La proposition A vérifie $F(0)=\dfrac98$ ; B vérifie $F(0)=\dfrac14$ ; C a pour dérivée $2(2x+1)^3\ne f(x)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $F(x)=\dfrac{(2x+1)^4}{8}+\dfrac{7}{8}$ ».`,
+    r`**Étape 1 — Trouver toutes les primitives.**
+Sur $]0\,;\,+\infty[$, on pose $u(x)=\ln x$, donc $u'(x)=\dfrac1x$ et $f(x)=\dfrac{\ln x}{x}=u'(x)u(x)$. Une primitive est $\dfrac{(\ln x)^2}{2}$, donc les primitives de $f$ sont $F_k(x)=\dfrac{(\ln x)^2}{2}+k$.
+**Étape 2 — Utiliser $F(e)=2$.**
+$F_k(e)=\dfrac{(\ln e)^2}{2}+k=\dfrac12+k$. La condition $\dfrac12+k=2$ donne $k=\dfrac32$. Ainsi $F(x)=\dfrac{(\ln x)^2}{2}+\dfrac32$.
+**Étape 3 — Calculer $F(e^2)$.**
+$\ln(e^2)=2$, donc $F(e^2)=\dfrac{2^2}{2}+\dfrac32=2+\dfrac32=\dfrac72=3{,}5$. On vérifie que $F'(x)=\dfrac{\ln x}{x}=f(x)$ et que $F(e)=2$.
+
+> **Conclusion.** On obtient $F(e^2)=\dfrac72=\boxed{3.5}$.`,
+    r`**Étape 1 — Écrire toutes les primitives.**
+On pose $u(x)=2x$, donc $u'(x)=2$ et $\cos(2x)=\dfrac12u'(x)\cos(u(x))$. Les primitives de $f$ sur $\mathbb{R}$ sont $F_k(x)=\dfrac12\sin(2x)+k$.
+**Étape 2 — Utiliser $F\left(\dfrac{\pi}{4}\right)=0$.**
+Pour $x=\dfrac{\pi}{4}$, $2x=\dfrac{\pi}{2}$ et $\sin\dfrac{\pi}{2}=1$, donc $F_k\left(\dfrac{\pi}{4}\right)=\dfrac12+k$. La condition $\dfrac12+k=0$ donne $k=-\dfrac12$. Ainsi $F(x)=\dfrac12\sin(2x)-\dfrac12$.
+**Étape 3 — Calculer $F(0)$.**
+$F(0)=\dfrac12\sin 0-\dfrac12=-\dfrac12$. On vérifie que $F'(x)=\dfrac12\times2\cos(2x)=\cos(2x)=f(x)$ et que $F\left(\dfrac{\pi}{4}\right)=\dfrac12-\dfrac12=0$.
+
+> **Conclusion.** On obtient $F(0)=\boxed{-\dfrac12}$, donc la réponse est « -1/2 ».`,
+    r`**Étape 1 — Trouver toutes les primitives.**
+Sur $\mathbb{R}$, on a vu que les primitives de $f(x)=xe^x$ sont $F_k(x)=(x-1)e^x+k$ (intégration par parties).
+**Étape 2 — Utiliser $F(0)=2$.**
+$F_k(0)=(0-1)e^0+k=-1+k$. La condition $-1+k=2$ donne $k=3$. Ainsi $F(x)=(x-1)e^x+3$, proposition C.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+$F'(x)=e^x+(x-1)e^x=xe^x=f(x)$ et $F(0)=-1+3=2$. La proposition A vérifie $F(0)=-1$ ; B a pour dérivée $(x+2)e^x\ne f(x)$ ; D vérifie $F(0)=-2$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $F(x)=(x-1)e^x+3$ ».`,
+    r`**Étape 1 — Trouver toutes les primitives.**
+Sur $]0\,;\,+\infty[$, on pose $u(x)=\ln x$, donc $u'(x)=\dfrac1x$ et $f(x)=\dfrac{(\ln x)^2}{x}=u'(x)u(x)^2$. Une primitive est $\dfrac{(\ln x)^3}{3}$, donc les primitives de $f$ sont $F_k(x)=\dfrac{(\ln x)^3}{3}+k$.
+**Étape 2 — Utiliser $F(e)=0$.**
+$F_k(e)=\dfrac{(\ln e)^3}{3}+k=\dfrac13+k$. La condition $\dfrac13+k=0$ donne $k=-\dfrac13$. Ainsi $F(x)=\dfrac{(\ln x)^3}{3}-\dfrac13$.
+**Étape 3 — Contrôler.**
+$F'(x)=\dfrac13\times3(\ln x)^2\times\dfrac1x=\dfrac{(\ln x)^2}{x}=f(x)$ et $F(e)=\dfrac13-\dfrac13=0$. Pour $x=e^2$, $F(e^2)=\dfrac83-\dfrac13=\dfrac73$.
+
+> **Conclusion.** On obtient $F(x)=\boxed{\dfrac{(\ln x)^3}{3}-\dfrac13}$, soit [code](ln(x))^3/3-1/3[/code].`,
   ],
   "tle-integration-p11-s0": [
     r`**Étape 1 — Utiliser la primitive de $x^n$.**
