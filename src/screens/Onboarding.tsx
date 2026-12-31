@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { AnimatePresence } from "motion/react";
 import { ArrowRight, BookOpenText, CircleAlert, RefreshCw, ShieldCheck, Timer } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useApp } from "../state/AppContext";
+import { useActions } from "../state/AppContext";
 import { LogoMark, Wordmark } from "../components/Logo";
 import { Button } from "../components/ui";
 import { allExercises, exams, levels } from "../data";
@@ -16,7 +16,7 @@ const FEATURES = [
 ];
 
 export function Onboarding() {
-  const { createProfile } = useApp();
+  const { createProfile } = useActions();
 
   return (
     <div className="flex h-full min-h-0 w-full bg-paper">

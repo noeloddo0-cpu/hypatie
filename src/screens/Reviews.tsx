@@ -15,7 +15,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useApp } from "../state/AppContext";
+import { useActions, useAppData, useNav } from "../state/AppContext";
 import { exerciseChapter, exerciseMap } from "../data";
 import { dayKey, dayStreak, dueReviews, formatShortDate, reviewQueue, upcomingReviews } from "../lib/stats";
 import type { ReviewItem } from "../lib/api";
@@ -26,7 +26,9 @@ import { cn } from "../lib/utils";
 const STEP_DAYS = [3, 7, 14, 30, 60];
 
 export function Reviews() {
-  const { reviews, attempts, openRunner, navigate } = useApp();
+  const { reviews, attempts } = useAppData();
+  const { openRunner } = useActions();
+  const { navigate } = useNav();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
   const now = useMemo(() => new Date(), []);

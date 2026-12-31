@@ -22,7 +22,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useApp } from "../state/AppContext";
+import { useActions, useAppData, useAppStatus, useSessions, useSettings } from "../state/AppContext";
 import type { Attempt, BackupPayload, ExamSession, ReviewItem } from "../lib/api";
 import { formatShortDate } from "../lib/stats";
 import { Screen, ScreenHeader } from "../components/layout";
@@ -196,21 +196,11 @@ function parseBackup(text: string): { payload: BackupPayload; summary: string } 
 // ---------------------------------------------------------------------------
 
 export function Settings() {
-  const {
-    profile,
-    settings,
-    attempts,
-    sessions,
-    reviews,
-    reducedMotion,
-    theme,
-    resolvedTheme,
-    setSetting,
-    resetProgress,
-    resetAll,
-    importBackup,
-    notify,
-  } = useApp();
+  const { profile } = useAppStatus();
+  const { attempts, reviews } = useAppData();
+  const { sessions } = useSessions();
+  const { settings, reducedMotion, theme, resolvedTheme } = useSettings();
+  const { setSetting, resetProgress, resetAll, importBackup, notify } = useActions();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
 

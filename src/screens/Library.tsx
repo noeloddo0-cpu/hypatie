@@ -13,7 +13,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useApp } from "../state/AppContext";
+import { useActions } from "../state/AppContext";
 import { openExternal } from "../lib/api";
 import { levels } from "../data";
 import type { LevelId } from "../data/types";
@@ -66,7 +66,7 @@ function isKindFilter(value: string): value is KindFilter {
 }
 
 export function Library() {
-  const { notify } = useApp();
+  const { notify } = useActions();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
   const [kind, setKind] = useState<KindFilter>("all");

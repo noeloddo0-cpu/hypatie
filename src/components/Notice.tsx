@@ -1,11 +1,11 @@
 import { AnimatePresence, motion } from "motion/react";
 import { CircleAlert, CircleCheck, Info } from "lucide-react";
-import { useApp } from "../state/AppContext";
+import { useNotice } from "../state/AppContext";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 
 /** Message transitoire en bas à droite (rôle status pour les lecteurs d'écran). */
 export function NoticeHost() {
-  const { notice } = useApp();
+  const { notice } = useNotice();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
 

@@ -12,7 +12,7 @@ import {
   SkipForward,
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useApp, type RunnerRequest } from "../state/AppContext";
+import { useActions, useRunner, type RunnerRequest } from "../state/AppContext";
 import { exerciseMap, levelMap } from "../data";
 import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL } from "../data/types";
 import { gradeAnswer } from "../lib/api";
@@ -36,7 +36,8 @@ interface RecordEntry {
  * pour que le contenu reste affiché pendant l'AnimationPresence de fermeture.
  */
 export function ExerciseRunner() {
-  const { runner, closeRunner } = useApp();
+  const { runner } = useRunner();
+  const { closeRunner } = useActions();
   const lastRef = useRef<RunnerRequest | null>(null);
   if (runner) lastRef.current = runner;
   const request = runner ?? lastRef.current;
@@ -53,7 +54,7 @@ function RunnerSession({
   open: boolean;
   onClose: () => void;
 }) {
-  const { recordAttempt, notify } = useApp();
+  const { recordAttempt, notify } = useActions();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
 

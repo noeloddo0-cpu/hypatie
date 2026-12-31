@@ -1,6 +1,5 @@
 import { forwardRef, type CSSProperties, type ReactNode } from "react";
 import { motion, type HTMLMotionProps } from "motion/react";
-import * as ProgressPrimitive from "@animate-ui/react/primitives/radix-ui/progress";
 import { scale, spring, useShouldReduceMotion, useTempoTransition } from "@animate-ui/react/utils/motion";
 import { cn } from "../lib/utils";
 
@@ -209,18 +208,23 @@ export function ProgressBar({
   const safeMax = max > 0 ? max : 100;
   const clamped = Math.min(safeMax, Math.max(0, value));
   const percent = (clamped / safeMax) * 100;
+  // Barre native (rôle ARIA identique à Radix Progress, sans contexte ni effets
+  // par instance) : les listes du cahier en affichent plus d'une centaine.
   return (
-    <ProgressPrimitive.Root
-      value={clamped}
-      max={safeMax}
+    <div
+      role="progressbar"
       aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={safeMax}
+      aria-valuenow={clamped}
+      data-state={clamped >= safeMax ? "complete" : "loading"}
       className={cn("progress-track", className)}
     >
-      <ProgressPrimitive.Indicator
+      <div
         className={cn("progress-fill", indicatorClassName)}
         style={{ ...style, transform: `translateX(-${100 - percent}%)` }}
       />
-    </ProgressPrimitive.Root>
+    </div>
   );
 }
 

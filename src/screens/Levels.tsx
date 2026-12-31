@@ -12,7 +12,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useApp } from "../state/AppContext";
+import { useAppData, useNav, useSessions } from "../state/AppContext";
 import { examPartCount, examQuestionCount, examsForLevel, levelMap, levels, totalPoints } from "../data";
 import type { Theme } from "../data/types";
 import { chapterStats, examSessionsFor, levelStats } from "../lib/stats";
@@ -33,7 +33,8 @@ const THEME_TONE: Record<Theme, BadgeTone> = {
 // ---------------------------------------------------------------------------
 
 export function Levels() {
-  const { progress, navigate } = useApp();
+  const { progress } = useAppData();
+  const { navigate } = useNav();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
 
@@ -161,7 +162,9 @@ export function Levels() {
 // ---------------------------------------------------------------------------
 
 export function LevelDetail({ levelId }: { levelId: string }) {
-  const { progress, navigate, sessions } = useApp();
+  const { progress } = useAppData();
+  const { navigate } = useNav();
+  const { sessions } = useSessions();
   const level = levelMap[levelId];
 
   const stats = useMemo(() => (level ? levelStats(level, progress) : null), [level, progress]);

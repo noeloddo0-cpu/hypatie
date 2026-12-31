@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from "react";
+import { memo, useMemo, type ReactNode } from "react";
 import katex from "katex";
 import { cn } from "../lib/utils";
 
@@ -11,6 +11,9 @@ import { cn } from "../lib/utils";
  * - listes `- `, listes numérotées `1. `, citations `> `, paragraphes.
  */
 
+// Cache borné du HTML KaTeX : au-delà de la limite, on retire la plus ancienne
+// entrée au lieu de tout vider (sinon revenir sur un chapitre recalculait tout).
+const KATEX_CACHE_MAX = 8000;
 const katexCache = new Map<string, string>();
 
 function renderMath(expr: string, displayMode: boolean): string {
@@ -29,7 +32,10 @@ function renderMath(expr: string, displayMode: boolean): string {
   } catch {
     html = `<code class="katex-error">${escapeHtml(expr.trim())}</code>`;
   }
-  if (katexCache.size > 4000) katexCache.clear();
+  if (katexCache.size >= KATEX_CACHE_MAX) {
+    const oldest = katexCache.keys().next().value;
+    if (oldest !== undefined) katexCache.delete(oldest);
+  }
   katexCache.set(key, html);
   return html;
 }
@@ -325,72 +331,97 @@ function splitParts(raw: string): Part[] {
   return parts;
 }
 
+function buildMathText(text: string): ReactNode[] {
+  const out: ReactNode[] = [];
+  splitParts(text).forEach((part, partIndex) => {
+    if (part.kind === "math") {
+      out.push(
+        <div
+          key={`part-${partIndex}`}
+          className="math-display"
+          dangerouslySetInnerHTML={{ __html: renderMath(part.value, true) }}
+        />,
+      );
+      return;
+    }
+    if (part.kind === "code") {
+      out.push(
+        <pre key={`part-${partIndex}`} className="code-block">
+          <code>{part.value}</code>
+        </pre>,
+      );
+      return;
+    }
+    const blocks = parseBlocks(part.value);
+    blocks.forEach((block, blockIndex) => {
+      const key = `part-${partIndex}-blk-${blockIndex}`;
+      if (block.kind === "p") {
+        out.push(<p key={key}>{renderInline(block.text, key, true)}</p>);
+      } else if (block.kind === "ul") {
+        out.push(
+          <ul key={key}>
+            {block.items.map((item, itemIndex) => (
+              <li key={`${key}-${itemIndex}`}>{renderInline(item, `${key}-${itemIndex}`, true)}</li>
+            ))}
+          </ul>,
+        );
+      } else if (block.kind === "ol") {
+        out.push(
+          <ol key={key} start={block.start > 1 ? block.start : undefined}>
+            {block.items.map((item, itemIndex) => (
+              <li key={`${key}-${itemIndex}`}>{renderInline(item, `${key}-${itemIndex}`, true)}</li>
+            ))}
+          </ol>,
+        );
+      } else {
+        out.push(
+          <blockquote key={key}>{renderInline(block.text, key, true)}</blockquote>,
+        );
+      }
+    });
+  });
+  return out;
+}
+
+// Cache borné des arbres de rendu : les éléments React sont immuables, donc
+// réutilisables tels quels. Revenir sur un cours ou rouvrir un énoncé réutilise
+// le rendu complet (KaTeX compris) sans re-analyser ni reconstruire les nœuds.
+const MATH_TEXT_CACHE_MAX = 400;
+const mathTextCache = new Map<string, ReactNode[]>();
+const INLINE_CACHE_MAX = 2500;
+const inlineCache = new Map<string, ReactNode[]>();
+
+function boundedSet<V>(map: Map<string, V>, max: number, key: string, value: V): V {
+  if (map.size >= max && !map.has(key)) {
+    const oldest = map.keys().next().value;
+    if (oldest !== undefined) map.delete(oldest);
+  }
+  map.set(key, value);
+  return value;
+}
+
 export interface MathTextProps {
   text: string;
   className?: string;
   compact?: boolean;
 }
 
-export function MathText({ text, className, compact }: MathTextProps) {
-  const parts = useMemo(() => splitParts(text), [text]);
-
+export const MathText = memo(function MathText({ text, className, compact }: MathTextProps) {
   const rendered = useMemo(() => {
-    const out: ReactNode[] = [];
-    parts.forEach((part, partIndex) => {
-      if (part.kind === "math") {
-        out.push(
-          <div
-            key={`part-${partIndex}`}
-            className="math-display"
-            dangerouslySetInnerHTML={{ __html: renderMath(part.value, true) }}
-          />,
-        );
-        return;
-      }
-      if (part.kind === "code") {
-        out.push(
-          <pre key={`part-${partIndex}`} className="code-block">
-            <code>{part.value}</code>
-          </pre>,
-        );
-        return;
-      }
-      const blocks = parseBlocks(part.value);
-      blocks.forEach((block, blockIndex) => {
-        const key = `part-${partIndex}-blk-${blockIndex}`;
-        if (block.kind === "p") {
-          out.push(<p key={key}>{renderInline(block.text, key, true)}</p>);
-        } else if (block.kind === "ul") {
-          out.push(
-            <ul key={key}>
-              {block.items.map((item, itemIndex) => (
-                <li key={`${key}-${itemIndex}`}>{renderInline(item, `${key}-${itemIndex}`, true)}</li>
-              ))}
-            </ul>,
-          );
-        } else if (block.kind === "ol") {
-          out.push(
-            <ol key={key} start={block.start > 1 ? block.start : undefined}>
-              {block.items.map((item, itemIndex) => (
-                <li key={`${key}-${itemIndex}`}>{renderInline(item, `${key}-${itemIndex}`, true)}</li>
-              ))}
-            </ol>,
-          );
-        } else {
-          out.push(
-            <blockquote key={key}>{renderInline(block.text, key, true)}</blockquote>,
-          );
-        }
-      });
-    });
-    return out;
-  }, [parts]);
+    const cached = mathTextCache.get(text);
+    if (cached) return cached;
+    return boundedSet(mathTextCache, MATH_TEXT_CACHE_MAX, text, buildMathText(text));
+  }, [text]);
 
   return <div className={cn("math-prose", compact && "compact", className)}>{rendered}</div>;
-}
+});
 
 /** Version en ligne seule (titres, libellés, options de QCM). */
-export function InlineMath({ text, className }: { text: string; className?: string }) {
-  const nodes = useMemo(() => renderInline(text, "inline", false), [text]);
+export const InlineMath = memo(function InlineMath({ text, className }: { text: string; className?: string }) {
+  const nodes = useMemo(() => {
+    const cached = inlineCache.get(text);
+    if (cached) return cached;
+    return boundedSet(inlineCache, INLINE_CACHE_MAX, text, renderInline(text, "inline", false));
+  }, [text]);
   return <span className={className}>{nodes}</span>;
-}
+});

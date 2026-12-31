@@ -318,24 +318,22 @@ export function peekExplorerIndex(): ExplorerExercise[] | null {
 }
 
 /**
- * Construit (une seule fois) l'index de tous les exercices : parcours des
- * chapitres puis cahier (partie → sous-partie → exercice). L'ordre de l'index
- * est l'ordre du programme, conservé par le filtrage.
+ * Énumère l'index de tous les exercices : parcours des chapitres puis cahier
+ * (partie → sous-partie → exercice). L'ordre est l'ordre du programme, conservé
+ * par le filtrage. Un générateur permet de construire l'index par tranches.
  */
-export function getExplorerIndex(): ExplorerExercise[] {
-  if (cachedIndex) return cachedIndex;
-  const out: ExplorerExercise[] = [];
+function* explorerEntries(): Generator<ExplorerExercise> {
   let order = 0;
 
   for (const level of levels) {
+    const levelKey = normalizeSearch(`${level.name} ${level.shortName}`);
     for (const chapter of level.chapters) {
       const chapterKey = normalizeSearch(chapter.title);
       const themeKey = normalizeSearch(chapter.theme);
-      const levelKey = normalizeSearch(`${level.name} ${level.shortName}`);
 
       for (let i = 0; i < chapter.exercises.length; i++) {
         const ex = chapter.exercises[i];
-        out.push({
+        yield {
           id: ex.id,
           title: ex.title,
           chapterId: chapter.id,
@@ -354,7 +352,7 @@ export function getExplorerIndex(): ExplorerExercise[] {
           subpartKey: "",
           metaKey: `${levelKey} ${normalizeSearch(`${EXERCISE_TYPE_LABEL[ex.type]} ${ex.source ?? ""} parcours`)}`.trim(),
           bodyKey: normalizeSearch(`${ex.prompt} ${ex.skills?.join(" ") ?? ""}`),
-        });
+        };
       }
 
       const cahierChapter = cahierChapterMap[chapter.id];
@@ -364,7 +362,7 @@ export function getExplorerIndex(): ExplorerExercise[] {
         for (const subpart of part.subparts) {
           const subpartKey = `${normalizeSearch(subpart.title)} ${partKey}`.trim();
           for (const ex of subpart.exercises) {
-            out.push({
+            yield {
               id: ex.id,
               title: ex.title,
               chapterId: chapter.id,
@@ -385,15 +383,87 @@ export function getExplorerIndex(): ExplorerExercise[] {
               subpartKey,
               metaKey: `${levelKey} ${normalizeSearch(`${EXERCISE_TYPE_LABEL[ex.type]} cahier`)}`.trim(),
               bodyKey: normalizeSearch(ex.prompt),
-            });
+            };
           }
         }
       }
     }
   }
+}
 
-  cachedIndex = out;
-  return out;
+interface IndexBuild {
+  out: ExplorerExercise[];
+  iter: Generator<ExplorerExercise>;
+  subscribers: Set<(index: ExplorerExercise[]) => void>;
+}
+
+let indexBuild: IndexBuild | null = null;
+let tickChannel: MessageChannel | null = null;
+let pendingTick: (() => void) | null = null;
+
+/** Reporte un travail à la prochaine macrotâche sans le délai de 4 ms de setTimeout. */
+function nextTick(fn: () => void): void {
+  if (typeof MessageChannel === "undefined") {
+    setTimeout(fn, 0);
+    return;
+  }
+  if (!tickChannel) {
+    tickChannel = new MessageChannel();
+    tickChannel.port1.onmessage = () => {
+      const callback = pendingTick;
+      pendingTick = null;
+      callback?.();
+    };
+  }
+  pendingTick = fn;
+  tickChannel.port2.postMessage(null);
+}
+
+function runIndexSlice(build: IndexBuild): void {
+  const started = performance.now();
+  // Tranches courtes (≈ 6 ms) : l'index de 42 500 exercices se construit en
+  // quelques dizaines de millisecondes cumulées, sans jamais bloquer une frame.
+  const budget = 6;
+  let sinceCheck = 0;
+  for (;;) {
+    const next = build.iter.next();
+    if (next.done) {
+      cachedIndex = build.out;
+      if (indexBuild === build) indexBuild = null;
+      const subscribers = [...build.subscribers];
+      build.subscribers.clear();
+      for (const notify of subscribers) notify(build.out);
+      return;
+    }
+    build.out.push(next.value);
+    sinceCheck += 1;
+    if (sinceCheck >= 32) {
+      sinceCheck = 0;
+      if (performance.now() - started >= budget) break;
+    }
+  }
+  nextTick(() => runIndexSlice(build));
+}
+
+/**
+ * Construit l'index par tranches et prévient `onReady` une fois terminé.
+ * Plusieurs écrans peuvent s'abonner : la construction n'a lieu qu'une fois.
+ */
+export function subscribeExplorerIndex(onReady: (index: ExplorerExercise[]) => void): () => void {
+  if (cachedIndex) {
+    onReady(cachedIndex);
+    return () => {};
+  }
+  if (!indexBuild) {
+    indexBuild = { out: [], iter: explorerEntries(), subscribers: new Set() };
+    const build = indexBuild;
+    nextTick(() => runIndexSlice(build));
+  }
+  const build = indexBuild;
+  build.subscribers.add(onReady);
+  return () => {
+    build.subscribers.delete(onReady);
+  };
 }
 
 /** Découpe la requête en mots normalisés (accents et ponctuation ignorés). */
@@ -417,19 +487,33 @@ function matchRank(ex: ExplorerExercise, terms: string[]): number {
   let inMeta = true;
   let inBody = true;
   for (const term of terms) {
-    const t = ex.titleKey.includes(term);
-    const c = ex.chapterKey.includes(term);
-    const th = ex.themeKey.includes(term);
-    const s = ex.subpartKey.includes(term);
-    const m = ex.metaKey.includes(term);
-    const b = ex.bodyKey.includes(term);
-    if (!(t || c || th || s || m || b)) return -1;
-    if (!t) inTitle = false;
-    if (!c) inChapter = false;
-    if (!th) inTheme = false;
-    if (!s) inSubpart = false;
-    if (!m) inMeta = false;
-    if (!b) inBody = false;
+    let any = false;
+    // Un champ déjà disqualifié par un mot précédent n'est plus interrogé.
+    if (inTitle) {
+      if (ex.titleKey.includes(term)) any = true;
+      else inTitle = false;
+    }
+    if (inChapter) {
+      if (ex.chapterKey.includes(term)) any = true;
+      else inChapter = false;
+    }
+    if (inTheme) {
+      if (ex.themeKey.includes(term)) any = true;
+      else inTheme = false;
+    }
+    if (inSubpart) {
+      if (ex.subpartKey.includes(term)) any = true;
+      else inSubpart = false;
+    }
+    if (inMeta) {
+      if (ex.metaKey.includes(term)) any = true;
+      else inMeta = false;
+    }
+    if (inBody) {
+      if (ex.bodyKey.includes(term)) any = true;
+      else inBody = false;
+    }
+    if (!any) return -1;
   }
   if (inTitle) return 0;
   if (inChapter) return 1;
@@ -440,13 +524,12 @@ function matchRank(ex: ExplorerExercise, terms: string[]): number {
   return 6;
 }
 
+/** Filtres hors thème (le thème est compté puis appliqué séparément par `exploreExplorer`). */
 function passesFilters(
   ex: ExplorerExercise,
   filters: ExplorerFilters,
   progress: ReadonlyMap<string, ExerciseProgress>,
-  skipTheme: boolean,
 ): boolean {
-  if (!skipTheme && filters.theme !== "all" && ex.theme !== filters.theme) return false;
   if (filters.level !== "all" && ex.levelId !== filters.level) return false;
   if (filters.chapterId !== "all" && ex.chapterId !== filters.chapterId) return false;
   if (filters.difficulty !== "all" && ex.difficulty !== filters.difficulty) return false;
@@ -461,56 +544,54 @@ function passesFilters(
   return true;
 }
 
-/**
- * Filtre l'index selon la requête, le thème, le niveau, le chapitre, la
- * difficulté, le type, la source et le statut de progression. Pour une requête,
- * les exercices sont classés par pertinence (titre, chapitre, thème,
- * sous-partie, niveau/type/source, énoncé) ; à pertinence égale, l'ordre du
- * programme est conservé.
- */
-export function filterExplorer(
-  index: ExplorerExercise[],
-  filters: ExplorerFilters,
-  progress: ReadonlyMap<string, ExerciseProgress>,
-): ExplorerExercise[] {
-  const terms = queryTerms(filters.query);
-  if (terms.length === 0) {
-    const out: ExplorerExercise[] = [];
-    for (const ex of index) {
-      if (passesFilters(ex, filters, progress, false)) out.push(ex);
-    }
-    return out;
-  }
-  const buckets: ExplorerExercise[][] = Array.from({ length: RANKS }, () => []);
-  for (const ex of index) {
-    if (!passesFilters(ex, filters, progress, false)) continue;
-    const rank = matchRank(ex, terms);
-    if (rank >= 0) buckets[rank].push(ex);
-  }
-  return ([] as ExplorerExercise[]).concat(...buckets);
+export interface ExplorerSearch {
+  results: ExplorerExercise[];
+  themeCounts: Record<Theme, number>;
 }
 
-/** Nombre d'exercices par thème pour les filtres courants, thème ignoré (pour les compteurs des cartes). */
-export function countExplorerByTheme(
+function emptyThemeCounts(): Record<Theme, number> {
+  return { Algèbre: 0, Analyse: 0, Géométrie: 0, Probabilités: 0, Algorithmique: 0, Transversal: 0 };
+}
+
+/**
+ * Filtre l'index (requête, thème, niveau, chapitre, difficulté, type, source,
+ * statut) et compte les exercices par thème en un seul balayage : la
+ * pertinence n'est calculée qu'une fois. Pour une requête, les résultats sont
+ * classés par pertinence (titre, chapitre, thème, sous-partie,
+ * niveau/type/source, énoncé) ; à pertinence égale, l'ordre du programme est
+ * conservé. Le thème est ignoré pour les compteurs (cartes de thème).
+ */
+export function exploreExplorer(
   index: ExplorerExercise[],
   filters: ExplorerFilters,
   progress: ReadonlyMap<string, ExerciseProgress>,
-): Record<Theme, number> {
-  const counts: Record<Theme, number> = {
-    Algèbre: 0,
-    Analyse: 0,
-    Géométrie: 0,
-    Probabilités: 0,
-    Algorithmique: 0,
-    Transversal: 0,
-  };
+): ExplorerSearch {
   const terms = queryTerms(filters.query);
+  const withTerms = terms.length > 0;
+  const themeCounts = emptyThemeCounts();
+  const filterTheme = filters.theme !== "all";
+  const buckets: ExplorerExercise[][] | null = withTerms ? Array.from({ length: RANKS }, () => []) : null;
+  const flat: ExplorerExercise[] = [];
+
   for (const ex of index) {
-    if (!passesFilters(ex, filters, progress, true)) continue;
-    if (terms.length > 0 && matchRank(ex, terms) < 0) continue;
-    counts[ex.theme] += 1;
+    if (!passesFilters(ex, filters, progress)) continue;
+    let rank = 0;
+    if (withTerms) {
+      rank = matchRank(ex, terms);
+      if (rank < 0) continue;
+    }
+    themeCounts[ex.theme] += 1;
+    if (filterTheme && ex.theme !== filters.theme) continue;
+    if (buckets) buckets[rank].push(ex);
+    else flat.push(ex);
   }
-  return counts;
+
+  if (!buckets) return { results: flat, themeCounts };
+  const results: ExplorerExercise[] = [];
+  for (const bucket of buckets) {
+    for (const ex of bucket) results.push(ex);
+  }
+  return { results, themeCounts };
 }
 
 /** Tire `count` identifiants au hasard (sans remise) parmi les exercices fournis. */

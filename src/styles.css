@@ -508,6 +508,22 @@ html.dark {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
+
+  /* Sections longues (cours, listes) : le navigateur diffère leur mise en page
+     et leur peinture tant qu'elles sont hors écran ; la taille estimée évite
+     les sauts de la barre de défilement. */
+  .cv-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1400px;
+  }
+
+  /* Lignes de listes longues (exercices, résultats) : seules les lignes
+     proches de l'écran sont mises en page et peintes. La carte porte
+     elle-même l'ombre et la bordure (non rognées par la contenance). */
+  .cv-row {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 104px;
+  }
 }
 
 /* Respect du réglage système : on neutralise les défilements animés, pas les fondus Motion */

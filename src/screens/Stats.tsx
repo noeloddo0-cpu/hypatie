@@ -13,7 +13,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useApp } from "../state/AppContext";
+import { useAppData, useNav, useSessions } from "../state/AppContext";
 import { examMap, levelMap, levels } from "../data";
 import type { Theme } from "../data/types";
 import {
@@ -42,7 +42,9 @@ const THEME_COLOR: Record<Theme, string> = {
 };
 
 export function Stats() {
-  const { attempts, sessions, reviews, progress, navigate } = useApp();
+  const { attempts, reviews, progress } = useAppData();
+  const { sessions } = useSessions();
+  const { navigate } = useNav();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
   const now = useMemo(() => new Date(), []);

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import * as TabsPrimitive from "@animate-ui/react/primitives/radix-ui/tabs";
 import { ArrowRight, BookMarked, ClipboardList, Clock3, GraduationCap, PlayCircle, Target, Timer, Trophy } from "lucide-react";
-import { useApp } from "../state/AppContext";
+import { useNav, useSessions } from "../state/AppContext";
 import { examMap, examPartCount, examQuestionCount, exams, levels, totalExercises, totalPoints } from "../data";
 import type { ExamKind, LevelId } from "../data/types";
 import { examSessionsFor, formatMinutes, formatShortDate } from "../lib/stats";
@@ -36,7 +36,8 @@ const KIND_LABEL: Record<ExamKind, string> = {
 type Filter = "all" | LevelId;
 
 export function Exams() {
-  const { sessions, navigate } = useApp();
+  const { sessions } = useSessions();
+  const { navigate } = useNav();
   const [filter, setFilter] = useState<Filter>("all");
 
   const finished = useMemo(() => sessions.filter((s) => s.status === "finished" && examMap[s.examId]), [sessions]);

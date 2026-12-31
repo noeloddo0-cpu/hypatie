@@ -1,4 +1,4 @@
-import { useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
+import { memo, useCallback, useDeferredValue, useEffect, useMemo, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   BookOpen,
@@ -26,7 +26,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { scale, spring, useMotionTokens, useShouldReduceMotion, useTempoTransition } from "@animate-ui/react/utils/motion";
-import { useApp } from "../state/AppContext";
+import { useActions, useAppData, useNav } from "../state/AppContext";
 import { exerciseMap, levelMap, levels } from "../data";
 import {
   DIFFICULTY_LABEL,
@@ -39,13 +39,12 @@ import {
 import {
   EXPLORER_TOTAL,
   THEMES,
-  countExplorerByTheme,
   exercisePreview,
-  filterExplorer,
-  getExplorerIndex,
+  exploreExplorer,
   peekExplorerIndex,
   pickRandomIds,
   plainText,
+  subscribeExplorerIndex,
   type ExerciseSource,
   type ExplorerExercise,
   type ExplorerFilters,
@@ -181,16 +180,18 @@ function SelectField({
 // ---------------------------------------------------------------------------
 
 export function Explorer() {
-  const { progress, openRunner, navigate } = useApp();
+  const { progress } = useAppData();
+  const { openRunner } = useActions();
+  const { navigate } = useNav();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
 
-  // L'index (42 498 exercices) est construit une seule fois, après le premier rendu.
+  // L'index (42 498 exercices) est construit une seule fois, par petites
+  // tranches après le premier rendu pour ne jamais bloquer l'interface.
   const [index, setIndex] = useState<ExplorerExercise[] | null>(() => peekExplorerIndex());
   useEffect(() => {
     if (index) return;
-    const timer = window.setTimeout(() => setIndex(getExplorerIndex()), 40);
-    return () => window.clearTimeout(timer);
+    return subscribeExplorerIndex(setIndex);
   }, [index]);
 
   const [query, setQuery] = useState("");
@@ -248,14 +249,12 @@ export function Explorer() {
     [deferredQuery, theme, level, effectiveChapterId, difficulty, type, source, status],
   );
 
-  const results = useMemo(
-    () => (index ? filterExplorer(index, filters, progress) : []),
+  const search = useMemo(
+    () => (index ? exploreExplorer(index, filters, progress) : null),
     [index, filters, progress],
   );
-  const themeCounts = useMemo(
-    () => (index ? countExplorerByTheme(index, filters, progress) : null),
-    [index, filters, progress],
-  );
+  const results = search ? search.results : [];
+  const themeCounts = search ? search.themeCounts : null;
 
   useEffect(() => {
     setVisible(PAGE_SIZE);
@@ -313,34 +312,43 @@ export function Explorer() {
     return parts.length > 0 ? `Explorer · ${parts.join(" · ")}` : "Explorer · séance";
   })();
 
-  const startWithIds = (ids: string[], title: string, mode: "practice" | "review" = "practice") => {
-    const valid = ids.filter((id) => Boolean(exerciseMap[id]));
-    if (valid.length === 0) return;
-    openRunner({ title, exerciseIds: valid, mode });
-  };
+  const startWithIds = useCallback(
+    (ids: string[], title: string, mode: "practice" | "review" = "practice") => {
+      const valid = ids.filter((id) => Boolean(exerciseMap[id]));
+      if (valid.length === 0) return;
+      openRunner({ title, exerciseIds: valid, mode });
+    },
+    [openRunner],
+  );
 
   const launchRandom = (count: number) => {
     startWithIds(pickRandomIds(results, count), sessionTitle);
   };
 
-  const startOne = (item: ExplorerExercise) => {
-    const p = progress.get(item.id);
-    const needsReview = p?.last ? !p.mastered : false;
-    startWithIds([item.id], `Explorer · ${plainText(item.chapterTitle)}`, needsReview ? "review" : "practice");
-  };
+  const startOne = useCallback(
+    (item: ExplorerExercise) => {
+      const p = progress.get(item.id);
+      const needsReview = p?.last ? !p.mastered : false;
+      startWithIds([item.id], `Explorer · ${plainText(item.chapterTitle)}`, needsReview ? "review" : "practice");
+    },
+    [progress, startWithIds],
+  );
 
   const startSelection = () => {
     const count = selected.length;
     startWithIds(selected, `Ma séance · ${count} exercice${count > 1 ? "s" : ""}`);
   };
 
-  const toggleSelected = (id: string) => {
+  const toggleSelected = useCallback((id: string) => {
     updateSelection((previous) => (previous.includes(id) ? previous.filter((x) => x !== id) : [...previous, id]));
-  };
+  }, []);
 
-  const openChapter = (item: ExplorerExercise) => {
-    navigate({ name: "chapter", chapterId: item.chapterId, tab: item.source === "cahier" ? "cahier" : "exercices" });
-  };
+  const openChapter = useCallback(
+    (item: ExplorerExercise) => {
+      navigate({ name: "chapter", chapterId: item.chapterId, tab: item.source === "cahier" ? "cahier" : "exercices" });
+    },
+    [navigate],
+  );
 
   const enter = (i: number) =>
     reduce
@@ -683,9 +691,9 @@ export function Explorer() {
                     selected={selectedSet.has(item.id)}
                     mastered={mastered}
                     failed={failed}
-                    onToggle={() => toggleSelected(item.id)}
-                    onStart={() => startOne(item)}
-                    onOpenChapter={() => openChapter(item)}
+                    onToggle={toggleSelected}
+                    onStart={startOne}
+                    onOpenChapter={openChapter}
                   />
                 );
               })}
@@ -757,7 +765,7 @@ export function Explorer() {
 // Ligne de résultat
 // ---------------------------------------------------------------------------
 
-function ResultRow({
+const ResultRow = memo(function ResultRow({
   item,
   selected,
   mastered,
@@ -770,9 +778,9 @@ function ResultRow({
   selected: boolean;
   mastered: boolean;
   failed: boolean;
-  onToggle: () => void;
-  onStart: () => void;
-  onOpenChapter: () => void;
+  onToggle: (id: string) => void;
+  onStart: (item: ExplorerExercise) => void;
+  onOpenChapter: (item: ExplorerExercise) => void;
 }) {
   const exercise = exerciseMap[item.id];
   const excerpt = useMemo(() => (exercise ? exercisePreview(exercise.prompt, 170) : ""), [exercise]);
@@ -782,13 +790,12 @@ function ResultRow({
   const points = item.points;
 
   return (
-    <li>
-      <div
-        className={cn(
-          "note-card flex flex-wrap items-start gap-x-4 gap-y-3 px-4 py-3.5 transition-[border-color,box-shadow] duration-200 hover:border-rule-strong hover:shadow-[var(--shadow-lift)] sm:px-5",
-          mastered && "border-good/30",
-        )}
-      >
+    <li
+      className={cn(
+        "cv-row note-card flex flex-wrap items-start gap-x-4 gap-y-3 px-4 py-3.5 transition-[border-color,box-shadow] duration-200 hover:border-rule-strong hover:shadow-[var(--shadow-lift)] sm:px-5",
+        mastered && "border-good/30",
+      )}
+    >
         <span
           className={cn(
             "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-mono text-[13px] font-bold",
@@ -823,7 +830,7 @@ function ResultRow({
             </span>
             <button
               type="button"
-              onClick={onOpenChapter}
+              onClick={() => onOpenChapter(item)}
               title="Ouvrir le chapitre"
               className="tap min-w-0 rounded text-left font-medium text-pine underline-offset-2 transition-colors duration-150 hover:text-pine-deep hover:underline"
             >
@@ -862,7 +869,7 @@ function ResultRow({
           <Button
             variant={selected ? "quiet" : "secondary"}
             size="sm"
-            onClick={onToggle}
+            onClick={() => onToggle(item.id)}
             aria-pressed={selected}
             aria-label={selected ? `Retirer « ${plainTitle} » de ma séance` : `Ajouter « ${plainTitle} » à ma séance`}
           >
@@ -872,14 +879,13 @@ function ResultRow({
           <Button
             variant={mastered ? "secondary" : "primary"}
             size="sm"
-            onClick={onStart}
+            onClick={() => onStart(item)}
             aria-label={`${mastered ? "Refaire" : failed ? "Réessayer" : "Faire"} l'exercice : ${plainTitle}`}
           >
             {mastered || failed ? <RotateCcw size={14} /> : <Play size={14} />}
             {mastered ? "Refaire" : failed ? "Réessayer" : "Faire"}
           </Button>
         </div>
-      </div>
     </li>
   );
-}
+});

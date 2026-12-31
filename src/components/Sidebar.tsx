@@ -14,7 +14,7 @@ import {
 import { scale, useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { LogoMark, Wordmark } from "./Logo";
 import { ProgressBar } from "./ui";
-import { useApp, type Route } from "../state/AppContext";
+import { useAppData, useAppStatus, useNav, type Route } from "../state/AppContext";
 import { dueReviews } from "../lib/stats";
 import { allExercises } from "../data";
 
@@ -86,7 +86,9 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export function Sidebar() {
-  const { route, navigate, profile, reviews, progress } = useApp();
+  const { route, navigate } = useNav();
+  const { profile } = useAppStatus();
+  const { reviews, progress } = useAppData();
   const tokens = useMotionTokens();
   const reduce = useShouldReduceMotion();
 

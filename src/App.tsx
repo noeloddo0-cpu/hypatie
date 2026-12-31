@@ -1,10 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import * as TooltipPrimitive from "@animate-ui/react/primitives/radix-ui/tooltip";
 import { AnimateUIProvider } from "@animate-ui/react/provider";
 import { CircleAlert, RefreshCw } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { AppProvider, useApp, type Route } from "./state/AppContext";
+import { AppProvider, useAppStatus, useNav, useSettings, type Route } from "./state/AppContext";
 import { Sidebar } from "./components/Sidebar";
 import { NoticeHost } from "./components/Notice";
 import { ExerciseRunner } from "./components/ExerciseRunner";
@@ -35,7 +35,7 @@ export default function App() {
  * dans Animate UI : toutes les primitives et tous les tokens Motion en héritent.
  */
 function ThemedApp() {
-  const { tempo, reducedMotion } = useApp();
+  const { tempo, reducedMotion } = useSettings();
   return (
     <AnimateUIProvider tempo={tempo} reducedMotion={reducedMotion}>
       <TooltipPrimitive.Provider delayDuration={280} skipDelayDuration={140}>
@@ -101,6 +101,13 @@ function routeKey(route: Route): string {
 }
 
 function RouteView({ route }: { route: Route }) {
+  // Le conteneur de défilement est remis en haut au moment où le nouvel écran
+  // se monte (et non pendant la sortie de l'ancien, qui resterait visible en
+  // sautant brusquement vers le haut).
+  useLayoutEffect(() => {
+    document.getElementById("contenu-principal")?.scrollTo({ top: 0, left: 0 });
+  }, []);
+
   switch (route.name) {
     case "today":
       return <Today />;
@@ -128,15 +135,11 @@ function RouteView({ route }: { route: Route }) {
 }
 
 function AppFrame() {
-  const { ready, bootError, profile, route } = useApp();
+  const { ready, bootError, profile } = useAppStatus();
+  const { route } = useNav();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
-  const mainRef = useRef<HTMLElement | null>(null);
   const key = routeKey(route);
-
-  useEffect(() => {
-    mainRef.current?.scrollTo({ top: 0, left: 0 });
-  }, [key]);
 
   if (!ready) return <BootScreen error={null} />;
   if (bootError) return <BootScreen error={bootError} />;
@@ -153,7 +156,7 @@ function AppFrame() {
 
       <Sidebar />
 
-      <main ref={mainRef} id="contenu-principal" tabIndex={-1} className="paper-grid relative min-w-0 flex-1 overflow-y-auto outline-none">
+      <main id="contenu-principal" tabIndex={-1} className="paper-grid relative min-w-0 flex-1 overflow-y-auto outline-none">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={key}
@@ -165,8 +168,8 @@ function AppFrame() {
             }
             exit={
               reduce
-                ? { opacity: 0, transition: tokens.transition.dismiss }
-                : { opacity: 0, transform: "translateY(-6px)", transition: tokens.transition.dismiss }
+                ? { opacity: 0, transition: tokens.transition.swap }
+                : { opacity: 0, transform: "translateY(-6px)", transition: tokens.transition.swap }
             }
             className="min-h-full"
           >

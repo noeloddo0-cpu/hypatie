@@ -30,7 +30,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useApp } from "../state/AppContext";
+import { useActions, useNav, useSessions } from "../state/AppContext";
 import { examMap, exerciseMap, legacyExams, levelMap, totalPoints } from "../data";
 import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL, EXAM_KIND_LABEL, type Exam, type ExamQuestion, type Exercise } from "../data/types";
 import { gradeAnswer, type ExamSession } from "../lib/api";
@@ -67,7 +67,7 @@ type ConfirmState =
 // ---------------------------------------------------------------------------
 
 export function ExamScreen({ examId }: { examId: string }) {
-  const { navigate } = useApp();
+  const { navigate } = useNav();
   const exam = examMap[examId];
   if (!exam) {
     return (
@@ -87,7 +87,9 @@ export function ExamScreen({ examId }: { examId: string }) {
 }
 
 function ExamRunner({ exam }: { exam: Exam }) {
-  const { sessions, submitExamSession, removeExamSession, recordAttempt, notify, navigate } = useApp();
+  const { sessions } = useSessions();
+  const { submitExamSession, removeExamSession, recordAttempt, notify } = useActions();
+  const { navigate } = useNav();
   const level = levelMap[exam.levelId];
 
   const resolved = useMemo(() => resolveQuestions(exam), [exam]);

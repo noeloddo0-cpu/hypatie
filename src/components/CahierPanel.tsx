@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { memo, useCallback, useMemo, useState, type CSSProperties } from "react";
+import { motion } from "motion/react";
 import * as AccordionPrimitive from "@animate-ui/react/primitives/radix-ui/accordion";
 import {
   ArrowLeft,
@@ -17,11 +17,14 @@ import {
   XCircle,
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useApp } from "../state/AppContext";
+import { useActions, useAppData } from "../state/AppContext";
+import type { ExerciseProgress } from "../lib/stats";
 import {
   cahierChapterMap,
   cahierChapterStats,
   subpartStats,
+  type CahierChapter,
+  type CahierChapterStats,
   type CahierExercise,
   type CahierPart,
   type CahierSubpart,
@@ -65,11 +68,13 @@ function partKindLabel(kind: CahierPart["kind"]): string {
  * progressive). Les corrigés détaillés sont regroupés à la fin, séparés des
  * exercices, pour chercher seul avant de les consulter.
  */
-export function CahierPanel({ chapterId }: { chapterId: string }) {
-  const { progress, openRunner } = useApp();
+export const CahierPanel = memo(function CahierPanel({ chapterId }: { chapterId: string }) {
+  const { progress } = useAppData();
+  const { openRunner } = useActions();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const closeSubpart = useCallback(() => setSelectedId(null), []);
 
   const chapter = cahierChapterMap[chapterId];
   const stats = useMemo(() => cahierChapterStats(chapterId, progress), [chapterId, progress]);
@@ -92,29 +97,50 @@ export function CahierPanel({ chapterId }: { chapterId: string }) {
   }
 
   const enter = reduce
-    ? { initial: { opacity: 0 }, animate: { opacity: 1, transition: tokens.transition.fade }, exit: { opacity: 0, transition: tokens.transition.dismiss } }
+    ? { initial: { opacity: 0 }, animate: { opacity: 1, transition: tokens.transition.fade } }
     : {
         initial: { opacity: 0, transform: "translateY(8px)" },
         animate: { opacity: 1, transform: "translateY(0px)", transition: tokens.transition.reveal },
-        exit: { opacity: 0, transform: "translateY(-6px)", transition: tokens.transition.dismiss },
       };
 
   return (
     <div>
-      <AnimatePresence mode="wait" initial={false}>
-        {selected ? (
-          <motion.div key={`detail-${selected.subpart.id}`} {...enter}>
-            <SubpartDetail
-              part={selected.part}
-              subpart={selected.subpart}
-              onBack={() => setSelectedId(null)}
-              onStart={(ids, mode) =>
-                openRunner({ title: `Cahier · ${plainTitle(selected.subpart.title)}`, exerciseIds: ids, mode })
-              }
-            />
-          </motion.div>
-        ) : (
-          <motion.div key="overview" {...enter}>
+      {/* Le plan reste monté (simplement masqué) pendant la consultation d'une
+          sous-partie : le retour est instantané, sans reconstruire 131 cartes. */}
+      <motion.div hidden={Boolean(selected)} {...enter}>
+        <CahierOverview chapter={chapter} stats={stats} progress={progress} onOpen={setSelectedId} />
+      </motion.div>
+      {selected ? (
+        <motion.div key={`detail-${selected.subpart.id}`} {...enter}>
+          <SubpartDetail
+            part={selected.part}
+            subpart={selected.subpart}
+            onBack={closeSubpart}
+            onStart={(ids, mode) =>
+              openRunner({ title: `Cahier · ${plainTitle(selected.subpart.title)}`, exerciseIds: ids, mode })
+            }
+          />
+        </motion.div>
+      ) : null}
+    </div>
+  );
+});
+
+/* ----------------------------- Vue d'ensemble ----------------------------- */
+
+const CahierOverview = memo(function CahierOverview({
+  chapter,
+  stats,
+  progress,
+  onOpen,
+}: {
+  chapter: CahierChapter;
+  stats: CahierChapterStats;
+  progress: Map<string, ExerciseProgress>;
+  onOpen: (subpartId: string) => void;
+}) {
+  return (
+    <>
             {/* Bandeau de présentation */}
             <div className="note-card mb-5 px-5 py-5 sm:px-6">
               <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
@@ -178,8 +204,9 @@ export function CahierPanel({ chapterId }: { chapterId: string }) {
                 return (
                   <section
                     key={part.id}
+                    style={{ containIntrinsicSize: `auto ${Math.round(96 + part.subparts.length * 86)}px` } as CSSProperties}
                     className={cn(
-                      "note-card px-5 py-5 sm:px-6",
+                      "cv-section note-card px-5 py-5 sm:px-6",
                       part.kind === "approfondissement" && "border-plum/25 bg-plum-soft/15",
                       part.kind === "formulaire" && "border-pine/25 bg-pine-soft/25",
                     )}
@@ -216,7 +243,7 @@ export function CahierPanel({ chapterId }: { chapterId: string }) {
                           <li key={subpart.id}>
                             <PressCard
                               disabled={!isAvailable}
-                              onClick={() => setSelectedId(subpart.id)}
+                              onClick={() => onOpen(subpart.id)}
                               ariaLabel={isAvailable ? `Ouvrir la sous-partie ${plainTitle(subpart.title)}` : `${plainTitle(subpart.title)} : en préparation`}
                               className={cn(
                                 "flex items-center gap-3 rounded-2xl border border-rule bg-white/75 px-4 py-3",
@@ -282,16 +309,13 @@ export function CahierPanel({ chapterId }: { chapterId: string }) {
                 );
               })}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+    </>
   );
-}
+});
 
 /* ------------------------------ Détail d'une sous-partie ------------------------------ */
 
-function SubpartDetail({
+const SubpartDetail = memo(function SubpartDetail({
   part,
   subpart,
   onBack,
@@ -302,7 +326,7 @@ function SubpartDetail({
   onBack: () => void;
   onStart: (exerciseIds: string[], mode: "practice" | "review") => void;
 }) {
-  const { progress } = useApp();
+  const { progress } = useAppData();
   const reduce = useShouldReduceMotion();
   const exercises = subpart.exercises;
   const s = subpartStats(subpart, progress);
@@ -408,13 +432,13 @@ function SubpartDetail({
                 const failed = p?.last ? !p.mastered : false;
                 const points = ex.difficulty;
                 return (
-                  <li key={ex.id}>
-                    <div
-                      className={cn(
-                        "note-card flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 transition-[border-color,box-shadow] duration-200 hover:border-rule-strong hover:shadow-[var(--shadow-lift)] sm:px-5",
-                        mastered && "border-good/30",
-                      )}
-                    >
+                  <li
+                    key={ex.id}
+                    className={cn(
+                      "cv-row note-card flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 transition-[border-color,box-shadow] duration-200 hover:border-rule-strong hover:shadow-[var(--shadow-lift)] sm:px-5",
+                      mastered && "border-good/30",
+                    )}
+                  >
                       <span
                         className={cn(
                           "flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-mono text-[13px] font-bold",
@@ -450,7 +474,6 @@ function SubpartDetail({
                         {p ? <RotateCcw size={14} /> : <Play size={14} />}
                         {mastered ? "Refaire" : p ? "Réessayer" : "Faire"}
                       </Button>
-                    </div>
                   </li>
                 );
               })}
@@ -543,4 +566,4 @@ function SubpartDetail({
       )}
     </div>
   );
-}
+});

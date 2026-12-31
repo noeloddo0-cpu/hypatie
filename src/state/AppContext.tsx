@@ -63,24 +63,42 @@ export interface Notice {
   tone: "info" | "success" | "error";
 }
 
-interface AppContextValue {
+// ---------------------------------------------------------------------------
+// Contextes séparés : un message transitoire ou l'ouverture du runner ne doit
+// pas re-rendre les écrans lourds (cours, cahier, explorateur…). Chaque contexte
+// a une valeur mémoïsée et ne notifie que les composants qui le consomment.
+// ---------------------------------------------------------------------------
+
+interface StatusValue {
   ready: boolean;
   bootError: string | null;
   profile: Profile | null;
+}
 
+interface DataValue {
   attempts: Attempt[];
-  sessions: ExamSession[];
   reviews: ReviewItem[];
-  settings: Record<string, string>;
   progress: Map<string, ExerciseProgress>;
+}
 
+interface SessionsValue {
+  sessions: ExamSession[];
+}
+
+interface SettingsValue {
+  settings: Record<string, string>;
   tempo: number;
   reducedMotion: "user" | "always";
   theme: ThemePreference;
   resolvedTheme: ResolvedTheme;
+}
 
+/**
+ * Actions stables (référence constante d'un rendu à l'autre) : les consommer ne
+ * déclenche aucun re-rendu quand l'état change (message, runner, données…).
+ */
+interface ActionsValue {
   createProfile: (name: string) => Promise<void>;
-
   setSetting: (key: string, value: string) => Promise<void>;
   recordAttempt: (input: AttemptInput) => Promise<AttemptBundle>;
   submitExamSession: (session: ExamSession) => Promise<void>;
@@ -88,27 +106,48 @@ interface AppContextValue {
   resetProgress: () => Promise<void>;
   resetAll: () => Promise<void>;
   importBackup: (payload: BackupPayload) => Promise<void>;
-
-  route: Route;
-  navigate: (route: Route) => void;
-  goBack: () => void;
-  canGoBack: boolean;
-
-  runner: RunnerRequest | null;
   openRunner: (request: Omit<RunnerRequest, "id">) => void;
   closeRunner: () => void;
-
-  notice: Notice | null;
   notify: (text: string, tone?: Notice["tone"]) => void;
   dismissNotice: () => void;
 }
 
-const AppContext = createContext<AppContextValue | undefined>(undefined);
+interface NavValue {
+  route: Route;
+  navigate: (route: Route) => void;
+  goBack: () => void;
+  canGoBack: boolean;
+}
+
+/** État du runner uniquement (l'ouverture/fermeture passe par `useActions`). */
+interface RunnerValue {
+  runner: RunnerRequest | null;
+}
+
+/** Message transitoire uniquement (émission/fermeture via `useActions`). */
+interface NoticeValue {
+  notice: Notice | null;
+}
+
+const StatusContext = createContext<StatusValue | undefined>(undefined);
+const DataContext = createContext<DataValue | undefined>(undefined);
+const SessionsContext = createContext<SessionsValue | undefined>(undefined);
+const SettingsContext = createContext<SettingsValue | undefined>(undefined);
+const ActionsContext = createContext<ActionsValue | undefined>(undefined);
+const NavContext = createContext<NavValue | undefined>(undefined);
+const RunnerContext = createContext<RunnerValue | undefined>(undefined);
+const NoticeContext = createContext<NoticeValue | undefined>(undefined);
 
 function parseTempo(raw: string | undefined): number {
   const value = Number(raw ?? "1");
   if (!Number.isFinite(value)) return 1;
   return Math.min(1.6, Math.max(0.6, value));
+}
+
+function useRequired<T>(context: React.Context<T | undefined>, hook: string): T {
+  const value = useContext(context);
+  if (!value) throw new Error(`${hook} doit être utilisé dans <AppProvider>.`);
+  return value;
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -211,17 +250,20 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [applyBootstrap],
   );
 
-  const setSetting = useCallback(async (key: string, value: string) => {
-    setSettings((prev) => ({ ...prev, [key]: value }));
-    try {
-      await api.saveSetting(key, value);
-    } catch (error) {
-      notify(
-        `Le réglage n'a pas pu être enregistré : ${error instanceof Error ? error.message : String(error)}`,
-        "error",
-      );
-    }
-  }, [notify]);
+  const setSetting = useCallback(
+    async (key: string, value: string) => {
+      setSettings((prev) => ({ ...prev, [key]: value }));
+      try {
+        await api.saveSetting(key, value);
+      } catch (error) {
+        notify(
+          `Le réglage n'a pas pu être enregistré : ${error instanceof Error ? error.message : String(error)}`,
+          "error",
+        );
+      }
+    },
+    [notify],
+  );
 
   const recordAttempt = useCallback(async (input: AttemptInput) => {
     const bundle = await api.recordAttempt(input);
@@ -314,44 +356,103 @@ export function AppProvider({ children }: { children: ReactNode }) {
     document.title = `${titles[route.name]} · Hypatie`;
   }, [route.name]);
 
-  const value: AppContextValue = {
-    ready,
-    bootError,
-    profile,
-    attempts,
-    sessions,
-    reviews,
-    settings,
-    progress,
-    tempo,
-    reducedMotion,
-    theme,
-    resolvedTheme,
-    createProfile,
-    setSetting,
-    recordAttempt,
-    submitExamSession,
-    removeExamSession,
-    resetProgress,
-    resetAll,
-    importBackup,
-    route,
-    navigate,
-    goBack,
-    canGoBack: history.index > 0,
-    runner,
-    openRunner,
-    closeRunner,
-    notice,
-    notify,
-    dismissNotice,
-  };
+  const statusValue = useMemo<StatusValue>(
+    () => ({ ready, bootError, profile }),
+    [ready, bootError, profile],
+  );
+  const dataValue = useMemo<DataValue>(
+    () => ({ attempts, reviews, progress }),
+    [attempts, reviews, progress],
+  );
+  const sessionsValue = useMemo<SessionsValue>(() => ({ sessions }), [sessions]);
+  const settingsValue = useMemo<SettingsValue>(
+    () => ({ settings, tempo, reducedMotion, theme, resolvedTheme }),
+    [settings, tempo, reducedMotion, theme, resolvedTheme],
+  );
+  const actionsValue = useMemo<ActionsValue>(
+    () => ({
+      createProfile,
+      setSetting,
+      recordAttempt,
+      submitExamSession,
+      removeExamSession,
+      resetProgress,
+      resetAll,
+      importBackup,
+      openRunner,
+      closeRunner,
+      notify,
+      dismissNotice,
+    }),
+    [
+      createProfile,
+      setSetting,
+      recordAttempt,
+      submitExamSession,
+      removeExamSession,
+      resetProgress,
+      resetAll,
+      importBackup,
+      openRunner,
+      closeRunner,
+      notify,
+      dismissNotice,
+    ],
+  );
+  const navValue = useMemo<NavValue>(
+    () => ({ route, navigate, goBack, canGoBack: history.index > 0 }),
+    [route, navigate, goBack, history.index],
+  );
+  const runnerValue = useMemo<RunnerValue>(() => ({ runner }), [runner]);
+  const noticeValue = useMemo<NoticeValue>(() => ({ notice }), [notice]);
 
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
+  return (
+    <StatusContext.Provider value={statusValue}>
+      <ActionsContext.Provider value={actionsValue}>
+        <DataContext.Provider value={dataValue}>
+          <SessionsContext.Provider value={sessionsValue}>
+            <SettingsContext.Provider value={settingsValue}>
+              <NavContext.Provider value={navValue}>
+                <RunnerContext.Provider value={runnerValue}>
+                  <NoticeContext.Provider value={noticeValue}>{children}</NoticeContext.Provider>
+                </RunnerContext.Provider>
+              </NavContext.Provider>
+            </SettingsContext.Provider>
+          </SessionsContext.Provider>
+        </DataContext.Provider>
+      </ActionsContext.Provider>
+    </StatusContext.Provider>
+  );
 }
 
-export function useApp(): AppContextValue {
-  const ctx = useContext(AppContext);
-  if (!ctx) throw new Error("useApp doit être utilisé dans <AppProvider>.");
-  return ctx;
+export function useAppStatus(): StatusValue {
+  return useRequired(StatusContext, "useAppStatus");
+}
+
+export function useAppData(): DataValue {
+  return useRequired(DataContext, "useAppData");
+}
+
+export function useSessions(): SessionsValue {
+  return useRequired(SessionsContext, "useSessions");
+}
+
+export function useSettings(): SettingsValue {
+  return useRequired(SettingsContext, "useSettings");
+}
+
+export function useActions(): ActionsValue {
+  return useRequired(ActionsContext, "useActions");
+}
+
+export function useNav(): NavValue {
+  return useRequired(NavContext, "useNav");
+}
+
+export function useRunner(): RunnerValue {
+  return useRequired(RunnerContext, "useRunner");
+}
+
+export function useNotice(): NoticeValue {
+  return useRequired(NoticeContext, "useNotice");
 }

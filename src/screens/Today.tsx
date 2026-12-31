@@ -14,7 +14,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useApp } from "../state/AppContext";
+import { useActions, useAppData, useAppStatus, useNav, useSessions } from "../state/AppContext";
 import { examMap, exerciseChapter, exerciseMap, levelMap, levels, allExercises } from "../data";
 import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL } from "../data/types";
 import { examProgressLabel } from "../lib/exam";
@@ -37,7 +37,11 @@ import { Badge, Button, ProgressBar, SectionHeading } from "../components/ui";
 import { cn } from "../lib/utils";
 
 export function Today() {
-  const { profile, attempts, sessions, reviews, progress, navigate, openRunner } = useApp();
+  const { profile } = useAppStatus();
+  const { attempts, reviews, progress } = useAppData();
+  const { sessions } = useSessions();
+  const { navigate } = useNav();
+  const { openRunner } = useActions();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
   const now = useMemo(() => new Date(), []);
