@@ -598,6 +598,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Stabilité de $\mathbb{U}_n$`, prompt: r`Pour $n\ge2$, cocher les affirmations vraies sur l'ensemble $\mathbb{U}_n$ des racines $n$-ièmes de l'unité.`, type: "multi", options: [r`si $\omega\in\mathbb{U}_n$, alors $\omega^n=1$`, r`si $\omega\in\mathbb{U}_n$, alors $\omega^{-1}=\omega^{n-1}$`, r`$\mathbb{U}_n$ est stable par produit`, r`si $\omega\in\mathbb{U}_n$, alors $2\omega\in\mathbb{U}_n$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Puissance $2025$ de $j$`, prompt: r`Pour $j=e^{i2\pi/3}$, quelle est la valeur de $j^{2025}$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
   ],
+  "exp-complexes-trigonometrie-methodes-s0": [
+    { title: r`Argument d'un complexe du deuxième quadrant`, prompt: r`Soit $z = -2 + 2i$. Quel est un argument de $z$ ?`, type: "qcm", options: [r`$\frac{\pi}{4}$`, r`$-\frac{\pi}{4}$`, r`$\frac{3\pi}{4}$`, r`$-\frac{3\pi}{4}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Module d'un nombre complexe sous forme algébrique`, prompt: r`Déterminer le module du nombre complexe $z = 3 - 4i$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Argument d'un réel strictement négatif`, prompt: r`Le nombre complexe $z = -7$ est un réel strictement négatif. Donner un argument de $z$ appartenant à l'intervalle $]-\pi\,;\pi]$, en écrivant la réponse avec le symbole pi.`, type: "short", answer: { type: "short", accepted: ["pi"] }, difficulty: 1 },
+    { title: r`Module d'un complexe dépendant d'un paramètre réel`, prompt: r`Soit $a$ un nombre réel. On pose $z = a + 3i$. Exprimer le module de $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "sqrt(a^2+9)", variable: "a" }, difficulty: 1 },
+    { title: r`Module et argument d'un complexe du quatrième quadrant`, prompt: r`Soit $z = 1 - i\sqrt{3}$. Quels sont le module et un argument de $z$ ?`, type: "qcm", options: [r`module $2$ et argument $\frac{\pi}{3}$`, r`module $2$ et argument $-\frac{\pi}{3}$`, r`module $1+\sqrt{3}$ et argument $-\frac{\pi}{3}$`, r`module $2$ et argument $\frac{2\pi}{3}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Module d'une puissance cubique de nombre complexe`, prompt: r`Déterminer le module de $z = (1 + i\sqrt{3})^3$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 2 },
+    { title: r`Propriétés des arguments : conjugué, opposé, produit, quotient`, prompt: r`À propos des arguments de nombres complexes non nuls, quelles affirmations sont vraies ?`, type: "multi", options: [r`$\arg(\overline{z}) \equiv -\arg(z) \pmod{2\pi}$`, r`$\arg(-z) \equiv \arg(z) \pmod{2\pi}$`, r`$\arg(z_1 z_2) \equiv \arg(z_1) + \arg(z_2) \pmod{2\pi}$`, r`$\arg\left(\frac{z_1}{z_2}\right) \equiv \arg(z_1) - \arg(z_2) \pmod{2\pi}$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Module du carré d'un nombre complexe paramétré`, prompt: r`Soit $a$ un réel. On pose $z = (a+i)^2$. Exprimer le module de $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a^2+1", variable: "a" }, difficulty: 2 },
+    { title: r`Argument d'un complexe du deuxième quadrant avec racine de 3`, prompt: r`Soit $z = -\sqrt{3} + i$. Quel est un argument de $z$ ?`, type: "qcm", options: [r`$\frac{5\pi}{6}$`, r`$\frac{\pi}{6}$, car $\cos\theta=\frac{\sqrt{3}}{2}$`, r`$-\frac{5\pi}{6}$`, r`$\frac{2\pi}{3}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Module d'un quotient de nombres complexes`, prompt: r`Déterminer le module de $z = \frac{1+2i}{2-i}$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Quadrants et signes de l'argument d'un complexe`, prompt: r`Soit $z = a + ib$ un nombre complexe non nul, de module $r$, et $\theta$ un argument de $z$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $a < 0$ et $b > 0$, alors on peut choisir $\theta \in \left]\frac{\pi}{2}\,;\pi\right[$.`, r`$\cos\theta = \frac{a}{r}$ et $\sin\theta = \frac{b}{r}$.`, r`Deux arguments de $z$ diffèrent toujours de $\pi$ modulo $2\pi$.`, r`Si $a = 0$ et $b > 0$, alors $\theta \equiv \pi \pmod{2\pi}$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Argument d'une puissance sixième dans l'intervalle imposé`, prompt: r`Donner un argument de $z = (1-i)^6$ appartenant à $]-\pi\,;\pi]$, en écrivant la réponse sous la forme d'un quotient de pi (par exemple pi/4 ou -pi/3).`, type: "short", answer: { type: "short", accepted: ["pi/2"] }, difficulty: 3 },
+    { title: r`Argument d'un quotient de deux nombres complexes`, prompt: r`Soit $z = \frac{1+i}{\sqrt{3}-i}$. Quel est un argument de $z$ ?`, type: "qcm", options: [r`$\frac{\pi}{12}$, en soustrayant les arguments`, r`$-\frac{5\pi}{12}$`, r`$\frac{\pi}{3}$`, r`$\frac{5\pi}{12}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Module d'une somme de puissances paires`, prompt: r`Déterminer le module de $z = (1+i)^8 + (1-i)^8$.`, type: "numeric", answer: { type: "numeric", value: 32 }, difficulty: 4 },
+    { title: r`Cosinus de l'argument d'un complexe paramétré`, prompt: r`Soit $a$ un réel et $\theta$ un argument de $z = a + i$. Exprimer $\cos\theta$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a/sqrt(a^2+1)", variable: "a" }, difficulty: 4 },
+    { title: r`Simplification d'un quotient de nombres complexes`, prompt: r`On pose $z = \frac{1+i}{1-i}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\lvert z\rvert = 1$`, r`$z = i$`, r`$\arg(z) \equiv \frac{\pi}{2} \pmod{2\pi}$`, r`$z$ est un réel strictement négatif`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Argument d'une somme avec une exponentielle imaginaire`, prompt: r`Soit $\theta \in ]0\,;\pi[$. Quel est un argument du nombre complexe $z = 1 + \mathrm{e}^{i\theta}$ ?`, type: "qcm", options: [r`$\theta$, car $\arg(1)=0$ et $\arg(\mathrm{e}^{i\theta})=\theta$ s'additionnent`, r`$-\frac{\theta}{2}$`, r`$\frac{\theta}{2}$`, r`$\pi+\frac{\theta}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Module d'un quotient élevé à la puissance douze`, prompt: r`Déterminer le module de $z = \left(\frac{1 - i\sqrt{3}}{1+i}\right)^{12}$.`, type: "numeric", answer: { type: "numeric", value: 64 }, difficulty: 5 },
+    { title: r`Réel strictement négatif parmi les puissances d'un complexe`, prompt: r`Soit $n$ un entier naturel non nul et $z_n = (\sqrt{3}+i)^n$. Pour quelles valeurs de $n$ le nombre $z_n$ est-il un réel strictement négatif ?`, type: "qcm", options: [r`$n \equiv 6 \pmod{12}$`, r`$n \equiv 3 \pmod{6}$`, r`$n \equiv 0 \pmod{12}$`, r`$n \equiv 0 \pmod{6}$, car il suffit que $n\frac{\pi}{6}$ soit un multiple de $\pi$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Module d'un quotient paramétré par un réel`, prompt: r`Soit $a$ un réel. On pose $z = \frac{(a+i)^2}{a-i}$. Exprimer le module de $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "sqrt(a^2+1)", variable: "a" }, difficulty: 6 },
+  ],
+  "exp-complexes-trigonometrie-methodes-s1": [
+    { title: r`Forme algébrique de $\mathrm{e}^{i\pi/3}$`, prompt: r`À l'aide des valeurs remarquables du cours, quelle est la forme algébrique de $\mathrm{e}^{i\pi/3}$ ?`, type: "qcm", options: [r`$\frac{\sqrt{3}}{2}+\frac{i}{2}$`, r`$\frac{1}{2}+i\frac{\sqrt{3}}{2}$`, r`$\frac{1}{2}-i\frac{\sqrt{3}}{2}$`, r`$\frac{1}{2}+\frac{i}{2}$, car $\cos\frac{\pi}{3}=\sin\frac{\pi}{3}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Module d'une puissance en forme exponentielle`, prompt: r`Soit $z=\left(2\mathrm{e}^{i\pi/6}\right)^3$. Donner le module de $z$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 1 },
+    { title: r`Valeur de $\mathrm{e}^{i\pi}$`, prompt: r`En utilisant les valeurs remarquables, donner la valeur exacte de $\mathrm{e}^{i\pi}$.`, type: "short", answer: { type: "short", accepted: ["-1"] }, difficulty: 1 },
+    { title: r`Partie imaginaire de $a\mathrm{e}^{i\pi/6}$`, prompt: r`Soit $a$ un réel. On pose $z=a\mathrm{e}^{i\pi/6}$. Exprimer la partie imaginaire de $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a/2", variable: "a" }, difficulty: 1 },
+    { title: r`Forme exponentielle de $-1+i$`, prompt: r`Soit $z=-1+i$. Quelle est la forme exponentielle de $z$, avec un module strictement positif ?`, type: "qcm", options: [r`$\sqrt{2}\mathrm{e}^{i\pi/4}$`, r`$\sqrt{2}\mathrm{e}^{-i\pi/4}$`, r`$\sqrt{2}\mathrm{e}^{i3\pi/4}$`, r`$2\mathrm{e}^{i3\pi/4}$, car le module de $-1+i$ vaut $2$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Écritures égales de $2\mathrm{e}^{i\pi/3}$`, prompt: r`Parmi les écritures suivantes, lesquelles sont égales à $z=2\mathrm{e}^{i\pi/3}$ ?`, type: "multi", options: [r`$2\mathrm{e}^{i(\pi/3+2\pi)}$`, r`$2\mathrm{e}^{i5\pi/3}$`, r`$1+i\sqrt{3}$`, r`$-2\mathrm{e}^{-i2\pi/3}$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Partie réelle d'un produit de puissances`, prompt: r`On pose $z=\left(\mathrm{e}^{i\pi/6}\right)^4\left(\mathrm{e}^{i\pi/3}\right)^2$. Donner la partie réelle de $z$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 2 },
+    { title: r`Partie réelle de $a\mathrm{e}^{i\pi/4}$`, prompt: r`Soit $a$ un réel. On pose $z=a\mathrm{e}^{i\pi/4}$. Exprimer la partie réelle de $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a*sqrt(2)/2", variable: "a" }, difficulty: 2 },
+    { title: r`Quotient de puissances en forme algébrique`, prompt: r`On pose $z=\frac{(1+i)^4}{(\sqrt{3}-i)^2}$. Quelle est la forme algébrique de $z$ ?`, type: "qcm", options: [r`$-\frac{1}{2}-i\frac{\sqrt{3}}{2}$`, r`$-\frac{1}{2}+i\frac{\sqrt{3}}{2}$`, r`$\frac{1}{2}-i\frac{\sqrt{3}}{2}$`, r`$-1-i\sqrt{3}$, en oubliant de diviser le module par $4$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Puissance douzième d'un quotient`, prompt: r`Soit $z=\left(\frac{\sqrt{3}+i}{1+i}\right)^{12}$. Donner la valeur exacte de $z$.`, type: "numeric", answer: { type: "numeric", value: -64 }, difficulty: 3 },
+    { title: r`Propriétés de $1+i\sqrt{3}$`, prompt: r`On pose $z=1+i\sqrt{3}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\lvert z\rvert=2$`, r`$z=2\mathrm{e}^{i\pi/3}$`, r`$z^6=-64$`, r`$z^3=-8$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Puissance huitième de $1+i$`, prompt: r`Soit $z=(1+i)^8$. Donner la valeur exacte de $z$.`, type: "short", answer: { type: "short", accepted: ["16"] }, difficulty: 3 },
+    { title: r`Quotient de puissances de $1+i$ et $1-i$`, prompt: r`On pose $z=\frac{(1+i)^{10}}{(1-i)^8}$. Quelle est la forme algébrique de $z$ ?`, type: "qcm", options: [r`$-2i$, car $(1-i)^8=-16$`, r`$2$`, r`$-2$`, r`$2i$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Quotient de deux puissances exponentielles`, prompt: r`On pose $z=\frac{\left(2\mathrm{e}^{i\pi/3}\right)^9}{\left(\sqrt{2}\mathrm{e}^{i\pi/4}\right)^8}$. Donner la valeur exacte de $z$.`, type: "numeric", answer: { type: "numeric", value: -32 }, difficulty: 4 },
+    { title: r`Puissance cinquième de $a\mathrm{e}^{i\pi/5}$`, prompt: r`Soit $a$ un réel strictement positif. On pose $z=a\mathrm{e}^{i\pi/5}$. Exprimer $z^5$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "-a^5", variable: "a" }, difficulty: 4 },
+    { title: r`Puissances et conjugué de $\mathrm{e}^{i\pi/7}$`, prompt: r`On pose $z=\mathrm{e}^{i\pi/7}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$z^7=1$`, r`$z^{14}=1$`, r`$\overline{z}=z^{-1}$`, r`$z^{2026}=-\mathrm{e}^{i3\pi/7}$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
+    { title: r`Argument principal d'un quotient de puissances`, prompt: r`On pose $z=\frac{(1+i\sqrt{3})^{10}}{(1-i)^{10}}$. Quel est l'argument principal de $z$, c'est-à-dire son argument dans $]-\pi\,;\pi]$ ?`, type: "qcm", options: [r`$\frac{\pi}{6}$`, r`$-\frac{\pi}{6}$`, r`$\frac{5\pi}{6}$`, r`$\frac{11\pi}{6}$, en oubliant de ramener l'argument dans $]-\pi\,;\pi]$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Somme d'un complexe et de son conjugué`, prompt: r`Pour tout réel $x$, on pose $z(x)=\mathrm{e}^{i3x}\mathrm{e}^{-i5x}$. Exprimer $z(x)+\overline{z(x)}$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "2*cos(2*x)", variable: "x" }, difficulty: 5 },
+    { title: r`Quotient de grandes puissances de $1\pm i$`, prompt: r`On pose $z=\frac{(1+i)^{2020}}{(1-i)^{2016}}$. Quelle est la forme algébrique de $z$ ?`, type: "qcm", options: [r`$-4$`, r`$4$`, r`$-4i$`, r`$-16$, en oubliant que $(1-i)^{2016}=2^{1008}$ et non $2^{1006}$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Plus petit exposant rendant une puissance réelle positive`, prompt: r`Soit $z=\frac{\sqrt{3}+i}{1-i}$. Donner le plus petit entier $n\ge 1$ tel que $z^n$ soit un réel strictement positif.`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 6 },
+  ],
+  "exp-complexes-trigonometrie-methodes-s2": [
+    { title: r`Formule d'Euler pour le sinus`, prompt: r`Pour tout réel $\theta$, laquelle de ces égalités est la formule d'Euler exprimant $\sin\theta$ ?`, type: "qcm", options: [r`$\sin\theta = \frac{\mathrm{e}^{i\theta}+\mathrm{e}^{-i\theta}}{2}$, car $\sin\theta$ est la partie réelle de $\mathrm{e}^{i\theta}$`, r`$\sin\theta = \frac{\mathrm{e}^{i\theta}-\mathrm{e}^{-i\theta}}{2i}$`, r`$\sin\theta = \frac{\mathrm{e}^{i\theta}-\mathrm{e}^{-i\theta}}{2}$`, r`$\sin\theta = \frac{\mathrm{e}^{-i\theta}-\mathrm{e}^{i\theta}}{2i}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Coefficient de $\cos(2x)$ dans $\cos^2 x$`, prompt: r`Linéariser $\cos^2 x$. Dans l'écriture $\cos^2 x = a + b\cos(2x)$, quelle est la valeur du coefficient $b$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 1 },
+    { title: r`Somme d'exponentielles conjuguées`, prompt: r`Calculer la valeur exacte du nombre complexe $\mathrm{e}^{i\pi/3}+\mathrm{e}^{-i\pi/3}$.`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Linéarisation de $\sin^2 x$`, prompt: r`Linéariser $\sin^2 x$ sous la forme $a+b\cos(2x)$ et donner l'expression de $\sin^2 x$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(1-cos(2*x))/2", variable: "x" }, difficulty: 1 },
+    { title: r`Forme factorisée de $1+\mathrm{e}^{i\theta}$`, prompt: r`Soit $\theta \in ]-\pi\,;\,\pi[$. Quelle est la forme factorisée de $1+\mathrm{e}^{i\theta}$ ?`, type: "qcm", options: [r`$2\cos\frac{\theta}{2}\,\mathrm{e}^{i\theta/2}$`, r`$2i\sin\frac{\theta}{2}\,\mathrm{e}^{i\theta/2}$`, r`$2\cos\frac{\theta}{2}\,\mathrm{e}^{i\theta}$`, r`$\cos\frac{\theta}{2}\,\mathrm{e}^{i\theta/2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Somme des coefficients de $\sin^3 x$`, prompt: r`On écrit la forme linéarisée $\sin^3 x = a\sin x + b\sin(3x)$. Quelle est la valeur de $a+b$ ?`, type: "numeric", answer: { type: "numeric", value: 0.5 }, difficulty: 2 },
+    { title: r`Factorisation de $\cos(3x)+\cos(5x)$`, prompt: r`Factoriser $\cos(3x)+\cos(5x)$ sous la forme d'un produit de deux cosinus.`, type: "expression", answer: { type: "expression", expected: "2*cos(4*x)*cos(x)", variable: "x" }, difficulty: 2 },
+    { title: r`Formules d'Euler et somme d'exponentielles`, prompt: r`Quelles affirmations sont vraies pour tous réels $\theta$, $\alpha$, $\beta$, $p$ et $q$ ?`, type: "multi", options: [r`$\cos\theta = \frac{\mathrm{e}^{i\theta}+\mathrm{e}^{-i\theta}}{2}$`, r`$\sin\theta = \frac{\mathrm{e}^{i\theta}-\mathrm{e}^{-i\theta}}{2}$`, r`$\mathrm{e}^{i\alpha}+\mathrm{e}^{i\beta} = 2\cos\left(\frac{\alpha-\beta}{2}\right)\mathrm{e}^{i(\alpha+\beta)/2}$`, r`$\sin p+\sin q = 2\sin\left(\frac{p+q}{2}\right)\cos\left(\frac{p-q}{2}\right)$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Linéarisation de $\cos^4 x$`, prompt: r`Quelle est la forme linéarisée de $\cos^4 x$ ?`, type: "qcm", options: [r`$\frac{1}{8}\cos(4x)-\frac{1}{2}\cos(2x)+\frac{3}{8}$`, r`$\frac{1}{8}\cos(4x)+\frac{1}{2}\cos(2x)+\frac{3}{8}$`, r`$\frac{1}{4}\cos(4x)+\frac{1}{2}\cos(2x)+\frac{1}{4}$, car le terme constant vaut $\frac{1}{4}$`, r`$\frac{1}{8}\cos(4x)+\frac{1}{2}\cos(2x)-\frac{3}{8}$`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Somme des coefficients de $\sin x\cos^3 x$`, prompt: r`Après linéarisation, on écrit $\sin x\cos^3 x = a\sin(2x)+b\sin(4x)$. Quelle est la valeur de $a+b$ ?`, type: "numeric", answer: { type: "numeric", value: 0.375 }, difficulty: 3 },
+    { title: r`Égalités trigonométriques à reconnaître`, prompt: r`Quelles égalités sont vraies pour tout réel $x$ ?`, type: "multi", options: [r`$\cos^2 x-\sin^2 x = \cos(2x)$`, r`$\cos^3 x = \frac{3\cos x+\cos(3x)}{4}$`, r`$\sin^3 x = \frac{3\sin x+\sin(3x)}{4}$`, r`$\sin x\cos x = \frac{1}{2}\sin(2x)$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Factorisation de $\sin(3x)+\sin x$`, prompt: r`On écrit $\sin(3x)+\sin x = 2\sin(ax)\cos(bx)$ avec $a$ et $b$ entiers positifs. Quelle est la plus grande valeur entre $a$ et $b$ ?`, type: "short", answer: { type: "short", accepted: ["2", "deux"] }, difficulty: 3 },
+    { title: r`Linéarisation de $\sin^3 x\cos x$`, prompt: r`Linéariser $\sin^3 x\cos x$ sous la forme $a\sin(2x)+b\sin(4x)$ et donner l'expression obtenue en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "1/4*sin(2*x)-1/8*sin(4*x)", variable: "x" }, difficulty: 4 },
+    { title: r`Module et argument de $1+\mathrm{e}^{i\theta}$ pour $\theta=-\frac{2\pi}{5}$`, prompt: r`Pour $\theta = -\frac{2\pi}{5}$, quels sont le module et un argument du nombre complexe $1+\mathrm{e}^{i\theta}$ ?`, type: "qcm", options: [r`module $2\cos\frac{\pi}{5}$ et argument $-\frac{2\pi}{5}$`, r`module $2\sin\frac{\pi}{5}$ et argument $-\frac{\pi}{5}$`, r`module $2\cos\frac{\pi}{5}$ et argument $-\frac{\pi}{5}$`, r`module $2\cos\frac{2\pi}{5}$ et argument $\frac{\pi}{5}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Valeur de $\cos^4\frac{\pi}{8}+\sin^4\frac{\pi}{8}$`, prompt: r`En linéarisant $\cos^4 x$ et $\sin^4 x$, calculer la valeur exacte de $\cos^4\frac{\pi}{8}+\sin^4\frac{\pi}{8}$.`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 4 },
+    { title: r`Linéarisations de puissances de $\cos x$ et $\sin x$`, prompt: r`Quelles égalités sont vraies pour tout réel $x$ ?`, type: "multi", options: [r`$\cos^4 x+\sin^4 x = \frac{3}{4}+\frac{1}{4}\cos(4x)$`, r`$\cos^2 x\sin^2 x = \frac{1}{8}\left(1-\cos(4x)\right)$`, r`$\cos^4 x-\sin^4 x = -\cos(2x)$`, r`$\sin^4 x = \frac{3}{8}-\frac{1}{2}\cos(2x)+\frac{1}{8}\cos(4x)$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Coefficient de $\cos(3x)$ dans $\cos^5 x$`, prompt: r`En développant $\left(\mathrm{e}^{ix}+\mathrm{e}^{-ix}\right)^5$ avec le binôme de Newton, on linéarise $\cos^5 x$. Quel est le coefficient de $\cos(3x)$ dans cette linéarisation ?`, type: "qcm", options: [r`$\frac{1}{16}$`, r`$\frac{5}{32}$`, r`$\frac{5}{8}$`, r`$\frac{5}{16}$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Linéarisation de $\cos^3 x\sin^3 x$`, prompt: r`Linéariser $\cos^3 x\sin^3 x$ sous la forme $a\sin(2x)+b\sin(6x)$ et donner l'expression obtenue en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "3/32*sin(2*x)-1/32*sin(6*x)", variable: "x" }, difficulty: 5 },
+    { title: r`Valeur de $\cos^6\frac{\pi}{8}+\sin^6\frac{\pi}{8}$`, prompt: r`En linéarisant $\cos^6 x+\sin^6 x$, calculer la valeur exacte de $\cos^6\frac{\pi}{8}+\sin^6\frac{\pi}{8}$.`, type: "numeric", answer: { type: "numeric", value: 0.625 }, difficulty: 6 },
+    { title: r`Forme trigonométrique de $\mathrm{e}^{2i\theta}-\mathrm{e}^{i\theta}$`, prompt: r`Soit $\theta \in \left]0\,;\,\frac{\pi}{3}\right[$. Le nombre complexe $\mathrm{e}^{2i\theta}-\mathrm{e}^{i\theta}$ a pour module et argument :`, type: "qcm", options: [r`module $2\sin\frac{\theta}{2}$ et argument $\frac{3\theta}{2}+\frac{\pi}{2}$`, r`module $2\sin\frac{\theta}{2}$ et argument $\frac{3\theta}{2}$`, r`module $2\cos\frac{\theta}{2}$ et argument $\frac{3\theta}{2}+\frac{\pi}{2}$`, r`module $2\sin\frac{3\theta}{2}$ et argument $\frac{\theta}{2}$ (en factorisant par $\mathrm{e}^{i\theta}$)`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
+  "exp-complexes-trigonometrie-methodes-s3": [
+    { title: r`Résoudre $z^3 = 1$ dans $\mathbb{C}$`, prompt: r`Quel est l'ensemble des solutions dans $\mathbb{C}$ de l'équation $z^3 = 1$ ?`, type: "qcm", options: [r`$\left\{\mathrm{e}^{2ik\pi/3} \,;\, k=0,1,2\right\}$`, r`$\left\{\mathrm{e}^{ik\pi/3} \,;\, k=0,1,2\right\}$`, r`$\left\{\mathrm{e}^{ik\pi/3} \,;\, k=0,1,2,3\right\}$`, r`$\left\{3\mathrm{e}^{2ik\pi/3} \,;\, k=0,1,2\right\}$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Module des solutions de $z^3 = 27i$`, prompt: r`On considère l'équation $z^3 = 27i$. Toutes ses solutions ont le même module. Quelle est la valeur de ce module ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Seconde racine carrée de $-1$`, prompt: r`L'équation $z^2 = -1$ admet exactement deux solutions dans $\mathbb{C}$. L'une est $i$ ; quelle est l'autre ?`, type: "short", answer: { type: "short", accepted: ["-i"] }, difficulty: 1 },
+    { title: r`Module des racines de $z^3 = a^6$`, prompt: r`Soit $a$ un réel strictement positif. Quelle est, en fonction de $a$, la valeur du module commun des solutions de l'équation $z^3 = a^6$ ?`, type: "expression", answer: { type: "expression", expected: "a^2", variable: "a" }, difficulty: 1 },
+    { title: r`Reconnaître une racine cubique de $8$`, prompt: r`Parmi les nombres complexes suivants, lequel est solution de l'équation $z^3 = 8$ ?`, type: "qcm", options: [r`$-2$`, r`$-1+i\sqrt{3}$`, r`$1+i\sqrt{3}$`, r`$2i$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Partie réelle de la racine de $3 + 4i$`, prompt: r`On considère l'équation $z^2 = 3 + 4i$. Parmi ses deux solutions, on note $z_+$ celle dont la partie imaginaire est strictement positive. Quelle est la partie réelle de $z_+$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Propriétés géométriques des racines $n$-ièmes`, prompt: r`Soit $n \ge 2$, $r > 0$ et $\theta$ un réel. On note $z_k = r^{1/n}\mathrm{e}^{i(\theta + 2k\pi)/n}$, pour $k = 0, 1, \dots, n-1$, les solutions de l'équation $z^n = r\mathrm{e}^{i\theta}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Les solutions ont pour module $r^{1/n}$.`, r`La rotation d'angle $\frac{2\pi}{n}$ envoie $z_k$ sur $z_{k+1}$.`, r`Les points d'affixes $z_k$ forment un polygone régulier à $n$ sommets.`, r`Deux solutions distinctes peuvent avoir le même argument.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Module des racines de $z^4 = a^{12}$`, prompt: r`Soit $a$ un réel strictement positif. Quelle est, en fonction de $a$, la valeur du module commun des solutions de l'équation $z^4 = a^{12}$ ?`, type: "expression", answer: { type: "expression", expected: "a^3", variable: "a" }, difficulty: 2 },
+    { title: r`Racines douzièmes de l'unité et demi-plan supérieur`, prompt: r`On appelle racines douzièmes de l'unité les solutions de l'équation $z^{12} = 1$. Combien d'entre elles ont une partie imaginaire strictement positive ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 3 },
+    { title: r`Somme des puissances d'une racine cinquième`, prompt: r`On pose $\omega = \mathrm{e}^{2i\pi/5}$. Quelle est la valeur de la somme $1 + \omega + \omega^2 + \omega^3 + \omega^4$ ?`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 3 },
+    { title: r`Angle au centre d'un pentagone régulier`, prompt: r`Les points d'affixes des racines cinquièmes de l'unité forment un polygone régulier inscrit dans le cercle unité. Quelle est la mesure en degrés de l'angle au centre entre deux sommets consécutifs ?`, type: "qcm", options: [r`$60^\circ$`, r`$90^\circ$`, r`$72^\circ$`, r`$120^\circ$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Produit des racines de $z^4 = a^4$`, prompt: r`Soit $a$ un réel strictement positif. On considère les quatre solutions de l'équation $z^4 = a^4$. Exprimer leur produit en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "-a^4", variable: "a" }, difficulty: 3 },
+    { title: r`Produit des racines $n$-ièmes de l'unité`, prompt: r`Soit $n \ge 2$ et $\omega_k = \mathrm{e}^{2ik\pi/n}$ pour $k = 0, 1, \dots, n-1$. Quelle est la valeur du produit $\omega_0\omega_1\cdots\omega_{n-1}$ ?`, type: "qcm", options: [r`$1$`, r`$-1$`, r`$(-1)^{n-1}$`, r`$0$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Racines de $z^6 = -27$ à partie réelle négative`, prompt: r`On considère l'équation $z^6 = -27$. Combien de ses solutions ont une partie réelle strictement négative ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 4 },
+    { title: r`Vrai ou faux sur les racines de l'unité`, prompt: r`Soit $n \ge 2$. On appelle racines $n$-ièmes de l'unité les solutions de l'équation $z^n = 1$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La somme de ces racines est nulle.`, r`Le produit de ces racines vaut $(-1)^{n-1}$.`, r`Les racines de $z^3 = 8$ forment un triangle équilatéral de centre $O$.`, r`Les racines de $z^4 = 16$ sont de module $16$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Partie réelle d'une racine de $a^3\mathrm{e}^{i\pi/3}$`, prompt: r`Soit $a$ un réel strictement positif. On considère l'équation $z^3 = a^3\mathrm{e}^{i\pi/3}$. Exprimer, en fonction de $a$, la partie réelle de la solution dont l'argument est $\frac{\pi}{9}$.`, type: "expression", answer: { type: "expression", expected: "a*cos(pi/9)", variable: "a" }, difficulty: 4 },
+    { title: r`Produit des $1 - \omega^k$ pour $n = 7$`, prompt: r`On pose $\omega = \mathrm{e}^{2i\pi/7}$. Quelle est la valeur du produit $(1-\omega)(1-\omega^2)(1-\omega^3)(1-\omega^4)(1-\omega^5)(1-\omega^6)$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$7$`, r`$-7$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Somme des carrés autour des racines cinquièmes`, prompt: r`On pose $\omega = \mathrm{e}^{2i\pi/5}$ et $S = \sum_{k=0}^{4}(1+\omega^k)^2$. Calculer $S$.`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 5 },
+    { title: r`Racines cinquièmes de l'unité : quatre affirmations`, prompt: r`On pose $\omega_k = \mathrm{e}^{2ik\pi/5}$ pour $k = 0, 1, 2, 3, 4$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\omega_1+\omega_4 = 2\cos\frac{2\pi}{5}$.`, r`La somme des cinq racines est nulle.`, r`$\omega_1\omega_2\omega_3\omega_4 = -1$.`, r`Les points d'affixes $\omega_k$ forment un pentagone régulier.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+    { title: r`Somme et produit des solutions de $z^n = z_0$`, prompt: r`Soit $n \ge 2$ et $z_0 = r\mathrm{e}^{i\theta}$ un nombre complexe non nul, avec $r > 0$. On considère l'équation $z^n = z_0$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`La somme des solutions vaut $z_0$ pour tout $n \ge 2$.`, r`Le produit des solutions vaut $(-1)^{n-1}z_0$.`, r`Le produit des solutions vaut $z_0$ pour tout $n \ge 2$.`, r`Les solutions sont les sommets d'un polygone régulier inscrit dans le cercle de rayon $r$.`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+  ],
   "exp-complexes-algebrique-p10-s5": [
     { title: r`Forme exponentielle de $1+i$`, prompt: r`La forme exponentielle du nombre complexe $z=1+i$ est :`, type: "qcm", options: [r`$2e^{i\pi/4}$`, r`$\sqrt2 e^{i\pi/4}$`, r`$\sqrt2 e^{i\pi/2}$`, r`$e^{i\pi/4}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
     { title: r`Carré du module de $1+i$`, prompt: r`Calculer $|1+i|^2$.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
@@ -6174,6 +6262,890 @@ Ainsi $j^{2025}=1^{675}=1$. On peut aussi remarquer que $2025$ est un multiple d
 La valeur cherchée est $1$.
 
 > **Conclusion.** La valeur cherchée est $\boxed{1}$.`,
+  ],
+  "exp-complexes-trigonometrie-methodes-s0": [
+    r`**Étape 1 — Calculer le module.**
+Pour $z = -2 + 2i$, on a $\lvert z\rvert = \sqrt{(-2)^2 + 2^2} = \sqrt{8} = 2\sqrt{2}$.
+
+**Étape 2 — Calculer le cosinus et le sinus de l'argument.**
+Si $\theta$ est un argument de $z$, alors $\cos\theta = \frac{-2}{2\sqrt{2}} = -\frac{\sqrt{2}}{2}$ et $\sin\theta = \frac{2}{2\sqrt{2}} = \frac{\sqrt{2}}{2}$.
+
+**Étape 3 — Choisir l'angle selon le quadrant.**
+La partie réelle est négative et la partie imaginaire positive : le point est dans le deuxième quadrant. L'angle dont le cosinus vaut $-\frac{\sqrt{2}}{2}$ et le sinus vaut $\frac{\sqrt{2}}{2}$ est $\frac{3\pi}{4}$. La proposition A donne un angle du premier quadrant, B un angle du quatrième quadrant et D un angle du troisième quadrant.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{3\pi}{4}$ ».`,
+    r`**Étape 1 — Repérer les parties réelle et imaginaire.**
+Le nombre $z = 3 - 4i$ s'écrit $a + ib$ avec $a = 3$ et $b = -4$.
+
+**Étape 2 — Appliquer la formule du module.**
+Pour tout complexe $z = a + ib$, on a $\lvert z\rvert = \sqrt{a^2 + b^2}$. Ici :
+$$\lvert z\rvert = \sqrt{3^2 + (-4)^2} = \sqrt{9 + 16} = \sqrt{25} = 5.$$
+Un module est toujours un réel positif, donc on garde $5$ et non $-5$.
+
+**Étape 3 — Vérifier.**
+On a bien $5^2 = 25 = 3^2 + (-4)^2$, ce qui confirme le calcul.
+
+> **Conclusion.** Le module de $z = 3 - 4i$ vaut $\boxed{5}$.`,
+    r`**Étape 1 — Reconnaître un nombre réel.**
+Le nombre $z = -7$ a pour partie réelle $-7$ et pour partie imaginaire $0$ : c'est un réel strictement négatif.
+
+**Étape 2 — Utiliser le cas particulier des réels négatifs.**
+Pour $a < 0$, le nombre $z = a$ a pour module $\lvert a\rvert = -a$ et pour argument $\pi$ modulo $2\pi$, car $\cos\pi = -1$ et $\sin\pi = 0$.
+
+**Étape 3 — Choisir l'argument dans l'intervalle imposé.**
+Les arguments de $z$ sont les nombres $\pi + 2k\pi$ avec $k \in \mathbb{Z}$. Celui qui appartient à $]-\pi\,;\pi]$ est obtenu pour $k = 0$, donc vaut $\pi$.
+
+> **Conclusion.** Un argument de $z = -7$ dans $]-\pi\,;\pi]$ est « pi », c'est-à-dire $\pi$.`,
+    r`**Étape 1 — Appliquer la définition du module.**
+Pour $z = a + ib$ avec $a$ et $b$ réels, $\lvert z\rvert = \sqrt{a^2 + b^2}$. Ici la partie réelle est $a$ et la partie imaginaire vaut $3$, donc :
+$$\lvert z\rvert = \sqrt{a^2 + 3^2} = \sqrt{a^2 + 9}.$$
+
+**Étape 2 — Vérifier que le résultat a un sens pour tout $a$.**
+Pour tout réel $a$, on a $a^2 + 9 \ge 9 > 0$, donc la racine carrée est toujours définie et le module ne s'annule jamais.
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $a = 4$, on obtient $z = 4 + 3i$ et $\lvert z\rvert = \sqrt{16 + 9} = 5$ ; la formule donne $\sqrt{4^2 + 9} = \sqrt{25} = 5$, ce qui est cohérent.
+
+> **Conclusion.** Le module de $z$ est $\boxed{\sqrt{a^2+9}}$, soit [code]sqrt(a^2+9)[/code].`,
+    r`**Étape 1 — Calculer le module.**
+$\lvert z\rvert = \sqrt{1^2 + (-\sqrt{3})^2} = \sqrt{1 + 3} = \sqrt{4} = 2$.
+
+**Étape 2 — Déterminer le cosinus et le sinus.**
+On a $\cos\theta = \frac{1}{2}$ et $\sin\theta = -\frac{\sqrt{3}}{2}$. La partie réelle est positive et la partie imaginaire est négative : le point est dans le quatrième quadrant, donc $\theta = -\frac{\pi}{3}$.
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A donne $\frac{\pi}{3}$, dont le sinus est positif, ce qui est incompatible avec une partie imaginaire négative. La proposition C propose le module $1+\sqrt{3}$ : c'est la somme des valeurs absolues, alors que le module est la racine carrée de la somme des carrés. La proposition D donne $\frac{2\pi}{3}$, angle du deuxième quadrant.
+
+> **Conclusion.** La bonne réponse est la proposition B : « module $2$ et argument $-\frac{\pi}{3}$ ».`,
+    r`**Étape 1 — Écrire $1 + i\sqrt{3}$ sous forme trigonométrique.**
+On a $\lvert 1 + i\sqrt{3}\rvert = \sqrt{1^2 + (\sqrt{3})^2} = \sqrt{4} = 2$. De plus $\cos\alpha = \frac{1}{2}$ et $\sin\alpha = \frac{\sqrt{3}}{2}$, donc $\alpha = \frac{\pi}{3}$ et $1 + i\sqrt{3} = 2\mathrm{e}^{i\pi/3}$.
+
+**Étape 2 — Élever à la puissance 3.**
+Le module d'une puissance est la puissance du module :
+$$\lvert (1 + i\sqrt{3})^3\rvert = \lvert 1 + i\sqrt{3}\rvert^3 = 2^3 = 8.$$
+
+**Étape 3 — Vérifier.**
+En forme trigonométrique, $(1 + i\sqrt{3})^3 = 2^3\mathrm{e}^{i\pi} = -8$, nombre réel dont le module vaut bien $8$.
+
+> **Conclusion.** Le module de $z$ vaut $\boxed{8}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Si $z = r\mathrm{e}^{i\theta}$, alors $\overline{z} = r\mathrm{e}^{-i\theta}$, donc $\arg(\overline{z}) \equiv -\theta \equiv -\arg(z) \pmod{2\pi}$ : la proposition A est vraie. En revanche $-z = r\mathrm{e}^{i(\theta+\pi)}$, donc $\arg(-z) \equiv \arg(z) + \pi \pmod{2\pi}$ : la proposition B est fausse.
+
+**Étape 2 — Vérifier les propositions C et D.**
+Les arguments s'additionnent dans un produit : $\arg(z_1 z_2) \equiv \arg(z_1) + \arg(z_2) \pmod{2\pi}$, donc C est vraie. Ils se soustraient dans un quotient : $\arg\left(\frac{z_1}{z_2}\right) \equiv \arg(z_1) - \arg(z_2) \pmod{2\pi}$, donc D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\arg(\overline{z}) \equiv -\arg(z) \pmod{2\pi}$ », la proposition C : « $\arg(z_1 z_2) \equiv \arg(z_1) + \arg(z_2) \pmod{2\pi}$ » et la proposition D : « $\arg\left(\frac{z_1}{z_2}\right) \equiv \arg(z_1) - \arg(z_2) \pmod{2\pi}$ ».`,
+    r`**Étape 1 — Utiliser la multiplicativité du module.**
+Pour tous complexes $z_1$ et $z_2$, $\lvert z_1 z_2\rvert = \lvert z_1\rvert\,\lvert z_2\rvert$. Comme $z = (a+i)^2 = (a+i)(a+i)$, on obtient $\lvert z\rvert = \lvert a+i\rvert^2$.
+
+**Étape 2 — Calculer le module de $a+i$.**
+Pour $a$ réel, $\lvert a+i\rvert = \sqrt{a^2 + 1^2} = \sqrt{a^2 + 1}$, donc $\lvert z\rvert = \left(\sqrt{a^2+1}\right)^2 = a^2 + 1$.
+
+**Étape 3 — Contrôler par le calcul algébrique.**
+On a $z = a^2 - 1 + 2ai$, donc $\lvert z\rvert^2 = (a^2-1)^2 + (2a)^2 = a^4 - 2a^2 + 1 + 4a^2 = (a^2+1)^2$. Comme le module est positif, $\lvert z\rvert = a^2+1$.
+
+> **Conclusion.** Le module de $z$ est $\boxed{a^2+1}$, soit [code]a^2+1[/code].`,
+    r`**Étape 1 — Calculer le module.**
+$\lvert z\rvert = \sqrt{(-\sqrt{3})^2 + 1^2} = \sqrt{3 + 1} = 2$.
+
+**Étape 2 — Déterminer le quadrant.**
+On a $\cos\theta = \frac{-\sqrt{3}}{2}$ et $\sin\theta = \frac{1}{2}$. La partie réelle est négative et la partie imaginaire positive : le point est dans le deuxième quadrant. L'angle de référence dont le cosinus vaut $\frac{\sqrt{3}}{2}$ est $\frac{\pi}{6}$, donc $\theta = \pi - \frac{\pi}{6} = \frac{5\pi}{6}$.
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition B oublie le signe de la partie réelle : ici $\cos\theta = -\frac{\sqrt{3}}{2}$ et non $\frac{\sqrt{3}}{2}$. La proposition C donne $-\frac{5\pi}{6}$, angle du troisième quadrant. La proposition D donne $\frac{2\pi}{3}$, dont le cosinus vaut $-\frac{1}{2}$ et non $-\frac{\sqrt{3}}{2}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac{5\pi}{6}$ ».`,
+    r`**Étape 1 — Calculer le quotient sous forme algébrique.**
+En multipliant numérateur et dénominateur par le conjugué $2+i$ du dénominateur :
+$$z = \frac{(1+2i)(2+i)}{(2-i)(2+i)} = \frac{2 + i + 4i + 2i^2}{2^2 + 1^2} = \frac{5i}{5} = i.$$
+
+**Étape 2 — Lire le module.**
+Le nombre $z = i$ a pour partie réelle $0$ et pour partie imaginaire $1$, donc $\lvert z\rvert = \sqrt{0^2 + 1^2} = 1$.
+
+**Étape 3 — Vérifier par les modules.**
+$\lvert 1+2i\rvert = \sqrt{5}$ et $\lvert 2-i\rvert = \sqrt{5}$, donc le module du quotient vaut $\frac{\sqrt{5}}{\sqrt{5}} = 1$, ce qui confirme le résultat.
+
+> **Conclusion.** Le module de $z$ vaut $\boxed{1}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Par définition, si $\theta$ est un argument de $z = a + ib$ et $r = \lvert z\rvert$, alors $\cos\theta = \frac{a}{r}$ et $\sin\theta = \frac{b}{r}$ : la proposition B est vraie. Si $a < 0$ et $b > 0$, le point d'affixe $z$ est dans le deuxième quadrant, donc on peut choisir $\theta \in \left]\frac{\pi}{2}\,;\pi\right[$ : la proposition A est vraie.
+
+**Étape 2 — Vérifier les propositions C et D.**
+Deux arguments de $z$ diffèrent d'un multiple entier de $2\pi$, c'est-à-dire de $2k\pi$ avec $k \in \mathbb{Z}$, et non de $\pi$ : la proposition C est fausse. Si $a = 0$ et $b > 0$, alors $z = ib$ est un imaginaire pur de partie imaginaire positive, donc $\theta \equiv \frac{\pi}{2} \pmod{2\pi}$ et non $\pi$ : la proposition D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $a < 0$ et $b > 0$, alors on peut choisir $\theta \in \left]\frac{\pi}{2}\,;\pi\right[$ » et la proposition B : « $\cos\theta = \frac{a}{r}$ et $\sin\theta = \frac{b}{r}$ ».`,
+    r`**Étape 1 — Déterminer un argument de $1-i$.**
+$\lvert 1-i\rvert = \sqrt{1^2 + (-1)^2} = \sqrt{2}$, $\cos\alpha = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$ et $\sin\alpha = -\frac{\sqrt{2}}{2}$, donc $\arg(1-i) \equiv -\frac{\pi}{4} \pmod{2\pi}$.
+
+**Étape 2 — Utiliser la règle de la puissance.**
+Pour $n \in \mathbb{Z}$, $\arg(z^n) \equiv n\arg(z) \pmod{2\pi}$. Ainsi :
+$$\arg\left((1-i)^6\right) \equiv 6 \times \left(-\frac{\pi}{4}\right) = -\frac{3\pi}{2} \pmod{2\pi}.$$
+
+**Étape 3 — Se ramener dans $]-\pi\,;\pi]$.**
+On ajoute $2\pi$ : $-\frac{3\pi}{2} + 2\pi = \frac{\pi}{2}$. On peut vérifier que $(1-i)^2 = -2i$, donc $(1-i)^6 = (-2i)^3 = 8i$, qui a bien pour argument $\frac{\pi}{2}$.
+
+> **Conclusion.** Un argument de $z$ dans $]-\pi\,;\pi]$ est « pi/2 », soit $\frac{\pi}{2}$.`,
+    r`**Étape 1 — Déterminer le module et un argument de chaque facteur.**
+Pour $1+i$ : le module vaut $\sqrt{2}$ et $\cos\theta_1 = \sin\theta_1 = \frac{\sqrt{2}}{2}$, donc $\arg(1+i) \equiv \frac{\pi}{4} \pmod{2\pi}$. Pour $\sqrt{3}-i$ : le module vaut $\sqrt{3+1} = 2$, $\cos\theta_2 = \frac{\sqrt{3}}{2}$ et $\sin\theta_2 = -\frac{1}{2}$, donc $\arg(\sqrt{3}-i) \equiv -\frac{\pi}{6} \pmod{2\pi}$.
+
+**Étape 2 — Appliquer la règle du quotient.**
+$$\arg\left(\frac{1+i}{\sqrt{3}-i}\right) \equiv \frac{\pi}{4} - \left(-\frac{\pi}{6}\right) = \frac{3\pi}{12} + \frac{2\pi}{12} = \frac{5\pi}{12} \pmod{2\pi}.$$
+
+**Étape 3 — Écarter les autres propositions.**
+La proposition A soustrait $\frac{\pi}{6}$ au lieu de l'ajouter et donne $\frac{\pi}{12}$. La proposition B est l'opposé de la bonne valeur. La proposition C ne correspond à aucun calcul issu des arguments. Le module de $z$ vaut d'ailleurs $\frac{\sqrt{2}}{2}$, ce qui est cohérent.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\frac{5\pi}{12}$ ».`,
+    r`**Étape 1 — Calculer $(1+i)^2$ et $(1-i)^2$.**
+$(1+i)^2 = 1 + 2i + i^2 = 2i$ et $(1-i)^2 = 1 - 2i + i^2 = -2i$.
+
+**Étape 2 — Élever à la puissance 4.**
+$(1+i)^8 = \left((1+i)^2\right)^4 = (2i)^4 = 2^4 \times i^4 = 16$, car $i^4 = 1$. De même, $(1-i)^8 = (-2i)^4 = (-2)^4 \times i^4 = 16$.
+
+**Étape 3 — Additionner et prendre le module.**
+Ainsi $z = 16 + 16 = 32$. C'est un réel strictement positif, donc son module vaut $\lvert z\rvert = 32$ et son argument est $0$ modulo $2\pi$.
+
+> **Conclusion.** Le module de $z$ vaut $\boxed{32}$.`,
+    r`**Étape 1 — Calculer le module de $z$.**
+Pour $a$ réel, $\lvert z\rvert = \lvert a+i\rvert = \sqrt{a^2 + 1^2} = \sqrt{a^2+1}$, qui est un réel strictement positif.
+
+**Étape 2 — Utiliser la définition du cosinus de l'argument.**
+Si $\theta$ est un argument de $z = a + ib$, alors $\cos\theta = \frac{a}{\lvert z\rvert}$. Ici $b = 1$ et $\lvert z\rvert = \sqrt{a^2+1}$, donc :
+$$\cos\theta = \frac{a}{\sqrt{a^2+1}}.$$
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $a = \sqrt{3}$, $z = \sqrt{3}+i$ a pour module $2$ et pour argument $\frac{\pi}{6}$, donc $\cos\theta = \frac{\sqrt{3}}{2}$ ; la formule redonne $\frac{\sqrt{3}}{\sqrt{3+1}} = \frac{\sqrt{3}}{2}$.
+
+> **Conclusion.** On obtient $\cos\theta = \boxed{\frac{a}{\sqrt{a^2+1}}}$, soit [code]a/sqrt(a^2+1)[/code].`,
+    r`**Étape 1 — Simplifier $z$.**
+En multipliant numérateur et dénominateur par le conjugué $1+i$ :
+$$z = \frac{(1+i)^2}{(1-i)(1+i)} = \frac{2i}{2} = i.$$
+Donc $z = i$ : la proposition B est vraie.
+
+**Étape 2 — Déterminer le module et un argument de $z$.**
+$\lvert z\rvert = \lvert i\rvert = 1$ : la proposition A est vraie. Le point d'affixe $i$ est sur l'axe imaginaire du côté positif, donc $\arg(z) \equiv \frac{\pi}{2} \pmod{2\pi}$ : la proposition C est vraie.
+
+**Étape 3 — Vérifier la proposition D.**
+$z = i$ n'est pas réel, donc il n'est pas un réel strictement négatif : la proposition D est fausse. On peut aussi contrôler que $\lvert z\rvert = \frac{\lvert 1+i\rvert}{\lvert 1-i\rvert} = \frac{\sqrt{2}}{\sqrt{2}} = 1$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $\lvert z\rvert = 1$ », la proposition B : « $z = i$ » et la proposition C : « $\arg(z) \equiv \frac{\pi}{2} \pmod{2\pi}$ ».`,
+    r`**Étape 1 — Factoriser par l'angle moitié.**
+Pour $\theta$ réel :
+$$1 + \mathrm{e}^{i\theta} = \mathrm{e}^{i\theta/2}\left(\mathrm{e}^{-i\theta/2} + \mathrm{e}^{i\theta/2}\right) = 2\cos\left(\frac{\theta}{2}\right)\mathrm{e}^{i\theta/2}.$$
+
+**Étape 2 — Étudier le signe du facteur réel.**
+Pour $\theta \in ]0\,;\pi[$, on a $\frac{\theta}{2} \in \left]0\,;\frac{\pi}{2}\right[$, donc $\cos\left(\frac{\theta}{2}\right) > 0$. Le facteur $2\cos\left(\frac{\theta}{2}\right)$ est un réel strictement positif : il ne modifie pas l'argument.
+
+**Étape 3 — Conclure et écarter les distracteurs.**
+Ainsi $z$ a pour argument $\frac{\theta}{2}$ modulo $2\pi$ : la proposition C convient. La proposition A est fausse car un argument ne s'additionne pas dans une somme. La proposition B est l'argument de $1 + \mathrm{e}^{-i\theta}$. La proposition D correspondrait à un facteur réel négatif.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\frac{\theta}{2}$ ».`,
+    r`**Étape 1 — Calculer le module du numérateur.**
+$\lvert 1 - i\sqrt{3}\rvert = \sqrt{1^2 + (-\sqrt{3})^2} = \sqrt{1 + 3} = \sqrt{4} = 2$.
+
+**Étape 2 — Calculer le module du dénominateur.**
+$\lvert 1+i\rvert = \sqrt{1^2 + 1^2} = \sqrt{2}$.
+
+**Étape 3 — Appliquer les propriétés du module.**
+Le module du quotient vaut $\frac{2}{\sqrt{2}} = \sqrt{2}$. En élevant à la puissance $12$, le module est élevé à la même puissance :
+$$\left\lvert \left(\frac{1-i\sqrt{3}}{1+i}\right)^{12}\right\rvert = (\sqrt{2})^{12} = \left((\sqrt{2})^2\right)^6 = 2^6 = 64.$$
+
+> **Conclusion.** Le module de $z$ vaut $\boxed{64}$.`,
+    r`**Étape 1 — Écrire $\sqrt{3}+i$ sous forme trigonométrique.**
+$\lvert \sqrt{3}+i\rvert = \sqrt{3+1} = 2$, $\cos\alpha = \frac{\sqrt{3}}{2}$ et $\sin\alpha = \frac{1}{2}$, donc $\sqrt{3}+i = 2\mathrm{e}^{i\pi/6}$.
+
+**Étape 2 — Écrire $z_n$ et imposer la condition.**
+$z_n = 2^n \mathrm{e}^{in\pi/6}$. Comme $2^n > 0$, le nombre $z_n$ est un réel strictement négatif si et seulement si $n\frac{\pi}{6} \equiv \pi \pmod{2\pi}$, c'est-à-dire $\frac{n}{6} \equiv 1 \pmod{2}$, ou encore $n \equiv 6 \pmod{12}$.
+
+**Étape 3 — Écarter les distracteurs.**
+Pour $n \equiv 3 \pmod{6}$, $z_n$ est imaginaire pur. Pour $n \equiv 0 \pmod{12}$, $z_n$ est réel positif. La proposition D oublie que le multiple de $\pi$ doit être impair : pour $n = 12$, $z_{12} = 2^{12} > 0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $n \equiv 6 \pmod{12}$ ».`,
+    r`**Étape 1 — Calculer le module du numérateur.**
+$\lvert (a+i)^2\rvert = \lvert a+i\rvert^2 = \left(\sqrt{a^2+1}\right)^2 = a^2+1$.
+
+**Étape 2 — Calculer le module du dénominateur.**
+$\lvert a-i\rvert = \sqrt{a^2 + (-1)^2} = \sqrt{a^2+1}$, quantité strictement positive pour tout réel $a$.
+
+**Étape 3 — Diviser les modules.**
+Le module d'un quotient est le quotient des modules :
+$$\lvert z\rvert = \frac{a^2+1}{\sqrt{a^2+1}} = \sqrt{a^2+1}.$$
+On peut contrôler avec $a = 0$ : $z = \frac{i^2}{-i} = \frac{-1}{-i} = -i$, de module $1 = \sqrt{0+1}$.
+
+> **Conclusion.** Le module de $z$ est $\boxed{\sqrt{a^2+1}}$, soit [code]sqrt(a^2+1)[/code].`,
+  ],
+  "exp-complexes-trigonometrie-methodes-s1": [
+    r`**Étape 1 — Reconnaître la valeur remarquable.**
+Le cours donne $\mathrm{e}^{i\pi/3}=\cos\frac{\pi}{3}+i\sin\frac{\pi}{3}$. Or $\cos\frac{\pi}{3}=\frac{1}{2}$ et $\sin\frac{\pi}{3}=\frac{\sqrt{3}}{2}$.
+
+**Étape 2 — Écrire la forme algébrique.**
+On obtient $\mathrm{e}^{i\pi/3}=\frac{1}{2}+i\frac{\sqrt{3}}{2}$ : la partie réelle vaut $\frac{1}{2}$ et la partie imaginaire vaut $\frac{\sqrt{3}}{2}$.
+
+**Étape 3 — Écarter les distracteurs.**
+A échange le cosinus et le sinus ; C a un signe imaginaire faux puisque $\sin\frac{\pi}{3}>0$ ; D confond $\cos\frac{\pi}{3}$ et $\sin\frac{\pi}{3}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\frac{1}{2}+i\frac{\sqrt{3}}{2}$ ».`,
+    r`**Étape 1 — Appliquer la règle des puissances.**
+Pour tout entier $n$, $\left(r\mathrm{e}^{i\theta}\right)^n=r^n\mathrm{e}^{in\theta}$. Ici $r=2$ et $n=3$, donc $\left(2\mathrm{e}^{i\pi/6}\right)^3=2^3\mathrm{e}^{i3\pi/6}=8\mathrm{e}^{i\pi/2}$.
+
+**Étape 2 — Lire le module.**
+La forme exponentielle $8\mathrm{e}^{i\pi/2}$ a pour module $8$. Comme $\mathrm{e}^{i\pi/2}=i$, on a $z=8i$, nombre imaginaire pur de module $8$.
+
+**Étape 3 — Vérifier.**
+Le module d'une puissance est la puissance du module : $2^3=8$. On a bien $\lvert z\rvert=8$.
+
+> **Conclusion.** Le module de $z$ vaut $\boxed{8}$.`,
+    r`**Étape 1 — Se rappeler la valeur remarquable.**
+Le cours indique $\mathrm{e}^{i\pi}=\cos\pi+i\sin\pi$. Le point d'argument $\pi$ est le point $(-1\,;\,0)$ du cercle trigonométrique.
+
+**Étape 2 — Calculer.**
+On a $\cos\pi=-1$ et $\sin\pi=0$, donc $\mathrm{e}^{i\pi}=-1+i\times0=-1$.
+
+**Étape 3 — Contrôler le module et l'argument.**
+Le nombre $-1$ est bien non nul, de module $\lvert -1\rvert=1$, et son argument principal est $\pi$, ce qui redonne $1\times\mathrm{e}^{i\pi}$.
+
+> **Conclusion.** La valeur exacte de $\mathrm{e}^{i\pi}$ est « -1 ».`,
+    r`**Étape 1 — Passer en forme algébrique.**
+On a $\mathrm{e}^{i\pi/6}=\frac{\sqrt{3}}{2}+\frac{i}{2}$. En multipliant par le réel $a$ : $z=a\mathrm{e}^{i\pi/6}=a\left(\frac{\sqrt{3}}{2}+\frac{i}{2}\right)$.
+
+**Étape 2 — Identifier la partie imaginaire.**
+La forme algébrique est $z=\frac{a\sqrt{3}}{2}+i\frac{a}{2}$, donc $\operatorname{Im}(z)=\frac{a}{2}$.
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $a=4$, on obtient $z=4\mathrm{e}^{i\pi/6}=2\sqrt{3}+2i$, dont la partie imaginaire vaut $2$, bien égale à $\frac{4}{2}$.
+
+> **Conclusion.** On obtient $\operatorname{Im}(z)=\boxed{a/2}$, soit [code]a/2[/code].`,
+    r`**Étape 1 — Calculer le module.**
+Pour $z=-1+i$, on a $\lvert z\rvert=\sqrt{(-1)^2+1^2}=\sqrt{2}$.
+
+**Étape 2 — Déterminer un argument.**
+Le point $(-1\,;\,1)$ est dans le deuxième quadrant. On cherche $\theta$ tel que $\cos\theta=-\frac{1}{\sqrt{2}}$ et $\sin\theta=\frac{1}{\sqrt{2}}$ : $\theta=\frac{3\pi}{4}$ convient.
+
+**Étape 3 — Conclure et écarter les distracteurs.**
+Ainsi $z=\sqrt{2}\mathrm{e}^{i3\pi/4}$, proposition C. A correspond à l'angle $\frac{\pi}{4}$ (mauvais quadrant), B à l'angle $-\frac{\pi}{4}$ et D utilise le module $2$ au lieu de $\sqrt{2}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\sqrt{2}\mathrm{e}^{i3\pi/4}$ ».`,
+    r`**Étape 1 — Étudier les propositions A et B.**
+Ajouter $2\pi$ à l'argument ne change pas le complexe : $2\mathrm{e}^{i(\pi/3+2\pi)}=2\mathrm{e}^{i\pi/3}$, donc A est vraie. En revanche $2\mathrm{e}^{i5\pi/3}=2\mathrm{e}^{-i\pi/3}$ est le conjugué de $z$, donc B est fausse.
+
+**Étape 2 — Étudier les propositions C et D.**
+On a $\mathrm{e}^{i\pi/3}=\frac{1}{2}+i\frac{\sqrt{3}}{2}$, donc $2\mathrm{e}^{i\pi/3}=1+i\sqrt{3}$ : C est vraie. Enfin $-2\mathrm{e}^{-i2\pi/3}=2\mathrm{e}^{i\pi}\mathrm{e}^{-i2\pi/3}=2\mathrm{e}^{i\pi/3}$ : D est vraie.
+
+**Étape 3 — Rassembler les réponses.**
+Les propositions A, C et D sont vraies ; B est fausse.
+
+> **Conclusion.** La proposition A : « $2\mathrm{e}^{i(\pi/3+2\pi)}$ » est vraie, la proposition C : « $1+i\sqrt{3}$ » est vraie et la proposition D : « $-2\mathrm{e}^{-i2\pi/3}$ » est vraie.`,
+    r`**Étape 1 — Appliquer la règle des puissances.**
+On a $\left(\mathrm{e}^{i\pi/6}\right)^4=\mathrm{e}^{i4\pi/6}=\mathrm{e}^{i2\pi/3}$ et $\left(\mathrm{e}^{i\pi/3}\right)^2=\mathrm{e}^{i2\pi/3}$.
+
+**Étape 2 — Multiplier les deux facteurs.**
+En ajoutant les arguments : $z=\mathrm{e}^{i2\pi/3}\mathrm{e}^{i2\pi/3}=\mathrm{e}^{i4\pi/3}$.
+
+**Étape 3 — Revenir à la forme algébrique.**
+On écrit $\frac{4\pi}{3}=2\pi-\frac{2\pi}{3}$, donc $\mathrm{e}^{i4\pi/3}=\mathrm{e}^{-i2\pi/3}=\cos\frac{2\pi}{3}-i\sin\frac{2\pi}{3}=-\frac{1}{2}-i\frac{\sqrt{3}}{2}$. La partie réelle vaut $-\frac{1}{2}$.
+
+> **Conclusion.** La partie réelle de $z$ est $\boxed{-0.5}$.`,
+    r`**Étape 1 — Écrire la valeur remarquable.**
+On sait que $\mathrm{e}^{i\pi/4}=\frac{\sqrt{2}}{2}+i\frac{\sqrt{2}}{2}$.
+
+**Étape 2 — Multiplier par le réel a.**
+$z=a\mathrm{e}^{i\pi/4}=a\left(\frac{\sqrt{2}}{2}+i\frac{\sqrt{2}}{2}\right)=\frac{a\sqrt{2}}{2}+i\frac{a\sqrt{2}}{2}$. La partie réelle est donc $\frac{a\sqrt{2}}{2}$.
+
+**Étape 3 — Vérifier.**
+Pour $a=2$, $z=2\mathrm{e}^{i\pi/4}=\sqrt{2}+i\sqrt{2}$, de partie réelle $\sqrt{2}$ ; la formule donne $\frac{2\sqrt{2}}{2}=\sqrt{2}$, ce qui est cohérent.
+
+> **Conclusion.** La partie réelle de $z$ est $\boxed{a\sqrt{2}/2}$, soit [code]a*sqrt(2)/2[/code].`,
+    r`**Étape 1 — Passer chaque facteur en forme exponentielle.**
+$1+i=\sqrt{2}\mathrm{e}^{i\pi/4}$, donc $(1+i)^4=(\sqrt{2})^4\mathrm{e}^{i\pi}=4\times(-1)=-4$.
+$\sqrt{3}-i=2\mathrm{e}^{-i\pi/6}$, donc $(\sqrt{3}-i)^2=4\mathrm{e}^{-i\pi/3}$.
+
+**Étape 2 — Calculer le quotient.**
+$z=\frac{-4}{4\mathrm{e}^{-i\pi/3}}=-\mathrm{e}^{i\pi/3}=\mathrm{e}^{i\pi}\mathrm{e}^{i\pi/3}=\mathrm{e}^{i4\pi/3}$.
+
+**Étape 3 — Revenir à la forme algébrique.**
+$\mathrm{e}^{i4\pi/3}=-\frac{1}{2}-i\frac{\sqrt{3}}{2}$, proposition A. B a la partie imaginaire positive, C a la partie réelle positive et D oublie la division du module par $4$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-\frac{1}{2}-i\frac{\sqrt{3}}{2}$ ».`,
+    r`**Étape 1 — Écrire le quotient en forme exponentielle.**
+On a $\sqrt{3}+i=2\mathrm{e}^{i\pi/6}$ et $1+i=\sqrt{2}\mathrm{e}^{i\pi/4}$.
+
+**Étape 2 — Diviser.**
+$\frac{\sqrt{3}+i}{1+i}=\frac{2}{\sqrt{2}}\mathrm{e}^{i(\pi/6-\pi/4)}=\sqrt{2}\mathrm{e}^{-i\pi/12}$, car $\frac{\pi}{6}-\frac{\pi}{4}=-\frac{\pi}{12}$.
+
+**Étape 3 — Élever à la puissance 12.**
+$z=\left(\sqrt{2}\right)^{12}\mathrm{e}^{-i12\pi/12}=2^6\mathrm{e}^{-i\pi}=64\times(-1)=-64$.
+
+**Étape 4 — Vérifier.**
+Le résultat est réel négatif : c'est cohérent avec un argument égal à $\pi$ modulo $2\pi$. On a bien $z=-64$.
+
+> **Conclusion.** La valeur exacte de $z$ est $\boxed{-64}$.`,
+    r`**Étape 1 — Calculer module et argument de z.**
+$\lvert z\rvert=\sqrt{1^2+(\sqrt{3})^2}=\sqrt{4}=2$. Pour l'argument, $\cos\theta=\frac{1}{2}$ et $\sin\theta=\frac{\sqrt{3}}{2}$ donnent $\theta=\frac{\pi}{3}$. Donc A et B sont vraies.
+
+**Étape 2 — Calculer les puissances.**
+$z^3=2^3\mathrm{e}^{i3\pi/3}=8\mathrm{e}^{i\pi}=-8$ : D est vraie. Puis $z^6=(z^3)^2=(-8)^2=64$, ou $2^6\mathrm{e}^{i2\pi}=64$ : C est fausse car elle annonce $-64$.
+
+**Étape 3 — Conclure.**
+Les propositions A, B et D sont vraies, C est fausse.
+
+> **Conclusion.** La proposition A : « $\lvert z\rvert=2$ » est vraie, la proposition B : « $z=2\mathrm{e}^{i\pi/3}$ » est vraie et la proposition D : « $z^3=-8$ » est vraie.`,
+    r`**Étape 1 — Écrire 1+i en forme exponentielle.**
+$\lvert 1+i\rvert=\sqrt{2}$ et $\arg(1+i)=\frac{\pi}{4}$, donc $1+i=\sqrt{2}\mathrm{e}^{i\pi/4}$.
+
+**Étape 2 — Élever à la puissance 8.**
+$(1+i)^8=(\sqrt{2})^8\mathrm{e}^{i8\pi/4}=2^4\mathrm{e}^{i2\pi}=16\times1=16$.
+
+**Étape 3 — Contrôler.**
+L'argument $2\pi$ est un multiple de $2\pi$, donc $z$ est réel positif ; son module est $(\sqrt{2})^8=16$. On trouve bien $z=16$.
+
+> **Conclusion.** La valeur exacte de $z$ est « 16 ».`,
+    r`**Étape 1 — Passer en forme exponentielle.**
+$1+i=\sqrt{2}\mathrm{e}^{i\pi/4}$ et $1-i=\sqrt{2}\mathrm{e}^{-i\pi/4}$.
+
+**Étape 2 — Calculer chaque puissance.**
+$(1+i)^{10}=(\sqrt{2})^{10}\mathrm{e}^{i10\pi/4}=2^5\mathrm{e}^{i5\pi/2}=32\mathrm{e}^{i\pi/2}=32i$.
+$(1-i)^8=(\sqrt{2})^8\mathrm{e}^{-i8\pi/4}=2^4\mathrm{e}^{-i2\pi}=16$.
+
+**Étape 3 — Diviser et écarter les distracteurs.**
+$z=\frac{32i}{16}=2i$, proposition D. A est fausse car $(1-i)^8=16$ et non $-16$ ; B et C sont réels, alors que $z$ est imaginaire pur.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $2i$ ».`,
+    r`**Étape 1 — Calculer le numérateur.**
+$\left(2\mathrm{e}^{i\pi/3}\right)^9=2^9\mathrm{e}^{i9\pi/3}=512\mathrm{e}^{i3\pi}=512\times(-1)=-512$.
+
+**Étape 2 — Calculer le dénominateur.**
+$\left(\sqrt{2}\mathrm{e}^{i\pi/4}\right)^8=(\sqrt{2})^8\mathrm{e}^{i8\pi/4}=16\mathrm{e}^{i2\pi}=16$.
+
+**Étape 3 — Diviser.**
+$z=\frac{-512}{16}=-32$.
+
+**Étape 4 — Vérifier.**
+Le module vaut $\frac{2^9}{(\sqrt{2})^8}=\frac{512}{16}=32$ et l'argument vaut $3\pi-2\pi=\pi$ modulo $2\pi$ : on obtient bien $32\mathrm{e}^{i\pi}=-32$.
+
+> **Conclusion.** La valeur exacte de $z$ est $\boxed{-32}$.`,
+    r`**Étape 1 — Élever le module à la puissance 5.**
+$z=a\mathrm{e}^{i\pi/5}$ avec $a>0$, donc $z^5=a^5\mathrm{e}^{i5\pi/5}=a^5\mathrm{e}^{i\pi}$.
+
+**Étape 2 — Simplifier.**
+Comme $\mathrm{e}^{i\pi}=-1$, on obtient $z^5=-a^5$. Le résultat est réel négatif pour tout $a>0$.
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $a=2$, $z=2\mathrm{e}^{i\pi/5}$ a pour puissance cinquième $2^5\mathrm{e}^{i\pi}=32\times(-1)=-32$, ce qui correspond à $-a^5=-32$.
+
+> **Conclusion.** On obtient $z^5=\boxed{-a^5}$, soit [code]-a^5[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$z^7=\mathrm{e}^{i7\pi/7}=\mathrm{e}^{i\pi}=-1$, donc A est fausse. Alors $z^{14}=(z^7)^2=(-1)^2=1$, donc B est vraie.
+
+**Étape 2 — Vérifier les propositions C et D.**
+Le cours donne $\overline{\mathrm{e}^{i\theta}}=\mathrm{e}^{-i\theta}=\left(\mathrm{e}^{i\theta}\right)^{-1}$, donc C est vraie. Enfin $2026=14\times144+10$, donc $z^{2026}=\mathrm{e}^{i2026\pi/7}=\mathrm{e}^{i(288\pi+10\pi/7)}=\mathrm{e}^{i10\pi/7}=-\mathrm{e}^{i3\pi/7}$ : D est vraie.
+
+**Étape 3 — Rassembler.**
+Les propositions B, C et D sont vraies ; A est fausse.
+
+> **Conclusion.** La proposition B : « $z^{14}=1$ » est vraie, la proposition C : « $\overline{z}=z^{-1}$ » est vraie et la proposition D : « $z^{2026}=-\mathrm{e}^{i3\pi/7}$ » est vraie.`,
+    r`**Étape 1 — Passer les deux bases en forme exponentielle.**
+$1+i\sqrt{3}=2\mathrm{e}^{i\pi/3}$ car $\cos\frac{\pi}{3}=\frac{1}{2}$ et $\sin\frac{\pi}{3}=\frac{\sqrt{3}}{2}$. Et $1-i=\sqrt{2}\mathrm{e}^{-i\pi/4}$.
+
+**Étape 2 — Calculer le quotient puis sa puissance.**
+$\frac{1+i\sqrt{3}}{1-i}=\frac{2}{\sqrt{2}}\mathrm{e}^{i(\pi/3+\pi/4)}=\sqrt{2}\mathrm{e}^{i7\pi/12}$. Donc $z=(\sqrt{2})^{10}\mathrm{e}^{i10\times7\pi/12}=32\mathrm{e}^{i35\pi/6}$.
+
+**Étape 3 — Réduire l'argument.**
+$35\pi/6=4\pi+11\pi/6$, donc $\mathrm{e}^{i35\pi/6}=\mathrm{e}^{i11\pi/6}$. Or $11\pi/6=2\pi-\pi/6\equiv-\pi/6$ modulo $2\pi$, et $-\frac{\pi}{6}$ appartient à $]-\pi\,;\pi]$ : l'argument principal est $-\frac{\pi}{6}$, proposition B. C ne correspond pas à l'angle obtenu ; D, égal à $11\pi/6$, dépasse $\pi$ et n'est pas principal.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-\frac{\pi}{6}$ ».`,
+    r`**Étape 1 — Simplifier z(x).**
+$z(x)=\mathrm{e}^{i3x}\mathrm{e}^{-i5x}=\mathrm{e}^{i(3x-5x)}=\mathrm{e}^{-i2x}$.
+
+**Étape 2 — Prendre le conjugué.**
+$\overline{z(x)}=\overline{\mathrm{e}^{-i2x}}=\mathrm{e}^{i2x}$.
+
+**Étape 3 — Additionner et reconnaître la formule d'Euler.**
+$z(x)+\overline{z(x)}=\mathrm{e}^{-i2x}+\mathrm{e}^{i2x}=2\cos(2x)$, car $\cos\theta=\frac{\mathrm{e}^{i\theta}+\mathrm{e}^{-i\theta}}{2}$ avec $\theta=2x$.
+
+**Étape 4 — Vérifier.**
+Pour $x=0$, $z(0)+\overline{z(0)}=1+1=2$ et $2\cos 0=2$ ; pour $x=\frac{\pi}{4}$, on obtient $2\cos\frac{\pi}{2}=0$.
+
+> **Conclusion.** On obtient $z(x)+\overline{z(x)}=\boxed{2\cos(2x)}$, soit [code]2*cos(2*x)[/code].`,
+    r`**Étape 1 — Passer les bases en forme exponentielle.**
+$1+i=\sqrt{2}\mathrm{e}^{i\pi/4}$ et $1-i=\sqrt{2}\mathrm{e}^{-i\pi/4}$.
+
+**Étape 2 — Calculer les deux puissances.**
+$(1+i)^{2020}=(\sqrt{2})^{2020}\mathrm{e}^{i2020\pi/4}=2^{1010}\mathrm{e}^{i505\pi}=-2^{1010}$, car $505$ est impair.
+$(1-i)^{2016}=(\sqrt{2})^{2016}\mathrm{e}^{-i2016\pi/4}=2^{1008}\mathrm{e}^{-i504\pi}=2^{1008}$, car $504$ est pair.
+
+**Étape 3 — Diviser et écarter les distracteurs.**
+$z=\frac{-2^{1010}}{2^{1008}}=-2^2=-4$, proposition A. B est l'opposé, C est imaginaire pur et D vient de l'erreur signalée sur le module de $(1-i)^{2016}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $-4$ ».`,
+    r`**Étape 1 — Passer z en forme exponentielle.**
+$\sqrt{3}+i=2\mathrm{e}^{i\pi/6}$ et $1-i=\sqrt{2}\mathrm{e}^{-i\pi/4}$.
+
+**Étape 2 — Diviser.**
+$z=\frac{2}{\sqrt{2}}\mathrm{e}^{i(\pi/6+\pi/4)}=\sqrt{2}\mathrm{e}^{i5\pi/12}$. Le module de $z^n$ est $(\sqrt{2})^n>0$ : $z^n$ est réel strictement positif si et seulement si son argument est un multiple de $2\pi$.
+
+**Étape 3 — Résoudre la condition.**
+$z^n=\left(\sqrt{2}\right)^n\mathrm{e}^{i5n\pi/12}$ est réel positif si et seulement si $\frac{5n\pi}{12}=2k\pi$ avec $k\in\mathbb{Z}$, soit $5n=24k$. Comme $5$ et $24$ sont premiers entre eux, $24$ divise $n$.
+
+**Étape 4 — Donner le plus petit n.**
+Le plus petit entier $n\ge1$ multiple de $24$ est $n=24$. Pour $n=24$, $z^{24}=(\sqrt{2})^{24}\mathrm{e}^{i10\pi}=2^{12}>0$.
+
+> **Conclusion.** Le plus petit entier cherché est $\boxed{24}$.`,
+  ],
+  "exp-complexes-trigonometrie-methodes-s2": [
+    r`**Étape 1 — Retrouver les formules d'Euler.**
+Pour tout réel $\theta$, les formules d'Euler sont
+$$\cos\theta = \frac{\mathrm{e}^{i\theta}+\mathrm{e}^{-i\theta}}{2} \qquad\text{et}\qquad \sin\theta = \frac{\mathrm{e}^{i\theta}-\mathrm{e}^{-i\theta}}{2i}.$$
+La division par $2i$ (et non par $2$) est indispensable : $\mathrm{e}^{i\theta}-\mathrm{e}^{-i\theta}=2i\sin\theta$.
+
+**Étape 2 — Écarter les autres propositions.**
+La proposition A confond partie réelle et partie imaginaire : $\sin\theta$ est la partie imaginaire de $\mathrm{e}^{i\theta}$, pas sa partie réelle. La proposition C donne $\frac{\mathrm{e}^{i\theta}-\mathrm{e}^{-i\theta}}{2}=i\sin\theta$ et non $\sin\theta$. La proposition D est l'opposée de la bonne formule. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\sin\theta = \frac{\mathrm{e}^{i\theta}-\mathrm{e}^{-i\theta}}{2i}$ ».`,
+    r`**Étape 1 — Remplacer $\cos x$ par son expression exponentielle.**
+D'après la formule d'Euler, $\cos x = \frac{\mathrm{e}^{ix}+\mathrm{e}^{-ix}}{2}$, donc
+$$\cos^2 x = \frac{1}{4}\left(\mathrm{e}^{ix}+\mathrm{e}^{-ix}\right)^2 = \frac{1}{4}\left(\mathrm{e}^{2ix}+2+\mathrm{e}^{-2ix}\right).$$
+
+**Étape 2 — Regrouper les termes conjugués.**
+On a $\mathrm{e}^{2ix}+\mathrm{e}^{-2ix}=2\cos(2x)$, d'où
+$$\cos^2 x = \frac{1}{4}\times 2\cos(2x)+\frac{2}{4} = \frac{1}{2}+\frac{1}{2}\cos(2x).$$
+Ainsi $a=\frac{1}{2}$ et $b=\frac{1}{2}$.
+
+**Étape 3 — Vérifier.**
+En $x=0$, le membre de droite vaut $\frac{1}{2}+\frac{1}{2}=1=\cos^2 0$. Le coefficient cherché est donc bien $b=\frac{1}{2}$.
+
+> **Conclusion.** On obtient $b=\boxed{0,5}$.`,
+    r`**Étape 1 — Reconnaître une somme conjuguée.**
+Posons $z=\mathrm{e}^{i\pi/3}$. Alors $\mathrm{e}^{-i\pi/3}=\overline{z}$, et
+$$\mathrm{e}^{i\pi/3}+\mathrm{e}^{-i\pi/3}=2\cos\frac{\pi}{3}$$
+d'après la formule d'Euler lue dans l'autre sens.
+
+**Étape 2 — Calculer.**
+Comme $\cos\frac{\pi}{3}=\frac{1}{2}$, on obtient
+$$\mathrm{e}^{i\pi/3}+\mathrm{e}^{-i\pi/3}=2\times\frac{1}{2}=1.$$
+
+**Étape 3 — Contrôler en forme algébrique.**
+On a $\mathrm{e}^{i\pi/3}=\frac{1}{2}+i\frac{\sqrt{3}}{2}$ et $\mathrm{e}^{-i\pi/3}=\frac{1}{2}-i\frac{\sqrt{3}}{2}$ : la somme vaut bien $1$.
+
+> **Conclusion.** La valeur exacte est « 1 ».`,
+    r`**Étape 1 — Écrire $\sin x$ avec la formule d'Euler.**
+On a $\sin x=\frac{\mathrm{e}^{ix}-\mathrm{e}^{-ix}}{2i}$, donc
+$$\sin^2 x=\frac{\left(\mathrm{e}^{ix}-\mathrm{e}^{-ix}\right)^2}{(2i)^2}=\frac{\mathrm{e}^{2ix}-2+\mathrm{e}^{-2ix}}{-4}.$$
+
+**Étape 2 — Regrouper et utiliser Euler.**
+En changeant le signe du numérateur et du dénominateur,
+$$\sin^2 x=\frac{2-\mathrm{e}^{2ix}-\mathrm{e}^{-2ix}}{4}=\frac{1}{2}-\frac{1}{2}\cos(2x)=\frac{1-\cos(2x)}{2}.$$
+
+**Étape 3 — Vérifier.**
+En $x=0$, on trouve $0=\sin^2 0$ ; en $x=\frac{\pi}{2}$, on trouve $\frac{1-\cos\pi}{2}=1=\sin^2\frac{\pi}{2}$. Les deux contrôles sont cohérents.
+
+> **Conclusion.** On obtient $\sin^2 x=\boxed{\frac{1-\cos(2x)}{2}}$, soit [code](1-cos(2*x))/2[/code].`,
+    r`**Étape 1 — Mettre l'angle moitié en facteur.**
+On factorise par $\mathrm{e}^{i\theta/2}$ :
+$$1+\mathrm{e}^{i\theta}=\mathrm{e}^{i\theta/2}\left(\mathrm{e}^{-i\theta/2}+\mathrm{e}^{i\theta/2}\right).$$
+
+**Étape 2 — Reconnaître la somme d'Euler.**
+Or $\mathrm{e}^{i\theta/2}+\mathrm{e}^{-i\theta/2}=2\cos\frac{\theta}{2}$, donc
+$$1+\mathrm{e}^{i\theta}=2\cos\frac{\theta}{2}\,\mathrm{e}^{i\theta/2}.$$
+C'est A.
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition B utilise $2i\sin\frac{\theta}{2}$ au lieu de $2\cos\frac{\theta}{2}$ ; la proposition C garde $\mathrm{e}^{i\theta}$ au lieu de $\mathrm{e}^{i\theta/2}$ ; la proposition D oublie le facteur $2$. Pour $\theta=\frac{\pi}{2}$, A donne $2\cos\frac{\pi}{4}\,\mathrm{e}^{i\pi/4}=\sqrt{2}\,\mathrm{e}^{i\pi/4}=1+i$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $2\cos\frac{\theta}{2}\,\mathrm{e}^{i\theta/2}$ ».`,
+    r`**Étape 1 — Appliquer Euler au cube.**
+Avec $\sin x=\frac{\mathrm{e}^{ix}-\mathrm{e}^{-ix}}{2i}$ et $(2i)^3=-8i$ :
+$$\sin^3 x=\frac{\left(\mathrm{e}^{ix}-\mathrm{e}^{-ix}\right)^3}{(2i)^3}=\frac{\left(\mathrm{e}^{ix}-\mathrm{e}^{-ix}\right)^3}{-8i}.$$
+Or $(a-b)^3=a^3-3a^2b+3ab^2-b^3$ :
+$$\left(\mathrm{e}^{ix}-\mathrm{e}^{-ix}\right)^3=\mathrm{e}^{3ix}-3\mathrm{e}^{ix}+3\mathrm{e}^{-ix}-\mathrm{e}^{-3ix}.$$
+
+**Étape 2 — Regrouper les termes.**
+On obtient :
+$$\sin^3 x=\frac{1}{-8i}\left[\left(\mathrm{e}^{3ix}-\mathrm{e}^{-3ix}\right)-3\left(\mathrm{e}^{ix}-\mathrm{e}^{-ix}\right)\right]=\frac{2i\sin 3x-6i\sin x}{-8i}.$$
+Ainsi $\sin^3 x=-\frac{1}{4}\sin(3x)+\frac{3}{4}\sin x$. Donc $a=\frac{3}{4}$, $b=-\frac{1}{4}$ et $a+b=\frac{1}{2}$.
+
+**Étape 3 — Vérifier.**
+En $x=\frac{\pi}{2}$ : $\frac{3}{4}+\frac{1}{4}=1=\sin^3\frac{\pi}{2}$.
+
+> **Conclusion.** On obtient $a+b=\boxed{0,5}$.`,
+    r`**Étape 1 — Appliquer la formule de factorisation.**
+Pour tous réels $p$ et $q$, $\cos p+\cos q=2\cos\frac{p+q}{2}\cos\frac{p-q}{2}$. On prend $p=5x$ et $q=3x$ :
+$$\cos(5x)+\cos(3x)=2\cos\frac{5x+3x}{2}\cos\frac{5x-3x}{2}=2\cos(4x)\cos(x).$$
+
+**Étape 2 — Justifier par l'angle moitié.**
+La factorisation par les exponentielles redonne le résultat : $\mathrm{e}^{ip}+\mathrm{e}^{iq}=2\cos\frac{p-q}{2}\,\mathrm{e}^{i(p+q)/2}$, et $\cos(-x)=\cos x$.
+
+**Étape 3 — Vérifier.**
+En $x=0$ : $\cos 0+\cos 0=2$ et $2\cos 0\cos 0=2$. En $x=\frac{\pi}{6}$ : $\cos\frac{5\pi}{6}+\cos\frac{\pi}{2}=-\frac{\sqrt{3}}{2}$ et $2\cos\frac{2\pi}{3}\cos\frac{\pi}{6}=2\times\left(-\frac{1}{2}\right)\times\frac{\sqrt{3}}{2}=-\frac{\sqrt{3}}{2}$. Le produit trouvé est correct.
+
+> **Conclusion.** On obtient $\cos(3x)+\cos(5x)=\boxed{2\cos(4x)\cos x}$, soit [code]2*cos(4*x)*cos(x)[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+La proposition A est la formule d'Euler du cosinus : elle est vraie. La proposition B oublie le facteur $i$ : $\frac{\mathrm{e}^{i\theta}-\mathrm{e}^{-i\theta}}{2}=i\sin\theta$, elle est fausse.
+
+**Étape 2 — Vérifier la proposition C.**
+En factorisant par $\mathrm{e}^{i(\alpha+\beta)/2}$ :
+$$\mathrm{e}^{i\alpha}+\mathrm{e}^{i\beta}=\mathrm{e}^{i(\alpha+\beta)/2}\left(\mathrm{e}^{i(\alpha-\beta)/2}+\mathrm{e}^{-i(\alpha-\beta)/2}\right)=2\cos\frac{\alpha-\beta}{2}\,\mathrm{e}^{i(\alpha+\beta)/2}.$$
+C est vraie.
+
+**Étape 3 — Vérifier la proposition D.**
+En prenant la partie imaginaire de cette identité avec $\alpha=p$ et $\beta=q$, on obtient $\sin p+\sin q=2\sin\frac{p+q}{2}\cos\frac{p-q}{2}$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Linéariser $\cos^2 x$.**
+On sait que $\cos^2 x=\frac{1+\cos(2x)}{2}$. En élevant au carré :
+$$\cos^4 x=\frac{1}{4}\left(1+2\cos(2x)+\cos^2(2x)\right).$$
+
+**Étape 2 — Linéariser $\cos^2(2x)$.**
+En appliquant encore la formule avec l'angle $2x$ : $\cos^2(2x)=\frac{1+\cos(4x)}{2}$. Donc
+$$\cos^4 x=\frac{1}{4}+\frac{1}{2}\cos(2x)+\frac{1}{8}+\frac{1}{8}\cos(4x)=\frac{3}{8}+\frac{1}{2}\cos(2x)+\frac{1}{8}\cos(4x).$$
+
+**Étape 3 — Contrôler et écarter les distracteurs.**
+En $x=0$, on obtient $\frac{3}{8}+\frac{1}{2}+\frac{1}{8}=1$ ; en $x=\frac{\pi}{2}$, on obtient $\frac{3}{8}-\frac{1}{2}+\frac{1}{8}=0$. A est la linéarisation de $\sin^4 x$ ; C a un terme constant faux ; D donne un terme constant négatif. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\frac{1}{8}\cos(4x)+\frac{1}{2}\cos(2x)+\frac{3}{8}$ ».`,
+    r`**Étape 1 — Écrire $\sin x\cos^3 x$ avec une première identité.**
+On a $\sin x\cos x=\frac{1}{2}\sin(2x)$ et $\cos^2 x=\frac{1+\cos(2x)}{2}$. Donc
+$$\sin x\cos^3 x=\left(\sin x\cos x\right)\cos^2 x=\frac{1}{2}\sin(2x)\times\frac{1+\cos(2x)}{2}.$$
+
+**Étape 2 — Développer et linéariser.**
+$$\sin x\cos^3 x=\frac{1}{4}\sin(2x)+\frac{1}{4}\sin(2x)\cos(2x).$$
+Or $\sin(2x)\cos(2x)=\frac{1}{2}\sin(4x)$, donc
+$$\sin x\cos^3 x=\frac{1}{4}\sin(2x)+\frac{1}{8}\sin(4x).$$
+Ainsi $a=\frac{1}{4}$, $b=\frac{1}{8}$ et $a+b=\frac{3}{8}$.
+
+**Étape 3 — Vérifier.**
+En $x=\frac{\pi}{4}$ : $\sin x\cos^3 x=\left(\frac{\sqrt{2}}{2}\right)^4=\frac{1}{4}$ et $\frac{1}{4}\sin\frac{\pi}{2}+\frac{1}{8}\sin\pi=\frac{1}{4}$. Le calcul est cohérent.
+
+> **Conclusion.** On obtient $a+b=\boxed{\frac{3}{8}}$.`,
+    r`**Étape 1 — Vérifier les propositions A et D.**
+A : $\cos^2 x-\sin^2 x=\cos(2x)$ est la formule de duplication du cosinus, vraie pour tout réel $x$. D : $\sin x\cos x=\frac{1}{2}\sin(2x)$ est la formule de duplication du sinus, également vraie.
+
+**Étape 2 — Vérifier la proposition B.**
+D'après la linéarisation de $\cos^3 x$ :
+$$\cos^3 x=\frac{\left(\mathrm{e}^{ix}+\mathrm{e}^{-ix}\right)^3}{8}=\frac{1}{4}\cos(3x)+\frac{3}{4}\cos x=\frac{3\cos x+\cos(3x)}{4}.$$
+La proposition B est vraie.
+
+**Étape 3 — Réfuter la proposition C.**
+En $x=\frac{\pi}{2}$, $\sin^3 x=1$ alors que $\frac{3\sin x+\sin(3x)}{4}=\frac{3\times 1+\sin\frac{3\pi}{2}}{4}=\frac{3-1}{4}=\frac{1}{2}$. La proposition C est fausse : la bonne formule est $\sin^3 x=\frac{3\sin x-\sin(3x)}{4}$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Identifier $p$ et $q$.**
+On utilise $\sin p+\sin q=2\sin\frac{p+q}{2}\cos\frac{p-q}{2}$ avec $p=3x$ et $q=x$.
+
+**Étape 2 — Calculer les angles moitié.**
+$$\frac{p+q}{2}=\frac{3x+x}{2}=2x \qquad\text{et}\qquad \frac{p-q}{2}=\frac{3x-x}{2}=x.$$
+Ainsi $\sin(3x)+\sin x=2\sin(2x)\cos x$, donc $a=2$ et $b=1$.
+
+**Étape 3 — Vérifier et conclure.**
+En $x=\frac{\pi}{4}$ : $\sin\frac{3\pi}{4}+\sin\frac{\pi}{4}=\frac{\sqrt{2}}{2}+\frac{\sqrt{2}}{2}=\sqrt{2}$ et $2\sin\frac{\pi}{2}\cos\frac{\pi}{4}=2\times 1\times\frac{\sqrt{2}}{2}=\sqrt{2}$. La plus grande valeur entre $a=2$ et $b=1$ est $2$.
+
+> **Conclusion.** La plus grande valeur entre $a$ et $b$ est « 2 ».`,
+    r`**Étape 1 — Regrouper les termes.**
+On écrit $\sin^3 x\cos x=(\sin x\cos x)\sin^2 x$. Or $\sin x\cos x=\frac{1}{2}\sin(2x)$ et $\sin^2 x=\frac{1-\cos(2x)}{2}$. Donc
+$$\sin^3 x\cos x=\frac{1}{4}\sin(2x)\left(1-\cos(2x)\right)=\frac{1}{4}\sin(2x)-\frac{1}{4}\sin(2x)\cos(2x).$$
+
+**Étape 2 — Linéariser le produit.**
+Comme $\sin(2x)\cos(2x)=\frac{1}{2}\sin(4x)$, il vient
+$$\sin^3 x\cos x=\frac{1}{4}\sin(2x)-\frac{1}{8}\sin(4x).$$
+On lit $a=\frac{1}{4}$ et $b=-\frac{1}{8}$.
+
+**Étape 3 — Vérifier.**
+En $x=\frac{\pi}{6}$ : $\sin^3 x\cos x=\left(\frac{1}{2}\right)^3\times\frac{\sqrt{3}}{2}=\frac{\sqrt{3}}{16}$ et $\frac{1}{4}\sin\frac{\pi}{3}-\frac{1}{8}\sin\frac{2\pi}{3}=\frac{\sqrt{3}}{8}-\frac{\sqrt{3}}{16}=\frac{\sqrt{3}}{16}$. C'est cohérent.
+
+> **Conclusion.** On obtient $\sin^3 x\cos x=\boxed{\frac{1}{4}\sin(2x)-\frac{1}{8}\sin(4x)}$, soit [code]1/4*sin(2*x)-1/8*sin(4*x)[/code].`,
+    r`**Étape 1 — Factoriser par l'angle moitié.**
+Pour $\theta\in]-\pi\,;\,\pi[$, on a
+$$1+\mathrm{e}^{i\theta}=2\cos\frac{\theta}{2}\,\mathrm{e}^{i\theta/2}.$$
+Ici $\theta=-\frac{2\pi}{5}$ convient.
+
+**Étape 2 — Calculer module et argument.**
+On a $\frac{\theta}{2}=-\frac{\pi}{5}$, donc
+$$1+\mathrm{e}^{-2i\pi/5}=2\cos\left(-\frac{\pi}{5}\right)\mathrm{e}^{-i\pi/5}=2\cos\frac{\pi}{5}\,\mathrm{e}^{-i\pi/5}.$$
+Comme $\frac{\pi}{5}\in]0\,;\,\pi/2[$, $2\cos\frac{\pi}{5}>0$ : le module est $2\cos\frac{\pi}{5}$ et un argument est $-\frac{\pi}{5}$, proposition C.
+
+**Étape 3 — Écarter les distracteurs.**
+A garde l'argument $\theta$ au lieu de $\theta/2$ ; B remplace le cosinus par le sinus ; D utilise $\frac{2\pi}{5}$ au lieu de $\frac{\pi}{5}$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « module $2\cos\frac{\pi}{5}$ et argument $-\frac{\pi}{5}$ ».`,
+    r`**Étape 1 — Linéariser $\cos^4 x$ et $\sin^4 x$.**
+En élevant au carré $\cos^2 x=\frac{1+\cos(2x)}{2}$ et $\sin^2 x=\frac{1-\cos(2x)}{2}$ :
+$$\cos^4 x=\frac{3}{8}+\frac{1}{2}\cos(2x)+\frac{1}{8}\cos(4x), \qquad \sin^4 x=\frac{3}{8}-\frac{1}{2}\cos(2x)+\frac{1}{8}\cos(4x).$$
+
+**Étape 2 — Additionner.**
+Les termes en $\cos(2x)$ s'annulent :
+$$\cos^4 x+\sin^4 x=\frac{3}{4}+\frac{1}{4}\cos(4x).$$
+On pouvait aussi écrire $\cos^4 x+\sin^4 x=1-2\sin^2 x\cos^2 x=1-\frac{1}{2}\sin^2(2x)$.
+
+**Étape 3 — Évaluer en $x=\frac{\pi}{8}$.**
+On a $4x=\frac{\pi}{2}$, donc $\cos(4x)=0$, d'où
+$$\cos^4\frac{\pi}{8}+\sin^4\frac{\pi}{8}=\frac{3}{4}.$$
+
+> **Conclusion.** La valeur exacte est $\boxed{0,75}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+On a $\cos^4 x+\sin^4 x=(\cos^2 x+\sin^2 x)^2-2\sin^2 x\cos^2 x=1-\frac{1}{2}\sin^2(2x)$. Or $\sin^2(2x)=\frac{1-\cos(4x)}{2}$, donc
+$$\cos^4 x+\sin^4 x=1-\frac{1-\cos(4x)}{4}=\frac{3}{4}+\frac{1}{4}\cos(4x).$$
+La proposition A est vraie.
+
+**Étape 2 — Vérifier la proposition B.**
+$\cos^2 x\sin^2 x=(\sin x\cos x)^2=\left(\frac{1}{2}\sin(2x)\right)^2=\frac{1}{4}\sin^2(2x)=\frac{1-\cos(4x)}{8}$. La proposition B est vraie.
+
+**Étape 3 — Vérifier C et D.**
+$\cos^4 x-\sin^4 x=(\cos^2 x-\sin^2 x)(\cos^2 x+\sin^2 x)=\cos(2x)$, et non $-\cos(2x)$ : C est fausse. Enfin, la linéarisation de $\sin^4 x$ donne $\frac{3}{8}-\frac{1}{2}\cos(2x)+\frac{1}{8}\cos(4x)$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Développer avec le binôme de Newton.**
+$$\left(\mathrm{e}^{ix}+\mathrm{e}^{-ix}\right)^5=\left(\mathrm{e}^{5ix}+\mathrm{e}^{-5ix}\right)+5\left(\mathrm{e}^{3ix}+\mathrm{e}^{-3ix}\right)+10\left(\mathrm{e}^{ix}+\mathrm{e}^{-ix}\right),$$
+car les coefficients binomiaux sont $1,5,10,10,5,1$.
+
+**Étape 2 — Revenir aux cosinus.**
+Comme $\mathrm{e}^{ikx}+\mathrm{e}^{-ikx}=2\cos(kx)$ et $32=2^5$ :
+$$\cos^5 x=\frac{1}{32}\left(2\cos 5x+10\cos 3x+20\cos x\right)=\frac{1}{16}\cos 5x+\frac{5}{16}\cos 3x+\frac{5}{8}\cos x.$$
+Le coefficient de $\cos(3x)$ vaut $\frac{5}{16}$, proposition D.
+
+**Étape 3 — Contrôler et éliminer.**
+En $x=0$, $\frac{1}{16}+\frac{5}{16}+\frac{10}{16}=1$. C oublie le facteur $\frac{1}{2}$ d'Euler, B ne regroupe pas les termes conjugués et A oublie le coefficient binomial $5$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\frac{5}{16}$ ».`,
+    r`**Étape 1 — Remarquer une puissance sixième.**
+$$\cos^3 x\sin^3 x=(\sin x\cos x)^3=\left(\frac{1}{2}\sin(2x)\right)^3=\frac{1}{8}\sin^3(2x).$$
+
+**Étape 2 — Linéariser $\sin^3(2x)$.**
+On sait que $\sin^3 u=\frac{3\sin u-\sin(3u)}{4}$. Avec $u=2x$ :
+$$\sin^3(2x)=\frac{3\sin(2x)-\sin(6x)}{4}.$$
+Donc
+$$\cos^3 x\sin^3 x=\frac{1}{8}\times\frac{3\sin(2x)-\sin(6x)}{4}=\frac{3}{32}\sin(2x)-\frac{1}{32}\sin(6x).$$
+
+**Étape 3 — Vérifier.**
+En $x=\frac{\pi}{4}$ : $\cos^3 x\sin^3 x=\left(\frac{\sqrt{2}}{2}\right)^6=\frac{1}{8}$ et $\frac{3}{32}\sin\frac{\pi}{2}-\frac{1}{32}\sin\frac{3\pi}{2}=\frac{3}{32}+\frac{1}{32}=\frac{1}{8}$. Le résultat est exact.
+
+> **Conclusion.** On obtient $\cos^3 x\sin^3 x=\boxed{\frac{3}{32}\sin(2x)-\frac{1}{32}\sin(6x)}$, soit [code]3/32*sin(2*x)-1/32*sin(6*x)[/code].`,
+    r`**Étape 1 — Exprimer $\cos^6 x+\sin^6 x$ avec $a=\cos^2 x$ et $b=\sin^2 x$.**
+En utilisant $a^3+b^3=(a+b)^3-3ab(a+b)$ avec $a+b=1$ :
+$$\cos^6 x+\sin^6 x=1-3\cos^2 x\sin^2 x.$$
+
+**Étape 2 — Linéariser.**
+Or $\cos x\sin x=\frac{1}{2}\sin(2x)$, donc $\cos^2 x\sin^2 x=\frac{1}{4}\sin^2(2x)=\frac{1-\cos(4x)}{8}$. Ainsi
+$$\cos^6 x+\sin^6 x=1-\frac{3}{8}\left(1-\cos(4x)\right)=\frac{5}{8}+\frac{3}{8}\cos(4x).$$
+
+**Étape 3 — Évaluer en $x=\frac{\pi}{8}$.**
+On a $4x=\frac{\pi}{2}$, donc $\cos(4x)=0$, d'où
+$$\cos^6\frac{\pi}{8}+\sin^6\frac{\pi}{8}=\frac{5}{8}=0,625.$$
+On peut contrôler que pour $x=0$ on retrouve bien $1$.
+
+> **Conclusion.** La valeur exacte est $\boxed{\frac{5}{8}}$.`,
+    r`**Étape 1 — Appliquer la formule de la différence.**
+Avec $\alpha=2\theta$ et $\beta=\theta$, $\mathrm{e}^{i\alpha}-\mathrm{e}^{i\beta}=2i\sin\frac{\alpha-\beta}{2}\,\mathrm{e}^{i(\alpha+\beta)/2}$ donne
+$$\mathrm{e}^{2i\theta}-\mathrm{e}^{i\theta}=2i\sin\frac{\theta}{2}\,\mathrm{e}^{i3\theta/2}.$$
+
+**Étape 2 — Forme trigonométrique.**
+Or $i=\mathrm{e}^{i\pi/2}$, d'où $2\sin\frac{\theta}{2}\,\mathrm{e}^{i(3\theta/2+\pi/2)}$. Pour $\theta\in]0\,;\,\pi/3[$, $\sin\frac{\theta}{2}>0$ : le module est $2\sin\frac{\theta}{2}$ et un argument est $\frac{3\theta}{2}+\frac{\pi}{2}$ (proposition A).
+
+**Étape 3 — Éliminer.**
+B oublie le facteur $i=\mathrm{e}^{i\pi/2}$, C remplace sinus par cosinus et D inverse somme et différence : seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « module $2\sin\frac{\theta}{2}$ et argument $\frac{3\theta}{2}+\frac{\pi}{2}$ ».`,
+  ],
+  "exp-complexes-trigonometrie-methodes-s3": [
+    r`**Étape 1 — Appliquer la formule des racines $n$-ièmes.**
+On écrit $1 = 1\mathrm{e}^{i\times0}$ : ici $r = 1$ et $\theta = 0$. Les solutions de $z^3 = 1$ sont donc $z_k = 1^{1/3}\mathrm{e}^{i(0+2k\pi)/3} = \mathrm{e}^{2ik\pi/3}$ pour $k = 0, 1, 2$.
+
+**Étape 2 — Écarter les distracteurs.**
+La proposition B donne $1$, $\mathrm{e}^{i\pi/3}$ et $\mathrm{e}^{i2\pi/3}$ : or $(\mathrm{e}^{i\pi/3})^3 = -1 \ne 1$. La proposition C donne les racines quatrièmes de l'unité, dont $-1$ n'est pas racine cubique de $1$. La proposition D oublie que $1^{1/3} = 1$ et non $3$.
+
+**Étape 3 — Vérifier.**
+$(\mathrm{e}^{2ik\pi/3})^3 = \mathrm{e}^{2ik\pi} = 1$ pour tout entier $k$, et les trois arguments $0$, $\frac{2\pi}{3}$, $\frac{4\pi}{3}$ sont distincts modulo $2\pi$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\left\{\mathrm{e}^{2ik\pi/3} \,;\, k=0,1,2\right\}$ ».`,
+    r`**Étape 1 — Écrire $27i$ sous forme exponentielle.**
+Le module de $27i$ vaut $27$ et son argument vaut $\frac{\pi}{2}$, donc $27i = 27\mathrm{e}^{i\pi/2}$ : $r = 27$ et $\theta = \frac{\pi}{2}$.
+
+**Étape 2 — Calculer le module des racines.**
+Les solutions de $z^3 = 27\mathrm{e}^{i\pi/2}$ ont pour module $r^{1/3} = 27^{1/3}$. Comme $3^3 = 27$, on obtient $27^{1/3} = 3$.
+
+**Étape 3 — Vérifier.**
+Les racines sont $z_k = 3\mathrm{e}^{i(\pi/6 + 2k\pi/3)}$ pour $k = 0, 1, 2$. Leur module est bien $3$, et $3^3 = 27$ confirme que le module se cube pour redonner $27$.
+
+> **Conclusion.** Le module commun des solutions est $\boxed{3}$.`,
+    r`**Étape 1 — Écrire l'équation sous forme exponentielle.**
+On a $-1 = 1\mathrm{e}^{i\pi}$ : $r = 1$ et $\theta = \pi$. Les solutions de $z^2 = -1$ sont $z_k = 1^{1/2}\mathrm{e}^{i(\pi+2k\pi)/2}$ pour $k = 0, 1$.
+
+**Étape 2 — Calculer les deux racines.**
+Pour $k = 0$ : $z_0 = \mathrm{e}^{i\pi/2} = i$. Pour $k = 1$ : $z_1 = \mathrm{e}^{i3\pi/2} = -i$.
+
+**Étape 3 — Vérifier.**
+$(-i)^2 = (-1)^2 i^2 = -1$ : l'autre solution est bien $-i$. Les deux racines sont opposées, ce qui est normal pour l'équation $z^2 = -1$.
+
+> **Conclusion.** L'autre solution est $-i$, soit la réponse « -i ».`,
+    r`**Étape 1 — Identifier $r$ et $\theta$.**
+Le réel $a$ est strictement positif, donc $a^6 = a^6\mathrm{e}^{i\times0}$ : $r = a^6$ et $\theta = 0$.
+
+**Étape 2 — Appliquer la formule des racines $n$-ièmes.**
+Pour $n = 3$, les solutions sont $z_k = (a^6)^{1/3}\mathrm{e}^{i(0+2k\pi)/3}$ avec $k = 0, 1, 2$. Leur module commun est donc $r^{1/3} = (a^6)^{1/3} = a^{6/3} = a^2$, car $a > 0$.
+
+**Étape 3 — Contrôler.**
+Le module de $z_k$ est $a^2$, et $(a^2)^3 = a^6 = r$ : en élevant une racine au cube, on retrouve bien le module de $a^6$. Les trois racines ont pour arguments $\frac{2k\pi}{3}$.
+
+> **Conclusion.** Le module commun vaut $\boxed{a^2}$, soit [code]a^2[/code].`,
+    r`**Étape 1 — Résoudre $z^3 = 8$.**
+On écrit $8 = 8\mathrm{e}^{i\times0}$, donc $r^{1/3} = 2$ et les solutions sont $z_k = 2\mathrm{e}^{2ik\pi/3}$ pour $k = 0, 1, 2$, soit $2$, $-1+i\sqrt{3}$ et $-1-i\sqrt{3}$.
+
+**Étape 2 — Comparer aux propositions.**
+La proposition A, $-2$, vérifie $(-2)^3 = -8 \ne 8$. La proposition B, $-1+i\sqrt{3} = 2\mathrm{e}^{i2\pi/3}$, vérifie $(2\mathrm{e}^{i2\pi/3})^3 = 8\mathrm{e}^{i2\pi} = 8$. La proposition C, $1+i\sqrt{3} = 2\mathrm{e}^{i\pi/3}$, donne le cube $8\mathrm{e}^{i\pi} = -8$. La proposition D, $2i = 2\mathrm{e}^{i\pi/2}$, donne $(2i)^3 = -8i$.
+
+**Étape 3 — Conclure.**
+Seule la valeur $-1+i\sqrt{3}$ est racine cubique de $8$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-1+i\sqrt{3}$ ».`,
+    r`**Étape 1 — Calculer le module de $3 + 4i$.**
+$\lvert 3+4i \rvert = \sqrt{3^2+4^2} = \sqrt{25} = 5$. Les solutions de $z^2 = 3+4i$ ont donc pour module $\sqrt{5}$.
+
+**Étape 2 — Écrire $z_+ = x + iy$.**
+L'égalité $(x+iy)^2 = 3+4i$ donne $x^2 - y^2 = 3$ et $2xy = 4$. Comme $z_+$ a une partie imaginaire positive et $2xy = 4 > 0$, on a $y > 0$ et $x > 0$.
+
+**Étape 3 — Résoudre le système.**
+Avec $x^2 + y^2 = \lvert z_+ \rvert^2 = 5$, on obtient $x^2 = \frac{5+3}{2} = 4$ et $y^2 = \frac{5-3}{2} = 1$. Donc $x = 2$ et $y = 1$, d'où $z_+ = 2+i$.
+
+**Étape 4 — Vérifier.**
+$(2+i)^2 = 4 + 4i + i^2 = 3+4i$ : la partie réelle de $z_+$ est bien $2$.
+
+> **Conclusion.** La partie réelle de $z_+$ est $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier A et C.**
+On a $\lvert z_k \rvert = r^{1/n}$ : A est vraie. Les arguments successifs diffèrent de $\frac{2\pi}{n}$ : les points sont régulièrement espacés sur le cercle de centre $O$, donc sommets d'un polygone régulier à $n$ sommets, C est vraie.
+
+**Étape 2 — Vérifier B.**
+Multiplier $z_k$ par $\mathrm{e}^{2i\pi/n}$ ajoute $\frac{2\pi}{n}$ à l'argument et donne $z_{k+1}$ : B est vraie.
+
+**Étape 3 — Réfuter D.**
+Les arguments $\frac{\theta+2k\pi}{n}$, pour $k = 0, \dots, n-1$, sont deux à deux distincts modulo $2\pi$ : D est fausse.
+
+> **Conclusion.** La proposition A (« Les solutions ont pour module $r^{1/n}$. ») est vraie, la proposition B (« La rotation d'angle $\frac{2\pi}{n}$ envoie $z_k$ sur $z_{k+1}$. ») est vraie et la proposition C (« Les points d'affixes $z_k$ forment un polygone régulier à $n$ sommets. ») est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire $a^{12}$ en forme exponentielle.**
+Comme $a > 0$, $a^{12} = a^{12}\mathrm{e}^{i\times0}$ : $r = a^{12}$ et $\theta = 0$. L'équation s'écrit $z^4 = a^{12}\mathrm{e}^{i\times0}$.
+
+**Étape 2 — Calculer le module des racines.**
+Pour $n = 4$, les solutions sont $z_k = (a^{12})^{1/4}\mathrm{e}^{i(0+2k\pi)/4}$ pour $k = 0, 1, 2, 3$. Leur module commun est $(a^{12})^{1/4} = a^{12/4} = a^3$.
+
+**Étape 3 — Vérifier.**
+$(a^3)^4 = a^{12}$ : en élevant au quatrième une racine, on retrouve le module $a^{12}$ du nombre de départ. Les quatre racines forment un carré de rayon $a^3$.
+
+> **Conclusion.** Le module commun vaut $\boxed{a^3}$, soit [code]a^3[/code].`,
+    r`**Étape 1 — Paramétrer les racines douzièmes de l'unité.**
+Les solutions de $z^{12} = 1$ sont $\omega_k = \mathrm{e}^{2ik\pi/12} = \mathrm{e}^{ik\pi/6}$ pour $k = 0, 1, \dots, 11$. Leur partie imaginaire est $\sin\left(\frac{k\pi}{6}\right)$.
+
+**Étape 2 — Compter les parties imaginaires positives.**
+Pour $k$ compris entre $0$ et $11$, l'angle $\frac{k\pi}{6}$ décrit $0$, $\frac{\pi}{6}$, puis jusqu'à $\frac{11\pi}{6}$. Le sinus est strictement positif lorsque $0 < \frac{k\pi}{6} < \pi$ modulo $2\pi$, c'est-à-dire pour $k = 1, 2, 3, 4, 5$.
+
+**Étape 3 — Contrôler.**
+Pour $k = 0$ et $k = 6$, le sinus est nul ; pour $k = 7, \dots, 11$, il est strictement négatif. Il y a donc exactement cinq racines dans le demi-plan supérieur.
+
+> **Conclusion.** Cinq racines douzièmes de l'unité ont une partie imaginaire strictement positive : $\boxed{5}$.`,
+    r`**Étape 1 — Reconnaître une somme géométrique.**
+On a $\omega = \mathrm{e}^{2i\pi/5}$, donc $\omega \ne 1$ et $\omega^5 = \mathrm{e}^{2i\pi} = 1$. La somme $S = 1 + \omega + \omega^2 + \omega^3 + \omega^4$ s'écrit aussi $\frac{\omega^5-1}{\omega-1}$.
+
+**Étape 2 — Calculer.**
+Le numérateur vaut $\omega^5 - 1 = 1 - 1 = 0$, tandis que le dénominateur $\omega - 1$ est non nul. Donc $S = 0$.
+
+**Étape 3 — Interpréter.**
+Les nombres $\omega$, $\omega^2$, $\omega^3$, $\omega^4$ sont les quatre autres racines cinquièmes de l'unité : leur somme vaut $-1$, et en ajoutant $1$ on retrouve bien $0$.
+
+> **Conclusion.** La somme vaut $\boxed{0}$, soit la réponse « 0 ».`,
+    r`**Étape 1 — Placer les racines cinquièmes de l'unité.**
+Les racines de $z^5 = 1$ sont $\omega_k = \mathrm{e}^{2ik\pi/5}$ pour $k = 0, 1, 2, 3, 4$. Leurs points sont sur le cercle unité et deux sommets consécutifs correspondent à des arguments qui diffèrent de $\frac{2\pi}{5}$.
+
+**Étape 2 — Convertir en degrés et écarter les distracteurs.**
+$\frac{2\pi}{5}$ radians vaut $\frac{2\pi}{5} \times \frac{180}{\pi} = 72$ degrés. La proposition A ($60^\circ$) correspond à un hexagone régulier, la proposition B ($90^\circ$) à un carré et la proposition D ($120^\circ$) à un triangle équilatéral. Seule la proposition C convient.
+
+**Étape 3 — Vérifier la cohérence.**
+Cinq secteurs de $72$ degrés donnent $5 \times 72 = 360$ degrés : on fait bien un tour complet en cinq pas.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $72^\circ$ ».`,
+    r`**Étape 1 — Expliciter les quatre solutions.**
+Comme $a > 0$, $a^4 = a^4\mathrm{e}^{i\times0}$. Les solutions de $z^4 = a^4$ sont $z_k = a\mathrm{e}^{2ik\pi/4} = a\mathrm{e}^{ik\pi/2}$ pour $k = 0, 1, 2, 3$, soit $a$, $ia$, $-a$ et $-ia$.
+
+**Étape 2 — Calculer le produit.**
+Le produit vaut $a \times ia \times (-a) \times (-ia) = a^4 \times i \times (-1) \times (-i)$. Or $i \times (-i) = -i^2 = 1$, donc le produit est $-a^4$.
+
+**Étape 3 — Contrôler par les racines de l'unité.**
+Le produit des racines quatrièmes de l'unité vaut $(-1)^{4-1} = -1$. En multipliant chaque racine par le module $a$, le produit est multiplié par $a^4$, d'où $-a^4$.
+
+> **Conclusion.** Le produit des quatre solutions vaut $\boxed{-a^4}$, soit [code]-a^4[/code].`,
+    r`**Étape 1 — Écrire le produit des racines.**
+Les racines $n$-ièmes de l'unité sont $\omega_k = \mathrm{e}^{2ik\pi/n}$ pour $k = 0, 1, \dots, n-1$. Leur produit est $\omega_0\omega_1\cdots\omega_{n-1} = \mathrm{e}^{i\frac{2\pi}{n}(0+1+\dots+n-1)}$.
+
+**Étape 2 — Calculer la somme des exposants.**
+La somme $0 + 1 + \dots + n-1$ vaut $\frac{n(n-1)}{2}$. L'exposant vaut donc $\frac{2\pi}{n} \times \frac{n(n-1)}{2} = (n-1)\pi$, et le produit est $\mathrm{e}^{i(n-1)\pi} = (-1)^{n-1}$.
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition A ($1$) n'est vraie que si $n$ est impair, la proposition B ($-1$) que si $n$ est pair. La proposition D ($0$) est la valeur de la somme des racines, pas de leur produit. La formule valable pour tout $n \ge 2$ est donc $(-1)^{n-1}$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(-1)^{n-1}$ ».`,
+    r`**Étape 1 — Écrire $-27$ sous forme exponentielle.**
+On a $-27 = 27\mathrm{e}^{i\pi}$ et $27^{1/6} = (3^3)^{1/6} = 3^{1/2} = \sqrt{3}$. Les solutions de $z^6 = -27$ sont donc $z_k = \sqrt{3}\mathrm{e}^{i(\pi/6 + k\pi/3)}$ pour $k = 0, 1, \dots, 5$.
+
+**Étape 2 — Lister les arguments.**
+L'argument $\alpha_k = \frac{\pi}{6} + \frac{k\pi}{3}$ donne successivement $\frac{\pi}{6}$, $\frac{\pi}{2}$, $\frac{5\pi}{6}$, $\frac{7\pi}{6}$, $\frac{3\pi}{2}$ et $\frac{11\pi}{6}$.
+
+**Étape 3 — Compter les parties réelles négatives.**
+La partie réelle $\sqrt{3}\cos(\alpha)$ est strictement négative pour $\alpha = \frac{5\pi}{6}$ et $\alpha = \frac{7\pi}{6}$ ; elle est nulle pour $\frac{\pi}{2}$ et $\frac{3\pi}{2}$, positive pour $\frac{\pi}{6}$ et $\frac{11\pi}{6}$. Il y a donc deux solutions.
+
+> **Conclusion.** Exactement deux solutions ont une partie réelle strictement négative : $\boxed{2}$.`,
+    r`**Étape 1 — Vérifier A et B.**
+Les racines $n$-ièmes de l'unité sont $\omega_k = \mathrm{e}^{2ik\pi/n}$. Leur somme vaut $\frac{1-\omega_1^n}{1-\omega_1} = 0$ : A est vraie. Leur produit vaut $\mathrm{e}^{i(n-1)\pi} = (-1)^{n-1}$ : B est vraie.
+
+**Étape 2 — Vérifier C.**
+$z^3 = 8$ a pour solutions $2\mathrm{e}^{2ik\pi/3}$ ($k = 0, 1, 2$) : trois points de module $2$, d'arguments $0$, $\frac{2\pi}{3}$, $\frac{4\pi}{3}$, donc un triangle équilatéral de centre $O$. C est vraie.
+
+**Étape 3 — Réfuter D.**
+Les racines de $z^4 = 16$ ont pour module $16^{1/4} = 2$ et non $16$ : D est fausse.
+
+> **Conclusion.** La proposition A (« La somme de ces racines est nulle. ») est vraie, la proposition B (« Le produit de ces racines vaut $(-1)^{n-1}$. ») est vraie et la proposition C (« Les racines de $z^3 = 8$ forment un triangle équilatéral de centre $O$. ») est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Écrire le second membre en forme exponentielle.**
+Ici $r = a^3$ et $\theta = \frac{\pi}{3}$ avec $a > 0$. Les solutions sont $z_k = a\mathrm{e}^{i(\pi/3+2k\pi)/3}$ pour $k = 0, 1, 2$.
+
+**Étape 2 — Repérer la solution d'argument $\frac{\pi}{9}$.**
+En divisant l'angle par $3$, $z_k = a\mathrm{e}^{i(\pi/9+2k\pi/3)}$. Pour $k = 0$, l'argument est $\frac{\pi}{9}$ : c'est la solution cherchée.
+
+**Étape 3 — Calculer la partie réelle.**
+$z_0 = a\mathrm{e}^{i\pi/9} = a\cos\left(\frac{\pi}{9}\right) + ia\sin\left(\frac{\pi}{9}\right)$. La partie réelle vaut donc $a\cos\left(\frac{\pi}{9}\right)$.
+
+> **Conclusion.** La partie réelle cherchée est $\boxed{a\cos\left(\frac{\pi}{9}\right)}$, soit [code]a*cos(pi/9)[/code].`,
+    r`**Étape 1 — Factoriser $z^7 - 1$.**
+Les racines septièmes de l'unité sont $\omega^k = \mathrm{e}^{2ik\pi/7}$ pour $k = 0, \dots, 6$, avec $\omega^0 = 1$. Donc $z^7 - 1 = (z-1)(z-\omega)(z-\omega^2)\cdots(z-\omega^6)$.
+
+**Étape 2 — Isoler le produit cherché.**
+En divisant par $z-1$, on obtient $1 + z + z^2 + \dots + z^6 = (z-\omega)(z-\omega^2)\cdots(z-\omega^6)$. En posant $z = 1$ : $1 + 1 + \dots + 1 = 7 = (1-\omega)(1-\omega^2)\cdots(1-\omega^6)$.
+
+**Étape 3 — Écarter les distracteurs.**
+Le produit n'est pas nul car $\omega^k \ne 1$ pour $k = 1, \dots, 6$. La valeur est le nombre de termes de la somme, soit $7$, et non $1$ ni $-7$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $7$ ».`,
+    r`**Étape 1 — Développer chaque terme.**
+Pour $k = 0, \dots, 4$, $(1+\omega^k)^2 = 1 + 2\omega^k + \omega^{2k}$. Donc $S = \sum_{k=0}^{4} 1 + 2\sum_{k=0}^{4}\omega^k + \sum_{k=0}^{4}\omega^{2k}$.
+
+**Étape 2 — Calculer les deux sommes.**
+Comme $\omega = \mathrm{e}^{2i\pi/5} \ne 1$ et $\omega^5 = 1$, on a $\sum_{k=0}^{4}\omega^k = \frac{\omega^5-1}{\omega-1} = 0$. De même, $\omega^2$ est aussi une racine cinquième de l'unité différente de $1$, donc $\sum_{k=0}^{4}\omega^{2k} = 0$ : la multiplication par $2$ permute simplement les puissances modulo $5$.
+
+**Étape 3 — Conclure.**
+Il reste $S = 5 + 2 \times 0 + 0 = 5$.
+
+> **Conclusion.** On obtient $S = \boxed{5}$.`,
+    r`**Étape 1 — Vérifier B et D.**
+Les $\omega_k = \mathrm{e}^{2ik\pi/5}$ sont les racines de $z^5 = 1$. Leur somme est nulle (somme géométrique) : B est vraie. De module $1$ et d'arguments espacés de $\frac{2\pi}{5}$, elles forment un pentagone régulier : D est vraie.
+
+**Étape 2 — Vérifier A.**
+$\omega_4 = \mathrm{e}^{-2i\pi/5}$ est le conjugué de $\omega_1 = \mathrm{e}^{2i\pi/5}$, donc $\omega_1+\omega_4 = 2\cos\frac{2\pi}{5}$ : A est vraie.
+
+**Étape 3 — Réfuter C.**
+$\omega_1\omega_2\omega_3\omega_4 = \mathrm{e}^{2i\pi(1+2+3+4)/5} = \mathrm{e}^{4i\pi} = 1 \ne -1$ : C est fausse.
+
+> **Conclusion.** La proposition A (« $\omega_1+\omega_4 = 2\cos\frac{2\pi}{5}$. ») est vraie, la proposition B (« La somme des cinq racines est nulle. ») est vraie et la proposition D (« Les points d'affixes $\omega_k$ forment un pentagone régulier. ») est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Rappeler les solutions.**
+Pour $z_0 = r\mathrm{e}^{i\theta}$ avec $r > 0$, les solutions de $z^n = z_0$ sont $z_k = r^{1/n}\mathrm{e}^{i(\theta+2k\pi)/n}$ pour $k = 0, \dots, n-1$ : ce sont les racines de $z^n - z_0$.
+
+**Étape 2 — Calculer somme et produit.**
+La somme des racines vaut $0$ pour tout $n \ge 2$ : A est fausse. Le produit des racines de $z^n - z_0$ vaut $(-1)^n \times (-z_0) = (-1)^{n-1}z_0$ : B est vraie, et C est fausse car $(-1)^{n-1} = -1$ pour $n = 2$.
+
+**Étape 3 — Réfuter D.**
+Les solutions ont pour module $r^{1/n}$ : le polygone est inscrit dans le cercle de rayon $r^{1/n}$, et non $r$. D est fausse.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Le produit des solutions vaut $(-1)^{n-1}z_0$. ».`,
   ],
   "exp-complexes-algebrique-p10-s5": [
     r`**Étape 1 — Calculer le module.**
