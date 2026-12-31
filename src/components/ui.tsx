@@ -108,16 +108,18 @@ export interface PressCardProps {
   className?: string;
   children: ReactNode;
   ariaLabel?: string;
+  ariaPressed?: boolean;
   disabled?: boolean;
 }
 
-export function PressCard({ onClick, className, children, ariaLabel, disabled }: PressCardProps) {
+export function PressCard({ onClick, className, children, ariaLabel, ariaPressed, disabled }: PressCardProps) {
   const reduce = useShouldReduceMotion();
   const press = useTempoTransition(spring.press);
   return (
     <motion.button
       type="button"
       aria-label={ariaLabel}
+      aria-pressed={ariaPressed}
       disabled={disabled}
       onClick={onClick}
       whileTap={reduce || disabled ? undefined : { scale: scale.choice }}

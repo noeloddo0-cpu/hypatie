@@ -9,6 +9,7 @@ Carnet de révision de mathématiques pour tout le lycée, de la Seconde à la T
 - **Cahier d'entraînement par sous-partie** (onglet « Cahier » d'un chapitre) : le cours est repris tel quel, partie par partie puis sous-partie par sous-partie (chaque notion, chaque méthode, les approfondissements et les formulaires). Le cahier est **complet** : les **2 075 sous-parties des 46 chapitres** sont couvertes, soit **41 500 exercices inédits** (20 par sous-partie, répartis sur 6 niveaux de difficulté : 4 exercices de difficulté 1, 4 de difficulté 2, 4 de difficulté 3, 4 de difficulté 4, 2 de difficulté 5 et 2 de difficulté 6 « Synthèse type bac ») et leurs **41 500 corrigés détaillés séparés** (environ 28 millions de caractères), rangés à la fin de la sous-partie pour chercher seul avant de consulter. L'élève rédige sur feuille et ne saisit que la réponse finale (QCM, choix multiples, nombre, expression ou mot court) ; la série se lance en un clic et alimente la progression et les révisions espacées. Le compteur de l'onglet indique les sous-parties disponibles dans le chapitre (toutes le sont). Les données sont dans `src/data/cahier/` (plan `outline.ts`, banque et corrigés par chapitre dans `data/`, registre généré).
 - **68 problèmes « type LLG / Henry-IV »** dans les chapitres historiques : des problèmes de synthèse inédits à questions enchaînées, rédigés dans l'esprit des devoirs des grands lycées parisiens (raisonnement par disjonction de cas, récurrence, TVI, convexité, intégration par parties, combinatoire, nombres complexes, matrices, graphes…). Ce sont des créations originales calibrées sur ce niveau, et non des copies de sujets officiels. Dans le cahier, les deux exercices de difficulté 6 par sous-partie jouent le rôle de problèmes de synthèse type bac.
 - **131 sujets chronométrés** : 92 DS de chapitre (deux pour chacun des 46 chapitres ; pour les 17 chapitres neufs, les DS sont composés d'exercices du cahier d'entraînement, sans réutiliser ceux du premier DS), 22 DS blancs, 4 épreuves anticipées blanches au format juin 2027, 3 concours blancs de Maths expertes et 10 devoirs types LLG / Henry-IV (2 en Seconde, 3 en Première, 3 en Terminale, 2 en Maths expertes), avec copie auto-sauvegardée, reprise possible et correction question par question.
+- **Explorer — tous les exercices au même endroit** : un écran unique regroupe les 42 498 exercices (parcours et cahier). La recherche plein texte ignore accents et majuscules et porte sur le titre, le chapitre, la sous-partie, le thème, le niveau, le type et l'énoncé ; les résultats sont classés par pertinence (titre, chapitre, thème, sous-partie, puis énoncé) et affichent un aperçu lisible de la question. Des tuiles par thème (Algèbre, Analyse, Géométrie, Probabilités, Algorithmique, Transversal) et des filtres (niveau, source, chapitre, difficulté, type, statut de maîtrise) affinent la sélection. Chaque exercice se fait seul, en séance au hasard (10, 20 ou 30) ou en composant sa propre séance (« Ajouter ») ; tout alimente la progression et les révisions.
 - **Révisions espacées** : les exercices échoués ou réussis sont revus à 3, 7, 14, 30 puis 60 jours ; un échec ramène la révision au lendemain.
 - **Statistiques** : activité sur 30 jours, précision, progression par niveau et par thème, chapitres à consolider.
 - **Bibliothèque** de liens publics (textes officiels, annales APMEP, Éduscol, livrets de travail de Henri-IV et de Louis-le-Grand, ressources culturelles).
@@ -49,10 +50,11 @@ src/
   data/reorg/          réorganisation en 46 chapitres : réservoirs, plan, assemblage, cours neufs
   data/corriges/       corrigés détaillés (un fichier par chapitre) et index global
   data/cahier/         cahier par sous-partie : plan du cours, banque et corrigés par chapitre
-  lib/                 api Tauri/localStorage, correction, statistiques, examens
+  lib/                 api Tauri/localStorage, correction, statistiques, examens,
+                       index et filtres de l'explorateur d'exercices
   components/          UI, overlays (Dialog, AlertDialog), MathText, Sidebar, runners
-  screens/             Aujourd'hui, Parcours, Chapitre, Examens, Révisions, Stats,
-                       Bibliothèque, Réglages, Onboarding
+  screens/             Aujourd'hui, Explorer, Parcours, Chapitre, Examens, Révisions,
+                       Stats, Bibliothèque, Réglages, Onboarding
   styles.css           thème « carnet de maths » (Tailwind 4 + tokens)
 src-tauri/
   src/lib.rs           commandes Tauri, SQLite, profil, révisions, sauvegarde

@@ -7,6 +7,7 @@ import {
   Library,
   Lock,
   RefreshCw,
+  Search,
   Settings2,
   Sun,
   Timer,
@@ -41,6 +42,13 @@ const NAV_ITEMS: NavItem[] = [
     icon: Compass,
     route: { name: "levels" },
     matches: (r) => r.name === "levels" || r.name === "level" || r.name === "chapter",
+  },
+  {
+    key: "explorer",
+    label: "Explorer",
+    icon: Search,
+    route: { name: "explorer" },
+    matches: (r) => r.name === "explorer",
   },
   {
     key: "reviews",

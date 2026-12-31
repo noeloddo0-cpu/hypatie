@@ -25,6 +25,7 @@ export type ChapterTab = "cours" | "methodes" | "exercices" | "cahier" | "ds";
 
 export type Route =
   | { name: "today" }
+  | { name: "explorer" }
   | { name: "levels" }
   | { name: "level"; levelId: LevelId }
   | { name: "chapter"; chapterId: string; tab?: ChapterTab }
@@ -280,6 +281,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const titles: Record<Route["name"], string> = {
       today: "Aujourd'hui",
+      explorer: "Explorer",
       levels: "Parcours",
       level: "Parcours",
       chapter: "Chapitre",

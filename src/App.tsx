@@ -12,6 +12,7 @@ import { LogoMark, Wordmark } from "./components/Logo";
 import { Button, Spinner } from "./components/ui";
 import { Onboarding } from "./screens/Onboarding";
 import { Today } from "./screens/Today";
+import { Explorer } from "./screens/Explorer";
 import { Levels, LevelDetail } from "./screens/Levels";
 import { ChapterScreen } from "./screens/Chapter";
 import { Exams } from "./screens/Exams";
@@ -103,6 +104,8 @@ function RouteView({ route }: { route: Route }) {
   switch (route.name) {
     case "today":
       return <Today />;
+    case "explorer":
+      return <Explorer />;
     case "levels":
       return <Levels />;
     case "level":
