@@ -35,15 +35,16 @@ import * as m32 from "./data/tle-espace";
 import * as m33 from "./data/tle-binomiale";
 import * as m34 from "./data/tle-sommes-va";
 import * as m35 from "./data/tle-concentration";
-import * as m36 from "./data/exp-complexes-algebrique";
-import * as m37 from "./data/exp-complexes-geometrie";
-import * as m38 from "./data/exp-complexes-trigonometrie";
-import * as m39 from "./data/exp-equations-polynomes";
-import * as m40 from "./data/exp-arithmetique-bezout";
-import * as m41 from "./data/exp-arithmetique-congruences";
-import * as m42 from "./data/exp-matrices";
-import * as m43 from "./data/exp-graphes";
-import * as m44 from "./data/exp-markov";
+import * as m36 from "./data/tle-logique-algorithmique";
+import * as m37 from "./data/exp-complexes-algebrique";
+import * as m38 from "./data/exp-complexes-geometrie";
+import * as m39 from "./data/exp-complexes-trigonometrie";
+import * as m40 from "./data/exp-equations-polynomes";
+import * as m41 from "./data/exp-arithmetique-bezout";
+import * as m42 from "./data/exp-arithmetique-congruences";
+import * as m43 from "./data/exp-matrices";
+import * as m44 from "./data/exp-graphes";
+import * as m45 from "./data/exp-markov";
 
 /** Registre des chapitres du cahier disponibles. Fichier généré. */
 export const bankByChapter: Record<string, Record<string, CahierExerciseInput[]>> = {
@@ -83,15 +84,16 @@ export const bankByChapter: Record<string, Record<string, CahierExerciseInput[]>
   "tle-binomiale": m33.bank,
   "tle-sommes-va": m34.bank,
   "tle-concentration": m35.bank,
-  "exp-complexes-algebrique": m36.bank,
-  "exp-complexes-geometrie": m37.bank,
-  "exp-complexes-trigonometrie": m38.bank,
-  "exp-equations-polynomes": m39.bank,
-  "exp-arithmetique-bezout": m40.bank,
-  "exp-arithmetique-congruences": m41.bank,
-  "exp-matrices": m42.bank,
-  "exp-graphes": m43.bank,
-  "exp-markov": m44.bank,
+  "tle-logique-algorithmique": m36.bank,
+  "exp-complexes-algebrique": m37.bank,
+  "exp-complexes-geometrie": m38.bank,
+  "exp-complexes-trigonometrie": m39.bank,
+  "exp-equations-polynomes": m40.bank,
+  "exp-arithmetique-bezout": m41.bank,
+  "exp-arithmetique-congruences": m42.bank,
+  "exp-matrices": m43.bank,
+  "exp-graphes": m44.bank,
+  "exp-markov": m45.bank,
 };
 
 export const solutionsByChapter: Record<string, Record<string, string[]>> = {
@@ -131,13 +133,14 @@ export const solutionsByChapter: Record<string, Record<string, string[]>> = {
   "tle-binomiale": m33.solutions,
   "tle-sommes-va": m34.solutions,
   "tle-concentration": m35.solutions,
-  "exp-complexes-algebrique": m36.solutions,
-  "exp-complexes-geometrie": m37.solutions,
-  "exp-complexes-trigonometrie": m38.solutions,
-  "exp-equations-polynomes": m39.solutions,
-  "exp-arithmetique-bezout": m40.solutions,
-  "exp-arithmetique-congruences": m41.solutions,
-  "exp-matrices": m42.solutions,
-  "exp-graphes": m43.solutions,
-  "exp-markov": m44.solutions,
+  "tle-logique-algorithmique": m36.solutions,
+  "exp-complexes-algebrique": m37.solutions,
+  "exp-complexes-geometrie": m38.solutions,
+  "exp-complexes-trigonometrie": m39.solutions,
+  "exp-equations-polynomes": m40.solutions,
+  "exp-arithmetique-bezout": m41.solutions,
+  "exp-arithmetique-congruences": m42.solutions,
+  "exp-matrices": m43.solutions,
+  "exp-graphes": m44.solutions,
+  "exp-markov": m45.solutions,
 };
