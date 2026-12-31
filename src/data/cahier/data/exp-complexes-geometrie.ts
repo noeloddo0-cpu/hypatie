@@ -598,6 +598,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Critères géométriques`, prompt: r`Avec $A(a)$, $B(b)$, $C(c)$, $D(d)$ quatre points distincts, quels critères sont corrects ?`, type: "multi", options: [r`$A$, $B$, $C$ alignés équivaut à $\frac{c-a}{b-a}\in\mathbb{R}$`, r`$(AB)\perp(AC)$ équivaut à $\frac{c-a}{b-a}\in i\mathbb{R}^*$`, r`$A$, $B$, $C$, $D$ cocycliques ou alignés équivaut à $\frac{(c-a)(d-b)}{(c-b)(d-a)}\in\mathbb{R}$`, r`$ABC$ équilatéral équivaut à $\frac{c-a}{b-a}\in i\mathbb{R}^*$`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Cercle de diamètre privé d'extrémités`, prompt: r`L'ensemble des points $M(z)$ tels que $z\neq0$, $z\neq2$ et $\operatorname{Re}\left(\frac{z-2}{z}\right)=0$ est un cercle privé de deux points. Quel est le rayon de ce cercle ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
   ],
+  "exp-complexes-geometrie-methodes-s0": [
+    { title: r`Longueur AB par le module de l'affixe`, prompt: r`Dans le plan complexe muni d'un repère orthonormé direct, on considère les points $A(1+2i)$ et $B(4+6i)$. Quelle est la longueur $AB$ ?`, type: "qcm", options: [r`$7$`, r`$\sqrt{7}$`, r`$5$`, r`$25$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Distance AB entre deux points du plan complexe`, prompt: r`On considère les points $A(1+i)$ et $B(7-7i)$. Quelle est la longueur $AB$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
+    { title: r`Affixe du milieu d'un segment`, prompt: r`Dans le plan complexe, on considère les points $A(1+3i)$ et $B(5-i)$. Le point $I$ est le milieu du segment $[AB]$. Quelle est l'affixe de $I$ ?`, type: "short", answer: { type: "short", accepted: ["3+i", "i+3", "3+1i"] }, difficulty: 1 },
+    { title: r`Distance AB en fonction d'un réel x`, prompt: r`On considère les points $A(1+i)$ et $B(x+3i)$, où $x$ est un réel. Exprimer la distance $AB$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "sqrt((x-1)^2+4)", variable: "x" }, difficulty: 1 },
+    { title: r`Angle orienté obtenu par l'argument d'un quotient`, prompt: r`On considère les points $A(1+i)$, $B(3+2i)$ et $C(2+4i)$. Quelle est une mesure de l'angle orienté $\left(\overrightarrow{AB},\overrightarrow{AC}\right)$ ?`, type: "qcm", options: [r`$\frac{\pi}{4}$`, r`$\frac{\pi}{2}$`, r`$-\frac{\pi}{4}$`, r`$\frac{3\pi}{4}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Rapport AC sur AB par le module d'un quotient`, prompt: r`On considère les points $A(1+i)$, $B(3+i)$ et $C(1+7i)$. Quelle est la valeur du module du quotient $\frac{z_C-z_A}{z_B-z_A}$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 2 },
+    { title: r`Ensemble de points défini par un argument`, prompt: r`Soient $a\in\mathbb{C}$ et $\theta\in\mathbb{R}$. On considère l'ensemble $\mathcal{E}$ des points $M$ d'affixe $z$ tels que $\arg(z-a)\equiv\theta\pmod{2\pi}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'ensemble $\mathcal{E}$ est une droite privée du point $A$.`, r`L'ensemble $\mathcal{E}$ est la demi-droite ouverte d'origine $A(a)$ de direction $\theta$.`, r`Le point $A$ n'appartient pas à $\mathcal{E}$.`, r`Si $M\in\mathcal{E}$, alors $z_M-a$ a pour argument $\theta$ modulo $2\pi$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 2 },
+    { title: r`Module d'un quotient avec un paramètre réel`, prompt: r`On considère les points $A(1+i)$, $B(3+3i)$ et $C(x+2i)$, où $x$ est un réel. Exprimer en fonction de $x$ le module du quotient $\frac{z_C-z_A}{z_B-z_A}$.`, type: "expression", answer: { type: "expression", expected: "sqrt(((x-1)^2+1)/8)", variable: "x" }, difficulty: 2 },
+    { title: r`Alignement et milieu lus sur un quotient réel`, prompt: r`On considère les points $A(1+i)$, $B(3+4i)$ et $C(5+7i)$. Que peut-on affirmer ?`, type: "qcm", options: [r`Les points $A$, $B$ et $C$ sont alignés et $A$ est le milieu de $[BC]$.`, r`$B$ est le milieu de $[AC]$`, r`Le triangle $ABC$ est rectangle isocèle en $A$.`, r`Les points $A$, $B$ et $C$ sont alignés et $C$ est le milieu de $[AB]$.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Mesure en degrés d'un angle orienté`, prompt: r`On considère les points $A(1+i)$, $B(3+2i)$ et $C(3i)$. Donner une mesure en degrés de l'angle orienté $\left(\overrightarrow{AB},\overrightarrow{AC}\right)$.`, type: "numeric", answer: { type: "numeric", value: 90 }, difficulty: 3 },
+    { title: r`Nature d'un triangle dont le quotient vaut i`, prompt: r`On considère les points $A(2+i)$, $B(3+3i)$ et $C(2i)$. Quelle est la nature précise du triangle $ABC$ ? Donner une réponse courte en précisant le sommet de l'angle droit.`, type: "short", answer: { type: "short", accepted: ["rectangle isocèle en A", "triangle rectangle isocèle en A", "isocèle rectangle en A", "triangle isocèle rectangle en A", "rectangle isocèle", "triangle rectangle isocèle", "isocèle rectangle", "triangle isocèle rectangle"] }, difficulty: 3 },
+    { title: r`Interpréter un quotient complexe en géométrie`, prompt: r`Soient $A$, $B$ et $C$ trois points distincts d'affixes $a$, $b$ et $c$. On pose $q=\frac{c-a}{b-a}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $\lvert q\rvert=1$ et $\arg(q)\equiv\frac{\pi}{2}\pmod{2\pi}$, alors $ABC$ est rectangle isocèle en $A$.`, r`Si $q$ est un réel strictement négatif, alors $A$ appartient au segment $[BC]$.`, r`Si $q$ est un imaginaire pur non nul, alors les droites $(AB)$ et $(AC)$ sont perpendiculaires.`, r`Si $\lvert q\rvert=2$, alors $B$ est le milieu du segment $[AC]$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Reconnaître un triangle isocèle rectangle`, prompt: r`On considère les points $A(1)$, $B(2+i)$ et $C(1+2i)$. Quelle est la nature du triangle $ABC$ ?`, type: "qcm", options: [r`Le triangle $ABC$ est isocèle rectangle en $B$.`, r`Le triangle $ABC$ est isocèle rectangle en $A$.`, r`Le triangle $ABC$ est équilatéral.`, r`Le triangle $ABC$ est rectangle en $C$ mais non isocèle.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Distance AI où I est le milieu de BC`, prompt: r`On considère les points $A(1+i)$, $B(3+2i)$ et $C(x+i)$, où $x$ est un réel. Le point $I$ est le milieu du segment $[BC]$. Exprimer la distance $AI$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "sqrt((x+1)^2+1)/2", variable: "x" }, difficulty: 4 },
+    { title: r`Paramètre réel pour obtenir un alignement`, prompt: r`On considère les points $A(1+i)$, $B(3+2i)$ et $C(x+5i)$, où $x$ est un réel. Déterminer la valeur de $x$ pour que les points $A$, $B$ et $C$ soient alignés.`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 4 },
+    { title: r`Reconnaître un carré par les affixes`, prompt: r`Dans le plan complexe, on considère les points $A(1+i)$, $B(3+2i)$, $C(2+4i)$ et $D(3i)$. Quelle est la nature du quadrilatère $ABCD$ ?`, type: "qcm", options: [r`Le quadrilatère $ABCD$ est un losange non carré.`, r`Le quadrilatère $ABCD$ est un rectangle non carré.`, r`Le quadrilatère $ABCD$ est un parallélogramme ni rectangle ni losange.`, r`Le quadrilatère $ABCD$ est un carré.`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Point de l'axe réel sur un cercle donné par trois points`, prompt: r`On considère les points $A(1+4i)$, $B(3+2i)$ et $C(-1+2i)$. Déterminer le réel $x$ tel que le point $D(x)$ appartienne au cercle circonscrit au triangle $ABC$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 5 },
+    { title: r`Carré du module d'un quotient avec paramètre`, prompt: r`On considère les points $A(x+2i)$, $B(3+i)$ et $C(4+3i)$, où $x$ est un réel. Exprimer en fonction de $x$ le carré du module du quotient $\frac{z_C-z_A}{z_B-z_A}$.`, type: "expression", answer: { type: "expression", expected: "((x-4)^2+1)/((x-3)^2+1)", variable: "x" }, difficulty: 5 },
+    { title: r`Lieu des points dont un quotient est imaginaire pur`, prompt: r`Dans le plan complexe, on considère les points $A(1+i)$ et $B(4+i)$. L'ensemble des points $M$ d'affixe $z$ tels que le quotient $\frac{z-1-i}{z-4-i}$ soit un imaginaire pur non nul est :`, type: "qcm", options: [r`la médiatrice du segment $[AB]$`, r`la droite $(AB)$ privée des points $A$ et $B$`, r`le cercle de diamètre $[AB]$, privé des points $A$ et $B$`, r`le cercle de diamètre $[AB]$, privé du point $A$ seulement`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Synthèse sur module et argument en géométrie`, prompt: r`Quelles affirmations géométriques sont vraies pour des points distincts $A$, $B$, $C$ et $D$ du plan complexe ?`, type: "multi", options: [r`Si $\lvert z_B-z_A\rvert=\lvert z_C-z_A\rvert$ et $\arg\left(\frac{z_C-z_A}{z_B-z_A}\right)\equiv\frac{\pi}{3}\pmod{2\pi}$, alors le triangle $ABC$ est équilatéral.`, r`Si quatre points distincts $A$, $B$, $C$, $D$ vérifient $\left(\overrightarrow{AB},\overrightarrow{AC}\right)\equiv\left(\overrightarrow{DB},\overrightarrow{DC}\right)\pmod{\pi}$, alors ils sont cocycliques ou alignés.`, r`Si $\arg\left(\frac{z_C-z_A}{z_B-z_A}\right)\equiv0\pmod{2\pi}$, alors $B$ est situé entre $A$ et $C$.`, r`Si $\frac{z_C-z_A}{z_B-z_A}=2i$, alors $AC=2\,AB$ et le triangle $ABC$ est rectangle en $A$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 6 },
+  ],
+  "exp-complexes-geometrie-methodes-s1": [
+    { title: r`Alignement de trois points et valeur de R`, prompt: r`On donne les points $A(1+i)$, $B(3+2i)$ et $C(5+3i)$ du plan complexe, et on pose $R=\dfrac{z_C-z_A}{z_B-z_A}$. Quelle proposition est vraie ?`, type: "qcm", options: [r`$R = 2i$, donc les points $A$, $B$, $C$ sont alignés`, r`$R = 2$, donc les points $A$, $B$, $C$ sont alignés`, r`$R = \frac{1}{2}$, donc les points $A$, $B$, $C$ sont alignés`, r`$R = 2$, donc les droites $(AB)$ et $(AC)$ sont perpendiculaires`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Partie imaginaire de R et angle droit`, prompt: r`On donne $A(2)$, $B(4+i)$ et $C(1+2i)$. On pose $R=\dfrac{z_C-z_A}{z_B-z_A}$. Quelle est la valeur de $\operatorname{Im}(R)$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Reconnaître des droites parallèles`, prompt: r`On donne $A(1+i)$, $B(3+2i)$, $C(2i)$ et $D(4+4i)$. Que peut-on dire des droites $(AB)$ et $(CD)$ ? Répondre par « parallèles », « perpendiculaires » ou « ni l'une ni l'autre ».`, type: "short", answer: { type: "short", accepted: ["parallèles", "parallèle", "droites parallèles"] }, difficulty: 1 },
+    { title: r`Critères d'alignement, d'orthogonalité et de cocyclicité`, prompt: r`Quelles affirmations traduisent correctement les critères du cours sur les nombres complexes ?`, type: "multi", options: [r`$A$, $B$, $C$ sont alignés si et seulement si $\frac{z_C-z_A}{z_B-z_A}$ est réel.`, r`Les droites $(AB)$ et $(AC)$ sont perpendiculaires si et seulement si $\frac{z_C-z_A}{z_B-z_A}$ est imaginaire pur.`, r`Les droites $(AB)$ et $(CD)$ sont parallèles si et seulement si $\frac{z_B-z_A}{z_D-z_C}$ est imaginaire pur.`, r`$A$, $B$, $C$, $D$ sont cocycliques ou alignés si et seulement si $\frac{(z_C-z_A)(z_B-z_D)}{(z_B-z_A)(z_C-z_D)}$ est réel.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
+    { title: r`Calcul du quotient R pour trois points`, prompt: r`On donne $A(1+2i)$, $B(4+i)$ et $C(2+4i)$. Quelle est la valeur du quotient $R=\dfrac{z_C-z_A}{z_B-z_A}$ ?`, type: "qcm", options: [r`$\frac{1+7i}{10}$`, r`$\frac{1-7i}{10}$`, r`$\frac{7+i}{10}$`, r`$\frac{1+i}{2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Trouver le paramètre m pour un alignement`, prompt: r`On donne $A(1+i)$, $B(2+3i)$ et $C(3+im)$, où $m$ est un réel. Quelle valeur de $m$ rend les points $A$, $B$ et $C$ alignés ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 2 },
+    { title: r`Partie imaginaire de R en fonction de m`, prompt: r`On donne $A(i)$, $B(2+3i)$ et $C(m+2i)$, où $m$ est un réel. On pose $R=\dfrac{z_C-z_A}{z_B-z_A}$. Exprimer la partie imaginaire de $R$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "(1-m)/4", variable: "m" }, difficulty: 2 },
+    { title: r`Propriétés du critère de cocyclicité`, prompt: r`On considère quatre points distincts $A$, $B$, $C$, $D$ et le quotient $Q=\dfrac{(z_C-z_A)(z_B-z_D)}{(z_B-z_A)(z_C-z_D)}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Les quatre points sont cocycliques ou alignés si et seulement si $Q$ est réel.`, r`$Q\in\mathbb{R}$ équivaut à $(\overrightarrow{AB},\overrightarrow{AC}) \equiv (\overrightarrow{DB},\overrightarrow{DC}) \pmod{\pi}$.`, r`Si $Q$ est réel, les points sont cocycliques et non alignés.`, r`Si $A$, $B$, $C$ ne sont pas alignés et si $Q$ est réel, $D$ appartient au cercle circonscrit à $ABC$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Quatre points sur un cercle : calcul de Q`, prompt: r`On donne $A(1)$, $B(2+i)$, $C(1+2i)$ et $D(i)$. On pose $Q=\dfrac{(z_C-z_A)(z_B-z_D)}{(z_B-z_A)(z_C-z_D)}$. Quelle proposition est vraie ?`, type: "qcm", options: [r`$Q = 2$ : les points sont cocycliques`, r`$Q = 2i$ : les points sont cocycliques`, r`$Q = -2$ : les points sont alignés`, r`$Q = 2$ : les points sont alignés, car $A$, $B$, $C$ sont alignés`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Calculer le quotient de cocyclicité`, prompt: r`On donne $A(0)$, $B(2)$, $C(3+i)$ et $D(2+4i)$. Calculer le quotient $Q=\dfrac{(z_C-z_A)(z_B-z_D)}{(z_B-z_A)(z_C-z_D)}$, qui est réel.`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Partie réelle de R avec un paramètre`, prompt: r`On donne $A(1+2i)$, $B(4+3i)$ et $C(2+im)$, où $m$ est un réel. On pose $R=\dfrac{z_C-z_A}{z_B-z_A}$. Exprimer la partie réelle de $R$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "(m+1)/10", variable: "m" }, difficulty: 3 },
+    { title: r`Paramètre m pour un alignement`, prompt: r`On donne $A(1+i)$, $B(3+2i)$ et $C(2+im)$, où $m$ est un réel. Pour quelle valeur de $m$ les points $A$, $B$ et $C$ sont-ils alignés ?`, type: "qcm", options: [r`$m = -1$, car la partie réelle de $R$ doit s'annuler`, r`$m = 2$`, r`$m = \frac{3}{2}$`, r`$m = \frac{1}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Lecture géométrique d'un quotient réel ou imaginaire`, prompt: r`On considère quatre points distincts $A$, $B$, $C$, $D$ et le quotient $Q=\dfrac{(z_C-z_A)(z_B-z_D)}{(z_B-z_A)(z_C-z_D)}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $Q$ est réel et si $A$, $B$, $C$ sont alignés, alors $D$ appartient à la droite $(AB)$.`, r`Si $Q$ est réel et si $A$, $B$, $C$ ne sont pas alignés, alors $D$ appartient au cercle circonscrit à $ABC$.`, r`Si $Q$ est imaginaire pur non nul, alors les quatre points sont cocycliques.`, r`Si $Q$ est réel, alors les quatre points sont nécessairement alignés.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Équation de la droite (AB) par les complexes`, prompt: r`On donne $A(2i)$ et $B(1+3i)$. Soit $M$ le point d'affixe $z=x+iy$, avec $x$ et $y$ réels. Exprimer $y$ en fonction de $x$ pour que $M$ appartienne à la droite $(AB)$.`, type: "expression", answer: { type: "expression", expected: "x+2", variable: "x" }, difficulty: 4 },
+    { title: r`Paramètre m pour des droites perpendiculaires`, prompt: r`On donne $A(1+2i)$, $B(3+3i)$ et $C(4+im)$, où $m$ est un réel. Pour quelle valeur de $m$ les droites $(AB)$ et $(AC)$ sont-elles perpendiculaires ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 4 },
+    { title: r`Triangle rectangle en B et paramètre m`, prompt: r`On donne $A(1)$, $B(2+i)$ et $C(m)$, où $m$ est un réel distinct de $1$. Pour quelle valeur de $m$ le triangle $ABC$ est-il rectangle en $B$ ?`, type: "qcm", options: [r`$m = -3$`, r`$m = 3$`, r`$m = 2$`, r`$m = 0$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Partie imaginaire d'un quotient de cocyclicité`, prompt: r`On donne $A(0)$, $B(2)$, $C(1+i)$ et $D(m+mi)$, où $m$ est un réel distinct de $0$ et de $1$. On pose $Q=\dfrac{(z_C-z_A)(z_B-z_D)}{(z_B-z_A)(z_C-z_D)}$. Exprimer la partie imaginaire de $Q$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "m/(2*(m-1))", variable: "m" }, difficulty: 5 },
+    { title: r`Cocyclicité et valeur exclue du paramètre`, prompt: r`On donne $A(1)$, $B(2+i)$, $C(1+2i)$ et $D(m+i)$, où $m$ est un réel tel que les quatre points soient distincts. Pour quelle valeur de $m$ les quatre points $A$, $B$, $C$ et $D$ sont-ils cocycliques ou alignés ?`, type: "qcm", options: [r`$m = 1$`, r`$m = 2$`, r`$m = 0$ ou $m = 2$, car ces deux valeurs annulent la partie imaginaire du quotient`, r`$m = 0$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Nature d'un quadrilatère défini par quatre affixes`, prompt: r`On considère les points $A(1+i)$, $B(3+2i)$, $C(2+4i)$ et $D(3i)$ du plan complexe. Quelle est la nature précise du quadrilatère $ABCD$ ?`, type: "short", answer: { type: "short", accepted: ["carré", "un carré", "le quadrilatère ABCD est un carré"] }, difficulty: 6 },
+    { title: r`Projeté orthogonal et ordonnée d'un point`, prompt: r`On donne $A(1+2i)$, $B(4+i)$ et $C(2+5i)$. Soit $H$ le projeté orthogonal de $A$ sur la droite $(BC)$. Quelle est l'ordonnée de $H$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
+  ],
+  "exp-complexes-geometrie-methodes-s2": [
+    { title: r`Calcul direct du quotient Q`, prompt: r`Dans le plan complexe, on considère les points $A(0)$, $B(2)$ et $C(2+2i)$. On pose $Q=\frac{z_C-z_A}{z_B-z_A}$. Quelle est la valeur de $Q$ ?`, type: "qcm", options: [r`$\frac{1+i}{2}$`, r`$1+i$`, r`$1-i$`, r`$2+2i$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Module de Q pour un triangle rectangle en A`, prompt: r`Soient $A(1+i)$, $B(3+i)$ et $C(1+4i)$ trois points du plan complexe. On pose $Q=\frac{z_C-z_A}{z_B-z_A}$. Calculer $|Q|$.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 1 },
+    { title: r`Orientation d'un triangle équilatéral`, prompt: r`Soit $ABC$ un triangle tel que $Q=\frac{z_C-z_A}{z_B-z_A}=\frac{1}{2}-i\frac{\sqrt{3}}{2}$. Ce triangle est équilatéral. Préciser s'il est direct ou indirect.`, type: "short", answer: { type: "short", accepted: ["indirect", "indirecte"] }, difficulty: 1 },
+    { title: r`Module de Q avec un paramètre réel`, prompt: r`Soient $A(0)$, $B(2)$ et $C(x+i)$ où $x$ est un réel. On pose $Q=\frac{z_C-z_A}{z_B-z_A}$. Exprimer $|Q|$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "sqrt(x^2+1)/2", variable: "x" }, difficulty: 1 },
+    { title: r`Nature du triangle lorsque Q = -i`, prompt: r`Soient $A(2)$, $B(4+i)$ et $C(3-2i)$. On pose $Q=\frac{z_C-z_A}{z_B-z_A}$. Que peut-on affirmer sur le triangle $ABC$ ?`, type: "qcm", options: [r`$ABC$ est rectangle isocèle direct en $A$.`, r`$ABC$ est équilatéral direct.`, r`$ABC$ est rectangle isocèle indirect en $A$.`, r`$ABC$ est isocèle en $A$ mais ni rectangle ni équilatéral.`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Critères de reconnaissance d'un triangle remarquable`, prompt: r`Soient $A$, $B$, $C$ trois points distincts d'affixes $z_A$, $z_B$, $z_C$, et $Q=\frac{z_C-z_A}{z_B-z_A}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$ABC$ est isocèle en $A$ si et seulement si $|Q|=1$.`, r`$ABC$ est rectangle en $A$ si et seulement si $Q$ est réel.`, r`$ABC$ est équilatéral direct si et seulement si $Q=\mathrm{e}^{i\pi/3}$.`, r`$ABC$ est équilatéral (sans orientation) si et seulement si $|Q|=1$ et $\operatorname{Re}(Q)=\frac{1}{2}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Carré de la longueur BC et critère de Pythagore`, prompt: r`Soient $A(1+i)$, $B(4+2i)$ et $C(-1+7i)$ trois points du plan complexe. Calculer $BC^2$.`, type: "numeric", answer: { type: "numeric", value: 50 }, difficulty: 2 },
+    { title: r`Partie réelle de Q en fonction de t`, prompt: r`Soient $A(1)$, $B(3+i)$ et $C(2+it)$ où $t$ est un réel. On pose $Q=\frac{z_C-z_A}{z_B-z_A}$. Exprimer la partie réelle de $Q$ en fonction de $t$.`, type: "expression", answer: { type: "expression", expected: "(t+2)/5", variable: "t" }, difficulty: 2 },
+    { title: r`Hauteur pour rendre le triangle ABC équilatéral`, prompt: r`Soient $A(1)$, $B(3)$ et $C(2+iy)$ où $y$ est un réel strictement positif. Pour quelle valeur de $y$ le triangle $ABC$ est-il équilatéral ?`, type: "qcm", options: [r`$y=\sqrt{3}$`, r`$y=2\sqrt{3}$`, r`$y=\frac{\sqrt{3}}{2}$`, r`$y=1$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Étude complète d'un triangle en repère complexe`, prompt: r`Soient $A(1)$, $B(4+i)$ et $C(2+3i)$. On pose $Q=\frac{z_C-z_A}{z_B-z_A}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$Q=\frac{3+4i}{5}$.`, r`$ABC$ est isocèle en $A$.`, r`$ABC$ est rectangle en $A$.`, r`$ABC$ est équilatéral.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 3 },
+    { title: r`Paramètre pour un angle droit en A`, prompt: r`Soient $A(0)$, $B(2+i)$ et $C(m+i)$ où $m$ est un réel. Déterminer la valeur de $m$ pour laquelle le triangle $ABC$ est rectangle en $A$.`, type: "numeric", answer: { type: "numeric", value: -0.5 }, difficulty: 3 },
+    { title: r`Carré du module de Q en fonction de m`, prompt: r`Soient $A(1)$, $B(3+i)$ et $C(m+2i)$ où $m$ est un réel. On pose $Q=\frac{z_C-z_A}{z_B-z_A}$. Exprimer $|Q|^2$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "(m^2-2*m+5)/5", variable: "m" }, difficulty: 3 },
+    { title: r`Lieu des points C tels que ABC soit rectangle en A`, prompt: r`Dans le plan complexe muni d'un repère orthonormé, on considère les points $A(1)$ et $B(2+i)$. L'ensemble des points $C$ d'affixe $z=x+iy$ tels que le triangle $ABC$ soit rectangle en $A$ est :`, type: "qcm", options: [r`Le cercle de diamètre $AB$`, r`La médiatrice du segment $[AB]$`, r`La droite d'équation $x-y=0$, privée de $A$`, r`La droite d'équation $x+y=1$, privée de $A$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Paramètre pour un triangle rectangle isocèle direct`, prompt: r`Soient $A(1)$, $B(3+5i)$ et $C(m+2i)$ où $m$ est un réel. Déterminer la valeur de $m$ pour laquelle le triangle $ABC$ est rectangle isocèle direct en $A$.`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 4 },
+    { title: r`Ordonnée du troisième sommet d'un triangle équilatéral direct`, prompt: r`Soient $A(0)$ et $B(x)$ où $x$ est un réel strictement positif. Le point $C$ est tel que le triangle $ABC$ soit équilatéral direct. Exprimer l'ordonnée de $C$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x*sqrt(3)/2", variable: "x" }, difficulty: 4 },
+    { title: r`Valeur de Q au carré pour un triangle rectangle isocèle`, prompt: r`Soit $ABC$ un triangle rectangle isocèle en $A$ (direct ou indirect) et $Q=\frac{z_C-z_A}{z_B-z_A}$. Que vaut $Q^2$ ?`, type: "short", answer: { type: "short", accepted: ["-1"] }, difficulty: 4 },
+    { title: r`Caractérisations algébriques des triangles remarquables`, prompt: r`Soient $A$, $B$, $C$ trois points distincts d'affixes $z_A$, $z_B$, $z_C$ et $Q=\frac{z_C-z_A}{z_B-z_A}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$ABC$ est rectangle en $A$ si et seulement si $Q+\overline{Q}=0$.`, r`$ABC$ est isocèle en $A$ si et seulement si $Q\overline{Q}=1$.`, r`$ABC$ est équilatéral (sans orientation) si et seulement si $Q^2-Q+1=0$.`, r`$ABC$ est rectangle isocèle en $A$ (direct ou indirect) si et seulement si $Q^2=1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`Rapport BC sur AB lorsque Q au cube vaut 1`, prompt: r`Soient $A$, $B$, $C$ trois points distincts d'affixes $z_A$, $z_B$, $z_C$ tels que $C\ne B$, et $Q=\frac{z_C-z_A}{z_B-z_A}$. On suppose que $Q^3=1$. Que vaut le rapport $\frac{BC}{AB}$ ?`, type: "qcm", options: [r`$\sqrt{3}$`, r`$2$`, r`$1$`, r`$\frac{\sqrt{3}}{2}$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Distance entre deux troisièmes sommets équilatéraux`, prompt: r`Soient $A(1)$ et $B(5)$. On note $C$ le point tel que le triangle $ABC$ soit équilatéral direct et $D$ le point tel que le triangle $ABD$ soit équilatéral indirect. Calculer $CD^2$.`, type: "numeric", answer: { type: "numeric", value: 48 }, difficulty: 6 },
+    { title: r`Paramètre pour un triangle isocèle en A non rectangle`, prompt: r`Soient $A(1)$, $B(3+i)$ et $C(m+2i)$ où $m$ est un réel. Pour quelle valeur de $m$ le triangle $ABC$ est-il isocèle en $A$ sans être rectangle en $A$ ?`, type: "qcm", options: [r`$m=0$`, r`$m=2$`, r`$m=0$ ou $m=2$`, r`$m=1$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+  ],
+  "exp-complexes-geometrie-methodes-s3": [
+    { title: r`Nature de la transformation $z'=z-3+4i$`, prompt: r`Soit $f$ la transformation du plan complexe définie par $f(z)=z-3+4i$. Quelle est la nature précise de $f$ ?`, type: "qcm", options: [r`la translation de vecteur d'affixe $3-4i$`, r`la rotation de centre $O$ et d'angle $\arg(-3+4i)$`, r`la translation de vecteur d'affixe $-3+4i$`, r`l'homothétie de centre $O$ et de rapport $\lvert -3+4i\rvert=5$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Rapport de la similitude $z'=(-4+3i)z+2-i$`, prompt: r`Soit $f$ la transformation définie par $f(z)=(-4+3i)z+2-i$. Quel est le rapport de la similitude directe $f$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
+    { title: r`Nature de la transformation $z'=5z+2$`, prompt: r`Soit $f$ la transformation définie par $f(z)=5z+2$. Quelle est la nature de cette transformation ? Répondre par un seul mot.`, type: "short", answer: { type: "short", accepted: ["homothétie"] }, difficulty: 1 },
+    { title: r`Centre de l'homothétie $z'=mz+4$`, prompt: r`Soit $m$ un réel tel que $m\neq 0$ et $m\neq 1$. On considère la transformation $f$ définie par $f(z)=mz+4$. Exprimer l'affixe du centre de l'homothétie $f$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "4/(1-m)", variable: "m" }, difficulty: 1 },
+    { title: r`Nature de la transformation $z'=iz+2-2i$`, prompt: r`Soit $f$ la transformation définie par $f(z)=iz+2-2i$. Quelle est la nature précise de $f$ ?`, type: "qcm", options: [r`la rotation de centre $A(2)$ et d'angle $\dfrac{\pi}{2}$`, r`la rotation de centre $A(2-2i)$ et d'angle $\dfrac{\pi}{2}$, car $b$ est l'affixe du centre`, r`la rotation de centre $A(2)$ et d'angle $-\dfrac{\pi}{2}$, car $i$ a pour argument $-\dfrac{\pi}{2}$`, r`la translation de vecteur d'affixe $2-2i$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Distance maximale à l'origine sur le cercle $\lvert z-6-8i\rvert=4$`, prompt: r`Soit $\mathcal{E}$ l'ensemble des points $M(z)$ tels que $\lvert z-6-8i\rvert=4$. Quelle est la plus grande valeur possible de $\lvert z\rvert$ pour $M\in\mathcal{E}$ ?`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 2 },
+    { title: r`Pente de la médiatrice définie par $\lvert z-2\rvert=\lvert z-4i\rvert$`, prompt: r`Soit $\mathcal{E}$ l'ensemble des points $M(z)$ tels que $\lvert z-2\rvert=\lvert z-4i\rvert$. L'ensemble $\mathcal{E}$ est une droite. Quelle est la pente de cette droite ?`, type: "short", answer: { type: "short", accepted: ["1/2", "0,5"] }, difficulty: 2 },
+    { title: r`Équation de la droite $\operatorname{Re}((3-i)z)=5$`, prompt: r`Soit $\mathcal{E}$ l'ensemble des points $M(z)$ tels que $\operatorname{Re}((3-i)z)=5$. Exprimer l'ordonnée $y$ en fonction de l'abscisse $x$ pour les points de $\mathcal{E}$.`, type: "expression", answer: { type: "expression", expected: "5-3*x", variable: "x" }, difficulty: 2 },
+    { title: r`Propriétés de la similitude $z'=(1+i)z-2+2i$`, prompt: r`Soit $f$ la transformation définie par $f(z)=(1+i)z-2+2i$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f$ est une similitude directe de rapport $\sqrt{2}$.`, r`Le centre de la similitude $f$ est le point d'affixe $-2+2i$.`, r`L'image de l'origine $O$ par $f$ est le point d'affixe $-2+2i$.`, r`$f$ est la rotation de centre $O$ et d'angle $\dfrac{\pi}{4}$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Ensemble défini par $\lvert (1+i)z-4\rvert=2$`, prompt: r`Soit $\mathcal{E}$ l'ensemble des points $M(z)$ tels que $\lvert (1+i)z-4\rvert=2$. Quelle affirmation est exacte ?`, type: "qcm", options: [r`le cercle de centre $A(2-2i)$ et de rayon $2$`, r`le cercle de centre $A(2+2i)$ et de rayon $\sqrt{2}$`, r`le cercle de centre $A(4)$ et de rayon $\sqrt{2}$, car $4$ est le seul terme constant`, r`le cercle de centre $A(2-2i)$ et de rayon $\sqrt{2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Intersection avec l'axe des abscisses de $\lvert 2z-2\rvert=\lvert 2z-4i\rvert$`, prompt: r`Soit $\mathcal{E}$ l'ensemble des points $M(z)$ tels que $\lvert 2z-2\rvert=\lvert 2z-4i\rvert$. La droite $\mathcal{E}$ coupe l'axe des abscisses au point d'abscisse $x_0$. Quelle est la valeur de $x_0$ ?`, type: "numeric", answer: { type: "numeric", value: -1.5 }, difficulty: 3 },
+    { title: r`Ensembles de points : cercle, singleton, médiatrice et droite`, prompt: r`Quelles affirmations concernant les ensembles de points du plan complexe sont vraies ?`, type: "multi", options: [r`L'ensemble des points $M(z)$ tels que $\lvert z-2\rvert=\lvert z+2i\rvert$ est la médiatrice du segment joignant les points d'affixes $2$ et $-2i$.`, r`L'ensemble des points $M(z)$ tels que $\lvert z-3i\rvert=0$ est le singleton formé du point d'affixe $3i$.`, r`L'ensemble des points $M(z)$ tels que $\operatorname{Re}((2+i)z)=1$ est une droite.`, r`L'ensemble des points $M(z)$ tels que $\lvert z-1\rvert=\lvert z-2\rvert$ est le cercle de diamètre $[AB]$, où $A(1)$ et $B(2)$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Partie réelle du centre de $z'=(1+im)z+2-i$`, prompt: r`Soit $m$ un réel non nul. On considère la transformation $f$ définie par $f(z)=(1+im)z+2-i$. Le centre $\Omega$ de la similitude $f$ a pour affixe $\omega$. Exprimer la partie réelle de $\omega$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "1/m", variable: "m" }, difficulty: 4 },
+    { title: r`Image de la droite $y=x$ par $f(z)=(1+i)z-2i$`, prompt: r`Soit $f$ la transformation définie par $f(z)=(1+i)z-2i$. Quelle est l'image par $f$ de la droite $\mathcal{D}$ d'équation $y=x$ ?`, type: "qcm", options: [r`la droite d'équation $y=x-2$`, r`la droite d'équation $x=0$`, r`la droite d'équation $y=-x$`, r`la droite d'équation $y=-2$, qui passe par l'image de l'origine $A(-2i)$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Aire du triangle $ABC$ avec $A(2+i)$, $B(3+2i)$ et $C(1+2i)$`, prompt: r`Le plan complexe est muni d'un repère orthonormé. On considère les points $A(2+i)$, $B(3+2i)$ et $C(1+2i)$. Calculer l'aire du triangle $ABC$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 4 },
+    { title: r`Propriétés de la similitude $z'=(1+i)z-4$`, prompt: r`Soit $f$ la transformation définie par $f(z)=(1+i)z-4$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$f$ est la similitude directe de centre $\Omega(-4i)$, de rapport $\sqrt{2}$ et d'angle $\dfrac{\pi}{4}$.`, r`$f$ est la rotation de centre $\Omega(-4i)$ et d'angle $\dfrac{\pi}{4}$.`, r`L'image du cercle de centre $O$ et de rayon $2$ par $f$ est le cercle de centre $A(-4)$ et de rayon $2\sqrt{2}$.`, r`Le point d'affixe $-4i$ est l'unique point fixe de $f$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Carré de la distance $O\Omega$ pour $z'=(1+im)z+1+2i$`, prompt: r`Soit $m$ un réel non nul et $f_m$ la transformation définie par $f_m(z)=(1+im)z+1+2i$. On note $\Omega_m$ le centre de la similitude $f_m$. Exprimer $O\Omega_m^2$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "5/m^2", variable: "m" }, difficulty: 5 },
+    { title: r`Centre sur le cercle unité pour $z'=(1+im)z+3-i$`, prompt: r`Soit $m$ un réel non nul. On considère la transformation $f$ définie par $f(z)=(1+im)z+3-i$, et $\Omega$ le centre de la similitude $f$, d'affixe $\omega$. Pour quelle valeur de $m$ le point $\Omega$ appartient-il au cercle de centre $O$ et de rayon $1$ ?`, type: "qcm", options: [r`$m=\sqrt{10}$ seulement, car $m$ doit être strictement positif`, r`$m=\pm 10$, car $\lvert\omega\rvert=\dfrac{10}{\lvert m\rvert}$`, r`$m=\pm\sqrt{10}$`, r`$m=\pm\sqrt{5}$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Ensemble $\lvert f(z)\rvert=2$ pour $f(z)=(1+i)z+2-2i$`, prompt: r`Soit $f$ la transformation définie par $f(z)=(1+i)z+2-2i$. L'ensemble $\mathcal{E}$ des points $M(z)$ tels que $\lvert f(z)\rvert=2$ est un cercle. Quelle affirmation est exacte ?`, type: "qcm", options: [r`$f$ est la rotation de centre $\Omega(2+2i)$ et d'angle $\dfrac{\pi}{4}$`, r`L'ensemble $\mathcal{E}$ est le cercle de centre $A(2+2i)$ et de rayon $\sqrt{2}$`, r`L'ensemble $\mathcal{E}$ est le cercle de centre $A(2i)$ et de rayon $2$, car le second membre de l'équation est $2$`, r`L'ensemble $\mathcal{E}$ est le cercle de centre $A(2i)$ et de rayon $\sqrt{2}$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Cercle défini par $\lvert (1+i)z-3+i\rvert=\lvert z-1\rvert$`, prompt: r`Soit $\mathcal{E}$ l'ensemble des points $M(z)$ du plan complexe tels que $\lvert (1+i)z-3+i\rvert=\lvert z-1\rvert$. L'ensemble $\mathcal{E}$ est un cercle de rayon $R$. Quelle est la valeur de $R^2$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 6 },
+  ],
   "exp-complexes-geometrie-p10-s4": [
     { title: r`Nature de $z'=2z+3$`, prompt: r`Quelle est la nature de la transformation d'écriture complexe $z'=2z+3$ ?`, type: "qcm", options: [r`une translation de vecteur d'affixe $3$`, r`une homothétie de rapport $2$ et de centre d'affixe $3$`, r`une homothétie de rapport $2$ et de centre d'affixe $-3$`, r`une rotation de centre d'affixe $-3$ et d'angle $0$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Rapport d'une similitude`, prompt: r`Quel est le rapport de la similitude directe définie par $z'=(3-4i)z+2$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 1 },
@@ -6303,6 +6391,920 @@ soit $(x-1)^2+y^2=1$. On reconnaît le cercle de centre $1$ et de rayon $1$, c'e
 Les conditions $z\neq0$ et $z\neq2$ retirent les deux extrémités du diamètre. Le rayon du cercle reste égal à $1$.
 
 > **Conclusion.** La valeur cherchée est $\boxed{1}$.`,
+  ],
+  "exp-complexes-geometrie-methodes-s0": [
+    r`**Étape 1 — Traduire la longueur par un module.**
+La longueur $AB$ est le module de l'affixe du vecteur $\overrightarrow{AB}$ : $AB=\lvert z_B-z_A\rvert$. Un module est toujours un nombre réel positif.
+
+**Étape 2 — Calculer l'affixe du vecteur.**
+$z_B-z_A=(4+6i)-(1+2i)=3+4i$.
+
+**Étape 3 — Calculer le module.**
+$AB=\lvert 3+4i\rvert=\sqrt{3^2+4^2}=\sqrt{9+16}=\sqrt{25}=5$.
+
+**Étape 4 — Écarter les distracteurs.**
+$7$ est la somme $3+4$ ; $\sqrt{7}$ vient de $\sqrt{3+4}$ ; $25$ est le module au carré. Seule la proposition C donne $5$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $5$ ».`,
+    r`**Étape 1 — Identifier le vecteur.**
+Les points $A$ et $B$ sont distincts : le vecteur $\overrightarrow{AB}$ est bien défini et a pour affixe $z_B-z_A=(7-7i)-(1+i)=6-8i$.
+
+**Étape 2 — Prendre le module.**
+La longueur $AB$ est le module de cet affixe :
+$$AB=\lvert 6-8i\rvert=\sqrt{6^2+(-8)^2}=\sqrt{36+64}=\sqrt{100}=10.$$
+
+**Étape 3 — Vérifier.**
+Le triplet $(6,8,10)$ est pythagoricien : $6^2+8^2=10^2$, donc la racine carrée est bien $10$.
+
+> **Conclusion.** On obtient $AB=\boxed{10}$.`,
+    r`**Étape 1 — Écrire la formule du milieu.**
+Dans le plan complexe, le milieu $I$ du segment $[AB]$ a pour affixe la moyenne des affixes de $A$ et de $B$ : $z_I=\dfrac{z_A+z_B}{2}$.
+
+**Étape 2 — Calculer.**
+On remplace $z_A$ et $z_B$ par leurs valeurs, puis on additionne séparément parties réelles et imaginaires : $z_I=\dfrac{(1+3i)+(5-i)}{2}=\dfrac{6+2i}{2}=3+i$.
+
+**Étape 3 — Vérifier.**
+On a $z_I-z_A=(3+i)-(1+3i)=2-2i$ et $z_B-z_I=(5-i)-(3+i)=2-2i$. Les vecteurs $\overrightarrow{AI}$ et $\overrightarrow{IB}$ ont la même affixe $2-2i$ : $I$ est bien le milieu de $[AB]$.
+
+> **Conclusion.** L'affixe du milieu $I$ est « 3+i ».`,
+    r`**Étape 1 — Affixe du vecteur $\overrightarrow{AB}$.**
+$z_B-z_A=(x+3i)-(1+i)=(x-1)+2i$.
+
+**Étape 2 — Appliquer la définition du module.**
+Pour $z=a+bi$ avec $a$ et $b$ réels, $\lvert z\rvert=\sqrt{a^2+b^2}$. Ici $a=x-1$ et $b=2$, donc
+$$AB=\lvert (x-1)+2i\rvert=\sqrt{(x-1)^2+2^2}=\sqrt{(x-1)^2+4}.$$
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $x=4$, $AB=\sqrt{3^2+4}=\sqrt{13}$ ; or $z_B-z_A=3+2i$ a bien pour module $\sqrt{9+4}=\sqrt{13}$.
+
+> **Conclusion.** On obtient $AB=\boxed{\sqrt{(x-1)^2+4}}$, soit [code]sqrt((x-1)^2+4)[/code].`,
+    r`**Étape 1 — Former le quotient des différences.**
+$z_B-z_A=(3+2i)-(1+i)=2+i$ et $z_C-z_A=(2+4i)-(1+i)=1+3i$.
+
+**Étape 2 — Calculer le quotient.**
+$$\frac{z_C-z_A}{z_B-z_A}=\frac{1+3i}{2+i}=\frac{(1+3i)(2-i)}{(2+i)(2-i)}=\frac{2-i+6i-3i^2}{5}=\frac{5+5i}{5}=1+i.$$
+
+**Étape 3 — Lire l'argument.**
+Le nombre $1+i$ a pour module $\sqrt{2}$ et pour argument $\frac{\pi}{4}$. Donc $\arg\left(\frac{z_C-z_A}{z_B-z_A}\right)\equiv\frac{\pi}{4}\pmod{2\pi}$, c'est-à-dire $\left(\overrightarrow{AB},\overrightarrow{AC}\right)\equiv\frac{\pi}{4}\pmod{2\pi}$ : proposition A. Les propositions B, C et D correspondent à d'autres valeurs de l'argument.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac{\pi}{4}$ ».`,
+    r`**Étape 1 — Calculer les affixes des vecteurs.**
+Les points $A$, $B$ et $C$ sont distincts, donc le quotient est bien défini. On a $z_B-z_A=(3+i)-(1+i)=2$ et $z_C-z_A=(1+7i)-(1+i)=6i$.
+
+**Étape 2 — Calculer le quotient.**
+$\dfrac{z_C-z_A}{z_B-z_A}=\dfrac{6i}{2}=3i$.
+
+**Étape 3 — Prendre le module.**
+$\left\lvert\dfrac{z_C-z_A}{z_B-z_A}\right\rvert=\lvert 3i\rvert=3$. On retrouve aussi le rapport des longueurs $\dfrac{AC}{AB}=\dfrac{6}{2}=3$.
+
+> **Conclusion.** Le module du quotient vaut $\boxed{3}$.`,
+    r`**Étape 1 — Revenir à la définition de l'argument.**
+Dire que $\arg(z-a)\equiv\theta\pmod{2\pi}$ signifie que le vecteur $\overrightarrow{AM}$ est non nul et que sa direction fait un angle $\theta$ avec l'axe des abscisses. Les points obtenus forment la demi-droite ouverte d'origine $A$ de direction $\theta$ : la proposition B est vraie, la proposition A est fausse.
+
+**Étape 2 — Préciser le rôle du point $A$.**
+Pour $M=A$, on a $z-a=0$, et le nombre $0$ n'a pas d'argument : $A$ est donc exclu de $\mathcal{E}$, la proposition C est vraie.
+
+**Étape 3 — Vérifier la proposition D.**
+La proposition D est la traduction directe de la définition de $\mathcal{E}$ : si $M\in\mathcal{E}$, alors $z_M-a$ a pour argument $\theta$ modulo $2\pi$. Elle est vraie.
+
+> **Conclusion.** La proposition B est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition A est fausse.`,
+    r`**Étape 1 — Calculer les affixes des vecteurs.**
+$z_B-z_A=(3+3i)-(1+i)=2+2i$ et $z_C-z_A=(x+2i)-(1+i)=(x-1)+i$.
+
+**Étape 2 — Utiliser la propriété du module d'un quotient.**
+Pour deux complexes non nuls, $\left\lvert\dfrac{z_C-z_A}{z_B-z_A}\right\rvert=\dfrac{\lvert z_C-z_A\rvert}{\lvert z_B-z_A\rvert}$.
+Or $\lvert z_B-z_A\rvert=\lvert 2+2i\rvert=\sqrt{8}=2\sqrt{2}$ et $\lvert z_C-z_A\rvert=\sqrt{(x-1)^2+1}$.
+
+**Étape 3 — Simplifier l'expression.**
+$$\left\lvert\frac{z_C-z_A}{z_B-z_A}\right\rvert=\frac{\sqrt{(x-1)^2+1}}{2\sqrt{2}}=\sqrt{\frac{(x-1)^2+1}{8}}.$$
+
+> **Conclusion.** Le module cherché est $\boxed{\dfrac{\sqrt{(x-1)^2+1}}{2\sqrt{2}}}$, soit [code]sqrt(((x-1)^2+1)/8)[/code].`,
+    r`**Étape 1 — Calculer les affixes des vecteurs.**
+$z_B-z_A=(3+4i)-(1+i)=2+3i$ et $z_C-z_A=(5+7i)-(1+i)=4+6i$.
+
+**Étape 2 — Former le quotient.**
+$$\frac{z_C-z_A}{z_B-z_A}=\frac{4+6i}{2+3i}=\frac{2(2+3i)}{2+3i}=2.$$
+Ce quotient est un réel strictement positif : $A$, $B$ et $C$ sont alignés, les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$ ont le même sens et $AC=2\,AB$.
+
+**Étape 3 — Identifier le milieu.**
+Comme $\overrightarrow{AC}=2\,\overrightarrow{AB}$, on a $\overrightarrow{AB}=\overrightarrow{BC}$ : $B$ est le milieu de $[AC]$, proposition B. Les propositions A et D attribuent le milieu au mauvais point et C est fausse car les points sont alignés.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $B$ est le milieu de $[AC]$ ».`,
+    r`**Étape 1 — Calculer les affixes des vecteurs.**
+$z_B-z_A=(3+2i)-(1+i)=2+i$ et $z_C-z_A=3i-(1+i)=-1+2i$.
+
+**Étape 2 — Calculer le quotient.**
+$$\frac{z_C-z_A}{z_B-z_A}=\frac{-1+2i}{2+i}=\frac{(-1+2i)(2-i)}{5}=\frac{-2+i+4i-2i^2}{5}=\frac{5i}{5}=i.$$
+
+**Étape 3 — Lire l'argument et convertir.**
+Le quotient vaut $i$, dont un argument est $\frac{\pi}{2}$. Donc $\left(\overrightarrow{AB},\overrightarrow{AC}\right)\equiv\frac{\pi}{2}\pmod{2\pi}$, ce qui correspond à $90$ degrés.
+
+> **Conclusion.** Une mesure en degrés de cet angle est $\boxed{90}$.`,
+    r`**Étape 1 — Calculer le quotient des différences.**
+$z_B-z_A=(3+3i)-(2+i)=1+2i$ et $z_C-z_A=2i-(2+i)=-2+i$.
+
+**Étape 2 — Reconnaître $i$ fois le premier vecteur.**
+On remarque que $i(1+2i)=i+2i^2=-2+i=z_C-z_A$. Ainsi
+$$\frac{z_C-z_A}{z_B-z_A}=i.$$
+
+**Étape 3 — Interpréter module et argument.**
+Le module de $i$ vaut $1$, donc $AC=AB$ : le triangle est isocèle en $A$. Un argument de $i$ est $\frac{\pi}{2}$, donc $\left(\overrightarrow{AB},\overrightarrow{AC}\right)\equiv\frac{\pi}{2}\pmod{2\pi}$ : l'angle en $A$ est droit. Le triangle $ABC$ est donc rectangle isocèle en $A$.
+
+> **Conclusion.** La nature du triangle $ABC$ est « rectangle isocèle en A ».`,
+    r`**Étape 1 — Interpréter les propositions A et C.**
+On a $\lvert q\rvert=\frac{AC}{AB}$ et $\arg(q)\equiv\left(\overrightarrow{AB},\overrightarrow{AC}\right)\pmod{2\pi}$. Si $\lvert q\rvert=1$ et $\arg(q)\equiv\frac{\pi}{2}$, alors $AC=AB$ et l'angle en $A$ est droit : A est vraie. Si $q$ est imaginaire pur non nul, son argument vaut $\pm\frac{\pi}{2}$, donc $(AB)\perp(AC)$ : C est vraie.
+
+**Étape 2 — Interpréter B et réfuter D.**
+Si $q$ est un réel strictement négatif, son argument vaut $\pi$ : $\overrightarrow{AB}$ et $\overrightarrow{AC}$ sont opposés, donc $A$ est entre $B$ et $C$, soit $A\in[BC]$ : B est vraie. Enfin $\lvert q\rvert=2$ donne seulement $AC=2\,AB$, sans direction : $B$ n'est pas forcément le milieu de $[AC]$, D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer le quotient.**
+$z_B-z_A=1+i$ et $z_C-z_A=2i$, donc
+$$q=\frac{z_C-z_A}{z_B-z_A}=\frac{2i}{1+i}=\frac{2i(1-i)}{2}=i(1-i)=1+i.$$
+
+**Étape 2 — Lire module et argument.**
+$\lvert q\rvert=\sqrt{2}$ et $\arg(q)\equiv\frac{\pi}{4}\pmod{2\pi}$ : l'angle en $A$ mesure $45$ degrés et $AC=\sqrt{2}\,AB$.
+
+**Étape 3 — Calculer les longueurs des côtés.**
+$AB=\lvert 1+i\rvert=\sqrt{2}$, $AC=\lvert 2i\rvert=2$ et $BC=\lvert z_C-z_B\rvert=\lvert -1+i\rvert=\sqrt{2}$. Ainsi $AB=BC$ et $AB^2+BC^2=2+2=4=AC^2$ : d'après la réciproque du théorème de Pythagore, le triangle est rectangle en $B$ et isocèle en $B$, proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Le triangle $ABC$ est isocèle rectangle en $B$. »`,
+    r`**Étape 1 — Affixe du milieu $I$.**
+$z_I=\dfrac{z_B+z_C}{2}=\dfrac{(3+2i)+(x+i)}{2}=\dfrac{x+3}{2}+\dfrac{3}{2}i$.
+
+**Étape 2 — Affixe du vecteur $\overrightarrow{AI}$.**
+$z_I-z_A=\left(\dfrac{x+3}{2}-1\right)+\left(\dfrac{3}{2}-1\right)i=\dfrac{x+1}{2}+\dfrac{1}{2}i$.
+
+**Étape 3 — Calculer le module et simplifier.**
+$$AI=\sqrt{\left(\frac{x+1}{2}\right)^2+\left(\frac{1}{2}\right)^2}=\sqrt{\frac{(x+1)^2+1}{4}}=\frac{\sqrt{(x+1)^2+1}}{2}.$$
+
+**Étape 4 — Contrôler.**
+Pour $x=1$, $C(1+i)=A$ et $AI=\frac{\sqrt{5}}{2}$ ; le milieu de $[BC]$ est $2+\frac{3}{2}i$ et $\lvert 1+\frac{1}{2}i\rvert=\frac{\sqrt{5}}{2}$. Cohérent.
+
+> **Conclusion.** On obtient $AI=\boxed{\frac{\sqrt{(x+1)^2+1}}{2}}$, soit [code]sqrt((x+1)^2+1)/2[/code].`,
+    r`**Étape 1 — Traduire l'alignement par un quotient réel.**
+Les points $A$, $B$ et $C$ sont alignés si et seulement si le quotient $\frac{z_C-z_A}{z_B-z_A}$ est un nombre réel. On a $z_B-z_A=2+i$ et $z_C-z_A=(x-1)+4i$.
+
+**Étape 2 — Calculer la partie imaginaire du quotient.**
+En multipliant numérateur et dénominateur par $2-i$ :
+$$\frac{(x-1)+4i}{2+i}=\frac{((x-1)+4i)(2-i)}{5}=\frac{2(x-1)+4+i(8-(x-1))}{5}.$$
+La partie imaginaire est $\frac{9-x}{5}$.
+
+**Étape 3 — Résoudre et vérifier.**
+Le quotient est réel si et seulement si $9-x=0$, soit $x=9$. Alors $z_C-z_A=8+4i=4(2+i)$, quotient égal à $4$, réel : $A$, $B$ et $C$ sont bien alignés.
+
+> **Conclusion.** La valeur cherchée est $\boxed{9}$.`,
+    r`**Étape 1 — Calculer les vecteurs des côtés successifs.**
+$z_B-z_A=(3+2i)-(1+i)=2+i$ et $z_C-z_B=(2+4i)-(3+2i)=-1+2i$.
+$z_D-z_C=3i-(2+4i)=-2-i$ et $z_A-z_D=(1+i)-3i=1-2i$.
+
+**Étape 2 — Comparer longueurs et directions.**
+On a $z_C-z_B=i(2+i)=-1+2i$, $z_D-z_C=-(2+i)$ et $z_A-z_D=-i(2+i)=1-2i$.
+Tous ces vecteurs ont pour module $\lvert 2+i\rvert=\sqrt{5}$ : les quatre côtés sont égaux. De plus $\arg(i)=\frac{\pi}{2}$, donc deux côtés consécutifs sont perpendiculaires : $ABCD$ est un carré, proposition D.
+
+**Étape 3 — Écarter les distracteurs.**
+Un carré est certes un losange et un rectangle, mais A et B le disent « non carré », ce qui est faux ; C est faux car les angles sont droits et les côtés égaux.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Le quadrilatère $ABCD$ est un carré. »`,
+    r`**Étape 1 — Trouver le centre du cercle circonscrit.**
+Cherchons $\Omega$ d'affixe $\omega$ équidistant de $A$, $B$ et $C$. Posons $\omega=1+2i$ et testons :
+$\lvert z_A-\omega\rvert=\lvert 2i\rvert=2$, $\lvert z_B-\omega\rvert=\lvert 2\rvert=2$, $\lvert z_C-\omega\rvert=\lvert -2\rvert=2$.
+Les trois points sont donc sur le cercle de centre $\Omega(1+2i)$ et de rayon $2$. Comme $A$, $B$, $C$ ne sont pas alignés, c'est le cercle circonscrit au triangle $ABC$.
+
+**Étape 2 — Écrire la condition pour $D(x)$.**
+$D(x)$ appartient à ce cercle si et seulement si $\lvert x-(1+2i)\rvert=2$, c'est-à-dire
+$$\sqrt{(x-1)^2+(-2)^2}=2.$$
+
+**Étape 3 — Résoudre.**
+En élevant au carré : $(x-1)^2+4=4$, donc $(x-1)^2=0$ et $x=1$. Le cercle est tangent à l'axe réel en $D(1)$, il n'y a qu'une solution.
+
+> **Conclusion.** Le réel cherché est $\boxed{1}$.`,
+    r`**Étape 1 — Calculer les affixes des vecteurs.**
+$z_C-z_A=(4+3i)-(x+2i)=(4-x)+i$ et $z_B-z_A=(3+i)-(x+2i)=(3-x)-i$.
+
+**Étape 2 — Utiliser le module au carré.**
+Pour $z=u+iv$ avec $u$ et $v$ réels, $\lvert z\rvert^2=u^2+v^2$. Donc
+$\lvert z_C-z_A\rvert^2=(4-x)^2+1=(x-4)^2+1$ et $\lvert z_B-z_A\rvert^2=(3-x)^2+1=(x-3)^2+1$.
+
+**Étape 3 — Former le quotient des modules au carré.**
+$$\left\lvert\frac{z_C-z_A}{z_B-z_A}\right\rvert^2=\frac{\lvert z_C-z_A\rvert^2}{\lvert z_B-z_A\rvert^2}=\frac{(x-4)^2+1}{(x-3)^2+1}.$$
+Le dénominateur ne s'annule jamais car $(x-3)^2+1\ge1$.
+
+> **Conclusion.** On obtient $\boxed{\frac{(x-4)^2+1}{(x-3)^2+1}}$, soit [code]((x-4)^2+1)/((x-3)^2+1)[/code].`,
+    r`**Étape 1 — Identifier les affixes des vecteurs.**
+Pour $M(z)$ distinct de $A$ et $B$, le quotient s'écrit $\frac{z-z_A}{z-z_B}$ et son argument vérifie $\arg\left(\frac{z-z_A}{z-z_B}\right)\equiv\left(\overrightarrow{BM},\overrightarrow{AM}\right)\pmod{2\pi}$.
+
+**Étape 2 — Traduire « imaginaire pur non nul ».**
+Un complexe est imaginaire pur non nul si et seulement si son argument vaut $\pm\frac{\pi}{2}$ modulo $2\pi$. Les droites $(MA)$ et $(MB)$ sont donc perpendiculaires en $M$.
+
+**Étape 3 — Reconnaître le cercle.**
+D'après la caractérisation du triangle rectangle inscrit dans un demi-cercle, $M$ appartient au cercle de diamètre $[AB]$. Les points $A$ et $B$ sont exclus : en $B$ le quotient n'est pas défini, en $A$ il vaut $0$, exclu. C'est la proposition C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « le cercle de diamètre $[AB]$, privé des points $A$ et $B$ ».`,
+    r`**Étape 1 — Vérifier A.**
+$\arg\left(\frac{z_C-z_A}{z_B-z_A}\right)\equiv\frac{\pi}{3}$ donne un angle de $60$ degrés en $A$ et $\lvert z_C-z_A\rvert=\lvert z_B-z_A\rvert$ donne $AB=AC$ : isocèle avec un angle de $60$ degrés, donc équilatéral. A est vraie.
+
+**Étape 2 — Vérifier B et C.**
+$\left(\overrightarrow{AB},\overrightarrow{AC}\right)\equiv\left(\overrightarrow{DB},\overrightarrow{DC}\right)\pmod{\pi}$ : $A$ et $D$ voient $[BC]$ sous le même angle, donc les points sont cocycliques ou alignés, B est vraie. Or $\arg\left(\frac{z_C-z_A}{z_B-z_A}\right)\equiv0\pmod{2\pi}$ donne le même sens à $\overrightarrow{AB}$ et $\overrightarrow{AC}$, pas $AB<AC$ : C est fausse.
+
+**Étape 3 — Vérifier D.**
+$\frac{z_C-z_A}{z_B-z_A}=2i$ donne $AC=2\,AB$ et $(AB)\perp(AC)$ : D est vraie.
+
+> **Conclusion.** La proposition A, la proposition B, la proposition D sont vraies ; la proposition C est fausse.`,
+  ],
+  "exp-complexes-geometrie-methodes-s1": [
+    r`**Étape 1 — Calculer les affixes des vecteurs.**
+On a $z_B-z_A=(3+2i)-(1+i)=2+i$ et $z_C-z_A=(5+3i)-(1+i)=4+2i$.
+
+**Étape 2 — Calculer le quotient $R$.**
+Comme $z_C-z_A=2(2+i)$, on obtient
+$$R=\frac{z_C-z_A}{z_B-z_A}=\frac{2(2+i)}{2+i}=2.$$
+Ce nombre est réel : $\operatorname{Im}(R)=0$ et $R\in\mathbb{R}$.
+
+**Étape 3 — Interpréter et écarter les distracteurs.**
+Le critère du cours donne l'alignement de $A$, $B$, $C$ : la proposition B est vraie. A donne $2i$, imaginaire pur, ce qui donnerait un angle droit ; C donne l'inverse $\frac12$ ; D confond $R\in\mathbb{R}$ avec l'orthogonalité. De plus $z_C-z_A=2(z_B-z_A)$, donc $B$ est le milieu de $[AC]$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $R = 2$, donc les points $A$, $B$, $C$ sont alignés ».`,
+    r`**Étape 1 — Former les différences d'affixes.**
+$z_B-z_A=(4+i)-2=2+i$ et $z_C-z_A=(1+2i)-2=-1+2i$.
+
+**Étape 2 — Calculer $R$.**
+On multiplie numérateur et dénominateur par le conjugué $2-i$ de $2+i$ :
+$$R=\frac{(-1+2i)(2-i)}{(2+i)(2-i)}=\frac{-2+i+4i-2i^2}{5}=\frac{5i}{5}=i.$$
+Ainsi $\operatorname{Re}(R)=0$ et $\operatorname{Im}(R)=1$.
+
+**Étape 3 — Interpréter le résultat.**
+$R=i$ est imaginaire pur non nul : les droites $(AB)$ et $(AC)$ sont perpendiculaires en $A$. La partie imaginaire demandée vaut $1$.
+
+> **Conclusion.** On obtient $\operatorname{Im}(R)=\boxed{1}$.`,
+    r`**Étape 1 — Calculer les vecteurs directeurs.**
+$z_B-z_A=(3+2i)-(1+i)=2+i$ et $z_D-z_C=(4+4i)-2i=4+2i$.
+
+**Étape 2 — Comparer les directions.**
+On remarque que $z_D-z_C=2(2+i)=2(z_B-z_A)$. Le quotient
+$$\frac{z_B-z_A}{z_D-z_C}=\frac{2+i}{2(2+i)}=\frac12$$
+est réel non nul : les droites $(AB)$ et $(CD)$ sont parallèles. Ce quotient n'est pas imaginaire pur, donc elles ne sont pas perpendiculaires.
+
+**Étape 3 — Vérifier qu'elles ne sont pas confondues.**
+$C(2i)$ n'appartient pas à $(AB)$ : en effet $z_C-z_A=-1+i$ et $\frac{-1+i}{2+i}=\frac{-1+3i}{5}$ n'est pas réel. Les droites sont donc strictement parallèles.
+
+> **Conclusion.** Les droites $(AB)$ et $(CD)$ sont « parallèles ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour trois points distincts, $A$, $B$, $C$ sont alignés si et seulement si $R=\frac{z_C-z_A}{z_B-z_A}\in\mathbb{R}$ : A est vraie. Les droites $(AB)$ et $(AC)$ sont perpendiculaires si et seulement si $R$ est imaginaire pur, soit $\operatorname{Re}(R)=0$ : B est vraie.
+
+**Étape 2 — Vérifier la proposition C.**
+Deux droites $(AB)$ et $(CD)$ sont parallèles si et seulement si $\frac{z_B-z_A}{z_D-z_C}\in\mathbb{R}$, et non imaginaire pur. C est donc fausse.
+
+**Étape 3 — Vérifier la proposition D.**
+Le critère de cocyclicité ou d'alignement de quatre points distincts est bien $\frac{(z_C-z_A)(z_B-z_D)}{(z_B-z_A)(z_C-z_D)}\in\mathbb{R}$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Calculer les différences d'affixes.**
+$z_B-z_A=(4+i)-(1+2i)=3-i$ et $z_C-z_A=(2+4i)-(1+2i)=1+2i$.
+
+**Étape 2 — Diviser par le conjugué du dénominateur.**
+Le conjugué de $3-i$ est $3+i$, de module carré $3^2+(-1)^2=10$. Ainsi
+$$R=\frac{(1+2i)(3+i)}{(3-i)(3+i)}=\frac{3+i+6i+2i^2}{10}=\frac{1+7i}{10}.$$
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition B change le signe de la partie imaginaire ; C échange parties réelle et imaginaire ; D correspond à l'erreur de conjugaison $\frac{(1+2i)(3-i)}{10}=\frac{5+5i}{10}=\frac{1+i}{2}$. Comme $R$ n'est ni réel ni imaginaire pur, les points $A$, $B$, $C$ ne sont pas alignés et le triangle $ABC$ n'est pas rectangle en $A$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\frac{1+7i}{10}$ ».`,
+    r`**Étape 1 — Écrire les différences d'affixes.**
+$z_B-z_A=(2+3i)-(1+i)=1+2i$ et $z_C-z_A=(3+im)-(1+i)=2+i(m-1)$.
+
+**Étape 2 — Calculer $R$ et séparer ses parties.**
+On multiplie par le conjugué $1-2i$ :
+$$R=\frac{(2+i(m-1))(1-2i)}{(1+2i)(1-2i)}=\frac{2-4i+i(m-1)-2i^2(m-1)}{5}=\frac{2m+i(m-5)}{5}.$$
+Vérification : $2+2(m-1)=2m$ pour la partie réelle, et $-4+(m-1)=m-5$ pour la partie imaginaire.
+
+**Étape 3 — Imposer l'alignement.**
+$A$, $B$, $C$ sont alignés si et seulement si $\operatorname{Im}(R)=0$, soit $\frac{m-5}{5}=0$, donc $m=5$. Pour $m=5$, $z_C-z_A=2+4i=2(1+2i)=2(z_B-z_A)$, ce qui confirme l'alignement.
+
+> **Conclusion.** La valeur cherchée est $\boxed{5}$, c'est-à-dire $m=5$.`,
+    r`**Étape 1 — Calculer les différences d'affixes.**
+$z_B-z_A=(2+3i)-i=2+2i$ et $z_C-z_A=(m+2i)-i=m+i$.
+
+**Étape 2 — Rendre le dénominateur réel.**
+On multiplie par le conjugué $2-2i$ ; le dénominateur vaut $2^2+2^2=8$ :
+$$R=\frac{(m+i)(2-2i)}{8}=\frac{2m-2mi+2i-2i^2}{8}=\frac{2m+2+i(2-2m)}{8}.$$
+
+**Étape 3 — Isoler la partie imaginaire.**
+On lit $\operatorname{Im}(R)=\frac{2-2m}{8}=\frac{1-m}{4}$. On peut contrôler avec $m=1$ : alors $C(1+2i)$ et $R=\frac{1+i}{2+2i}=\frac12$, de partie imaginaire nulle, ce qui correspond à $\frac{1-1}{4}=0$.
+
+> **Conclusion.** La partie imaginaire de $R$ est $\boxed{\frac{1-m}{4}}$, soit [code](1-m)/4[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Le cours énonce que quatre points distincts $A$, $B$, $C$, $D$ sont cocycliques ou alignés si et seulement si $Q\in\mathbb{R}$ : A est vraie. De plus, $\arg(Q)\equiv 0\pmod{\pi}$ traduit l'égalité des angles inscrits modulo $\pi$ :
+$$(\overrightarrow{AB},\overrightarrow{AC})\equiv(\overrightarrow{DB},\overrightarrow{DC})\pmod{\pi}.$$
+La proposition B est vraie.
+
+**Étape 2 — Réfuter la proposition C.**
+Si $Q$ est réel, les points peuvent être alignés : la cocyclicité n'est pas automatique. C est fausse.
+
+**Étape 3 — Vérifier la proposition D.**
+Si $A$, $B$, $C$ ne sont pas alignés, l'alternative « cocycliques ou alignés » impose la cocyclicité : $D$ appartient au cercle circonscrit à $ABC$. D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Calculer numérateur et dénominateur de $Q$.**
+$z_C-z_A=2i$ et $z_B-z_D=(2+i)-i=2$, donc le numérateur vaut $2i\times2=4i$. D'autre part, $z_B-z_A=(2+i)-1=1+i$ et $z_C-z_D=(1+2i)-i=1+i$, donc le dénominateur vaut $(1+i)^2=2i$.
+
+**Étape 2 — Calculer $Q$.**
+$$Q=\frac{4i}{2i}=2\in\mathbb{R}.$$
+Les points sont donc cocycliques ou alignés. Or $\frac{z_C-z_A}{z_B-z_A}=\frac{2i}{1+i}=\frac{2i(1-i)}{2}=1+i\notin\mathbb{R}$ : $A$, $B$, $C$ ne sont pas alignés, donc les quatre points sont cocycliques.
+
+**Étape 3 — Écarter les distracteurs.**
+B et C donnent un quotient incorrect. D conclut à l'alignement alors que $A$, $B$, $C$ ne sont pas alignés. Les quatre points sont en fait sur le cercle de centre $1+i$ et de rayon $1$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $Q = 2$ : les points sont cocycliques ».`,
+    r`**Étape 1 — Calculer les quatre différences.**
+$z_C-z_A=3+i$, $z_B-z_D=2-(2+4i)=-4i$, $z_B-z_A=2$ et $z_C-z_D=(3+i)-(2+4i)=1-3i$.
+
+**Étape 2 — Former le numérateur et le dénominateur.**
+Le numérateur vaut $(3+i)(-4i)=-12i-4i^2=4-12i$. Le dénominateur vaut $2(1-3i)=2-6i$.
+
+**Étape 3 — Calculer $Q$ et contrôler.**
+On remarque que $4-12i=2(2-6i)$, donc
+$$Q=\frac{2(2-6i)}{2-6i}=2\in\mathbb{R}.$$
+Le quotient est bien réel : les points sont cocycliques ou alignés. Ici $A$, $B$, $C$ ne sont pas alignés puisque $\frac{z_C-z_A}{z_B-z_A}=\frac{3+i}{2}\notin\mathbb{R}$, donc ils sont en fait cocycliques.
+
+> **Conclusion.** On obtient $Q=\boxed{2}$.`,
+    r`**Étape 1 — Écrire les différences d'affixes.**
+$z_B-z_A=(4+3i)-(1+2i)=3+i$ et $z_C-z_A=(2+im)-(1+2i)=1+i(m-2)$.
+
+**Étape 2 — Rendre le dénominateur réel.**
+On multiplie par le conjugué $3-i$, de module carré $10$ :
+$$R=\frac{(1+i(m-2))(3-i)}{10}=\frac{3-i+3i(m-2)-i^2(m-2)}{10}.$$
+En séparant les parties, le numérateur devient $(m+1)+i(3m-7)$.
+
+**Étape 3 — Lire la partie réelle et contrôler.**
+$$\operatorname{Re}(R)=\frac{m+1}{10}.$$
+Pour $m=2$, $C(2+2i)$ et $z_C-z_A=1$, donc $R=\frac{1}{3+i}=\frac{3-i}{10}$, de partie réelle $\frac{3}{10}$ ; la formule donne bien $\frac{2+1}{10}=\frac{3}{10}$.
+
+> **Conclusion.** La partie réelle de $R$ est $\boxed{\frac{m+1}{10}}$, soit [code](m+1)/10[/code].`,
+    r`**Étape 1 — Calculer les différences d'affixes.**
+$z_B-z_A=(3+2i)-(1+i)=2+i$ et $z_C-z_A=(2+im)-(1+i)=1+i(m-1)$.
+
+**Étape 2 — Calculer la partie imaginaire de $R$.**
+On multiplie par le conjugué $2-i$ :
+$$R=\frac{(1+i(m-1))(2-i)}{5}=\frac{2-i+2i(m-1)-i^2(m-1)}{5}=\frac{(m+1)+i(2m-3)}{5}.$$
+L'alignement de $A$, $B$, $C$ équivaut à $\operatorname{Im}(R)=0$, soit $2m-3=0$, d'où $m=\frac32$.
+
+**Étape 3 — Contrôler et écarter les distracteurs.**
+Pour $m=\frac32$, $z_C-z_A=1+\frac{i}{2}=\frac12(2+i)=\frac12(z_B-z_A)$ : les points sont bien alignés. A confond annulation de la partie réelle et de la partie imaginaire ; B et D ne satisfont pas $2m-3=0$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $m = \frac{3}{2}$ ».`,
+    r`**Étape 1 — Étudier le cas où $A$, $B$, $C$ sont alignés.**
+Si $A$, $B$, $C$ sont alignés, $\frac{z_C-z_A}{z_B-z_A}$ est un réel non nul. Alors $Q\in\mathbb{R}$ équivaut à $\frac{z_B-z_D}{z_C-z_D}\in\mathbb{R}$, donc $D$, $B$, $C$ sont alignés. Comme $B$ et $C$ sont sur $(AB)$, $D$ appartient à $(AB)$ : A est vraie.
+
+**Étape 2 — Étudier le cas non aligné.**
+Si $A$, $B$, $C$ ne sont pas alignés et $Q\in\mathbb{R}$, le critère de cocyclicité place $D$ sur le cercle circonscrit à $ABC$ : B est vraie. D est donc fausse : un quotient réel n'impose pas l'alignement.
+
+**Étape 3 — Réfuter la proposition C.**
+Si $Q$ est imaginaire pur non nul, alors $Q\notin\mathbb{R}$ : les points ne sont pas cocycliques ou alignés, donc C est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Traduire l'appartenance à la droite $(AB)$.**
+$M(x+iy)$ appartient à $(AB)$ si et seulement si les points $A$, $B$, $M$ sont alignés, c'est-à-dire si le quotient
+$$R=\frac{z_M-z_A}{z_B-z_A}$$
+est réel.
+
+**Étape 2 — Calculer $R$.**
+On a $z_M-z_A=x+i(y-2)$ et $z_B-z_A=(1+3i)-2i=1+i$. Donc
+$$R=\frac{x+i(y-2)}{1+i}=\frac{(x+i(y-2))(1-i)}{2}.$$
+Le numérateur développé vaut $x+(y-2)+i(y-2-x)$, donc
+$$\operatorname{Im}(R)=\frac{y-2-x}{2}.$$
+
+**Étape 3 — Résoudre et vérifier.**
+$R$ est réel si et seulement si $y-2-x=0$, soit $y=x+2$. Pour $A(0\,;\,2)$ et $B(1\,;\,3)$, la droite $(AB)$ a pour équation $y=x+2$.
+
+> **Conclusion.** L'ordonnée de $M$ est $y=\boxed{x+2}$, c'est-à-dire [code]x+2[/code].`,
+    r`**Étape 1 — Poser la condition d'orthogonalité.**
+Les droites $(AB)$ et $(AC)$ sont perpendiculaires en $A$ si et seulement si
+$$R=\frac{z_C-z_A}{z_B-z_A}$$
+est imaginaire pur, c'est-à-dire $\operatorname{Re}(R)=0$.
+
+**Étape 2 — Calculer $R$ en fonction de $m$.**
+$z_B-z_A=(3+3i)-(1+2i)=2+i$ et $z_C-z_A=(4+im)-(1+2i)=3+i(m-2)$. En multipliant par le conjugué $2-i$ :
+$$R=\frac{(3+i(m-2))(2-i)}{5}=\frac{6-3i+2i(m-2)-i^2(m-2)}{5}.$$
+Le numérateur vaut $(m+4)+i(2m-7)$, donc $\operatorname{Re}(R)=\frac{m+4}{5}$.
+
+**Étape 3 — Résoudre et vérifier.**
+$\operatorname{Re}(R)=0$ donne $m=-4$. Pour cette valeur, $z_C-z_A=3-6i$ et
+$$R=\frac{3-6i}{2+i}=\frac{(3-6i)(2-i)}{5}=\frac{-15i}{5}=-3i,$$
+qui est bien imaginaire pur. Donc $(AB)\perp(AC)$ lorsque $m=-4$.
+
+> **Conclusion.** La valeur cherchée est $\boxed{-4}$, c'est-à-dire $m=-4$.`,
+    r`**Étape 1 — Traduire l'angle droit en $B$.**
+Le triangle $ABC$ est rectangle en $B$ si et seulement si les droites $(BA)$ et $(BC)$ sont perpendiculaires, donc si
+$$R=\frac{z_C-z_B}{z_A-z_B}$$
+est imaginaire pur.
+
+**Étape 2 — Calculer $R$ en fonction de $m$.**
+$z_A-z_B=1-(2+i)=-1-i$ et $z_C-z_B=m-(2+i)=(m-2)-i$. On multiplie par le conjugué $-1+i$ :
+$$R=\frac{((m-2)-i)(-1+i)}{2}=\frac{(3-m)+i(m-1)}{2}.$$
+
+**Étape 3 — Résoudre et écarter les distracteurs.**
+$\operatorname{Re}(R)=0$ donne $3-m=0$, soit $m=3$. Pour $m=3$, $R=\frac{0+2i}{2}=i$, imaginaire pur : l'angle en $B$ est droit. Les valeurs $-3$, $2$ et $0$ ne vérifient pas cette condition. De plus $m=3\ne1$, donc $A$, $B$, $C$ sont distincts.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $m = 3$ ».`,
+    r`**Étape 1 — Calculer les quatre différences.**
+$z_C-z_A=1+i$, $z_B-z_D=2-(m+mi)=(2-m)-mi$, $z_B-z_A=2$ et $z_C-z_D=(1+i)-m(1+i)=(1-m)(1+i)$.
+
+**Étape 2 — Former $Q$.**
+Le numérateur vaut $(1+i)((2-m)-mi)=2+2(1-m)i$, et le dénominateur vaut $2(1-m)(1+i)$. Donc
+$$Q=\frac{1+(1-m)i}{(1-m)(1+i)}.$$
+En multipliant par $1-i$, on obtient
+$$Q=\frac{(2-m)-mi}{2(1-m)}.$$
+
+**Étape 3 — Lire la partie imaginaire et contrôler.**
+On a donc $\operatorname{Im}(Q)=\frac{-m}{2(1-m)}=\frac{m}{2(m-1)}$. Pour $m=2$, on trouve $1$ ; en effet $D(2+2i)$ donne $Q=i$, ce qui confirme le calcul.
+
+> **Conclusion.** La partie imaginaire de $Q$ est $\boxed{\frac{m}{2(m-1)}}$, soit [code]m/(2*(m-1))[/code].`,
+    r`**Étape 1 — Écrire le quotient de cocyclicité.**
+$z_C-z_A=2i$, $z_B-z_D=(2+i)-(m+i)=2-m$, $z_B-z_A=1+i$ et $z_C-z_D=(1+2i)-(m+i)=(1-m)+i$.
+
+**Étape 2 — Calculer $Q$ et sa partie imaginaire.**
+Le numérateur vaut $2i(2-m)$. Le dénominateur vaut $(1+i)((1-m)+i)=-m+i(2-m)$. Après multiplication par le conjugué du dénominateur,
+$$\operatorname{Im}(Q)=\frac{-2m(2-m)}{m^2+(2-m)^2}.$$
+Cette partie imaginaire s'annule pour $m=0$ ou $m=2$.
+
+**Étape 3 — Écarter la valeur interdite.**
+Si $m=2$, alors $z_D=2+i=z_B$ : les points $D$ et $B$ sont confondus et $Q$ n'est pas défini. La condition de distinction exclut $m=2$. Pour $m=0$, $D(i)$ est distinct des autres points et $Q=2\in\mathbb{R}$. Comme $A$, $B$, $C$ ne sont pas alignés, les quatre points sont cocycliques. Les valeurs $m=1$ et $m=2$ ne conviennent donc pas.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $m = 0$ ».`,
+    r`**Étape 1 — Calculer les vecteurs des côtés.**
+$z_B-z_A=(3+2i)-(1+i)=2+i$ et $z_C-z_B=(2+4i)-(3+2i)=-1+2i=i(2+i)$.
+
+**Étape 2 — Montrer l'égalité et l'orthogonalité.**
+Comme $z_C-z_B=i(z_B-z_A)$, on a $BC=AB$ et le quotient $\frac{z_C-z_B}{z_B-z_A}=i$, imaginaire pur, donc $(AB)\perp(BC)$.
+
+**Étape 3 — Vérifier les autres côtés.**
+$z_D-z_C=3i-(2+4i)=-2-i=-(z_B-z_A)$ et $z_A-z_D=(1+i)-3i=1-2i=-(z_C-z_B)$. Les côtés opposés sont donc parallèles et de même longueur : $ABCD$ est un parallélogramme ayant un angle droit et deux côtés consécutifs égaux, c'est un carré (de côté $\sqrt5$).
+
+> **Conclusion.** Le quadrilatère $ABCD$ est un « carré ».`,
+    r`**Étape 1 — Paramétrer la droite $(BC)$.**
+$z_C-z_B=(2+5i)-(4+i)=-2+4i$. Un point $H$ de $(BC)$ a pour affixe $z_H=z_B+t(z_C-z_B)$ avec $t\in\mathbb{R}$, soit $z_H=(4-2t)+i(1+4t)$.
+
+**Étape 2 — Traduire la perpendicularité.**
+$(AH)\perp(BC)$ si et seulement si $\frac{z_H-z_A}{z_C-z_B}$ est imaginaire pur. Or $z_H-z_A=(3-2t)+i(4t-1)$. En multipliant par le conjugué $-2-4i$ du dénominateur, la partie réelle du quotient vaut
+$$\frac{-2(3-2t)+4(4t-1)}{(-2)^2+4^2}=\frac{20t-10}{20}=t-\frac12.$$
+
+**Étape 3 — Résoudre et vérifier.**
+Cette partie réelle est nulle pour $t=\frac12$. Alors $z_H=(4-1)+i(1+2)=3+3i$ : $H$ est le milieu de $[BC]$. On vérifie que $\frac{z_H-z_A}{z_C-z_B}=\frac{2+i}{-2+4i}=-\frac{i}{2}$ est bien imaginaire pur.
+
+> **Conclusion.** L'ordonnée de $H$ est $\boxed{3}$.`,
+  ],
+  "exp-complexes-geometrie-methodes-s2": [
+    r`**Étape 1 — Identifier les affixes.**
+On a $z_A=0$, $z_B=2$ et $z_C=2+2i$, donc $z_B-z_A=2$ et $z_C-z_A=2+2i$.
+
+**Étape 2 — Calculer le quotient.**
+$$Q=\frac{z_C-z_A}{z_B-z_A}=\frac{2+2i}{2}=1+i.$$
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition A correspond à une division par $|z_B-z_A|^2=4$ au lieu de $2$ ; la proposition C est l'opposé du résultat (erreur de signe) ; la proposition D oublie de diviser par $z_B-z_A$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1+i$ ».`,
+    r`**Étape 1 — Calculer les affixes des vecteurs.**
+$z_B-z_A=(3+i)-(1+i)=2$ et $z_C-z_A=(1+4i)-(1+i)=3i$.
+
+**Étape 2 — Calculer Q puis son module.**
+$$Q=\frac{3i}{2}=\frac{3}{2}i.$$
+On en déduit $|Q|=\left\lvert \frac{3}{2}i \right\rvert=\frac{3}{2}=1{,}5$.
+
+**Étape 3 — Interpréter géométriquement.**
+Comme $Q$ est imaginaire pur, le triangle $ABC$ est rectangle en $A$, et $|Q|=\frac{AC}{AB}=1{,}5$ : on a bien $AC=3$ et $AB=2$.
+
+> **Conclusion.** On obtient $|Q|=\boxed{1{,}5}$.`,
+    r`**Étape 1 — Comparer Q à la forme trigonométrique de référence.**
+On a $Q=\frac{1}{2}-i\frac{\sqrt{3}}{2}$. Or $\mathrm{e}^{-i\pi/3}=\cos\left(-\frac{\pi}{3}\right)+i\sin\left(-\frac{\pi}{3}\right)=\frac{1}{2}-i\frac{\sqrt{3}}{2}$.
+
+**Étape 2 — Identifier l'argument de Q.**
+Donc $Q=\mathrm{e}^{-i\pi/3}$ : son module vaut $1$ et $\arg(Q)\equiv -\frac{\pi}{3}\pmod{2\pi}$.
+
+**Étape 3 — Conclure sur l'orientation.**
+Un triangle équilatéral direct correspondrait à $Q=\mathrm{e}^{i\pi/3}$ ; ici l'argument est $-\frac{\pi}{3}$, donc le triangle est équilatéral indirect.
+
+> **Conclusion.** Le triangle $ABC$ est équilatéral « indirect ».`,
+    r`**Étape 1 — Calculer Q en fonction de x.**
+$z_B-z_A=2$ et $z_C-z_A=x+i$, donc
+$$Q=\frac{x+i}{2}.$$
+
+**Étape 2 — Calculer le module.**
+Le module d'un quotient est le quotient des modules :
+$$|Q|=\frac{|x+i|}{|2|}=\frac{\sqrt{x^2+1}}{2}.$$
+
+**Étape 3 — Vérifier pour deux valeurs simples.**
+Pour $x=0$, $C(i)$ et $|Q|=\frac{1}{2}$, ce que donne la formule $\frac{\sqrt{1}}{2}=\frac{1}{2}$. Pour $x=1$, $|1+i|=\sqrt{2}$, donc $|Q|=\frac{\sqrt{2}}{2}$, ce que confirme la formule.
+
+> **Conclusion.** On obtient $|Q|=\boxed{\frac{\sqrt{x^2+1}}{2}}$, soit [code]sqrt(x^2+1)/2[/code].`,
+    r`**Étape 1 — Calculer Q.**
+$z_B-z_A=(4+i)-2=2+i$ et $z_C-z_A=(3-2i)-2=1-2i$. Donc
+$$Q=\frac{1-2i}{2+i}=\frac{(1-2i)(2-i)}{(2+i)(2-i)}=\frac{2-i-4i+2i^2}{5}=\frac{-5i}{5}=-i.$$
+
+**Étape 2 — Interpréter le résultat.**
+$|-i|=1$, donc $AC=AB$. De plus $\arg(-i)\equiv -\frac{\pi}{2}\pmod{2\pi}$ : l'angle $\left(\overrightarrow{AB},\overrightarrow{AC}\right)$ mesure $-\frac{\pi}{2}$ modulo $2\pi$. Le triangle est donc rectangle isocèle indirect en $A$.
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition A décrit le cas $Q=i$ (direct) ; la proposition B est fausse car $|Q|=1$ et l'angle vaut $\frac{\pi}{2}$, pas $\frac{\pi}{3}$ ; la proposition D oublie que l'angle est droit.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $ABC$ est rectangle isocèle indirect en $A$. »`,
+    r`**Étape 1 — Analyser les propositions A et B.**
+On sait que $|Q|=\frac{AC}{AB}$. Donc $|Q|=1$ équivaut à $AC=AB$, c'est-à-dire à $ABC$ isocèle en $A$ : A est vraie. Le triangle est rectangle en $A$ si et seulement si $Q$ est imaginaire pur, et non réel : B est fausse.
+
+**Étape 2 — Analyser les propositions C et D.**
+Un triangle équilatéral direct vérifie $\arg(Q)\equiv \frac{\pi}{3}\pmod{2\pi}$ et $|Q|=1$, soit $Q=\mathrm{e}^{i\pi/3}$ : C est vraie. Sans orientation, $Q=\mathrm{e}^{i\pi/3}$ ou $Q=\mathrm{e}^{-i\pi/3}$, ce qui équivaut à $|Q|=1$ et $\operatorname{Re}(Q)=\frac{1}{2}$ : D est vraie.
+
+**Étape 3 — Vérifier la cohérence.**
+Les critères des propositions A, C et D correspondent bien aux définitions du cours.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Traduire $BC^2$ avec les affixes.**
+$BC^2=|z_C-z_B|^2$. Or $z_C-z_B=(-1+7i)-(4+2i)=-5+5i$.
+
+**Étape 2 — Calculer $BC^2$.**
+$$BC^2=(-5)^2+5^2=25+25=50.$$
+
+**Étape 3 — Contrôler avec le critère de Pythagore.**
+$z_B-z_A=(4+2i)-(1+i)=3+i$, donc $AB^2=3^2+1^2=10$. De plus $z_C-z_A=(-1+7i)-(1+i)=-2+6i$, donc $AC^2=(-2)^2+6^2=40$. On a bien $AB^2+AC^2=10+40=50=BC^2$ : le triangle $ABC$ est rectangle en $A$. On retrouve aussi $Q=\frac{-2+6i}{3+i}=2i$, imaginaire pur.
+
+> **Conclusion.** On obtient $BC^2=\boxed{50}$.`,
+    r`**Étape 1 — Calculer Q.**
+$z_B-z_A=(3+i)-1=2+i$ et $z_C-z_A=(2+it)-1=1+it$.
+$$Q=\frac{1+it}{2+i}=\frac{(1+it)(2-i)}{(2+i)(2-i)}=\frac{2-i+2it+t}{5}=\frac{(t+2)+(2t-1)i}{5}.$$
+
+**Étape 2 — Lire la partie réelle.**
+La partie réelle de $Q$ est donc $\operatorname{Re}(Q)=\frac{t+2}{5}$.
+
+**Étape 3 — Vérifier sur un cas particulier.**
+Pour $t=1$, $z_C=2+i$ et $Q=\frac{1+i}{2+i}=\frac{(1+i)(2-i)}{5}=\frac{3+i}{5}$, de partie réelle $\frac{3}{5}$. La formule donne $\frac{1+2}{5}=\frac{3}{5}$.
+
+> **Conclusion.** On obtient $\operatorname{Re}(Q)=\boxed{\frac{t+2}{5}}$, soit [code](t+2)/5[/code].`,
+    r`**Étape 1 — Exprimer Q en fonction de y.**
+$z_B-z_A=3-1=2$ et $z_C-z_A=(2+iy)-1=1+iy$, donc
+$$Q=\frac{1+iy}{2}=\frac{1}{2}+i\frac{y}{2}.$$
+
+**Étape 2 — Appliquer le critère du triangle équilatéral direct.**
+Comme $y>0$, l'argument de $Q$ est strictement positif : le triangle ne peut être qu'équilatéral direct, ce qui impose $Q=\mathrm{e}^{i\pi/3}=\frac{1}{2}+i\frac{\sqrt{3}}{2}$.
+
+**Étape 3 — Résoudre et vérifier.**
+En identifiant les parties imaginaires : $\frac{y}{2}=\frac{\sqrt{3}}{2}$, donc $y=\sqrt{3}$. Alors $Q=\frac{1}{2}+i\frac{\sqrt{3}}{2}$, de module $1$ : $AB=AC=BC=2$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $y=\sqrt{3}$ ».`,
+    r`**Étape 1 — Calculer Q.**
+$z_B-z_A=(4+i)-1=3+i$ et $z_C-z_A=(2+3i)-1=1+3i$. Donc
+$$Q=\frac{1+3i}{3+i}=\frac{(1+3i)(3-i)}{(3+i)(3-i)}=\frac{3-i+9i+3}{10}=\frac{6+8i}{10}=\frac{3+4i}{5}.$$
+La proposition A est vraie.
+
+**Étape 2 — Reconnaître la nature du triangle.**
+$|Q|=\frac{\sqrt{3^2+4^2}}{5}=\frac{5}{5}=1$, donc $AC=AB$ : le triangle est isocèle en $A$, proposition B vraie. De plus $Q$ n'est pas imaginaire pur, donc $ABC$ n'est pas rectangle en $A$ : C est fausse.
+
+**Étape 3 — Vérifier qu'il n'est pas équilatéral.**
+$BC^2=|z_C-z_B|^2=|-2+2i|^2=4+4=8$, tandis que $AB^2=10$ : $BC\ne AB$, donc D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Calculer Q en fonction de m.**
+$z_B-z_A=2+i$ et $z_C-z_A=m+i$. Donc
+$$Q=\frac{m+i}{2+i}=\frac{(m+i)(2-i)}{(2+i)(2-i)}=\frac{2m+1+(2-m)i}{5}.$$
+
+**Étape 2 — Traduire « rectangle en A ».**
+Le triangle $ABC$ est rectangle en $A$ si et seulement si $Q$ est imaginaire pur, c'est-à-dire si sa partie réelle est nulle :
+$$\frac{2m+1}{5}=0 \iff 2m+1=0 \iff m=-\frac{1}{2}.$$
+
+**Étape 3 — Vérifier.**
+Pour $m=-\frac{1}{2}$, $Q=\frac{0+\frac{5}{2}i}{5}=\frac{i}{2}$, qui est bien imaginaire pur et non nul. Le triangle est rectangle en $A$.
+
+> **Conclusion.** On obtient $m=\boxed{-0{,}5}$.`,
+    r`**Étape 1 — Écrire le quotient des modules.**
+$z_B-z_A=(3+i)-1=2+i$, donc $|z_B-z_A|^2=2^2+1^2=5$. De plus $z_C-z_A=(m+2i)-1=(m-1)+2i$, donc $|z_C-z_A|^2=(m-1)^2+2^2$.
+
+**Étape 2 — Calculer $|Q|^2$.**
+$$|Q|^2=\frac{|z_C-z_A|^2}{|z_B-z_A|^2}=\frac{(m-1)^2+4}{5}=\frac{m^2-2m+1+4}{5}=\frac{m^2-2m+5}{5}.$$
+
+**Étape 3 — Vérifier pour deux valeurs de m.**
+Pour $m=1$ : $C(1+2i)$, $AC=2$ et $AB=\sqrt{5}$, donc $|Q|^2=\frac{4}{5}$ ; la formule donne $\frac{1-2+5}{5}=\frac{4}{5}$. Pour $m=0$ : $AC^2=1+4=5$, donc $|Q|^2=1$, ce que donne aussi $\frac{5}{5}=1$.
+
+> **Conclusion.** On obtient $|Q|^2=\boxed{\frac{m^2-2m+5}{5}}$, soit [code](m^2-2*m+5)/5[/code].`,
+    r`**Étape 1 — Traduire la condition.**
+$ABC$ est rectangle en $A$ si et seulement si $Q=\frac{z-z_A}{z_B-z_A}$ est imaginaire pur non nul. Ici $z_A=1$ et $z_B-z_A=(2+i)-1=1+i$.
+
+**Étape 2 — Calculer la partie réelle de Q.**
+Pour $z=x+iy$ :
+$$Q=\frac{x-1+iy}{1+i}=\frac{(x-1+iy)(1-i)}{2},$$
+dont la partie réelle est $\frac{(x-1)+y}{2}$.
+
+**Étape 3 — Conclure et écarter les distracteurs.**
+$Q$ est imaginaire pur si et seulement si $x-1+y=0$, soit $x+y=1$. Comme $C\ne A$, on retire le point $A(1)$ : c'est la droite $x+y=1$ privée de $A$, proposition D. La proposition A est le lieu des angles droits en $C$ ; la proposition B est le lieu des points tels que $CA=CB$ ; la proposition C est la droite $x=y$, qui ne passe pas par $A$ et n'est pas perpendiculaire à $(AB)$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « La droite d'équation $x+y=1$, privée de $A$ ».`,
+    r`**Étape 1 — Calculer Q en fonction de m.**
+$z_B-z_A=(3+5i)-1=2+5i$ et $z_C-z_A=(m+2i)-1=(m-1)+2i$. Donc
+$$Q=\frac{(m-1)+2i}{2+5i}=\frac{((m-1)+2i)(2-5i)}{2^2+5^2}=\frac{(2m+8)+(9-5m)i}{29}.$$
+
+**Étape 2 — Imposer $Q=i$.**
+$ABC$ est rectangle isocèle direct en $A$ si et seulement si $Q=i$, ce qui équivaut à $2m+8=0$ et $9-5m=29$. La première équation donne $m=-4$ ; en reportant dans la seconde : $9-5(-4)=29$, condition vérifiée.
+
+**Étape 3 — Vérifier.**
+Pour $m=-4$, $C(-4+2i)$ et $z_C-z_A=-5+2i=i(2+5i)$, donc $Q=i$ : le triangle est bien rectangle isocèle direct en $A$.
+
+> **Conclusion.** On obtient $m=\boxed{-4}$.`,
+    r`**Étape 1 — Traduire « équilatéral direct ».**
+$ABC$ est équilatéral direct si et seulement si $Q=\frac{z_C-z_A}{z_B-z_A}=\mathrm{e}^{i\pi/3}$. Ici $z_A=0$ et $z_B-z_A=x$, donc $Q=\frac{z_C}{x}$.
+
+**Étape 2 — Exprimer $z_C$.**
+$$z_C=x\,\mathrm{e}^{i\pi/3}=x\left(\frac{1}{2}+i\frac{\sqrt{3}}{2}\right)=\frac{x}{2}+i\frac{x\sqrt{3}}{2}.$$
+
+**Étape 3 — Lire l'ordonnée.**
+L'ordonnée de $C$ est sa partie imaginaire : $\operatorname{Im}(z_C)=\frac{x\sqrt{3}}{2}$. Pour $x=2$, on obtient $C(1+i\sqrt{3})$, et $AC=AB=BC=2$.
+
+> **Conclusion.** L'ordonnée de $C$ est $\boxed{\frac{x\sqrt{3}}{2}}$, soit [code]x*sqrt(3)/2[/code].`,
+    r`**Étape 1 — Traduire « rectangle isocèle en A ».**
+$ABC$ est rectangle isocèle direct en $A$ si et seulement si $Q=i$, et indirect en $A$ si et seulement si $Q=-i$. Dans les deux cas, $Q=\pm i$.
+
+**Étape 2 — Calculer $Q^2$.**
+Si $Q=i$, alors $Q^2=i^2=-1$. Si $Q=-i$, alors $Q^2=(-i)^2=i^2=-1$. On obtient donc dans tous les cas $Q^2=-1$.
+
+**Étape 3 — Remarque.**
+Réciproquement, $Q^2=-1$ équivaut à $Q=\pm i$ dans $\mathbb{C}$, ce qui caractérise bien le triangle rectangle isocèle en $A$, direct ou indirect.
+
+> **Conclusion.** On a $Q^2=\boxed{-1}$, donc la réponse est « -1 ».`,
+    r`**Étape 1 — Traduire A et B.**
+$Q+\overline{Q}=2\operatorname{Re}(Q)$, donc $Q+\overline{Q}=0$ équivaut à $Q$ imaginaire pur, soit $ABC$ rectangle en $A$ : A est vraie. De même $Q\overline{Q}=|Q|^2$, donc $Q\overline{Q}=1$ équivaut à $|Q|=1$, soit $AC=AB$ : B est vraie.
+
+**Étape 2 — Étudier la proposition C.**
+$Q^2-Q+1=0$ a pour discriminant $\Delta=-3$, donc ses racines sont $Q=\frac{1\pm i\sqrt{3}}{2}=\mathrm{e}^{\pm i\pi/3}$. Or $ABC$ est équilatéral (sans orientation) si et seulement si $Q=\mathrm{e}^{\pm i\pi/3}$ : C est vraie.
+
+**Étape 3 — Étudier la proposition D.**
+$Q^2=1$ donne $Q=\pm 1$ : les points $A$, $B$, $C$ sont alignés, le triangle est aplati. Pour un triangle rectangle isocèle en $A$, $Q=\pm i$, donc $Q^2=-1$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Résoudre $Q^3=1$.**
+En passant aux modules : $|Q|^3=1$, donc $|Q|=1$, soit $AC=AB$. En passant aux arguments : $3\arg(Q)\equiv 0\pmod{2\pi}$, donc $\arg(Q)\equiv 0$, $\frac{2\pi}{3}$ ou $\frac{4\pi}{3}\equiv -\frac{2\pi}{3}\pmod{2\pi}$.
+
+**Étape 2 — Éliminer le cas $Q=1$.**
+Si $Q=1$, alors $z_C-z_A=z_B-z_A$, donc $C=B$, ce qui est exclu. Ainsi $Q=\mathrm{e}^{2i\pi/3}$ ou $Q=\mathrm{e}^{-2i\pi/3}$.
+
+**Étape 3 — Calculer $BC/AB$.**
+$BC=|z_C-z_B|=|Q(z_B-z_A)-(z_B-z_A)|=|Q-1|\cdot AB$. Or $|Q-1|=\left\lvert -\frac{3}{2}\pm i\frac{\sqrt{3}}{2}\right\rvert=\sqrt{\frac{9}{4}+\frac{3}{4}}=\sqrt{3}$. Donc $\frac{BC}{AB}=\sqrt{3}$, proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\sqrt{3}$ ».`,
+    r`**Étape 1 — Déterminer l'affixe de C.**
+$z_B-z_A=5-1=4$. $ABC$ est équilatéral direct si et seulement si $Q_C=\frac{z_C-z_A}{z_B-z_A}=\mathrm{e}^{i\pi/3}$, donc
+$$z_C=1+4\left(\frac{1}{2}+i\frac{\sqrt{3}}{2}\right)=3+2i\sqrt{3}.$$
+
+**Étape 2 — Déterminer l'affixe de D.**
+$ABD$ est équilatéral indirect si et seulement si $Q_D=\frac{z_D-z_A}{z_B-z_A}=\mathrm{e}^{-i\pi/3}$, donc
+$$z_D=1+4\left(\frac{1}{2}-i\frac{\sqrt{3}}{2}\right)=3-2i\sqrt{3}.$$
+
+**Étape 3 — Calculer $CD^2$.**
+$z_C-z_D=4i\sqrt{3}$, donc $CD^2=\lvert 4i\sqrt{3}\rvert^2=16\times 3=48$. On contrôle que $CD=4\sqrt{3}=\sqrt{3}\,AB$.
+
+> **Conclusion.** On obtient $CD^2=\boxed{48}$.`,
+    r`**Étape 1 — Calculer Q en fonction de m.**
+$z_B-z_A=(3+i)-1=2+i$ et $z_C-z_A=(m+2i)-1=(m-1)+2i$. Donc
+$$Q=\frac{(m-1)+2i}{2+i}=\frac{((m-1)+2i)(2-i)}{5}=\frac{2m+(5-m)i}{5}.$$
+
+**Étape 2 — Traduire « isocèle en A ».**
+$|Q|^2=\frac{(2m)^2+(5-m)^2}{25}=\frac{5m^2-10m+25}{25}=\frac{m^2-2m+5}{5}$. Donc
+$$|Q|=1 \iff m^2-2m+5=5 \iff m^2-2m=0 \iff m=0 \text{ ou } m=2.$$
+
+**Étape 3 — Éliminer le cas rectangle en A.**
+Pour $m=0$, $Q=i$ : le triangle est rectangle isocèle direct en $A$, cas exclu. Pour $m=2$, $Q=\frac{4+3i}{5}$ : $|Q|=1$ mais $\operatorname{Re}(Q)=\frac{4}{5}\ne 0$ et $\frac{4}{5}\ne\frac{1}{2}$, donc $ABC$ est isocèle en $A$ sans être rectangle ni équilatéral. La seule valeur est $m=2$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $m=2$ ».`,
+  ],
+  "exp-complexes-geometrie-methodes-s3": [
+    r`**Étape 1 — Identifier $a$ et $b$.**
+On a $f(z)=az+b$ avec $a=1$ et $b=-3+4i$. Comme $a\in\mathbb{C}^*$, $f$ est une similitude directe.
+
+**Étape 2 — Reconnaître le cas $a=1$.**
+Lorsque $a=1$, l'application $z\mapsto z+b$ est la translation de vecteur d'affixe $b$. Ainsi $f$ est la translation de vecteur de coordonnées $(-3\,;\,4)$. La formule $\omega=\dfrac{b}{1-a}$ ne s'applique pas ici, car $1-a=0$ : une translation non triviale n'a pas de point fixe.
+
+**Étape 3 — Écarter les distracteurs.**
+A inverse les signes du vecteur ; B prend $b$ comme coefficient d'une rotation ; D assimile $b$ à un rapport d'homothétie, alors qu'un tel rapport est réel.
+
+> **Conclusion.** La bonne réponse est la proposition C : « la translation de vecteur d'affixe $-3+4i$ ».`,
+    r`**Étape 1 — Reconnaître une similitude directe.**
+On a $f(z)=az+b$ avec $a=-4+3i$ et $b=2-i$. Comme $a\neq 0$, $f$ est une similitude directe.
+
+**Étape 2 — Calculer le module de $a$.**
+Le rapport de la similitude directe est le module de son coefficient $a$ :
+$$\lvert a\rvert=\lvert -4+3i\rvert=\sqrt{(-4)^2+3^2}=\sqrt{16+9}=\sqrt{25}=5.$$
+
+**Étape 3 — Vérifier.**
+On contrôle que $\lvert a\rvert^2=(-4)^2+3^2=25$, donc $\lvert a\rvert=5$. Le terme $b=2-i$ correspond à la translation associée et n'intervient pas dans le rapport.
+
+> **Conclusion.** Le rapport de la similitude directe $f$ est $\boxed{5}$.`,
+    r`**Étape 1 — Comparer à l'écriture $z'=az+b$.**
+Ici $f(z)=5z+2$, donc $a=5$ et $b=2$. Le réel $a=5$ est non nul et différent de $1$.
+
+**Étape 2 — Appliquer la règle du cours.**
+Lorsque $a\in\mathbb{R}^*$ et $a\neq 1$, $f(z)=az+b$ est l'homothétie de rapport $a$ et de centre $\Omega$ d'affixe $\omega=\dfrac{b}{1-a}$. Le rapport vaut $5$ et
+$$\omega=\frac{2}{1-5}=-\frac{2}{4}=-\frac{1}{2}.$$
+
+**Étape 3 — Vérifier le centre.**
+$f\left(-\dfrac12\right)=5\times\left(-\dfrac12\right)+2=-\dfrac52+2=-\dfrac12$, donc $-\dfrac12$ est fixe. Comme $a$ est réel non nul et différent de $1$, $f$ est bien une homothétie, ni translation ni rotation.
+
+> **Conclusion.** La transformation $f$ est une « homothétie ».`,
+    r`**Étape 1 — Reconnaître une homothétie.**
+$f(z)=mz+4$ avec $m$ réel, $m\neq 0$ et $m\neq 1$ : c'est l'homothétie de rapport $m$.
+
+**Étape 2 — Résoudre l'équation du point fixe.**
+Le centre $\Omega(\omega)$ vérifie $f(\omega)=\omega$, soit $\omega=m\omega+4$. On regroupe les termes en $\omega$ :
+$$(1-m)\omega=4\qquad\text{puisque } m\neq 1.$$
+Ainsi $\omega=\dfrac{4}{1-m}$.
+
+**Étape 3 — Vérifier l'écriture centrée.**
+On contrôle que $f(z)-\omega=mz+4-\dfrac{4}{1-m}=m\left(z-\dfrac{4}{1-m}\right)=m(z-\omega)$. Le centre a donc bien pour affixe $\dfrac{4}{1-m}$.
+
+> **Conclusion.** L'affixe du centre est $\boxed{\dfrac{4}{1-m}}$, soit [code]4/(1-m)[/code].`,
+    r`**Étape 1 — Identifier $a$ et $b$.**
+On a $f(z)=iz+2-2i$, soit $a=i$ et $b=2-2i$. Comme $\lvert a\rvert=1$ et $a\neq 1$, $f$ est une rotation d'angle $\arg(i)=\dfrac{\pi}{2}$.
+
+**Étape 2 — Calculer le centre.**
+Le centre $\Omega(\omega)$ est le point fixe :
+$$\omega=\frac{b}{1-a}=\frac{2-2i}{1-i}=2.$$
+Ainsi $f$ est la rotation de centre $A(2)$ et d'angle $\dfrac{\pi}{2}$.
+
+**Étape 3 — Vérifier et éliminer les autres propositions.**
+On a $f(z)-2=i(z-2)$, ce qui confirme le centre $2$ et l'angle $\dfrac{\pi}{2}$. B prend $b$ pour affixe du centre ; C utilise l'argument $-\dfrac{\pi}{2}$ au lieu de $+\dfrac{\pi}{2}$ ; D décrit la translation de vecteur d'affixe $b$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « la rotation de centre $A(2)$ et d'angle $\dfrac{\pi}{2}$ ».`,
+    r`**Étape 1 — Identifier l'ensemble $\mathcal{E}$.**
+Pour $z=x+iy$, $\lvert z-6-8i\rvert$ est la distance de $M(z)$ au point $A$ d'affixe $6+8i$. L'ensemble $\mathcal{E}$ est donc le cercle de centre $A(6+8i)$ et de rayon $4$.
+
+**Étape 2 — Calculer la distance de $O$ à $A$.**
+$OA=\lvert 6+8i\rvert=\sqrt{6^2+8^2}=\sqrt{36+64}=\sqrt{100}=10$.
+
+**Étape 3 — Majorer $\lvert z\rvert$ et atteindre la borne.**
+Pour tout $M\in\mathcal{E}$, l'inégalité triangulaire donne
+$$\lvert z\rvert=\lvert (z-(6+8i))+(6+8i)\rvert\le \lvert z-6-8i\rvert+\lvert 6+8i\rvert\le 4+10=14.$$
+L'égalité est atteinte pour le point du cercle situé sur la demi-droite $[OA)$ au-delà de $A$, d'affixe $\dfrac{14}{10}(6+8i)=\dfrac{42}{5}+\dfrac{56}{5}i$. Sa distance à l'origine vaut bien $14$.
+
+> **Conclusion.** La plus grande valeur possible de $\lvert z\rvert$ est $\boxed{14}$.`,
+    r`**Étape 1 — Traduire l'égalité en distances.**
+$\lvert z-2\rvert$ est la distance de $M(z)$ au point $A(2)$ et $\lvert z-4i\rvert$ la distance de $M(z)$ au point $B(4i)$. L'ensemble $\mathcal{E}$ est donc la médiatrice du segment $[AB]$.
+
+**Étape 2 — Former l'équation avec $z=x+iy$.**
+$$(x-2)^2+y^2=x^2+(y-4)^2.$$
+En développant : $x^2-4x+4+y^2=x^2+y^2-8y+16$, donc $-4x+4=-8y+16$, soit $8y=4x+12$ et
+$$y=\frac{1}{2}x+\frac{3}{2}.$$
+
+**Étape 3 — Lire la pente.**
+La droite $\mathcal{E}$ a pour équation réduite $y=\dfrac{1}{2}x+\dfrac{3}{2}$ : sa pente est $\dfrac{1}{2}$, ce qui s'écrit aussi $0{,}5$.
+
+> **Conclusion.** La pente de la droite $\mathcal{E}$ est « 1/2 ».`,
+    r`**Étape 1 — Développer $(3-i)z$ avec $z=x+iy$.**
+$$(3-i)(x+iy)=3x+3iy-ix-i^2y=(3x+y)+i(3y-x).$$
+La partie réelle est donc $3x+y$.
+
+**Étape 2 — Traduire la condition $\operatorname{Re}((3-i)z)=5$.**
+Pour $M(x\,;\,y)$, on a $M\in\mathcal{E}$ si et seulement si $3x+y=5$.
+
+**Étape 3 — Exprimer $y$ en fonction de $x$.**
+On isole $y$ : $y=5-3x$. L'ensemble $\mathcal{E}$ est la droite d'équation réduite $y=5-3x$, de pente $-3$ et d'ordonnée à l'origine $5$. On vérifie par exemple que le point d'affixe $1+2i$ convient : $3\times1+2=5$.
+
+> **Conclusion.** On obtient $y=\boxed{5-3x}$, soit [code]5-3*x[/code].`,
+    r`**Étape 1 — Identifier $a$ et $b$.**
+On a $f(z)=(1+i)z-2+2i$, donc $a=1+i$ et $b=-2+2i$. Comme $a\neq 0$, $f$ est une similitude directe, de rapport $\lvert 1+i\rvert=\sqrt{2}$ et d'angle $\arg(1+i)=\dfrac{\pi}{4}$. La proposition A est vraie.
+
+**Étape 2 — Déterminer le centre et l'image de $O$.**
+Le centre vérifie $\omega=\dfrac{b}{1-a}$ :
+$$\omega=\frac{-2+2i}{-i}=(-2+2i)i=-2-2i.$$
+Le centre est $-2-2i$, donc B est fausse. Par ailleurs $f(0)=-2+2i$, donc C est vraie.
+
+**Étape 3 — Écarter la proposition D.**
+Comme $\lvert a\rvert=\sqrt{2}\neq 1$, $f$ n'est pas une rotation : D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition C est vraie ; les propositions B et D sont fausses.`,
+    r`**Étape 1 — Factoriser par $\lvert 1+i\rvert$.**
+On écrit $(1+i)z-4=(1+i)\left(z-\dfrac{4}{1+i}\right)$. Or
+$$\frac{4}{1+i}=\frac{4(1-i)}{(1+i)(1-i)}=\frac{4(1-i)}{2}=2-2i.$$
+Donc $(1+i)z-4=(1+i)(z-(2-2i))$ et $\lvert (1+i)z-4\rvert=\sqrt{2}\,\lvert z-(2-2i)\rvert$.
+
+**Étape 2 — Ramener à la forme $\lvert z-a\rvert=r$.**
+La condition devient $\sqrt{2}\,\lvert z-(2-2i)\rvert=2$, soit $\lvert z-(2-2i)\rvert=\dfrac{2}{\sqrt{2}}=\sqrt{2}$. C'est le cercle de centre $A(2-2i)$ et de rayon $\sqrt{2}$.
+
+**Étape 3 — Éliminer les distracteurs.**
+A oublie de diviser le rayon par $\sqrt{2}$ ; B utilise le centre $2+2i$ au lieu de $2-2i$ ; C prend $4$ pour le centre. Seule la proposition D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « le cercle de centre $A(2-2i)$ et de rayon $\sqrt{2}$ ».`,
+    r`**Étape 1 — Simplifier les modules.**
+On factorise $2$ dans chaque membre : $\lvert 2z-2\rvert=2\lvert z-1\rvert$ et $\lvert 2z-4i\rvert=2\lvert z-2i\rvert$. L'équation équivaut donc à $\lvert z-1\rvert=\lvert z-2i\rvert$.
+
+**Étape 2 — Reconnaître la médiatrice.**
+$M(z)$ est équidistant des points $A(1)$ et $B(2i)$ : $\mathcal{E}$ est la médiatrice du segment $[AB]$. Avec $z=x+iy$,
+$$(x-1)^2+y^2=x^2+(y-2)^2.$$
+En développant : $x^2-2x+1+y^2=x^2+y^2-4y+4$, d'où $-2x+1=-4y+4$ et $4y=2x+3$, soit $y=\dfrac{x}{2}+\dfrac{3}{4}$.
+
+**Étape 3 — Trouver l'intersection avec l'axe des abscisses.**
+L'axe des abscisses correspond à $y=0$. On résout $\dfrac{x}{2}+\dfrac{3}{4}=0$, d'où $\dfrac{x}{2}=-\dfrac{3}{4}$ et $x=-\dfrac{3}{2}=-1{,}5$.
+
+> **Conclusion.** L'abscisse du point d'intersection est $\boxed{-1.5}$.`,
+    r`**Étape 1 — Vérifier la proposition A.**
+$\lvert z-2\rvert$ est la distance de $M(z)$ au point d'affixe $2$ et $\lvert z+2i\rvert=\lvert z-(-2i)\rvert$ la distance au point d'affixe $-2i$. L'égalité définit la médiatrice du segment joignant ces deux points : A est vraie.
+
+**Étape 2 — Vérifier B et C.**
+$\lvert z-3i\rvert=0$ impose $z=3i$ : l'ensemble est le singleton formé du point d'affixe $3i$, B est vraie. Avec $z=x+iy$, $\operatorname{Re}((2+i)z)=2x-y$ ; la condition $2x-y=1$ est celle d'une droite, C est vraie.
+
+**Étape 3 — Vérifier la proposition D.**
+$\lvert z-1\rvert=\lvert z-2\rvert$ définit la médiatrice du segment joignant les points d'affixes $1$ et $2$, et non un cercle de diamètre $[AB]$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Poser l'équation du point fixe.**
+On a $a=1+im$ et $b=2-i$. Comme $m\neq 0$, $a\neq 1$ et $1-a=-im\neq 0$. Le centre $\Omega(\omega)$ vérifie $\omega=a\omega+b$, donc
+$$\omega=\frac{b}{1-a}=\frac{2-i}{-im}.$$
+
+**Étape 2 — Calculer $\omega$ sous forme algébrique.**
+En multipliant numérateur et dénominateur par $i$ :
+$$\omega=\frac{i(2-i)}{m}=\frac{2i-i^2}{m}=\frac{1+2i}{m}=\frac{1}{m}+i\,\frac{2}{m}.$$
+
+**Étape 3 — Lire la partie réelle.**
+Comme $m$ est un réel non nul, $\operatorname{Re}(\omega)=\dfrac{1}{m}$. On vérifie pour $m=1$ : $\omega=1+2i$, de partie réelle $1=\dfrac{1}{1}$.
+
+> **Conclusion.** La partie réelle de $\omega$ est $\boxed{\dfrac{1}{m}}$, soit [code]1/m[/code].`,
+    r`**Étape 1 — Reconnaître une similitude directe.**
+$f(z)=(1+i)z-2i$ avec $a=1+i\neq 0$ : $f$ est une similitude directe. Comme $a\neq 0$, elle transforme une droite en une droite.
+
+**Étape 2 — Calculer les images de deux points de $\mathcal{D}$.**
+La droite $\mathcal{D}$ d'équation $y=x$ passe par $O(0)$ et $C(1+i)$.
+$$f(0)=-2i\qquad\text{et}\qquad f(1+i)=(1+i)^2-2i=2i-2i=0.$$
+L'image de $\mathcal{D}$ est donc la droite passant par les points d'affixes $-2i$ et $0$.
+
+**Étape 3 — Identifier cette droite.**
+Ces deux points ont une abscisse nulle : la droite image est l'axe des ordonnées, d'équation $x=0$. On le vérifie directement : pour $z=t(1+i)$ avec $t\in\mathbb{R}$, $f(z)=(1+i)^2t-2i=2i(t-1)$, qui est bien imaginaire pur. Les autres propositions décrivent de mauvaises droites.
+
+> **Conclusion.** La bonne réponse est la proposition B : « la droite d'équation $x=0$ ».`,
+    r`**Étape 1 — Calculer les vecteurs $\overrightarrow{AB}$ et $\overrightarrow{AC}$.**
+On a $z_B-z_A=(3+2i)-(2+i)=1+i$ et $z_C-z_A=(1+2i)-(2+i)=-1+i$.
+
+**Étape 2 — Calculer le quotient $Q=\dfrac{z_C-z_A}{z_B-z_A}$.**
+$$Q=\frac{-1+i}{1+i}=\frac{(-1+i)(1-i)}{(1+i)(1-i)}=\frac{-1+i+i-i^2}{2}=\frac{2i}{2}=i.$$
+Ainsi $\lvert Q\rvert=1$, donc $AC=AB$, et $\arg(Q)=\dfrac{\pi}{2}$, donc $\widehat{BAC}=\dfrac{\pi}{2}$ : le triangle $ABC$ est rectangle et isocèle en $A$.
+
+**Étape 3 — Calculer l'aire.**
+$AB=\lvert 1+i\rvert=\sqrt{2}$, donc $AC=\sqrt{2}$. L'aire du triangle rectangle isocèle en $A$ vaut
+$$\mathcal{A}=\frac{AB\times AC}{2}=\frac{\sqrt{2}\times\sqrt{2}}{2}=\frac{2}{2}=1.$$
+
+> **Conclusion.** L'aire du triangle $ABC$ est $\boxed{1}$.`,
+    r`**Étape 1 — Identifier la similitude et son centre.**
+On a $a=1+i$ et $b=-4$, donc $\lvert a\rvert=\sqrt{2}$ et $\arg(a)=\dfrac{\pi}{4}$. Le centre vérifie
+$$\omega=\frac{b}{1-a}=\frac{-4}{-i}=-4i.$$
+Ainsi $f(z)+4i=(1+i)(z+4i)$ : $f$ est la similitude directe de centre $\Omega(-4i)$, de rapport $\sqrt{2}$ et d'angle $\dfrac{\pi}{4}$. A est vraie ; comme $\lvert a\rvert\neq 1$, ce n'est pas une rotation, B est fausse.
+
+**Étape 2 — Vérifier les propositions C et D.**
+L'image du cercle de centre $O$ et de rayon $2$ est le cercle de centre $f(0)=-4$ et de rayon $2\sqrt{2}$ : C est vraie. Le point fixe de $f$ est son centre $\Omega(-4i)$, unique : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Calculer l'affixe du centre.**
+On a $a=1+im$ et $b=1+2i$. Comme $m\neq 0$, $a\neq 1$ et $1-a=-im$. Le centre $\Omega_m$ a pour affixe
+$$\omega=\frac{b}{1-a}=\frac{1+2i}{-im}=\frac{i(1+2i)}{m}=\frac{-2+i}{m}.$$
+
+**Étape 2 — Calculer $O\Omega_m^2$.**
+On a $O\Omega_m^2=\lvert\omega\rvert^2$. Pour $m$ réel non nul,
+$$\lvert -2+i\rvert^2=(-2)^2+1^2=5,$$
+donc $\lvert\omega\rvert^2=\dfrac{\lvert -2+i\rvert^2}{m^2}=\dfrac{5}{m^2}$.
+
+**Étape 3 — Vérifier.**
+Pour $m=2$, $\omega=\dfrac{-2+i}{2}=-1+\dfrac{i}{2}$, donc $O\Omega_m^2=1+\dfrac14=\dfrac54$, ce qui correspond à $\dfrac{5}{2^2}=\dfrac54$.
+
+> **Conclusion.** On obtient $O\Omega_m^2=\boxed{\dfrac{5}{m^2}}$, soit [code]5/m^2[/code].`,
+    r`**Étape 1 — Calculer l'affixe du centre $\Omega$.**
+On a $a=1+im$ et $b=3-i$. Pour $m\neq 0$, $1-a=-im\neq 0$, donc
+$$\omega=\frac{b}{1-a}=\frac{3-i}{-im}=\frac{i(3-i)}{m}=\frac{1+3i}{m}.$$
+
+**Étape 2 — Calculer le module de $\omega$.**
+$\lvert\omega\rvert=\dfrac{\lvert 1+3i\rvert}{\lvert m\rvert}=\dfrac{\sqrt{1^2+3^2}}{\lvert m\rvert}=\dfrac{\sqrt{10}}{\lvert m\rvert}$.
+
+**Étape 3 — Imposer $\lvert\omega\rvert=1$.**
+$\Omega$ appartient au cercle unité si et seulement si $\dfrac{\sqrt{10}}{\lvert m\rvert}=1$, soit $\lvert m\rvert=\sqrt{10}$, c'est-à-dire $m=\sqrt{10}$ ou $m=-\sqrt{10}$. La proposition A omet la solution négative ; B confond $\sqrt{10}$ et $10$ ; D utilise $\sqrt{5}$ au lieu de $\sqrt{10}$. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $m=\pm\sqrt{10}$ ».`,
+    r`**Étape 1 — Factoriser $f(z)$.**
+On développe $(1+i)(z-2i)=(1+i)z-2i-2i^2=(1+i)z+2-2i=f(z)$. Ainsi $f(z)=(1+i)(z-2i)$.
+
+**Étape 2 — Traduire la condition $\lvert f(z)\rvert=2$.**
+Comme $\lvert 1+i\rvert=\sqrt{2}$, $\lvert f(z)\rvert=\sqrt{2}\,\lvert z-2i\rvert$. L'équation devient $\sqrt{2}\,\lvert z-2i\rvert=2$, soit $\lvert z-2i\rvert=\dfrac{2}{\sqrt{2}}=\sqrt{2}$. L'ensemble $\mathcal{E}$ est le cercle de centre $A(2i)$ et de rayon $\sqrt{2}$.
+
+**Étape 3 — Éliminer les autres propositions.**
+Le rapport de $f$ est $\sqrt{2}\neq 1$, donc $f$ n'est pas une rotation : A est fausse. Le centre de $f$ est $\omega=\dfrac{2-2i}{-i}=2+2i$, distinct de $2i$ : B est fausse. C oublie de diviser par $\sqrt{2}$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « L'ensemble $\mathcal{E}$ est le cercle de centre $A(2i)$ et de rayon $\sqrt{2}$ ».`,
+    r`**Étape 1 — Factoriser par $1+i$.**
+On a
+$$(1+i)z-3+i=(1+i)\left(z-\frac{3-i}{1+i}\right).$$
+Or $\dfrac{3-i}{1+i}=\dfrac{(3-i)(1-i)}{2}=\dfrac{3-3i-i-1}{2}=\dfrac{2-4i}{2}=1-2i$. Donc
+$$\lvert (1+i)z-3+i\rvert=\sqrt{2}\,\lvert z-(1-2i)\rvert.$$
+
+**Étape 2 — Traduire l'égalité et élever au carré.**
+L'équation devient $\sqrt{2}\,\lvert z-(1-2i)\rvert=\lvert z-1\rvert$. En élevant au carré :
+$$2\big((x-1)^2+(y+2)^2\big)=(x-1)^2+y^2.$$
+En développant : $2(x-1)^2+2y^2+8y+8=(x-1)^2+y^2$, soit $(x-1)^2+y^2+8y+8=0$.
+
+**Étape 3 — Reconnaître le cercle et calculer $R^2$.**
+On complète le carré : $y^2+8y=(y+4)^2-16$, d'où $(x-1)^2+(y+4)^2=8$. L'ensemble $\mathcal{E}$ est le cercle de centre $1-4i$ et de rayon $R=\sqrt{8}=2\sqrt{2}$. Ainsi $R^2=8$.
+
+> **Conclusion.** On obtient $R^2=\boxed{8}$.`,
   ],
   "exp-complexes-geometrie-p10-s4": [
     r`**Étape 1 — Identifier $a$ et $b$.**
