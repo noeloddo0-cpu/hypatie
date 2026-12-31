@@ -5,13 +5,13 @@ export function LogoMark({ size = 40, tone = "cream" }: { size?: number; tone?: 
       aria-hidden="true"
       className={[
         "relative inline-flex shrink-0 select-none items-center justify-center rounded-[13px] font-display font-bold leading-none",
-        isCream ? "bg-paper text-pine-deep shadow-[0_2px_0_rgba(0,0,0,0.25)]" : "bg-pine-deep text-paper",
+        isCream ? "bg-cream text-forest shadow-[0_2px_0_rgba(0,0,0,0.25)]" : "bg-forest text-cream",
       ].join(" ")}
       style={{ width: size, height: size, fontSize: Math.round(size * 0.6) }}
     >
       <span className="-mt-[2px]">Υ</span>
       <span
-        className="absolute rounded-full bg-terra ring-2 ring-pine-deep"
+        className="absolute rounded-full bg-terra-solid ring-2 ring-forest"
         style={{ width: size * 0.24, height: size * 0.24, right: -size * 0.05, top: -size * 0.05 }}
       />
     </span>
@@ -25,7 +25,7 @@ export function Wordmark({ dark = false, compact = false }: { dark?: boolean; co
         className={[
           "font-display font-semibold tracking-[-0.02em]",
           compact ? "text-[21px]" : "text-[26px]",
-          dark ? "text-ink" : "text-paper",
+          dark ? "text-ink" : "text-cream",
         ].join(" ")}
       >
         Hypatie
@@ -33,7 +33,7 @@ export function Wordmark({ dark = false, compact = false }: { dark?: boolean; co
       <span
         className={[
           "mt-1 font-mono text-[9.5px] font-medium uppercase tracking-[0.2em]",
-          dark ? "text-terra" : "text-paper/55",
+          dark ? "text-terra" : "text-cream/70",
         ].join(" ")}
       >
         Maths du lycée

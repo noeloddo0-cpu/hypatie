@@ -31,10 +31,10 @@ export function NoticeHost() {
             className={[
               "pointer-events-auto flex items-start gap-2.5 rounded-2xl border px-4 py-3 text-[13.5px] font-medium shadow-[var(--shadow-lift)]",
               notice.tone === "error"
-                ? "border-bad/30 bg-[#fdf3f0] text-bad"
+                ? "border-bad/30 bg-bad-soft text-bad"
                 : notice.tone === "success"
-                  ? "border-pine/25 bg-[#f1f7f0] text-pine-deep"
-                  : "border-ink/10 bg-ink text-paper",
+                  ? "border-good/25 bg-good-soft text-good"
+                  : "border-cream/10 bg-forest text-cream",
             ].join(" ")}
           >
             <span className="mt-0.5 shrink-0">

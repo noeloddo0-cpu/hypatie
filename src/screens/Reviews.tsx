@@ -158,23 +158,23 @@ export function Reviews() {
           </div>
         ) : (
           <div className="note-card overflow-hidden">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-rule bg-pine-deep px-5 py-4 text-paper sm:px-6">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-rule bg-forest px-5 py-4 text-cream sm:px-6">
               <div className="min-w-[200px] flex-1">
                 <div className="flex items-baseline justify-between gap-3">
-                  <span className="text-[13.5px] font-semibold text-paper/85">
+                  <span className="text-[13.5px] font-semibold text-cream/85">
                     Séance proposée · {Math.min(queue.length, 12)} exercice{Math.min(queue.length, 12) > 1 ? "s" : ""}
                   </span>
-                  <span className="font-mono text-[11.5px] font-semibold text-[#e9c46a]">
+                  <span className="font-mono text-[11.5px] font-semibold text-gold">
                     {due.length} dû{due.length > 1 ? "s" : ""}
                   </span>
                 </div>
-                <p className="mt-1.5 text-[12.5px] leading-snug text-paper/60">
+                <p className="mt-1.5 text-[12.5px] leading-snug text-cream/70">
                   Les échecs précédents passent en premier. Chaque bonne réponse repousse l'exercice à l'étape suivante.
                 </p>
               </div>
               <Button
                 onClick={startAll}
-                className="!border-[#e9c46a] !bg-[#e9c46a] !text-pine-deep !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!border-[#f3d588] hover:!bg-[#f3d588]"
+                className="!border-gold !bg-gold !text-forest !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!border-gold-2 hover:!bg-gold-2"
               >
                 <Play size={15} />
                 Lancer la révision

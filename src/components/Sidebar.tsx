@@ -1,11 +1,9 @@
 import { useMemo } from "react";
 import { LayoutGroup, motion } from "motion/react";
-import * as TooltipPrimitive from "@animate-ui/react/primitives/radix-ui/tooltip";
 import {
   BarChart3,
   Compass,
   Library,
-  Lock,
   RefreshCw,
   Search,
   Settings2,
@@ -15,7 +13,7 @@ import {
 } from "lucide-react";
 import { scale, useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { LogoMark, Wordmark } from "./Logo";
-import { IconButton, ProgressBar } from "./ui";
+import { ProgressBar } from "./ui";
 import { useApp, type Route } from "../state/AppContext";
 import { dueReviews } from "../lib/stats";
 import { allExercises } from "../data";
@@ -88,7 +86,7 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export function Sidebar() {
-  const { route, navigate, profile, lock, reviews, progress } = useApp();
+  const { route, navigate, profile, reviews, progress } = useApp();
   const tokens = useMotionTokens();
   const reduce = useShouldReduceMotion();
 
@@ -105,13 +103,13 @@ export function Sidebar() {
   const initial = (profile?.name ?? "?").trim().charAt(0).toUpperCase();
 
   return (
-    <aside className="sidebar-paper flex h-full w-[254px] shrink-0 flex-col border-r border-black/30 text-paper/85">
+    <aside className="sidebar-paper flex h-full w-[254px] shrink-0 flex-col border-r border-black/30 text-cream/85">
       <div className="drag-none flex items-center gap-3 px-5 pb-5 pt-6">
         <LogoMark size={42} />
         <Wordmark />
       </div>
 
-      <div className="mx-5 mb-4 h-px bg-paper/10" />
+      <div className="mx-5 mb-4 h-px bg-cream/10" />
 
       <nav aria-label="Navigation principale" className="flex-1 overflow-y-auto px-3 pb-2">
         <LayoutGroup id="sidebar-nav">
@@ -130,29 +128,24 @@ export function Sidebar() {
                     className={[
                       "tap relative flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[13.5px] font-semibold tracking-[-0.005em]",
                       "transition-colors duration-150",
-                      active ? "text-pine-deep" : "text-paper/70 hover:bg-paper/8 hover:text-paper",
+                      active ? "text-forest" : "text-cream/70 hover:bg-cream/8 hover:text-cream",
                     ].join(" ")}
                   >
                     {active ? (
                       <motion.span
                         layoutId="sidebar-active"
-                        className="absolute inset-0 rounded-xl bg-paper shadow-[0_2px_0_rgba(0,0,0,0.22)]"
+                        className="absolute inset-0 rounded-xl bg-cream shadow-[0_2px_0_rgba(0,0,0,0.22)]"
                         transition={tokens.spring.highlight}
                       />
                     ) : null}
                     <Icon
                       size={17}
                       strokeWidth={active ? 2.3 : 2}
-                      className={["relative z-10 shrink-0", active ? "text-terra" : ""].join(" ")}
+                      className={["relative z-10 shrink-0", active ? "text-terra-solid" : ""].join(" ")}
                     />
                     <span className="relative z-10 flex-1">{item.label}</span>
                     {item.key === "reviews" && dueCount > 0 ? (
-                      <span
-                        className={[
-                          "relative z-10 min-w-[22px] rounded-full px-1.5 py-0.5 text-center font-mono text-[10.5px] font-bold",
-                          active ? "bg-terra text-paper" : "bg-terra text-paper",
-                        ].join(" ")}
-                      >
+                      <span className="relative z-10 min-w-[22px] rounded-full bg-terra-solid px-1.5 py-0.5 text-center font-mono text-[10.5px] font-bold text-cream">
                         {dueCount}
                       </span>
                     ) : null}
@@ -163,54 +156,34 @@ export function Sidebar() {
           </ul>
         </LayoutGroup>
 
-        <div className="mx-2 mt-6 rounded-2xl border border-paper/10 bg-paper/[0.05] px-3.5 py-3">
-          <p className="font-display text-[15px] leading-snug text-paper/90">
+        <div className="mx-2 mt-6 rounded-2xl border border-cream/10 bg-cream/[0.05] px-3.5 py-3">
+          <p className="font-display text-[15px] leading-snug text-cream/90">
             « Les maths ne se lisent pas,
             <br />
             elles se pratiquent. »
           </p>
-          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-paper/40">
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-cream/65">
             Un exercice à la fois
           </p>
         </div>
       </nav>
 
-      <div className="border-t border-paper/10 p-3">
-        <div className="rounded-2xl border border-paper/10 bg-paper/[0.06] p-3">
+      <div className="border-t border-cream/10 p-3">
+        <div className="rounded-2xl border border-cream/10 bg-cream/[0.06] p-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#e9c46a] font-display text-[16px] font-bold text-pine-deep">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold font-display text-[16px] font-bold text-forest">
               {initial}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13.5px] font-semibold text-paper">{profile?.name}</p>
-              <p className="text-[11px] text-paper/50">Compte local</p>
+              <p className="truncate text-[13.5px] font-semibold text-cream">{profile?.name}</p>
+              <p className="text-[11px] text-cream/65">Compte local</p>
             </div>
-            <TooltipPrimitive.Root>
-              <TooltipPrimitive.Trigger asChild>
-                <IconButton
-                  label="Verrouiller Hypatie"
-                  onClick={lock}
-                  className="text-paper/65 hover:bg-paper/10 hover:text-paper"
-                >
-                  <Lock size={15} />
-                </IconButton>
-              </TooltipPrimitive.Trigger>
-              <TooltipPrimitive.Portal>
-                <TooltipPrimitive.Content
-                  side="right"
-                  sideOffset={8}
-                  className="z-[100] rounded-lg bg-paper px-2.5 py-1.5 text-[12px] font-semibold text-pine-deep shadow-[var(--shadow-lift)]"
-                >
-                  Verrouiller Hypatie
-                </TooltipPrimitive.Content>
-              </TooltipPrimitive.Portal>
-            </TooltipPrimitive.Root>
           </div>
 
           <div className="mt-3">
-            <div className="flex items-center justify-between text-[11px] text-paper/55">
+            <div className="flex items-center justify-between text-[11px] text-cream/70">
               <span>Exercices maîtrisés</span>
-              <span className="font-mono text-paper/75">
+              <span className="font-mono text-cream/75">
                 {totals.mastered}/{totals.total}
               </span>
             </div>
@@ -218,14 +191,14 @@ export function Sidebar() {
               value={totals.mastered}
               max={Math.max(1, totals.total)}
               label="Progression globale"
-              className="mt-1.5 bg-paper/15"
-              indicatorClassName="bg-[#e9c46a]"
+              className="mt-1.5 bg-cream/15"
+              indicatorClassName="bg-gold"
             />
           </div>
         </div>
 
-        <p className="mt-3 flex items-center gap-1.5 px-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-paper/35">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-terra" />
+        <p className="mt-3 flex items-center gap-1.5 px-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-cream/65">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-terra-solid" />
           Version 1.0 · {new Date().getFullYear()}
         </p>
       </div>

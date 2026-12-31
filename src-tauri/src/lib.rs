@@ -3,12 +3,7 @@ mod grading;
 #[cfg(test)]
 mod command_tests;
 
-use argon2::{
-    password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString},
-    Argon2,
-};
 use chrono::{Duration, SecondsFormat, Utc};
-use rand::RngCore;
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -133,6 +128,9 @@ fn init_db(conn: &Connection) -> Result<(), String> {
         PRAGMA busy_timeout = 5000;
         PRAGMA temp_store = MEMORY;
 
+        -- La colonne pin_hash est conservee (NOT NULL, vide) pour rester
+        -- compatible avec les bases existantes ; l'application n'utilise plus
+        -- de code secret.
         CREATE TABLE IF NOT EXISTS profile (
             id INTEGER PRIMARY KEY CHECK (id = 1),
             name TEXT NOT NULL,
@@ -312,23 +310,6 @@ fn read_bootstrap(conn: &Connection) -> Result<Bootstrap, String> {
     })
 }
 
-fn hash_pin(pin: &str) -> Result<String, String> {
-    let mut salt_bytes = [0u8; 16];
-    rand::thread_rng().fill_bytes(&mut salt_bytes);
-    let salt = SaltString::encode_b64(&salt_bytes).map_err(|e| format!("Sel : {e}"))?;
-    Argon2::default()
-        .hash_password(pin.as_bytes(), &salt)
-        .map(|h| h.to_string())
-        .map_err(|e| format!("Empreinte du code : {e}"))
-}
-
-fn validate_pin(pin: &str) -> Result<(), String> {
-    if pin.len() < 4 || pin.len() > 12 || !pin.chars().all(|c| c.is_ascii_digit()) {
-        return Err("Le code doit contenir entre 4 et 12 chiffres.".into());
-    }
-    Ok(())
-}
-
 // ---------------------------------------------------------------------------
 // Commandes Tauri
 // ---------------------------------------------------------------------------
@@ -340,7 +321,7 @@ fn bootstrap(state: State<'_, Db>) -> Result<Bootstrap, String> {
 }
 
 #[tauri::command]
-fn create_profile(state: State<'_, Db>, name: String, pin: String) -> Result<Bootstrap, String> {
+fn create_profile(state: State<'_, Db>, name: String) -> Result<Bootstrap, String> {
     let name = name.trim().to_string();
     if name.is_empty() {
         return Err("Indique ton prénom ou un pseudo.".into());
@@ -348,47 +329,14 @@ fn create_profile(state: State<'_, Db>, name: String, pin: String) -> Result<Boo
     if name.chars().count() > 40 {
         return Err("Le nom est trop long (40 caractères maximum).".into());
     }
-    validate_pin(&pin)?;
-    let hash = hash_pin(&pin)?;
     let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
     conn.execute(
-        "INSERT INTO profile (id, name, pin_hash, created_at) VALUES (1, ?1, ?2, ?3)
-         ON CONFLICT(id) DO UPDATE SET name = excluded.name, pin_hash = excluded.pin_hash, created_at = excluded.created_at",
-        params![name, hash, now_iso()],
+        "INSERT INTO profile (id, name, pin_hash, created_at) VALUES (1, ?1, '', ?2)
+         ON CONFLICT(id) DO UPDATE SET name = excluded.name, pin_hash = '', created_at = excluded.created_at",
+        params![name, now_iso()],
     )
     .map_err(|e| e.to_string())?;
     read_bootstrap(&conn)
-}
-
-#[tauri::command]
-fn verify_pin(state: State<'_, Db>, pin: String) -> Result<bool, String> {
-    let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
-    let hash: Option<String> = conn
-        .query_row("SELECT pin_hash FROM profile WHERE id = 1", [], |row| row.get(0))
-        .optional()
-        .map_err(|e| e.to_string())?;
-    let Some(hash) = hash else { return Ok(false) };
-    let parsed = PasswordHash::new(&hash).map_err(|e| e.to_string())?;
-    Ok(Argon2::default().verify_password(pin.as_bytes(), &parsed).is_ok())
-}
-
-#[tauri::command]
-fn change_pin(state: State<'_, Db>, current_pin: String, new_pin: String) -> Result<(), String> {
-    validate_pin(&new_pin)?;
-    let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
-    let hash: Option<String> = conn
-        .query_row("SELECT pin_hash FROM profile WHERE id = 1", [], |row| row.get(0))
-        .optional()
-        .map_err(|e| e.to_string())?;
-    let Some(hash) = hash else { return Err("Aucun profil.".into()) };
-    let parsed = PasswordHash::new(&hash).map_err(|e| e.to_string())?;
-    Argon2::default()
-        .verify_password(current_pin.as_bytes(), &parsed)
-        .map_err(|_| "Code actuel incorrect.".to_string())?;
-    let new_hash = hash_pin(&new_pin)?;
-    conn.execute("UPDATE profile SET pin_hash = ?1 WHERE id = 1", params![new_hash])
-        .map_err(|e| e.to_string())?;
-    Ok(())
 }
 
 #[tauri::command]
@@ -631,8 +579,6 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             bootstrap,
             create_profile,
-            verify_pin,
-            change_pin,
             record_attempt,
             save_exam_session,
             delete_exam_session,

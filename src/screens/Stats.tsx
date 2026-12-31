@@ -33,12 +33,12 @@ import { cn, formatNumberFr } from "../lib/utils";
 const THEME_ORDER: Theme[] = ["Algèbre", "Analyse", "Géométrie", "Probabilités", "Algorithmique", "Transversal"];
 
 const THEME_COLOR: Record<Theme, string> = {
-  Algèbre: "#1f5d47",
-  Analyse: "#2b4c7e",
-  Géométrie: "#b4532a",
-  Probabilités: "#6b3f7a",
-  Algorithmique: "#a8761c",
-  Transversal: "#68746b",
+  Algèbre: "var(--color-pine)",
+  Analyse: "var(--color-inkblue)",
+  Géométrie: "var(--color-terra)",
+  Probabilités: "var(--color-plum)",
+  Algorithmique: "var(--color-ochre)",
+  Transversal: "var(--color-muted)",
 };
 
 export function Stats() {
@@ -85,7 +85,7 @@ export function Stats() {
           chapterId: chapter.id,
           title: chapter.title,
           levelName: level.shortName,
-          accent: level.accent,
+          accent: `var(--accent-tile-${level.id})`,
           mastered: s.mastered,
           total: s.total,
           percent: s.percent,
@@ -204,7 +204,7 @@ export function Stats() {
                         : day.isToday
                           ? "bg-terra"
                           : day.count >= Math.max(4, maxDayCount)
-                            ? "bg-pine-deep"
+                            ? "bg-pine"
                             : "bg-pine-mid",
                     )}
                     style={{ height }}
@@ -300,8 +300,8 @@ export function Stats() {
               <div key={level.id} className="note-card px-5 py-4">
                 <div className="flex flex-wrap items-center gap-3">
                   <span
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-display text-[13px] font-bold text-paper shadow-[0_2px_0_rgba(0,0,0,0.18)]"
-                    style={{ backgroundColor: level.accent }}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-display text-[13px] font-bold text-cream shadow-[0_2px_0_rgba(0,0,0,0.18)]"
+                    style={{ backgroundColor: `var(--accent-tile-${level.id})` }}
                   >
                     {level.shortName.replace(" spé", "").slice(0, 4)}
                   </span>
@@ -337,7 +337,7 @@ export function Stats() {
                   max={Math.max(1, s.total)}
                   label={`Progression ${level.name}`}
                   className="mt-3.5"
-                  style={{ backgroundColor: level.accent, backgroundImage: "none" }}
+                  style={{ backgroundColor: `var(--accent-${level.id})`, backgroundImage: "none" }}
                 />
               </div>
             ))}
@@ -388,7 +388,7 @@ export function Stats() {
                       onClick={() => navigate({ name: "chapter", chapterId: row.chapterId, tab: "exercices" })}
                       className="tap group flex w-full items-center gap-3 px-4 py-3 text-left outline-none transition-colors duration-150 hover:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-terra"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-[11px] font-bold text-paper" style={{ backgroundColor: row.accent }}>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-[11px] font-bold text-cream" style={{ backgroundColor: row.accent }}>
                         {row.percent}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -451,7 +451,7 @@ export function Stats() {
                     <span
                       className={cn(
                         "rounded-xl border px-3 py-1.5 font-mono text-[13px] font-bold",
-                        percent >= 50 ? "border-good/25 bg-good-soft text-good" : "border-ochre/30 bg-ochre-soft text-[#7d5811]",
+                        percent >= 50 ? "border-good/25 bg-good-soft text-good" : "border-ochre/30 bg-ochre-soft text-ochre-ink",
                       )}
                     >
                       {formatNumberFr(note, 1)}/20

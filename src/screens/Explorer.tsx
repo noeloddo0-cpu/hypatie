@@ -64,7 +64,7 @@ const THEME_META: Record<Theme, { icon: LucideIcon; tile: string; dot: string }>
   Analyse: { icon: ChartLine, tile: "bg-inkblue-soft text-inkblue", dot: "bg-inkblue" },
   Géométrie: { icon: Shapes, tile: "bg-terra-soft text-terra", dot: "bg-terra" },
   Probabilités: { icon: Dices, tile: "bg-plum-soft text-plum", dot: "bg-plum" },
-  Algorithmique: { icon: Code2, tile: "bg-ochre-soft text-[#8a6116]", dot: "bg-ochre" },
+  Algorithmique: { icon: Code2, tile: "bg-ochre-soft text-ochre-ink", dot: "bg-ochre" },
   Transversal: { icon: Workflow, tile: "bg-paper-3 text-ink-2", dot: "bg-ink-2" },
 };
 
@@ -119,7 +119,7 @@ function FilterChip({
       className={cn(
         "tap inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-[12.5px] font-semibold outline-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra",
         active
-          ? "bg-paper-2 text-pine-deep shadow-[0_1px_0_rgba(29,42,36,0.06),0_6px_14px_-8px_rgba(29,42,36,0.35)]"
+          ? "bg-paper-2 text-pine-deep shadow-[var(--shadow-tab)]"
           : "text-muted hover:text-ink",
       )}
     >
@@ -501,7 +501,7 @@ export function Explorer() {
                 {active ? (
                   <span
                     aria-hidden="true"
-                    className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-pine text-paper shadow-[0_2px_6px_rgba(29,42,36,0.28)]"
+                    className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-pine-solid text-cream shadow-[0_2px_6px_rgba(29,42,36,0.28)]"
                   >
                     <Check size={12} strokeWidth={3} />
                   </span>
@@ -713,15 +713,15 @@ export function Explorer() {
       <AnimatePresence>
         {selected.length > 0 ? (
           <motion.div key="selection-bar" {...barMotion} className="sticky bottom-4 z-30 mt-6">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-paper/10 bg-pine-deep px-4 py-3 text-paper shadow-[var(--shadow-lift)] sm:px-5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-paper/10 text-[#e9c46a]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-cream/10 bg-forest px-4 py-3 text-cream shadow-[var(--shadow-lift)] sm:px-5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cream/10 text-gold">
                 <ListChecks size={18} aria-hidden="true" />
               </span>
               <div className="min-w-0 flex-1 basis-[180px]">
-                <p className="font-display text-[17px] font-semibold leading-tight text-paper">
+                <p className="font-display text-[17px] font-semibold leading-tight text-cream">
                   Ma séance · {selected.length} exercice{selected.length > 1 ? "s" : ""}
                 </p>
-                <p className="text-[12px] leading-snug text-paper/65">
+                <p className="text-[12px] leading-snug text-cream/65">
                   Tes choix restent sélectionnés pendant que tu explores.
                 </p>
               </div>
@@ -729,7 +729,7 @@ export function Explorer() {
                 variant="ghost"
                 size="sm"
                 onClick={() => updateSelection(() => [])}
-                className="!text-paper/80 hover:!bg-paper/10 hover:!text-paper"
+                className="!text-cream/80 hover:!bg-cream/10 hover:!text-cream"
               >
                 Vider
               </Button>

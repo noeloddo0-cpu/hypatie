@@ -50,7 +50,7 @@ export function Modal({
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
-          className={cn("fixed inset-0 bg-pine-deep/55 backdrop-blur-[3px]", z)}
+          className={cn("fixed inset-0 bg-forest/60 backdrop-blur-[3px]", z)}
         />
         <div
           className={cn(
@@ -67,7 +67,7 @@ export function Modal({
               if (modal) event.preventDefault();
             }}
             className={cn(
-              "pointer-events-auto relative flex max-h-[calc(100vh-48px)] w-full max-w-lg flex-col overflow-hidden rounded-[24px] border border-rule-strong/70 bg-paper-2 shadow-[0_36px_90px_-28px_rgba(15,42,32,0.65)] outline-none",
+              "pointer-events-auto relative flex max-h-[calc(100vh-48px)] w-full max-w-lg flex-col overflow-hidden rounded-[24px] border border-rule-strong/70 bg-paper-2 shadow-[var(--shadow-modal)] outline-none",
               className,
             )}
           >
@@ -149,9 +149,9 @@ export function ConfirmDialog({
   return (
     <AlertDialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialogPrimitive.Portal>
-        <AlertDialogPrimitive.Overlay className="fixed inset-0 z-[110] bg-pine-deep/60 backdrop-blur-[3px]" />
+        <AlertDialogPrimitive.Overlay className="fixed inset-0 z-[110] bg-forest/65 backdrop-blur-[3px]" />
         <div className="pointer-events-none fixed inset-0 z-[111] flex items-center justify-center p-4">
-          <AlertDialogPrimitive.Content className="pointer-events-auto relative flex w-full max-w-[460px] flex-col overflow-hidden rounded-[24px] border border-rule-strong/70 bg-paper-2 p-6 shadow-[0_36px_90px_-28px_rgba(15,42,32,0.65)] outline-none">
+          <AlertDialogPrimitive.Content className="pointer-events-auto relative flex w-full max-w-[460px] flex-col overflow-hidden rounded-[24px] border border-rule-strong/70 bg-paper-2 p-6 shadow-[var(--shadow-modal)] outline-none">
             <div
               className={cn(
                 "mb-3.5 flex h-11 w-11 items-center justify-center rounded-2xl",

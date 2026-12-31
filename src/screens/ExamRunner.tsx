@@ -400,7 +400,7 @@ function ExamRunner({ exam }: { exam: Exam }) {
             <ExamPaper
               exam={exam}
               levelName={level?.name ?? ""}
-              levelAccent={level?.accent ?? "#1f5d47"}
+              levelAccent={level ? `var(--accent-tile-${level.id})` : "var(--color-pine-solid)"}
               resolved={resolved}
               parts={parts}
               session={activeSession}
@@ -536,36 +536,36 @@ function ExamBriefing({
       <motion.section
         {...enter(0)}
         aria-labelledby="exam-launch-title"
-        className="sidebar-paper relative overflow-hidden rounded-[26px] border border-pine-deep p-6 text-paper shadow-[0_24px_50px_-28px_rgba(20,59,46,0.8)] sm:p-8"
+        className="sidebar-paper relative overflow-hidden rounded-[26px] border border-forest p-6 text-cream shadow-[0_24px_50px_-28px_rgba(20,59,46,0.8)] sm:p-8"
       >
         <div
-          className="pointer-events-none absolute -right-6 -top-16 font-display text-[240px] font-bold leading-none text-paper/[0.05] select-none"
+          className="pointer-events-none absolute -right-6 -top-16 font-display text-[240px] font-bold leading-none text-cream/[0.05] select-none"
           aria-hidden="true"
         >
           Υ
         </div>
         <div className="relative grid gap-7 lg:grid-cols-[1.4fr_1fr] lg:items-center">
           <div>
-            <div className="eyebrow flex items-center gap-2 text-[#e9c46a]">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#e9c46a]" />
+            <div className="eyebrow flex items-center gap-2 text-gold">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
               {inProgress ? "Copie en cours" : history.length > 0 ? "Nouvelle tentative" : "Prête à commencer ?"}
             </div>
             {inProgress ? (
               <>
-                <h2 id="exam-launch-title" className="mt-3 font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-paper sm:text-[34px]">
+                <h2 id="exam-launch-title" className="mt-3 font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-cream sm:text-[34px]">
                   Ta copie t'attend, là où tu l'as laissée.
                 </h2>
-                <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-paper/70">
-                  Temps restant : <strong className="font-semibold text-paper">{formatClock(inProgress.remainingSec)}</strong>. Les
+                <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-cream/70">
+                  Temps restant : <strong className="font-semibold text-cream">{formatClock(inProgress.remainingSec)}</strong>. Les
                   réponses déjà saisies sont conservées. Le chronomètre reprendra au moment où tu rouvriras la copie.
                 </p>
               </>
             ) : (
               <>
-                <h2 id="exam-launch-title" className="mt-3 font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-paper sm:text-[34px]">
+                <h2 id="exam-launch-title" className="mt-3 font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-cream sm:text-[34px]">
                   {exam.title}
                 </h2>
-                <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-paper/70">
+                <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-cream/70">
                   {exam.durationMin} minutes, {maxScore} points, {unitCount} exercice{unitCount > 1 ? "s" : ""}
                   {paperMode ? ` et ${resolved.length} questions notées séparément` : ""}. Le chronomètre démarre quand tu lances
                   l'épreuve ; la copie est enregistrée automatiquement à chaque réponse.
@@ -573,21 +573,21 @@ function ExamBriefing({
               </>
             )}
             <div className="mt-5 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 bg-cream/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-cream/85">
                 <Timer size={12} /> {exam.durationMin} min
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 bg-cream/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-cream/85">
                 <Trophy size={12} /> {maxScore} points
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 bg-cream/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-cream/85">
                 <ListChecks size={12} /> {unitCount} exercices
               </span>
               {paperMode ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 bg-cream/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-cream/85">
                   <PenLine size={12} /> {resolved.length} questions
                 </span>
               ) : null}
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 bg-cream/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-cream/85">
                 {noCalculator ? (
                   <>
                     <CircleAlert size={12} /> Sans calculatrice
@@ -603,7 +603,7 @@ function ExamBriefing({
                   <Button
                     size="lg"
                     onClick={onResume}
-                    className="!border-paper !bg-paper !text-pine-deep !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!border-white hover:!bg-white"
+                    className="!border-cream !bg-cream !text-forest !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!border-cream-2 hover:!bg-cream-2"
                   >
                     <CirclePlay size={18} />
                     Reprendre la copie
@@ -612,7 +612,7 @@ function ExamBriefing({
                     size="lg"
                     variant="ghost"
                     onClick={onAbandon}
-                    className="!border-paper/20 !text-paper/80 hover:!bg-paper/10 hover:!text-paper"
+                    className="!border-cream/20 !text-cream/80 hover:!bg-cream/10 hover:!text-cream"
                   >
                     <Trash2 size={16} />
                     Abandonner
@@ -623,7 +623,7 @@ function ExamBriefing({
                   size="lg"
                   onClick={onStart}
                   disabled={resolved.length === 0}
-                  className="!border-paper !bg-paper !text-pine-deep !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!border-white hover:!bg-white"
+                  className="!border-cream !bg-cream !text-forest !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!border-cream-2 hover:!bg-cream-2"
                 >
                   <CirclePlay size={18} />
                   {history.length > 0 ? "Refaire l'épreuve" : "Commencer l'épreuve"}
@@ -634,7 +634,7 @@ function ExamBriefing({
                   size="lg"
                   variant="ghost"
                   onClick={() => onView(history[0].id)}
-                  className="!border-paper/20 !text-paper/85 hover:!bg-paper/10 hover:!text-paper"
+                  className="!border-cream/20 !text-cream/85 hover:!bg-cream/10 hover:!text-cream"
                 >
                   <Eye size={17} />
                   Revoir ma dernière copie
@@ -644,33 +644,33 @@ function ExamBriefing({
           </div>
 
           {/* Carnet de l'épreuve */}
-          <div className="rounded-[20px] border border-paper/12 bg-paper/[0.07] p-5 backdrop-blur-[1px]">
+          <div className="rounded-[20px] border border-cream/12 bg-cream/[0.07] p-5 backdrop-blur-[1px]">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-paper/55">
+              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-cream/70">
                 Ton carnet sur cette épreuve
               </span>
-              <CalendarClock size={16} className="text-paper/50" />
+              <CalendarClock size={16} className="text-cream/65" />
             </div>
             <dl className="mt-3 flex flex-col gap-2.5">
-              <div className="flex items-center justify-between gap-3 border-b border-paper/10 pb-2.5">
-                <dt className="text-[13.5px] text-paper/70">Copies rendues</dt>
-                <dd className="font-display text-[22px] font-semibold leading-none text-paper">{history.length}</dd>
+              <div className="flex items-center justify-between gap-3 border-b border-cream/10 pb-2.5">
+                <dt className="text-[13.5px] text-cream/70">Copies rendues</dt>
+                <dd className="font-display text-[22px] font-semibold leading-none text-cream">{history.length}</dd>
               </div>
-              <div className="flex items-center justify-between gap-3 border-b border-paper/10 pb-2.5">
-                <dt className="text-[13.5px] text-paper/70">Meilleure note</dt>
-                <dd className="font-display text-[22px] font-semibold leading-none text-[#e9c46a]">
+              <div className="flex items-center justify-between gap-3 border-b border-cream/10 pb-2.5">
+                <dt className="text-[13.5px] text-cream/70">Meilleure note</dt>
+                <dd className="font-display text-[22px] font-semibold leading-none text-gold">
                   {history.length > 0 ? `${formatNumberFr(best, 1)}/20` : "—"}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-[13.5px] text-paper/70">Dernière tentative</dt>
-                <dd className="text-[13.5px] font-semibold text-paper">
+                <dt className="text-[13.5px] text-cream/70">Dernière tentative</dt>
+                <dd className="text-[13.5px] font-semibold text-cream">
                   {history[0]?.finishedAt ? formatShortDate(history[0].finishedAt) : "jamais"}
                 </dd>
               </div>
             </dl>
-            <div className="mt-4 flex items-start gap-2 rounded-xl border border-dashed border-paper/15 px-3 py-2.5 text-[12.5px] leading-snug text-paper/65">
-              <Info size={14} className="mt-0.5 shrink-0 text-[#e9c46a]" />
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-dashed border-cream/15 px-3 py-2.5 text-[12.5px] leading-snug text-cream/65">
+              <Info size={14} className="mt-0.5 shrink-0 text-gold" />
               <span>
                 {paperMode
                   ? "Une fois la copie rendue, chaque question est corrigée et expliquée. Ton score, le corrigé détaillé et l'historique de l'épreuve restent disponibles ici."
@@ -930,7 +930,7 @@ function ExamPaper({
           </Button>
           <div className="hidden min-w-0 flex-1 items-center gap-2.5 md:flex">
             <span
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-display text-[11px] font-bold text-paper"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-display text-[11px] font-bold text-cream"
               style={{ backgroundColor: levelAccent }}
             >
               {levelName.replace("— spécialité maths", "spé").replace("Terminale — ", "").slice(0, 4)}
@@ -1172,7 +1172,7 @@ function ExamPaper({
                       className={cn(
                         "tap flex w-full items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left outline-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-terra",
                         active
-                          ? "border-pine-deep bg-pine text-paper shadow-[0_2px_0_var(--color-pine-deep)]"
+                          ? "border-pine-edge bg-pine-solid text-cream shadow-[0_2px_0_var(--color-pine-edge)]"
                           : answered
                             ? "border-pine/25 bg-pine-soft text-pine-deep hover:border-pine/50"
                             : "border-rule bg-paper-2 text-ink-2 hover:border-rule-strong",
@@ -1181,14 +1181,14 @@ function ExamPaper({
                       <span
                         className={cn(
                           "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-[12px] font-bold",
-                          active ? "bg-paper/15 text-paper" : "bg-paper/70 text-ink-2",
+                          active ? "bg-cream text-forest" : "bg-paper/70 text-ink-2",
                         )}
                       >
                         {i + 1}
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[12.5px] font-semibold leading-tight">{part.title}</span>
-                        <span className={cn("block text-[11px] leading-tight", active ? "text-paper/70" : "text-muted")}>
+                        <span className={cn("block text-[11px] leading-tight", active ? "text-cream" : "text-muted")}>
                           {done}/{items.length} question{items.length > 1 ? "s" : ""}
                         </span>
                       </span>
@@ -1213,7 +1213,7 @@ function ExamPaper({
                       className={cn(
                         "tap flex h-9 w-full items-center justify-center rounded-[10px] border font-mono text-[12.5px] font-bold outline-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-terra",
                         active
-                          ? "border-pine-deep bg-pine text-paper shadow-[0_2px_0_var(--color-pine-deep)]"
+                          ? "border-pine-edge bg-pine-solid text-cream shadow-[0_2px_0_var(--color-pine-edge)]"
                           : answered
                             ? "border-pine/25 bg-pine-soft text-pine-deep hover:border-pine/50"
                             : "border-rule bg-paper-2 text-muted hover:border-rule-strong hover:text-ink-2",
@@ -1236,7 +1236,7 @@ function ExamPaper({
               {paperMode ? "Encore des questions sans réponse" : "Sans réponse"}
             </span>
           </div>
-          <div className="mt-4 rounded-xl border border-dashed border-ochre/35 bg-ochre-soft/60 px-3 py-2.5 text-[12px] leading-snug text-[#7d5811]">
+          <div className="mt-4 rounded-xl border border-dashed border-ochre/35 bg-ochre-soft/60 px-3 py-2.5 text-[12px] leading-snug text-ochre-ink">
             <span className="flex items-start gap-2">
               <Info size={14} className="mt-0.5 shrink-0" />
               <span>
@@ -1343,22 +1343,22 @@ function ExamResult({
         initial={reduce ? { opacity: 0 } : { opacity: 0, transform: "translateY(10px)" }}
         animate={reduce ? { opacity: 1, transition: tokens.transition.fade } : { opacity: 1, transform: "translateY(0px)", transition: tokens.transition.reveal }}
         aria-label="Résultat de la copie"
-        className="sidebar-paper relative overflow-hidden rounded-[26px] border border-pine-deep p-6 text-paper shadow-[0_24px_50px_-28px_rgba(20,59,46,0.8)] sm:p-8"
+        className="sidebar-paper relative overflow-hidden rounded-[26px] border border-forest p-6 text-cream shadow-[0_24px_50px_-28px_rgba(20,59,46,0.8)] sm:p-8"
       >
         <div
-          className="pointer-events-none absolute -right-6 -top-16 font-display text-[240px] font-bold leading-none text-paper/[0.05] select-none"
+          className="pointer-events-none absolute -right-6 -top-16 font-display text-[240px] font-bold leading-none text-cream/[0.05] select-none"
           aria-hidden="true"
         >
           Υ
         </div>
         <div className="relative grid gap-7 md:grid-cols-[auto_1fr] md:items-center">
           <div className="flex items-center gap-5">
-            <div className="flex h-[128px] w-[128px] shrink-0 flex-col items-center justify-center rounded-[28px] border border-paper/15 bg-paper/[0.08]">
-              <span className="eyebrow text-[10px] text-paper/50">Note</span>
-              <span className="font-display text-[46px] font-semibold leading-none tracking-[-0.03em] text-[#e9c46a]">
+            <div className="flex h-[128px] w-[128px] shrink-0 flex-col items-center justify-center rounded-[28px] border border-cream/15 bg-cream/[0.08]">
+              <span className="eyebrow text-[10px] text-cream/65">Note</span>
+              <span className="font-display text-[46px] font-semibold leading-none tracking-[-0.03em] text-gold">
                 {formatNumberFr(note, note % 1 === 0 ? 0 : 1)}
               </span>
-              <span className="mt-0.5 font-mono text-[12px] font-semibold text-paper/60">/ 20</span>
+              <span className="mt-0.5 font-mono text-[12px] font-semibold text-cream/70">/ 20</span>
             </div>
             <div className="md:hidden">
               <Badge tone="cream">{mention.label}</Badge>
@@ -1367,11 +1367,11 @@ function ExamResult({
           </div>
           <div>
             <div className="hidden items-center gap-2.5 md:flex">
-              <span className="rounded-full border border-[#e9c46a]/40 bg-[#e9c46a]/15 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#e9c46a]">
+              <span className="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-gold">
                 {mention.label}
               </span>
               {isBest ? (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-paper/80">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-cream/15 bg-cream/[0.07] px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-cream/80">
                   <Trophy size={12} /> Meilleure note
                 </span>
               ) : null}
@@ -1379,28 +1379,28 @@ function ExamResult({
             <p className="mt-2.5 hidden font-display text-[26px] font-medium leading-[1.2] tracking-[-0.015em] md:block">
               {mention.sentence}
             </p>
-            <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-paper/12 pt-4 sm:grid-cols-4">
+            <dl className="mt-5 grid grid-cols-2 gap-4 border-t border-cream/12 pt-4 sm:grid-cols-4">
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/50">Points</dt>
-                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-paper">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-cream/65">Points</dt>
+                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-cream">
                   {formatNumberFr(session.score, 1)} / {formatNumberFr(session.maxScore, 0)}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/50">Questions justes</dt>
-                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-paper">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-cream/65">Questions justes</dt>
+                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-cream">
                   {correctCount} / {rows.length}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/50">Temps utilisé</dt>
-                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-paper">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-cream/65">Temps utilisé</dt>
+                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-cream">
                   {formatMinutes(examElapsedSec(exam, session))}
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-paper/50">Répondues</dt>
-                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-paper">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-cream/65">Répondues</dt>
+                <dd className="mt-1 font-display text-[21px] font-semibold leading-none text-cream">
                   {answeredCount} / {rows.length}
                 </dd>
               </div>
@@ -1504,7 +1504,7 @@ function ExamResult({
                         <span
                           className={cn(
                             "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-[12px] font-bold",
-                            selected ? "bg-pine text-paper" : "bg-paper-3 text-ink-2",
+                            selected ? "bg-pine-solid text-cream" : "bg-paper-3 text-ink-2",
                           )}
                         >
                           {formatNumberFr(scoreTo20(item.score, item.maxScore), 1)}
@@ -1668,11 +1668,11 @@ function CorrectionItem({ row, paper }: { row: CorrectionRow; paper: boolean }) 
               <CircleX size={18} className="mt-0.5 shrink-0 text-bad" />
             )}
             <div className="min-w-0 flex-1">
-              <p className={cn("text-[13.5px] font-semibold leading-snug", correct ? "text-[#1b5138]" : "text-[#8c2c22]")}>
+              <p className={cn("text-[13.5px] font-semibold leading-snug", correct ? "text-good" : "text-bad")}>
                 {correct ? "Bonne réponse" : row.answered ? "Réponse incorrecte" : "Question sans réponse"}
               </p>
               {message ? (
-                <p className={cn("mt-0.5 text-[13px] leading-snug", correct ? "text-[#2a5e45]" : "text-[#8c2c22]")}>
+                <p className={cn("mt-0.5 text-[13px] leading-snug", correct ? "text-ink-2" : "text-bad")}>
                   {message}
                 </p>
               ) : null}

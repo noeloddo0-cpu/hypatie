@@ -13,16 +13,16 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   primary:
-    "bg-pine text-paper border border-pine-deep shadow-[0_2px_0_var(--color-pine-deep)] hover:bg-pine-deep hover:border-pine-deep",
+    "bg-pine-solid text-cream border border-pine-edge shadow-[0_2px_0_var(--color-pine-edge)] hover:bg-pine-hover hover:border-pine-hover",
   secondary:
     "bg-paper-2 text-ink border border-rule-strong shadow-[0_2px_0_var(--color-rule)] hover:bg-white hover:border-rule-strong",
   outline: "bg-transparent text-ink border border-rule-strong hover:bg-paper-2 hover:border-ink-2/50",
   ghost: "bg-transparent text-ink-2 border border-transparent hover:bg-ink/6 hover:text-ink",
   terra:
-    "bg-terra text-paper border border-[#8f3f1e] shadow-[0_2px_0_#8f3f1e] hover:bg-[#9c4622] hover:border-[#7e3619]",
+    "bg-terra-solid text-cream border border-terra-solid-hover shadow-[0_2px_0_var(--color-terra-solid-hover)] hover:bg-terra-solid-hover hover:border-terra-solid-hover",
   danger:
-    "bg-bad text-white border border-[#8e2c23] shadow-[0_2px_0_#8e2c23] hover:bg-[#9d3126] hover:border-[#7c261e]",
-  quiet: "bg-pine-soft text-pine-deep border border-pine/20 hover:bg-[#cfe1d2] hover:border-pine/35",
+    "bg-bad-solid text-cream border border-bad-edge shadow-[0_2px_0_var(--color-bad-edge)] hover:bg-bad-solid-hover hover:border-bad-solid-hover",
+  quiet: "bg-pine-soft text-pine-deep border border-pine/20 hover:bg-pine-soft-hover hover:border-pine/35",
 };
 
 const BUTTON_SIZES: Record<ButtonSize, string> = {
@@ -144,13 +144,13 @@ export type BadgeTone = "neutral" | "pine" | "terra" | "ochre" | "blue" | "plum"
 const BADGE_TONES: Record<BadgeTone, string> = {
   neutral: "bg-paper-3 text-ink-2 border-rule",
   pine: "bg-pine-soft text-pine-deep border-pine/15",
-  terra: "bg-terra-soft text-[#8f3f1e] border-terra/20",
-  ochre: "bg-ochre-soft text-[#7d5811] border-ochre/25",
+  terra: "bg-terra-soft text-terra-ink border-terra/20",
+  ochre: "bg-ochre-soft text-ochre-ink border-ochre/25",
   blue: "bg-inkblue-soft text-inkblue border-inkblue/15",
   plum: "bg-plum-soft text-plum border-plum/15",
   good: "bg-good-soft text-good border-good/15",
   bad: "bg-bad-soft text-bad border-bad/15",
-  cream: "bg-paper/10 text-paper/90 border-paper/15",
+  cream: "bg-cream/10 text-cream/90 border-cream/15",
 };
 
 export function Badge({
@@ -295,7 +295,7 @@ export const TAB_LIST_CLASS =
   "inline-flex max-w-full flex-wrap items-center gap-1 rounded-2xl border border-rule bg-paper-3/70 p-1.5";
 
 export const TAB_TRIGGER_CLASS =
-  "tap inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-[13.5px] font-semibold text-muted outline-none transition-colors duration-150 hover:text-ink data-[state=active]:bg-paper-2 data-[state=active]:text-pine-deep data-[state=active]:shadow-[0_1px_0_rgba(29,42,36,0.06),0_6px_14px_-8px_rgba(29,42,36,0.35)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-terra";
+  "tap inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-[13.5px] font-semibold text-muted outline-none transition-colors duration-150 hover:text-ink data-[state=active]:bg-paper-2 data-[state=active]:text-pine-deep data-[state=active]:shadow-[var(--shadow-tab)] focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-terra";
 
 export function Spinner({ className }: { className?: string }) {
   return (

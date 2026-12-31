@@ -14,8 +14,8 @@ Carnet de révision de mathématiques pour tout le lycée, de la Seconde à la T
 - **Révisions espacées** : les exercices échoués ou réussis sont revus à 3, 7, 14, 30 puis 60 jours ; un échec ramène la révision au lendemain.
 - **Statistiques** : activité sur 30 jours, précision, progression par niveau et par thème, chapitres à consolider.
 - **Bibliothèque** de liens publics (textes officiels, annales APMEP, Éduscol, livrets de travail de Henri-IV et de Louis-le-Grand, ressources culturelles).
-- **Compte local** protégé par un code secret (Argon2 côté Rust, empreinte FNV dans le repli navigateur) et **sauvegarde JSON** exportable / importable.
-- **Réglages Animate UI** : rythme des animations (vif, naturel, posé) et réduction du mouvement, appliqués à toute l'interface.
+- **Compte local** (un prénom, aucune donnée envoyée en ligne) et **sauvegarde JSON** exportable / importable.
+- **Réglages Animate UI** : thème clair, sombre ou qui suit le système (appliqué dès l'ouverture, sans éclair blanc), rythme des animations (vif, naturel, posé) et réduction du mouvement, appliqués à toute l'interface.
 
 ## Développement
 
@@ -64,7 +64,7 @@ vite-plugins/
                        et expose leurs URL via des modules virtuels virtual:hypatie-data/*
   screens/             Aujourd'hui, Explorer, Parcours, Chapitre, Examens, Révisions,
                        Stats, Bibliothèque, Réglages, Onboarding
-  styles.css           thème « carnet de maths » (Tailwind 4 + tokens)
+  styles.css           thème « carnet de maths » (Tailwind 4 + tokens), thèmes clair et sombre
 src-tauri/
   src/lib.rs           commandes Tauri, SQLite, profil, révisions, sauvegarde
   src/grading.rs       moteur de correction (QCM, numérique, expression, texte)

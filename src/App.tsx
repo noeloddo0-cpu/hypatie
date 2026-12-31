@@ -128,7 +128,7 @@ function RouteView({ route }: { route: Route }) {
 }
 
 function AppFrame() {
-  const { ready, bootError, profile, locked, route } = useApp();
+  const { ready, bootError, profile, route } = useApp();
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
   const mainRef = useRef<HTMLElement | null>(null);
@@ -140,13 +140,13 @@ function AppFrame() {
 
   if (!ready) return <BootScreen error={null} />;
   if (bootError) return <BootScreen error={bootError} />;
-  if (!profile || locked) return <Onboarding />;
+  if (!profile) return <Onboarding />;
 
   return (
     <div className="flex h-full min-h-0 w-full overflow-hidden bg-paper">
       <a
         href="#contenu-principal"
-        className="sr-only z-[120] rounded-xl bg-pine px-4 py-2 text-sm font-semibold text-paper shadow-[var(--shadow-lift)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        className="sr-only z-[120] rounded-xl bg-pine-solid px-4 py-2 text-sm font-semibold text-cream shadow-[var(--shadow-lift)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
       >
         Aller au contenu
       </a>

@@ -38,6 +38,16 @@ export type Route =
 
 export type RunnerMode = "practice" | "review";
 
+export type ThemePreference = "light" | "dark" | "system";
+export type ResolvedTheme = "light" | "dark";
+
+/** Cache local du thème, lu par le script de index.html avant le premier rendu (évite tout flash). */
+export const THEME_CACHE_KEY = "hypatie.theme";
+
+export function parseTheme(raw: string | undefined): ThemePreference {
+  return raw === "light" || raw === "dark" || raw === "system" ? raw : "system";
+}
+
 export interface RunnerRequest {
   /** Identifiant de session d'entraînement (permet de réinitialiser le runner à chaque ouverture). */
   id: number;
@@ -57,7 +67,6 @@ interface AppContextValue {
   ready: boolean;
   bootError: string | null;
   profile: Profile | null;
-  locked: boolean;
 
   attempts: Attempt[];
   sessions: ExamSession[];
@@ -67,11 +76,10 @@ interface AppContextValue {
 
   tempo: number;
   reducedMotion: "user" | "always";
+  theme: ThemePreference;
+  resolvedTheme: ResolvedTheme;
 
-  createProfile: (name: string, pin: string) => Promise<void>;
-  unlock: (pin: string) => Promise<boolean>;
-  lock: () => void;
-  changePin: (currentPin: string, newPin: string) => Promise<void>;
+  createProfile: (name: string) => Promise<void>;
 
   setSetting: (key: string, value: string) => Promise<void>;
   recordAttempt: (input: AttemptInput) => Promise<AttemptBundle>;
@@ -107,7 +115,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [bootError, setBootError] = useState<string | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [locked, setLocked] = useState(false);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [sessions, setSessions] = useState<ExamSession[]>([]);
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
@@ -135,7 +142,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
       .then((b) => {
         if (cancelled) return;
         applyBootstrap(b);
-        setLocked(b.profile !== null);
         setReady(true);
       })
       .catch((error: unknown) => {
@@ -165,31 +171,45 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const tempo = useMemo(() => parseTempo(settings["tempo"]), [settings]);
   const reducedMotion: "user" | "always" = settings["reducedMotion"] === "always" ? "always" : "user";
+  const theme = useMemo(() => parseTheme(settings["theme"]), [settings]);
+
+  // Préférence système (mode « Système ») : suivie en direct si l'utilisateur en change.
+  const [systemDark, setSystemDark] = useState<boolean>(
+    () => typeof window !== "undefined" && window.matchMedia?.("(prefers-color-scheme: dark)").matches === true,
+  );
+  useEffect(() => {
+    const media = window.matchMedia?.("(prefers-color-scheme: dark)");
+    if (!media) return;
+    const onChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+  const resolvedTheme: ResolvedTheme = theme === "system" ? (systemDark ? "dark" : "light") : theme;
+
+  // Applique le thème sur <html> une fois le bootstrap terminé (avant, le script de
+  // index.html a déjà posé la classe d'après le cache local : aucun flash).
+  useEffect(() => {
+    if (!ready) return;
+    const root = document.documentElement;
+    root.classList.toggle("dark", resolvedTheme === "dark");
+    root.dataset.theme = resolvedTheme;
+    root.style.colorScheme = resolvedTheme;
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", resolvedTheme);
+    try {
+      localStorage.setItem(THEME_CACHE_KEY, theme);
+    } catch {
+      // Cache indisponible (stockage désactivé) : le thème reste appliqué pour la session.
+    }
+  }, [ready, resolvedTheme, theme]);
 
   const createProfile = useCallback(
-    async (name: string, pin: string) => {
-      const b = await api.createProfile(name, pin);
+    async (name: string) => {
+      const b = await api.createProfile(name);
       applyBootstrap(b);
-      setLocked(false);
       setHistory({ stack: [{ name: "today" }], index: 0 });
     },
     [applyBootstrap],
   );
-
-  const unlock = useCallback(async (pin: string) => {
-    const ok = await api.verifyPin(pin);
-    if (ok) setLocked(false);
-    return ok;
-  }, []);
-
-  const lock = useCallback(() => {
-    setRunner(null);
-    setLocked(true);
-  }, []);
-
-  const changePin = useCallback(async (currentPin: string, newPin: string) => {
-    await api.changePin(currentPin, newPin);
-  }, []);
 
   const setSetting = useCallback(async (key: string, value: string) => {
     setSettings((prev) => ({ ...prev, [key]: value }));
@@ -250,7 +270,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const b = await api.resetAll();
     applyBootstrap(b);
     setRunner(null);
-    setLocked(false);
     setHistory({ stack: [{ name: "today" }], index: 0 });
     notify("Toutes les données locales ont été effacées.", "success");
   }, [applyBootstrap, notify]);
@@ -299,7 +318,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     ready,
     bootError,
     profile,
-    locked,
     attempts,
     sessions,
     reviews,
@@ -307,10 +325,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     progress,
     tempo,
     reducedMotion,
+    theme,
+    resolvedTheme,
     createProfile,
-    unlock,
-    lock,
-    changePin,
     setSetting,
     recordAttempt,
     submitExamSession,

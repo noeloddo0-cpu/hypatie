@@ -16,8 +16,6 @@ fn mock_app() -> tauri::App<MockRuntime> {
         .invoke_handler(tauri::generate_handler![
             bootstrap,
             create_profile,
-            verify_pin,
-            change_pin,
             record_attempt,
             save_exam_session,
             delete_exam_session,
@@ -55,7 +53,7 @@ fn invoke(
 }
 
 #[test]
-fn profile_pin_and_bootstrap_flow() {
+fn profile_and_bootstrap_flow() {
     let app = mock_app();
     let webview = tauri::WebviewWindowBuilder::new(&app, "main", Default::default())
         .build()
@@ -69,33 +67,58 @@ fn profile_pin_and_bootstrap_flow() {
     assert_eq!(boot["reviews"].as_array().unwrap().len(), 0);
 
     // Création du profil (le corps reproduit exactement ce qu'envoie src/lib/api.ts).
-    let created = invoke(&webview, "create_profile", json!({ "name": "Lina", "pin": "1234" }))
-        .expect("create_profile");
+    let created = invoke(&webview, "create_profile", json!({ "name": "Lina" })).expect("create_profile");
     assert_eq!(created["profile"]["name"], "Lina");
-    assert!(created["profile"]["pinHash"].is_null(), "le condensat ne doit jamais sortir");
+    assert!(created["profile"]["createdAt"].is_string());
+    assert!(created["profile"].get("pinHash").is_none(), "aucun condensat ne doit sortir");
 
-    // Vérification du code.
-    assert_eq!(
-        invoke(&webview, "verify_pin", json!({ "pin": "1234" })).unwrap(),
-        json!(true)
-    );
-    assert_eq!(
-        invoke(&webview, "verify_pin", json!({ "pin": "0000" })).unwrap(),
-        json!(false)
-    );
+    // Le profil est relu tel quel au démarrage suivant : aucun déverrouillage.
+    let boot = invoke(&webview, "bootstrap", json!({})).expect("bootstrap après création");
+    assert_eq!(boot["profile"]["name"], "Lina");
+    assert_eq!(boot["profile"]["id"], 1);
 
-    // Changement de code : mauvais code actuel refusé, bon code accepté.
-    assert!(invoke(&webview, "change_pin", json!({ "currentPin": "0000", "newPin": "5678" })).is_err());
-    invoke(&webview, "change_pin", json!({ "currentPin": "1234", "newPin": "5678" }))
-        .expect("change_pin");
-    assert_eq!(
-        invoke(&webview, "verify_pin", json!({ "pin": "5678" })).unwrap(),
-        json!(true)
-    );
-    assert_eq!(
-        invoke(&webview, "verify_pin", json!({ "pin": "1234" })).unwrap(),
-        json!(false)
-    );
+    // Le prénom reste validé.
+    assert!(invoke(&webview, "create_profile", json!({ "name": "   " })).is_err());
+    assert!(invoke(&webview, "create_profile", json!({ "name": "x".repeat(41) })).is_err());
+    // Les commandes de code secret ont disparu du registre IPC.
+    assert!(invoke(&webview, "verify_pin", json!({ "pin": "1234" })).is_err());
+    assert!(invoke(&webview, "change_pin", json!({ "currentPin": "1234", "newPin": "5678" })).is_err());
+}
+
+#[test]
+fn legacy_profile_with_pin_hash_still_boots() {
+    let app = mock_app();
+    let webview = tauri::WebviewWindowBuilder::new(&app, "main", Default::default())
+        .build()
+        .expect("webview factice");
+
+    // Ancienne base : profil créé avec un code secret et un condensat Argon2.
+    {
+        let state = app.state::<Db>();
+        let conn = state.0.lock().unwrap();
+        conn.execute(
+            "INSERT INTO profile (id, name, pin_hash, created_at) VALUES (1, 'Ancien', '$argon2id$v=19$m=19456,t=2,p=1$c2VsZQ$abcdef', '2026-09-01T08:00:00.000Z')",
+            [],
+        )
+        .unwrap();
+    }
+
+    // Le carnet s'ouvre directement, sans migration destructive.
+    let boot = invoke(&webview, "bootstrap", json!({})).expect("bootstrap");
+    assert_eq!(boot["profile"]["name"], "Ancien");
+    assert_eq!(boot["profile"]["createdAt"], "2026-09-01T08:00:00.000Z");
+
+    // Renommer le profil reste possible et vide le condensat hérité.
+    let renamed = invoke(&webview, "create_profile", json!({ "name": "Ancien renommé" })).expect("create_profile");
+    assert_eq!(renamed["profile"]["name"], "Ancien renommé");
+    {
+        let state = app.state::<Db>();
+        let conn = state.0.lock().unwrap();
+        let hash: String = conn
+            .query_row("SELECT pin_hash FROM profile WHERE id = 1", [], |row| row.get(0))
+            .unwrap();
+        assert!(hash.is_empty());
+    }
 }
 
 #[test]
@@ -105,7 +128,7 @@ fn attempts_reviews_settings_and_exam_sessions() {
         .build()
         .expect("webview factice");
 
-    invoke(&webview, "create_profile", json!({ "name": "Lina", "pin": "1234" })).unwrap();
+    invoke(&webview, "create_profile", json!({ "name": "Lina" })).unwrap();
 
     // Tentative réussie : la révision revient dans 3 jours.
     let bundle = invoke(
@@ -204,8 +227,9 @@ fn import_backup_and_reset_all() {
         .build()
         .expect("webview factice");
 
-    invoke(&webview, "create_profile", json!({ "name": "Lina", "pin": "1234" })).unwrap();
+    invoke(&webview, "create_profile", json!({ "name": "Lina" })).unwrap();
     invoke(&webview, "save_setting", json!({ "key": "tempo", "value": "1.4" })).unwrap();
+    invoke(&webview, "save_setting", json!({ "key": "theme", "value": "dark" })).unwrap();
 
     let imported = invoke(
         &webview,
@@ -237,7 +261,7 @@ fn import_backup_and_reset_all() {
                     "lapses": 0,
                     "lastResult": true
                 }],
-                "settings": { "tempo": "0.7", "reducedMotion": "always" }
+                "settings": { "tempo": "0.7", "reducedMotion": "always", "theme": "light" }
             }
         }),
     )
@@ -248,11 +272,7 @@ fn import_backup_and_reset_all() {
     assert_eq!(imported["reviews"][0]["intervalDays"], 3);
     assert_eq!(imported["settings"]["tempo"], "0.7");
     assert_eq!(imported["settings"]["reducedMotion"], "always");
-    // Le code secret n'est pas touché par l'import.
-    assert_eq!(
-        invoke(&webview, "verify_pin", json!({ "pin": "1234" })).unwrap(),
-        json!(true)
-    );
+    assert_eq!(imported["settings"]["theme"], "light");
 
     // Tout effacer remet le carnet à zéro.
     let wiped = invoke(&webview, "reset_all", json!({})).expect("reset_all");

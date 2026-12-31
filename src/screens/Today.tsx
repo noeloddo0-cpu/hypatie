@@ -165,11 +165,11 @@ export function Today() {
       {running ? (
         <motion.div {...enter(1)} className="mb-5">
           <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-ochre/30 bg-ochre-soft px-5 py-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ochre text-paper">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ochre-solid text-cream">
               <Timer size={19} />
             </span>
             <div className="min-w-0 flex-1">
-              <div className="eyebrow text-[#7d5811]">Copie en cours</div>
+              <div className="eyebrow text-ochre-ink">Copie en cours</div>
               <p className="mt-0.5 font-display text-[18px] font-semibold leading-snug text-ink">
                 {examMap[running.examId].title}
               </p>
@@ -189,35 +189,35 @@ export function Today() {
       <motion.section
         {...enter(1)}
         aria-labelledby="today-session-title"
-        className="sidebar-paper relative overflow-hidden rounded-[26px] border border-pine-deep p-6 text-paper shadow-[0_24px_50px_-28px_rgba(20,59,46,0.8)] sm:p-8"
+        className="sidebar-paper relative overflow-hidden rounded-[26px] border border-forest p-6 text-cream shadow-[0_24px_50px_-28px_rgba(20,59,46,0.8)] sm:p-8"
       >
-        <div className="pointer-events-none absolute -right-6 -top-16 font-display text-[240px] font-bold leading-none text-paper/[0.05] select-none" aria-hidden="true">
+        <div className="pointer-events-none absolute -right-6 -top-16 font-display text-[240px] font-bold leading-none text-cream/[0.05] select-none" aria-hidden="true">
           Υ
         </div>
         <div className="relative grid gap-7 lg:grid-cols-[1.45fr_1fr] lg:items-center">
           <div>
-            <div className="eyebrow flex items-center gap-2 text-[#e9c46a]">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#e9c46a]" />
+            <div className="eyebrow flex items-center gap-2 text-gold">
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-gold" />
               Ta séance du jour
             </div>
             {nextStep ? (
               <>
-                <h2 id="today-session-title" className="mt-3 max-w-[540px] font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-paper sm:text-[34px]">
+                <h2 id="today-session-title" className="mt-3 max-w-[540px] font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-cream sm:text-[34px]">
                   {nextStep.exercise.title}
                 </h2>
-                <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-paper/70">{nextStep.reason}</p>
+                <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-cream/70">{nextStep.reason}</p>
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   {levelOfNext ? (
-                    <span className="rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+                    <span className="rounded-full border border-cream/15 bg-cream/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-cream/85">
                       {levelOfNext.shortName}
                     </span>
                   ) : null}
                   {chapterOfNext ? (
-                    <span className="rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+                    <span className="rounded-full border border-cream/15 bg-cream/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-cream/85">
                       {chapterOfNext.title}
                     </span>
                   ) : null}
-                  <span className="rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+                  <span className="rounded-full border border-cream/15 bg-cream/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-cream/85">
                     {EXERCISE_TYPE_LABEL[nextStep.exercise.type]} · {DIFFICULTY_LABEL[nextStep.exercise.difficulty]}
                   </span>
                 </div>
@@ -225,7 +225,7 @@ export function Today() {
                   <Button
                     size="lg"
                     onClick={startNext}
-                    className="!border-paper !bg-paper !text-pine-deep !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!bg-white hover:!border-white"
+                    className="!border-cream !bg-cream !text-forest !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!bg-cream-2 hover:!border-cream-2"
                   >
                     <CirclePlay size={18} />
                     {nextStep.mode === "review" ? "Réviser maintenant" : "S'entraîner"}
@@ -235,7 +235,7 @@ export function Today() {
                       size="lg"
                       variant="ghost"
                       onClick={() => navigate({ name: "chapter", chapterId: chapterOfNext.id, tab: "cours" })}
-                      className="!border-paper/20 !text-paper/85 hover:!bg-paper/10 hover:!text-paper"
+                      className="!border-cream/20 !text-cream/85 hover:!bg-cream/10 hover:!text-cream"
                     >
                       <BookOpenText size={17} />
                       Revoir le cours
@@ -245,17 +245,17 @@ export function Today() {
               </>
             ) : (
               <>
-                <h2 id="today-session-title" className="mt-3 max-w-[540px] font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-paper sm:text-[34px]">
+                <h2 id="today-session-title" className="mt-3 max-w-[540px] font-display text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-cream sm:text-[34px]">
                   Tous les exercices sont maîtrisés. Bravo !
                 </h2>
-                <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-paper/70">
+                <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-cream/70">
                   Place aux examens blancs pour te mettre en conditions réelles, ou reprends un chapitre pour consolider.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Button
                     size="lg"
                     onClick={() => navigate({ name: "exams" })}
-                    className="!border-paper !bg-paper !text-pine-deep !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!bg-white hover:!border-white"
+                    className="!border-cream !bg-cream !text-forest !shadow-[0_2px_0_rgba(0,0,0,0.25)] hover:!bg-cream-2 hover:!border-cream-2"
                   >
                     <Timer size={18} />
                     Passer un DS blanc
@@ -266,33 +266,33 @@ export function Today() {
           </div>
 
           {/* Carnet du jour */}
-          <div className="rounded-[20px] border border-paper/12 bg-paper/[0.07] p-5 backdrop-blur-[1px]">
+          <div className="rounded-[20px] border border-cream/12 bg-cream/[0.07] p-5 backdrop-blur-[1px]">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-paper/55">
+              <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-cream/70">
                 Ton carnet aujourd'hui
               </span>
-              <CalendarClock size={16} className="text-paper/50" />
+              <CalendarClock size={16} className="text-cream/65" />
             </div>
             <dl className="mt-3 flex flex-col gap-2.5">
-              <div className="flex items-center justify-between gap-3 border-b border-paper/10 pb-2.5">
-                <dt className="text-[13.5px] text-paper/70">Exercices travaillés</dt>
-                <dd className="font-display text-[22px] font-semibold leading-none text-paper">{todayAttempts.length}</dd>
+              <div className="flex items-center justify-between gap-3 border-b border-cream/10 pb-2.5">
+                <dt className="text-[13.5px] text-cream/70">Exercices travaillés</dt>
+                <dd className="font-display text-[22px] font-semibold leading-none text-cream">{todayAttempts.length}</dd>
               </div>
-              <div className="flex items-center justify-between gap-3 border-b border-paper/10 pb-2.5">
-                <dt className="text-[13.5px] text-paper/70">Temps de travail</dt>
-                <dd className="font-display text-[22px] font-semibold leading-none text-paper">{formatMinutes(timeToday)}</dd>
+              <div className="flex items-center justify-between gap-3 border-b border-cream/10 pb-2.5">
+                <dt className="text-[13.5px] text-cream/70">Temps de travail</dt>
+                <dd className="font-display text-[22px] font-semibold leading-none text-cream">{formatMinutes(timeToday)}</dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="text-[13.5px] text-paper/70">Révisions dues</dt>
-                <dd className="font-display text-[22px] font-semibold leading-none text-[#e9c46a]">{due.length}</dd>
+                <dt className="text-[13.5px] text-cream/70">Révisions dues</dt>
+                <dd className="font-display text-[22px] font-semibold leading-none text-gold">{due.length}</dd>
               </div>
             </dl>
-            <div className="mt-4 flex items-center gap-2 rounded-xl border border-paper/12 border-dashed px-3 py-2 text-[12.5px] text-paper/65">
-              <RefreshCw size={14} className="shrink-0 text-[#e9c46a]" />
+            <div className="mt-4 flex items-center gap-2 rounded-xl border border-cream/12 border-dashed px-3 py-2 text-[12.5px] text-cream/65">
+              <RefreshCw size={14} className="shrink-0 text-gold" />
               {due.length > 0 ? (
                 <span>
                   {due.length} exercice{due.length > 1 ? "s" : ""} à revoir —{" "}
-                  <button type="button" onClick={startReviews} className="font-semibold text-paper underline decoration-[#e9c46a] underline-offset-2 hover:text-white">
+                  <button type="button" onClick={startReviews} className="font-semibold text-cream underline decoration-gold underline-offset-2 hover:text-cream-2">
                     lancer la révision
                   </button>
                 </span>
@@ -348,7 +348,7 @@ export function Today() {
                   "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg",
                   tile.tone === "pine" && "bg-pine-soft text-pine",
                   tile.tone === "terra" && "bg-terra-soft text-terra",
-                  tile.tone === "ochre" && "bg-ochre-soft text-[#8a6116]",
+                  tile.tone === "ochre" && "bg-ochre-soft text-ochre-ink",
                   tile.tone === "blue" && "bg-inkblue-soft text-inkblue",
                 )}
               >
@@ -385,8 +385,8 @@ export function Today() {
                   className="note-card tap group flex w-full items-center gap-4 px-4 py-3.5 text-left transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-0.5 hover:border-rule-strong hover:shadow-[var(--shadow-lift)]"
                 >
                   <span
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl font-display text-[14px] font-bold text-paper"
-                    style={{ backgroundColor: level.accent }}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl font-display text-[14px] font-bold text-cream"
+                    style={{ backgroundColor: `var(--accent-tile-${level.id})` }}
                   >
                     {level.shortName.replace(" spé", "").slice(0, 4)}
                   </span>

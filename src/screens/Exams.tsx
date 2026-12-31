@@ -112,8 +112,8 @@ export function Exams() {
               <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-display text-[13px] font-bold text-paper shadow-[0_2px_0_rgba(0,0,0,0.18)]"
-                    style={{ backgroundColor: level.accent }}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-display text-[13px] font-bold text-cream shadow-[0_2px_0_rgba(0,0,0,0.18)]"
+                    style={{ backgroundColor: `var(--accent-tile-${level.id})` }}
                   >
                     {level.shortName.replace(" spé", "").slice(0, 4)}
                   </span>
@@ -192,7 +192,7 @@ export function Exams() {
                         <span
                           className={cn(
                             "inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-semibold transition-colors duration-150",
-                            running ? "bg-ochre-soft text-[#7d5811]" : "bg-pine-soft text-pine-deep group-hover:bg-pine group-hover:text-paper",
+                            running ? "bg-ochre-soft text-ochre-ink" : "bg-pine-soft text-pine-deep group-hover:bg-pine-solid group-hover:text-cream",
                           )}
                         >
                           {running ? "Reprendre" : <><PlayCircle size={15} /> {history.length > 0 ? "Rouvrir" : "Commencer"}</>}

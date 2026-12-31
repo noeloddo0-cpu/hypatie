@@ -280,7 +280,7 @@ function RunnerSession({
           {current.hint ? (
             <CollapsiblePrimitive.Root open={hintOpen} onOpenChange={setHintOpen} className="mt-3">
               <CollapsiblePrimitive.Trigger asChild>
-                <Button variant="ghost" size="sm" className="text-ochre hover:bg-ochre-soft hover:text-[#7d5811]">
+                <Button variant="ghost" size="sm" className="text-ochre-ink hover:bg-ochre-soft">
                   <Lightbulb size={14} />
                   {hintOpen ? "Masquer l'indice" : "Un indice ?"}
                 </Button>
@@ -341,10 +341,10 @@ function RunnerSession({
                     {result.correct ? <CircleCheck size={20} /> : <CircleX size={20} />}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className={cn("font-display text-[17px] font-semibold leading-snug", result.correct ? "text-[#1b5138]" : "text-[#8c2c22]")}>
+                    <p className={cn("font-display text-[17px] font-semibold leading-snug", result.correct ? "text-good" : "text-bad")}>
                       {result.correct ? "Bien joué, c'est juste !" : "Pas tout à fait…"}
                     </p>
-                    <p className={cn("mt-0.5 text-[13.5px] leading-snug", result.correct ? "text-[#2a5e45]" : "text-[#8c2c22]")}>
+                    <p className={cn("mt-0.5 text-[13.5px] leading-snug", result.correct ? "text-ink-2" : "text-bad")}>
                       {result.message}
                     </p>
                     {!result.correct ? (
@@ -413,7 +413,7 @@ function SummaryView({
         <div
           className={cn(
             "flex h-14 w-14 items-center justify-center rounded-2xl",
-            goodCount === total ? "bg-good-soft text-good" : "bg-pine-soft text-pine",
+            goodCount === total ? "bg-good-soft text-good" : "bg-pine-soft text-pine-deep",
           )}
         >
           <ListChecks size={26} />

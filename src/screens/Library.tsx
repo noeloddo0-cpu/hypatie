@@ -50,7 +50,7 @@ const KIND_ACCENT: Record<SourceKind, string> = {
   officiel: "bg-pine-soft text-pine",
   annales: "bg-terra-soft text-terra",
   cours: "bg-inkblue-soft text-inkblue",
-  outils: "bg-ochre-soft text-[#8a6116]",
+  outils: "bg-ochre-soft text-ochre-ink",
   culture: "bg-plum-soft text-plum",
 };
 
@@ -227,7 +227,7 @@ export function Library() {
                         </span>
                       ))}
                     </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-pine-soft px-3 py-1.5 text-[13px] font-semibold text-pine-deep transition-colors duration-150 group-hover:bg-pine group-hover:text-paper">
+                    <span className="inline-flex items-center gap-1.5 rounded-xl bg-pine-soft px-3 py-1.5 text-[13px] font-semibold text-pine-deep transition-colors duration-150 group-hover:bg-pine-solid group-hover:text-cream">
                       Ouvrir le site
                       <ExternalLink size={14} />
                     </span>

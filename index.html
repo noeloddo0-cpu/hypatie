@@ -4,9 +4,30 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Hypatie — réviser toutes les maths du lycée : cours, exercices corrigés, DS chronométrés et suivi de progression." />
     <title>Hypatie - Maths du lycée</title>
+    <script>
+      // Applique le thème avant le premier pixel (aucun flash clair en mode sombre).
+      // Le cache local recopie le réglage enregistré dans le carnet ; à défaut,
+      // on suit la préférence du système. AppContext prend ensuite le relais.
+      (function () {
+        try {
+          var pref = localStorage.getItem("hypatie.theme") || "system";
+          var dark =
+            pref === "dark" ||
+            (pref !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var root = document.documentElement;
+          if (dark) root.classList.add("dark");
+          root.dataset.theme = dark ? "dark" : "light";
+          root.style.colorScheme = dark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.setAttribute("content", dark ? "dark" : "light");
+        } catch (e) {
+          // Stockage indisponible : le thème clair reste appliqué par défaut.
+        }
+      })();
+    </script>
     <style>
       /* Écran d'ouverture statique : affiché dès le premier octet HTML, remplacé
          par React dès que les données et le carnet local sont prêts. */
@@ -122,6 +143,36 @@
         #boot .boot-spinner {
           animation: none;
         }
+      }
+      /* Écran d'ouverture en thème sombre (l'écran reste identique dans les deux thèmes) */
+      html.dark,
+      html.dark body {
+        background: #121815;
+        color: #ece8dc;
+      }
+      html.dark #boot .boot-card {
+        background: #1b231f;
+        border-color: #313c35;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25), 0 10px 28px -18px rgba(0, 0, 0, 0.7);
+      }
+      html.dark #boot .boot-mark {
+        box-shadow: 0 0 0 1px rgba(244, 238, 224, 0.12);
+      }
+      html.dark #boot .boot-name {
+        color: #ece8dc;
+      }
+      html.dark #boot .boot-sub {
+        color: #e88a5f;
+      }
+      html.dark #boot .boot-status {
+        color: #c4ccc4;
+      }
+      html.dark #boot .boot-hint {
+        color: #93a096;
+      }
+      html.dark #boot .boot-spinner {
+        border-color: #2a4238;
+        border-top-color: #7fd6b2;
       }
     </style>
   </head>

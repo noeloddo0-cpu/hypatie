@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
-@theme {
+@theme static {
   --font-display: "Fraunces Variable", "Fraunces", Georgia, "Times New Roman", serif;
   --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
 
+  /* ---------------------------------------------------------------------
+     Jetons sémantiques — thème clair « papier » (surchargés sous html.dark)
+     --------------------------------------------------------------------- */
   --color-paper: #f4eee0;
   --color-paper-2: #fbf8f1;
   --color-paper-3: #ece4d0;
@@ -13,17 +16,33 @@
 
   --color-ink: #1d2a24;
   --color-ink-2: #3c4a42;
-  --color-muted: #68746b;
+  /* Assombri par rapport au premier jet (#68746b) pour tenir 4,5:1 sur papier, papier-2 et papier-3. */
+  --color-muted: #5c685f;
 
+  /* `pine` porte le texte et les icônes sur le papier ; `pine-solid` les
+     remplissages qui reçoivent du texte clair (boutons, pastilles, cases). */
   --color-pine: #1f5d47;
   --color-pine-deep: #143b2e;
   --color-pine-mid: #2a7058;
   --color-pine-soft: #dce9de;
+  --color-pine-soft-hover: #cfe1d2;
+  --color-pine-solid: #1f5d47;
+  --color-pine-hover: #143b2e;
+  --color-pine-edge: #143b2e;
 
-  --color-terra: #b4532a;
+  /* Terracotta texte légèrement approfondi (#a94b25) : 4,9:1 sur papier. */
+  --color-terra: #a94b25;
   --color-terra-soft: #f6e3d7;
-  --color-ochre: #a8761c;
+  --color-terra-ink: #8f3f1e;
+  --color-terra-solid: #a94b25;
+  --color-terra-solid-hover: #8f3f1e;
+
+  /* Ocre texte assombri (#8a6116) : l'ancien #a8761c tombait à 3,4:1 sur papier. */
+  --color-ochre: #8a6116;
   --color-ochre-soft: #f6ebd2;
+  --color-ochre-ink: #7d5811;
+  --color-ochre-solid: #8a6116;
+
   --color-inkblue: #2b4c7e;
   --color-inkblue-soft: #dfe6f2;
   --color-plum: #6b3f7a;
@@ -31,11 +50,112 @@
 
   --color-good: #256b4a;
   --color-good-soft: #dcefe2;
+  --color-good-solid: #256b4a;
   --color-bad: #b23a2e;
   --color-bad-soft: #f9e0da;
+  --color-bad-solid: #b23a2e;
+  --color-bad-solid-hover: #9d3126;
+  --color-bad-edge: #8e2c23;
+
+  /* ---------------------------------------------------------------------
+     Jetons fixes — identiques dans les deux thèmes : encre verte des
+     surfaces sombres (barre latérale, héros, cartes de résultats) et accents.
+     --------------------------------------------------------------------- */
+  --color-cream: #f4eee0;
+  --color-cream-2: #fbf8f1;
+  --color-forest: #143b2e;
+  --color-gold: #e9c46a;
+  --color-gold-2: #f3d588;
 
   --shadow-note: 0 1px 0 rgba(29, 42, 36, 0.04), 0 10px 28px -18px rgba(29, 42, 36, 0.35);
   --shadow-lift: 0 2px 0 rgba(29, 42, 36, 0.04), 0 18px 36px -20px rgba(29, 42, 36, 0.45);
+  --shadow-tab: 0 1px 0 rgba(29, 42, 36, 0.06), 0 6px 14px -8px rgba(29, 42, 36, 0.35);
+  --shadow-modal: 0 36px 90px -28px rgba(15, 42, 32, 0.65);
+}
+
+/* ---------------------------------------------------------------------------
+   Thème sombre (« encre ») : mêmes rôles, valeurs inversées.
+   La classe `dark` est posée sur <html> par le script de index.html d'après
+   le cache local (aucun flash), puis tenue à jour par AppContext.
+   Bloc volontairement hors @layer : il prime sur les variables de @theme.
+   --------------------------------------------------------------------------- */
+html.dark {
+  color-scheme: dark;
+
+  --color-paper: #121815;
+  --color-paper-2: #1b231f;
+  --color-paper-3: #242e28;
+  --color-rule: #313c35;
+  --color-rule-strong: #46544b;
+
+  --color-ink: #ece8dc;
+  --color-ink-2: #c4ccc4;
+  --color-muted: #93a096;
+
+  /* bg-white/xx et hover:bg-white deviennent des surfaces surélevées */
+  --color-white: #28332c;
+
+  --color-pine: #7fd6b2;
+  --color-pine-deep: #bfe3d2;
+  --color-pine-mid: #45a583;
+  --color-pine-soft: #1d342b;
+  --color-pine-soft-hover: #254438;
+  --color-pine-solid: #2a7559;
+  --color-pine-hover: #23644c;
+  --color-pine-edge: #1c5641;
+
+  --color-terra: #e88a5f;
+  --color-terra-soft: #3a251c;
+  --color-terra-ink: #f09a72;
+  --color-terra-solid: #a94b25;
+  --color-terra-solid-hover: #8f3f1e;
+
+  --color-ochre: #e0b25a;
+  --color-ochre-soft: #332a17;
+  --color-ochre-ink: #f0c775;
+  --color-ochre-solid: #8a6116;
+
+  --color-inkblue: #93b7ee;
+  --color-inkblue-soft: #1c2a3d;
+  --color-plum: #d1a2df;
+  --color-plum-soft: #2f2038;
+
+  --color-good: #7dd3a3;
+  --color-good-soft: #173126;
+  --color-good-solid: #267650;
+  --color-bad: #f08f84;
+  --color-bad-soft: #3b211e;
+  --color-bad-solid: #b2403a;
+  --color-bad-solid-hover: #9d3126;
+  --color-bad-edge: #8e2c23;
+
+  --shadow-note: 0 1px 0 rgba(0, 0, 0, 0.25), 0 12px 28px -18px rgba(0, 0, 0, 0.7);
+  --shadow-lift: 0 2px 0 rgba(0, 0, 0, 0.25), 0 20px 40px -22px rgba(0, 0, 0, 0.8);
+  --shadow-tab: 0 1px 0 rgba(0, 0, 0, 0.3), 0 6px 16px -8px rgba(0, 0, 0, 0.7);
+  --shadow-modal: 0 36px 100px -24px rgba(0, 0, 0, 0.9);
+
+  /* Accents par niveau : en sombre, `--accent-*` s'éclaircit pour le texte et
+     les barres de progression ; `--accent-tile-*` garde les teintes profondes
+     des pastilles qui portent du texte crème (contraste ≥ 4,5:1). */
+  --accent-seconde: #6cc49b;
+  --accent-premiere: #e88a5f;
+  --accent-terminale: #8fb3ec;
+  --accent-expertes: #d1a2df;
+  --accent-tile-seconde: #2f6b4f;
+  --accent-tile-premiere: #a94b25;
+  --accent-tile-terminale: #2b4c7e;
+  --accent-tile-expertes: #6b3f7a;
+}
+
+:root {
+  --accent-seconde: #2f6b4f;
+  --accent-premiere: #a94b25;
+  --accent-terminale: #2b4c7e;
+  --accent-expertes: #6b3f7a;
+  --accent-tile-seconde: #2f6b4f;
+  --accent-tile-premiere: #a94b25;
+  --accent-tile-terminale: #2b4c7e;
+  --accent-tile-expertes: #6b3f7a;
 }
 
 @layer base {
@@ -96,10 +216,10 @@
     font-family: var(--font-mono);
   }
 
-  /* Scrollbars discrets, façon carnet */
+  /* Scrollbars discrets, façon carnet (suivent le thème via --color-ink) */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(29, 42, 36, 0.22) transparent;
+    scrollbar-color: color-mix(in oklab, var(--color-ink) 24%, transparent) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -108,14 +228,14 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background-color: rgba(29, 42, 36, 0.2);
+    background-color: color-mix(in oklab, var(--color-ink) 22%, transparent);
     border-radius: 999px;
     border: 3px solid transparent;
     background-clip: content-box;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(29, 42, 36, 0.34);
+    background-color: color-mix(in oklab, var(--color-ink) 36%, transparent);
   }
 }
 
@@ -124,19 +244,19 @@
   .paper-grid {
     background-color: var(--color-paper);
     background-image:
-      linear-gradient(to right, rgba(31, 93, 71, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(31, 93, 71, 0.055) 1px, transparent 1px),
-      linear-gradient(to right, rgba(31, 93, 71, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(31, 93, 71, 0.03) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in oklab, var(--color-pine-mid) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-pine-mid) 10%, transparent) 1px, transparent 1px),
+      linear-gradient(to right, color-mix(in oklab, var(--color-pine-mid) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-pine-mid) 6%, transparent) 1px, transparent 1px);
     background-size: 112px 112px, 112px 112px, 28px 28px, 28px 28px;
   }
 
-  /* Papier du sidebar : plus profond, avec un fin quadrillage clair */
+  /* Papier du sidebar : encre verte fixe, avec un fin quadrillage clair */
   .sidebar-paper {
-    background-color: var(--color-pine-deep);
+    background-color: var(--color-forest);
     background-image:
-      linear-gradient(to right, rgba(244, 238, 224, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(244, 238, 224, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in oklab, var(--color-cream) 4.5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-cream) 4.5%, transparent) 1px, transparent 1px);
     background-size: 26px 26px;
   }
 
@@ -161,7 +281,13 @@
     bottom: 14px;
     width: 1.5px;
     border-radius: 2px;
-    background: linear-gradient(to bottom, transparent, rgba(180, 83, 42, 0.35) 12%, rgba(180, 83, 42, 0.35) 88%, transparent);
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      color-mix(in oklab, var(--color-terra) 38%, transparent) 12%,
+      color-mix(in oklab, var(--color-terra) 38%, transparent) 88%,
+      transparent
+    );
     pointer-events: none;
   }
 
@@ -170,8 +296,8 @@
       to bottom,
       transparent 0,
       transparent 31px,
-      rgba(31, 93, 71, 0.07) 31px,
-      rgba(31, 93, 71, 0.07) 32px
+      color-mix(in oklab, var(--color-pine-mid) 14%, transparent) 31px,
+      color-mix(in oklab, var(--color-pine-mid) 14%, transparent) 32px
     );
   }
 
@@ -239,7 +365,7 @@
     font-family: var(--font-mono);
     font-size: 0.85em;
     font-weight: 600;
-    color: var(--color-pine);
+    color: var(--color-pine-mid);
   }
 
   .math-prose blockquote {
@@ -255,8 +381,8 @@
     margin: 0.7rem 0;
     padding: 0.55rem 0.9rem;
     border-radius: 12px;
-    background: rgba(31, 93, 71, 0.045);
-    border: 1px solid rgba(31, 93, 71, 0.09);
+    background: color-mix(in oklab, var(--color-pine-mid) 7%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-pine-mid) 15%, transparent);
     overflow-x: auto;
     overflow-y: hidden;
   }
@@ -274,7 +400,7 @@
     font-size: 0.86em;
     padding: 0.1em 0.38em;
     border-radius: 6px;
-    background: rgba(31, 93, 71, 0.09);
+    background: color-mix(in oklab, var(--color-pine-mid) 14%, transparent);
     color: var(--color-pine-deep);
     white-space: nowrap;
   }
@@ -283,8 +409,8 @@
     margin: 0.6rem 0;
     padding: 0.95rem 1.1rem;
     border-radius: 12px;
-    background: #17372d;
-    color: #e9f1e6;
+    background: var(--color-forest);
+    color: var(--color-cream);
     font-family: var(--font-mono);
     font-size: 12.5px;
     line-height: 1.7;
@@ -307,7 +433,7 @@
     width: 100%;
     border-radius: 12px;
     border: 1px solid var(--color-rule-strong);
-    background: #fffdf8;
+    background: var(--color-paper-2);
     padding: 0.62rem 0.85rem;
     font-size: 14.5px;
     color: var(--color-ink);
@@ -317,13 +443,13 @@
   }
 
   .field::placeholder {
-    color: #98a096;
+    color: var(--color-muted);
   }
 
   .field:focus {
     outline: none;
-    border-color: var(--color-pine);
-    box-shadow: 0 0 0 3px rgba(31, 93, 71, 0.16);
+    border-color: var(--color-pine-mid);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-pine-mid) 28%, transparent);
   }
 
   .field-mono {
@@ -338,7 +464,7 @@
     width: 100%;
     overflow: hidden;
     border-radius: 999px;
-    background: rgba(31, 93, 71, 0.12);
+    background: color-mix(in oklab, var(--color-pine-mid) 18%, transparent);
   }
 
   .progress-fill {

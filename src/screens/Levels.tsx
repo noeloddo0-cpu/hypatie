@@ -64,7 +64,7 @@ export function Levels() {
       />
 
       <motion.div {...enter(0)} className="note-card mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 px-5 py-4">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-pine-deep text-[#e9c46a]">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-forest text-gold">
           <Compass size={19} />
         </span>
         <div className="min-w-0 flex-1">
@@ -93,13 +93,13 @@ export function Levels() {
                   <h2 className="mt-1.5 font-display text-[26px] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
                     {level.name}
                   </h2>
-                  <p className="mt-1 text-[14px] font-semibold" style={{ color: level.accent }}>
+                  <p className="mt-1 text-[14px] font-semibold" style={{ color: `var(--accent-${level.id})` }}>
                     {level.tagline}
                   </p>
                 </div>
                 <span
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-display text-[15px] font-bold text-paper shadow-[0_2px_0_rgba(0,0,0,0.18)]"
-                  style={{ backgroundColor: level.accent }}
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl font-display text-[15px] font-bold text-cream shadow-[0_2px_0_rgba(0,0,0,0.18)]"
+                  style={{ backgroundColor: `var(--accent-tile-${level.id})` }}
                 >
                   {level.shortName.replace(" spé", "").slice(0, 4)}
                 </span>
@@ -116,7 +116,7 @@ export function Levels() {
                   <span className="text-[13px] font-semibold text-ink-2">
                     {s.mastered} exercice{s.mastered > 1 ? "s" : ""} maîtrisé{s.mastered > 1 ? "s" : ""} sur {s.total}
                   </span>
-                  <span className="font-display text-[20px] font-semibold leading-none" style={{ color: level.accent }}>
+                  <span className="font-display text-[20px] font-semibold leading-none" style={{ color: `var(--accent-${level.id})` }}>
                     {s.percent} %
                   </span>
                 </div>
@@ -125,7 +125,7 @@ export function Levels() {
                   max={Math.max(1, s.total)}
                   label={`Progression ${level.name}`}
                   className="mt-2.5"
-                  style={{ backgroundColor: level.accent, backgroundImage: "none" }}
+                  style={{ backgroundColor: `var(--accent-${level.id})`, backgroundImage: "none" }}
                 />
                 <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12.5px] text-muted">
                   <span className="inline-flex items-center gap-1.5">
@@ -144,7 +144,7 @@ export function Levels() {
 
               <div className="mt-4 flex items-center justify-between">
                 <span className="text-[13.5px] font-semibold text-pine">Explorer le niveau</span>
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-rule bg-paper-2 text-pine transition-colors duration-150 group-hover:border-pine group-hover:bg-pine group-hover:text-paper">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-rule bg-paper-2 text-pine transition-colors duration-150 group-hover:border-pine group-hover:bg-pine-solid group-hover:text-cream">
                   <ArrowRight size={15} />
                 </span>
               </div>
@@ -221,7 +221,7 @@ export function LevelDetail({ levelId }: { levelId: string }) {
           value={`${stats.percent} %`}
           hint={
             <span className="block">
-              <ProgressBar value={stats.mastered} max={Math.max(1, stats.total)} label={`Progression ${level.name}`} className="mt-1" style={{ backgroundColor: level.accent, backgroundImage: "none" }} />
+              <ProgressBar value={stats.mastered} max={Math.max(1, stats.total)} label={`Progression ${level.name}`} className="mt-1" style={{ backgroundColor: `var(--accent-${level.id})`, backgroundImage: "none" }} />
             </span>
           }
           tone="ochre"
@@ -243,8 +243,8 @@ export function LevelDetail({ levelId }: { levelId: string }) {
             >
               <div className="flex items-start gap-4">
                 <span
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl font-mono text-[13px] font-bold text-paper shadow-[0_2px_0_rgba(0,0,0,0.15)]"
-                  style={{ backgroundColor: done ? "var(--color-good)" : started ? level.accent : "var(--color-pine-deep)" }}
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl font-mono text-[13px] font-bold text-cream shadow-[0_2px_0_rgba(0,0,0,0.15)]"
+                  style={{ backgroundColor: done ? "var(--color-good-solid)" : started ? `var(--accent-tile-${level.id})` : "var(--color-pine-solid)" }}
                 >
                   {String(chapter.number).padStart(2, "0")}
                 </span>

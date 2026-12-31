@@ -43,7 +43,7 @@ export function ScreenHeader({ eyebrow, title, subtitle, actions, back, classNam
 const TILE_TONES: Record<string, string> = {
   pine: "bg-pine-soft text-pine",
   terra: "bg-terra-soft text-terra",
-  ochre: "bg-ochre-soft text-[#8a6116]",
+  ochre: "bg-ochre-soft text-ochre-ink",
   blue: "bg-inkblue-soft text-inkblue",
   plum: "bg-plum-soft text-plum",
   good: "bg-good-soft text-good",

@@ -103,12 +103,8 @@ export async function openExternal(url: string): Promise<void> {
 
 const STORAGE_KEY = "hypatie.local.v1";
 
-interface LocalProfile extends Profile {
-  pinDigest: string;
-}
-
 interface LocalStore {
-  profile: LocalProfile | null;
+  profile: Profile | null;
   attempts: Attempt[];
   sessions: ExamSession[];
   reviews: ReviewItem[];
@@ -144,17 +140,6 @@ function writeStore(store: LocalStore): void {
   }
 }
 
-/** Empreinte de démonstration (FNV-1a) : le mode navigateur n'est qu'un aperçu. */
-function digestPin(pin: string): string {
-  let hash = 0x811c9dc5;
-  const input = `hypatie::${pin}`;
-  for (let i = 0; i < input.length; i++) {
-    hash ^= input.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return (hash >>> 0).toString(16).padStart(8, "0");
-}
-
 function newId(): string {
   try {
     return crypto.randomUUID();
@@ -163,7 +148,8 @@ function newId(): string {
   }
 }
 
-function publicProfile(profile: LocalProfile | null): Profile | null {
+/** Ne recopie que les champs publics : les anciens profils locaux peuvent porter un `pinDigest` hérité. */
+function publicProfile(profile: Profile | null): Profile | null {
   if (!profile) return null;
   return { id: profile.id, name: profile.name, createdAt: profile.createdAt };
 }
@@ -176,12 +162,6 @@ function localBootstrap(store: LocalStore): Bootstrap {
     reviews: store.reviews,
     settings: store.settings,
   };
-}
-
-function validatePinFormat(pin: string): void {
-  if (!/^\d{4,12}$/.test(pin)) {
-    throw new Error("Le code doit contenir entre 4 et 12 chiffres.");
-  }
 }
 
 function updateReviewLocal(store: LocalStore, attempt: Attempt): ReviewItem {
@@ -240,41 +220,19 @@ export async function bootstrap(): Promise<Bootstrap> {
   return localBootstrap(readStore());
 }
 
-export async function createProfile(name: string, pin: string): Promise<Bootstrap> {
+export async function createProfile(name: string): Promise<Bootstrap> {
   const cleanName = name.trim();
   if (!cleanName) throw new Error("Indique ton prénom ou un pseudo.");
   if (cleanName.length > 40) throw new Error("Le nom est trop long (40 caractères maximum).");
-  validatePinFormat(pin);
-  if (isTauri) return invoke<Bootstrap>("create_profile", { name: cleanName, pin });
+  if (isTauri) return invoke<Bootstrap>("create_profile", { name: cleanName });
   const store = readStore();
   store.profile = {
     id: 1,
     name: cleanName,
     createdAt: new Date().toISOString(),
-    pinDigest: digestPin(pin),
   };
   writeStore(store);
   return localBootstrap(store);
-}
-
-export async function verifyPin(pin: string): Promise<boolean> {
-  if (isTauri) return invoke<boolean>("verify_pin", { pin });
-  const store = readStore();
-  if (!store.profile) return false;
-  return store.profile.pinDigest === digestPin(pin);
-}
-
-export async function changePin(currentPin: string, newPin: string): Promise<void> {
-  validatePinFormat(newPin);
-  if (isTauri) {
-    await invoke<void>("change_pin", { currentPin, newPin });
-    return;
-  }
-  const store = readStore();
-  if (!store.profile) throw new Error("Aucun profil.");
-  if (store.profile.pinDigest !== digestPin(currentPin)) throw new Error("Code actuel incorrect.");
-  store.profile.pinDigest = digestPin(newPin);
-  writeStore(store);
 }
 
 export async function recordAttempt(input: AttemptInput): Promise<AttemptBundle> {

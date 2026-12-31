@@ -279,8 +279,8 @@ export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; in
               </div>
 
               {chapter.methods && chapter.methods.length > 0 ? (
-                <div className="note-card bg-pine-deep px-5 py-4 text-paper">
-                  <div className="eyebrow mb-1.5 text-[#e9c46a]">Méthodes</div>
+                <div className="note-card bg-forest px-5 py-4 text-cream">
+                  <div className="eyebrow mb-1.5 text-gold">Méthodes</div>
                   <p className="font-display text-[17px] font-medium leading-snug">
                     {chapter.methods.length} méthodes types pour rédiger sans hésiter.
                   </p>
@@ -288,7 +288,7 @@ export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; in
                     size="sm"
                     variant="ghost"
                     onClick={() => setTab("methodes")}
-                    className="mt-3 !border-paper/20 !text-paper hover:!bg-paper/10"
+                    className="mt-3 !border-cream/20 !text-cream hover:!bg-cream/10"
                   >
                     Voir les méthodes
                     <ArrowRight size={14} />

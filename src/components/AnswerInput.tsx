@@ -144,7 +144,7 @@ export function AnswerInput({ exercise, value, onChange, disabled, status = "idl
                   <InlineMath text={option} />
                 </span>
                 {isRight ? (
-                  <span className="shrink-0 rounded-full bg-pine px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-paper">
+                  <span className="shrink-0 rounded-full bg-pine-solid px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-cream">
                     Attendu
                   </span>
                 ) : null}
@@ -192,11 +192,11 @@ export function AnswerInput({ exercise, value, onChange, disabled, status = "idl
                   onCheckedChange={(checked) => toggle(i, checked === true)}
                   disabled={disabled}
                   className={cn(
-                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-rule-strong bg-paper-2 text-paper transition-colors duration-150",
-                    "data-[state=checked]:border-pine data-[state=checked]:bg-pine disabled:opacity-100",
+                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-[1.5px] border-rule-strong bg-paper-2 text-cream transition-colors duration-150",
+                    "data-[state=checked]:border-pine data-[state=checked]:bg-pine-solid disabled:opacity-100",
                     isRight && "border-pine-mid",
-                    isChecked && status === "correct" && "border-good bg-good",
-                    isChecked && status === "wrong" && "border-bad bg-bad",
+                    isChecked && status === "correct" && "border-good bg-good-solid",
+                    isChecked && status === "wrong" && "border-bad bg-bad-solid",
                   )}
                 >
                   <CheckboxPrimitive.Indicator className="flex items-center justify-center">
@@ -217,7 +217,7 @@ export function AnswerInput({ exercise, value, onChange, disabled, status = "idl
                   <InlineMath text={option} />
                 </span>
                 {isRight ? (
-                  <span className="shrink-0 rounded-full bg-pine px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-paper">
+                  <span className="shrink-0 rounded-full bg-pine-solid px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-cream">
                     Attendue
                   </span>
                 ) : null}
