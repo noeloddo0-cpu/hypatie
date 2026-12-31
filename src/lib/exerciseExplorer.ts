@@ -57,41 +57,173 @@ export const EXPLORER_TOTAL =
   levels.reduce((sum, level) => sum + level.chapters.reduce((s, chapter) => s + chapter.exercises.length, 0), 0) +
   cahierCoverage.availableExercises;
 
+/** Noms des fonctions mathématiques : conservés tels quels dans le texte lisible. */
+const FUNCTION_NAMES = new Set([
+  "arccos",
+  "arcsin",
+  "arctan",
+  "arg",
+  "cos",
+  "cosh",
+  "cot",
+  "coth",
+  "csc",
+  "deg",
+  "det",
+  "dim",
+  "exp",
+  "gcd",
+  "inf",
+  "ker",
+  "lg",
+  "lim",
+  "liminf",
+  "limsup",
+  "ln",
+  "log",
+  "max",
+  "min",
+  "mod",
+  "bmod",
+  "pmod",
+  "Pr",
+  "sec",
+  "sin",
+  "sinh",
+  "sup",
+  "tan",
+  "tanh",
+]);
+
+/** Lettres grecques : symbole dans le texte lisible, nom conservé pour la recherche. */
+const GREEK_SYMBOLS: Record<string, string> = {
+  alpha: "α",
+  beta: "β",
+  gamma: "γ",
+  delta: "δ",
+  epsilon: "ε",
+  varepsilon: "ε",
+  zeta: "ζ",
+  eta: "η",
+  theta: "θ",
+  vartheta: "ϑ",
+  iota: "ι",
+  kappa: "κ",
+  lambda: "λ",
+  mu: "μ",
+  nu: "ν",
+  xi: "ξ",
+  omicron: "ο",
+  rho: "ρ",
+  sigma: "σ",
+  tau: "τ",
+  upsilon: "υ",
+  phi: "φ",
+  varphi: "φ",
+  chi: "χ",
+  psi: "ψ",
+  omega: "ω",
+  Gamma: "Γ",
+  Delta: "Δ",
+  Theta: "Θ",
+  Lambda: "Λ",
+  Xi: "Ξ",
+  Pi: "Π",
+  Sigma: "Σ",
+  Phi: "Φ",
+  Psi: "Ψ",
+  Omega: "Ω",
+};
+
 const SYMBOL_MAP: Record<string, string> = {
+  ...GREEK_SYMBOLS,
   le: "≤",
   leq: "≤",
+  leqslant: "≤",
   ge: "≥",
   geq: "≥",
+  geqslant: "≥",
+  ne: "≠",
   neq: "≠",
+  lt: "<",
+  gt: ">",
   times: "×",
   cdot: "·",
+  div: "÷",
   pi: "π",
   in: "∈",
+  ni: "∋",
   notin: "∉",
   infty: "∞",
   pm: "±",
+  mp: "∓",
   approx: "≈",
   equiv: "≡",
+  simeq: "≃",
+  sim: "∼",
+  propto: "∝",
+  congruent: "≅",
+  parallel: "∥",
+  perp: "⊥",
+  angle: "∠",
+  triangle: "△",
   Rightarrow: "⇒",
   Leftrightarrow: "⇔",
+  Leftarrow: "⇐",
+  iff: "⇔",
+  implies: "⇒",
+  to: "→",
+  longrightarrow: "→",
+  longleftarrow: "←",
+  leftarrow: "←",
+  leftrightarrow: "↔",
+  longleftrightarrow: "↔",
+  mapsto: "↦",
   ldots: "…",
   dots: "…",
   cdots: "⋯",
+  vdots: "⋮",
+  ddots: "⋱",
   cup: "∪",
   cap: "∩",
   subset: "⊂",
   subseteq: "⊆",
+  subsetneq: "⊊",
+  supset: "⊃",
+  supseteq: "⊇",
+  setminus: "∖",
   forall: "∀",
   exists: "∃",
   emptyset: "∅",
+  varnothing: "∅",
   lvert: "|",
   rvert: "|",
   mid: "|",
   langle: "⟨",
   rangle: "⟩",
+  partial: "∂",
+  nabla: "∇",
+  ell: "ℓ",
+  prime: "′",
+  circ: "∘",
+  ast: "∗",
+  star: "⋆",
+  oplus: "⊕",
+  otimes: "⊗",
+  neg: "¬",
+  lnot: "¬",
+  land: "∧",
+  wedge: "∧",
+  lor: "∨",
+  vee: "∨",
+  therefore: "∴",
+  because: "∵",
   quad: " ",
   qquad: " ",
 };
+
+/** Commandes dont le nom reste un mot cherchable (fonctions, lettres grecques). */
+const SEARCHABLE_COMMANDS = new Set([...FUNCTION_NAMES, ...Object.keys(GREEK_SYMBOLS)].map((c) => c.toLowerCase()));
 
 /**
  * Transforme un contenu balisé (LaTeX `$...$`, blocs `[code]`, gras `**`) en
@@ -120,13 +252,29 @@ export function plainText(input: string): string {
   text = text
     .replace(/\\sqrt\s*\{([^{}]*)\}/g, (_match, radicand: string) => `√(${radicand.trim()})`)
     .replace(/\\sqrt\s*([a-zA-Z0-9])/g, (_match, radicand: string) => `√${radicand}`);
-  const withoutCommands = text.replace(/\\([a-zA-Z]+)\*?/g, (_match, command: string) => SYMBOL_MAP[command] ?? " ");
+  // 30^{\circ} → 30°, \| → ‖, puis les fonctions gardent leur nom (cos, sin, ln, lim…).
+  text = text
+    .replace(/\^\s*\{\s*\\circ\s*\}/g, "°")
+    .replace(/\^\s*\\circ(?![a-zA-Z])/g, "°")
+    .replace(/\\\|/g, "‖");
+  const withoutCommands = text.replace(/\\([a-zA-Z]+)\*?/g, (_match, command: string) => {
+    const symbol = SYMBOL_MAP[command];
+    if (symbol !== undefined) return symbol;
+    if (command === "bmod" || command === "pmod" || command === "mod") return " mod ";
+    if (FUNCTION_NAMES.has(command)) return `${command} `;
+    return " ";
+  });
   return withoutCommands
     .replace(/\\[,;:!]/g, " ")
     .replace(/[\\{}&]/g, " ")
     .replace(/\*\*/g, "")
     .replace(/\s+/g, " ")
     .trim()
+    .replace(/\s+\^/g, "^")
+    .replace(/\s+_/g, "_")
+    .replace(/_\s+/g, "_")
+    .replace(/\s+'/g, "'")
+    .replace(/\b(arccos|arcsin|arctan|cosh|sinh|tanh|cos|sin|tan|cot|sec|csc|ln|log|exp|lim|max|min|det|gcd|arg)\s+\(/g, "$1(")
     .replace(/\(\s+/g, "(")
     .replace(/\s+\)/g, ")")
     .replace(/\s+([,.;:!?»])/g, "$1");
@@ -140,7 +288,10 @@ export function plainText(input: string): string {
 export function normalizeSearch(input: string): string {
   return input
     .replace(/\[\/?code\]|\[\[|\]\]/g, " ")
-    .replace(/\\[a-zA-Z]+\*?/g, " ")
+    .replace(/\\([a-zA-Z]+)\*?/g, (_match, command: string) => {
+      const lower = command.toLowerCase();
+      return SEARCHABLE_COMMANDS.has(lower) ? ` ${lower} ` : " ";
+    })
     .replace(/[^a-zA-Z0-9\u00C0-\u024F]+/g, " ")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
