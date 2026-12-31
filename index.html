@@ -6,11 +6,142 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
     <meta name="description" content="Hypatie — réviser toutes les maths du lycée : cours, exercices corrigés, DS chronométrés et suivi de progression." />
-    <title>Hypatie — Maths du lycée</title>
+    <title>Hypatie - Maths du lycée</title>
+    <style>
+      /* Écran d'ouverture statique : affiché dès le premier octet HTML, remplacé
+         par React dès que les données et le carnet local sont prêts. */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #f4eee0;
+        color: #1d2a24;
+      }
+      #boot {
+        box-sizing: border-box;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 24px;
+        font-family: "Manrope Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      #boot .boot-card {
+        width: 100%;
+        max-width: 440px;
+        padding: 32px 28px;
+        text-align: center;
+        background: #fbf8f1;
+        border: 1px solid #dcd2bc;
+        border-radius: 18px;
+        box-shadow: 0 1px 0 rgba(29, 42, 36, 0.04), 0 10px 28px -18px rgba(29, 42, 36, 0.35);
+      }
+      #boot .boot-brand {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      #boot .boot-mark {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: #143b2e;
+        color: #f4eee0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      #boot .boot-dot {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        background: #b4532a;
+        box-shadow: 0 0 0 2px #143b2e;
+      }
+      #boot .boot-word {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        line-height: 1;
+        text-align: left;
+      }
+      #boot .boot-name {
+        font-family: "Fraunces Variable", Georgia, "Times New Roman", serif;
+        font-size: 26px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: #1d2a24;
+      }
+      #boot .boot-sub {
+        margin-top: 4px;
+        font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+        font-size: 9.5px;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: #b4532a;
+      }
+      #boot .boot-status {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #3c4a42;
+      }
+      #boot .boot-spinner {
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        border: 2px solid #dce9de;
+        border-top-color: #1f5d47;
+        animation: boot-spin 0.8s linear infinite;
+      }
+      #boot .boot-hint {
+        margin: 8px 0 0;
+        font-size: 13px;
+        color: #68746b;
+      }
+      @keyframes boot-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .boot-spinner {
+          animation: none;
+        }
+      }
+    </style>
   </head>
 
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot" role="status" aria-live="polite">
+        <div class="boot-card">
+          <div class="boot-brand">
+            <span class="boot-mark" aria-hidden="true">Υ<span class="boot-dot"></span></span>
+            <span class="boot-word">
+              <span class="boot-name">Hypatie</span>
+              <span class="boot-sub">Maths du lycée</span>
+            </span>
+          </div>
+          <div class="boot-status"><span class="boot-spinner" aria-hidden="true"></span>Ouverture de ton carnet…</div>
+          <p class="boot-hint">Chargement de ta progression et de tes réglages locaux.</p>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

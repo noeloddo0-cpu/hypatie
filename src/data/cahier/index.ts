@@ -1,19 +1,18 @@
 import { cahierOutline } from "./outline";
-import { bankByChapter, solutionsByChapter } from "./registry";
+import { bankByChapter } from "../runtime/cahier-bank";
 import type { CahierChapter, CahierExercise, CahierPart, CahierSubpart } from "./types";
 
 /**
  * Vue applicative du cahier d'entraînement : le plan complet du cours
  * (chapitre → partie → sous-partie) et, pour chaque sous-partie déjà rédigée,
- * ses 20 exercices et leurs corrigés détaillés.
+ * ses 20 exercices. Les corrigés détaillés ne sont pas embarqués ici : ils
+ * sont chargés à la demande par chapitre (voir `solutions.ts`).
  */
 export const cahierChapters: CahierChapter[] = cahierOutline.map((chapter) => {
   const bank = bankByChapter[chapter.chapterId] ?? {};
-  const solutions = solutionsByChapter[chapter.chapterId] ?? {};
   const parts: CahierPart[] = chapter.parts.map((part) => {
     const subparts: CahierSubpart[] = part.subparts.map((sp) => {
       const inputs = bank[sp.id] ?? [];
-      const corriges = solutions[sp.id] ?? [];
       const exercises: CahierExercise[] = inputs.map((input, i) => ({
         ...input,
         id: `${sp.id}-e${i + 1}`,
@@ -22,7 +21,7 @@ export const cahierChapters: CahierChapter[] = cahierOutline.map((chapter) => {
         partId: part.id,
         subpartId: sp.id,
         n: i + 1,
-        solution: corriges[i] ?? "",
+        solution: "",
       }));
       return {
         id: sp.id,

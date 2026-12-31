@@ -50,6 +50,7 @@ import { Screen, ScreenHeader } from "../components/layout";
 import { Badge, Button, DifficultyMeter, EmptyState, ProgressBar, SectionHeading } from "../components/ui";
 import { AnswerInput, ExpectedAnswer, StoredAnswer } from "../components/AnswerInput";
 import { MathText } from "../components/MathText";
+import { SolutionText } from "../components/SolutionText";
 import { ConfirmDialog, type ConfirmDialogProps } from "../components/overlays";
 import { cn, formatNumberFr } from "../lib/utils";
 
@@ -1327,7 +1328,7 @@ function ExamResult({
                             <Eye size={14} className="text-pine" />
                             <span className="eyebrow text-pine">Corrigé détaillé</span>
                           </div>
-                          <MathText text={exercise.solution} compact />
+                          <SolutionText exercise={exercise} compact />
                           {exercise.skills && exercise.skills.length > 0 ? (
                             <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rule pt-3">
                               {exercise.skills.map((skill) => (

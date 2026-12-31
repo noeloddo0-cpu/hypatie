@@ -28,7 +28,8 @@ import {
 } from "../data/cahier";
 import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL } from "../data/types";
 import { Badge, Button, DifficultyMeter, EmptyState, PressCard, ProgressBar } from "./ui";
-import { InlineMath, MathText } from "./MathText";
+import { InlineMath } from "./MathText";
+import { SolutionText } from "./SolutionText";
 import { cn } from "../lib/utils";
 
 /** Titre de sous-partie sans LaTeX, pour les textes bruts (titre de fenêtre du runner). */
@@ -531,7 +532,7 @@ function SubpartDetail({
                   </AccordionPrimitive.Header>
                   <AccordionPrimitive.Content>
                     <div className="px-1 pb-5 sm:pl-10 sm:pr-3">
-                      <MathText text={ex.solution} compact />
+                      <SolutionText exercise={ex} compact />
                     </div>
                   </AccordionPrimitive.Content>
                 </AccordionPrimitive.Item>

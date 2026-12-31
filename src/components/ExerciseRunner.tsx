@@ -19,6 +19,7 @@ import { gradeAnswer } from "../lib/api";
 import type { GradeResult } from "../lib/grade";
 import { AnswerInput, ExpectedAnswer, isAnswerEmpty, type AnswerStatus } from "./AnswerInput";
 import { MathText } from "./MathText";
+import { SolutionText } from "./SolutionText";
 import { Modal } from "./overlays";
 import { Badge, Button, DifficultyMeter, ProgressBar } from "./ui";
 import { cn } from "../lib/utils";
@@ -360,7 +361,7 @@ function RunnerSession({
                     <Eye size={14} className="text-pine" />
                     <span className="eyebrow text-pine">Corrigé détaillé</span>
                   </div>
-                  <MathText text={current.solution} compact />
+                  <SolutionText exercise={current} compact />
                   {current.skills && current.skills.length > 0 ? (
                     <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rule pt-3">
                       {current.skills.map((skill) => (
