@@ -1,4 +1,4 @@
-import type { Exam, ExamQuestion, Exercise } from "../data/types";
+import type { AnswerSpec, Exam, ExamPart, ExamQuestion, ExamSubQuestion, Exercise, ExerciseType } from "../data/types";
 import { exerciseMap, totalPoints } from "../data";
 import { newId, type ExamSession } from "./api";
 
@@ -15,6 +15,25 @@ export interface ExamAnswerSheet {
 export interface ResolvedQuestion {
   question: ExamQuestion;
   exercise: Exercise;
+  /** Sujet embarqué : exercice (partie) auquel appartient la question. */
+  part?: ExamPart;
+  partIndex?: number;
+  partCount?: number;
+  /** Libellé de la question dans son exercice (ex. "2. b)"). */
+  label?: string;
+  /** Rang de la question dans son exercice (0-based) et nombre de questions. */
+  indexInPart?: number;
+  questionsInPart?: number;
+}
+
+/** Exercice résolu d'un sujet embarqué : énoncé commun et questions gradables. */
+export interface ResolvedPart {
+  part: ExamPart;
+  index: number;
+  items: ResolvedQuestion[];
+  points: number;
+  /** Rang de la première question dans la liste plate `resolveQuestions`. */
+  firstQuestionIndex: number;
 }
 
 /** Lit la copie JSON d'une session d'examen sans jamais lever d'erreur. */
@@ -45,8 +64,81 @@ export function parseAnswerSheet(raw: string | null | undefined): ExamAnswerShee
   }
 }
 
-/** Exercices d'un examen, dans l'ordre, en ignorant les références orphelines. */
+export function hasPaper(exam: Exam): boolean {
+  return Array.isArray(exam.paper) && exam.paper.length > 0;
+}
+
+/** Type de réponse déduit de la spécification de correction. */
+export function answerType(answer: AnswerSpec): ExerciseType {
+  return answer.type;
+}
+
+function paperExerciseId(examId: string, partId: string, questionId: string): string {
+  return `${examId}#${partId}.${questionId}`;
+}
+
+function paperExercise(exam: Exam, part: ExamPart, sub: ExamSubQuestion): Exercise {
+  const type = sub.type ?? answerType(sub.answer);
+  const shortLabel = sub.label.trim().replace(/[.)]+$/, "");
+  return {
+    id: paperExerciseId(exam.id, part.id, sub.id),
+    chapterId: exam.chapterId ?? "",
+    levelId: exam.levelId,
+    title: `${part.title} · ${shortLabel}`,
+    prompt: sub.prompt,
+    type,
+    options: sub.options,
+    answer: sub.answer,
+    solution: sub.solution,
+    difficulty: 4,
+    skills: sub.skills,
+    source: "Sujet original — type LLG / Henry-IV",
+  };
+}
+
+/**
+ * Exercices d'un sujet embarqué, regroupés avec leurs questions gradables.
+ * Renvoie un tableau vide pour les examens classiques (références d'exercices).
+ */
+export function resolveParts(exam: Exam): ResolvedPart[] {
+  if (!hasPaper(exam)) return [];
+  const out: ResolvedPart[] = [];
+  let firstQuestionIndex = 0;
+  exam.paper!.forEach((part, index) => {
+    const items: ResolvedQuestion[] = part.questions.map((sub, subIndex) => {
+      const exercise = paperExercise(exam, part, sub);
+      return {
+        question: { exerciseId: exercise.id, points: sub.points },
+        exercise,
+        part,
+        partIndex: index,
+        partCount: exam.paper!.length,
+        label: sub.label,
+        indexInPart: subIndex,
+        questionsInPart: part.questions.length,
+      };
+    });
+    out.push({
+      part,
+      index,
+      items,
+      points: items.reduce((sum, item) => sum + item.question.points, 0),
+      firstQuestionIndex,
+    });
+    firstQuestionIndex += items.length;
+  });
+  return out;
+}
+
+/**
+ * Questions gradables d'un examen, dans l'ordre :
+ * - sujet embarqué : une entrée par question (identifiant `${exam.id}#${part}.${question}`) ;
+ * - examen classique : une entrée par exercice du parcours (références orphelines ignorées).
+ */
 export function resolveQuestions(exam: Exam): ResolvedQuestion[] {
+  if (hasPaper(exam)) {
+    return resolveParts(exam).flatMap((resolved) => resolved.items);
+  }
   const out: ResolvedQuestion[] = [];
   for (const question of exam.questions) {
     const exercise = exerciseMap[question.exerciseId];
@@ -55,7 +147,16 @@ export function resolveQuestions(exam: Exam): ResolvedQuestion[] {
   return out;
 }
 
-/** Nouvelle copie vierge : le chronomètre démarre à l'instant de création. */
+/** Libellé de la page en cours dans une copie : exercice (sujet) ou question (DS). */
+export function examProgressLabel(exam: Exam, currentIndex: number): string {
+  if (hasPaper(exam)) {
+    const total = exam.paper!.length;
+    return `Exercice ${Math.min(currentIndex + 1, total)} sur ${total}`;
+  }
+  const total = exam.questions.length;
+  return `Question ${Math.min(currentIndex + 1, total)} sur ${total}`;
+}
+
 export function createExamSession(exam: Exam): ExamSession {
   return {
     id: newId(),

@@ -31,18 +31,20 @@ import {
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { useApp } from "../state/AppContext";
-import { examMap, legacyExams, levelMap, totalPoints } from "../data";
-import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL, EXAM_KIND_LABEL, type Exam } from "../data/types";
+import { examMap, exerciseMap, legacyExams, levelMap, totalPoints } from "../data";
+import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL, EXAM_KIND_LABEL, type Exam, type ExamQuestion, type Exercise } from "../data/types";
 import { gradeAnswer, type ExamSession } from "../lib/api";
 import {
   createExamSession,
   examElapsedSec,
   examMention,
   parseAnswerSheet,
+  resolveParts,
   resolveQuestions,
   scoreTo20,
   type ExamAnswerSheet,
   type ExamResultEntry,
+  type ResolvedPart,
   type ResolvedQuestion,
 } from "../lib/exam";
 import { examSessionsFor, formatClock, formatMinutes, formatShortDate, inProgressSessions } from "../lib/stats";
@@ -89,6 +91,9 @@ function ExamRunner({ exam }: { exam: Exam }) {
   const level = levelMap[exam.levelId];
 
   const resolved = useMemo(() => resolveQuestions(exam), [exam]);
+  const parts = useMemo(() => resolveParts(exam), [exam]);
+  /** Nombre de pages de la copie : exercices du sujet embarqué, ou questions d'un DS. */
+  const pageCount = parts.length > 0 ? parts.length : resolved.length;
   const maxScore = useMemo(() => totalPoints(exam), [exam]);
   const finished = useMemo(() => examSessionsFor(sessions, exam.id), [sessions, exam.id]);
   // Une copie en cours reste rattachée à son épreuve exacte : une copie
@@ -151,11 +156,14 @@ function ExamRunner({ exam }: { exam: Exam }) {
         setActiveSession(null);
         setSelectedId(finishedSession.id);
 
-        // La copie alimente aussi la progression et les révisions espacées.
+        // Pour un DS classique, chaque exercice réussi alimente aussi la progression et les révisions.
+        // Les questions d'un sujet embarqué (ids virtuels `${exam}#${part}.${question}`) n'existent
+        // pas dans le parcours : leur bilan vit dans la copie d'examen, sans fausser les statistiques.
         const elapsed = examElapsedSec(exam, finishedSession);
         const perQuestion = resolved.length > 0 ? Math.max(1, Math.round(elapsed / resolved.length)) : 0;
         await Promise.allSettled(
           resolved.map(({ question, exercise }) => {
+            if (!exerciseMap[exercise.id]) return Promise.resolve();
             const raw = (answers[exercise.id] ?? "").trim();
             if (!raw) return Promise.resolve();
             const result = results[exercise.id];
@@ -287,11 +295,11 @@ function ExamRunner({ exam }: { exam: Exam }) {
     (index: number) => {
       setActiveSession((prev) => {
         if (!prev || prev.status !== "in_progress") return prev;
-        const bounded = Math.max(0, Math.min(resolved.length - 1, index));
+        const bounded = Math.max(0, Math.min(pageCount - 1, index));
         return prev.currentIndex === bounded ? prev : { ...prev, currentIndex: bounded };
       });
     },
-    [resolved.length],
+    [pageCount],
   );
 
   const runConfirm = useCallback(async () => {
@@ -336,7 +344,7 @@ function ExamRunner({ exam }: { exam: Exam }) {
       title: "Rendre ta copie maintenant ?",
       description:
         missing > 0
-          ? `${missing} question${missing > 1 ? "s" : ""} sans réponse ne rapportera${missing > 1 ? "ont" : ""} aucun point. Tu ne pourras plus modifier tes réponses ensuite.`
+          ? `${missing} question${missing > 1 ? "s" : ""} sans réponse ne rapporter${missing > 1 ? "ont" : "a"} aucun point. Tu ne pourras plus modifier tes réponses ensuite.`
           : "Toutes les questions ont une réponse. Tu ne pourras plus modifier ta copie ensuite.",
       onConfirm: runConfirm,
       busy: busyConfirm,
@@ -365,7 +373,9 @@ function ExamRunner({ exam }: { exam: Exam }) {
       confirmLabel: "Supprimer la copie",
       title: "Supprimer cette copie ?",
       description:
-        "Le score et la correction de cette tentative disparaîtront de l'historique de l'épreuve. Les exercices déjà travaillés restent dans ta progression.",
+        parts.length > 0
+          ? "Le score et la correction de cette tentative disparaîtront de l'historique de l'épreuve."
+          : "Le score et la correction de cette tentative disparaîtront de l'historique de l'épreuve. Les exercices déjà travaillés restent dans ta progression.",
       onConfirm: runConfirm,
       busy: busyConfirm,
     };
@@ -392,6 +402,7 @@ function ExamRunner({ exam }: { exam: Exam }) {
               levelName={level?.name ?? ""}
               levelAccent={level?.accent ?? "#1f5d47"}
               resolved={resolved}
+              parts={parts}
               session={activeSession}
               answers={activeSheet.answers}
               finishing={finishing}
@@ -412,6 +423,7 @@ function ExamRunner({ exam }: { exam: Exam }) {
               exam={exam}
               levelName={level?.name ?? ""}
               resolved={resolved}
+              parts={parts}
               session={viewed}
               history={finished}
               inProgress={inProgress}
@@ -432,6 +444,7 @@ function ExamRunner({ exam }: { exam: Exam }) {
               exam={exam}
               levelName={level?.name ?? ""}
               resolved={resolved}
+              parts={parts}
               maxScore={maxScore}
               inProgress={inProgress}
               history={finished}
@@ -470,6 +483,7 @@ function ExamBriefing({
   exam,
   levelName,
   resolved,
+  parts,
   maxScore,
   inProgress,
   history,
@@ -483,6 +497,7 @@ function ExamBriefing({
   exam: Exam;
   levelName: string;
   resolved: ResolvedQuestion[];
+  parts: ResolvedPart[];
   maxScore: number;
   inProgress: ExamSession | null;
   history: ExamSession[];
@@ -496,7 +511,9 @@ function ExamBriefing({
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
   const best = history.reduce((m, s) => Math.max(m, scoreTo20(s.score, s.maxScore)), 0);
-  const noCalculator = exam.kind === "anticipe";
+  const noCalculator = exam.calculator ? exam.calculator === "none" : exam.kind === "anticipe";
+  const paperMode = parts.length > 0;
+  const unitCount = paperMode ? parts.length : resolved.length;
 
   const enter = (i: number) =>
     reduce
@@ -549,8 +566,9 @@ function ExamBriefing({
                   {exam.title}
                 </h2>
                 <p className="mt-3 max-w-[520px] text-[14.5px] leading-relaxed text-paper/70">
-                  {exam.durationMin} minutes, {maxScore} points, {resolved.length} exercice{resolved.length > 1 ? "s" : ""}.
-                  Le chronomètre démarre quand tu lances l'épreuve ; la copie est enregistrée automatiquement à chaque réponse.
+                  {exam.durationMin} minutes, {maxScore} points, {unitCount} exercice{unitCount > 1 ? "s" : ""}
+                  {paperMode ? ` et ${resolved.length} questions notées séparément` : ""}. Le chronomètre démarre quand tu lances
+                  l'épreuve ; la copie est enregistrée automatiquement à chaque réponse.
                 </p>
               </>
             )}
@@ -562,8 +580,13 @@ function ExamBriefing({
                 <Trophy size={12} /> {maxScore} points
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
-                <ListChecks size={12} /> {resolved.length} exercices
+                <ListChecks size={12} /> {unitCount} exercices
               </span>
+              {paperMode ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
+                  <PenLine size={12} /> {resolved.length} questions
+                </span>
+              ) : null}
               <span className="inline-flex items-center gap-1.5 rounded-full border border-paper/15 bg-paper/[0.07] px-2.5 py-1 text-[11.5px] font-semibold text-paper/85">
                 {noCalculator ? (
                   <>
@@ -649,8 +672,9 @@ function ExamBriefing({
             <div className="mt-4 flex items-start gap-2 rounded-xl border border-dashed border-paper/15 px-3 py-2.5 text-[12.5px] leading-snug text-paper/65">
               <Info size={14} className="mt-0.5 shrink-0 text-[#e9c46a]" />
               <span>
-                Une fois la copie rendue, chaque question est corrigée et expliquée. Les exercices répondus alimentent aussi
-                ta progression et tes révisions.
+                {paperMode
+                  ? "Une fois la copie rendue, chaque question est corrigée et expliquée. Ton score, le corrigé détaillé et l'historique de l'épreuve restent disponibles ici."
+                  : "Une fois la copie rendue, chaque question est corrigée et expliquée. Les exercices faits pendant l'épreuve alimentent aussi ta progression et tes révisions."}
               </span>
             </div>
           </div>
@@ -665,6 +689,31 @@ function ExamBriefing({
             <EmptyState icon={<FileCheck2 size={22} />} title="Épreuve sans exercice">
               Cette épreuve ne contient aucun exercice pour le moment.
             </EmptyState>
+          ) : paperMode ? (
+            <ol className="note-card divide-y divide-rule overflow-hidden">
+              {parts.map(({ part, items, points }, i) => (
+                <li key={part.id} className="flex items-center gap-3.5 px-4 py-3.5 sm:px-5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-paper-3 font-mono text-[12.5px] font-bold text-ink-2">
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display text-[16.5px] font-semibold leading-snug text-ink">{part.title}</p>
+                    <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-muted">
+                      <span>
+                        {items.length} question{items.length > 1 ? "s" : ""}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <DifficultyMeter level={4} />
+                        Niveau grands lycées
+                      </span>
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-full border border-rule bg-paper px-2.5 py-1 font-mono text-[11.5px] font-semibold text-ink-2">
+                    {points} pts
+                  </span>
+                </li>
+              ))}
+            </ol>
           ) : (
             <ol className="note-card divide-y divide-rule overflow-hidden">
               {resolved.map(({ question, exercise }, i) => (
@@ -704,6 +753,16 @@ function ExamBriefing({
                     que la copie est ouverte et s'arrête quand tu la mets de côté.
                   </span>
                 </li>
+                {paperMode ? (
+                  <li className="flex items-start gap-2.5">
+                    <FileCheck2 size={16} className="mt-0.5 shrink-0 text-terra" />
+                    <span>
+                      <strong className="font-semibold text-ink">Un vrai sujet à rédiger.</strong> Dans chaque exercice, les
+                      questions sont enchaînées et notées indépendamment : rédige tes démonstrations sur feuille, puis saisis la
+                      réponse finale de chaque question.
+                    </span>
+                  </li>
+                ) : null}
                 <li className="flex items-start gap-2.5">
                   <PenLine size={16} className="mt-0.5 shrink-0 text-terra" />
                   <span>
@@ -817,6 +876,7 @@ function ExamPaper({
   levelName,
   levelAccent,
   resolved,
+  parts,
   session,
   answers,
   finishing,
@@ -829,6 +889,7 @@ function ExamPaper({
   levelName: string;
   levelAccent: string;
   resolved: ResolvedQuestion[];
+  parts: ResolvedPart[];
   session: ExamSession;
   answers: Record<string, string>;
   finishing: boolean;
@@ -839,9 +900,12 @@ function ExamPaper({
 }) {
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
+  const paperMode = parts.length > 0;
   const total = resolved.length;
-  const currentIndex = Math.max(0, Math.min(session.currentIndex, Math.max(0, total - 1)));
-  const current = resolved[currentIndex];
+  const pageCount = paperMode ? parts.length : total;
+  const currentIndex = Math.max(0, Math.min(session.currentIndex, Math.max(0, pageCount - 1)));
+  const current = paperMode ? undefined : resolved[currentIndex];
+  const currentPart = paperMode ? parts[currentIndex] : undefined;
   const answeredCount = resolved.filter(({ exercise }) => (answers[exercise.id] ?? "").trim() !== "").length;
   const totalSec = exam.durationMin * 60;
   const elapsed = Math.max(0, totalSec - session.remainingSec);
@@ -919,9 +983,96 @@ function ExamPaper({
       </div>
 
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_268px]">
-        {/* Question courante */}
+        {/* Question ou exercice courant */}
         <div>
-          {current ? (
+          {paperMode && currentPart ? (
+            <motion.div key={`part-${currentIndex}`} {...enter}>
+              <article className="note-card note-margin px-6 py-6 pl-9 sm:px-8 sm:py-7 sm:pl-11">
+                <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+                  <span className="eyebrow text-terra">
+                    Exercice {currentIndex + 1} sur {parts.length}
+                  </span>
+                  <span className="h-1 w-1 rounded-full bg-rule-strong" aria-hidden="true" />
+                  <Badge tone="ochre">
+                    {currentPart.points} pt{currentPart.points > 1 ? "s" : ""}
+                  </Badge>
+                  <Badge tone="neutral">
+                    {currentPart.items.length} question{currentPart.items.length > 1 ? "s" : ""}
+                  </Badge>
+                  <Badge tone="plum">Sujet original — type LLG / Henry-IV</Badge>
+                </div>
+
+                <h1 className="mb-4 font-display text-[25px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+                  {currentPart.part.title}
+                </h1>
+                <MathText text={currentPart.part.statement} />
+
+                <div className="mt-7 flex flex-col gap-5 border-t border-dashed border-rule pt-6">
+                  {currentPart.items.map((item) => {
+                    const exercise = item.exercise;
+                    const pts = item.question.points;
+                    return (
+                      <section
+                        key={exercise.id}
+                        aria-label={`Question ${item.label}`}
+                        className="rounded-2xl border border-rule bg-white/55 px-4 py-4 sm:px-5"
+                      >
+                        <div className="mb-2.5 flex items-center justify-between gap-3">
+                          <h2 className="font-display text-[18px] font-semibold leading-none text-ink">
+                            Question <span className="ml-0.5 font-mono text-[13px] font-bold text-terra">{item.label}</span>
+                          </h2>
+                          <span className="shrink-0 rounded-full border border-rule bg-paper px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink-2">
+                            {pts} pt{pts > 1 ? "s" : ""}
+                          </span>
+                        </div>
+                        <MathText text={exercise.prompt} compact />
+                        <div className="mt-4">
+                          <AnswerInput
+                            key={exercise.id}
+                            exercise={exercise}
+                            value={answers[exercise.id] ?? ""}
+                            onChange={(value) => onAnswer(exercise.id, value)}
+                            disabled={finishing}
+                            autoFocus={false}
+                          />
+                        </div>
+                      </section>
+                    );
+                  })}
+                </div>
+
+                <p className="mt-5 text-right text-[12px] font-medium text-muted">
+                  {finishing ? "Copie en cours de correction…" : "Réponses enregistrées automatiquement"}
+                </p>
+              </article>
+
+              {/* Navigation entre exercices */}
+              <div className="mt-4 flex items-center justify-between gap-3">
+                <Button
+                  variant="secondary"
+                  onClick={() => onNavigate(currentIndex - 1)}
+                  disabled={currentIndex === 0 || finishing}
+                >
+                  <ChevronLeft size={16} />
+                  Précédent
+                </Button>
+                <span className="font-mono text-[11.5px] font-semibold text-muted">
+                  {currentIndex + 1} / {pageCount}
+                </span>
+                {currentIndex + 1 < pageCount ? (
+                  <Button variant="primary" onClick={() => onNavigate(currentIndex + 1)} disabled={finishing}>
+                    Suivant
+                    <ChevronRight size={16} />
+                  </Button>
+                ) : (
+                  <Button variant="terra" onClick={onRequestSubmit} disabled={finishing}>
+                    {finishing ? "Correction…" : "Rendre la copie"}
+                    <Send size={15} />
+                  </Button>
+                )}
+              </div>
+            </motion.div>
+          ) : current ? (
             <motion.div key={currentIndex} {...enter}>
               <article className="note-card note-margin px-6 py-6 pl-9 sm:px-8 sm:py-7 sm:pl-11">
                 <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -974,9 +1125,9 @@ function ExamPaper({
                   Précédent
                 </Button>
                 <span className="font-mono text-[11.5px] font-semibold text-muted">
-                  {currentIndex + 1} / {total}
+                  {currentIndex + 1} / {pageCount}
                 </span>
-                {currentIndex + 1 < total ? (
+                {currentIndex + 1 < pageCount ? (
                   <Button variant="primary" onClick={() => onNavigate(currentIndex + 1)} disabled={finishing}>
                     Suivant
                     <ChevronRight size={16} />
@@ -996,50 +1147,93 @@ function ExamPaper({
           )}
         </div>
 
-        {/* Navigateur de questions */}
+        {/* Navigateur d'exercices (sujet) ou de questions (DS) */}
         <aside className="note-card p-4 lg:sticky lg:top-[108px]">
           <div className="mb-3 flex items-center justify-between">
-            <span className="eyebrow text-pine">Questions</span>
+            <span className="eyebrow text-pine">{paperMode ? "Exercices" : "Questions"}</span>
             <span className="font-mono text-[11px] font-semibold text-muted">
-              {answeredCount}/{total} répondues
+              {answeredCount}/{total} répondue{total > 1 ? "s" : ""}
             </span>
           </div>
           <ProgressBar value={answeredCount} max={Math.max(1, total)} label="Questions répondues" className="mb-4" />
-          <ol className="grid grid-cols-6 gap-1.5 sm:grid-cols-8 lg:grid-cols-5">
-            {resolved.map(({ exercise }, i) => {
-              const answered = (answers[exercise.id] ?? "").trim() !== "";
-              const active = i === currentIndex;
-              return (
-                <li key={exercise.id}>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(i)}
-                    aria-current={active ? "step" : undefined}
-                    aria-label={`Question ${i + 1}${answered ? " (répondue)" : " (sans réponse)"}`}
-                    title={exercise.title}
-                    className={cn(
-                      "tap flex h-9 w-full items-center justify-center rounded-[10px] border font-mono text-[12.5px] font-bold outline-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-terra",
-                      active
-                        ? "border-pine-deep bg-pine text-paper shadow-[0_2px_0_var(--color-pine-deep)]"
-                        : answered
-                          ? "border-pine/25 bg-pine-soft text-pine-deep hover:border-pine/50"
-                          : "border-rule bg-paper-2 text-muted hover:border-rule-strong hover:text-ink-2",
-                    )}
-                  >
-                    {i + 1}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
+          {paperMode ? (
+            <ol className="flex flex-col gap-1.5">
+              {parts.map(({ part, items }, i) => {
+                const done = items.filter(({ exercise }) => (answers[exercise.id] ?? "").trim() !== "").length;
+                const answered = done === items.length;
+                const active = i === currentIndex;
+                return (
+                  <li key={part.id}>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(i)}
+                      aria-current={active ? "step" : undefined}
+                      aria-label={`Exercice ${i + 1} : ${part.title} (${done}/${items.length} questions répondues)`}
+                      className={cn(
+                        "tap flex w-full items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left outline-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-terra",
+                        active
+                          ? "border-pine-deep bg-pine text-paper shadow-[0_2px_0_var(--color-pine-deep)]"
+                          : answered
+                            ? "border-pine/25 bg-pine-soft text-pine-deep hover:border-pine/50"
+                            : "border-rule bg-paper-2 text-ink-2 hover:border-rule-strong",
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-[12px] font-bold",
+                          active ? "bg-paper/15 text-paper" : "bg-paper/70 text-ink-2",
+                        )}
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[12.5px] font-semibold leading-tight">{part.title}</span>
+                        <span className={cn("block text-[11px] leading-tight", active ? "text-paper/70" : "text-muted")}>
+                          {done}/{items.length} question{items.length > 1 ? "s" : ""}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <ol className="grid grid-cols-6 gap-1.5 sm:grid-cols-8 lg:grid-cols-5">
+              {resolved.map(({ exercise }, i) => {
+                const answered = (answers[exercise.id] ?? "").trim() !== "";
+                const active = i === currentIndex;
+                return (
+                  <li key={exercise.id}>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate(i)}
+                      aria-current={active ? "step" : undefined}
+                      aria-label={`Question ${i + 1}${answered ? " (répondue)" : " (sans réponse)"}`}
+                      title={exercise.title}
+                      className={cn(
+                        "tap flex h-9 w-full items-center justify-center rounded-[10px] border font-mono text-[12.5px] font-bold outline-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-terra",
+                        active
+                          ? "border-pine-deep bg-pine text-paper shadow-[0_2px_0_var(--color-pine-deep)]"
+                          : answered
+                            ? "border-pine/25 bg-pine-soft text-pine-deep hover:border-pine/50"
+                            : "border-rule bg-paper-2 text-muted hover:border-rule-strong hover:text-ink-2",
+                      )}
+                    >
+                      {i + 1}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
           <div className="mt-4 flex flex-col gap-2 border-t border-rule pt-3.5 text-[12px] text-muted">
             <span className="inline-flex items-center gap-2">
               <span className="inline-block h-3 w-3 rounded-[4px] border border-pine/25 bg-pine-soft" aria-hidden="true" />
-              Répondue
+              {paperMode ? "Exercice entièrement répondu" : "Répondue"}
             </span>
             <span className="inline-flex items-center gap-2">
               <span className="inline-block h-3 w-3 rounded-[4px] border border-rule bg-paper-2" aria-hidden="true" />
-              Sans réponse
+              {paperMode ? "Encore des questions sans réponse" : "Sans réponse"}
             </span>
           </div>
           <div className="mt-4 rounded-xl border border-dashed border-ochre/35 bg-ochre-soft/60 px-3 py-2.5 text-[12px] leading-snug text-[#7d5811]">
@@ -1065,6 +1259,7 @@ function ExamResult({
   exam,
   levelName,
   resolved,
+  parts,
   session,
   history,
   inProgress,
@@ -1076,6 +1271,7 @@ function ExamResult({
   exam: Exam;
   levelName: string;
   resolved: ResolvedQuestion[];
+  parts: ResolvedPart[];
   session: ExamSession;
   history: ExamSession[];
   inProgress: ExamSession | null;
@@ -1094,18 +1290,24 @@ function ExamResult({
     const legacy = legacyExams[session.examId];
     return legacy ? resolveQuestions(legacy) : resolved;
   }, [exam.id, resolved, session.examId]);
+  // Sujet embarqué : correction regroupée par exercice (énoncé commun + questions).
+  const paperParts = useMemo(
+    () => (session.examId === exam.id ? parts.filter((part) => part.items.length > 0) : []),
+    [exam.id, parts, session.examId],
+  );
 
   const note = scoreTo20(session.score, session.maxScore);
   const percent = session.maxScore > 0 ? (session.score / session.maxScore) * 100 : 0;
   const mention = examMention(percent);
 
-  const rows = rowResolved.map(({ question, exercise }, i) => {
+  const rows: CorrectionRow[] = rowResolved.map(({ question, exercise, label }, i) => {
     const answer = sheet.answers[exercise.id] ?? "";
     const answered = answer.trim() !== "";
     const result = sheet.results[exercise.id];
     const correct = answered && result?.correct === true;
-    return { question, exercise, index: i, answer, answered, correct, message: result?.message };
+    return { question, exercise, index: i, answer, answered, correct, message: result?.message, label };
   });
+  const rowById = new Map(rows.map((row) => [row.exercise.id, row]));
   const correctCount = rows.filter((r) => r.correct).length;
   const answeredCount = rows.filter((r) => r.answered).length;
   const wrongIds = rows.filter((r) => !r.correct).map((r) => r.exercise.id);
@@ -1230,6 +1432,43 @@ function ExamResult({
 
           {rows.length === 0 ? (
             <EmptyState icon={<FileCheck2 size={22} />} title="Aucune question à corriger" />
+          ) : paperParts.length > 0 ? (
+            <div className="flex flex-col gap-4">
+              {paperParts.map((resolvedPart) => {
+                const partRows = resolvedPart.items
+                  .map((item) => rowById.get(item.exercise.id))
+                  .filter((row): row is CorrectionRow => Boolean(row));
+                const partWrong = partRows.filter((r) => !r.correct).map((r) => r.exercise.id);
+                const partCorrect = partRows.filter((r) => r.correct).length;
+                const partObtained = partRows.reduce((sum, r) => sum + (r.correct ? r.question.points : 0), 0);
+                return (
+                  <section key={resolvedPart.part.id} className="note-card overflow-hidden">
+                    <div className="border-b border-rule bg-paper-2/50 px-4 py-4 sm:px-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="eyebrow text-terra">
+                          Exercice {resolvedPart.index + 1} · {formatNumberFr(partObtained, 2)} / {resolvedPart.points} pts
+                        </span>
+                        <Badge tone={partCorrect === partRows.length ? "good" : partCorrect === 0 ? "bad" : "ochre"}>
+                          {partCorrect} / {partRows.length} question{partRows.length > 1 ? "s" : ""} juste{partRows.length > 1 ? "s" : ""}
+                        </Badge>
+                      </div>
+                      <h3 className="mt-1.5 font-display text-[20px] font-semibold leading-snug tracking-[-0.01em] text-ink">
+                        {resolvedPart.part.title}
+                      </h3>
+                      <div className="mt-3 rounded-2xl border border-rule bg-white/60 px-4 py-3.5">
+                        <div className="eyebrow mb-2 text-[10px] text-muted">Énoncé</div>
+                        <MathText text={resolvedPart.part.statement} compact />
+                      </div>
+                    </div>
+                    <AccordionPrimitive.Root type="multiple" defaultValue={partWrong} className="divide-y divide-rule px-4 sm:px-5">
+                      {partRows.map((row) => (
+                        <CorrectionItem key={row.exercise.id} row={row} paper />
+                      ))}
+                    </AccordionPrimitive.Root>
+                  </section>
+                );
+              })}
+            </div>
           ) : (
             <AccordionPrimitive.Root
               key={session.id}
@@ -1237,116 +1476,9 @@ function ExamResult({
               defaultValue={wrongIds}
               className="note-card divide-y divide-rule overflow-hidden px-4 sm:px-5"
             >
-              {rows.map((row) => {
-                const { question, exercise, index, answer, correct, message } = row;
-                const obtained = correct ? question.points : 0;
-                return (
-                  <AccordionPrimitive.Item key={exercise.id} value={exercise.id} className="border-rule">
-                    <AccordionPrimitive.Header className="flex">
-                      <AccordionPrimitive.Trigger className="group flex w-full items-center gap-3.5 rounded-lg py-4 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra">
-                        <span
-                          className={cn(
-                            "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-[12.5px] font-bold",
-                            correct ? "bg-good-soft text-good" : "bg-bad-soft text-bad",
-                          )}
-                        >
-                          {correct ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block font-display text-[17.5px] font-semibold leading-snug text-ink">
-                            <span className="mr-1.5 font-mono text-[12px] font-bold text-muted">{index + 1}.</span>
-                            {exercise.title}
-                          </span>
-                          <span className="mt-0.5 block text-[12.5px] text-muted">
-                            {EXERCISE_TYPE_LABEL[exercise.type]}
-                            {row.answered ? "" : " · sans réponse"}
-                          </span>
-                        </span>
-                        <span
-                          className={cn(
-                            "shrink-0 rounded-full border px-2.5 py-1 font-mono text-[11.5px] font-semibold",
-                            correct ? "border-good/20 bg-good-soft text-good" : "border-rule bg-paper-3 text-ink-2",
-                          )}
-                        >
-                          {formatNumberFr(obtained, 2)} / {question.points} pt{question.points > 1 ? "s" : ""}
-                        </span>
-                        <ChevronDown
-                          size={17}
-                          className="shrink-0 text-muted transition-transform duration-200 group-data-[state=open]:rotate-180"
-                        />
-                      </AccordionPrimitive.Trigger>
-                    </AccordionPrimitive.Header>
-                    <AccordionPrimitive.Content>
-                      <div className="pb-5 pl-0 sm:pl-[50px]">
-                        <div className="rounded-2xl border border-rule bg-white/60 px-4 py-3.5">
-                          <div className="eyebrow mb-2 text-[10px] text-muted">Énoncé</div>
-                          <MathText text={exercise.prompt} compact />
-                        </div>
-
-                        <div
-                          className={cn(
-                            "mt-3 flex items-start gap-2.5 rounded-2xl border px-4 py-3",
-                            correct ? "border-good/25 bg-good-soft/70" : "border-bad/25 bg-bad-soft/70",
-                          )}
-                          role="status"
-                        >
-                          {correct ? (
-                            <CircleCheck size={18} className="mt-0.5 shrink-0 text-good" />
-                          ) : (
-                            <CircleX size={18} className="mt-0.5 shrink-0 text-bad" />
-                          )}
-                          <div className="min-w-0 flex-1">
-                            <p className={cn("text-[13.5px] font-semibold leading-snug", correct ? "text-[#1b5138]" : "text-[#8c2c22]")}>
-                              {correct ? "Bonne réponse" : row.answered ? "Réponse incorrecte" : "Question sans réponse"}
-                            </p>
-                            {message ? (
-                              <p className={cn("mt-0.5 text-[13px] leading-snug", correct ? "text-[#2a5e45]" : "text-[#8c2c22]")}>
-                                {message}
-                              </p>
-                            ) : null}
-                            <div className="mt-2.5 flex flex-col gap-2 text-[13.5px] text-ink sm:flex-row sm:gap-6">
-                              <div className="min-w-0 flex-1">
-                                <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
-                                  Ta réponse
-                                </div>
-                                <StoredAnswer exercise={exercise} value={answer} />
-                              </div>
-                              {!correct ? (
-                                <div className="min-w-0 flex-1">
-                                  <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
-                                    Réponse attendue
-                                  </div>
-                                  <ExpectedAnswer exercise={exercise} />
-                                </div>
-                              ) : null}
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="mt-3 rounded-2xl border border-rule bg-paper/80 px-4 py-4">
-                          <div className="mb-2 flex items-center gap-2">
-                            <Eye size={14} className="text-pine" />
-                            <span className="eyebrow text-pine">Corrigé détaillé</span>
-                          </div>
-                          <SolutionText exercise={exercise} compact />
-                          {exercise.skills && exercise.skills.length > 0 ? (
-                            <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rule pt-3">
-                              {exercise.skills.map((skill) => (
-                                <span
-                                  key={skill}
-                                  className="rounded-md bg-pine-soft/70 px-2 py-0.5 font-mono text-[10.5px] font-medium text-pine-deep"
-                                >
-                                  {skill}
-                                </span>
-                              ))}
-                            </div>
-                          ) : null}
-                        </div>
-                      </div>
-                    </AccordionPrimitive.Content>
-                  </AccordionPrimitive.Item>
-                );
-              })}
+              {rows.map((row) => (
+                <CorrectionItem key={row.exercise.id} row={row} paper={false} />
+              ))}
             </AccordionPrimitive.Root>
           )}
         </section>
@@ -1414,8 +1546,12 @@ function ExamResult({
             </div>
             <p className="text-[13.5px] leading-relaxed text-ink-2">
               {wrongIds.length > 0
-                ? "Reprends les exercices manqués dans leur chapitre : ils sont signalés « À revoir » et reviendront dans tes révisions."
-                : "Copie sans faute ! Pour consolider, refais l'épreuve dans quelques jours ou tente un DS blanc plus long."}
+                ? paperParts.length > 0
+                  ? "Reprends les questions manquées à l'aide des corrigés détaillés ci-contre, puis refais l'épreuve dans quelques jours pour vérifier tes progrès."
+                  : "Reprends les exercices manqués dans leur chapitre : ils sont signalés « À revoir » et reviendront dans tes révisions."
+                : paperParts.length > 0
+                  ? "Copie sans faute ! Pour consolider, refais l'épreuve dans quelques jours ou tente un autre devoir type LLG / Henry-IV."
+                  : "Copie sans faute ! Pour consolider, refais l'épreuve dans quelques jours ou tente un DS blanc plus long."}
             </p>
             <Button variant="secondary" size="sm" className="mt-3.5" onClick={onRetake}>
               <RotateCcw size={14} />
@@ -1450,5 +1586,136 @@ function ExamResult({
         </aside>
       </div>
     </Screen>
+  );
+}
+
+interface CorrectionRow {
+  question: ExamQuestion;
+  exercise: Exercise;
+  index: number;
+  answer: string;
+  answered: boolean;
+  correct: boolean;
+  message?: string;
+  label?: string;
+}
+
+/** Une question corrigée : réponse de l'élève, réponse attendue et corrigé rédigé. */
+function CorrectionItem({ row, paper }: { row: CorrectionRow; paper: boolean }) {
+  const { question, exercise, index, answer, correct, message, label } = row;
+  const obtained = correct ? question.points : 0;
+  return (
+    <AccordionPrimitive.Item value={exercise.id} className="border-rule">
+      <AccordionPrimitive.Header className="flex">
+        <AccordionPrimitive.Trigger className="group flex w-full items-center gap-3.5 rounded-lg py-4 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra">
+          <span
+            className={cn(
+              "flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-[12.5px] font-bold",
+              correct ? "bg-good-soft text-good" : "bg-bad-soft text-bad",
+            )}
+          >
+            {correct ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-[17.5px] font-semibold leading-snug text-ink">
+              {paper ? (
+                <>
+                  Question <span className="ml-0.5 font-mono text-[13px] font-bold text-terra">{label ?? index + 1}</span>
+                </>
+              ) : (
+                <>
+                  <span className="mr-1.5 font-mono text-[12px] font-bold text-muted">{index + 1}.</span>
+                  {exercise.title}
+                </>
+              )}
+            </span>
+            <span className="mt-0.5 block text-[12.5px] text-muted">
+              {EXERCISE_TYPE_LABEL[exercise.type]}
+              {row.answered ? "" : " · sans réponse"}
+            </span>
+          </span>
+          <span
+            className={cn(
+              "shrink-0 rounded-full border px-2.5 py-1 font-mono text-[11.5px] font-semibold",
+              correct ? "border-good/20 bg-good-soft text-good" : "border-rule bg-paper-3 text-ink-2",
+            )}
+          >
+            {formatNumberFr(obtained, 2)} / {question.points} pt{question.points > 1 ? "s" : ""}
+          </span>
+          <ChevronDown
+            size={17}
+            className="shrink-0 text-muted transition-transform duration-200 group-data-[state=open]:rotate-180"
+          />
+        </AccordionPrimitive.Trigger>
+      </AccordionPrimitive.Header>
+      <AccordionPrimitive.Content>
+        <div className="pb-5 pl-0 sm:pl-[50px]">
+          <div className="rounded-2xl border border-rule bg-white/60 px-4 py-3.5">
+            <div className="eyebrow mb-2 text-[10px] text-muted">{paper ? "Question" : "Énoncé"}</div>
+            <MathText text={exercise.prompt} compact />
+          </div>
+
+          <div
+            className={cn(
+              "mt-3 flex items-start gap-2.5 rounded-2xl border px-4 py-3",
+              correct ? "border-good/25 bg-good-soft/70" : "border-bad/25 bg-bad-soft/70",
+            )}
+            role="status"
+          >
+            {correct ? (
+              <CircleCheck size={18} className="mt-0.5 shrink-0 text-good" />
+            ) : (
+              <CircleX size={18} className="mt-0.5 shrink-0 text-bad" />
+            )}
+            <div className="min-w-0 flex-1">
+              <p className={cn("text-[13.5px] font-semibold leading-snug", correct ? "text-[#1b5138]" : "text-[#8c2c22]")}>
+                {correct ? "Bonne réponse" : row.answered ? "Réponse incorrecte" : "Question sans réponse"}
+              </p>
+              {message ? (
+                <p className={cn("mt-0.5 text-[13px] leading-snug", correct ? "text-[#2a5e45]" : "text-[#8c2c22]")}>
+                  {message}
+                </p>
+              ) : null}
+              <div className="mt-2.5 flex flex-col gap-2 text-[13.5px] text-ink sm:flex-row sm:gap-6">
+                <div className="min-w-0 flex-1">
+                  <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                    Ta réponse
+                  </div>
+                  <StoredAnswer exercise={exercise} value={answer} />
+                </div>
+                {!correct ? (
+                  <div className="min-w-0 flex-1">
+                    <div className="mb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                      Réponse attendue
+                    </div>
+                    <ExpectedAnswer exercise={exercise} />
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-3 rounded-2xl border border-rule bg-paper/80 px-4 py-4">
+            <div className="mb-2 flex items-center gap-2">
+              <Eye size={14} className="text-pine" />
+              <span className="eyebrow text-pine">Corrigé détaillé</span>
+            </div>
+            <SolutionText exercise={exercise} compact />
+            {exercise.skills && exercise.skills.length > 0 ? (
+              <div className="mt-4 flex flex-wrap gap-1.5 border-t border-rule pt-3">
+                {exercise.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-md bg-pine-soft/70 px-2 py-0.5 font-mono text-[10.5px] font-medium text-pine-deep"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </AccordionPrimitive.Content>
+    </AccordionPrimitive.Item>
   );
 }

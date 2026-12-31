@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import * as TabsPrimitive from "@animate-ui/react/primitives/radix-ui/tabs";
 import { ArrowRight, BookMarked, ClipboardList, Clock3, GraduationCap, PlayCircle, Target, Timer, Trophy } from "lucide-react";
 import { useApp } from "../state/AppContext";
-import { examMap, exams, levels, totalExercises, totalPoints } from "../data";
+import { examMap, examPartCount, examQuestionCount, exams, levels, totalExercises, totalPoints } from "../data";
 import type { ExamKind, LevelId } from "../data/types";
 import { examSessionsFor, formatMinutes, formatShortDate } from "../lib/stats";
 import { examElapsedSec, scoreTo20 } from "../lib/exam";
@@ -63,7 +63,7 @@ export function Exams() {
       <ScreenHeader
         eyebrow="Examens blancs"
         title="En conditions réelles"
-        subtitle="DS blancs, épreuves anticipées de Première, concours blancs de Maths expertes et devoirs types LLG / Henry-IV : chronomètre en marche, copie enregistrée automatiquement, correction détaillée à la fin. Les DS de chapitre se lancent depuis chaque chapitre."
+        subtitle="DS blancs, épreuves anticipées de Première, concours blancs de Maths expertes et devoirs types LLG / Henry-IV : chronomètre en marche, copie enregistrée automatiquement, correction détaillée question par question. Les DS de chapitre se lancent depuis chaque chapitre."
         actions={
           <Button variant="secondary" onClick={() => navigate({ name: "levels" })}>
             <GraduationCap size={16} />
@@ -150,7 +150,10 @@ export function Exams() {
                           <Timer size={11} /> {exam.durationMin} min
                         </Badge>
                         <Badge tone="neutral">{pts} points</Badge>
-                        <Badge tone="neutral">{exam.questions.length} exercices</Badge>
+                        <Badge tone="neutral">{examPartCount(exam)} exercices</Badge>
+                        {examQuestionCount(exam) > examPartCount(exam) ? (
+                          <Badge tone="neutral">{examQuestionCount(exam)} questions</Badge>
+                        ) : null}
                         {running ? <Badge tone="ochre">En cours</Badge> : null}
                       </div>
 
@@ -225,9 +228,9 @@ export function Exams() {
           <BookMarked size={20} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-display text-[18px] font-semibold text-ink">Envie de vrais livrets de LLG et de Henri-IV ?</p>
+          <p className="font-display text-[18px] font-semibold text-ink">Devoirs type LLG / Henry-IV : dix vraies copies à rédiger</p>
           <p className="text-[13.5px] text-muted">
-            Les devoirs « type LLG / Henry-IV » d'Hypatie sont des créations originales calibrées sur le niveau de ces lycées. Pour t'entraîner sur les documents publics réels (livrets 3e → 2nde, 2nde → 1re, 1re → Terminale et exercices « du lycée aux CPGE »), direction la Bibliothèque.
+            Dix devoirs originaux calibrés sur le niveau de ces lycées : 3 ou 4 exercices à énoncé commun, 15 ou 16 questions notées séparément sur 20 points et un corrigé détaillé par question. Pour t'entraîner sur les documents publics réels (livrets 3e → 2nde, 2nde → 1re, 1re → Terminale et exercices « du lycée aux CPGE »), direction la Bibliothèque.
           </p>
         </div>
         <Button variant="secondary" onClick={() => navigate({ name: "library" })}>

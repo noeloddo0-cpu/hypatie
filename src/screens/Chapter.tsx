@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { useApp, type ChapterTab } from "../state/AppContext";
-import { chapterMap, examsForChapter, levelMap, totalPoints } from "../data";
+import { chapterMap, examPartCount, examsForChapter, levelMap, totalPoints } from "../data";
 import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL, type Exercise } from "../data/types";
 import { chapterStats, examSessionsFor, formatShortDate } from "../lib/stats";
 import { Screen, ScreenHeader } from "../components/layout";
@@ -460,7 +460,7 @@ export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; in
                       <Badge tone="terra">DS de chapitre</Badge>
                       <Badge tone="neutral">{exam.durationMin} min</Badge>
                       <Badge tone="neutral">{pts} points</Badge>
-                      <Badge tone="neutral">{exam.questions.length} exercices</Badge>
+                      <Badge tone="neutral">{examPartCount(exam)} exercices</Badge>
                     </div>
                     <h3 className="font-display text-[21px] font-semibold leading-snug text-ink">{exam.title}</h3>
                     <p className="text-[13.5px] leading-relaxed text-ink-2">{exam.description}</p>

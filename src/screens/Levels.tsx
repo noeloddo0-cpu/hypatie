@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { useApp } from "../state/AppContext";
-import { examsForLevel, levelMap, levels, totalPoints } from "../data";
+import { examPartCount, examQuestionCount, examsForLevel, levelMap, levels, totalPoints } from "../data";
 import type { Theme } from "../data/types";
 import { chapterStats, examSessionsFor, levelStats } from "../lib/stats";
 import { Screen, ScreenHeader, StatTile } from "../components/layout";
@@ -315,7 +315,10 @@ export function LevelDetail({ levelId }: { levelId: string }) {
                     </Badge>
                     <Badge tone="neutral">{exam.durationMin} min</Badge>
                     <Badge tone="neutral">{pts} points</Badge>
-                    <Badge tone="neutral">{exam.questions.length} exercices</Badge>
+                    <Badge tone="neutral">{examPartCount(exam)} exercices</Badge>
+                    {examQuestionCount(exam) > examPartCount(exam) ? (
+                      <Badge tone="neutral">{examQuestionCount(exam)} questions</Badge>
+                    ) : null}
                   </div>
                   <h3 className="font-display text-[19px] font-semibold leading-snug text-ink">{exam.title}</h3>
                   <p className="text-[13px] leading-relaxed text-muted">{exam.description}</p>

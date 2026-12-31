@@ -17,6 +17,7 @@ import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/
 import { useApp } from "../state/AppContext";
 import { examMap, exerciseChapter, exerciseMap, levelMap, levels, allExercises } from "../data";
 import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL } from "../data/types";
+import { examProgressLabel } from "../lib/exam";
 import {
   dayKey,
   dayStreak,
@@ -173,8 +174,7 @@ export function Today() {
                 {examMap[running.examId].title}
               </p>
               <p className="text-[13px] text-ink-2">
-                Question {Math.min(running.currentIndex + 1, examMap[running.examId].questions.length)} sur{" "}
-                {examMap[running.examId].questions.length} · le chronomètre tourne toujours.
+                {examProgressLabel(examMap[running.examId], running.currentIndex)} · le chronomètre tourne toujours.
               </p>
             </div>
             <Button variant="primary" onClick={() => navigate({ name: "exam", examId: running.examId })}>

@@ -51,7 +51,23 @@ export function totalExercises(level: Level): number {
 }
 
 export function totalPoints(exam: Exam): number {
+  if (exam.paper && exam.paper.length > 0) {
+    return exam.paper.reduce((sum, part) => sum + part.questions.reduce((s, q) => s + q.points, 0), 0);
+  }
   return exam.questions.reduce((sum, q) => sum + q.points, 0);
+}
+
+/** Nombre d'exercices d'un examen (parties du sujet embarqué ou références). */
+export function examPartCount(exam: Exam): number {
+  return exam.paper && exam.paper.length > 0 ? exam.paper.length : exam.questions.length;
+}
+
+/** Nombre de questions gradables d'un examen. */
+export function examQuestionCount(exam: Exam): number {
+  if (exam.paper && exam.paper.length > 0) {
+    return exam.paper.reduce((sum, part) => sum + part.questions.length, 0);
+  }
+  return exam.questions.length;
 }
 
 export { cahierExerciseMap, asRunnerExercise } from "./cahier";

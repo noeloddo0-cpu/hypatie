@@ -98,6 +98,35 @@ export interface ExamQuestion {
   points: number;
 }
 
+/**
+ * Question d'un sujet d'examen embarqué (devoirs type LLG / Henry-IV) :
+ * chaque question est corrigée et notée indépendamment.
+ */
+export interface ExamSubQuestion {
+  /** Identifiant stable de la question dans son exercice (ex. "1", "2b"). */
+  id: string;
+  /** Libellé affiché (ex. "1.", "2. b)"). */
+  label: string;
+  /** Énoncé de la question (markdown allégé + LaTeX). */
+  prompt: string;
+  type?: ExerciseType;
+  options?: string[];
+  answer: AnswerSpec;
+  points: number;
+  /** Corrigé rédigé et détaillé. */
+  solution: string;
+  skills?: string[];
+}
+
+/** Exercice d'un sujet embarqué : un énoncé commun et des questions gradables. */
+export interface ExamPart {
+  id: string;
+  title: string;
+  /** Énoncé commun à toutes les questions de l'exercice. */
+  statement: string;
+  questions: ExamSubQuestion[];
+}
+
 export interface Exam {
   id: string;
   levelId: LevelId;
@@ -106,7 +135,15 @@ export interface Exam {
   kind: ExamKind;
   durationMin: number;
   description: string;
+  /** Exercices référencés dans le parcours (DS, DS blancs, concours). */
   questions: ExamQuestion[];
+  /**
+   * Sujet embarqué : exercices à énoncé commun et questions gradables.
+   * Lorsqu'il est présent, il remplace `questions` (laissé vide).
+   */
+  paper?: ExamPart[];
+  /** Politique de calculatrice affichée dans le briefing. */
+  calculator?: "none" | "allowed";
   tags?: string[];
 }
 
