@@ -1170,6 +1170,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Fermat, Euler et leurs hypothèses`, prompt: r`Cocher les affirmations vraies.`, type: "multi", options: [r`Si $\operatorname{PGCD}(a,n)=1$, alors $a^{\varphi(n)}\equiv 1\pmod n$.`, r`Si $p$ est premier, alors $\varphi(p)=p-1$.`, r`Pour $n=8$, on a $2^{\varphi(8)}\equiv 1\pmod 8$.`, r`Pour tout nombre premier $p$ et tout $k\ge 2$, $\varphi(p^k)=p^k-1$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
     { title: r`Rédaction finale pour $4x+6y=10$`, prompt: r`On résout l'équation $4x+6y=10$ et on cherche les solutions dans $\mathbb{N}^2$. Laquelle des rédactions finales suivantes est correcte et complète ?`, type: "qcm", options: [r`$x=1+3k$, $y=1-2k$ avec $k\in\mathbb{Z}$ ; dans $\mathbb{N}^2$, seul $k=0$ convient, donc $(1;1)$.`, r`$x=1+6k$, $y=1-4k$ avec $k\in\mathbb{Z}$ ; dans $\mathbb{N}^2$, $(1;1)$ et $(4;-1)$.`, r`$x=1+3k$, $y=1-2k$ avec $k\in\mathbb{Z}$, sans autre précision.`, r`$x=1+3k$, $y=1+2k$ avec $k\in\mathbb{Z}$ ; dans $\mathbb{N}^2$, $k=0$ donne $(1;1)$.`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
   ],
+  "exp-arithmetique-bezout-methodes-s0": [
+    { title: r`PGCD de $48$ et $18$ par l'algorithme d'Euclide`, prompt: r`En appliquant l'algorithme d'Euclide, calculer $\operatorname{PGCD}(48\,;\,18)$.`, type: "qcm", options: [r`$6$`, r`$12$, car c'est le premier reste non nul`, r`$8$`, r`$3$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`PGCD de $1\,073$ et $377$`, prompt: r`Calculer $\operatorname{PGCD}(1\,073\,;\,377)$ à l'aide de l'algorithme d'Euclide.`, type: "numeric", answer: { type: "numeric", value: 29 }, difficulty: 1 },
+    { title: r`PGCD de $5n$ et $3n$ en fonction de $n$`, prompt: r`Soit $n$ un entier naturel non nul. Exprimer le PGCD de $5n$ et $3n$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n", variable: "n" }, difficulty: 1 },
+    { title: r`Dernier reste non nul égal à $1$`, prompt: r`Vrai ou faux : si le dernier reste non nul de l'algorithme d'Euclide appliqué à deux entiers $a$ et $b$ (avec $b>0$) est $1$, alors $a$ et $b$ sont premiers entre eux. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["vrai"] }, difficulty: 1 },
+    { title: r`Lemme d'invariance du PGCD`, prompt: r`Dans la division euclidienne $a=bq+r$, quelle égalité traduit le lemme fondamental utilisé dans l'algorithme d'Euclide ?`, type: "qcm", options: [r`$\operatorname{PGCD}(a\,;\,b)=\operatorname{PGCD}(a\,;\,r)$`, r`$\operatorname{PGCD}(a\,;\,b)=\operatorname{PGCD}(q\,;\,r)$`, r`$\operatorname{PGCD}(a\,;\,b)=\operatorname{PGCD}(b\,;\,r)$`, r`$\operatorname{PGCD}(a\,;\,b)=\operatorname{PGCD}(b\,;\,q)$, où $q$ est le quotient de la division de $a$ par $b$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`PGCD de $418$ et $253$`, prompt: r`Calculer $\operatorname{PGCD}(418\,;\,253)$ par l'algorithme d'Euclide.`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 2 },
+    { title: r`Propriétés de l'algorithme d'Euclide`, prompt: r`À propos de l'algorithme d'Euclide appliqué à deux entiers $a$ et $b$ avec $b>0$, quelles affirmations sont vraies ?`, type: "multi", options: [r`La suite des restes non nuls est strictement décroissante.`, r`Le PGCD de $a$ et $b$ est le dernier reste non nul obtenu.`, r`Le nombre de divisions croît de façon exponentielle avec la taille des entiers.`, r`Si un reste non nul divise le reste précédent, on peut s'arrêter : ce reste est le PGCD.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`PGCD de deux entiers consécutifs`, prompt: r`Pour tout entier naturel $n$, que vaut $\operatorname{PGCD}(n\,;\,n+1)$ ? Donner la réponse sous forme d'un nombre entier.`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 2 },
+    { title: r`Nombre de divisions pour $89$ et $55$`, prompt: r`On applique l'algorithme d'Euclide au couple $(89\,;\,55)$. Combien de divisions effectue-t-on, et quelle est la suite des quotients ?`, type: "qcm", options: [r`$7$ divisions`, r`$8$ divisions`, r`$10$ divisions`, r`$9$ divisions, avec huit quotients égaux à $1$ puis un dernier quotient égal à $2$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Quatrième reste d'une suite euclidienne`, prompt: r`Dans l'algorithme d'Euclide appliqué à $a=135$ et $b=84$, on note $r_0=135$, $r_1=84$, $r_2=51$, puis $r_3$ et $r_4$ les restes suivants. Que vaut $r_4$ ?`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 3 },
+    { title: r`PGCD de $3n+3$ et $2n+2$`, prompt: r`Pour tout entier naturel $n$, exprimer le PGCD de $3n+3$ et $2n+2$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n+1", variable: "n" }, difficulty: 3 },
+    { title: r`Diviseurs communs et reste euclidien`, prompt: r`Soient $a$ un entier, $b$ un entier strictement positif et $r$ le reste de la division euclidienne de $a$ par $b$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Tout diviseur commun de $a$ et $b$ divise $r$.`, r`Si $r=0$, alors $\operatorname{PGCD}(a\,;\,b)$ n'est pas défini.`, r`Tout diviseur commun de $b$ et $r$ divise $a$.`, r`Les diviseurs communs de $a$ et $b$ sont exactement ceux de $b$ et $r$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`PGCD d'un entier négatif et de $48$`, prompt: r`Que vaut $\operatorname{PGCD}(-156\,;\,48)$ ?`, type: "qcm", options: [r`$-12$`, r`$12$`, r`$6$`, r`$-12$, car le premier entier est négatif`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Pavage d'un rectangle par des carrés`, prompt: r`Un rectangle mesure $1\,274$ mm de long et $910$ mm de large. On le pave exactement par des carrés identiques dont le côté est un nombre entier de millimètres, le plus grand possible. Quelle est la longueur du côté de chaque carré, en millimètres ?`, type: "numeric", answer: { type: "numeric", value: 182 }, difficulty: 4 },
+    { title: r`PGCD de $6k$ et $9k$`, prompt: r`Soit $k$ un entier naturel non nul. Exprimer le PGCD de $6k$ et $9k$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "3*k", variable: "k" }, difficulty: 4 },
+    { title: r`PGCD de $3n+2$ et $2n+1$`, prompt: r`Soit $n$ un entier naturel. Que vaut $\operatorname{PGCD}(3n+2\,;\,2n+1)$ ?`, type: "qcm", options: [r`$1$`, r`$n$`, r`$n+1$`, r`$2n+1$, car $2n+1$ divise $3n+2$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Pires cas de Fibonacci et nombre de divisions`, prompt: r`À propos des pires cas de l'algorithme d'Euclide et de la suite de Fibonacci, quelles affirmations sont vraies ?`, type: "multi", options: [r`Les pires cas de l'algorithme d'Euclide sont donnés par des termes consécutifs de la suite de Fibonacci.`, r`Pour le couple $(89\,;\,55)$, les huit premiers quotients valent $1$ et le dernier vaut $2$.`, r`Deux termes consécutifs de la suite de Fibonacci sont toujours premiers entre eux.`, r`Pour le couple $(89\,;\,55)$, l'algorithme se termine en $8$ divisions.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 5 },
+    { title: r`PGCD de $5^{10}-1$ et $5^6-1$`, prompt: r`En utilisant l'algorithme d'Euclide, calculer $\operatorname{PGCD}(5^{10}-1\,;\,5^6-1)$.`, type: "numeric", answer: { type: "numeric", value: 24 }, difficulty: 5 },
+    { title: r`PGCD de $n^2+1$ et $n+1$ égal à $2$`, prompt: r`Pour quels entiers $n\ge 2$ a-t-on $\operatorname{PGCD}(n^2+1\,;\,n+1)=2$ ?`, type: "qcm", options: [r`Les entiers $n$ impairs`, r`Les entiers $n$ pairs`, r`Tous les entiers $n\ge 2$`, r`Aucun entier $n\ge 2$, car $n^2+1$ et $n+1$ sont toujours premiers entre eux`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`PGCD de $n(2n+1)$ et $(2n+1)(n+1)$`, prompt: r`Soit $n$ un entier naturel non nul. Exprimer le PGCD de $n(2n+1)$ et $(2n+1)(n+1)$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "2*n+1", variable: "n" }, difficulty: 6 },
+  ],
+  "exp-arithmetique-bezout-methodes-s1": [
+    { title: r`Énoncé du théorème de Bézout`, prompt: r`Soit $a$ et $b$ deux entiers non tous nuls. Quelle affirmation traduit le théorème de Bézout ?`, type: "qcm", options: [r`Il existe des entiers $u$ et $v$ tels que $au+bv=1$.`, r`Il existe des entiers $u$ et $v$ tels que $au+bv=\operatorname{PGCD}(a,b)$.`, r`Il existe des entiers $u$ et $v$ tels que $au+bv=\operatorname{PGCD}(a,b)+1$.`, r`Les entiers $u$ et $v$ tels que $au+bv=\operatorname{PGCD}(a,b)$ sont uniques.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Lire des coefficients de Bézout`, prompt: r`On a vérifié que $23 \times 7 - 40 \times 4 = 1$. Quelle est la valeur du coefficient $u$ dans l'écriture $40u + 23 \times 7 = 1$ ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 1 },
+    { title: r`Caractérisation des entiers premiers entre eux`, prompt: r`Comment appelle-t-on deux entiers $a$ et $b$ non tous nuls pour lesquels il existe des entiers $u$ et $v$ tels que $au+bv=1$ ?`, type: "short", answer: { type: "short", accepted: ["premiers entre eux", "copremiers", "premier entre eux"] }, difficulty: 1 },
+    { title: r`Famille de coefficients de Bézout`, prompt: r`On donne l'égalité $17 \times 5 - 42 \times 2 = 1$. Pour tout entier $k$, on pose $u_k = 5 + 42k$. Exprimer, en fonction de $k$, l'entier $v_k$ tel que $17u_k + 42v_k = 1$.`, type: "expression", answer: { type: "expression", expected: "-2-17*k", variable: "k" }, difficulty: 1 },
+    { title: r`Remontée d'Euclide pour 35 et 24`, prompt: r`En remontant l'algorithme d'Euclide appliqué à $35$ et $24$, on écrit $35u + 24v = 1$ avec $0 < u \le 24$. Quelle est la valeur de $u$ ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 2 },
+    { title: r`Bézout lorsque le PGCD dépasse 1`, prompt: r`On considère les entiers $1\,260$ et $495$. En remontant l'algorithme d'Euclide, laquelle des égalités suivantes exprime $45$ comme combinaison linéaire de $1\,260$ et $495$ ?`, type: "qcm", options: [r`$45 = 2 \times 1\,260 - 495$`, r`$45 = 2 \times 1\,260 + 5 \times 495$`, r`$45 = 2 \times 1\,260 - 5 \times 495$`, r`$45 = 5 \times 1\,260 - 2 \times 495$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Vrai ou faux sur la relation de Bézout`, prompt: r`Soit $a$ et $b$ deux entiers non tous nuls et $d=\operatorname{PGCD}(a,b)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Les coefficients $u$ et $v$ de la relation $au+bv=d$ sont uniques.`, r`Si $au+bv=d$, alors $a(u+kb)+b(v-ka)=d$ pour tout $k\in\mathbb{Z}$.`, r`$a$ et $b$ sont premiers entre eux si et seulement s'il existe $u,v\in\mathbb{Z}$ tels que $au+bv=1$.`, r`Si $au+bv=1$ pour certains entiers $u$ et $v$, alors $a$ et $b$ sont premiers entre eux.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 2 },
+    { title: r`Bézout paramétré pour $x^2+1$ et $x$`, prompt: r`Pour tout entier $x$, on pose $a = x^2+1$ et $b = x$. Exprimer, en fonction de $x$, une expression de $v$ valable pour tout entier $x$ et telle que $a \times 1 + b \times v = 1$.`, type: "expression", answer: { type: "expression", expected: "-x", variable: "x" }, difficulty: 2 },
+    { title: r`Conséquence d'une égalité $au+bv=3$`, prompt: r`Soit $a$ et $b$ deux entiers non tous nuls. On suppose qu'il existe des entiers $u$ et $v$ tels que $au+bv=3$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$\operatorname{PGCD}(a,b)$ divise $3$`, r`$\operatorname{PGCD}(a,b)=3$`, r`$\operatorname{PGCD}(a,b)$ est un multiple de $3$`, r`$a$ et $b$ sont premiers entre eux`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Remontée d'Euclide pour 87 et 38`, prompt: r`En remontant l'algorithme d'Euclide pour $87$ et $38$, déterminer l'entier $u$ tel que $87u + 38v = 1$ avec $0 \le u < 38$.`, type: "numeric", answer: { type: "numeric", value: 7 }, difficulty: 3 },
+    { title: r`Non-unicité des coefficients de Bézout`, prompt: r`On donne $25 \times 3 - 37 \times 2 = 1$. On pose $u' = 3 + 2 \times 37$. Quelle valeur de $v'$ vérifie $25u' + 37v' = 1$ ?`, type: "short", answer: { type: "short", accepted: ["-52"] }, difficulty: 3 },
+    { title: r`Somme de coefficients dans une famille de Bézout`, prompt: r`On sait que $5 \times 13 - 8 \times 8 = 1$. Pour tout entier $k$, on pose $u_k = 13 + 8k$ et on choisit l'entier $v_k$ tel que $5u_k + 8v_k = 1$. Exprimer $u_k + v_k$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "3*k+5", variable: "k" }, difficulty: 3 },
+    { title: r`Que déduire de $au+bv=d$ ?`, prompt: r`Soit $a$ et $b$ deux entiers non tous nuls et $d=\operatorname{PGCD}(a,b)$. Laquelle des affirmations suivantes est vraie pour tous ces entiers $a$ et $b$ ?`, type: "qcm", options: [r`Il existe des entiers $u$ et $v$ tels que $au+bv=d-1$, puisque $d-1 < d$.`, r`Les coefficients $u$ et $v$ vérifiant $au+bv=d$ sont uniques.`, r`L'égalité $au+bv=d$ n'a de solution que si $d=1$.`, r`Si $au+bv=d$, alors $u$ et $v$ sont premiers entre eux.`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Tableau de remontée pour 124 et 45`, prompt: r`En remontant l'algorithme d'Euclide pour $124$ et $45$, on obtient l'unique couple d'entiers $(u;v)$ tel que $124u + 45v = 1$ et $0 \le u < 45$. Quelle est la valeur de $u+v$ ?`, type: "numeric", answer: { type: "numeric", value: -7 }, difficulty: 4 },
+    { title: r`Équivalence de Bézout et non-unicité`, prompt: r`Soit $a$ et $b$ deux entiers non tous nuls. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $a$ et $b$ sont premiers entre eux, alors il existe des entiers $u$ et $v$ tels que $au+bv=1$.`, r`Si $au+bv=1$ pour certains entiers $u$ et $v$, alors $a$ et $b$ sont premiers entre eux.`, r`Si $au+bv=5$, alors $\operatorname{PGCD}(a,b)=5$.`, r`Pour tout entier $k$, $a(u+kb)+b(v-ka)=au+bv$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Bézout paramétré pour $x^2+3x+3$ et $x+1$`, prompt: r`Pour tout entier $x$, on pose $a = x^2+3x+3$ et $b = x+1$. Exprimer, en fonction de $x$, une expression de $v$ valable pour tout entier $x$ et telle que $a+bv=1$.`, type: "expression", answer: { type: "expression", expected: "-x-2", variable: "x" }, difficulty: 4 },
+    { title: r`Compter les couples de Bézout dans un cadre`, prompt: r`Combien de couples $(u;v)$ d'entiers vérifient simultanément $7u+5v=1$, $-10 \le u \le 10$ et $-10 \le v \le 10$ ?`, type: "qcm", options: [r`$2$ couples`, r`$4$ couples`, r`$3$ couples`, r`une infinité de couples`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Grande remontée d'Euclide pour 1 000 et 361`, prompt: r`En utilisant la remontée de l'algorithme d'Euclide (par exemple sous forme de tableau), déterminer l'entier $u$ tel que $1\,000u + 361v = 1$ avec $0 \le u < 361$.`, type: "numeric", answer: { type: "numeric", value: 274 }, difficulty: 5 },
+    { title: r`Synthèse sur le PGCD et les combinaisons linéaires`, prompt: r`Soit $a$ et $b$ deux entiers non tous nuls et $d=\operatorname{PGCD}(a,b)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'égalité $au+bv=d$ admet au moins une solution entière.`, r`Si $d=6$, il existe des entiers $u$ et $v$ tels que $au+bv=3$.`, r`Si $a$ et $b$ sont premiers entre eux, alors tout entier relatif $n$ s'écrit $n=au+bv$ avec $u,v\in\mathbb{Z}$.`, r`Si $(u_0;v_0)$ est une solution de $au+bv=d$, alors les couples $(u_0+kb\,;\,v_0-ka)$ avec $k\in\mathbb{Z}$ donnent toutes les solutions de $au+bv=d$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
+    { title: r`Famille de Bézout pour $2n+1$ et $3n+1$`, prompt: r`Pour tout entier $n \ge 1$, on pose $a = 2n+1$ et $b = 3n+1$. Laquelle des familles suivantes donne toutes les solutions entières $(u;v)$ de $au+bv=1$ ?`, type: "qcm", options: [r`$u=3+(2n+1)k$ et $v=-2-(3n+1)k$, $k\in\mathbb{Z}$`, r`$u=3k$ et $v=-2k$, $k\in\mathbb{Z}$`, r`$u=3+k$ et $v=-2-k$, $k\in\mathbb{Z}$`, r`$u=3+(3n+1)k$ et $v=-2-(2n+1)k$, $k\in\mathbb{Z}$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+  ],
+  "exp-arithmetique-bezout-methodes-s2": [
+    { title: r`Critère de solvabilité de l'équation 18x + 30y = c`, prompt: r`On considère l'équation $18x + 30y = c$, où $c$ est un entier relatif. Parmi les valeurs suivantes de $c$, laquelle permet à l'équation d'admettre des solutions dans $\mathbb{Z}^2$ ?`, type: "qcm", options: [r`$15$`, r`$27$`, r`$33$`, r`$48$`], answer: { type: "qcm", correct: [3] }, difficulty: 1 },
+    { title: r`Valeur de y dans 14x + 21y = 35 pour x = 4`, prompt: r`On considère l'équation $14x + 21y = 35$. Déterminer la valeur de $y$ pour la solution $(x\,;\,y)$ telle que $x = 4$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`Solvabilité de l'équation 10x + 15y = 8`, prompt: r`L'équation $10x + 15y = 8$ admet-elle des solutions dans $\mathbb{Z}^2$ ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 1 },
+    { title: r`Paramétrage des solutions de 7x + 5y = 12`, prompt: r`On considère l'équation $7x + 5y = 12$. Vérifier que le couple $(1\,;\,1)$ est solution, puis exprimer $x$ en fonction de l'entier $k$ dans la description de toutes les solutions obtenues à partir de ce couple.`, type: "expression", answer: { type: "expression", expected: "1+5*k", variable: "k" }, difficulty: 1 },
+    { title: r`Solutions générales de l'équation 12x + 18y = 30`, prompt: r`On considère l'équation $12x + 18y = 30$, dont $(1\,;\,1)$ est une solution particulière. Quelle est l'écriture de toutes les solutions de cette équation, pour $k\in\mathbb{Z}$ ?`, type: "qcm", options: [r`$x=1+2k$ et $y=1-3k$`, r`$x=1+3k$ et $y=1-2k$`, r`$x=1+3k$ et $y=1+2k$`, r`$x=1+18k$ et $y=1-12k$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Valeur de x dans 15x + 25y = 40 pour y = -11`, prompt: r`On considère l'équation $15x + 25y = 40$. Déterminer la valeur de $x$ pour la solution $(x\,;\,y)$ telle que $y = -11$.`, type: "numeric", answer: { type: "numeric", value: 21 }, difficulty: 2 },
+    { title: r`Affirmations sur les équations 8x + 12y = 20 et 8x + 12y = 14`, prompt: r`À propos de l'équation $8x + 12y = 20$ et de l'équation $8x + 12y = 14$, quelles affirmations sont vraies ?`, type: "multi", options: [r`L'équation $8x+12y=20$ admet des solutions car $\operatorname{PGCD}(8,12)=4$ divise $20$.`, r`L'équation $8x+12y=14$ admet des solutions dans $\mathbb{Z}^2$.`, r`Une solution particulière de $8x+12y=20$ est $(1\,;\,1)$, donc toutes les solutions sont $x=1+3k$ et $y=1-2k$ avec $k\in\mathbb{Z}$.`, r`Si $(x\,;\,y)$ est solution de $4x+6y=10$, alors $(2x\,;\,2y)$ est solution de $8x+12y=20$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Plus petit entier c tel que 20x + 32y = c ait des solutions`, prompt: r`Quel est le plus petit entier strictement positif $c$ tel que l'équation $20x + 32y = c$ admette des solutions dans $\mathbb{Z}^2$ ?`, type: "short", answer: { type: "short", accepted: ["4"] }, difficulty: 2 },
+    { title: r`Plus petite abscisse naturelle dans 17x + 13y = 100`, prompt: r`On considère l'équation $17x + 13y = 100$. On rappelle que $17\times(-3) + 13\times4 = 1$. Déterminer la valeur de $y$ pour la solution $(x\,;\,y)$ dont l'abscisse $x$ est le plus petit entier naturel possible.`, type: "numeric", answer: { type: "numeric", value: -8 }, difficulty: 3 },
+    { title: r`Solution de 19x + 14y = 200 avec 0 ≤ x ≤ 13`, prompt: r`L'équation $19x + 14y = 200$ possède une unique solution $(x\,;\,y)$ telle que $0 \le x \le 13$. Quel est ce couple ?`, type: "qcm", options: [r`$(12\,;\,-2)$`, r`$(12\,;\,2)$`, r`$(-2\,;\,12)$`, r`$(2\,;\,-12)$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Ordonnée y des solutions de 35x + 21y = 14`, prompt: r`On considère l'équation $35x + 21y = 14$. Après avoir divisé les deux membres par $\operatorname{PGCD}(35,21)$, vérifier que $(1\,;\,-1)$ est une solution, puis décrire toutes les solutions sous la forme $x=1+b'k$ et $y=-1-a'k$ avec $k\in\mathbb{Z}$. Exprimer $y$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "-1-5*k", variable: "k" }, difficulty: 3 },
+    { title: r`Analyse des solutions de l'équation 10x + 14y = 6`, prompt: r`À propos de l'équation $10x + 14y = 6$, quelles affirmations sont vraies ?`, type: "multi", options: [r`L'équation admet des solutions dans $\mathbb{Z}^2$ car $\operatorname{PGCD}(10,14)=2$ divise $6$.`, r`Le couple $(2\,;\,-1)$ est solution de l'équation.`, r`Toutes les solutions sont $x=2+7k$ et $y=-1-5k$, où $k\in\mathbb{Z}$.`, r`Toutes les solutions sont $x=2+5k$ et $y=-1-7k$, où $k\in\mathbb{Z}$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 3 },
+    { title: r`Nombre maximal de stylos vendus pour 47 €`, prompt: r`Un libraire vend des stylos à $3$ € l'unité et des cahiers à $5$ € l'unité. Il a encaissé exactement $47$ € en vendant au moins un stylo et au moins un cahier. Quel est le nombre maximal de stylos qu'il a pu vendre ?`, type: "qcm", options: [r`$4$`, r`$9$`, r`$14$`, r`$15$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Plus grande valeur de x dans 13x + 8y = 200`, prompt: r`Soit $(x\,;\,y)$ un couple d'entiers naturels ($x\ge 0$ et $y\ge 0$) solution de l'équation $13x + 8y = 200$. Quelle est la plus grande valeur possible de $x$ ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 4 },
+    { title: r`Ordonnée y des solutions de 10x + 7y = 1`, prompt: r`On considère l'équation $10x + 7y = 1$. Vérifier que $(-2\,;\,3)$ est une solution, puis écrire toutes les solutions sous la forme $x=-2+b'k$ et $y=3-a'k$ avec $k\in\mathbb{Z}$. Exprimer $y$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "3-10*k", variable: "k" }, difficulty: 4 },
+    { title: r`Affirmations sur l'équation 15x + 25y = 10`, prompt: r`On considère l'équation $(E) : 15x + 25y = 10$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'équation (E) n'admet aucune solution car $10<15$.`, r`L'équation (E) est équivalente à $3x+5y=2$.`, r`Le couple $(4\,;\,-2)$ est solution de (E).`, r`Toutes les solutions de (E) sont $x=-1+5k$ et $y=1-3k$, avec $k\in\mathbb{Z}$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 4 },
+    { title: r`Solution de 37x + 23y = 1 avec 0 ≤ x < 23`, prompt: r`L'équation $37x + 23y = 1$ possède une unique solution $(x\,;\,y)$ telle que $0 \le x < 23$. Quel est ce couple ?`, type: "qcm", options: [r`$(-5\,;\,8)$`, r`$(8\,;\,-5)$`, r`$(5\,;\,8)$`, r`$(5\,;\,-8)$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Nombre de répartitions de 119 stylos en boîtes de 5 et de 8`, prompt: r`Un libraire range $119$ stylos dans des boîtes de $5$ et des boîtes de $8$, toutes les boîtes étant pleines (il peut utiliser zéro boîte d'un des deux types). Combien de répartitions différentes, en entiers naturels $(x\,;\,y)$, sont-elles possibles ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 5 },
+    { title: r`Synthèse sur l'équation 27x + 15y = 12`, prompt: r`On considère l'équation $(E) : 27x + 15y = 12$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`L'équation (E) n'admet aucune solution car $\operatorname{PGCD}(27,15)=3$ ne divise pas $12$.`, r`En divisant par $3$, (E) équivaut à $9x+5y=4$, et $(-4\,;\,8)$ en est une solution.`, r`Toutes les solutions sont $x=-4+9k$ et $y=8-5k$, avec $k\in\mathbb{Z}$.`, r`Toutes les solutions sont $x=-4+5k$ et $y=8+9k$, avec $k\in\mathbb{Z}$.`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+    { title: r`Résolution complète de l'équation 13x + 11y = 1000`, prompt: r`On considère l'équation $(E) : 13x + 11y = 1\,000$. 1. Justifier que $(E)$ admet des solutions dans $\mathbb{Z}^2$. 2. Vérifier que $13\times(-5)+11\times6=1$ et en déduire une solution particulière de $(E)$. 3. Écrire toutes les solutions sous la forme $x=x_0+11k$ et $y=y_0-13k$ avec $0\le x_0\le 10$, puis exprimer $x$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "5+11*k", variable: "k" }, difficulty: 6 },
+  ],
+  "exp-arithmetique-bezout-methodes-s3": [
+    { title: r`Solutions dans N² à partir de la forme générale`, prompt: r`Les solutions entières de l'équation $5x+3y=41$ sont $x=1+3k$ et $y=12-5k$, où $k\in\mathbb{Z}$. Quelles sont les solutions de cette équation dans $\mathbb{N}^2$ ?`, type: "qcm", options: [r`$(1\,;\,12)$, $(4\,;\,7)$ et $(7\,;\,2)$`, r`$(1\,;\,12)$ et $(4\,;\,7)$ seulement`, r`$(4\,;\,7)$ et $(7\,;\,2)$ seulement`, r`$(1\,;\,12)$, $(4\,;\,7)$, $(7\,;\,2)$ et $(10\,;\,-3)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Nombre de solutions de 7x + 4y = 60`, prompt: r`Déterminer le nombre de solutions dans $\mathbb{N}^2$ de l'équation $7x+4y=60$.`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Plus petit entier au-dessus d'une borne`, prompt: r`On a obtenu la condition $k\ge \frac{250}{17}$ sur un entier $k$. Quel est le plus petit entier $k$ qui vérifie cette inégalité ?`, type: "short", answer: { type: "short", accepted: ["15"] }, difficulty: 1 },
+    { title: r`Somme des coordonnées en fonction de k`, prompt: r`Les solutions entières de $7x+12y=141$ sont $x=3+12k$ et $y=10-7k$, avec $k\in\mathbb{Z}$. Exprimer $x+y$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "13+5*k", variable: "k" }, difficulty: 1 },
+    { title: r`Rédiger la résolution d'une équation diophantienne`, prompt: r`À propos de la rédaction de la résolution de l'équation $ax+by=c$ dans $\mathbb{N}^2$, quelles affirmations sont vraies ?`, type: "multi", options: [r`On écrit les solutions générales $x=x_0+b'k$ et $y=y_0-a'k$ avec $k\in\mathbb{Z}$, où $b'=\frac{b}{d}$ et $a'=\frac{a}{d}$.`, r`On impose ensuite $x\ge 0$ et $y\ge 0$, ce qui encadre $k$ entre deux bornes.`, r`Il faut écrire $k\in\mathbb{N}$ dès le départ, car on cherche les solutions dans $\mathbb{N}^2$.`, r`Si la borne inférieure est $-\frac{4}{17}$, le plus petit entier $k$ admissible est $-1$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 2 },
+    { title: r`Nombre de solutions de 11x + 7y = 500`, prompt: r`Déterminer le nombre de solutions dans $\mathbb{N}^2$ de l'équation $11x+7y=500$.`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+    { title: r`Cas d'une solution unique dans N²`, prompt: r`Que peut-on dire des solutions dans $\mathbb{N}^2$ de l'équation $7x+11y=100$ ?`, type: "qcm", options: [r`L'équation n'admet aucune solution dans $\mathbb{N}^2$.`, r`L'équation admet exactement une solution dans $\mathbb{N}^2$ : $(8\,;\,4)$.`, r`L'équation admet exactement deux solutions dans $\mathbb{N}^2$.`, r`L'équation admet une infinité de solutions dans $\mathbb{N}^2$.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Expression de x pour 5x + 7y = 1`, prompt: r`On a vérifié que $5\times 3+7\times(-2)=1$. En écrivant les solutions générales de $5x+7y=1$ sous la forme $x=x_0+7k$ et $y=y_0-5k$ avec $k\in\mathbb{Z}$, donner l'expression de $x$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "3+7*k", variable: "k" }, difficulty: 2 },
+    { title: r`Achats de classeurs et de ramettes`, prompt: r`Une entreprise achète des classeurs à $13$ € et des ramettes de papier à $8$ €. Elle dépense exactement $180$ € en achetant au moins un article de chaque sorte. Quel est le nombre total maximal d'articles qu'elle peut acheter ?`, type: "numeric", answer: { type: "numeric", value: 20 }, difficulty: 3 },
+    { title: r`Équation sans solution dans N²`, prompt: r`Que peut-on affirmer à propos des solutions de l'équation $18x+30y=100$ dans $\mathbb{N}^2$ ?`, type: "qcm", options: [r`Elle admet exactement une solution dans $\mathbb{N}^2$.`, r`Elle admet exactement deux solutions dans $\mathbb{N}^2$.`, r`Elle n'admet aucune solution dans $\mathbb{N}^2$, car $\operatorname{PGCD}(18\,;\,30)=6$ ne divise pas $100$.`, r`Elle admet une infinité de solutions dans $\mathbb{N}^2$.`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Étapes correctes pour 17x + 11y = 260`, prompt: r`Pour résoudre l'équation $17x+11y=260$ dans $\mathbb{N}^2$, quelles étapes de rédaction sont correctes ?`, type: "multi", options: [r`$(3\,;\,19)$ est une solution particulière car $17\times 3+11\times 19=260$.`, r`Les solutions générales sont $x=3+11k$ et $y=19-17k$ avec $k\in\mathbb{Z}$.`, r`La condition $y\ge 0$ donne $k\le 2$.`, r`Les solutions dans $\mathbb{N}^2$ sont $(3\,;\,19)$ et $(14\,;\,2)$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Plus grand entier k admissible`, prompt: r`On considère les entiers $x=5+8k$ et $y=23-6k$, où $k\in\mathbb{Z}$. Quel est le plus grand entier $k$ tel que $x$ et $y$ appartiennent tous deux à $\mathbb{N}$ ?`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 3 },
+    { title: r`Expression de y pour 13x + 17y = 2025`, prompt: r`On considère l'équation $13x+17y=2025$. En écrivant ses solutions générales sous la forme $x=x_0+17k$ et $y=y_0-13k$ avec $k\in\mathbb{Z}$, donner l'expression de $y$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "113-13*k", variable: "k" }, difficulty: 4 },
+    { title: r`Somme des valeurs possibles de x`, prompt: r`On considère l'équation $31x+17y=1000$. Pour chaque solution $(x\,;\,y)$ dans $\mathbb{N}^2$, on note $x$ sa première coordonnée. Quelle est la somme de toutes les valeurs possibles de $x$ ?`, type: "numeric", answer: { type: "numeric", value: 19 }, difficulty: 4 },
+    { title: r`Nombre de solutions de 13x + 17y = 1000`, prompt: r`Combien l'équation $13x+17y=1000$ admet-elle de solutions dans $\mathbb{N}^2$ ?`, type: "qcm", options: [r`$4$`, r`$6$`, r`$5$`, r`Une infinité`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Analyse de 35x + 21y = 700`, prompt: r`On considère l'équation $35x+21y=700$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`En divisant par $7$, l'équation équivaut à $5x+3y=100$.`, r`Les solutions dans $\mathbb{N}^2$ sont les couples $(2+3k\,;\,30-5k)$ pour $k\in\{0\,;\,1\,;\,\ldots\,;\,5\}$.`, r`L'équation admet exactement $7$ solutions dans $\mathbb{N}^2$.`, r`Le couple $(20\,;\,0)$ est une solution dans $\mathbb{N}^2$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Plus petit c pour au moins trois solutions`, prompt: r`Déterminer le plus petit entier naturel $c$ tel que l'équation $13x+8y=c$ admette au moins trois solutions dans $\mathbb{N}^2$.`, type: "numeric", answer: { type: "numeric", value: 208 }, difficulty: 5 },
+    { title: r`Nombre de n rendant 9x + 15y = n soluble`, prompt: r`Soit $n$ un entier tel que $1\le n\le 2025$. Combien de valeurs de $n$ rendent l'équation $9x+15y=n$ soluble dans $\mathbb{N}^2$ ?`, type: "qcm", options: [r`$670$`, r`$672$`, r`$675$`, r`$671$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Chèques de 20 € et de 50 €`, prompt: r`Un commerçant veut régler exactement $2\,020$ € avec des chèques de $20$ € et de $50$ €, en utilisant au moins un chèque de chaque sorte. Combien de répartitions différentes, c'est-à-dire de couples (nombre de chèques de $20$ € ; nombre de chèques de $50$ €), sont possibles ?`, type: "qcm", options: [r`$19$`, r`$21$`, r`$40$`, r`$20$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Quantité 2x + 5y en fonction de k`, prompt: r`On considère l'équation $23x+11y=2024$. En écrivant ses solutions générales sous la forme $x=11k$ et $y=y_0-23k$ avec $k\in\mathbb{Z}$, exprimer la quantité $2x+5y$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "920-93*k", variable: "k" }, difficulty: 6 },
+  ],
   "exp-arithmetique-bezout-p10-s0": [
     { title: r`Énoncé du petit théorème de Fermat`, prompt: r`Soit $p$ un nombre premier et $a$ un entier non divisible par $p$. Quelle congruence est vraie ?`, type: "qcm", options: [r`$a^{p}\equiv 1 \pmod p$`, r`$a^{p-1}\equiv 0 \pmod p$`, r`$a^{p-1}\equiv 1 \pmod p$`, r`$a^{p-1}\equiv a \pmod p$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Calcul direct avec le théorème de Fermat`, prompt: r`Que vaut le reste de la division euclidienne de $3^{6}$ par $7$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
@@ -11450,6 +11538,826 @@ $x\ge 0$ donne $1+3k\ge 0$, soit $k\ge-\frac{1}{3}$, donc $k\ge 0$. $y\ge 0$ don
 B oublie de diviser les pas par $d=2$ : sa famille ne donne qu'une partie des solutions (celles correspondant aux $k$ pairs de la vraie solution générale), et $(4;-1)$ ne convient pas dans $\mathbb{N}^2$. C oublie de préciser les contraintes demandées dans $\mathbb{N}^2$. D se trompe de signe : $y=1+2k$ ne vérifie pas l'équation. Seule A est une rédaction correcte et complète.
 
 > **Conclusion.** La bonne réponse est la proposition A : « $x=1+3k$, $y=1-2k$ avec $k\in\mathbb{Z}$ ; dans $\mathbb{N}^2$, seul $k=0$ convient, donc $(1;1)$. ».`,
+  ],
+  "exp-arithmetique-bezout-methodes-s0": [
+    r`**Étape 1 — Effectuer les divisions euclidiennes.**
+On a $48 = 18 \times 2 + 12$, puis $18 = 12 \times 1 + 6$ et enfin $12 = 6 \times 2 + 0$.
+
+**Étape 2 — Identifier le dernier reste non nul.**
+Le dernier reste non nul est $6$, donc $\operatorname{PGCD}(48\,;\,18) = 6$.
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition B confond le PGCD avec le premier reste $12$, qui ne divise pas $18$. La proposition C donne $8$, qui ne divise pas $18$. La proposition D donne $3$, diviseur commun mais pas le plus grand. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $6$ ».`,
+    r`**Étape 1 — Diviser $1\,073$ par $377$.**
+$1\,073 = 377 \times 2 + 319$, car $377 \times 2 = 754$ et $1\,073 - 754 = 319$.
+
+**Étape 2 — Poursuivre les divisions.**
+$377 = 319 \times 1 + 58$, puis $319 = 58 \times 5 + 29$ et $58 = 29 \times 2 + 0$.
+
+**Étape 3 — Lire le PGCD.**
+Le dernier reste non nul est $29$. On vérifie que $1\,073 = 29 \times 37$ et $377 = 29 \times 13$.
+
+> **Conclusion.** On obtient $\operatorname{PGCD}(1\,073\,;\,377)=\boxed{29}$.`,
+    r`**Étape 1 — Appliquer l'algorithme d'Euclide avec $n \ge 1$.**
+Comme $3n \le 5n$, on divise $5n$ par $3n$ : $5n = 3n \times 1 + 2n$. Ensuite $3n = 2n \times 1 + n$, puis $2n = n \times 2 + 0$.
+
+**Étape 2 — Identifier le dernier reste non nul.**
+Le dernier reste non nul est $n$, donc $\operatorname{PGCD}(5n\,;\,3n) = n$. On pouvait aussi factoriser : $5n = n \times 5$ et $3n = n \times 3$, avec $\operatorname{PGCD}(5\,;\,3) = 1$.
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $n = 4$, on obtient $\operatorname{PGCD}(20\,;\,12) = 4$, ce qui correspond bien à $n$.
+
+> **Conclusion.** On obtient $\operatorname{PGCD}(5n\,;\,3n)=\boxed{n}$, soit [code]n[/code].`,
+    r`**Étape 1 — Rappeler ce qu'est le dernier reste non nul.**
+Dans l'algorithme d'Euclide appliqué à $a$ et $b$ avec $b > 0$, le PGCD de $a$ et $b$ est précisément le dernier reste non nul de la suite des divisions.
+
+**Étape 2 — Conclure sur les deux entiers.**
+Si ce dernier reste non nul vaut $1$, alors $\operatorname{PGCD}(a\,;\,b) = 1$. Par définition, deux entiers dont le PGCD vaut $1$ sont premiers entre eux.
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $a = 35$ et $b = 13$ : $35 = 13 \times 2 + 9$, $13 = 9 \times 1 + 4$, $9 = 4 \times 2 + 1$, donc le dernier reste non nul est $1$ et $35$ et $13$ sont premiers entre eux.
+
+> **Conclusion.** La réponse est « vrai » : un dernier reste non nul égal à $1$ signifie que $a$ et $b$ sont premiers entre eux.`,
+    r`**Étape 1 — Écrire la division euclidienne.**
+On a $a = bq + r$ avec $0 \le r < b$. Le reste vérifie donc $r = a - bq$.
+
+**Étape 2 — Montrer l'égalité des diviseurs communs.**
+Si $d$ divise $a$ et $b$, alors $d$ divise $r = a - bq$. Réciproquement, si $d$ divise $b$ et $r$, alors $d$ divise $a = bq + r$. Les diviseurs communs de $a$ et $b$ sont donc les mêmes que ceux de $b$ et $r$, et leurs plus grands éléments coïncident : $\operatorname{PGCD}(a\,;\,b) = \operatorname{PGCD}(b\,;\,r)$.
+
+**Étape 3 — Écarter les distracteurs.**
+A et B mélangent les rôles de $a$, $b$, $q$ et $r$ ; D utilise le quotient $q$ au lieu du reste. Seule C traduit l'invariance du PGCD.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\operatorname{PGCD}(a\,;\,b)=\operatorname{PGCD}(b\,;\,r)$ ».`,
+    r`**Étape 1 — Poser les divisions successives.**
+$418 = 253 \times 1 + 165$, puis $253 = 165 \times 1 + 88$.
+
+**Étape 2 — Continuer jusqu'au reste nul.**
+$165 = 88 \times 1 + 77$, $88 = 77 \times 1 + 11$, enfin $77 = 11 \times 7 + 0$.
+
+**Étape 3 — Lire et vérifier le résultat.**
+Le dernier reste non nul est $11$, donc $\operatorname{PGCD}(418\,;\,253) = 11$. On vérifie que $418 = 11 \times 38$ et $253 = 11 \times 23$.
+
+> **Conclusion.** On obtient $\operatorname{PGCD}(418\,;\,253)=\boxed{11}$.`,
+    r`**Étape 1 — Décroissance et arrêt anticipé.**
+Les restes non nuls forment une suite strictement décroissante : A est vraie. Si un reste non nul divise le précédent, il est le PGCD et on peut s'arrêter : D est vraie.
+
+**Étape 2 — PGCD et complexité.**
+Le PGCD est le dernier reste non nul : B est vraie. Le nombre de divisions est de l'ordre du logarithme des entiers, pas exponentiel : C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « La suite des restes non nuls est strictement décroissante. », la proposition B : « Le PGCD de $a$ et $b$ est le dernier reste non nul obtenu. » et la proposition D : « Si un reste non nul divise le reste précédent, on peut s'arrêter : ce reste est le PGCD. ».`,
+    r`**Étape 1 — Appliquer l'algorithme d'Euclide.**
+Pour $n \ge 1$, la division de $n+1$ par $n$ donne $n+1 = n \times 1 + 1$, puis $n = 1 \times n + 0$.
+
+**Étape 2 — Lire le dernier reste non nul.**
+Le dernier reste non nul est $1$, donc $\operatorname{PGCD}(n\,;\,n+1) = 1$. Pour $n = 0$, on a $\operatorname{PGCD}(0\,;\,1) = 1$ par la convention $\operatorname{PGCD}(a\,;\,0) = \lvert a \rvert$.
+
+**Étape 3 — Interpréter.**
+Deux entiers consécutifs sont donc toujours premiers entre eux : aucun entier plus grand que $1$ ne peut diviser à la fois $n$ et $n+1$.
+
+> **Conclusion.** La réponse est « 1 » : on a $\operatorname{PGCD}(n\,;\,n+1) = 1$ pour tout entier naturel $n$.`,
+    r`**Étape 1 — Dérouler les divisions.**
+$89 = 55 \times 1 + 34$, $55 = 34 \times 1 + 21$, $34 = 21 \times 1 + 13$, $21 = 13 \times 1 + 8$, $13 = 8 \times 1 + 5$, $8 = 5 \times 1 + 3$, $5 = 3 \times 1 + 2$, $3 = 2 \times 1 + 1$, $2 = 1 \times 2 + 0$.
+
+**Étape 2 — Compter les divisions et les quotients.**
+Il y a $9$ divisions : les huit premières ont pour quotient $1$ et la dernière a pour quotient $2$. Le dernier reste non nul est $1$, donc $\operatorname{PGCD}(89\,;\,55) = 1$.
+
+**Étape 3 — Écarter les distracteurs.**
+Les propositions A, B et C annoncent $7$, $8$ ou $10$ divisions : elles oublient ou ajoutent une étape. Seule la proposition D décrit exactement les $9$ divisions.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $9$ divisions, avec huit quotients égaux à $1$ puis un dernier quotient égal à $2$ ».`,
+    r`**Étape 1 — Vérifier le début de la suite.**
+On a bien $135 = 84 \times 1 + 51$, donc $r_2 = 51$.
+
+**Étape 2 — Calculer $r_3$ puis $r_4$.**
+$84 = 51 \times 1 + 33$, donc $r_3 = 33$. Puis $51 = 33 \times 1 + 18$, donc $r_4 = 18$.
+
+**Étape 3 — Poursuivre pour contrôler.**
+$33 = 18 \times 1 + 15$, $18 = 15 \times 1 + 3$, $15 = 3 \times 5 + 0$. Le PGCD est $3$ et $r_4 = 18$ est bien cohérent avec $3$ qui divise $18$.
+
+> **Conclusion.** On obtient $r_4=\boxed{18}$.`,
+    r`**Étape 1 — Factoriser les deux expressions.**
+On remarque que $3n+3 = 3(n+1)$ et $2n+2 = 2(n+1)$.
+
+**Étape 2 — Appliquer l'algorithme d'Euclide.**
+Comme $2(n+1) \le 3(n+1)$, on divise $3(n+1)$ par $2(n+1)$ : $3(n+1) = 2(n+1) \times 1 + (n+1)$. Puis $2(n+1) = (n+1) \times 2 + 0$. Le dernier reste non nul est $n+1$.
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $n = 2$, on obtient $\operatorname{PGCD}(9\,;\,6) = 3 = 2+1$.
+
+> **Conclusion.** On obtient $\operatorname{PGCD}(3n+3\,;\,2n+2)=\boxed{n+1}$, soit [code]n+1[/code].`,
+    r`**Étape 1 — Relier $r$ à $a$ et $b$.**
+On a $a = bq + r$, donc $r = a - bq$. Si $d$ divise $a$ et $b$, il divise $r$ : A est vraie.
+
+**Étape 2 — Faire la réciproque et conclure.**
+Si $d$ divise $b$ et $r$, il divise $a = bq + r$ : C est vraie. Les diviseurs communs sont donc exactement les mêmes : D est vraie, et $\operatorname{PGCD}(a\,;\,b)=\operatorname{PGCD}(b\,;\,r)$.
+
+**Étape 3 — Écarter la proposition fausse.**
+Si $r = 0$, alors $b$ divise $a$ et $\operatorname{PGCD}(a\,;\,b) = b$, qui est bien défini : B est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Tout diviseur commun de $a$ et $b$ divise $r$. », la proposition C : « Tout diviseur commun de $b$ et $r$ divise $a$. » et la proposition D : « Les diviseurs communs de $a$ et $b$ sont exactement ceux de $b$ et $r$. ».`,
+    r`**Étape 1 — Se ramener à un entier positif.**
+Le PGCD de deux entiers est un entier naturel, et $\operatorname{PGCD}(-156\,;\,48) = \operatorname{PGCD}(156\,;\,48)$. Les propositions A et D qui donnent $-12$ sont donc exclues.
+
+**Étape 2 — Appliquer l'algorithme d'Euclide.**
+$156 = 48 \times 3 + 12$, puis $48 = 12 \times 4 + 0$. Le dernier reste non nul est $12$, donc $\operatorname{PGCD}(-156\,;\,48) = 12$.
+
+**Étape 3 — Écarter l'autre distracteur.**
+La proposition C donne $6$, diviseur commun mais pas le plus grand. Seule la proposition B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $12$ ».`,
+    r`**Étape 1 — Traduire le problème en PGCD.**
+Le côté $c$ d'un carré doit diviser la longueur $1\,274$ et la largeur $910$. Pour que les carrés soient les plus grands possibles, $c = \operatorname{PGCD}(1\,274\,;\,910)$.
+
+**Étape 2 — Appliquer l'algorithme d'Euclide.**
+$1\,274 = 910 \times 1 + 364$, $910 = 364 \times 2 + 182$, $364 = 182 \times 2 + 0$. Le dernier reste non nul est $182$.
+
+**Étape 3 — Vérifier le pavage.**
+On a $1\,274 = 182 \times 7$ et $910 = 182 \times 5$ : le rectangle est pavé par $7 \times 5 = 35$ carrés de côté $182$ mm.
+
+> **Conclusion.** La longueur du côté est $\boxed{182}$ millimètres.`,
+    r`**Étape 1 — Diviser le plus grand par le plus petit.**
+Pour $k \ge 1$, on a $9k > 6k$ et $9k = 6k \times 1 + 3k$.
+
+**Étape 2 — Terminer l'algorithme.**
+Ensuite $6k = 3k \times 2 + 0$. Le dernier reste non nul est $3k$, donc $\operatorname{PGCD}(6k\,;\,9k) = 3k$.
+
+**Étape 3 — Contrôler et interpréter.**
+Pour $k = 5$, on obtient $\operatorname{PGCD}(30\,;\,45) = 15 = 3 \times 5$. Plus généralement, $6k = 3k \times 2$ et $9k = 3k \times 3$, avec $\operatorname{PGCD}(2\,;\,3) = 1$.
+
+> **Conclusion.** On obtient $\operatorname{PGCD}(6k\,;\,9k)=\boxed{3k}$, soit [code]3*k[/code].`,
+    r`**Étape 1 — Dérouler l'algorithme d'Euclide.**
+$3n+2 = (2n+1) \times 1 + (n+1)$, puis $2n+1 = (n+1) \times 1 + n$, puis $n+1 = n \times 1 + 1$ et $n = 1 \times n + 0$.
+
+**Étape 2 — Identifier le PGCD.**
+Le dernier reste non nul est $1$, donc $\operatorname{PGCD}(3n+2\,;\,2n+1) = 1$ pour tout entier naturel $n$.
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition D est fausse : $2n+1$ ne divise pas $3n+2$ en général (pour $n=2$, $5$ ne divise pas $8$). Les propositions B et C donnent $n$ ou $n+1$, qui ne divisent pas toujours les deux nombres. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $1$ ».`,
+    r`**Étape 1 — Pires cas et quotients.**
+Les pires cas sont les couples de termes consécutifs de Fibonacci : A est vraie. Pour $89$ et $55$, il y a $9$ divisions (huit quotients égaux à $1$ puis $2$) : B est vraie et D est fausse.
+
+**Étape 2 — Termes consécutifs de Fibonacci.**
+La descente de l'algorithme se termine par le reste $1$, donc deux termes consécutifs de Fibonacci sont premiers entre eux : C est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Les pires cas de l'algorithme d'Euclide sont donnés par des termes consécutifs de la suite de Fibonacci. », la proposition B : « Pour le couple $(89\,;\,55)$, les huit premiers quotients valent $1$ et le dernier vaut $2$. » et la proposition C : « Deux termes consécutifs de la suite de Fibonacci sont toujours premiers entre eux. ».`,
+    r`**Étape 1 — Diviser $5^{10}-1$ par $5^6-1$.**
+On a $5^6-1 = 15\,624$ et $5^{10}-1 = 9\,765\,624$. Or $9\,765\,624 = 15\,624 \times 625 + 624$.
+
+**Étape 2 — Poursuivre l'algorithme d'Euclide.**
+$15\,624 = 624 \times 25 + 24$, puis $624 = 24 \times 26 + 0$.
+
+**Étape 3 — Conclure.**
+Le dernier reste non nul est $24$, donc $\operatorname{PGCD}(5^{10}-1\,;\,5^6-1) = 24$. On vérifie que $624 = 24 \times 26$ et $15\,624 = 24 \times 651$.
+
+> **Conclusion.** On obtient $\operatorname{PGCD}(5^{10}-1\,;\,5^6-1)=\boxed{24}$.`,
+    r`**Étape 1 — Effectuer la division euclidienne.**
+On écrit $n^2+1 = (n+1)(n-1) + 2$, donc le reste de la division de $n^2+1$ par $n+1$ est $2$ pour tout $n \ge 2$.
+
+**Étape 2 — Appliquer l'invariance du PGCD.**
+Ainsi $\operatorname{PGCD}(n^2+1\,;\,n+1) = \operatorname{PGCD}(n+1\,;\,2)$. Ce PGCD vaut $2$ si et seulement si $n+1$ est pair, c'est-à-dire si $n$ est impair.
+
+**Étape 3 — Écarter les distracteurs.**
+Pour $n$ pair, $n+1$ est impair et le PGCD vaut $1$ : B et C sont fausses. Pour $n = 2$, $\operatorname{PGCD}(5\,;\,3) = 1$, donc D est fausse aussi.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Les entiers $n$ impairs ».`,
+    r`**Étape 1 — Simplifier par différence.**
+Posons $A = n(2n+1)$ et $B = (2n+1)(n+1)$. Alors $B - A = (2n+1)(n+1) - n(2n+1) = 2n+1$. Donc $\operatorname{PGCD}(A\,;\,B) = \operatorname{PGCD}(A\,;\,2n+1)$.
+
+**Étape 2 — Terminer par division euclidienne.**
+Or $A = n(2n+1) = (2n+1) \times n + 0$. Le reste est nul, donc le PGCD cherché est $2n+1$, qui est bien un entier positif pour $n \ge 1$.
+
+**Étape 3 — Contrôler.**
+Pour $n = 2$, $A = 10$ et $B = 15$, et $\operatorname{PGCD}(10\,;\,15) = 5 = 2 \times 2 + 1$.
+
+> **Conclusion.** On obtient $\operatorname{PGCD}(n(2n+1)\,;\,(2n+1)(n+1))=\boxed{2n+1}$, soit [code]2*n+1[/code].`,
+  ],
+  "exp-arithmetique-bezout-methodes-s1": [
+    r`**Étape 1 — Énoncer le théorème.**
+Pour tous entiers $a$ et $b$ non tous nuls, il existe des entiers $u$ et $v$ tels que $au+bv=\operatorname{PGCD}(a,b)$ : c'est la proposition B.
+
+**Étape 2 — Écarter A et C.**
+A n'est vraie que si $a$ et $b$ sont premiers entre eux : avec $a=4$ et $b=6$, tout nombre $4u+6v$ est pair, donc jamais égal à $1$. Pour C, $\operatorname{PGCD}(a,b)$ divise $au+bv$, donc ne peut pas diviser $\operatorname{PGCD}(a,b)+1$.
+
+**Étape 3 — Écarter D.**
+Les coefficients ne sont pas uniques : si $au+bv=d$, alors $a(u+kb)+b(v-ka)=d$ pour tout $k\in\mathbb{Z}$. Ainsi $2\times 2+3\times(-1)=1$ et $2\times(-1)+3\times 1=1$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Il existe des entiers $u$ et $v$ tels que $au+bv=\operatorname{PGCD}(a,b)$. »`,
+    r`**Étape 1 — Réécrire l'égalité dans l'ordre demandé.**
+On sait que $23 \times 7 - 40 \times 4 = 1$, soit $161 - 160 = 1$. La commutativité du produit permet d'écrire $40 \times (-4) + 23 \times 7 = 1$.
+
+**Étape 2 — Identifier $u$ et vérifier.**
+En comparant avec $40u + 23 \times 7 = 1$, on lit $u = -4$. On contrôle : $40 \times (-4) = -160$ et $-160 + 161 = 1$. Le couple $(u;v)=(-4;7)$ est donc une relation de Bézout pour $40$ et $23$, qui sont premiers entre eux puisque $\operatorname{PGCD}(40,23)$ divise $1$.
+
+> **Conclusion.** On obtient $u=\boxed{-4}$`,
+    r`**Étape 1 — Reconnaître le critère de Bézout.**
+Le théorème de Bézout appliqué à $a$ et $b$ non tous nuls donne l'existence de $u$ et $v$ tels que $au+bv=\operatorname{PGCD}(a,b)$. Si $au+bv=1$, alors $\operatorname{PGCD}(a,b)$ divise $au+bv=1$, donc $\operatorname{PGCD}(a,b)=1$.
+
+**Étape 2 — Conclure dans l'autre sens.**
+Réciproquement, si $\operatorname{PGCD}(a,b)=1$, le théorème de Bézout fournit $u$ et $v$ tels que $au+bv=1$. L'existence d'une telle relation équivaut donc à « $a$ et $b$ sont premiers entre eux ».
+
+> **Conclusion.** Les entiers $a$ et $b$ sont premiers entre eux : la réponse est « premiers entre eux ».`,
+    r`**Étape 1 — Utiliser la non-unicité des coefficients.**
+Si $au+bv=d$, alors pour tout $k\in\mathbb{Z}$, $a(u+kb)+b(v-ka)=d$. Ici $a=17$, $b=42$, $u=5$ et $v=-2$ donnent bien $17 \times 5 + 42 \times (-2)=1$.
+
+**Étape 2 — Calculer $v_k$.**
+En appliquant la formule, $u_k = 5+42k$ et $v_k = -2-17k$. On vérifie directement :
+$$17(5+42k)+42(-2-17k)=85+714k-84-714k=1.$$
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $k=1$, $v_1=-19$ et $17 \times 47 + 42 \times (-19)=799-798=1$. Le résultat est cohérent.
+
+> **Conclusion.** On obtient $v_k=\boxed{-2-17k}$, soit [code]-2-17*k[/code].`,
+    r`**Étape 1 — Poser les divisions euclidiennes.**
+On a $35 = 1 \times 24 + 11$, puis $24 = 2 \times 11 + 2$ et $11 = 5 \times 2 + 1$. Le dernier reste non nul est $1$, donc $\operatorname{PGCD}(35,24)=1$.
+
+**Étape 2 — Remonter en exprimant chaque reste.**
+On isole $1$ :
+$$1 = 11 - 5 \times 2 = 11 - 5(24 - 2 \times 11) = 11 \times 11 - 5 \times 24,$$
+puis $11 = 35 - 24$, d'où $1 = 11(35-24) - 5 \times 24 = 11 \times 35 - 16 \times 24$.
+
+**Étape 3 — Justifier l'unicité de $u$.**
+On a donc $u=11$ et $v=-16$. Toutes les solutions sont $u=11+24k$ ; la condition $0 < u \le 24$ impose $k=0$. Contrôle : $35 \times 11 - 24 \times 16 = 385-384=1$.
+
+> **Conclusion.** On obtient $u=\boxed{11}$.`,
+    r`**Étape 1 — Appliquer l'algorithme d'Euclide.**
+$1\,260 = 2 \times 495 + 270$, $495 = 1 \times 270 + 225$, $270 = 1 \times 225 + 45$ et $225 = 5 \times 45 + 0$. Le PGCD est donc $45$.
+
+**Étape 2 — Remonter les égalités.**
+$$45 = 270 - 225 = 270 - (495 - 270) = 2 \times 270 - 495.$$
+Or $270 = 1\,260 - 2 \times 495$, donc
+$$45 = 2(1\,260 - 2 \times 495) - 495 = 2 \times 1\,260 - 5 \times 495.$$
+
+**Étape 3 — Écarter les distracteurs.**
+A oublie le facteur $2$ devant $495$ ; B commet une erreur de signe ; D échange les coefficients. Contrôle : $2 \times 1\,260 - 5 \times 495 = 2\,520 - 2\,475 = 45$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $45 = 2 \times 1\,260 - 5 \times 495$ ».`,
+    r`**Étape 1 — Vérifier A et B.**
+A est fausse : les coefficients de Bézout ne sont pas uniques. B est vraie : en développant, $a(u+kb)+b(v-ka)=au+bv+kab-kab=d$.
+
+**Étape 2 — Vérifier C et D.**
+C est vraie : c'est le critère de Bézout pour deux entiers non tous nuls. D est vraie : si $au+bv=1$, tout diviseur commun $d$ de $a$ et $b$ divise $1$, donc $\operatorname{PGCD}(a,b)=1$.
+
+**Étape 3 — Contrôler par un exemple.**
+Avec $a=4$ et $b=6$, $d=2$ : $4 \times 2 + 6 \times (-1)=2$ et $4 \times 5 + 6 \times (-3)=2$, ce qui illustre la non-unicité.
+
+> **Conclusion.** La proposition A est fausse ; la proposition B est vraie (« Si $au+bv=d$, alors $a(u+kb)+b(v-ka)=d$ pour tout $k\in\mathbb{Z}$. »), la proposition C est vraie (« $a$ et $b$ sont premiers entre eux si et seulement s'il existe $u,v\in\mathbb{Z}$ tels que $au+bv=1$. ») et la proposition D est vraie.`,
+    r`**Étape 1 — Écrire l'égalité vérifiée par $v$.**
+On veut $a \times 1 + b \times v = 1$, c'est-à-dire $(x^2+1)+xv=1$. En retranchant $x^2+1$ de chaque côté, on obtient $xv=-x^2$.
+
+**Étape 2 — Résoudre.**
+Si $x\neq 0$, la simplification par $x$ donne $v=-x$. Si $x=0$, l'entier $v=0=-x$ convient aussi puisque $a=1$ et $b=0$. La formule $v=-x$ convient donc à tout entier $x$.
+
+**Étape 3 — Vérifier et interpréter.**
+$(x^2+1) \times 1 + x \times (-x)=x^2+1-x^2=1$. Ainsi $a$ et $b$ sont premiers entre eux pour tout $x$, et le couple $(1;-x)$ est une relation de Bézout.
+
+> **Conclusion.** On obtient $v=\boxed{-x}$, soit [code]-x[/code].`,
+    r`**Étape 1 — Utiliser la divisibilité du PGCD.**
+Posons $d=\operatorname{PGCD}(a,b)$. Par définition, $d$ divise $a$ et $d$ divise $b$. Donc $d$ divise $au+bv$ pour tous entiers $u$ et $v$. Ici $au+bv=3$, donc $d$ divise $3$ : la proposition A est vraie.
+
+**Étape 2 — Écarter B et C.**
+B est fausse : avec $a=4$ et $b=5$, $4 \times 2+5 \times (-1)=3$ et $\operatorname{PGCD}(4,5)=1$. C est fausse : $d$ divise $3$, donc $d\in\{1;3\}$ ; pour $a=4$, $b=5$, $d=1$ n'est pas un multiple de $3$.
+
+**Étape 3 — Écarter D.**
+D est fausse : avec $a=6$ et $b=9$, $6 \times (-1)+9 \times 1=3$ alors que $\operatorname{PGCD}(6,9)=3$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\operatorname{PGCD}(a,b)$ divise $3$ ».`,
+    r`**Étape 1 — Appliquer l'algorithme d'Euclide.**
+On obtient $87 = 2 \times 38 + 11$, $38 = 3 \times 11 + 5$ et $11 = 2 \times 5 + 1$. Le dernier reste non nul est $1$, donc $\operatorname{PGCD}(87,38)=1$.
+
+**Étape 2 — Remonter.**
+$$1 = 11 - 2 \times 5 = 11 - 2(38 - 3 \times 11) = 7 \times 11 - 2 \times 38.$$
+Puis $11 = 87 - 2 \times 38$, d'où
+$$1 = 7(87 - 2 \times 38) - 2 \times 38 = 7 \times 87 - 16 \times 38.$$
+
+**Étape 3 — Contrôler et conclure.**
+On lit $u=7$ et $v=-16$. Vérification : $7 \times 87 - 16 \times 38 = 609 - 608 = 1$. Toutes les solutions sont $u=7+38k$ ; la condition $0 \le u < 38$ donne $k=0$, donc $u=7$.
+
+> **Conclusion.** On obtient $u=\boxed{7}$.`,
+    r`**Étape 1 — Calculer $u'$.**
+On a $u' = 3 + 2 \times 37 = 3 + 74 = 77$. L'égalité de départ $25 \times 3 - 37 \times 2 = 1$ montre que $25 \times 3 + 37 \times (-2) = 1$.
+
+**Étape 2 — Utiliser la formule de non-unicité.**
+Si $au+bv=1$, alors $a(u+kb)+b(v-ka)=1$ pour tout entier $k$. Ici $a=25$, $b=37$, $u=3$, $v=-2$ et $k=2$ donnent $u' = 3 + 2 \times 37 = 77$ et $v' = -2 - 2 \times 25 = -52$.
+
+**Étape 3 — Vérifier.**
+$25 \times 77 + 37 \times (-52) = 1\,925 - 1\,924 = 1$. Donc $v'=-52$.
+
+> **Conclusion.** On obtient $v' = \boxed{-52}$, donc la réponse est « -52 ».`,
+    r`**Étape 1 — Vérifier la relation initiale.**
+$5 \times 13 - 8 \times 8 = 65 - 64 = 1$, donc $5 \times 13 + 8 \times (-8) = 1$.
+
+**Étape 2 — Exprimer $v_k$ en fonction de $k$.**
+On a $5(13+8k) + 8v_k = 1$, soit $65 + 40k + 8v_k = 1$. Donc $8v_k = -64 - 40k$ et $v_k = -8 - 5k$. On reconnaît la formule de non-unicité avec $a=5$, $b=8$ : $u_k = 13+8k$ et $v_k = -8-5k$.
+
+**Étape 3 — Additionner.**
+$u_k + v_k = (13+8k) + (-8-5k) = 5 + 3k$. Contrôle pour $k=2$ : $u_2=29$, $v_2=-18$ et $5 \times 29 + 8 \times (-18) = 145 - 144 = 1$, puis $u_2+v_2 = 11 = 5+3 \times 2$.
+
+> **Conclusion.** On obtient $u_k+v_k = \boxed{3k+5}$, soit [code]3*k+5[/code].`,
+    r`**Étape 1 — Écarter A, B et C.**
+Posons $d=\operatorname{PGCD}(a,b)$, $a=da'$ et $b=db'$. Alors $au+bv=d(a'u+b'v)$ est toujours un multiple de $d$. Pour $d>1$, $d-1$ n'est pas un multiple de $d$ : A est fausse (exemple $a=4$, $b=6$, $d=2$). B est fausse car les coefficients ne sont pas uniques : $4 \times 2+6 \times (-1)=2$ et $4 \times 5+6 \times (-3)=2$. C est fausse : avec $a=4$, $b=6$, $d=2$ et $4 \times 2+6 \times (-1)=2$.
+
+**Étape 2 — Démontrer D.**
+Si $au+bv=d$, alors $d(a'u+b'v)=d$, donc $a'u+b'v=1$. Tout diviseur commun de $u$ et $v$ divise $a'u+b'v=1$, donc $\operatorname{PGCD}(u,v)=1$ : D est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Si $au+bv=d$, alors $u$ et $v$ sont premiers entre eux. »`,
+    r`**Étape 1 — Appliquer l'algorithme d'Euclide.**
+$124 = 2 \times 45 + 34$, $45 = 1 \times 34 + 11$ et $34 = 3 \times 11 + 1$. Donc $\operatorname{PGCD}(124,45)=1$.
+
+**Étape 2 — Remonter les égalités.**
+$$1 = 34 - 3 \times 11 = 34 - 3(45 - 34) = 4 \times 34 - 3 \times 45.$$
+Comme $34 = 124 - 2 \times 45$,
+$$1 = 4(124 - 2 \times 45) - 3 \times 45 = 4 \times 124 - 11 \times 45.$$
+
+**Étape 3 — Justifier l'unicité et calculer $u+v$.**
+On lit $u=4$ et $v=-11$. Les solutions sont $u=4+45k$ ; la condition $0 \le u < 45$ impose $k=0$, donc ce couple est unique. Ainsi $u+v = 4-11 = -7$. Contrôle : $124 \times 4 - 45 \times 11 = 496 - 495 = 1$.
+
+> **Conclusion.** On obtient $u+v=\boxed{-7}$.`,
+    r`**Étape 1 — Vérifier A et B.**
+A est vraie : c'est le théorème de Bézout. B est vraie : si $au+bv=1$, tout diviseur commun $d$ de $a$ et $b$ divise $1$, donc $d=1$.
+
+**Étape 2 — Vérifier C et D.**
+C est fausse : $2 \times 1 + 3 \times 1 = 5$ mais $\operatorname{PGCD}(2,3)=1$. D est vraie : $a(u+kb)+b(v-ka)=au+kab+bv-kab=au+bv$.
+
+**Étape 3 — Contrôler.**
+Pour A, avec $a=3$ et $b=5$ : $3 \times 2+5 \times (-1)=1$. Pour D, avec $k=1$ : $3(2+5)+5(-1-3)=21-20=1$.
+
+> **Conclusion.** La proposition A est vraie (« Si $a$ et $b$ sont premiers entre eux, alors il existe des entiers $u$ et $v$ tels que $au+bv=1$. »), la proposition B est vraie (« Si $au+bv=1$ pour certains entiers $u$ et $v$, alors $a$ et $b$ sont premiers entre eux. ») et la proposition D est vraie (« Pour tout entier $k$, $a(u+kb)+b(v-ka)=au+bv$. ») ; la proposition C est fausse.`,
+    r`**Étape 1 — Effectuer la division euclidienne.**
+On développe $(x+2)(x+1) = x^2+3x+2$. Ainsi $a = x^2+3x+3 = (x+2)(x+1)+1 = (x+2)b+1$.
+
+**Étape 2 — En déduire $v$.**
+La relation $a+bv=1$ s'écrit $(x+2)b+1+bv=1$, soit $b(v+x+2)=0$. Si $b\neq 0$, on obtient $v=-x-2$. Si $b=0$, c'est-à-dire $x=-1$, alors $a=1$ et la valeur $v=-x-2=-1$ convient encore. La formule $v=-x-2$ est donc valable pour tout entier $x$.
+
+**Étape 3 — Vérifier.**
+$a+b(-x-2)=x^2+3x+3-(x+1)(x+2)=x^2+3x+3-(x^2+3x+2)=1$. Donc $a$ et $b$ sont premiers entre eux pour tout $x$.
+
+> **Conclusion.** On obtient $v=\boxed{-x-2}$, soit [code]-x-2[/code].`,
+    r`**Étape 1 — Trouver une solution particulière.**
+On remarque que $7 \times 3 + 5 \times (-4) = 21-20 = 1$. Le couple $(3;-4)$ est donc une solution de $7u+5v=1$. Comme $\operatorname{PGCD}(7,5)=1$, toutes les solutions sont $u=3+5k$ et $v=-4-7k$, avec $k\in\mathbb{Z}$.
+
+**Étape 2 — Appliquer les deux encadrements.**
+Pour $u$ : $-10 \le 3+5k \le 10$ donne $-2,6 \le k \le 1,4$, donc $k\in\{-2;-1;0;1\}$. Pour $v$ : $-10 \le -4-7k \le 10$ donne $-2 \le k \le 0,86$, donc $k\in\{-2;-1;0\}$.
+
+**Étape 3 — Dénombrer.**
+Les valeurs de $k$ compatibles sont $-2$, $-1$ et $0$, soit $3$ couples : $(-7;10)$, $(-2;3)$ et $(3;-4)$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $3$ couples ».`,
+    r`**Étape 1 — Appliquer l'algorithme d'Euclide.**
+$1\,000 = 2 \times 361 + 278$ ; $361 = 278 + 83$ ; $278 = 3 \times 83 + 29$ ; $83 = 2 \times 29 + 25$ ; $29 = 25 + 4$ ; $25 = 6 \times 4 + 1$. Le PGCD est $1$.
+
+**Étape 2 — Dresser le tableau de remontée.**
+Avec $r_k = u_k \times 1\,000 + v_k \times 361$, $(u_0,v_0)=(1,0)$, $(u_1,v_1)=(0,1)$ et la récurrence $r_{k+2}=r_k-q_{k+1}r_{k+1}$ appliquée aussi aux $u_k$ et $v_k$ :
+$(u_2,v_2)=(1,-2)$ ; $(u_3,v_3)=(-1,3)$ ; $(u_4,v_4)=(4,-11)$ ; $(u_5,v_5)=(-9,25)$ ; $(u_6,v_6)=(13,-36)$ ; $(u_7,v_7)=(-87,241)$.
+
+**Étape 3 — Contrôler et ajuster.**
+On a $1\,000 \times (-87) + 361 \times 241 = -87\,000 + 87\,001 = 1$. Les solutions sont $u=-87+361k$ ; la condition $0 \le u < 361$ donne $k=1$, donc $u=274$.
+
+> **Conclusion.** On obtient $u=\boxed{274}$.`,
+    r`**Étape 1 — Vérifier A et C.**
+A est vraie : c'est le théorème de Bézout. C est vraie : si $a$ et $b$ sont premiers entre eux, Bézout donne $au_0+bv_0=1$, donc $n=a(nu_0)+b(nv_0)$.
+
+**Étape 2 — Vérifier B.**
+B est fausse : si $d=6$, alors $6$ divise $a$ et $b$, donc $6$ divise $au+bv$ ; or $3$ n'est pas divisible par $6$.
+
+**Étape 3 — Vérifier D.**
+D est fausse en général : pour $a=4$, $b=6$, $d=2$ et $(u_0;v_0)=(2;-1)$, la famille $(2+6k;-1-4k)$ ne contient pas $(5;-3)$, or $4 \times 5+6 \times (-3)=2$. Les solutions sont $(u_0+kb/d\,;\,v_0-ka/d)$.
+
+> **Conclusion.** La proposition A est vraie (« L'égalité $au+bv=d$ admet au moins une solution entière. ») et la proposition C est vraie (« Si $a$ et $b$ sont premiers entre eux, alors tout entier relatif $n$ s'écrit $n=au+bv$ avec $u,v\in\mathbb{Z}$. ») ; la proposition B est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Prouver que $a$ et $b$ sont premiers entre eux.**
+On calcule $3a-2b = 3(2n+1)-2(3n+1) = 6n+3-6n-2 = 1$. Cette relation de Bézout montre que $\operatorname{PGCD}(a,b)$ divise $1$, donc $\operatorname{PGCD}(a,b)=1$ pour tout entier $n \ge 1$.
+
+**Étape 2 — Décrire toutes les solutions.**
+Le couple $(3;-2)$ est une solution de $au+bv=1$. Puisque $a$ et $b$ sont premiers entre eux, toutes les solutions sont $u=3+kb=3+(3n+1)k$ et $v=-2-ka=-2-(2n+1)k$, $k\in\mathbb{Z}$. C'est la proposition D.
+
+**Étape 3 — Écarter A, B et C.**
+A échange $a$ et $b$ : pour $n=1$, $3(3+3k)+4(-2-4k)=1-7k$, qui ne vaut $1$ que pour $k=0$. B donne $au+bv=k$, égal à $1$ seulement pour $k=1$. C donne $1-nk$, égal à $1$ seulement si $k=0$ (car $n \ge 1$).
+
+> **Conclusion.** La bonne réponse est la proposition D : « $u=3+(3n+1)k$ et $v=-2-(2n+1)k$, $k\in\mathbb{Z}$ ».`,
+  ],
+  "exp-arithmetique-bezout-methodes-s2": [
+    r`**Étape 1 — Appliquer le critère de solvabilité.**
+L'équation $ax+by=c$ admet des solutions dans $\mathbb{Z}^2$ si et seulement si $\operatorname{PGCD}(a,b)$ divise $c$. Ici $\operatorname{PGCD}(18,30)=6$ : il faut donc que $6$ divise $c$.
+
+**Étape 2 — Tester les quatre valeurs.**
+$15$ n'est pas divisible par $6$ (car $15=6\times2+3$) ; $27=6\times4+3$ non plus ; $33=6\times5+3$ non plus. En revanche $48=6\times8$ est divisible par $6$.
+
+**Étape 3 — Conclure.**
+Seule la valeur $c=48$ convient, ce qui correspond à la proposition D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $48$ ».`,
+    r`**Étape 1 — Vérifier la condition de solvabilité.**
+$\operatorname{PGCD}(14,21)=7$ et $7$ divise $35$ (car $35=7\times5$) : l'équation admet bien des solutions dans $\mathbb{Z}^2$.
+
+**Étape 2 — Remplacer x par 4.**
+On a $14\times4+21y=35$, soit $56+21y=35$, donc $21y=35-56=-21$.
+
+**Étape 3 — Isoler y et vérifier.**
+$y=\dfrac{-21}{21}=-1$. Vérification : $14\times4+21\times(-1)=56-21=35$. Le couple $(4\,;\,-1)$ est bien solution.
+
+> **Conclusion.** La valeur demandée est $\boxed{-1}$.`,
+    r`**Étape 1 — Calculer le PGCD des coefficients.**
+On a $10=2\times5$ et $15=3\times5$, donc $\operatorname{PGCD}(10,15)=5$.
+
+**Étape 2 — Appliquer le critère.**
+L'équation $10x+15y=8$ admet des solutions dans $\mathbb{Z}^2$ si et seulement si $5$ divise $8$. Or $8=5\times1+3$ : la division euclidienne de $8$ par $5$ donne un reste non nul, donc $5$ ne divise pas $8$.
+
+**Étape 3 — Justifier directement.**
+Si $10x+15y=8$, alors $5$ diviserait $10x+15y=5(2x+3y)$, donc $5$ diviserait $8$, ce qui est absurde. Il n'existe aucune solution.
+
+> **Conclusion.** La réponse est « non » : l'équation $10x+15y=8$ n'admet aucune solution dans $\mathbb{Z}^2$.`,
+    r`**Étape 1 — Vérifier la solution particulière.**
+$7\times1+5\times1=12$, donc $(1\,;\,1)$ est bien une solution de $7x+5y=12$.
+
+**Étape 2 — Diviser par le PGCD.**
+Comme $\operatorname{PGCD}(7,5)=1$, on a $a'=7$ et $b'=5$. D'après le cours, toutes les solutions sont $x=1+b'k=1+5k$ et $y=1-a'k=1-7k$, avec $k\in\mathbb{Z}$.
+
+**Étape 3 — Vérifier la forme générale.**
+En reportant : $7(1+5k)+5(1-7k)=7+35k+5-35k=12$. La réciproque est immédiate par le théorème de Gauss puisque $7$ et $5$ sont premiers entre eux.
+
+> **Conclusion.** On obtient $x=\boxed{1+5k}$, soit [code]1+5*k[/code], et $y=1-7k$ avec $k\in\mathbb{Z}$.`,
+    r`**Étape 1 — Diviser par le PGCD.**
+$\operatorname{PGCD}(12,18)=6$ et $6$ divise $30$. En divisant par $6$, l'équation devient $2x+3y=5$, avec $a'=2$ et $b'=3$.
+
+**Étape 2 — Écrire les solutions générales.**
+À partir de la solution $(1\,;\,1)$, le cours donne $x=1+b'k=1+3k$ et $y=1-a'k=1-2k$, pour $k\in\mathbb{Z}$.
+
+**Étape 3 — Écarter les distracteurs.**
+A échange $a'$ et $b'$ ; C utilise $y=1+a'k$ (erreur de signe) ; D utilise $a$ et $b$ sans les diviser par $6$. En reportant $x=1+3k$ et $y=1-2k$, on obtient $12(1+3k)+18(1-2k)=12+36k+18-36k=30$, ce qui confirme B.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x=1+3k$ et $y=1-2k$ ».`,
+    r`**Étape 1 — Diviser par le PGCD.**
+$\operatorname{PGCD}(15,25)=5$. En divisant par $5$, l'équation $15x+25y=40$ devient $3x+5y=8$, avec $a'=3$ et $b'=5$.
+
+**Étape 2 — Trouver une solution particulière.**
+On vérifie que $(1\,;\,1)$ convient : $3\times1+5\times1=8$. Toutes les solutions sont donc $x=1+5k$ et $y=1-3k$, avec $k\in\mathbb{Z}$.
+
+**Étape 3 — Imposer y = -11.**
+On résout $1-3k=-11$, soit $-3k=-12$, d'où $k=4$. Alors $x=1+5\times4=21$. Vérification : $15\times21+25\times(-11)=315-275=40$.
+
+> **Conclusion.** La valeur demandée est $\boxed{21}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$\operatorname{PGCD}(8,12)=4$. Comme $4$ divise $20$ ($20=4\times5$), l'équation $8x+12y=20$ admet des solutions : A est vraie. En revanche $4$ ne divise pas $14$ ($14=4\times3+2$), donc $8x+12y=14$ n'a aucune solution : B est fausse.
+
+**Étape 2 — Vérifier la proposition C.**
+$8\times1+12\times1=20$, donc $(1\,;\,1)$ est solution. Après division par $4$, l'équation devient $2x+3y=5$ avec $a'=2$ et $b'=3$, donc $x=1+3k$ et $y=1-2k$ : C est vraie.
+
+**Étape 3 — Vérifier la proposition D.**
+Si $4x+6y=10$, alors en multipliant par $2$ on obtient $8x+12y=20$, donc le couple $(2x\,;\,2y)$ est bien solution de $8x+12y=20$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Calculer le PGCD.**
+On a $20=2^2\times5$ et $32=2^5$, donc $\operatorname{PGCD}(20,32)=2^2=4$.
+
+**Étape 2 — Caractériser les entiers c.**
+L'équation $20x+32y=c$ admet des solutions dans $\mathbb{Z}^2$ si et seulement si $4$ divise $c$. Les entiers $c$ convenables sont donc les multiples de $4$ : $0$, $4$, $8$, $12$, etc.
+
+**Étape 3 — Prendre le plus petit entier strictement positif.**
+Le plus petit multiple de $4$ strictement positif est $4$. Pour $c=4$, l'équation $20x+32y=4$ équivaut à $5x+8y=1$, qui admet par exemple la solution $(-3\,;\,2)$ car $-15+16=1$.
+
+> **Conclusion.** La réponse est « 4 » : le plus petit entier strictement positif convenable est $4$.`,
+    r`**Étape 1 — Obtenir une solution particulière.**
+On sait que $17\times(-3)+13\times4=1$. En multipliant par $100$, on obtient $17\times(-300)+13\times400=100$ : le couple $(-300\,;\,400)$ est solution de l'équation.
+
+**Étape 2 — Écrire toutes les solutions.**
+Ici $a'=17$ et $b'=13$, donc $x=-300+13k$ et $y=400-17k$, avec $k\in\mathbb{Z}$.
+
+**Étape 3 — Chercher le plus petit x naturel.**
+On veut $x=-300+13k\ge 0$, soit $13k\ge 300$. Or $13\times23=299$, donc $k=23$ donne $x=-1$ (trop petit) et $k=24$ donne $x=-300+312=12$. Alors $y=400-17\times24=400-408=-8$. Vérification : $17\times12+13\times(-8)=204-104=100$.
+
+> **Conclusion.** La valeur demandée est $\boxed{-8}$.`,
+    r`**Étape 1 — Diviser par le PGCD.**
+$\operatorname{PGCD}(19,14)=1$, donc $a'=19$ et $b'=14$. On vérifie qu'une solution particulière est $(12\,;\,-2)$ : $19\times12+14\times(-2)=228-28=200$.
+
+**Étape 2 — Écrire les solutions générales.**
+Toutes les solutions sont $x=12+14k$ et $y=-2-19k$, avec $k\in\mathbb{Z}$.
+
+**Étape 3 — Utiliser l'encadrement.**
+La condition $0\le x\le 13$ donne $0\le 12+14k\le 13$. Pour $k=0$, $x=12$ convient ; pour $k\ge 1$, $x\ge 26$ ; pour $k\le -1$, $x\le -2$. Donc $k=0$ est la seule possibilité et $(x\,;\,y)=(12\,;\,-2)$, proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $(12\,;\,-2)$ ».`,
+    r`**Étape 1 — Diviser par le PGCD.**
+$\operatorname{PGCD}(35,21)=7$. En divisant par $7$, l'équation $35x+21y=14$ devient $5x+3y=2$, donc $a'=5$ et $b'=3$.
+
+**Étape 2 — Vérifier la solution particulière.**
+$35\times1+21\times(-1)=35-21=14$, donc $(1\,;\,-1)$ est bien solution de l'équation initiale.
+
+**Étape 3 — Écrire toutes les solutions.**
+Avec $a'=5$ et $b'=3$, le cours donne $x=1+3k$ et $y=-1-5k$, pour $k\in\mathbb{Z}$. En reportant : $5(1+3k)+3(-1-5k)=5+15k-3-15k=2$. L'ordonnée s'écrit donc $y=-1-5k$.
+
+> **Conclusion.** On obtient $y=\boxed{-1-5k}$, soit [code]-1-5*k[/code], et $x=1+3k$ avec $k\in\mathbb{Z}$.`,
+    r`**Étape 1 — Étudier la solvabilité.**
+$\operatorname{PGCD}(10,14)=2$ et $2$ divise $6$ : l'équation admet des solutions dans $\mathbb{Z}^2$. La proposition A est vraie.
+
+**Étape 2 — Vérifier la solution et la forme générale.**
+$10\times2+14\times(-1)=20-14=6$, donc $(2\,;\,-1)$ est solution : B est vraie. En divisant par $2$, on obtient $5x+7y=3$ avec $a'=5$ et $b'=7$, donc $x=2+7k$ et $y=-1-5k$ : C est vraie.
+
+**Étape 3 — Écarter la proposition D.**
+D échange les rôles de $a'$ et $b'$ : en reportant $x=2+5k$ et $y=-1-7k$, on trouve $10(2+5k)+14(-1-7k)=6-48k$, qui n'est pas égal à $6$ pour $k\ne0$. D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Modéliser le problème.**
+Soit $x$ le nombre de stylos et $y$ le nombre de cahiers, avec $x\ge1$ et $y\ge1$ entiers. On cherche les solutions de $3x+5y=47$.
+
+**Étape 2 — Décrire les solutions.**
+Une solution particulière est $(4\,;\,7)$ car $3\times4+5\times7=12+35=47$. Comme $\operatorname{PGCD}(3,5)=1$, toutes les solutions sont $x=4+5k$ et $y=7-3k$, avec $k\in\mathbb{Z}$.
+
+**Étape 3 — Respecter les contraintes.**
+$x\ge1$ donne $k\ge0$ ; $y\ge1$ donne $7-3k\ge1$, soit $k\le2$. Les valeurs possibles de $k$ sont $0$, $1$, $2$, et $x$ vaut alors $4$, $9$ ou $14$. Le maximum est $14$, atteint pour $(14\,;\,1)$ : $3\times14+5\times1=47$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $14$ ».`,
+    r`**Étape 1 — Diviser par le PGCD.**
+$\operatorname{PGCD}(13,8)=1$, donc l'équation est déjà sous forme réduite avec $a'=13$ et $b'=8$. Une solution particulière est $(0\,;\,25)$ car $8\times25=200$.
+
+**Étape 2 — Écrire toutes les solutions.**
+Toutes les solutions sont $x=0+8k=8k$ et $y=25-13k$, avec $k\in\mathbb{Z}$.
+
+**Étape 3 — Imposer les contraintes.**
+$y\ge0$ donne $25-13k\ge0$, soit $k\le1$ (car $k$ est entier). $x\ge0$ donne $k\ge0$. Ainsi $k\in\{0\,;\,1\}$ : pour $k=0$, $(x\,;\,y)=(0\,;\,25)$ ; pour $k=1$, $(x\,;\,y)=(8\,;\,12)$. La plus grande valeur de $x$ est $8$.
+
+> **Conclusion.** La plus grande valeur possible de $x$ est $\boxed{8}$.`,
+    r`**Étape 1 — Vérifier la solution particulière.**
+$10\times(-2)+7\times3=-20+21=1$, donc $(-2\,;\,3)$ est bien une solution de $10x+7y=1$.
+
+**Étape 2 — Identifier a' et b'.**
+Comme $\operatorname{PGCD}(10,7)=1$, on a $a'=10$ et $b'=7$. Le cours donne alors $x=-2+7k$ et $y=3-10k$, avec $k\in\mathbb{Z}$.
+
+**Étape 3 — Contrôler.**
+En reportant : $10(-2+7k)+7(3-10k)=-20+70k+21-70k=1$. L'ordonnée s'écrit donc $y=3-10k$.
+
+> **Conclusion.** On obtient $y=\boxed{3-10k}$, soit [code]3-10*k[/code], et $x=-2+7k$ avec $k\in\mathbb{Z}$.`,
+    r`**Étape 1 — Vérifier A et B.**
+L'inégalité $10<15$ n'empêche pas l'existence de solutions : A est fausse, et on va le constater. En divisant $(E)$ par $\operatorname{PGCD}(15,25)=5$, on obtient $3x+5y=2$ : B est vraie.
+
+**Étape 2 — Vérifier C.**
+$15\times4+25\times(-2)=60-50=10$, donc $(4\,;\,-2)$ est solution de $(E)$ : C est vraie.
+
+**Étape 3 — Vérifier D.**
+Dans $3x+5y=2$, on a $a'=3$ et $b'=5$. Avec la solution $(-1\,;\,1)$ (car $-3+5=2$), toutes les solutions sont $x=-1+5k$ et $y=1-3k$, $k\in\mathbb{Z}$ : D est vraie.
+
+> **Conclusion.** La proposition B est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition A est fausse.`,
+    r`**Étape 1 — Trouver une solution particulière par l'algorithme d'Euclide.**
+$37=23\times1+14$ ; $23=14\times1+9$ ; $14=9\times1+5$ ; $9=5\times1+4$ ; $5=4\times1+1$. En remontant : $1=5-4=2\times5-9=2\times14-3\times9=5\times14-3\times23=5\times37-8\times23$. Donc $37\times5+23\times(-8)=1$.
+
+**Étape 2 — Écrire toutes les solutions.**
+Ici $a'=37$ et $b'=23$, donc $x=5+23k$ et $y=-8-37k$, avec $k\in\mathbb{Z}$.
+
+**Étape 3 — Utiliser l'encadrement.**
+$0\le 5+23k<23$ : pour $k=0$, $x=5$ convient ; pour $k\ge1$, $x\ge28$ ; pour $k\le-1$, $x\le-18$. Ainsi $k=0$, d'où $(x\,;\,y)=(5\,;\,-8)$. Vérification : $37\times5+23\times(-8)=185-184=1$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(5\,;\,-8)$ ».`,
+    r`**Étape 1 — Modéliser.**
+Si $x$ est le nombre de boîtes de $5$ et $y$ le nombre de boîtes de $8$, on cherche les solutions en entiers naturels de $5x+8y=119$.
+
+**Étape 2 — Décrire les solutions.**
+$\operatorname{PGCD}(5,8)=1$. Une solution particulière est $(3\,;\,13)$ car $5\times3+8\times13=15+104=119$. Toutes les solutions sont donc $x=3+8k$ et $y=13-5k$, avec $k\in\mathbb{Z}$.
+
+**Étape 3 — Compter les solutions naturelles.**
+$x\ge0$ donne $k\ge0$ (car $k=-1$ donne $x=-5$). $y\ge0$ donne $13-5k\ge0$, soit $k\le2$. Les valeurs $k=0$, $k=1$ et $k=2$ donnent $(3\,;\,13)$, $(11\,;\,8)$ et $(19\,;\,3)$ : il y a $3$ répartitions.
+
+> **Conclusion.** Le nombre de répartitions possibles est $\boxed{3}$.`,
+    r`**Étape 1 — Étudier la solvabilité.**
+$\operatorname{PGCD}(27,15)=3$ et $3$ divise $12$ ($12=3\times4$), donc $(E)$ admet des solutions : la proposition A est fausse.
+
+**Étape 2 — Réduire l'équation.**
+En divisant par $3$, $(E)$ devient $9x+5y=4$. On vérifie $9\times(-4)+5\times8=-36+40=4$ : $(-4\,;\,8)$ est solution, donc la proposition B est vraie.
+
+**Étape 3 — Écrire toutes les solutions et écarter C, D.**
+Ici $a'=9$ et $b'=5$, donc $x=-4+5k$ et $y=8-9k$, $k\in\mathbb{Z}$. C échange $a'$ et $b'$ ; D se trompe sur le signe de $y$. En reportant dans D : $27(-4+5k)+15(8+9k)=12+270k\ne12$ pour $k\ne0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « En divisant par $3$, (E) équivaut à $9x+5y=4$, et $(-4\,;\,8)$ en est une solution. »`,
+    r`**Étape 1 — Justifier l'existence de solutions.**
+$\operatorname{PGCD}(13,11)=1$ et $1$ divise $1\,000$ : l'équation $(E)$ admet donc des solutions dans $\mathbb{Z}^2$.
+
+**Étape 2 — Obtenir une solution particulière.**
+On vérifie $13\times(-5)+11\times6=-65+66=1$. En multipliant par $1\,000$ : $13\times(-5\,000)+11\times6\,000=1\,000$, donc $(-5\,000\,;\,6\,000)$ est solution. Toutes les solutions sont $x=-5\,000+11k$ et $y=6\,000-13k$, $k\in\mathbb{Z}$.
+
+**Étape 3 — Réduire le paramètre.**
+Pour $k=455$, $x=-5\,000+11\times455=5$ et $y=6\,000-13\times455=85$. En remplaçant $k$ par $455+t$, on obtient $x=5+11t$ et $y=85-13t$ ; en renommant $t$ en $k$ : $x=5+11k$ et $y=85-13k$. Vérification : $13\times5+11\times85=65+935=1\,000$.
+
+> **Conclusion.** On obtient $x=\boxed{5+11k}$, soit [code]5+11*k[/code], et $y=85-13k$ avec $k\in\mathbb{Z}$.`,
+  ],
+  "exp-arithmetique-bezout-methodes-s3": [
+    r`**Étape 1 — Traduire les contraintes sur $k$.**
+On veut $x=1+3k\ge 0$, soit $k\ge -\frac{1}{3}$, donc $k\ge 0$ puisque $k$ est entier. On veut aussi $y=12-5k\ge 0$, soit $k\le \frac{12}{5}=2{,}4$, donc $k\le 2$.
+
+**Étape 2 — Lister les valeurs de $k$ et calculer les couples.**
+Les entiers $k$ possibles sont $0$, $1$ et $2$ :
+- $k=0$ donne $(1\,;\,12)$ ;
+- $k=1$ donne $(4\,;\,7)$ ;
+- $k=2$ donne $(7\,;\,2)$.
+
+**Étape 3 — Vérifier et écarter les distracteurs.**
+$5\times 7+3\times 2=41$ : le couple $(7\,;\,2)$ convient bien. Pour $k=3$, $y=12-15=-3<0$, donc $(10\,;\,-3)$ n'est pas dans $\mathbb{N}^2$ : D est fausse. B oublie $k=2$ et C oublie $k=0$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $(1\,;\,12)$, $(4\,;\,7)$ et $(7\,;\,2)$ ».`,
+    r`**Étape 1 — Trouver une solution particulière.**
+On a $7\times 8+4\times 1=56+4=60$, donc $(8\,;\,1)$ est une solution particulière. Comme $\operatorname{PGCD}(7\,;\,4)=1$, les solutions entières s'écrivent $x=8+4k$ et $y=1-7k$, avec $k\in\mathbb{Z}$.
+
+**Étape 2 — Imposer $x\ge 0$ et $y\ge 0$.**
+$x\ge 0$ donne $8+4k\ge 0$, soit $k\ge -2$. $y\ge 0$ donne $1-7k\ge 0$, soit $k\le \frac{1}{7}$, donc $k\le 0$.
+
+**Étape 3 — Dénombrer les solutions.**
+Les entiers vérifiant $-2\le k\le 0$ sont $k=-2$, $k=-1$ et $k=0$ :
+- $k=-2$ : $(0\,;\,15)$ ;
+- $k=-1$ : $(4\,;\,8)$ ;
+- $k=0$ : $(8\,;\,1)$.
+On vérifie $7\times 0+4\times 15=60$, $7\times 4+4\times 8=60$ et $7\times 8+4\times 1=60$.
+
+> **Conclusion.** L'équation admet $\boxed{3}$ solutions dans $\mathbb{N}^2$.`,
+    r`**Étape 1 — Comparer $\frac{250}{17}$ à des entiers voisins.**
+On a $17\times 14=238$ et $17\times 15=255$. Donc $14<\frac{250}{17}<15$ : en effet $250=17\times 14+12$ et $\frac{12}{17}\approx 0{,}71$.
+
+**Étape 2 — Choisir le bon entier.**
+L'inégalité $k\ge \frac{250}{17}$ impose $k\ge 14{,}71\ldots$ pour $k$ entier : le plus petit entier qui convienne est donc $15$. L'entier $14$ est trop petit car $14<\frac{250}{17}$.
+
+**Étape 3 — Contrôler.**
+$17\times 15=255\ge 250$ : $k=15$ vérifie bien l'inégalité, et $17\times 14=238<250$ : $k=14$ ne la vérifie pas.
+
+> **Conclusion.** Le plus petit entier $k$ vérifiant $k\ge \frac{250}{17}$ est $\boxed{15}$, soit « 15 ».`,
+    r`**Étape 1 — Additionner les deux expressions.**
+On a $x=3+12k$ et $y=10-7k$, donc
+$$x+y=(3+12k)+(10-7k)=13+5k.$$
+
+**Étape 2 — Vérifier que la forme générale est cohérente.**
+$7x+12y=7(3+12k)+12(10-7k)=21+84k+120-84k=141$ : les pas $12$ et $7$ s'annulent bien, et $(3\,;\,10)$ est une solution particulière. Pour $k=0$, $x+y=13$ ; pour $k=1$, $x+y=18$.
+
+**Étape 3 — Conclure sur l'expression demandée.**
+L'expression de $x+y$ en fonction de $k$ est donc $13+5k$.
+
+> **Conclusion.** On obtient $x+y=\boxed{13+5k}$, soit [code]13+5*k[/code].`,
+    r`**Étape 1 — Rappeler la forme générale des solutions.**
+Si $d=\operatorname{PGCD}(a\,;\,b)$ divise $c$ et $(x_0\,;\,y_0)$ est une solution particulière, les solutions sont $x=x_0+\frac{b}{d}k$ et $y=y_0-\frac{a}{d}k$ avec $k\in\mathbb{Z}$. La proposition A est vraie. Le paramètre $k$ décrit bien $\mathbb{Z}$ tant qu'aucune contrainte n'est imposée : C est fausse.
+
+**Étape 2 — Analyser les contraintes.**
+On impose ensuite $x\ge 0$ et $y\ge 0$, ce qui encadre $k$ : B est vraie. Pour $k\ge -\frac{4}{17}\approx -0{,}235$, le plus petit entier admissible est $0$ et non $-1$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie : « On écrit les solutions générales $x=x_0+b'k$ et $y=y_0-a'k$ avec $k\in\mathbb{Z}$, où $b'=\frac{b}{d}$ et $a'=\frac{a}{d}$. » La proposition B est vraie : « On impose ensuite $x\ge 0$ et $y\ge 0$, ce qui encadre $k$ entre deux bornes. »`,
+    r`**Étape 1 — Simplifier le problème.**
+Comme $\operatorname{PGCD}(11\,;\,7)=1$, l'équation admet des solutions. On vérifie que $11\times 6+7\times 62=66+434=500$ : le couple $(6\,;\,62)$ est une solution particulière.
+
+**Étape 2 — Écrire les solutions générales.**
+Les solutions entières sont $x=6+7k$ et $y=62-11k$, avec $k\in\mathbb{Z}$.
+
+**Étape 3 — Encadrer $k$.**
+$x\ge 0$ donne $6+7k\ge 0$, soit $k\ge -\frac{6}{7}\approx -0{,}86$, donc $k\ge 0$. $y\ge 0$ donne $62-11k\ge 0$, soit $k\le \frac{62}{11}\approx 5{,}64$, donc $k\le 5$.
+
+**Étape 4 — Compter.**
+Les valeurs de $k$ sont $0,1,2,3,4,5$, soit $6$ solutions. Par exemple $k=5$ donne $(41\,;\,7)$ et $11\times 41+7\times 7=451+49=500$.
+
+> **Conclusion.** L'équation admet $\boxed{6}$ solutions dans $\mathbb{N}^2$.`,
+    r`**Étape 1 — Résoudre la congruence.**
+On a $7x\equiv 100\equiv 1\pmod{11}$. Comme $7\times 8=56\equiv 1\pmod{11}$, $7$ est inversible modulo $11$ et $x\equiv 8\pmod{11}$.
+
+**Étape 2 — Chercher les solutions dans $\mathbb{N}^2$.**
+Les candidats sont $x=8+11k$ avec $k\ge 0$. Pour $k=0$, $x=8$ donne $7\times 8=56$ et $y=\frac{100-56}{11}=4$ : $(8\,;\,4)$ est solution. Pour $k\ge 1$, $x\ge 19$ donc $7x\ge 133>100$, ce qui est impossible avec $y\ge 0$.
+
+**Étape 3 — Écarter les distracteurs.**
+Il existe donc une seule solution, $(8\,;\,4)$ : A est fausse, C aussi (il n'y a pas de deuxième couple), et D est fausse car $x$ est borné par $14$. Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « L'équation admet exactement une solution dans $\mathbb{N}^2$ : $(8\,;\,4)$. »`,
+    r`**Étape 1 — Identifier une solution particulière.**
+L'égalité $5\times 3+7\times(-2)=15-14=1$ montre que $(3\,;\,-2)$ est une solution particulière de $5x+7y=1$.
+
+**Étape 2 — Écrire la forme générale.**
+Comme $\operatorname{PGCD}(5\,;\,7)=1$, les solutions entières sont $x=3+7k$ et $y=-2-5k$ avec $k\in\mathbb{Z}$. En effet $5(3+7k)+7(-2-5k)=15+35k-14-35k=1$.
+
+**Étape 3 — Répondre pour $x$.**
+La première coordonnée s'écrit donc $x=3+7k$. Pour $k=1$, on obtient $x=10$ et $y=-7$, et $5\times 10+7\times(-7)=50-49=1$.
+
+> **Conclusion.** On obtient $x=\boxed{3+7k}$, soit [code]3+7*k[/code].`,
+    r`**Étape 1 — Modéliser par une équation diophantienne.**
+Si $x$ est le nombre de classeurs à $13$ € et $y$ le nombre de ramettes à $8$ €, alors $13x+8y=180$ avec $x\ge 1$ et $y\ge 1$.
+
+**Étape 2 — Résoudre l'équation.**
+Modulo $8$, $13x\equiv 180$ devient $5x\equiv 4\pmod 8$. Or $5\times 4=20\equiv 4\pmod 8$, donc $x\equiv 4\pmod 8$ : $x=4+8k$. Alors $y=\frac{180-13(4+8k)}{8}=16-13k$.
+
+**Étape 3 — Imposer les contraintes.**
+$x\ge 1$ donne $k\ge -\frac{3}{8}$, donc $k\ge 0$, et $y\ge 1$ donne $k\le \frac{15}{13}\approx 1{,}15$, donc $k\le 1$. Les deux solutions sont $(4\,;\,16)$ et $(12\,;\,3)$.
+
+**Étape 4 — Comparer les totaux d'articles.**
+$4+16=20$ articles et $12+3=15$ articles : le maximum est $20$, atteint avec $16$ ramettes et $4$ classeurs.
+
+> **Conclusion.** Le nombre total maximal d'articles achetés est $\boxed{20}$.`,
+    r`**Étape 1 — Calculer le PGCD des coefficients.**
+Par l'algorithme d'Euclide : $30=18\times 1+12$, $18=12\times 1+6$ et $12=6\times 2$, donc $\operatorname{PGCD}(18\,;\,30)=6$.
+
+**Étape 2 — Appliquer le critère de divisibilité.**
+L'équation $18x+30y=100$ équivaut à $6(3x+5y)=100$. Or $100=6\times 16+4$ n'est pas divisible par $6$ : le membre de gauche est toujours multiple de $6$, le membre de droite ne l'est pas.
+
+**Étape 3 — Conclure et écarter les distracteurs.**
+Aucun couple d'entiers, donc aucune solution dans $\mathbb{N}^2$ : A, B et D sont fausses. La proposition C donne la bonne explication.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Elle n'admet aucune solution dans $\mathbb{N}^2$, car $\operatorname{PGCD}(18\,;\,30)=6$ ne divise pas $100$. »`,
+    r`**Étape 1 — Vérifier la solution particulière.**
+$17\times 3+11\times 19=260$ : $(3\,;\,19)$ est solution particulière, A est vraie.
+
+**Étape 2 — Écrire les solutions générales.**
+Avec $\operatorname{PGCD}(17\,;\,11)=1$, les solutions sont $x=3+11k$ et $y=19-17k$, $k\in\mathbb{Z}$ : B est vraie.
+
+**Étape 3 — Encadrer $k$ et lister les solutions.**
+$x\ge 0$ donne $k\ge -\frac{3}{11}$, donc $k\ge 0$. $y\ge 0$ donne $k\le \frac{19}{17}<2$, donc $k\le 1$. Pour $k=2$, $y=-15<0$ : C est fausse. Pour $k=0$ et $1$, on obtient $(3\,;\,19)$ et $(14\,;\,2)$ : D est vraie.
+
+> **Conclusion.** Bonnes réponses : la proposition A : « $(3\,;\,19)$ est une solution particulière car $17\times 3+11\times 19=260$. » ; la proposition B : « Les solutions générales sont $x=3+11k$ et $y=19-17k$ avec $k\in\mathbb{Z}$. » ; la proposition D : « Les solutions dans $\mathbb{N}^2$ sont $(3\,;\,19)$ et $(14\,;\,2)$. »`,
+    r`**Étape 1 — Traduire les contraintes sur $k$.**
+La condition $x\ge 0$ donne $5+8k\ge 0$, soit $k\ge -\frac{5}{8}$, donc $k\ge 0$ puisque $k$ est entier. La condition $y\ge 0$ donne $23-6k\ge 0$, soit $k\le \frac{23}{6}\approx 3{,}83$.
+
+**Étape 2 — Déterminer le plus grand entier $k$.**
+La condition sur $y$ impose $k\le 3$. Le plus grand entier admissible est donc $k=3$.
+
+**Étape 3 — Vérifier le couple obtenu.**
+Pour $k=3$ : $x=5+24=29$ et $y=23-18=5$, donc $(29\,;\,5)\in\mathbb{N}^2$. Pour $k=4$ : $y=23-24=-1<0$, donc $k=4$ est exclu.
+
+> **Conclusion.** Le plus grand entier $k$ tel que $x$ et $y$ soient dans $\mathbb{N}$ est $\boxed{3}$, soit « 3 ».`,
+    r`**Étape 1 — Trouver une solution particulière.**
+On résout $13x\equiv 2025\pmod{17}$. Or $2025=17\times 119+2$, donc $13x\equiv 2\pmod{17}$. Comme $13\times 4=52\equiv 1\pmod{17}$, on multiplie par $4$ : $x\equiv 8\pmod{17}$. Pour $x=8$, $y=\frac{2025-13\times 8}{17}=\frac{1921}{17}=113$.
+
+**Étape 2 — Écrire les solutions générales.**
+Ainsi $x=8+17k$ et $y=113-13k$ avec $k\in\mathbb{Z}$. En effet $13(8+17k)+17(113-13k)=104+221k+1921-221k=2025$.
+
+**Étape 3 — Isoler $y$ en fonction de $k$.**
+La deuxième coordonnée s'écrit donc $y=113-13k$. Pour $k=1$, $x=25$, $y=100$ et $13\times 25+17\times 100=325+1700=2025$.
+
+> **Conclusion.** On obtient $y=\boxed{113-13k}$, soit [code]113-13*k[/code].`,
+    r`**Étape 1 — Résoudre une congruence.**
+Modulo $17$, $31x\equiv 1000$. Or $31\equiv 14\pmod{17}$ et $1000=17\times 58+14$, donc $14x\equiv 14\pmod{17}$. Comme $\operatorname{PGCD}(14\,;\,17)=1$, on divise par $14$ : $x\equiv 1\pmod{17}$. On pose $x=1+17k$.
+
+**Étape 2 — Exprimer $y$ et encadrer $k$.**
+$y=\frac{1000-31(1+17k)}{17}=\frac{969-527k}{17}=57-31k$. Alors $x\ge 0$ donne $k\ge -\frac{1}{17}$, donc $k\ge 0$, et $y\ge 0$ donne $k\le \frac{57}{31}\approx 1{,}84$, donc $k\le 1$.
+
+**Étape 3 — Sommer les valeurs possibles de $x$.**
+Pour $k=0$ : $x=1$ et $y=57$. Pour $k=1$ : $x=18$ et $y=26$. La somme des valeurs possibles de $x$ est $1+18=19$. Vérification : $31\times 18+17\times 26=558+442=1000$.
+
+> **Conclusion.** La somme des valeurs possibles de $x$ est $\boxed{19}$.`,
+    r`**Étape 1 — Trouver une solution particulière.**
+Modulo $17$, $13x\equiv 1000\equiv 14$ car $17\times 58=986$. Comme $13\times 4=52\equiv 1\pmod{17}$, on multiplie par $4$ : $x\equiv 56\equiv 5\pmod{17}$. Pour $x=5$, $y=\frac{1000-65}{17}=55$.
+
+**Étape 2 — Écrire les solutions générales.**
+Les solutions entières sont $x=5+17k$ et $y=55-13k$, avec $k\in\mathbb{Z}$ : en effet $13(5+17k)+17(55-13k)=65+221k+935-221k=1000$.
+
+**Étape 3 — Encadrer $k$ et compter.**
+$x\ge 0$ donne $k\ge -\frac{5}{17}$, donc $k\ge 0$. $y\ge 0$ donne $k\le \frac{55}{13}\approx 4{,}23$, donc $k\le 4$. Les valeurs $k=0,1,2,3,4$ donnent $5$ solutions, la dernière étant $(73\,;\,3)$. Pour $k=5$, $y=-10<0$. Les distracteurs $4$ (oubli de $k=0$) et $6$ (arrondi de $\frac{55}{13}$ à $5$) sont faux, ainsi que l'infinité.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $5$ ».`,
+    r`**Étape 1 — Diviser par le PGCD.**
+Comme $\operatorname{PGCD}(35\,;\,21)=7$ et $700=7\times 100$, l'équation devient $5x+3y=100$ : A est vraie.
+
+**Étape 2 — Résoudre $5x+3y=100$.**
+Modulo $3$, $5x\equiv 100$ donne $2x\equiv 1$, donc $x\equiv 2\pmod 3$. Ainsi $x=2+3k$ et $y=\frac{100-5(2+3k)}{3}=30-5k$.
+
+**Étape 3 — Encadrer $k$ et tester les propositions.**
+$x\ge 0$ donne $k\ge -\frac{2}{3}$, donc $k\ge 0$ ; $y\ge 0$ donne $k\le 6$. Ainsi $k\in\{0\,;\,1\,;\,\ldots\,;\,6\}$, soit $7$ couples : B est fausse (arrêt à $5$) et C est vraie. Pour $k=6$, $(20\,;\,0)$ vérifie $35\times 20=700$ : D est vraie.
+
+> **Conclusion.** Bonnes réponses : la proposition A : « En divisant par $7$, l'équation équivaut à $5x+3y=100$. » ; la proposition C : « L'équation admet exactement $7$ solutions dans $\mathbb{N}^2$. » ; la proposition D : « Le couple $(20\,;\,0)$ est une solution dans $\mathbb{N}^2$. »`,
+    r`**Étape 1 — Relier les solutions d'une même équation.**
+Pour $c$ fixé, les solutions dans $\mathbb{N}^2$ se déduisent l'une de l'autre en ajoutant $8$ à $x$ et en retranchant $13$ à $y$.
+
+**Étape 2 — Exiger au moins trois solutions.**
+Trois solutions consécutives ont la forme $(x\,;\,y+26)$, $(x+8\,;\,y+13)$ et $(x+16\,;\,y)$ avec $x\ge 0$ et $y\ge 0$. Leur valeur commune de $c$ est
+$$c=13x+8(y+26)=13x+8y+208.$$
+
+**Étape 3 — Minimiser $c$ et vérifier.**
+Cette expression est minimale pour $x=0$ et $y=0$, ce qui donne $c=208$. Vérification : $13x+8y=208$ admet $(0\,;\,26)$, $(8\,;\,13)$ et $(16\,;\,0)$ comme solutions. Donc $c\ge 208$, et la valeur $208$ est atteinte.
+
+> **Conclusion.** Le plus petit entier $c$ tel que $13x+8y=c$ admette au moins trois solutions dans $\mathbb{N}^2$ est $\boxed{208}$.`,
+    r`**Étape 1 — Condition de divisibilité.**
+$\operatorname{PGCD}(9\,;\,15)=3$. L'équation $9x+15y=n$ équivaut à $3(3x+5y)=n$, donc elle ne peut avoir de solution que si $n$ est multiple de $3$. En posant $n=3m$, on doit résoudre $3x+5y=m$ dans $\mathbb{N}^2$.
+
+**Étape 2 — Trouver les valeurs de $m$ non représentables.**
+Pour $m=1,2,4,7$, aucune solution : les plus petites valeurs positives de $3x+5y$ sont $3$, $5$, $6$, $8$, $9$, $10$, et $7$ s'obtient ni avec $y=0$ ($3x=7$) ni avec $y=1$ ($3x=2$). En ajoutant $3$ à $8$, $9$ ou $10$, on obtient tout entier $m\ge 8$.
+
+**Étape 3 — Compter les $n$ favorables.**
+Les multiples de $3$ entre $1$ et $2025$ sont $3,6,\ldots,2025$, soit $675$ valeurs de $n$, correspondant à $m=1,\ldots,675$. On retire les $4$ valeurs $m=1,2,4,7$ : il reste $675-4=671$ valeurs.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $671$ ».`,
+    r`**Étape 1 — Traduire l'énoncé en équation.**
+Soit $x\ge 1$ le nombre de chèques de $20$ € et $y\ge 1$ celui des chèques de $50$ €. Ils doivent vérifier $20x+50y=2020$, soit en divisant par $10$ : $2x+5y=202$.
+
+**Étape 2 — Résoudre l'équation.**
+Modulo $2$, $5y\equiv 202\equiv 0$ donne $y\equiv 0\pmod 2$ : $y=2k$. Alors $2x+10k=202$, donc $x=101-5k$.
+
+**Étape 3 — Encadrer $k$.**
+$y\ge 1$ donne $2k\ge 1$, soit $k\ge 1$ car $k$ est entier. $x\ge 1$ donne $101-5k\ge 1$, soit $5k\le 100$, donc $k\le 20$. Les valeurs $k=1,2,\ldots,20$ conviennent toutes, soit $20$ répartitions.
+
+**Étape 4 — Vérifier.**
+Pour $k=1$ : $x=96$, $y=2$ et $20\times 96+50\times 2=1920+100=2020$. Pour $k=20$ : $x=1$, $y=40$ et $20+2000=2020$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $20$ ».`,
+    r`**Étape 1 — Déterminer $y_0$.**
+On remplace $x$ par $11k$ et $y$ par $y_0-23k$ dans $23x+11y=2024$ :
+$$23\times 11k+11(y_0-23k)=253k+11y_0-253k=11y_0=2024,$$
+donc $y_0=\frac{2024}{11}=184$.
+
+**Étape 2 — Écrire les solutions générales.**
+Les solutions sont donc $x=11k$ et $y=184-23k$ avec $k\in\mathbb{Z}$. Les contraintes $x\ge 0$ et $y\ge 0$ donnent $k\ge 0$ et $k\le \frac{184}{23}=8$.
+
+**Étape 3 — Calculer la quantité demandée.**
+$$2x+5y=2\times 11k+5(184-23k)=22k+920-115k=920-93k.$$ Pour $k=0$, on retrouve $2\times 0+5\times 184=920$. Pour $k=8$, $x=88$, $y=0$ et $2x+5y=176=920-93\times 8$.
+
+> **Conclusion.** On obtient $2x+5y=\boxed{920-93k}$, soit [code]920-93*k[/code].`,
   ],
   "exp-arithmetique-bezout-p10-s0": [
     r`**Étape 1 — Énoncer le petit théorème de Fermat.**

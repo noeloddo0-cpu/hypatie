@@ -532,6 +532,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Nombre d'arêtes d'un graphe cubique`, prompt: r`Un graphe simple non orienté possède $n$ sommets, tous de degré $3$. Exprimer le nombre d'arêtes $\lvert E\rvert$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3*n/2", variable: "n" }, difficulty: 6 },
     { title: r`Trois sommets de degré impair`, prompt: r`Un graphe non orienté possède exactement trois sommets $v$ tels que $\deg(v)$ soit impair. Est-ce possible ? Répondre par possible ou impossible.`, type: "short", answer: { type: "short", accepted: ["impossible"] }, difficulty: 6 },
   ],
+  "exp-markov-methodes-s0": [
+    { title: r`Lire une matrice de transition depuis un énoncé`, prompt: r`Une machine est soit en marche ($M$), soit en panne ($P$). Si elle est en marche un jour donné, elle reste en marche le lendemain avec la probabilité $0{,}9$ et tombe en panne avec la probabilité $0{,}1$. Si elle est en panne, elle est réparée le lendemain avec la probabilité $0{,}55$ et reste en panne avec la probabilité $0{,}45$. Quelle est la matrice de transition de cette chaîne, avec les états rangés dans l'ordre $M$ puis $P$ ?`, type: "qcm", options: [r`$\begin{pmatrix}0{,}9&0{,}55\\ 0{,}1&0{,}45\end{pmatrix}$, car on place en colonnes les états de départ`, r`$\begin{pmatrix}0{,}9&0{,}1\\ 0{,}55&0{,}45\end{pmatrix}$`, r`$\begin{pmatrix}0{,}45&0{,}55\\ 0{,}1&0{,}9\end{pmatrix}$`, r`$\begin{pmatrix}0{,}1&0{,}9\\ 0{,}45&0{,}55\end{pmatrix}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Coefficient manquant d'une matrice de transition`, prompt: r`La matrice de transition d'une chaîne de Markov à deux états $E_1$ et $E_2$ est $A=\begin{pmatrix}0{,}65&0{,}35\\ x&0{,}25\end{pmatrix}$. Quelle est la valeur du réel $x$ ?`, type: "numeric", answer: { type: "numeric", value: 0.75 }, difficulty: 1 },
+    { title: r`Vocabulaire du graphe probabiliste`, prompt: r`Compléter la phrase suivante avec un seul mot : dans le graphe probabiliste d'une chaîne de Markov, le poids de l'arc joignant l'état $E_i$ à l'état $E_j$ est la probabilité ... de passer de $E_i$ à $E_j$ en une étape.`, type: "short", answer: { type: "short", accepted: ["conditionnelle"] }, difficulty: 1 },
+    { title: r`Coefficient diagonal en fonction d'un paramètre`, prompt: r`Une chaîne de Markov à deux états $E_1$ et $E_2$ est telle que, depuis $E_1$, on passe en $E_2$ avec la probabilité $a$, où $a\in[0\,;\,1]$, et on reste en $E_1$ avec la probabilité $a_{11}$. Exprimer $a_{11}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "1-a", variable: "a" }, difficulty: 1 },
+    { title: r`Interpréter les coefficients d'une matrice 3 x 3`, prompt: r`Une chaîne de Markov à trois états $E_1$, $E_2$, $E_3$ a pour matrice de transition $A=\begin{pmatrix}0{,}6&0{,}2&0{,}2\\ 0{,}1&0{,}6&0{,}3\\ 0{,}4&0{,}1&0{,}5\end{pmatrix}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`La probabilité de passer de $E_1$ à $E_2$ en une étape est $0{,}1$, car on lit le coefficient situé sur la deuxième ligne et la première colonne.`, r`La probabilité de passer de $E_3$ à $E_2$ en une étape est $0{,}5$.`, r`La somme des coefficients de la première colonne vaut $1$.`, r`La probabilité de rester en $E_3$ en une étape est $0{,}5$.`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Probabilité d'un état après une étape`, prompt: r`Un client d'un site marchand paie par carte ($C$) ou par virement ($V$). La matrice de transition d'une semaine à la suivante est $A=\begin{pmatrix}0{,}8&0{,}2\\ 0{,}1&0{,}9\end{pmatrix}$, avec les lignes $C$ puis $V$. Une semaine donnée, $30\%$ des clients paient par carte et $70\%$ par virement. Quelle est la probabilité qu'un client choisi au hasard paie par carte la semaine suivante ?`, type: "numeric", answer: { type: "numeric", value: 0.31 }, difficulty: 2 },
+    { title: r`Propriétés de la matrice de transition`, prompt: r`À propos de la matrice de transition $A$ d'une chaîne de Markov à $r$ états, quelles affirmations sont vraies ?`, type: "multi", options: [r`Les coefficients de $A$ sont tous positifs ou nuls.`, r`La somme des coefficients de chaque ligne de $A$ vaut $1$.`, r`La somme des coefficients de chaque colonne de $A$ vaut $1$.`, r`Les coefficients de l'état probabiliste $P_n$ somment à $1$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Trois états : coefficient en fonction de a`, prompt: r`Une chaîne de Markov possède trois états $E_1$, $E_2$ et $E_3$. Depuis $E_1$, on passe en $E_2$ avec la probabilité $a$, en $E_3$ avec la probabilité $2a$, et on reste en $E_1$ avec la probabilité $a_{11}$, où $a\in[0\,;\,1/3]$. Exprimer $a_{11}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "1-3*a", variable: "a" }, difficulty: 2 },
+    { title: r`Reconnaître une matrice de transition valide`, prompt: r`Parmi les quatre matrices suivantes, laquelle peut être la matrice de transition d'une chaîne de Markov à deux états ?`, type: "qcm", options: [r`$\begin{pmatrix}0{,}5&0{,}4\\ 0{,}3&0{,}7\end{pmatrix}$`, r`$\begin{pmatrix}0{,}6&0{,}35\\ 0{,}4&0{,}65\end{pmatrix}$, car chaque colonne somme à $1$`, r`$\begin{pmatrix}0{,}6&0{,}4\\ 0{,}35&0{,}65\end{pmatrix}$`, r`$\begin{pmatrix}0{,}6&0{,}4\\ 1{,}2&-0{,}2\end{pmatrix}$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Probabilité après deux étapes`, prompt: r`Chaque jour, un automobiliste prend soit le bus ($B$), soit sa voiture ($V$). S'il a pris le bus un jour, il prend le bus le lendemain avec la probabilité $0{,}7$ ; s'il a pris sa voiture, il prend le bus le lendemain avec la probabilité $0{,}4$. Le lundi, il prend le bus avec la probabilité $0{,}2$ et sa voiture avec la probabilité $0{,}8$. Quelle est la probabilité qu'il prenne le bus le mercredi ?`, type: "numeric", answer: { type: "numeric", value: 0.538 }, difficulty: 3 },
+    { title: r`Lire une matrice de transition 3 x 3`, prompt: r`Une chaîne de Markov à trois états $A$, $B$, $C$ a pour matrice de transition $M=\begin{pmatrix}0{,}5&0{,}3&0{,}2\\ 0{,}1&0{,}6&0{,}3\\ 0{,}4&0{,}2&0{,}4\end{pmatrix}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La probabilité de passer de $B$ à $C$ en une étape est $0{,}3$.`, r`La probabilité de rester en $A$ en une étape est $0{,}5$.`, r`La probabilité de passer de $C$ à $A$ en une étape est $0{,}2$.`, r`Si le système est en $B$ à l'étape $n$, il reste en $B$ à l'étape $n+1$ avec la probabilité $0{,}6$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Probabilité en B après une étape en fonction de a`, prompt: r`Une chaîne de Markov à deux états $A$ et $B$ a pour matrice de transition $M=\begin{pmatrix}0{,}6&0{,}4\\ a&1-a\end{pmatrix}$, où $a\in[0\,;\,1]$. À l'étape $0$, l'état probabiliste est $P_0=(0{,}5\ \ 0{,}5)$. Exprimer la probabilité d'être en $B$ à l'étape $1$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "0.7-0.5*a", variable: "a" }, difficulty: 3 },
+    { title: r`Déterminer deux coefficients inconnus`, prompt: r`On considère la matrice $M=\begin{pmatrix}0{,}2&a&0{,}5\\ 0{,}4&0{,}1&b\\ 0{,}3&0{,}3&0{,}4\end{pmatrix}$, où $a$ et $b$ sont des réels. Quel couple $(a\,;\,b)$ faut-il choisir pour que $M$ soit la matrice de transition d'une chaîne de Markov à trois états ?`, type: "qcm", options: [r`$(a\,;\,b)=(0{,}3\,;\,0{,}5)$`, r`$(a\,;\,b)=(0{,}5\,;\,0{,}3)$`, r`$(a\,;\,b)=(0{,}3\,;\,0{,}7)$`, r`On ne peut pas les déterminer sans connaître l'état probabiliste initial.`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Paramètre et état probabiliste après deux étapes`, prompt: r`Une chaîne de Markov à trois états $E_1$, $E_2$, $E_3$ a pour matrice de transition $M=\begin{pmatrix}0{,}5&0{,}3&0{,}2\\ a&0{,}4&0{,}3\\ 0{,}1&0{,}5&0{,}4\end{pmatrix}$. L'état probabiliste initial est $P_0=(0{,}2\ \ 0{,}5\ \ 0{,}3)$. Quelle est la probabilité d'être en $E_1$ à l'étape $2$ ?`, type: "numeric", answer: { type: "numeric", value: 0.294 }, difficulty: 4 },
+    { title: r`Paramètre et validité d'une matrice de transition`, prompt: r`On considère la matrice $B=\begin{pmatrix}0{,}4&0{,}6\\ 2a&1-2a\end{pmatrix}$, où $a$ est un réel. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$B$ est une matrice de transition si et seulement si $0\le a\le 0{,}5$.`, r`Pour $a=0{,}3$, la probabilité de rester dans le deuxième état vaut $0{,}4$.`, r`Pour $a=0{,}5$, la deuxième ligne de $B$ est $(1\ ;\ 0)$.`, r`Pour $a=0{,}6$, $B$ est encore une matrice de transition car la somme de chaque ligne vaut $1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Le carré d'une matrice de transition`, prompt: r`On considère la matrice de transition $M=\begin{pmatrix}0{,}3&0{,}7\\ 0{,}6&0{,}4\end{pmatrix}$ d'une chaîne de Markov à deux états. On pose $M^2=M\times M$. La matrice $M^2$ peut-elle être considérée comme la matrice de transition d'une chaîne de Markov à deux états ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
+    { title: r`État probabiliste invariant en fonction des paramètres`, prompt: r`Une chaîne de Markov à deux états $A$ et $B$ a pour matrice de transition $M=\begin{pmatrix}1-p&p\\ q&1-q\end{pmatrix}$, où $0<p<1$ et $0<q<1$. On note $P_0=(x\ \ 1-x)$ l'état probabiliste initial, avec $0\le x\le 1$. Pour quelle valeur de $x$ l'état probabiliste $P_1$ est-il égal à $P_0$ ?`, type: "qcm", options: [r`$x=\dfrac{p}{p+q}$`, r`$x=\dfrac{q}{p+q}$`, r`$x=\dfrac{1}{2}$`, r`$x=\dfrac{p+q}{2}$, car l'équilibre se situe à la moyenne des deux probabilités de changement`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Marche aléatoire sur un triangle à trois états`, prompt: r`Une chaîne de Markov à trois états $E_1$, $E_2$, $E_3$ a pour matrice de transition $M=\begin{pmatrix}0&a&1-a\\ 1-a&0&a\\ a&1-a&0\end{pmatrix}$, où $a\in[0\,;\,1]$. À l'étape $0$, le système est dans l'état $E_1$. Exprimer la probabilité qu'il soit dans l'état $E_1$ à l'étape $3$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a^3+(1-a)^3", variable: "a" }, difficulty: 5 },
+    { title: r`Conditions de validité avec trois paramètres`, prompt: r`On considère la matrice $M=\begin{pmatrix}1-2a&a&a\\ 0&1-b&b\\ c&0&1-c\end{pmatrix}$, où $a$, $b$ et $c$ sont des réels. À quelle condition $M$ est-elle la matrice de transition d'une chaîne de Markov à trois états ?`, type: "qcm", options: [r`$a\in[0\,;\,0{,}5]$, $b\in[0\,;\,1]$ et $c\in[0\,;\,1]$`, r`$a\in[0\,;\,1]$, $b\in[0\,;\,1]$ et $c\in[0\,;\,1]$`, r`$a\in[0\,;\,0{,}5]$ seulement, car les deux dernières lignes somment à $1$ pour tous réels $b$ et $c$`, r`$a\in[0\,;\,0{,}5]$, $b\in[0\,;\,1]$ et $c\in[0\,;\,1]$, en exigeant en plus que la somme de chaque colonne vaille $1$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Paramètre imposé par l'état à l'étape 2`, prompt: r`Une chaîne de Markov à deux états $A$ et $B$ a pour matrice de transition $M=\begin{pmatrix}0{,}8&0{,}2\\ a&1-a\end{pmatrix}$, où $a\in[0\,;\,1]$. À l'étape $0$, les deux états sont équiprobables : $P_0=(0{,}5\ \ 0{,}5)$. On sait que la probabilité d'être en $B$ à l'étape $2$ vaut $0{,}36$. Quelle est la probabilité d'être en $B$ à l'étape $3$ ?`, type: "numeric", answer: { type: "numeric", value: 0.344 }, difficulty: 6 },
+  ],
+  "exp-markov-methodes-s1": [
+    { title: r`Formule de l'état probabiliste après n étapes`, prompt: r`Soit $(P_n)$ la suite des états probabilistes d'une chaîne de Markov de matrice de transition $A$, partant de l'état initial $P_0$. Pour tout entier naturel $n$, quelle relation donne $P_n$ en fonction de $P_0$ et de $A$ ?`, type: "qcm", options: [r`$P_n = n P_0 A$, car on ajoute $n$ fois le pas $P_0A$ à partir de $P_0$`, r`$P_n = P_0^n A$`, r`$P_n = P_0 A^n$`, r`$P_n = A^n P_0$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Seconde valeur propre par la trace`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}0{,}65&0{,}35\\ 0{,}3&0{,}7\end{pmatrix}$. Sachant que $1$ est valeur propre de $A$, quelle est son autre valeur propre $\lambda$ ?`, type: "numeric", answer: { type: "numeric", value: 0.35 }, difficulty: 1 },
+    { title: r`Valeur de $\lambda^n$ lorsque $n=0$`, prompt: r`Soit $A$ une matrice de transition à deux états écrite $A=Q\begin{pmatrix}1&0\\ 0&\lambda\end{pmatrix}Q^{-1}$. Dans l'expression $A^n=Q\begin{pmatrix}1&0\\ 0&\lambda^n\end{pmatrix}Q^{-1}$, par quelle valeur faut-il remplacer $\lambda^n$ lorsque $n=0$ ?`, type: "short", answer: { type: "short", accepted: ["1", "un"] }, difficulty: 1 },
+    { title: r`Coefficient $(A^n)_{11}$ d'une matrice diagonalisée`, prompt: r`On considère $Q=\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$, $D=\begin{pmatrix}1&0\\ 0&\frac{1}{2}\end{pmatrix}$ et $Q^{-1}=\frac{1}{2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$. On pose $A=QDQ^{-1}$. Exprimer le coefficient $(A^n)_{11}$ en fonction de $n$ pour tout $n\in\mathbb{N}$.`, type: "expression", answer: { type: "expression", expected: "1/2+1/2*(1/2)^n", variable: "n" }, difficulty: 1 },
+    { title: r`Première coordonnée de $P_2$ en deux étapes`, prompt: r`On considère la chaîne de Markov de matrice de transition $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}4&0{,}6\end{pmatrix}$ et d'état initial $P_0=(0{,}6 \quad 0{,}4)$. Quelle est la première coordonnée de $P_2=P_0A^2$ ?`, type: "qcm", options: [r`$0{,}58$`, r`$0{,}574$`, r`$0{,}426$`, r`$0{,}358$, en élevant au carré chaque coefficient de $A$ avant de multiplier par $P_0$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Première coordonnée de $P_2$ pour une matrice symétrique`, prompt: r`On considère la chaîne de Markov de matrice $A=\begin{pmatrix}0{,}9&0{,}1\\ 0{,}1&0{,}9\end{pmatrix}$ et d'état initial $P_0=(0{,}3 \quad 0{,}7)$. Quelle est la première coordonnée de $P_2$ ?`, type: "numeric", answer: { type: "numeric", value: 0.372 }, difficulty: 2 },
+    { title: r`Propriétés de la diagonalisation et de la récurrence`, prompt: r`À propos d'une chaîne de Markov à deux états de matrice de transition $A$ diagonalisable sous la forme $A=QDQ^{-1}$, avec $D=\begin{pmatrix}1&0\\ 0&\lambda\end{pmatrix}$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout $n\in\mathbb{N}$, $P_n=P_0A^n$.`, r`Pour tout $n\in\mathbb{N}$, $A^n=Q^nD^n(Q^{-1})^n$.`, r`Pour tout $n\in\mathbb{N}$, $A^n=Q\begin{pmatrix}1&0\\ 0&\lambda^n\end{pmatrix}Q^{-1}$.`, r`Les deux valeurs propres de $A$ sont $1$ et $\operatorname{tr}(A)-1$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Conjecturer puis justifier l'expression de $P_n$`, prompt: r`On considère la chaîne de Markov de matrice $A=\begin{pmatrix}0{,}8&0{,}2\\ 0{,}3&0{,}7\end{pmatrix}$ et d'état initial $P_0=(1 \quad 0)$. Après avoir calculé $P_1$ et $P_2$, conjecturer l'expression de la première coordonnée de $P_n$ en fonction de $n$ pour tout $n\in\mathbb{N}$.`, type: "expression", answer: { type: "expression", expected: "0.6+0.4*0.5^n", variable: "n" }, difficulty: 2 },
+    { title: r`Chaîne à lignes identiques : état après 2026 étapes`, prompt: r`On considère la chaîne de Markov de matrice $A=\begin{pmatrix}0{,}35&0{,}65\\ 0{,}35&0{,}65\end{pmatrix}$ et d'état initial $P_0=(0{,}8 \quad 0{,}2)$. Quelle est la valeur de $P_{2026}$ ?`, type: "qcm", options: [r`$(0{,}8 \quad 0{,}2)$, car l'état initial reste inchangé`, r`$\left(0{,}35^{2026} \quad 0{,}65^{2026}\right)$, car il faut élever les coefficients de $A$ à la puissance $2026$`, r`$\left(0{,}35\times0{,}8^{2026} \quad 0{,}65\times0{,}2^{2026}\right)$`, r`$(0{,}35 \quad 0{,}65)$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Nombre d'étapes pour passer sous un seuil`, prompt: r`On considère la chaîne de Markov de matrice $A=\begin{pmatrix}0{,}85&0{,}15\\ 0{,}35&0{,}65\end{pmatrix}$ et d'état initial $P_0=(0{,}9 \quad 0{,}1)$. On note $p_n$ la première coordonnée de $P_n$. Déterminer le plus petit entier naturel $n$ tel que $p_n < 0{,}72$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
+    { title: r`Diagonalisation complète d'une matrice $2\times2$`, prompt: r`On considère $A=\begin{pmatrix}0{,}8&0{,}2\\ 0{,}6&0{,}4\end{pmatrix}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Les valeurs propres de $A$ sont $1$ et $0{,}2$.`, r`Le vecteur $\begin{pmatrix}1\\ -3\end{pmatrix}$ est un vecteur propre de $A$ associé à la valeur propre $0{,}2$.`, r`On peut prendre $Q=\begin{pmatrix}1&1\\ 1&-3\end{pmatrix}$, et alors $Q^{-1}=\begin{pmatrix}-3&-1\\ -1&1\end{pmatrix}$.`, r`Pour tout $n\in\mathbb{N}$, $A^n=Q\begin{pmatrix}1&0\\ 0&0{,}2^n\end{pmatrix}Q^{-1}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Première coordonnée de $P_n$ par diagonalisation`, prompt: r`On considère la chaîne de Markov de matrice $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}5&0{,}5\end{pmatrix}$ et d'état initial $P_0=\left(\frac{1}{8} \quad \frac{7}{8}\right)$. Exprimer la première coordonnée de $P_n$ en fonction de $n$ pour tout $n\in\mathbb{N}$.`, type: "expression", answer: { type: "expression", expected: "0.625-0.5*0.2^n", variable: "n" }, difficulty: 3 },
+    { title: r`Formule exacte de $P_n$ pour une chaîne à deux états`, prompt: r`On considère la chaîne de Markov de matrice $A=\begin{pmatrix}0{,}75&0{,}25\\ 0{,}5&0{,}5\end{pmatrix}$ et d'état initial $P_0=(0{,}4 \quad 0{,}6)$. Quelle est l'expression exacte de $P_n=(p_n \quad q_n)$ pour tout $n\in\mathbb{N}$ ?`, type: "qcm", options: [r`$p_n=\frac{2}{3}-\frac{4}{15}\times\left(\frac{1}{4}\right)^n$ et $q_n=\frac{1}{3}+\frac{4}{15}\times\left(\frac{1}{4}\right)^n$`, r`$p_n=\frac{2}{3}+\frac{4}{15}\times\left(\frac{1}{4}\right)^n$ et $q_n=\frac{1}{3}-\frac{4}{15}\times\left(\frac{1}{4}\right)^n$`, r`$p_n=\frac{2}{3}-\frac{4}{15}\times\left(\frac{3}{4}\right)^n$ et $q_n=\frac{1}{3}+\frac{4}{15}\times\left(\frac{3}{4}\right)^n$, car la raison est $1-\lambda$`, r`$p_n=\frac{2}{3}-\frac{1}{3}\times\left(\frac{1}{4}\right)^n$ et $q_n=\frac{1}{3}+\frac{1}{3}\times\left(\frac{1}{4}\right)^n$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Première coordonnée de $P_4$ après diagonalisation`, prompt: r`On considère la chaîne de Markov de matrice $A=\begin{pmatrix}0{,}6&0{,}4\\ 0{,}2&0{,}8\end{pmatrix}$ et d'état initial $P_0=(0{,}5 \quad 0{,}5)$. Quelle est la valeur exacte de la première coordonnée de $P_4$ ?`, type: "numeric", answer: { type: "numeric", value: 0.3376 }, difficulty: 4 },
+    { title: r`Vérifier une diagonalisation donnée`, prompt: r`On considère $A=\begin{pmatrix}0{,}5&0{,}5\\ 0{,}25&0{,}75\end{pmatrix}$ et $Q=\begin{pmatrix}1&2\\ 1&-1\end{pmatrix}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$A=Q\begin{pmatrix}1&0\\ 0&0{,}25\end{pmatrix}Q^{-1}$.`, r`$Q^{-1}=\frac{1}{3}\begin{pmatrix}1&2\\ 1&-1\end{pmatrix}$.`, r`Pour tout $n\in\mathbb{N}$, $A^n=\frac{1}{3}\begin{pmatrix}1+2\times0{,}25^n&2-2\times0{,}25^n\\ 1-0{,}25^n&2+0{,}25^n\end{pmatrix}$.`, r`Le vecteur $\begin{pmatrix}2\\ 1\end{pmatrix}$ est un vecteur propre de $A$ associé à la valeur propre $0{,}25$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Première coordonnée de $P_3$ en fonction du paramètre $a$`, prompt: r`Soit $a$ un réel tel que $0<a<1$. On considère la matrice de transition $A=\begin{pmatrix}1-a&a\\ a&1-a\end{pmatrix}$ et l'état initial $P_0=(1 \quad 0)$. Exprimer la première coordonnée de $P_3$ en fonction de $a$, sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "1-3*a+6*a^2-4*a^3", variable: "a" }, difficulty: 4 },
+    { title: r`Coefficient $(A^n)_{11}$ pour une matrice de transition générale`, prompt: r`Soient $a$ et $b$ deux réels tels que $0<a<1$, $0<b<1$ et $a+b\ne1$, et $A=\begin{pmatrix}1-a&a\\ b&1-b\end{pmatrix}$. Quelle est l'expression du coefficient $(A^n)_{11}$ pour tout $n\in\mathbb{N}$ ?`, type: "qcm", options: [r`$\frac{a}{a+b}+\frac{b}{a+b}(1-a-b)^n$`, r`$\frac{b}{a+b}+\frac{a}{a+b}(1-a-b)^n$`, r`$\frac{b}{a+b}-\frac{a}{a+b}(1-a-b)^n$, car le terme en $(1-a-b)^n$ change de signe à chaque étape`, r`$\frac{b}{a+b}+\frac{a}{a+b}(a+b-1)^n$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Plus petit entier tel que $p_n$ passe sous un seuil`, prompt: r`On considère la chaîne de Markov de matrice $A=\begin{pmatrix}0{,}9&0{,}1\\ 0{,}4&0{,}6\end{pmatrix}$ et d'état initial $P_0=(1 \quad 0)$. On note $p_n$ la première coordonnée de $P_n$. Déterminer le plus petit entier naturel $n$ tel que $p_n<0{,}8008$.`, type: "short", answer: { type: "short", accepted: ["8"] }, difficulty: 5 },
+    { title: r`Trajet domicile-travail : expression de $p_n$`, prompt: r`Chaque jour, un employé se rend au travail soit en tramway ($T$), soit en voiture ($V$). S'il prend le tramway un jour donné, il le reprend le lendemain avec la probabilité $0{,}7$ ; s'il prend sa voiture, il prend le tramway le lendemain avec la probabilité $0{,}15$. Le lundi, il prend le tramway avec la probabilité $0{,}6$. On note $p_n$ la probabilité qu'il prenne le tramway $n$ jours après le lundi. Quelle expression de $p_n$ est exacte pour tout $n\in\mathbb{N}$ ?`, type: "qcm", options: [r`$p_n=\frac{2}{3}+\frac{1}{3}\times0{,}55^n$, car l'état stable est $\left(\frac{2}{3} \quad \frac{1}{3}\right)$`, r`$p_n=\frac{1}{3}+\frac{4}{15}\times0{,}45^n$, car la raison vaut $\lambda=1-0{,}55=0{,}45$`, r`$p_n=\frac{1}{3}+\frac{4}{15}\times0{,}55^n$`, r`$p_n=\frac{1}{3}-\frac{4}{15}\times0{,}55^n$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Retrouver un coefficient de transition inconnu`, prompt: r`Une chaîne de Markov à deux états a pour matrice de transition $A=\begin{pmatrix}0{,}9&0{,}1\\ b&1-b\end{pmatrix}$, où $b$ est un réel tel que $0<b<1$. L'état initial est $P_0=(0{,}5 \quad 0{,}5)$. On note $P_n$ l'état probabiliste après $n$ étapes. On donne : la première coordonnée de $P_2$ vaut $0{,}66$. Quelle est la première coordonnée de $P_3$ ?`, type: "numeric", answer: { type: "numeric", value: 0.696 }, difficulty: 6 },
+  ],
+  "exp-markov-methodes-s2": [
+    { title: r`Définition d'un état stable`, prompt: r`Soit $A$ la matrice de transition d'une chaîne de Markov. Qu'est-ce qu'un état stable de cette chaîne ?`, type: "qcm", options: [r`$P$ est une matrice ligne de probabilités telle que $PA=P$`, r`$P$ est une matrice colonne de probabilités telle que $AP=P$`, r`$P$ est une matrice ligne de probabilités dont tous les coefficients valent $\frac{1}{2}$`, r`$P$ est une matrice ligne de probabilités telle que $PA=0$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Première coordonnée de l'état stable`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}1&0{,}9\end{pmatrix}$ d'une chaîne de Markov à deux états. On note $P=(x \quad 1-x)$ son état stable. Quelle est la valeur de $x$ ?`, type: "numeric", answer: { type: "numeric", value: 0.25, tolerance: 0.0005 }, difficulty: 1 },
+    { title: r`Interpréter la notion d'état stable`, prompt: r`Une chaîne de Markov admet pour état stable la matrice ligne $P$. Si, à une étape donnée, l'état probabiliste de la chaîne est égal à $P$, que vaut l'état probabiliste à l'étape suivante ? Répondre par une lettre.`, type: "short", answer: { type: "short", accepted: ["P"] }, difficulty: 1 },
+    { title: r`Première coordonnée de l'état stable en fonction de p`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}0{,}5&0{,}5\\ p&1-p\end{pmatrix}$, où $p\in]0\,;\,1[$. Exprimer la première coordonnée de l'état stable $P=(x \quad 1-x)$ en fonction de $p$.`, type: "expression", answer: { type: "expression", expected: "2*p/(2*p+1)", variable: "p" }, difficulty: 1 },
+    { title: r`Choisir le bon état stable`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}\frac{3}{4}&\frac{1}{4}\\ \frac{1}{3}&\frac{2}{3}\end{pmatrix}$. Quel est l'état stable de cette chaîne ?`, type: "qcm", options: [r`$\left(\frac{1}{3} \quad \frac{2}{3}\right)$`, r`$\left(\frac{3}{7} \quad \frac{4}{7}\right)$, en permutant les deux coordonnées`, r`$\left(\frac{4}{7} \quad \frac{3}{7}\right)$`, r`$\left(\frac{3}{4} \quad \frac{1}{4}\right)$, car c'est la première ligne de $A$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Probabilité de l'état B dans l'état stable`, prompt: r`Une navette circule entre deux sites $A$ et $B$. La matrice de transition d'un trajet au suivant est $A=\begin{pmatrix}0{,}85&0{,}15\\ 0{,}25&0{,}75\end{pmatrix}$, avec les états rangés dans l'ordre $A$ puis $B$. Dans l'état stable $P=(x \quad 1-x)$, quelle est la probabilité de l'état $B$ ?`, type: "numeric", answer: { type: "numeric", value: 0.375, tolerance: 0.0005 }, difficulty: 2 },
+    { title: r`Propriétés de l'équation PA = P`, prompt: r`On considère une chaîne de Markov à deux états de matrice de transition $A$ et on cherche son état stable $P=(x \quad 1-x)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Un état stable est une matrice ligne $P=(x \quad 1-x)$ telle que $PA=P$`, r`Quand $P=(x \quad 1-x)$ vérifie $PA=P$, les équations lues sur les deux colonnes sont liées et il suffit d'en résoudre une avec la condition de somme $1$`, r`Toute matrice de transition admet un unique état stable`, r`Si $P$ est un état stable, l'état probabiliste reste égal à $P$ à l'étape suivante`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`État stable avec un paramètre a`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}a&1-a\\ \frac{1}{3}&\frac{2}{3}\end{pmatrix}$, où $0<a<1$. Exprimer la première coordonnée de l'état stable $P=(x \quad 1-x)$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "1/(4-3*a)", variable: "a" }, difficulty: 2 },
+    { title: r`Retrouver un coefficient à partir de l'état stable`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}\frac{1}{2}&\frac{1}{2}\\ c&1-c\end{pmatrix}$, où $c\in[0\,;\,1]$. Son état stable est $P=\left(\frac{3}{5} \quad \frac{2}{5}\right)$. Quelle est la valeur de $c$ ?`, type: "qcm", options: [r`$\frac{1}{4}$`, r`$\frac{3}{4}$`, r`$\frac{1}{2}$`, r`$\frac{2}{5}$, car $1-c$ est la seconde coordonnée de l'état stable`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Déterminer a connaissant l'état stable`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}a&1-a\\ 0{,}4&0{,}6\end{pmatrix}$, où $0<a<1$. La première coordonnée de l'état stable vaut $\frac{2}{3}$. Quelle est la valeur de $a$ ?`, type: "numeric", answer: { type: "numeric", value: 0.8, tolerance: 0.0005 }, difficulty: 3 },
+    { title: r`Nombre d'états stables de la matrice identité`, prompt: r`On considère la chaîne de Markov à deux états dont la matrice de transition est la matrice identité $I_2=\begin{pmatrix}1&0\\ 0&1\end{pmatrix}$. Combien cette chaîne admet-elle d'états stables ? Répondre par « une infinité », « aucune » ou « une seule ».`, type: "short", answer: { type: "short", accepted: ["une infinité", "infinité"] }, difficulty: 3 },
+    { title: r`Chaîne alternante et état stable`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$ d'une chaîne à deux états. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La matrice $A$ n'admet aucun état stable, car ses coefficients diagonaux sont nuls`, r`L'état $P=\left(\frac{1}{2} \quad \frac{1}{2}\right)$ vérifie $PA=P$`, r`L'état stable est unique et vaut $\left(\frac{1}{2} \quad \frac{1}{2}\right)$`, r`La formule $x=\frac{c}{1-a+c}$ avec $a=0$ et $c=1$ redonne $x=\frac{1}{2}$`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 3 },
+    { title: r`État stable d'une chaîne paramétrée par a au carré`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}a&1-a\\ a^2&1-a^2\end{pmatrix}$, où $0<a<1$. Exprimer la première coordonnée de l'état stable $P=(x \quad 1-x)$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a^2/(1-a+a^2)", variable: "a" }, difficulty: 4 },
+    { title: r`Paramètre pour un état stable imposé`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}a&1-a\\ \frac{1}{4}&\frac{3}{4}\end{pmatrix}$, où $a\in[0\,;\,1]$. Pour quelle valeur de $a$ l'état $P=\left(\frac{1}{2} \quad \frac{1}{2}\right)$ est-il un état stable de la chaîne ?`, type: "qcm", options: [r`$\frac{1}{4}$, car la première ligne de $A$ doit avoir une somme égale à $1$`, r`$\frac{1}{2}$`, r`$\frac{1}{3}$`, r`$\frac{3}{4}$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Écart entre les coordonnées de l'état stable`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}0{,}65&0{,}35\\ 0{,}15&0{,}85\end{pmatrix}$. On note $P=(x \quad 1-x)$ son état stable. Quelle est la différence entre la seconde coordonnée et la première coordonnée de $P$, c'est-à-dire $(1-x)-x$ ?`, type: "numeric", answer: { type: "numeric", value: 0.4, tolerance: 0.0005 }, difficulty: 4 },
+    { title: r`Famille de matrices paramétrée par a`, prompt: r`Pour $a\in]0\,;\,1[$, on considère la matrice de transition $A=\begin{pmatrix}a&1-a\\ \frac{1}{4}&\frac{3}{4}\end{pmatrix}$ et son état stable $P_a=(x \quad 1-x)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La première coordonnée de l'état stable vaut $x=\frac{1}{5-4a}$`, r`Pour $a=\frac{1}{4}$, l'état stable est $\left(\frac{1}{2} \quad \frac{1}{2}\right)$`, r`Pour $a=\frac{3}{4}$, l'état stable est $\left(\frac{1}{2} \quad \frac{1}{2}\right)$`, r`La seconde coordonnée de l'état stable vaut $\frac{4(1-a)}{5-4a}$`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Cas de non-unicité de l'état stable`, prompt: r`On considère la matrice $A=\begin{pmatrix}a&1-a\\ c&1-c\end{pmatrix}$ avec $0\le a\le1$ et $0\le c\le1$. Dans lequel des cas suivants la chaîne n'admet-elle pas un unique état stable ?`, type: "qcm", options: [r`$a=c$, car les deux lignes de $A$ sont alors identiques`, r`$a=0$ et $c=1$`, r`$a=1$ et $c=0$`, r`$a=c=\frac{1}{2}$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Simplification de l'état stable d'une famille`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}1-a&a\\ a^2&1-a^2\end{pmatrix}$, où $0<a<1$. Exprimer la première coordonnée de l'état stable $P=(x \quad 1-x)$ en fonction de $a$, sous forme simplifiée.`, type: "expression", answer: { type: "expression", expected: "a/(1+a)", variable: "a" }, difficulty: 5 },
+    { title: r`Déterminer a avec deux conditions`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}a&1-a\\ c&1-c\end{pmatrix}$, où $0<a<1$, $0<c<1$ et $a\ne c$. Son état stable est $P=\left(\frac{1}{4} \quad \frac{3}{4}\right)$ et ses coefficients vérifient de plus $a=2c$. Quelle est la valeur de $a$ ?`, type: "numeric", answer: { type: "numeric", value: 0.4, tolerance: 0.0005 }, difficulty: 6 },
+    { title: r`Affirmation toujours vraie sur l'état stable`, prompt: r`On considère une chaîne de Markov à deux états de matrice de transition $A=\begin{pmatrix}a&1-a\\ c&1-c\end{pmatrix}$ où $0<a<1$, $0<c<1$ et $a\ne c$, et on note $P$ son état stable. Quelle affirmation est toujours vraie ?`, type: "qcm", options: [r`La première coordonnée de $P$ est $\frac{1-a}{1-a+c}$`, r`Les deux coordonnées de $P$ sont strictement positives et $P$ est l'unique état stable`, r`Si l'état probabiliste vaut $P$ à une étape, il est différent de $P$ à l'étape suivante`, r`L'état stable est toujours $\left(\frac{1}{2} \quad \frac{1}{2}\right)$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+  ],
+  "exp-markov-methodes-s3": [
+    { title: r`Paramètre lambda d'une chaîne à deux états`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}2&0{,}8\end{pmatrix}$. On pose $\lambda=a-c$ où $a$ et $c$ sont les coefficients $a_{11}$ et $a_{21}$ de $A$. Quelle est la valeur de $\lambda$ ?`, type: "qcm", options: [r`$-0{,}5$`, r`$0{,}9$`, r`$0{,}5$`, r`$0{,}1$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Seconde coordonnée du vecteur DA`, prompt: r`On considère $A=\begin{pmatrix}0{,}75&0{,}25\\ 0{,}15&0{,}85\end{pmatrix}$ et le vecteur ligne $D=(1 \quad -1)$. Quelle est la seconde coordonnée du vecteur ligne $DA$ ?`, type: "numeric", answer: { type: "numeric", value: -0.6 }, difficulty: 1 },
+    { title: r`Limite de lambda puissance n`, prompt: r`Soit $\lambda$ un réel tel que $\lvert \lambda \rvert < 1$. Vers quelle valeur la suite $(\lambda^n)$ converge-t-elle lorsque $n$ tend vers $+\infty$ ?`, type: "short", answer: { type: "short", accepted: ["0"] }, difficulty: 1 },
+    { title: r`Exprimer lambda en fonction de a`, prompt: r`On considère la matrice $A=\begin{pmatrix}a&1-a\\ 0{,}35&0{,}65\end{pmatrix}$ avec $0<a<1$. On pose $\lambda=a-c$. Exprimer $\lambda$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a-0.35", variable: "a" }, difficulty: 1 },
+    { title: r`État stable et limite de P_n`, prompt: r`On considère la matrice de transition $A=\begin{pmatrix}0{,}8&0{,}2\\ 0{,}6&0{,}4\end{pmatrix}$. La suite des états $P_n$ converge vers l'état stable $P$. Quelle est la valeur de $P$ ?`, type: "qcm", options: [r`$\left(\frac{1}{4} \quad \frac{3}{4}\right)$`, r`$\left(\frac{3}{4} \quad \frac{1}{4}\right)$`, r`$\left(\frac{4}{5} \quad \frac{1}{5}\right)$`, r`$\left(\frac{1}{2} \quad \frac{1}{2}\right)$, car toute matrice de transition admet la loi uniforme comme état stable`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Première coordonnée de P_2`, prompt: r`On considère $A=\begin{pmatrix}0{,}6&0{,}4\\ 0{,}2&0{,}8\end{pmatrix}$ et l'état initial $P_0=(1 \quad 0)$. Quelle est la première coordonnée de $P_2=P_0A^2$ ?`, type: "numeric", answer: { type: "numeric", value: 0.44 }, difficulty: 2 },
+    { title: r`Propriétés de la convergence vers l'état stable`, prompt: r`On considère une chaîne à deux états de matrice $A=\begin{pmatrix}a&1-a\\ c&1-c\end{pmatrix}$ avec $0<a<1$ et $0<c<1$, d'état stable $P$, et on pose $\lambda=a-c$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout entier naturel $n$, $P_{n+1}-P=\lambda(P_n-P)$.`, r`Si $\lvert \lambda \rvert<1$, alors $P_n$ converge vers $P$ quel que soit l'état initial $P_0$.`, r`Lorsque $\lvert \lambda \rvert<1$, la limite de $P_n$ dépend de l'état initial $P_0$.`, r`Pour tout entier naturel $n$, $P_n-P=\lambda^n(P_0-P)$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Première coordonnée de P_n en fonction de n`, prompt: r`On considère $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}2&0{,}8\end{pmatrix}$ et $P_0=(1 \quad 0)$. On admet que l'état stable est $P=\left(\frac{2}{5} \quad \frac{3}{5}\right)$. Exprimer la première coordonnée de $P_n$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "0.4+0.6*0.5^n", variable: "n" }, difficulty: 2 },
+    { title: r`Chaîne alternante et état stable`, prompt: r`On considère la matrice $A=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$ et l'état $P=\left(\frac{1}{2} \quad \frac{1}{2}\right)$. On vérifie que $P$ est stable. Partant de $P_0=(1 \quad 0)$, que dire de la suite $(P_n)$ ?`, type: "qcm", options: [r`Elle converge vers $P$, car tout état stable d'une matrice de transition est la limite de $(P_n)$`, r`Elle converge vers $(0 \quad 1)$`, r`Elle alterne entre $(1 \quad 0)$ et $(0 \quad 1)$ et ne converge pas`, r`Elle est constante et égale à $(1 \quad 0)$`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Seuil de précision pour la première coordonnée`, prompt: r`On considère $A=\begin{pmatrix}0{,}9&0{,}1\\ 0{,}3&0{,}7\end{pmatrix}$ et $P_0=(1 \quad 0)$. On note $P$ l'état stable. En utilisant $P_n-P=\lambda^n(P_0-P)$, déterminer le plus petit entier $n$ tel que la première coordonnée de $P_n$ diffère de celle de $P$ de moins de $10^{-3}$.`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 3 },
+    { title: r`Convergence avec un lambda négatif`, prompt: r`Une chaîne à deux états vérifie $0<a<1$, $0<c<1$ et $\lambda=a-c=-0{,}6$. La suite des états $P_n$ converge-t-elle vers l'état stable $P$ quel que soit l'état initial $P_0$ ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 3 },
+    { title: r`Formule explicite de P_n`, prompt: r`On considère $A=\begin{pmatrix}0{,}76&0{,}24\\ 0{,}36&0{,}64\end{pmatrix}$ et $P_0=(0 \quad 1)$. Déterminer l'état stable $P$ et $\lambda$, puis exprimer la première coordonnée de $P_n$ en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "0.6-0.6*0.4^n", variable: "n" }, difficulty: 3 },
+    { title: r`Retrouver a puis l'état stable`, prompt: r`On considère une chaîne à deux états de matrice $A=\begin{pmatrix}a&1-a\\ 0{,}5&0{,}5\end{pmatrix}$ avec $0<a<1$. On sait que $\lambda=a-c=0{,}2$. Quelle est la première coordonnée de l'état stable $P$ ?`, type: "numeric", answer: { type: "numeric", value: 0.625 }, difficulty: 4 },
+    { title: r`Comparaison de deux chaînes`, prompt: r`On considère les matrices $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}1&0{,}9\end{pmatrix}$ et $B=\begin{pmatrix}0{,}85&0{,}15\\ 0{,}05&0{,}95\end{pmatrix}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`La chaîne de matrice $A$ converge plus vite, car son coefficient $\lambda$ vaut $0{,}6$ contre $0{,}8$ pour $B$`, r`La chaîne de matrice $B$ converge plus vite, car ses coefficients sont plus proches de $0{,}5$`, r`Les deux chaînes convergent à la même vitesse, car elles ont le même état stable`, r`La chaîne de matrice $B$ ne converge pas vers son état stable, car $\lambda=0{,}8$ est trop proche de $1$ et la suite $(\lambda^n)$ ne tend pas vers $0$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Vrai ou faux sur trois chaînes`, prompt: r`Pour chacune des situations suivantes, dire si l'affirmation est vraie. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour $A=\begin{pmatrix}0{,}9&0{,}1\\ 0{,}1&0{,}9\end{pmatrix}$, on a $\lambda=0{,}8$ et $P_n$ converge vers $\left(\frac{1}{2} \quad \frac{1}{2}\right)$.`, r`Pour $A=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$, l'état $\left(\frac{1}{2} \quad \frac{1}{2}\right)$ n'est pas stable.`, r`Si $a=0{,}2$ et $c=0{,}9$, alors $\lambda=-0{,}7$ et $P_n$ converge vers $P$ quel que soit $P_0$.`, r`Si $P_0=P$, alors $P_n=P$ pour tout $n$, car $P_{n+1}-P=(P_n-P)A$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Justification de la relation de récurrence`, prompt: r`On reprend la démonstration du cours avec $D=(1 \quad -1)$, $\lambda=a-c$ et $P$ l'état stable. Pourquoi peut-on affirmer que $(P_n-P)A=\lambda(P_n-P)$ ?`, type: "qcm", options: [r`Parce que $P_n-P$ est un multiple de $D$ et que $DA=\lambda D$`, r`Parce que $P_n-P=P$ pour tout entier $n$`, r`Parce que la matrice $A$ est égale à $\lambda I_2$`, r`Parce que $D$ est l'état stable de la chaîne, donc $DA=D$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Valeur de a pour une convergence la plus rapide`, prompt: r`On considère la famille de matrices $A=\begin{pmatrix}a&1-a\\ 0{,}25&0{,}75\end{pmatrix}$ où $a$ décrit $]0\,;\,1[$. Pour quelle valeur de $a$ la convergence de $P_n$ vers son état stable est-elle la plus rapide, c'est-à-dire pour laquelle $\lvert \lambda \rvert$ est minimal ?`, type: "numeric", answer: { type: "numeric", value: 0.25 }, difficulty: 5 },
+    { title: r`Lambda pour une famille paramétrée`, prompt: r`Pour tout réel $a\in]0\,;\,1[$, on pose $A=\begin{pmatrix}a&1-a\\ a^2&1-a^2\end{pmatrix}$. Exprimer $\lambda=a-c$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a-a^2", variable: "a" }, difficulty: 5 },
+    { title: r`Formule explicite des états P_n`, prompt: r`On considère $A=\begin{pmatrix}0{,}6&0{,}4\\ 0{,}4&0{,}6\end{pmatrix}$ et $P_0=(1 \quad 0)$. Quelle est l'expression de $P_n$ pour tout entier naturel $n$ ?`, type: "qcm", options: [r`$\left(\frac{1}{2}-\frac{1}{2}\times0{,}2^n \quad ; \quad \frac{1}{2}+\frac{1}{2}\times0{,}2^n\right)$`, r`$\left(\frac{1}{2}+\frac{1}{2}\times0{,}6^n \quad ; \quad \frac{1}{2}-\frac{1}{2}\times0{,}6^n\right)$`, r`$\left(\frac{1}{2}+\frac{1}{2}\times0{,}2^n \quad ; \quad \frac{1}{2}+\frac{1}{2}\times0{,}2^n\right)$`, r`$\left(\frac{1}{2}+\frac{1}{2}\times0{,}2^n \quad ; \quad \frac{1}{2}-\frac{1}{2}\times0{,}2^n\right)$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Synthèse sur une chaîne symétrique`, prompt: r`On considère la chaîne de matrice $A=\begin{pmatrix}0{,}75&0{,}25\\ 0{,}25&0{,}75\end{pmatrix}$ et $P_0=(1 \quad 0)$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'état stable est $P=\left(\frac{1}{2} \quad \frac{1}{2}\right)$ et $\lambda=0{,}5$.`, r`$P_1=(0{,}75 \quad 0{,}25)$ et $P_2=(0{,}625 \quad 0{,}375)$.`, r`Pour tout $n\ge0$, la première coordonnée de $P_n$ vaut $0{,}5+0{,}5\times0{,}5^n$.`, r`La limite de $P_n$ dépend de $P_0$ : en partant de $P_0=(0 \quad 1)$ on obtient un autre état limite.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
   "exp-graphes-markov-p10-s3": [
     { title: r`Définition d'une matrice stochastique primitive`, prompt: r`Une matrice stochastique $A$ de taille $r$ est dite primitive lorsque :`, type: "qcm", options: [r`Pour tout $k\ge 1$, $A^k$ a tous ses coefficients strictement positifs.`, r`Il existe $k\ge 1$ tel que $A^k$ ait tous ses coefficients positifs ou nuls.`, r`Il existe $k\ge 1$ tel que $A^k$ ait tous ses coefficients strictement positifs.`, r`Toutes les valeurs propres de $A$ sont strictement positives.`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Distance entre deux distributions à deux états`, prompt: r`On considère les distributions $X = \begin{pmatrix} 0{,}7 & 0{,}3 \end{pmatrix}$ et $Y = \begin{pmatrix} 0{,}4 & 0{,}6 \end{pmatrix}$. Que vaut $\delta(X,Y) = \frac{1}{2}\sum_i \lvert x_i - y_i \rvert$ ?`, type: "numeric", answer: { type: "numeric", value: 0.3 }, difficulty: 1 },
@@ -5998,6 +6086,824 @@ Modulo $2$, les sommets de degré pair contribuent pour $0$ et les sommets de de
 Un graphe non orienté ne peut pas posséder exactement trois sommets de degré impair.
 
 > **Conclusion.** La réponse est « impossible » : le nombre de sommets de degré impair est toujours pair.`,
+  ],
+  "exp-markov-methodes-s0": [
+    r`**Étape 1 — Identifier le rôle des lignes.**
+La ligne $i$ de la matrice de transition donne les probabilités de partir de l'état $E_i$ : la première ligne correspond aux départs de $M$, la seconde à ceux de $P$.
+
+**Étape 2 — Écrire chaque ligne.**
+Depuis $M$ : rester en $M$ vaut $0{,}9$, passer en $P$ vaut $0{,}1$, d'où la ligne $(0{,}9\ ;\ 0{,}1)$. Depuis $P$ : passer en $M$ vaut $0{,}55$, rester en $P$ vaut $0{,}45$, d'où la ligne $(0{,}55\ ;\ 0{,}45)$. Ainsi $A=\begin{pmatrix}0{,}9&0{,}1\\ 0{,}55&0{,}45\end{pmatrix}$.
+
+**Étape 3 — Contrôler et écarter les distracteurs.**
+Chaque ligne somme à $1$. La proposition A est la transposée (départs en colonnes) ; C et D permutent ou inversent les coefficients.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\begin{pmatrix}0{,}9&0{,}1\\ 0{,}55&0{,}45\end{pmatrix}$ ».`,
+    r`**Étape 1 — Rappeler la propriété des lignes.**
+Dans une matrice de transition, les coefficients sont positifs ou nuls et la somme des coefficients de chaque ligne vaut $1$, car la ligne $i$ décrit toutes les destinations possibles à partir de l'état $E_i$.
+
+**Étape 2 — Appliquer à la deuxième ligne.**
+La deuxième ligne de $A$ est $(x\ \ 0{,}25)$. On doit donc avoir
+$$x+0{,}25=1.$$
+On en déduit $x=1-0{,}25=0{,}75$.
+
+**Étape 3 — Vérifier.**
+La première ligne somme bien à $1$ : $0{,}65+0{,}35=1$. De plus $x=0{,}75\ge 0$, donc la matrice est bien une matrice de transition.
+
+> **Conclusion.** On obtient $x=\boxed{0.75}$.`,
+    r`**Étape 1 — Relire la définition du graphe probabiliste.**
+Une chaîne de Markov se représente par un graphe orienté dont les sommets sont les états $E_1,\dots,E_r$. Le poids de l'arc $E_i\to E_j$ est la probabilité conditionnelle $p_{ij}$ de passer de $E_i$ à $E_j$ en une étape, c'est-à-dire la probabilité d'atteindre $E_j$ sachant que l'on se trouve en $E_i$.
+
+**Étape 2 — Faire le lien avec la matrice.**
+La matrice de transition $A$ est définie par $a_{ij}=p_{ij}$ : le coefficient $a_{ij}$ est donc exactement le poids de l'arc $E_i\to E_j$.
+
+**Étape 3 — Conclure sur le mot attendu.**
+Le mot qui complète la phrase est l'adjectif « conditionnelle », car la probabilité de la transition dépend de l'état de départ.
+
+> **Conclusion.** La réponse attendue est « conditionnelle ».`,
+    r`**Étape 1 — Utiliser la somme de la première ligne.**
+Dans la matrice de transition, la ligne associée à l'état $E_1$ contient la probabilité de rester en $E_1$, notée $a_{11}$, et la probabilité de passer en $E_2$, égale à $a$. La somme de ces deux coefficients vaut $1$ :
+$$a_{11}+a=1.$$
+
+**Étape 2 — Isoler $a_{11}$.**
+On soustrait $a$ aux deux membres : $a_{11}=1-a$.
+
+**Étape 3 — Vérifier.**
+Pour $a=0{,}3$, on obtient $a_{11}=0{,}7$ et la ligne $(0{,}7\ ;\ 0{,}3)$ somme bien à $1$. Pour $a=1$, on trouve $a_{11}=0$, ce qui est cohérent. La seconde ligne n'intervient pas dans ce calcul.
+
+> **Conclusion.** On obtient $a_{11}=\boxed{1-a}$, soit [code]1-a[/code].`,
+    r`**Étape 1 — Retenir ligne de départ et colonne d'arrivée.**
+Le coefficient $a_{ij}$ se lit à la ligne $i$ (départ $E_i$) et à la colonne $j$ (arrivée $E_j$). Dans la matrice $A$, on lit $a_{12}=0{,}2$, $a_{21}=0{,}1$, $a_{32}=0{,}1$ et $a_{33}=0{,}5$.
+
+**Étape 2 — Tester chaque affirmation.**
+A est fausse : $0{,}1=a_{21}$ est la probabilité de passer de $E_2$ à $E_1$, pas de $E_1$ à $E_2$. B est fausse : passer de $E_3$ à $E_2$ a pour probabilité $a_{32}=0{,}1$, tandis que $0{,}5=a_{33}$. C est fausse : la première colonne vaut $(0{,}6\ ;\ 0{,}1\ ;\ 0{,}4)$ et sa somme vaut $1{,}1$, pas $1$.
+
+**Étape 3 — Valider la dernière proposition.**
+Rester en $E_3$ en une étape correspond au coefficient $a_{33}$, qui vaut bien $0{,}5$ : la proposition D est vraie.
+
+> **Conclusion.** La bonne réponse est la proposition D : « La probabilité de rester en $E_3$ en une étape est $0{,}5$. »`,
+    r`**Étape 1 — Traduire la situation en état probabiliste.**
+La répartition initiale donne $P_0=(0{,}3\ \ 0{,}7)$, la première coordonnée correspondant à l'état $C$. La matrice de transition est $A=\begin{pmatrix}0{,}8&0{,}2\\ 0{,}1&0{,}9\end{pmatrix}$.
+
+**Étape 2 — Calculer $P_1=P_0A$.**
+La probabilité d'être en $C$ à la semaine suivante est le produit de $P_0$ par la première colonne de $A$ :
+$$p_1=0{,}3\times0{,}8+0{,}7\times0{,}1=0{,}24+0{,}07=0{,}31.$$
+
+**Étape 3 — Vérifier la cohérence.**
+La probabilité complémentaire d'être en $V$ vaut $0{,}3\times0{,}2+0{,}7\times0{,}9=0{,}06+0{,}63=0{,}69$, et $0{,}31+0{,}69=1$.
+
+> **Conclusion.** La probabilité cherchée est $\boxed{0.31}$.`,
+    r`**Étape 1 — Justifier les propositions A et B.**
+La matrice est formée de probabilités : ses coefficients sont positifs ou nuls, A est vraie. La ligne $i$ décrit les destinations possibles depuis $E_i$ : la somme de ses coefficients vaut $1$, donc B est vraie.
+
+**Étape 2 — Écarter la proposition C.**
+Les colonnes ne somment pas forcément à $1$ : pour $A=\begin{pmatrix}0{,}9&0{,}1\\ 0{,}4&0{,}6\end{pmatrix}$, la première colonne somme à $1{,}3$. C est fausse.
+
+**Étape 3 — Justifier la proposition D.**
+L'état probabiliste $P_n$ est une matrice ligne : ses coefficients sont les probabilités des états, de somme $1$. D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont les propositions A, B et D : « Les coefficients de $A$ sont tous positifs ou nuls. », « La somme des coefficients de chaque ligne de $A$ vaut $1$. » et « Les coefficients de l'état probabiliste $P_n$ somment à $1$. ».`,
+    r`**Étape 1 — Écrire la condition sur la première ligne.**
+La ligne $1$ de la matrice de transition contient les probabilités de rester en $E_1$ (soit $a_{11}$), d'aller en $E_2$ (soit $a$) et d'aller en $E_3$ (soit $2a$). Sa somme doit valoir $1$ :
+$$a_{11}+a+2a=1.$$
+
+**Étape 2 — Isoler $a_{11}$.**
+On regroupe les termes en $a$ : $a_{11}+3a=1$, donc $a_{11}=1-3a$.
+
+**Étape 3 — Vérifier.**
+Pour $a=0{,}2$, on obtient $a_{11}=0{,}4$, et la ligne $(0{,}4\ ;\ 0{,}2\ ;\ 0{,}4)$ somme bien à $1$. Pour $a=1/3$, $a_{11}=0$, ce qui reste acceptable.
+
+> **Conclusion.** On obtient $a_{11}=\boxed{1-3a}$, soit [code]1-3*a[/code].`,
+    r`**Étape 1 — Rappeler les deux conditions.**
+Une matrice $2\times2$ est une matrice de transition si et seulement si tous ses coefficients sont positifs ou nuls et si la somme de chaque ligne vaut $1$.
+
+**Étape 2 — Tester les quatre propositions.**
+A : la première ligne somme à $0{,}5+0{,}4=0{,}9\neq1$, donc A est exclue. B : chaque colonne somme à $1$, mais la première ligne vaut $0{,}6+0{,}35=0{,}95\neq1$, donc B est exclue (ce sont les lignes qui doivent sommer à $1$). D : le coefficient $-0{,}2$ est négatif, donc D est exclue.
+
+**Étape 3 — Valider C.**
+Pour C, les coefficients sont positifs et $0{,}6+0{,}4=1$, $0{,}35+0{,}65=1$. La matrice C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\begin{pmatrix}0{,}6&0{,}4\\ 0{,}35&0{,}65\end{pmatrix}$ ».`,
+    r`**Étape 1 — Écrire la matrice et l'état initial.**
+Avec les états rangés dans l'ordre $B$ puis $V$, la matrice de transition est $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}4&0{,}6\end{pmatrix}$. Le lundi, $P_0=(0{,}2\ \ 0{,}8)$.
+
+**Étape 2 — Calculer l'état du mardi.**
+$P_1=P_0A$ donne pour la première coordonnée $p_1=0{,}2\times0{,}7+0{,}8\times0{,}4=0{,}14+0{,}32=0{,}46$. Donc $P_1=(0{,}46\ \ 0{,}54)$.
+
+**Étape 3 — Calculer l'état du mercredi.**
+$P_2=P_1A$ donne $p_2=0{,}46\times0{,}7+0{,}54\times0{,}4=0{,}322+0{,}216=0{,}538$.
+
+> **Conclusion.** La probabilité qu'il prenne le bus le mercredi est $\boxed{0.538}$.`,
+    r`**Étape 1 — Lire les coefficients utiles.**
+Dans $M$, $m_{ij}$ est la probabilité de passer de l'état de la ligne $i$ à celui de la colonne $j$. On lit $m_{11}=0{,}5$, $m_{22}=0{,}6$, $m_{23}=0{,}3$ et $m_{31}=0{,}4$.
+
+**Étape 2 — Vérifier les propositions A, B et D.**
+A : de $B$ à $C$, la probabilité est $m_{23}=0{,}3$, vraie. B : rester en $A$ correspond à $m_{11}=0{,}5$, vraie. D : de $B$ à $B$, la probabilité est $m_{22}=0{,}6$, vraie.
+
+**Étape 3 — Écarter la proposition C.**
+De $C$ vers $A$, la probabilité est $m_{31}=0{,}4$ et non $0{,}2$ (qui est $m_{32}$). C est fausse.
+
+> **Conclusion.** Les bonnes réponses sont les propositions A, B et D : « La probabilité de passer de $B$ à $C$ en une étape est $0{,}3$. », « La probabilité de rester en $A$ en une étape est $0{,}5$. » et « Si le système est en $B$ à l'étape $n$, il reste en $B$ à l'étape $n+1$ avec la probabilité $0{,}6$. ».`,
+    r`**Étape 1 — Écrire l'état probabiliste initial.**
+On a $P_0=(0{,}5\ \ 0{,}5)$, où la première coordonnée correspond à l'état $A$ et la seconde à l'état $B$. La matrice est $M=\begin{pmatrix}0{,}6&0{,}4\\ a&1-a\end{pmatrix}$.
+
+**Étape 2 — Calculer la probabilité d'être en B.**
+La probabilité d'être en $B$ à l'étape $1$ s'obtient en multipliant $P_0$ par la deuxième colonne de $M$ :
+$$p_1=0{,}5\times0{,}4+0{,}5\times(1-a)=0{,}2+0{,}5-0{,}5a=0{,}7-0{,}5a.$$
+
+**Étape 3 — Vérifier.**
+Pour $a=0{,}2$, on trouve $p_1=0{,}7-0{,}1=0{,}6$ ; la probabilité complémentaire d'être en $A$ vaut alors $0{,}5\times0{,}6+0{,}5\times0{,}2=0{,}4$, et $0{,}6+0{,}4=1$.
+
+> **Conclusion.** On obtient $p_1=\boxed{0{,}7-0{,}5a}$, soit [code]0.7-0.5*a[/code].`,
+    r`**Étape 1 — Utiliser la somme des lignes.**
+Pour que $M$ soit une matrice de transition, chaque ligne doit sommer à $1$ et les coefficients doivent être positifs ou nuls. La troisième ligne $0{,}3+0{,}3+0{,}4=1$ est déjà correcte.
+
+**Étape 2 — Calculer a puis b.**
+Première ligne : $0{,}2+a+0{,}5=1$, donc $a=1-0{,}7=0{,}3$. Deuxième ligne : $0{,}4+0{,}1+b=1$, donc $b=1-0{,}5=0{,}5$.
+
+**Étape 3 — Conclure et écarter les distracteurs.**
+Le couple cherché est $(0{,}3\ ;\ 0{,}5)$, proposition A. B inverse les deux valeurs ; C donne $b=0{,}7$ en oubliant le $0{,}1$ ; D est faux car les lignes suffisent, sans état initial.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $(a\,;\,b)=(0{,}3\,;\,0{,}5)$ ».`,
+    r`**Étape 1 — Déterminer le paramètre a.**
+La deuxième ligne de $M$ doit sommer à $1$ : $a+0{,}4+0{,}3=1$, donc $a=0{,}3$. Les autres lignes somment déjà à $1$.
+
+**Étape 2 — Calculer l'état probabiliste à l'étape 1.**
+$P_1=P_0M$ avec $P_0=(0{,}2\ \ 0{,}5\ \ 0{,}3)$ donne :
+$p_1=0{,}2\times0{,}5+0{,}5\times0{,}3+0{,}3\times0{,}1=0{,}1+0{,}15+0{,}03=0{,}28$,
+$q_1=0{,}2\times0{,}3+0{,}5\times0{,}4+0{,}3\times0{,}5=0{,}06+0{,}2+0{,}15=0{,}41$,
+$r_1=0{,}2\times0{,}2+0{,}5\times0{,}3+0{,}3\times0{,}4=0{,}04+0{,}15+0{,}12=0{,}31$.
+Donc $P_1=(0{,}28\ \ 0{,}41\ \ 0{,}31)$, de somme $1$.
+
+**Étape 3 — Calculer la probabilité d'être en E1 à l'étape 2.**
+$p_2=0{,}28\times0{,}5+0{,}41\times0{,}3+0{,}31\times0{,}1=0{,}14+0{,}123+0{,}031=0{,}294$.
+
+> **Conclusion.** La probabilité d'être en $E_1$ à l'étape $2$ est $\boxed{0.294}$.`,
+    r`**Étape 1 — Étudier la forme des lignes.**
+Première ligne : $0{,}4+0{,}6=1$. Deuxième ligne : $2a+(1-2a)=1$. Les lignes somment à $1$ pour tout $a$ ; la positivité impose $2a\ge0$ et $1-2a\ge0$, soit $0\le a\le0{,}5$ : A est vraie.
+
+**Étape 2 — Tester les valeurs particulières.**
+Pour $a=0{,}3$, $b_{22}=0{,}4$ : la probabilité de rester dans le deuxième état vaut $0{,}4$, B est vraie. Pour $a=0{,}5$, $2a=1$ et $1-2a=0$ : la deuxième ligne est $(1\ ;\ 0)$, C est vraie.
+
+**Étape 3 — Écarter D.**
+Pour $a=0{,}6$, $1-2a=-0{,}2<0$ : un coefficient est négatif, $B$ n'est pas une matrice de transition. D est fausse.
+
+> **Conclusion.** Les propositions A, B et C sont vraies : « $B$ est une matrice de transition si et seulement si $0\le a\le 0{,}5$. », « Pour $a=0{,}3$, la probabilité de rester dans le deuxième état vaut $0{,}4$. » et « Pour $a=0{,}5$, la deuxième ligne de $B$ est $(1\ ;\ 0)$. ».`,
+    r`**Étape 1 — Calculer $M^2$.**
+$M^2=\begin{pmatrix}0{,}3&0{,}7\\ 0{,}6&0{,}4\end{pmatrix}\begin{pmatrix}0{,}3&0{,}7\\ 0{,}6&0{,}4\end{pmatrix}=\begin{pmatrix}0{,}3\times0{,}3+0{,}7\times0{,}6&0{,}3\times0{,}7+0{,}7\times0{,}4\\ 0{,}6\times0{,}3+0{,}4\times0{,}6&0{,}6\times0{,}7+0{,}4\times0{,}4\end{pmatrix}=\begin{pmatrix}0{,}51&0{,}49\\ 0{,}42&0{,}58\end{pmatrix}$.
+
+**Étape 2 — Vérifier les conditions.**
+Les quatre coefficients sont positifs ou nuls. De plus $0{,}51+0{,}49=1$ et $0{,}42+0{,}58=1$ : chaque ligne somme à $1$.
+
+**Étape 3 — Interpréter.**
+$M^2$ donne les probabilités de transition en deux étapes ; c'est donc bien la matrice de transition de la même chaîne observée de deux en deux étapes.
+
+> **Conclusion.** La réponse est « oui » : $M^2$ est une matrice de transition.`,
+    r`**Étape 1 — Calculer $P_1$.**
+$P_0=(x\ \ 1-x)$ et $M=\begin{pmatrix}1-p&p\\ q&1-q\end{pmatrix}$. La première coordonnée de $P_1=P_0M$ vaut $x(1-p)+(1-x)q$.
+
+**Étape 2 — Imposer $P_1=P_0$.**
+Il suffit d'égaler les premières coordonnées (les sommes valant $1$) :
+$$x(1-p)+(1-x)q=x.$$
+En développant : $x-xp+q-xq=x$, d'où $q=x(p+q)$, puis $x=\dfrac{q}{p+q}$ puisque $p+q>0$. C'est la proposition B.
+
+**Étape 3 — Écarter les distracteurs.**
+A échange $p$ et $q$ ; C n'est vrai que si $p=q$ ; D est faux en général, par exemple pour $p=0{,}1$ et $q=0{,}9$ où $x=0{,}9\neq0{,}5$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x=\dfrac{q}{p+q}$ ».`,
+    r`**Étape 1 — Calculer $P_1$.**
+Comme $P_0=(1\ \ 0\ \ 0)$, $P_1$ est la première ligne de $M$ : $P_1=(0\ \ a\ \ 1-a)$.
+
+**Étape 2 — Calculer $P_2$.**
+En multipliant $P_1$ par les colonnes de $M$ :
+$P_2=\bigl(2a(1-a)\ ;\ (1-a)^2\ ;\ a^2\bigr)$. On vérifie que la somme des trois coefficients vaut $1$.
+
+**Étape 3 — Calculer $P_3$ et la probabilité demandée.**
+La probabilité d'être en $E_1$ à l'étape $3$ est la première coordonnée de $P_2M$ :
+$$(1-a)^2\times(1-a)+a^2\times a=(1-a)^3+a^3,$$
+car $m_{11}=0$, $m_{21}=1-a$ et $m_{31}=a$.
+
+**Étape 4 — Vérifier.**
+Pour $a=0$ ou $a=1$, la marche est déterministe sur un cycle de longueur $3$ : le mobile revient en $E_1$ à l'étape $3$, et la formule donne bien $1$.
+
+> **Conclusion.** La probabilité cherchée est $\boxed{a^3+(1-a)^3}$, soit [code]a^3+(1-a)^3[/code].`,
+    r`**Étape 1 — Vérifier les sommes des lignes.**
+Première ligne : $(1-2a)+a+a=1$. Deuxième ligne : $0+(1-b)+b=1$. Troisième ligne : $c+0+(1-c)=1$. Les lignes somment à $1$ pour tous réels $a$, $b$, $c$.
+
+**Étape 2 — Imposer la positivité des coefficients.**
+Première ligne : $a\ge0$ et $1-2a\ge0$, donc $0\le a\le0{,}5$. Deuxième ligne : $b\ge0$ et $1-b\ge0$, donc $0\le b\le1$. Troisième ligne : $c\ge0$ et $1-c\ge0$, donc $0\le c\le1$.
+
+**Étape 3 — Conclure et écarter les distracteurs.**
+La proposition A est correcte. B oublie que $1-2a$ doit être positif ou nul ; C oublie que $1-b$ et $1-c$ doivent l'être aussi (par exemple $b=2$ donne $-1$) ; D ajoute une condition fausse sur les colonnes.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $a\in[0\,;\,0{,}5]$, $b\in[0\,;\,1]$ et $c\in[0\,;\,1]$ ».`,
+    r`**Étape 1 — Exprimer $P_1$ en fonction de $a$.**
+Avec $P_0=(0{,}5\ \ 0{,}5)$ :
+$P_1=\bigl(0{,}5\times0{,}8+0{,}5\times a\ ;\ 0{,}5\times0{,}2+0{,}5\times(1-a)\bigr)=(0{,}4+0{,}5a\ ;\ 0{,}6-0{,}5a)$.
+
+**Étape 2 — Traduire la donnée sur $P_2$.**
+La probabilité d'être en $B$ à l'étape $2$ est $0{,}2(0{,}4+0{,}5a)+(1-a)(0{,}6-0{,}5a)=0{,}5a^2-a+0{,}68$. En l'égalant à $0{,}36$ :
+$$a^2-2a+0{,}64=0,$$ soit $a=0{,}4$ ou $a=1{,}6$. Comme $a\in[0\,;\,1]$, on a $a=0{,}4$.
+
+**Étape 3 — Calculer $P_2$ puis $P_3$.**
+Alors $P_1=(0{,}6\ \ 0{,}4)$ et $P_2=(0{,}64\ \ 0{,}36)$. Enfin la probabilité d'être en $B$ à l'étape $3$ vaut $0{,}64\times0{,}2+0{,}36\times0{,}6=0{,}128+0{,}216=0{,}344$.
+
+> **Conclusion.** La probabilité d'être en $B$ à l'étape $3$ est $\boxed{0.344}$.`,
+  ],
+  "exp-markov-methodes-s1": [
+    r`**Étape 1 — Relation de récurrence.**
+La relation fondamentale d'une chaîne de Markov est $P_{n+1}=P_nA$ pour tout $n\in\mathbb{N}$ : l'état après $n+1$ étapes s'obtient en multipliant l'état après $n$ étapes par la matrice de transition $A$.
+
+**Étape 2 — Démonstration par récurrence.**
+Pour $n=0$, $P_0A^0=P_0I_2=P_0$. Si $P_n=P_0A^n$, alors $P_{n+1}=P_nA=P_0A^nA=P_0A^{n+1}$ car $A^nA=A^{n+1}$. Par principe de récurrence, $P_n=P_0A^n$ pour tout $n\in\mathbb{N}$.
+
+**Étape 3 — Écarter les distracteurs.**
+A est fausse : les étapes se multiplient, on n'ajoute pas $n$ fois $P_0A$. B est fausse : $P_0^n$ n'a pas de sens ici. D est fausse : $P_0$ est une matrice ligne, le produit $A^nP_0$ (matrice $2\times2$ par matrice $1\times2$) n'est pas défini, alors que $P_0A^n$ l'est.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $P_n = P_0 A^n$ ».`,
+    r`**Étape 1 — Utiliser la trace.**
+La trace de $A$ est la somme de ses coefficients diagonaux : $\operatorname{tr}(A)=0{,}65+0{,}7=1{,}35$. Pour une matrice $2\times2$, la trace est aussi la somme des valeurs propres, donc $1+\lambda=1{,}35$ et $\lambda=0{,}35$.
+
+**Étape 2 — Contrôler par le déterminant.**
+$\det(A)=0{,}65\times0{,}7-0{,}35\times0{,}3=0{,}455-0{,}105=0{,}35$. Or le déterminant est le produit des valeurs propres : $1\times\lambda=\lambda=0{,}35$. Les deux calculs concordent.
+
+**Étape 3 — Vérifier que $1$ est bien valeur propre.**
+$A-I_2=\begin{pmatrix}-0{,}35&0{,}35\\ 0{,}3&-0{,}3\end{pmatrix}$ : ses deux lignes sont proportionnelles, donc $A-I_2$ n'est pas inversible et $1$ est valeur propre. La seconde valeur propre est donc bien $0{,}35$.
+
+> **Conclusion.** La seconde valeur propre de $A$ est $\boxed{0{,}35}$.`,
+    r`**Étape 1 — Que vaut $A^0$ ?**
+Pour toute matrice carrée $A$, on a $A^0=I_2$ par convention. Or $I_2=Q\begin{pmatrix}1&0\\ 0&1\end{pmatrix}Q^{-1}$ puisque $QQ^{-1}=I_2$.
+
+**Étape 2 — Appliquer la formule à $n=0$.**
+La formule $A^n=Q\begin{pmatrix}1&0\\ 0&\lambda^n\end{pmatrix}Q^{-1}$ donne, pour $n=0$, $Q\begin{pmatrix}1&0\\ 0&\lambda^0\end{pmatrix}Q^{-1}$. Pour que cette matrice soit égale à $I_2$, il faut que les deux coefficients diagonaux de la matrice centrale soient égaux à $1$, donc $\lambda^0=1$.
+
+**Étape 3 — Cohérence pour $n=1$.**
+Pour $n=1$, $\lambda^1=\lambda$ redonne $A=Q\begin{pmatrix}1&0\\ 0&\lambda\end{pmatrix}Q^{-1}$. La convention $\lambda^0=1$ assure donc le cas $n=0$ dans la formule de $P_n$ comme le démarrage de la récurrence.
+
+> **Conclusion.** La valeur à écrire est « 1 ».`,
+    r`**Étape 1 — Puissance de la matrice diagonalisée.**
+$A=QDQ^{-1}$ donne $A^n=QD^nQ^{-1}$ avec $D^n=\begin{pmatrix}1&0\\ 0&\left(\frac{1}{2}\right)^n\end{pmatrix}$. Or $QD^n=\begin{pmatrix}1&\left(\frac{1}{2}\right)^n\\ 1&-\left(\frac{1}{2}\right)^n\end{pmatrix}$.
+
+**Étape 2 — Lire le coefficient et contrôler.**
+$(A^n)_{11}$ est le produit de la première ligne de $QD^n$, $\left(1 \quad \left(\frac{1}{2}\right)^n\right)$, par la première colonne de $Q^{-1}$, $\begin{pmatrix}\frac{1}{2}\\ \frac{1}{2}\end{pmatrix}$. Donc $(A^n)_{11}=\frac{1}{2}+\frac{1}{2}\left(\frac{1}{2}\right)^n$. Pour $n=0$, on obtient $1$ ; pour $n=1$, $\frac{1}{2}+\frac{1}{4}=\frac{3}{4}=(A)_{11}$.
+
+> **Conclusion.** On obtient $(A^n)_{11}=\boxed{\frac{1}{2}+\frac{1}{2}\times\left(\frac{1}{2}\right)^n}$, soit [code]1/2+1/2*(1/2)^n[/code].`,
+    r`**Étape 1 — Calculer $P_1$.**
+$P_1=P_0A=(0{,}6 \quad 0{,}4)\begin{pmatrix}0{,}7&0{,}3\\ 0{,}4&0{,}6\end{pmatrix}=(0{,}6\times0{,}7+0{,}4\times0{,}4 \quad ; \quad 0{,}6\times0{,}3+0{,}4\times0{,}6)=(0{,}58 \quad 0{,}42)$.
+
+**Étape 2 — Calculer $P_2=P_1A$.**
+La première coordonnée de $P_2$ vaut $0{,}58\times0{,}7+0{,}42\times0{,}4=0{,}406+0{,}168=0{,}574$. On obtient donc $P_2=(0{,}574 \quad 0{,}426)$.
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition A, $0{,}58$, est la première coordonnée de $P_1$ : elle ne correspond qu'à une seule étape. La proposition C, $0{,}426$, est la seconde coordonnée de $P_2$. La proposition D, $0{,}358$, vient de l'erreur $0{,}6\times0{,}7^2+0{,}4\times0{,}4^2=0{,}294+0{,}064=0{,}358$, qui élève les coefficients de $A$ au carré au lieu de calculer $A^2$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $0{,}574$ ».`,
+    r`**Étape 1 — Calculer $P_1$.**
+$P_1=(0{,}3\times0{,}9+0{,}7\times0{,}1 \quad ; \quad 0{,}3\times0{,}1+0{,}7\times0{,}9)=(0{,}34 \quad 0{,}66)$.
+
+**Étape 2 — Calculer la première coordonnée de $P_2$.**
+Elle vaut $0{,}34\times0{,}9+0{,}66\times0{,}1=0{,}306+0{,}066=0{,}372$. Ainsi $P_2=(0{,}372 \quad 0{,}628)$.
+
+**Étape 3 — Contrôler par diagonalisation.**
+La matrice $A$ est symétrique : ses vecteurs propres sont $\begin{pmatrix}1\\ 1\end{pmatrix}$ pour la valeur propre $1$ et $\begin{pmatrix}1\\ -1\end{pmatrix}$ pour $0{,}8$ (car $\operatorname{tr}(A)=1{,}8$). L'état stable est $\left(\frac{1}{2} \quad \frac{1}{2}\right)$ et $p_n=\frac{1}{2}+\left(0{,}3-\frac{1}{2}\right)\times0{,}8^n=\frac{1}{2}-0{,}2\times0{,}8^n$. Pour $n=2$ : $\frac{1}{2}-0{,}2\times0{,}64=0{,}5-0{,}128=0{,}372$.
+
+> **Conclusion.** La première coordonnée de $P_2$ est $\boxed{0{,}372}$.`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+La relation $P_{n+1}=P_nA$ donne, par récurrence, $P_n=P_0A^n$ : A est vraie. En élevant $A=QDQ^{-1}$ à la puissance $n$, on obtient $A^n=QD^nQ^{-1}$ car $Q^{-1}Q=I_2$ ; avec $D^n=\begin{pmatrix}1&0\\ 0&\lambda^n\end{pmatrix}$, C est vraie.
+
+**Étape 2 — Vérifier les propositions B et D.**
+Dans $A^n=QD^nQ^{-1}$, seule la matrice diagonale est élevée à la puissance $n$ : $Q^n$ n'a pas à intervenir, donc B est fausse. Enfin, la trace est la somme des valeurs propres : $\operatorname{tr}(A)=1+\lambda$, donc $\lambda=\operatorname{tr}(A)-1$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Calculer $P_1$ et $P_2$.**
+$P_1=(1 \quad 0)A=(0{,}8 \quad 0{,}2)$. Puis $P_2=(0{,}8\times0{,}8+0{,}2\times0{,}3 \quad ; \quad 0{,}8\times0{,}2+0{,}2\times0{,}7)=(0{,}70 \quad 0{,}30)$.
+
+**Étape 2 — Conjecturer la forme de $p_n$.**
+On observe $p_0=1$, $p_1=0{,}8=0{,}6+0{,}4\times0{,}5$ et $p_2=0{,}7=0{,}6+0{,}4\times0{,}25$. Cela suggère $p_n=0{,}6+0{,}4\times0{,}5^n$ pour tout $n\in\mathbb{N}$.
+
+**Étape 3 — Démontrer par récurrence.**
+Pour $n=0$ : $0{,}6+0{,}4\times0{,}5^0=1=p_0$. Si $p_n=0{,}6+0{,}4\times0{,}5^n$, alors $p_{n+1}=0{,}8p_n+0{,}3(1-p_n)=0{,}3+0{,}5p_n=0{,}3+0{,}5\left(0{,}6+0{,}4\times0{,}5^n\right)=0{,}6+0{,}4\times0{,}5^{n+1}$. La propriété est donc vraie pour tout $n$.
+
+> **Conclusion.** La première coordonnée de $P_n$ est $\boxed{0{,}6+0{,}4\times0{,}5^n}$, soit [code]0.6+0.4*0.5^n[/code].`,
+    r`**Étape 1 — Calculer $P_1$.**
+$P_1=(0{,}8\times0{,}35+0{,}2\times0{,}35 \quad ; \quad 0{,}8\times0{,}65+0{,}2\times0{,}65)=(0{,}35 \quad 0{,}65)$.
+
+**Étape 2 — Montrer que $A^2=A$.**
+Les deux lignes de $A$ sont égales à $(0{,}35 \quad 0{,}65)$. Chaque ligne de $A^2$ vaut donc $0{,}35\times(0{,}35 \quad 0{,}65)+0{,}65\times(0{,}35 \quad 0{,}65)=(0{,}35 \quad 0{,}65)$, d'où $A^2=A$. Par récurrence, $A^n=A$ pour tout $n\ge1$. On pouvait aussi remarquer que $\lambda=1-0{,}65-0{,}35=0$.
+
+**Étape 3 — Conclure et écarter les distracteurs.**
+Pour $n\ge1$, $P_n=P_0A^n=P_0A=(0{,}35 \quad 0{,}65)$ : D. A est fausse car $P_1\ne P_0$. B élève les coefficients de $A$ à la puissance $2026$ et oublie $P_0$. C est fausse : sa somme n'est pas égale à $1$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $(0{,}35 \quad 0{,}65)$ ».`,
+    r`**Étape 1 — Diagonaliser $A$.**
+$\operatorname{tr}(A)=1{,}5$ et $\det(A)=0{,}85\times0{,}65-0{,}15\times0{,}35=0{,}5$ : les valeurs propres sont $1$ et $\lambda=0{,}5$. Pour $\lambda$, $A-0{,}5I_2=\begin{pmatrix}0{,}35&0{,}15\\ 0{,}35&0{,}15\end{pmatrix}$, donc $\begin{pmatrix}3\\ -7\end{pmatrix}$ est vecteur propre. Avec $Q=\begin{pmatrix}1&3\\ 1&-7\end{pmatrix}$, $\det Q=-10$ et $Q^{-1}=\frac{1}{10}\begin{pmatrix}7&3\\ 1&-1\end{pmatrix}$.
+
+**Étape 2 — Exprimer $p_n$.**
+$P_0Q=(1 \quad 2)$, donc $P_0A^n=(1 \quad 2\times0{,}5^n)Q^{-1}$ donne $p_n=\frac{7+2\times0{,}5^n}{10}=0{,}7+0{,}2\times0{,}5^n$.
+
+**Étape 3 — Résoudre l'inégalité.**
+$p_n<0{,}72\iff 0{,}2\times0{,}5^n<0{,}02\iff 0{,}5^n<0{,}1\iff 2^n>10$. Or $2^3=8\le10<16=2^4$, donc $n\ge4$. Vérification : $p_3=0{,}725$ et $p_4=0{,}7125$.
+
+> **Conclusion.** Le plus petit entier naturel qui convient est $\boxed{4}$.`,
+    r`**Étape 1 — Valeurs propres et vecteurs propres.**
+$\operatorname{tr}(A)=1{,}2$ et $\det(A)=0{,}32-0{,}12=0{,}2$, donc les valeurs propres sont $1$ et $0{,}2$ : A est vraie. On vérifie $A\begin{pmatrix}1\\ 1\end{pmatrix}=\begin{pmatrix}1\\ 1\end{pmatrix}$ et $A\begin{pmatrix}1\\ -3\end{pmatrix}=0{,}2\begin{pmatrix}1\\ -3\end{pmatrix}$ : B est vraie.
+
+**Étape 2 — Calculer $Q^{-1}$ et $A^n$.**
+$\det Q=-4$, donc $Q^{-1}=\frac{1}{4}\begin{pmatrix}3&1\\ 1&-1\end{pmatrix}$ : C oublie le facteur $\frac{1}{4}$ et est fausse. Comme $A=Q\begin{pmatrix}1&0\\ 0&0{,}2\end{pmatrix}Q^{-1}$, on a $A^n=Q\begin{pmatrix}1&0\\ 0&0{,}2^n\end{pmatrix}Q^{-1}$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Diagonaliser $A$.**
+$\operatorname{tr}(A)=1{,}2$ et $\det(A)=0{,}7\times0{,}5-0{,}3\times0{,}5=0{,}2$ : les valeurs propres sont $1$ et $0{,}2$. Les vecteurs propres sont $\begin{pmatrix}1\\ 1\end{pmatrix}$ pour $1$ et $\begin{pmatrix}3\\ -5\end{pmatrix}$ pour $0{,}2$, car $0{,}5\times3+0{,}3\times(-5)=0$. Avec $Q=\begin{pmatrix}1&3\\ 1&-5\end{pmatrix}$, $\det Q=-8$ et $Q^{-1}=\frac{1}{8}\begin{pmatrix}5&3\\ 1&-1\end{pmatrix}$.
+
+**Étape 2 — Calculer $p_n$ et contrôler.**
+$P_0Q=\left(\frac{1}{8}+\frac{7}{8} \quad ; \quad \frac{3}{8}-\frac{35}{8}\right)=(1 \quad -4)$, donc $P_0A^n=(1 \quad -4\times0{,}2^n)Q^{-1}$. Ainsi $p_n=0{,}625-0{,}5\times0{,}2^n$. Contrôle : $p_0=0{,}125$ et $p_1=0{,}125\times0{,}7+0{,}875\times0{,}5=0{,}525$.
+
+> **Conclusion.** La première coordonnée de $P_n$ est $\boxed{0{,}625-0{,}5\times0{,}2^n}$, soit [code]0.625-0.5*0.2^n[/code].`,
+    r`**Étape 1 — Valeurs propres et état stable.**
+$\operatorname{tr}(A)=1{,}25$ et $\det(A)=0{,}25$ donnent les valeurs propres $1$ et $\lambda=\frac{1}{4}$. L'état stable $P=(p \quad 1-p)$ vérifie $p=0{,}75p+0{,}5(1-p)$, d'où $P=\left(\frac{2}{3} \quad \frac{1}{3}\right)$.
+
+**Étape 2 — Calculer $P_n$.**
+$P_0-P=\left(-\frac{4}{15} \quad \frac{4}{15}\right)$ vérifie $\left(-\frac{4}{15} \quad \frac{4}{15}\right)A=\frac{1}{4}\left(-\frac{4}{15} \quad \frac{4}{15}\right)$. Donc $P_n=P+(P_0-P)A^n$ donne $p_n=\frac{2}{3}-\frac{4}{15}\left(\frac{1}{4}\right)^n$ et $q_n=\frac{1}{3}+\frac{4}{15}\left(\frac{1}{4}\right)^n$. Pour $n=0$, $p_0=\frac{2}{5}$ ; B, C et D échouent pour $n=0$ ou $n=1$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $p_n=\frac{2}{3}-\frac{4}{15}\times\left(\frac{1}{4}\right)^n$ et $q_n=\frac{1}{3}+\frac{4}{15}\times\left(\frac{1}{4}\right)^n$ ».`,
+    r`**Étape 1 — Diagonaliser $A$.**
+$\operatorname{tr}(A)=1{,}4$ et $\det(A)=0{,}48-0{,}08=0{,}4$ : les valeurs propres sont $1$ et $\lambda=0{,}4$, de vecteurs propres respectifs $\begin{pmatrix}1\\ 1\end{pmatrix}$ et $\begin{pmatrix}2\\ -1\end{pmatrix}$ (car $0{,}2\times2+0{,}4\times(-1)=0$). Avec $Q=\begin{pmatrix}1&2\\ 1&-1\end{pmatrix}$, $Q^{-1}=\frac{1}{3}\begin{pmatrix}1&2\\ 1&-1\end{pmatrix}$.
+
+**Étape 2 — Calculer $p_4$.**
+$P_0Q=(1 \quad 0{,}5)$, donc $P_0A^n=\left(1 \quad \frac{1}{2}\times0{,}4^n\right)Q^{-1}$ a pour première coordonnée $p_n=\frac{1}{3}+\frac{1}{6}\times0{,}4^n$. Ainsi $p_4=\frac{1}{3}+\frac{0{,}0256}{6}=\frac{2{,}0256}{6}=0{,}3376$.
+
+> **Conclusion.** La première coordonnée de $P_4$ est $\boxed{0{,}3376}$.`,
+    r`**Étape 1 — Vérifier $Q^{-1}$ et les vecteurs propres.**
+$\det Q=-3$, donc $Q^{-1}=\frac{1}{3}\begin{pmatrix}1&2\\ 1&-1\end{pmatrix}$ : B est vraie. $A\begin{pmatrix}1\\ 1\end{pmatrix}=\begin{pmatrix}1\\ 1\end{pmatrix}$ et $A\begin{pmatrix}2\\ -1\end{pmatrix}=0{,}25\begin{pmatrix}2\\ -1\end{pmatrix}$, donc $A=Q\begin{pmatrix}1&0\\ 0&0{,}25\end{pmatrix}Q^{-1}$ : A est vraie.
+
+**Étape 2 — Calculer $A^n$ et écarter D.**
+$A^n=Q\begin{pmatrix}1&0\\ 0&0{,}25^n\end{pmatrix}Q^{-1}=\frac{1}{3}\begin{pmatrix}1+2\times0{,}25^n&2-2\times0{,}25^n\\ 1-0{,}25^n&2+0{,}25^n\end{pmatrix}$ : C est vraie. Enfin $A\begin{pmatrix}2\\ 1\end{pmatrix}=\begin{pmatrix}1{,}5\\ 1{,}25\end{pmatrix}$ n'est pas colinéaire à $\begin{pmatrix}2\\ 1\end{pmatrix}$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Diagonaliser $A$.**
+$\operatorname{tr}(A)=2-2a$ et $\det(A)=1-2a$ : les valeurs propres sont $1$ (chaque ligne somme à $1$, vecteur propre $\begin{pmatrix}1\\ 1\end{pmatrix}$) et $\lambda=2-2a-1=1-2a$. Pour $\lambda$, $A-\lambda I_2=\begin{pmatrix}a&a\\ a&a\end{pmatrix}$, donc $\begin{pmatrix}1\\ -1\end{pmatrix}$ est vecteur propre. Avec $Q=\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$, $Q^{-1}=\frac{1}{2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$ et $A^n=Q\begin{pmatrix}1&0\\ 0&(1-2a)^n\end{pmatrix}Q^{-1}$.
+
+**Étape 2 — Calculer $P_3$.**
+$P_0Q=(1 \quad 1)$, donc $P_0A^3=\left(1 \quad (1-2a)^3\right)Q^{-1}$ a pour première coordonnée $p_3=\frac{1}{2}\left(1+(1-2a)^3\right)=1-3a+6a^2-4a^3$. Contrôle : pour $a=\frac{1}{2}$, on obtient $\frac{1}{2}$.
+
+> **Conclusion.** La première coordonnée de $P_3$ est $\boxed{1-3a+6a^2-4a^3}$, soit [code]1-3*a+6*a^2-4*a^3[/code].`,
+    r`**Étape 1 — Valeurs propres et diagonalisation.**
+$\operatorname{tr}(A)=2-a-b$ et $\det(A)=1-a-b$. Chaque ligne de $A$ somme à $1$, donc $1$ est valeur propre (vecteur $\begin{pmatrix}1\\ 1\end{pmatrix}$) et $\lambda=\operatorname{tr}(A)-1=1-a-b$. Pour $\lambda$, $A-\lambda I_2=\begin{pmatrix}b&a\\ b&a\end{pmatrix}$ donne le vecteur propre $\begin{pmatrix}a\\ -b\end{pmatrix}$. Avec $Q=\begin{pmatrix}1&a\\ 1&-b\end{pmatrix}$, $\det Q=-(a+b)$ et $Q^{-1}=\frac{1}{a+b}\begin{pmatrix}b&a\\ 1&-1\end{pmatrix}$.
+
+**Étape 2 — Calculer $(A^n)_{11}$.**
+$A^n=Q\begin{pmatrix}1&0\\ 0&\lambda^n\end{pmatrix}Q^{-1}$, donc $(A^n)_{11}=\frac{1}{a+b}(1 \quad a\lambda^n)\begin{pmatrix}b\\ 1\end{pmatrix}=\frac{b}{a+b}+\frac{a}{a+b}(1-a-b)^n$. Pour $n=1$, on retrouve $1-a$ ; A, C et D échouent.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\frac{b}{a+b}+\frac{a}{a+b}(1-a-b)^n$ ».`,
+    r`**Étape 1 — Diagonaliser $A$.**
+$\operatorname{tr}(A)=1{,}5$ et $\det(A)=0{,}54-0{,}04=0{,}5$ : les valeurs propres sont $1$ et $\lambda=0{,}5$. Pour $\lambda$, $A-0{,}5I_2=\begin{pmatrix}0{,}4&0{,}1\\ 0{,}4&0{,}1\end{pmatrix}$ donne le vecteur propre $\begin{pmatrix}1\\ -4\end{pmatrix}$. Avec $Q=\begin{pmatrix}1&1\\ 1&-4\end{pmatrix}$, $\det Q=-5$ et $Q^{-1}=\frac{1}{5}\begin{pmatrix}4&1\\ 1&-1\end{pmatrix}$.
+
+**Étape 2 — Exprimer $p_n$ et résoudre.**
+$P_0Q=(1 \quad 1)$, donc $p_n$ est la première coordonnée de $\left(1 \quad 0{,}5^n\right)Q^{-1}$, soit $p_n=0{,}8+0{,}2\times0{,}5^n$. Alors $p_n<0{,}8008\iff 0{,}5^n<0{,}004\iff 2^n>250$. Or $2^7=128\le250<256=2^8$, donc le plus petit entier est $n=8$.
+
+> **Conclusion.** Le plus petit entier naturel qui convient est « 8 ».`,
+    r`**Étape 1 — Matrice et état stable.**
+Avec les états $T$ puis $V$, $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}15&0{,}85\end{pmatrix}$ et $P_0=(0{,}6 \quad 0{,}4)$. $\operatorname{tr}(A)=1{,}55$ et $\det(A)=0{,}595-0{,}045=0{,}55$ : les valeurs propres sont $1$ et $\lambda=0{,}55$. L'état stable $P=(p \quad 1-p)$ vérifie $p=0{,}7p+0{,}15(1-p)$, d'où $p=\frac{1}{3}$.
+
+**Étape 2 — Calculer $p_n$.**
+$P_0-P=\left(\frac{4}{15} \quad -\frac{4}{15}\right)$ est vecteur propre pour $\lambda=0{,}55$ car $\frac{4}{15}\times0{,}7-\frac{4}{15}\times0{,}15=\frac{4}{15}\times0{,}55$. Donc $p_n=\frac{1}{3}+\frac{4}{15}\times0{,}55^n$. Pour $n=0$, $p_0=\frac{3}{5}=0{,}6$ ; pour $n=1$, $p_1=0{,}6\times0{,}7+0{,}4\times0{,}15=0{,}48$. A, B et D échouent.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $p_n=\frac{1}{3}+\frac{4}{15}\times0{,}55^n$ ».`,
+    r`**Étape 1 — Exprimer $P_2$ en fonction de $b$.**
+$P_1=(0{,}45+0{,}5b \quad 0{,}55-0{,}5b)$. La première coordonnée de $P_2$ vaut $0{,}9(0{,}45+0{,}5b)+b(0{,}55-0{,}5b)=0{,}405+b-0{,}5b^2$.
+
+**Étape 2 — Trouver $b$ puis $P_3$.**
+L'équation $0{,}405+b-0{,}5b^2=0{,}66$ donne $b^2-2b+0{,}51=0$, de discriminant $1{,}96$, donc $b=0{,}3$ ou $b=1{,}7$. Comme $0<b<1$, $b=0{,}3$. Alors $P_1=(0{,}6 \quad 0{,}4)$ et $P_2=(0{,}66 \quad 0{,}34)$, donc la première coordonnée de $P_3$ est $0{,}9\times0{,}66+0{,}3\times0{,}34=0{,}696$.
+
+> **Conclusion.** La première coordonnée de $P_3$ est $\boxed{0{,}696}$.`,
+  ],
+  "exp-markov-methodes-s2": [
+    r`**Étape 1 — Rappeler la définition.**
+Un état stable d'une chaîne de Markov de matrice de transition $A$ est une matrice ligne $P$ de probabilités (coefficients positifs ou nuls, somme égale à $1$) telle que
+$$PA=P.$$
+
+**Étape 2 — Écarter les distracteurs.**
+La proposition B utilise une matrice colonne et le produit $AP$. La proposition C impose la loi uniforme $\left(\frac{1}{2} \quad \frac{1}{2}\right)$, qui n'est pas stable pour toute matrice $A$. La proposition D remplace $P$ par la matrice nulle, qui ne peut pas être un état probabiliste de somme $1$.
+
+**Étape 3 — Conclure.**
+Seule la proposition A traduit correctement la relation $PA=P$ pour une matrice ligne de probabilités.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $P$ est une matrice ligne de probabilités telle que $PA=P$ ».`,
+    r`**Étape 1 — Écrire la condition $PA=P$.**
+On pose $P=(x \quad 1-x)$ et $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}1&0{,}9\end{pmatrix}$. La première coordonnée de $PA$ vaut
+$$0{,}7x+0{,}1(1-x)=0{,}1+0{,}6x.$$
+L'égalité avec $x$ donne $0{,}1+0{,}6x=x$.
+
+**Étape 2 — Résoudre l'équation.**
+On isole $x$ : $x-0{,}6x=0{,}1$, soit $0{,}4x=0{,}1$, d'où
+$$x=\frac{0{,}1}{0{,}4}=0{,}25.$$
+Ainsi $1-x=0{,}75$.
+
+**Étape 3 — Vérifier la seconde coordonnée.**
+La seconde coordonnée de $PA$ vaut $0{,}3\times0{,}25+0{,}9\times0{,}75=0{,}075+0{,}675=0{,}75=1-x$. La somme des coefficients vaut bien $1$ : $P=(0{,}25 \quad 0{,}75)$ est l'état stable.
+
+> **Conclusion.** On obtient $x=\boxed{0{,}25}$.`,
+    r`**Étape 1 — Utiliser la définition d'un état stable.**
+Un état stable $P$ de matrice de transition $A$ vérifie par définition $PA=P$.
+
+**Étape 2 — Interpréter cette égalité.**
+Si l'état probabiliste à une étape est $P$, alors l'état probabiliste à l'étape suivante est le produit $PA$. Or $PA=P$ : l'état probabiliste reste donc égal à $P$ à l'étape suivante. Par récurrence, il reste égal à $P$ à toutes les étapes ultérieures : c'est le sens de l'expression « état stable ».
+
+**Étape 3 — Répondre.**
+L'état probabiliste à l'étape suivante est donc encore $P$.
+
+> **Conclusion.** L'état probabiliste reste égal à $P$ : la réponse est « P ».`,
+    r`**Étape 1 — Traduire $PA=P$.**
+On pose $P=(x \quad 1-x)$ et $A=\begin{pmatrix}0{,}5&0{,}5\\ p&1-p\end{pmatrix}$. La première coordonnée de $PA$ est
+$$0{,}5x+p(1-x)=p+(0{,}5-p)x.$$
+
+**Étape 2 — Résoudre en $x$.**
+L'égalité $p+(0{,}5-p)x=x$ donne $p=(0{,}5+p)x$, car $1-0{,}5+p=0{,}5+p$. Comme $p\in]0\,;\,1[$, on a $0{,}5+p\ne0$, donc
+$$x=\frac{p}{0{,}5+p}=\frac{2p}{2p+1}.$$
+
+**Étape 3 — Contrôler.**
+Pour $p=1$, la matrice vaut $\begin{pmatrix}0{,}5&0{,}5\\ 1&0\end{pmatrix}$ et la formule donne $x=\frac{2}{3}$. En effet, la première coordonnée de $PA$ vaut $\frac{2}{3}\times0{,}5+\frac{1}{3}\times1=\frac{2}{3}$ et la seconde $\frac{2}{3}\times0{,}5+\frac{1}{3}\times0=\frac{1}{3}=1-x$.
+
+> **Conclusion.** La première coordonnée est $\boxed{\frac{2p}{2p+1}}$, soit [code]2*p/(2*p+1)[/code].`,
+    r`**Étape 1 — Écrire l'équation de l'état stable.**
+On pose $P=(x \quad 1-x)$. La première coordonnée de $PA$ vaut
+$$\frac{3}{4}x+\frac{1}{3}(1-x)=\frac{1}{3}+\left(\frac{3}{4}-\frac{1}{3}\right)x=\frac{1}{3}+\frac{5}{12}x.$$
+L'égalité avec $x$ donne $\frac{7}{12}x=\frac{1}{3}$, donc $x=\frac{4}{7}$ et $1-x=\frac{3}{7}$.
+
+**Étape 2 — Vérifier la seconde coordonnée.**
+Elle vaut $\frac{1}{4}\times\frac{4}{7}+\frac{2}{3}\times\frac{3}{7}=\frac{1}{7}+\frac{2}{7}=\frac{3}{7}$, ce qui correspond bien à $1-x$. L'état stable est donc $\left(\frac{4}{7} \quad \frac{3}{7}\right)$, proposition C.
+
+**Étape 3 — Écarter les distracteurs.**
+A est la seconde ligne de $A$ ; B permute les deux coordonnées ; D est la première ligne de $A$. Aucune de ces matrices ne vérifie $PA=P$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\left(\frac{4}{7} \quad \frac{3}{7}\right)$ ».`,
+    r`**Étape 1 — Écrire l'équation.**
+Ici $A=\begin{pmatrix}0{,}85&0{,}15\\ 0{,}25&0{,}75\end{pmatrix}$ et $P=(x \quad 1-x)$, où $x$ est la probabilité de l'état $A$. La première coordonnée de $PA$ vaut
+$$0{,}85x+0{,}25(1-x)=0{,}25+0{,}6x.$$
+L'égalité $PA=P$ donne $0{,}25+0{,}6x=x$.
+
+**Étape 2 — Résoudre.**
+On obtient $0{,}4x=0{,}25$, donc $x=\frac{0{,}25}{0{,}4}=0{,}625$. La probabilité de l'état $B$ vaut alors $1-x=0{,}375$.
+
+**Étape 3 — Contrôler.**
+La seconde coordonnée de $PA$ vaut $0{,}15\times0{,}625+0{,}75\times0{,}375=0{,}09375+0{,}28125=0{,}375=1-x$. L'état stable est bien $P=(0{,}625 \quad 0{,}375)$.
+
+> **Conclusion.** La probabilité de l'état $B$ dans l'état stable est $\boxed{0{,}375}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Un état stable est par définition une matrice ligne de probabilités $P$ telle que $PA=P$ : A est vraie. En écrivant $P=(x \quad 1-x)$, les deux équations issues de $PA=P$ ne sont pas indépendantes : comme la somme des lignes de $A$ vaut $1$, la somme des deux coordonnées de $PA$ vaut $x+(1-x)=1$. Si la première coordonnée de $PA$ vaut $x$, la seconde vaut automatiquement $1-x$ : B est vraie.
+
+**Étape 2 — Vérifier les propositions C et D.**
+C est fausse : la matrice identité $I_2$ vérifie $PI_2=P$ pour tout état $P$, donc elle admet une infinité d'états stables. D est vraie : si l'état probabiliste vaut $P$, l'état suivant est $PA=P$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Écrire l'équation.**
+On pose $P=(x \quad 1-x)$. La première coordonnée de $PA$ vaut
+$$ax+\frac{1}{3}(1-x)=\frac{1}{3}+\left(a-\frac{1}{3}\right)x.$$
+L'égalité $PA=P$ donne $\frac{1}{3}+\left(a-\frac{1}{3}\right)x=x$.
+
+**Étape 2 — Résoudre en $x$.**
+On regroupe les termes en $x$ :
+$$\left(1-a+\frac{1}{3}\right)x=\frac{1}{3},$$
+soit $\frac{4-3a}{3}x=\frac{1}{3}$. Comme $0<a<1$, on a $4-3a>0$, donc
+$$x=\frac{1}{4-3a}.$$
+
+**Étape 3 — Contrôler.**
+Pour $a=\frac{3}{4}$, la formule donne $x=\frac{1}{4-2{,}25}=\frac{1}{1{,}75}=\frac{4}{7}$, et la seconde coordonnée vaut $\frac{3}{7}$ : on retrouve bien l'état stable $\left(\frac{4}{7} \quad \frac{3}{7}\right)$.
+
+> **Conclusion.** La première coordonnée est $\boxed{\frac{1}{4-3a}}$, soit [code]1/(4-3*a)[/code].`,
+    r`**Étape 1 — Écrire l'équation de l'état stable.**
+Ici $a=\frac{1}{2}$ et $c$ est inconnu. Pour $P=\left(\frac{3}{5} \quad \frac{2}{5}\right)$, la première coordonnée de $PA$ vaut
+$$\frac{3}{5}\times\frac{1}{2}+\frac{2}{5}\times c=\frac{3}{10}+\frac{2c}{5}.$$
+L'égalité $PA=P$ impose $\frac{3}{10}+\frac{2c}{5}=\frac{3}{5}$.
+
+**Étape 2 — Résoudre en $c$.**
+On isole $c$ : $\frac{2c}{5}=\frac{3}{5}-\frac{3}{10}=\frac{3}{10}$, donc $c=\frac{3}{10}\times\frac{5}{2}=\frac{15}{20}=\frac{3}{4}$.
+
+**Étape 3 — Vérifier et écarter les distracteurs.**
+Avec $c=\frac{3}{4}$, la seconde coordonnée de $PA$ vaut $\frac{3}{5}\times\frac{1}{2}+\frac{2}{5}\times\frac{1}{4}=\frac{3}{10}+\frac{1}{10}=\frac{2}{5}$, ce qui convient. A, C et D ne vérifient pas $PA=P$ ; D confond en outre $1-c$ et la seconde coordonnée de $P$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\frac{3}{4}$ ».`,
+    r`**Étape 1 — Écrire l'équation de l'état stable.**
+On pose $P=(x \quad 1-x)$ avec $x=\frac{2}{3}$. La première coordonnée de $PA$ vaut
+$$ax+0{,}4(1-x)=0{,}4+(a-0{,}4)x.$$
+L'égalité avec $x$ donne $0{,}4+(a-0{,}4)x=x$, soit $(1-a+0{,}4)x=0{,}4$, c'est-à-dire $(1{,}4-a)x=0{,}4$.
+
+**Étape 2 — Résoudre en $a$.**
+En remplaçant $x$ par $\frac{2}{3}$ :
+$$\frac{2}{3}(1{,}4-a)=0{,}4,$$
+donc $1{,}4-a=0{,}4\times\frac{3}{2}=0{,}6$, d'où $a=1{,}4-0{,}6=0{,}8$.
+
+**Étape 3 — Vérifier.**
+Avec $a=0{,}8$, la formule de l'état stable donne $x=\frac{0{,}4}{1-0{,}8+0{,}4}=\frac{0{,}4}{0{,}6}=\frac{2}{3}$. La seconde coordonnée vaut alors $\frac{1}{3}$, et $PA=P$ est bien vérifiée.
+
+> **Conclusion.** On obtient $a=\boxed{0{,}8}$.`,
+    r`**Étape 1 — Écrire la condition $PA=P$.**
+Pour $A=I_2=\begin{pmatrix}1&0\\ 0&1\end{pmatrix}$ et $P=(x \quad 1-x)$, on a
+$$PA=P I_2=P.$$
+L'égalité $PA=P$ est donc vérifiée pour tout $x$.
+
+**Étape 2 — Tenir compte des conditions sur $x$.**
+Un état probabiliste doit avoir des coefficients positifs ou nuls et de somme $1$ : $x\in[0\,;\,1]$ et $1-x\in[0\,;\,1]$, ce qui donne exactement $0\le x\le1$. Il y a donc une infinité de valeurs de $x$ possibles, donc une infinité d'états stables.
+
+**Étape 3 — Interpréter.**
+La chaîne identité ne modifie jamais l'état probabiliste : tout état de probabilité est stable. L'unicité de l'état stable n'est donc pas garantie pour toute matrice de transition.
+
+> **Conclusion.** La réponse est « une infinité » : tout état $P=(x \quad 1-x)$ avec $0\le x\le1$ est stable.`,
+    r`**Étape 1 — Étudier l'équation $PA=P$.**
+Pour $P=(x \quad 1-x)$ et $A=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$, la première coordonnée de $PA$ vaut $0\times x+1\times(1-x)=1-x$. L'égalité $PA=P$ donne $x=1-x$, donc $x=\frac{1}{2}$. La proposition B est vraie car $\left(\frac{1}{2} \quad \frac{1}{2}\right)A=\left(\frac{1}{2} \quad \frac{1}{2}\right)$, et C est vraie car cette solution est unique.
+
+**Étape 2 — Vérifier D et écarter A.**
+La formule du cours $x=\frac{c}{1-a+c}$ avec $a=0$ et $c=1$ donne $x=\frac{1}{1-0+1}=\frac{1}{2}$ : D est vraie. A est fausse : des coefficients diagonaux nuls n'empêchent pas l'existence d'un état stable, ici $\left(\frac{1}{2} \quad \frac{1}{2}\right)$.
+
+> **Conclusion.** La proposition B est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition A est fausse.`,
+    r`**Étape 1 — Écrire la condition $PA=P$.**
+On pose $P=(x \quad 1-x)$. La première coordonnée de $PA$ vaut
+$$ax+a^2(1-x)=a^2+(a-a^2)x.$$
+L'égalité avec $x$ donne $a^2+(a-a^2)x=x$.
+
+**Étape 2 — Résoudre en $x$.**
+On regroupe les termes en $x$ :
+$$x-(a-a^2)x=a^2,$$
+soit $(1-a+a^2)x=a^2$. Or $1-a+a^2=\left(a-\frac{1}{2}\right)^2+\frac{3}{4}>0$, donc
+$$x=\frac{a^2}{1-a+a^2}.$$
+
+**Étape 3 — Contrôler.**
+Pour $a=\frac{1}{2}$, on obtient $x=\frac{1/4}{3/4}=\frac{1}{3}$ ; la seconde coordonnée vaut $\frac{2}{3}$ et l'on vérifie que $PA=P$ avec $A=\begin{pmatrix}\frac{1}{2}&\frac{1}{2}\\ \frac{1}{4}&\frac{3}{4}\end{pmatrix}$.
+
+> **Conclusion.** La première coordonnée est $\boxed{\frac{a^2}{1-a+a^2}}$, soit [code]a^2/(1-a+a^2)[/code].`,
+    r`**Étape 1 — Traduire $PA=P$ pour $P=\left(\frac{1}{2} \quad \frac{1}{2}\right)$.**
+La première coordonnée de $PA$ vaut
+$$\frac{1}{2}\times a+\frac{1}{2}\times\frac{1}{4}=\frac{a}{2}+\frac{1}{8}.$$
+Pour que $P$ soit stable, il faut que cette quantité égale $\frac{1}{2}$.
+
+**Étape 2 — Résoudre en $a$.**
+On a $\frac{a}{2}=\frac{1}{2}-\frac{1}{8}=\frac{3}{8}$, donc $a=\frac{3}{4}$. La seconde coordonnée de $PA$ vaut alors $\frac{1}{2}(1-a)+\frac{1}{2}\times\frac{3}{4}=\frac{1}{8}+\frac{3}{8}=\frac{1}{2}$, ce qui confirme la stabilité.
+
+**Étape 3 — Écarter les distracteurs.**
+A est la valeur qui rend les deux lignes de $A$ identiques, pas celle qui stabilise $P$ ; B et C ne vérifient pas l'équation $\frac{a}{2}+\frac{1}{8}=\frac{1}{2}$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\frac{3}{4}$ ».`,
+    r`**Étape 1 — Écrire l'équation de l'état stable.**
+Avec $A=\begin{pmatrix}0{,}65&0{,}35\\ 0{,}15&0{,}85\end{pmatrix}$ et $P=(x \quad 1-x)$, la première coordonnée de $PA$ vaut
+$$0{,}65x+0{,}15(1-x)=0{,}15+0{,}5x.$$
+L'égalité avec $x$ donne $0{,}15+0{,}5x=x$, donc $0{,}5x=0{,}15$ et $x=0{,}3$.
+
+**Étape 2 — Contrôler la seconde coordonnée.**
+On a $1-x=0{,}7$, et la seconde coordonnée de $PA$ vaut $0{,}35\times0{,}3+0{,}85\times0{,}7=0{,}105+0{,}595=0{,}7$. L'état stable est donc $P=(0{,}3 \quad 0{,}7)$.
+
+**Étape 3 — Calculer la différence demandée.**
+La différence entre la seconde et la première coordonnée vaut
+$$(1-x)-x=0{,}7-0{,}3=0{,}4.$$
+
+> **Conclusion.** La différence demandée est $\boxed{0{,}4}$.`,
+    r`**Étape 1 — Calculer l'état stable en fonction de $a$.**
+On a $P=(x \quad 1-x)$. La formule du cours donne $x=\frac{c}{1-a+c}$ avec ici $c=\frac{1}{4}$, donc
+$$x=\frac{\frac{1}{4}}{1-a+\frac{1}{4}}=\frac{1}{5-4a},$$
+ce qui donne A vraie, et $1-x=\frac{4-4a}{5-4a}=\frac{4(1-a)}{5-4a}$, donc D est vraie.
+
+**Étape 2 — Tester les valeurs particulières.**
+Pour $a=\frac{1}{4}$, on obtient $x=\frac{1}{5-1}=\frac{1}{4}$ et $1-x=\frac{3}{4}$ : l'état stable est $\left(\frac{1}{4} \quad \frac{3}{4}\right)$, donc B est fausse. Pour $a=\frac{3}{4}$, on obtient $x=\frac{1}{5-3}=\frac{1}{2}$ : l'état stable est $\left(\frac{1}{2} \quad \frac{1}{2}\right)$, donc C est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Résoudre $PA=P$ dans le cas général.**
+Pour $P=(x \quad 1-x)$, la première coordonnée de $PA$ vaut $ax+c(1-x)=c+(a-c)x$. L'équation $PA=P$ s'écrit
+$$c+(a-c)x=x,\quad\text{soit}\quad (1-a+c)x=c.$$
+Si $1-a+c\ne0$, la valeur de $x$ est donc unique.
+
+**Étape 2 — Chercher le cas où le coefficient s'annule.**
+Sous $0\le a,c\le1$, $1-a+c=0$ équivaut à $a=1$ et $c=0$. Alors $A=I_2$ et l'équation devient $0=0$ : tout $P=(x \quad 1-x)$ avec $0\le x\le1$ est stable, d'où une infinité d'états stables.
+
+**Étape 3 — Écarter les distracteurs.**
+Si $a=c$, les deux lignes de $A$ sont identiques et $PA=(a \quad 1-a)$, donc l'unique état stable est $(a \quad 1-a)$ : A est fausse. Pour $a=0,c=1$ comme pour $a=c=\frac{1}{2}$, on trouve $x=\frac{1}{2}$ : B et D donnent un état stable unique. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $a=1$ et $c=0$ ».`,
+    r`**Étape 1 — Écrire la condition $PA=P$.**
+Pour $P=(x \quad 1-x)$, la première coordonnée de $PA$ vaut
+$$(1-a)x+a^2(1-x)=a^2+(1-a-a^2)x.$$
+L'égalité avec $x$ donne $a^2+(1-a-a^2)x=x$.
+
+**Étape 2 — Résoudre et simplifier.**
+On regroupe les termes en $x$ :
+$$x-(1-a-a^2)x=a^2,\quad\text{soit}\quad (a+a^2)x=a^2.$$
+Comme $0<a<1$, on peut diviser par $a$ : $(1+a)x=a$, d'où
+$$x=\frac{a}{1+a}.$$
+
+**Étape 3 — Contrôler.**
+Pour $a=\frac{1}{2}$, la formule donne $x=\frac{1}{3}$. La matrice vaut alors $A=\begin{pmatrix}\frac{1}{2}&\frac{1}{2}\\ \frac{1}{4}&\frac{3}{4}\end{pmatrix}$, dont l'état stable est $\left(\frac{1}{3} \quad \frac{2}{3}\right)$, ce qui confirme le résultat.
+
+> **Conclusion.** La première coordonnée est $\boxed{\frac{a}{1+a}}$, soit [code]a/(1+a)[/code].`,
+    r`**Étape 1 — Traduire l'état stable en équation.**
+Pour $A=\begin{pmatrix}a&1-a\\ c&1-c\end{pmatrix}$ et $P=(x \quad 1-x)$, la première coordonnée de $PA$ vaut $ax+c(1-x)=c+(a-c)x$. Avec $x=\frac{1}{4}$, l'égalité $PA=P$ donne
+$$\frac{1}{4}=c+(a-c)\times\frac{1}{4}.$$
+En multipliant par $4$ : $1=4c+a-c$, soit $a+3c=1$.
+
+**Étape 2 — Utiliser la seconde condition.**
+On sait que $a=2c$. En remplaçant : $2c+3c=1$, donc $5c=1$, $c=\frac{1}{5}=0{,}2$ et $a=2c=\frac{2}{5}=0{,}4$.
+
+**Étape 3 — Vérifier.**
+La matrice est $A=\begin{pmatrix}0{,}4&0{,}6\\ 0{,}2&0{,}8\end{pmatrix}$. Son état stable vérifie $x=\frac{0{,}2}{1-0{,}4+0{,}2}=\frac{0{,}2}{0{,}8}=\frac{1}{4}$, et $1-x=\frac{3}{4}$ : les conditions $0<a<1$, $0<c<1$ et $a\ne c$ sont bien respectées.
+
+> **Conclusion.** On obtient $a=\boxed{0{,}4}$.`,
+    r`**Étape 1 — Calculer l'état stable.**
+Pour $P=(x \quad 1-x)$, l'équation $PA=P$ donne $c+(a-c)x=x$, soit $(1-a+c)x=c$. Comme $0<a<1$ et $0<c<1$, on a $1-a+c>0$, donc
+$$x=\frac{c}{1-a+c}\quad\text{et}\quad 1-x=\frac{1-a}{1-a+c}.$$
+Les deux coordonnées sont strictement positives et cette solution est unique : la proposition B est vraie.
+
+**Étape 2 — Écarter les distracteurs.**
+A donne $1-x$ et non $x$. C est fausse : si l'état probabiliste vaut $P$, l'état suivant est $PA=P$, donc il reste égal à $P$. D est fausse : par exemple pour $a=0{,}9$ et $c=0{,}3$, on obtient $x=\frac{0{,}3}{0{,}1+0{,}3}=\frac{3}{4}$, donc $P=\left(\frac{3}{4} \quad \frac{1}{4}\right)\ne\left(\frac{1}{2} \quad \frac{1}{2}\right)$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Les deux coordonnées de $P$ sont strictement positives et $P$ est l'unique état stable ».`,
+  ],
+  "exp-markov-methodes-s3": [
+    r`**Étape 1 — Lire les coefficients de la matrice.**
+Dans $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}2&0{,}8\end{pmatrix}$, on lit $a=0{,}7$ (première ligne, première colonne) et $c=0{,}2$ (deuxième ligne, première colonne).
+
+**Étape 2 — Appliquer la définition de $\lambda$.**
+Par définition, $\lambda=a-c=0{,}7-0{,}2=0{,}5$.
+
+**Étape 3 — Écarter les distracteurs.**
+La proposition A vaut $c-a=-0{,}5$ (signe inversé) ; la proposition B vaut $a+c=0{,}9$ (somme au lieu de la différence) ; la proposition D vaut $(1-a)-c=0{,}1$. Seule la proposition C donne $0{,}5$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $0{,}5$ ».`,
+    r`**Étape 1 — Calculer le produit $DA$.**
+$DA=\left(1\times0{,}75+(-1)\times0{,}15 \quad ; \quad 1\times0{,}25+(-1)\times0{,}85\right)=(0{,}6 \quad ; \quad -0{,}6)$.
+
+**Étape 2 — Isoler la seconde coordonnée.**
+La seconde coordonnée vaut $0{,}25-0{,}85=-0{,}6$. On reconnaît $\lambda=a-c=0{,}75-0{,}15=0{,}6$ et $DA=(\lambda \quad -\lambda)$.
+
+**Étape 3 — Vérifier.**
+$DA=(0{,}6 \quad ; \quad -0{,}6)=0{,}6\,(1 \quad -1)=0{,}6\,D$, ce qui est cohérent avec la relation $DA=\lambda D$ du cours.
+
+> **Conclusion.** La seconde coordonnée est $\boxed{-0{,}6}$.`,
+    r`**Étape 1 — Reconnaître une suite géométrique.**
+Pour $\lambda$ fixé, $\lambda^n$ est le terme général d'une suite géométrique de raison $\lambda$ et de premier terme $1$.
+
+**Étape 2 — Utiliser la condition $\lvert \lambda \rvert < 1$.**
+Lorsque la raison $\lambda$ vérifie $-1<\lambda<1$, la suite géométrique $(\lambda^n)$ converge vers $0$. C'est cette propriété qui est utilisée dans le cours pour conclure que $P_n-P=\lambda^n(P_0-P)$ tend vers le vecteur nul.
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $\lambda=0{,}5$, on a $0{,}5^{10}\approx0{,}001$, valeur qui se rapproche bien de $0$ quand $n$ augmente.
+
+> **Conclusion.** La suite $(\lambda^n)$ converge vers $\boxed{0}$, donc la réponse est « 0 ».`,
+    r`**Étape 1 — Identifier $a$ et $c$.**
+Dans $A=\begin{pmatrix}a&1-a\\ 0{,}35&0{,}65\end{pmatrix}$, le coefficient $a_{11}$ est $a$ et le coefficient $a_{21}$ est $c=0{,}35$.
+
+**Étape 2 — Former la différence.**
+Par définition, $\lambda=a-c=a-0{,}35$.
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $a=0{,}8$, on obtient $\lambda=0{,}8-0{,}35=0{,}45$ ; la matrice vaut alors $\begin{pmatrix}0{,}8&0{,}2\\ 0{,}35&0{,}65\end{pmatrix}$ et $DA=(0{,}45 \quad ; \quad -0{,}45)=\lambda D$, ce qui confirme la formule.
+
+> **Conclusion.** On obtient $\lambda=\boxed{a-0{,}35}$, soit [code]a-0.35[/code].`,
+    r`**Étape 1 — Écrire l'équation de l'état stable.**
+$P=(p \quad 1-p)$ vérifie $PA=P$. La première coordonnée donne $0{,}8p+0{,}6(1-p)=p$, soit $0{,}6+0{,}2p=p$, donc $0{,}8p=0{,}6$ et $p=\frac{3}{4}$. Ainsi $P=\left(\frac{3}{4} \quad \frac{1}{4}\right)$.
+
+**Étape 2 — Contrôler la stabilité.**
+La première coordonnée de $PA$ vaut $\frac{3}{4}\times0{,}8+\frac{1}{4}\times0{,}6=0{,}75$, donc $PA=P$. De plus $\lambda=0{,}8-0{,}6=0{,}2$, donc $\lvert \lambda \rvert<1$ et $P_n$ converge vers $P$ quel que soit $P_0$.
+
+**Étape 3 — Écarter les distracteurs.**
+A inverse les coordonnées ; C est la première ligne de $A$ ; D est faux car l'état stable n'est pas toujours la loi uniforme (ici $0{,}8\ne0{,}4$). Seule B convient.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\left(\frac{3}{4} \quad \frac{1}{4}\right)$ ».`,
+    r`**Étape 1 — Calculer $P_1$.**
+$P_1=P_0A=(1 \quad 0)\begin{pmatrix}0{,}6&0{,}4\\ 0{,}2&0{,}8\end{pmatrix}=(0{,}6 \quad 0{,}4)$.
+
+**Étape 2 — Calculer $P_2$.**
+$P_2=P_1A$, donc sa première coordonnée vaut $0{,}6\times0{,}6+0{,}4\times0{,}2=0{,}36+0{,}08=0{,}44$.
+
+**Étape 3 — Contrôler par $A^2$.**
+$A^2=\begin{pmatrix}0{,}6&0{,}4\\ 0{,}2&0{,}8\end{pmatrix}\begin{pmatrix}0{,}6&0{,}4\\ 0{,}2&0{,}8\end{pmatrix}=\begin{pmatrix}0{,}44&0{,}56\\ 0{,}28&0{,}72\end{pmatrix}$. La première ligne donne bien $P_2=(0{,}44 \quad 0{,}56)$.
+
+> **Conclusion.** La première coordonnée de $P_2$ est $\boxed{0{,}44}$.`,
+    r`**Étape 1 — Vérifier les propositions A et D.**
+Comme $P_{n+1}=P_nA$ et $PA=P$, on a $P_{n+1}-P=(P_n-P)A$. Or $P_n-P$ est un multiple de $D=(1 \quad -1)$ et $DA=\lambda D$, donc $P_{n+1}-P=\lambda(P_n-P)$ : A est vraie. Par récurrence, on en déduit $P_n-P=\lambda^n(P_0-P)$ pour tout $n$ : D est vraie.
+
+**Étape 2 — Vérifier les propositions B et C.**
+Si $\lvert \lambda \rvert<1$, alors $\lambda^n$ tend vers $0$, donc $P_n-P=\lambda^n(P_0-P)$ tend vers le vecteur nul : $P_n$ converge vers $P$ quel que soit $P_0$. B est vraie et C est fausse, puisque la limite ne dépend pas de $P_0$.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Calculer $\lambda$.**
+On lit $a=0{,}7$ et $c=0{,}2$, donc $\lambda=a-c=0{,}5=\frac{1}{2}<1$ : la convergence est acquise.
+
+**Étape 2 — Appliquer la formule $P_n-P=\lambda^n(P_0-P)$.**
+$P_0-P=\left(1-\frac{2}{5} \quad ; \quad 0-\frac{3}{5}\right)=\left(\frac{3}{5} \quad ; \quad -\frac{3}{5}\right)$. Donc la première coordonnée de $P_n$ vaut $\frac{2}{5}+\frac{3}{5}\times0{,}5^n=0{,}4+0{,}6\times0{,}5^n$.
+
+**Étape 3 — Contrôler pour $n=0$ et $n=1$.**
+Pour $n=0$ : $0{,}4+0{,}6=1$. Pour $n=1$ : $0{,}4+0{,}3=0{,}7$, ce qui est bien la première coordonnée de $P_1=P_0A=(0{,}7 \quad 0{,}3)$.
+
+> **Conclusion.** La première coordonnée de $P_n$ est $\boxed{0{,}4+0{,}6\times0{,}5^n}$, soit [code]0.4+0.6*0.5^n[/code].`,
+    r`**Étape 1 — Calculer les premiers états.**
+$P_1=P_0A=(1 \quad 0)\begin{pmatrix}0&1\\ 1&0\end{pmatrix}=(0 \quad 1)$, puis $P_2=P_1A=(1 \quad 0)$, et ainsi de suite : les états alternent entre $(1 \quad 0)$ pour $n$ pair et $(0 \quad 1)$ pour $n$ impair.
+
+**Étape 2 — Expliquer l'échec de la convergence.**
+Ici $a=0$ et $c=1$, donc $\lambda=a-c=-1$. La suite $(\lambda^n)$ vaut $1,-1,1,-1,\ldots$ et ne tend pas vers $0$. La formule $P_n-P=(-1)^n(P_0-P)$ montre que $P_n$ ne converge pas.
+
+**Étape 3 — Écarter les distracteurs.**
+A est le piège : un état stable n'est pas toujours la limite de $P_n$, il faut la condition $\lvert \lambda \rvert<1$. B et D sont fausses puisque la suite alterne. Seule C convient.
+
+> **Conclusion.** La bonne réponse est la proposition C : « Elle alterne entre $(1 \quad 0)$ et $(0 \quad 1)$ et ne converge pas ».`,
+    r`**Étape 1 — Déterminer $\lambda$ et l'état stable $P$.**
+Ici $a=0{,}9$ et $c=0{,}3$, donc $\lambda=a-c=0{,}6$. L'état stable $P=(p \quad 1-p)$ vérifie $0{,}9p+0{,}3(1-p)=p$, soit $0{,}6p+0{,}3=p$, donc $0{,}4p=0{,}3$ et $p=\frac{3}{4}$.
+
+**Étape 2 — Exprimer l'écart.**
+$P_n-P=\lambda^n(P_0-P)$, donc la première coordonnée de $P_n$ vaut $\frac{3}{4}+\frac{1}{4}\times0{,}6^n$. L'écart avec $\frac{3}{4}$ est donc $\frac{1}{4}\times0{,}6^n$.
+
+**Étape 3 — Résoudre l'inégalité.**
+On veut $\frac{1}{4}\times0{,}6^n<10^{-3}$, soit $0{,}6^n<0{,}004$. Comme $\ln0{,}6<0$, cela donne $n>\frac{\ln0{,}004}{\ln0{,}6}\approx10{,}81$. Le plus petit entier convenable est donc $n=11$. Vérification : $0{,}25\times0{,}6^{10}\approx0{,}00151>10^{-3}$ et $0{,}25\times0{,}6^{11}\approx0{,}00091<10^{-3}$.
+
+> **Conclusion.** Le plus petit entier est $\boxed{11}$.`,
+    r`**Étape 1 — Vérifier la condition de convergence.**
+On a $\lambda=-0{,}6$, donc $\lvert \lambda \rvert=0{,}6<1$. La condition $-1<\lambda<1$ est bien respectée.
+
+**Étape 2 — Étudier la suite $(\lambda^n)$.**
+Comme $\lvert -0{,}6 \rvert<1$, la suite $((-0{,}6)^n)$ tend vers $0$ lorsque $n$ tend vers $+\infty$. Les termes changent alternativement de signe, ce qui n'empêche pas la convergence vers $0$.
+
+**Étape 3 — Conclure sur $P_n$.**
+De $P_n-P=\lambda^n(P_0-P)$ on déduit que $P_n-P$ tend vers le vecteur nul, donc $P_n$ converge vers $P$ quel que soit $P_0$. Le signe négatif de $\lambda$ n'empêche donc pas la convergence.
+
+> **Conclusion.** La suite $(P_n)$ converge vers $P$ quel que soit $P_0$ : la réponse est « oui ».`,
+    r`**Étape 1 — Calculer $\lambda$.**
+On lit $a=0{,}76$ et $c=0{,}36$, donc $\lambda=a-c=0{,}4=\frac{2}{5}$. Comme $-1<\lambda<1$, la convergence est assurée.
+
+**Étape 2 — Trouver l'état stable.**
+$P=(p \quad 1-p)$ vérifie $p=0{,}76p+0{,}36(1-p)=0{,}36+0{,}4p$, donc $0{,}6p=0{,}36$ et $p=0{,}6$. Ainsi $P=(0{,}6 \quad 0{,}4)$.
+
+**Étape 3 — Appliquer la formule.**
+$P_0-P=(0-0{,}6 \quad ; \quad 1-0{,}4)=(-0{,}6 \quad ; \quad 0{,}6)$, donc la première coordonnée de $P_n$ est $0{,}6-0{,}6\times0{,}4^n$. Pour $n=1$, on retrouve $0{,}6-0{,}24=0{,}36$, première coordonnée de $P_1=P_0A$.
+
+> **Conclusion.** La première coordonnée est $\boxed{0{,}6-0{,}6\times0{,}4^n}$, soit [code]0.6-0.6*0.4^n[/code].`,
+    r`**Étape 1 — Déterminer $a$.**
+On a $c=0{,}5$ et $\lambda=a-c=0{,}2$, donc $a=0{,}2+0{,}5=0{,}7$. La matrice est $A=\begin{pmatrix}0{,}7&0{,}3\\ 0{,}5&0{,}5\end{pmatrix}$.
+
+**Étape 2 — Résoudre l'équation de l'état stable.**
+$P=(p \quad 1-p)$ vérifie $p=0{,}7p+0{,}5(1-p)=0{,}5+0{,}2p$, donc $0{,}8p=0{,}5$ et $p=\frac{0{,}5}{0{,}8}=\frac{5}{8}=0{,}625$. Ainsi $P=(0{,}625 \quad 0{,}375)$.
+
+**Étape 3 — Contrôler.**
+La première coordonnée de $PA$ vaut $0{,}625\times0{,}7+0{,}375\times0{,}5=0{,}4375+0{,}1875=0{,}625$. De plus $\lvert \lambda \rvert=0{,}2<1$, donc $P_n$ converge bien vers $P$.
+
+> **Conclusion.** La première coordonnée de l'état stable est $\boxed{0{,}625}$.`,
+    r`**Étape 1 — Calculer les coefficients $\lambda$.**
+Pour $A$, $\lambda_A=0{,}7-0{,}1=0{,}6$ ; pour $B$, $\lambda_B=0{,}85-0{,}05=0{,}8$. Les deux sont dans $]-1\,;\,1[$, donc les deux chaînes convergent.
+
+**Étape 2 — Comparer les vitesses.**
+L'écart vérifie $P_n-P=\lambda^n(P_0-P)$ : il est multiplié par $\lvert \lambda \rvert$ à chaque étape. Comme $0{,}6<0{,}8$, la chaîne $A$ converge plus vite : A est vraie.
+
+**Étape 3 — Écarter les distracteurs.**
+On vérifie que $A$ et $B$ ont le même état stable : $p=\frac{0{,}1}{0{,}4}=\frac{0{,}05}{0{,}2}=\frac{1}{4}$. Cela ne rend pas leurs vitesses égales : C est fausse. B est fausse car $B$ converge, et D est fausse car $\lambda=0{,}8<1$ suffit à assurer la convergence.
+
+> **Conclusion.** La bonne réponse est la proposition A : « La chaîne de matrice $A$ converge plus vite, car son coefficient $\lambda$ vaut $0{,}6$ contre $0{,}8$ pour $B$ ».`,
+    r`**Étape 1 — Vérifier A et C.**
+Pour A : $a=0{,}9$, $c=0{,}1$, donc $\lambda=0{,}8$ et $\lvert \lambda \rvert<1$ ; l'état $\left(\frac{1}{2} \quad \frac{1}{2}\right)$ vérifie $PA=\left(\frac{1}{2} \quad \frac{1}{2}\right)$, c'est donc la limite de $P_n$ : A est vraie. Pour C : $\lambda=0{,}2-0{,}9=-0{,}7$, or $\lvert -0{,}7 \rvert<1$, donc $P_n$ converge vers $P$ quel que soit $P_0$ : C est vraie.
+
+**Étape 2 — Vérifier B et D.**
+Pour B : $\left(\frac{1}{2} \quad \frac{1}{2}\right)\begin{pmatrix}0&1\\ 1&0\end{pmatrix}=\left(\frac{1}{2} \quad \frac{1}{2}\right)$, donc cet état est stable : B est fausse. Pour D : si $P_0=P$, la relation $P_{n+1}-P=(P_n-P)A$ donne $P_1-P=0$, puis $P_n=P$ par récurrence : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Calculer $DA$.**
+$DA=(1 \quad -1)\begin{pmatrix}a&1-a\\ c&1-c\end{pmatrix}=(a-c \quad (1-a)-(1-c))=(a-c \quad c-a)=(a-c)(1 \quad -1)=\lambda D$.
+
+**Étape 2 — Reconnaître un multiple de $D$.**
+$P_n$ et $P$ sont des états, donc la somme de leurs coordonnées vaut $1$. Leur différence $V=P_n-P$ a une somme de coordonnées nulle : si $V=(x \quad y)$, alors $y=-x$ et $V=x(1 \quad -1)=xD$. Ainsi $(P_n-P)A=xDA=x\lambda D=\lambda(P_n-P)$, ce qui justifie la réponse A.
+
+**Étape 3 — Écarter les distracteurs.**
+B est fausse en général ($P_n\ne P$ tant que $n$ est fini). C est fausse : $A$ n'est pas diagonale en général. D est fausse : $D$ n'est pas un état stable, sa somme de coordonnées vaut $0$ et non $1$. Seule A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Parce que $P_n-P$ est un multiple de $D$ et que $DA=\lambda D$ ».`,
+    r`**Étape 1 — Exprimer $\lambda$ en fonction de $a$.**
+Ici $c=0{,}25$, donc $\lambda=a-c=a-0{,}25$. Quand $a$ décrit $]0\,;\,1[$, $\lambda$ décrit $]-0{,}25\,;\,0{,}75[$.
+
+**Étape 2 — Rendre $\lvert \lambda \rvert$ minimal.**
+La distance de $\lambda$ à $0$ est minimale lorsque $\lambda=0$, c'est-à-dire $a-0{,}25=0$, soit $a=0{,}25$. Alors $A=\begin{pmatrix}0{,}25&0{,}75\\ 0{,}25&0{,}75\end{pmatrix}$ a ses deux lignes identiques.
+
+**Étape 3 — Interpréter.**
+Avec $\lambda=0$, on a $P_n-P=0^n(P_0-P)=0$ pour tout $n\ge1$ : la convergence vers $P$ est immédiate, dès le premier pas, quel que soit $P_0$. C'est la vitesse maximale possible.
+
+> **Conclusion.** La convergence est la plus rapide pour $\boxed{0{,}25}$.`,
+    r`**Étape 1 — Identifier $c$ en fonction de $a$.**
+Dans la matrice $A$, le coefficient de la première colonne et de la deuxième ligne est $c=a^2$, tandis que $a$ reste le coefficient $a_{11}$.
+
+**Étape 2 — Calculer $\lambda$.**
+On a $\lambda=a-c=a-a^2=a(1-a)$.
+
+**Étape 3 — Justifier la convergence pour tout $a\in]0\,;\,1[$.**
+Pour $a\in]0\,;\,1[$, on a $a>0$ et $1-a>0$, donc $\lambda=a(1-a)>0$. De plus, le produit de deux nombres positifs de somme $1$ est au plus $\frac{1}{4}$ (maximum atteint en $a=\frac{1}{2}$). Ainsi $0<\lambda\le\frac{1}{4}<1$, donc $\lvert \lambda \rvert<1$ et $P_n$ converge vers $P$ pour tout $a\in]0\,;\,1[$.
+
+> **Conclusion.** On obtient $\lambda=\boxed{a-a^2}$, soit [code]a-a^2[/code].`,
+    r`**Étape 1 — Calculer $\lambda$ et l'état stable $P$.**
+On lit $a=0{,}6$, $c=0{,}4$, donc $\lambda=0{,}2$. L'état stable vérifie $p=0{,}6p+0{,}4(1-p)=0{,}4+0{,}2p$, d'où $p=\frac{1}{2}$ et $P=\left(\frac{1}{2} \quad \frac{1}{2}\right)$.
+
+**Étape 2 — Utiliser la formule de récurrence.**
+$P_0-P=\left(\frac{1}{2} \quad ; \quad -\frac{1}{2}\right)$, donc $P_n-P=0{,}2^n\left(\frac{1}{2} \quad ; \quad -\frac{1}{2}\right)$ et $P_n=\left(\frac{1}{2}+\frac{1}{2}\times0{,}2^n \quad ; \quad \frac{1}{2}-\frac{1}{2}\times0{,}2^n\right)$.
+
+**Étape 3 — Écarter les distracteurs.**
+A correspond à $P_0=(0 \quad 1)$ ; B utilise $0{,}6$ au lieu de $0{,}2$ ; C ne vérifie pas la somme $1$. Seule D convient.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $\left(\frac{1}{2}+\frac{1}{2}\times0{,}2^n \quad ; \quad \frac{1}{2}-\frac{1}{2}\times0{,}2^n\right)$ ».`,
+    r`**Étape 1 — Vérifier A et C.**
+Ici $a=0{,}75$ et $c=0{,}25$, donc $\lambda=0{,}5$. L'état $P=\left(\frac{1}{2} \quad \frac{1}{2}\right)$ est stable car chaque coordonnée de $PA$ vaut $\frac{1}{2}(0{,}75+0{,}25)=\frac{1}{2}$ : A est vraie. Alors $P_n-P=0{,}5^n\left(\frac{1}{2} \quad ; \quad -\frac{1}{2}\right)$, d'où la première coordonnée $0{,}5+0{,}5\times0{,}5^n$ : C est vraie.
+
+**Étape 2 — Vérifier B et D.**
+$P_1=(1 \quad 0)A=(0{,}75 \quad 0{,}25)$ et $P_2$ a pour première coordonnée $0{,}75^2+0{,}25^2=0{,}625$, donc $P_2=(0{,}625 \quad 0{,}375)$ : B est vraie. Enfin, $\lvert \lambda \rvert=0{,}5<1$ assure que $P_n$ converge vers $P$ quel que soit $P_0$ : la limite ne dépend pas de l'état initial, donc D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
   ],
   "exp-graphes-markov-p10-s3": [
     r`**Étape 1 — Relire la définition.**

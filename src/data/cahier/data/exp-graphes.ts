@@ -534,6 +534,112 @@ Que vaut le coefficient $(M^3)_{1,2}$ ?`, type: "numeric", answer: { type: "nume
     { title: r`Convention, transposée et somme des lignes`, prompt: r`Soit $M$ la matrice d'adjacence d'un graphe orienté écrite selon la convention du cours. Cocher les affirmations vraies.`, type: "multi", options: [r`Pour tout $k$, $(M^k)_{ij}$ est le nombre de chemins de longueur $k$ allant de $i$ vers $j$.`, r`Pour tout $k$, $(M^k)_{ji}$ est le nombre de chemins de longueur $k$ allant de $i$ vers $j$.`, r`Pour $k = 1$, on retrouve $m_{ij}$, nombre d'arcs allant de $i$ vers $j$.`, r`La somme des coefficients de la ligne $i$ de $M^k$ est le nombre de chemins de longueur $k$ arrivant au sommet $i$.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 6 },
     { title: r`Matrice en colonnes et chemins de longueur 2 vers le sommet 3`, prompt: r`Un élève range les arcs en colonnes : sa matrice $N$ vérifie $n_{ij} =$ nombre d'arcs allant du sommet $j$ vers le sommet $i$, et il a trouvé $N = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}$. Dans le graphe réel, combien y a-t-il de chemins de longueur $2$ du sommet $1$ au sommet $3$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 6 },
   ],
+  "exp-graphes-methodes-s0": [
+    { title: r`Degré d'un sommet dans un réseau d'associations`, prompt: r`Un réseau d'associations est modélisé par un graphe non orienté dont les sommets sont $A$, $B$, $C$, $D$, $E$, $F$ et dont les arêtes sont $AB$, $AC$, $BC$, $BD$, $CE$, $DE$, $EF$. Quel est le degré du sommet $E$ ?`, type: "qcm", options: [r`$1$`, r`$2$`, r`$3$`, r`$4$, car $E$ est l'extrémité de quatre arêtes du réseau`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Nombre d'arêtes déduit des degrés`, prompt: r`Dans un graphe non orienté, les degrés des six sommets sont $4$, $2$, $3$, $3$, $1$ et $3$. Combien d'arêtes possède ce graphe ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 1 },
+    { title: r`Degré entrant dans un graphe orienté`, prompt: r`Un graphe orienté possède les arcs $A \to B$, $A \to C$, $B \to C$, $C \to A$, $B \to D$ et $D \to A$. Quel est le degré entrant du sommet $A$ ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 1 },
+    { title: r`Nombre de matchs d'un championnat à n équipes`, prompt: r`Dans un championnat, $n$ équipes s'affrontent : chaque équipe rencontre chaque autre équipe exactement une fois. Exprimer le nombre total de matchs en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n*(n-1)/2", variable: "n" }, difficulty: 1 },
+    { title: r`Degré entrant manquant d'un graphe orienté`, prompt: r`Un graphe orienté possède cinq sommets $A$, $B$, $C$, $D$, $E$. Les degrés sortants sont $d^+(A)=2$, $d^+(B)=1$, $d^+(C)=3$, $d^+(D)=1$, $d^+(E)=1$, et les degrés entrants de $A$, $B$, $C$, $D$ valent respectivement $1$, $2$, $1$, $3$. Quelle est la valeur de $d^-(E)$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$2$`, r`$3$, car la somme des degrés entrants vaudrait $2\times5=10$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Poignées de main entre douze personnes`, prompt: r`$12$ personnes assistent à une réunion. Chacune serre la main une seule fois à chacune des $11$ autres personnes. Combien de poignées de main sont échangées au total ?`, type: "numeric", answer: { type: "numeric", value: 66 }, difficulty: 2 },
+    { title: r`Lecture des degrés d'un graphe orienté`, prompt: r`Un graphe orienté possède les six arcs $A \to B$, $A \to C$, $B \to D$, $C \to B$, $D \to E$ et $E \to D$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le degré sortant de $A$ vaut $2$`, r`Le degré entrant de $B$ vaut $1$`, r`Le degré entrant de $A$ est nul`, r`Le degré entrant de $E$ vaut $2$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Nombre d'arcs d'un graphe orienté régulier`, prompt: r`Dans un graphe orienté, chaque sommet a un degré sortant égal à $4$. Le graphe possède $n$ sommets. Exprimer le nombre d'arcs du graphe en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "4*n", variable: "n" }, difficulty: 2 },
+    { title: r`Liste de degrés réalisable par un graphe simple`, prompt: r`Un graphe non orienté simple possède $5$ sommets : deux sommets distincts sont reliés par au plus une arête, et aucun sommet n'est relié à lui-même. Laquelle des listes suivantes peut être la liste des degrés de ses cinq sommets ?`, type: "qcm", options: [r`$(4\,;\,3\,;\,2\,;\,1\,;\,1)$`, r`$(3\,;\,3\,;\,3\,;\,3\,;\,2)$`, r`$(4\,;\,4\,;\,2\,;\,1\,;\,1)$`, r`$(5\,;\,3\,;\,2\,;\,2\,;\,2)$, car la somme des degrés vaut $14$, qui est paire`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Nombre de sommets d'un graphe orienté`, prompt: r`Un graphe orienté possède $14$ arcs. Quatre sommets ont un degré sortant égal à $2$ et tous les autres sommets ont un degré sortant égal à $1$. Combien de sommets possède ce graphe ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 3 },
+    { title: r`Degrés entrants et nombre de sommets`, prompt: r`Un graphe orienté possède $12$ arcs. Six sommets ont un degré entrant égal à $1$ et tous les autres sommets ont un degré entrant égal à $2$. Combien de sommets possède ce graphe ?`, type: "short", answer: { type: "short", accepted: ["9"] }, difficulty: 3 },
+    { title: r`Nombre d'arêtes avec deux degrés imposés`, prompt: r`Un graphe non orienté possède $n$ sommets de degré $4$ et $2n$ sommets de degré $1$, tous les autres sommets étant de degré nul. Exprimer le nombre d'arêtes du graphe en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3*n", variable: "n" }, difficulty: 3 },
+    { title: r`Nombre maximal d'arêtes sans sommet de degré 7`, prompt: r`Un graphe non orienté simple possède $8$ sommets. Aucun de ses sommets n'est relié aux sept autres sommets. Quel est le nombre maximal d'arêtes que ce graphe peut posséder ?`, type: "qcm", options: [r`$24$`, r`$28$, car le graphe complet à $8$ sommets est le plus dense possible`, r`$21$, car il faut retirer une arête partant de chaque sommet, soit $7$ arêtes`, r`$25$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Poignées de main avec une personne exceptionnelle`, prompt: r`Lors d'une réunion de $15$ personnes, quatorze personnes serrent la main d'exactement $4$ autres personnes, et la dernière serre la main de $6$ personnes. On modélise ces poignées de main par un graphe non orienté. Combien de poignées de main sont échangées au total ?`, type: "numeric", answer: { type: "numeric", value: 31 }, difficulty: 4 },
+    { title: r`Nombre d'arêtes d'un graphe régulier de degré n - 3`, prompt: r`Un graphe non orienté simple possède $n$ sommets, avec $n \ge 4$, et chaque sommet est relié à exactement $n-3$ autres sommets. Exprimer le nombre d'arêtes de ce graphe en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n*(n-3)/2", variable: "n" }, difficulty: 4 },
+    { title: r`Modélisation des contacts d'une association`, prompt: r`Neuf membres d'une association déclarent le nombre de membres avec lesquels ils sont en contact direct : $4$, $4$, $3$, $3$, $2$, $2$, $2$, $1$, $1$. On modélise ces contacts par un graphe non orienté simple. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le graphe possède $11$ arêtes`, r`La somme des degrés vaut $22$`, r`Un membre peut être en contact avec les huit autres`, r`Ajouter un contact augmente la somme des degrés de $2$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Impossibilité d'un graphe presque 2-régulier`, prompt: r`Un graphe non orienté simple possède $2026$ arêtes. Tous ses sommets sont de degré $2$, sauf un seul qui est de degré $3$. Que peut-on affirmer ?`, type: "qcm", options: [r`Le graphe possède $2026$ sommets, car le nombre de sommets égale le nombre d'arêtes`, r`Le graphe possède $2027$ sommets, car la somme des degrés vaut $4053$`, r`Le graphe possède $2025$ sommets, car chaque sommet de degré $2$ compte pour une arête`, r`Un tel graphe n'existe pas, car la somme des degrés vaudrait $4053$, un nombre impair`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Sommets de degré 2 et 3 dans un graphe de 21 arêtes`, prompt: r`Un graphe non orienté simple possède $21$ arêtes. Tous ses sommets sont de degré $2$ ou $3$, et il y a deux fois plus de sommets de degré $2$ que de sommets de degré $3$. Combien de sommets possède ce graphe ?`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 5 },
+    { title: r`Propriétés vraies pour tout graphe simple`, prompt: r`Dans un graphe non orienté simple à $n$ sommets, avec $n \ge 2$, quelles affirmations sont toujours vraies ?`, type: "multi", options: [r`La somme des degrés vaut $2\lvert E\rvert$`, r`Le nombre de sommets de degré impair est pair`, r`Si tous les sommets ont le même degré $d$, alors $nd$ est pair`, r`Si $n$ est impair, la somme des degrés est impaire`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Nombre maximal de sommets universels`, prompt: r`Un graphe non orienté simple possède $9$ sommets et $30$ arêtes. Un sommet est dit universel s'il est relié aux huit autres sommets. Quel est le nombre maximal de sommets universels que ce graphe peut posséder ?`, type: "qcm", options: [r`$3$`, r`$4$`, r`$5$`, r`$6$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+  ],
+  "exp-graphes-methodes-s1": [
+    { title: r`Reconnaître la matrice d'un graphe simple non orienté`, prompt: r`Parmi les matrices suivantes, laquelle peut être la matrice d'adjacence d'un graphe simple non orienté à trois sommets ?`, type: "qcm", options: [r`$\begin{pmatrix}0&1&1\\ 0&0&1\\ 1&0&0\end{pmatrix}$`, r`$\begin{pmatrix}1&1&0\\ 1&1&1\\ 0&1&1\end{pmatrix}$`, r`$\begin{pmatrix}0&1&1\\ 1&0&1\\ 1&1&0\end{pmatrix}$`, r`$\begin{pmatrix}0&2&1\\ 2&0&1\\ 1&1&0\end{pmatrix}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Degré d'un sommet lu sur la matrice`, prompt: r`Un graphe non orienté a pour matrice d'adjacence, dans l'ordre des sommets $1,2,3,4$ : $$M=\begin{pmatrix}0&1&0&1\\ 1&0&1&1\\ 0&1&0&0\\ 1&1&0&0\end{pmatrix}.$$ Quel est le degré du sommet $2$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 1 },
+    { title: r`Nombre d'arêtes d'un graphe non orienté`, prompt: r`Un graphe non orienté à cinq sommets a pour matrice d'adjacence $M=\begin{pmatrix}0&1&0&1&1\\ 1&0&1&0&0\\ 0&1&0&1&1\\ 1&0&1&0&1\\ 1&0&1&1&0\end{pmatrix}$. Combien d'arêtes comporte ce graphe ?`, type: "short", answer: { type: "short", accepted: ["7"] }, difficulty: 1 },
+    { title: r`Nombre maximal d'arcs d'un graphe orienté simple`, prompt: r`Un graphe orienté simple sans boucle possède $n$ sommets ($n\ge 2$) : sa matrice d'adjacence ne contient que des $0$ et des $1$ et sa diagonale est nulle. Exprimer le nombre maximal d'arcs d'un tel graphe en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n*(n-1)", variable: "n" }, difficulty: 1 },
+    { title: r`Matrice d'un graphe orienté décrit par ses arcs`, prompt: r`Un graphe orienté a pour arcs $1\to2$, $1\to3$, $2\to3$, $3\to1$ et $3\to2$. Dans l'ordre des sommets $1,2,3$, quelle est sa matrice d'adjacence ?`, type: "qcm", options: [r`$\begin{pmatrix}0&1&1\\ 1&0&1\\ 1&1&0\end{pmatrix}$`, r`$\begin{pmatrix}0&1&1\\ 0&0&1\\ 1&1&0\end{pmatrix}$`, r`$\begin{pmatrix}0&0&1\\ 1&0&1\\ 1&1&0\end{pmatrix}$`, r`$\begin{pmatrix}0&1&1\\ 0&0&1\\ 1&0&0\end{pmatrix}$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Nombre d'arcs avec un arc multiple`, prompt: r`Un graphe orienté à trois sommets a pour matrice d'adjacence $M=\begin{pmatrix}0&2&1\\ 1&0&1\\ 0&1&0\end{pmatrix}$ : le coefficient $2$ signifie que deux arcs relient le sommet $1$ au sommet $2$. Combien d'arcs comporte ce graphe ?`, type: "numeric", answer: { type: "numeric", value: 6 }, difficulty: 2 },
+    { title: r`Propriétés de la matrice d'un graphe simple non orienté`, prompt: r`Soit $G$ un graphe simple non orienté à $n$ sommets et $M$ sa matrice d'adjacence. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$M$ est symétrique et sa diagonale est nulle.`, r`La somme de tous les coefficients de $M$ est égale au nombre d'arêtes de $G$.`, r`Le degré d'un sommet est la somme de la ligne correspondante de $M$.`, r`La somme de tous les coefficients de $M$ est un entier pair.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Nombre d'arêtes exprimé en fonction du paramètre a`, prompt: r`La matrice $M=\begin{pmatrix}0&1&a\\ 1&0&1\\ a&1&0\end{pmatrix}$, où $a$ est un entier naturel, est la matrice d'adjacence d'un graphe non orienté à trois sommets (plusieurs arêtes entre deux sommets sont possibles). Exprimer le nombre d'arêtes de ce graphe en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a+2", variable: "a" }, difficulty: 2 },
+    { title: r`Lire les degrés et le nombre d'arcs d'un graphe orienté`, prompt: r`Un graphe orienté à quatre sommets a pour matrice d'adjacence $M=\begin{pmatrix}0&1&1&0\\ 0&0&1&1\\ 1&0&0&1\\ 0&1&0&0\end{pmatrix}$. Quelle affirmation est vraie ?`, type: "qcm", options: [r`Le graphe comporte $7$ arcs et le sommet $3$ a pour degré entrant $2$.`, r`Le graphe comporte $14$ arcs, car il faut additionner les degrés sortants et entrants.`, r`Le graphe comporte $7$ arêtes, car le graphe est non orienté.`, r`Le graphe comporte $7$ arcs et le sommet $4$ a pour degré sortant $2$.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Nombre d'arêtes d'un graphe non orienté avec multi-arêtes`, prompt: r`Un graphe non orienté à quatre sommets, dans lequel deux sommets peuvent être reliés par plusieurs arêtes, a pour matrice d'adjacence $M=\begin{pmatrix}0&2&1&1\\ 2&0&1&2\\ 1&1&0&2\\ 1&2&2&0\end{pmatrix}$. Combien d'arêtes comporte ce graphe ?`, type: "numeric", answer: { type: "numeric", value: 9 }, difficulty: 3 },
+    { title: r`Degrés et somme des coefficients d'un graphe orienté`, prompt: r`Soit $G$ un graphe orienté sans boucle à $n$ sommets et $M$ sa matrice d'adjacence. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le degré sortant du sommet $i$ est la somme de la ligne $i$ de $M$.`, r`Le degré entrant du sommet $j$ est la somme de la ligne $j$ de $M$.`, r`La somme de tous les coefficients de $M$ est égale au nombre d'arcs de $G$.`, r`La somme des degrés sortants de tous les sommets est égale à la somme des degrés entrants.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 3 },
+    { title: r`Reconnaître un graphe simple à partir de sa matrice`, prompt: r`Un graphe non orienté à quatre sommets a pour matrice d'adjacence $M=\begin{pmatrix}0&1&2&0\\ 1&0&1&1\\ 2&1&0&1\\ 0&1&1&0\end{pmatrix}$. Ce graphe est-il simple ? Répondre par « oui » ou par « non ».`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
+    { title: r`Déterminer un paramètre connaissant le nombre d'arêtes`, prompt: r`La matrice $M=\begin{pmatrix}0&1&a&1\\ 1&0&1&2\\ a&1&0&1\\ 1&2&1&0\end{pmatrix}$, où $a$ est un entier naturel, est la matrice d'adjacence d'un graphe non orienté à quatre sommets qui possède exactement $9$ arêtes. Que vaut $a$ ?`, type: "qcm", options: [r`$6$, car on obtient $a+12=18$`, r`$3$`, r`$15$, car on obtient $2a=18+12$`, r`$4,5$, soit la moyenne $18\div4$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Retrouver le degré commun à huit sommets`, prompt: r`Un graphe simple non orienté possède $9$ sommets et exactement $14$ arêtes. Huit de ses sommets ont le même degré $d$ et le neuvième sommet a pour degré $4$. Que vaut $d$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Nombre d'arêtes d'un graphe régulier de degré 3`, prompt: r`Un graphe simple non orienté possède $n$ sommets et chacun de ses sommets est de degré $3$ (un tel graphe n'existe que pour certaines valeurs de $n$). Exprimer le nombre d'arêtes de ce graphe en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "3*n/2", variable: "n" }, difficulty: 4 },
+    { title: r`Vrai ou faux sur les matrices d'adjacence`, prompt: r`Quelles affirmations sont vraies pour tout graphe non orienté (plusieurs arêtes entre deux sommets sont possibles) à $n\ge 1$ sommets, de matrice d'adjacence $M$ ?`, type: "multi", options: [r`La somme de tous les coefficients de $M$ est un nombre pair.`, r`Si $M$ ne contient que des $0$ et des $1$ et que sa diagonale est nulle, alors le graphe est simple.`, r`Toute matrice symétrique à coefficients entiers naturels et de diagonale nulle est la matrice d'adjacence d'un graphe non orienté.`, r`Le nombre d'arêtes est la somme de tous les coefficients de $M$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Degrés incompatibles avec un nombre entier d'arêtes`, prompt: r`Un graphe simple non orienté posséderait $2026$ sommets : $2025$ d'entre eux seraient de degré $3$ et le dernier de degré $4$. Quelle proposition est correcte ?`, type: "qcm", options: [r`Le graphe possède $3039$ arêtes.`, r`Le graphe possède $3040$ arêtes.`, r`Le graphe possède $6079$ arêtes.`, r`Un tel graphe n'existe pas, car la somme des degrés est impaire.`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Graphe presque complet : nombre d'arêtes en fonction de n`, prompt: r`Un graphe simple non orienté possède $n$ sommets ($n\ge 4$) et exactement $n$ arêtes de moins que le graphe complet de même taille, dans lequel tous les sommets sont reliés deux à deux. Exprimer le nombre d'arêtes de ce graphe en fonction de $n$.`, type: "expression", answer: { type: "expression", expected: "n*(n-3)/2", variable: "n" }, difficulty: 5 },
+    { title: r`Degré sortant manquant dans un graphe orienté complet`, prompt: r`Un graphe orienté possède $9$ sommets et, entre deux sommets distincts, il existe toujours exactement un arc (dans l'un des deux sens). Les degrés sortants de huit des sommets sont $2,3,3,4,4,5,5,6$. Quel est le degré sortant du neuvième sommet ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
+    { title: r`Déterminer un coefficient inconnu d'une matrice orientée`, prompt: r`La matrice $M=\begin{pmatrix}0&1&a&0\\ 0&0&1&1\\ 1&0&0&b\\ 0&1&0&0\end{pmatrix}$, où $a$ et $b$ sont des entiers naturels, est la matrice d'adjacence d'un graphe orienté sans boucle à quatre sommets (plusieurs arcs entre deux sommets sont possibles). Ce graphe possède $13$ arcs et le sommet $3$ a pour degré entrant $4$. Que vaut $b$ ?`, type: "qcm", options: [r`$3$`, r`$4$`, r`$5$`, r`$8$, c'est-à-dire $a+b$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+  ],
+  "exp-graphes-methodes-s2": [
+    { title: r`Chemins de longueur 2 d'un graphe orienté`, prompt: r`On considère le graphe orienté à trois sommets $1,2,3$ dont la matrice d'adjacence est
+$$M=\begin{pmatrix}0&1&1\\ 1&0&0\\ 1&0&0\end{pmatrix}.$$
+Combien y a-t-il de chemins de longueur $2$ allant du sommet $1$ au sommet $1$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Interpréter le coefficient (M^3)_{21}`, prompt: r`Soit $G$ un graphe orienté à $n$ sommets, de matrice d'adjacence $M$. Que représente le coefficient $(M^3)_{21}$ de la matrice $M^3$ ?`, type: "qcm", options: [r`Le nombre de chemins de longueur $2$ allant du sommet $1$ au sommet $3$.`, r`Le nombre de chemins de longueur $3$ allant du sommet $2$ au sommet $1$.`, r`Le nombre de chemins de longueur $3$ allant du sommet $1$ au sommet $2$.`, r`Le nombre de chemins de longueur $3$ allant du sommet $2$ au sommet $1$ sans répéter de sommet.`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Symétrie de la matrice M^k`, prompt: r`Soit $G$ un graphe non orienté de matrice d'adjacence $M$. Pour tout entier $k\ge1$, la matrice $M^k$ vérifie $(M^k)_{ij}=(M^k)_{ji}$ pour tous sommets $i$ et $j$. Comment appelle-t-on une telle matrice ?`, type: "short", answer: { type: "short", accepted: ["symetrique"] }, difficulty: 1 },
+    { title: r`Coefficient (M^2)_{11} en fonction de a`, prompt: r`On considère la matrice $M=\begin{pmatrix}a&1\\ 1&0\end{pmatrix}$, où $a$ est un nombre réel. Exprimer le coefficient $(M^2)_{11}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a^2+1", variable: "a" }, difficulty: 1 },
+    { title: r`Nombre total de chemins de longueur 2`, prompt: r`On considère le graphe orienté à trois sommets $1,2,3$ de matrice d'adjacence
+$$M=\begin{pmatrix}0&1&1\\ 1&0&1\\ 0&1&0\end{pmatrix}.$$
+Combien y a-t-il de chemins de longueur $2$ au total dans ce graphe, tous sommets de départ et d'arrivée confondus ?`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 2 },
+    { title: r`Chaînes de longueur 3 dans le triangle`, prompt: r`On considère le graphe non orienté complet à trois sommets $1,2,3$ (chaque sommet est relié aux deux autres) et sa matrice d'adjacence
+$$M=\begin{pmatrix}0&1&1\\ 1&0&1\\ 1&1&0\end{pmatrix}.$$
+Combien y a-t-il de chaînes de longueur $3$ allant du sommet $1$ au sommet $2$ ?`, type: "qcm", options: [r`$2$`, r`$4$, le nombre de chaînes de longueur $2$ partant du sommet $1$`, r`$6$`, r`$3$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Propriétés des puissances de la matrice`, prompt: r`Soit $G$ un graphe à $n$ sommets de matrice d'adjacence $M$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$M^0=I_n$ : le seul chemin de longueur $0$ va d'un sommet vers lui-même.`, r`Si $G$ est non orienté, alors $M^k$ est symétrique pour tout entier $k\ge1$.`, r`Pour tout sommet $i$, le coefficient $(M^k)_{ii}$ compte les chemins de longueur $k$ de $i$ vers $i$.`, r`Le coefficient $(M^k)_{ij}$ ne compte que les chemins dont les sommets sont deux à deux distincts.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Chemins de longueur 3 dans un graphe orienté`, prompt: r`On considère le graphe orienté à trois sommets $1,2,3$ de matrice d'adjacence
+$$M=\begin{pmatrix}0&1&1\\ 0&0&1\\ 1&1&0\end{pmatrix}.$$
+Combien y a-t-il de chemins de longueur $3$ allant du sommet $2$ au sommet $3$ ?`, type: "qcm", options: [r`$1$`, r`$3$`, r`$2$`, r`$5$, le nombre total d'arcs du graphe`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Chaînes fermées de longueur 4`, prompt: r`On considère le graphe non orienté à quatre sommets $1,2,3,4$ dont les arêtes sont $12$, $23$, $34$, $41$ et $13$ (le cycle $1-2-3-4-1$ complété par la diagonale $13$). Sa matrice d'adjacence est
+$$M=\begin{pmatrix}0&1&1&1\\ 1&0&1&0\\ 1&1&0&1\\ 1&0&1&0\end{pmatrix}.$$
+Combien y a-t-il de chaînes fermées de longueur $4$ partant du sommet $1$, c'est-à-dire de chaînes de longueur $4$ allant de $1$ à $1$ ?`, type: "numeric", answer: { type: "numeric", value: 15 }, difficulty: 3 },
+    { title: r`Calculer (M^4)_{13} à partir de M^2`, prompt: r`On considère le graphe orienté à quatre sommets $1,2,3,4$ de matrice d'adjacence
+$$M=\begin{pmatrix}0&1&1&0\\ 0&0&1&1\\ 1&0&0&1\\ 1&0&0&0\end{pmatrix}.$$
+Combien y a-t-il de chemins de longueur $4$ allant du sommet $1$ au sommet $3$ ?`, type: "qcm", options: [r`$4$`, r`$2$`, r`$3$`, r`$6$, la somme des coefficients de la première ligne de $M^3$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Chemins de longueur nulle`, prompt: r`Soit $M$ la matrice d'adjacence d'un graphe à $n$ sommets. Pour deux sommets distincts $i$ et $j$, combien y a-t-il de chemins de longueur $0$ allant de $i$ vers $j$ ?`, type: "short", answer: { type: "short", accepted: ["0", "aucun"] }, difficulty: 3 },
+    { title: r`Chaînes de longueur 2 dans une étoile`, prompt: r`Soit $n\ge1$ un entier. On considère le graphe non orienté en forme d'étoile formé d'un sommet central relié à $n$ feuilles, sans aucune autre arête. Exprimer en fonction de $n$ le nombre total de chaînes de longueur $2$ dans ce graphe, tous départs et arrivées confondus.`, type: "expression", answer: { type: "expression", expected: "n^2+n", variable: "n" }, difficulty: 3 },
+    { title: r`Étape d'hérédité de la démonstration par récurrence`, prompt: r`On démontre par récurrence sur $k\ge1$ que $(M^k)_{ij}$ est le nombre de chemins de longueur $k$ de $i$ vers $j$. Dans l'étape d'hérédité, on suppose la propriété vraie au rang $k$ : un chemin de longueur $k+1$ de $i$ vers $j$ est la concaténation d'un chemin de longueur $k$ de $i$ vers un sommet $\ell$ et d'un arc de $\ell$ vers $j$. Quelle égalité traduit ce dénombrement ?`, type: "qcm", options: [r`$(M^{k+1})_{ij}=(M^k)_{ij}\,m_{ij}$`, r`$(M^{k+1})_{ij}=\sum_{\ell=1}^{n}(M^k)_{i\ell}\,(M^k)_{\ell j}$`, r`$(M^{k+1})_{ij}=\sum_{\ell=1}^{n}(M^k)_{i\ell}\,m_{\ell j}$`, r`$(M^{k+1})_{ij}=\sum_{\ell=1}^{n}(M^k)_{i\ell}\,m_{j\ell}$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Sommes de lignes et de colonnes`, prompt: r`Soit $G$ un graphe orienté à $n$ sommets de matrice d'adjacence $M$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La somme des coefficients de la ligne $i$ de $M$ est le nombre d'arcs partant du sommet $i$.`, r`La somme des coefficients de la colonne $j$ de $M$ est le nombre d'arcs arrivant au sommet $j$.`, r`Pour tout entier $k\ge1$, la matrice $M^k$ est symétrique.`, r`Pour tout entier $k\ge1$, la somme de tous les coefficients de $M^k$ est le nombre total de chemins de longueur $k$ dans $G$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 4 },
+    { title: r`Chaînes fermées de longueur 3 dans K_n`, prompt: r`Pour $n\ge3$, on considère le graphe complet $K_n$ à $n$ sommets (tous les sommets sont reliés deux à deux) et sa matrice d'adjacence $M$. Exprimer en fonction de $n$ le nombre de chaînes fermées de longueur $3$ partant d'un sommet donné, c'est-à-dire le coefficient $(M^3)_{11}$.`, type: "expression", answer: { type: "expression", expected: "(n-1)*(n-2)", variable: "n" }, difficulty: 4 },
+    { title: r`Lecture de M^2 et M^3 sur un graphe orienté`, prompt: r`On considère le graphe orienté à trois sommets $1,2,3$ de matrice d'adjacence
+$$M=\begin{pmatrix}0&1&1\\ 1&0&0\\ 0&1&0\end{pmatrix}.$$
+Quelles affirmations sont vraies ?`, type: "multi", options: [r`$(M^2)_{13}=0$ : il n'existe aucun chemin de longueur $2$ du sommet $1$ au sommet $3$.`, r`$(M^2)_{21}=1$ : il existe un chemin de longueur $2$ du sommet $2$ au sommet $1$.`, r`Il existe exactement un chemin de longueur $3$ du sommet $1$ au sommet $3$.`, r`Le nombre total de chemins de longueur $2$ dans ce graphe est $5$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Chaînes fermées de longueur 6`, prompt: r`On considère le graphe non orienté à quatre sommets $1,2,3,4$ obtenu en retirant l'arête $34$ au graphe complet $K_4$ : les arêtes sont $12$, $13$, $14$, $23$ et $24$. Sa matrice d'adjacence est
+$$M=\begin{pmatrix}0&1&1&1\\ 1&0&1&1\\ 1&1&0&0\\ 1&1&0&0\end{pmatrix}.$$
+Combien y a-t-il de chaînes fermées de longueur $6$ partant du sommet $1$ ?`, type: "numeric", answer: { type: "numeric", value: 91 }, difficulty: 5 },
+    { title: r`Dénombrer tous les chemins de longueur 3`, prompt: r`Un graphe orienté possède $5$ sommets. Chaque sommet est l'origine d'exactement $2$ arcs et l'extrémité d'exactement $2$ arcs. Combien y a-t-il de chemins de longueur $3$ au total dans ce graphe, tous sommets de départ et d'arrivée confondus ?`, type: "qcm", options: [r`$10$`, r`$40$`, r`$25$`, r`$125$, en calculant $5^3$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Trajets de longueur 4 dans un réseau`, prompt: r`Une société de livraison dessert quatre entrepôts numérotés $1,2,3,4$. Les liaisons directes à sens unique sont $1\to2$, $1\to4$, $2\to3$, $3\to1$, $3\to4$, $4\to2$ et $4\to3$. La matrice d'adjacence associée est
+$$M=\begin{pmatrix}0&1&0&1\\ 0&0&1&0\\ 1&0&0&1\\ 0&1&1&0\end{pmatrix}.$$
+Combien y a-t-il de trajets de longueur $4$ (comportant quatre liaisons) allant de l'entrepôt $1$ à l'entrepôt $4$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 6 },
+    { title: r`Chaînes de longueur 3 entre deux sommets de K_n`, prompt: r`Pour $n\ge3$, on considère le graphe complet $K_n$ à $n$ sommets et sa matrice d'adjacence $M$. Soient $i$ et $j$ deux sommets distincts. Exprimer en fonction de $n$ le nombre de chaînes de longueur $3$ allant de $i$ vers $j$, c'est-à-dire le coefficient $(M^3)_{ij}$.`, type: "expression", answer: { type: "expression", expected: "n^2-3*n+3", variable: "n" }, difficulty: 6 },
+  ],
+  "exp-graphes-methodes-s3": [
+    { title: r`Caractérisation d'un graphe orienté fortement connexe`, prompt: r`Un graphe orienté $G$ de matrice d'adjacence $M$ est dit fortement connexe lorsque :`, type: "qcm", options: [r`pour tous sommets $i$ et $j$, il existe un chemin allant de $i$ vers $j$`, r`il existe une chaîne reliant deux sommets quelconques du graphe, ce qui suppose que le graphe est non orienté`, r`chaque sommet possède au moins un arc entrant et au moins un arc sortant`, r`sa matrice d'adjacence $M$ est symétrique`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
+    { title: r`Poids total des chemins de longueur 2 de A à A`, prompt: r`Un graphe pondéré orienté à trois sommets $A$, $B$, $C$ a pour matrice des poids $W=\begin{pmatrix}0&3&1\\ 2&0&4\\ 5&2&0\end{pmatrix}$. Quel est le poids total des chemins de longueur $2$ allant de $A$ vers $A$, c'est-à-dire la valeur de $(W^2)_{AA}$ ?`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 1 },
+    { title: r`Coefficient $(W^2)_{11}$ en fonction de a`, prompt: r`On considère le graphe pondéré orienté à deux sommets dont la matrice des poids est $W=\begin{pmatrix}0&a\\ 3&0\end{pmatrix}$, où $a$ est un réel non nul. Exprimer le coefficient $(W^2)_{11}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "3*a", variable: "a" }, difficulty: 1 },
+    { title: r`Somme des coefficients d'une ligne de transition`, prompt: r`Dans un graphe probabiliste, les coefficients d'une matrice de transition $P$ sont des probabilités rangées par ligne. À quelle valeur est égale la somme des coefficients de chaque ligne de $P$ ?`, type: "short", answer: { type: "short", accepted: ["1"] }, difficulty: 1 },
+    { title: r`Critère matriciel de forte connexité`, prompt: r`Soit $G$ un graphe orienté de matrice d'adjacence $M$. Quelle condition matricielle caractérise exactement la forte connexité de $G$ ?`, type: "qcm", options: [r`$M$ est une matrice symétrique à coefficients positifs`, r`tous les coefficients de $M$ sont strictement positifs`, r`pour tout couple de sommets $(i,j)$, il existe un entier $k$ tel que $(M^k)_{ij}>0$`, r`il existe un entier $k$ tel que la matrice $M^k$ soit symétrique, ce qui assure l'existence de chemins dans les deux sens`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Poids total des chemins de longueur 2 de B à B`, prompt: r`Un graphe pondéré orienté à trois sommets $A$, $B$, $C$ a pour matrice des poids $W=\begin{pmatrix}0&2&0\\ 1&0&3\\ 4&1&0\end{pmatrix}$. Quel est le poids total des chemins de longueur $2$ allant de $B$ vers $B$, c'est-à-dire $(W^2)_{BB}$ ?`, type: "numeric", answer: { type: "numeric", value: 5 }, difficulty: 2 },
+    { title: r`Connexité et puissances de la matrice d'adjacence`, prompt: r`Soit $G$ un graphe orienté de matrice d'adjacence $M$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $M^k$ est strictement positive pour un certain entier $k$, alors $G$ est fortement connexe.`, r`Si $G$ est fortement connexe, alors $M^2$ est strictement positive.`, r`Si $G$ est fortement connexe, alors pour tout couple $(i,j)$ il existe un entier $k$ tel que $(M^k)_{ij}>0$.`, r`Si $M$ contient un coefficient nul, alors $G$ n'est pas fortement connexe.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Coefficient $(W^2)_{11}$ en fonction de a (matrice 2 x 2)`, prompt: r`On considère la matrice des poids $W=\begin{pmatrix}a&1\\ 2&0\end{pmatrix}$, où $a$ est un réel. Exprimer le coefficient $(W^2)_{11}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a^2+2", variable: "a" }, difficulty: 2 },
+    { title: r`Poids total des chemins de longueur 3 de B à C`, prompt: r`Un graphe pondéré orienté à trois sommets $A$, $B$, $C$ a pour matrice des poids $W=\begin{pmatrix}0&2&1\\ 3&0&2\\ 1&4&0\end{pmatrix}$. Quel est le poids total des chemins de longueur $3$ allant de $B$ vers $C$, c'est-à-dire $(W^3)_{BC}$ ?`, type: "numeric", answer: { type: "numeric", value: 30 }, difficulty: 3 },
+    { title: r`Plus petite puissance strictement positive`, prompt: r`On considère le graphe orienté de matrice d'adjacence $M=\begin{pmatrix}0&1&0\\ 0&0&1\\ 1&0&1\end{pmatrix}$. Quel est le plus petit entier $k$ tel que tous les coefficients de $M^k$ soient strictement positifs ?`, type: "qcm", options: [r`$2$`, r`$3$`, r`$4$`, r`$5$, car il faut dépasser le nombre de sommets du graphe`], answer: { type: "qcm", correct: [2] }, difficulty: 3 },
+    { title: r`Poids total des chemins de longueur 2 de B à B (avec boucle)`, prompt: r`Un graphe pondéré orienté à trois sommets $A$, $B$, $C$ a pour matrice des poids $W=\begin{pmatrix}0&2&1\\ 3&0&4\\ 2&5&1\end{pmatrix}$. Quel est le poids total des chemins de longueur $2$ allant de $B$ vers $B$, c'est-à-dire $(W^2)_{BB}$ ?`, type: "numeric", answer: { type: "numeric", value: 26 }, difficulty: 3 },
+    { title: r`Probabilité de retour en deux étapes en fonction de a`, prompt: r`On considère un graphe probabiliste à trois sommets dont la matrice de transition est $P=\begin{pmatrix}\frac12&\frac12&0\\ 0&\frac12&\frac12\\ a&0&1-a\end{pmatrix}$, avec $a\in[0;1]$. Exprimer la probabilité de passer de l'état $3$ à l'état $1$ en deux étapes, c'est-à-dire $(P^2)_{31}$, en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "3*a/2-a^2", variable: "a" }, difficulty: 3 },
+    { title: r`Poids total des chemins de longueur 3 de A à D`, prompt: r`Un graphe pondéré orienté à quatre sommets $A$, $B$, $C$, $D$ a pour matrice des poids $W=\begin{pmatrix}0&2&0&1\\ 1&0&3&0\\ 0&1&0&2\\ 3&0&1&0\end{pmatrix}$. Quel est le poids total des chemins de longueur $3$ allant de $A$ vers $D$, c'est-à-dire $(W^3)_{AD}$ ?`, type: "qcm", options: [r`$17$`, r`$19$`, r`$26$`, r`$22$, en additionnant les chemins qui passent par $B$ et par $C$ sans tenir compte de l'ordre`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Probabilité d'aller de A à C en deux étapes`, prompt: r`Un graphe probabiliste à trois sommets $A$, $B$, $C$ a pour matrice de transition $P=\begin{pmatrix}0{,}5&0{,}25&0{,}25\\ 0&0{,}5&0{,}5\\ 0{,}25&0{,}25&0{,}5\end{pmatrix}$. Quelle est la probabilité de passer de $A$ à $C$ en exactement deux étapes, c'est-à-dire $(P^2)_{AC}$ ?`, type: "numeric", answer: { type: "numeric", value: 0.375 }, difficulty: 4 },
+    { title: r`Plus petite puissance strictement positive (matrice 3 x 3)`, prompt: r`On considère le graphe orienté de matrice d'adjacence $M=\begin{pmatrix}0&1&1\\ 0&0&1\\ 1&0&0\end{pmatrix}$. Quel est le plus petit entier $k$ tel que tous les coefficients de $M^k$ soient strictement positifs ?`, type: "short", answer: { type: "short", accepted: ["5"] }, difficulty: 4 },
+    { title: r`Coefficient $(W^3)_{11}$ en fonction de a`, prompt: r`On considère la matrice des poids $W=\begin{pmatrix}a&1&0\\ 1&0&2\\ 0&1&0\end{pmatrix}$, où $a$ est un réel. Exprimer le coefficient $(W^3)_{11}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a^3+2*a", variable: "a" }, difficulty: 4 },
+    { title: r`Valeur de x pour un poids total de 27`, prompt: r`On considère le graphe pondéré orienté à quatre sommets $A$, $B$, $C$, $D$ de matrice des poids $W(x)=\begin{pmatrix}0&2&0&1\\ 1&0&x&0\\ 0&1&0&2\\ 3&0&1&0\end{pmatrix}$, où $x$ est un réel positif. Pour quelle valeur de $x$ le poids total des chemins de longueur $3$ allant de $A$ vers $D$ vaut-il $27$ ?`, type: "qcm", options: [r`$x=2$, en résolvant $4x+7=15$ au lieu de $27$`, r`$x=3$`, r`$x=4$`, r`$x=5$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Probabilités et puissances d'une matrice de transition`, prompt: r`On considère un graphe probabiliste à trois sommets numérotés $1$, $2$, $3$, de matrice de transition $Q=\begin{pmatrix}0{,}5&0{,}5&0\\ 0{,}2&0{,}5&0{,}3\\ 0{,}3&0{,}2&0{,}5\end{pmatrix}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`La matrice $Q$ est la matrice de transition d'un graphe probabiliste à trois sommets.`, r`$(Q^2)_{13}=0{,}15$.`, r`$(Q^3)_{12}=0{,}5$.`, r`La probabilité de passer de l'état $3$ à l'état $1$ en trois étapes vaut $0{,}333$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 5 },
+    { title: r`Probabilité après trois relais dans un réseau`, prompt: r`Trois serveurs $A$, $B$, $C$ échangent des messages. La matrice de transition est $R=\begin{pmatrix}0{,}6&0{,}3&0{,}1\\ 0{,}2&0{,}5&0{,}3\\ 0{,}1&0{,}3&0{,}6\end{pmatrix}$, les lignes et les colonnes étant rangées dans l'ordre $A$, $B$, $C$. La probabilité qu'un message parti de $A$ arrive en $B$ après exactement trois étapes vaut :`, type: "qcm", options: [r`$0{,}372$`, r`$0{,}36$`, r`$0{,}351$`, r`$0{,}4$, en ne calculant que la matrice $R^2$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+    { title: r`Famille de matrices de transition et forte connexité`, prompt: r`Pour $a\in[0;1]$, on pose $P(a)=\begin{pmatrix}a&1-a&0\\ 0&a&1-a\\ 1-a&0&a\end{pmatrix}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout réel $a\in[0;1]$, $P(a)$ est la matrice de transition d'un graphe probabiliste à trois sommets.`, r`$(P(a)^2)_{13}=(1-a)^2$.`, r`Pour $a=\frac{1}{2}$, la probabilité de passer de l'état $1$ à l'état $2$ en deux étapes vaut $\frac{1}{2}$.`, r`Pour $a=0$, le graphe n'est pas fortement connexe.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+  ],
   "exp-graphes-markov-p10-s0": [
     { title: r`Formule de la somme des degrés`, prompt: r`Dans un graphe non orienté $G=(S,E)$, la somme des degrés de tous les sommets $\sum_{v\in S}\deg(v)$ est égale à :`, type: "qcm", options: [r`$2|E|$`, r`$|E|$`, r`$\frac{|E|}{2}$`, r`$|S|-1$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Somme des degrés pour cinq arêtes`, prompt: r`Un graphe non orienté possède $5$ arêtes. Quelle est la somme des degrés de ses sommets ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 1 },
@@ -5752,6 +5858,666 @@ Depuis $1$, l'unique arc sortant est $1 \to 2$. Depuis $2$, l'unique arc sortant
 La matrice réelle est $M = N^{\top}$, donc $(M^2)_{13} = (N^2)_{31}$. Le calcul direct sur $N$ donnerait $(N^2)_{13} = 0$, ce qui est faux pour le graphe réel : il faut d'abord transposer pour revenir à la convention du cours. Ici $(M^2)_{13} = 1$.
 
 > **Conclusion.** Le nombre de chemins de longueur $2$ du sommet $1$ au sommet $3$ est $\boxed{1}$.`,
+  ],
+  "exp-graphes-methodes-s0": [
+    r`**Étape 1 — Repérer les arêtes incidentes à $E$.**
+Dans un graphe non orienté, le degré d'un sommet est le nombre d'arêtes qui lui sont incidentes. Les arêtes qui contiennent $E$ sont $CE$, $DE$ et $EF$.
+**Étape 2 — Compter les arêtes.**
+Il y en a exactement $3$, donc $\deg(E)=3$.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A compte une seule arête, comme si $E$ n'était relié qu'à $F$. La proposition B oublie l'arête $EF$. La proposition D attribue à $E$ quatre arêtes alors que seules trois le concernent. La bonne réponse est donc la proposition C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $3$ ».`,
+    r`**Étape 1 — Additionner les degrés.**
+La somme des degrés des six sommets vaut $4+2+3+3+1+3=16$.
+**Étape 2 — Utiliser la propriété du cours.**
+Dans un graphe non orienté, chaque arête est comptée deux fois dans la somme des degrés, une fois à chacune de ses extrémités. Ainsi la somme des degrés est égale à $2\lvert E\rvert$.
+**Étape 3 — Calculer le nombre d'arêtes.**
+On obtient $2\lvert E\rvert=16$, donc $\lvert E\rvert=8$. La somme des degrés étant paire, le résultat est cohérent avec une modélisation correcte.
+
+> **Conclusion.** Le graphe possède $\boxed{8}$ arêtes.`,
+    r`**Étape 1 — Identifier les arcs qui arrivent en $A$.**
+Le degré entrant $d^-(A)$ est le nombre d'arcs dont l'extrémité terminale est $A$, c'est-à-dire les arcs du type $X \to A$.
+**Étape 2 — Lire la liste des arcs.**
+Parmi les six arcs, seuls $C \to A$ et $D \to A$ arrivent en $A$. Les arcs $A \to B$ et $A \to C$ partent de $A$ et comptent pour son degré sortant, pas pour son degré entrant.
+**Étape 3 — Conclure.**
+On a donc $d^-(A)=2$.
+
+> **Conclusion.** La réponse est « 2 ».`,
+    r`**Étape 1 — Modéliser par un graphe.**
+On crée un sommet par équipe et une arête entre deux équipes qui jouent l'une contre l'autre. Comme chaque paire d'équipes joue exactement une fois, le graphe obtenu est le graphe complet à $n$ sommets.
+**Étape 2 — Calculer la somme des degrés.**
+Chaque équipe affronte les $n-1$ autres équipes, donc chaque sommet est de degré $n-1$. La somme des degrés vaut $n(n-1)$.
+**Étape 3 — En déduire le nombre d'arêtes.**
+Comme la somme des degrés est le double du nombre d'arêtes, le nombre de matchs est $\dfrac{n(n-1)}{2}$.
+
+> **Conclusion.** Le nombre de matchs est $\boxed{\dfrac{n(n-1)}{2}}$, soit [code]n*(n-1)/2[/code].`,
+    r`**Étape 1 — Calculer le nombre d'arcs.**
+Dans un graphe orienté, la somme des degrés sortants est égale au nombre d'arcs. Ici elle vaut $2+1+3+1+1=8$, donc le graphe possède $8$ arcs.
+**Étape 2 — Utiliser la somme des degrés entrants.**
+La somme des degrés entrants est elle aussi égale au nombre d'arcs, soit $8$. Les quatre degrés entrants connus donnent $1+2+1+3=7$.
+**Étape 3 — Trouver le degré manquant.**
+On a donc $d^-(E)=8-7=1$. La proposition A vaut $0$, la proposition C vaut $2$ et la proposition D confond la somme des degrés entrants avec un double du nombre de sommets.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Traduire la situation en graphe.**
+On considère un graphe non orienté dont les sommets sont les douze personnes et dont les arêtes sont les poignées de main. Deux personnes se serrent la main au plus une fois, donc le graphe est simple.
+**Étape 2 — Calculer la somme des degrés.**
+Chaque personne serre la main de $11$ autres personnes : chaque sommet est de degré $11$. La somme des degrés vaut donc $12 \times 11 = 132$.
+**Étape 3 — Diviser par deux.**
+Chaque poignée de main est comptée deux fois dans cette somme, une fois pour chacune des deux personnes. Le nombre de poignées de main est $132 \div 2 = 66$.
+
+> **Conclusion.** Le nombre total de poignées de main est $\boxed{66}$.`,
+    r`**Étape 1 — Dresser le tableau des degrés.**
+On compte pour chaque sommet les arcs sortants et les arcs entrants. Pour $A$ : $A \to B$ et $A \to C$ sortent, aucun arc n'entre. Pour $B$ : $A \to B$ et $C \to B$ entrent, $B \to D$ sort.
+**Étape 2 — Finir les comptes.**
+Pour $C$ : $A \to C$ entre, $C \to B$ sort. Pour $D$ : $B \to D$ et $E \to D$ entrent, $D \to E$ sort. Pour $E$ : $D \to E$ entre, $E \to D$ sort.
+**Étape 3 — Vérifier les affirmations.**
+A est vraie car $d^+(A)=2$. B est fausse car $d^-(B)=2$ et non $1$. C est vraie car $d^-(A)=0$. D est fausse car $d^-(E)=1$. On vérifie que la somme des degrés sortants vaut $2+1+1+1+1=6$, le nombre d'arcs.
+
+> **Conclusion.** La proposition A : « Le degré sortant de $A$ vaut $2$ » est vraie et la proposition C : « Le degré entrant de $A$ est nul » est vraie.`,
+    r`**Étape 1 — Relier degrés sortants et arcs.**
+Dans un graphe orienté, chaque arc part d'un unique sommet et contribue donc pour $1$ à la somme des degrés sortants. Ainsi la somme des degrés sortants est égale au nombre total d'arcs.
+**Étape 2 — Calculer la somme des degrés sortants.**
+Il y a $n$ sommets et chacun a un degré sortant égal à $4$. La somme des degrés sortants vaut donc $4n$.
+**Étape 3 — Conclure.**
+Le nombre d'arcs du graphe est donc $4n$. Pour $n=3$, on obtient $12$ arcs, ce qui est cohérent.
+
+> **Conclusion.** Le nombre d'arcs est $\boxed{4n}$, soit [code]4*n[/code].`,
+    r`**Étape 1 — Utiliser la parité de la somme des degrés.**
+Dans un graphe non orienté, la somme des degrés vaut $2\lvert E\rvert$, donc elle est paire. La liste A donne $4+3+2+1+1=11$, impair : elle est impossible.
+**Étape 2 — Écarter les degrés trop grands.**
+Dans un graphe simple à $5$ sommets, un sommet est relié à au plus $4$ autres sommets, donc son degré est au plus $4$. La liste D contient un degré $5$, elle est impossible.
+**Étape 3 — Étudier la liste C puis valider B.**
+Dans la liste C, les deux sommets de degré $4$ sont reliés à tous les autres, donc les trois derniers sommets sont au moins de degré $2$, ce qui contredit le degré $1$. La liste B est réalisable : un cycle à $5$ sommets auquel on ajoute deux cordes disjointes donne les degrés $3,3,3,3,2$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $(3\,;\,3\,;\,3\,;\,3\,;\,2)$ ».`,
+    r`**Étape 1 — Relier degrés sortants et arcs.**
+Dans un graphe orienté, la somme des degrés sortants est égale au nombre d'arcs. Ici le graphe possède $14$ arcs, donc la somme des degrés sortants vaut $14$.
+**Étape 2 — Compter les contributions.**
+Quatre sommets de degré sortant $2$ contribuent pour $4 \times 2 = 8$. Soit $k$ le nombre des autres sommets, chacun de degré sortant $1$ : ils contribuent pour $k$.
+**Étape 3 — Résoudre.**
+On a $8+k=14$, donc $k=6$. Le graphe possède $4+6=10$ sommets.
+
+> **Conclusion.** Le graphe possède $\boxed{10}$ sommets.`,
+    r`**Étape 1 — Relier degrés entrants et arcs.**
+Dans un graphe orienté, la somme des degrés entrants est égale au nombre d'arcs. Le graphe possède $12$ arcs, donc la somme des degrés entrants vaut $12$.
+**Étape 2 — Compter les contributions.**
+Six sommets de degré entrant $1$ contribuent pour $6$. Soit $k$ le nombre des autres sommets, chacun de degré entrant $2$ : ils contribuent pour $2k$.
+**Étape 3 — Résoudre et vérifier.**
+On a $6+2k=12$, donc $2k=6$ et $k=3$. Le graphe possède $6+3=9$ sommets. On contrôle que la somme des degrés entrants vaut bien $6\times1+3\times2=12$.
+
+> **Conclusion.** La réponse est « 9 ».`,
+    r`**Étape 1 — Calculer la somme des degrés.**
+Les $n$ sommets de degré $4$ contribuent pour $4n$. Les $2n$ sommets de degré $1$ contribuent pour $2n$. Les autres sommets étant de degré nul, la somme des degrés vaut $4n+2n=6n$.
+**Étape 2 — Utiliser la propriété du cours.**
+Dans un graphe non orienté, la somme des degrés est égale au double du nombre d'arêtes, c'est-à-dire que la somme des degrés vaut $2\lvert E\rvert$.
+**Étape 3 — Diviser par deux.**
+On a donc $2\lvert E\rvert=6n$, soit $\lvert E\rvert=3n$. Pour $n=4$, on obtient $12$ arêtes, ce qui est cohérent.
+
+> **Conclusion.** Le nombre d'arêtes est $\boxed{3n}$, soit [code]3*n[/code].`,
+    r`**Étape 1 — Partir du graphe complet.**
+Le graphe complet à $8$ sommets possède $\dfrac{8\times7}{2}=28$ arêtes, et chacun de ses sommets est de degré $7$. C'est le plus grand nombre d'arêtes possible sans contrainte.
+**Étape 2 — Traduire la contrainte.**
+Dire qu'aucun sommet n'est relié aux sept autres signifie qu'aucun sommet n'est de degré $7$ : chaque sommet doit donc manquer au moins une arête par rapport au graphe complet. Les arêtes retirées doivent couvrir les $8$ sommets.
+**Étape 3 — Optimiser.**
+Une arête retirée couvre deux sommets, il faut donc retirer au moins $4$ arêtes. En retirant les $4$ arêtes d'un couplage parfait, on obtient $28-4=24$ arêtes et chaque sommet est de degré $6$. Le maximum est donc $24$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $24$ ».`,
+    r`**Étape 1 — Modéliser.**
+On construit un graphe non orienté dont les sommets sont les $15$ personnes et dont les arêtes sont les poignées de main échangées. Le degré d'un sommet est le nombre de personnes avec qui cette personne a serré la main.
+**Étape 2 — Calculer la somme des degrés.**
+Quatorze personnes ont un degré égal à $4$ et la dernière a un degré égal à $6$. La somme des degrés vaut donc $14\times4+6=56+6=62$.
+**Étape 3 — Diviser par deux.**
+Chaque poignée de main est comptée deux fois dans la somme des degrés. Le nombre de poignées de main est donc $62\div2=31$.
+
+> **Conclusion.** Le nombre de poignées de main est $\boxed{31}$.`,
+    r`**Étape 1 — Calculer la somme des degrés.**
+Chaque sommet est relié à exactement $n-3$ autres sommets, donc chaque sommet est de degré $n-3$. Comme il y a $n$ sommets, la somme des degrés vaut $n(n-3)$.
+**Étape 2 — Appliquer la propriété du cours.**
+Dans un graphe non orienté, la somme des degrés est égale au double du nombre d'arêtes : elle vaut $2\lvert E\rvert$.
+**Étape 3 — Conclure et contrôler.**
+On obtient $2\lvert E\rvert=n(n-3)$, d'où $\lvert E\rvert=\dfrac{n(n-3)}{2}$. Pour $n=4$, chaque sommet est de degré $1$ et le graphe possède $2$ arêtes, ce qui correspond à $\frac{4\times1}{2}=2$.
+
+> **Conclusion.** Le nombre d'arêtes est $\boxed{\dfrac{n(n-3)}{2}}$, soit [code]n*(n-3)/2[/code].`,
+    r`**Étape 1 — Additionner les degrés déclarés.**
+La somme des degrés vaut $4+4+3+3+2+2+2+1+1=22$ : la proposition B est vraie.
+**Étape 2 — En déduire le nombre d'arêtes.**
+Chaque arête est comptée deux fois, donc la somme des degrés vaut $2\lvert E\rvert$. Ainsi $2\lvert E\rvert=22$ et $\lvert E\rvert=11$ : la proposition A est vraie.
+**Étape 3 — Examiner les deux autres propositions.**
+Le plus grand degré déclaré est $4$, donc aucun membre n'est en contact avec les huit autres : C est fausse. Ajouter une arête augmente le degré de ses deux extrémités de $1$ chacune, donc la somme des degrés augmente de $2$ : D est vraie.
+
+> **Conclusion.** La proposition A : « Le graphe possède $11$ arêtes » est vraie, la proposition B : « La somme des degrés vaut $22$ » est vraie et la proposition D : « Ajouter un contact augmente la somme des degrés de $2$ » est vraie.`,
+    r`**Étape 1 — Compter les degrés.**
+Notons $n$ le nombre de sommets du graphe. Il y a $n-1$ sommets de degré $2$ et un sommet de degré $3$. La somme des degrés vaut donc $2(n-1)+3=2n+1$, qui est un nombre impair.
+**Étape 2 — Comparer à la propriété du cours.**
+Dans tout graphe non orienté, la somme des degrés est égale à $2\lvert E\rvert$, donc elle est toujours paire. Or le graphe annoncé aurait $2026$ arêtes, soit une somme des degrés égale à $2\times2026=4052$, un nombre pair.
+**Étape 3 — Conclure.**
+Un nombre impair ne peut pas être égal à $4052$ : un tel graphe n'existe pas. Les propositions A, B et C proposent des nombres de sommets incompatibles avec la parité de la somme des degrés.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Un tel graphe n'existe pas, car la somme des degrés vaudrait $4053$, un nombre impair ».`,
+    r`**Étape 1 — Poser une inconnue.**
+Soit $a$ le nombre de sommets de degré $3$. Comme il y a deux fois plus de sommets de degré $2$ que de sommets de degré $3$, il y a $2a$ sommets de degré $2$.
+**Étape 2 — Traduire les données par une équation.**
+La somme des degrés vaut $3a+2\times2a=3a+4a=7a$. D'autre part, le graphe possède $21$ arêtes, donc la somme des degrés vaut $2\times21=42$. On obtient $7a=42$, soit $a=6$.
+**Étape 3 — Calculer le nombre total de sommets.**
+Il y a $6$ sommets de degré $3$ et $12$ sommets de degré $2$, soit $6+12=18$ sommets. Ce nombre est cohérent : la somme des degrés vaut $18+24=42=2\times21$.
+
+> **Conclusion.** Le graphe possède $\boxed{18}$ sommets.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Chaque arête est comptée deux fois dans la somme des degrés, qui vaut donc $2\lvert E\rvert$ : A est vraie. Cette somme paire a la même parité que le nombre de ses termes impairs : le nombre de sommets de degré impair est pair, B est vraie.
+**Étape 2 — Vérifier la proposition C.**
+Si tous les sommets ont le même degré $d$, la somme des degrés vaut $nd=2\lvert E\rvert$, qui est pair : C est vraie.
+**Étape 3 — Réfuter la proposition D.**
+Un cycle à $5$ sommets a $n=5$ impair, mais tous ses sommets sont de degré $2$, donc la somme des degrés vaut $10$, pair : D est fausse.
+
+> **Conclusion.** La proposition A : « La somme des degrés vaut $2\lvert E\rvert$ » est vraie, la proposition B : « Le nombre de sommets de degré impair est pair » est vraie et la proposition C : « Si tous les sommets ont le même degré $d$, alors $nd$ est pair » est vraie.`,
+    r`**Étape 1 — Compter les arêtes imposées par les sommets universels.**
+Si le graphe possède $k$ sommets universels, ces $k$ sommets sont reliés entre eux et à chacun des $9-k$ autres sommets. Ils imposent donc au moins $\dfrac{k(k-1)}{2}+k(9-k)$ arêtes.
+**Étape 2 — Montrer que $k=6$ est impossible.**
+Pour $k=6$, ce minimum vaut $\dfrac{6\times5}{2}+6\times3=15+18=33$, ce qui dépasse les $30$ arêtes disponibles. Donc $k\le 5$.
+**Étape 3 — Réaliser $k=5$.**
+Pour $k=5$, le minimum vaut $\dfrac{5\times4}{2}+5\times4=10+20=30$ exactement. On relie donc les $5$ sommets universels entre eux et aux $4$ autres sommets, sans aucune arête entre ces derniers : on obtient bien $30$ arêtes et $5$ sommets universels. Le maximum est $5$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $5$ ».`,
+  ],
+  "exp-graphes-methodes-s1": [
+    r`**Étape 1 — Rappeler les conditions.**
+Pour un graphe simple non orienté, la matrice d'adjacence est symétrique, sa diagonale est nulle et tous ses coefficients valent $0$ ou $1$.
+**Étape 2 — Tester les quatre propositions.**
+A n'est pas symétrique ($m_{12}=1$ mais $m_{21}=0$) : elle décrit un graphe orienté. B possède des $1$ sur la diagonale, ce qui correspondrait à des boucles. D contient un coefficient $2$, donc deux arêtes entre les sommets $1$ et $2$ : le graphe ne serait pas simple. C est symétrique, de diagonale nulle et ne contient que des $0$ et des $1$.
+**Étape 3 — Vérifier.**
+C décrit le triangle sur trois sommets : chaque sommet est relié aux deux autres, soit $3$ arêtes et des degrés égaux à $2$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\begin{pmatrix}0&1&1\\ 1&0&1\\ 1&1&0\end{pmatrix}$ ».`,
+    r`**Étape 1 — Relire le degré sur la matrice.**
+Dans un graphe non orienté, le degré du sommet $i$ est la somme des coefficients de la ligne $i$ (ou de la colonne $i$, puisque $M$ est symétrique).
+**Étape 2 — Calculer pour le sommet 2.**
+La ligne $2$ de $M$ est $(1\ ;\ 0\ ;\ 1\ ;\ 1)$. Sa somme vaut $1+0+1+1=3$. La colonne $2$, égale à $(1\ ;\ 0\ ;\ 1\ ;\ 1)$, donne le même résultat.
+**Étape 3 — Contrôler les autres degrés.**
+Les sommes de lignes valent $2$, $3$, $1$ et $2$, soit un total de $8$. Le nombre d'arêtes est donc $8\div2=4$, ce qui est cohérent.
+
+> **Conclusion.** Le degré du sommet $2$ est $\boxed{3}$.`,
+    r`**Étape 1 — Additionner tous les coefficients.**
+Dans un graphe non orienté, chaque arête est comptée deux fois dans la somme totale des coefficients : une fois sur la ligne de chacune de ses extrémités. On additionne les sommes des lignes de $M$ :
+$$3+2+3+3+3=14.$$
+**Étape 2 — Diviser par deux.**
+Le nombre d'arêtes vaut la moitié de la somme totale : $14\div2=7$.
+**Étape 3 — Vérifier avec les degrés.**
+Les degrés des cinq sommets sont $3,2,3,3,3$ ; leur somme est bien $14=2\times7$. La réponse est donc $7$.
+
+> **Conclusion.** Le graphe comporte $\boxed{7}$ arêtes, donc la réponse est « 7 ».`,
+    r`**Étape 1 — Compter les arcs sortant d'un sommet.**
+Dans la ligne $i$ de la matrice, le coefficient diagonal $m_{ii}$ est nul et les $n-1$ autres coefficients valent $0$ ou $1$. La somme de la ligne $i$, c'est-à-dire le degré sortant du sommet $i$, est donc au plus $n-1$.
+**Étape 2 — Additionner sur les n sommets.**
+La somme de tous les coefficients est égale au nombre total d'arcs. Elle est majorée par $n\times(n-1)$.
+**Étape 3 — Montrer que le maximum est atteint.**
+On l'atteint en mettant un arc pour chaque couple ordonné de sommets distincts, c'est-à-dire en remplissant tous les coefficients hors diagonale par $1$. Pour $n=3$, on obtient $3\times2=6$ arcs.
+
+> **Conclusion.** Le nombre maximal d'arcs est $\boxed{n(n-1)}$, soit [code]n*(n-1)[/code].`,
+    r`**Étape 1 — Traduire chaque arc en coefficient.**
+Le coefficient $m_{ij}$ compte les arcs allant du sommet $i$ vers le sommet $j$. On remplit la matrice ligne par ligne, en lisant les arcs qui partent de chaque sommet.
+**Étape 2 — Construire les trois lignes.**
+Depuis $1$ : arcs vers $2$ et $3$, donc la ligne $1$ est $(0\ ;\ 1\ ;\ 1)$. Depuis $2$ : arc vers $3$ seulement, donc la ligne $2$ est $(0\ ;\ 0\ ;\ 1)$. Depuis $3$ : arcs vers $1$ et $2$, donc la ligne $3$ est $(1\ ;\ 1\ ;\ 0)$.
+**Étape 3 — Contrôler et écarter les distracteurs.**
+A est symétrique, comme si le graphe était non orienté ; C est la transposée (arcs inversés) ; D oublie l'arc $3\to2$. B contient bien $5$ coefficients égaux à $1$, donc $5$ arcs.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\begin{pmatrix}0&1&1\\ 0&0&1\\ 1&1&0\end{pmatrix}$ ».`,
+    r`**Étape 1 — Additionner les coefficients.**
+Dans un graphe orienté, le nombre d'arcs est la somme de tous les coefficients de la matrice, sans division par deux : chaque arc de $i$ vers $j$ est compté une seule fois, dans le coefficient $m_{ij}$.
+**Étape 2 — Calculer par lignes.**
+La somme de la ligne $1$ vaut $0+2+1=3$ ; le coefficient $2$ compte deux arcs de $1$ vers $2$. La ligne $2$ donne $1+0+1=2$ et la ligne $3$ donne $0+1+0=1$.
+**Étape 3 — Totaliser.**
+Le nombre d'arcs est $3+2+1=6$. On vérifie avec les degrés entrants, sommes des colonnes : $1$, $3$ et $2$, dont le total vaut aussi $6$.
+
+> **Conclusion.** Le graphe comporte $\boxed{6}$ arcs.`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+Pour un graphe simple non orienté, il y a au plus une arête entre deux sommets et aucune boucle : $M$ est symétrique et sa diagonale est nulle, donc A est vraie. Le degré d'un sommet est le nombre d'arêtes qui lui sont incidentes, c'est-à-dire la somme de sa ligne (ou de sa colonne) : C est vraie.
+**Étape 2 — Vérifier les propositions B et D.**
+Chaque arête est comptée deux fois dans la somme totale des coefficients, une fois à chaque extrémité. Cette somme vaut donc deux fois le nombre d'arêtes : B est fausse et D est vraie (c'est un entier pair).
+**Étape 3 — Exemple de contrôle.**
+Pour le triangle, la somme des six $1$ hors diagonale vaut $6$, pair, pour $3$ arêtes.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Calculer la somme totale des coefficients.**
+Les coefficients de $M$ sont $0$, $1$, $a$ sur la première ligne, $1$, $0$, $1$ sur la deuxième et $a$, $1$, $0$ sur la troisième. Leur somme vaut $(1+a)+2+(a+1)=2a+4$.
+**Étape 2 — Diviser par deux.**
+Le graphe est non orienté : chaque arête est comptée deux fois dans la somme totale, y compris lorsqu'il y a plusieurs arêtes entre deux sommets. Le nombre d'arêtes est donc $\frac{2a+4}{2}=a+2$.
+**Étape 3 — Contrôler sur deux valeurs.**
+Pour $a=0$, la somme vaut $4$ et le graphe a $2$ arêtes (les arêtes $1$-$2$ et $2$-$3$), ce qui donne bien $a+2=2$. Pour $a=1$, on obtient le triangle avec $3$ arêtes, et $a+2=3$.
+
+> **Conclusion.** Le nombre d'arêtes est $\boxed{a+2}$, soit [code]a+2[/code].`,
+    r`**Étape 1 — Compter les arcs.**
+Dans un graphe orienté, le nombre d'arcs est la somme de tous les coefficients de $M$. Les sommes de lignes valent $2$, $2$, $2$ et $1$, donc le total est $7$ : il y a $7$ arcs. La proposition B est fausse (elle double ce total) et C confond arcs et arêtes d'un graphe non orienté.
+**Étape 2 — Lire le degré entrant du sommet 3.**
+Le degré entrant du sommet $j$ est la somme de la colonne $j$. La colonne $3$ vaut $(1\ ;\ 1\ ;\ 0\ ;\ 0)$, de somme $2$. Donc le sommet $3$ a pour degré entrant $2$.
+**Étape 3 — Écarter D.**
+Le degré sortant du sommet $4$ est la somme de la ligne $4$, égale à $(0\ ;\ 1\ ;\ 0\ ;\ 0)$, soit $1$ et non $2$. Seule A est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Le graphe comporte $7$ arcs et le sommet $3$ a pour degré entrant $2$. »`,
+    r`**Étape 1 — Additionner les coefficients.**
+Comme le graphe est non orienté, sa matrice est symétrique et chaque arête est comptée deux fois dans la somme totale, y compris chaque arête d'un couple relié par plusieurs arêtes.
+**Étape 2 — Calculer par lignes.**
+Les sommes de lignes valent $2+1+1=4$, $2+1+2=5$, $1+1+2=4$ et $1+2+2=5$. La somme totale est $4+5+4+5=18$.
+**Étape 3 — Diviser par deux et vérifier.**
+Le nombre d'arêtes vaut $18\div2=9$. Les degrés sont $4,5,4,5$, de somme $18$, et le coefficient $2$ situé par exemple en position $(1,2)$ compte bien pour deux arêtes entre les sommets $1$ et $2$.
+
+> **Conclusion.** Le graphe comporte $\boxed{9}$ arêtes.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Dans un graphe orienté, les arcs qui partent du sommet $i$ sont comptés dans la ligne $i$ de $M$ : le degré sortant $d^+(i)$ est la somme de la ligne $i$, donc A est vraie. Les arcs qui arrivent au sommet $j$ sont comptés dans la colonne $j$ : $d^-(j)$ est la somme de la colonne $j$, pas de la ligne $j$. B est fausse.
+**Étape 2 — Vérifier les propositions C et D.**
+Chaque arc $i\to j$ contribue une fois, dans $m_{ij}$, à la somme de tous les coefficients : cette somme est le nombre d'arcs, C est vraie. La somme de tous les coefficients est aussi la somme des sommes de lignes, c'est-à-dire des degrés sortants, et la somme des sommes de colonnes, c'est-à-dire des degrés entrants : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Vérifier la symétrie et la diagonale.**
+La matrice $M$ est symétrique et tous ses coefficients diagonaux sont nuls : le graphe est non orienté et ne comporte pas de boucle.
+**Étape 2 — Chercher des arêtes multiples.**
+Pour un graphe simple, tous les coefficients devraient valoir $0$ ou $1$. Or $m_{13}=m_{31}=2$ : il y a deux arêtes entre les sommets $1$ et $3$. Le graphe n'est donc pas simple.
+**Étape 3 — Contrôler les degrés.**
+Les sommes de lignes valent $3,3,4,2$, de total $12$, ce qui correspond à $6$ arêtes : il y a bien une arête « en double » par rapport à un graphe simple.
+
+> **Conclusion.** La réponse est « non » : le graphe n'est pas simple.`,
+    r`**Étape 1 — Exprimer la somme totale en fonction de a.**
+La matrice est symétrique : les six coefficients hors diagonale sont $1$, $a$, $1$, $1$, $2$, $1$ et chacun apparaît deux fois. La somme de tous les coefficients vaut donc $2(1+a+1+1+2+1)=2a+12$.
+**Étape 2 — Utiliser le nombre d'arêtes.**
+Le graphe est non orienté et possède $9$ arêtes, donc la somme totale des coefficients vaut $2\times9=18$. On résout $2a+12=18$, soit $2a=6$, d'où $a=3$.
+**Étape 3 — Vérifier et écarter les distracteurs.**
+Pour $a=3$, les sommes de lignes sont $5,4,5,4$, de total $18$, donc $9$ arêtes. A oublie que $a$ figure deux fois dans la matrice ; C ajoute $12$ au lieu de le retrancher ; D divise la somme totale par le nombre de sommets.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $3$ ».`,
+    r`**Étape 1 — Relier arêtes et somme des degrés.**
+Dans un graphe non orienté, la somme des degrés de tous les sommets est égale à deux fois le nombre d'arêtes, car chaque arête est comptée à ses deux extrémités. Ici, le graphe possède $14$ arêtes, donc la somme des degrés vaut $2\times14=28$.
+**Étape 2 — Mettre en équation.**
+Les huit sommets de degré $d$ apportent $8d$ et le neuvième apporte $4$. On a donc $8d+4=28$.
+**Étape 3 — Résoudre et vérifier.**
+$8d=24$, d'où $d=3$. Les degrés sont alors huit fois $3$ et une fois $4$, de somme $24+4=28$, ce qui redonne bien $14$ arêtes.
+
+> **Conclusion.** On obtient $d=\boxed{3}$.`,
+    r`**Étape 1 — Somme des degrés.**
+Le graphe possède $n$ sommets et chacun a pour degré $3$. La somme de tous les degrés vaut donc $3n$.
+**Étape 2 — Passer aux arêtes.**
+Dans un graphe non orienté, chaque arête est comptée deux fois dans la somme des degrés, une fois à chacune de ses extrémités. Le nombre d'arêtes est donc la moitié de la somme des degrés, soit $\frac{3n}{2}$.
+**Étape 3 — Contrôler et interpréter.**
+Pour $n=4$, on obtient $\frac{12}{2}=6$ arêtes : c'est le graphe complet $K_4$, où chaque sommet est bien relié aux trois autres. La matrice d'adjacence a alors une somme totale de coefficients égale à $12$, et $12\div2=6$.
+
+> **Conclusion.** Le nombre d'arêtes est $\boxed{\frac{3n}{2}}$, soit [code]3*n/2[/code].`,
+    r`**Étape 1 — Vérifier les propositions A et D.**
+Chaque arête est comptée deux fois dans la somme totale des coefficients, une fois pour chacune de ses extrémités. Cette somme vaut donc deux fois le nombre d'arêtes : elle est paire, A est vraie, et le nombre d'arêtes en est la moitié, donc D est fausse.
+**Étape 2 — Vérifier les propositions B et C.**
+Si les coefficients valent $0$ ou $1$, il y a au plus une arête entre deux sommets, et la diagonale nulle exclut les boucles : le graphe est simple, B est vraie. Réciproquement, une matrice symétrique à coefficients entiers naturels et de diagonale nulle décrit un graphe non orienté sans boucle : en mettant $m_{ij}$ arêtes entre $i$ et $j$, on obtient un graphe d'adjacence $M$. C est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer la somme des degrés.**
+Les $2025$ sommets de degré $3$ apportent $2025\times3=6075$ et le dernier sommet apporte $4$. La somme de tous les degrés vaut donc $6075+4=6079$.
+**Étape 2 — Utiliser la parité.**
+Dans un graphe non orienté, la somme des degrés est égale à deux fois le nombre d'arêtes, car chaque arête est comptée à ses deux extrémités. Cette somme doit donc être un nombre pair. Or $6079$ est impair : un tel graphe n'existe pas.
+**Étape 3 — Écarter les distracteurs.**
+A et B proviennent d'une division approximative de $6079$ par $2$, qui ne donne pas un entier ; C oublie de diviser par $2$ et prend la somme des degrés pour le nombre d'arêtes.
+
+> **Conclusion.** La bonne réponse est la proposition D : « Un tel graphe n'existe pas, car la somme des degrés est impaire. »`,
+    r`**Étape 1 — Compter les arêtes du graphe complet.**
+Dans le graphe complet à $n$ sommets, chaque sommet est relié aux $n-1$ autres : la somme de tous les degrés vaut $n(n-1)$. Chaque arête étant comptée deux fois, le graphe complet possède $\frac{n(n-1)}{2}$ arêtes.
+**Étape 2 — Retrancher les n arêtes manquantes.**
+Le graphe étudié possède $n$ arêtes de moins, donc son nombre d'arêtes est $\frac{n(n-1)}{2}-n$.
+**Étape 3 — Simplifier.**
+On met $n$ au même dénominateur : $\frac{n(n-1)-2n}{2}=\frac{n(n-1-2)}{2}=\frac{n(n-3)}{2}$. Pour $n=4$, on obtient $2$ arêtes, contre $6$ pour le graphe complet, soit bien $4$ arêtes de moins.
+
+> **Conclusion.** Le nombre d'arêtes est $\boxed{\frac{n(n-3)}{2}}$, soit [code]n*(n-3)/2[/code].`,
+    r`**Étape 1 — Compter tous les arcs du graphe.**
+Entre deux sommets distincts, il y a exactement un arc, dans un sens ou dans l'autre. Le nombre total d'arcs est donc le nombre de paires de sommets, soit $\frac{9\times8}{2}=36$.
+**Étape 2 — Relier arcs et degrés sortants.**
+Chaque arc part d'un unique sommet : la somme des degrés sortants de tous les sommets est égale au nombre total d'arcs, donc à $36$.
+**Étape 3 — Trouver le degré manquant.**
+La somme des huit degrés connus vaut $2+3+3+4+4+5+5+6=32$. Le neuvième sommet a donc pour degré sortant $36-32=4$. On peut vérifier que $4$ est un entier compris entre $0$ et $8$, donc cohérent.
+
+> **Conclusion.** Le degré sortant du neuvième sommet est $\boxed{4}$.`,
+    r`**Étape 1 — Lire le degré entrant du sommet 3.**
+Le degré entrant du sommet $3$ est la somme de la colonne $3$ de $M$ : $d^-(3)=a+1+0+0=a+1$. Comme ce degré vaut $4$, on obtient $a+1=4$, soit $a=3$.
+**Étape 2 — Exprimer le nombre d'arcs.**
+Dans un graphe orienté, le nombre d'arcs est la somme de tous les coefficients. Les sommes de lignes valent $1+a$, $2$, $1+b$ et $1$, donc le total vaut $a+b+5$.
+**Étape 3 — Résoudre et vérifier.**
+Le graphe possède $13$ arcs, donc $a+b+5=13$. Avec $a=3$, il vient $b+8=13$, d'où $b=5$. Pour $a=3$ et $b=5$, les degrés sortants sont $4,2,6,1$, de somme $13$. A est la valeur de $a$, B celle de $a+1$, D celle de $a+b$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $5$ ».`,
+  ],
+  "exp-graphes-methodes-s2": [
+    r`**Étape 1 — Calculer le coefficient $(M^2)_{11}$.**
+Le coefficient $(M^2)_{11}$ est le produit de la ligne $1$ de $M$ par la colonne $1$ de $M$ :
+$$(M^2)_{11}=0\times0+1\times1+1\times1=2.$$
+**Étape 2 — Vérifier en listant les chemins.**
+Un chemin de longueur $2$ de $1$ vers $1$ passe par un sommet intermédiaire $\ell$ tel que $1\to\ell$ et $\ell\to1$. Or $1$ est relié à $2$ et à $3$, et réciproquement : les deux chemins sont $1\to2\to1$ et $1\to3\to1$.
+**Étape 3 — Contrôler avec la matrice $M^2$.**
+On obtient $M^2=\begin{pmatrix}2&0&0\\ 0&1&1\\ 0&1&1\end{pmatrix}$ : le coefficient $(1,1)$ vaut bien $2$, ce qui confirme le dénombrement direct.
+
+> **Conclusion.** Le nombre de chemins de longueur $2$ allant de $1$ vers $1$ est $\boxed{2}$.`,
+    r`**Étape 1 — Appliquer la règle de lecture.**
+Pour une matrice d'adjacence $M$, $(M^k)_{ij}$ compte les chemins de longueur $k$ allant du sommet $i$ (ligne) au sommet $j$ (colonne). Ici $k=3$, $i=2$ et $j=1$ : $(M^3)_{21}$ compte les chemins de longueur $3$ de $2$ vers $1$.
+**Étape 2 — Identifier la bonne proposition.**
+C'est exactement la proposition B : « Le nombre de chemins de longueur $3$ allant du sommet $2$ au sommet $1$. »
+**Étape 3 — Écarter les autres propositions.**
+La proposition A décrit $(M^2)_{13}$ (longueur $2$, indices inversés). La proposition C décrit $(M^3)_{12}$ : ligne et colonne sont échangées. La proposition D ajoute « sans répéter de sommet », condition fausse : $M^k$ compte tous les chemins, répétitions autorisées.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Le nombre de chemins de longueur $3$ allant du sommet $2$ au sommet $1$. »`,
+    r`**Étape 1 — Utiliser la symétrie de la matrice d'adjacence.**
+Dans un graphe non orienté, chaque arête entre $i$ et $j$ donne $m_{ij}=m_{ji}=1$, donc $M$ est symétrique : $M^{\mathsf{T}}=M$.
+**Étape 2 — Transposer la puissance.**
+Pour toutes matrices carrées $A$ et $B$, $(AB)^{\mathsf{T}}=B^{\mathsf{T}}A^{\mathsf{T}}$. Par récurrence, $(M^k)^{\mathsf{T}}=(M^{\mathsf{T}})^k=M^k$. Ainsi $M^k$ est symétrique pour tout $k\ge1$.
+**Étape 3 — Interpréter le résultat.**
+L'égalité $(M^k)_{ij}=(M^k)_{ji}$ signifie que le nombre de chaînes de longueur $k$ de $i$ vers $j$ est égal au nombre de chaînes de $j$ vers $i$ : on peut parcourir toute chaîne à l'envers.
+
+> **Conclusion.** La matrice $M^k$ est dite « symétrique ».`,
+    r`**Étape 1 — Écrire le coefficient comme un produit ligne-colonne.**
+$(M^2)_{11}$ est le produit de la ligne $1$ de $M$, égale à $(a\ ;\ 1)$, par la colonne $1$ de $M$, égale à $\begin{pmatrix}a\\ 1\end{pmatrix}$.
+**Étape 2 — Calculer.**
+$$(M^2)_{11}=a\times a+1\times1=a^2+1.$$
+On peut aussi écrire la matrice entière : $M^2=\begin{pmatrix}a^2+1&a\\ a&1\end{pmatrix}$.
+**Étape 3 — Contrôler sur un exemple.**
+Pour $a=2$, $M=\begin{pmatrix}2&1\\ 1&0\end{pmatrix}$ donne $M^2=\begin{pmatrix}5&2\\ 2&1\end{pmatrix}$, dont le coefficient $(1,1)$ vaut $5=2^2+1$.
+
+> **Conclusion.** On obtient $(M^2)_{11}=\boxed{a^2+1}$, soit [code]a^2+1[/code].`,
+    r`**Étape 1 — Calculer la matrice $M^2$.**
+On multiplie $M$ par elle-même :
+$$M^2=\begin{pmatrix}0&1&1\\ 1&0&1\\ 0&1&0\end{pmatrix}\begin{pmatrix}0&1&1\\ 1&0&1\\ 0&1&0\end{pmatrix}=\begin{pmatrix}1&1&1\\ 0&2&1\\ 1&0&1\end{pmatrix}.$$
+**Étape 2 — Additionner tous les coefficients.**
+Le nombre total de chemins de longueur $2$ est la somme de tous les coefficients de $M^2$ :
+$$1+1+1+0+2+1+1+0+1=8.$$
+**Étape 3 — Vérifier par le dénombrement direct.**
+Depuis $1$ : $1\to2\to1$, $1\to2\to3$, $1\to3\to2$ (trois chemins). Depuis $2$ : $2\to1\to2$, $2\to1\to3$, $2\to3\to2$ (trois chemins). Depuis $3$ : $3\to2\to1$, $3\to2\to3$ (deux chemins). On retrouve $3+3+2=8$.
+
+> **Conclusion.** Le nombre total de chemins de longueur $2$ est $\boxed{8}$.`,
+    r`**Étape 1 — Calculer $M^2$.**
+Pour le triangle $K_3$, chaque sommet est relié aux deux autres :
+$$M^2=\begin{pmatrix}2&1&1\\ 1&2&1\\ 1&1&2\end{pmatrix}.$$
+**Étape 2 — Calculer le coefficient $(M^3)_{12}$.**
+$(M^3)_{12}$ est le produit de la ligne $1$ de $M^2$, $(2\ ;\ 1\ ;\ 1)$, par la colonne $2$ de $M$, $(1\ ;\ 0\ ;\ 1)$ :
+$$(M^3)_{12}=2\times1+1\times0+1\times1=3.$$
+**Étape 3 — Vérifier et écarter les distracteurs.**
+Les chaînes de longueur $3$ de $1$ vers $2$ sont $1-2-1-2$, $1-2-3-2$ et $1-3-1-2$ : il y en a bien $3$, proposition D. La valeur $2$ est $(M^3)_{11}$ (chaînes fermées), $4$ est le nombre de chaînes de longueur $2$ partant de $1$, et $6$ est le nombre de coefficients non nuls de $M$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $3$ ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+$M^0=I_n$ : pour $i=j$, $(M^0)_{ii}=1$ et le chemin de longueur $0$ reste sur place ; pour $i\ne j$, $(M^0)_{ij}=0$. La proposition A est vraie. Si le graphe est non orienté, $M$ est symétrique et toute puissance de $M$ l'est aussi : la proposition B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+$(M^k)_{ii}$ compte les chemins de longueur $k$ qui partent de $i$ et reviennent en $i$, donc les chaînes fermées : la proposition C est vraie. En revanche, $M^k$ compte les chemins avec répétitions autorisées (par exemple $1\to2\to1\to2$), donc la proposition D est fausse.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition C est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer $M^2$.**
+$$M^2=\begin{pmatrix}0&1&1\\ 0&0&1\\ 1&1&0\end{pmatrix}\begin{pmatrix}0&1&1\\ 0&0&1\\ 1&1&0\end{pmatrix}=\begin{pmatrix}1&1&1\\ 1&1&0\\ 0&1&2\end{pmatrix}.$$
+**Étape 2 — Calculer le coefficient $(M^3)_{23}$.**
+On multiplie la ligne $2$ de $M^2$, $(1\ ;\ 1\ ;\ 0)$, par la colonne $3$ de $M$, $(1\ ;\ 1\ ;\ 0)$ :
+$$(M^3)_{23}=1\times1+1\times1+0\times0=2.$$
+**Étape 3 — Vérifier et écarter les distracteurs.**
+Les chemins de longueur $3$ de $2$ vers $3$ sont $2\to3\to1\to3$ et $2\to3\to2\to3$ : il y en a $2$, proposition C. La valeur $1$ est $(M^3)_{22}$, $3$ est la somme de la ligne $2$ de $M^3$, et $5$ est le nombre total d'arcs du graphe.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2$ ».`,
+    r`**Étape 1 — Calculer la matrice $M^2$.**
+En multipliant $M$ par elle-même, on obtient
+$$M^2=\begin{pmatrix}3&1&2&1\\ 1&2&1&2\\ 2&1&3&1\\ 1&2&1&2\end{pmatrix}.$$
+**Étape 2 — Exprimer $(M^4)_{11}$ à l'aide de $M^2$.**
+Comme $M^4=M^2\times M^2$, on a
+$$(M^4)_{11}=\sum_{j=1}^{4}(M^2)_{1j}(M^2)_{j1}.$$
+Le graphe étant non orienté, $M^2$ est symétrique : $(M^2)_{j1}=(M^2)_{1j}$. Donc $(M^4)_{11}=3^2+1^2+2^2+1^2$.
+**Étape 3 — Conclure.**
+$3^2+1^2+2^2+1^2=9+1+4+1=15$. Le coefficient $(M^4)_{11}$ compte bien les chaînes fermées de longueur $4$ partant du sommet $1$.
+
+> **Conclusion.** Le nombre de chaînes fermées de longueur $4$ partant du sommet $1$ est $\boxed{15}$.`,
+    r`**Étape 1 — Calculer $M^2$.**
+$$M^2=\begin{pmatrix}1&0&1&2\\ 2&0&0&1\\ 1&1&1&0\\ 0&1&1&0\end{pmatrix}.$$
+**Étape 2 — Calculer $(M^4)_{13}$ avec $M^4=M^2\times M^2$.**
+$(M^4)_{13}$ est le produit de la ligne $1$ de $M^2$, $(1\ ;\ 0\ ;\ 1\ ;\ 2)$, par la colonne $3$ de $M^2$, $(1\ ;\ 0\ ;\ 1\ ;\ 1)$ :
+$$(M^4)_{13}=1\times1+0\times0+1\times1+2\times1=4.$$
+**Étape 3 — Écarter les distracteurs.**
+La valeur $2$ est $(M^2)_{14}$, la valeur $3$ est $(M^3)_{11}$ et $6$ est la somme de la ligne $1$ de $M^3$ : aucune ne répond à la question. La bonne réponse est donc $4$, proposition A.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $4$ ».`,
+    r`**Étape 1 — Se rappeler la convention $M^0=I_n$.**
+Par convention, $M^0$ est la matrice identité $I_n$ : ses coefficients diagonaux valent $1$ et tous les autres valent $0$. On a donc $(M^0)_{ii}=1$ et $(M^0)_{ij}=0$ pour $i\ne j$.
+**Étape 2 — Interpréter en termes de chemins.**
+Un chemin de longueur $0$ de $i$ vers $j$ est une suite réduite au seul sommet de départ $i$, sans aucune arête. Il ne peut donc arriver en $j$ que si $j=i$. Pour deux sommets distincts, il n'existe aucun chemin de longueur $0$ : le coefficient correspondant est nul.
+**Étape 3 — Conclure.**
+Ainsi, pour $i\ne j$, $(M^0)_{ij}=0$, ce qui prolonge la formule donnant $(M^k)_{ij}$ pour $k\ge1$ par la convention $M^0=I_n$.
+
+> **Conclusion.** Pour $i\ne j$, on a $(M^0)_{ij}=\boxed{0}$ : la réponse est « 0 ».`,
+    r`**Étape 1 — Identifier les degrés.**
+Notons $c$ le sommet central et $f_1,\dots,f_n$ les feuilles. Le centre est relié aux $n$ feuilles, donc $d(c)=n$. Chaque feuille n'est reliée qu'au centre, donc $d(f_i)=1$.
+**Étape 2 — Dénombrer les chaînes par leur sommet central.**
+Une chaîne de longueur $2$ est déterminée par son sommet intermédiaire $x$ et deux voisins de $x$ (éventuellement égaux). Si $x=c$, il y a $n$ choix pour le départ et $n$ pour l'arrivée, soit $n^2$ chaînes. Si $x=f_i$, départ et arrivée sont $c$ : une chaîne par feuille, soit $n$ chaînes.
+**Étape 3 — Conclure et vérifier.**
+Le nombre total de chaînes de longueur $2$ vaut $n^2+n$. Pour $n=1$, le graphe est une seule arête et les chaînes sont $c-f_1-c$ et $f_1-c-f_1$, soit $2=1^2+1$.
+
+> **Conclusion.** Le nombre total de chaînes de longueur $2$ est $\boxed{n^2+n}$, soit [code]n^2+n[/code].`,
+    r`**Étape 1 — Traduire l'étape d'hérédité.**
+Un chemin de longueur $k+1$ de $i$ vers $j$ s'écrit $i=v_0\to\cdots\to v_k=\ell\to j$ : c'est un chemin de longueur $k$ de $i$ vers $\ell$, suivi d'un arc $\ell\to j$. Les chemins de longueur $k$ de $i$ vers $\ell$ sont comptés par $(M^k)_{i\ell}$ et les arcs de $\ell$ vers $j$ par $m_{\ell j}$.
+**Étape 2 — Sommer sur les intermédiaires.**
+En sommant sur tous les sommets $\ell$, on obtient $(M^{k+1})_{ij}=\sum_{\ell=1}^{n}(M^k)_{i\ell}\,m_{\ell j}$ : proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La proposition A omet la somme sur les intermédiaires. La proposition B calcule $(M^{2k})_{ij}$ et non $(M^{k+1})_{ij}$. La proposition D utilise $m_{j\ell}$ (arc $j\to\ell$) au lieu de $m_{\ell j}$ : le sens est inversé.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $(M^{k+1})_{ij}=\sum_{\ell=1}^{n}(M^k)_{i\ell}\,m_{\ell j}$ ».`,
+    r`**Étape 1 — Interpréter les sommes de lignes et de colonnes.**
+La ligne $i$ de $M$ contient les $m_{ij}$ valant $1$ quand $i\to j$ : sa somme compte les arcs partant de $i$ (degré sortant), donc A est vraie. La colonne $j$ contient les $m_{ij}$ valant $1$ quand $i\to j$ : sa somme compte les arcs arrivant en $j$ (degré entrant), donc B est vraie.
+**Étape 2 — Étudier la symétrie et la somme totale.**
+Dans un graphe orienté, $M$ n'est pas toujours symétrique : avec le seul arc $1\to2$, $m_{12}=1$ et $m_{21}=0$, donc C est fausse. Enfin, sommer tous les coefficients de $M^k$ additionne les $(M^k)_{ij}$ sur tous les couples $(i,j)$, donc compte tous les chemins de longueur $k$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Traduire $(M^3)_{11}$.**
+Dans $K_n$, deux sommets distincts sont toujours reliés. Une chaîne fermée de longueur $3$ partant du sommet $1$ s'écrit $1\to u\to v\to 1$, où $u$ et $v$ sont des voisins de $1$, c'est-à-dire n'importe quels sommets distincts de $1$.
+**Étape 2 — Compter les choix de $u$ et de $v$.**
+Le sommet $u$ peut être n'importe lequel des $n-1$ sommets autres que $1$. Une fois $u$ choisi, $v$ doit être un voisin de $1$ différent de $u$ (car il n'y a pas de boucle $u\to u$) : il reste $n-2$ choix.
+**Étape 3 — Conclure et vérifier.**
+On obtient $(M^3)_{11}=(n-1)(n-2)$. Pour $n=3$ (triangle), cela donne $2$ : les chaînes $1-2-3-1$ et $1-3-2-1$. Pour $n=4$, on obtient $3\times2=6$.
+
+> **Conclusion.** On obtient $(M^3)_{11}=\boxed{(n-1)(n-2)}$, soit [code](n-1)*(n-2)[/code].`,
+    r`**Étape 1 — Calculer $M^2$.**
+$$M^2=\begin{pmatrix}0&1&1\\ 1&0&0\\ 0&1&0\end{pmatrix}\begin{pmatrix}0&1&1\\ 1&0&0\\ 0&1&0\end{pmatrix}=\begin{pmatrix}1&1&0\\ 0&1&1\\ 1&0&0\end{pmatrix}.$$
+Ainsi $(M^2)_{13}=0$ et $(M^2)_{21}=0$ : la proposition A est vraie, la proposition B est fausse. La somme de tous les coefficients de $M^2$ vaut $1+1+0+0+1+1+1=5$, donc la proposition D est vraie.
+**Étape 2 — Calculer $M^3$.**
+$$M^3=M^2\times M=\begin{pmatrix}1&1&1\\ 1&1&0\\ 0&1&1\end{pmatrix}.$$
+Le coefficient $(M^3)_{13}=1$ : il existe exactement un chemin de longueur $3$ de $1$ vers $3$, le chemin $1\to2\to1\to3$. La proposition C est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Utiliser $M^6=M^3\times M^3$.**
+Le coefficient $(M^6)_{11}$ est le produit de la ligne $1$ de $M^3$ par la colonne $1$ de $M^3$. Comme le graphe est non orienté, $M^3$ est symétrique, donc $(M^3)_{j1}=(M^3)_{1j}$ et
+$$(M^6)_{11}=\sum_{j=1}^{4}((M^3)_{1j})^2.$$
+**Étape 2 — Calculer la ligne $1$ de $M^3$.**
+La ligne $1$ de $M^2$ vaut $(3\ ;\ 2\ ;\ 1\ ;\ 1)$. En multipliant par $M$, on obtient $(M^3)_{11}=4$, $(M^3)_{12}=5$, $(M^3)_{13}=5$ et $(M^3)_{14}=5$.
+**Étape 3 — Sommer les carrés.**
+$(M^6)_{11}=4^2+5^2+5^2+5^2=16+25+25+25=91$.
+
+> **Conclusion.** Le nombre de chaînes fermées de longueur $6$ partant du sommet $1$ est $\boxed{91}$.`,
+    r`**Étape 1 — Traduire l'hypothèse sur les lignes.**
+Chaque sommet est l'origine d'exactement $2$ arcs : dans la matrice $M$, la somme de chaque ligne vaut $2$. Le nombre de chemins de longueur $3$ partant d'un sommet fixé $i$ est la somme des coefficients de la ligne $i$ de $M^3$.
+**Étape 2 — Compter les chemins à partir d'un sommet.**
+Pour un chemin de longueur $3$ partant de $i$, on choisit l'extrémité de chacun des $3$ arcs : $2$ choix à chaque étape, soit $2^3=8$ chemins par sommet de départ.
+**Étape 3 — Multiplier par le nombre de départs.**
+Il y a $5$ sommets de départ possibles, donc $5\times8=40$ chemins au total. L'hypothèse sur les arcs entrants (colonnes) est inutile ici. Les valeurs $10$, $25$ et $125$ correspondent à $2\times5$, $5^2$ et $5^3$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $40$ ».`,
+    r`**Étape 1 — Calculer $M^2$.**
+En multipliant $M$ par elle-même, on obtient
+$$M^2=\begin{pmatrix}0&1&2&0\\ 1&0&0&1\\ 0&2&1&1\\ 1&0&1&1\end{pmatrix}.$$
+**Étape 2 — Calculer $(M^4)_{14}$ avec $M^4=M^2\times M^2$.**
+$(M^4)_{14}$ est le produit de la ligne $1$ de $M^2$, $(0\ ;\ 1\ ;\ 2\ ;\ 0)$, par la colonne $4$ de $M^2$, $(0\ ;\ 1\ ;\ 1\ ;\ 1)$ :
+$$(M^4)_{14}=0\times0+1\times1+2\times1+0\times1=3.$$
+**Étape 3 — Vérifier en explicitant les trajets.**
+Les trois trajets de longueur $4$ de $1$ à $4$ sont $1\to2\to3\to1\to4$, $1\to4\to2\to3\to4$ et $1\to4\to3\to1\to4$. On retrouve bien $3$ trajets.
+
+> **Conclusion.** Le nombre de trajets de longueur $4$ allant de l'entrepôt $1$ à l'entrepôt $4$ est $\boxed{3}$.`,
+    r`**Étape 1 — Écrire $(M^3)_{ij}$ à l'aide de $M^2$.**
+On a
+$$(M^3)_{ij}=\sum_{\ell=1}^{n}(M^2)_{i\ell}\,m_{\ell j}.$$
+Dans $K_n$, pour $i\ne j$, on a $m_{\ell j}=1$ lorsque $\ell\ne j$ et $m_{jj}=0$ : seuls les termes $\ell\ne j$ contribuent.
+**Étape 2 — Distinguer $\ell=i$ et $\ell\ne i,j$.**
+Pour $\ell=i$, $(M^2)_{ii}=n-1$ (les voisins de $i$). Pour $\ell\ne i,j$, $(M^2)_{i\ell}=n-2$ : les sommets reliés à la fois à $i$ et à $\ell$ sont tous les sommets sauf $i$ et $\ell$. Il y a $n-2$ tels sommets $\ell$.
+**Étape 3 — Additionner et simplifier.**
+$$(M^3)_{ij}=(n-1)+(n-2)\times(n-2)=n^2-3n+3.$$
+Pour $n=3$, on retrouve $3$ : c'est bien le nombre de chaînes de longueur $3$ entre deux sommets distincts du triangle.
+
+> **Conclusion.** On obtient $(M^3)_{ij}=\boxed{n^2-3n+3}$, soit [code]n^2-3*n+3[/code].`,
+  ],
+  "exp-graphes-methodes-s3": [
+    r`**Étape 1 — Rappeler la définition.**
+Un graphe orienté est fortement connexe lorsque, pour tous sommets $i$ et $j$, il existe un chemin allant de $i$ vers $j$. Il s'agit de chemins orientés, et non de simples chaînes non orientées.
+**Étape 2 — Écarter les distracteurs.**
+La proposition B décrit la connexité d'un graphe non orienté. La proposition C donne une condition locale (un arc entrant et un arc sortant par sommet) qui ne garantit pas l'existence d'un chemin entre deux sommets quelconques. La proposition D est fausse : un graphe orienté fortement connexe n'a aucune raison d'avoir une matrice symétrique.
+**Étape 3 — Conclure.**
+Seule la proposition A traduit exactement la définition.
+
+> **Conclusion.** La bonne réponse est la proposition A : « pour tous sommets $i$ et $j$, il existe un chemin allant de $i$ vers $j$ ».`,
+    r`**Étape 1 — Interpréter le coefficient.**
+$(W^2)_{AA}$ est le coefficient $(1,1)$ de $W^2$ : c'est la somme des poids des chemins de longueur $2$ allant de $A$ vers $A$.
+**Étape 2 — Calculer le produit ligne-colonne.**
+La première ligne de $W$ est $(0\ ;\ 3\ ;\ 1)$ et la première colonne est $(0\ ;\ 2\ ;\ 5)$. Ainsi $(W^2)_{AA}=0\times0+3\times2+1\times5=6+5=11$.
+**Étape 3 — Vérifier par les chemins.**
+Les deux chemins de longueur $2$ de $A$ vers $A$ sont $A\to B\to A$, de poids $3\times2=6$, et $A\to C\to A$, de poids $1\times5=5$. Leur somme vaut bien $11$.
+
+> **Conclusion.** On obtient $(W^2)_{AA}=\boxed{11}$.`,
+    r`**Étape 1 — Écrire la formule du coefficient.**
+$(W^2)_{11}$ est le produit de la ligne $1$ de $W$, $(0\ ;\ a)$, par la colonne $1$ de $W$, $\begin{pmatrix}0\\ 3\end{pmatrix}$.
+**Étape 2 — Calculer.**
+$(W^2)_{11}=0\times0+a\times3=3a$.
+**Étape 3 — Contrôler.**
+En calculant toute la matrice, $W^2=\begin{pmatrix}3a&0\\ 0&3a\end{pmatrix}$ : le coefficient $(1,1)$ est bien $3a$. Pour $a=2$, on obtient $6$, ce qui est cohérent.
+
+> **Conclusion.** On obtient $(W^2)_{11}=\boxed{3a}$, soit [code]3*a[/code].`,
+    r`**Étape 1 — Rappeler la définition d'un graphe probabiliste.**
+Dans un graphe probabiliste, chaque sommet $i$ est relié aux autres par des arcs dont les poids sont des probabilités de transition. La matrice $P$ rassemble ces probabilités rangées par ligne : le coefficient $p_{ij}$ est la probabilité de passer de $i$ à $j$ en une étape.
+**Étape 2 — Utiliser la loi des probabilités totales.**
+Depuis un sommet $i$, les événements « être à l'état $j$ après une étape » pour les différents sommets $j$ forment une partition de l'univers. La somme des probabilités correspondantes vaut donc $1$ : $p_{i1}+p_{i2}+\cdots+p_{in}=1$.
+**Étape 3 — Conclure.**
+Chaque ligne de la matrice $P$ somme donc à $1$.
+
+> **Conclusion.** La somme des coefficients de chaque ligne vaut « 1 ».`,
+    r`**Étape 1 — Traduire la forte connexité.**
+Pour tous sommets $i$ et $j$, il doit exister un chemin de $i$ vers $j$. Or un chemin de longueur $k$ de $i$ vers $j$ correspond à un coefficient $(M^k)_{ij}$ non nul, donc strictement positif pour une matrice d'adjacence.
+**Étape 2 — Formuler le critère.**
+Ainsi, $G$ est fortement connexe si et seulement si, pour tout couple $(i,j)$, il existe un entier $k$ (qui peut dépendre du couple) tel que $(M^k)_{ij}>0$. C'est exactement la proposition C.
+**Étape 3 — Écarter les distracteurs.**
+La symétrie de $M$ n'est pas nécessaire et $M$ elle-même peut contenir des zéros : un cycle orienté à trois sommets est fortement connexe sans que sa matrice soit symétrique ni strictement positive. Les propositions A, B et D sont donc fausses.
+
+> **Conclusion.** La bonne réponse est la proposition C : « pour tout couple de sommets $(i,j)$, il existe un entier $k$ tel que $(M^k)_{ij}>0$ ».`,
+    r`**Étape 1 — Repérer le coefficient.**
+$(W^2)_{BB}$ est le coefficient $(2,2)$ de $W^2$ : il somme les poids des chemins de longueur $2$ de $B$ vers $B$.
+**Étape 2 — Calculer.**
+La ligne $2$ de $W$ est $(1\ ;\ 0\ ;\ 3)$ et la colonne $2$ est $(2\ ;\ 0\ ;\ 1)$. Donc $(W^2)_{BB}=1\times2+0\times0+3\times1=2+3=5$.
+**Étape 3 — Vérifier par les chemins.**
+Les chemins de longueur $2$ de $B$ vers $B$ sont $B\to A\to B$ (poids $1\times2=2$) et $B\to C\to B$ (poids $3\times1=3$). La somme vaut $5$.
+
+> **Conclusion.** On obtient $(W^2)_{BB}=\boxed{5}$.`,
+    r`**Étape 1 — Analyser la proposition A.**
+Si $M^k$ est strictement positive, alors pour tout couple $(i,j)$, $(M^k)_{ij}>0$ : il existe un chemin de longueur $k$ de $i$ vers $j$. Le graphe est donc fortement connexe : la proposition A est vraie.
+**Étape 2 — Analyser les propositions B et C.**
+La réciproque de A ne donne pas nécessairement $k=2$ : un graphe fortement connexe peut avoir une matrice $M^2$ contenant des zéros, donc la proposition B est fausse. Le critère exact est couple par couple : pour tout $(i,j)$, il existe un entier $k$ (éventuellement différent selon le couple) tel que $(M^k)_{ij}>0$. La proposition C est vraie.
+**Étape 3 — Analyser la proposition D.**
+Un coefficient nul dans $M$ peut simplement signifier l'absence d'une boucle ou d'un arc direct ; cela n'empêche pas la forte connexité. Par exemple, un cycle orienté à trois sommets est fortement connexe avec une diagonale nulle. La proposition D est fausse.
+
+> **Conclusion.** La proposition A (« Si $M^k$ est strictement positive pour un certain entier $k$, alors $G$ est fortement connexe. ») est vraie, la proposition C (« Si $G$ est fortement connexe, alors pour tout couple $(i,j)$ il existe un entier $k$ tel que $(M^k)_{ij}>0$. ») est vraie ; la proposition B (« Si $G$ est fortement connexe, alors $M^2$ est strictement positive. ») est fausse et la proposition D (« Si $M$ contient un coefficient nul, alors $G$ n'est pas fortement connexe. ») est fausse.`,
+    r`**Étape 1 — Écrire le coefficient.**
+$(W^2)_{11}$ est le produit de la ligne $1$ de $W$, $(a\ ;\ 1)$, par la colonne $1$ de $W$, $\begin{pmatrix}a\\ 2\end{pmatrix}$.
+**Étape 2 — Calculer.**
+$(W^2)_{11}=a\times a+1\times2=a^2+2$.
+**Étape 3 — Contrôler.**
+Le produit complet vaut $W^2=\begin{pmatrix}a^2+2&a\\ 2a&2\end{pmatrix}$ : le coefficient $(1,1)$ est bien $a^2+2$. Pour $a=1$, on obtient $3$.
+
+> **Conclusion.** On obtient $(W^2)_{11}=\boxed{a^2+2}$, soit [code]a^2+2[/code].`,
+    r`**Étape 1 — Calculer la matrice $W^2$.**
+$W^2=\begin{pmatrix}7&4&4\\ 2&14&3\\ 12&2&9\end{pmatrix}$.
+**Étape 2 — Isoler le coefficient $(W^3)_{BC}$.**
+$(W^3)_{BC}$ est le produit de la ligne $B$ de $W^2$, $(2\ ;\ 14\ ;\ 3)$, par la colonne $C$ de $W$, $\begin{pmatrix}1\\ 2\\ 0\end{pmatrix}$.
+**Étape 3 — Calculer et vérifier.**
+$(W^3)_{BC}=2\times1+14\times2+3\times0=2+28=30$. On peut contrôler avec la matrice complète $W^3=\begin{pmatrix}16&30&15\\ 45&16&30\\ 15&60&16\end{pmatrix}$, dont le coefficient $(2,3)$ vaut bien $30$.
+
+> **Conclusion.** On obtient $(W^3)_{BC}=\boxed{30}$.`,
+    r`**Étape 1 — Calculer les premières puissances.**
+$M=\begin{pmatrix}0&1&0\\ 0&0&1\\ 1&0&1\end{pmatrix}$, $M^2=\begin{pmatrix}0&0&1\\ 1&0&1\\ 1&1&1\end{pmatrix}$, $M^3=\begin{pmatrix}1&0&1\\ 1&1&1\\ 1&1&2\end{pmatrix}$.
+**Étape 2 — Constater la présence de zéros.**
+$M$, $M^2$ et $M^3$ contiennent encore des coefficients nuls : aucune de ces puissances n'est strictement positive.
+**Étape 3 — Calculer $M^4$.**
+$M^4=M^3M=\begin{pmatrix}1&1&1\\ 1&1&2\\ 2&1&3\end{pmatrix}$, matrice dont tous les coefficients sont strictement positifs. Le plus petit entier cherché est donc $4$, proposition C. Les valeurs $2$ et $3$ sont trop petites et $5$ n'est pas minimal.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $4$ ».`,
+    r`**Étape 1 — Repérer le coefficient.**
+$(W^2)_{BB}$ est le coefficient $(2,2)$ de $W^2$ : il totalise les poids des chemins de longueur $2$ de $B$ vers $B$.
+**Étape 2 — Calculer.**
+La ligne $2$ de $W$ est $(3\ ;\ 0\ ;\ 4)$ et la colonne $2$ est $(2\ ;\ 0\ ;\ 5)$. Donc $(W^2)_{BB}=3\times2+0\times0+4\times5=6+20=26$.
+**Étape 3 — Vérifier par les chemins.**
+Les chemins de longueur $2$ de $B$ vers $B$ sont $B\to A\to B$ (poids $3\times2=6$) et $B\to C\to B$ (poids $4\times5=20$). La somme vaut bien $26$.
+
+> **Conclusion.** On obtient $(W^2)_{BB}=\boxed{26}$.`,
+    r`**Étape 1 — Écrire le coefficient comme un produit ligne-colonne.**
+$(P^2)_{31}$ est le produit de la ligne $3$ de $P$, $(a\ ;\ 0\ ;\ 1-a)$, par la colonne $1$ de $P$, $\begin{pmatrix}\frac{1}{2}\\ 0\\ a\end{pmatrix}$.
+**Étape 2 — Développer.**
+$(P^2)_{31}=a\times\frac{1}{2}+0\times0+(1-a)\times a=\frac{a}{2}+a-a^2=\frac{3a}{2}-a^2$.
+**Étape 3 — Contrôler.**
+Pour $a=\frac{1}{2}$, on obtient $\frac{3}{4}-\frac{1}{4}=\frac{1}{2}$. En effet, la ligne $3$ de $P$ vaut $(\frac{1}{2}\ ;\ 0\ ;\ \frac{1}{2})$ et la colonne $1$ vaut $(\frac{1}{2}\ ;\ 0\ ;\ \frac{1}{2})$, leur produit vaut $\frac{1}{4}+\frac{1}{4}=\frac{1}{2}$.
+
+> **Conclusion.** On obtient $(P^2)_{31}=\boxed{\frac{3a}{2}-a^2}$, soit [code]3*a/2-a^2[/code].`,
+    r`**Étape 1 — Calculer $W^2$.**
+$W^2=\begin{pmatrix}5&0&7&0\\ 0&5&0&7\\ 7&0&5&0\\ 0&7&0&5\end{pmatrix}$.
+**Étape 2 — Isoler le coefficient $(W^3)_{AD}$.**
+$(W^3)_{AD}$ est le produit de la ligne $A$ de $W^2$, $(5\ ;\ 0\ ;\ 7\ ;\ 0)$, par la colonne $D$ de $W$, $(1\ ;\ 0\ ;\ 2\ ;\ 0)$.
+**Étape 3 — Calculer.**
+$(W^3)_{AD}=5\times1+0\times0+7\times2+0\times0=5+14=19$, proposition B. Le coefficient $17$ est $(W^3)_{AB}$, $26$ est $(W^3)_{BA}$ et $22$ est $(W^3)_{DA}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $19$ ».`,
+    r`**Étape 1 — Écrire le coefficient.**
+$(P^2)_{AC}$ est le produit de la ligne $A$ de $P$, $(0{,}5\ ;\ 0{,}25\ ;\ 0{,}25)$, par la colonne $C$ de $P$, $(0{,}25\ ;\ 0{,}5\ ;\ 0{,}5)$.
+**Étape 2 — Calculer.**
+$(P^2)_{AC}=0{,}5\times0{,}25+0{,}25\times0{,}5+0{,}25\times0{,}5=0{,}125+0{,}125+0{,}125=0{,}375$.
+**Étape 3 — Interpréter et contrôler.**
+$0{,}375=\frac{3}{8}$ : c'est la probabilité d'être en $C$ après deux étapes en partant de $A$. On peut aussi calculer toute la matrice $P^2$ : sa première ligne vaut $(0{,}3125\ ;\ 0{,}3125\ ;\ 0{,}375)$.
+
+> **Conclusion.** On obtient $(P^2)_{AC}=\boxed{0{,}375}$.`,
+    r`**Étape 1 — Calculer les puissances successives.**
+$M=\begin{pmatrix}0&1&1\\ 0&0&1\\ 1&0&0\end{pmatrix}$, $M^2=\begin{pmatrix}1&0&1\\ 1&0&0\\ 0&1&1\end{pmatrix}$, $M^3=\begin{pmatrix}1&1&1\\ 0&1&1\\ 1&0&1\end{pmatrix}$.
+**Étape 2 — Poursuivre jusqu'à obtenir une matrice strictement positive.**
+$M^4=\begin{pmatrix}1&1&2\\ 1&0&1\\ 1&1&1\end{pmatrix}$ contient encore un zéro, tandis que $M^5=\begin{pmatrix}2&1&2\\ 1&1&1\\ 1&1&2\end{pmatrix}$ n'a que des coefficients strictement positifs.
+**Étape 3 — Conclure sur le minimum.**
+Les puissances $M$, $M^2$, $M^3$ et $M^4$ possèdent au moins un coefficient nul : le plus petit entier $k$ tel que $M^k$ soit strictement positive est donc $5$.
+
+> **Conclusion.** La réponse est « 5 ».`,
+    r`**Étape 1 — Calculer $W^2$.**
+$W^2=\begin{pmatrix}a^2+1&a&2\\ a&1&0\\ 1&0&2\end{pmatrix}$.
+**Étape 2 — Isoler $(W^3)_{11}$.**
+$(W^3)_{11}$ est le produit de la ligne $1$ de $W^2$, $(a^2+1\ ;\ a\ ;\ 2)$, par la colonne $1$ de $W$, $(a\ ;\ 1\ ;\ 0)$.
+**Étape 3 — Développer.**
+$(W^3)_{11}=(a^2+1)\times a+a\times1+2\times0=a^3+a+a=a^3+2a$.
+**Étape 4 — Contrôler.**
+Pour $a=2$, la formule donne $8+4=12$ ; le calcul direct de $W^3$ avec $a=2$ donne bien $12$ au coefficient $(1,1)$.
+
+> **Conclusion.** On obtient $(W^3)_{11}=\boxed{a^3+2a}$, soit [code]a^3+2*a[/code].`,
+    r`**Étape 1 — Calculer $W(x)^2$.**
+$W(x)^2=\begin{pmatrix}5&0&2x+1&0\\ 0&x+2&0&2x+1\\ 7&0&x+2&0\\ 0&7&0&5\end{pmatrix}$.
+**Étape 2 — Exprimer $(W(x)^3)_{AD}$.**
+On multiplie la ligne $A$ de $W(x)^2$, $(5\ ;\ 0\ ;\ 2x+1\ ;\ 0)$, par la colonne $D$ de $W(x)$, $(1\ ;\ 0\ ;\ 2\ ;\ 0)$. Ainsi $(W(x)^3)_{AD}=5\times1+(2x+1)\times2=4x+7$.
+**Étape 3 — Résoudre l'équation.**
+$4x+7=27$ équivaut à $4x=20$, donc $x=5$. La proposition D est la seule correcte : $x=2$ donne $15$, $x=3$ donne $19$ et $x=4$ donne $23$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x=5$ ».`,
+    r`**Étape 1 — Vérifier la matrice de transition.**
+Les coefficients de $Q$ sont compris entre $0$ et $1$, et chaque ligne somme à $1$ : $0{,}5+0{,}5+0=1$, $0{,}2+0{,}5+0{,}3=1$, $0{,}3+0{,}2+0{,}5=1$. La proposition A est vraie.
+**Étape 2 — Calculer $Q^2$.**
+$Q^2=\begin{pmatrix}0{,}35&0{,}5&0{,}15\\ 0{,}29&0{,}41&0{,}3\\ 0{,}34&0{,}35&0{,}31\end{pmatrix}$. Le coefficient $(1,3)$ vaut bien $0{,}15$ : la proposition B est vraie.
+**Étape 3 — Calculer $Q^3$ et vérifier C et D.**
+$Q^3=\begin{pmatrix}0{,}32&0{,}455&0{,}225\\ 0{,}317&0{,}41&0{,}273\\ 0{,}333&0{,}407&0{,}26\end{pmatrix}$. Donc $(Q^3)_{12}=0{,}455\ne0{,}5$ : la proposition C est fausse. En revanche $(Q^3)_{31}=0{,}333$ : la proposition D est vraie.
+
+> **Conclusion.** La proposition A (« La matrice $Q$ est la matrice de transition d'un graphe probabiliste à trois sommets. ») est vraie, la proposition B (« $(Q^2)_{13}=0{,}15$. ») est vraie et la proposition D (« La probabilité de passer de l'état $3$ à l'état $1$ en trois étapes vaut $0{,}333$. ») est vraie ; la proposition C (« $(Q^3)_{12}=0{,}5$. ») est fausse.`,
+    r`**Étape 1 — Calculer $R^2$.**
+$R^2=\begin{pmatrix}0{,}43&0{,}36&0{,}21\\ 0{,}25&0{,}4&0{,}35\\ 0{,}18&0{,}36&0{,}46\end{pmatrix}$.
+**Étape 2 — Calculer le coefficient $(R^3)_{AB}$.**
+$(R^3)_{AB}$ est le produit de la ligne $A$ de $R^2$, $(0{,}43\ ;\ 0{,}36\ ;\ 0{,}21)$, par la colonne $B$ de $R$, $(0{,}3\ ;\ 0{,}5\ ;\ 0{,}3)$.
+**Étape 3 — Calculer et interpréter.**
+$(R^3)_{AB}=0{,}43\times0{,}3+0{,}36\times0{,}5+0{,}21\times0{,}3=0{,}129+0{,}18+0{,}063=0{,}372$, proposition A. Le coefficient $0{,}36$ est $(R^2)_{AB}$ (il manque une étape), $0{,}351$ est $(R^3)_{AA}$ et $0{,}4$ est $(R^2)_{BB}$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $0{,}372$ ».`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Pour $a\in[0;1]$, les coefficients $a$ et $1-a$ sont dans $[0;1]$, et chaque ligne de $P(a)$ somme à $a+(1-a)+0=1$. La matrice $P(a)$ est donc une matrice de transition : la proposition A est vraie.
+**Étape 2 — Calculer $P(a)^2$ et vérifier B et C.**
+$P(a)^2=\begin{pmatrix}a^2&2a(1-a)&(1-a)^2\\ (1-a)^2&a^2&2a(1-a)\\ 2a(1-a)&(1-a)^2&a^2\end{pmatrix}$. Ainsi $(P(a)^2)_{13}=(1-a)^2$ : la proposition B est vraie. Pour $a=\frac{1}{2}$, $(P(a)^2)_{12}=2\times\frac{1}{2}\times\frac{1}{2}=\frac{1}{2}$ : la proposition C est vraie.
+**Étape 3 — Vérifier la proposition D.**
+Pour $a=0$, $P(0)=\begin{pmatrix}0&1&0\\ 0&0&1\\ 1&0&0\end{pmatrix}$. Les arcs forment le cycle orienté $1\to2\to3\to1$ : de tout sommet on peut rejoindre tout autre en suivant le cycle, donc le graphe est fortement connexe. La proposition D est fausse.
+
+> **Conclusion.** La proposition A (« Pour tout réel $a\in[0;1]$, $P(a)$ est la matrice de transition d'un graphe probabiliste à trois sommets. ») est vraie, la proposition B (« $(P(a)^2)_{13}=(1-a)^2$. ») est vraie et la proposition C (« Pour $a=\frac{1}{2}$, la probabilité de passer de l'état $1$ à l'état $2$ en deux étapes vaut $\frac{1}{2}$. ») est vraie ; la proposition D (« Pour $a=0$, le graphe n'est pas fortement connexe. ») est fausse.`,
   ],
   "exp-graphes-markov-p10-s0": [
     r`**Étape 1 — Compter de deux façons les couples (sommet, arête incidente).**

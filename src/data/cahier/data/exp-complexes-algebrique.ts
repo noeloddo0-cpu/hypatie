@@ -598,6 +598,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Racines d'une équation à coefficients complexes`, prompt: r`Vrai ou faux : dans $\mathbb C$, l'équation $z^2-2iz-1=0$ a pour solutions $i$ et $-i$. Répondre vrai ou faux.`, type: "short", answer: { type: "short", accepted: ["faux"] }, difficulty: 6 },
     { title: r`Inégalité triangulaire et identités`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tous complexes $z$ et $w$, $|z+w|\le |z|+|w|$.`, r`Pour tous complexes $z$ et $w$, $|z+w|\ge |z|+|w|$.`, r`Pour $z=2+3i$, $z-\overline{z}=6i$.`, r`Pour tout $z\in\mathbb C$, $|z|^2=z\overline{z}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 6 },
   ],
+  "exp-complexes-algebrique-methodes-s0": [
+    { title: r`Parties réelle et imaginaire de $4 - 7i$`, prompt: r`Soit $z = 4 - 7i$. Laquelle des affirmations suivantes est vraie ?`, type: "qcm", options: [r`$\operatorname{Re}(z) = 4$ et $\operatorname{Im}(z) = 7$`, r`$\operatorname{Re}(z) = 4$ et $\operatorname{Im}(z) = -7$`, r`$\operatorname{Re}(z) = 4$ et $\operatorname{Im}(z) = -7i$, car la partie imaginaire se lit avec le facteur $i$`, r`$\operatorname{Re}(z) = -7$ et $\operatorname{Im}(z) = 4$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Puissance de $i$ de reste $2$ modulo $4$`, prompt: r`Sans calculatrice, déterminer la valeur du nombre complexe $i^{2026}$.`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`Somme de deux nombres complexes`, prompt: r`Écrire sous forme algébrique le nombre complexe $z = (5 - 3i) + (2 + i)$.`, type: "short", answer: { type: "short", accepted: ["7-2i", "7 - 2i", "7-2*i"] }, difficulty: 1 },
+    { title: r`Partie réelle d'un produit avec paramètre`, prompt: r`Soit $a$ un nombre réel. On pose $z = (a + 2i)(1 - 3i)$. Exprimer la partie réelle de $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a+6", variable: "a" }, difficulty: 1 },
+    { title: r`Partie réelle d'un produit de deux complexes`, prompt: r`Soit $z = (2 + 3i)(1 - 4i)$. Quelle est la partie réelle de $z$ ?`, type: "numeric", answer: { type: "numeric", value: 14 }, difficulty: 2 },
+    { title: r`Forme algébrique d'un quotient`, prompt: r`Quelle est la forme algébrique du nombre complexe $z = \frac{3 + 2i}{1 - 2i}$ ?`, type: "qcm", options: [r`$-\frac{1}{5} - \frac{8}{5}i$`, r`$\frac{7}{5} + \frac{8}{5}i$`, r`$-\frac{1}{5} + \frac{8}{5}i$`, r`$\frac{-1 + 8i}{3}$, car le dénominateur $(1 - 2i)(1 + 2i)$ vaut $1 - 4 = -3$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Nombres réels parmi quatre expressions`, prompt: r`Parmi les nombres complexes suivants, lesquels sont des nombres réels ?`, type: "multi", options: [r`$i^{2024}$`, r`$i^{2025} + i^{2027}$`, r`$(1 - i)^2$`, r`$(1 + i)^4$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Puissance sixième de $1 - i$`, prompt: r`Quelle est la forme algébrique du nombre complexe $z = (1 - i)^6$ ?`, type: "qcm", options: [r`$-8i$`, r`$-8$`, r`$8$`, r`$8i$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Partie imaginaire d'une somme de puissances de $i$`, prompt: r`Soit $z = i^{2021} + i^{2022} + i^{2023} + i^{2024} + i^{2025}$. Quelle est la partie imaginaire de $z$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 3 },
+    { title: r`Partie imaginaire d'un cube avec paramètre`, prompt: r`Soit $a$ un nombre réel. On pose $z = (a + i)^3$. Exprimer la partie imaginaire de $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "3*a^2-1", variable: "a" }, difficulty: 3 },
+    { title: r`Forme algébrique de $\frac{(3 - i)^2}{1 + i}$`, prompt: r`Quelle est la forme algébrique du nombre complexe $z = \frac{(3 - i)^2}{1 + i}$ ?`, type: "qcm", options: [r`$1 - 7i$`, r`$1 + 7i$`, r`$7 - i$`, r`$2 - 8i$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Égalités vraies avec le nombre $i$`, prompt: r`Parmi les égalités suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$i^{4n+2} = -1$ pour tout entier naturel $n$`, r`$\frac{1}{i} = i$`, r`$(1 + 2i)^2 = -3 + 4i$`, r`$(2 + i)(2 - i) = 3$`], answer: { type: "multi", correct: [0, 2] }, difficulty: 3 },
+    { title: r`Quotient d'une différence de puissances par $2i$`, prompt: r`Soit $z = \frac{(1 + i)^5 - (1 - i)^5}{2i}$. Quelle est la valeur de $z$ ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 4 },
+    { title: r`Partie réelle d'un quotient avec paramètre`, prompt: r`Soit $a$ un nombre réel. On pose $z = \frac{a + 2i}{1 - i}$. Exprimer la partie réelle de $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "(a-2)/2", variable: "a" }, difficulty: 4 },
+    { title: r`Puissance quatrième de $\sqrt{3} + i$`, prompt: r`Quelle est la forme algébrique du nombre complexe $z = (\sqrt{3} + i)^4$ ?`, type: "qcm", options: [r`$-8 - 8i\sqrt{3}$`, r`$-8 + 8i\sqrt{3}$`, r`$8 - 8i\sqrt{3}$`, r`$16$, car $(\sqrt{3} + i)^2 = 3 + 1 = 4$ puis $4^2 = 16$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Simplification d'un quotient de puissances de $1+i$ et $1-i$`, prompt: r`Sans calculatrice, écrire le nombre complexe $A = \frac{(1 + i)^{2024}}{(1 - i)^{2022}}$ sous la forme la plus simple possible.`, type: "short", answer: { type: "short", accepted: ["-2i", "-2*i", "0-2i", "0 - 2i"] }, difficulty: 4 },
+    { title: r`Partie imaginaire d'un quotient de puissances`, prompt: r`Quelle est la partie imaginaire du nombre complexe $z = \frac{(2 + 2i)^4}{(1 - i)^2}$ ?`, type: "numeric", answer: { type: "numeric", value: -32 }, difficulty: 5 },
+    { title: r`Partie réelle de la puissance quatrième $a + i$`, prompt: r`Soit $a$ un nombre réel. On pose $z = (a + i)^4$. Exprimer la partie réelle de $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a^4-6*a^2+1", variable: "a" }, difficulty: 5 },
+    { title: r`Forme algébrique de $(1 + i)^{2026}$`, prompt: r`Quelle est la forme algébrique du nombre complexe $z = (1 + i)^{2026}$ ?`, type: "qcm", options: [r`$2^{1013}$`, r`$-2^{1013}$`, r`$2^{1013}i$`, r`$-2^{1013}i$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Étude du cube de $2 + 2i$`, prompt: r`On pose $z = (2 + 2i)^3$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$z = -16 + 16i$`, r`$z^2 = -512i$`, r`$z^2 = 512$`, r`$\frac{z}{1 + i} = 16$`], answer: { type: "multi", correct: [0, 1] }, difficulty: 6 },
+  ],
+  "exp-complexes-algebrique-methodes-s1": [
+    { title: r`Conjugué d'un nombre complexe`, prompt: r`Quel est le conjugué du nombre complexe $z = 5 - 2i$ ?`, type: "qcm", options: [r`$-5+2i$`, r`$5+2i$`, r`$-5-2i$`, r`$2-5i$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Produit d'un complexe par son conjugué`, prompt: r`Soit $z = 4 + 3i$. Calculer le produit $z\,\overline{z}$.`, type: "numeric", answer: { type: "numeric", value: 25 }, difficulty: 1 },
+    { title: r`Inverse de l'unité imaginaire`, prompt: r`Écrire le nombre complexe $\dfrac{1}{i}$ sous forme algébrique.`, type: "short", answer: { type: "short", accepted: ["-i"] }, difficulty: 1 },
+    { title: r`Module au carré d'un complexe paramétré`, prompt: r`Soit $a$ un nombre réel et $z = a + 3i$. Exprimer $z\,\overline{z}$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a^2+9", variable: "a" }, difficulty: 1 },
+    { title: r`Forme algébrique d'un quotient`, prompt: r`Quelle est la forme algébrique du nombre complexe $z = \dfrac{3+2i}{1-i}$ ?`, type: "qcm", options: [r`$\dfrac{5}{2}-\dfrac{1}{2}i$`, r`$\dfrac{1}{2}-\dfrac{5}{2}i$`, r`$\dfrac{1}{2}+\dfrac{5}{2}i$`, r`$\dfrac{5}{2}+\dfrac{5}{2}i$, en remplaçant $i^2$ par $1$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Partie réelle d'un quotient`, prompt: r`Soit $z = \dfrac{2+3i}{1-2i}$. Donner la partie réelle de $z$.`, type: "numeric", answer: { type: "numeric", value: -0.8 }, difficulty: 2 },
+    { title: r`Formules du conjugué et du module`, prompt: r`Pour tout nombre complexe $z$, quelles égalités sont vraies ?`, type: "multi", options: [r`$z + \overline{z} = 2\operatorname{Re}(z)$`, r`$z - \overline{z} = 2i\operatorname{Im}(z)$`, r`$z - \overline{z} = 2\operatorname{Re}(z)$`, r`$z\,\overline{z} = \lvert z\rvert^2$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Partie imaginaire d'un produit paramétré`, prompt: r`Soit $x$ un nombre réel. On pose $z = 1 + ix$ et $w = x + i$. Exprimer la partie imaginaire de $zw$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^2+1", variable: "x" }, difficulty: 2 },
+    { title: r`Nature d'un quotient de nombres complexes`, prompt: r`On pose $z = \dfrac{1+i}{1-i}$. Le nombre $z$ est-il réel, imaginaire pur, ou ni l'un ni l'autre ?`, type: "short", answer: { type: "short", accepted: ["imaginaire pur", "imaginaire"] }, difficulty: 3 },
+    { title: r`Repérer une erreur de conjugaison`, prompt: r`Pour rendre réel le dénominateur de $z = \dfrac{2+3i}{1-i}$, un élève écrit $z = \dfrac{(2+3i)(1-i)}{(1-i)(1-i)}$. Quelle erreur a-t-il commise ?`, type: "qcm", options: [r`Il a multiplié par $1-i$ au lieu de son conjugué $1+i$.`, r`Il a multiplié par le conjugué du numérateur au lieu de celui du dénominateur.`, r`Il a oublié de développer le numérateur avant de rendre le dénominateur réel.`, r`Il a confondu le conjugué de $1-i$ avec $-1+i$.`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Somme d'un quotient et de son conjugué`, prompt: r`Soit $z = \dfrac{3+4i}{2-i}$. Calculer $z + \overline{z}$.`, type: "numeric", answer: { type: "numeric", value: 0.8 }, difficulty: 3 },
+    { title: r`Conjugué d'un quotient et de l'inverse`, prompt: r`Soit $z$ et $w$ deux nombres complexes non nuls. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\overline{\dfrac{z}{w}} = \dfrac{\overline{z}}{\overline{w}}$`, r`$\dfrac{1}{z} = \dfrac{\overline{z}}{\lvert z\rvert^2}$`, r`$\dfrac{z}{\overline{z}}$ est un nombre réel pour tout $z \neq 0$`, r`$\dfrac{1}{\overline{z}} = \overline{\left(\dfrac{1}{z}\right)}$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Forme algébrique d'un quotient, pièges de signe`, prompt: r`Quelle est la forme algébrique du nombre complexe $z = \dfrac{4+3i}{1+2i}$ ?`, type: "qcm", options: [r`$2+i$`, r`$\dfrac{-2+11i}{5}$`, r`$10-5i$`, r`$2-i$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Partie réelle d'un quotient conjugué`, prompt: r`Soit $t$ un nombre réel. On pose $z = \dfrac{t+i}{t-i}$. Exprimer la partie réelle de $z$ en fonction de $t$.`, type: "expression", answer: { type: "expression", expected: "(t^2-1)/(t^2+1)", variable: "t" }, difficulty: 4 },
+    { title: r`Paramètre réel pour un quotient imaginaire pur`, prompt: r`Soit $x$ un nombre réel. On pose $z = \dfrac{x+3i}{2-i}$. Déterminer la valeur de $x$ pour laquelle $z$ est un imaginaire pur.`, type: "numeric", answer: { type: "numeric", value: 1.5 }, difficulty: 4 },
+    { title: r`Propriétés du quotient par le conjugué`, prompt: r`Soit $z$ un nombre complexe non nul. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le nombre $\dfrac{z}{\overline{z}}$ est toujours réel.`, r`Le nombre $\dfrac{z}{\overline{z}}$ est toujours de module $1$.`, r`Le nombre $\dfrac{1}{z}$ est réel si et seulement si $z$ est réel.`, r`Le nombre $z + \overline{z}$ est un imaginaire pur.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
+    { title: r`Module au carré d'un quotient avec une puissance`, prompt: r`Soit $z = \dfrac{(1+i)^2}{3-4i}$. Calculer $z\,\overline{z}$.`, type: "numeric", answer: { type: "numeric", value: 0.16 }, difficulty: 5 },
+    { title: r`Paramètre réel pour un quotient réel`, prompt: r`Pour quelles valeurs du nombre réel $m$ le nombre complexe $Z = \dfrac{m+2i}{1+mi}$ est-il réel ?`, type: "qcm", options: [r`$m=2$ ou $m=-2$`, r`$m=\sqrt{2}$ ou $m=-\sqrt{2}$`, r`$m=0$ uniquement`, r`$m=\sqrt{2}$ uniquement, car $m$ doit être un réel positif`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Condition pour que $z + i\overline{z}$ soit réel`, prompt: r`Soit $z$ un nombre complexe. On pose $Z = z + i\overline{z}$. À quelle condition le nombre $Z$ est-il réel ?`, type: "qcm", options: [r`$z$ est imaginaire pur`, r`$\operatorname{Im}(z) = \operatorname{Re}(z)$`, r`$\operatorname{Im}(z) = -\operatorname{Re}(z)$`, r`$z$ est réel, car $Z$ a la même partie réelle que $z$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Somme de deux quotients conjugués`, prompt: r`Soit $a$ un nombre réel. On pose $z = \dfrac{a}{a+i} + \dfrac{a}{a-i}$. Exprimer $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "2*a^2/(a^2+1)", variable: "a" }, difficulty: 6 },
+  ],
+  "exp-complexes-algebrique-methodes-s2": [
+    { title: r`Module d'un nombre complexe`, prompt: r`Quel est le module du nombre complexe $z = 3 - 4i$ ?`, type: "qcm", options: [r`$\sqrt{7}$`, r`$5$`, r`$25$`, r`$\sqrt{5}$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Produit z par son conjugué`, prompt: r`Calculer $z\,\overline{z}$ pour $z = 3 + 2i$.`, type: "numeric", answer: { type: "numeric", value: 13 }, difficulty: 1 },
+    { title: r`Module d'un imaginaire pur`, prompt: r`Calculer le module de $z = -5i$.`, type: "short", answer: { type: "short", accepted: ["5"] }, difficulty: 1 },
+    { title: r`Module au carré avec un paramètre`, prompt: r`Soit $a$ un nombre réel et $z = a + 3i$. Exprimer $\lvert z\rvert^2$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a^2+9", variable: "a" }, difficulty: 1 },
+    { title: r`Module d'une puissance de 1+i`, prompt: r`Calculer $\lvert (1+i)^4\rvert$.`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 2 },
+    { title: r`Module d'un quotient de complexes`, prompt: r`Quel est le module du nombre complexe $z = \dfrac{3-i}{1+2i}$ ?`, type: "qcm", options: [r`$\sqrt{5}$`, r`$5\sqrt{2}$`, r`$\sqrt{2}$`, r`$\sqrt{10}-\sqrt{5}$`], answer: { type: "qcm", correct: [2] }, difficulty: 2 },
+    { title: r`Propriétés du module et du conjugué`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout $z\in\mathbb{C}$, $z\,\overline{z} = \lvert z\rvert^2$.`, r`Pour tous $z_1,z_2\in\mathbb{C}$, $\lvert z_1+z_2\rvert = \lvert z_1\rvert+\lvert z_2\rvert$.`, r`Pour tout $z\in\mathbb{C}$ et tout $n\in\mathbb{N}$, $\lvert z^n\rvert = \lvert z\rvert^n$.`, r`Pour tout $z\in\mathbb{C}$, $\lvert \operatorname{Re}(z)\rvert \le \lvert z\rvert$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Module au carré d'un produit paramétré`, prompt: r`Soit $a$ un nombre réel et $z = (1+ai)(2-i)$. Exprimer $\lvert z\rvert^2$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "5*a^2+5", variable: "a" }, difficulty: 2 },
+    { title: r`Module au carré d'un quotient`, prompt: r`Calculer $\lvert z\rvert^2$ pour $z = \dfrac{2-i}{1+i}$.`, type: "numeric", answer: { type: "numeric", value: 2.5 }, difficulty: 3 },
+    { title: r`Lecture géométrique d'une égalité de modules`, prompt: r`Dans le plan complexe muni d'un repère orthonormé, l'ensemble des points $M$ d'affixe $z$ tels que $\lvert z-1\rvert = 2$ est :`, type: "qcm", options: [r`le cercle de centre $A(1\,;\,0)$ et de rayon $2$`, r`le cercle de centre $O(0\,;\,0)$ et de rayon $2$`, r`la médiatrice du segment reliant les points d'affixes $0$ et $1$`, r`le cercle de centre $A(1\,;\,0)$ et de rayon $4$, car $2^2 = 4$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Partie imaginaire inconnue d'un module donné`, prompt: r`Déterminer le réel $b > 0$ tel que le nombre complexe $z = 2 + bi$ vérifie $\lvert z\rvert = 3$.`, type: "short", answer: { type: "short", accepted: ["sqrt(5)", "racine de 5", "racine carree de 5"] }, difficulty: 3 },
+    { title: r`Identité du module d'une somme`, prompt: r`Pour tous nombres complexes $z$ et $w$, quelles affirmations sont vraies ?`, type: "multi", options: [r`$\lvert z+w\rvert^2 = \lvert z\rvert^2+\lvert w\rvert^2+2\operatorname{Re}(z\,\overline{w})$`, r`$\lvert z+w\rvert \le \lvert z\rvert+\lvert w\rvert$`, r`$\lvert z+w\rvert^2 = \lvert z\rvert^2+\lvert w\rvert^2$`, r`$\lvert \operatorname{Im}(z)\rvert \le \lvert z\rvert$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Module au carré d'une somme paramétrée`, prompt: r`Soit $a$ un réel, $z = a+i$ et $w = 1+2i$. Exprimer $\lvert z+w\rvert^2$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a^2+2*a+10", variable: "a" }, difficulty: 4 },
+    { title: r`Retrouver un complexe à partir de z zbar`, prompt: r`On cherche le nombre complexe $z$ tel que $z\,\overline{z} = 25$, $\operatorname{Re}(z) = 3$ et $\operatorname{Im}(z) < 0$. Quel est ce nombre ?`, type: "qcm", options: [r`$z = -3-4i$`, r`$z = 3+4i$`, r`$z = 3-4i$`, r`$z = 3-5i$, car $\lvert z\rvert^2 = 3^2+5^2 = 34$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Puissance sixième et module`, prompt: r`Calculer $\lvert (1+i\sqrt{3})^6\rvert$.`, type: "numeric", answer: { type: "numeric", value: 64 }, difficulty: 4 },
+    { title: r`Vrai ou faux sur le module`, prompt: r`Quelles affirmations sont vraies ?`, type: "multi", options: [r`Pour tout $z\in\mathbb{C}$, $\lvert z\rvert^2 = z^2$.`, r`Pour tout $z\in\mathbb{C}$ non nul, $\lvert \overline{z}\rvert = \lvert z\rvert$.`, r`Pour tous $z_1\in\mathbb{C}$ et $z_2\in\mathbb{C}^*$, $\left\lvert \dfrac{z_1}{z_2}\right\rvert = \dfrac{\lvert z_1\rvert}{\lvert z_2\rvert}$.`, r`Si $\lvert z\rvert = \lvert w\rvert$ alors $z = w$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
+    { title: r`Module au carré du carré d'un complexe`, prompt: r`Soit $x$ un réel. On pose $z = (x+i)^2$. Exprimer $\lvert z\rvert^2$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x^4+2*x^2+1", variable: "x" }, difficulty: 5 },
+    { title: r`Somme de deux carrés de modules`, prompt: r`Soit $z$ un nombre complexe tel que $\lvert z\rvert = 1$. Que vaut $\lvert z+1\rvert^2 + \lvert z-1\rvert^2$ ?`, type: "qcm", options: [r`$2$`, r`$4$`, r`$1$`, r`cela dépend de l'argument de $z$`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Deux distances égales à 3`, prompt: r`Soit $z$ un nombre complexe tel que $\lvert z-1\rvert = 3$ et $\lvert z+1\rvert = 3$. Calculer $\lvert z\rvert^2$.`, type: "numeric", answer: { type: "numeric", value: 8 }, difficulty: 6 },
+    { title: r`Équation avec module d'une somme`, prompt: r`Pour tout nombre complexe $z$, l'égalité $\lvert z+3\rvert^2 = \lvert z\rvert^2 + 9$ équivaut à :`, type: "qcm", options: [r`$\operatorname{Re}(z) = 0$`, r`$z = 0$`, r`$\operatorname{Im}(z) = 0$`, r`$\lvert z\rvert = 3$, car alors $\lvert z\rvert^2 = 9$`], answer: { type: "qcm", correct: [0] }, difficulty: 6 },
+  ],
+  "exp-complexes-algebrique-methodes-s3": [
+    { title: r`Partie imaginaire de la solution de $z+2\overline{z}=6+i$`, prompt: r`On pose $z=x+iy$ avec $x$ et $y$ réels. L'équation $z+2\overline{z}=6+i$ admet une unique solution dans $\mathbb{C}$. Quelle est la partie imaginaire $y$ de cette solution ?`, type: "numeric", answer: { type: "numeric", value: -1 }, difficulty: 1 },
+    { title: r`Résoudre $3z-\overline{z}=4+6i$`, prompt: r`Quelle est l'unique solution dans $\mathbb{C}$ de l'équation $3z-\overline{z}=4+6i$ ?`, type: "qcm", options: [r`$z = 2 + 6i$`, r`$z = 1 + \frac{3}{2}i$`, r`$z = 2 + \frac{3}{2}i$`, r`$z = 2 - \frac{3}{2}i$, car le conjugué change le signe de la partie imaginaire de $z$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Nombre de solutions de $2z+2\overline{z}=6$`, prompt: r`L'équation $2z+2\overline{z}=6$ admet-elle aucune solution, une seule solution, ou une infinité de solutions dans $\mathbb{C}$ ? Répondre par « aucune », « une seule » ou « une infinité ».`, type: "short", answer: { type: "short", accepted: ["une infinité", "infinité"] }, difficulty: 1 },
+    { title: r`Partie réelle d'une solution dépendant de $a$`, prompt: r`Soit $a$ un réel. On considère l'équation $2z+\overline{z}=a+3i$. Exprimer la partie réelle de l'unique solution $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "a/3", variable: "a" }, difficulty: 1 },
+    { title: r`Résoudre $(1+i)z+\overline{z}=2-i$`, prompt: r`On pose $z=x+iy$ avec $x$ et $y$ réels. L'équation $(1+i)z+\overline{z}=2-i$ admet une unique solution dans $\mathbb{C}$. Quelle est la partie imaginaire $y$ de cette solution ?`, type: "numeric", answer: { type: "numeric", value: -4 }, difficulty: 2 },
+    { title: r`Résoudre $(2-i)z=\overline{z}+3-4i$`, prompt: r`Quelle est l'unique solution dans $\mathbb{C}$ de l'équation $(2-i)z=\overline{z}+3-4i$ ?`, type: "qcm", options: [r`$z = \frac{13}{4} - \frac{1}{4}i$`, r`$z = \frac{13}{4} + \frac{1}{4}i$, en confondant $\overline{z}$ et $z$`, r`$z = -\frac{13}{4} - \frac{1}{4}i$`, r`$z = \frac{7}{2} - \frac{1}{2}i$, en remplaçant $\overline{z}$ par $x+iy$ dans la partie imaginaire`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Méthode et affirmations sur $z$ et $\overline{z}$`, prompt: r`À propos de la résolution d'équations mêlant $z$ et $\overline{z}$, quelles affirmations sont vraies ?`, type: "multi", options: [r`En posant $z=x+iy$ avec $x$ et $y$ réels, l'équation $3z+2\overline{z}=5+4i$ équivaut au système $5x=5$ et $y=4$.`, r`L'équation $(2+i)z+(2-i)\overline{z}=6$ admet une unique solution dans $\mathbb{C}$.`, r`Pour $\alpha$, $\beta$, $\gamma$ complexes avec $\alpha\neq0$, si $\lvert\alpha\rvert=\lvert\beta\rvert$, l'équation $\alpha z+\beta\overline{z}=\gamma$ admet soit aucune solution, soit une infinité de solutions.`, r`On peut poser $z=x+iy$ et $\overline{z}=x'+iy'$ avec $x$, $y$, $x'$, $y'$ quatre réels indépendants, puis résoudre le système obtenu.`], answer: { type: "multi", correct: [0, 2] }, difficulty: 2 },
+    { title: r`Résoudre $(1+2i)z+(1-i)\overline{z}=8+i$`, prompt: r`On pose $z=x+iy$ avec $x$ et $y$ réels. L'équation $(1+2i)z+(1-i)\overline{z}=8+i$ admet une unique solution dans $\mathbb{C}$. Quelle est la partie imaginaire $y$ de cette solution ?`, type: "numeric", answer: { type: "numeric", value: -2 }, difficulty: 2 },
+    { title: r`Partie réelle de la solution de $(1+i)z-\overline{z}=a$`, prompt: r`Soit $a$ un réel. On considère l'équation $(1+i)z-\overline{z}=a$. Exprimer la partie réelle de l'unique solution $z$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "2*a", variable: "a" }, difficulty: 3 },
+    { title: r`Condition d'unicité avec un paramètre réel`, prompt: r`Soit $a$ un réel. L'équation $(a+i)z+(1-2i)\overline{z}=3$ admet une unique solution dans $\mathbb{C}$ si et seulement si :`, type: "qcm", options: [r`$a \neq 2$`, r`toutes les valeurs de $a$, car $a+i$ ne s'annule jamais`, r`$-2 < a < 2$`, r`$a \neq 2$ et $a \neq -2$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
+    { title: r`Solutions de $(2+i)z+(2-i)\overline{z}=4$`, prompt: r`On considère l'équation $(2+i)z+(2-i)\overline{z}=4$ d'inconnue $z\in\mathbb{C}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'équation admet une infinité de solutions dans $\mathbb{C}$.`, r`Le nombre $z=1$ est solution.`, r`Le nombre $z=-i$ est solution.`, r`Les solutions sont les nombres $z=x+i(2x-2)$ où $x$ décrit $\mathbb{R}$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Valeur de $a$ sans solution`, prompt: r`Soit $a$ un réel strictement positif. On considère l'équation $(1+ai)z+(2-i)\overline{z}=1$. Pour quelle valeur de $a$ cette équation n'admet-elle aucune solution dans $\mathbb{C}$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 3 },
+    { title: r`Infinité de solutions avec un paramètre $m$`, prompt: r`Soit $m$ un réel. Pour quelle valeur de $m$ l'équation $(m+2i)z+(2-i)\overline{z}=6+2i$ admet-elle une infinité de solutions dans $\mathbb{C}$ ?`, type: "qcm", options: [r`$m = -1$`, r`$m = 1$`, r`$m = 2$`, r`aucune valeur de $m$, car les modules ne peuvent jamais être égaux`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Partie imaginaire de $z_a$ pour $(2+ia)z+\overline{z}=3$`, prompt: r`Soit $a$ un réel. On note $z_a$ l'unique solution dans $\mathbb{C}$ de l'équation $(2+ia)z+\overline{z}=3$. Exprimer la partie imaginaire de $z_a$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "-3*a/(3+a^2)", variable: "a" }, difficulty: 4 },
+    { title: r`Équation $(2+i)z+(1-2i)\overline{z}=5$`, prompt: r`On considère l'équation $(E) : (2+i)z+(1-2i)\overline{z}=5$ d'inconnue $z\in\mathbb{C}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`L'équation $(E)$ admet une unique solution dans $\mathbb{C}$.`, r`L'équation $(E)$ n'admet aucune solution dans $\mathbb{C}$.`, r`En posant $z=x+iy$ avec $x$ et $y$ réels, le membre de gauche de $(E)$ vaut $(x-y)(3-i)$.`, r`Le nombre $z=1$ est solution de $(E)$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
+    { title: r`Valeur de $a$ pour une infinité de solutions`, prompt: r`Soit $a$ un réel. L'équation $(a+i)z+(3+i)\overline{z}=6+2i$ admet une infinité de solutions dans $\mathbb{C}$ pour une unique valeur de $a$. Quelle est cette valeur ?`, type: "short", answer: { type: "short", accepted: ["3"] }, difficulty: 4 },
+    { title: r`Solution réelle d'une équation paramétrique`, prompt: r`Soit $a$ un réel distinct de $2$ et de $-2$. On note $z_a$ l'unique solution dans $\mathbb{C}$ de l'équation $(1+ia)z+(2-i)\overline{z}=12$. Il existe un unique réel $a$ tel que $z_a$ soit un nombre réel. Quelle est alors la valeur de $z_a$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 5 },
+    { title: r`Nombre de valeurs de $m$ sans solution`, prompt: r`Soit $m$ un réel. On considère l'équation $(m+i)z+(2-i)\overline{z}=1$. Pour exactement combien de valeurs de $m$ cette équation n'admet-elle aucune solution dans $\mathbb{C}$ ?`, type: "qcm", options: [r`exactement une valeur`, r`aucune valeur`, r`exactement deux valeurs`, r`une infinité de valeurs, car $m$ peut varier dans tout $\mathbb{R}$`], answer: { type: "qcm", correct: [0] }, difficulty: 5 },
+    { title: r`Partie réelle de $z_m$ pour $(2+i)z+(m-i)\overline{z}=4+2i$`, prompt: r`Soit $m$ un réel distinct de $2$ et de $-2$. On note $z_m$ l'unique solution dans $\mathbb{C}$ de l'équation $(2+i)z+(m-i)\overline{z}=4+2i$. Exprimer la partie réelle de $z_m$ en fonction de $m$.`, type: "expression", answer: { type: "expression", expected: "4*(3-m)/(4-m^2)", variable: "m" }, difficulty: 6 },
+    { title: r`Résolution discutée selon le paramètre $m$`, prompt: r`Soit $m$ un réel. Quelles sont les solutions dans $\mathbb{C}$ de l'équation $(m-1)z+(m+1)\overline{z}=2m+2i$ ?`, type: "qcm", options: [r`Pour tout réel $m$, l'unique solution est $z = 1 - i$.`, r`Si $m \neq 0$, l'unique solution est $z = 1 - i$ ; si $m = 0$, les solutions sont $z = x - i$ avec $x \in \mathbb{R}$.`, r`Si $m \neq 0$, l'unique solution est $z = 1 + i$ ; si $m = 0$, il n'y a aucune solution.`, r`Pour tout réel $m$, l'équation admet une infinité de solutions de la forme $z = mx - i$ avec $x \in \mathbb{R}$, car le coefficient de $z$ peut s'annuler.`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+  ],
   "exp-complexes-algebrique-p10-s0": [
     { title: r`Loi de multiplication dans $\mathbb R^2$`, prompt: r`Dans la construction de $\mathbb C$ à partir de $\mathbb R^2$, le produit $(a,b)\times(c,d)$ est :`, type: "qcm", options: [r`$(ac-bd\,;\,ad+bc)$`, r`$(ac+bd\,;\,ad-bc)$`, r`$(ac-bd\,;\,ac+bd)$`, r`$(a+c\,;\,b+d)$`], answer: { type: "qcm", correct: [0] }, difficulty: 1 },
     { title: r`Deuxième coordonnée d'un produit`, prompt: r`On pose $(a,b)=(2,3)$ et $(c,d)=(1,-1)$. Calculer la deuxième coordonnée du produit $(a,b)\times(c,d)$.`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
@@ -6811,6 +6899,850 @@ C : pour $z=2+3i$, $\overline{z}=2-3i$, donc $z-\overline{z}=6i$. C est vraie. D
 Les affirmations vraies sont A, C et D.
 
 > **Conclusion.** Les bonnes réponses sont la proposition A : « Pour tous complexes $z$ et $w$, $|z+w|\le |z|+|w|$. », la proposition C : « Pour $z=2+3i$, $z-\overline{z}=6i$. » et la proposition D : « Pour tout $z\in\mathbb C$, $|z|^2=z\overline{z}$. ».`,
+  ],
+  "exp-complexes-algebrique-methodes-s0": [
+    r`**Étape 1 — Identifier la forme algébrique.**
+Le nombre $z = 4 - 7i$ est écrit sous la forme $a + ib$ avec $a = 4$ et $b = -7$. On a donc $\operatorname{Re}(z) = 4$ et $\operatorname{Im}(z) = -7$.
+
+**Étape 2 — Écarter les distracteurs.**
+La proposition A donne $7$ au lieu de $-7$ : elle oublie le signe moins. La proposition C est fausse car la partie imaginaire est un nombre réel, ici $-7$, et non $-7i$ : le facteur $i$ ne fait pas partie de $\operatorname{Im}(z)$. La proposition D échange les rôles de la partie réelle et de la partie imaginaire.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $\operatorname{Re}(z) = 4$ et $\operatorname{Im}(z) = -7$ ».`,
+    r`**Étape 1 — Division euclidienne de l'exposant par $4$.**
+Les puissances de $i$ sont périodiques de période $4$ : $i^0 = 1$, $i^1 = i$, $i^2 = -1$ et $i^3 = -i$. On effectue la division euclidienne de $2026$ par $4$ :
+$$2026 = 4 \times 506 + 2.$$
+
+**Étape 2 — Réduire la puissance.**
+On factorise par $i^4 = 1$ :
+$$i^{2026} = i^{4 \times 506 + 2} = (i^4)^{506}\,i^2 = 1^{506} \times (-1) = -1.$$
+
+**Étape 3 — Vérifier.**
+Comme $2026$ est pair sans être divisible par $4$, $i^{2026}$ est bien égal à $i^2 = -1$.
+
+> **Conclusion.** On obtient $i^{2026} = \boxed{-1}$.`,
+    r`**Étape 1 — Regrouper les parties réelles et imaginaires.**
+La somme de deux nombres complexes s'obtient en additionnant séparément leurs parties réelles et leurs parties imaginaires :
+$$z = (5 + 2) + (-3 + 1)i.$$
+
+**Étape 2 — Calculer.**
+On trouve $5 + 2 = 7$ et $-3 + 1 = -2$, donc
+$$z = 7 - 2i.$$
+
+**Étape 3 — Vérifier.**
+En ajoutant $2i$ à $z = 7 - 2i$, on retrouve $7$, c'est-à-dire $5 + 2$. La partie réelle est $7$ et la partie imaginaire est $-2$.
+
+> **Conclusion.** La forme algébrique est « 7 - 2i ».`,
+    r`**Étape 1 — Développer le produit.**
+On développe en utilisant la distributivité :
+$$z = a \times 1 + a \times (-3i) + 2i \times 1 + 2i \times (-3i) = a - 3ai + 2i - 6i^2.$$
+
+**Étape 2 — Utiliser $i^2 = -1$ et regrouper.**
+Comme $-6i^2 = -6 \times (-1) = 6$, on obtient
+$$z = (a + 6) + (2 - 3a)i.$$
+
+**Étape 3 — Lire la partie réelle.**
+La partie réelle est le terme sans $i$ : $\operatorname{Re}(z) = a + 6$. Vérification pour $a = 1$ : $(1 + 2i)(1 - 3i) = 1 - 3i + 2i + 6 = 7 - i$, et $a + 6 = 7$.
+
+> **Conclusion.** On obtient $\operatorname{Re}(z) = \boxed{a+6}$, soit [code]a+6[/code].`,
+    r`**Étape 1 — Développer le produit.**
+On développe terme à terme :
+$$z = 2 \times 1 + 2 \times (-4i) + 3i \times 1 + 3i \times (-4i) = 2 - 8i + 3i - 12i^2.$$
+
+**Étape 2 — Remplacer $i^2$ par $-1$ et regrouper.**
+Puisque $-12i^2 = -12 \times (-1) = 12$, on obtient
+$$z = (2 + 12) + (-8 + 3)i = 14 - 5i.$$
+
+**Étape 3 — Lire la partie réelle.**
+La forme algébrique est $z = 14 - 5i$, donc $\operatorname{Re}(z) = 14$ et $\operatorname{Im}(z) = -5$. La partie réelle vaut bien $14$.
+
+> **Conclusion.** La partie réelle est $\boxed{14}$.`,
+    r`**Étape 1 — Multiplier par le conjugué du dénominateur.**
+Le conjugué de $1 - 2i$ est $1 + 2i$, et $(1 - 2i)(1 + 2i) = 1^2 + 2^2 = 5$. Ainsi
+$$z = \frac{(3 + 2i)(1 + 2i)}{5}.$$
+
+**Étape 2 — Développer le numérateur.**
+$$(3 + 2i)(1 + 2i) = 3 + 6i + 2i + 4i^2 = 3 + 8i - 4 = -1 + 8i.$$
+
+**Étape 3 — Conclure et écarter les distracteurs.**
+Donc $z = \frac{-1 + 8i}{5} = -\frac{1}{5} + \frac{8}{5}i$, proposition C. La proposition A a le mauvais signe pour la partie imaginaire, la proposition B correspond à l'erreur $4i^2 = +4$ et la proposition D utilise un dénominateur faux.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $-\frac{1}{5} + \frac{8}{5}i$ ».`,
+    r`**Étape 1 — Étudier les propositions A et B.**
+$2024 = 4 \times 506$, donc $i^{2024} = (i^4)^{506} = 1$, qui est réel : A est vraie. Ensuite $i^{2025} = i^{4 \times 506 + 1} = i$ et $i^{2027} = i^{4 \times 506 + 3} = -i$, donc $i^{2025} + i^{2027} = i - i = 0$, réel : B est vraie.
+
+**Étape 2 — Étudier les propositions C et D.**
+$(1 - i)^2 = 1 - 2i + i^2 = -2i$ n'est pas réel : C est fausse. Enfin $(1 + i)^2 = 2i$, donc $(1 + i)^4 = (2i)^2 = -4$, qui est réel : D est vraie.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $i^{2024}$ », la proposition B : « $i^{2025} + i^{2027}$ » et la proposition D : « $(1 + i)^4$ » ; la proposition C est fausse.`,
+    r`**Étape 1 — Calculer le carré.**
+On développe $(1 - i)^2 = 1 - 2i + i^2 = 1 - 2i - 1 = -2i$.
+
+**Étape 2 — Élever au cube.**
+Comme $6 = 2 \times 3$, on a
+$$(1 - i)^6 = \left((1 - i)^2\right)^3 = (-2i)^3 = (-2)^3 \times i^3 = -8 \times (-i) = 8i.$$
+
+**Étape 3 — Contrôler et écarter les distracteurs.**
+On obtient $z = 0 + 8i$, imaginaire pur de partie imaginaire $8$, proposition D. La proposition A est l'opposée (erreur de signe sur $i^3$), la proposition B confond $i^3$ avec $1$ et la proposition C oublie le facteur $i$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $8i$ ».`,
+    r`**Étape 1 — Déterminer les restes modulo $4$.**
+On divise chaque exposant par $4$ : $2021 = 4 \times 505 + 1$, $2022 = 4 \times 505 + 2$, $2023 = 4 \times 505 + 3$, $2024 = 4 \times 506$ et $2025 = 4 \times 506 + 1$.
+
+**Étape 2 — Réduire chaque puissance.**
+On obtient successivement $i^{2021} = i$, $i^{2022} = -1$, $i^{2023} = -i$, $i^{2024} = 1$ et $i^{2025} = i$.
+
+**Étape 3 — Additionner.**
+Les quatre premiers termes se compensent : $i - 1 - i + 1 = 0$. Ainsi
+$$z = 0 + i = i.$$
+Sa partie réelle est $0$ et sa partie imaginaire vaut $1$.
+
+> **Conclusion.** La partie imaginaire de $z$ est $\boxed{1}$.`,
+    r`**Étape 1 — Développer le cube.**
+On utilise $(x + y)^3 = x^3 + 3x^2y + 3xy^2 + y^3$ avec $x = a$ et $y = i$ :
+$$z = a^3 + 3a^2i + 3a\,i^2 + i^3.$$
+
+**Étape 2 — Remplacer les puissances de $i$.**
+Comme $i^2 = -1$ et $i^3 = -i$, on obtient
+$$z = a^3 - 3a + (3a^2 - 1)i.$$
+
+**Étape 3 — Lire la partie imaginaire et vérifier.**
+La partie imaginaire est $\operatorname{Im}(z) = 3a^2 - 1$. Pour $a = 2$, $(2 + i)^3 = 2 + 11i$ : on retrouve bien $3 \times 2^2 - 1 = 11$.
+
+> **Conclusion.** On obtient $\operatorname{Im}(z) = \boxed{3a^2-1}$, soit [code]3*a^2-1[/code].`,
+    r`**Étape 1 — Calculer le carré au numérateur.**
+$$(3 - i)^2 = 9 - 6i + i^2 = 9 - 6i - 1 = 8 - 6i.$$
+
+**Étape 2 — Diviser par $1 + i$.**
+On multiplie numérateur et dénominateur par le conjugué $1 - i$, et $(1 + i)(1 - i) = 1^2 + 1^2 = 2$ :
+$$z = \frac{(8 - 6i)(1 - i)}{2} = \frac{8 - 8i - 6i + 6i^2}{2} = \frac{2 - 14i}{2} = 1 - 7i.$$
+
+**Étape 3 — Écarter les distracteurs.**
+On obtient $z = 1 - 7i$, proposition A. La proposition B a le signe opposé pour la partie imaginaire ; C échange partie réelle et partie imaginaire ; D provient de l'erreur $i^2 = +1$ dans le carré, qui donnerait $(3 - i)^2 = 10 - 6i$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $1 - 7i$ ».`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Pour tout entier naturel $n$, $i^{4n+2} = (i^4)^n\,i^2 = 1^n \times (-1) = -1$ : A est vraie. Pour B, on multiplie numérateur et dénominateur par $-i$ : $\frac{1}{i} = \frac{-i}{i \times (-i)} = \frac{-i}{1} = -i$, qui est différent de $i$ : B est fausse.
+
+**Étape 2 — Vérifier les propositions C et D.**
+On développe : $(1 + 2i)^2 = 1 + 4i + 4i^2 = 1 + 4i - 4 = -3 + 4i$ : C est vraie. Ensuite $(2 + i)(2 - i) = 2^2 + 1^2 = 5$, différent de $3$ : D est fausse.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $i^{4n+2} = -1$ pour tout entier naturel $n$ » et la proposition C : « $(1 + 2i)^2 = -3 + 4i$ » ; les propositions B et D sont fausses.`,
+    r`**Étape 1 — Calculer $(1 + i)^5$ et $(1 - i)^5$.**
+On sait que $(1 + i)^2 = 2i$, donc $(1 + i)^4 = (2i)^2 = -4$ et $(1 + i)^5 = -4(1 + i) = -4 - 4i$. De même, $(1 - i)^2 = -2i$, donc $(1 - i)^4 = (-2i)^2 = -4$ et $(1 - i)^5 = -4(1 - i) = -4 + 4i$.
+
+**Étape 2 — Former la différence.**
+$$(1 + i)^5 - (1 - i)^5 = (-4 - 4i) - (-4 + 4i) = -8i.$$
+
+**Étape 3 — Diviser par $2i$.**
+$$z = \frac{-8i}{2i} = -4.$$
+Le résultat est bien un nombre réel.
+
+> **Conclusion.** On obtient $z = \boxed{-4}$.`,
+    r`**Étape 1 — Multiplier par le conjugué du dénominateur.**
+Le conjugué de $1 - i$ est $1 + i$ et $(1 - i)(1 + i) = 1^2 + 1^2 = 2$, donc
+$$z = \frac{(a + 2i)(1 + i)}{2}.$$
+
+**Étape 2 — Développer le numérateur.**
+$$(a + 2i)(1 + i) = a + ai + 2i + 2i^2 = a + (a + 2)i - 2 = (a - 2) + (a + 2)i.$$
+Ainsi
+$$z = \frac{a - 2}{2} + \frac{a + 2}{2}i.$$
+
+**Étape 3 — Lire la partie réelle et vérifier.**
+La partie réelle est $\operatorname{Re}(z) = \frac{a - 2}{2}$. Pour $a = 2$, on trouve $z = \frac{2 + 2i}{1 - i} = 2i$, dont la partie réelle est $0$, ce qui correspond à $\frac{2 - 2}{2} = 0$.
+
+> **Conclusion.** On obtient $\operatorname{Re}(z) = \boxed{\frac{a-2}{2}}$, soit [code](a-2)/2[/code].`,
+    r`**Étape 1 — Calculer le carré.**
+$$(\sqrt{3} + i)^2 = (\sqrt{3})^2 + 2\sqrt{3}\,i + i^2 = 3 + 2i\sqrt{3} - 1 = 2 + 2i\sqrt{3}.$$
+
+**Étape 2 — Élever le résultat au carré.**
+$$(2 + 2i\sqrt{3})^2 = 4 + 8i\sqrt{3} + 4i^2 \times 3 = 4 + 8i\sqrt{3} - 12 = -8 + 8i\sqrt{3}.$$
+
+**Étape 3 — Écarter les distracteurs.**
+La forme algébrique est $-8 + 8i\sqrt{3}$, proposition B. La proposition A a le signe contraire sur la partie imaginaire, la proposition C est son opposée et la proposition D provient de l'erreur $(\sqrt{3} + i)^2 = 3 + 1 = 4$, qui oublie le double produit et $i^2$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $-8 + 8i\sqrt{3}$ ».`,
+    r`**Étape 1 — Faire apparaître le quotient $\frac{1 + i}{1 - i}$.**
+On écrit $2024 = 2022 + 2$, donc
+$$A = (1 + i)^2 \times \left(\frac{1 + i}{1 - i}\right)^{2022}.$$
+
+**Étape 2 — Simplifier le quotient.**
+On multiplie par le conjugué : $\frac{1 + i}{1 - i} = \frac{(1 + i)^2}{2} = \frac{2i}{2} = i$. De plus $(1 + i)^2 = 2i$, donc
+$$A = 2i \times i^{2022}.$$
+
+**Étape 3 — Utiliser la période de $i$.**
+Comme $2022 = 4 \times 505 + 2$, on a $i^{2022} = i^2 = -1$. Ainsi
+$$A = 2i \times (-1) = -2i.$$
+
+> **Conclusion.** La réponse est « -2i ».`,
+    r`**Étape 1 — Calculer $(2 + 2i)^4$.**
+On factorise $2 + 2i = 2(1 + i)$, donc
+$$(2 + 2i)^4 = 2^4(1 + i)^4 = 16 \times ((1 + i)^2)^2 = 16 \times (2i)^2 = 16 \times (-4) = -64.$$
+
+**Étape 2 — Calculer $(1 - i)^2$.**
+$$(1 - i)^2 = 1 - 2i + i^2 = -2i.$$
+
+**Étape 3 — Diviser et lire la partie imaginaire.**
+$$z = \frac{-64}{-2i} = \frac{32}{i} = 32 \times (-i) = -32i.$$
+Ainsi $\operatorname{Re}(z) = 0$ et $\operatorname{Im}(z) = -32$.
+
+> **Conclusion.** La partie imaginaire de $z$ est $\boxed{-32}$.`,
+    r`**Étape 1 — Utiliser la formule du binôme.**
+$$(a + i)^4 = a^4 + 4a^3i + 6a^2i^2 + 4a\,i^3 + i^4.$$
+
+**Étape 2 — Remplacer les puissances de $i$.**
+On a $i^2 = -1$, $i^3 = -i$ et $i^4 = 1$, donc
+$$(a + i)^4 = a^4 - 6a^2 + 1 + (4a^3 - 4a)i.$$
+
+**Étape 3 — Lire la partie réelle et vérifier.**
+La partie réelle est $\operatorname{Re}(z) = a^4 - 6a^2 + 1$. Pour $a = 2$, $(2 + i)^2 = 3 + 4i$ puis $(2 + i)^4 = (3 + 4i)^2 = -7 + 24i$, et $2^4 - 6 \times 2^2 + 1 = 16 - 24 + 1 = -7$ : le résultat est cohérent.
+
+> **Conclusion.** On obtient $\operatorname{Re}(z) = \boxed{a^4-6a^2+1}$, soit [code]a^4-6*a^2+1[/code].`,
+    r`**Étape 1 — Écrire $1 + i$ à l'aide de son carré.**
+On a $(1 + i)^2 = 1 + 2i + i^2 = 2i$. Comme $2026 = 2 \times 1013$,
+$$(1 + i)^{2026} = \left((1 + i)^2\right)^{1013} = (2i)^{1013} = 2^{1013}\,i^{1013}.$$
+
+**Étape 2 — Déterminer $i^{1013}$.**
+On divise $1013$ par $4$ : $1013 = 4 \times 253 + 1$, donc $i^{1013} = i^1 = i$.
+
+**Étape 3 — Conclure et écarter les distracteurs.**
+Ainsi $z = 2^{1013}i$, proposition C. La proposition A oublie le facteur $i$, la proposition D est son opposée et la proposition B correspond à $i^{1013} = -1$, ce qui supposerait un reste $2$ modulo $4$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $2^{1013}i$ ».`,
+    r`**Étape 1 — Calculer $z$.**
+On a $(2 + 2i)^2 = 4 + 8i + 4i^2 = 8i$, donc
+$$z = 8i(2 + 2i) = 16i + 16i^2 = -16 + 16i.$$
+La proposition A est vraie.
+
+**Étape 2 — Calculer $z^2$.**
+$$z^2 = (-16 + 16i)^2 = 256 - 512i + 256i^2 = 256 - 512i - 256 = -512i.$$
+La proposition B est vraie et la proposition C est fausse.
+
+**Étape 3 — Calculer $\frac{z}{1 + i}$.**
+$$\frac{-16 + 16i}{1 + i} = \frac{(-16 + 16i)(1 - i)}{2} = \frac{-16 + 16i + 16i - 16i^2}{2} = \frac{32i}{2} = 16i.$$
+La proposition D est donc fausse, car ce quotient vaut $16i$ et non $16$.
+
+> **Conclusion.** Les bonnes réponses sont la proposition A : « $z = -16 + 16i$ » et la proposition B : « $z^2 = -512i$ » ; les propositions C et D sont fausses.`,
+  ],
+  "exp-complexes-algebrique-methodes-s1": [
+    r`**Étape 1 — Appliquer la définition du conjugué.**
+Pour $z = a + ib$ avec $a$ et $b$ réels, le conjugué est $\overline{z} = a - ib$. Ici $a = 5$ et $b = -2$.
+**Étape 2 — Calculer et écarter les distracteurs.**
+On obtient $\overline{z} = 5 - (-2)i = 5 + 2i$, ce qui correspond à la proposition B. La proposition A change le signe de la partie réelle, la proposition C change les deux signes et la proposition D échange les parties réelle et imaginaire.
+**Étape 3 — Vérifier.**
+La somme $z + \overline{z} = (5 - 2i) + (5 + 2i) = 10 = 2 \times 5$ est bien réelle et vaut $2\operatorname{Re}(z)$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $5+2i$ ».`,
+    r`**Étape 1 — Écrire le conjugué.**
+Le conjugué de $z = 4 + 3i$ est $\overline{z} = 4 - 3i$.
+**Étape 2 — Développer le produit.**
+$$z\,\overline{z} = (4 + 3i)(4 - 3i) = 4^2 - (3i)^2 = 16 - 9i^2 = 16 + 9 = 25.$$
+On peut aussi utiliser la formule du cours $z\,\overline{z} = a^2 + b^2$ avec $a = 4$ et $b = 3$.
+**Étape 3 — Contrôler.**
+Le résultat est un réel strictement positif, égal au carré du module de $z$ : $\lvert z\rvert^2 = 4^2 + 3^2 = 25$.
+
+> **Conclusion.** On obtient $z\,\overline{z} = \boxed{25}$.`,
+    r`**Étape 1 — Multiplier par le conjugué du dénominateur.**
+Le dénominateur est $i = 0 + 1 \times i$ ; son conjugué est $\overline{i} = -i$ et son module au carré vaut $\lvert i\rvert^2 = 0^2 + 1^2 = 1$.
+**Étape 2 — Rendre le dénominateur réel.**
+$$\frac{1}{i} = \frac{1 \times (-i)}{i \times (-i)} = \frac{-i}{-i^2} = \frac{-i}{1} = -i.$$
+**Étape 3 — Vérifier.**
+On a $i \times (-i) = -i^2 = 1$, donc $-i$ est bien l'inverse de $i$. Sa partie réelle est $0$ et sa partie imaginaire est $-1$.
+
+> **Conclusion.** La forme algébrique de $\dfrac{1}{i}$ est « -i ».`,
+    r`**Étape 1 — Identifier le conjugué.**
+Comme $a$ est réel, le conjugué de $z = a + 3i$ est $\overline{z} = a - 3i$.
+**Étape 2 — Développer le produit.**
+$$z\,\overline{z} = (a + 3i)(a - 3i) = a^2 - (3i)^2 = a^2 + 9.$$
+Plus directement, $z\,\overline{z} = \operatorname{Re}(z)^2 + \operatorname{Im}(z)^2 = a^2 + 3^2$.
+**Étape 3 — Contrôler sur un exemple.**
+Pour $a = 2$, $z = 2 + 3i$ et $z\,\overline{z} = 4 + 9 = 13$, ce qui correspond à $a^2 + 9 = 2^2 + 9 = 13$.
+
+> **Conclusion.** On obtient $z\,\overline{z} = \boxed{a^2+9}$, soit [code]a^2+9[/code].`,
+    r`**Étape 1 — Multiplier par le conjugué du dénominateur.**
+Le dénominateur $1 - i$ a pour conjugué $1 + i$ et pour module au carré $\lvert 1-i\rvert^2 = 1^2 + (-1)^2 = 2$. Donc
+$$z = \frac{(3+2i)(1+i)}{2}.$$
+**Étape 2 — Développer le numérateur.**
+$(3+2i)(1+i) = 3 + 3i + 2i + 2i^2 = 3 + 5i - 2 = 1 + 5i$.
+**Étape 3 — Séparer parties réelle et imaginaire.**
+$z = \dfrac{1+5i}{2} = \dfrac{1}{2} + \dfrac{5}{2}i$, proposition C. La proposition A correspond à une multiplication par $1-i$ ; B et D ont un signe ou un calcul de $i^2$ erroné.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\dfrac{1}{2}+\dfrac{5}{2}i$ ».`,
+    r`**Étape 1 — Rendre le dénominateur réel.**
+Le conjugué de $1 - 2i$ est $1 + 2i$ et $\lvert 1-2i\rvert^2 = 1^2 + (-2)^2 = 5$. Ainsi
+$$z = \frac{(2+3i)(1+2i)}{5}.$$
+**Étape 2 — Développer le numérateur.**
+$(2+3i)(1+2i) = 2 + 4i + 3i + 6i^2 = 2 + 7i - 6 = -4 + 7i$.
+**Étape 3 — Lire la partie réelle.**
+$z = -\dfrac{4}{5} + \dfrac{7}{5}i$, donc $\operatorname{Re}(z) = -\dfrac{4}{5} = -0{,}8$. On vérifie que $(1-2i)(-4+7i) = -4 + 7i + 8i - 14i^2 = 10 + 15i = 5(2+3i)$.
+
+> **Conclusion.** La partie réelle de $z$ est $\boxed{-0{,}8}$.`,
+    r`**Étape 1 — Écrire $z$ avec ses parties réelle et imaginaire.**
+Posons $z = a + ib$ avec $a = \operatorname{Re}(z)$ et $b = \operatorname{Im}(z)$ réels. Alors $\overline{z} = a - ib$.
+**Étape 2 — Calculer somme et différence.**
+$z + \overline{z} = (a+ib)+(a-ib) = 2a = 2\operatorname{Re}(z)$ : A est vraie. $z - \overline{z} = (a+ib)-(a-ib) = 2ib = 2i\operatorname{Im}(z)$ : B est vraie et C est fausse.
+**Étape 3 — Vérifier le produit.**
+$z\,\overline{z} = (a+ib)(a-ib) = a^2 + b^2 = \lvert z\rvert^2$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie (« $z + \overline{z} = 2\operatorname{Re}(z)$ »), la proposition B est vraie (« $z - \overline{z} = 2i\operatorname{Im}(z)$ ») et la proposition D est vraie (« $z\,\overline{z} = \lvert z\rvert^2$ ») ; la proposition C est fausse.`,
+    r`**Étape 1 — Développer le produit.**
+$$zw = (1+ix)(x+i) = x + i + ix^2 + i^2 x.$$
+Comme $i^2 = -1$, le terme $i^2 x$ vaut $-x$.
+**Étape 2 — Regrouper parties réelle et imaginaire.**
+$$zw = (x - x) + i(1 + x^2) = 0 + i(x^2+1).$$
+La partie réelle est nulle et la partie imaginaire vaut $x^2+1$.
+**Étape 3 — Contrôler.**
+Pour $x = 1$, $z = 1+i$, $w = 1+i$ et $zw = 2i$, de partie imaginaire $2 = 1^2+1$. Pour $x = 0$, $z = 1$, $w = i$ et $zw = i$, de partie imaginaire $1 = 0^2+1$.
+
+> **Conclusion.** La partie imaginaire de $zw$ est $\boxed{x^2+1}$, soit [code]x^2+1[/code].`,
+    r`**Étape 1 — Rendre le dénominateur réel.**
+Le conjugué de $1-i$ est $1+i$ et $\lvert 1-i\rvert^2 = 1^2 + (-1)^2 = 2$. Donc
+$$z = \frac{(1+i)(1+i)}{2} = \frac{(1+i)^2}{2}.$$
+**Étape 2 — Développer et simplifier.**
+$(1+i)^2 = 1 + 2i + i^2 = 2i$, donc $z = \dfrac{2i}{2} = i$.
+**Étape 3 — Conclure sur la nature de $z$.**
+On a $\operatorname{Re}(z) = 0$ et $\operatorname{Im}(z) = 1 \neq 0$. De plus $\overline{z} = -i = -z$ : le nombre $z$ est donc imaginaire pur.
+
+> **Conclusion.** Le nombre $z$ est « imaginaire pur ».`,
+    r`**Étape 1 — Rappeler la méthode correcte.**
+Pour rendre réel le dénominateur $1-i$, on multiplie numérateur et dénominateur par son conjugué $1+i$, car $(1-i)(1+i) = 1^2 + 1^2 = 2$.
+**Étape 2 — Analyser le calcul de l'élève.**
+L'élève a multiplié par $1-i$, c'est-à-dire par le dénominateur lui-même. Le dénominateur obtenu vaut $(1-i)^2 = 1 - 2i + i^2 = -2i$, qui n'est pas réel : la méthode échoue.
+**Étape 3 — Écarter les autres propositions.**
+Il n'a pas utilisé le conjugué du numérateur $2-3i$, il a bien multiplié le numérateur, et $-1+i$ n'est pas le conjugué de $1-i$. Seule la proposition A décrit l'erreur.
+
+> **Conclusion.** La bonne réponse est la proposition A : « Il a multiplié par $1-i$ au lieu de son conjugué $1+i$. »`,
+    r`**Étape 1 — Rendre réel le dénominateur de $z$.**
+Le conjugué de $2-i$ est $2+i$ et $\lvert 2-i\rvert^2 = 2^2 + (-1)^2 = 5$. Ainsi
+$$z = \frac{(3+4i)(2+i)}{5} = \frac{6 + 3i + 8i + 4i^2}{5} = \frac{2 + 11i}{5}.$$
+**Étape 2 — Utiliser la formule $z + \overline{z} = 2\operatorname{Re}(z)$.**
+La partie réelle de $z$ est $\dfrac{2}{5}$, donc $z + \overline{z} = 2 \times \dfrac{2}{5} = \dfrac{4}{5} = 0{,}8$.
+**Étape 3 — Contrôler par le calcul direct.**
+$\overline{z} = \dfrac{2-11i}{5}$, donc $z + \overline{z} = \dfrac{2+11i+2-11i}{5} = \dfrac{4}{5}$. Le résultat est bien réel.
+
+> **Conclusion.** On obtient $z + \overline{z} = \boxed{0{,}8}$.`,
+    r`**Étape 1 — Vérifier A et D.**
+Le conjugué d'un quotient est le quotient des conjugués : $\overline{\dfrac{z}{w}} = \dfrac{\overline{z}}{\overline{w}}$, donc A est vraie. En prenant $z = 1$, on obtient $\overline{\dfrac{1}{w}} = \dfrac{1}{\overline{w}}$ : D est vraie.
+**Étape 2 — Vérifier B.**
+Pour $z \neq 0$, $z\,\overline{z} = \lvert z\rvert^2 \neq 0$, donc $\dfrac{1}{z} = \dfrac{\overline{z}}{\lvert z\rvert^2}$ : B est vraie.
+**Étape 3 — Réfuter C.**
+Pour $z = 1+i$, $\dfrac{z}{\overline{z}} = \dfrac{1+i}{1-i} = i$, qui n'est pas réel : C est fausse.
+
+> **Conclusion.** La proposition A est vraie (« $\overline{\dfrac{z}{w}} = \dfrac{\overline{z}}{\overline{w}}$ »), la proposition B est vraie (« $\dfrac{1}{z} = \dfrac{\overline{z}}{\lvert z\rvert^2}$ ») et la proposition D est vraie (« $\dfrac{1}{\overline{z}} = \overline{\left(\dfrac{1}{z}\right)}$ ») ; la proposition C est fausse.`,
+    r`**Étape 1 — Multiplier par le conjugué du dénominateur.**
+Le conjugué de $1+2i$ est $1-2i$ et $\lvert 1+2i\rvert^2 = 1^2 + 2^2 = 5$. Donc
+$$z = \frac{(4+3i)(1-2i)}{5}.$$
+**Étape 2 — Développer le numérateur.**
+$(4+3i)(1-2i) = 4 - 8i + 3i - 6i^2 = 4 - 5i + 6 = 10 - 5i$.
+**Étape 3 — Simplifier et écarter les distracteurs.**
+$z = \dfrac{10-5i}{5} = 2 - i$, proposition D. La proposition C oublie la division par $5$, la proposition B provient de la multiplication par $1+2i$, et la proposition A a un signe imaginaire erroné.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $2-i$ ».`,
+    r`**Étape 1 — Rendre le dénominateur réel.**
+Le conjugué de $t-i$ est $t+i$ et $(t-i)(t+i) = t^2 + 1$. Donc
+$$z = \frac{(t+i)^2}{t^2+1}.$$
+**Étape 2 — Développer le numérateur.**
+$(t+i)^2 = t^2 + 2ti + i^2 = (t^2-1) + 2ti$.
+**Étape 3 — Lire la partie réelle.**
+$$z = \frac{t^2-1}{t^2+1} + \frac{2t}{t^2+1}i.$$
+Comme $t$ est réel, $t^2+1 > 0$ et la partie réelle est $\dfrac{t^2-1}{t^2+1}$. Pour $t = 0$, on retrouve $\dfrac{i}{-i} = -1 = \dfrac{-1}{1}$.
+
+> **Conclusion.** La partie réelle de $z$ est $\boxed{\dfrac{t^2-1}{t^2+1}}$, soit [code](t^2-1)/(t^2+1)[/code].`,
+    r`**Étape 1 — Rendre le dénominateur réel.**
+Le conjugué de $2-i$ est $2+i$ et $\lvert 2-i\rvert^2 = 5$. Donc
+$$z = \frac{(x+3i)(2+i)}{5} = \frac{2x + xi + 6i + 3i^2}{5} = \frac{(2x-3) + (x+6)i}{5}.$$
+**Étape 2 — Traduire la condition « imaginaire pur ».**
+$z$ est imaginaire pur si et seulement si sa partie réelle est nulle : $\dfrac{2x-3}{5} = 0$.
+**Étape 3 — Résoudre et vérifier.**
+On obtient $2x - 3 = 0$, soit $x = \dfrac{3}{2} = 1{,}5$. Alors $z = \dfrac{0 + 7{,}5i}{5} = 1{,}5i$, qui est bien imaginaire pur.
+
+> **Conclusion.** Le quotient $z$ est imaginaire pur pour $\boxed{1{,}5}$.`,
+    r`**Étape 1 — Réfuter A et D.**
+Pour $z = 1+i$, $\dfrac{z}{\overline{z}} = \dfrac{1+i}{1-i} = i$ n'est pas réel : A est fausse. De plus $z+\overline{z} = 2\operatorname{Re}(z)$ est réel ; pour $z = 1$, on obtient $2$ : D est fausse.
+**Étape 2 — Démontrer B.**
+Posons $u = \dfrac{z}{\overline{z}}$. Alors $u\,\overline{u} = \dfrac{z}{\overline{z}}\times\dfrac{\overline{z}}{z} = 1 = \lvert u\rvert^2$, donc $\lvert u\rvert = 1$ : B est vraie.
+**Étape 3 — Démontrer C.**
+$\dfrac{1}{z} = \dfrac{\overline{z}}{\lvert z\rvert^2}$ est réel si et seulement si $\overline{z}$ est réel, donc si et seulement si $z$ est réel : C est vraie.
+
+> **Conclusion.** La proposition B est vraie (« Le nombre $\dfrac{z}{\overline{z}}$ est toujours de module $1$. ») et la proposition C est vraie (« Le nombre $\dfrac{1}{z}$ est réel si et seulement si $z$ est réel. ») ; les propositions A et D sont fausses.`,
+    r`**Étape 1 — Simplifier le numérateur.**
+$(1+i)^2 = 1 + 2i + i^2 = 2i$, donc $z = \dfrac{2i}{3-4i}$.
+**Étape 2 — Rendre le dénominateur réel.**
+$z = \dfrac{2i(3+4i)}{(3-4i)(3+4i)} = \dfrac{6i + 8i^2}{3^2+4^2} = \dfrac{-8+6i}{25}$.
+**Étape 3 — Calculer $z\,\overline{z}$.**
+$z\,\overline{z} = \dfrac{(-8)^2 + 6^2}{25^2} = \dfrac{64+36}{625} = \dfrac{100}{625} = \dfrac{4}{25} = 0{,}16$. On pouvait aussi écrire $z\,\overline{z} = \lvert z\rvert^2 = \dfrac{\lvert 1+i\rvert^4}{\lvert 3-4i\rvert^2} = \dfrac{4}{25}$.
+
+> **Conclusion.** On obtient $z\,\overline{z} = \boxed{0{,}16}$.`,
+    r`**Étape 1 — Rendre le dénominateur réel.**
+Pour $m$ réel, $1+m^2 \neq 0$. En multipliant par le conjugué $1-mi$ :
+$$Z = \frac{(m+2i)(1-mi)}{1+m^2} = \frac{m - m^2 i + 2i + 2m}{1+m^2} = \frac{3m + (2-m^2)i}{1+m^2}.$$
+**Étape 2 — Écrire la condition « $Z$ réel ».**
+Un complexe est réel si et seulement si sa partie imaginaire est nulle : $\dfrac{2-m^2}{1+m^2} = 0$, soit $2 - m^2 = 0$.
+**Étape 3 — Résoudre et écarter les distracteurs.**
+$m^2 = 2$ donne $m = \sqrt{2}$ ou $m = -\sqrt{2}$, proposition B. La proposition A oublie la racine carrée, la proposition C annule à tort la partie réelle $3m$, et la proposition D oublie la solution négative.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $m=\sqrt{2}$ ou $m=-\sqrt{2}$ ».`,
+    r`**Étape 1 — Écrire $z$ avec ses parties réelle et imaginaire.**
+Posons $z = a + ib$ avec $a = \operatorname{Re}(z)$ et $b = \operatorname{Im}(z)$ réels. Alors $\overline{z} = a - ib$.
+**Étape 2 — Calculer $Z$.**
+$$Z = z + i\overline{z} = (a+ib) + i(a-ib) = a + ib + ia - i^2 b = (a+b) + i(a+b).$$
+**Étape 3 — Traduire « $Z$ réel » et écarter les distracteurs.**
+$Z$ est réel si et seulement si sa partie imaginaire $a+b$ est nulle, c'est-à-dire $b = -a$, soit $\operatorname{Im}(z) = -\operatorname{Re}(z)$ : proposition C. Si $z$ était imaginaire pur ($a=0$), on aurait $Z = b+ib$, non réel pour $b \neq 0$ ; la proposition D est fausse car $\operatorname{Re}(Z) = a+b$ et non $a$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\operatorname{Im}(z) = -\operatorname{Re}(z)$ ».`,
+    r`**Étape 1 — Rendre chaque dénominateur réel.**
+Pour $a$ réel, $(a+i)(a-i) = a^2+1$. Donc
+$$\frac{a}{a+i} = \frac{a(a-i)}{a^2+1} \qquad\text{et}\qquad \frac{a}{a-i} = \frac{a(a+i)}{a^2+1}.$$
+**Étape 2 — Additionner les deux quotients.**
+$$z = \frac{a(a-i) + a(a+i)}{a^2+1} = \frac{a^2 - ai + a^2 + ai}{a^2+1} = \frac{2a^2}{a^2+1}.$$
+Les termes en $i$ s'annulent : le résultat est bien réel.
+**Étape 3 — Contrôler.**
+Pour $a = 1$ : $\dfrac{1}{1+i} + \dfrac{1}{1-i} = \dfrac{1-i}{2} + \dfrac{1+i}{2} = 1$, et $\dfrac{2 \times 1^2}{1^2+1} = 1$. Pour $a = 2$ : la formule donne $\dfrac{8}{5}$.
+
+> **Conclusion.** On obtient $z = \boxed{\dfrac{2a^2}{a^2+1}}$, soit [code]2*a^2/(a^2+1)[/code].`,
+  ],
+  "exp-complexes-algebrique-methodes-s2": [
+    r`**Étape 1 — Appliquer la définition du module.**
+Pour $z = a+ib$ avec $a = 3$ et $b = -4$, le module est $\lvert z\rvert = \sqrt{a^2+b^2}$.
+
+**Étape 2 — Effectuer le calcul.**
+$$\lvert z\rvert = \sqrt{3^2+(-4)^2} = \sqrt{9+16} = \sqrt{25} = 5.$$
+
+**Étape 3 — Contrôler avec l'identité $z\,\overline{z} = \lvert z\rvert^2$.**
+$z\,\overline{z} = (3-4i)(3+4i) = 3^2+4^2 = 25$, donc $\lvert z\rvert^2 = 25$ et $\lvert z\rvert = 5$.
+
+**Étape 4 — Écarter les distracteurs.**
+A vient de $\sqrt{3+4} = \sqrt{7}$ (on a oublié d'élever au carré) ; C est $z\,\overline{z} = 25$, c'est-à-dire $\lvert z\rvert^2$ et non $\lvert z\rvert$ ; D ne correspond à aucun calcul juste.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $5$ ».`,
+    r`**Étape 1 — Reconnaître le conjugué.**
+Pour $z = 3+2i$, on a $\overline{z} = 3-2i$.
+
+**Étape 2 — Développer le produit.**
+$$z\,\overline{z} = (3+2i)(3-2i) = 3^2 - (2i)^2 = 9 - 4i^2 = 9+4 = 13.$$
+
+**Étape 3 — Interpréter le résultat.**
+L'identité $z\,\overline{z} = \lvert z\rvert^2$ donne ici $\lvert z\rvert^2 = 3^2+2^2 = 13$, ce qui confirme le calcul : le produit d'un complexe par son conjugué est un réel positif, égal au carré du module.
+
+> **Conclusion.** On obtient $z\,\overline{z} = \boxed{13}$.`,
+    r`**Étape 1 — Identifier les parties réelle et imaginaire.**
+Le nombre $z = -5i$ s'écrit $z = 0 + (-5)i$ : sa partie réelle est $a = 0$ et sa partie imaginaire est $b = -5$.
+
+**Étape 2 — Calculer le module.**
+$$\lvert z\rvert = \sqrt{a^2+b^2} = \sqrt{0^2+(-5)^2} = \sqrt{25} = 5.$$
+
+**Étape 3 — Contrôler par l'identité $z\,\overline{z} = \lvert z\rvert^2$.**
+Ici $\overline{z} = 5i$, donc $z\,\overline{z} = (-5i)(5i) = -25i^2 = 25 = \lvert z\rvert^2$, d'où $\lvert z\rvert = 5$. Géométriquement, le point d'affixe $-5i$ est à distance $5$ de l'origine.
+
+> **Conclusion.** La réponse est « 5 ».`,
+    r`**Étape 1 — Écrire le conjugué.**
+Pour $z = a+3i$ avec $a$ réel, on a $\overline{z} = a-3i$.
+
+**Étape 2 — Utiliser l'identité $z\,\overline{z} = \lvert z\rvert^2$.**
+$$\lvert z\rvert^2 = z\,\overline{z} = (a+3i)(a-3i) = a^2 - (3i)^2 = a^2 + 9.$$
+
+**Étape 3 — Vérifier sur un exemple.**
+Pour $a = 2$, $z = 2+3i$ et $\lvert z\rvert^2 = 2^2+3^2 = 13$ ; la formule donne $2^2+9 = 13$, ce qui est cohérent.
+
+> **Conclusion.** On obtient $\lvert z\rvert^2 = \boxed{a^2+9}$, soit [code]a^2+9[/code].`,
+    r`**Étape 1 — Utiliser la multiplicativité du module.**
+Pour tous $z_1,z_2\in\mathbb{C}$ et tout $n\in\mathbb{N}$, $\lvert z_1z_2\rvert = \lvert z_1\rvert\lvert z_2\rvert$ et $\lvert z^n\rvert = \lvert z\rvert^n$. Ainsi
+$$\lvert (1+i)^4\rvert = \lvert 1+i\rvert^4.$$
+
+**Étape 2 — Calculer le module de $1+i$.**
+$\lvert 1+i\rvert = \sqrt{1^2+1^2} = \sqrt{2}$, donc $\lvert 1+i\rvert^4 = (\sqrt{2})^4 = 2^2 = 4$.
+
+**Étape 3 — Contrôler par un calcul direct.**
+$(1+i)^2 = 1+2i+i^2 = 2i$, donc $(1+i)^4 = (2i)^2 = -4$, dont le module vaut $\lvert -4\rvert = 4$.
+
+> **Conclusion.** On obtient $\lvert (1+i)^4\rvert = \boxed{4}$.`,
+    r`**Étape 1 — Appliquer la multiplicativité au quotient.**
+Pour $z_2\ne 0$, $\left\lvert \dfrac{z_1}{z_2}\right\rvert = \dfrac{\lvert z_1\rvert}{\lvert z_2\rvert}$. Ici
+$$\left\lvert \dfrac{3-i}{1+2i}\right\rvert = \dfrac{\lvert 3-i\rvert}{\lvert 1+2i\rvert}.$$
+
+**Étape 2 — Calculer les deux modules.**
+$\lvert 3-i\rvert = \sqrt{3^2+(-1)^2} = \sqrt{10}$ et $\lvert 1+2i\rvert = \sqrt{1^2+2^2} = \sqrt{5}$.
+
+**Étape 3 — Simplifier et écarter les distracteurs.**
+$$\lvert z\rvert = \frac{\sqrt{10}}{\sqrt{5}} = \sqrt{\frac{10}{5}} = \sqrt{2}.$$
+A est le module du dénominateur seul, B est le produit $\sqrt{10}\sqrt{5} = 5\sqrt{2}$ au lieu du quotient, et D est la différence des modules : seule C est exacte.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\sqrt{2}$ ».`,
+    r`**Étape 1 — Vérifier les propositions A et C.**
+Pour $z = a+ib$, $z\,\overline{z} = a^2+b^2 = \lvert z\rvert^2$ : A est vraie. La multiplicativité du module donne, par récurrence sur $n\in\mathbb{N}$, $\lvert z^n\rvert = \lvert z\rvert^n$ : C est vraie.
+
+**Étape 2 — Vérifier les propositions B et D.**
+L'inégalité triangulaire dit $\lvert z_1+z_2\rvert \le \lvert z_1\rvert+\lvert z_2\rvert$, avec égalité seulement dans des cas particuliers. Avec $z_1 = 1$ et $z_2 = i$, $\lvert 1+i\rvert = \sqrt{2}$ alors que $\lvert 1\rvert+\lvert i\rvert = 2$ : B est fausse. Enfin $\lvert \operatorname{Re}(z)\rvert = \lvert a\rvert = \sqrt{a^2} \le \sqrt{a^2+b^2} = \lvert z\rvert$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Utiliser la multiplicativité du module.**
+$\lvert z\rvert = \lvert 1+ai\rvert\times\lvert 2-i\rvert$, donc
+$$\lvert z\rvert^2 = \lvert 1+ai\rvert^2\times\lvert 2-i\rvert^2.$$
+
+**Étape 2 — Calculer chaque facteur.**
+$\lvert 1+ai\rvert^2 = 1^2+a^2 = 1+a^2$ et $\lvert 2-i\rvert^2 = 2^2+(-1)^2 = 5$. Ainsi $\lvert z\rvert^2 = 5(1+a^2) = 5a^2+5$.
+
+**Étape 3 — Contrôler par la forme algébrique.**
+$z = (1+ai)(2-i) = (2+a)+(2a-1)i$, donc $\lvert z\rvert^2 = (2+a)^2+(2a-1)^2 = (a^2+4a+4)+(4a^2-4a+1) = 5a^2+5$.
+
+> **Conclusion.** On obtient $\lvert z\rvert^2 = \boxed{5a^2+5}$, soit [code]5*a^2+5[/code].`,
+    r`**Étape 1 — Calculer les modules du numérateur et du dénominateur.**
+$\lvert 2-i\rvert^2 = 2^2+(-1)^2 = 5$ et $\lvert 1+i\rvert^2 = 1^2+1^2 = 2$.
+
+**Étape 2 — Appliquer la multiplicativité au quotient.**
+$$\lvert z\rvert^2 = \left\lvert \frac{2-i}{1+i}\right\rvert^2 = \frac{\lvert 2-i\rvert^2}{\lvert 1+i\rvert^2} = \frac{5}{2} = 2{,}5.$$
+
+**Étape 3 — Contrôler par la forme algébrique.**
+$z = \dfrac{(2-i)(1-i)}{(1+i)(1-i)} = \dfrac{2-2i-i+i^2}{2} = \dfrac{1-3i}{2}$, donc $\lvert z\rvert^2 = \dfrac{1^2+(-3)^2}{4} = \dfrac{10}{4} = 2{,}5$. Les deux méthodes concordent.
+
+> **Conclusion.** On obtient $\lvert z\rvert^2 = \boxed{2.5}$.`,
+    r`**Étape 1 — Interpréter $\lvert z-1\rvert$ comme une distance.**
+Soit $A$ le point d'affixe $1$, donc $A(1\,;\,0)$, et $M$ le point d'affixe $z$. Alors $\lvert z-1\rvert = AM$.
+
+**Étape 2 — Reconnaître l'ensemble.**
+L'égalité $AM = 2$ caractérise le cercle de centre $A(1\,;\,0)$ et de rayon $2$.
+
+**Étape 3 — Écarter les distracteurs.**
+B décrit $\lvert z\rvert = 2$ (cercle de centre $O$) ; C décrit $\lvert z\rvert = \lvert z-1\rvert$, c'est-à-dire la médiatrice du segment joignant les points d'affixes $0$ et $1$ ; D confond la distance $2$ avec son carré $4$, car c'est $\lvert z-1\rvert^2$ qui vaut $4$ et non le rayon.
+
+> **Conclusion.** La bonne réponse est la proposition A : « le cercle de centre $A(1\,;\,0)$ et de rayon $2$ ».`,
+    r`**Étape 1 — Traduire la condition avec le module au carré.**
+Pour $z = 2+bi$, $\lvert z\rvert = 3$ équivaut à $\lvert z\rvert^2 = 9$, c'est-à-dire $z\,\overline{z} = 9$.
+
+**Étape 2 — Calculer $z\,\overline{z}$.**
+$$z\,\overline{z} = (2+bi)(2-bi) = 2^2+b^2 = 4+b^2.$$
+
+**Étape 3 — Résoudre et choisir la solution positive.**
+$4+b^2 = 9$ donne $b^2 = 5$, donc $b = \sqrt{5}$ ou $b = -\sqrt{5}$. Comme on impose $b>0$, on retient $b = \sqrt{5}$. Contrôle : $\lvert 2+i\sqrt{5}\rvert^2 = 4+5 = 9$.
+
+> **Conclusion.** La réponse est « sqrt(5) ».`,
+    r`**Étape 1 — Développer $\lvert z+w\rvert^2$.**
+$$\lvert z+w\rvert^2 = (z+w)(\overline{z}+\overline{w}) = \lvert z\rvert^2+\lvert w\rvert^2+z\,\overline{w}+\overline{z}\,w = \lvert z\rvert^2+\lvert w\rvert^2+2\operatorname{Re}(z\,\overline{w}).$$
+A est vraie.
+
+**Étape 2 — Vérifier B et C.**
+Comme $\operatorname{Re}(z\,\overline{w}) \le \lvert z\,\overline{w}\rvert = \lvert z\rvert\lvert w\rvert$, on a $\lvert z+w\rvert \le \lvert z\rvert+\lvert w\rvert$ : B est vraie. C omet $2\operatorname{Re}(z\,\overline{w})$ : pour $z = w = 1$, $\lvert z+w\rvert^2 = 4 \ne 2 = \lvert z\rvert^2+\lvert w\rvert^2$, donc C est fausse.
+
+**Étape 3 — Vérifier D.**
+$\lvert \operatorname{Im}(z)\rvert = \lvert b\rvert \le \sqrt{a^2+b^2} = \lvert z\rvert$ : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Calculer $z+w$.**
+$z+w = (a+i)+(1+2i) = (a+1)+3i$.
+
+**Étape 2 — Calculer le module au carré.**
+$\lvert z+w\rvert^2 = (a+1)^2+3^2 = a^2+2a+1+9 = a^2+2a+10$.
+
+**Étape 3 — Contrôler par la formule du produit scalaire.**
+$\lvert z+w\rvert^2 = \lvert z\rvert^2+\lvert w\rvert^2+2\operatorname{Re}(z\,\overline{w})$. Or $\lvert z\rvert^2 = a^2+1$, $\lvert w\rvert^2 = 5$ et $z\,\overline{w} = (a+i)(1-2i) = (a+2)+(1-2a)i$, d'où $2\operatorname{Re}(z\,\overline{w}) = 2a+4$ et $\lvert z+w\rvert^2 = a^2+1+5+2a+4 = a^2+2a+10$.
+
+> **Conclusion.** On obtient $\lvert z+w\rvert^2 = \boxed{a^2+2a+10}$, soit [code]a^2+2*a+10[/code].`,
+    r`**Étape 1 — Traduire $z\,\overline{z} = 25$.**
+On écrit $z = a+ib$ avec $a,b$ réels. L'identité $z\,\overline{z} = \lvert z\rvert^2$ donne $a^2+b^2 = 25$. La condition $\operatorname{Re}(z) = 3$ impose $a = 3$.
+
+**Étape 2 — Déterminer $b$.**
+$3^2+b^2 = 25$, donc $b^2 = 16$ et $b = 4$ ou $b = -4$. La condition $\operatorname{Im}(z)<0$ impose $b = -4$, d'où $z = 3-4i$.
+
+**Étape 3 — Écarter les distracteurs.**
+A a pour partie réelle $-3$ ; B a pour partie imaginaire $+4>0$ ; D donne $z\,\overline{z} = 3^2+5^2 = 34\ne 25$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $z = 3-4i$ ».`,
+    r`**Étape 1 — Utiliser $\lvert z^n\rvert = \lvert z\rvert^n$.**
+$$\lvert (1+i\sqrt{3})^6\rvert = \lvert 1+i\sqrt{3}\rvert^6.$$
+
+**Étape 2 — Calculer le module de base.**
+$\lvert 1+i\sqrt{3}\rvert = \sqrt{1^2+(\sqrt{3})^2} = \sqrt{1+3} = \sqrt{4} = 2$.
+
+**Étape 3 — Élever à la puissance $6$.**
+$\lvert (1+i\sqrt{3})^6\rvert = 2^6 = 64$.
+
+**Étape 4 — Contrôler par un carré.**
+$(1+i\sqrt{3})^2 = 1+2i\sqrt{3}-3 = -2+2i\sqrt{3}$, dont le module au carré vaut $(-2)^2+(2\sqrt{3})^2 = 4+12 = 16 = 2^4$, ce qui confirme $\lvert z^2\rvert = \lvert z\rvert^2$.
+
+> **Conclusion.** On obtient $\lvert (1+i\sqrt{3})^6\rvert = \boxed{64}$.`,
+    r`**Étape 1 — Analyser A.**
+L'identité correcte est $z\,\overline{z} = \lvert z\rvert^2$ et non $z^2$. Par exemple, pour $z = i$ : $\lvert i\rvert^2 = 1$ tandis que $i^2 = -1$. A est fausse.
+
+**Étape 2 — Vérifier B et C.**
+Si $z = a+ib$, alors $\overline{z} = a-ib$ et $\lvert \overline{z}\rvert = \sqrt{a^2+(-b)^2} = \sqrt{a^2+b^2} = \lvert z\rvert$ : B est vraie. Pour $z_2\ne 0$, la multiplicativité du module au quotient donne $\left\lvert \dfrac{z_1}{z_2}\right\rvert = \dfrac{\lvert z_1\rvert}{\lvert z_2\rvert}$ : C est vraie.
+
+**Étape 3 — Analyser D.**
+Deux nombres de même module ne sont pas forcément égaux : $z = 1$ et $w = i$ vérifient $\lvert z\rvert = \lvert w\rvert = 1$ mais $z\ne w$. D est fausse.
+
+> **Conclusion.** La proposition B est vraie et la proposition C est vraie ; la proposition A est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Utiliser la multiplicativité pour $z = (x+i)^2$.**
+$\lvert z\rvert = \lvert (x+i)^2\rvert = \lvert x+i\rvert^2$, donc $\lvert z\rvert^2 = \lvert x+i\rvert^4 = (\lvert x+i\rvert^2)^2$.
+
+**Étape 2 — Calculer $\lvert x+i\rvert^2$.**
+$\lvert x+i\rvert^2 = x^2+1^2 = x^2+1$, d'où $\lvert z\rvert^2 = (x^2+1)^2 = x^4+2x^2+1$.
+
+**Étape 3 — Contrôler par la forme algébrique.**
+$z = (x+i)^2 = x^2-1+2xi$, donc $\lvert z\rvert^2 = (x^2-1)^2+(2x)^2 = x^4-2x^2+1+4x^2 = x^4+2x^2+1$. Les deux méthodes concordent.
+
+> **Conclusion.** On obtient $\lvert z\rvert^2 = \boxed{x^4+2x^2+1}$, soit [code]x^4+2*x^2+1[/code].`,
+    r`**Étape 1 — Développer chacun des deux carrés.**
+Avec $\lvert z\rvert = 1$, la formule $\lvert z+w\rvert^2 = \lvert z\rvert^2+\lvert w\rvert^2+2\operatorname{Re}(z\,\overline{w})$ donne, pour $w = 1$ puis $w = -1$ :
+$$\lvert z+1\rvert^2 = 2+2\operatorname{Re}(z), \qquad \lvert z-1\rvert^2 = 2-2\operatorname{Re}(z).$$
+
+**Étape 2 — Additionner.**
+$$\lvert z+1\rvert^2+\lvert z-1\rvert^2 = (2+2\operatorname{Re}(z))+(2-2\operatorname{Re}(z)) = 4.$$
+
+**Étape 3 — Écarter les distracteurs.**
+A est $2\lvert z\rvert^2 = 2$ (on a oublié le $+2$ de chaque carré), C est $\lvert z\rvert^2$, et D est faux car les termes en $\operatorname{Re}(z)$ s'annulent : le résultat ne dépend pas de $z$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $4$ ».`,
+    r`**Étape 1 — Traduire les deux conditions.**
+Soit $z = a+ib$ avec $a,b$ réels. On a $\lvert z-1\rvert^2 = (a-1)^2+b^2$ et $\lvert z+1\rvert^2 = (a+1)^2+b^2$. Les hypothèses donnent
+$$(a-1)^2+b^2 = 9 \qquad\text{et}\qquad (a+1)^2+b^2 = 9.$$
+
+**Étape 2 — Soustraire les deux égalités.**
+En retranchant, $(a+1)^2-(a-1)^2 = 0$, soit $4a = 0$, donc $a = 0$.
+
+**Étape 3 — En déduire $\lvert z\rvert^2$.**
+En remplaçant $a$ par $0$ : $1+b^2 = 9$, donc $b^2 = 8$. Ainsi $\lvert z\rvert^2 = a^2+b^2 = 0+8 = 8$. Géométriquement, $z = \pm 2i\sqrt{2}$.
+
+**Étape 4 — Vérifier.**
+Pour $z = 2i\sqrt{2}$ : $\lvert z-1\rvert^2 = (-1)^2+(2\sqrt{2})^2 = 1+8 = 9$ et $\lvert z+1\rvert^2 = 1+8 = 9$.
+
+> **Conclusion.** On obtient $\lvert z\rvert^2 = \boxed{8}$.`,
+    r`**Étape 1 — Développer $\lvert z+3\rvert^2$.**
+La formule $\lvert z+w\rvert^2 = \lvert z\rvert^2+\lvert w\rvert^2+2\operatorname{Re}(z\,\overline{w})$ avec $w = 3$ donne
+$$\lvert z+3\rvert^2 = \lvert z\rvert^2+9+6\operatorname{Re}(z).$$
+
+**Étape 2 — Résoudre l'équation.**
+$\lvert z+3\rvert^2 = \lvert z\rvert^2+9$ équivaut à $6\operatorname{Re}(z) = 0$, soit $\operatorname{Re}(z) = 0$ : l'ensemble cherché est l'axe des ordonnées (les imaginaires purs). La proposition A est correcte.
+
+**Étape 3 — Écarter les distracteurs.**
+B n'est qu'un cas particulier ($z = 0$) ; C donne $z = a$ réel et $\lvert z+3\rvert^2 = a^2+6a+9$, qui n'égale $\lvert z\rvert^2+9 = a^2+9$ que si $a = 0$ ; D est faux car $z = 3$ vérifie $\lvert z\rvert = 3$ mais $\lvert 3+3\rvert^2 = 36 \ne 18 = \lvert z\rvert^2+9$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\operatorname{Re}(z) = 0$ ».`,
+  ],
+  "exp-complexes-algebrique-methodes-s3": [
+    r`**Étape 1 — Remplacer $z$ et $\overline{z}$ par leur forme algébrique.**
+On pose $z=x+iy$ avec $x,y\in\mathbb{R}$, donc $\overline{z}=x-iy$. Le membre de gauche devient :
+$$z+2\overline{z}=(x+iy)+2(x-iy)=3x-iy.$$
+
+**Étape 2 — Séparer parties réelle et imaginaire.**
+L'équation s'écrit $3x-iy=6+i$. Deux nombres complexes sont égaux si et seulement si leurs parties réelle et imaginaire sont égales, d'où le système $3x=6$ et $-y=1$.
+
+**Étape 3 — Résoudre et vérifier.**
+On obtient $x=2$ et $y=-1$, donc $z=2-i$. Vérification : $(2-i)+2(2+i)=2-i+4+2i=6+i$.
+
+> **Conclusion.** La partie imaginaire de la solution est $\boxed{-1}$.`,
+    r`**Étape 1 — Poser $z=x+iy$ et développer.**
+Avec $z=x+iy$ et $\overline{z}=x-iy$, où $x$ et $y$ sont réels :
+$$3z-\overline{z}=3(x+iy)-(x-iy)=2x+4iy.$$
+
+**Étape 2 — Séparer parties réelle et imaginaire.**
+L'équation devient $2x+4iy=4+6i$, donc $2x=4$ et $4y=6$. On en déduit $x=2$ et $y=\frac{3}{2}$ : l'unique solution est $z=2+\frac{3}{2}i$, proposition C.
+
+**Étape 3 — Vérifier et écarter les distracteurs.**
+Pour $z=2+\frac{3}{2}i$ : $3z-\overline{z}=3\left(2+\frac{3}{2}i\right)-\left(2-\frac{3}{2}i\right)=4+6i$. A oublie de diviser $6$ par $4$, B divise $4$ par $4$ au lieu de $2$, D donne le mauvais signe à la partie imaginaire.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $z = 2 + \frac{3}{2}i$ ».`,
+    r`**Étape 1 — Traduire l'équation avec $z=x+iy$.**
+Pour $z=x+iy$ avec $x,y\in\mathbb{R}$, on a $\overline{z}=x-iy$, donc
+$$2z+2\overline{z}=2(x+iy)+2(x-iy)=4x.$$
+La partie imaginaire s'annule : l'équation impose seulement $4x=6$, soit $x=\frac{3}{2}$.
+
+**Étape 2 — Interpréter l'absence de condition sur $y$.**
+La partie imaginaire de $2z+2\overline{z}$ vaut $0$, ce qui est bien égal à la partie imaginaire de $6$. En revanche, $y$ n'apparaît dans aucune équation : $y$ peut être n'importe quel réel.
+
+**Étape 3 — Conclure et vérifier.**
+Les solutions sont les nombres $z=\frac{3}{2}+iy$ avec $y\in\mathbb{R}$ : il y en a une infinité. Par exemple $z=\frac{3}{2}$ et $z=\frac{3}{2}+i$ conviennent, car $2z+2\overline{z}=4\times\frac{3}{2}=6$.
+
+> **Conclusion.** L'équation admet « une infinité » de solutions.`,
+    r`**Étape 1 — Développer le membre de gauche.**
+On pose $z=x+iy$ avec $x,y\in\mathbb{R}$. Alors $\overline{z}=x-iy$ et
+$$2z+\overline{z}=2(x+iy)+(x-iy)=3x+iy.$$
+L'équation équivaut donc à $3x+iy=a+3i$.
+
+**Étape 2 — Identifier parties réelle et imaginaire.**
+Comme $a$ est réel, on obtient $3x=a$ pour la partie réelle et $y=3$ pour la partie imaginaire. Ainsi $x=\frac{a}{3}$ et $y=3$ : pour tout réel $a$, l'unique solution est $z=\frac{a}{3}+3i$.
+
+**Étape 3 — Vérifier.**
+Pour $a=6$, on trouve $z=2+3i$ et $2z+\overline{z}=2(2+3i)+(2-3i)=6+3i$, ce qui correspond bien à $a+3i$.
+
+> **Conclusion.** La partie réelle de la solution est $\boxed{\frac{a}{3}}$, soit [code]a/3[/code].`,
+    r`**Étape 1 — Calculer $(1+i)z$ puis ajouter $\overline{z}$.**
+Avec $z=x+iy$ et $x,y\in\mathbb{R}$ :
+$$(1+i)z=(x-y)+i(x+y),\qquad \overline{z}=x-iy.$$
+En additionnant : $(1+i)z+\overline{z}=(2x-y)+ix$.
+
+**Étape 2 — Écrire le système réel.**
+L'équation devient $(2x-y)+ix=2-i$. En identifiant parties réelle et imaginaire : $2x-y=2$ et $x=-1$.
+
+**Étape 3 — Résoudre et vérifier.**
+On a $x=-1$, puis $2(-1)-y=2$, donc $y=-4$. La solution est $z=-1-4i$. Vérification : $(1+i)(-1-4i)+\overline{z}=(3-5i)+(-1+4i)=2-i$.
+
+> **Conclusion.** La partie imaginaire de la solution est $\boxed{-4}$.`,
+    r`**Étape 1 — Passer à la forme algébrique.**
+On pose $z=x+iy$ avec $x,y\in\mathbb{R}$. Alors $(2-i)z=(2x+y)+i(2y-x)$ et $\overline{z}+3-4i=(x+3)+i(-y-4)$.
+
+**Étape 2 — Identifier et résoudre le système.**
+On obtient $2x+y=x+3$ et $2y-x=-y-4$, soit $x+y=3$ et $3y-x=-4$. En remplaçant $x=3-y$ dans la seconde équation : $3y-(3-y)=-4$, donc $4y=-1$, $y=-\frac{1}{4}$ puis $x=\frac{13}{4}$.
+
+**Étape 3 — Vérifier et écarter les distracteurs.**
+La solution est $z=\frac{13}{4}-\frac{1}{4}i$, proposition A. Vérification : $(2-i)z=\frac{25}{4}-\frac{15}{4}i$ et $\overline{z}+3-4i=\frac{25}{4}-\frac{15}{4}i$. B et C ont un signe faux, D vient de l'erreur $\overline{z}=x+iy$ dans la partie imaginaire.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $z = \frac{13}{4} - \frac{1}{4}i$ ».`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Avec $z=x+iy$ et $\overline{z}=x-iy$ : $3z+2\overline{z}=3(x+iy)+2(x-iy)=5x+iy$. L'équation $5x+iy=5+4i$ équivaut bien à $5x=5$ et $y=4$ : la proposition A est vraie.
+
+**Étape 2 — Vérifier la proposition B.**
+$(2+i)(x+iy)+(2-i)(x-iy)=\big((2x-y)+i(x+2y)\big)+\big((2x-y)-i(x+2y)\big)=4x-2y$. L'équation $4x-2y=6$ a une infinité de solutions réelles, donc une infinité de solutions complexes : la proposition B est fausse.
+
+**Étape 3 — Vérifier les propositions C et D.**
+La proposition C est le cas dégénéré du cours : si $\lvert\alpha\rvert=\lvert\beta\rvert$, le système réel est incompatible ou lié, donc l'équation admet aucune solution ou une infinité de solutions : C est vraie. La proposition D est fausse car $\overline{z}=x-iy$ impose $x'=x$ et $y'=-y$ : $z$ et $\overline{z}$ ne sont pas indépendants.
+
+> **Conclusion.** La proposition A est vraie et la proposition C est vraie ; la proposition B est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Développer les deux termes.**
+Avec $z=x+iy$ et $x,y\in\mathbb{R}$ :
+$$(1+2i)z=(x-2y)+i(2x+y),\qquad (1-i)\overline{z}=(1-i)(x-iy)=(x-y)-i(x+y).$$
+En additionnant : $(1+2i)z+(1-i)\overline{z}=(2x-3y)+ix$.
+
+**Étape 2 — Résoudre le système réel.**
+L'identification donne $2x-3y=8$ et $x=1$. Ainsi $2-3y=8$, donc $-3y=6$ et $y=-2$. La solution est $z=1-2i$.
+
+**Étape 3 — Vérifier par substitution.**
+$(1+2i)(1-2i)=1+4=5$ et $(1-i)(1+2i)=1+2i-i+2=3+i$, donc la somme vaut bien $8+i$.
+
+> **Conclusion.** La partie imaginaire de la solution est $\boxed{-2}$.`,
+    r`**Étape 1 — Développer le membre de gauche.**
+On pose $z=x+iy$ avec $x,y\in\mathbb{R}$. Alors
+$$(1+i)z-\overline{z}=(x-y)+i(x+y)-(x-iy)=-y+i(x+2y).$$
+
+**Étape 2 — Traduire l'équation réelle.**
+Comme $a$ est réel, l'équation $-y+i(x+2y)=a$ équivaut à $-y=a$ et $x+2y=0$. On en déduit $y=-a$ puis $x=-2y=2a$. L'unique solution est donc $z=2a-ia$.
+
+**Étape 3 — Contrôler sur un exemple.**
+Pour $a=1$, $z=2-i$ et $(1+i)(2-i)-\overline{z}=(3+i)-(2+i)=1=a$. De plus $\lvert 1+i\rvert=\sqrt{2}\neq 1=\lvert -1\rvert$, donc l'unicité était bien garantie pour tout $a$.
+
+> **Conclusion.** La partie réelle de la solution est $\boxed{2a}$, soit [code]2*a[/code].`,
+    r`**Étape 1 — Rappeler la condition d'unicité.**
+Pour l'équation $\alpha z+\beta\overline{z}=\gamma$ avec $\alpha\neq 0$, il y a unicité si et seulement si $\lvert\alpha\rvert\neq\lvert\beta\rvert$. Ici $\alpha=a+i$ et $\beta=1-2i$.
+
+**Étape 2 — Comparer les modules au carré.**
+$\lvert a+i\rvert^2=a^2+1$ et $\lvert 1-2i\rvert^2=1^2+(-2)^2=5$. Il n'y a pas unicité lorsque $a^2+1=5$, c'est-à-dire $a^2=4$, soit $a=2$ ou $a=-2$.
+
+**Étape 3 — Conclure et écarter les distracteurs.**
+L'équation admet une unique solution si et seulement si $a\neq 2$ et $a\neq -2$, proposition D. A oublie la valeur $-2$, B confond $\alpha\neq 0$ avec $\lvert\alpha\rvert\neq\lvert\beta\rvert$, C traduit $a^2<4$ au lieu de $a^2\neq 4$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $a \neq 2$ et $a \neq -2$ ».`,
+    r`**Étape 1 — Calculer le membre de gauche.**
+Avec $z=x+iy$ et $x,y\in\mathbb{R}$ :
+$$(2+i)z=(2x-y)+i(x+2y),\qquad (2-i)\overline{z}=(2x-y)-i(x+2y).$$
+La somme vaut $2(2x-y)=4x-2y$, qui est un nombre réel.
+
+**Étape 2 — Résoudre l'équation.**
+L'équation équivaut à $4x-2y=4$, soit $y=2x-2$, sans condition supplémentaire. Les solutions sont donc $z=x+i(2x-2)$ avec $x\in\mathbb{R}$ : il y en a une infinité, A et D sont vraies.
+
+**Étape 3 — Tester les valeurs proposées.**
+Pour $z=1$ : $x=1$ et $y=2\times1-2=0$, donc $z=1$ est solution, B est vraie. Pour $z=-i$ : $x=0$ et $y=-1$, or $2\times0-2=-2\neq-1$, donc $z=-i$ n'est pas solution, C est fausse. On remarque que $\lvert 2+i\rvert=\lvert 2-i\rvert$, ce qui explique l'infinité de solutions.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Chercher quand l'unicité peut échouer.**
+Ici $\alpha=1+ai$ et $\beta=2-i$. On a $\lvert\alpha\rvert^2=1+a^2$ et $\lvert\beta\rvert^2=4+1=5$. Pour $a\neq 2$ avec $a>0$, $\lvert\alpha\rvert\neq\lvert\beta\rvert$ : l'équation a une unique solution. Le seul cas à examiner est donc $a=2$.
+
+**Étape 2 — Étudier le cas $a=2$.**
+$(1+2i)(x+iy)=(x-2y)+i(2x+y)$ et $(2-i)(x-iy)=(2x-y)+i(-x-2y)$. La somme vaut $(3x-3y)+i(x-y)$. L'équation $(3x-3y)+i(x-y)=1$ donnerait $3(x-y)=1$ et $x-y=0$, ce qui est contradictoire.
+
+**Étape 3 — Conclure.**
+Pour $a=2$, l'équation n'a aucune solution ; pour tout autre $a>0$, elle en a une unique.
+
+> **Conclusion.** L'équation n'admet aucune solution pour $\boxed{2}$.`,
+    r`**Étape 1 — Restreindre les valeurs possibles de $m$.**
+Pour $\alpha=m+2i$ et $\beta=2-i$ : $\lvert\alpha\rvert^2=m^2+4$ et $\lvert\beta\rvert^2=5$. Une infinité de solutions ne peut se produire que si $\lvert\alpha\rvert=\lvert\beta\rvert$, donc $m^2=1$, soit $m=1$ ou $m=-1$.
+
+**Étape 2 — Tester $m=1$.**
+$(1+2i)(x+iy)+(2-i)(x-iy)=(3x-3y)+i(x-y)=(x-y)(3+i)$. L'équation devient $(x-y)(3+i)=2(3+i)$, soit $x-y=2$. Toute la droite $y=x-2$ convient : il y a une infinité de solutions.
+
+**Étape 3 — Tester $m=-1$ et conclure.**
+$(-1+2i)(x+iy)+(2-i)(x-iy)=(x-3y)+i(x-3y)=(x-3y)(1+i)$. L'équation donnerait $x-3y=6$ et $x-3y=2$, impossible. Seul $m=1$ convient, proposition B ; $m=2$ donne $\lvert\alpha\rvert=\sqrt{8}\neq\sqrt{5}$ (solution unique) et D est faux puisque $m=1$ fonctionne.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $m = 1$ ».`,
+    r`**Étape 1 — Développer et séparer les parties.**
+On pose $z=x+iy$ avec $x,y\in\mathbb{R}$. Alors
+$$(2+ia)z+\overline{z}=(2x-ay)+i(ax+2y)+(x-iy)=(3x-ay)+i(ax+y).$$
+L'équation équivaut donc au système $3x-ay=3$ et $ax+y=0$.
+
+**Étape 2 — Résoudre le système.**
+La seconde équation donne $y=-ax$. En reportant dans la première : $3x+a^2x=3$, soit $(3+a^2)x=3$. Comme $3+a^2>0$, $x=\frac{3}{3+a^2}$ et $y=-\frac{3a}{3+a^2}$. L'unicité est assurée car $\lvert 2+ia\rvert^2=4+a^2>1=\lvert 1\rvert^2$.
+
+**Étape 3 — Vérifier pour $a=1$.**
+On obtient $z=\frac{3}{4}-\frac{3}{4}i$. Alors $(2+i)z+\overline{z}=\left(\frac{9}{4}-\frac{3}{4}i\right)+\left(\frac{3}{4}+\frac{3}{4}i\right)=3$.
+
+> **Conclusion.** La partie imaginaire de $z_a$ est $\boxed{-\frac{3a}{3+a^2}}$, soit [code]-3*a/(3+a^2)[/code].`,
+    r`**Étape 1 — Développer le membre de gauche.**
+Avec $z=x+iy$ et $x,y\in\mathbb{R}$ :
+$$(2+i)(x+iy)=(2x-y)+i(x+2y),\qquad (1-2i)(x-iy)=(x-2y)+i(-2x-y).$$
+En additionnant : $(3x-3y)+i(y-x)=(x-y)(3-i)$. La proposition C est vraie.
+
+**Étape 2 — Montrer que l'équation n'a pas de solution.**
+$(E)$ équivaut à $3(x-y)=5$ et $-(x-y)=0$, donc $x-y=0$ puis $0=5$ : c'est impossible. La proposition B est vraie et A est fausse. On pouvait aussi remarquer que $\lvert 2+i\rvert=\lvert 1-2i\rvert=\sqrt{5}$ : le cas dégénéré donne ici aucune solution.
+
+**Étape 3 — Vérifier le distracteur D.**
+Pour $z=1$ : $(2+i)\times1+(1-2i)\times1=3-i\neq5$, donc $z=1$ n'est pas solution et D est fausse.
+
+> **Conclusion.** La proposition B est vraie et la proposition C est vraie ; la proposition A est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Chercher les valeurs candidates.**
+Ici $\alpha=a+i$ et $\beta=3+i$, donc $\lvert\alpha\rvert^2=a^2+1$ et $\lvert\beta\rvert^2=9+1=10$. Une infinité de solutions exige $\lvert\alpha\rvert=\lvert\beta\rvert$, soit $a^2+1=10$, d'où $a=3$ ou $a=-3$.
+
+**Étape 2 — Tester $a=3$.**
+L'équation devient $(3+i)z+(3+i)\overline{z}=6+2i$, soit $(3+i)(z+\overline{z})=2(3+i)$. Comme $z+\overline{z}=2x$ et que $3+i\neq0$, on obtient $2x=2$, soit $x=1$, sans condition sur $y$ : il y a bien une infinité de solutions.
+
+**Étape 3 — Écarter $a=-3$.**
+Pour $a=-3$ : $(-3+i)(x+iy)+(3+i)(x-iy)=(-3x-y+3x+y)+i(x-3y+x-3y)=2i(x-3y)$. Ce membre de gauche est imaginaire pur et ne peut donc pas égaler $6+2i$, dont la partie réelle vaut $6$. Seule la valeur $a=3$ convient.
+
+> **Conclusion.** L'unique valeur de $a$ est « 3 ».`,
+    r`**Étape 1 — Traduire l'équation en système.**
+Avec $z=x+iy$ et $x,y\in\mathbb{R}$ :
+$$(1+ia)z=(x-ay)+i(ax+y),\qquad (2-i)\overline{z}=(2x-y)+i(-x-2y).$$
+L'équation équivaut donc à $3x-(a+1)y=12$ et $(a-1)x-y=0$.
+
+**Étape 2 — Exprimer $x$ et $y$ en fonction de $a$.**
+La seconde équation donne $y=(a-1)x$. En reportant dans la première : $3x-(a+1)(a-1)x=12$, soit $(4-a^2)x=12$. Comme $a\neq\pm2$, $x=\frac{12}{4-a^2}$ et $y=\frac{12(a-1)}{4-a^2}$.
+
+**Étape 3 — Imposer que $z_a$ soit réel.**
+$z_a$ est réel si et seulement si $y=0$, c'est-à-dire $a-1=0$ puisque le dénominateur est non nul. Ainsi $a=1$, puis $x=\frac{12}{4-1}=4$ et $z_1=4$. Vérification : $(1+i)\times4+(2-i)\times4=(4+4i)+(8-4i)=12$.
+
+> **Conclusion.** La valeur de $z_a$ est alors $\boxed{4}$.`,
+    r`**Étape 1 — Former le système réel.**
+Avec $z=x+iy$ et $x,y\in\mathbb{R}$ :
+$$(m+i)z=(mx-y)+i(x+my),\qquad (2-i)\overline{z}=(2x-y)+i(-x-2y).$$
+L'équation devient $(m+2)x-2y=1$ et $(m-2)y=0$.
+
+**Étape 2 — Discuter suivant les valeurs de $m$.**
+Si $m\neq 2$, la seconde équation donne $y=0$, puis $(m+2)x=1$ : si $m\neq -2$, il y a une unique solution $x=\frac{1}{m+2}$ ; si $m=-2$, on obtient $0=1$, donc aucune solution. Si $m=2$, le système se réduit à $4x-2y=1$, qui admet une infinité de solutions.
+
+**Étape 3 — Compter les valeurs.**
+Seule la valeur $m=-2$ conduit à une équation sans solution : il y en a exactement une, proposition A. B, C et D sont donc fausses.
+
+> **Conclusion.** La bonne réponse est la proposition A : « exactement une valeur ».`,
+    r`**Étape 1 — Développer et obtenir le système.**
+Avec $z=x+iy$ et $x,y\in\mathbb{R}$ :
+$$(2+i)z=(2x-y)+i(x+2y),\qquad (m-i)\overline{z}=(mx-y)-i(my+x).$$
+La somme vaut $((m+2)x-2y)+i(2-m)y$. L'équation équivaut donc à $(m+2)x-2y=4$ et $(2-m)y=2$.
+
+**Étape 2 — Résoudre le système.**
+Comme $m\neq 2$, $y=\frac{2}{2-m}$. En reportant : $(m+2)x=4+2y=4+\frac{4}{2-m}=\frac{4(3-m)}{2-m}$. Comme $m\neq -2$, on divise par $m+2$ :
+$$x=\frac{4(3-m)}{(2-m)(m+2)}=\frac{4(3-m)}{4-m^2}.$$
+
+**Étape 3 — Contrôler et justifier l'unicité.**
+Pour $m=1$ : $x=\frac{8}{3}$ et $y=2$, donc $z_1=\frac{8}{3}+2i$. On vérifie : $(2+i)z_1+(1-i)\overline{z_1}=\left(\frac{10}{3}+\frac{20}{3}i\right)+\left(\frac{2}{3}-\frac{14}{3}i\right)=4+2i$. De plus $\lvert 2+i\rvert^2=5$ et $\lvert m-i\rvert^2=m^2+1$ diffèrent pour $m\neq\pm2$, ce qui garantit l'unicité.
+
+> **Conclusion.** La partie réelle de $z_m$ est $\boxed{\frac{4(3-m)}{4-m^2}}$, soit [code]4*(3-m)/(4-m^2)[/code].`,
+    r`**Étape 1 — Développer le membre de gauche.**
+Avec $z=x+iy$ et $x,y\in\mathbb{R}$ :
+$$(m-1)z+(m+1)\overline{z}=(m-1)(x+iy)+(m+1)(x-iy)=2mx-2iy.$$
+L'équation devient $2mx-2iy=2m+2i$.
+
+**Étape 2 — Identifier parties réelle et imaginaire.**
+On obtient $2mx=2m$, soit $mx=m$, et $-2y=2$, soit $y=-1$.
+
+**Étape 3 — Discuter suivant la valeur de $m$.**
+Si $m\neq0$, la première équation donne $x=1$ : l'unique solution est $z=1-i$. Si $m=0$, l'équation $mx=m$ devient $0=0$, donc $x$ est quelconque et $y=-1$ : les solutions sont $z=x-i$ avec $x\in\mathbb{R}$. La proposition B est donc la seule correcte ; A oublie le cas $m=0$, C donne le mauvais signe pour $y$, D généralise à tort le cas $m=0$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Si $m \neq 0$, l'unique solution est $z = 1 - i$ ; si $m = 0$, les solutions sont $z = x - i$ avec $x \in \mathbb{R}$. ».`,
   ],
   "exp-complexes-algebrique-p10-s0": [
     r`**Étape 1 — Énoncer la loi de multiplication.**

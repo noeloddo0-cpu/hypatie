@@ -510,6 +510,94 @@ export const bank: Record<string, CahierExerciseInput[]> = {
     { title: r`Divisibilité par $2$ et par $4$`, prompt: r`Un entier divisible par $2$ et par $4$ est-il nécessairement divisible par $8$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 6 },
     { title: r`Critères composés et critères classiques`, prompt: r`Lesquelles des affirmations suivantes, portant sur les critères de divisibilité, sont vraies ?`, type: "multi", options: [r`Un entier divisible par $3$ et par $6$ est divisible par $18$.`, r`Un entier divisible par $2$ et par $4$ n'est pas nécessairement divisible par $8$.`, r`Pour tester la divisibilité par $4$, on regarde les deux derniers chiffres.`, r`Pour le critère de divisibilité par $11$, la somme alternée part du chiffre des unités avec le signe $+$.`], answer: { type: "multi", correct: [1, 2, 3] }, difficulty: 6 },
   ],
+  "exp-arithmetique-congruences-methodes-s0": [
+    { title: r`Chiffre des unités de 3 puissance 121`, prompt: r`Quel est le chiffre des unités de l'entier $3^{121}$ ?`, type: "qcm", options: [r`$9$`, r`$7$`, r`$3$`, r`$1$, car on réduit $121$ à $0$ modulo $4$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Reste de 5 puissance 40 modulo 7`, prompt: r`Quel est le reste de la division euclidienne de $5^{40}$ par $7$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Reste de 2 puissance 2025 modulo 10`, prompt: r`Quel est le reste de la division euclidienne de $2^{2025}$ par $10$ ?`, type: "short", answer: { type: "short", accepted: ["2"] }, difficulty: 1 },
+    { title: r`Congruences vraies par compatibilité et calcul`, prompt: r`Parmi les congruences suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`$3^4\equiv 1\pmod{10}$`, r`$2^3\equiv 1\pmod 7$`, r`$7^2\equiv 1\pmod{10}$`, r`$5^6\equiv 1\pmod 7$`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 1 },
+    { title: r`Reste de 5 puissance 2026 modulo 13`, prompt: r`Quel est le reste de la division euclidienne de $5^{2026}$ par $13$ ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 2 },
+    { title: r`Réduire l'exposant modulo la période 10`, prompt: r`On donne $3^{10}\equiv 1\pmod{11}$. Pour tout entier $x$ tel que $0\le x\le 6$, on note $r$ l'entier tel que $0\le r<10$ et $3^{113+x}\equiv 3^{r}\pmod{11}$. Exprimer $r$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "x+3", variable: "x" }, difficulty: 2 },
+    { title: r`Comportement des restes des puissances de 2 modulo 10`, prompt: r`À propos des restes de la division euclidienne de $2^m$ par $10$ pour $m\ge 1$, quelle affirmation est vraie ?`, type: "qcm", options: [r`La suite des restes atteint $1$ lorsque $m$ est multiple de $4$.`, r`Les restes forment le cycle $2,4,8,6$ et la suite est périodique de période $4$.`, r`Les restes forment le cycle $2,4,8$ de période $3$.`, r`La suite des restes n'est jamais périodique.`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Période, petit théorème de Fermat et théorème d'Euler`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Si $a^T\equiv 1\pmod n$ et $m=qT+r$ avec $0\le r<T$, alors $a^m\equiv a^r\pmod n$.`, r`Modulo $10$, la suite des restes des puissances de $2$ atteint la valeur $1$ à partir de $m=4$.`, r`Si $p$ est premier et si $p$ ne divise pas $a$, alors $a^{p-1}\equiv 1\pmod p$.`, r`Si $\operatorname{PGCD}(a,n)=1$, alors $a^{\varphi(n)}\equiv 1\pmod n$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 2 },
+    { title: r`Exposants donnant le reste 7 modulo 10`, prompt: r`On sait que $3^4\equiv 1\pmod{10}$. Les exposants $m$ tels que $3^m\equiv 7\pmod{10}$ sont exactement les entiers de la forme $4k+r$, où $k$ est un entier naturel et $r\in\{0\,;\,1\,;\,2\,;\,3\}$. Exprimer $m$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "4*k+3", variable: "k" }, difficulty: 3 },
+    { title: r`Reste de 2026 puissance 2026 modulo 7`, prompt: r`Quel est le reste de la division euclidienne de $2026^{2026}$ par $7$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 3 },
+    { title: r`Divisibilité par 5 de 7 puissance 2024 plus 1`, prompt: r`Le nombre $7^{2024}+1$ est-il divisible par $5$ ? Répondre par oui ou non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
+    { title: r`Reste de 2 puissance 4q plus 2 modulo 10`, prompt: r`Pour tout entier naturel $q$, à quoi est congru $2^{4q+2}$ modulo $10$ ?`, type: "qcm", options: [r`$4$`, r`$2$, car l'exposant se réduit à $2$`, r`$6$`, r`$8$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Formule de la somme des puissances de 3`, prompt: r`Pour tout entier naturel $x\ge 1$, on pose $S_x = 1 + 3 + 3^2 + \dots + 3^{x-1}$. Exprimer $S_x$ en fonction de $x$.`, type: "expression", answer: { type: "expression", expected: "(3^x-1)/2", variable: "x" }, difficulty: 4 },
+    { title: r`Reste de 2 puissance 2026 plus 3 puissance 2026 modulo 5`, prompt: r`Quel est le reste de la division euclidienne de $2^{2026}+3^{2026}$ par $5$ ?`, type: "numeric", answer: { type: "numeric", value: 3 }, difficulty: 4 },
+    { title: r`Petit théorème de Fermat, indicatrice d'Euler et contre-exemple`, prompt: r`Parmi les affirmations suivantes, lesquelles sont vraies ?`, type: "multi", options: [r`Pour tout entier $a$, on a $a^{10}\equiv 1\pmod{11}$.`, r`Pour tout entier $a$ non divisible par $11$, on a $a^{10}\equiv 1\pmod{11}$.`, r`$\varphi(10)=4$.`, r`Si $a^6\equiv 1\pmod 7$, alors $a\equiv 1\pmod 7$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 4 },
+    { title: r`Reste de 2 puissance 2026 modulo 13`, prompt: r`On sait que $2^{12}\equiv 1\pmod{13}$. Quelle est la valeur du reste de la division euclidienne de $2^{2026}$ par $13$ ?`, type: "qcm", options: [r`$6$`, r`$10$`, r`$4$`, r`$12$, en réduisant l'exposant modulo $10$ au lieu de $12$`], answer: { type: "qcm", correct: [1] }, difficulty: 4 },
+    { title: r`Reste de 3 puissance 3 puissance 100 modulo 7`, prompt: r`Quel est le reste de la division euclidienne de $3^{3^{100}}$ par $7$ ?`, type: "qcm", options: [r`$1$`, r`$3$`, r`$6$`, r`$4$, en réduisant $3^{100}$ modulo $7$ au lieu de $6$`], answer: { type: "qcm", correct: [2] }, difficulty: 5 },
+    { title: r`Exposants donnant le reste 11 modulo 17`, prompt: r`On donne $3^{16}\equiv 1\pmod{17}$. Les exposants $m$ tels que $3^m\equiv 11\pmod{17}$ sont exactement les entiers de la forme $16k+r$, où $k$ est un entier naturel et $r$ est un entier tel que $0\le r<16$. Exprimer $m$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "16*k+7", variable: "k" }, difficulty: 5 },
+    { title: r`Chiffre des unités de la somme des puissances de 3`, prompt: r`On pose $S = 1 + 3 + 3^2 + \dots + 3^{2025}$. Quel est le chiffre des unités de $S$ ?`, type: "numeric", answer: { type: "numeric", value: 4 }, difficulty: 6 },
+    { title: r`Reste de 2 puissance 2n plus 1 plus 3 puissance 2n plus 1 modulo 5`, prompt: r`Pour tout entier naturel $n$, on pose $A_n = 2^{2n+1} + 3^{2n+1}$. À quoi est congru $A_n$ modulo $5$ ?`, type: "qcm", options: [r`$1$`, r`$2$`, r`$4$`, r`$0$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+  ],
+  "exp-arithmetique-congruences-methodes-s1": [
+    { title: r`Inverse de 7 modulo 11`, prompt: r`Quel entier $u$ compris entre $1$ et $10$ vérifie $7u \equiv 1 \pmod{11}$ ?`, type: "qcm", options: [r`$2$`, r`$3$`, r`$8$`, r`$4$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Résoudre 5x ≡ 3 modulo 7`, prompt: r`Résoudre dans $\mathbb{Z}$ la congruence $5x \equiv 3 \pmod 7$. Quelle est la plus petite solution strictement positive ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 1 },
+    { title: r`Inverse de 3 modulo 10`, prompt: r`Résoudre la congruence $3x \equiv 1 \pmod{10}$. Donner la solution $x$ comprise entre $0$ et $9$.`, type: "short", answer: { type: "short", accepted: ["7"] }, difficulty: 1 },
+    { title: r`Solution de 4x ≡ b modulo 9 en fonction de b`, prompt: r`Soit $b$ un entier. On considère la congruence $4x \equiv b \pmod 9$. Exprimer la solution $x$ modulo $9$ en fonction de $b$, sans réduire le coefficient modulo $9$.`, type: "expression", answer: { type: "expression", expected: "7*b", variable: "b" }, difficulty: 1 },
+    { title: r`Résoudre 9x ≡ 4 modulo 13`, prompt: r`Résoudre dans $\mathbb{Z}$ la congruence $9x \equiv 4 \pmod{13}$. Quelle est la solution $x$ comprise entre $0$ et $12$ ?`, type: "numeric", answer: { type: "numeric", value: 12 }, difficulty: 2 },
+    { title: r`Solution de 12x ≡ 5 modulo 17`, prompt: r`Quelle est la solution modulo $17$ de la congruence $12x \equiv 5 \pmod{17}$ ?`, type: "qcm", options: [r`$x\equiv 16\pmod{17}$`, r`$x\equiv 5\pmod{17}$`, r`$x\equiv 10\pmod{17}$`, r`$x\equiv 7\pmod{17}$, car $12\times7=84\equiv -1\pmod{17}$`], answer: { type: "qcm", correct: [0] }, difficulty: 2 },
+    { title: r`Propriétés de la résolution avec PGCD égal à 1`, prompt: r`Soient $a$ et $b$ deux entiers et $n$ un entier naturel non nul tels que $\operatorname{PGCD}(a,n)=1$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Il existe des entiers $u$ et $v$ tels que $au+nv=1$.`, r`La congruence $ax\equiv b\pmod n$ admet une unique solution modulo $n$.`, r`Si $u$ est un inverse de $a$ modulo $n$, alors $x\equiv ub\pmod n$.`, r`Si $u$ est un inverse de $a$ modulo $n$, alors $x\equiv u+b\pmod n$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Solutions de 6x ≡ 4 modulo 14`, prompt: r`Résoudre la congruence $6x \equiv 4 \pmod{14}$. Quelle est la plus grande solution modulo $14$, comprise entre $0$ et $13$ ?`, type: "numeric", answer: { type: "numeric", value: 10 }, difficulty: 2 },
+    { title: r`Nombre de solutions de 14x ≡ 21 modulo 35`, prompt: r`Combien la congruence $14x \equiv 21 \pmod{35}$ admet-elle de solutions modulo $35$ ?`, type: "qcm", options: [r`$1$`, r`$7$`, r`$5$`, r`Aucune solution, car $14$ et $35$ ne sont pas premiers entre eux.`], answer: { type: "qcm", correct: [1] }, difficulty: 3 },
+    { title: r`Somme des solutions de 12x ≡ 8 modulo 20`, prompt: r`On considère la congruence $12x \equiv 8 \pmod{20}$. Calculer la somme des représentants compris entre $0$ et $19$ de ses solutions modulo $20$.`, type: "numeric", answer: { type: "numeric", value: 46 }, difficulty: 3 },
+    { title: r`Existence de solutions pour 10x ≡ 6 modulo 15`, prompt: r`La congruence $10x \equiv 6 \pmod{15}$ admet-elle au moins une solution ? Répondre par oui ou par non.`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 3 },
+    { title: r`Solution de 3x ≡ 5k modulo 11 en fonction de k`, prompt: r`Soit $k$ un entier. On considère la congruence $3x \equiv 5k \pmod{11}$. Sa solution modulo $11$ s'écrit $x \equiv r k \pmod{11}$ avec $r \in \{0\,;\,1\,;\,\ldots\,;\,10\}$. Donner l'expression de $rk$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "9*k", variable: "k" }, difficulty: 3 },
+    { title: r`Résoudre 23x ≡ 7 modulo 41 par Euclide`, prompt: r`Quelle proposition donne la solution modulo $41$ de la congruence $23x \equiv 7 \pmod{41}$ ?`, type: "qcm", options: [r`$x\equiv 11\pmod{41}$`, r`$x\equiv 25\pmod{41}$`, r`$x\equiv 7\pmod{41}$`, r`$x\equiv 30\pmod{41}$, car $16\times 7=112\equiv 30\pmod{41}$`], answer: { type: "qcm", correct: [0] }, difficulty: 4 },
+    { title: r`Résoudre 34x ≡ 26 modulo 60`, prompt: r`Résoudre la congruence $34x \equiv 26 \pmod{60}$. Quelle est la plus petite solution strictement positive ?`, type: "numeric", answer: { type: "numeric", value: 29 }, difficulty: 4 },
+    { title: r`Forme générale des solutions de 12x ≡ 5 modulo 25`, prompt: r`On résout dans $\mathbb{Z}$ la congruence $12x \equiv 5 \pmod{25}$. Ses solutions sont les entiers de la forme $x = 25k + r$, où $k$ est un entier et $r$ un entier tel que $0 \le r < 25$. Exprimer $x$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "25*k+15", variable: "k" }, difficulty: 4 },
+    { title: r`Analyse de la congruence 10x ≡ 15 modulo 25`, prompt: r`On considère la congruence $10x \equiv 15 \pmod{25}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\operatorname{PGCD}(10,25)=5$ divise $15$, donc il y a exactement $5$ solutions modulo $25$.`, r`La congruence équivaut à $2x\equiv 3\pmod 5$.`, r`Les solutions modulo $25$ sont $3$, $8$, $13$, $18$ et $23$.`, r`La congruence admet une unique solution, car $10$ et $25$ sont premiers entre eux.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Solutions de 20x ≡ 14 modulo 26`, prompt: r`On considère la congruence $20x \equiv 14 \pmod{26}$. Après réduction par le PGCD, ses solutions sont les entiers $x = 13k + r$, où $k\in\mathbb{Z}$ et $r$ est un entier tel que $0 \le r < 13$. Exprimer $x$ en fonction de $k$.`, type: "expression", answer: { type: "expression", expected: "13*k+2", variable: "k" }, difficulty: 5 },
+    { title: r`Toutes les solutions de 35x ≡ 10 modulo 50`, prompt: r`Quelles sont toutes les solutions modulo $50$ de la congruence $35x \equiv 10 \pmod{50}$ ?`, type: "qcm", options: [r`$x\equiv 6\pmod{50}$ est la seule solution, car $7$ est inversible modulo $10$.`, r`$x\equiv 2\pmod{10}$`, r`$x\equiv 6\pmod{50}$`, r`$x\equiv 6\,;\,16\,;\,26\,;\,36\,;\,46\pmod{50}$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Affirmations sur la congruence 18x ≡ 12 modulo 30`, prompt: r`On considère la congruence $18x \equiv 12 \pmod{30}$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`$\operatorname{PGCD}(18,30)=6$ divise $12$, donc il y a $6$ solutions modulo $30$.`, r`Les solutions sont les entiers $x\equiv 4\pmod 5$.`, r`$x=9$ est solution, car $18\times9=162\equiv 12\pmod{30}$.`, r`$x=14$ n'est pas solution de la congruence.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Problème de synthèse : 37x ≡ 11 modulo 100`, prompt: r`Un entier $x$ compris entre $0$ et $99$ vérifie $37x \equiv 11 \pmod{100}$. Quelle est sa valeur ?`, type: "qcm", options: [r`$73$`, r`$3$`, r`$7$`, r`$97$, en prenant pour inverse de $37$ l'entier $27\equiv -73\pmod{100}$`], answer: { type: "qcm", correct: [1] }, difficulty: 6 },
+  ],
+  "exp-arithmetique-congruences-methodes-s2": [
+    { title: r`Reste de 4^3 - 4 modulo 6`, prompt: r`Quel est le reste de la division euclidienne de $4^3 - 4$ par $6$ ?`, type: "numeric", answer: { type: "numeric", value: 0 }, difficulty: 1 },
+    { title: r`Restes possibles d'un carré modulo 4`, prompt: r`Quels sont les restes possibles de $x^2$ dans la division euclidienne par $4$, lorsque $x$ parcourt les entiers ?`, type: "qcm", options: [r`$\{0\,;\,2\}$`, r`$\{0\,;\,1\,;\,2\,;\,3\}$`, r`$\{0\,;\,1\}$`, r`$\{1\,;\,3\}$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
+    { title: r`Reste de 13 au carré modulo 8`, prompt: r`Quel est le reste de la division euclidienne de $13^2$ par $8$ ?`, type: "numeric", answer: { type: "numeric", value: 1 }, difficulty: 1 },
+    { title: r`Exprimer x^2 - 1 pour x = 2k + 1`, prompt: r`On écrit un entier impair sous la forme $x = 2k + 1$, où $k$ est un entier. Exprimer $x^2 - 1$ en fonction de $k$, sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "4*k^2+4*k", variable: "k" }, difficulty: 1 },
+    { title: r`Parité d'un entier dont le carré vaut 1 modulo 8`, prompt: r`Soit $x$ un entier tel que $x^2 \equiv 1 \pmod 8$. Que peut-on dire de la parité de $x$ ? Répondre par « pair » ou « impair ».`, type: "short", answer: { type: "short", accepted: ["impair", "x est impair"] }, difficulty: 2 },
+    { title: r`Reste de 2023 au carré modulo 8`, prompt: r`Quel est le reste de la division euclidienne de $2023^2$ par $8$ ?`, type: "qcm", options: [r`$0$`, r`$1$`, r`$4$`, r`$7$`], answer: { type: "qcm", correct: [1] }, difficulty: 2 },
+    { title: r`Carrés modulo 4 et modulo 8`, prompt: r`À propos des carrés modulo $4$ et modulo $8$, quelles affirmations sont vraies ?`, type: "multi", options: [r`Tout carré est congru à $0$ ou à $1$ modulo $4$.`, r`$x^2 \equiv 2 \pmod 4$ n'a pas de solution.`, r`Tout carré est congru à $0$, à $1$ ou à $4$ modulo $8$.`, r`$x^2 + y^2 \equiv 3 \pmod 4$ a des solutions.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 2 },
+    { title: r`Nombre de solutions de 2x congru à 4 modulo 6`, prompt: r`Combien y a-t-il de restes $x$ modulo $6$ vérifiant la congruence $2x \equiv 4 \pmod 6$ ?`, type: "numeric", answer: { type: "numeric", value: 2 }, difficulty: 2 },
+    { title: r`Différence de x^3 - x entre x + 1 et x`, prompt: r`Développer et réduire l'expression $(x+1)^3 - (x+1) - (x^3 - x)$.`, type: "expression", answer: { type: "expression", expected: "3*x^2+3*x", variable: "x" }, difficulty: 3 },
+    { title: r`Solutions de x^2 congru à x modulo 10`, prompt: r`Quels sont les restes $x$ modulo $10$ tels que $x^2 \equiv x \pmod{10}$ ?`, type: "qcm", options: [r`$\{0\,;\,1\,;\,5\,;\,6\}$`, r`$\{0\,;\,1\}$`, r`$\{0\,;\,1\,;\,4\,;\,5\}$`, r`$\{0\,;\,5\,;\,6\}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Équation x^2 + y^2 congru à 3 modulo 4`, prompt: r`L'équation $x^2 + y^2 \equiv 3 \pmod 4$ admet-elle des solutions entières $x$ et $y$ ? Répondre par « oui » ou « non ».`, type: "short", answer: { type: "short", accepted: ["non", "aucune", "aucune solution"] }, difficulty: 3 },
+    { title: r`Recombinaison modulo 6 à partir de modulo 2 et modulo 3`, prompt: r`On cherche des entiers $x$ vérifiant simultanément deux congruences. Quelles implications sont vraies ?`, type: "multi", options: [r`$x \equiv 1 \pmod 2$ et $x \equiv 2 \pmod 3$ impliquent $x \equiv 5 \pmod 6$.`, r`$x \equiv 0 \pmod 2$ et $x \equiv 2 \pmod 3$ impliquent $x \equiv 2 \pmod 6$.`, r`$x \equiv 1 \pmod 2$ et $x \equiv 1 \pmod 3$ impliquent $x \equiv 5 \pmod 6$.`, r`$x \equiv 0 \pmod 2$ et $x \equiv 1 \pmod 3$ impliquent $x \equiv 4 \pmod 6$.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 3 },
+    { title: r`Somme de trois carrés modulo 8`, prompt: r`Quel est le seul reste modulo $8$ qui ne peut pas s'écrire comme la somme de trois carrés d'entiers ?`, type: "qcm", options: [r`$3$`, r`$5$`, r`$6$`, r`$7$`], answer: { type: "qcm", correct: [3] }, difficulty: 4 },
+    { title: r`Reste modulo 35 par recombinaison de modulo 5 et modulo 7`, prompt: r`Un entier $x$ vérifie $x \equiv 2 \pmod 5$ et $x \equiv 3 \pmod 7$. Quel est le reste de $x$ dans la division euclidienne par $35$ ?`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 4 },
+    { title: r`Différence f(x+2) - f(x) pour f(x) = x^3 - x`, prompt: r`On pose $f(x) = x^3 - x$. Exprimer $f(x+2) - f(x)$ en fonction de $x$, sous forme développée et réduite.`, type: "expression", answer: { type: "expression", expected: "6*x^2+12*x+6", variable: "x" }, difficulty: 4 },
+    { title: r`Recombinaison modulo 12 à partir de modulo 4 et modulo 3`, prompt: r`Quelles implications concernant un entier $x$ sont vraies ?`, type: "multi", options: [r`$x \equiv 1 \pmod 4$ et $x \equiv 2 \pmod 3$ impliquent $x \equiv 5 \pmod{12}$.`, r`$x \equiv 3 \pmod 4$ et $x \equiv 2 \pmod 3$ impliquent $x \equiv 6 \pmod{12}$.`, r`$x \equiv 2 \pmod 4$ et $x \equiv 1 \pmod 3$ impliquent $x \equiv 10 \pmod{12}$.`, r`$x \equiv 0 \pmod 4$ et $x \equiv 0 \pmod 3$ impliquent $x \equiv 0 \pmod{12}$.`], answer: { type: "multi", correct: [0, 2, 3] }, difficulty: 4 },
+    { title: r`Nombre de solutions de x^2 congru à 1 modulo 24`, prompt: r`Combien y a-t-il de restes $x$ modulo $24$ tels que $x^2 \equiv 1 \pmod{24}$ ?`, type: "qcm", options: [r`$2$`, r`$4$`, r`$6$`, r`$8$`], answer: { type: "qcm", correct: [3] }, difficulty: 5 },
+    { title: r`Plus petit entier vérifiant trois congruences`, prompt: r`Quel est le plus petit entier naturel $n$ tel que $n \equiv 3 \pmod 4$, $n \equiv 2 \pmod 5$ et $n \equiv 4 \pmod 7$ ?`, type: "numeric", answer: { type: "numeric", value: 67 }, difficulty: 5 },
+    { title: r`Plus grand diviseur commun à tous les n^7 - n`, prompt: r`Quel est le plus grand entier naturel $d$ tel que $n^7 - n$ soit divisible par $d$ pour tout entier $n$ ?`, type: "qcm", options: [r`$6$`, r`$12$`, r`$42$`, r`$84$`], answer: { type: "qcm", correct: [2] }, difficulty: 6 },
+    { title: r`Accroissement de x^5 - x entre x + 1 et x`, prompt: r`Développer et réduire l'expression $(x+1)^5 - (x+1) - (x^5 - x)$.`, type: "expression", answer: { type: "expression", expected: "5*x^4+10*x^3+10*x^2+5*x", variable: "x" }, difficulty: 6 },
+  ],
+  "exp-arithmetique-congruences-methodes-s3": [
+    { title: r`Solution modulo 15 par substitution`, prompt: r`Quelle est la solution modulo $15$ du système $x \equiv 1 \pmod 3$, $x \equiv 2 \pmod 5$ ?`, type: "qcm", options: [r`$x \equiv 2 \pmod{15}$`, r`$x \equiv 7 \pmod{15}$`, r`$x \equiv 8 \pmod{15}$`, r`$x \equiv 13 \pmod{15}$, car $1 + 3 \times 4 = 13$`], answer: { type: "qcm", correct: [1] }, difficulty: 1 },
+    { title: r`Plus petit entier solution de deux congruences`, prompt: r`Déterminer le plus petit entier strictement positif solution du système $x \equiv 3 \pmod 5$, $x \equiv 4 \pmod 7$.`, type: "numeric", answer: { type: "numeric", value: 18 }, difficulty: 1 },
+    { title: r`Module des solutions d'un système compatible`, prompt: r`Le système $x \equiv 3 \pmod 4$, $x \equiv 5 \pmod 6$ est compatible. Modulo quel entier naturel non nul les solutions sont-elles toutes congruentes ?`, type: "short", answer: { type: "short", accepted: ["12"] }, difficulty: 1 },
+    { title: r`Solution générale en fonction de k`, prompt: r`Résoudre le système $x \equiv 1 \pmod 3$, $x \equiv 2 \pmod 5$. Donner l'expression de la solution générale en fonction de l'entier $k$, sous la forme $a + 15k$ où $a$ est un entier à déterminer.`, type: "expression", answer: { type: "expression", expected: "7+15*k", variable: "k" }, difficulty: 1 },
+    { title: r`Système avec modules non premiers entre eux`, prompt: r`Quelle est l'ensemble des solutions du système $x \equiv 2 \pmod 6$, $x \equiv 5 \pmod 9$ ?`, type: "qcm", options: [r`Aucune solution, car $6$ et $9$ ne sont pas premiers entre eux.`, r`$x \equiv 14 \pmod{54}$`, r`$x \equiv 5 \pmod{18}$`, r`$x \equiv 14 \pmod{18}$`], answer: { type: "qcm", correct: [3] }, difficulty: 2 },
+    { title: r`Plus petit entier solution avec PGCD 2`, prompt: r`Déterminer le plus petit entier strictement positif solution du système $x \equiv 5 \pmod 6$, $x \equiv 3 \pmod 8$.`, type: "numeric", answer: { type: "numeric", value: 11 }, difficulty: 2 },
+    { title: r`Restes chinois et méthode de substitution`, prompt: r`À propos du théorème des restes chinois et de la méthode de substitution, quelles affirmations sont vraies ?`, type: "multi", options: [r`Si $m$ et $n$ sont premiers entre eux, le système $x \equiv a \pmod m$, $x \equiv b \pmod n$ admet une unique solution modulo $mn$.`, r`Pour résoudre ce système, on peut poser $x = a + mk$ avec $k \in \mathbb{Z}$ et reporter dans la seconde congruence.`, r`Si $m$ et $n$ ne sont pas premiers entre eux, le système n'admet jamais de solution.`, r`L'inverse de $m$ modulo $n$ peut se trouver par l'algorithme d'Euclide étendu (Bézout) ou par essai lorsque $n$ est petit.`], answer: { type: "multi", correct: [0, 1, 3] }, difficulty: 2 },
+    { title: r`Solution paramétrée par a modulo 35`, prompt: r`Soit $a$ un entier. Le système $x \equiv a \pmod 5$, $x \equiv 0 \pmod 7$ admet une unique solution modulo $35$. Exprimer cette solution modulo $35$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "21*a", variable: "a" }, difficulty: 2 },
+    { title: r`Trois congruences de proche en proche`, prompt: r`Quelle est la solution modulo $30$ du système $x \equiv 1 \pmod 2$, $x \equiv 2 \pmod 3$, $x \equiv 3 \pmod 5$ ?`, type: "qcm", options: [r`$x \equiv 23 \pmod{30}$`, r`$x \equiv 17 \pmod{30}$`, r`$x \equiv 23 \pmod{60}$`, r`$x \equiv 5 \pmod{30}$`], answer: { type: "qcm", correct: [0] }, difficulty: 3 },
+    { title: r`Plus petite solution de trois congruences`, prompt: r`Déterminer le plus petit entier strictement positif solution du système $x \equiv 2 \pmod 5$, $x \equiv 3 \pmod 7$, $x \equiv 4 \pmod 9$.`, type: "numeric", answer: { type: "numeric", value: 157 }, difficulty: 3 },
+    { title: r`Analyse d'un système non premier`, prompt: r`On considère le système $x \equiv 3 \pmod 4$, $x \equiv 5 \pmod 6$. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le système est incompatible car $4$ et $6$ ne sont pas premiers entre eux.`, r`Le système admet des solutions, toutes congruentes modulo $12$.`, r`$11$ est une solution du système.`, r`Les solutions sont exactement les entiers $x \equiv 11 \pmod{24}$.`], answer: { type: "multi", correct: [1, 2] }, difficulty: 3 },
+    { title: r`Toutes les solutions modulo 12 en fonction de k`, prompt: r`Résoudre le système $x \equiv 3 \pmod 4$, $x \equiv 1 \pmod 6$. Donner l'expression de toutes les solutions en fonction de l'entier $k$, sous la forme $a + 12k$ où $a$ est un entier à déterminer.`, type: "expression", answer: { type: "expression", expected: "7+12*k", variable: "k" }, difficulty: 3 },
+    { title: r`Plus petite solution au-delà de 100`, prompt: r`On cherche les entiers $x$ tels que $x \equiv 2 \pmod 3$, $x \equiv 3 \pmod 4$ et $x \equiv 4 \pmod 5$. Quel est le plus petit entier $x$ strictement supérieur à $100$ ?`, type: "qcm", options: [r`$x = 59$`, r`$x = 99$`, r`$x = 119$`, r`$x = 179$`], answer: { type: "qcm", correct: [2] }, difficulty: 4 },
+    { title: r`Plus petite solution supérieure à 2024`, prompt: r`Déterminer le plus petit entier strictement supérieur à $2024$ solution du système $x \equiv 1 \pmod 3$, $x \equiv 2 \pmod 5$, $x \equiv 3 \pmod 7$.`, type: "numeric", answer: { type: "numeric", value: 2047 }, difficulty: 4 },
+    { title: r`Conditions d'existence et de structure`, prompt: r`Soient $m$ et $n$ deux entiers naturels non nuls, $a$ et $b$ deux entiers. Quelles affirmations sont vraies ?`, type: "multi", options: [r`Le système $x \equiv a \pmod m$, $x \equiv b \pmod n$ admet des solutions si et seulement si $a \equiv b \pmod{\operatorname{PGCD}(m,n)}$.`, r`Lorsqu'il existe des solutions, elles forment une unique classe modulo $\operatorname{PPCM}(m,n)$.`, r`Si $\operatorname{PGCD}(m,n) > 1$, le système admet toujours exactement $\operatorname{PGCD}(m,n)$ classes de solutions modulo $mn$.`, r`Lorsqu'il existe des solutions, il y en a exactement $\operatorname{PGCD}(m,n)$ classes distinctes modulo $\operatorname{PPCM}(m,n)$.`], answer: { type: "multi", correct: [0, 1] }, difficulty: 4 },
+    { title: r`Solution modulo 30 en fonction du paramètre a`, prompt: r`Soit $a$ un entier impair. On considère le système $x \equiv a \pmod 6$, $x \equiv 1 \pmod{10}$. Exprimer la solution de ce système modulo $30$ en fonction de $a$.`, type: "expression", answer: { type: "expression", expected: "10*a-9", variable: "a" }, difficulty: 4 },
+    { title: r`Trois modules non premiers deux à deux`, prompt: r`Quelle est l'ensemble des solutions du système $x \equiv 1 \pmod 6$, $x \equiv 3 \pmod 8$, $x \equiv 4 \pmod 9$ ?`, type: "qcm", options: [r`$x \equiv 67 \pmod{216}$`, r`$x \equiv 67 \pmod{72}$`, r`$x \equiv 31 \pmod{72}$`, r`Aucune solution, car $6$, $8$ et $9$ ne sont pas deux à deux premiers entre eux.`], answer: { type: "qcm", correct: [1] }, difficulty: 5 },
+    { title: r`Quatre congruences en cascade`, prompt: r`Déterminer le plus petit entier strictement positif $n$ tel que $n \equiv 1 \pmod 2$, $n \equiv 2 \pmod 3$, $n \equiv 3 \pmod 4$ et $n \equiv 4 \pmod 5$.`, type: "short", answer: { type: "short", accepted: ["59"] }, difficulty: 5 },
+    { title: r`Contrôle de qualité par paquets`, prompt: r`Des pièces sont rangées par paquets de $7$, de $11$ ou de $13$. Il reste respectivement $3$, $5$ et $6$ pièces. Le nombre total $N$ de pièces est compris entre $1000$ et $2000$. Quelle est la valeur de $N$ ?`, type: "qcm", options: [r`$N = 500$`, r`$N = 1001$`, r`$N = 1496$`, r`$N = 1501$`], answer: { type: "qcm", correct: [3] }, difficulty: 6 },
+    { title: r`Système de trois congruences modulo 990`, prompt: r`Déterminer le plus petit entier strictement positif solution du système $x \equiv 2 \pmod 9$, $x \equiv 3 \pmod{10}$, $x \equiv 4 \pmod{11}$.`, type: "numeric", answer: { type: "numeric", value: 983 }, difficulty: 6 },
+  ],
   "exp-arithmetique-congruences-p10-s0": [
     { title: r`Écriture binaire de 45`, prompt: r`L'écriture de l'entier $45$ en base $2$ est :`, type: "qcm", options: [r`$(101011)_2$`, r`$(110101)_2$`, r`$(101101)_2$`, r`$(1001101)_2$`], answer: { type: "qcm", correct: [2] }, difficulty: 1 },
     { title: r`Valeur décimale de (11011) en base 2`, prompt: r`Quelle est la valeur décimale du nombre dont l'écriture en base $2$ est $(11011)_2$ ?`, type: "numeric", answer: { type: "numeric", value: 27 }, difficulty: 1 },
@@ -5499,6 +5587,807 @@ $4$ est divisible par $2$ et par $4$ mais pas par $8$ : B est vraie. Un entier e
 Pour le critère de $11$, on calcule la somme alternée des chiffres en partant des unités avec le signe $+$ : par exemple $264$ donne $4-6+2=0$, donc $264$ est divisible par $11$ ($264=11\times24$). D est vraie.
 
 > **Conclusion.** Les bonnes réponses sont la proposition B : « Un entier divisible par $2$ et par $4$ n'est pas nécessairement divisible par $8$. », la proposition C : « Pour tester la divisibilité par $4$, on regarde les deux derniers chiffres. » et la proposition D : « Pour le critère de divisibilité par $11$, la somme alternée part du chiffre des unités avec le signe $+$. ».`,
+  ],
+  "exp-arithmetique-congruences-methodes-s0": [
+    r`**Étape 1 — Chercher une période des puissances de $3$ modulo $10$.**
+On calcule les restes successifs sans jamais calculer $3^{121}$ :
+$$3^1\equiv 3,\quad 3^2\equiv 9,\quad 3^3\equiv 27\equiv 7,\quad 3^4\equiv 81\equiv 1\pmod{10}.$$
+La période est donc $T=4$.
+
+**Étape 2 — Réduire l'exposant $121$ modulo $4$.**
+On écrit la division euclidienne $121=4\times 30+1$. Ainsi
+$$3^{121}=(3^4)^{30}\times 3^1\equiv 1^{30}\times 3\equiv 3\pmod{10}.$$
+Le chiffre des unités est donc $3$, proposition C.
+
+**Étape 3 — Écarter les distracteurs.**
+A correspond à $3^2\equiv 9$ (mauvais reste), B à $3^3\equiv 7$ (exposant réduit à $3$ par erreur) et D à une réduction erronée de $121$ à $0$ modulo $4$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $3$ ».`,
+    r`**Étape 1 — Calculer les restes successifs de $5^m$ modulo $7$.**
+On réduit à chaque étape :
+$$5^1\equiv 5,\quad 5^2\equiv 25\equiv 4,\quad 5^3\equiv 4\times 5=20\equiv 6,\quad 5^4\equiv 6\times 5=30\equiv 2\pmod 7,$$
+puis $5^5\equiv 2\times 5\equiv 3$ et $5^6\equiv 3\times 5=15\equiv 1\pmod 7$. La période est $T=6$.
+
+**Étape 2 — Réduire l'exposant $40$.**
+On écrit $40=6\times 6+4$. Par compatibilité avec les puissances,
+$$5^{40}=(5^6)^6\times 5^4\equiv 1^6\times 2=2\pmod 7.$$
+
+**Étape 3 — Vérifier.**
+Le reste $2$ est bien compris entre $0$ et $6$, et $5^4=625=7\times 89+2$ redonne $2$ modulo $7$.
+
+> **Conclusion.** Le reste de la division euclidienne de $5^{40}$ par $7$ est $\boxed{2}$.`,
+    r`**Étape 1 — Observer les premières puissances de $2$ modulo $10$.**
+On a $2^1\equiv 2$, $2^2\equiv 4$, $2^3\equiv 8$, $2^4\equiv 16\equiv 6$ et $2^5\equiv 12\equiv 2\pmod{10}$. La suite des restes est donc $2,4,8,6,2,\ldots$ : elle est périodique de période $4$, sans jamais valoir $1$.
+
+**Étape 2 — Réduire l'exposant $2025$ modulo $4$.**
+La division euclidienne donne $2025=4\times 506+1$. Comme $2^{4}\equiv 6\pmod{10}$ et $6^2\equiv 6\pmod{10}$, on a $6^{506}\equiv 6$, donc
+$$2^{2025}=(2^4)^{506}\times 2^1\equiv 6\times 2=12\equiv 2\pmod{10}.$$
+On pouvait aussi appliquer directement la règle $2^m\equiv 2^r$ avec $r=1$.
+
+**Étape 3 — Conclure.**
+Le reste de la division euclidienne de $2^{2025}$ par $10$ est donc $2$.
+
+> **Conclusion.** La réponse est « 2 ».`,
+    r`**Étape 1 — Vérifier les propositions A et B par le calcul.**
+A : $3^4=81=8\times 10+1$, donc $3^4\equiv 1\pmod{10}$ : A est vraie. B : $2^3=8=7+1$, donc $2^3\equiv 1\pmod 7$ : B est vraie.
+
+**Étape 2 — Vérifier les propositions C et D.**
+C : $7^2=49=4\times 10+9$, donc $7^2\equiv 9\pmod{10}$ et non $1$ : C est fausse. D : $5^3=125\equiv 6\pmod 7$, donc $5^6=(5^3)^2\equiv 6^2=36\equiv 1\pmod 7$ : D est vraie.
+
+**Étape 3 — Conclure.**
+Les congruences vraies sont donc A, B et D.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Utiliser le petit théorème de Fermat.**
+Le nombre $13$ est premier et $13$ ne divise pas $5$. Donc $5^{12}\equiv 1\pmod{13}$ : une période est $T=12$.
+
+**Étape 2 — Réduire l'exposant $2026$.**
+On effectue la division euclidienne : $2026=12\times 168+10$. Ainsi
+$$5^{2026}=(5^{12})^{168}\times 5^{10}\equiv 5^{10}\pmod{13}.$$
+Comme $5^2=25\equiv -1\pmod{13}$, on obtient $5^{10}=(5^2)^5\equiv (-1)^5=-1\equiv 12\pmod{13}$.
+
+**Étape 3 — Vérifier.**
+On pouvait aussi remarquer que $5^4\equiv 1\pmod{13}$ et $2026=4\times 506+2$, d'où $5^{2026}\equiv 5^2\equiv 12\pmod{13}$. Le reste $12$ est bien compris entre $0$ et $12$.
+
+> **Conclusion.** Le reste de la division euclidienne de $5^{2026}$ par $13$ est $\boxed{12}$.`,
+    r`**Étape 1 — Utiliser la période $10$ donnée.**
+On sait que $3^{10}\equiv 1\pmod{11}$. Par compatibilité avec les puissances, pour tout entier $q$, $(3^{10})^q\equiv 1\pmod{11}$.
+
+**Étape 2 — Écrire la division euclidienne de l'exposant par $10$.**
+On a $113=10\times 11+3$, donc $113+x=10\times 11+(x+3)$. Pour $0\le x\le 6$, on a $0\le x+3\le 9<10$ : le reste de la division euclidienne de $113+x$ par $10$ est donc exactement $r=x+3$.
+
+**Étape 3 — Conclure.**
+Ainsi $3^{113+x}=(3^{10})^{11}\times 3^{x+3}\equiv 3^{x+3}\pmod{11}$, ce qui est bien de la forme $3^r$ avec $r=x+3$ compris entre $0$ et $9$.
+
+> **Conclusion.** On obtient $r=\boxed{x+3}$, soit [code]x+3[/code].`,
+    r`**Étape 1 — Calculer les restes successifs de $2^m$ modulo $10$.**
+On a $2^1\equiv 2$, $2^2\equiv 4$, $2^3\equiv 8$, $2^4\equiv 16\equiv 6$, puis $2^5\equiv 6\times 2\equiv 2\pmod{10}$. La suite des restes est donc $2,4,8,6,2,4,\ldots$ : elle se répète tous les $4$ termes (proposition B).
+
+**Étape 2 — Écarter les autres propositions.**
+A est fausse : pour $m=4$, on a $2^4\equiv 6\pmod{10}$ et non $1$ ; la valeur $1$ n'apparaît jamais. C est fausse : $2^3\equiv 8$ mais $2^4\equiv 6$, donc la période n'est pas $3$. D est fausse : la suite est au contraire périodique, de période $4$.
+
+**Étape 3 — Justifier la périodicité.**
+Si $m=4q+r$ avec $1\le r\le 4$, alors $2^m\equiv 2^r\pmod{10}$ : la période $4$ permet de réduire tout exposant.
+
+> **Conclusion.** La bonne réponse est la proposition B : « Les restes forment le cycle $2,4,8,6$ et la suite est périodique de période $4$. ».`,
+    r`**Étape 1 — Vérifier la proposition A.**
+Si $a^T\equiv 1\pmod n$ et $m=qT+r$, alors $a^m=(a^T)^q\times a^r\equiv 1^q\times a^r=a^r\pmod n$ : A est vraie, c'est la règle de réduction d'un exposant par périodicité.
+
+**Étape 2 — Vérifier la proposition B.**
+Modulo $10$, $2^1\equiv 2$, $2^2\equiv 4$, $2^3\equiv 8$ et $2^4\equiv 6$ : à partir de $m=4$ la valeur obtenue est $6$ et non $1$. La suite $2,4,8,6,2,\ldots$ n'atteint jamais $1$ : B est fausse.
+
+**Étape 3 — Vérifier les propositions C et D.**
+C est le petit théorème de Fermat : si $p$ est premier et $p\nmid a$, alors $a^{p-1}\equiv 1\pmod p$. D est le théorème d'Euler : si $\operatorname{PGCD}(a,n)=1$, alors $a^{\varphi(n)}\equiv 1\pmod n$. C et D sont vraies.
+
+> **Conclusion.** La proposition A est vraie, la proposition C est vraie et la proposition D est vraie ; la proposition B est fausse.`,
+    r`**Étape 1 — Dresser le cycle des restes de $3^m$ modulo $10$.**
+On a $3^1\equiv 3$, $3^2\equiv 9$, $3^3\equiv 7$ et $3^4\equiv 1\pmod{10}$. La période est $4$, et le reste $7$ apparaît exactement lorsque $m\equiv 3\pmod 4$.
+
+**Étape 2 — Traduire avec la division euclidienne.**
+Soit $m=4k+r$ avec $0\le r<4$. Alors $3^m=(3^4)^k\times 3^r\equiv 3^r\pmod{10}$. Pour obtenir le reste $7$, il faut donc $3^r\equiv 7\pmod{10}$, ce qui impose $r=3$ d'après le cycle ci-dessus. Ainsi $m=4k+3$.
+
+**Étape 3 — Vérifier.**
+Pour $k=0$, $m=3$ donne $3^3=27\equiv 7\pmod{10}$ ; pour $k=1$, $m=7$ donne $3^7\equiv 3^3\equiv 7\pmod{10}$ par réduction modulo $4$.
+
+> **Conclusion.** On obtient $m=\boxed{4k+3}$, soit [code]4*k+3[/code].`,
+    r`**Étape 1 — Réduire la base modulo $7$.**
+On a $2026=7\times 289+3$, donc $2026\equiv 3\pmod 7$. Par compatibilité avec les puissances, $2026^{2026}\equiv 3^{2026}\pmod 7$.
+
+**Étape 2 — Trouver une période des puissances de $3$ modulo $7$.**
+On calcule $3^1\equiv 3$, $3^2\equiv 2$, $3^3\equiv 6\equiv -1$, donc $3^6=(3^3)^2\equiv (-1)^2=1\pmod 7$. La période $T=6$ convient.
+
+**Étape 3 — Réduire l'exposant $2026$.**
+On écrit $2026=6\times 337+4$. Ainsi
+$$3^{2026}=(3^6)^{337}\times 3^4\equiv 1\times 81\equiv 4\pmod 7.$$
+Le reste est bien compris entre $0$ et $6$.
+
+> **Conclusion.** Le reste de la division euclidienne de $2026^{2026}$ par $7$ est $\boxed{4}$.`,
+    r`**Étape 1 — Étudier les puissances de $7$ modulo $5$.**
+Modulo $5$, $7\equiv 2$, donc $7^{2024}\equiv 2^{2024}\pmod 5$. Or $2^1\equiv 2$, $2^2\equiv 4\equiv -1$, donc $2^4\equiv 1\pmod 5$ : la période est $4$.
+
+**Étape 2 — Réduire l'exposant $2024$.**
+On a $2024=4\times 506+0$ : l'exposant est un multiple de $4$. Donc
+$$7^{2024}\equiv 2^{2024}=(2^4)^{506}\equiv 1^{506}=1\pmod 5.$$
+
+**Étape 3 — Conclure sur la divisibilité.**
+On en déduit $7^{2024}+1\equiv 1+1=2\pmod 5$. Le nombre $7^{2024}+1$ n'est donc pas divisible par $5$.
+
+> **Conclusion.** La réponse est « non ».`,
+    r`**Étape 1 — Reconnaître la périodicité modulo $10$.**
+On a $2^1\equiv 2$, $2^2\equiv 4$, $2^3\equiv 8$, $2^4\equiv 6$ et $2^5\equiv 2\pmod{10}$. Les restes de $2^m$ modulo $10$ se répètent donc avec la période $4$.
+
+**Étape 2 — Réduire l'exposant $4q+2$.**
+Pour tout entier naturel $q$, la division euclidienne de $4q+2$ par $4$ donne le quotient $q$ et le reste $2$. Par compatibilité avec les puissances,
+$$2^{4q+2}=(2^4)^q\times 2^2\equiv 6^q\times 4\pmod{10}.$$
+Or $6^q\equiv 6\pmod{10}$ pour $q\ge 1$, donc $6^q\times 4\equiv 24\equiv 4\pmod{10}$ ; pour $q=0$, $2^2=4$. Dans tous les cas, le reste est $4$, proposition A.
+
+**Étape 3 — Écarter les distracteurs.**
+B confond l'exposant réduit $2$ avec la valeur de la puissance ; C est le reste de $2^4$ et D celui de $2^3$, associés à d'autres restes de l'exposant modulo $4$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $4$ ».`,
+    r`**Étape 1 — Reconnaître une somme de termes d'une suite géométrique.**
+La somme $S_x = 1 + 3 + 3^2 + \dots + 3^{x-1}$ comporte $x$ termes, le premier vaut $1$ et la raison vaut $3$. Pour $x\ge 1$,
+$$S_x = 1\times\frac{1-3^x}{1-3} = \frac{3^x-1}{2}.$$
+
+**Étape 2 — Retrouver la formule par soustraction.**
+En multipliant par $3$ : $3S_x = 3 + 3^2 + \dots + 3^x$. En soustrayant, les termes intermédiaires s'annulent :
+$$3S_x - S_x = 3^x - 1, \qquad\text{donc}\qquad 2S_x = 3^x - 1.$$
+On obtient bien $S_x = \frac{3^x-1}{2}$.
+
+**Étape 3 — Vérifier et relier à la périodicité.**
+Pour $x=1$, $S_1 = 1$ et $\frac{3-1}{2}=1$ ; pour $x=4$, $S_4 = 1+3+9+27 = 40$ et $\frac{81-1}{2}=40$. Comme $3^4\equiv 1\pmod{10}$, chaque bloc de $4$ termes est congru à $40\equiv 0\pmod{10}$.
+
+> **Conclusion.** On obtient $S_x=\boxed{(3^x-1)/2}$, soit [code](3^x-1)/2[/code].`,
+    r`**Étape 1 — Réduire $2^{2026}$ modulo $5$.**
+On a $2^4=16\equiv 1\pmod 5$, donc la période $4$ convient. Or $2026=4\times 506+2$, donc
+$$2^{2026}=(2^4)^{506}\times 2^2\equiv 1\times 4=4\pmod 5.$$
+
+**Étape 2 — Réduire $3^{2026}$ modulo $5$.**
+De même $3^4=81\equiv 1\pmod 5$ et $2026=4\times 506+2$, donc
+$$3^{2026}\equiv 3^2=9\equiv 4\pmod 5.$$
+
+**Étape 3 — Additionner et conclure.**
+Par compatibilité avec l'addition, $2^{2026}+3^{2026}\equiv 4+4=8\equiv 3\pmod 5$. Le reste $3$ est bien compris entre $0$ et $4$.
+
+> **Conclusion.** Le reste de la division euclidienne de $2^{2026}+3^{2026}$ par $5$ est $\boxed{3}$.`,
+    r`**Étape 1 — Analyser les propositions A et B.**
+A est fausse : pour $a=11$, $11^{10}\equiv 0\pmod{11}$ et non $1$. B est vraie : c'est exactement le petit théorème de Fermat, valable lorsque le nombre premier $11$ ne divise pas $a$.
+
+**Étape 2 — Vérifier la proposition C.**
+Les entiers de $\{1\,;\,2\,;\,\dots\,;\,10\}$ premiers avec $10$ sont $1$, $3$, $7$ et $9$ : ils sont au nombre de $4$, donc $\varphi(10)=4$. C est vraie.
+
+**Étape 3 — Chercher un contre-exemple pour D.**
+Prenons $a=2$ : $2^6=64=7\times 9+1$, donc $2^6\equiv 1\pmod 7$, pourtant $2\not\equiv 1\pmod 7$. L'implication D est donc fausse.
+
+> **Conclusion.** La proposition B est vraie et la proposition C est vraie ; la proposition A et la proposition D sont fausses.`,
+    r`**Étape 1 — Réduire l'exposant $2026$ modulo $12$.**
+Le nombre $12$ est une période car $2^{12}\equiv 1\pmod{13}$. On effectue la division euclidienne : $2026=12\times 168+10$. Donc
+$$2^{2026}=(2^{12})^{168}\times 2^{10}\equiv 2^{10}\pmod{13}.$$
+
+**Étape 2 — Calculer $2^{10}$ modulo $13$.**
+$2^{10}=1024=13\times 78+10$, donc $2^{10}\equiv 10\pmod{13}$. Le reste est $10$, proposition B.
+
+**Étape 3 — Écarter les distracteurs.**
+A est le reste de $2^5$ et C celui de $2^2$, qui ne correspondent pas au bon exposant réduit. D est le piège classique : en réduisant $2026$ modulo $10$ au lieu de $12$, on trouve $2026\equiv 6\pmod{10}$ puis $2^6=64\equiv 12\pmod{13}$, ce qui utilise une fausse période.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $10$ ».`,
+    r`**Étape 1 — Identifier la période utile pour l'exposant.**
+Modulo $7$, on a $3^1\equiv 3$, $3^2\equiv 2$, $3^3\equiv 6$, $3^4\equiv 4$, $3^5\equiv 5$ et $3^6\equiv 1\pmod 7$. Les puissances de $3$ modulo $7$ dépendent donc de l'exposant modulo $6$.
+
+**Étape 2 — Réduire l'exposant $3^{100}$ modulo $6$.**
+On a $3^1\equiv 3\pmod 6$ et $3^{k+1}=3\times 3^k\equiv 3\times 3=9\equiv 3\pmod 6$ pour $k\ge 1$ : par récurrence, $3^{100}\equiv 3\pmod 6$.
+
+**Étape 3 — Calculer le reste et écarter les distracteurs.**
+Ainsi $3^{3^{100}}\equiv 3^3=27\equiv 6\pmod 7$, proposition C. A est impossible car $3^6$ est le premier retour à $1$. B oublie que $3^3\equiv 6$ ; D provient d'une réduction de $3^{100}$ modulo $7$ (on trouve $3^{100}\equiv 4$ puis $3^4\equiv 4$), ce qui est une erreur de module.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $6$ ».`,
+    r`**Étape 1 — Calculer les puissances de $3$ modulo $17$.**
+On a $3^2=9$, $3^4=81\equiv 13\pmod{17}$ et $3^7=3^4\times 3^2\times 3\equiv 13\times 9\times 3=351\equiv 11\pmod{17}$, car $17\times 20=340$. Donc $r=7$ convient.
+
+**Étape 2 — Vérifier que $16$ est la plus petite période.**
+On a $3^8=3^7\times 3\equiv 11\times 3=33\equiv 16\equiv -1\pmod{17}$, donc $3^{16}=(3^8)^2\equiv 1\pmod{17}$. De plus $3^1$, $3^2$, $3^4$ et $3^8$ sont différents de $1$ modulo $17$ ; comme les seuls diviseurs de $16$ sont $1,2,4,8,16$, la plus petite période est bien $16$.
+
+**Étape 3 — Conclure sur les exposants.**
+Si $3^m\equiv 11\equiv 3^7\pmod{17}$, alors $3^{m-7}\equiv 1\pmod{17}$ (car $3$ est inversible modulo $17$), donc $16$ divise $m-7$ et $m=16k+7$ avec $k$ entier naturel.
+
+> **Conclusion.** On obtient $m=\boxed{16k+7}$, soit [code]16*k+7[/code].`,
+    r`**Étape 1 — Grouper les termes par blocs de $4$.**
+Modulo $10$, $3^0\equiv 1$, $3^1\equiv 3$, $3^2\equiv 9$ et $3^3\equiv 7$, puis $3^4\equiv 1\pmod{10}$ : les restes sont périodiques de période $4$. La somme d'un bloc de $4$ termes consécutifs est donc
+$$1+3+9+7=20\equiv 0\pmod{10}.$$
+
+**Étape 2 — Décomposer $2026$ termes.**
+La somme $S=1+3+\dots+3^{2025}$ contient $2025-0+1=2026$ termes. Or $2026=4\times 506+2$ : il y a $506$ blocs complets, chacun de somme nulle modulo $10$, puis $2$ termes restants.
+
+**Étape 3 — Calculer le reste.**
+Les deux termes restants sont les deux premiers du cycle : $3^0\equiv 1$ et $3^1\equiv 3$. Ainsi
+$$S\equiv 506\times 0+1+3=4\pmod{10}.$$
+Le chiffre des unités de $S$ est donc $4$.
+
+> **Conclusion.** Le chiffre des unités de $S$ est $\boxed{4}$.`,
+    r`**Étape 1 — Exprimer chaque terme modulo $5$.**
+On a $2^{2n+1}=2\times(2^2)^n=2\times 4^n$ et $3^{2n+1}=3\times(3^2)^n=3\times 9^n$. Modulo $5$, $4\equiv -1$ et $9\equiv 4\equiv -1$, donc $4^n\equiv (-1)^n$ et $9^n\equiv (-1)^n\pmod 5$.
+
+**Étape 2 — Additionner modulo $5$.**
+Par compatibilité avec l'addition et la multiplication,
+$$A_n\equiv 2\times(-1)^n+3\times(-1)^n=5\times(-1)^n\equiv 0\pmod 5.$$
+Le reste est donc $0$ pour tout entier naturel $n$, proposition D.
+
+**Étape 3 — Vérifier et écarter les distracteurs.**
+Pour $n=0$, $A_0=2+3=5\equiv 0$ ; pour $n=1$, $A_1=8+27=35\equiv 0$ ; pour $n=2$, $A_2=32+243=275\equiv 0$ : aucun des restes $1$, $2$ ou $4$ proposés n'apparaît. Les propositions A, B et C sont donc fausses.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $0$ ».`,
+  ],
+  "exp-arithmetique-congruences-methodes-s1": [
+    r`**Étape 1 — Traduire la définition de l'inverse.**
+Un entier $u$ est inverse de $7$ modulo $11$ si $7u\equiv 1\pmod{11}$. On calcule $7\times8=56=5\times11+1$, donc $7\times8\equiv 1\pmod{11}$ : $8$ est bien l'inverse de $7$ modulo $11$.
+
+**Étape 2 — Écarter les autres propositions.**
+Pour $u=2$ : $7\times2=14\equiv 3\pmod{11}$. Pour $u=3$ : $7\times3=21\equiv 10\equiv -1\pmod{11}$. Pour $u=4$ : $7\times4=28\equiv 6\pmod{11}$. Aucune de ces valeurs ne donne $1$ modulo $11$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $8$ ».`,
+    r`**Étape 1 — Trouver l'inverse de $5$ modulo $7$.**
+On cherche $u$ tel que $5u\equiv 1\pmod 7$. Or $5\times3=15=2\times7+1$, donc $5\times3\equiv 1\pmod 7$ : l'inverse de $5$ modulo $7$ est $3$.
+
+**Étape 2 — Multiplier la congruence par l'inverse.**
+En multipliant $5x\equiv 3\pmod 7$ par $3$, on obtient $15x\equiv 9\pmod 7$, soit $x\equiv 9\equiv 2\pmod 7$. Les solutions sont donc les entiers $x=2+7k$, où $k\in\mathbb{Z}$.
+
+**Étape 3 — Vérifier et choisir la plus petite solution.**
+La plus petite solution strictement positive est $2$ (pour $k=0$). Vérification : $5\times2=10=7+3\equiv 3\pmod 7$.
+
+> **Conclusion.** La plus petite solution strictement positive est $\boxed{2}$.`,
+    r`**Étape 1 — Chercher l'inverse de $3$ modulo $10$.**
+On cherche $u$ tel que $3u\equiv 1\pmod{10}$. Or $3\times7=21=2\times10+1$, donc $3\times7\equiv 1\pmod{10}$ : l'inverse de $3$ modulo $10$ est $7$.
+
+**Étape 2 — Résoudre la congruence.**
+En multipliant $3x\equiv 1\pmod{10}$ par $7$, on obtient $21x\equiv 7\pmod{10}$. Comme $21\equiv 1\pmod{10}$, il vient $x\equiv 7\pmod{10}$. La solution comprise entre $0$ et $9$ est donc $7$.
+
+**Étape 3 — Vérifier.**
+$3\times7=21=2\times10+1\equiv 1\pmod{10}$ : la solution convient.
+
+> **Conclusion.** La solution comprise entre $0$ et $9$ est $7$, donc la réponse est « 7 ».`,
+    r`**Étape 1 — Inverser $4$ modulo $9$.**
+On cherche $u$ tel que $4u\equiv 1\pmod 9$. Or $4\times7=28=3\times9+1$, donc $4\times7\equiv 1\pmod 9$ : l'inverse de $4$ modulo $9$ est $7$.
+
+**Étape 2 — Multiplier par l'inverse.**
+En multipliant les deux membres de $4x\equiv b\pmod 9$ par $7$, on obtient $28x\equiv 7b\pmod 9$. Comme $28=3\times9+1$, on a $28\equiv 1\pmod 9$, d'où $x\equiv 7b\pmod 9$.
+
+**Étape 3 — Vérifier.**
+En reportant $x=7b$ : $4\times7b=28b\equiv b\pmod 9$, ce qui confirme que $x\equiv 7b\pmod 9$ est la solution unique modulo $9$.
+
+> **Conclusion.** La solution est $x\equiv 7b\pmod 9$, soit $\boxed{7b}$, c'est-à-dire [code]7*b[/code].`,
+    r`**Étape 1 — Trouver l'inverse de $9$ modulo $13$.**
+On cherche $u$ tel que $9u\equiv 1\pmod{13}$. Or $9\times3=27=2\times13+1$, donc $9\times3\equiv 1\pmod{13}$ : l'inverse de $9$ modulo $13$ est $3$.
+
+**Étape 2 — Multiplier par l'inverse.**
+En multipliant $9x\equiv 4\pmod{13}$ par $3$, on obtient $27x\equiv 12\pmod{13}$, soit $x\equiv 12\pmod{13}$ puisque $27\equiv 1\pmod{13}$. La solution comprise entre $0$ et $12$ est donc $12$.
+
+**Étape 3 — Vérifier.**
+$9\times12=108=8\times13+4\equiv 4\pmod{13}$ : la solution convient.
+
+> **Conclusion.** La solution comprise entre $0$ et $12$ est $\boxed{12}$.`,
+    r`**Étape 1 — Trouver l'inverse de $12$ modulo $17$.**
+On cherche $u$ tel que $12u\equiv 1\pmod{17}$. Or $12\times10=120=7\times17+1$, donc $10$ est l'inverse de $12$ modulo $17$.
+
+**Étape 2 — Résoudre la congruence.**
+En multipliant $12x\equiv 5\pmod{17}$ par $10$, on obtient $120x\equiv 50\pmod{17}$, soit $x\equiv 50\equiv 16\pmod{17}$ car $50=2\times17+16$. C'est la proposition A.
+
+**Étape 3 — Écarter les distracteurs.**
+B propose $x\equiv 5$, qui recopie $b$ sans multiplier par l'inverse. C propose $10$, qui est seulement l'inverse de $12$. D propose $x\equiv 7$ : or $12\times7=84=5\times17-1\equiv -1\pmod{17}$, c'est le signe opposé. Vérification de A : $12\times16=192=11\times17+5$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\equiv 16\pmod{17}$ ».`,
+    r`**Étape 1 — Appliquer le théorème de Bézout.**
+Comme $\operatorname{PGCD}(a,n)=1$, Bézout donne des entiers $u$ et $v$ tels que $au+nv=1$ : A est vraie. En réduisant modulo $n$, $au\equiv 1\pmod n$ : $u$ est un inverse de $a$ modulo $n$.
+
+**Étape 2 — Résoudre et conclure sur B et C.**
+En multipliant $ax\equiv b\pmod n$ par $u$, il vient $x\equiv ub\pmod n$ : C est vraie. Réciproquement, $aub\equiv b\pmod n$. L'unicité modulo $n$ donne B.
+
+**Étape 3 — Écarter D.**
+Avec $x\equiv u+b$, on obtient $a(u+b)\equiv 1+ab\not\equiv b\pmod n$ en général : D est fausse.
+
+> **Conclusion.** Sont vraies la proposition A : « Il existe des entiers $u$ et $v$ tels que $au+nv=1$. », la proposition B : « La congruence $ax\equiv b\pmod n$ admet une unique solution modulo $n$. » et la proposition C : « Si $u$ est un inverse de $a$ modulo $n$, alors $x\equiv ub\pmod n$. » ; la proposition D est fausse.`,
+    r`**Étape 1 — Calculer le PGCD et diviser.**
+On a $\operatorname{PGCD}(6,14)=2$ et $2\mid 4$. En divisant $6$, $4$ et $14$ par $2$, la congruence $6x\equiv 4\pmod{14}$ équivaut à $3x\equiv 2\pmod 7$.
+
+**Étape 2 — Résoudre la congruence réduite.**
+L'inverse de $3$ modulo $7$ est $5$ car $3\times5=15\equiv 1\pmod 7$. En multipliant par $5$ : $x\equiv 10\equiv 3\pmod 7$.
+
+**Étape 3 — Revenir modulo $14$.**
+Il y a $d=2$ solutions modulo $14$ : $x\equiv 3\pmod{14}$ et $x\equiv 3+7=10\pmod{14}$. La plus grande est $10$. Vérification : $6\times10=60=4\times14+4\equiv 4\pmod{14}$.
+
+> **Conclusion.** La plus grande solution modulo $14$ est $\boxed{10}$.`,
+    r`**Étape 1 — Calculer le PGCD de $14$ et $35$.**
+On a $14=2\times7$ et $35=5\times7$, donc $d=\operatorname{PGCD}(14,35)=7$.
+
+**Étape 2 — Appliquer le critère du cours.**
+Comme $d=7$ divise $21$ ($21=3\times7$), la congruence admet des solutions, et il y en a exactement $d=7$ modulo $35$ : la proposition B est la bonne. La réduction donne $2x\equiv 3\pmod 5$, d'où $x\equiv 4\pmod 5$, soit $4$, $9$, $14$, $19$, $24$, $29$ et $34$ modulo $35$.
+
+**Étape 3 — Écarter les distracteurs.**
+A propose $1$ solution, ce qui ne vaut que si $\operatorname{PGCD}(a,n)=1$. C propose $5$, qui est le nombre de solutions de la congruence réduite modulo $5$. D affirme qu'il n'y a aucune solution : c'est faux puisque $7\mid 21$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $7$ ».`,
+    r`**Étape 1 — Diviser par le PGCD.**
+$\operatorname{PGCD}(12,20)=4$ et $4\mid 8$. En divisant $12$, $8$ et $20$ par $4$, la congruence devient $3x\equiv 2\pmod 5$.
+
+**Étape 2 — Résoudre modulo $5$.**
+L'inverse de $3$ modulo $5$ est $2$ car $3\times2=6\equiv 1\pmod 5$. En multipliant par $2$ : $x\equiv 4\pmod 5$.
+
+**Étape 3 — Lister les $4$ solutions modulo $20$ et sommer.**
+On ajoute $5$ successivement à partir de $4$ : $4$, $9$, $14$, $19$. Leur somme vaut $4+9+14+19=46$. Vérification : $12\times19=228=11\times20+8\equiv 8\pmod{20}$.
+
+> **Conclusion.** La somme des solutions modulo $20$ est $\boxed{46}$.`,
+    r`**Étape 1 — Calculer le PGCD de $10$ et $15$.**
+On a $\operatorname{PGCD}(10,15)=5$, donc $d=5>1$.
+
+**Étape 2 — Appliquer le critère d'existence.**
+La congruence $ax\equiv b\pmod n$ avec $d=\operatorname{PGCD}(a,n)>1$ admet des solutions si et seulement si $d\mid b$. Ici $d=5$ et $b=6$ : or $5$ ne divise pas $6$. Donc la congruence n'admet aucune solution.
+
+**Étape 3 — Vérifier directement.**
+Pour tout entier $x$, $10x$ est un multiple de $5$, donc $10x\equiv 0$ ou $5\pmod{15}$, jamais $6\pmod{15}$. C'est cohérent.
+
+> **Conclusion.** La congruence n'admet aucune solution : la réponse est « non ».`,
+    r`**Étape 1 — Inverser $3$ modulo $11$.**
+On cherche $u$ tel que $3u\equiv 1\pmod{11}$. Or $3\times4=12\equiv 1\pmod{11}$, donc l'inverse de $3$ modulo $11$ est $4$.
+
+**Étape 2 — Multiplier la congruence par $4$.**
+En multipliant $3x\equiv 5k\pmod{11}$ par $4$, on obtient $12x\equiv 20k\pmod{11}$, soit $x\equiv 20k\pmod{11}$ puisque $12\equiv 1\pmod{11}$.
+
+**Étape 3 — Réduire le coefficient modulo $11$.**
+Comme $20=11+9$, on a $20k\equiv 9k\pmod{11}$. Ainsi $x\equiv 9k\pmod{11}$, c'est-à-dire $r=9$.
+
+> **Conclusion.** La solution s'écrit $x\equiv 9k\pmod{11}$, soit $\boxed{9k}$, c'est-à-dire [code]9*k[/code].`,
+    r`**Étape 1 — Calculer l'inverse de $23$ modulo $41$ par Euclide.**
+On a $41=1\times23+18$, $23=1\times18+5$, $18=3\times5+3$, $5=1\times3+2$ et $3=1\times2+1$. En remontant : $1=3-2=2\times3-5=2\times18-7\times5=9\times18-7\times23=9\times41-16\times23$. Donc $-16\equiv 25\pmod{41}$ est l'inverse de $23$ modulo $41$.
+
+**Étape 2 — Résoudre.**
+En multipliant $23x\equiv 7\pmod{41}$ par $25$ : $x\equiv 25\times7=175\equiv 11\pmod{41}$ car $175=4\times41+11$. C'est la proposition A.
+
+**Étape 3 — Écarter les distracteurs.**
+B donne $25$, l'inverse seul. C recopie $b=7$. D utilise $16$, or $23\times16=368=9\times41-1\equiv -1\pmod{41}$ : c'est l'opposé de l'inverse. Vérification : $23\times11=253=6\times41+7$.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x\equiv 11\pmod{41}$ ».`,
+    r`**Étape 1 — Diviser par le PGCD.**
+$\operatorname{PGCD}(34,60)=2$ et $2\mid 26$. En divisant par $2$ : $17x\equiv 13\pmod{30}$.
+
+**Étape 2 — Trouver l'inverse de $17$ modulo $30$.**
+On remarque que $17\times7=119=4\times30-1\equiv -1\pmod{30}$. Donc l'inverse de $17$ modulo $30$ est $-7\equiv 23\pmod{30}$ (en effet $17\times23=391=13\times30+1$).
+
+**Étape 3 — Résoudre et revenir modulo $60$.**
+En multipliant par $23$ : $x\equiv 23\times13=299\equiv 29\pmod{30}$ car $299=9\times30+29$. Modulo $60$, il y a $d=2$ solutions : $29$ et $29+30=59$. La plus petite strictement positive est $29$. Vérification : $34\times29=986=16\times60+26$.
+
+> **Conclusion.** La plus petite solution strictement positive est $\boxed{29}$.`,
+    r`**Étape 1 — Trouver l'inverse de $12$ modulo $25$.**
+On remarque que $12\times2=24\equiv -1\pmod{25}$. En multipliant par $-1$, $12\times(-2)\equiv 1\pmod{25}$. L'inverse de $12$ modulo $25$ est donc $-2\equiv 23\pmod{25}$.
+
+**Étape 2 — Résoudre la congruence.**
+En multipliant $12x\equiv 5\pmod{25}$ par $23$ : $x\equiv 23\times5=115\equiv 15\pmod{25}$ car $115=4\times25+15$. Comme $\operatorname{PGCD}(12,25)=1$, c'est l'unique solution modulo $25$.
+
+**Étape 3 — Écrire la forme demandée.**
+Les solutions sont donc $x=25k+15$ avec $k\in\mathbb{Z}$. Vérification : $12\times15=180=7\times25+5$.
+
+> **Conclusion.** Les solutions s'écrivent $x=25k+15$, soit $\boxed{25k+15}$, c'est-à-dire [code]25*k+15[/code].`,
+    r`**Étape 1 — Calculer le PGCD.**
+$\operatorname{PGCD}(10,25)=5$ et $5\mid 15$. D'après le cours, il y a exactement $d=5$ solutions modulo $25$ : la proposition A est vraie.
+
+**Étape 2 — Réduire et résoudre.**
+En divisant par $5$, on obtient $2x\equiv 3\pmod 5$ : B est vraie. L'inverse de $2$ modulo $5$ est $3$, donc $x\equiv 4\pmod 5$.
+
+**Étape 3 — Lister les solutions et écarter C, D.**
+Les solutions sont $4$, $9$, $14$, $19$ et $24$ : C est fausse (ses valeurs donnent $2x\equiv 1\pmod 5$). D est fausse car $10$ et $25$ ne sont pas premiers entre eux et il y a $5$ solutions.
+
+> **Conclusion.** Sont vraies la proposition A : « $\operatorname{PGCD}(10,25)=5$ divise $15$, donc il y a exactement $5$ solutions modulo $25$. » et la proposition B : « La congruence équivaut à $2x\equiv 3\pmod 5$. » ; les propositions C et D sont fausses.`,
+    r`**Étape 1 — Diviser par le PGCD.**
+$\operatorname{PGCD}(20,26)=2$ et $2\mid 14$. En divisant $20$, $14$ et $26$ par $2$, la congruence $20x\equiv 14\pmod{26}$ équivaut à $10x\equiv 7\pmod{13}$.
+
+**Étape 2 — Inverser $10$ modulo $13$.**
+On a $10\times4=40=3\times13+1$, donc l'inverse de $10$ modulo $13$ est $4$. En multipliant par $4$ : $x\equiv 28\equiv 2\pmod{13}$ car $28=2\times13+2$.
+
+**Étape 3 — Revenir modulo $26$.**
+Modulo $26$, il y a $d=2$ solutions : $x\equiv 2$ et $x\equiv 2+13=15\pmod{26}$. Elles s'écrivent $x=13k+2$ avec $k\in\mathbb{Z}$. Vérification : $20\times15=300=11\times26+14$.
+
+> **Conclusion.** Les solutions s'écrivent $x=13k+2$, soit $\boxed{13k+2}$, c'est-à-dire [code]13*k+2[/code].`,
+    r`**Étape 1 — Diviser par le PGCD.**
+$\operatorname{PGCD}(35,50)=5$ et $5\mid 10$. En divisant par $5$, $35x\equiv 10\pmod{50}$ devient $7x\equiv 2\pmod{10}$.
+
+**Étape 2 — Résoudre modulo $10$.**
+L'inverse de $7$ modulo $10$ est $3$ car $7\times3=21\equiv 1\pmod{10}$. Donc $x\equiv 3\times2=6\pmod{10}$.
+
+**Étape 3 — Revenir modulo $50$ et écarter les distracteurs.**
+Il y a $d=5$ solutions modulo $50$ : $6$, $16$, $26$, $36$, $46$, ce qui correspond à D. A et C n'en gardent qu'une (celle de la congruence réduite) ; B oublie de multiplier par l'inverse de $7$ et donne $x\equiv 2\pmod{10}$. Vérification : $35\times46=1610=32\times50+10$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x\equiv 6\,;\,16\,;\,26\,;\,36\,;\,46\pmod{50}$ ».`,
+    r`**Étape 1 — Diviser par le PGCD.**
+$\operatorname{PGCD}(18,30)=6$ et $6\mid 12$. En divisant par $6$, il vient $3x\equiv 2\pmod 5$ : il y a donc $d=6$ solutions modulo $30$, A est vraie.
+
+**Étape 2 — Résoudre la congruence réduite.**
+L'inverse de $3$ modulo $5$ est $2$ (car $3\times2=6\equiv 1$), donc $x\equiv 4\pmod 5$ : B est vraie. Les solutions modulo $30$ sont $4$, $9$, $14$, $19$, $24$, $29$.
+
+**Étape 3 — Vérifier C et D.**
+$18\times9=162=5\times30+12\equiv 12\pmod{30}$ : C est vraie. Or $18\times14=252=8\times30+12\equiv 12\pmod{30}$, donc $14$ est solution et D est fausse.
+
+> **Conclusion.** Sont vraies la proposition A : « $\operatorname{PGCD}(18,30)=6$ divise $12$, donc il y a $6$ solutions modulo $30$. », la proposition B : « Les solutions sont les entiers $x\equiv 4\pmod 5$. » et la proposition C : « $x=9$ est solution, car $18\times9=162\equiv 12\pmod{30}$. » ; D est fausse.`,
+    r`**Étape 1 — Inverser $37$ modulo $100$ par Euclide.**
+On a $100=2\times37+26$, $37=1\times26+11$, $26=2\times11+4$, $11=2\times4+3$ et $4=1\times3+1$. En remontant : $1=4-3=3\times4-11=3\times26-7\times11=10\times26-7\times37=10\times100-27\times37$. Donc $37\times(-27)\equiv 1\pmod{100}$ : l'inverse de $37$ est $-27\equiv 73\pmod{100}$.
+
+**Étape 2 — Résoudre la congruence.**
+En multipliant $37x\equiv 11\pmod{100}$ par $73$ : $x\equiv 73\times11=803\equiv 3\pmod{100}$. Ainsi $x=3$, proposition B.
+
+**Étape 3 — Écarter les distracteurs et vérifier.**
+A donne $73$, l'inverse seul. C donne $37\times11=407\equiv 7$, oubli de l'inverse. D prend $27\equiv -73$, opposé de l'inverse : $27\times11=297\equiv 97$. Vérification : $37\times3=111=100+11\equiv 11\pmod{100}$.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $3$ ».`,
+  ],
+  "exp-arithmetique-congruences-methodes-s2": [
+    r`**Étape 1 — Calculer l'entier à diviser.**
+On a $4^3 - 4 = 64 - 4 = 60$. On peut aussi écrire $4^3 - 4 = 4 \times 3 \times 5 = 60$.
+
+**Étape 2 — Effectuer la division euclidienne par 6.**
+$60 = 6 \times 10 + 0$, avec $0 \le 0 < 6$. Le reste est donc $0$.
+
+**Étape 3 — Interpréter avec le cours.**
+$x^3 - x = (x-1)x(x+1)$ est le produit de trois entiers consécutifs : il est pair et divisible par $3$, donc par $6$. Pour $x = 4$, on retrouve bien $4^3 - 4 \equiv 0 \pmod 6$.
+
+> **Conclusion.** Le reste de la division euclidienne de $4^3 - 4$ par $6$ est $\boxed{0}$.`,
+    r`**Étape 1 — Dresser la table des carrés modulo 4.**
+Un entier $x$ est congru à $0$, $1$, $2$ ou $3$ modulo $4$. On calcule $x^2$ modulo $4$ : $0^2 \equiv 0$, $1^2 \equiv 1$, $2^2 = 4 \equiv 0$, $3^2 = 9 \equiv 1$.
+
+**Étape 2 — Conclure sur les restes possibles.**
+Les seuls restes obtenus sont $0$ et $1$ : la bonne réponse est donc la proposition C, « $\{0\,;\,1\}$ ».
+
+**Étape 3 — Écarter les distracteurs.**
+A contient $2$, or aucun carré n'est congru à $2$ modulo $4$ ; B contient aussi $2$ et $3$ ; D oublie $0$, obtenu pour $x \equiv 0$ ou $2 \pmod 4$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $\{0\,;\,1\}$ ».`,
+    r`**Étape 1 — Réduire 13 modulo 8.**
+$13 = 8 \times 1 + 5$, donc $13 \equiv 5 \pmod 8$. Comme la congruence est compatible avec les puissances, $13^2 \equiv 5^2 \pmod 8$.
+
+**Étape 2 — Calculer le reste.**
+$5^2 = 25 = 8 \times 3 + 1$, donc $13^2 \equiv 1 \pmod 8$.
+
+**Étape 3 — Vérifier directement.**
+$13^2 = 169$ et $169 = 8 \times 21 + 1$. On pouvait aussi remarquer que $13$ est impair, et que le carré d'un impair est congru à $1$ modulo $8$.
+
+> **Conclusion.** Le reste de la division euclidienne de $13^2$ par $8$ est $\boxed{1}$.`,
+    r`**Étape 1 — Développer le carré.**
+Avec $x = 2k + 1$, on a
+$$x^2 = (2k+1)^2 = 4k^2 + 4k + 1.$$
+
+**Étape 2 — Retrancher 1.**
+$$x^2 - 1 = 4k^2 + 4k = 4k(k+1).$$
+
+**Étape 3 — Interpréter le résultat.**
+Parmi deux entiers consécutifs $k$ et $k+1$, l'un est pair, donc $k(k+1)$ est pair et $4k(k+1)$ est divisible par $8$. Ainsi $x^2 - 1 \equiv 0 \pmod 8$, c'est-à-dire $x^2 \equiv 1 \pmod 8$ pour tout $x$ impair.
+
+> **Conclusion.** On obtient $x^2 - 1 = \boxed{4k^2+4k}$, soit [code]4*k^2+4*k[/code].`,
+    r`**Étape 1 — Traiter le cas où $x$ est pair.**
+Si $x = 2k$, alors $x^2 = 4k^2$. Si $k$ est pair, $x^2 \equiv 0 \pmod 8$ ; si $k$ est impair, $k^2$ est impair et $4k^2 \equiv 4 \pmod 8$. Un carré pair n'est donc jamais congru à $1$ modulo $8$.
+
+**Étape 2 — Traiter le cas où $x$ est impair.**
+Si $x = 2k + 1$, alors $x^2 - 1 = 4k(k+1)$. Le produit $k(k+1)$ est pair, donc $x^2 - 1$ est multiple de $8$, d'où $x^2 \equiv 1 \pmod 8$.
+
+**Étape 3 — Conclure.**
+L'équivalence $x^2 \equiv 1 \pmod 8$ équivaut à $x$ impair : la réponse est « impair ».
+
+> **Conclusion.** L'entier $x$ est nécessairement « impair ».`,
+    r`**Étape 1 — Réduire 2023 modulo 8.**
+On effectue la division euclidienne : $2023 = 8 \times 252 + 7$, donc $2023 \equiv 7 \equiv -1 \pmod 8$.
+
+**Étape 2 — Élever au carré.**
+$2023^2 \equiv 7^2 = 49 \equiv 1 \pmod 8$, car $49 = 8 \times 6 + 1$. La bonne réponse est la proposition B, « $1$ ».
+
+**Étape 3 — Écarter les distracteurs.**
+Modulo $8$, les carrés sont $0$, $1$ ou $4$ : $0$ et $4$ sont les carrés des entiers pairs, pas celui de $2023$ qui est impair. La valeur $7$ est le reste de $2023$ lui-même, pas de son carré.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $1$ ».`,
+    r`**Étape 1 — Établir la table modulo 4.**
+Modulo $4$, les carrés de $0$, $1$, $2$, $3$ valent $0$, $1$, $0$, $1$ : tout carré est congru à $0$ ou à $1$, donc A est vraie ; $2$ n'est jamais atteint, donc B est vraie.
+
+**Étape 2 — Établir la table modulo 8.**
+Modulo $8$, les carrés de $0$ à $7$ valent $0$, $1$, $4$, $1$, $0$, $1$, $4$, $1$ : tout carré est congru à $0$, $1$ ou $4$, donc C est vraie.
+
+**Étape 3 — Étudier la somme de deux carrés modulo 4.**
+Un carré vaut $0$ ou $1$ modulo $4$, donc $x^2 + y^2$ vaut $0$, $1$ ou $2$, jamais $3$ : D est fausse.
+
+> **Conclusion.** La proposition A (« Tout carré est congru à $0$ ou à $1$ modulo $4$. ») est vraie, la proposition B (« $x^2 \equiv 2 \pmod 4$ n'a pas de solution. ») est vraie et la proposition C (« Tout carré est congru à $0$, à $1$ ou à $4$ modulo $8$. ») est vraie ; la proposition D est fausse.`,
+    r`**Étape 1 — Dresser la table de $2x$ modulo 6.**
+Pour $x \equiv 0, 1, 2, 3, 4, 5 \pmod 6$, on calcule $2x \equiv 0, 2, 4, 0, 2, 4 \pmod 6$. La congruence $2x \equiv 4 \pmod 6$ est donc vérifiée pour $x \equiv 2$ et $x \equiv 5 \pmod 6$.
+
+**Étape 2 — Contrôler par le calcul.**
+Pour $x = 2$ : $2x = 4 \equiv 4 \pmod 6$. Pour $x = 5$ : $2x = 10 = 6 + 4 \equiv 4 \pmod 6$. Les autres restes donnent $0$ ou $2$, pas $4$.
+
+**Étape 3 — Interpréter.**
+On ne peut pas diviser les deux membres par $2$ sans changer de module : $2x \equiv 4 \pmod 6$ équivaut à $x \equiv 2 \pmod 3$, soit $x \equiv 2$ ou $5 \pmod 6$. Il y a donc deux solutions.
+
+> **Conclusion.** L'équation admet $\boxed{2}$ solutions modulo $6$.`,
+    r`**Étape 1 — Développer $(x+1)^3$.**
+$$(x+1)^3 = x^3 + 3x^2 + 3x + 1.$$
+
+**Étape 2 — Soustraire $(x+1)$.**
+$$(x+1)^3 - (x+1) = x^3 + 3x^2 + 3x + 1 - x - 1 = x^3 + 3x^2 + 2x.$$
+
+**Étape 3 — Retrancher $x^3 - x$.**
+$$(x^3 + 3x^2 + 2x) - (x^3 - x) = 3x^2 + 3x = 3x(x+1).$$
+
+**Étape 4 — Interpréter.**
+$3x(x+1)$ est divisible par $6$ car $x(x+1)$ est pair. Donc $(x+1)^3 - (x+1) \equiv x^3 - x \pmod 6$.
+
+> **Conclusion.** L'expression réduite est $\boxed{3x^2+3x}$, soit [code]3*x^2+3*x[/code].`,
+    r`**Étape 1 — Dresser la table des carrés modulo 10.**
+Pour $x \equiv 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 \pmod{10}$, les carrés valent $0, 1, 4, 9, 6, 5, 6, 9, 4, 1$. En comparant à $x$, l'égalité $x^2 \equiv x$ a lieu pour $x \equiv 0$, $1$, $5$ et $6$.
+
+**Étape 2 — Retrouver le résultat par factorisation.**
+$10 = 2 \times 5$ avec $2$ et $5$ premiers entre eux. L'entier $x(x-1)$ est toujours pair. Il est divisible par $5$ si et seulement si $x \equiv 0$ ou $1 \pmod 5$. En combinant avec la parité, on obtient $x \equiv 0, 5, 1, 6 \pmod{10}$.
+
+**Étape 3 — Écarter les distracteurs.**
+B oublie $5$ et $6$ ; C ajoute $4$, or $4^2 = 16 \equiv 6 \ne 4$ ; D oublie $1$. Seule la proposition A convient.
+
+> **Conclusion.** La bonne réponse est la proposition A : « $\{0\,;\,1\,;\,5\,;\,6\}$ ».`,
+    r`**Étape 1 — Connaître les carrés modulo 4.**
+Modulo $4$, tout carré est congru à $0$ ou à $1$ : en effet $0^2 \equiv 0$, $1^2 \equiv 1$, $2^2 \equiv 0$ et $3^2 \equiv 1 \pmod 4$.
+
+**Étape 2 — Somme de deux carrés.**
+$x^2$ et $y^2$ valent chacun $0$ ou $1$ modulo $4$. Leur somme vaut donc $0 + 0 \equiv 0$, $0 + 1 \equiv 1$ ou $1 + 1 \equiv 2 \pmod 4$.
+
+**Étape 3 — Conclure.**
+La valeur $3$ n'est jamais obtenue : l'équation $x^2 + y^2 \equiv 3 \pmod 4$ n'admet aucune solution entière. La réponse est « non ».
+
+> **Conclusion.** L'équation n'admet aucune solution : la réponse est « non ».`,
+    r`**Étape 1 — Exploiter la coprimalité de 2 et 3.**
+Comme $6 = 2 \times 3$ avec $2$ et $3$ premiers entre eux, un reste modulo $2$ et un reste modulo $3$ donnent un unique reste modulo $6$.
+
+**Étape 2 — Vérifier A, B et D.**
+A : $5$ est impair et $5 \equiv 2 \pmod 3$ ; B : $2$ est pair et $2 \equiv 2 \pmod 3$ ; D : $4$ est pair et $4 \equiv 1 \pmod 3$. Ces implications sont vraies.
+
+**Étape 3 — Réfuter C.**
+Si $x \equiv 1 \pmod 2$ et $x \equiv 1 \pmod 3$, alors $x \equiv 1 \pmod 6$. Or $5 \equiv 2 \pmod 3$, donc C est fausse.
+
+> **Conclusion.** Bonnes réponses : A (« $x \equiv 1 \pmod 2$ et $x \equiv 2 \pmod 3$ impliquent $x \equiv 5 \pmod 6$. »), B (« $x \equiv 0 \pmod 2$ et $x \equiv 2 \pmod 3$ impliquent $x \equiv 2 \pmod 6$. ») et D (« $x \equiv 0 \pmod 2$ et $x \equiv 1 \pmod 3$ impliquent $x \equiv 4 \pmod 6$. »).`,
+    r`**Étape 1 — Lister les carrés modulo 8.**
+Pour $x \equiv 0, 1, \ldots, 7 \pmod 8$, les carrés valent $0, 1, 4, 1, 0, 1, 4, 1$. Un carré est donc congru à $0$, $1$ ou $4$ modulo $8$.
+
+**Étape 2 — Former les sommes de trois carrés.**
+Avec trois termes choisis parmi $0$, $1$ et $4$ : $0+0+0 \equiv 0$, $0+0+1 \equiv 1$, $0+1+1 \equiv 2$, $1+1+1 \equiv 3$, $4+0+0 \equiv 4$, $4+1+0 \equiv 5$, $4+1+1 \equiv 6$. Les restes $0, 1, 2, 3, 4, 5, 6$ sont donc tous atteignables.
+
+**Étape 3 — Identifier le reste manquant.**
+Le reste $7$ n'apparaît jamais : $3 = 1+1+1$, $5 = 4+1+0$ et $6 = 4+1+1$ sont bien des sommes de trois carrés. La bonne réponse est la proposition D.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $7$ ».`,
+    r`**Étape 1 — Utiliser la première congruence.**
+$x \equiv 2 \pmod 5$ signifie que $x = 2 + 5k$ pour un entier $k$.
+
+**Étape 2 — Imposer la seconde congruence.**
+On veut $2 + 5k \equiv 3 \pmod 7$, soit $5k \equiv 1 \pmod 7$. En essayant $k = 0, 1, 2, 3, \ldots$ : $5 \times 3 = 15 \equiv 1 \pmod 7$, donc $k \equiv 3 \pmod 7$.
+
+**Étape 3 — Recombiner modulo 35.**
+Ainsi $x \equiv 2 + 5 \times 3 = 17 \pmod{35}$. On vérifie : $17 = 5 \times 3 + 2 \equiv 2 \pmod 5$ et $17 = 7 \times 2 + 3 \equiv 3 \pmod 7$. Comme $5$ et $7$ sont premiers entre eux, la solution est unique modulo $35$.
+
+> **Conclusion.** Le reste de $x$ modulo $35$ est $\boxed{17}$.`,
+    r`**Étape 1 — Développer $(x+2)^3$.**
+$$(x+2)^3 = x^3 + 6x^2 + 12x + 8.$$
+
+**Étape 2 — Calculer $f(x+2)$.**
+$$f(x+2) = (x+2)^3 - (x+2) = x^3 + 6x^2 + 12x + 8 - x - 2 = x^3 + 6x^2 + 11x + 6.$$
+
+**Étape 3 — Retrancher $f(x)$.**
+$$f(x+2) - f(x) = (x^3 + 6x^2 + 11x + 6) - (x^3 - x) = 6x^2 + 12x + 6.$$
+On peut factoriser : $6x^2 + 12x + 6 = 6(x+1)^2$.
+
+**Étape 4 — Interpréter.**
+Cette différence est toujours divisible par $6$, donc $f(x+2) \equiv f(x) \pmod 6$.
+
+> **Conclusion.** On obtient $f(x+2) - f(x) = \boxed{6x^2+12x+6}$, soit [code]6*x^2+12*x+6[/code].`,
+    r`**Étape 1 — Exploiter la coprimalité de 4 et 3.**
+Comme $12 = 4 \times 3$ avec $4$ et $3$ premiers entre eux, un reste modulo $4$ et un reste modulo $3$ donnent un unique reste modulo $12$.
+
+**Étape 2 — Vérifier A, C et D.**
+A : $5 \equiv 1 \pmod 4$ et $5 \equiv 2 \pmod 3$. C : $10 \equiv 2 \pmod 4$ et $10 \equiv 1 \pmod 3$. D : $0$ est divisible par $4$ et par $3$. Ces implications sont vraies.
+
+**Étape 3 — Réfuter B.**
+Si $x \equiv 3 \pmod 4$ et $x \equiv 2 \pmod 3$, parmi $3, 7, 11$, seul $11 \equiv 2 \pmod 3$. Donc $x \equiv 11 \pmod{12}$. Or $6 \equiv 2 \pmod 4$, donc B est fausse.
+
+> **Conclusion.** Bonnes réponses : A (« $x \equiv 1 \pmod 4$ et $x \equiv 2 \pmod 3$ impliquent $x \equiv 5 \pmod{12}$. »), C (« $x \equiv 2 \pmod 4$ et $x \equiv 1 \pmod 3$ impliquent $x \equiv 10 \pmod{12}$. ») et D (« $x \equiv 0 \pmod 4$ et $x \equiv 0 \pmod 3$ impliquent $x \equiv 0 \pmod{12}$. »).`,
+    r`**Étape 1 — Travailler modulo 8.**
+$24 = 8 \times 3$, et $8$ et $3$ sont premiers entre eux. Modulo $8$, les carrés valent $0$, $1$ ou $4$ ; l'équation $x^2 \equiv 1 \pmod 8$ équivaut donc à $x$ impair, soit $x \equiv 1, 3, 5, 7 \pmod 8$ : $4$ restes.
+
+**Étape 2 — Travailler modulo 3.**
+Modulo $3$, $x^2 \equiv 1$ pour $x \equiv 1$ ou $2 \pmod 3$, et $x^2 \equiv 0$ pour $x \equiv 0$ : il y a $2$ restes.
+
+**Étape 3 — Recombiner.**
+Chaque couple (reste modulo $8$, reste modulo $3$) donne un unique reste modulo $24$, donc $4 \times 2 = 8$ solutions. Ce sont $1, 5, 7, 11, 13, 17, 19$ et $23$.
+
+> **Conclusion.** Il y a $\boxed{8}$ restes $x$ modulo $24$ tels que $x^2 \equiv 1 \pmod{24}$.`,
+    r`**Étape 1 — Combiner modulo 4 et modulo 5.**
+$x \equiv 3 \pmod 4$ donne $x = 3 + 4a$. Alors $3 + 4a \equiv 2 \pmod 5$, soit $4a \equiv 4 \pmod 5$, donc $a \equiv 1 \pmod 5$. Ainsi $x \equiv 3 + 4 = 7 \pmod{20}$.
+
+**Étape 2 — Imposer la congruence modulo 7.**
+On écrit $x = 7 + 20b$. Alors $7 + 20b \equiv 4 \pmod 7$, soit $6b \equiv 4 \pmod 7$. En testant $b = 0, 1, \ldots, 6$, on trouve $b \equiv 3 \pmod 7$ car $6 \times 3 = 18 \equiv 4 \pmod 7$. Donc $x \equiv 7 + 60 = 67 \pmod{140}$.
+
+**Étape 3 — Vérifier.**
+$67 = 4 \times 16 + 3$, $67 = 5 \times 13 + 2$ et $67 = 7 \times 9 + 4$. Le plus petit entier naturel solution est donc $67$.
+
+> **Conclusion.** Le plus petit entier naturel solution est $\boxed{67}$.`,
+    r`**Étape 1 — Étudier la parité.**
+$n^7 - n = n(n^6 - 1)$. Si $n$ est pair, le produit est pair ; si $n$ est impair, $n^6 - 1$ est pair. Donc $2$ divise toujours $n^7 - n$.
+
+**Étape 2 — Étudier modulo 3 et modulo 7.**
+Modulo $3$ : si $n \equiv 0$, le produit vaut $0$ ; sinon $n \equiv \pm 1$, donc $n^6 \equiv 1$ et $n^7 - n \equiv 0$. Modulo $7$ : $n^7 - n \equiv 0$ si $n \equiv 0$, et sinon le petit théorème de Fermat donne $n^6 \equiv 1$, donc $n^7 - n \equiv 0$. Ainsi $2$, $3$ et $7$ divisent $n^7 - n$, donc $42$ aussi.
+
+**Étape 3 — Montrer que 42 est maximal.**
+Pour $n = 2$, $n^7 - n = 126 = 2 \times 3^2 \times 7$. Ce nombre n'est divisible ni par $4$, donc ni par $12$ ni par $84$. De plus $6$ divise bien $n^7 - n$ mais $6 < 42$. Le plus grand $d$ possible est donc $42$.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $42$ ».`,
+    r`**Étape 1 — Développer $(x+1)^5$.**
+$$(x+1)^5 = x^5 + 5x^4 + 10x^3 + 10x^2 + 5x + 1.$$
+
+**Étape 2 — Soustraire $(x+1)$.**
+$$(x+1)^5 - (x+1) = x^5 + 5x^4 + 10x^3 + 10x^2 + 4x.$$
+
+**Étape 3 — Retrancher $x^5 - x$.**
+$$(x^5 + 5x^4 + 10x^3 + 10x^2 + 4x) - (x^5 - x) = 5x^4 + 10x^3 + 10x^2 + 5x.$$
+
+**Étape 4 — Interpréter.**
+On obtient $5x(x+1)(x^2+x+1)$, divisible par $5$ et par $6$ : la différence est donc divisible par $30$, comme $x^5 - x$. Ainsi $(x+1)^5 - (x+1) \equiv x^5 - x \pmod{30}$.
+
+> **Conclusion.** L'expression réduite est $\boxed{5x^4+10x^3+10x^2+5x}$, soit [code]5*x^4+10*x^3+10*x^2+5*x[/code].`,
+  ],
+  "exp-arithmetique-congruences-methodes-s3": [
+    r`**Étape 1 — Substituer la première congruence.**
+On écrit $x = 1 + 3k$ avec $k \in \mathbb{Z}$. La seconde congruence devient $1 + 3k \equiv 2 \pmod 5$, soit $3k \equiv 1 \pmod 5$.
+**Étape 2 — Résoudre et remonter à x.**
+Comme $3 \times 2 = 6 \equiv 1 \pmod 5$, l'inverse de $3$ modulo $5$ est $2$, donc $k \equiv 2 \pmod 5$. Ainsi $x \equiv 1 + 3 \times 2 = 7 \pmod{15}$.
+**Étape 3 — Vérifier et écarter les distracteurs.**
+$7 = 3 \times 2 + 1 = 5 \times 1 + 2$ : la proposition B est correcte. A donne $2 \equiv 2 \pmod 3$ ; C donne $8 \equiv 2 \pmod 3$ ; D donne $13 \equiv 3 \pmod 5$, donc A, C et D échouent.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x \equiv 7 \pmod{15}$ ».`,
+    r`**Étape 1 — Poser la substitution.**
+On écrit $x = 3 + 5k$ avec $k \in \mathbb{Z}$. La seconde congruence donne $3 + 5k \equiv 4 \pmod 7$, soit $5k \equiv 1 \pmod 7$.
+**Étape 2 — Trouver l'inverse de 5 modulo 7.**
+On a $5 \times 3 = 15 \equiv 1 \pmod 7$, donc $k \equiv 3 \pmod 7$.
+**Étape 3 — Revenir à x et vérifier.**
+$x \equiv 3 + 5 \times 3 = 18 \pmod{35}$. On vérifie : $18 = 5 \times 3 + 3$ et $18 = 7 \times 2 + 4$. Comme $18$ est compris entre $1$ et $35$, c'est le plus petit entier positif solution.
+
+> **Conclusion.** Le plus petit entier positif solution est $\boxed{18}$.`,
+    r`**Étape 1 — Vérifier la compatibilité.**
+Les modules $4$ et $6$ ne sont pas premiers entre eux : $\operatorname{PGCD}(4,6) = 2$. Or $3 \equiv 5 \pmod 2$ puisque $5 - 3 = 2$ est pair : le système est donc compatible.
+**Étape 2 — Résoudre le système.**
+On pose $x = 3 + 4k$. Alors $3 + 4k \equiv 5 \pmod 6$, soit $4k \equiv 2 \pmod 6$. En divisant par $2$, on obtient $2k \equiv 1 \pmod 3$, donc $k \equiv 2 \pmod 3$. Ainsi $x \equiv 3 + 4 \times 2 = 11 \pmod{12}$.
+**Étape 3 — Identifier le module.**
+Les solutions sont tous les entiers congrus à $11$ modulo $\operatorname{PPCM}(4,6) = 12$.
+
+> **Conclusion.** Les solutions sont toutes congruentes modulo « 12 ».`,
+    r`**Étape 1 — Écrire la première congruence.**
+On pose $x = 1 + 3k$ avec $k \in \mathbb{Z}$. La seconde congruence $x \equiv 2 \pmod 5$ donne $1 + 3k \equiv 2 \pmod 5$, soit $3k \equiv 1 \pmod 5$.
+**Étape 2 — Déterminer k modulo 5.**
+Comme $3 \times 2 = 6 \equiv 1 \pmod 5$, l'inverse de $3$ modulo $5$ est $2$. Donc $k \equiv 2 \pmod 5$, c'est-à-dire $k = 2 + 5q$ avec $q \in \mathbb{Z}$.
+**Étape 3 — Exprimer la solution générale.**
+On remplace : $x = 1 + 3(2 + 5q) = 7 + 15q$. Les solutions sont donc les entiers de la forme $7 + 15k$ avec $k \in \mathbb{Z}$. On vérifie que $7 \equiv 1 \pmod 3$ et $7 \equiv 2 \pmod 5$.
+
+> **Conclusion.** La solution générale est $\boxed{7+15k}$, soit [code]7+15*k[/code].`,
+    r`**Étape 1 — Étudier la compatibilité.**
+Ici $\operatorname{PGCD}(6,9) = 3$. On a $2 \equiv 5 \pmod 3$ car $5 - 2 = 3$, donc le système est compatible : la proposition A est fausse.
+**Étape 2 — Substituer et simplifier.**
+On pose $x = 2 + 6k$. Alors $2 + 6k \equiv 5 \pmod 9$, soit $6k \equiv 3 \pmod 9$. En divisant par $3$, on obtient $2k \equiv 1 \pmod 3$, donc $k \equiv 2 \pmod 3$.
+**Étape 3 — Conclure modulo le PPCM.**
+$x \equiv 2 + 6 \times 2 = 14 \pmod{18}$, car $\operatorname{PPCM}(6,9) = 18$. La proposition D est correcte ; B donne un module $54$ trop grand et C échoue car $5 \equiv 5 \pmod 6$.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $x \equiv 14 \pmod{18}$ ».`,
+    r`**Étape 1 — Vérifier la compatibilité.**
+$\operatorname{PGCD}(6,8) = 2$ et $5 \equiv 3 \pmod 2$, donc le système admet des solutions, uniques modulo $\operatorname{PPCM}(6,8) = 24$.
+**Étape 2 — Substituer.**
+On pose $x = 5 + 6k$. La seconde congruence donne $5 + 6k \equiv 3 \pmod 8$, soit $6k \equiv -2 \equiv 6 \pmod 8$.
+**Étape 3 — Diviser par le PGCD et conclure.**
+En divisant par $2$ les deux membres et le module, $3k \equiv 3 \pmod 4$, donc $k \equiv 1 \pmod 4$ (inverse de $3$ modulo $4$ égal à $3$). Ainsi $x \equiv 5 + 6 = 11 \pmod{24}$. Vérification : $11 \equiv 5 \pmod 6$ et $11 \equiv 3 \pmod 8$. Le plus petit entier positif est $11$.
+
+> **Conclusion.** Le plus petit entier positif solution est $\boxed{11}$.`,
+    r`**Étape 1 — Vérifier les propositions A et B.**
+Le théorème des restes chinois affirme que si $m$ et $n$ sont premiers entre eux, le système admet une unique solution modulo $mn$ : A est vraie. La méthode de substitution pose $x = a + mk$ et reporte dans la seconde congruence pour obtenir $mk \equiv b - a \pmod n$ : B est vraie.
+**Étape 2 — Vérifier les propositions C et D.**
+Si $m$ et $n$ ne sont pas premiers entre eux, le système peut avoir des solutions lorsqu'ils sont compatibles modulo leur PGCD : C est fausse. L'inverse de $m$ modulo $n$ se calcule par l'algorithme d'Euclide étendu (Bézout) ou par essai pour un petit module : D est vraie.
+
+> **Conclusion.** La proposition A est vraie, la proposition B est vraie et la proposition D est vraie ; la proposition C est fausse.`,
+    r`**Étape 1 — Utiliser la seconde congruence.**
+Comme $x \equiv 0 \pmod 7$, il existe $k \in \mathbb{Z}$ tel que $x = 7k$.
+**Étape 2 — Reporter dans la première congruence.**
+On doit avoir $7k \equiv a \pmod 5$, soit $2k \equiv a \pmod 5$ car $7 \equiv 2 \pmod 5$.
+**Étape 3 — Inverser 2 modulo 5.**
+Comme $2 \times 3 = 6 \equiv 1 \pmod 5$, l'inverse de $2$ modulo $5$ est $3$. Donc $k \equiv 3a \pmod 5$.
+**Étape 4 — Revenir à x.**
+$x = 7k \equiv 7 \times 3a = 21a \pmod{35}$. Vérification pour $a = 2$ : $21 \times 2 = 42 \equiv 7 \pmod{35}$, or $7 \equiv 2 \pmod 5$ et $7 \equiv 0 \pmod 7$.
+
+> **Conclusion.** La solution modulo $35$ est $\boxed{21a}$, soit [code]21*a[/code].`,
+    r`**Étape 1 — Combiner les deux premières congruences.**
+On pose $x = 1 + 2k$. Alors $1 + 2k \equiv 2 \pmod 3$, soit $2k \equiv 1 \pmod 3$, donc $k \equiv 2 \pmod 3$ car $2 \times 2 = 4 \equiv 1 \pmod 3$. Ainsi $x \equiv 1 + 4 = 5 \pmod 6$.
+**Étape 2 — Reporter dans la troisième congruence.**
+On écrit $x = 5 + 6m$. Alors $5 + 6m \equiv 3 \pmod 5$, soit $m \equiv 3 \pmod 5$ car $6 \equiv 1 \pmod 5$. Donc $x \equiv 5 + 6 \times 3 = 23 \pmod{30}$.
+**Étape 3 — Vérifier et écarter les distracteurs.**
+$23 \equiv 1 \pmod 2$, $23 \equiv 2 \pmod 3$ et $23 \equiv 3 \pmod 5$ : A convient. B échoue modulo $5$ ($17 \equiv 2$) ; C donne un module $60$ au lieu de $30$ ; D échoue modulo $5$ ($5 \equiv 0$).
+
+> **Conclusion.** La bonne réponse est la proposition A : « $x \equiv 23 \pmod{30}$ ».`,
+    r`**Étape 1 — Combiner les deux premières congruences.**
+On pose $x = 2 + 5k$. Alors $2 + 5k \equiv 3 \pmod 7$, soit $5k \equiv 1 \pmod 7$. Comme $5 \times 3 = 15 \equiv 1 \pmod 7$, on a $k \equiv 3 \pmod 7$, donc $x \equiv 2 + 15 = 17 \pmod{35}$.
+**Étape 2 — Incorporer la troisième congruence.**
+On écrit $x = 17 + 35m$. Alors $17 + 35m \equiv 4 \pmod 9$. Or $17 \equiv 8$ et $35 \equiv 8 \equiv -1 \pmod 9$, donc $8 - m \equiv 4 \pmod 9$, soit $m \equiv 4 \pmod 9$.
+**Étape 3 — Conclure et vérifier.**
+$x \equiv 17 + 35 \times 4 = 157 \pmod{315}$. Vérification : $157 = 5 \times 31 + 2 = 7 \times 22 + 3 = 9 \times 17 + 4$. C'est la plus petite solution positive.
+
+> **Conclusion.** La plus petite solution positive est $\boxed{157}$.`,
+    r`**Étape 1 — Étudier la compatibilité.**
+$\operatorname{PGCD}(4,6) = 2$ et $3 \equiv 5 \pmod 2$ : le système est compatible, donc A est fausse. Les solutions seront uniques modulo $\operatorname{PPCM}(4,6) = 12$.
+**Étape 2 — Résoudre le système.**
+On pose $x = 3 + 4k$. Alors $3 + 4k \equiv 5 \pmod 6$, soit $4k \equiv 2 \pmod 6$. En divisant par $2$, $2k \equiv 1 \pmod 3$, donc $k \equiv 2 \pmod 3$. Ainsi $x \equiv 3 + 4 \times 2 = 11 \pmod{12}$.
+**Étape 3 — Conclure sur les propositions.**
+Les solutions sont les entiers $x \equiv 11 \pmod{12}$ : B est vraie et $11$ est bien solution, donc C est vraie. D est fausse car le module est $12$ et non $24$.
+
+> **Conclusion.** La proposition B est vraie et la proposition C est vraie ; la proposition A est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Vérifier la compatibilité.**
+$\operatorname{PGCD}(4,6) = 2$ et $3 \equiv 1 \pmod 2$, donc le système est compatible ; les solutions seront uniques modulo $\operatorname{PPCM}(4,6) = 12$.
+**Étape 2 — Substituer et diviser.**
+On pose $x = 3 + 4k$. Alors $3 + 4k \equiv 1 \pmod 6$, soit $4k \equiv -2 \equiv 4 \pmod 6$. En divisant par $2$, $2k \equiv 2 \pmod 3$, donc $k \equiv 1 \pmod 3$.
+**Étape 3 — Exprimer toutes les solutions.**
+On écrit $k = 1 + 3q$ avec $q \in \mathbb{Z}$, d'où $x = 3 + 4(1 + 3q) = 7 + 12q$. Les solutions sont donc les entiers de la forme $7 + 12k$. Vérification : $7 \equiv 3 \pmod 4$ et $7 \equiv 1 \pmod 6$.
+
+> **Conclusion.** Les solutions sont $\boxed{7+12k}$, soit [code]7+12*k[/code].`,
+    r`**Étape 1 — Remarquer une congruence commune.**
+On a $2 \equiv -1 \pmod 3$, $3 \equiv -1 \pmod 4$ et $4 \equiv -1 \pmod 5$. Le système équivaut donc à $x \equiv -1$ modulo $3$, $4$ et $5$.
+**Étape 2 — Utiliser le théorème des restes chinois.**
+Les nombres $3$, $4$ et $5$ sont deux à deux premiers entre eux, donc $x \equiv -1 \pmod{60}$, c'est-à-dire $x \equiv 59 \pmod{60}$.
+**Étape 3 — Chercher la solution au-delà de 100.**
+Les solutions positives sont $59$, $119$, $179$, etc. La plus petite strictement supérieure à $100$ est $119$. On vérifie : $119 = 3 \times 39 + 2 = 4 \times 29 + 3 = 5 \times 23 + 4$. La proposition C est correcte ; A est trop petit, B échoue modulo $3$ et D est plus grand que C.
+
+> **Conclusion.** La bonne réponse est la proposition C : « $x = 119$ ».`,
+    r`**Étape 1 — Combiner les deux premières congruences.**
+On pose $x = 1 + 3k$. Alors $1 + 3k \equiv 2 \pmod 5$, soit $3k \equiv 1 \pmod 5$. Comme $3 \times 2 = 6 \equiv 1 \pmod 5$, $k \equiv 2 \pmod 5$, donc $x \equiv 1 + 6 = 7 \pmod{15}$.
+**Étape 2 — Incorporer la troisième congruence.**
+On écrit $x = 7 + 15m$. Alors $7 + 15m \equiv 3 \pmod 7$. Comme $7 \equiv 0$ et $15 \equiv 1 \pmod 7$, on obtient $m \equiv 3 \pmod 7$. Ainsi $x \equiv 7 + 15 \times 3 = 52 \pmod{105}$.
+**Étape 3 — Dépasser 2024.**
+On cherche $52 + 105m > 2024$, soit $105m > 1972$, donc $m \ge 19$. Pour $m = 19$, $x = 52 + 1995 = 2047$. Vérification : $2047 \equiv 1 \pmod 3$, $2 \pmod 5$ et $3 \pmod 7$.
+
+> **Conclusion.** Le plus petit entier strictement supérieur à $2024$ est $\boxed{2047}$.`,
+    r`**Étape 1 — Analyser les propositions A et B.**
+Le cours énonce que le système $x \equiv a \pmod m$, $x \equiv b \pmod n$ a des solutions si et seulement si $a \equiv b \pmod{\operatorname{PGCD}(m,n)}$ : A est vraie. Lorsqu'il existe des solutions, elles forment une unique classe modulo $\operatorname{PPCM}(m,n)$ : B est vraie.
+**Étape 2 — Réfuter les propositions C et D.**
+Si $\operatorname{PGCD}(m,n) > 1$ et que le système est incompatible, il n'y a aucune solution : C est fausse. De plus, modulo $\operatorname{PPCM}(m,n)$, il n'y a qu'une seule classe de solutions, et non $\operatorname{PGCD}(m,n)$ : D est fausse.
+
+> **Conclusion.** La proposition A est vraie et la proposition B est vraie ; la proposition C est fausse et la proposition D est fausse.`,
+    r`**Étape 1 — Condition de compatibilité.**
+$\operatorname{PGCD}(6,10) = 2$ : le système admet des solutions si et seulement si $a \equiv 1 \pmod 2$, donc $a$ impair. Les solutions sont alors uniques modulo $\operatorname{PPCM}(6,10) = 30$.
+**Étape 2 — Substituer et diviser.**
+On pose $x = 1 + 10k$. Alors $10k \equiv a - 1 \pmod 6$, soit $4k \equiv a - 1 \pmod 6$. Comme $a$ est impair, $a - 1 = 2t$ ; en divisant par $2$ : $2k \equiv t \pmod 3$.
+**Étape 3 — Exprimer x en fonction de a.**
+L'inverse de $2$ modulo $3$ est $2$, donc $k \equiv 2t = a - 1 \pmod 3$. Ainsi $x \equiv 1 + 10(a - 1) = 10a - 9 \pmod{30}$. Pour $a = 3$, on obtient $21$, qui vérifie bien $21 \equiv 3 \pmod 6$ et $21 \equiv 1 \pmod{10}$.
+
+> **Conclusion.** La solution modulo $30$ est $\boxed{10a-9}$, soit [code]10*a-9[/code].`,
+    r`**Étape 1 — Combiner les deux premières congruences.**
+On pose $x = 1 + 6k$. Alors $1 + 6k \equiv 3 \pmod 8$, soit $6k \equiv 2 \pmod 8$. En divisant par $2$, $3k \equiv 1 \pmod 4$, donc $k \equiv 3 \pmod 4$. Ainsi $x \equiv 1 + 18 = 19 \pmod{24}$.
+**Étape 2 — Reporter dans la troisième congruence.**
+On écrit $x = 19 + 24m$. Alors $19 + 24m \equiv 4 \pmod 9$, soit $1 + 6m \equiv 4 \pmod 9$, donc $6m \equiv 3 \pmod 9$. En divisant par $3$, $2m \equiv 1 \pmod 3$, d'où $m \equiv 2 \pmod 3$.
+**Étape 3 — Conclure et écarter les distracteurs.**
+$x \equiv 19 + 24 \times 2 = 67 \pmod{72}$, car $\operatorname{PPCM}(6,8,9) = 72$. La proposition B est correcte ; A donne un module $216$ trop grand, C échoue modulo $8$ ($31 \equiv 7$) et D est faux puisque $67$ est solution.
+
+> **Conclusion.** La bonne réponse est la proposition B : « $x \equiv 67 \pmod{72}$ ».`,
+    r`**Étape 1 — Reconnaître des restes égaux à -1.**
+On a $1 \equiv -1 \pmod 2$, $2 \equiv -1 \pmod 3$, $3 \equiv -1 \pmod 4$ et $4 \equiv -1 \pmod 5$. Le système équivaut donc à $n \equiv -1$ modulo $2$, $3$, $4$ et $5$.
+**Étape 2 — Utiliser le PPCM.**
+Les modules $2$, $3$, $4$ et $5$ ne sont pas deux à deux premiers entre eux, mais $n \equiv -1$ modulo chacun équivaut à $n \equiv -1 \pmod{\operatorname{PPCM}(2,3,4,5)}$, et $\operatorname{PPCM}(2,3,4,5) = 60$.
+**Étape 3 — Trouver le plus petit entier positif.**
+Ainsi $n \equiv 59 \pmod{60}$. Le plus petit entier strictement positif est $59$. Vérification : $59 = 2 \times 29 + 1 = 3 \times 19 + 2 = 4 \times 14 + 3 = 5 \times 11 + 4$.
+
+> **Conclusion.** Le plus petit entier strictement positif solution est « 59 ».`,
+    r`**Étape 1 — Traduire et combiner les deux premières congruences.**
+L'énoncé donne $N \equiv 3 \pmod 7$, $N \equiv 5 \pmod{11}$ et $N \equiv 6 \pmod{13}$. On pose $N = 3 + 7k$. Alors $7k \equiv 2 \pmod{11}$. Comme $7 \times 8 \equiv 1 \pmod{11}$, $k \equiv 16 \equiv 5 \pmod{11}$, donc $N \equiv 38 \pmod{77}$.
+**Étape 2 — Incorporer la troisième congruence.**
+On écrit $N = 38 + 77m$. Alors $38 + 77m \equiv 6 \pmod{13}$. Comme $38 \equiv 77 \equiv -1 \pmod{13}$, on obtient $-1 - m \equiv 6 \pmod{13}$, d'où $m \equiv 6 \pmod{13}$. Ainsi $N \equiv 38 + 77 \times 6 = 500 \pmod{1001}$.
+**Étape 3 — Choisir la solution dans l'intervalle.**
+Entre $1000$ et $2000$, la seule valeur est $500 + 1001 = 1501$. On vérifie : $1501 \equiv 3 \pmod 7$, $5 \pmod{11}$ et $6 \pmod{13}$. A est hors intervalle, B et C échouent.
+
+> **Conclusion.** La bonne réponse est la proposition D : « $N = 1501$ ».`,
+    r`**Étape 1 — Combiner les deux premières congruences.**
+On pose $x = 2 + 9k$. Alors $2 + 9k \equiv 3 \pmod{10}$, soit $9k \equiv 1 \pmod{10}$, donc $-k \equiv 1 \pmod{10}$ et $k \equiv 9 \pmod{10}$. Ainsi $x \equiv 2 + 81 = 83 \pmod{90}$.
+**Étape 2 — Incorporer la troisième congruence.**
+On écrit $x = 83 + 90m$. Alors $83 + 90m \equiv 4 \pmod{11}$. Or $83 \equiv 6$ et $90 \equiv 2 \pmod{11}$, donc $6 + 2m \equiv 4 \pmod{11}$, soit $2m \equiv 9 \pmod{11}$. L'inverse de $2$ modulo $11$ est $6$, donc $m \equiv 54 \equiv 10 \pmod{11}$.
+**Étape 3 — Conclure et vérifier.**
+$x \equiv 83 + 90 \times 10 = 983 \pmod{990}$. Vérification : $983 = 9 \times 109 + 2 = 10 \times 98 + 3 = 11 \times 89 + 4$. Comme $0 < 983 < 990$, c'est la plus petite solution positive.
+
+> **Conclusion.** La plus petite solution positive est $\boxed{983}$.`,
   ],
   "exp-arithmetique-congruences-p10-s0": [
     r`**Étape 1 — Décomposer $45$ en puissances de $2$.**
