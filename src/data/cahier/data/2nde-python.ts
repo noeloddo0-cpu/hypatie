@@ -206,7 +206,7 @@ r = a % b
 print(q * q + r * r * r)
 [/code]`, type: "numeric", answer: { type: "numeric", value: 17 }, difficulty: 3 },
     { title: r`Identité euclidienne`, prompt: r`Pour $a=23$ et $b=5$, a-t-on l'égalité $a=b\times(a//b)+a\%b$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Propriétés du quotient et du reste`, prompt: r`Soient $a$ et $b$ des entiers avec $b>0$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Le reste $a % b$ est compris entre $0$ et $b-1$.`, r`Le quotient $a // b$ est toujours un entier.`, r`Le produit du quotient par $b$, augmenté du reste, redonne $a$.`, r`La division réelle $a/b$ donne toujours le même résultat que $a//b$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Propriétés du quotient et du reste`, prompt: r`Soient $a$ et $b$ des entiers avec $b>0$. Lesquelles des affirmations suivantes sont vraies ?`, type: "multi", options: [r`Le reste $a \% b$ est compris entre $0$ et $b-1$.`, r`Le quotient $a // b$ est toujours un entier.`, r`Le produit du quotient par $b$, augmenté du reste, redonne $a$.`, r`La division réelle $a/b$ donne toujours le même résultat que $a//b$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Double, moitié et parité`, prompt: r`Pour un entier naturel $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 y = x * 2
@@ -565,7 +565,7 @@ print(b)
     { title: r`Quotient et reste de -1 par 4`, prompt: r`On pose $a=-1$ et $b=4$. Que valent [[a // b]] et [[a % b]] en Python ?`, type: "qcm", options: [r`$q=0$ et $r=-1$`, r`$q=-1$ et $r=1$`, r`$q=0$ et $r=3$`, r`$q=-1$ et $r=3$`], answer: { type: "qcm", correct: [3] }, difficulty: 3 },
     { title: r`Quotient entier de -100 par 7`, prompt: r`On considère les entiers $-100$ et $7$. Que vaut l'expression $(-100)//7$ en Python ?`, type: "numeric", answer: { type: "numeric", value: -15 }, difficulty: 3 },
     { title: r`Vérifier une division euclidienne`, prompt: r`Pour $a=-13$ et $b=5$, a-t-on l'égalité $-13=5\times(-3)+2$ ? Répondre oui ou non.`, type: "short", answer: { type: "short", accepted: ["oui"] }, difficulty: 4 },
-    { title: r`Division de -23 par 6`, prompt: r`On pose $a=-23$ et $b=6$. Lesquelles des affirmations suivantes sont vraies en Python ?`, type: "multi", options: [r`[[a // b == -4]]`, r`[[a % b == 1]]`, r`L'égalité $a=b\times(a//b)+a%b$ est vérifiée.`, r`Le reste vaut $-1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
+    { title: r`Division de -23 par 6`, prompt: r`On pose $a=-23$ et $b=6$. Lesquelles des affirmations suivantes sont vraies en Python ?`, type: "multi", options: [r`[[a // b == -4]]`, r`[[a % b == 1]]`, r`L'égalité $a=b\times(a//b)+a\%b$ est vérifiée.`, r`Le reste vaut $-1$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 4 },
     { title: r`Moitié entière d'un négatif impair`, prompt: r`Pour un entier naturel impair $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = -(x + 1)
@@ -581,7 +581,7 @@ while a != 0:
     a = a // 2
 print(a)
 [/code]`, type: "short", answer: { type: "short", accepted: ["non"] }, difficulty: 5 },
-    { title: r`Propriétés de la division plancher`, prompt: r`Pour un entier $a$ et un entier $b>0$, lesquelles des affirmations suivantes sont vraies en Python ?`, type: "multi", options: [r`Si $a<0$, $a//b$ est le plus grand entier inférieur ou égal à $a/b$.`, r`Le reste $a%b$ est toujours compris entre $0$ et $b-1$, même si $a<0$.`, r`L'égalité $a=b\times(a//b)+a%b$ est toujours vérifiée.`, r`$a//b$ s'obtient en supprimant la partie décimale de $a/b$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
+    { title: r`Propriétés de la division plancher`, prompt: r`Pour un entier $a$ et un entier $b>0$, lesquelles des affirmations suivantes sont vraies en Python ?`, type: "multi", options: [r`Si $a<0$, $a//b$ est le plus grand entier inférieur ou égal à $a/b$.`, r`Le reste $a\%b$ est toujours compris entre $0$ et $b-1$, même si $a<0$.`, r`L'égalité $a=b\times(a//b)+a\%b$ est toujours vérifiée.`, r`$a//b$ s'obtient en supprimant la partie décimale de $a/b$.`], answer: { type: "multi", correct: [0, 1, 2] }, difficulty: 6 },
     { title: r`Quotient et reste pour un impair négatif`, prompt: r`Pour un entier naturel impair $x$, on exécute le programme ci-dessous. Quelle expression en fonction de $x$ est affichée ?
 [code]
 a = -x
@@ -5135,7 +5135,7 @@ L'identité $a=b\times(a//b)+a\%b$ exprime précisément que le produit du quoti
 **Étape 3 — Réfuter D.**
 Avec $a=7$ et $b=2$, on a $a/b=3{,}5$ alors que $a//b=3$ : les deux résultats diffèrent. D est fausse. Les bonnes réponses sont A, B et C.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Le reste $a % b$ est compris entre $0$ et $b-1$. », la proposition B : « Le quotient $a // b$ est toujours un entier. » et la proposition C : « Le produit du quotient par $b$, augmenté du reste, redonne $a$. ».`,
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Le reste $a \% b$ est compris entre $0$ et $b-1$. », la proposition B : « Le quotient $a // b$ est toujours un entier. » et la proposition C : « Le produit du quotient par $b$, augmenté du reste, redonne $a$. ».`,
     r`**Étape 1 — Simplifier la première ligne.**
 On a $y=2x$, donc $y$ est un nombre pair. La division entière de $y$ par $2$ donne donc exactement $y//2=x$.
 
@@ -6017,7 +6017,7 @@ $-3$ correspondrait à une troncature vers zéro, tandis que $3$ et $4$ sont pos
 
 > **Conclusion.** La bonne réponse est la proposition A : « $-4$ ».`,
     r`**Étape 1 — Écrire la relation de la division euclidienne.**
-Pour un diviseur $b>0$, Python choisit le quotient $q=a//b$ et le reste $r=a%b$ tels que $a=b\times q+r$ avec $0\leq r<b$. Ici $a=-7$ et $b=2$.
+Pour un diviseur $b>0$, Python choisit le quotient $q=a//b$ et le reste $r=a\%b$ tels que $a=b\times q+r$ avec $0\leq r<b$. Ici $a=-7$ et $b=2$.
 
 **Étape 2 — Calculer le quotient.**
 On a $(-7)//2=-4$, car $-4$ est le plus grand entier inférieur ou égal à $-3{,}5$.
@@ -6137,15 +6137,15 @@ Le membre de droite vaut $5\times(-3)+2=-15+2=-13$, qui est bien égal à $a$. L
 
 > **Conclusion.** La réponse est « oui » : on a bien $-13=5\times(-3)+2$ avec un reste $2$ compris entre $0$ et $4$.`,
     r`**Étape 1 — Vérifier A et B.**
-Pour $a=-23$ et $b=6$, le quotient réel vaut $\dfrac{-23}{6}\approx-3{,}83$, donc $a//b=-4$ : A est vraie. Le reste vaut $a-b\times(a//b)=-23-6\times(-4)=-23+24=1$, donc $a%b=1$ : B est vraie.
+Pour $a=-23$ et $b=6$, le quotient réel vaut $\dfrac{-23}{6}\approx-3{,}83$, donc $a//b=-4$ : A est vraie. Le reste vaut $a-b\times(a//b)=-23-6\times(-4)=-23+24=1$, donc $a\%b=1$ : B est vraie.
 
 **Étape 2 — Vérifier C.**
-La relation de la division euclidienne donne toujours $a=b\times(a//b)+a%b$. Ici, $6\times(-4)+1=-23$. C est vraie.
+La relation de la division euclidienne donne toujours $a=b\times(a//b)+a\%b$. Ici, $6\times(-4)+1=-23$. C est vraie.
 
 **Étape 3 — Réfuter D.**
 Le reste vaut $1$ et non $-1$, car il doit être compris entre $0$ et $5$. D est fausse. Les bonnes réponses sont A, B et C.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « [[a // b == -4]] », la proposition B : « [[a % b == 1]] » et la proposition C : « L'égalité $a=b\times(a//b)+a%b$ est vérifiée. ».`,
+> **Conclusion.** Les bonnes réponses sont la proposition A : « [[a // b == -4]] », la proposition B : « [[a % b == 1]] » et la proposition C : « L'égalité $a=b\times(a//b)+a\%b$ est vérifiée. ».`,
     r`**Étape 1 — Analyser la parité.**
 La variable $x$ est un entier naturel impair. Il s'écrit donc $x=2k+1$ pour un entier $k$. Alors $x+1=2k+2=2(k+1)$ est pair.
 
@@ -6157,25 +6157,25 @@ Pour $x=3$, on obtient $a=-4$, puis $b=-2$, ce qui correspond à $-\dfrac{3+1}{2
 
 > **Conclusion.** L'expression affichée est $\boxed{-(x+1)/2}$.`,
     r`**Étape 1 — Utiliser la relation de division.**
-Pour tout entier $a$ et tout diviseur $b>0$, on a $a=b\times(a//b)+a%b$. Ici $b=7$, $a//7=-4$ et $a%7=1$.
+Pour tout entier $a$ et tout diviseur $b>0$, on a $a=b\times(a//b)+a\%b$. Ici $b=7$, $a//7=-4$ et $a\%7=1$.
 
 **Étape 2 — Calculer a.**
 On remplace dans la relation : $a=7\times(-4)+1=-28+1=-27$.
 
 **Étape 3 — Vérifier.**
-Avec $a=-27$, on a $(-27)//7=-4$, car $\dfrac{-27}{7}\approx-3{,}86$, et $(-27)%7=-27-7\times(-4)=1$. Les deux conditions sont bien remplies. Seule B correspond à $-27$.
+Avec $a=-27$, on a $(-27)//7=-4$, car $\dfrac{-27}{7}\approx-3{,}86$, et $(-27)\%7=-27-7\times(-4)=1$. Les deux conditions sont bien remplies. Seule B correspond à $-27$.
 
 > **Conclusion.** La bonne réponse est la proposition B : « $-27$ ».`,
     r`**Étape 1 — Calculer le quotient entier.**
 On considère $a=-2025$ et $b=7$. On a $7\times289=2023$ et $7\times290=2030$. Comme $-2030\leq-2025<-2023$, le quotient par défaut est $a//b=-290$.
 
 **Étape 2 — Calculer le reste.**
-La relation $a=b\times(a//b)+a%b$ donne $a%b=-2025-7\times(-290)=-2025+2030=5$. Ce reste vérifie $0\leq5<7$.
+La relation $a=b\times(a//b)+a\%b$ donne $a\%b=-2025-7\times(-290)=-2025+2030=5$. Ce reste vérifie $0\leq5<7$.
 
 **Étape 3 — Additionner quotient et reste.**
 La somme demandée vaut $-290+5=-285$. Le résultat est négatif car le quotient l'emporte sur le reste.
 
-> **Conclusion.** La valeur de $a//b+a%b$ est $\boxed{-285}$.`,
+> **Conclusion.** La valeur de $a//b+a\%b$ est $\boxed{-285}$.`,
     r`**Étape 1 — Étudier la première valeur.**
 La variable [[a]] commence à $-1$. La condition [[a != 0]] est vraie, donc le corps de la boucle s'exécute.
 
@@ -6190,12 +6190,12 @@ L'instruction [[a = a // 2]] calcule $(-1)//2$. Le quotient réel vaut $-0{,}5$,
 L'opérateur [[//]] calcule le quotient entier par défaut. Pour $b>0$ et $a<0$, le quotient $a/b$ est négatif et $a//b$ est le plus grand entier inférieur ou égal à $a/b$. A est vraie.
 
 **Étape 2 — Vérifier B et C.**
-La division euclidienne de Python impose un reste $a%b$ tel que $0\leq a%b<b$, même lorsque $a<0$. B est vraie. La relation $a=b\times(a//b)+a%b$ est la définition même du quotient et du reste : C est vraie.
+La division euclidienne de Python impose un reste $a\%b$ tel que $0\leq a\%b<b$, même lorsque $a<0$. B est vraie. La relation $a=b\times(a//b)+a\%b$ est la définition même du quotient et du reste : C est vraie.
 
 **Étape 3 — Réfuter D.**
 Supprimer la partie décimale de $a/b$ revient à tronquer vers zéro. Pour $a=-7$ et $b=2$, cela donnerait $-3$, alors que $(-7)//2=-4$. D est fausse. Les bonnes réponses sont A, B et C.
 
-> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $a<0$, $a//b$ est le plus grand entier inférieur ou égal à $a/b$. », la proposition B : « Le reste $a%b$ est toujours compris entre $0$ et $b-1$, même si $a<0$. » et la proposition C : « L'égalité $a=b\times(a//b)+a%b$ est toujours vérifiée. ».`,
+> **Conclusion.** Les bonnes réponses sont la proposition A : « Si $a<0$, $a//b$ est le plus grand entier inférieur ou égal à $a/b$. », la proposition B : « Le reste $a\%b$ est toujours compris entre $0$ et $b-1$, même si $a<0$. » et la proposition C : « L'égalité $a=b\times(a//b)+a\%b$ est toujours vérifiée. ».`,
     r`**Étape 1 — Calculer le quotient.**
 La variable $x$ est un entier naturel impair, donc $x=2k+1$ pour un entier $k$. La variable [[a]] vaut $-x=-(2k+1)$. Le quotient réel est $-\dfrac{x}{2}=-k-\dfrac{1}{2}$, dont le plus grand entier inférieur ou égal est $-k-1$. Ainsi $q=-\dfrac{x+1}{2}$.
 
