@@ -11,10 +11,29 @@ import { cn } from "../lib/utils";
  * - listes `- `, listes numérotées `1. `, citations `> `, paragraphes.
  */
 
-// Cache borné du HTML KaTeX : au-delà de la limite, on retire la plus ancienne
-// entrée au lieu de tout vider (sinon revenir sur un chapitre recalculait tout).
-const KATEX_CACHE_MAX = 8000;
+// Cache borné du HTML KaTeX. Un chapitre de cours produit plus de 2,5 millions
+// de caractères de HTML (MathML compris) : plafonner en nombre d'entrées ne
+// suffit pas, on plafonne donc aussi le volume total retenu (~2,4 Mo au pire).
+// Au-delà, on retire les plus anciennes formules (FIFO) ; le HTML des formules
+// encore affichées reste de toute façon porté par les éléments React montés.
+const KATEX_CACHE_MAX_ENTRIES = 1800;
+const KATEX_CACHE_MAX_CHARS = 1_200_000;
 const katexCache = new Map<string, string>();
+let katexCacheChars = 0;
+
+function cacheKatex(key: string, html: string): void {
+  const entryChars = key.length + html.length;
+  if (entryChars > KATEX_CACHE_MAX_CHARS) return;
+  katexCache.set(key, html);
+  katexCacheChars += entryChars;
+  while (katexCache.size > KATEX_CACHE_MAX_ENTRIES || katexCacheChars > KATEX_CACHE_MAX_CHARS) {
+    const oldest = katexCache.keys().next().value;
+    if (oldest === undefined) break;
+    const evicted = katexCache.get(oldest);
+    katexCache.delete(oldest);
+    katexCacheChars -= oldest.length + (evicted?.length ?? 0);
+  }
+}
 
 function renderMath(expr: string, displayMode: boolean): string {
   const key = `${displayMode ? "D" : "I"}:${expr}`;
@@ -32,11 +51,7 @@ function renderMath(expr: string, displayMode: boolean): string {
   } catch {
     html = `<code class="katex-error">${escapeHtml(expr.trim())}</code>`;
   }
-  if (katexCache.size >= KATEX_CACHE_MAX) {
-    const oldest = katexCache.keys().next().value;
-    if (oldest !== undefined) katexCache.delete(oldest);
-  }
-  katexCache.set(key, html);
+  cacheKatex(key, html);
   return html;
 }
 
@@ -383,12 +398,11 @@ function buildMathText(text: string): ReactNode[] {
   return out;
 }
 
-// Cache borné des arbres de rendu : les éléments React sont immuables, donc
-// réutilisables tels quels. Revenir sur un cours ou rouvrir un énoncé réutilise
-// le rendu complet (KaTeX compris) sans re-analyser ni reconstruire les nœuds.
-const MATH_TEXT_CACHE_MAX = 400;
-const mathTextCache = new Map<string, ReactNode[]>();
-const INLINE_CACHE_MAX = 2500;
+// Cache borné des petits rendus en ligne (titres, libellés, options de QCM) :
+// quelques chaînes courtes seulement. Les gros blocs `MathText` ne sont pas
+// mémorisés en arbres React : leurs éléments portent le HTML KaTeX complet
+// (plusieurs Mo par chapitre) et le retenir après démontage gonflait la mémoire.
+const INLINE_CACHE_MAX = 600;
 const inlineCache = new Map<string, ReactNode[]>();
 
 function boundedSet<V>(map: Map<string, V>, max: number, key: string, value: V): V {
@@ -407,11 +421,9 @@ export interface MathTextProps {
 }
 
 export const MathText = memo(function MathText({ text, className, compact }: MathTextProps) {
-  const rendered = useMemo(() => {
-    const cached = mathTextCache.get(text);
-    if (cached) return cached;
-    return boundedSet(mathTextCache, MATH_TEXT_CACHE_MAX, text, buildMathText(text));
-  }, [text]);
+  // Le HTML KaTeX étant déjà en cache, reconstruire l'arbre React est peu
+  // coûteux et évite de retenir les éléments (et leurs chaînes HTML) hors écran.
+  const rendered = useMemo(() => buildMathText(text), [text]);
 
   return <div className={cn("math-prose", compact && "compact", className)}>{rendered}</div>;
 });

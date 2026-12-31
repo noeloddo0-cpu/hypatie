@@ -317,6 +317,118 @@ export function peekExplorerIndex(): ExplorerExercise[] | null {
   return cachedIndex;
 }
 
+interface ChapterEntry {
+  id: string;
+  title: string;
+  levelId: LevelId;
+  theme: Theme;
+  chapterKey: string;
+  themeKey: string;
+}
+
+interface SubpartEntry {
+  partTitle: string;
+  subpartTitle: string;
+  key: string;
+}
+
+// Tables partagées par les entrées de l'index. Les champs dérivés (chapitre,
+// niveau, thème, sous-partie, méta) sont lus à la demande via le prototype au
+// lieu d'être recopiés dans chacun des 42 498 objets : l'index retient environ
+// moitié moins de mémoire, sans changer son interface.
+const chapterEntries: ChapterEntry[] = [];
+const subpartEntries: SubpartEntry[] = [];
+const metaEntries: string[] = [];
+const metaEntryIds = new Map<string, number>();
+
+function metaEntry(levelKey: string, type: ExerciseType, sourceKey: string, label: string): number {
+  const lookup = `${levelKey}|${sourceKey}|${type}`;
+  let id = metaEntryIds.get(lookup);
+  if (id === undefined) {
+    id = metaEntries.length;
+    metaEntryIds.set(lookup, id);
+    metaEntries.push(`${levelKey} ${normalizeSearch(label)}`.trim());
+  }
+  return id;
+}
+
+class IndexedExercise implements ExplorerExercise {
+  readonly id: string;
+  readonly title: string;
+  readonly source: ExerciseSource;
+  readonly n: number;
+  readonly type: ExerciseType;
+  readonly difficulty: Difficulty;
+  readonly points: number;
+  readonly order: number;
+  readonly titleKey: string;
+  readonly bodyKey: string;
+  private readonly ch: number;
+  private readonly sp: number;
+  private readonly mt: number;
+
+  constructor(
+    id: string,
+    title: string,
+    source: ExerciseSource,
+    n: number,
+    type: ExerciseType,
+    difficulty: Difficulty,
+    points: number,
+    order: number,
+    titleKey: string,
+    bodyKey: string,
+    ch: number,
+    sp: number,
+    mt: number,
+  ) {
+    this.id = id;
+    this.title = title;
+    this.source = source;
+    this.n = n;
+    this.type = type;
+    this.difficulty = difficulty;
+    this.points = points;
+    this.order = order;
+    this.titleKey = titleKey;
+    this.bodyKey = bodyKey;
+    this.ch = ch;
+    this.sp = sp;
+    this.mt = mt;
+  }
+
+  get chapterId(): string {
+    return chapterEntries[this.ch].id;
+  }
+  get chapterTitle(): string {
+    return chapterEntries[this.ch].title;
+  }
+  get levelId(): LevelId {
+    return chapterEntries[this.ch].levelId;
+  }
+  get theme(): Theme {
+    return chapterEntries[this.ch].theme;
+  }
+  get chapterKey(): string {
+    return chapterEntries[this.ch].chapterKey;
+  }
+  get themeKey(): string {
+    return chapterEntries[this.ch].themeKey;
+  }
+  get partTitle(): string | undefined {
+    return this.sp >= 0 ? subpartEntries[this.sp].partTitle : undefined;
+  }
+  get subpartTitle(): string | undefined {
+    return this.sp >= 0 ? subpartEntries[this.sp].subpartTitle : undefined;
+  }
+  get subpartKey(): string {
+    return this.sp >= 0 ? subpartEntries[this.sp].key : "";
+  }
+  get metaKey(): string {
+    return metaEntries[this.mt];
+  }
+}
+
 /**
  * Énumère l'index de tous les exercices : parcours des chapitres puis cahier
  * (partie → sous-partie → exercice). L'ordre est l'ordre du programme, conservé
@@ -324,35 +436,41 @@ export function peekExplorerIndex(): ExplorerExercise[] | null {
  */
 function* explorerEntries(): Generator<ExplorerExercise> {
   let order = 0;
+  chapterEntries.length = 0;
+  subpartEntries.length = 0;
+  metaEntries.length = 0;
+  metaEntryIds.clear();
 
   for (const level of levels) {
     const levelKey = normalizeSearch(`${level.name} ${level.shortName}`);
     for (const chapter of level.chapters) {
-      const chapterKey = normalizeSearch(chapter.title);
-      const themeKey = normalizeSearch(chapter.theme);
+      const ch = chapterEntries.length;
+      chapterEntries.push({
+        id: chapter.id,
+        title: chapter.title,
+        levelId: level.id,
+        theme: chapter.theme,
+        chapterKey: normalizeSearch(chapter.title),
+        themeKey: normalizeSearch(chapter.theme),
+      });
 
       for (let i = 0; i < chapter.exercises.length; i++) {
         const ex = chapter.exercises[i];
-        yield {
-          id: ex.id,
-          title: ex.title,
-          chapterId: chapter.id,
-          chapterTitle: chapter.title,
-          levelId: level.id,
-          theme: chapter.theme,
-          source: "parcours",
-          n: i + 1,
-          type: ex.type,
-          difficulty: ex.difficulty,
-          points: ex.points ?? 1,
-          order: order++,
-          titleKey: normalizeSearch(ex.title),
-          chapterKey,
-          themeKey,
-          subpartKey: "",
-          metaKey: `${levelKey} ${normalizeSearch(`${EXERCISE_TYPE_LABEL[ex.type]} ${ex.source ?? ""} parcours`)}`.trim(),
-          bodyKey: normalizeSearch(`${ex.prompt} ${ex.skills?.join(" ") ?? ""}`),
-        };
+        yield new IndexedExercise(
+          ex.id,
+          ex.title,
+          "parcours",
+          i + 1,
+          ex.type,
+          ex.difficulty,
+          ex.points ?? 1,
+          order++,
+          normalizeSearch(ex.title),
+          normalizeSearch(`${ex.prompt} ${ex.skills?.join(" ") ?? ""}`),
+          ch,
+          -1,
+          metaEntry(levelKey, ex.type, `parcours:${ex.source ?? ""}`, `${EXERCISE_TYPE_LABEL[ex.type]} ${ex.source ?? ""} parcours`),
+        );
       }
 
       const cahierChapter = cahierChapterMap[chapter.id];
@@ -360,30 +478,28 @@ function* explorerEntries(): Generator<ExplorerExercise> {
       for (const part of cahierChapter.parts) {
         const partKey = normalizeSearch(part.title);
         for (const subpart of part.subparts) {
-          const subpartKey = `${normalizeSearch(subpart.title)} ${partKey}`.trim();
+          const sp = subpartEntries.length;
+          subpartEntries.push({
+            partTitle: part.title,
+            subpartTitle: subpart.title,
+            key: `${normalizeSearch(subpart.title)} ${partKey}`.trim(),
+          });
           for (const ex of subpart.exercises) {
-            yield {
-              id: ex.id,
-              title: ex.title,
-              chapterId: chapter.id,
-              chapterTitle: chapter.title,
-              levelId: level.id,
-              theme: chapter.theme,
-              partTitle: part.title,
-              subpartTitle: subpart.title,
-              source: "cahier",
-              n: ex.n,
-              type: ex.type,
-              difficulty: ex.difficulty,
-              points: ex.difficulty,
-              order: order++,
-              titleKey: normalizeSearch(ex.title),
-              chapterKey,
-              themeKey,
-              subpartKey,
-              metaKey: `${levelKey} ${normalizeSearch(`${EXERCISE_TYPE_LABEL[ex.type]} cahier`)}`.trim(),
-              bodyKey: normalizeSearch(ex.prompt),
-            };
+            yield new IndexedExercise(
+              ex.id,
+              ex.title,
+              "cahier",
+              ex.n,
+              ex.type,
+              ex.difficulty,
+              ex.difficulty,
+              order++,
+              normalizeSearch(ex.title),
+              normalizeSearch(ex.prompt),
+              ch,
+              sp,
+              metaEntry(levelKey, ex.type, "cahier", `${EXERCISE_TYPE_LABEL[ex.type]} cahier`),
+            );
           }
         }
       }
