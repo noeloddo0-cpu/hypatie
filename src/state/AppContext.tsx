@@ -15,6 +15,9 @@ import type {
   AttemptInput,
   BackupPayload,
   ExamSession,
+  Favorite,
+  Note,
+  NoteTargetType,
   Profile,
   ReviewItem,
 } from "../lib/api";
@@ -28,9 +31,11 @@ export type Route =
   | { name: "explorer" }
   | { name: "levels" }
   | { name: "level"; levelId: LevelId }
-  | { name: "chapter"; chapterId: string; tab?: ChapterTab }
+  | { name: "chapter"; chapterId: string; tab?: ChapterTab; focus?: string }
   | { name: "exams" }
   | { name: "exam"; examId: string }
+  | { name: "bookmarks" }
+  | { name: "mistakes" }
   | { name: "reviews" }
   | { name: "stats" }
   | { name: "library" }
@@ -63,6 +68,17 @@ export interface Notice {
   tone: "info" | "success" | "error";
 }
 
+/** Cible d'un favori ou d'une note : exercice, méthode ou section (cours, formulaire…). */
+export interface FavoriteInput {
+  targetType: NoteTargetType;
+  targetId: string;
+  chapterId: string;
+}
+
+export interface NoteInput extends FavoriteInput {
+  text: string;
+}
+
 // ---------------------------------------------------------------------------
 // Contextes séparés : un message transitoire ou l'ouverture du runner ne doit
 // pas re-rendre les écrans lourds (cours, cahier, explorateur…). Chaque contexte
@@ -85,6 +101,12 @@ interface SessionsValue {
   sessions: ExamSession[];
 }
 
+/** Favoris et notes personnelles (carnet). Contexte séparé : étoiler un élément ne re-rend pas les écrans lourds. */
+interface PersonalValue {
+  favorites: Favorite[];
+  notes: Note[];
+}
+
 interface SettingsValue {
   settings: Record<string, string>;
   tempo: number;
@@ -103,6 +125,12 @@ interface ActionsValue {
   recordAttempt: (input: AttemptInput) => Promise<AttemptBundle>;
   submitExamSession: (session: ExamSession) => Promise<void>;
   removeExamSession: (id: string) => Promise<void>;
+  /** Ajoute ou retire un favori ; renvoie `true` si l'élément est désormais étoilé. */
+  toggleFavorite: (input: FavoriteInput) => Promise<boolean>;
+  /** Enregistre (ou remplace) la note d'une cible ; renvoie `true` en cas de succès. */
+  saveNote: (input: NoteInput) => Promise<boolean>;
+  /** Supprime la note d'une cible ; renvoie `true` en cas de succès. */
+  deleteNote: (targetType: NoteTargetType, targetId: string) => Promise<boolean>;
   resetProgress: () => Promise<void>;
   resetAll: () => Promise<void>;
   importBackup: (payload: BackupPayload) => Promise<void>;
@@ -132,6 +160,7 @@ interface NoticeValue {
 const StatusContext = createContext<StatusValue | undefined>(undefined);
 const DataContext = createContext<DataValue | undefined>(undefined);
 const SessionsContext = createContext<SessionsValue | undefined>(undefined);
+const PersonalContext = createContext<PersonalValue | undefined>(undefined);
 const SettingsContext = createContext<SettingsValue | undefined>(undefined);
 const ActionsContext = createContext<ActionsValue | undefined>(undefined);
 const NavContext = createContext<NavValue | undefined>(undefined);
@@ -157,7 +186,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [sessions, setSessions] = useState<ExamSession[]>([]);
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
+  const [favorites, setFavorites] = useState<Favorite[]>([]);
+  const [notes, setNotes] = useState<Note[]>([]);
   const [settings, setSettings] = useState<Record<string, string>>({});
+  // Références synchrones : les actions de favori/note restent stables (pas de
+  // re-rendu des écrans abonnés à `useActions`) tout en lisant l'état courant.
+  const favoritesRef = useRef<Favorite[]>([]);
+  const notesRef = useRef<Note[]>([]);
 
   const [history, setHistory] = useState<{ stack: Route[]; index: number }>({
     stack: [{ name: "today" }],
@@ -171,6 +206,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setAttempts(b.attempts);
     setSessions(b.sessions);
     setReviews(b.reviews);
+    favoritesRef.current = b.favorites ?? [];
+    setFavorites(favoritesRef.current);
+    notesRef.current = b.notes ?? [];
+    setNotes(notesRef.current);
     setSettings(b.settings);
   }, []);
 
@@ -288,6 +327,104 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSessions((prev) => prev.filter((s) => s.id !== id));
   }, []);
 
+  const toggleFavorite = useCallback(
+    async (input: FavoriteInput) => {
+      const existing = favoritesRef.current.find(
+        (f) => f.targetType === input.targetType && f.targetId === input.targetId,
+      );
+      try {
+        if (existing) {
+          await api.deleteFavorite(input.targetType, input.targetId);
+          const next = favoritesRef.current.filter(
+            (f) => !(f.targetType === input.targetType && f.targetId === input.targetId),
+          );
+          favoritesRef.current = next;
+          setFavorites(next);
+          notify("Retiré des favoris.", "info");
+          return false;
+        }
+        const favorite: Favorite = {
+          targetType: input.targetType,
+          targetId: input.targetId,
+          chapterId: input.chapterId,
+          createdAt: new Date().toISOString(),
+        };
+        await api.saveFavorite(favorite);
+        const next = [
+          ...favoritesRef.current.filter(
+            (f) => !(f.targetType === input.targetType && f.targetId === input.targetId),
+          ),
+          favorite,
+        ];
+        favoritesRef.current = next;
+        setFavorites(next);
+        notify("Ajouté aux favoris.", "success");
+        return true;
+      } catch (error) {
+        notify(
+          `Le favori n'a pas pu être enregistré : ${error instanceof Error ? error.message : String(error)}`,
+          "error",
+        );
+        return Boolean(existing);
+      }
+    },
+    [notify],
+  );
+
+  const saveNote = useCallback(
+    async (input: NoteInput) => {
+      try {
+        const note: Note = {
+          targetType: input.targetType,
+          targetId: input.targetId,
+          chapterId: input.chapterId,
+          text: input.text.trim(),
+          updatedAt: new Date().toISOString(),
+        };
+        await api.saveNote(note);
+        const next = [
+          ...notesRef.current.filter(
+            (n) => !(n.targetType === note.targetType && n.targetId === note.targetId),
+          ),
+          note,
+        ];
+        notesRef.current = next;
+        setNotes(next);
+        notify("Note enregistrée.", "success");
+        return true;
+      } catch (error) {
+        notify(
+          `La note n'a pas pu être enregistrée : ${error instanceof Error ? error.message : String(error)}`,
+          "error",
+        );
+        return false;
+      }
+    },
+    [notify],
+  );
+
+  const deleteNote = useCallback(
+    async (targetType: NoteTargetType, targetId: string) => {
+      try {
+        await api.deleteNote(targetType, targetId);
+        const next = notesRef.current.filter(
+          (n) => !(n.targetType === targetType && n.targetId === targetId),
+        );
+        notesRef.current = next;
+        setNotes(next);
+        notify("Note supprimée.", "info");
+        return true;
+      } catch (error) {
+        notify(
+          `La note n'a pas pu être supprimée : ${error instanceof Error ? error.message : String(error)}`,
+          "error",
+        );
+        return false;
+      }
+    },
+    [notify],
+  );
+
   const navigate = useCallback((next: Route) => {
     setHistory((prev) => {
       const current = prev.stack[prev.index];
@@ -305,7 +442,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const b = await api.resetProgress();
     applyBootstrap(b);
     setRunner(null);
-    notify("Progression réinitialisée. Les réglages et le profil sont conservés.", "success");
+    notify("Progression, favoris et notes réinitialisés. Les réglages et le profil sont conservés.", "success");
   }, [applyBootstrap, notify]);
 
   const resetAll = useCallback(async () => {
@@ -348,6 +485,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       chapter: "Chapitre",
       exams: "Examens blancs",
       exam: "Examen",
+      bookmarks: "Favoris & notes",
+      mistakes: "Carnet d'erreurs",
       reviews: "Révisions",
       stats: "Statistiques",
       library: "Bibliothèque",
@@ -365,6 +504,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [attempts, reviews, progress],
   );
   const sessionsValue = useMemo<SessionsValue>(() => ({ sessions }), [sessions]);
+  const personalValue = useMemo<PersonalValue>(() => ({ favorites, notes }), [favorites, notes]);
   const settingsValue = useMemo<SettingsValue>(
     () => ({ settings, tempo, reducedMotion, theme, resolvedTheme }),
     [settings, tempo, reducedMotion, theme, resolvedTheme],
@@ -376,6 +516,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       recordAttempt,
       submitExamSession,
       removeExamSession,
+      toggleFavorite,
+      saveNote,
+      deleteNote,
       resetProgress,
       resetAll,
       importBackup,
@@ -390,6 +533,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       recordAttempt,
       submitExamSession,
       removeExamSession,
+      toggleFavorite,
+      saveNote,
+      deleteNote,
       resetProgress,
       resetAll,
       importBackup,
@@ -411,13 +557,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
       <ActionsContext.Provider value={actionsValue}>
         <DataContext.Provider value={dataValue}>
           <SessionsContext.Provider value={sessionsValue}>
-            <SettingsContext.Provider value={settingsValue}>
-              <NavContext.Provider value={navValue}>
-                <RunnerContext.Provider value={runnerValue}>
-                  <NoticeContext.Provider value={noticeValue}>{children}</NoticeContext.Provider>
-                </RunnerContext.Provider>
-              </NavContext.Provider>
-            </SettingsContext.Provider>
+            <PersonalContext.Provider value={personalValue}>
+              <SettingsContext.Provider value={settingsValue}>
+                <NavContext.Provider value={navValue}>
+                  <RunnerContext.Provider value={runnerValue}>
+                    <NoticeContext.Provider value={noticeValue}>{children}</NoticeContext.Provider>
+                  </RunnerContext.Provider>
+                </NavContext.Provider>
+              </SettingsContext.Provider>
+            </PersonalContext.Provider>
           </SessionsContext.Provider>
         </DataContext.Provider>
       </ActionsContext.Provider>
@@ -435,6 +583,10 @@ export function useAppData(): DataValue {
 
 export function useSessions(): SessionsValue {
   return useRequired(SessionsContext, "useSessions");
+}
+
+export function usePersonal(): PersonalValue {
+  return useRequired(PersonalContext, "usePersonal");
 }
 
 export function useSettings(): SettingsValue {

@@ -74,6 +74,25 @@ pub struct ReviewItem {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct Favorite {
+    pub target_type: String,
+    pub target_id: String,
+    pub chapter_id: String,
+    pub created_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Note {
+    pub target_type: String,
+    pub target_id: String,
+    pub chapter_id: String,
+    pub text: String,
+    pub updated_at: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ExamSession {
     pub id: String,
     pub exam_id: String,
@@ -95,6 +114,10 @@ pub struct Bootstrap {
     pub attempts: Vec<Attempt>,
     pub sessions: Vec<ExamSession>,
     pub reviews: Vec<ReviewItem>,
+    #[serde(default)]
+    pub favorites: Vec<Favorite>,
+    #[serde(default)]
+    pub notes: Vec<Note>,
     pub settings: HashMap<String, String>,
 }
 
@@ -111,6 +134,10 @@ pub struct BackupPayload {
     pub attempts: Vec<Attempt>,
     pub sessions: Vec<ExamSession>,
     pub reviews: Vec<ReviewItem>,
+    #[serde(default)]
+    pub favorites: Vec<Favorite>,
+    #[serde(default)]
+    pub notes: Vec<Note>,
     #[serde(default)]
     pub settings: HashMap<String, String>,
 }
@@ -186,6 +213,23 @@ fn init_db(conn: &Connection) -> Result<(), String> {
         CREATE TABLE IF NOT EXISTS settings (
             key TEXT PRIMARY KEY,
             value TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS favorites (
+            target_type TEXT NOT NULL,
+            target_id TEXT NOT NULL,
+            chapter_id TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            PRIMARY KEY (target_type, target_id)
+        );
+
+        CREATE TABLE IF NOT EXISTS notes (
+            target_type TEXT NOT NULL,
+            target_id TEXT NOT NULL,
+            chapter_id TEXT NOT NULL,
+            text TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            PRIMARY KEY (target_type, target_id)
         );
         "#,
     )
@@ -287,6 +331,47 @@ fn read_reviews(conn: &Connection) -> Result<Vec<ReviewItem>, String> {
     rows.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())
 }
 
+fn read_favorites(conn: &Connection) -> Result<Vec<Favorite>, String> {
+    let mut stmt = conn
+        .prepare(
+            "SELECT target_type, target_id, chapter_id, created_at
+             FROM favorites ORDER BY created_at ASC",
+        )
+        .map_err(|e| e.to_string())?;
+    let rows = stmt
+        .query_map([], |row| {
+            Ok(Favorite {
+                target_type: row.get(0)?,
+                target_id: row.get(1)?,
+                chapter_id: row.get(2)?,
+                created_at: row.get(3)?,
+            })
+        })
+        .map_err(|e| e.to_string())?;
+    rows.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())
+}
+
+fn read_notes(conn: &Connection) -> Result<Vec<Note>, String> {
+    let mut stmt = conn
+        .prepare(
+            "SELECT target_type, target_id, chapter_id, text, updated_at
+             FROM notes ORDER BY updated_at DESC",
+        )
+        .map_err(|e| e.to_string())?;
+    let rows = stmt
+        .query_map([], |row| {
+            Ok(Note {
+                target_type: row.get(0)?,
+                target_id: row.get(1)?,
+                chapter_id: row.get(2)?,
+                text: row.get(3)?,
+                updated_at: row.get(4)?,
+            })
+        })
+        .map_err(|e| e.to_string())?;
+    rows.collect::<Result<Vec<_>, _>>().map_err(|e| e.to_string())
+}
+
 fn read_settings(conn: &Connection) -> Result<HashMap<String, String>, String> {
     let mut stmt = conn.prepare("SELECT key, value FROM settings").map_err(|e| e.to_string())?;
     let rows = stmt
@@ -306,6 +391,8 @@ fn read_bootstrap(conn: &Connection) -> Result<Bootstrap, String> {
         attempts: read_attempts(conn)?,
         sessions: read_sessions(conn)?,
         reviews: read_reviews(conn)?,
+        favorites: read_favorites(conn)?,
+        notes: read_notes(conn)?,
         settings: read_settings(conn)?,
     })
 }
@@ -477,6 +564,77 @@ fn delete_exam_session(state: State<'_, Db>, id: String) -> Result<(), String> {
     Ok(())
 }
 
+fn validate_target(target_type: &str, target_id: &str) -> Result<(), String> {
+    if !matches!(target_type, "exercise" | "method" | "section") {
+        return Err("Type d'élément inconnu.".into());
+    }
+    if target_id.trim().is_empty() {
+        return Err("Élément introuvable.".into());
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn save_favorite(state: State<'_, Db>, favorite: Favorite) -> Result<(), String> {
+    validate_target(&favorite.target_type, &favorite.target_id)?;
+    let created_at = if favorite.created_at.trim().is_empty() { now_iso() } else { favorite.created_at };
+    let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
+    conn.execute(
+        "INSERT INTO favorites (target_type, target_id, chapter_id, created_at)
+         VALUES (?1, ?2, ?3, ?4)
+         ON CONFLICT(target_type, target_id) DO UPDATE SET
+           chapter_id = excluded.chapter_id, created_at = excluded.created_at",
+        params![favorite.target_type, favorite.target_id, favorite.chapter_id, created_at],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+#[tauri::command]
+fn delete_favorite(state: State<'_, Db>, target_type: String, target_id: String) -> Result<(), String> {
+    let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
+    conn.execute(
+        "DELETE FROM favorites WHERE target_type = ?1 AND target_id = ?2",
+        params![target_type, target_id],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+#[tauri::command]
+fn save_note(state: State<'_, Db>, note: Note) -> Result<(), String> {
+    validate_target(&note.target_type, &note.target_id)?;
+    let text = note.text.trim().to_string();
+    if text.is_empty() {
+        return Err("La note est vide.".into());
+    }
+    if text.chars().count() > 10_000 {
+        return Err("La note est trop longue (10 000 caractères maximum).".into());
+    }
+    let updated_at = if note.updated_at.trim().is_empty() { now_iso() } else { note.updated_at };
+    let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
+    conn.execute(
+        "INSERT INTO notes (target_type, target_id, chapter_id, text, updated_at)
+         VALUES (?1, ?2, ?3, ?4, ?5)
+         ON CONFLICT(target_type, target_id) DO UPDATE SET
+           chapter_id = excluded.chapter_id, text = excluded.text, updated_at = excluded.updated_at",
+        params![note.target_type, note.target_id, note.chapter_id, text, updated_at],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+#[tauri::command]
+fn delete_note(state: State<'_, Db>, target_type: String, target_id: String) -> Result<(), String> {
+    let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
+    conn.execute(
+        "DELETE FROM notes WHERE target_type = ?1 AND target_id = ?2",
+        params![target_type, target_id],
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
 #[tauri::command]
 fn save_setting(state: State<'_, Db>, key: String, value: String) -> Result<(), String> {
     let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
@@ -492,8 +650,10 @@ fn save_setting(state: State<'_, Db>, key: String, value: String) -> Result<(), 
 #[tauri::command]
 fn reset_progress(state: State<'_, Db>) -> Result<Bootstrap, String> {
     let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
-    conn.execute_batch("DELETE FROM attempts; DELETE FROM exam_sessions; DELETE FROM reviews;")
-        .map_err(|e| e.to_string())?;
+    conn.execute_batch(
+        "DELETE FROM attempts; DELETE FROM exam_sessions; DELETE FROM reviews; DELETE FROM favorites; DELETE FROM notes;",
+    )
+    .map_err(|e| e.to_string())?;
     read_bootstrap(&conn)
 }
 
@@ -501,7 +661,7 @@ fn reset_progress(state: State<'_, Db>) -> Result<Bootstrap, String> {
 fn reset_all(state: State<'_, Db>) -> Result<Bootstrap, String> {
     let conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
     conn.execute_batch(
-        "DELETE FROM attempts; DELETE FROM exam_sessions; DELETE FROM reviews; DELETE FROM settings; DELETE FROM profile;",
+        "DELETE FROM attempts; DELETE FROM exam_sessions; DELETE FROM reviews; DELETE FROM favorites; DELETE FROM notes; DELETE FROM settings; DELETE FROM profile;",
     )
     .map_err(|e| e.to_string())?;
     read_bootstrap(&conn)
@@ -511,8 +671,10 @@ fn reset_all(state: State<'_, Db>) -> Result<Bootstrap, String> {
 fn import_backup(state: State<'_, Db>, payload: BackupPayload) -> Result<Bootstrap, String> {
     let mut conn = state.0.lock().map_err(|_| "Base de données indisponible")?;
     let tx = conn.transaction().map_err(|e| e.to_string())?;
-    tx.execute_batch("DELETE FROM attempts; DELETE FROM exam_sessions; DELETE FROM reviews; DELETE FROM settings;")
-        .map_err(|e| e.to_string())?;
+    tx.execute_batch(
+        "DELETE FROM attempts; DELETE FROM exam_sessions; DELETE FROM reviews; DELETE FROM favorites; DELETE FROM notes; DELETE FROM settings;",
+    )
+    .map_err(|e| e.to_string())?;
     {
         let mut ins_attempt = tx
             .prepare_cached(
@@ -545,6 +707,28 @@ fn import_backup(state: State<'_, Db>, payload: BackupPayload) -> Result<Bootstr
         for r in &payload.reviews {
             ins_review
                 .execute(params![r.exercise_id, r.chapter_id, r.level_id, r.due_at, r.interval_days, r.ease, r.reps, r.lapses, r.last_result.map(|b| b as i64)])
+                .map_err(|e| e.to_string())?;
+        }
+        let mut ins_favorite = tx
+            .prepare_cached(
+                "INSERT OR REPLACE INTO favorites (target_type, target_id, chapter_id, created_at)
+                 VALUES (?1, ?2, ?3, ?4)",
+            )
+            .map_err(|e| e.to_string())?;
+        for f in &payload.favorites {
+            ins_favorite
+                .execute(params![f.target_type, f.target_id, f.chapter_id, f.created_at])
+                .map_err(|e| e.to_string())?;
+        }
+        let mut ins_note = tx
+            .prepare_cached(
+                "INSERT OR REPLACE INTO notes (target_type, target_id, chapter_id, text, updated_at)
+                 VALUES (?1, ?2, ?3, ?4, ?5)",
+            )
+            .map_err(|e| e.to_string())?;
+        for n in &payload.notes {
+            ins_note
+                .execute(params![n.target_type, n.target_id, n.chapter_id, n.text, n.updated_at])
                 .map_err(|e| e.to_string())?;
         }
         let mut ins_setting = tx
@@ -582,6 +766,10 @@ pub fn run() {
             record_attempt,
             save_exam_session,
             delete_exam_session,
+            save_favorite,
+            delete_favorite,
+            save_note,
+            delete_note,
             save_setting,
             reset_progress,
             reset_all,

@@ -19,6 +19,10 @@ fn mock_app() -> tauri::App<MockRuntime> {
             record_attempt,
             save_exam_session,
             delete_exam_session,
+            save_favorite,
+            delete_favorite,
+            save_note,
+            delete_note,
             save_setting,
             reset_progress,
             reset_all,
@@ -218,6 +222,174 @@ fn attempts_reviews_settings_and_exam_sessions() {
     assert_eq!(after_reset["attempts"].as_array().unwrap().len(), 0);
     assert_eq!(after_reset["reviews"].as_array().unwrap().len(), 0);
     assert_eq!(after_reset["settings"]["tempo"], "0.7");
+}
+
+#[test]
+fn favorites_and_notes_flow() {
+    let app = mock_app();
+    let webview = tauri::WebviewWindowBuilder::new(&app, "main", Default::default())
+        .build()
+        .expect("webview factice");
+
+    invoke(&webview, "create_profile", json!({ "name": "Lina" })).unwrap();
+
+    let boot = invoke(&webview, "bootstrap", json!({})).expect("bootstrap");
+    assert_eq!(boot["favorites"].as_array().unwrap().len(), 0);
+    assert_eq!(boot["notes"].as_array().unwrap().len(), 0);
+
+    // Favori sur un exercice et une méthode (upsert idempotent).
+    let exercise_fav = json!({
+        "favorite": {
+            "targetType": "exercise",
+            "targetId": "2nde-logique-ex1",
+            "chapterId": "2nde-logique",
+            "createdAt": "2026-12-20T09:00:00.000Z"
+        }
+    });
+    invoke(&webview, "save_favorite", exercise_fav.clone()).expect("save_favorite exercice");
+    invoke(&webview, "save_favorite", exercise_fav).expect("save_favorite upsert");
+    invoke(
+        &webview,
+        "save_favorite",
+        json!({
+            "favorite": {
+                "targetType": "method",
+                "targetId": "2nde-logique#method-0",
+                "chapterId": "2nde-logique",
+                "createdAt": "2026-12-21T10:00:00.000Z"
+            }
+        }),
+    )
+    .expect("save_favorite méthode");
+
+    // Note libre sur un formulaire, puis modification sur la même cible.
+    invoke(
+        &webview,
+        "save_note",
+        json!({
+            "note": {
+                "targetType": "section",
+                "targetId": "2nde-logique#section-0",
+                "chapterId": "2nde-logique",
+                "text": "  Retenir la contraposée.  ",
+                "updatedAt": "2026-12-22T08:00:00.000Z"
+            }
+        }),
+    )
+    .expect("save_note");
+    invoke(
+        &webview,
+        "save_note",
+        json!({
+            "note": {
+                "targetType": "section",
+                "targetId": "2nde-logique#section-0",
+                "chapterId": "2nde-logique",
+                "text": "Retenir la contraposée et l'équivalence.",
+                "updatedAt": "2026-12-22T09:00:00.000Z"
+            }
+        }),
+    )
+    .expect("save_note mise à jour");
+
+    // Cibles invalides et notes vides refusées.
+    assert!(invoke(
+        &webview,
+        "save_favorite",
+        json!({ "favorite": { "targetType": "inconnu", "targetId": "x", "chapterId": "c", "createdAt": "" } })
+    )
+    .is_err());
+    assert!(invoke(
+        &webview,
+        "save_note",
+        json!({ "note": { "targetType": "section", "targetId": "x", "chapterId": "c", "text": "   ", "updatedAt": "" } })
+    )
+    .is_err());
+
+    let boot = invoke(&webview, "bootstrap", json!({})).unwrap();
+    assert_eq!(boot["favorites"].as_array().unwrap().len(), 2);
+    assert_eq!(boot["notes"].as_array().unwrap().len(), 1);
+    assert_eq!(boot["notes"][0]["text"], "Retenir la contraposée et l'équivalence.");
+    assert_eq!(boot["notes"][0]["updatedAt"], "2026-12-22T09:00:00.000Z");
+    assert_eq!(boot["favorites"][1]["targetType"], "method");
+
+    // Suppression ciblée.
+    invoke(
+        &webview,
+        "delete_favorite",
+        json!({ "targetType": "method", "targetId": "2nde-logique#method-0" }),
+    )
+    .expect("delete_favorite");
+    invoke(
+        &webview,
+        "delete_note",
+        json!({ "targetType": "section", "targetId": "2nde-logique#section-0" }),
+    )
+    .expect("delete_note");
+    let boot = invoke(&webview, "bootstrap", json!({})).unwrap();
+    assert_eq!(boot["favorites"].as_array().unwrap().len(), 1);
+    assert_eq!(boot["notes"].as_array().unwrap().len(), 0);
+
+    // Effacer la progression vide aussi favoris et notes, sans toucher au profil.
+    invoke(&webview, "reset_progress", json!({})).expect("reset_progress");
+    let boot = invoke(&webview, "bootstrap", json!({})).unwrap();
+    assert_eq!(boot["profile"]["name"], "Lina");
+    assert_eq!(boot["favorites"].as_array().unwrap().len(), 0);
+    assert_eq!(boot["notes"].as_array().unwrap().len(), 0);
+
+    // Import d'une sauvegarde récente : favoris et notes restaurés.
+    let imported = invoke(
+        &webview,
+        "import_backup",
+        json!({
+            "payload": {
+                "attempts": [],
+                "sessions": [],
+                "reviews": [],
+                "favorites": [{
+                    "targetType": "section",
+                    "targetId": "2nde-logique#section-2",
+                    "chapterId": "2nde-logique",
+                    "createdAt": "2026-12-23T07:00:00.000Z"
+                }],
+                "notes": [{
+                    "targetType": "method",
+                    "targetId": "2nde-logique#method-1",
+                    "chapterId": "2nde-logique",
+                    "text": "Note importée",
+                    "updatedAt": "2026-12-23T07:30:00.000Z"
+                }],
+                "settings": {}
+            }
+        }),
+    )
+    .expect("import_backup avec favoris et notes");
+    assert_eq!(imported["favorites"].as_array().unwrap().len(), 1);
+    assert_eq!(imported["favorites"][0]["targetId"], "2nde-logique#section-2");
+    assert_eq!(imported["notes"].as_array().unwrap().len(), 1);
+    assert_eq!(imported["notes"][0]["text"], "Note importée");
+
+    // Ancienne sauvegarde sans favoris ni notes : champs optionnels, listes vidées.
+    let legacy = invoke(
+        &webview,
+        "import_backup",
+        json!({ "payload": { "attempts": [], "sessions": [], "reviews": [], "settings": {} } }),
+    )
+    .expect("import_backup ancien format");
+    assert_eq!(legacy["favorites"].as_array().unwrap().len(), 0);
+    assert_eq!(legacy["notes"].as_array().unwrap().len(), 0);
+
+    // Tout effacer nettoie aussi favoris et notes.
+    invoke(
+        &webview,
+        "save_favorite",
+        json!({ "favorite": { "targetType": "exercise", "targetId": "2nde-logique-ex2", "chapterId": "2nde-logique", "createdAt": "" } }),
+    )
+    .unwrap();
+    let wiped = invoke(&webview, "reset_all", json!({})).expect("reset_all");
+    assert!(wiped["profile"].is_null());
+    assert_eq!(wiped["favorites"].as_array().unwrap().len(), 0);
+    assert_eq!(wiped["notes"].as_array().unwrap().len(), 0);
 }
 
 #[test]

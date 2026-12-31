@@ -53,6 +53,8 @@ import {
 import { Screen, ScreenHeader } from "../components/layout";
 import { Badge, Button, DifficultyMeter, EmptyState, PressCard, Spinner, TAB_LIST_CLASS, type BadgeTone } from "../components/ui";
 import { InlineMath } from "../components/MathText";
+import { CourseSearchPanel } from "../components/CourseSearchPanel";
+import { FavoriteButton } from "../components/TargetActions";
 import { cn } from "../lib/utils";
 
 const PAGE_SIZE = 24;
@@ -78,6 +80,21 @@ const STATUT_LABEL: Record<StatusFilter, string> = {
 };
 
 const SEARCH_IDEAS = ["dérivée", "suite", "complexe", "intégrale", "probabilité", "matrice", "vecteur", "logarithme", "algorithme"];
+const COURSE_SEARCH_IDEAS = ["dérivée", "récurrence", "intégrale", "théorème des valeurs intermédiaires", "formule", "binomial", "matrice"];
+
+type SearchMode = "exercises" | "courses";
+
+/** Volumes du cours (sections tous types confondus + méthodes types), sans construire l'index. */
+const COURSE_TOTALS = levels.reduce(
+  (acc, level) => {
+    for (const chapter of level.chapters) {
+      acc.sections += chapter.course.length;
+      acc.methods += chapter.methods?.length ?? 0;
+    }
+    return acc;
+  },
+  { sections: 0, methods: 0 },
+);
 
 const DIFFICULTY_OPTIONS: Difficulty[] = [1, 2, 3, 4, 5, 6];
 const TYPE_OPTIONS: ExerciseType[] = ["qcm", "multi", "numeric", "expression", "short"];
@@ -175,6 +192,38 @@ function SelectField({
   );
 }
 
+/** Bouton du sélecteur de mode (Exercices / Cours & méthodes), appui Animate UI. */
+function ModeButton({
+  active,
+  onClick,
+  icon,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  icon: ReactNode;
+  children: ReactNode;
+}) {
+  const reduce = useShouldReduceMotion();
+  const press = useTempoTransition(spring.press);
+  return (
+    <motion.button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      whileTap={reduce ? undefined : { scale: scale.press }}
+      transition={press}
+      className={cn(
+        "tap inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-3.5 py-2 text-[13.5px] font-semibold outline-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-terra",
+        active ? "bg-paper-2 text-pine-deep shadow-[var(--shadow-tab)]" : "text-muted hover:text-ink",
+      )}
+    >
+      {icon}
+      {children}
+    </motion.button>
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Écran Explorateur
 // ---------------------------------------------------------------------------
@@ -194,6 +243,7 @@ export function Explorer() {
     return subscribeExplorerIndex(setIndex);
   }, [index]);
 
+  const [mode, setMode] = useState<SearchMode>("exercises");
   const [query, setQuery] = useState("");
   const deferredQuery = useDeferredValue(query);
   const [theme, setTheme] = useState<Theme | "all">("all");
@@ -361,31 +411,29 @@ export function Explorer() {
   const header = (
     <ScreenHeader
       eyebrow="Explorer"
-      title="Tous les exercices, au même endroit"
-      subtitle="Cherche une notion ou choisis un thème — algèbre, analyse, géométrie… — puis fais les exercices qui te tentent, un par un ou en séance."
+      title={mode === "exercises" ? "Tous les exercices, au même endroit" : "Cours, méthodes et formulaires"}
+      subtitle={
+        mode === "exercises"
+          ? "Cherche une notion ou choisis un thème — algèbre, analyse, géométrie… — puis fais les exercices qui te tentent, un par un ou en séance."
+          : "Cherche un théorème, une définition ou un réflexe de rédaction dans tout le programme, puis ouvre le chapitre directement à la bonne section."
+      }
       actions={
-        <div className="inline-flex items-center gap-2 rounded-2xl border border-pine/20 bg-pine-soft/60 px-4 py-2.5 text-[13px] font-semibold text-pine-deep">
-          <Search size={15} />
-          {formatNumber(EXPLORER_TOTAL)} exercices
-        </div>
+        mode === "exercises" ? (
+          <div className="inline-flex items-center gap-2 rounded-2xl border border-pine/20 bg-pine-soft/60 px-4 py-2.5 text-[13px] font-semibold text-pine-deep">
+            <Search size={15} />
+            {formatNumber(EXPLORER_TOTAL)} exercices
+          </div>
+        ) : (
+          <div className="inline-flex items-center gap-2 rounded-2xl border border-pine/20 bg-pine-soft/60 px-4 py-2.5 text-[13px] font-semibold text-pine-deep">
+            <BookOpen size={15} />
+            {formatNumber(COURSE_TOTALS.sections)} sections · {formatNumber(COURSE_TOTALS.methods)} méthodes
+          </div>
+        )
       }
     />
   );
 
-  if (!index) {
-    return (
-      <Screen>
-        {header}
-        <div className="note-card flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
-          <Spinner className="!h-6 !w-6" />
-          <p className="text-[14px] font-semibold text-ink-2">
-            Classement des {formatNumber(EXPLORER_TOTAL)} exercices…
-          </p>
-          <p className="text-[13px] text-muted">Un instant : l'index de recherche se prépare.</p>
-        </div>
-      </Screen>
-    );
-  }
+  const ideas = mode === "courses" ? COURSE_SEARCH_IDEAS : SEARCH_IDEAS;
 
   const visibleResults = results.slice(0, visible);
   const remaining = results.length - visibleResults.length;
@@ -419,11 +467,36 @@ export function Explorer() {
     <Screen>
       {header}
 
-      {/* Recherche */}
+      {/* Recherche (mode partagé : exercices ou cours, méthodes et formulaires) */}
       <motion.div {...enter(0)} className="note-card mb-5 px-4 py-4 sm:px-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div role="group" aria-label="Mode de recherche" className={TAB_LIST_CLASS}>
+            <ModeButton
+              active={mode === "exercises"}
+              onClick={() => setMode("exercises")}
+              icon={<ListChecks size={15} aria-hidden="true" />}
+            >
+              Exercices
+            </ModeButton>
+            <ModeButton
+              active={mode === "courses"}
+              onClick={() => setMode("courses")}
+              icon={<BookOpen size={15} aria-hidden="true" />}
+            >
+              Cours &amp; méthodes
+            </ModeButton>
+          </div>
+          <p className="text-[12.5px] text-muted">
+            {mode === "exercises"
+              ? "Recherche dans les énoncés, les titres et les chapitres"
+              : "Recherche plein texte dans les sections, les formulaires et les méthodes"}
+          </p>
+        </div>
         <form role="search" onSubmit={(event) => event.preventDefault()}>
           <label htmlFor="explorer-search" className="sr-only">
-            Rechercher un exercice, une notion ou un chapitre
+            {mode === "exercises"
+              ? "Rechercher un exercice, une notion ou un chapitre"
+              : "Rechercher dans les cours, les méthodes et les formulaires"}
           </label>
           <div className="relative">
             <Search
@@ -436,7 +509,11 @@ export function Explorer() {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Rechercher une notion, un thème, un chapitre… (ex. dérivée, suite, complexes)"
+              placeholder={
+                mode === "exercises"
+                  ? "Rechercher une notion, un thème, un chapitre… (ex. dérivée, suite, complexes)"
+                  : "Rechercher dans les cours et méthodes… (ex. dérivée, récurrence, formule)"
+              }
               autoComplete="off"
               spellCheck={false}
               className="field tap !py-3 !pl-11 !pr-11 !text-[15px] [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden"
@@ -458,7 +535,7 @@ export function Explorer() {
             <Sparkles size={13} className="text-ochre" aria-hidden="true" />
             Idées :
           </span>
-          {SEARCH_IDEAS.map((idea) => (
+          {ideas.map((idea) => (
             <button
               key={idea}
               type="button"
@@ -471,6 +548,20 @@ export function Explorer() {
         </div>
       </motion.div>
 
+      {mode === "courses" ? (
+        <motion.div {...enter(1)}>
+          <CourseSearchPanel query={deferredQuery} onResetQuery={() => setQuery("")} />
+        </motion.div>
+      ) : !index ? (
+        <div className="note-card flex flex-col items-center justify-center gap-3 px-6 py-12 text-center">
+          <Spinner className="!h-6 !w-6" />
+          <p className="text-[14px] font-semibold text-ink-2">
+            Classement des {formatNumber(EXPLORER_TOTAL)} exercices…
+          </p>
+          <p className="text-[13px] text-muted">Un instant : l'index de recherche se prépare.</p>
+        </div>
+      ) : (
+        <>
       {/* Thèmes */}
       <motion.section {...enter(1)} aria-labelledby="explorer-themes-titre" className="mb-5">
         <div className="mb-2.5 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
@@ -757,6 +848,8 @@ export function Explorer() {
           résultats. Chaque exercice corrigé alimente ta progression et tes révisions.
         </p>
       ) : null}
+        </>
+      )}
     </Screen>
   );
 }
@@ -865,7 +958,8 @@ const ResultRow = memo(function ResultRow({
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2 self-center">
+        <div className="flex shrink-0 items-center gap-1.5 self-center">
+          <FavoriteButton targetType="exercise" targetId={item.id} chapterId={item.chapterId} size="sm" />
           <Button
             variant={selected ? "quiet" : "secondary"}
             size="sm"

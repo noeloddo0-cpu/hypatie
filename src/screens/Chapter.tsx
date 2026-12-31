@@ -39,7 +39,10 @@ import {
 } from "../components/ui";
 import { InlineMath, MathText } from "../components/MathText";
 import { CahierPanel } from "../components/CahierPanel";
+import { TargetActions } from "../components/TargetActions";
 import { cahierChapterStats, cahierExerciseMap } from "../data/cahier";
+import { focusTab, methodTargetId, parseFocus, sectionTargetId } from "../lib/personal";
+import { plainText } from "../lib/exerciseExplorer";
 import { cn } from "../lib/utils";
 
 const TABS: { value: ChapterTab; label: string; icon: typeof BookOpenText }[] = [
@@ -50,16 +53,25 @@ const TABS: { value: ChapterTab; label: string; icon: typeof BookOpenText }[] = 
   { value: "ds", label: "DS du chapitre", icon: Timer },
 ];
 
-export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; initialTab?: ChapterTab }) {
+export function ChapterScreen({
+  chapterId,
+  initialTab,
+  initialFocus,
+}: {
+  chapterId: string;
+  initialTab?: ChapterTab;
+  initialFocus?: string;
+}) {
   const { progress, reviews } = useAppData();
   const { sessions } = useSessions();
   const { navigate } = useNav();
   const { openRunner } = useActions();
   const chapter = chapterMap[chapterId];
-  const [tab, setTab] = useState<ChapterTab>(initialTab ?? "cours");
+  const startTab: ChapterTab = initialTab ?? focusTab(initialFocus) ?? "cours";
+  const [tab, setTab] = useState<ChapterTab>(startTab);
   // Chaque panneau n'est monté qu'à sa première visite, puis conservé : revenir
   // sur le Cours (2 400 formules KaTeX) ou le Cahier est ensuite instantané.
-  const [visited, setVisited] = useState<Set<ChapterTab>>(() => new Set<ChapterTab>([initialTab ?? "cours"]));
+  const [visited, setVisited] = useState<Set<ChapterTab>>(() => new Set<ChapterTab>([startTab]));
   const listRef = useRef<HTMLDivElement | null>(null);
   const reduce = useShouldReduceMotion();
   const tokens = useMotionTokens();
@@ -69,6 +81,51 @@ export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; in
     setTab(initialTab);
     setVisited((prev) => (prev.has(initialTab) ? prev : new Set(prev).add(initialTab)));
   }, [initialTab, chapterId]);
+
+  // Ciblage fin depuis la recherche de cours, les favoris ou le carnet
+  // d'erreurs : ouvre le bon onglet, fait défiler jusqu'à la section, la
+  // méthode ou l'exercice, puis le met en évidence quelques secondes.
+  useEffect(() => {
+    const parsed = parseFocus(initialFocus);
+    if (!parsed) return;
+    const targetTab: ChapterTab =
+      parsed.kind === "section" ? "cours" : parsed.kind === "method" ? "methodes" : "exercices";
+    setTab(targetTab);
+    setVisited((prev) => (prev.has(targetTab) ? prev : new Set(prev).add(targetTab)));
+    const id =
+      parsed.kind === "section"
+        ? `chapter-section-${parsed.value}`
+        : parsed.kind === "method"
+          ? `chapter-method-${parsed.value}`
+          : `chapter-exercise-${parsed.value}`;
+    let cancelled = false;
+    let first = 0;
+    let second = 0;
+    let timer = 0;
+    let highlighted: HTMLElement | null = null;
+
+    first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => {
+        if (cancelled) return;
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+        el.classList.add("focus-arrival");
+        highlighted = el;
+        timer = window.setTimeout(() => {
+          el.classList.remove("focus-arrival");
+        }, 3400);
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+      window.clearTimeout(timer);
+      highlighted?.classList.remove("focus-arrival");
+    };
+  }, [initialFocus, chapterId, reduce]);
 
   const stats = useMemo(() => (chapter ? chapterStats(chapter, progress) : null), [chapter, progress]);
   const cahierStats = useMemo(
@@ -158,6 +215,13 @@ export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; in
   }
 
   const level = levelMap[chapter.levelId];
+
+  const parsedFocus = parseFocus(initialFocus);
+  let focusedMethod: number | null = null;
+  if (parsedFocus?.kind === "method") {
+    const n = Number(parsedFocus.value);
+    if (Number.isInteger(n) && n >= 0) focusedMethod = n;
+  }
 
   const enter = reduce
     ? { initial: { opacity: 0 }, animate: { opacity: 1, transition: tokens.transition.fade } }
@@ -256,7 +320,7 @@ export function ChapterScreen({ chapterId, initialTab }: { chapterId: string; in
 
         {visited.has("methodes") ? (
           <ChapterPanel value="methodes" active={tab === "methodes"}>
-            <MethodesPanel chapter={chapter} />
+            <MethodesPanel chapter={chapter} initialOpenMethod={focusedMethod} />
           </ChapterPanel>
         ) : null}
 
@@ -367,23 +431,33 @@ const CoursPanel = memo(function CoursPanel({
               id={`chapter-section-${i}`}
               style={{ containIntrinsicSize: `auto ${Math.round(90 + section.body.length * 0.43)}px` } as CSSProperties}
               className={cn(
-                "cv-section note-card px-6 py-5 sm:px-7 sm:py-6",
+                "cv-section note-card scroll-mt-6 px-6 py-5 sm:px-7 sm:py-6",
                 kind === "approfondissement" && "border-plum/25 bg-plum-soft/20",
                 kind === "formulaire" && "border-pine/25 bg-pine-soft/35",
               )}
             >
-              <h2 className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-[22px] font-semibold leading-snug tracking-[-0.015em] text-ink">
-                <span
-                  className={cn(
-                    "h-2 w-2 shrink-0 self-center rounded-full",
-                    kind === "approfondissement" ? "bg-plum" : kind === "formulaire" ? "bg-pine" : "bg-terra",
-                  )}
-                  aria-hidden="true"
+              <div className="mb-3 flex items-start justify-between gap-3">
+                <h2 className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-2 font-display text-[22px] font-semibold leading-snug tracking-[-0.015em] text-ink">
+                  <span
+                    className={cn(
+                      "h-2 w-2 shrink-0 self-center rounded-full",
+                      kind === "approfondissement" ? "bg-plum" : kind === "formulaire" ? "bg-pine" : "bg-terra",
+                    )}
+                    aria-hidden="true"
+                  />
+                  <InlineMath text={section.title} className="min-w-0 flex-1" />
+                  {kind === "approfondissement" ? <Badge tone="plum">Niveau grands lycées</Badge> : null}
+                  {kind === "formulaire" ? <Badge tone="pine">Formulaire</Badge> : null}
+                </h2>
+                <TargetActions
+                  targetType="section"
+                  targetId={sectionTargetId(chapter.id, i)}
+                  chapterId={chapter.id}
+                  editorLabel={plainText(section.title)}
+                  size="sm"
+                  className="-mr-1.5 -mt-1 shrink-0"
                 />
-                <InlineMath text={section.title} className="min-w-0 flex-1" />
-                {kind === "approfondissement" ? <Badge tone="plum">Niveau grands lycées</Badge> : null}
-                {kind === "formulaire" ? <Badge tone="pine">Formulaire</Badge> : null}
-              </h2>
+              </div>
               <MathText text={section.body} />
             </article>
           );
@@ -468,8 +542,28 @@ const CoursPanel = memo(function CoursPanel({
 
 /* ----------------------------- Méthodes ----------------------------- */
 
-const MethodesPanel = memo(function MethodesPanel({ chapter }: { chapter: Chapter }) {
-  if (!chapter.methods || chapter.methods.length === 0) {
+const MethodesPanel = memo(function MethodesPanel({
+  chapter,
+  initialOpenMethod,
+}: {
+  chapter: Chapter;
+  initialOpenMethod: number | null;
+}) {
+  const methods = chapter.methods ?? [];
+  // Accordéon piloté : la recherche de cours, les favoris et le carnet
+  // d'erreurs peuvent ouvrir directement la méthode ciblée.
+  const [open, setOpen] = useState<string>(() => {
+    if (initialOpenMethod !== null && methods[initialOpenMethod]) return `method-${initialOpenMethod}`;
+    return methods.length > 0 ? "method-0" : "";
+  });
+
+  useEffect(() => {
+    if (initialOpenMethod === null) return;
+    if (!chapter.methods?.[initialOpenMethod]) return;
+    setOpen(`method-${initialOpenMethod}`);
+  }, [initialOpenMethod, chapter.methods]);
+
+  if (methods.length === 0) {
     return (
       <EmptyState icon={<Lightbulb size={22} />} title="Pas de fiche méthode pour ce chapitre">
         Les méthodes sont intégrées directement dans le cours et les corrigés d'exercices.
@@ -484,13 +578,17 @@ const MethodesPanel = memo(function MethodesPanel({ chapter }: { chapter: Chapte
       <AccordionPrimitive.Root
         type="single"
         collapsible
-        defaultValue="method-0"
+        value={open}
+        onValueChange={setOpen}
         className="note-card divide-y divide-rule overflow-hidden px-5 sm:px-6"
       >
-        {chapter.methods.map((method, i) => (
+        {methods.map((method, i) => (
           <AccordionPrimitive.Item key={method.title} value={`method-${i}`} className="border-rule">
-            <AccordionPrimitive.Header className="flex">
-              <AccordionPrimitive.Trigger className="group flex w-full items-center gap-3 rounded-lg py-4 text-left font-display text-[18.5px] font-semibold leading-snug tracking-[-0.01em] text-ink outline-none transition-colors duration-150 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra">
+            <AccordionPrimitive.Header className="flex items-center gap-1 pr-1">
+              <AccordionPrimitive.Trigger
+                id={`chapter-method-${i}`}
+                className="group flex min-w-0 flex-1 scroll-mt-6 items-center gap-3 rounded-lg py-4 text-left font-display text-[18.5px] font-semibold leading-snug tracking-[-0.01em] text-ink outline-none transition-colors duration-150 hover:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra"
+              >
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-terra-soft font-mono text-[11.5px] font-bold text-terra">
                   M{i + 1}
                 </span>
@@ -500,6 +598,14 @@ const MethodesPanel = memo(function MethodesPanel({ chapter }: { chapter: Chapte
                   className="shrink-0 text-muted transition-transform duration-200 group-data-[state=open]:rotate-180"
                 />
               </AccordionPrimitive.Trigger>
+              <TargetActions
+                targetType="method"
+                targetId={methodTargetId(chapter.id, i)}
+                chapterId={chapter.id}
+                editorLabel={plainText(method.title)}
+                size="sm"
+                className="shrink-0"
+              />
             </AccordionPrimitive.Header>
             <AccordionPrimitive.Content>
               <div className="pb-5 pl-10 pr-2">
@@ -558,8 +664,9 @@ const ExercicesPanel = memo(function ExercicesPanel({
           return (
             <li
               key={ex.id}
+              id={`chapter-exercise-${ex.id}`}
               className={cn(
-                "cv-row note-card flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 transition-[border-color,box-shadow] duration-200 hover:border-rule-strong hover:shadow-[var(--shadow-lift)] sm:px-5",
+                "cv-row note-card flex scroll-mt-6 flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 transition-[border-color,box-shadow] duration-200 hover:border-rule-strong hover:shadow-[var(--shadow-lift)] sm:px-5",
                 mastered && "border-good/30",
               )}
             >
@@ -605,15 +712,24 @@ const ExercicesPanel = memo(function ExercicesPanel({
                   </div>
                 </div>
 
-                <Button
-                  variant={mastered ? "secondary" : "primary"}
-                  size="sm"
-                  onClick={() => onStart(ex)}
-                  className="shrink-0"
-                >
-                  {p ? <RotateCcw size={14} /> : <Play size={14} />}
-                  {mastered ? "Refaire" : p ? "Réessayer" : "Faire l'exercice"}
-                </Button>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  <TargetActions
+                    targetType="exercise"
+                    targetId={ex.id}
+                    chapterId={chapter.id}
+                    editorLabel={plainText(ex.title)}
+                    size="sm"
+                  />
+                  <Button
+                    variant={mastered ? "secondary" : "primary"}
+                    size="sm"
+                    onClick={() => onStart(ex)}
+                    className="shrink-0"
+                  >
+                    {p ? <RotateCcw size={14} /> : <Play size={14} />}
+                    {mastered ? "Refaire" : p ? "Réessayer" : "Faire l'exercice"}
+                  </Button>
+                </div>
             </li>
           );
         })}

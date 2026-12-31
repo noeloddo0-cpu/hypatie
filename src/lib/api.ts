@@ -53,11 +53,33 @@ export interface ExamSession {
   currentIndex: number;
 }
 
+/** Cibles que l'on peut étoiler ou annoter : exercice, méthode, section de cours ou formulaire. */
+export type NoteTargetType = "exercise" | "method" | "section";
+
+export interface Favorite {
+  targetType: NoteTargetType;
+  targetId: string;
+  chapterId: string;
+  createdAt: string;
+}
+
+export interface Note {
+  targetType: NoteTargetType;
+  targetId: string;
+  chapterId: string;
+  text: string;
+  updatedAt: string;
+}
+
+export const NOTE_MAX_LENGTH = 10_000;
+
 export interface Bootstrap {
   profile: Profile | null;
   attempts: Attempt[];
   sessions: ExamSession[];
   reviews: ReviewItem[];
+  favorites: Favorite[];
+  notes: Note[];
   settings: Record<string, string>;
 }
 
@@ -70,6 +92,8 @@ export interface BackupPayload {
   attempts: Attempt[];
   sessions: ExamSession[];
   reviews: ReviewItem[];
+  favorites?: Favorite[];
+  notes?: Note[];
   settings: Record<string, string>;
 }
 
@@ -108,11 +132,13 @@ interface LocalStore {
   attempts: Attempt[];
   sessions: ExamSession[];
   reviews: ReviewItem[];
+  favorites: Favorite[];
+  notes: Note[];
   settings: Record<string, string>;
 }
 
 function emptyStore(): LocalStore {
-  return { profile: null, attempts: [], sessions: [], reviews: [], settings: {} };
+  return { profile: null, attempts: [], sessions: [], reviews: [], favorites: [], notes: [], settings: {} };
 }
 
 function readStore(): LocalStore {
@@ -125,6 +151,8 @@ function readStore(): LocalStore {
       attempts: Array.isArray(parsed.attempts) ? parsed.attempts : [],
       sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
       reviews: Array.isArray(parsed.reviews) ? parsed.reviews : [],
+      favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+      notes: Array.isArray(parsed.notes) ? parsed.notes : [],
       settings: parsed.settings && typeof parsed.settings === "object" ? parsed.settings : {},
     };
   } catch {
@@ -160,6 +188,8 @@ function localBootstrap(store: LocalStore): Bootstrap {
     attempts: store.attempts,
     sessions: store.sessions,
     reviews: store.reviews,
+    favorites: store.favorites,
+    notes: store.notes,
     settings: store.settings,
   };
 }
@@ -262,6 +292,75 @@ export async function deleteExamSession(id: string): Promise<void> {
   writeStore(store);
 }
 
+export function isNoteTargetType(value: unknown): value is NoteTargetType {
+  return value === "exercise" || value === "method" || value === "section";
+}
+
+export async function saveFavorite(favorite: Favorite): Promise<void> {
+  if (isTauri) {
+    await invoke<void>("save_favorite", { favorite });
+    return;
+  }
+  if (!isNoteTargetType(favorite.targetType) || !favorite.targetId.trim()) {
+    throw new Error("Élément introuvable.");
+  }
+  const store = readStore();
+  const createdAt = favorite.createdAt.trim() || new Date().toISOString();
+  const next: Favorite = { ...favorite, createdAt };
+  const index = store.favorites.findIndex(
+    (f) => f.targetType === favorite.targetType && f.targetId === favorite.targetId,
+  );
+  if (index >= 0) store.favorites[index] = next;
+  else store.favorites.push(next);
+  writeStore(store);
+}
+
+export async function deleteFavorite(targetType: NoteTargetType, targetId: string): Promise<void> {
+  if (isTauri) {
+    await invoke<void>("delete_favorite", { targetType, targetId });
+    return;
+  }
+  const store = readStore();
+  store.favorites = store.favorites.filter(
+    (f) => !(f.targetType === targetType && f.targetId === targetId),
+  );
+  writeStore(store);
+}
+
+export async function saveNote(note: Note): Promise<void> {
+  if (isTauri) {
+    await invoke<void>("save_note", { note });
+    return;
+  }
+  if (!isNoteTargetType(note.targetType) || !note.targetId.trim()) {
+    throw new Error("Élément introuvable.");
+  }
+  const text = note.text.trim();
+  if (!text) throw new Error("La note est vide.");
+  if (Array.from(text).length > NOTE_MAX_LENGTH) {
+    throw new Error("La note est trop longue (10 000 caractères maximum).");
+  }
+  const store = readStore();
+  const updatedAt = note.updatedAt.trim() || new Date().toISOString();
+  const next: Note = { ...note, text, updatedAt };
+  const index = store.notes.findIndex(
+    (n) => n.targetType === note.targetType && n.targetId === note.targetId,
+  );
+  if (index >= 0) store.notes[index] = next;
+  else store.notes.push(next);
+  writeStore(store);
+}
+
+export async function deleteNote(targetType: NoteTargetType, targetId: string): Promise<void> {
+  if (isTauri) {
+    await invoke<void>("delete_note", { targetType, targetId });
+    return;
+  }
+  const store = readStore();
+  store.notes = store.notes.filter((n) => !(n.targetType === targetType && n.targetId === targetId));
+  writeStore(store);
+}
+
 export async function saveSetting(key: string, value: string): Promise<void> {
   if (isTauri) {
     await invoke<void>("save_setting", { key, value });
@@ -278,6 +377,8 @@ export async function resetProgress(): Promise<Bootstrap> {
   store.attempts = [];
   store.sessions = [];
   store.reviews = [];
+  store.favorites = [];
+  store.notes = [];
   writeStore(store);
   return localBootstrap(store);
 }
@@ -294,6 +395,8 @@ export async function importBackup(payload: BackupPayload): Promise<Bootstrap> {
   store.attempts = payload.attempts ?? [];
   store.sessions = payload.sessions ?? [];
   store.reviews = payload.reviews ?? [];
+  store.favorites = payload.favorites ?? [];
+  store.notes = payload.notes ?? [];
   store.settings = payload.settings ?? {};
   writeStore(store);
   return localBootstrap(store);

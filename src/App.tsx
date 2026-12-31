@@ -20,7 +20,10 @@ import { ExamScreen } from "./screens/ExamRunner";
 import { Reviews } from "./screens/Reviews";
 import { Stats } from "./screens/Stats";
 import { Library } from "./screens/Library";
+import { Bookmarks } from "./screens/Bookmarks";
+import { Mistakes } from "./screens/Mistakes";
 import { Settings } from "./screens/Settings";
+import { focusTab } from "./lib/personal";
 
 export default function App() {
   return (
@@ -92,7 +95,7 @@ function routeKey(route: Route): string {
     case "level":
       return `level:${route.levelId}`;
     case "chapter":
-      return `chapter:${route.chapterId}:${route.tab ?? "cours"}`;
+      return `chapter:${route.chapterId}:${route.tab ?? focusTab(route.focus) ?? "cours"}:${route.focus ?? ""}`;
     case "exam":
       return `exam:${route.examId}`;
     default:
@@ -118,11 +121,21 @@ function RouteView({ route }: { route: Route }) {
     case "level":
       return <LevelDetail levelId={route.levelId} />;
     case "chapter":
-      return <ChapterScreen chapterId={route.chapterId} initialTab={route.tab} />;
+      return (
+        <ChapterScreen
+          chapterId={route.chapterId}
+          initialTab={route.tab ?? focusTab(route.focus) ?? undefined}
+          initialFocus={route.focus}
+        />
+      );
     case "exams":
       return <Exams />;
     case "exam":
       return <ExamScreen examId={route.examId} />;
+    case "bookmarks":
+      return <Bookmarks />;
+    case "mistakes":
+      return <Mistakes />;
     case "reviews":
       return <Reviews />;
     case "stats":

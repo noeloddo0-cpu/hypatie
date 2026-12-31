@@ -22,8 +22,18 @@ import {
   UserRound,
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
-import { useActions, useAppData, useAppStatus, useSessions, useSettings } from "../state/AppContext";
-import type { Attempt, BackupPayload, ExamSession, ReviewItem } from "../lib/api";
+import { useActions, useAppData, useAppStatus, usePersonal, useSessions, useSettings } from "../state/AppContext";
+import {
+  isNoteTargetType,
+  NOTE_MAX_LENGTH,
+  type Attempt,
+  type BackupPayload,
+  type ExamSession,
+  type Favorite,
+  type Note,
+  type NoteTargetType,
+  type ReviewItem,
+} from "../lib/api";
 import { formatShortDate } from "../lib/stats";
 import { Screen, ScreenHeader } from "../components/layout";
 import { Badge, Button } from "../components/ui";
@@ -106,6 +116,18 @@ function readNullableBoolean(record: Record<string, unknown>, key: string, where
   return value;
 }
 
+function readTargetType(record: Record<string, unknown>, key: string, where: string): NoteTargetType {
+  const value = record[key];
+  if (!isNoteTargetType(value)) invalid(`${where} : le champ « ${key} » est manquant ou mal formé.`);
+  return value;
+}
+
+function readNonEmptyString(record: Record<string, unknown>, key: string, where: string): string {
+  const value = readString(record, key, where);
+  if (value.trim().length === 0) invalid(`${where} : le champ « ${key} » ne peut pas être vide.`);
+  return value;
+}
+
 function parseBackup(text: string): { payload: BackupPayload; summary: string } {
   let raw: unknown;
   try {
@@ -175,6 +197,42 @@ function parseBackup(text: string): { payload: BackupPayload; summary: string } 
     };
   });
 
+  // Favoris et notes : facultatifs pour rester compatible avec les
+  // sauvegardes exportées avant leur arrivée.
+  const favorites: Favorite[] = [];
+  if (raw.favorites !== undefined) {
+    if (!Array.isArray(raw.favorites)) invalid("la liste des favoris est mal formée.");
+    raw.favorites.forEach((item, i) => {
+      const where = `favori n° ${i + 1}`;
+      if (!isRecord(item)) invalid(`${where} : format inattendu.`);
+      favorites.push({
+        targetType: readTargetType(item, "targetType", where),
+        targetId: readNonEmptyString(item, "targetId", where),
+        chapterId: readString(item, "chapterId", where),
+        createdAt: readString(item, "createdAt", where),
+      });
+    });
+  }
+
+  const notes: Note[] = [];
+  if (raw.notes !== undefined) {
+    if (!Array.isArray(raw.notes)) invalid("la liste des notes est mal formée.");
+    raw.notes.forEach((item, i) => {
+      const where = `note n° ${i + 1}`;
+      if (!isRecord(item)) invalid(`${where} : format inattendu.`);
+      const text = readString(item, "text", where).trim();
+      if (text.length === 0) invalid(`${where} : le texte de la note est vide.`);
+      if (Array.from(text).length > NOTE_MAX_LENGTH) invalid(`${where} : la note dépasse 10 000 caractères.`);
+      notes.push({
+        targetType: readTargetType(item, "targetType", where),
+        targetId: readNonEmptyString(item, "targetId", where),
+        chapterId: readString(item, "chapterId", where),
+        text,
+        updatedAt: readString(item, "updatedAt", where),
+      });
+    });
+  }
+
   const settings: Record<string, string> = {};
   if (raw.settings !== undefined) {
     if (!isRecord(raw.settings)) invalid("les réglages sont mal formés.");
@@ -186,8 +244,8 @@ function parseBackup(text: string): { payload: BackupPayload; summary: string } 
   }
 
   return {
-    payload: { attempts, sessions, reviews, settings },
-    summary: `${attempts.length} tentative${attempts.length > 1 ? "s" : ""}, ${sessions.length} copie${sessions.length > 1 ? "s" : ""} d'examen et ${reviews.length} révision${reviews.length > 1 ? "s" : ""}`,
+    payload: { attempts, sessions, reviews, favorites, notes, settings },
+    summary: `${attempts.length} tentative${attempts.length > 1 ? "s" : ""}, ${sessions.length} copie${sessions.length > 1 ? "s" : ""} d'examen, ${reviews.length} révision${reviews.length > 1 ? "s" : ""}, ${favorites.length} favori${favorites.length > 1 ? "s" : ""} et ${notes.length} note${notes.length > 1 ? "s" : ""}`,
   };
 }
 
@@ -199,6 +257,7 @@ export function Settings() {
   const { profile } = useAppStatus();
   const { attempts, reviews } = useAppData();
   const { sessions } = useSessions();
+  const { favorites, notes } = usePersonal();
   const { settings, reducedMotion, theme, resolvedTheme } = useSettings();
   const { setSetting, resetProgress, resetAll, importBackup, notify } = useActions();
   const reduce = useShouldReduceMotion();
@@ -240,6 +299,8 @@ export function Settings() {
         attempts,
         sessions,
         reviews,
+        favorites,
+        notes,
         settings,
       },
       null,
@@ -534,7 +595,8 @@ export function Settings() {
                 </h2>
                 <p className="mt-1 max-w-[560px] text-[13.5px] leading-relaxed text-ink-2">
                   Exporte ton carnet dans un fichier JSON pour le conserver ou le transférer sur un autre ordinateur.
-                  L'import remplace la progression, les copies et les réglages actuels, mais conserve ton profil.
+                  L'import remplace la progression, les copies, les favoris, les notes et les réglages actuels, mais
+                  conserve ton profil.
                 </p>
               </div>
             </div>
@@ -547,7 +609,8 @@ export function Settings() {
                 </div>
                 <p className="text-[13px] leading-relaxed text-muted">
                   {attempts.length} tentative{attempts.length > 1 ? "s" : ""}, {sessions.length} copie{sessions.length > 1 ? "s" : ""}{" "}
-                  d'examen et {reviews.length} révision{reviews.length > 1 ? "s" : ""} seront incluses.
+                  d'examen, {reviews.length} révision{reviews.length > 1 ? "s" : ""}, {favorites.length} favori
+                  {favorites.length > 1 ? "s" : ""} et {notes.length} note{notes.length > 1 ? "s" : ""} seront inclus.
                 </p>
                 <div className="mt-auto pt-4">
                   <Button variant="primary" size="sm" onClick={openExport}>
@@ -608,8 +671,8 @@ export function Settings() {
                 <div className="min-w-[220px] flex-1">
                   <h3 className="text-[14.5px] font-semibold text-ink">Effacer la progression</h3>
                   <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
-                    Supprime les tentatives, les copies d'examen et les révisions. Le profil et les réglages sont
-                    conservés.
+                    Supprime les tentatives, les copies d'examen, les révisions, les favoris et les notes. Le profil et
+                    les réglages sont conservés.
                   </p>
                 </div>
                 <Button variant="outline" size="sm" onClick={() => setResetOpen(true)} className="shrink-0 !border-bad/30 !text-bad hover:!bg-bad-soft">
@@ -622,7 +685,8 @@ export function Settings() {
                 <div className="min-w-[220px] flex-1">
                   <h3 className="text-[14.5px] font-semibold text-ink">Tout effacer et repartir de zéro</h3>
                   <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
-                    Supprime le profil, la progression et les réglages. Hypatie revient à l'écran de création du carnet.
+                    Supprime le profil, la progression, les favoris, les notes et les réglages. Hypatie revient à
+                    l'écran de création du carnet.
                   </p>
                 </div>
                 <Button variant="danger" size="sm" onClick={openErase} className="shrink-0">
@@ -736,7 +800,7 @@ export function Settings() {
         title="Exporter ton carnet"
         description={
           profile
-            ? `Carnet de ${profile.name} · ${exportSize} de données · ${attempts.length} tentative${attempts.length > 1 ? "s" : ""}, ${sessions.length} copie${sessions.length > 1 ? "s" : ""}, ${reviews.length} révision${reviews.length > 1 ? "s" : ""}.`
+            ? `Carnet de ${profile.name} · ${exportSize} de données · ${attempts.length} tentative${attempts.length > 1 ? "s" : ""}, ${sessions.length} copie${sessions.length > 1 ? "s" : ""}, ${reviews.length} révision${reviews.length > 1 ? "s" : ""}, ${favorites.length} favori${favorites.length > 1 ? "s" : ""}, ${notes.length} note${notes.length > 1 ? "s" : ""}.`
             : "Contenu de la sauvegarde."
         }
         className="max-w-[680px]"
@@ -759,8 +823,8 @@ export function Settings() {
         <div className="flex items-start gap-2.5 rounded-2xl border border-rule bg-paper/70 px-4 py-3 text-[13px] leading-relaxed text-ink-2">
           <Info size={15} className="mt-0.5 shrink-0 text-pine" />
           <span>
-            Le fichier contient tes tentatives, tes copies d'examen, tes révisions et tes réglages. Il ne contient pas
-            ton profil : tu pourras le réimporter même après avoir recréé un carnet.
+            Le fichier contient tes tentatives, tes copies d'examen, tes révisions, tes favoris, tes notes personnelles
+            et tes réglages. Il ne contient pas ton profil : tu pourras le réimporter même après avoir recréé un carnet.
           </span>
         </div>
         <label htmlFor="settings-export-json" className="mb-1.5 mt-4 block text-[12.5px] font-semibold text-ink-2">
@@ -787,7 +851,7 @@ export function Settings() {
         title="Remplacer ta progression par cette sauvegarde ?"
         description={
           pendingImport
-            ? `Le fichier « ${pendingImport.fileName} » contient ${pendingImport.summary}. Tes tentatives, copies, révisions et réglages actuels seront remplacés. Ton profil reste inchangé.`
+            ? `Le fichier « ${pendingImport.fileName} » contient ${pendingImport.summary}. Tes tentatives, copies, révisions, favoris, notes et réglages actuels seront remplacés. Ton profil reste inchangé.`
             : ""
         }
         confirmLabel="Importer et remplacer"
@@ -803,7 +867,7 @@ export function Settings() {
         }}
         tone="danger"
         title="Effacer toute ta progression ?"
-        description={`${attempts.length} tentative${attempts.length > 1 ? "s" : ""}, ${sessions.length} copie${sessions.length > 1 ? "s" : ""} d'examen et ${reviews.length} révision${reviews.length > 1 ? "s" : ""} seront définitivement supprimées. Ton profil et tes réglages sont conservés.`}
+        description={`${attempts.length} tentative${attempts.length > 1 ? "s" : ""}, ${sessions.length} copie${sessions.length > 1 ? "s" : ""} d'examen, ${reviews.length} révision${reviews.length > 1 ? "s" : ""}, ${favorites.length} favori${favorites.length > 1 ? "s" : ""} et ${notes.length} note${notes.length > 1 ? "s" : ""} seront définitivement supprimés. Ton profil et tes réglages sont conservés.`}
         confirmLabel="Effacer la progression"
         onConfirm={doResetProgress}
         busy={resetBusy}
@@ -817,7 +881,7 @@ export function Settings() {
         }}
         tone="danger"
         title="Tout effacer, sans retour possible ?"
-        description="Ton profil, tes tentatives, tes copies d'examen, tes révisions et tes réglages seront définitivement supprimés de cet ordinateur. Hypatie se refermera sur l'écran de création du carnet."
+        description="Ton profil, tes tentatives, tes copies d'examen, tes révisions, tes favoris, tes notes et tes réglages seront définitivement supprimés de cet ordinateur. Hypatie se refermera sur l'écran de création du carnet."
         confirmLabel="Tout effacer définitivement"
         onConfirm={doResetAll}
         busy={eraseBusy}
