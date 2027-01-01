@@ -113,8 +113,11 @@ export interface ExamSubQuestion {
   options?: string[];
   answer: AnswerSpec;
   points: number;
-  /** Corrigé rédigé et détaillé. */
-  solution: string;
+  /**
+   * Corrigé rédigé et détaillé. Présent dans les sources ; sorti du catalogue
+   * à la compilation et chargé à la demande (un fichier JSON par épreuve).
+   */
+  solution?: string;
   skills?: string[];
 }
 

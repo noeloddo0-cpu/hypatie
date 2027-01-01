@@ -23,16 +23,16 @@ export interface CahierExerciseInput {
   difficulty: Difficulty;
 }
 
-export interface CahierExercise extends CahierExerciseInput {
-  id: string;
-  chapterId: string;
-  levelId: LevelId;
+/**
+ * Exercice du cahier, directement utilisable par le runner : il porte déjà les
+ * champs `id`, `chapterId`, `levelId`, `points` et `source` d'un `Exercise`
+ * (les dictionnaires du runner et du cahier partagent donc le même objet).
+ */
+export interface CahierExercise extends Exercise {
   partId: string;
   subpartId: string;
   /** Numéro dans la sous-partie (1 à 20). */
   n: number;
-  /** Corrigé détaillé (à consulter après avoir cherché). */
-  solution: string;
 }
 
 export interface CahierSubpart {
@@ -60,21 +60,11 @@ export interface CahierChapter {
   parts: CahierPart[];
 }
 
-/** Convertit un exercice du cahier au format attendu par le runner. */
+/**
+ * Convertit un exercice du cahier au format attendu par le runner. Les deux
+ * formats sont portés par le même objet (points = difficulté, 1 à 6) : aucune
+ * recopie n'est nécessaire.
+ */
 export function asRunnerExercise(ex: CahierExercise): Exercise {
-  return {
-    id: ex.id,
-    chapterId: ex.chapterId,
-    levelId: ex.levelId,
-    title: ex.title,
-    prompt: ex.prompt,
-    type: ex.type,
-    options: ex.options,
-    answer: ex.answer,
-    solution: ex.solution,
-    difficulty: ex.difficulty,
-    points: ex.difficulty,
-    source: "Cahier par sous-partie",
-    // (les points suivent le niveau de difficulté : 1 à 6)
-  };
+  return ex;
 }

@@ -179,6 +179,15 @@ function useRequired<T>(context: React.Context<T | undefined>, hook: string): T 
   return value;
 }
 
+/**
+ * Lecture initiale de la base locale lancée dès l'évaluation du module : elle
+ * se déroule pendant le téléchargement et l'analyse des données JSON, au lieu
+ * d'attendre le premier rendu de `<AppProvider>`.
+ */
+const initialBootstrap: Promise<api.Bootstrap> = api.bootstrap();
+// Évite un rejet non géré avant que l'effet de `<AppProvider>` s'y abonne.
+initialBootstrap.catch(() => undefined);
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [bootError, setBootError] = useState<string | null>(null);
@@ -215,8 +224,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    api
-      .bootstrap()
+    initialBootstrap
       .then((b) => {
         if (cancelled) return;
         applyBootstrap(b);

@@ -13,16 +13,21 @@ export const cahierChapters: CahierChapter[] = cahierOutline.map((chapter) => {
   const parts: CahierPart[] = chapter.parts.map((part) => {
     const subparts: CahierSubpart[] = part.subparts.map((sp) => {
       const inputs = bank[sp.id] ?? [];
-      const exercises: CahierExercise[] = inputs.map((input, i) => ({
-        ...input,
-        id: `${sp.id}-e${i + 1}`,
-        chapterId: chapter.chapterId,
-        levelId: chapter.levelId,
-        partId: part.id,
-        subpartId: sp.id,
-        n: i + 1,
-        solution: "",
-      }));
+      // La banque JSON est fraîchement parsée et n'est lue que par le cahier :
+      // on complète chaque énoncé sur place (pas de 41 500 objets recopiés).
+      const exercises: CahierExercise[] = inputs.map((input, i) => {
+        const ex = input as CahierExercise;
+        ex.id = `${sp.id}-e${i + 1}`;
+        ex.chapterId = chapter.chapterId;
+        ex.levelId = chapter.levelId;
+        ex.partId = part.id;
+        ex.subpartId = sp.id;
+        ex.n = i + 1;
+        ex.solution = "";
+        ex.points = ex.difficulty;
+        ex.source = "Cahier par sous-partie";
+        return ex;
+      });
       return {
         id: sp.id,
         title: sp.title,

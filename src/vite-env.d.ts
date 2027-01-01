@@ -19,3 +19,8 @@ declare module "virtual:hypatie-data/solutions" {
   const urls: Record<string, string>;
   export default urls;
 }
+
+declare module "virtual:hypatie-data/paper-solutions" {
+  const urls: Record<string, string>;
+  export default urls;
+}

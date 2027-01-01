@@ -1,11 +1,9 @@
-import bankUrl from "virtual:hypatie-data/bank";
-import type { CahierExerciseInput } from "../cahier/types";
-import { fetchJson } from "./fetchJson";
+import { bankPromise, type BankByChapter } from "./snapshot";
 
-export type BankByChapter = Record<string, Record<string, CahierExerciseInput[]>>;
+export type { BankByChapter } from "./snapshot";
 
 /**
  * Banque d'énoncés du cahier d'entraînement (sans les corrigés, chargés à la
  * demande par chapitre), chargée une fois sous forme de JSON.
  */
-export const bankByChapter: BankByChapter = await fetchJson<BankByChapter>(bankUrl);
+export const bankByChapter: BankByChapter = await bankPromise;

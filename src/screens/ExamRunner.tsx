@@ -32,6 +32,7 @@ import {
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { useActions, useNav, useSessions } from "../state/AppContext";
 import { examMap, exerciseMap, legacyExams, levelMap, totalPoints } from "../data";
+import { preloadPaperSolutions } from "../data/paper-solutions";
 import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL, EXAM_KIND_LABEL, type Exam, type ExamQuestion, type Exercise } from "../data/types";
 import { gradeAnswer, type ExamSession } from "../lib/api";
 import {
@@ -94,6 +95,11 @@ function ExamRunner({ exam }: { exam: Exam }) {
 
   const resolved = useMemo(() => resolveQuestions(exam), [exam]);
   const parts = useMemo(() => resolveParts(exam), [exam]);
+  // Sujet embarqué : corrigés chargés dès l'ouverture de l'épreuve (petit
+  // fichier JSON par devoir), pour que la copie corrigée s'affiche sans attente.
+  useEffect(() => {
+    preloadPaperSolutions(exam.id);
+  }, [exam.id]);
   /** Nombre de pages de la copie : exercices du sujet embarqué, ou questions d'un DS. */
   const pageCount = parts.length > 0 ? parts.length : resolved.length;
   const maxScore = useMemo(() => totalPoints(exam), [exam]);

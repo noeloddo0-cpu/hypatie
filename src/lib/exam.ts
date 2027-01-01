@@ -89,7 +89,7 @@ function paperExercise(exam: Exam, part: ExamPart, sub: ExamSubQuestion): Exerci
     type,
     options: sub.options,
     answer: sub.answer,
-    solution: sub.solution,
+    solution: sub.solution ?? "",
     difficulty: 4,
     skills: sub.skills,
     source: "Sujet original — type LLG / Henry-IV",

@@ -21,11 +21,13 @@ for (const level of levels) {
 }
 
 // Les exercices du cahier par sous-partie rejoignent le dictionnaire du runner
-// (correction, révisions espacées, statistiques) sans modifier les chapitres.
-for (const ex of Object.values(cahierExerciseMap)) {
-  exerciseMap[ex.id] = asRunnerExercise(ex);
+// (correction, révisions espacées, statistiques) sans modifier les chapitres :
+// `asRunnerExercise` renvoie le même objet, sans recopie.
+for (const id in cahierExerciseMap) {
+  const ex = cahierExerciseMap[id];
+  exerciseMap[id] = asRunnerExercise(ex);
   const chapter = chapterMap[ex.chapterId];
-  if (chapter) exerciseChapter[ex.id] = chapter;
+  if (chapter) exerciseChapter[id] = chapter;
 }
 
 export const allExercises: Exercise[] = Object.values(exerciseMap);

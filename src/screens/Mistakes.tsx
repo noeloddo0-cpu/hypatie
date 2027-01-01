@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import * as CollapsiblePrimitive from "@animate-ui/react/primitives/radix-ui/collapsible";
 import {
@@ -21,6 +21,7 @@ import { exercisePreview, plainText } from "../lib/exerciseExplorer";
 import { formatShortDate } from "../lib/stats";
 import { levelMap } from "../data";
 import { cahierExerciseMap } from "../data/cahier";
+import { preloadPaperSolutions } from "../data/paper-solutions";
 import type { Exercise, LevelId } from "../data/types";
 import { Screen, ScreenHeader, StatTile } from "../components/layout";
 import { Badge, Button, EmptyState } from "../components/ui";
@@ -421,6 +422,10 @@ function DsExamGroupCard({
   const enter = useEnter();
   const level = levelMap[group.levelId];
   const count = group.items.length;
+  // Corrigés du sujet embarqué (devoir type LLG / Henry-IV) chargés à l'ouverture de la carte.
+  useEffect(() => {
+    preloadPaperSolutions(group.examId);
+  }, [group.examId]);
   return (
     <motion.li {...enter(index)} className="note-card px-4 py-4 sm:px-5">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
