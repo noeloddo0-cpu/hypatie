@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { useAppData, useNav, useSessions } from "../state/AppContext";
-import { examPartCount, examQuestionCount, examsForLevel, levelMap, levels, totalPoints } from "../data";
+import { examPartCount, examQuestionCount, examsForLevel, levelMap, levels, papersForChapter, totalPoints } from "../data";
 import type { Theme } from "../data/types";
 import { chapterStats, examSessionsFor, levelStats } from "../lib/stats";
 import { Screen, ScreenHeader, StatTile } from "../components/layout";
@@ -237,6 +237,7 @@ export function LevelDetail({ levelId }: { levelId: string }) {
           const s = chapterStats(chapter, progress);
           const done = s.total > 0 && s.mastered === s.total;
           const started = s.attempted > 0;
+          const chapterPapers = papersForChapter(chapter.id).length;
           return (
             <PressCard
               key={chapter.id}
@@ -264,6 +265,7 @@ export function LevelDetail({ levelId }: { levelId: string }) {
                 <Badge tone={THEME_TONE[chapter.theme]}>{chapter.theme}</Badge>
                 <Badge tone="neutral">Trimestre {chapter.trimester}</Badge>
                 <Badge tone="neutral">{chapter.exercises.length} exercices</Badge>
+                {chapterPapers > 0 ? <Badge tone="plum">{chapterPapers} devoirs LLG / H4</Badge> : null}
               </div>
 
               <div className="mt-auto">

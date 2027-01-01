@@ -15,6 +15,7 @@ import { grandsLyceesTerminaleA } from "../grands-lycees-terminale-a";
 import { grandsLyceesTerminaleB } from "../grands-lycees-terminale-b";
 import { grandsLyceesExpertes } from "../grands-lycees-expertes";
 import { paperExams } from "./exam-papers";
+import { chapterPapers } from "./exam-papers/chapitres";
 
 /** Nombre d'exercices supplémentaires ajoutés à la fin de chaque chapitre. */
 const EXTRA_COUNTS: Record<string, number> = {};
@@ -863,5 +864,5 @@ export function buildExams(): Exam[] {
     ),
   ];
 
-  return [...chapterExams, ...blancs, ...paperExams];
+  return [...chapterExams, ...blancs, ...paperExams, ...chapterPapers];
 }

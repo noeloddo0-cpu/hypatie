@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { useMotionTokens, useShouldReduceMotion } from "@animate-ui/react/utils/motion";
 import { useActions, useAppData, useNav, useSessions, type ChapterTab } from "../state/AppContext";
-import { chapterMap, examPartCount, examsForChapter, levelMap, totalPoints } from "../data";
+import { chapterMap, examPartCount, examQuestionCount, examsForChapter, isChapterPaper, levelMap, totalPoints } from "../data";
 import { DIFFICULTY_LABEL, EXERCISE_TYPE_LABEL, type Chapter, type Exam, type Exercise } from "../data/types";
 import type { ExamSession, ReviewItem } from "../lib/api";
 import { chapterStats, examSessionsFor, formatShortDate, type ChapterStats, type ExerciseProgress } from "../lib/stats";
@@ -297,6 +297,11 @@ export function ChapterScreen({
                 {t.value === "exercices" ? (
                   <span className="rounded-full bg-ink/8 px-1.5 py-0.5 font-mono text-[10px] font-bold text-ink-2">
                     {chapter.exercises.length}
+                  </span>
+                ) : null}
+                {t.value === "ds" && chapterExams.length > 0 ? (
+                  <span className="rounded-full bg-ink/8 px-1.5 py-0.5 font-mono text-[10px] font-bold text-ink-2">
+                    {chapterExams.length}
                   </span>
                 ) : null}
                 {t.value === "cahier" && cahierStats ? (
@@ -751,49 +756,89 @@ const DsPanel = memo(function DsPanel({
   onOpen: (examId: string) => void;
   onAllExams: () => void;
 }) {
+  const papers = chapterExams.filter(isChapterPaper);
+  const express = chapterExams.filter((exam) => !isChapterPaper(exam));
+
+  const renderCard = (exam: Exam, tone: "plum" | "terra", kindLabel: string) => {
+    const pts = totalPoints(exam);
+    const history = examSessionsFor(sessions, exam.id);
+    const running = sessions.some((s) => s.examId === exam.id && s.status === "in_progress");
+    const best = history.reduce((m, s) => Math.max(m, s.maxScore > 0 ? s.score / s.maxScore : 0), 0);
+    return (
+      <PressCard
+        key={exam.id}
+        onClick={() => onOpen(exam.id)}
+        className="note-card flex h-full flex-col gap-3 p-5"
+        ariaLabel={`Ouvrir ${exam.title}`}
+      >
+        <div className="flex flex-wrap items-center gap-1.5">
+          <Badge tone={tone}>{kindLabel}</Badge>
+          <Badge tone="neutral">{exam.durationMin} min</Badge>
+          <Badge tone="neutral">{pts} points</Badge>
+          <Badge tone="neutral">{examPartCount(exam)} exercices</Badge>
+          {examQuestionCount(exam) > examPartCount(exam) ? (
+            <Badge tone="neutral">{examQuestionCount(exam)} questions</Badge>
+          ) : null}
+          {running ? <Badge tone="ochre">En cours</Badge> : null}
+        </div>
+        <h3 className="font-display text-[21px] font-semibold leading-snug text-ink">{exam.title}</h3>
+        <p className="text-[13.5px] leading-relaxed text-ink-2">{exam.description}</p>
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-rule pt-3">
+          <span className="text-[12.5px] text-muted">
+            {history.length > 0
+              ? `${history.length} copie${history.length > 1 ? "s" : ""} · meilleur score ${Math.round(best * 100)} %`
+              : "Chronométré · corrigé détaillé à la fin"}
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-pine">
+            {running ? "Reprendre" : <><PlayCircle size={15} /> {history.length > 0 ? "Rouvrir" : "Commencer"}</>}
+          </span>
+        </div>
+      </PressCard>
+    );
+  };
+
   return (
     <>
+      {papers.length > 0 ? (
+        <section aria-label="Devoirs type LLG / Henry-IV">
+          <div className="mb-4">
+            <p className="eyebrow mb-1 text-plum">Type LLG / Henry-IV</p>
+            <h3 className="font-display text-[24px] font-semibold leading-tight tracking-[-0.01em] text-ink">
+              Cinq copies à rédiger
+            </h3>
+            <p className="mt-1 max-w-3xl text-[13.5px] leading-relaxed text-muted">
+              Cinq devoirs originaux calibrés grands lycées, du premier entraînement au défi : un énoncé commun par
+              exercice, des questions notées séparément sur 20 points et un corrigé détaillé par question.
+            </p>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-2">
+            {papers.map((exam) => renderCard(exam, "plum", "Type LLG / Henry-IV"))}
+          </div>
+        </section>
+      ) : null}
+
+      {express.length > 0 ? (
+        <section aria-label="DS express du chapitre" className={cn(papers.length > 0 && "mt-8")}>
+          <div className="mb-4">
+            <p className="eyebrow mb-1 text-terra">DS express</p>
+            <h3 className="font-display text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink">
+              Deux devoirs de 55 minutes
+            </h3>
+            <p className="mt-1 max-w-3xl text-[13.5px] leading-relaxed text-muted">
+              Les exercices du chapitre à faire en conditions réelles, sans indice ni corrigé, avec un chronomètre.
+            </p>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-2">
+            {express.map((exam) => renderCard(exam, "terra", "DS de chapitre"))}
+          </div>
+        </section>
+      ) : null}
+
       {chapterExams.length === 0 ? (
         <EmptyState icon={<Timer size={22} />} title="Pas de DS pour ce chapitre">
           Rends-toi dans les examens blancs pour t'entraîner en conditions réelles.
         </EmptyState>
-      ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
-          {chapterExams.map((exam) => {
-            const pts = totalPoints(exam);
-            const history = examSessionsFor(sessions, exam.id);
-            const running = sessions.some((s) => s.examId === exam.id && s.status === "in_progress");
-            const best = history.reduce((m, s) => Math.max(m, s.maxScore > 0 ? s.score / s.maxScore : 0), 0);
-            return (
-              <PressCard
-                key={exam.id}
-                onClick={() => onOpen(exam.id)}
-                className="note-card flex h-full flex-col gap-3 p-5"
-                ariaLabel={`Ouvrir ${exam.title}`}
-              >
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <Badge tone="terra">DS de chapitre</Badge>
-                  <Badge tone="neutral">{exam.durationMin} min</Badge>
-                  <Badge tone="neutral">{pts} points</Badge>
-                  <Badge tone="neutral">{examPartCount(exam)} exercices</Badge>
-                </div>
-                <h3 className="font-display text-[21px] font-semibold leading-snug text-ink">{exam.title}</h3>
-                <p className="text-[13.5px] leading-relaxed text-ink-2">{exam.description}</p>
-                <div className="mt-auto flex items-center justify-between gap-3 border-t border-rule pt-3">
-                  <span className="text-[12.5px] text-muted">
-                    {history.length > 0
-                      ? `${history.length} copie${history.length > 1 ? "s" : ""} · meilleur score ${Math.round(best * 100)} %`
-                      : "Chronométré · corrigé détaillé à la fin"}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-pine">
-                    {running ? "Reprendre" : <><PlayCircle size={15} /> Commencer</>}
-                  </span>
-                </div>
-              </PressCard>
-            );
-          })}
-        </div>
-      )}
+      ) : null}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rule bg-paper-2/70 px-5 py-4">
         <div className="flex items-start gap-3">

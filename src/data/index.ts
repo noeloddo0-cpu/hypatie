@@ -38,12 +38,30 @@ export const examMap: Record<string, Exam> = Object.fromEntries(
   [...exams, ...Object.values(legacyExams)].map((e) => [e.id, e]),
 );
 
-export function examsForLevel(levelId: string): Exam[] {
-  return exams.filter((e) => e.levelId === levelId && e.kind !== "ds");
+/** Devoir type LLG / Henry-IV rattaché à un chapitre (sujet embarqué, 5 par chapitre). */
+export function isChapterPaper(exam: Exam): boolean {
+  return (
+    exam.kind === "grand" &&
+    typeof exam.chapterId === "string" &&
+    exam.chapterId.length > 0 &&
+    Array.isArray(exam.paper) &&
+    exam.paper.length > 0
+  );
 }
 
+/** Épreuves transversales d'un niveau (DS blancs, épreuves anticipées, concours, grands devoirs). */
+export function examsForLevel(levelId: string): Exam[] {
+  return exams.filter((e) => e.levelId === levelId && e.kind !== "ds" && !isChapterPaper(e));
+}
+
+/** Toutes les épreuves rattachées à un chapitre : ses DS express puis ses devoirs LLG / Henry-IV. */
 export function examsForChapter(chapterId: string): Exam[] {
   return exams.filter((e) => e.chapterId === chapterId);
+}
+
+/** Devoirs type LLG / Henry-IV d'un chapitre, dans l'ordre des numéros. */
+export function papersForChapter(chapterId: string): Exam[] {
+  return exams.filter((e) => e.chapterId === chapterId && isChapterPaper(e));
 }
 
 export function totalExercises(level: Level): number {
