@@ -879,6 +879,32 @@ function HistoryRow({
 // Copie en cours : barre chronométrée, question courante, navigateur
 // ---------------------------------------------------------------------------
 
+/** En-tête de la feuille de DS : matière, nature de l'épreuve, durée, classe, calculatrice, barème. */
+function DsSheetHead({ exam, levelName }: { exam: Exam; levelName: string }) {
+  const points = totalPoints(exam);
+  const calc = exam.calculator ?? (exam.kind === "anticipe" ? "none" : undefined);
+  const calcLabel =
+    calc === "none"
+      ? "Calculatrice interdite"
+      : calc === "allowed"
+        ? "Calculatrice autorisée"
+        : "Calculatrice selon les consignes";
+  return (
+    <header className="ds-head">
+      <div className="ds-head-row">
+        <span className="font-bold">Mathématiques — {EXAM_KIND_LABEL[exam.kind]}</span>
+        <span>Durée : {formatMinutes(exam.durationMin * 60)}</span>
+      </div>
+      <div className="ds-head-row ds-head-sub">
+        <span>Classe de {levelName || "—"}</span>
+        <span>
+          {calcLabel} · {formatNumberFr(points, 2)} points
+        </span>
+      </div>
+    </header>
+  );
+}
+
 function ExamPaper({
   exam,
   levelName,
@@ -995,61 +1021,62 @@ function ExamPaper({
         <div>
           {paperMode && currentPart ? (
             <motion.div key={`part-${currentIndex}`} {...enter}>
-              <article className="note-card note-margin px-6 py-6 pl-9 sm:px-8 sm:py-7 sm:pl-11">
-                <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <span className="eyebrow text-terra">
-                    Exercice {currentIndex + 1} sur {parts.length}
-                  </span>
-                  <span className="h-1 w-1 rounded-full bg-rule-strong" aria-hidden="true" />
-                  <Badge tone="ochre">
-                    {currentPart.points} pt{currentPart.points > 1 ? "s" : ""}
-                  </Badge>
-                  <Badge tone="neutral">
-                    {currentPart.items.length} question{currentPart.items.length > 1 ? "s" : ""}
-                  </Badge>
-                  <Badge tone="plum">Sujet original — type LLG / Henry-IV</Badge>
+              <article className="ds-sheet px-6 py-7 sm:px-10 sm:py-9">
+                <DsSheetHead exam={exam} levelName={levelName} />
+                <h1 className="ds-title">{exam.title}</h1>
+                <p className="ds-origin">
+                  {exam.kind === "grand" ? "Sujet original — type LLG / Henry-IV" : "Sujet original — non officiel"}
+                </p>
+
+                <div className="ds-page-count">
+                  Exercice {currentIndex + 1} sur {parts.length} · {currentPart.points} pt
+                  {currentPart.points > 1 ? "s" : ""} · {currentPart.items.length} question
+                  {currentPart.items.length > 1 ? "s" : ""}
                 </div>
 
-                <h1 className="mb-4 font-display text-[25px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
-                  {currentPart.part.title}
-                </h1>
-                <MathText text={currentPart.part.statement} />
+                <section className="ds-exercise">
+                  <div className="ds-exercise-head">
+                    <span>Exercice {currentIndex + 1}</span>
+                    <span className="ds-exercise-pts">
+                      ({currentPart.points} pt{currentPart.points > 1 ? "s" : ""})
+                    </span>
+                  </div>
+                  <h2 className="ds-exercise-title">
+                    {currentPart.part.title.replace(/^Exercice\s+\d+\s*[—–-]\s*/, "")}
+                  </h2>
+                  <MathText text={currentPart.part.statement} className="ds-prose" />
 
-                <div className="mt-7 flex flex-col gap-5 border-t border-dashed border-rule pt-6">
-                  {currentPart.items.map((item) => {
-                    const exercise = item.exercise;
-                    const pts = item.question.points;
-                    return (
-                      <section
-                        key={exercise.id}
-                        aria-label={`Question ${item.label}`}
-                        className="rounded-2xl border border-rule bg-white/55 px-4 py-4 sm:px-5"
-                      >
-                        <div className="mb-2.5 flex items-center justify-between gap-3">
-                          <h2 className="font-display text-[18px] font-semibold leading-none text-ink">
-                            Question <span className="ml-0.5 font-mono text-[13px] font-bold text-terra">{item.label}</span>
-                          </h2>
-                          <span className="shrink-0 rounded-full border border-rule bg-paper px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink-2">
-                            {pts} pt{pts > 1 ? "s" : ""}
-                          </span>
-                        </div>
-                        <MathText text={exercise.prompt} compact />
-                        <div className="mt-4">
-                          <AnswerInput
-                            key={exercise.id}
-                            exercise={exercise}
-                            value={answers[exercise.id] ?? ""}
-                            onChange={(value) => onAnswer(exercise.id, value)}
-                            disabled={finishing}
-                            autoFocus={false}
-                          />
-                        </div>
-                      </section>
-                    );
-                  })}
-                </div>
+                  <div className="ds-questions">
+                    {currentPart.items.map((item) => {
+                      const exercise = item.exercise;
+                      const pts = item.question.points;
+                      return (
+                        <section key={exercise.id} aria-label={`Question ${item.label}`} className="ds-question">
+                          <div className="ds-question-head">
+                            <h2 className="ds-question-label">Question {item.label}</h2>
+                            <span className="ds-question-pts">
+                              ({pts} pt{pts > 1 ? "s" : ""})
+                            </span>
+                          </div>
+                          <MathText text={exercise.prompt} compact className="ds-prompt" />
+                          <div className="mt-4">
+                            <AnswerInput
+                              key={exercise.id}
+                              exercise={exercise}
+                              value={answers[exercise.id] ?? ""}
+                              onChange={(value) => onAnswer(exercise.id, value)}
+                              disabled={finishing}
+                              autoFocus={false}
+                            />
+                          </div>
+                        </section>
+                      );
+                    })}
+                  </div>
+                </section>
 
-                <p className="mt-5 text-right text-[12px] font-medium text-muted">
+                <p className="ds-sheet-foot">
+                  {answeredCount}/{total} question{total > 1 ? "s" : ""} répondue{total > 1 ? "s" : ""} ·{" "}
                   {finishing ? "Copie en cours de correction…" : "Réponses enregistrées automatiquement"}
                 </p>
               </article>
@@ -1082,44 +1109,54 @@ function ExamPaper({
             </motion.div>
           ) : current ? (
             <motion.div key={currentIndex} {...enter}>
-              <article className="note-card note-margin px-6 py-6 pl-9 sm:px-8 sm:py-7 sm:pl-11">
-                <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-                  <span className="eyebrow text-terra">
-                    Exercice {currentIndex + 1} sur {total}
-                  </span>
-                  <span className="h-1 w-1 rounded-full bg-rule-strong" aria-hidden="true" />
-                  <Badge tone="neutral">{EXERCISE_TYPE_LABEL[current.exercise.type]}</Badge>
-                  <Badge tone="ochre">
-                    {current.question.points} pt{current.question.points > 1 ? "s" : ""}
-                  </Badge>
-                  <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-muted">
-                    <DifficultyMeter level={current.exercise.difficulty} />
-                    {DIFFICULTY_LABEL[current.exercise.difficulty]}
-                  </span>
-                  {current.exercise.source ? <Badge tone="plum">{current.exercise.source}</Badge> : null}
+              <article className="ds-sheet px-6 py-7 sm:px-10 sm:py-9">
+                <DsSheetHead exam={exam} levelName={levelName} />
+                <h1 className="ds-title">{exam.title}</h1>
+                <p className="ds-origin">Sujet original — non officiel</p>
+
+                <div className="ds-page-count">
+                  Exercice {currentIndex + 1} sur {total} · {EXERCISE_TYPE_LABEL[current.exercise.type]} ·{" "}
+                  {current.question.points} pt{current.question.points > 1 ? "s" : ""}
                 </div>
 
-                <h1 className="mb-4 font-display text-[25px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
-                  {current.exercise.title}
-                </h1>
-                <MathText text={current.exercise.prompt} />
-
-                <div className="mt-7 border-t border-dashed border-rule pt-5">
-                  <div className="mb-3 flex items-baseline justify-between gap-3">
-                    <h2 className="font-display text-[18px] font-semibold text-ink">Ta réponse</h2>
-                    <span className="text-[12px] font-medium text-muted">
-                      {finishing ? "Copie en cours de correction…" : "Enregistrée automatiquement"}
+                <section className="ds-exercise">
+                  <div className="ds-exercise-head">
+                    <span>Exercice {currentIndex + 1}</span>
+                    <span className="ds-exercise-pts">
+                      ({current.question.points} pt{current.question.points > 1 ? "s" : ""})
                     </span>
                   </div>
-                  <AnswerInput
-                    key={current.exercise.id}
-                    exercise={current.exercise}
-                    value={answers[current.exercise.id] ?? ""}
-                    onChange={(value) => onAnswer(current.exercise.id, value)}
-                    disabled={finishing}
-                    autoFocus={current.exercise.type !== "qcm" && current.exercise.type !== "multi"}
-                  />
-                </div>
+                  <h2 className="ds-exercise-title">{current.exercise.title}</h2>
+                  <MathText text={current.exercise.prompt} className="ds-prose" />
+
+                  <div className="ds-questions">
+                    <div className="ds-question">
+                      <div className="ds-question-head">
+                        <span className="ds-question-label">Ta réponse</span>
+                        <span className="ds-question-pts">
+                          <DifficultyMeter level={current.exercise.difficulty} />
+                          {DIFFICULTY_LABEL[current.exercise.difficulty]}
+                          {current.exercise.source ? ` · ${current.exercise.source}` : ""}
+                        </span>
+                      </div>
+                      <div className="mt-4">
+                        <AnswerInput
+                          key={current.exercise.id}
+                          exercise={current.exercise}
+                          value={answers[current.exercise.id] ?? ""}
+                          onChange={(value) => onAnswer(current.exercise.id, value)}
+                          disabled={finishing}
+                          autoFocus={current.exercise.type !== "qcm" && current.exercise.type !== "multi"}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <p className="ds-sheet-foot">
+                  {answeredCount}/{total} question{total > 1 ? "s" : ""} répondue{total > 1 ? "s" : ""} ·{" "}
+                  {finishing ? "Copie en cours de correction…" : "Réponses enregistrées automatiquement"}
+                </p>
               </article>
 
               {/* Navigation entre questions */}

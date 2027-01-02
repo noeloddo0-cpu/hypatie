@@ -535,6 +535,290 @@ html.dark {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   Feuille de DS « papier » (écran d'épreuve) : blanc, Times, filets noirs.
+   Le conteneur redéfinit les jetons clairs pour que les champs de réponse,
+   les options de QCM et les formules restent lisibles sur blanc, même en
+   thème sombre. Les jetons sont posés sur l'élément le plus proche : ils
+   priment sur html.dark par héritage.
+   --------------------------------------------------------------------------- */
+.ds-sheet {
+  --color-paper: #f4eee0;
+  --color-paper-2: #fbf8f1;
+  --color-paper-3: #ece4d0;
+  --color-rule: #dcd2bc;
+  --color-rule-strong: #c5b89d;
+  --color-ink: #1d2a24;
+  --color-ink-2: #3c4a42;
+  --color-muted: #5c685f;
+  --color-white: #ffffff;
+  --color-pine: #1f5d47;
+  --color-pine-deep: #143b2e;
+  --color-pine-mid: #2a7058;
+  --color-pine-soft: #dce9de;
+  --color-pine-soft-hover: #cfe1d2;
+  --color-pine-solid: #1f5d47;
+  --color-pine-hover: #143b2e;
+  --color-pine-edge: #143b2e;
+  --color-terra: #a94b25;
+  --color-terra-soft: #f6e3d7;
+  --color-terra-ink: #8f3f1e;
+  --color-terra-solid: #a94b25;
+  --color-terra-solid-hover: #8f3f1e;
+  --color-ochre: #8a6116;
+  --color-ochre-soft: #f6ebd2;
+  --color-ochre-ink: #7d5811;
+  --color-ochre-solid: #8a6116;
+  --color-inkblue: #2b4c7e;
+  --color-inkblue-soft: #dfe6f2;
+  --color-plum: #6b3f7a;
+  --color-plum-soft: #ecdfef;
+  --color-good: #256b4a;
+  --color-good-soft: #dcefe2;
+  --color-good-solid: #256b4a;
+  --color-bad: #b23a2e;
+  --color-bad-soft: #f9e0da;
+  --color-bad-solid: #b23a2e;
+  --color-bad-solid-hover: #9d3126;
+  --color-bad-edge: #8e2c23;
+  --color-cream: #f4eee0;
+  --color-cream-2: #fbf8f1;
+  --color-forest: #143b2e;
+  --color-gold: #e9c46a;
+  --color-gold-2: #f3d588;
+  --color-plum-solid: #6b3f7a;
+  --shadow-note: none;
+  --shadow-lift: none;
+  --font-display: "Times New Roman", Times, Georgia, serif;
+  --font-sans: "Times New Roman", Times, Georgia, serif;
+  color-scheme: light;
+  position: relative;
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #000000;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 rgba(29, 42, 36, 0.08),
+    0 24px 56px -28px rgba(0, 0, 0, 0.65);
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+.ds-head {
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid #000000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #000000;
+}
+
+.ds-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.ds-head-sub {
+  font-size: 11.5px;
+}
+
+.ds-title {
+  margin: 16px 0 0;
+  text-align: center;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.ds-origin {
+  margin: 6px 0 0;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-style: italic;
+  color: #333333;
+}
+
+.ds-page-count {
+  margin: 14px 0 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #333333;
+}
+
+.ds-exercise {
+  margin-top: 8px;
+}
+
+.ds-exercise-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #000000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.ds-exercise-pts {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.ds-exercise-title {
+  margin: 8px 0 0;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #000000;
+}
+
+.ds-sheet .math-prose {
+  color: #111111;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.ds-sheet .math-prose.compact {
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.ds-sheet .ds-prose {
+  margin-top: 8px;
+}
+
+.ds-sheet .ds-prompt {
+  margin-top: 2px;
+}
+
+.ds-sheet .math-prose .math-display {
+  margin: 8px 0;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ds-sheet .math-prose blockquote {
+  border-left: 2px solid #000000;
+  border-radius: 0;
+  background: #f4f4f4;
+  color: #111111;
+}
+
+.ds-sheet .math-prose ul > li::before {
+  background: #000000;
+}
+
+.ds-sheet .math-prose ol > li::marker {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  color: #000000;
+}
+
+.ds-sheet .math-prose code.inline-code {
+  border-radius: 2px;
+  background: #f0f0f0;
+  color: #000000;
+}
+
+.ds-questions {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ds-question {
+  padding-top: 12px;
+  border-top: 1px dotted #9a9a9a;
+}
+
+.ds-question:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.ds-question-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ds-question-label {
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000000;
+}
+
+.ds-question-pts {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+  color: #333333;
+  white-space: nowrap;
+}
+
+/* Les options de QCM / choix multiples deviennent de simples lignes de sujet. */
+.ds-sheet .ds-question .rounded-2xl {
+  border-radius: 2px;
+}
+
+.ds-sheet .field {
+  border-radius: 2px;
+  border-color: #8a8a8a;
+  background: #ffffff;
+  color: #111111;
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+.ds-sheet .field:focus {
+  border-color: #111111;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.14);
+}
+
+.ds-sheet .field-mono {
+  font-family: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+}
+
+.ds-sheet .eyebrow {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.ds-sheet-foot {
+  margin-top: 18px;
+  text-align: right;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  color: #444444;
+}
+
 /* Respect du réglage système : on neutralise les défilements animés, pas les fondus Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
